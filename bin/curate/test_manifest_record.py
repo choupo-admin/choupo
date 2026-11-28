@@ -56,3 +56,19 @@ if json.dumps(da, indent=2) != json.dumps(db, indent=2):
     sys.exit(1)
 print(f"test_manifest_record: OK -- {len(GATES)} gate(s): --record equals "
       "--only byte-for-byte once seconds is normalised.")
+
+#  F4 (review 2026-11-28): `--record` describes the tree run_gates saw.  When
+#  the tree changed afterwards (the --gui tier's repoint_citations, or HEAD
+#  moved) every gate must go to `--only`; otherwise observations are recorded.
+import importlib.machinery
+import importlib.util
+_ld = importlib.machinery.SourceFileLoader("integ_rm", str(gm.ROOT / "bin/integrate"))
+_sp = importlib.util.spec_from_loader("integ_rm", _ld)
+_mod = importlib.util.module_from_spec(_sp)
+_ld.exec_module(_mod)
+_obs = {"check_a": "claim a", "check_b": ""}
+_rec, _rerun = _mod.record_split({"check_a", "check_b", "check_c"}, _obs, False)
+assert set(_rec) == {"check_a"} and _rerun == ["check_b", "check_c"], (_rec, _rerun)
+_rec, _rerun = _mod.record_split({"check_a", "check_b"}, _obs, True)
+assert _rec == {} and _rerun == ["check_a", "check_b"], (_rec, _rerun)
+print("record_split: OK (record only on an unchanged tree)")

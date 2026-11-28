@@ -180,8 +180,11 @@ _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from debt_registry import SOURCE_LICENCE, NC_COMPILATION, NO_GRANT_CASE_LOCAL, ATCT_VERSION_ONLY
 #  Declared: the paper roots it walks tracked, plus NOTICE; stops bin/integrate
 #  reading tracked_tree.py's `git ls-files` as a whole-tree walk.
+#  src and gui/tests: STANDARD_TABLE_ROOTS scans both.  A runtime check below
+#  (declared_roots_cover_reads) fails if this list is ever narrower than the
+#  gate's own root lists.
 SCAN_ROOTS = ("bin", "tutorials", "docs", "data", "gui/public", "gui/src",
-              "thirdParty", "NOTICE")
+              "gui/tests", "src", "thirdParty", "NOTICE")
 from tracked_tree import all_tracked
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -856,6 +859,19 @@ def main() -> int:
             print(f"check_source_licence: FAILED -- NOTICE does not name {miss} for "
                   f"the vendored {name}")
             return 1
+
+    #  The declaration bin/integrate --plan reads may never be narrower than
+    #  what this gate reads (review 2026-11-28: `src` and `gui/tests` were
+    #  scanned by STANDARD_TABLE_ROOTS and missing here).
+    _read = (list(STANDARD_TABLE_ROOTS) + list(PAPER_SCAN_ROOTS)
+             + list(RESTRICTED_NOTICE_ROOTS) + list(NO_GRANT_MECHANISM_ROOTS)
+             + [r for acc in ACCEPTED_PAPER_FACTS.values() for r in acc["files"]])
+    _uncovered = sorted({r for r in _read if not any(
+        r == d or r.startswith(d.rstrip("/") + "/") for d in SCAN_ROOTS)})
+    if _uncovered:
+        print(f"check_source_licence: FAILED -- SCAN_ROOTS does not cover {_uncovered}"
+              " (add them: bin/integrate --plan would miss this gate)")
+        return 1
 
     #  FACTS FROM A PAPER: cited, said, and the paper itself kept out.
     paper_files, paper_scanned = 0, 0

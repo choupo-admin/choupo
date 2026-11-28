@@ -1044,7 +1044,7 @@ def reach(root: Path, base: str, files):
                         todo.append(root / "bin" / "curate" / f"{n}.py")
         if machinery & set(files):
             continue            # its own subject moved: it stays
-        deferred[stem] = gates.pop(stem, None) or scoped.pop(stem)
+        deferred[stem] = gates.pop(stem, None) or scoped.pop(stem, None) or []
     gates = dict(sorted(gates.items()))
     #  ...AND the non-check gates (review SE-09): the `--check` arm of every
     #  generator generated_artefacts registers, reached through the scan
@@ -1071,8 +1071,9 @@ def print_plan(plan):
                                           if len(hit) > 1 else ""))
     nd = plan.get("nightly_deferred") or {}
     if nd:
-        say(f"  nightly, not run here ({len(nd)}): "
-            + ", ".join(f"{g} <- {h[0]}" for g, h in nd.items()))
+        say(f"  nightly, not run here -- the nightly CI tier runs them "
+            f"(ci.yml schedule) ({len(nd)}): "
+            + ", ".join(f"{g} <- {h[0] if h else '?'}" for g, h in nd.items()))
     gens = plan.get("generators") or {}
     say(f"  generator checks ({len(gens)}), run by the regeneration step:")
     for name, (cmd, hits) in sorted(gens.items()):
@@ -1353,7 +1354,22 @@ def run_tier(wt, flag, logdir, results):
 #  7. gate manifest
 # --------------------------------------------------------------------------
 
-def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results):
+def record_split(want, observed, tree_changed):
+    """(recorded, rerun) for the gates whose manifest entry must move.  A
+    gate observed PASS by run_gates is RECORDED only while the tree it ran on
+    is the tree being committed; after a `--gui` tier (repoint_citations
+    edits files) or a moved HEAD its observation describes another tree, so
+    every gate goes to `--only`."""
+    want = set(want)
+    if tree_changed:
+        return {}, sorted(want)
+    rec = {g: {"claim": observed[g], "seconds": round(OBSERVED_SECS.get(g, 0.0), 1)}
+           for g in sorted(want) if observed.get(g)}
+    return rec, sorted(want - set(rec))
+
+
+def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
+                     tree_changed=False):
     man_p = wt / "generated" / "gateManifest.json"
     if not man_p.is_file():
         return []
@@ -1384,9 +1400,7 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results):
     #  A gate run_gates saw PASS, with a marked claim, on this very tree is
     #  RECORDED, not re-run (gate_manifest.py --record; same claim_in, same
     #  entry shape).  Only gates not observed in this run still go to --only.
-    rec = {g: {"claim": observed[g], "seconds": round(OBSERVED_SECS.get(g, 0.0), 1)}
-           for g in sorted(want) if observed.get(g)}
-    rerun = sorted(want - set(rec))
+    rec, rerun = record_split(want, observed, tree_changed)
     done = []
     if rec:
         say(f"[{stamp()}] gate_manifest.py --record {' '.join(rec)}")
@@ -1588,6 +1602,7 @@ def main(argv):
                           verdict["moved"])
             gates = sorted(set(plan["gates"]) | {"check_doc_references"})
             run_gates(wt, gates, logdir, verdict["results"], observed)
+            head_gates = git(wt, "rev-parse", "HEAD")
             rc, out = run([sys.executable,
                            "bin/curate/generated_artefacts.py", "--check"],
                           wt, env=tree_env(wt))
@@ -1598,7 +1613,9 @@ def main(argv):
             if plan["fast"]:
                 run_tier(wt, "--fast", logdir, verdict["results"])
             verdict["manifest"] = refresh_manifest(
-                wt, base_sha, br_sha, observed, logdir, verdict["results"])
+                wt, base_sha, br_sha, observed, logdir, verdict["results"],
+                tree_changed=bool(plan["gui"])
+                or git(wt, "rev-parse", "HEAD") != head_gates)
             sha = commit(wt, ["generated/gateManifest.json"]
                          if verdict["manifest"] else [],
                          f"integrate {label}: gate-manifest claims "
