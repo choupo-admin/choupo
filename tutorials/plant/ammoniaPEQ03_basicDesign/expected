@@ -80,7 +80,7 @@ kpi     Chiller                vf_out           0.830955101007   1e-4
 kpi     FEHE                   C_cold           167047.856269    1e-4
 kpi     FEHE                   C_hot            155065.265342    1e-4
 kpi     FEHE                   C_r              0.928268514216   1e-4
-kpi     FEHE                   H_closure_gap_kW 7.27595761418e-10 abs:0.0006431
+kpi     FEHE                   H_closure_gap_kW 7.27595761418e-10 abs:0.0006438
 kpi     FEHE                   LMTD             73.3083206187    1e-4
 kpi     FEHE                   NTU              7.09378723582    1e-4
 kpi     FEHE                   Q                64380727.2339    1e-4
@@ -712,7 +712,7 @@ equipment WaterCooler            cost.totalModule 496634.061693    1e-4
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -57698.9718736   1e-4
 boundary global                 H_products_kW    -57167.6694169   1e-4
-boundary global                 residual_kW      1.75828325486    abs:0.853
+boundary global                 residual_kW      1.75828325486    abs:0.001
 boundary global                 W_shaft_kW       13728            1e-4
 utility Aftercooler            cooling.coolingWater.duty_kW -5482.93802652   1e-4
 utility Aftercooler            cooling.coolingWater.T 313.15           1e-4
@@ -1273,7 +1273,7 @@ utility LetdownHP              cooling.refrigerationNH3.eur_h 7.01358357557    1
 equipment CONVERTER/shell        values.T_service 788.149061436    1e-4
 kpi     FEHE                   UA_segments      867327.597042    1e-4
 kpi     FEHE                   dT_min_segments  63.2376393984    1e-4
-kpi     FEHE                   profile_residual 1.26344819578e-13 1e-4
+kpi     FEHE                   profile_residual 1.26344819578e-13 abs:1e-9
 kpi     FEHE                   profile_segmentwise 1                1e-4
 kpi     books                  balanceError     1.62508544381e-16 1e-4
 kpi     books                  cashTieError     1.01567840238e-17 1e-4

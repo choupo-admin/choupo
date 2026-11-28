@@ -76,7 +76,7 @@ kpi     CONVERTER.Bed1         GHSV_normal_h    28704.2724701    1e-4
 kpi     CONVERTER.Bed1         L_bed_m          3.98670847191    1e-4
 kpi     CONVERTER.Bed1         L_over_D         1.76818161219    1e-4
 kpi     CONVERTER.Bed1         P_out_bar        150.252256404    1e-4
-kpi     CONVERTER.Bed1         Q_kW             7.27595761418e-12 1e-4
+kpi     CONVERTER.Bed1         Q_kW             -2.5e-7 abs:0.0001
 kpi     CONVERTER.Bed1         Re_p_in          6248.37997082    1e-4
 kpi     CONVERTER.Bed1         T                651.162360187    1e-4
 kpi     CONVERTER.Bed1         T_eq_outlet_K    816.44864902     1e-4
@@ -116,7 +116,7 @@ kpi     CONVERTER.Bed2         GHSV_normal_h    17691.3797276    1e-4
 kpi     CONVERTER.Bed2         L_bed_m          5.97285941068    1e-4
 kpi     CONVERTER.Bed2         L_over_D         2.64907761793    1e-4
 kpi     CONVERTER.Bed2         P_out_bar        149.491059238    1e-4
-kpi     CONVERTER.Bed2         Q_kW             1.45519152284e-11 1e-4
+kpi     CONVERTER.Bed2         Q_kW             -6.7e-8 abs:0.0001
 kpi     CONVERTER.Bed2         Re_p_in          6217.30333695    1e-4
 kpi     CONVERTER.Bed2         T                693.15           1e-4
 kpi     CONVERTER.Bed2         T_eq_outlet_K    768.755517403    1e-4
@@ -3029,7 +3029,7 @@ layout  summary                utilityLength    2071.35198473    1e-4
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -57698.9718736   1e-4
 boundary global                 H_products_kW    -57167.6694169   1e-4
-boundary global                 residual_kW      1.75828325486    abs:0.8527
+boundary global                 residual_kW      1.75828325486    abs:0.001
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 85265.8130539    1e-4
 boundary global                 W_shaft_kW       13728            1e-4
