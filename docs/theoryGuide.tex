@@ -29937,7 +29937,10 @@ $T_{\text{isen}}$ therefore satisfies $S(T_{\text{isen}},P_{\text{out}})=S_{\tex
 (witness \code{turbine02\_n2\_isentropic\_state}).  The cheap dry-discharge
 screen (Raoult dew sum below $0.5$) is not applied under $\gamma$--$\phi$
 with a non-ideal activity model, where $\gamma\ll1$ can make a liquid exist
-although the Raoult sum says the outlet is dry.
+although the Raoult sum says the outlet is dry.  The witness of that
+branch is \code{turbine03\_wet\_expansion\_gammaphi}: an ethanol--water vapour
+(NRTL) expands to $390.70$~K, $2.542$~bar with $V/F=0.9865$; assuming a dry
+outlet there publishes $379.18$~K and $V/F=1$ with no condensation announced.
 
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}

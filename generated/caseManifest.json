@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1966,
+  "cases": 1967,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -30672,6 +30672,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/separation/psa01_h2_psa": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33437,6 +33451,7 @@
     "tutorials/steady/rotating/pump04_manufacturer_curve",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -34339,6 +34354,7 @@
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -35252,6 +35268,7 @@
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
