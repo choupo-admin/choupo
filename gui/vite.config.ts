@@ -21,7 +21,15 @@ export default defineConfig({
       // ("Save layout to case"; on every drag until 2026-10-10).  Vite must
       // NOT treat it as a source change, or HMR reloads the case under the
       // reader -- a loop.
-      ignored: ["**/*.cho"],
+      ignored: ["**/*.cho", "**/node_modules/**", "**/.git/**", "**/dist/**",
+                "**/.claude/**", "**/build/**"],
+      // bin/devGui runs chokidar in POLLING mode (CHOKIDAR_USEPOLLING=1) and
+      // polling stat()s every watched file each `interval`.  The tutorial and
+      // data/standards globs put thousands of files in the watch set; at the
+      // 100 ms default that was ~70 % of a core, idle (measured 2026-11-28).
+      // Ignored without effect under native inotify.
+      interval: 1000,
+      binaryInterval: 3000,
     },
     fs: {
       // The tutorial library lives one level up at Choupo/tutorials/;
