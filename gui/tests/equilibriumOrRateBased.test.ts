@@ -65,7 +65,7 @@ import {
 } from "../src/case/equilibriumOrRateBased.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  DECISION_ROWS, EQ_RB_COSTS, EQ_RB_ENGINE_SCOPE, EQ_RB_LIMITS, EQ_RB_OPENING, EQ_RB_STEPS,
+  DECISION_ROWS, EQ_RB_COSTS, EQ_RB_ENGINE_SCOPE, EQ_RB_LEAD, EQ_RB_LIMITS, EQ_RB_OPENING, EQ_RB_STEPS,
   EQ_RB_TASK, REFERENCE_FINDINGS,
 } from "../src/ui/methods/equilibriumOrRateBasedLesson.js";
 import { EquilibriumOrRateBasedTool, asImpurity } from "../src/ui/methods/EquilibriumOrRateBasedTool.js";
@@ -148,10 +148,13 @@ describe("equilibrium-or-rate-based: the readers", () => {
 });
 
 describe("equilibrium-or-rate-based: the three engine sweeps", () => {
-  const sweeps = EFFICIENCY_WITNESSES.map((w) =>
-    parseEfficiencySweep(witnessOutput(`tutorials/${w.witness}`, SWEEP_CSV)));
+  //  Lazy: reading a witness output needs the native build, and a missing build
+  //  must refuse the tests that need it, not the whole file.
+  let memo: ReturnType<typeof parseEfficiencySweep>[] | null = null;
+  const sweepsOf = () => (memo ??= EFFICIENCY_WITNESSES.map((w) =>
+    parseEfficiencySweep(witnessOutput(`tutorials/${w.witness}`, SWEEP_CSV))));
   it("reads every sweep by column name, 21 loads from 0.3 to 2.3", () => {
-    for (const s of sweeps) {
+    for (const s of sweepsOf()) {
       expect(s).not.toBeNull();
       expect(s!.fs.length).toBe(21);
       expect(s!.fs[0]).toBeCloseTo(0.3, 9);
@@ -160,7 +163,7 @@ describe("equilibrium-or-rate-based: the three engine sweeps", () => {
     expect(parseEfficiencySweep("point,a\n0,1\n")).toBeNull();
   });
   it("the three correlations span more than twenty points at the comparison load", () => {
-    const at = sweeps.map((s) => atFs(s!, COMPARE_FS)!.overall);
+    const at = sweepsOf().map((s) => atFs(s!, COMPARE_FS)!.overall);
     expect(at[0]).toBeCloseTo(0.7337, 3);   // AIChE (0.7349 before C398 d2: Wilke-Chang's V_A at Tb)
     expect(at[1]).toBeCloseTo(0.8994, 3);   // Chan & Fair (0.9012 before C398 d2)
     expect(at[2]).toBeCloseTo(0.6225, 3);   // Syeda & Chuang
@@ -194,7 +197,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
     }
   });
   it("cites the engine at lines that say what the lesson claims", () => {
-    const all = [EQ_RB_ENGINE_SCOPE,
+    const all = [EQ_RB_ENGINE_SCOPE, ...EQ_RB_LIMITS.map((l) => l.body),
       ...EQ_RB_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.where ?? []).map((w) => w.means)])].join("\n");
     const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
     const CLAIMS: Record<string, string> = {
@@ -256,8 +259,10 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       for (const part of r.origin.split(";").map((x) => x.trim()))
         if (/^(Krishnamurthy and Taylor|Taylor and Krishna|Taylor and Kooijman)/.test(part))
           expect(part, part).toContain("read by the project's coordinating session");
-    expect(EQ_RB_STEPS.find((x) => x.n === 4)!.body)
-      .toContain("four papers read for this page, and four read by the project's coordinating session");
+    expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
+      .toContain("Four were opened and read for this page");
+    expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
+      .toContain("Four were read by the project's coordinating session and not opened for this page");
     const reactive = DECISION_ROWS.find((r) => r.situation.startsWith("A reactive column"))!;
     expect(reactive.origin).toContain("Taylor and Krishna (2000)");
     expect(DECISION_ROWS.find((r) => r.situation.startsWith("A multicomponent"))!.origin)
@@ -280,6 +285,28 @@ describe("equilibrium-or-rate-based: the lesson", () => {
   });
 });
 
+describe("equilibrium-or-rate-based: the ten-minute lead", () => {
+  it("its worked number is the design record's demonstration 1 (native runs, re-run 2026-11-28)", () => {
+    const rec = tree("docs/design/equilibrium-or-rate-based.md");
+    //  bulk 0.08211 -> 0.09874 (x1.20), trace 1.6326e-4 -> 6.8699e-4 (x4.21)
+    for (const t of ["| 0.6 | 0.09874 | 6.8699e-4 |", "| 0.7 | 0.08211 | 1.6326e-4 |", "multiplies the bulk impurity by 1.20 and the trace impurity by"])
+      expect(rec).toContain(t);
+    expect(0.09874 / 0.08211).toBeCloseTo(1.20, 2);
+    expect(6.8699e-4 / 1.6326e-4).toBeCloseTo(4.21, 2);
+    for (const t of ["8.2 %", "9.9 %", "1.20", "163 ppm", "687 ppm", "4.21"]) expect(EQ_RB_LEAD.number).toContain(t);
+    expect(EQ_RB_LEAD.question.length).toBeGreaterThan(20);
+    expect(EQ_RB_LEAD.idea).toContain("Murphree efficiency");
+  });
+  it("the page puts the lead in the document and keeps the five-section order", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(EquilibriumOrRateBasedTool)));
+    expect(html).toContain("data-lesson-lead");
+    const at = (id: string) => html.indexOf(`data-lesson-section="${id}"`);
+    const order = ["question", "try", "see", "why", "check", "limits"].map(at);
+    for (const i of order) expect(i).toBeGreaterThan(-1);
+    expect([...order].sort((x, y) => x - y)).toEqual(order);
+  });
+});
+
 describe("equilibrium-or-rate-based: where HETP fails", () => {
   it("the factor is 1 at lambda = 1 and is Seader's Eq. 7-87 either side of it", () => {
     expect(hetpOverHog(1)).toBe(1);
@@ -298,7 +325,8 @@ describe("equilibrium-or-rate-based: where HETP fails", () => {
     for (const n of ["7-80", "7-86", "7-87"]) expect(note, n).toContain(n);
     const st = EQ_RB_STEPS.find((x) => x.n === 6)!;
     expect(st.title).toContain("Where HETP fails");
-    for (const n of ["7-80", "7-86", "7-87"]) expect(st.body, n).toContain(n);
+    const lim = EQ_RB_LIMITS.find((l) => l.id === "hetp-source")!;
+    for (const n of ["7-80", "7-86", "7-87"]) expect(lim.body, n).toContain(n);
     expect(st.body).toContain("component");
   });
   it("reads the bed's profile by column name, and refuses what it does not carry", () => {
