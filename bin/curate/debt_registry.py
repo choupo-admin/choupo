@@ -1238,7 +1238,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/PcSaftTheoryTool.tsx": 5,
     "gui/src/ui/methods/PinchCompositeTool.tsx": 4,
     "gui/src/ui/methods/PlantLayoutTool.tsx": 1,
-    "gui/src/ui/methods/PonchonSavaritTool.tsx": 5,
+    "gui/src/ui/methods/PonchonSavaritTool.tsx": 4,
     "gui/src/ui/methods/PoolFireTool.tsx": 1,
     "gui/src/ui/methods/ProcessSafetyTool.tsx": 1,
     "gui/src/ui/methods/PropertyTrustTool.tsx": 1,
