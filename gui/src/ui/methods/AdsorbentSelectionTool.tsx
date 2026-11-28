@@ -66,11 +66,10 @@ import {
   ADS_SEL_LEAD, ADS_SEL_LIMITS, ADS_SEL_QUIZ, ADS_SEL_STEPS,
 } from "./adsorbentSelectionLesson.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
-import { LessonLimits, LessonReferences, Tex, lessonStepper } from "./lessonStep.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 
-const step = lessonStepper(ADS_SEL_STEPS);
 const BORDER = "var(--mantine-color-default-border)";
 
 const ROLE_WORD: Record<Role, string> = {
@@ -485,46 +484,34 @@ function Catalogue(): JSX.Element {
 
 export function AdsorbentSelectionTool(): JSX.Element {
   const [open, setOpen] = useState<SeparationId[]>([]);
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>Choosing an adsorbent</Title>
-          <Text size="sm" mt={4} data-lead="">{ADS_SEL_LEAD}</Text>
-          <Text size="sm" c="dimmed" mt={4}>
-            You have a separation to make: drying a gas, purifying hydrogen, splitting
-            air, recovering a solvent, treating water. Which of the common industrial
-            adsorbents does a cited page name for it, and why?
-          </Text>
-        </Box>
-
-        {step(1)}
-        {step(2)}
-        <OriginMark of="reference" note="every value beside its page; PDF page in the tooltip" />
-        <AdsorbentTable />
-        <AdsorbentDetails />
-
-        {step(3)}
-        <HeatRise />
-
-        {step(4)}
-        <Matrix open={open} setOpen={setOpen} />
-
-        {step(5)}
-        <CountBars />
-
-        {step(6)}
-        <Catalogue />
-
-        <LessonQuiz title="Check your understanding" questions={ADS_SEL_QUIZ}
-          lesson={ADS_SEL_STEPS} />
-
-        <LessonLimits limits={ADS_SEL_LIMITS} />
-
-        <LessonReferences tool="adsorbent-selection" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Choosing an adsorbent",
+    question: `${ADS_SEL_LEAD}  You have a separation to make: drying a gas, purifying hydrogen, `
+      + "splitting air, recovering a solvent, treating water. Which of the common industrial "
+      + "adsorbents does a cited page name for it, and why?",
+    steps: ADS_SEL_STEPS, quiz: ADS_SEL_QUIZ, limits: ADS_SEL_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [
+        { kind: "step", n: 2 },
+        { kind: "bench", node: <OriginMark of="reference" note="every value beside its page; PDF page in the tooltip" /> },
+        { kind: "bench", node: <AdsorbentTable /> },
+        { kind: "bench", node: <AdsorbentDetails /> },
+        { kind: "step", n: 3 },
+        { kind: "bench", node: <HeatRise /> },
+      ],
+      see: [
+        { kind: "step", n: 4 },
+        { kind: "bench", node: <Matrix open={open} setOpen={setOpen} /> },
+        { kind: "step", n: 5 },
+        { kind: "bench", node: <CountBars /> },
+        { kind: "step", n: 6 },
+        { kind: "bench", node: <Catalogue /> },
+      ],
+      why: [],
+    },
+  };
+  return <LessonDocument tool="adsorbent-selection" doc={doc} />;
 }
 
 export default AdsorbentSelectionTool;
