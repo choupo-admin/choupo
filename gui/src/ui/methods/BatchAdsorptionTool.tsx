@@ -48,7 +48,7 @@ License
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Box, Group, NumberInput, Select, Stack, Table, Text, Title,
+  Alert, Group, NumberInput, Select, Table, Text,
 } from "@mantine/core";
 
 import { MODELS, MODEL_LABEL, PARAM_NAMES, type ModelId } from "../../case/adsorptionIsotherms.js";
@@ -58,16 +58,13 @@ import {
   removalPct, stageEquilibrium, timeToTarget, type FilmInput, type Isotherm,
 } from "../../case/batchAdsorption.js";
 import { MODEL_COLOR, Panel, Wide, XYPlot, fmt } from "./AdsorptionIsothermsTool.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
 import { BATCH_LIMITS, BATCH_QUIZ, BATCH_STEPS } from "./batchAdsorptionLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 
 type XY = readonly [number, number];
 const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 const CROSS = "#2a78d6", COUNTER = "#d4572a", ANSWER = "#1baf7a";
-
-const step = lessonStepper(BATCH_STEPS);
 
 /** Parameter units in the page's one basis (mg/L, mg/g). */
 const PARAM_UNIT: Readonly<Record<ModelId, readonly string[]>> = {
@@ -180,21 +177,8 @@ export function BatchAdsorptionTool(): JSX.Element {
 
   const tankPlotMax = ok ? Math.max(c0, s1 ? s1.c : 0) * 1.08 : 1;
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto", minWidth: 0 }}>
-        <Box>
-          <Title order={3}>Batch adsorption in a stirred tank</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            You have a tank of solution and an adsorbent with a known isotherm.  How much
-            adsorbent do you need, is it better split into stages, and how long does it take?
-            Choose the isotherm and the tank below; each step answers one part of the question
-            on them.  Every number here is computed by this page in your browser; the engine's
-            batch adsorber contacts a gas, not a liquid.
-          </Text>
-        </Box>
-
-        <Alert color="gray" variant="light" title="In ten minutes">
+  const tenMinutes = (
+<Alert color="gray" variant="light" title="In ten minutes">
           <Text size="sm">
             <b>The question:</b> how much adsorbent does a tank need to clean a solution, and
             is it better split into stages?  <b>The one idea:</b> what the liquid loses the
@@ -207,8 +191,10 @@ export function BatchAdsorptionTool(): JSX.Element {
             409 g of adsorbent: each extra nine roughly doubles the dose.
           </Text>
         </Alert>
+  );
 
-        <Panel title="the isotherm and the tank" origin="assumption"
+  const isoPanel = (
+<Panel title="the isotherm and the tank" origin="assumption"
           originNote={ex ? "an example isotherm with this page's own illustrative numbers, and your tank"
             : "your isotherm and your tank"}>
           <Select label="isotherm" allowDeselect={false} value={system}
@@ -253,10 +239,9 @@ export function BatchAdsorptionTool(): JSX.Element {
             </Alert>
           )}
         </Panel>
+  );
 
-        {step(1)}
-
-        {ok && s1 && (
+  const stagePanel = ok && s1 ? (
           <Panel title="one stage at equilibrium" origin="page"
             originNote="the root of the balance by bisection, and the closed form where one exists, by this page">
             <Text size="sm">
@@ -281,11 +266,9 @@ export function BatchAdsorptionTool(): JSX.Element {
                 { name: "equilibrium", color: ANSWER, points: [[s1.c, s1.q]] },
               ]} />
           </Panel>
-        )}
+  ) : null;
 
-        {step(2)}
-
-        {ok && dose && (
+  const dosePanel = ok && dose ? (
           <Panel title="the dose for a target removal" origin={["page", "assumption"]}
             originNote="the balance of step 2 on the isotherm above, by this page; the target is your input">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -330,11 +313,9 @@ export function BatchAdsorptionTool(): JSX.Element {
               ) : null;
             })()}
           </Panel>
-        )}
+  ) : null;
 
-        {step(3)}
-
-        {ok && staged && (
+  const stagedPanel = ok && staged ? (
           <Panel title="the same adsorbent in stages" origin="page"
             originNote="crossflow by the stage solve of step 1, countercurrent by shooting on the outlet concentration, both by this page; fresh adsorbent">
             <Wide>
@@ -403,11 +384,9 @@ export function BatchAdsorptionTool(): JSX.Element {
               equal-split value: below zero the split beats half and half.
             </Text>
           </Panel>
-        )}
+  ) : null;
 
-        {step(4)}
-
-        {ok && (
+  const filmPanel = ok ? (
           <Panel title="the uptake in time, film resistance only" origin={["page", "assumption"]}
             originNote="the film model of step 4 by this page; the particle size, density, diffusivity and Sherwood number are your inputs">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -485,11 +464,9 @@ export function BatchAdsorptionTool(): JSX.Element {
               </>
             )}
           </Panel>
-        )}
+  ) : null;
 
-        {step(5)}
-
-        {kin && (
+  const biotPanel = kin ? (
           <Panel title="is the film-only answer reliable? the Biot number" origin={["page", "assumption"]}
             originNote="the Biot number and Glueckauf's series resistance by this page; the effective pore diffusivity is your assumption">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -529,16 +506,28 @@ export function BatchAdsorptionTool(): JSX.Element {
               </Alert>
             )}
           </Panel>
-        )}
+  ) : null;
 
-        {step(6)}
-
-        <LessonQuiz title="Check your understanding" questions={BATCH_QUIZ}
-          lesson={BATCH_STEPS} />
-
-        <LessonLimits limits={BATCH_LIMITS} />
-        <LessonReferences tool="batch-adsorption" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Batch adsorption in a stirred tank",
+    question: "You have a tank of solution and an adsorbent with a known isotherm. How much adsorbent do you need, is it better split into stages, and how long does it take? Choose the isotherm and the tank below; each step answers one part of the question on them. Every number here is computed by this page in your browser; the engine's batch adsorber contacts a gas, not a liquid.",
+    steps: BATCH_STEPS, quiz: BATCH_QUIZ, limits: BATCH_LIMITS,
+    sections: {
+      question: [
+        { kind: "bench", node: tenMinutes }, { kind: "bench", node: isoPanel }, { kind: "step", n: 1 },
+        { kind: "bench", node: stagePanel },
+      ],
+      try: [
+        { kind: "step", n: 2 }, { kind: "bench", node: dosePanel },
+        { kind: "step", n: 3 }, { kind: "bench", node: stagedPanel },
+      ],
+      see: [
+        { kind: "step", n: 4 }, { kind: "bench", node: filmPanel },
+      ],
+      why: [
+        { kind: "step", n: 5 }, { kind: "bench", node: biotPanel }, { kind: "step", n: 6 },
+      ],
+    },
+  };
+  return <LessonDocument tool="batch-adsorption" doc={doc} />;
 }
