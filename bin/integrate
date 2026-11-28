@@ -1105,12 +1105,110 @@ def run_scope(wt, cases, logdir, results, moved):
                             m.group(3)[:300]))
 
 
-def run_gates(wt, gates, logdir, results, observed):
+def gate_lanes(wt):
+    """{gate stem: (lane, weight)} for the gates bin/curate/suite_lanes.txt
+    lists with the bare argv `bin/curate/<stem>.py` (what run_gates runs), the
+    ONE list runTests pools by.  PAR and ISO only; SERIAL and an unlisted gate
+    are absent, so they stay alone (the safe default).  Same line grammar as
+    runTests' gate_segments: `SECTION | LANE[*W] | argv | reason`."""
+    lanes = {}
+    f = wt / "bin" / "curate" / "suite_lanes.txt"
+    if not f.is_file():
+        return lanes
+    for ln in f.read_text().splitlines():
+        parts = [x.strip() for x in ln.split("|", 3)]
+        if len(parts) < 3 or parts[0] not in ("PRE", "POST"):
+            continue
+        lane, _, w = parts[1].partition("*")
+        m = re.fullmatch(r"bin/curate/(\w+)\.py", parts[2])
+        if lane in ("PAR", "ISO") and m:
+            lanes[m.group(1)] = (lane, int(w) if w.isdigit() else 1)
+    return lanes
+
+
+def _gate_result(g, rc, out, secs, claim_mod, observed):
+    claim = claim_mod.claim_in(out, g)
+    if rc is None or rc == 124:
+        return (g, None, f"TIMED OUT after {GATE_TIMEOUT}s -- "
+                "run `make all` before believing anything after "
+                "it (a killed gate may leave a sabotaged build)")
+    if rc == 0:
+        observed[g] = claim
+        if claim:
+            shown = claim
+        elif out.strip():
+            shown = "(marks no claim) " + out.strip().splitlines()[0][:150]
+        else:
+            shown = "(no output)"
+        return (g, True, f"{shown}  [{secs:.1f}s]")
+    return (g, False, f"exit {rc}  [{secs:.1f}s]\n" + tail(out, 15))
+
+
+def run_gates(wt, gates, logdir, results, observed, jobs=None):
+    """Run the gates; PAR/ISO ones N-wide through bin/curate/gate_pool.py (the
+    ONE home of how gates run side by side, the lanes of suite_lanes.txt), the
+    SERIAL and unlisted ones alone AFTER the pool.  Verdicts are appended in
+    the order of `gates`, whatever the finishing order.  N = `jobs`, else
+    CHOUPO_GATE_JOBS, else 4; N = 1 is the plain serial loop."""
     claim_mod = curate_module(wt, "gate_claim")
     ds = None
     if (wt / "bin" / "curate" / "destructive_session.py").is_file():
         ds = curate_module(wt, "destructive_session")
+    jobs = jobs or int(os.environ.get("CHOUPO_GATE_JOBS", "4"))
+    pool_py = wt / "bin" / "curate" / "gate_pool.py"
+    lanes = gate_lanes(wt) if jobs > 1 and pool_py.is_file() else {}
+    pooled = [g for g in gates if g in lanes]
+    done = {}                                  # gate -> result tuple
+    leak = None
+
+    if len(pooled) > 1:
+        if ds:
+            try:
+                ds.assert_tree_undisturbed("bin/integrate")
+            except SystemExit:
+                for g in gates:
+                    results.append((g, None, "NOT RUN -- a destructive "
+                                    "session is open in the worktree"))
+                return
+        pf = logdir / "gate-pool"
+        shutil.rmtree(pf, ignore_errors=True)
+        pf.mkdir(parents=True)
+        # same argv and timeout as the serial path; `timeout` exits 124
+        spec = "".join(
+            f'{g}\t{lanes[g][0]}\t{lanes[g][1]}\t'
+            f'timeout {GATE_TIMEOUT} python3 "$ROOT/bin/curate/{g}.py"\n'
+            for g in pooled)
+        say(f"[{stamp()}] gates: {len(pooled)} pooled {jobs}-wide "
+            f"(lanes of suite_lanes.txt), {len(gates) - len(pooled)} alone after")
+        r = subprocess.run([sys.executable, str(pool_py), "run", "--root",
+                            str(wt), "--out", str(pf), "--jobs", str(jobs)],
+                           input=spec, text=True, cwd=str(wt),
+                           env=tree_env(wt), capture_output=True)
+        for g in pooled:
+            try:
+                rc = int((pf / f"{g}.rc").read_text())
+                out = (pf / f"{g}.out").read_text(errors="replace")
+                secs = float((pf / f"{g}.sec").read_text())
+            except (OSError, ValueError):
+                done[g] = (g, False, "gate pool left no verdict:\n"
+                           + tail((r.stdout or "") + (r.stderr or ""), 10))
+                continue
+            (logdir / f"gate-{g}.log").write_text(out)
+            done[g] = _gate_result(g, rc, out, secs, claim_mod, observed)
+        if r.returncode == 4 and (pf / "LEAK").is_file():
+            leak = ("gate-isolation-leak", False,
+                    "an ISO gate wrote into the real tree (make it SERIAL in "
+                    "bin/curate/suite_lanes.txt):\n"
+                    + tail((pf / "LEAK").read_text(), 10))
+        subprocess.run([sys.executable, str(pool_py), "clean", "--root",
+                        str(wt)], cwd=str(wt), capture_output=True)
+    else:
+        pooled = []
+
     for g in gates:
+        if g in pooled:
+            results.append(done[g])
+            continue
         if ds:
             try:
                 ds.assert_tree_undisturbed("bin/integrate")
@@ -1122,26 +1220,10 @@ def run_gates(wt, gates, logdir, results, observed):
         rc, out = run([sys.executable, f"bin/curate/{g}.py"], wt,
                       env=tree_env(wt), timeout=GATE_TIMEOUT,
                       log=logdir / f"gate-{g}.log")
-        secs = time.monotonic() - t
-        claim = claim_mod.claim_in(out, g)
-        if rc is None:
-            results.append((g, None, f"TIMED OUT after {GATE_TIMEOUT}s -- "
-                            "run `make all` before believing anything after "
-                            "it (a killed gate may leave a sabotaged build)"))
-            continue
-        if rc == 0:
-            observed[g] = claim
-            if claim:
-                shown = claim
-            elif out.strip():
-                shown = ("(marks no claim) "
-                         + out.strip().splitlines()[0][:150])
-            else:
-                shown = "(no output)"
-            results.append((g, True, f"{shown}  [{secs:.1f}s]"))
-        else:
-            results.append((g, False, f"exit {rc}  [{secs:.1f}s]\n"
-                            + tail(out, 15)))
+        results.append(_gate_result(g, rc, out, time.monotonic() - t,
+                                    claim_mod, observed))
+    if leak:
+        results.append(leak)
 
 
 def repoint_citations(wt, gui_out, logdir, results):
