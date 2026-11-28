@@ -280,7 +280,7 @@ def cmd_verify():
     lines = report_lines()
     ad, b1 = parse(lines)
     page = page_of(lines)
-    bad, seen = [], 0
+    bad, seen, form_only = [], 0, []
     for base in ("data/standards/components", "tutorials"):
         for dp, _, fs in os.walk(os.path.join(ROOT, base)):
             for f in fs:
@@ -291,8 +291,11 @@ def cmd_verify():
                 if "TP-2002-211556" not in t or "model    NASA9" not in t:
                     continue
                 #  A record that only cites the report as the FORM it follows
-                #  (an RRHO fit, e.g. C4H4) transcribes no appendix-D entry.
-                if "appendix D" not in t:
+                #  transcribes no appendix-D entry: it is recognised by its OWN
+                #  declared method (an RRHO fit, e.g. C4H4) and COUNTED aloud,
+                #  never skipped in silence.
+                if not _ENTRY.search(t) and "RRHO" in t and "least-squares fit" in t:
+                    form_only.append(os.path.relpath(p, ROOT))
                     continue
                 m = _ENTRY.search(t)
                 if not m:
@@ -313,7 +316,8 @@ def cmd_verify():
     for b in bad:
         print("  MISMATCH " + b)
     print(f"nasa_tp2002_to_choupo verify: {seen} record(s) held to the report, "
-          f"{len(bad)} mismatch(es)")
+          f"{len(bad)} mismatch(es); {len(form_only)} cite it as the NASA9 FORM only "
+          f"(an RRHO least-squares fit, no entry to hold): {', '.join(form_only) or 'none'}")
     return 1 if bad else 0
 
 
