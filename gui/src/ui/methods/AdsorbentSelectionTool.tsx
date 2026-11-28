@@ -63,7 +63,7 @@ import {
 } from "./adsorbentSelectionData.js";
 import { catalogueAdsorbents } from "./adsorbentCatalogue.js";
 import {
-  ADS_SEL_LIMITS, ADS_SEL_QUIZ, ADS_SEL_STEPS,
+  ADS_SEL_LEAD, ADS_SEL_LIMITS, ADS_SEL_QUIZ, ADS_SEL_STEPS,
 } from "./adsorbentSelectionLesson.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
 import { LessonLimits, LessonReferences, Tex, lessonStepper } from "./lessonStep.js";
@@ -490,6 +490,7 @@ export function AdsorbentSelectionTool(): JSX.Element {
       <Stack gap="md" style={{ maxWidth: 1080, margin: "0 auto" }}>
         <Box>
           <Title order={4}>Choosing an adsorbent</Title>
+          <Text size="sm" mt={4} data-lead="">{ADS_SEL_LEAD}</Text>
           <Text size="sm" c="dimmed" mt={4}>
             You have a separation to make: drying a gas, purifying hydrogen, splitting
             air, recovering a solvent, treating water. Which of the common industrial
