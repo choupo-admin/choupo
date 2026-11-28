@@ -290,6 +290,10 @@ def cmd_verify():
                 t = open(p, errors="ignore").read()
                 if "TP-2002-211556" not in t or "model    NASA9" not in t:
                     continue
+                #  A record that only cites the report as the FORM it follows
+                #  (an RRHO fit, e.g. C4H4) transcribes no appendix-D entry.
+                if "appendix D" not in t:
+                    continue
                 m = _ENTRY.search(t)
                 if not m:
                     bad.append(f"{p}: names the report but no 'entry <name>'")
