@@ -36,17 +36,21 @@ export const CHROM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "A pulse instead of a step: each solute travels at its own speed",
-    body: "Take the packed bed of the breakthrough page and, instead of "
-      + "feeding it a solute for good, inject a short slug of it and then go "
-      + "back to pure carrier.  The slug moves down the bed as a band.  A "
+    body: "Take a packed bed (the breakthrough page feeds one a step: the "
+      + "solute switched on for good, and the front is watched) and, instead, "
+      + "inject a short slug of solute and then go back to pure carrier (the "
+      + "fluid that carries the solute, here helium).  The slug moves down "
+      + "the bed as a band.  A "
       + "molecule spends part of its time in the moving fluid and part of it "
       + "held on the solid, and it only advances while it is in the fluid; "
-      + "so a band moves slower than the fluid by the ratio of the time it "
-      + "spends there.  Two solutes held differently by the solid travel at "
-      + "two different speeds and come out at two different times.  That is "
-      + "the whole idea of chromatography, and for a dilute solute -- where "
-      + "the isotherm is a straight line -- the time each one comes out is a "
-      + "mass balance.",
+      + "so a band travels at the fluid's speed times the fraction of its "
+      + "time spent in the fluid.  Two solutes held differently by the solid "
+      + "travel at two different speeds and come out at two different times.  "
+      + "That is the whole idea of chromatography.  The ratio of what the "
+      + "solid holds to what the fluid holds, in the same slice of bed, is "
+      + "the retention factor k'; for a dilute solute -- where the isotherm "
+      + "(the equilibrium between the two) is a straight line -- k' is "
+      + "constant and the time each solute comes out is a mass balance.",
     derivation: [
       { step: "On a straight isotherm the solid holds K_c moles per kilogram "
           + "for every mole per cubic metre in the fluid beside it.  Per cubic "
@@ -63,9 +67,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "\\varepsilon", means: "the void fraction between the particles: "
         + "the share of the bed's volume the mobile fluid flows through.  The "
         + "particles' own pores are counted with the solid (the stationary "
-        + "phase) here, which is the engine's convention and Ruthven's (his "
-        + "K = ε_p + (1−ε_p) K_c, Eq. 8.36); Wankat (Eq. 17-15a) lists the "
-        + "pore fluid as a third term instead" },
+        + "phase) here, which is the engine's convention (see the sources "
+        + "below for the other one)" },
       { sym: "c", means: "concentration of the solute in the moving fluid",
         unit: "mol/m³" },
       { sym: "\\rho_b", means: "bulk density of the packing: kilograms of "
@@ -93,14 +96,14 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "R_f = ε + ρ_b q*/c_in and the stoichiometric time t_st = (L/u) R_f "
       + "of a step; for a straight isotherm R_f = ε(1 + k') and t_st is t_R. "
       + "A rectangular injection of length t_inj leaves its centre t_inj/2 "
-      + "later, which is why the page adds that half to every first moment.  "
+      + "later, which is why the page adds that half to every first moment "
+      + "(the first moment is the peak's centre of mass, its mean time).  "
       + "Mind the convention when you read a textbook or a column test: here "
       + "t_0 is the time of a molecule that cannot enter the pores, so k' is "
       + "measured against the interparticle void.  Liquid chromatography "
       + "usually takes t_0 from a small unretained molecule that does enter "
-      + "the pores, whose total porosity ε_t = ε + (1−ε)ε_p is larger "
-      + "(Schmidt-Traub, Eqs. 2.5, 2.14 and 2.40): the retention time is the "
-      + "same, the dead time is longer and the k' smaller.",
+      + "the pores: the retention time is the same, the dead time is longer "
+      + "and the k' smaller (details under the sources).",
     leadsTo: {
       tool: "breakthrough", toolLabel: "Adsorption breakthrough",
       stepTitle: "A bed has no steady state — it has a life",
@@ -114,14 +117,21 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     title: "Why a peak looks like a Gaussian, and how wide it is",
     body: "Martin and Synge's picture: cut the column into N equal slices, "
       + "and treat each slice as a well-mixed plate in which the fluid and "
-      + "the solid are at equilibrium.  A pulse that enters the first plate "
+      + "the solid are at equilibrium.  N is the plate number, and the "
+      + "column length per plate, H = L/N, is the plate height (HETP).  A "
+      + "pulse that enters the first plate "
       + "leaves the last one as the sum of N independent waiting times, each "
       + "with the same mean.  A sum of many independent waits is, by the "
       + "central limit theorem, close to a Gaussian -- which is why a peak "
       + "from a good column looks like one.  The width follows from the "
       + "variances adding: N plates give a variance N times that of one, "
       + "and a relative spread that falls as one over the square root of N.  "
-      + "The plate count is not a physical object; it is a way of reporting "
+      + "By peak width this page always means the standard deviation σ_t of "
+      + "the peak in time (the square root of its variance), so N = (t_R/σ_t)²; "
+      + "for a Gaussian this is the same number as the textbook "
+      + "N = 16 (t_R/w_b)² from the base width w_b = 4σ_t, or "
+      + "N = 5.54 (t_R/w_h)² from the width at half height, w_h = 2.355σ_t.  "
+      + "The plate number is not a physical object; it is a way of reporting "
       + "how wide a peak is for its retention time.",
     derivation: [
       { step: "One plate holding a fraction 1/N of the column's capacity "
@@ -190,18 +200,14 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "D_L", means: "the axial dispersion coefficient on the "
         + "interstitial basis, D_ax/ε", unit: "m²/s" },
       { sym: "\\gamma", means: "obstruction (labyrinth) factor of the "
-        + "packing for axial diffusion; the page takes 0.7, inside the range "
-        + "0.5 to 1 that van Deemter, Zuiderweg and Klinkenberg give "
-        + "(p. 281)" },
+        + "packing for axial diffusion; the page takes 0.7, inside the "
+        + "published range 0.5 to 1" },
       { sym: "D_m", means: "molecular diffusivity of the solute in the "
         + "mobile phase", unit: "m²/s" },
       { sym: "\\lambda", means: "eddy-dispersion factor, the page's own "
         + "choice of 0.5 (a particle Péclet number v d_p/D_L of 2 at high "
-        + "velocity).  It is on the low side: Nicoud puts the hydrodynamic "
-        + "plate height of a well-packed column near two particle diameters "
-        + "(λ ≈ 1, p. 39), Wankat's correlation (Eq. 17-61) gives λ between "
-        + "about 1 and 2 at liquid Reynolds numbers, and van Deemter et al. "
-        + "fitted values from 0 to 8 (p. 282)" },
+        + "velocity).  It is on the low side of what is published for "
+        + "well-packed columns (the sources below)" },
       { sym: "d_p", means: "particle diameter", unit: "m" },
       { sym: "k", means: "the linear-driving-force constant of the uptake, "
         + "dq/dt = k (q* − q), the engine's kLDF", unit: "1/s" },
@@ -224,29 +230,30 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "physical ones, so the engine's peaks can be compared with theory "
       + "honestly; its own integrator uses a second-order scheme whose share "
       + "is much smaller.  The particle-level terms of the original van "
-      + "Deemter paper (film and intraparticle diffusion, its Eqs. 42 to "
-      + "45) are lumped here into k, as the engine lumps them; the paper's "
-      + "velocity is the interstitial one, as here, and its three terms are "
-      + "A = 2λ d_p, B = 2γ D_m and a mass-transfer term (it does not use "
-      + "the letters A, B, C).",
+      + "Deemter paper (film and intraparticle diffusion) are lumped here "
+      + "into k, as the engine lumps them.",
   },
   {
     n: 4,
     title: "Two solutes: selectivity, resolution, and where to cut",
     body: "Two peaks are separated when their centres are further apart "
       + "than their widths.  The distance between centres is set by how "
-      + "differently the solid holds the two (the selectivity α); the widths "
-      + "by the plate count.  The resolution puts the two into one number, "
-      + "and the fundamental resolution equation shows which knob moves it: "
+      + "differently the solid holds the two, the selectivity α (the later "
+      + "retention factor over the earlier one); the widths by the plate "
+      + "number.  The resolution R_s is the distance between the centres "
+      + "over the mean base width (4σ each): it puts the two into one "
+      + "number, and the fundamental resolution equation (R_s written in "
+      + "N, α and k') shows which knob moves it: "
       + "the plate count only as its square root (four times the column for "
       + "twice the resolution), the selectivity through (α−1)/α, which is "
       + "why a better stationary phase beats a longer column, and the "
       + "retention through k'/(1+k'), which stops paying once k' is a few.  "
       + "R_s = 1.5 is the usual mark of baseline resolution: for two equal "
       + "Gaussians it puts the centres six standard deviations apart, and a "
-      + "cut midway leaves about 0.13 % of each peak on the wrong side "
-      + "(Martin and Synge's t = 3); this is the 'touching band' limit, and "
-      + "at R_s = 1 about 2 % overlaps.  To collect two products you "
+      + "cut midway leaves about 0.13 % of each peak on the wrong side.  "
+      + "At R_s = 1 the 4σ bases only just touch, the centres are four "
+      + "standard deviations apart and about 2.3 % of each peak is on the "
+      + "wrong side of a midway cut.  To collect two products you "
       + "cut the outlet in time: what leaves before the cut is the first "
       + "product, what leaves after is the second, and the page integrates "
       + "both peaks over each fraction for its purity and recovery.",
@@ -263,10 +270,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_1", means: "standard deviation of the earlier peak", unit: "s" },
       { sym: "\\sigma_2", means: "standard deviation of the later peak", unit: "s" },
     ],
-    note: "The fundamental form is Schmidt-Traub's Eq. 2.26: it takes the "
-      + "later peak's plate count and width for both peaks (Wankat's "
-      + "Eq. 17-83 instead takes one plate count for both and is exact for "
-      + "that case); the page shows it beside the exact "
+    note: "The fundamental form takes the later peak's plate count and "
+      + "width for both peaks; the page shows it beside the exact "
       + "expression, so the size of that approximation is on the page.  "
       + "Purity of a fraction is the moles of its product over all the moles "
       + "in it; recovery is the moles of its product in it over all that was "
@@ -278,8 +283,15 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     body: "An analytical column injects so little that the isotherm is a "
       + "straight line and every peak is a Gaussian whose shape does not "
       + "depend on how much was injected.  A preparative column is there to "
-      + "make product, so it is loaded until the isotherm bends.  On a "
-      + "Langmuir isotherm the solid holds relatively less at high "
+      + "make product, so it is loaded until the isotherm bends; that is "
+      + "overload, here meaning concentration overload: the isotherm is no "
+      + "longer a straight line, and the peak SHAPE and position now depend "
+      + "on the load.  (Volume overload is the other kind: a long injection "
+      + "widens a peak even on a straight isotherm, by t_inj²/12 in "
+      + "variance; the page keeps the two apart.)  The Langmuir isotherm "
+      + "is the simplest bent one: the solid's loading rises with "
+      + "concentration but saturates at q_s.  Because it saturates, the "
+      + "solid holds relatively less at high "
       + "concentration, so a concentrated part of the band is held less and "
       + "travels faster than a dilute part.  The top of the peak overtakes "
       + "its front, which sharpens into a near-shock, and leaves the dilute "
@@ -291,7 +303,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "injected here each lowers the other's loading, so both come out "
       + "earlier and the bands overlap more; only when the earlier solute "
       + "dominates does it drag the later one forward in a long plateau "
-      + "(the tag-along effect; Schmidt-Traub, pp. 40 to 43).  No closed "
+      + "(the tag-along effect).  No closed "
       + "form gives these shapes, so the page integrates the bed.",
     formula: String.raw`q^*_i = \frac{q_s\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_s}, \qquad \frac{\mathrm{d}q^*_i}{\mathrm{d}c_i} < K_{c,i} \text{ when } c > 0`,
     where: [
@@ -332,10 +344,13 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "recovered per injection.  The amount recovered first rises with "
       + "the load and then stops rising -- or falls -- once the overlap eats "
       + "it; where that happens depends on the column, the selectivity and "
-      + "the target, and the table shows it for yours.",
-    note: "The page does not pick a best load.  Schmidt-Traub (p. 45) "
-      + "notes that the productivity optimum usually lies beyond the "
-      + "touching-band load.  Which one is best depends on "
+      + "the target, and the table shows it for yours.  (Measured on the "
+      + "page's own sweep at its default knobs and the 99 % target: the "
+      + "first product recovered per injection is about 0.05 mol at a load "
+      + "of 0.1, 0.17 at 0.4, 0.23 at 0.8, and lower again by 1.6.)",
+    note: "The page does not pick a best load.  The productivity optimum "
+      + "usually lies beyond the load at which the bands just touch.  Which "
+      + "one is best depends on "
       + "what an injection, the solvent or carrier, the middle fraction and "
       + "the column cost, none of which is on this page.",
   },
@@ -400,6 +415,30 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
       + "programming, and the simulated moving bed.  The injection is a "
       + "perfect rectangle at the column inlet.",
   },
+  {
+    id: "sources",
+    title: "Sources and conventions behind the numbers.",
+    body: "Plate model, N slices: Martin and Synge (1941), whose tail areas "
+      + "at 1, 2 and 3 standard deviations (15.9 %, 2.27 %, 0.13 %) are the "
+      + "overlaps quoted in step 4.  Plate height: van Deemter, Zuiderweg "
+      + "and Klinkenberg (1956), whose labyrinth factor lies between 0.5 "
+      + "and 1 (p. 281) and whose fitted eddy factors run from 0 to 8 "
+      + "(p. 282); Nicoud puts the plate height of a well-packed column "
+      + "near two particle diameters (λ ≈ 1), and Wankat's correlation "
+      + "(Eq. 17-61) gives λ between about 1 and 2 at liquid Reynolds "
+      + "numbers, so the page's λ = 0.5 is on the low side.  Porosity: the "
+      + "engine counts the particles' pores with the solid, as Ruthven does "
+      + "(K = ε_p + (1−ε_p) K_c, Eq. 8.36); Wankat (Eq. 17-15a) lists the "
+      + "pore fluid as a third term; liquid chromatography takes t_0 from "
+      + "an unretained molecule that enters the pores, with total porosity "
+      + "ε_t = ε + (1−ε)ε_p (Schmidt-Traub, Eqs. 2.5, 2.14 and 2.40).  "
+      + "Resolution: the fundamental form is Schmidt-Traub's Eq. 2.26, with "
+      + "the later peak's plate number and width for both peaks; Wankat's "
+      + "Eq. 17-83 uses one plate number for both and is exact for that "
+      + "case.  Competitive effects (displacement, tag-along) and the "
+      + "productivity optimum beyond the touching-band load: Schmidt-Traub, "
+      + "pp. 40 to 45.",
+  },
 ];
 
 /** The questions at the foot of the page (DEV.md 4c C158): drafts for
@@ -458,8 +497,10 @@ export const CHROM_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "Four times the column buys only twice the resolution, while "
-      + "selectivity enters through (alpha - 1)/alpha, so a better "
-      + "stationary phase beats a longer column (step 4).",
+      + "selectivity enters through (alpha - 1)/alpha: at fixed N and k' "
+      + "going from alpha = 1.1 to 1.2 lifts that factor from 0.09 to 0.17, "
+      + "nearly doubling the resolution, so a better stationary phase beats "
+      + "a longer column (step 4).",
   },
   {
     id: "overload", steps: [5, 6],

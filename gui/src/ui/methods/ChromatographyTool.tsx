@@ -429,10 +429,20 @@ export function ChromatographyTool(): JSX.Element {
         <Box>
           <Title order={3}>Chromatography: peaks, plates and resolution</Title>
           <Text size="sm" c="dimmed" mt={4}>
-            You want to separate two solutes on a column: when does each come out, how wide are
-            the peaks, are they resolved, and what changes when you load more? A packed bed fed a
-            short pulse answers all four. The engine runs the linear pulse in your browser; the
-            page carries the closed forms beside it, and integrates the overloaded column itself.
+            <b>In ten minutes.</b> The question: you want to separate two solutes on a column, so
+            when does each come out, how wide are the peaks, are they resolved, and what changes
+            when you load more? The one idea: a solute only advances while it is in the moving
+            fluid, so each solute travels at the fluid&apos;s speed times the fraction of its time
+            spent there, and two solutes held differently come out at different times; whether you
+            can tell them apart is the distance between the peak centres against the peak widths.
+            One worked number, the page&apos;s default column (0.5 m, 0.05 m/s): the solutes have
+            retention factors k&apos; = 12.4 and 18.6, so they leave at about 54.6 s and 79.4 s
+            (centres of 2 s injections); their widths are σ = 6.0 s and 7.9 s, so the resolution is
+            24.8 s / (2 (6.0 + 7.9) s) = 0.89, not resolved, and since resolution grows as the
+            square root of the length, about 1.4 m would reach the baseline mark 1.5. A packed bed
+            fed a short pulse answers all four questions: the engine runs the linear pulse in your
+            browser; the page carries the closed forms beside it, and integrates the overloaded
+            column itself.
           </Text>
         </Box>
 
@@ -474,7 +484,86 @@ export function ChromatographyTool(): JSX.Element {
           </Wide>
           <PanelNote>
             Page arithmetic: v = u/ε = {fmt(v, 4)} m/s; D_ax = ε(γ D_m + λ d_p v) = {sig(Dax, 4)} m²/s
-            (step 3), Péclet number u L/D_ax = {fmt(col.u * col.L / Dax, 1)}.
+            (step 3), Péclet number u L/D_ax = {fmt(col.u * col.L / Dax, 1)} (flow
+            against dispersion along the bed: the larger, the less the band spreads by dispersion).
+            The engine&apos;s own pulse, with its first moments and widths, is drawn after step 3.
+          </PanelNote>
+        </Panel>
+
+        {step(2)}
+        <Panel title="the plate model beside the Gaussian" origin="page"
+          originNote="closed forms of step 2, at the first solute's retention time">
+          <Group gap="sm" wrap="wrap" align="flex-end">
+            <Box>
+              <Text size="sm" fw={500} mb={4}>plates N</Text>
+              <SegmentedControl size="xs" value={Nplot} onChange={setNplot}
+                data={[{ value: "3", label: "3" }, { value: "10", label: "10" }, { value: "20", label: "20" },
+                  { value: "100", label: "100" }, { value: "col", label: `this column (${fmt(Ncol, 0)})` }]} />
+            </Box>
+          </Group>
+          <LinePlot aria="plate model and Gaussian"
+            series={[
+              { x: plate.xs, y: plate.yp, color: C1, label: `plate model, N = ${fmt(Nshow, 0)}` },
+              { x: plate.xs, y: plate.yg, color: INK, dash: "5 4", label: "Gaussian, same mean and variance" },
+            ]}
+            vlines={[{ x: plate.tR, color: INK, label: "t_R" }]}
+            xLabel="time, s" yLabel="c/m, 1/s" />
+          <Text size="sm">
+            At N = {fmt(Nshow, 0)}: σ_t = t_R/√N = {fmt(plate.sigma, 2)} s, H = L/N = {sig(1000 * col.L / Nshow, 3)} mm,
+            the Gaussian's height {sig(plate.peak, 3)} 1/s per unit area. The largest gap between the
+            two curves is <b>{pct(plate.rel, 1)}</b> of that height. Areas on t ≥ 0 (numerical
+            integrals; what was injected is 1): plate model {fmt(plate.aP, 4)}, Gaussian{" "}
+            {fmt(plate.aG, 4)}{plate.aG < 0.999 ? " — the Gaussian puts part of the peak before the injection, one more sign it is the wrong shape here" : ""}.
+            {plate.rel < 0.02 ? " At this N the Gaussian is a good description." : " At this N the peak is visibly skewed: early, with a tail."}
+          </Text>
+        </Panel>
+
+        {step(3)}
+        <Panel title="the van Deemter curve of this column" origin={["page", "engine"]}
+          originNote="the curve is the page's closed form for the second solute; the square is the engine's second peak (from the pulse below), its grid share removed">
+          <LinePlot aria="van Deemter curve"
+            series={[
+              { x: vdCurve.xs, y: vdCurve.y2, color: C2, width: 2.2, label: "H = A + B/v + C v (second solute)" },
+              { x: vdCurve.xs, y: vdCurve.yA, color: INK, dash: "2 3", label: "A" },
+              { x: vdCurve.xs, y: vdCurve.yB, color: INK, dash: "6 3", label: "B/v" },
+              { x: vdCurve.xs, y: vdCurve.yC, color: INK, dash: "1 2", label: "C v" },
+            ]}
+            vlines={[{ x: vd2.vOpt, color: C2, label: "v_opt" }, { x: v, color: TEXT, label: "this run" }]}
+            points={Hengine ? [
+              { x: v, y: 1000 * (Hengine[1]! - dzEngine), color: C2, square: true, label: "engine peak, grid share removed" },
+            ] : []}
+            yMax={Math.min(...vdCurve.y2) * 4}
+            xLabel="interstitial velocity v, m/s" yLabel="plate height H, mm" />
+          <Wide>
+            <Table fz="xs" striped withTableBorder style={{ minWidth: 640 }}>
+              <Table.Thead><Table.Tr>
+                <Table.Th>solute</Table.Th><Table.Th>A, mm</Table.Th><Table.Th>B, m²/s</Table.Th>
+                <Table.Th>C, s</Table.Th><Table.Th>v_opt, m/s</Table.Th><Table.Th>H_min, mm</Table.Th>
+                <Table.Th>H at this v, mm</Table.Th><Table.Th>N = L/H</Table.Th><Table.Th>engine H − Δz, mm</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {[vd1, vd2].map((vd, i) => (
+                  <Table.Tr key={i}>
+                    <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
+                    <Table.Td>{sig(1000 * vd.A, 3)}</Table.Td><Table.Td>{sig(vd.B, 3)}</Table.Td>
+                    <Table.Td>{sig(vd.C, 3)}</Table.Td><Table.Td>{sig(vd.vOpt, 3)}</Table.Td>
+                    <Table.Td>{sig(1000 * vd.Hmin, 3)}</Table.Td>
+                    <Table.Td>{sig(1000 * plateHeight(vd, v), 3)}</Table.Td>
+                    <Table.Td>{fmt(col.L / plateHeight(vd, v), 0)}</Table.Td>
+                    <Table.Td>{Hengine ? sig(1000 * (Hengine[i]! - dzEngine), 3) : "—"}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Wide>
+          <PanelNote>
+            A = 2λd_p, B = 2γD_m, C = 2k'/(k(1+k')²), with λ = {LAMBDA} and γ = {GAMMA} (the page's
+            assumptions). The engine's H is L σ²/t_R² of its peak after the injection's t_inj²/12 is
+            taken out; its grid adds one cell, Δz = {sig(1000 * dzEngine, 3)} mm, which is subtracted
+            here. The plate height at this v differs from the long-column formula by the
+            closed-end correction (1/Pe), which is why the two are not identical.
+            {v > 2 * vd2.vOpt ? " This run is well above the optimum velocity: the C term dominates." :
+              v < 0.6 * vd2.vOpt ? " This run is below the optimum velocity: axial diffusion dominates." : ""}
           </PanelNote>
         </Panel>
 
@@ -539,83 +628,6 @@ export function ChromatographyTool(): JSX.Element {
             trapezoidal integrals over its {sig(0.5, 1)} s samples. The page integration is its own
             second-order solver on {PAGE_CELLS} cells, the one step 5 uses
             {linRes ? `; its mass closure is ${sig(Math.max(...linRes.closure.map(Math.abs)), 2)}` : ""}.
-          </PanelNote>
-        </Panel>
-
-        {step(2)}
-        <Panel title="the plate model beside the Gaussian" origin="page"
-          originNote="closed forms of step 2, at the first solute's retention time">
-          <Group gap="sm" wrap="wrap" align="flex-end">
-            <Box>
-              <Text size="sm" fw={500} mb={4}>plates N</Text>
-              <SegmentedControl size="xs" value={Nplot} onChange={setNplot}
-                data={[{ value: "3", label: "3" }, { value: "10", label: "10" }, { value: "20", label: "20" },
-                  { value: "100", label: "100" }, { value: "col", label: `this column (${fmt(Ncol, 0)})` }]} />
-            </Box>
-          </Group>
-          <LinePlot aria="plate model and Gaussian"
-            series={[
-              { x: plate.xs, y: plate.yp, color: C1, label: `plate model, N = ${fmt(Nshow, 0)}` },
-              { x: plate.xs, y: plate.yg, color: INK, dash: "5 4", label: "Gaussian, same mean and variance" },
-            ]}
-            vlines={[{ x: plate.tR, color: INK, label: "t_R" }]}
-            xLabel="time, s" yLabel="c/m, 1/s" />
-          <Text size="sm">
-            At N = {fmt(Nshow, 0)}: σ_t = t_R/√N = {fmt(plate.sigma, 2)} s, H = L/N = {sig(1000 * col.L / Nshow, 3)} mm,
-            the Gaussian's height {sig(plate.peak, 3)} 1/s per unit area. The largest gap between the
-            two curves is <b>{pct(plate.rel, 1)}</b> of that height. Areas on t ≥ 0 (numerical
-            integrals; what was injected is 1): plate model {fmt(plate.aP, 4)}, Gaussian{" "}
-            {fmt(plate.aG, 4)}{plate.aG < 0.999 ? " — the Gaussian puts part of the peak before the injection, one more sign it is the wrong shape here" : ""}.
-            {plate.rel < 0.02 ? " At this N the Gaussian is a good description." : " At this N the peak is visibly skewed: early, with a tail."}
-          </Text>
-        </Panel>
-
-        {step(3)}
-        <Panel title="the van Deemter curve of this column" origin={["page", "engine"]}
-          originNote="the curve is the page's closed form for the second solute; the square is the engine's second peak (from the pulse above), its grid share removed">
-          <LinePlot aria="van Deemter curve"
-            series={[
-              { x: vdCurve.xs, y: vdCurve.y2, color: C2, width: 2.2, label: "H = A + B/v + C v (second solute)" },
-              { x: vdCurve.xs, y: vdCurve.yA, color: INK, dash: "2 3", label: "A" },
-              { x: vdCurve.xs, y: vdCurve.yB, color: INK, dash: "6 3", label: "B/v" },
-              { x: vdCurve.xs, y: vdCurve.yC, color: INK, dash: "1 2", label: "C v" },
-            ]}
-            vlines={[{ x: vd2.vOpt, color: C2, label: "v_opt" }, { x: v, color: TEXT, label: "this run" }]}
-            points={Hengine ? [
-              { x: v, y: 1000 * (Hengine[1]! - dzEngine), color: C2, square: true, label: "engine peak, grid share removed" },
-            ] : []}
-            yMax={Math.min(...vdCurve.y2) * 4}
-            xLabel="interstitial velocity v, m/s" yLabel="plate height H, mm" />
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 640 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>solute</Table.Th><Table.Th>A, mm</Table.Th><Table.Th>B, m²/s</Table.Th>
-                <Table.Th>C, s</Table.Th><Table.Th>v_opt, m/s</Table.Th><Table.Th>H_min, mm</Table.Th>
-                <Table.Th>H at this v, mm</Table.Th><Table.Th>N = L/H</Table.Th><Table.Th>engine H − Δz, mm</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {[vd1, vd2].map((vd, i) => (
-                  <Table.Tr key={i}>
-                    <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
-                    <Table.Td>{sig(1000 * vd.A, 3)}</Table.Td><Table.Td>{sig(vd.B, 3)}</Table.Td>
-                    <Table.Td>{sig(vd.C, 3)}</Table.Td><Table.Td>{sig(vd.vOpt, 3)}</Table.Td>
-                    <Table.Td>{sig(1000 * vd.Hmin, 3)}</Table.Td>
-                    <Table.Td>{sig(1000 * plateHeight(vd, v), 3)}</Table.Td>
-                    <Table.Td>{fmt(col.L / plateHeight(vd, v), 0)}</Table.Td>
-                    <Table.Td>{Hengine ? sig(1000 * (Hengine[i]! - dzEngine), 3) : "—"}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <PanelNote>
-            A = 2λd_p, B = 2γD_m, C = 2k'/(k(1+k')²), with λ = {LAMBDA} and γ = {GAMMA} (the page's
-            assumptions). The engine's H is L σ²/t_R² of its peak after the injection's t_inj²/12 is
-            taken out; its grid adds one cell, Δz = {sig(1000 * dzEngine, 3)} mm, which is subtracted
-            here. The plate height at this v differs from the long-column formula by the
-            closed-end correction (1/Pe), which is why the two are not identical.
-            {v > 2 * vd2.vOpt ? " This run is well above the optimum velocity: the C term dominates." :
-              v < 0.6 * vd2.vOpt ? " This run is below the optimum velocity: axial diffusion dominates." : ""}
           </PanelNote>
         </Panel>
 
