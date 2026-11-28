@@ -225,6 +225,12 @@ int PFR::solve(const DictPtr& dict,
                       << "  The outlet-temperature inversion (flashState::specifiedFlash, PH)"
                          " was refused: " << e.what() << "\n"
                       << "  The feed state is published as the outlet.\n";
+            //  The published outlet means its OWN equilibrium at (T, P, z)
+            //  (C73): resolved by the one home, not copied from the inlet.
+            const reactorOutlet::OutletState feedSt = reactorOutlet::outletState(
+                T, feedDict->lookupScalarOrDefault("P", 101325.0), z_in,
+                feedDict->lookupScalarOrDefault("phasePinned", 0.0) > 0.5, vf_in,
+                thermo, "pfr", unitNameOf(dict));
             produced_.clear();
             ProcessStream out;
             out.name = "out";
@@ -232,7 +238,7 @@ int PFR::solve(const DictPtr& dict,
             out.T    = T;
             out.P    = 0.0;
             out.z    = z_in;
-            out.vf   = vf_in;
+            out.vf   = feedSt.vf;
             produced_.push_back(out);
             kpis_.clear();
             closures_.clear();
