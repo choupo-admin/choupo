@@ -53,7 +53,7 @@ License
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Table, Text, Title,
+  Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Table, Text,
 } from "@mantine/core";
 
 import { useCaseFilesRun, useMethodRunSweep } from "../../case/methodRun.js";
@@ -64,13 +64,15 @@ import {
   smallestMeeting, type SpecId,
 } from "../../case/equilibriumOrRateBased.js";
 import { Panel, Wide, XYPlot, fmt } from "./AdsorptionIsothermsTool.js";
-import { LessonLimits, LessonReferences, TexText, lessonStepper } from "./lessonStep.js";
+import { TexText } from "./lessonStep.js";
 import { openMethodToolAt } from "./registry.js";
-import { DECISION_ROWS, EQ_RB_COSTS, EQ_RB_ENGINE_SCOPE, EQ_RB_LIMITS, EQ_RB_OPENING, EQ_RB_QUIZ, EQ_RB_STEPS, EQ_RB_TASK, REFERENCE_FINDINGS } from "./equilibriumOrRateBasedLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  DECISION_ROWS, EQ_RB_COSTS, EQ_RB_ENGINE_SCOPE, EQ_RB_LEAD, EQ_RB_LIMITS, EQ_RB_OPENING,
+  EQ_RB_QUIZ, EQ_RB_STEPS, EQ_RB_TASK, REFERENCE_FINDINGS,
+} from "./equilibriumOrRateBasedLesson.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 
 type XY = readonly [number, number];
-const step = lessonStepper(EQ_RB_STEPS);
 const MEASURED = "#444444";
 
 /** A mole fraction in the unit a reader would quote it in. */
@@ -480,96 +482,102 @@ function BedProfileBlock(): JSX.Element {
 
 // ---- The page ---------------------------------------------------------------
 
+/** The page as one lesson document (C535): the engine's scope and the task, then
+ *  step 1; step 2 with its first bench; the tray count, step 3 and its bench;
+ *  the published findings, the decision, HETP and the costs. */
 export function EquilibriumOrRateBasedTool(): JSX.Element {
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto", minWidth: 0 }}>
-        <Box>
-          <Title order={3}>Equilibrium stages or a rate-based model?</Title>
-          <Text size="md" mt={6}>{EQ_RB_OPENING}</Text>
-        </Box>
-
-        <Panel title="your task, and what the engine has" origin="page"
-          originNote="text: the task, and the engine's scope with the lines it is read at">
-          <Text size="sm" fs="italic">&ldquo;{EQ_RB_TASK}&rdquo;</Text>
-          <Text size="sm">{EQ_RB_ENGINE_SCOPE}</Text>
-        </Panel>
-
-        {step(1)}
-        {step(2)}
-        <EfficiencySweepBlock />
-        <TrayCountBlock />
-        {step(3)}
-        <TrayEfficiencyBlock />
-        {step(4)}
-
-        <Panel title="taken from the references, not from the engine" origin="reference"
-          originNote="each card was read in the paper it names, listed under References; the Pelkonen card was read by the project's coordinating session and not opened for this page">
-          <Stack gap={8}>
-            {REFERENCE_FINDINGS.map((f) => (
-              <Box key={f.source} px="sm" py={6}
-                style={{ borderLeft: "3px solid var(--mantine-color-default-border)", overflowWrap: "anywhere" }}>
-                <Text size="sm" fw={600}>{f.source}</Text>
-                <Text size="sm"><Text span c="dimmed" size="xs">what was compared · </Text>{f.setting}</Text>
-                <Text size="sm"><Text span c="dimmed" size="xs">what was found · </Text>{f.found}</Text>
-                {f.quote && <Text size="sm" fs="italic">&ldquo;{f.quote}&rdquo;</Text>}
-              </Box>
-            ))}
+  const lead = EQ_RB_LEAD;
+  const doc: LessonDoc = {
+    title: "Equilibrium stages or a rate-based model?",
+    lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
+    question: `\u201C${EQ_RB_TASK}\u201D`,
+    steps: EQ_RB_STEPS, quiz: EQ_RB_QUIZ, limits: EQ_RB_LIMITS,
+    sections: {
+      question: [
+        { kind: "bench", node: (
+          <Stack gap="md">
+            <Text size="md">{EQ_RB_OPENING}</Text>
+            <Panel title="your task, and what the engine has" origin="page"
+              originNote="text: the task, and the engine's scope; the lines it is read at are under Limits and sources">
+              <Text size="sm" fs="italic">&ldquo;{EQ_RB_TASK}&rdquo;</Text>
+              <Text size="sm">{EQ_RB_ENGINE_SCOPE}</Text>
+            </Panel>
           </Stack>
-        </Panel>
-
-        {step(5)}
-
-        <Panel title="the decision aid" origin={["engine", "reference"]}
-          originNote="every row names its origin; a row with neither a demonstration nor a paper behind it was left out; papers read by the project's coordinating session are marked so">
-          <Stack gap={8}>
-            {DECISION_ROWS.map((r) => (
-              <Box key={r.situation} px="sm" py={6}
-                style={{ borderLeft: "3px solid var(--mantine-color-default-border)", overflowWrap: "anywhere" }}>
-                <Text size="sm" fw={600}>{r.situation}</Text>
-                <Text size="sm"><Text span c="dimmed" size="xs">use · </Text>{r.use}</Text>
-                <Text size="sm"><Text span c="dimmed" size="xs">why · </Text>{r.why}</Text>
-                <Text size="sm"><Text span c="dimmed" size="xs">origin · </Text>{r.origin}</Text>
-              </Box>
-            ))}
-          </Stack>
-        </Panel>
-
-        {step(6)}
-        <LambdaBlock />
-        <BedProfileBlock />
-
-        <Panel title="what each choice costs" origin={["engine", "reference"]}
-          originNote="each sentence names its origin; papers read by the project's coordinating session, not opened for this page, are marked so">
-          <Stack gap={6}>
-            {EQ_RB_COSTS.map((c) => (
-              <Text key={c.text} size="sm">
-                <TexText text={c.text} />{" "}
-                <Text span c="dimmed" size="xs">({c.origin})</Text>
-              </Text>
-            ))}
-          </Stack>
-        </Panel>
-
-        <LessonQuiz title="Check your understanding" questions={EQ_RB_QUIZ}
-          lesson={EQ_RB_STEPS} />
-
-        <LessonLimits limits={EQ_RB_LIMITS} />
-        <LessonReferences tool="equilibrium-or-rate-based" />
-
-        <Text size="xs" c="dimmed">
-          Before this page in the distillation sequence:{" "}
-          <Text span component="a" href="#" c="accent" size="xs"
-            onClick={(ev) => { ev.preventDefault(); openMethodToolAt("fug", null); }}>
-            the shortcut column
+        ) },
+        { kind: "step", n: 1 },
+      ],
+      try: [
+        { kind: "step", n: 2 },
+        { kind: "bench", node: <EfficiencySweepBlock /> },
+      ],
+      see: [
+        { kind: "heading", title: "How many trays a target needs" },
+        { kind: "bench", node: <TrayCountBlock /> },
+        { kind: "step", n: 3 },
+        { kind: "bench", node: <TrayEfficiencyBlock /> },
+      ],
+      why: [
+        { kind: "step", n: 4 },
+        { kind: "bench", node: (
+          <Panel title="taken from the references, not from the engine" origin="reference"
+            originNote="each card was read in the paper it names, listed under References; the Pelkonen card was read by the project's coordinating session and not opened for this page">
+            <Stack gap={8}>
+              {REFERENCE_FINDINGS.map((f) => (
+                <Box key={f.source} px="sm" py={6}
+                  style={{ borderLeft: "3px solid var(--mantine-color-default-border)", overflowWrap: "anywhere" }}>
+                  <Text size="sm" fw={600}>{f.source}</Text>
+                  <Text size="sm"><Text span c="dimmed" size="xs">what was compared · </Text>{f.setting}</Text>
+                  <Text size="sm"><Text span c="dimmed" size="xs">what was found · </Text>{f.found}</Text>
+                  {f.quote && <Text size="sm" fs="italic">&ldquo;{f.quote}&rdquo;</Text>}
+                </Box>
+              ))}
+            </Stack>
+          </Panel>
+        ) },
+        { kind: "step", n: 5 },
+        { kind: "bench", node: (
+          <Panel title="the decision aid" origin={["engine", "reference"]}
+            originNote="every row names its origin; a row with neither a demonstration nor a paper behind it was left out; papers read by the project's coordinating session are marked so">
+            <Stack gap={8}>
+              {DECISION_ROWS.map((r) => (
+                <Box key={r.situation} px="sm" py={6}
+                  style={{ borderLeft: "3px solid var(--mantine-color-default-border)", overflowWrap: "anywhere" }}>
+                  <Text size="sm" fw={600}>{r.situation}</Text>
+                  <Text size="sm"><Text span c="dimmed" size="xs">use · </Text>{r.use}</Text>
+                  <Text size="sm"><Text span c="dimmed" size="xs">why · </Text>{r.why}</Text>
+                  <Text size="sm"><Text span c="dimmed" size="xs">origin · </Text>{r.origin}</Text>
+                </Box>
+              ))}
+            </Stack>
+          </Panel>
+        ) },
+        { kind: "step", n: 6 },
+        { kind: "bench", node: <LambdaBlock /> },
+        { kind: "bench", node: <BedProfileBlock /> },
+        { kind: "bench", node: (
+          <Panel title="what each choice costs" origin={["engine", "reference"]}
+            originNote="each sentence names its origin; papers read by the project's coordinating session, not opened for this page, are marked so">
+            <Stack gap={6}>
+              {EQ_RB_COSTS.map((c) => (
+                <Text key={c.text} size="sm">
+                  <TexText text={c.text} />{" "}
+                  <Text span c="dimmed" size="xs">({c.origin})</Text>
+                </Text>
+              ))}
+            </Stack>
+          </Panel>
+        ) },
+        { kind: "bench", node: (
+          <Text size="xs" c="dimmed">
+            Before this page in the distillation sequence:{" "}
+            <Text span component="a" href="#" c="accent" size="xs"
+              onClick={(ev) => { ev.preventDefault(); openMethodToolAt("column-design", null); }}>
+              choosing a column design
+            </Text>.
           </Text>
-          ; after it:{" "}
-          <Text span component="a" href="#" c="accent" size="xs"
-            onClick={(ev) => { ev.preventDefault(); openMethodToolAt("plant-cost", null); }}>
-            what a plant costs to build
-          </Text>.
-        </Text>
-      </Stack>
-    </Box>
-  );
+        ) },
+      ],
+    },
+  };
+  return <LessonDocument tool="equilibrium-or-rate-based" doc={doc} />;
 }
