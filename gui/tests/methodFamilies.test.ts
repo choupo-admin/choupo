@@ -51,12 +51,20 @@ describe("method families", () => {
   it("familyOf answers", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
     expect(familyOf("mccabe")).toBeNull();
+    for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "chromatography", "adsorbent-selection"] as const)
+      expect(familyOf(id)?.id).toBe("adsorption");
   });
   it("the family URL opens the first chapter", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=drying" } };
     try { expect(bootTool()).toBe("psychro"); } finally { g.window = saved; }
+  });
+  it("the adsorption family URL opens the Isotherm chapter", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=adsorption" } };
+    try { expect(bootTool()).toBe("adsorption-isotherms"); } finally { g.window = saved; }
   });
   it("the row shows the four labels with the open one current", () => {
     setActiveMethodTool("why-did-it-not-dry");

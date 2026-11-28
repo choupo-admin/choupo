@@ -333,6 +333,18 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "why-did-it-not-dry", label: "Diagnose", why: "Why a run ended wetter than hoped." },
     ],
   },
+  {
+    id: "adsorption",
+    title: "Adsorption",
+    intro: "From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.",
+    steps: [
+      { tool: "adsorption-isotherms", label: "Isotherm", why: "How much solute the solid holds at each concentration." },
+      { tool: "batch-adsorption", label: "Batch", why: "Dose, stage and time a stirred tank." },
+      { tool: "breakthrough", label: "Bed", why: "When the solute first leaves a packed bed." },
+      { tool: "chromatography", label: "Chromatography", why: "Separating two solutes on one column." },
+      { tool: "adsorbent-selection", label: "Choose", why: "Which adsorbent suits the separation." },
+    ],
+  },
 ];
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>
