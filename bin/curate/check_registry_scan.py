@@ -321,6 +321,10 @@ else:
 #      their keys are directional (solute-solvent, cation-anion).
 # ---------------------------------------------------------------------------
 SYMMETRIC = ("NRTL", "UNIQUAC", "Wilson")
+#  What the sweeps below list (data/standards/<subdir>, os.listdir) and the
+#  tutorials walk; all_tracked is only a membership set.  Declared so
+#  bin/integrate does not read the helper's `git ls-files` as whole-tree.
+SCAN_ROOTS = ("data/standards", "data/curation/pairs", "tutorials")
 from tracked_tree import all_tracked  # noqa: E402
 _TRACKED = set(all_tracked(ROOT, "check_registry_scan"))
 unreachable, npair = [], 0

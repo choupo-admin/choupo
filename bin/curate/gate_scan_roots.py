@@ -478,6 +478,10 @@ def _git_list(call):
         if isinstance(a, (ast.List, ast.Tuple)):
             words = [x.value if isinstance(x, ast.Constant) and
                      isinstance(x.value, str) else None for x in a.elts]
+            #  `git ls-files --error-unmatch <one file>` asks whether a path
+            #  is tracked; it enumerates nothing (check_evidence_records).
+            if "--error-unmatch" in words:
+                return None
             if "git" in words and ("ls-files" in words or "grep" in words):
                 i = words.index("ls-files") if "ls-files" in words else \
                     words.index("grep")
@@ -518,6 +522,7 @@ def scan_roots(gate: Path, root: Path = ROOT):
     """-> (roots, unresolved) for one gate, its bin/curate imports included.
     roots = sorted {(root, pattern)}; unresolved = [(file, line, text)]."""
     seen, todo = set(), [gate]
+    seen_gates = [gate]
     roots, unres = {}, []
     while todo:
         p = todo.pop()
@@ -526,6 +531,15 @@ def scan_roots(gate: Path, root: Path = ROOT):
         seen.add(p)
         m = _module(p, root)
         r, u = m.walks()
+        #  tracked_tree.py's `git ls-files` is the ENUMERATION every importer
+        #  filters afterwards (by prefix, suffix or as a membership set); read
+        #  as a walk it made 6 gates "scan everything" and a one-line change
+        #  to BACKLOG.tsv reach all of them.  An importer therefore declares
+        #  what it really reads with SCAN_ROOTS; the helper's own line counts
+        #  only for a gate that declares nothing (its reach stays whole-tree).
+        if p.name == "tracked_tree.py" and p != gate and any(
+                _module(q, root).declares_scan_roots() for q in seen_gates):
+            continue
         for base, pat, line in r:
             roots.setdefault((base, pat), (m.rel, line))
         unres += [(m.rel, ln, t) for ln, t in u]
