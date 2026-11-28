@@ -222,13 +222,33 @@ int PinchPass::run(SimulationResult& result)
         excludedW += std::abs(W);
         ++nExcluded;
     };
+    //  A DUTY BELOW 1e-9 OF THE PLANT'S OWN LARGEST DUTY IS ROUND-OFF (the
+    //  rule the energy report states, EnergyBalanceReport.cpp, C390: "a duty
+    //  below 1e-9 of the larger stream enthalpy is round-off"; here the
+    //  plant's largest heat duty is the scale, which is never larger than
+    //  that enthalpy flow, so this floor is the stricter of the two).  An
+    //  adiabatic bed whose outlet T is solved to the Newton tolerance
+    //  publishes Q_kW = -2.5e-7 kW, which passed the absolute 1e-6 W floor
+    //  and became three "excluded boundary duties" of 0.0000 kW in the
+    //  ammonia converter.  The absolute 1e-6 W floor stays for tiny plants.
+    scalar maxDutyW = 0.0;
+    for (const auto& u : result.topology)
+    {
+        auto ku = result.kpis.find(u.name);
+        if (ku == result.kpis.end()) continue;
+        auto q0 = ku->second.find("Q");
+        if (q0 != ku->second.end()) maxDutyW = std::max(maxDutyW, std::abs(q0->second));
+        for (const auto& d : reporting::unitHeatDuties(ku->second, u.name))
+            maxDutyW = std::max(maxDutyW, std::abs(d.W));
+    }
+    const scalar noiseW = std::max(1.0e-6, 1.0e-9 * maxDutyW);
     for (const auto& u : result.topology)
     {
         auto ku = result.kpis.find(u.name);
         if (ku == result.kpis.end()) continue;
         const auto& kp = ku->second;
         auto q = kp.find("Q");
-        const bool hasQ = q != kp.end() && std::abs(q->second) >= 1.0e-6;
+        const bool hasQ = q != kp.end() && std::abs(q->second) >= noiseW;
         const bool exchanger = reporting::isProcessToProcessExchanger(u.type);
         if (hasQ && exchanger)
         {
@@ -313,7 +333,7 @@ int PinchPass::run(SimulationResult& result)
         if (exchanger) continue;        // recovered heat, never a boundary duty
         for (const auto& d : reporting::unitHeatDuties(kp, u.name))
         {
-            if (std::abs(d.W) < 1.0e-6) continue;
+            if (std::abs(d.W) < noiseW) continue;
             if (tookGeneric && d.port.empty()) continue;   // the Q_kW twin
             exclude(u.name, d.kpi, d.W, "a boundary heat duty published as `"
                     + d.kpi + "`; this pass reads only the generic `Q` of a"
