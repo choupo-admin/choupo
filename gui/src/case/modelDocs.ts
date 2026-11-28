@@ -181,6 +181,10 @@ const THEORY_DEST: Record<string, string> = {
   batchCrystalliser: "ch:crystalliser",
   coolingTower: "ch:coolingTower",   // Merkel enthalpy driving force
   sprayDryer: "ch:drying",
+  evaporativeDryer: "sec:evaporative-dryer",   // free-moisture dryer: wet-bulb floor, three limits
+  psa: "sec:psa",                              // equilibrium PSA shortcut
+  tsaTwinBed: "sec:tsa-twin-bed",              // TSA twin bed regeneration duty
+  storageTank: "sec:storage-tank",             // steady inventory
   solidDryer: "ch:drying",
   batchDryer: "ch:drying",     // the tray's two periods; its solid-temperature word opens sec:batch-dryer-solid-T
   convectiveDryer: "sec:dryer-flow-arrangements",   // co-, counter- and cross-flow: the balances, the driving force, the book's equations
