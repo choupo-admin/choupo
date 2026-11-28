@@ -1574,7 +1574,13 @@ component all but absent from a stage); **(D)** a residual or derivative that is
 finite, an empty equation, an unknown in no equation -- a defect of the engine, not the
 case.  Else it says it could not tell and lists what it tried.  It never prints a row
 number of the flattened system.  Extrapolation notices (a vapour pressure outside its
-declared `Trange`) are listed as notes, never as a cause by themselves.  Limits: a purity
+declared `Trange`) are listed as notes, never as a cause by themselves.  A failed column whose declared `distillateRate` (or the bottoms, feed minus
+distillate) is within 5 % of ONE component's feed is also told so, by name, as the FIRST LINE of the
+diagnosis (a named suspect, never the verdict's letter: a hard feasible column sits in the same window): "the specification pair (distillateRate = ..., refluxRatio = ...) is NEAR-SINGULAR:
+the distillate rate equals the toluene fed ..." with the way out (a rate a few percent away,
+or a purity/recovery spec of a key component); read from the declared numbers only
+(Theory Guide `sec:column-near-singular`; case `column25_near_singular_spec_refusal`, `.expect-refusal`).
+Limits: a purity
 the feed cannot reach is NOT detected (`distillateRate` with `refluxRatio` declares no
 purity, and an unconverged iterate cannot testify to the specification); `WangHenke` has
 no Jacobian and reports (A) or could-not-tell only; failures thrown before the first
