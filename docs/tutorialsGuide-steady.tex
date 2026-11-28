@@ -5139,6 +5139,42 @@ The same letdown as adiabaticFlash02 with 1e-5 mole fraction of methanol: the fe
 \end{tutgolden}
 
 \clearpage
+\tutentry{adiabaticFlash04\_if97\_trace\_letdown}{tutorials/steady/flash/adiabaticFlash04\_if97\_trace\_letdown}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(flashAdiab.east)+(0,-0.17)$) -- ($(flashAdiab.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flashAdiab.east)+(0,0.17)$) -- ($(flashAdiab.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash, water 450 K 20 bar $\to$ 1 bar: IAPWS-IF97 water with 1e-5 methanol}
+\begin{tutnarrative}
+The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is 0.99997+ water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
+
+\end{tutnarrative}
+\tutreadme{The letdown of adiabaticFlash03\_near\_pure\_letdown (450 K, 20 bar to 1 bar, adiabatic, 1e-5 mole fraction of methanol) with water on the IAPWS-IF97 fundamental equation (pureFluids \{ water \{ method IF97; \} \}) and methanol on the generic chain. The outlet is the two-phase mixture at 372.7554 K, with 14.72 \% vapour, the energy balance closed. Figures are the case's expected rows.}
+\tutreadme{1. A pure-fluid package prices a phase that is effectively pure in it (mole fraction 0.999 or more) on its own equation, and refuses a phase between 1e-12 and 0.999 of it by name. Both phases here are 0.99997 water or more. 2. The trace lowers the mixture's boiling point under the pure fluid's saturation temperature (372.7559 K at 1 bar) by 4e-4 K, so the vapour is a true vapour at a total pressure that is above water's own saturation pressure at that T. The vapour is priced at its water partial pressure (pureFluidPhasePressure); at (T, P) it would be priced as liquid and the latent heat (40.7 kJ/mol) lost across the band, which is the defect this case witnesses (before: "the search did not meet its tolerance"). 3. The methanol itself is not priced in either phase (the pure route is the water's, announced at run time); 1e-5 of it moves H by less than the 0.01 J/mol tolerance only through the temperature it sets.}
+\tutreadme{Raise the methanol fraction until a phase leaves the 0.999 window of the pure route and read the refusal: a pure-fluid package must not price a mixture.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0200002}
+\goldrow{stream}{feed}{T}{450}
+\goldrow{stream}{liquid}{F}{0.0170552278086}
+\goldrow{stream}{liquid}{T}{372.755409219}
+\goldrow{stream}{vapor}{F}{0.00294497219139}
+\goldrow{stream}{vapor}{T}{372.755409219}
+\goldrow{kpi}{flashAdiab}{F\_in}{0.0200002}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.0170552278086}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{0.00294497219139}
+\goldrow{kpi}{flashAdiab}{H\_residual}{0.00115454508159}
+\goldrow{kpi}{flashAdiab}{P}{100000}
+\goldrow{kpi}{flashAdiab}{T\_drop}{77.244590781}
+\goldrow{kpi}{flashAdiab}{T\_feed}{450}
+\goldrow{kpi}{flashAdiab}{T\_out}{372.755409219}
+\goldmore{5}
+\end{tutgolden}
+
+\clearpage
 \tutentry{analysis01\_water\_analysis\_inlet}{tutorials/steady/flash/analysis01\_water\_analysis\_inlet}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

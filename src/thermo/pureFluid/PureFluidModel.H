@@ -283,4 +283,11 @@ PureFluidPhaseState pureFluidPhaseState(const PureFluidModel& m, scalar T_K,
 scalar pureFluidStreamPressure(const PureFluidModel& m, scalar T_K,
                                scalar p_Pa, scalar vapFrac);
 
+//  The same for a phase that carries a trace of another species (`share` is
+//  the fluid's mole fraction in the phase, < 1): a vapour above the band by
+//  total pressure but not by its partial pressure is priced as the vapour it
+//  is.  Equal to pureFluidStreamPressure for every other state.
+scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K,
+                              scalar p_Pa, scalar vapFrac, scalar share);
+
 } // namespace Choupo
