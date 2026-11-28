@@ -91,7 +91,7 @@ import {
   TrajectoryPlot, type EventMarker, type GhostTrace,
 } from "../plotting/TrajectoryPlot.js";
 import { PLOT_COLORS } from "../plotting/plotly.js";
-import { BREAKTHROUGH_LIMITS, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS } from "./breakthroughLesson.js";
+import { BREAKTHROUGH_LEAD, BREAKTHROUGH_LIMITS, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS } from "./breakthroughLesson.js";
 import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
 
@@ -595,6 +595,12 @@ export function BreakthroughTool(): JSX.Element {
         The first construction here whose answer is a time rather than an
         operating point — a bed does not settle, it fills up.
       </Text>
+      <Box mt="xs" p="xs" style={{ borderLeft: "3px solid var(--mantine-color-teal-6)" }}>
+        <Text size="sm" fw={600}>In ten minutes</Text>
+        <Text size="sm" mt={2}><b>The question.</b> {BREAKTHROUGH_LEAD.question}</Text>
+        <Text size="sm" mt={2}><b>The one idea.</b> {BREAKTHROUGH_LEAD.idea}</Text>
+        <Text size="sm" mt={2}><b>One number.</b> {BREAKTHROUGH_LEAD.number}</Text>
+      </Box>
     </Box>
   );
 
@@ -690,14 +696,10 @@ export function BreakthroughTool(): JSX.Element {
             The curve below is the outlet history the engine produced; the
             three vertical markers are its own 5 %, 50 % and 95 % crossings,
             and the step is the ideal front at the stoichiometric time it
-            announced before integrating.  Lengthen the bed and the front
-            arrives later while the zone stays about as wide, so the wasted
-            fraction falls.  Raise the temperature and the front arrives
-            sooner — b falls, the solid holds less.  Raise the pressure and
-            watch the retention factor in the table go down rather than up:
-            the feed concentration rises in proportion to P, but a saturating
-            isotherm cannot, so each mole of gas is carrying less capacity
-            with it.
+            announced before integrating.  The knobs beside it re-run the bed
+            in this browser; what to try with them comes after step 5, once
+            the unused length and the effect of temperature have been
+            explained.
           </Text>
         </Box>
 
@@ -773,6 +775,22 @@ export function BreakthroughTool(): JSX.Element {
           </Text>
         </Box>
 
+        {lessonStep(4)}
+        {lessonStep(5)}
+
+        <Box>
+          <Text size="sm">
+            Back at the bench above: lengthen the bed and the front arrives
+            later while the zone stays about as wide, so the wasted fraction
+            falls.  Raise the temperature and the front arrives sooner — b
+            falls, the solid holds less.  Raise the pressure and watch the
+            retention factor in the table go down rather than up: the feed
+            concentration rises in proportion to P, but a saturating
+            isotherm cannot, so each mole of gas is carrying less capacity
+            with it.
+          </Text>
+        </Box>
+
         {/* The transport-correlation comparison: the declared Dax / k_LDF
             beside each correlation's estimate, verbatim from the KPIs of a
             case that declares operation.transportCorrelations (batch30). */}
@@ -835,9 +853,6 @@ export function BreakthroughTool(): JSX.Element {
             </Box>
           );
         })()}
-
-        {lessonStep(4)}
-        {lessonStep(5)}
 
         {lessonLimits}
 
