@@ -1201,7 +1201,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/BatchMembraneTool.tsx": 8,
     "gui/src/ui/methods/BjerrumTool.tsx": 1,
     "gui/src/ui/methods/BodeTool.tsx": 5,
-    "gui/src/ui/methods/BreakthroughTool.tsx": 8,
+    "gui/src/ui/methods/BreakthroughTool.tsx": 4,
     "gui/src/ui/methods/BundTool.tsx": 1,
     "gui/src/ui/methods/CampaignPlanTool.tsx": 1,
     "gui/src/ui/methods/CaseAssemblyTool.tsx": 12,
