@@ -108,8 +108,9 @@ a human, leaving the worktree where it stopped:
               cases name), the verdict says so with the reason and stops at
               "needs Vítor's authorisation" (CLAUDE.md 0.4).
  7. GATE MANIFEST.  Every gate the branch changed, or whose claim moved in
-    the validation run, is re-observed with `gate_manifest.py --only` --
-    never a full regeneration.
+    the validation run, is written to the manifest: from the claim run_gates already observed
+    (`gate_manifest.py --record`, no second run), else re-observed with
+    `--only` -- never a full regeneration.
  8. VERDICT.  What was merged, regenerated, rebuilt, which checks ran with
     their claims, the golden rows that MOVED (listed, never re-recorded: the
     decision is Vítor's), and either `ready: fast-forward main with ...` or
@@ -1105,6 +1106,9 @@ def run_scope(wt, cases, logdir, results, moved):
                             m.group(3)[:300]))
 
 
+OBSERVED_SECS = {}   # gate -> seconds of its passing run_gates run
+
+
 def run_gates(wt, gates, logdir, results, observed):
     claim_mod = curate_module(wt, "gate_claim")
     ds = None
@@ -1131,6 +1135,7 @@ def run_gates(wt, gates, logdir, results, observed):
             continue
         if rc == 0:
             observed[g] = claim
+            OBSERVED_SECS[g] = secs
             if claim:
                 shown = claim
             elif out.strip():
@@ -1244,12 +1249,34 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results):
              if c and have.get(g, {}).get("claim") != c}
     if not want:
         return []
-    say(f"[{stamp()}] gate_manifest.py --only {' '.join(sorted(want))}")
-    rc, out = run([sys.executable, "bin/curate/gate_manifest.py", "--only"]
-                  + sorted(want), wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
-                  log=logdir / "gate-manifest.log")
-    results.append(("gate_manifest --only", rc == 0, tail(out, 12).strip()))
-    return sorted(want) if rc == 0 else []
+    #  A gate run_gates saw PASS, with a marked claim, on this very tree is
+    #  RECORDED, not re-run (gate_manifest.py --record; same claim_in, same
+    #  entry shape).  Only gates not observed in this run still go to --only.
+    rec = {g: {"claim": observed[g], "seconds": round(OBSERVED_SECS.get(g, 0.0), 1)}
+           for g in sorted(want) if observed.get(g)}
+    rerun = sorted(want - set(rec))
+    done = []
+    if rec:
+        say(f"[{stamp()}] gate_manifest.py --record {' '.join(rec)}")
+        rec_p = logdir / "gate-manifest-observed.json"
+        rec_p.write_text(json.dumps(rec))
+        rc, out = run([sys.executable, "bin/curate/gate_manifest.py",
+                       "--record", str(rec_p)], wt, env=tree_env(wt),
+                      timeout=GATE_TIMEOUT, log=logdir / "gate-manifest-record.log")
+        results.append(("gate_manifest --record", rc == 0, tail(out, 12).strip()))
+        if rc != 0:
+            return []
+        done = sorted(rec)
+    if rerun:
+        say(f"[{stamp()}] gate_manifest.py --only {' '.join(rerun)}")
+        rc, out = run([sys.executable, "bin/curate/gate_manifest.py", "--only"]
+                      + rerun, wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
+                      log=logdir / "gate-manifest.log")
+        results.append(("gate_manifest --only", rc == 0, tail(out, 12).strip()))
+        if rc != 0:
+            return []
+        done = sorted(set(done) | set(rerun))
+    return done
 
 
 # --------------------------------------------------------------------------

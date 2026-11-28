@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Self-test: `gate_manifest.py --record` writes what `--only` would write.
+
+Defect it would catch: bin/integrate recording a claim that differs from the
+one a re-run records (a second claim extractor, or a different entry shape),
+now that the duplicate re-run is gone.  Runs 3 cheap gates through `--only`
+and through `--record` (claim via gate_claim.claim_in on the gate's output,
+as bin/integrate does) into scratch manifests and requires the files
+byte-equal once `seconds` (a stopwatch) is normalised.
+Usage: bin/curate/test_manifest_record.py [gate ...]
+"""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import gate_manifest as gm  # noqa: E402
+from gate_claim import claim_in  # noqa: E402
+
+GATES = sys.argv[1:] or ["check_future_dates", "check_duplicate_keys",
+                         "check_origin_vocabulary"]
+base = json.loads(gm.OUT.read_text())
+tmp = Path(tempfile.mkdtemp())
+
+
+def run_main(argv, out):
+    gm.OUT = out
+    sys.argv = ["gate_manifest.py"] + argv
+    return gm.main()
+
+
+a, b = tmp / "only.json", tmp / "record.json"
+for p in (a, b):
+    p.write_text(json.dumps(base, indent=2) + "\n")
+assert run_main(["--only"] + GATES, a) == 0
+rec = {}
+for g in GATES:
+    r = subprocess.run([sys.executable, str(HERE / f"{g}.py")],
+                       cwd=str(gm.ROOT), capture_output=True, text=True)
+    assert r.returncode == 0, g
+    rec[g] = {"claim": claim_in((r.stdout or "") + "\n" + (r.stderr or ""), g),
+              "seconds": 1.0}
+(tmp / "rec.json").write_text(json.dumps(rec))
+assert run_main(["--record", str(tmp / "rec.json")], b) == 0
+da, db = json.loads(a.read_text()), json.loads(b.read_text())
+for d in (da, db):
+    for g in GATES:
+        d["gates"][g]["seconds"] = 0
+if json.dumps(da, indent=2) != json.dumps(db, indent=2):
+    print("test_manifest_record: FAILED -- --record differs from --only")
+    sys.exit(1)
+print(f"test_manifest_record: OK -- {len(GATES)} gate(s): --record equals "
+      "--only byte-for-byte once seconds is normalised.")
