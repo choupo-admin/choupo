@@ -14596,6 +14596,42 @@ REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharg
 \tutreadme{The window between "dry" and "two-phase" is narrow for a wet fluid (turbine03: 4 kW gives V/F 0.9865; 5 kW leaves no vapour). A liquid exhaust is outside the expander model; the honest answer is a refusal, not a vapour label. A compressor whose discharge would be liquid is refused the same way (it is a pump).}
 \tutreadme{Set W\_shaft -4.0 kW (turbine03's wet expansion) or raise the outlet pressure by declaring a smaller extraction.}
 
+\clearpage
+\tutentry{turbine05\_exhaust\_moisture\_advisory}{tutorials/steady/rotating/turbine05\_exhaust\_moisture\_advisory}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic turbine on a wet ethanol-water vapour (4.2 kW): the two-phase exhaust carries 1.2 \% liquid by mass, above the declared 1 \% moisture limit, and the run prints an erosion advisory}
+\begin{tutnarrative}
+ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The discharge (2.387 bar, 388.74 K) is two-phase, V/F = 0.9839: an exhaust moisture of 1.2 \% by mass. The case declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage erosion limit of steam turbines), so the run prints an ADVISORY; no number changes. A wet exhaust below the limit (turbine03, 1.35 \% by mole) prints none.
+
+\end{tutnarrative}
+\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 4.2 kW extracted. The discharge is 2.387 bar, 388.74 K, V/F = 0.9839: 1.2 \% liquid by mass. The operation block declares maxExhaustMoisture 0.01 (liquid mass fraction; default 0.12).}
+\tutreadme{Besides the the discharge CONDENSES ... line it prints an ADVISORY: exhaust moisture 1.2 \% above the 1.0 \% erosion limit of the last stages: real designs reheat ... or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory. Nothing is refused and no number moves; the golden rows are the discharge state.}
+\tutreadme{Condensation inside an expander is not free: liquid droplets erode the last stages, so steam turbines are held to a limit on exhaust moisture (design practice, about 12 \%). The engine announces the moisture and leaves the remedy (reheat, interstage drain, a smaller expansion) to the student. Only the advisory is new: the mixture's narrow dew-bubble window (4.0 to 4.3 kW) means this binary reaches 1.2 \% at most, hence the lowered declared limit.}
+\tutreadme{Remove maxExhaustMoisture (default 0.12): the advisory disappears. Raise W\_shaft towards 4.3 kW and watch the moisture grow until the refusal of turbine04\_fully\_condensed\_refusal.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{388.737698682}
+\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{T}{460}
+\goldrow{kpi}{turbine}{F}{0.001}
+\goldrow{kpi}{turbine}{P\_in}{800000}
+\goldrow{kpi}{turbine}{P\_out}{238735.111929}
+\goldrow{kpi}{turbine}{T\_in}{460}
+\goldrow{kpi}{turbine}{T\_out}{388.737698682}
+\goldrow{kpi}{turbine}{T\_out\_isen}{388.737698682}
+\goldrow{kpi}{turbine}{W\_gen\_kW}{4.2}
+\goldrow{kpi}{turbine}{W\_generated}{4200}
+\goldrow{kpi}{turbine}{W\_shaft}{-4200}
+\goldrow{kpi}{turbine}{W\_shaft\_kW}{-4.2}
+\goldmore{11}
+\end{tutgolden}
+
 \subsection{separation}
 \grouptheory{separation}
 \clearpage

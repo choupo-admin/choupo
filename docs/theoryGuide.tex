@@ -29949,6 +29949,24 @@ outlet pressure; a compressor whose discharge is liquid is a pump) instead of
 pricing it as dry vapour (witness \code{turbine04\_fully\_condensed\_refusal},
 5~kW on the turbine03 feed).
 
+\paragraph{Exhaust moisture advisory.}
+A discharge that is two-phase carries a liquid \emph{mass} fraction
+$y_L=(1-\beta)\,\overline{M}_L/\overline{M}_{\text{feed}}$ (the moisture, $1-$quality
+on a mass basis), with $\beta=V/F$ from the flash above, $\overline{M}_L$ the
+mean molar mass of the liquid phase and $\overline{M}_{\text{feed}}$ that of
+the feed.  Liquid drops erode the last stages of a steam turbine, so designs
+are held to a limit on the exhaust moisture, typically about $12\,\%$ (typical
+design practice, no single citation).  The unit key \code{maxExhaustMoisture}
+(dimensionless, default $0.12$, $0<y_{\max}<1$) sets it; when $y_L>y_{\max}$
+the run prints an \emph{advisory} (``exhaust moisture $X$~\% above the $Y$~\%
+erosion limit of the last stages: real designs reheat or drain'').  It is
+announced only: it refuses nothing and changes no number, and no KPI is added.
+Witness \code{turbine05\_exhaust\_moisture\_advisory} (turbine03's feed at
+4.2~kW, $y_L=1.2$~\%, limit declared $1$~\%); turbine03 itself ($V/F=0.9865$,
+$1.3$~\% by mole) prints none.  Pure water through the equilibrium screen is
+not a witness: the pure-fluid discharge solver has no two-phase window (the
+flash returns a subcooled liquid between 5 and 7~kW of the 1~mol/s case).
+
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}
 state of that point, the surface the energy report uses.  If the gas

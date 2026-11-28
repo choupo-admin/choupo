@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1968,
+  "cases": 1969,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -30700,6 +30700,20 @@
    "roles": [],
    "hasGolden": false
   },
+  "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/separation/psa01_h2_psa": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33467,6 +33481,7 @@
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -34371,6 +34386,7 @@
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -35286,6 +35302,7 @@
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
     "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
