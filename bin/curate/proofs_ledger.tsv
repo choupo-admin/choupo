@@ -11,12 +11,12 @@ VIOLATES	T2	tutorials/steady/flash/flash20_ethanol_water_pcsaft	2026-11-25	ENGIN
 VIOLATES	T2	tutorials/steady/flash/vlle03_audit_artificial	2026-11-25	ENGINE, cause not examined: the three-phase flash lands 9e-7 apart (F_vapor 0.005158982796 against 0.005158983493) when the order changes, of the size of its stopping tolerance tolF; repro: reverse components in vlle03
 VIOLATES	T2	tutorials/steady/flash/vlle05_produced_feed	2026-11-25	ENGINE, cause not examined: same three-phase flash as vlle03 (9e-7); repro: reverse components in vlle05
 VIOLATES	T3	tutorials/steady/flash/flash20_ethanol_water_pcsaft	2026-11-25	the solver's own stopping tolerance: a 1e-16 rewrite of bar as Pa moves H_feeds 1e-8 through the multi-start phase split
-VIOLATES	T3	tutorials/steady/flowsheets/process05_isomerization_recycle	2026-11-25	the solver's own stopping tolerance: a recycle stopped at its tolerance amplifies the 1e-16 rewrite to 4e-7 in the bottoms neoPentane
+VIOLATES	T3	tutorials/steady/economics/sugarPlantEconomicsSweep	2026-11-28	the shared enthalpy inversion: the reactor outlet T now comes from flashState::specifiedFlash (PH) with an absolute 1e-6 J/mol verdict, so a 1e-16 rewrite moves Fermentor Q_kW and minus_r_sucrose by up to 1.5e-8 relative (25 keys); a stopping tolerance, not a defect
 VIOLATES	T6	tutorials/steady/absorption/extract02_declared_interior	2026-11-25	the solver's own stopping tolerance: N_shortcut moves 9.6e-7 when the converged state is the seed
 VIOLATES	T6	tutorials/steady/electrodialysis/ed07_feed_and_bleed	2026-11-25	the solver's own stopping tolerance: a recycle stopped at 1e-4; the product composition moves 1.5e-4 on a restart
-NOTJUDGED	T1	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T1	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, the four witnesses added since the pin: valve_refusal_pressure_raise (valve asked to raise P), gibbs09_refusal_unlisted_feed_species, equil06_refusal_no_carbon_feed, pfr06_refusal_unreachable_enthalpy, all deliberate refusals	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
 NOTJUDGED	T1	declared size is not a plain number	1	2026-11-25	a $variable size cannot be scaled by the text transformation
-NOTJUDGED	T1	declared size outside a unit block	24	2026-11-25	a sectored sub-flowsheet or a top-level key carries the size; no unit rule can reach it yet
+NOTJUDGED	T1	declared size outside a unit block	25	2026-11-25. 2026-11-28: 24 -> 25, see below	a sectored sub-flowsheet or a top-level key carries the size; no unit rule can reach it yet
 NOTJUDGED	T1	declared size, no unit rule: agitatedVessel	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: bagFilter	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: boiler	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
@@ -33,32 +33,32 @@ NOTJUDGED	T1	declared size, no unit rule: extractor	1	2026-11-25	a declared size
 NOTJUDGED	T1	declared size, no unit rule: heatExchanger	12	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: ionExchanger	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: mill	3	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
-NOTJUDGED	T1	declared size, no unit rule: pipe	7	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
+NOTJUDGED	T1	declared size, no unit rule: pipe	8	2026-11-25. 2026-11-28: 7 -> 8, see below	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: pump	4	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: screen	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: sedimentingCentrifuge	2	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
-NOTJUDGED	T1	declared size, no unit rule: sprayDryer	8	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
+NOTJUDGED	T1	declared size, no unit rule: sprayDryer	9	2026-11-25. 2026-11-28: 8 -> 9, see below	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: storageTank	4	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: thickener	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	declared size, no unit rule: tsaTwinBed	1	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
-NOTJUDGED	T1	declared size, no unit rule: turbine	6	2026-11-25	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
+NOTJUDGED	T1	declared size, no unit rule: turbine	7	2026-11-25. 2026-11-28: 6 -> 7, see below	a declared size or duty of this unit type has no rule yet (UNIT_RULES in proofs.py): add one, justified in a comment and checked by hand on a case
 NOTJUDGED	T1	feeds not identifiable	14	2026-11-25	observer units or a flowsheet without a parsable `units (` list: the independent topology reader cannot name the feeds
 NOTJUDGED	T1	flat-sheet cell: one coupon, nothing to scale	1	2026-11-25	one coupon of fixed area has no parallel vessels to scale
 NOTJUDGED	T1	outerDict (an outer driver varies the case)	15	2026-11-25	an outer driver varies the case: its own repeated runs are the proof, and the outputs are not one state
-NOTJUDGED	T2	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
-NOTJUDGED	T2	fewer than 2 components	34	2026-11-25	a single-component case has no order to reverse
-NOTJUDGED	T3	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T2	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, see below	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T2	fewer than 2 components	41	2026-11-25. 2026-11-28: 34 -> 41, see below	a single-component case has no order to reverse
+NOTJUDGED	T3	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, see below	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
 NOTJUDGED	T4	a value the independent reader cannot parse (n/a, nested block)	4	2026-11-25	the reader of proofs_closure.py does not handle a text value or a nested block in a state file
-NOTJUDGED	T4	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T4	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, see below	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
 NOTJUDGED	T4	engine report carries a text value (n/a)	3	2026-11-25	the engine report holds n/a where the reader needs a number
 NOTJUDGED	T4	flowsheet the independent reader cannot parse	18	2026-11-25	a flowsheet without a flat `units (` list: the topology reader refuses by name
 NOTJUDGED	T4	no converged/ stream files	10	2026-11-25	a sweep or an outer-driver case keeps no single converged state
 NOTJUDGED	T4	no engine report (sweep or outer-driver case)	16	2026-11-25	a sweep or an outer-driver case writes no single engine report
 NOTJUDGED	T4	other independent-reader limit	3	2026-11-25	unclassified limit of the independent reader (a component without a formula, observer units)
 NOTJUDGED	T4	pseudo-component formula	5	2026-11-25	a pseudo-component (A, B, C) has no formula, so no element balance
-NOTJUDGED	T4	stream blocks the independent reader does not handle	47	2026-11-25	utility category, vaporFraction, speciation and similar blocks the independent reader does not read
+NOTJUDGED	T4	stream blocks the independent reader does not handle	49	2026-11-25. 2026-11-28: 47 -> 49, see below	utility category, vaporFraction, speciation and similar blocks the independent reader does not read
 NOTJUDGED	T4	stream state file not unique	5	2026-11-25	a stream with 0 or 2 candidate state files in a sectored plant
-NOTJUDGED	T5	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T5	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, see below	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
 NOTJUDGED	T5	the result publishes no streams	18	2026-11-25	the result JSON carries no streams block (a sweep or a property case run by choupoSolve)
-NOTJUDGED	T6	base run refuses or does not converge	16	2026-11-25	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
+NOTJUDGED	T6	base run refuses or does not converge	20	2026-11-25. 2026-11-28: 16 -> 20, see below	16 shipped cases refuse by design or need user code (EXPECTED-FAIL and KNOWN-BROKEN lanes)
 NOTJUDGED	T6	no converged/ stream files	37	2026-11-25	a sweep or an outer-driver case keeps no single converged state
