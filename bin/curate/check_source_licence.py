@@ -178,6 +178,10 @@ from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from debt_registry import SOURCE_LICENCE, NC_COMPILATION, NO_GRANT_CASE_LOCAL, ATCT_VERSION_ONLY
+#  Declared: the paper roots it walks tracked, plus NOTICE; stops bin/integrate
+#  reading tracked_tree.py's `git ls-files` as a whole-tree walk.
+SCAN_ROOTS = ("bin", "tutorials", "docs", "data", "gui/public", "gui/src",
+              "thirdParty", "NOTICE")
 from tracked_tree import all_tracked
 
 ROOT = Path(__file__).resolve().parents[2]

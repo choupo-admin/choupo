@@ -998,6 +998,52 @@ def reach(root: Path, base: str, files):
             scoped[stem] = hit
         else:
             gates[stem] = hit
+    #  THE NIGHTLY TIER (suite_lanes.txt `NIGHTLY` lines, the one list, read
+    #  as runTests nightly_set reads it): a gate there does not run in any
+    #  default mode, so the plan must not make this integration run it either
+    #  (CLAUDE.md rule 4e(4): gates that test gates, or re-prove what did not
+    #  change, belong to the nightly tier).  Measured 2026-11-28: a spurious
+    #  reach (BACKLOG.tsv under a whole-tree walk; a gate's SOURCE naming
+    #  check_golden_comparator.py) ran check_gate_selftest in all three
+    #  integrations (about 3000 s) and the other three nightly gates once
+    #  (1848 s).  EXCEPTION, because the reason a gate is nightly is that its
+    #  subject "did not change": a nightly gate whose OWN source or whose
+    #  bin/curate helper modules (non-check_*, the machinery it runs on) are
+    #  in the diff stays in the plan, since that change is exactly what it
+    #  judges.  What is dropped is PRINTED ("nightly, not run here").
+    nightly = set()
+    lanes = root / "bin" / "curate" / "suite_lanes.txt"
+    if lanes.is_file():
+        for ln in lanes.read_text(errors="ignore").splitlines():
+            f = [x.strip() for x in ln.split("|")]
+            if len(f) >= 3 and f[0] == "NIGHTLY":
+                nightly.add(Path(f[2].split()[0]).stem)
+    deferred = {}
+    for stem in sorted(nightly):
+        if stem not in gates and stem not in scoped:
+            continue
+        gp = root / "bin" / "curate" / f"{stem}.py"
+        machinery = {f"bin/curate/{stem}.py"}
+        if gp.is_file():
+            #  ...helpers it names by path (check_gates_judge_tracked judges
+            #  tracked_tree.py and imports nothing of it)
+            for h in re.findall(r"bin/curate/([A-Za-z0-9_]+)\.py",
+                                gp.read_text(errors="ignore")):
+                if not h.startswith("check_"):
+                    machinery.add(f"bin/curate/{h}.py")
+            todo, seen = [gp], set()
+            while todo:
+                q = todo.pop()
+                if q in seen:
+                    continue
+                seen.add(q)
+                for n in gsr._module(q, root).imports():
+                    if not n.startswith("check_"):
+                        machinery.add(f"bin/curate/{n}.py")
+                        todo.append(root / "bin" / "curate" / f"{n}.py")
+        if machinery & set(files):
+            continue            # its own subject moved: it stays
+        deferred[stem] = gates.pop(stem, None) or scoped.pop(stem)
     gates = dict(sorted(gates.items()))
     #  ...AND the non-check gates (review SE-09): the `--check` arm of every
     #  generator generated_artefacts registers, reached through the scan
@@ -1006,7 +1052,7 @@ def reach(root: Path, base: str, files):
     #  plan names them so a reader sees what the diff can move.
     generators = gsr.generators_reached(files, root)
     return dict(cases=cases, gates=gates, scoped_gates=scoped, gui=gui,
-                generators=generators,
+                generators=generators, nightly_deferred=deferred,
                 fast=fast, full=full, why=why)
 
 
@@ -1022,6 +1068,10 @@ def print_plan(plan):
     for g, hit in plan["gates"].items():
         say(f"    {g:<44} <- {hit[0]}" + (f" (+{len(hit) - 1})"
                                           if len(hit) > 1 else ""))
+    nd = plan.get("nightly_deferred") or {}
+    if nd:
+        say(f"  nightly, not run here ({len(nd)}): "
+            + ", ".join(f"{g} <- {h[0]}" for g, h in nd.items()))
     gens = plan.get("generators") or {}
     say(f"  generator checks ({len(gens)}), run by the regeneration step:")
     for name, (cmd, hits) in sorted(gens.items()):

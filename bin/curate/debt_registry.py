@@ -1000,7 +1000,6 @@ SCAN_ROOTS_UNRESOLVED = {
     'check_promoted_pair_record': "bin/curate/check_promoted_pair_record.py:134 work.glob('*.proposal.dat')",
     'check_reaction_curve': "bin/curate/check_reaction_curve.py:341 dst.glob('*.csv')",
     'check_reactor_limits': 'bin/curate/check_reactor_limits.py:114 dst.iterdir()',
-    'check_registry_scan': 'bin/curate/check_registry_scan.py:260 os.listdir(dst)',
     'check_regressed_electrolytes': "bin/curate/check_regressed_electrolytes.py:116 (STD / sub).glob('*.dat')",
     'check_sdem': "bin/curate/check_sdem.py:190 (Path(case_dir) / 'constant' / 'assets').glob('NF270_sdem_*.dat')",
     'check_seal_drift': "bin/curate/check_seal_drift.py:196 r.rglob('constant/propertyManifest')",

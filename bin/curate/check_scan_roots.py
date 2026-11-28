@@ -36,6 +36,43 @@ import gate_scan_roots                                   # noqa: E402
 from debt_registry import SCAN_ROOTS_UNRESOLVED, SCAN_ROOTS_UNRESOLVED_DEBT  # noqa: E402
 
 
+def reach_defects():
+    """bin/integrate's reach() judged on the real tree (2026-11-28: a one-line
+    BACKLOG.tsv edit and a gate-source edit ran check_gate_selftest, about
+    3000 s, in three integrations).  Caught: (1) a NIGHTLY gate in the plan
+    for a diff that does not touch its own source; (2) a whole-tree reach
+    from BACKLOG.tsv into a gate that never reads it; (3) the exception
+    broken: a diff to a nightly gate's own source must keep it."""
+    import importlib.machinery
+    import importlib.util
+    root = HERE.parent.parent
+    ld = importlib.machinery.SourceFileLoader("integ_reach", str(root / "bin/integrate"))
+    spec = importlib.util.spec_from_loader("integ_reach", ld)
+    mod = importlib.util.module_from_spec(spec)
+    ld.exec_module(mod)
+    nightly = {Path(ln.split("|")[2].split()[0]).stem
+               for ln in (HERE / "suite_lanes.txt").read_text().splitlines()
+               if ln.split("|")[0].strip() == "NIGHTLY"}
+    out = []
+    plan = mod.reach(root, "HEAD", ["BACKLOG.tsv",
+                                    "bin/curate/check_golden_comparator.py"])
+    for g in sorted(nightly & set(plan["gates"])):
+        out.append(f"nightly gate {g} is in the plan for a diff that does "
+                   "not touch its source")
+    by = gate_scan_roots.reached(["BACKLOG.tsv"], root)
+    for g in ("check_gibbs_duhem", "check_problem_divergence",
+              "check_registry_scan", "check_duplicate_keys",
+              "check_source_licence", "check_evidence_records"):
+        if g in by:
+            out.append(f"BACKLOG.tsv reaches {g} (under {by[g][0][1]}), "
+                       "which does not read it")
+    plan = mod.reach(root, "HEAD", [f"bin/curate/{g}.py" for g in sorted(nightly)])
+    for g in sorted(nightly):
+        if g not in plan["gates"] and g not in plan["scoped_gates"]:
+            out.append(f"{g}.py edited but the nightly gate left the plan")
+    return out
+
+
 def main() -> int:
     now = gate_scan_roots.unresolved_gates()
     total = len(list(HERE.glob("check_*.py")))
@@ -53,6 +90,12 @@ def main() -> int:
         for g in healed:
             print(f"  {g}: pinned in debt_registry.SCAN_ROOTS_UNRESOLVED and no "
                   "longer unresolved -- remove its pin (the debt only shrinks)")
+        return 1
+    bad = reach_defects()
+    if bad:
+        print("check_scan_roots: FAILED")
+        for b in bad:
+            print("  " + b)
         return 1
     print(f"check_scan_roots: OK -- {len(now)} of {total} gates carry a walk the "
           "plan cannot see, each pinned by name in "
