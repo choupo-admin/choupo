@@ -47,9 +47,9 @@ namespace {
 
 //  The equilibrium split of the discharge state, or nullopt when it is dry
 //  (single phase) or the working fluid is a pure-fluid package.
-std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
-                                         scalar T, scalar P_Pa,
-                                         const sVector& y)
+std::optional<FlashSolution> outletEquilibrium(const ThermoPackage& thermo,
+                                               scalar T, scalar P_Pa,
+                                               const sVector& y)
 {
     std::size_t dom = 0;
     for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom]) dom = i;
@@ -107,9 +107,48 @@ std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
         }
     }
     std::string deferred;     // advisories belong to the converged state
-    return flashState::twoPhaseSplit(T, P_Pa, y, /*pinned=*/false,
+    return flashState::equilibriumAt(T, P_Pa, y, /*pinned=*/false,
                                      /*vfCarried=*/1.0, thermo,
                                      "rotating outlet", "model", &deferred);
+}
+
+//  The two-phase split of the discharge (nullopt: dry, pure fluid, or all
+//  liquid -- the last is refused at the converged state, see
+//  `refuseFullyCondensed`).
+std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
+                                         scalar T, scalar P_Pa,
+                                         const sVector& y)
+{
+    auto fs = outletEquilibrium(thermo, T, P_Pa, y);
+    if (fs && flashState::isSplit(*fs)) return fs;
+    return std::nullopt;
+}
+
+//  True when the flash says the discharge state is entirely liquid (V/F = 0,
+//  no vapour, not a two-liquid or three-phase split).
+bool outletFullyLiquid(const ThermoPackage& thermo, scalar T, scalar P_Pa,
+                       const sVector& y)
+{
+    auto fs = outletEquilibrium(thermo, T, P_Pa, y);
+    return fs && !flashState::isSplit(*fs) && !fs->threePhase
+        && !fs->liquidLiquid && fs->V_over_F <= 1.0e-9;
+}
+
+void refuseFullyCondensed(const char* machine, scalar T, scalar P_Pa,
+                          const char* which)
+{
+    std::ostringstream m;
+    m << "rotating: the " << which << " discharge would be fully condensed ("
+      << "subcooled liquid at " << std::fixed << std::setprecision(2) << T
+      << " K, " << std::setprecision(4) << (P_Pa / 1.0e5) << " bar): a "
+      << machine << " prices a vapour or a vapour-liquid discharge and "
+         "does not model a liquid outlet (it would be published as dry "
+         "vapour at exit 0).  Declare a "
+      << (std::string(machine) == "turbine"
+              ? "smaller shaft work or a higher outlet pressure"
+              : "smaller shaft work or a lower outlet pressure (a machine "
+                "that moves liquid is a pump)");
+    throw std::runtime_error(m.str());
 }
 
 } // namespace
@@ -319,6 +358,14 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     res.T_out_isen = T_isen_warm;
     res.T_out      = solveT_for_H(thermo, h_out_real_target, res.P_out, y,
                                   T_isen_warm);
+    //  A fully condensed discharge (real or isentropic) is outside the model:
+    //  refuse it by name rather than price it as dry vapour.
+    if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out, res.P_out, "real");
+    if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out_isen, res.P_out, "isentropic");
     res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
     res.converged  = true;
     return res;

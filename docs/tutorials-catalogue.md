@@ -479,3 +479,4 @@ can skip them; developers touching the guarded seam must keep them green.
 
 - `tutorials/steady/rotating/turbine02_n2_isentropic_state` -- witness: N2 turbine at eta 1; the published T_out_isen equals T_out and the entropy match S(T_out_isen, P_out) = S_in holds to 1e-6 (Theory Guide, ch:rotating).
 - `tutorials/steady/rotating/turbine03_wet_expansion_gammaphi` -- witness: ethanol/water vapour (NRTL gamma-phi) expands in a turbine to a two-phase discharge (V/F 0.9865, 390.70 K, 2.542 bar); the flash decides the outlet, a dry assumption would publish 379.18 K (Theory Guide, ch:rotating).
+- `tutorials/steady/rotating/turbine04_fully_condensed_refusal` -- refusal witness: turbine03's feed with 5 kW extracted; the discharge would be all liquid (357.87 K, 1.83 bar) and the turbine refuses it by name instead of publishing dry vapour (Theory Guide, ch:rotating).

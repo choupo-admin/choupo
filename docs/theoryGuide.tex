@@ -29941,6 +29941,13 @@ although the Raoult sum says the outlet is dry.  The witness of that
 branch is \code{turbine03\_wet\_expansion\_gammaphi}: an ethanol--water vapour
 (NRTL) expands to $390.70$~K, $2.542$~bar with $V/F=0.9865$; assuming a dry
 outlet there publishes $379.18$~K and $V/F=1$ with no condensation announced.
+Below the bubble point the flash returns all liquid ($V/F=0$), which is not a
+split.  The unit does not model a liquid exhaust: if the converged real or
+isentropic discharge is entirely liquid, the run refuses by name (``the
+discharge would be fully condensed'': declare a smaller shaft work or a higher
+outlet pressure; a compressor whose discharge is liquid is a pump) instead of
+pricing it as dry vapour (witness \code{turbine04\_fully\_condensed\_refusal},
+5~kW on the turbine03 feed).
 
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}

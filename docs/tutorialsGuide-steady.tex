@@ -14557,7 +14557,7 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \end{tutnarrative}
 \tutreadme{An adiabatic turbine (eta 1) takes 0.001 kmol/s of an ethanol (0.3) / water (0.7) vapour at 460 K and 8 bar, on a gamma-phi package (NRTL liquid, ideal-gas vapour), and extracts 4 kW. The isentropic discharge is 2.542 bar, 390.70 K and it lies inside the two-phase region: V/F = 0.9865, condensate 2.60e-4 kg/s. The run announces the discharge CONDENSES .... Figures are the case's expected rows.}
 \tutreadme{The discharge state of a rotating machine is priced on its equilibrium phases (outletSplit in src/unitOperations/rotating/IsentropicCore.cpp). Under a non-ideal activity model the cheap dry-vapour screen (a Raoult dew sum) is not applied and the flash is run. This case is the witness of that branch: the feed is a vapour and the isentropic outlet condenses. Assuming a dry outlet here would publish T\_out = 379.18 K, V/F = 1.000, no announcement, a vapour 11.5 K colder, the 4 kW taken with no latent heat released (checked by sabotage on 2026-11-28).}
-\tutreadme{1. The outlet of an expander is a question for the flash, not a vapour by assumption: a wet working fluid (water-rich) leaves the turbine two-phase. 2. The isentropic root S(T, P\_out) = S\_in is taken on the equilibrium surface; dS\_gen is zero to round-off. 3. The window is narrow. At 3 kW the outlet is dry-side (V/F 0.9992, 400.64 K); at 5 kW the outlet is already a subcooled liquid.}
+\tutreadme{1. The outlet of an expander is a question for the flash, not a vapour by assumption: a wet working fluid (water-rich) leaves the turbine two-phase. 2. The isentropic root S(T, P\_out) = S\_in is taken on the equilibrium surface; dS\_gen is zero to round-off. 3. The window is narrow. At 3 kW the outlet is dry-side (V/F 0.9992, 400.64 K); at 5 kW the outlet would be a subcooled liquid and the turbine refuses it by name (turbine04\_fully\_condensed\_refusal).}
 \tutreadme{Change W\_shaft between -3 and -5 kW and watch V/F fall; set eta below 1 and the real outlet is hotter than the isentropic one, so less liquid forms.}
 \begin{tutgolden}
 \goldrow{stream}{exhaust}{F}{0.001}
@@ -14576,6 +14576,25 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \goldrow{kpi}{turbine}{W\_shaft\_kW}{-4}
 \goldmore{11}
 \end{tutgolden}
+
+\clearpage
+\tutentry{turbine04\_fully\_condensed\_refusal}{tutorials/steady/rotating/turbine04\_fully\_condensed\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSAL WITNESS: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge would be fully condensed and the unit refuses by name}
+\begin{tutnarrative}
+REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharge falls below its bubble point (357.87 K, 1.83 bar, all liquid); it used to be priced and published as dry vapour at exit 0. A turbine now refuses a fully condensed discharge by name.
+
+\end{tutnarrative}
+\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 5 kW extracted instead of 4. The discharge would be 357.87 K, 1.83 bar, below its bubble point: all liquid.}
+\tutreadme{It refuses by name: the real discharge would be fully condensed (subcooled liquid at ... K, ... bar): a turbine prices a vapour or a vapour-liquid discharge and does not model a liquid outlet ... Declare a smaller shaft work or a higher outlet pressure. Before 2026-11-28 the dry-discharge screen accepted only 0 < V/F < 1 and the same state was published as dry vapour at exit 0.}
+\tutreadme{The window between "dry" and "two-phase" is narrow for a wet fluid (turbine03: 4 kW gives V/F 0.9865; 5 kW leaves no vapour). A liquid exhaust is outside the expander model; the honest answer is a refusal, not a vapour label. A compressor whose discharge would be liquid is refused the same way (it is a pump).}
+\tutreadme{Set W\_shaft -4.0 kW (turbine03's wet expansion) or raise the outlet pressure by declaring a smaller extraction.}
 
 \subsection{separation}
 \grouptheory{separation}

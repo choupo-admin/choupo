@@ -25,7 +25,7 @@ sabotage on 2026-11-28).
 2. The isentropic root S(T, P_out) = S_in is taken on the equilibrium surface;
    `dS_gen` is zero to round-off.
 3. The window is narrow.  At 3 kW the outlet is dry-side (V/F 0.9992, 400.64 K);
-   at 5 kW the outlet is already a subcooled liquid.
+   at 5 kW the outlet would be a subcooled liquid and the turbine refuses it by name (`turbine04_fully_condensed_refusal`).
 
 ## What to try
 
