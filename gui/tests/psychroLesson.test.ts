@@ -185,8 +185,8 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect((fn.match(/<PsychroPlot/g) ?? []).length,
       "the chart is drawn more than once").toBe(1);
     const at = (s: string): number => fn.indexOf(s);
-    expect(at("In ten minutes")).toBeGreaterThan(0);
-    expect(at("In ten minutes")).toBeLessThan(at("{ kind: \"step\", n: 1 }"));
+    expect(at("lead:")).toBeGreaterThan(0);
+    expect(at("lead:")).toBeLessThan(at("{ kind: \"step\", n: 1 }"));
     expect(at("{ kind: \"step\", n: 1 }")).toBeLessThan(at("try:"));
     expect(at("question:")).toBeLessThan(at("try:"));
     expect(at("try:")).toBeLessThan(at("see:"));

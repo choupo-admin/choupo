@@ -602,9 +602,9 @@ export function BreakthroughTool(): JSX.Element {
   const lead = BREAKTHROUGH_LEAD;
   const doc: LessonDoc = {
     title: "Adsorption, and the separation that has no steady state",
+    lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
     question: "The first construction here whose answer is a time rather than an "
-      + "operating point — a bed does not settle, it fills up.  In ten minutes.  "
-      + `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
+      + "operating point — a bed does not settle, it fills up.",
     steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,
     limits: BREAKTHROUGH_LIMITS,
     sections: {

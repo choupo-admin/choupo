@@ -486,7 +486,8 @@ export function AdsorbentSelectionTool(): JSX.Element {
   const [open, setOpen] = useState<SeparationId[]>([]);
   const doc: LessonDoc = {
     title: "Choosing an adsorbent",
-    question: `${ADS_SEL_LEAD}  You have a separation to make: drying a gas, purifying hydrogen, `
+    lead: ADS_SEL_LEAD.replace(/^In ten minutes\.\s+/, ""),
+    question: `You have a separation to make: drying a gas, purifying hydrogen, `
       + "splitting air, recovering a solvent, treating water. Which of the common industrial "
       + "adsorbents does a cited page name for it, and why?",
     steps: ADS_SEL_STEPS, quiz: ADS_SEL_QUIZ, limits: ADS_SEL_LIMITS,

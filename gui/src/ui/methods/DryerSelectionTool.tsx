@@ -619,7 +619,7 @@ export function DryerSelectionTool(): JSX.Element {
   const st = (n: number): Piece => ({ kind: "step", n });
   const doc: LessonDoc = {
     title: "Which dryer for which product",
-    question: "In ten minutes.  The question: which dryers can take this feed, at this "
+    lead: "The question: which dryers can take this feed, at this "
       + "temperature limit, scale and mode, so that you know what to put in a drying test.  "
       + "The one idea: the form of the feed rules out most types at once (Mujumdar's Table 1.1 "
       + "ticks the spray dryer for liquids, solution, slurry and paste, and never for a cake; "
@@ -627,7 +627,8 @@ export function DryerSelectionTool(): JSX.Element {
       + "limit and the scale cut what is left.  One number: 1000 kg/h of dry solid dried from "
       + "1.5 to 0.05 kg of water per kg of dry solid (the dry basis) must evaporate 1450 kg/h "
       + "of water, which a spray dryer does at about 1,800 to 4,600 kW (Table 1.4's 4,500 to "
-      + "11,500 kJ per kg of water).  This is a shortlist to take to a test, not a design; "
+      + "11,500 kJ per kg of water).",
+    question: "This is a shortlist to take to a test, not a design; "
       + "the pages of the books are in Limits and sources.  The Chart page defines the wet-bulb "
       + "temperature and the Curve page the falling-rate period, and each is defined again "
       + "in one line where this page first uses it.",
