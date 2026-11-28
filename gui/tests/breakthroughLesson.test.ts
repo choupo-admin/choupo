@@ -263,24 +263,27 @@ describe("the honest half — every limit, and its arithmetic", () => {
 
 describe("the tool renders it as a scrolling lesson", () => {
   it("scrolls and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain('style={{ maxWidth: 940, margin: "0 auto" }}');
+    //  The scroll container and the 940 px stack live in the shared renderer.
+    const doc = readFileSync(
+      new URL("../src/ui/methods/lessonDocument.tsx", import.meta.url), "utf8");
+    expect(doc).toContain('overflowY: "auto"');
+    expect(doc).toContain('style={{ maxWidth: 940, margin: "0 auto" }}');
     //  Comments are not code: a header describing chrome the file no longer
     //  uses must not decide this.
     const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
     expect(code).not.toContain("MethodSetupRail");
   });
 
-  it("has ONE lesson renderer, above BOTH returns", () => {
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-    const guard = SRC.indexOf("if (view === null) {");
-    expect(guard).toBeGreaterThan(0);
-    expect(SRC.indexOf("const lessonStep = "),
-      "the renderer is defined inside a branch").toBeLessThan(guard);
-    const empty = SRC.slice(guard, SRC.lastIndexOf("  return ("));
-    expect(empty, "the no-curve state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5].map(lessonStep)");
-    expect(empty, "the no-curve state hides the limits").toContain("{lessonLimits}");
+  it("builds ONE lesson document for BOTH states (curve and no curve)", () => {
+    //  C535: one LessonDocument, one `doc`; the no-curve state differs only
+    //  in what its sections hold, so the steps and the limits never vanish.
+    expect((SRC.match(/const doc: LessonDoc = /g) ?? []).length).toBe(1);
+    expect((SRC.match(/<LessonDocument /g) ?? []).length).toBe(1);
+    expect(SRC).not.toContain("lessonStepper(");
+    expect(SRC).toContain("limits: BREAKTHROUGH_LIMITS");
+    expect(SRC).toContain("quiz: BREAKTHROUGH_QUIZ");
+    expect(SRC, "the no-curve state keeps its steps")
+      .toContain("view === null ? [{ kind: \"step\", n: 4 }, { kind: \"step\", n: 5 }]");
   });
 
   it("puts the definitions before the plot and the consequences after", () => {
@@ -288,19 +291,15 @@ describe("the tool renders it as a scrolling lesson", () => {
     //  lands, and the ordering claim is about that point in the page.
     const plot = SRC.indexOf("<TrajectoryPlot");
     expect(plot).toBeGreaterThan(0);
+    const at = (n: number): string => `{ kind: "step", n: ${n} }`;
     for (const n of [1, 2, 3, 4, 5])
-      //  A step that is not rendered at all returns -1, which is LESS than
+      //  A step that is not placed at all returns -1, which is LESS than
       //  the plot index -- so "before the plot" would pass on a missing step.
-      //  Assert presence first, then position.
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is not rendered`)
-        .toBeGreaterThan(0);
+      expect(SRC.indexOf(at(n)), `step ${n} is not placed`).toBeGreaterThan(0);
     for (const n of [1, 2, 3])
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is after the plot`)
-        .toBeLessThan(plot);
+      expect(SRC.lastIndexOf(at(n)), `step ${n} is after the plot`).toBeLessThan(plot);
     for (const n of [4, 5])
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is before the plot`)
-        .toBeGreaterThan(plot);
-    expect(SRC.lastIndexOf("{lessonLimits}")).toBeGreaterThan(plot);
+      expect(SRC.lastIndexOf(at(n)), `step ${n} is before the plot`).toBeGreaterThan(plot);
     //  The knobs sit BESIDE the plot, in the two-column grid.
     expect(SRC).toContain('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
   });
@@ -312,7 +311,7 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect(SRC).toContain("its message, verbatim");
     expect(SRC).toContain("{err}");
     expect((SRC.match(/its message, verbatim/g) ?? []).length).toBe(1);
-    expect((SRC.match(/\{refusal\}/g) ?? []).length).toBe(2);
+    expect((SRC.match(/alerts=\{alerts\}/g) ?? []).length).toBe(1);
   });
 
   it("keeps the normalisation provenance and the KPI glossary", () => {
@@ -342,7 +341,8 @@ describe("the tool renders it as a scrolling lesson", () => {
     //  stronger claim, and the one that survives the next change to
     //  how a step is drawn, is that the tool uses the shared
     //  renderer rather than a seventeenth private one.
-    expect(SRC).toContain("lessonStepper(BREAKTHROUGH_STEPS)");
+    expect(SRC).toContain("<LessonDocument");
+    expect(SRC).toContain("steps: BREAKTHROUGH_STEPS");
     expect(SRC).not.toContain("BREAKTHROUGH_STEPS.find");
   });
 });
