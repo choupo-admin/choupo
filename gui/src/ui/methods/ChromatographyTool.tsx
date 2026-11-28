@@ -38,7 +38,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Switch,
-  Table, Text, Title,
+  Table, Text,
 } from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
 
@@ -53,9 +53,8 @@ import {
 } from "../../case/chromatography.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { CHROM_LIMITS, CHROM_QUIZ, CHROM_STEPS } from "./chromatographyLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 
 // ---- the fixed parts of the example -------------------------------------------
 
@@ -253,7 +252,6 @@ function useColumnSolves(key: string, make: () => SolveOptions[]): AsyncSolves {
 
 // ---- the page ------------------------------------------------------------------------
 
-const step = lessonStepper(CHROM_STEPS);
 
 export function ChromatographyTool(): JSX.Element {
   // the column knobs (assumptions the student sets)
@@ -423,30 +421,16 @@ export function ChromatographyTool(): JSX.Element {
     };
   });
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Chromatography: peaks, plates and resolution</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            <b>In ten minutes.</b> The question: you want to separate two solutes on a column, so
-            when does each come out, how wide are the peaks, are they resolved, and what changes
-            when you load more? The one idea: a solute only advances while it is in the moving
-            fluid, so each solute travels at the fluid&apos;s speed times the fraction of its time
-            spent there, and two solutes held differently come out at different times; whether you
-            can tell them apart is the distance between the peak centres against the peak widths.
-            One worked number, the page&apos;s default column (0.5 m, 0.05 m/s): the solutes have
-            retention factors k&apos; = 12.4 and 18.6, so they leave at about 54.6 s and 79.4 s
-            (centres of 2 s injections); their widths are σ = 6.0 s and 7.9 s, so the resolution is
-            24.8 s / (2 (6.0 + 7.9) s) = 0.89, not resolved, and since resolution grows as the
-            square root of the length, about 1.4 m would reach the baseline mark 1.5. A packed bed
-            fed a short pulse answers all four questions: the engine runs the linear pulse in your
-            browser; the page carries the closed forms beside it, and integrates the overloaded
-            column itself.
-          </Text>
-        </Box>
-
-        {step(1)}
+  const doc: LessonDoc = {
+    title: "Chromatography: peaks, plates and resolution",
+    question: "In ten minutes. The question: you want to separate two solutes on a column, so when does each come out, how wide are the peaks, are they resolved, and what changes when you load more? The one idea: a solute only advances while it is in the moving fluid, so each solute travels at the fluid's speed times the fraction of its time spent there, and two solutes held differently come out at different times; whether you can tell them apart is the distance between the peak centres against the peak widths. One worked number, the page's default column (0.5 m, 0.05 m/s): the solutes have retention factors k' = 12.4 and 18.6, so they leave at about 54.6 s and 79.4 s (centres of 2 s injections); their widths are σ = 6.0 s and 7.9 s, so the resolution is 24.8 s / (2 (6.0 + 7.9) s) = 0.89, not resolved, and since resolution grows as the square root of the length, about 1.4 m would reach the baseline mark 1.5. A packed bed fed a short pulse answers all four questions: the engine runs the linear pulse in your browser; the page carries the closed forms beside it, and integrates the overloaded column itself.",
+    steps: CHROM_STEPS, quiz: CHROM_QUIZ, limits: CHROM_LIMITS,
+    sections: {
+      question: [
+        { kind: "step", n: 1 },
+      ],
+      try: [
+        { kind: "bench", node: (
         <Panel title="the column and the two solutes" origin="assumption"
           originNote="every number here is the page's example, yours to change">
           <Knobs>
@@ -489,8 +473,11 @@ export function ChromatographyTool(): JSX.Element {
             The engine&apos;s own pulse, with its first moments and widths, is drawn after step 3.
           </PanelNote>
         </Panel>
-
-        {step(2)}
+        ) },
+      ],
+      see: [
+        { kind: "step", n: 2 },
+        { kind: "bench", node: (
         <Panel title="the plate model beside the Gaussian" origin="page"
           originNote="closed forms of step 2, at the first solute's retention time">
           <Group gap="sm" wrap="wrap" align="flex-end">
@@ -517,8 +504,9 @@ export function ChromatographyTool(): JSX.Element {
             {plate.rel < 0.02 ? " At this N the Gaussian is a good description." : " At this N the peak is visibly skewed: early, with a tail."}
           </Text>
         </Panel>
-
-        {step(3)}
+        ) },
+        { kind: "step", n: 3 },
+        { kind: "bench", node: (
         <Panel title="the van Deemter curve of this column" origin={["page", "engine"]}
           originNote="the curve is the page's closed form for the second solute; the square is the engine's second peak (from the pulse below), its grid share removed">
           <LinePlot aria="van Deemter curve"
@@ -566,7 +554,8 @@ export function ChromatographyTool(): JSX.Element {
               v < 0.6 * vd2.vOpt ? " This run is below the optimum velocity: axial diffusion dominates." : ""}
           </PanelNote>
         </Panel>
-
+        ) },
+        { kind: "bench", node: (
         <Panel title="the engine's pulse" origin={["engine", "page"]}
           originNote="choupoBatch, fixedBedAdsorber, a case this page writes, run in your browser; the moments and the theory columns are the page's">
           <EngineStatus busy={engine.busy} err={engine.err} stale={peaks !== null && !current} />
@@ -630,8 +619,9 @@ export function ChromatographyTool(): JSX.Element {
             {linRes ? `; its mass closure is ${sig(Math.max(...linRes.closure.map(Math.abs)), 2)}` : ""}.
           </PanelNote>
         </Panel>
-
-        {step(4)}
+        ) },
+        { kind: "step", n: 4 },
+        { kind: "bench", node: (
         <Panel title="two peaks, their resolution, and a cut" origin={["page", "engine"]}
           originNote="the solid curves are Gaussians from the page's moments (physical widths); the dotted ones are the engine's peaks for the same knobs, widened by its own grid">
           <Knobs>
@@ -693,8 +683,11 @@ export function ChromatographyTool(): JSX.Element {
             that is a large share, and the engine's resolution is the page's with that share added.
           </PanelNote>
         </Panel>
-
-        {step(5)}
+        ) },
+      ],
+      why: [
+        { kind: "step", n: 5 },
+        { kind: "bench", node: (
         <Panel title="the overloaded column" origin={["page", "assumption"]}
           originNote="the page's own integration of the bed equations with a competitive Langmuir isotherm; the column, k and D_ax are the knobs above">
           <Knobs>
@@ -771,8 +764,9 @@ export function ChromatographyTool(): JSX.Element {
             </>
           )}
         </Panel>
-
-        {step(6)}
+        ) },
+        { kind: "step", n: 6 },
+        { kind: "bench", node: (
         <Panel title="how much, at what purity" origin="page"
           originNote="the page's integration at each load, and the cuts it allows at the target purity">
           <Box>
@@ -822,15 +816,11 @@ export function ChromatographyTool(): JSX.Element {
             {fmt(sweep.ms / 1000, 2)} s in this browser, a slice at a time.
           </PanelNote>
         </Panel>
-
-        <LessonQuiz title="Check your understanding" questions={CHROM_QUIZ}
-          lesson={CHROM_STEPS} />
-
-        <LessonLimits limits={CHROM_LIMITS} />
-        <LessonReferences tool="chromatography" />
-      </Stack>
-    </Box>
-  );
+        ) },
+      ],
+    },
+  };
+  return <LessonDocument tool="chromatography" doc={doc} />;
 }
 
 function EngineStatus({ busy, err, stale }: { busy: boolean; err: string | null; stale: boolean }): JSX.Element | null {
