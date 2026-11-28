@@ -5175,6 +5175,44 @@ The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with wate
 \end{tutgolden}
 
 \clearpage
+\tutentry{adiabaticFlash05\_if97\_trace\_compressor}{tutorials/steady/flash/adiabaticFlash05\_if97\_trace\_compressor}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (comp1) at (2.9,-0.0) {\textbf{comp1}\\[-1pt]{\tiny compressor}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (flashAdiab) -- (comp1) node[midway, above, font=\tiny] {vapor};
+  \draw[->] ($(flashAdiab.east)+(0,0.00)$) -- ($(flashAdiab.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {liquid};
+  \draw[->] ($(comp1.east)+(0,0.00)$) -- ($(comp1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hp};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash then compressor on the vapour: IAPWS-IF97 water with 1e-5 methanol}
+\begin{tutnarrative}
+The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is 0.99997+ water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
+
+\end{tutnarrative}
+\tutreadme{The letdown of adiabaticFlash04\_if97\_trace\_letdown (IF97 water, 1e-5 mole fraction of methanol, 450 K, 20 bar to 1 bar) with a compressor on its vapour (W\_shaft 5 kW, eta 0.75). The vapour leaves the flash at 372.7554 K, 1 bar, and the compressor delivers it at 421.28 K, 1.488 bar, the global energy balance closed (5 kW shaft in, residual 2e-5 kW). Figures are the case's expected rows.}
+\tutreadme{1. The vapour of a mixture with a trace sits 4e-4 K under the pure fluid's saturation temperature, so at (T, P) alone it is beyond the saturation band and would be priced as liquid. The stream functions price it at its water partial pressure (pureFluidPhasePressure, see adiabaticFlash04\_if97\_trace\_letdown). 2. A unit that HOLDS the vapour phase (the compressor's enthalpy and entropy at the inlet) must use the same rule. Before, it priced the phase at (T, P) and failed with "IF97: temperature below the IF97 box" at the isentropic search. The phase-holding H\_real/S\_real, the gas transport properties and the density now take the same partial-pressure rule; every other state is priced as before.}
+\tutreadme{Change W\_shaft to a larger value and watch the outlet leave the trace window; the mirror case (a liquid with a less volatile trace) is not handled and is registered as open (Theory Guide, sec:pure-fluid-trace-vapour).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0200002}
+\goldrow{stream}{feed}{T}{450}
+\goldrow{stream}{hp}{F}{0.00294497219139}
+\goldrow{stream}{hp}{T}{421.282002985}
+\goldrow{stream}{liquid}{F}{0.0170552278086}
+\goldrow{stream}{liquid}{T}{372.755409219}
+\goldrow{stream}{vapor}{F}{0.00294497219139}
+\goldrow{stream}{vapor}{T}{372.755409219}
+\goldrow{kpi}{comp1}{F}{0.00294497219139}
+\goldrow{kpi}{comp1}{P\_in}{100000}
+\goldrow{kpi}{comp1}{P\_out}{148829.32221}
+\goldrow{kpi}{comp1}{T\_in}{372.755409219}
+\goldrow{kpi}{comp1}{T\_out}{421.282002985}
+\goldrow{kpi}{comp1}{T\_out\_isen}{409.704006831}
+\goldmore{28}
+\end{tutgolden}
+
+\clearpage
 \tutentry{analysis01\_water\_analysis\_inlet}{tutorials/steady/flash/analysis01\_water\_analysis\_inlet}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

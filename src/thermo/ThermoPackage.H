@@ -782,7 +782,8 @@ public:
     scalar thermalConductivityGas(scalar T_K, const sVector& y) const;
     scalar thermalConductivityGas(scalar T_K, scalar P_Pa, const sVector& y) const;   // CN-04
     //  A pure fluid's vapour transport at (T, P); P < 0: the saturated vapour.
-    scalar pureFluidVapourTransport(std::size_t i, scalar T_K, scalar P_Pa, bool viscosity) const;
+    scalar pureFluidVapourTransport(std::size_t i, scalar T_K, scalar P_Pa, bool viscosity,
+                                    scalar share = 1.0) const;
 
     // Binary gas diffusivity: optional sub-block
     // `transport { diffusivity { model Fuller; } }`.  D_AB between

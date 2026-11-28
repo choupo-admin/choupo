@@ -3723,7 +3723,10 @@ phase priced on the pure-fluid route with $x_i<1$ is therefore evaluated at its
 for bit.  The trace itself is not priced (the pure route is the fluid's), the
 mixture's $T$ and $\beta$ come from the generic K-values.  Witness:
 \code{adiabaticFlash04\_if97\_trace\_letdown} (372.7554~K, $V/F=0.147247$,
-$H_{\mathrm{out}}=H_{\mathrm{in}}$).
+$H_{\mathrm{out}}=H_{\mathrm{in}}$).  The rule is one-sided: the mirror case, a
+\emph{liquid} with a less volatile trace priced on the vapour branch for $P$
+between $x_i p_{\mathrm{sat}}$ and $p_{\mathrm{sat}}$, is not handled and is
+registered as open.
 
 \paragraph{The phase a pure fluid is asked for.}\label{sec:pure-fluid-density-phase}
 A pure-fluid formulation (IF97~\cite{IAPWS_R797}, or a reference Helmholtz

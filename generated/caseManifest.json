@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1966,
+  "cases": 1968,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -27205,6 +27205,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/analysis01_water_analysis_inlet": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33208,6 +33236,8 @@
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
     "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
     "tutorials/steady/flash/analysis02_weighted_least_squares",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
@@ -33529,7 +33559,9 @@
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
-    "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown"
+    "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor"
    ],
    "agitatedVessel": [
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
@@ -36854,6 +36886,8 @@
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
     "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/flash/flash01_benzene_toluene",
     "tutorials/steady/flash/flash04_molarFlows_input",
     "tutorials/steady/flash/flash05_ternary_massFlows",
