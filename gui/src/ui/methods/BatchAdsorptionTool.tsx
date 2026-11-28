@@ -194,6 +194,20 @@ export function BatchAdsorptionTool(): JSX.Element {
           </Text>
         </Box>
 
+        <Alert color="gray" variant="light" title="In ten minutes">
+          <Text size="sm">
+            <b>The question:</b> how much adsorbent does a tank need to clean a solution, and
+            is it better split into stages?  <b>The one idea:</b> what the liquid loses the
+            solid gains, so the end state is where a straight operating line (slope −V/M)
+            meets the isotherm, the loading q the adsorbent holds against a concentration c.
+            The last percent costs the most, because the adsorbent
+            finishes in equilibrium with a very dilute liquid and so carries little.
+            <b>One number:</b> for the Freundlich example below (K_F = 30, n = 0.3,
+            V = 100 L, c₀ = 50 mg/L), removing 90 %, 99 % and 99.9 % takes 92, 203 and
+            409 g of adsorbent: each extra nine roughly doubles the dose.
+          </Text>
+        </Alert>
+
         <Panel title="the isotherm and the tank" origin="assumption"
           originNote={ex ? "an example isotherm with this page's own illustrative numbers, and your tank"
             : "your isotherm and your tank"}>
@@ -408,10 +422,8 @@ export function BatchAdsorptionTool(): JSX.Element {
               ρ_p is the PARTICLE density (a particle's mass over its own volume, pores included),
               which is what turns a mass of adsorbent into a number of spheres.  Sh = 2 is a sphere
               in still liquid: a lower bound, and a poor stand-in for a stirred tank, where
-              Sh is tens to a few hundred for particles of this size (Treybal's Eq. 11.29 gives
-              about 190 at 1 kW/m³ in water for 0.5 mm; the stirred-tank example in Seader's
-              chapter 15 has k_L = 5×10⁻⁵ m/s, Sh about 75).  With Sh = 2 the times below are
-              therefore one to two orders of magnitude too long for a well-stirred tank: read them
+              Sh is tens to about a hundred for particles of this size (sources in Limits and sources).
+              With Sh = 2 the times below are therefore more than ten times too long for a well-stirred tank: read them
               as the still-liquid upper bound, and declare an Sh to see the tank you mean.  The default
               target is 95 % of the way from c₀ to this dose's equilibrium,{" "}
               {fmt(cInfFresh)} mg/L.
@@ -466,8 +478,8 @@ export function BatchAdsorptionTool(): JSX.Element {
                 <Text size="xs" c="dimmed">
                   Half the diameter, a quarter of the time; twice, four times: with Sh fixed every
                   time scales as d², for every isotherm, because d only multiplies k_L a.  That is the
-                  still-liquid result.  In a stirred tank Sh itself grows with d (Treybal's Eq. 11.29:
-                  Sh − 2 grows as d^0.83 for particles under 2 mm), k_L falls only as d^−0.17, and the
+                  still-liquid result.  In a stirred tank Sh itself grows with d (Sh − 2 grows as d^0.83 for
+                  particles under 2 mm), k_L falls only as d^−0.17, and the
                   time grows nearer d^1.2 than d².
                 </Text>
               </>
