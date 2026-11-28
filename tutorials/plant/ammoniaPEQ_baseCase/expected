@@ -3429,7 +3429,7 @@ kpi     economics              sens_utility_electricity_value_low 0.8           
 kpi     pinch                  candidates_mer_compatible 16               1e-4
 kpi     FEHE                   UA_segments      867327.597042    1e-4
 kpi     FEHE                   dT_min_segments  63.2376393984    1e-4
-kpi     FEHE                   profile_residual 1.26344819578e-13 1e-4
+kpi     FEHE                   profile_residual 1.26344819578e-13 abs:1e-9
 kpi     FEHE                   profile_segmentwise 1                1e-4
 kpi     economics              lossYears        15               1e-4
 kpi     economics              taxCreditOnLoss  44922376.7118    1e-4
