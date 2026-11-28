@@ -162,6 +162,13 @@ int AdiabaticFlash::solve(const DictPtr& dict,
     //  declared here is in J/mol, not relative (review of the valve, 11-28).
     constexpr scalar kTolJmol = 0.01;
     spec.controls.tolerance = kTolJmol;
+    //  A declared `maxOuterIter` is the (P, H) search's iteration budget: it is
+    //  validated by name (a positive whole number) and handed to the home, so
+    //  a budget of 0 is a refusal and a budget of 1 is reported NOT converged
+    //  (check_iteration_budgets (b)); undeclared, the home's own default holds.
+    if (operDict->found("maxOuterIter"))
+        spec.controls.maxIter = solver::requireIterationBudget(
+            operDict->lookupScalar("maxOuterIter"), "adiabaticFlash maxOuterIter");
     spec.controlsDeclared = true;
     //  A state the home cannot answer is reported NOT converged and the unit
     //  still publishes (the feed's own T at P_out), as the old search did:
