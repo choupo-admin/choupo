@@ -7,6 +7,6 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "Liquid-liquid flash of water + 1-butanol at 320 K, 1.013 bar -- the real miscibility gap from the cited Winkelman et al. (2009) UNIQUAC LLE fit: water-rich ~98.3 mol% water, butanol-rich ~46 mol% butanol (their Figs 1-2). See README.";
+description   "Three-phase flash (vapour + two liquids) of ethanol + benzene + water at 1.01325 bar from the three catalogue NRTL pairs: a prediction of the heterogeneous azeotrope, uncompared with a primary measurement. See README.";
 
 verbosity     3;
