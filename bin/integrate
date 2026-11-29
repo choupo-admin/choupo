@@ -280,6 +280,29 @@ def resolve_refs(repo: Path, branch: str, base: str):
     return label, br_sha, base_sha, slug
 
 
+#  Untracked REFERENCE files two gates read (check_thermo_tables,
+#  check_rrho_thermo hold the NASA transcription to the report's PDF).  They
+#  are not in git by licence hygiene, so a fresh worktree lacks them and both
+#  gates fail for a reason that has nothing to do with the branch: on
+#  2026-11-28 that cost two integrations of 80 minutes each.  Copied from the
+#  primary checkout when it has them; said aloud either way.
+SEED_REFERENCE_FILES = ("thirdParty/nasa-tp2002/NASA-TP-2002-211556.pdf",)
+
+
+def seed_reference_files(repo: Path, wt: Path):
+    for rel in SEED_REFERENCE_FILES:
+        src, dst = repo / rel, wt / rel
+        if dst.exists():
+            continue
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            say(f"[{stamp()}] seeded {rel} from the primary checkout")
+        else:
+            say(f"[{stamp()}] NOT seeded: {rel} is absent from the primary "
+                "checkout; the gates that read it will say how to fetch it")
+
+
 def prepare_worktree(repo: Path, wt: Path, slug: str, base_sha: str,
                      discard: bool = False):
     branch = f"integ/{slug}"
@@ -288,6 +311,7 @@ def prepare_worktree(repo: Path, wt: Path, slug: str, base_sha: str,
             "one)")
         git(repo, "worktree", "add", "--quiet", "-B", branch, str(wt),
             base_sha)
+        seed_reference_files(repo, wt)
         return
     #  A REUSED worktree is reset only if everything in it is ours to discard.
     common = git(wt, "rev-parse", "--path-format=absolute",
