@@ -198,6 +198,39 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "the points move.  And MIXING a recycle into the feed moves the feed "
       + "point to the other side of a curved boundary.",
   },
+  {
+    n: 7,
+    title: "From the map to the column",
+    body: "The map says which routes round a boundary exist; it does not "
+      + "say whether a column can follow one.  Two shipped tutorials "
+      + "run the engine's own columns on two of the routes, and the page "
+      + "stops where they start.\n\n"
+      + "Extractive route (tutorials/steady/distillation/"
+      + "column23_extractive_ethanol_water_glycol): 100 kmol/h of 85/15 "
+      + "ethanol and water goes to a 40-stage column, with 120 kmol/h of "
+      + "ethylene glycol, the heavy entrainer of step 6, fed near the top.  "
+      + "The same column with no glycol stops at an ethanol mole fraction of "
+      + "0.8827 at a reflux ratio of 6 (a scratch run the case's README "
+      + "reports), at the azeotrope.  With the glycol "
+      + "the ethanol distillate is 0.9986.  The glycol leaves with the water "
+      + "and a second column, 20 stages, takes the water off and returns "
+      + "the glycol; the extractive column's reboiler takes 2877 kW, a "
+      + "constant-molar-overflow value that the case's README flags.\n\n"
+      + "Pressure-swing route (column24_pressure_swing_acetone_methanol): "
+      + "the azeotrope of acetone and methanol sits at an acetone mole "
+      + "fraction of 0.773 at 1 atm and 0.390 at 10 bar on the engine's "
+      + "record, so one column at 1 atm (52 stages) and one at 10 atm "
+      + "(62 stages) each deliver a distillate on the far side of the "
+      + "other's azeotrope.  The design is Luyben's (2008); the bottoms are "
+      + "methanol at 0.99997 and acetone at 0.99897, per 100 kmol/h of "
+      + "fresh feed, and the reboiler duties, 2877 and 1468 kW, are within "
+      + "1.7 % and 6.8 % of his.  Its README gives the reasons for the rest "
+      + "of the difference.\n\n"
+      + "The third route, a heterogeneous entrainer and a decanter, is not "
+      + "yet computable on column stages (backlog item C538).  These two "
+      + "answer how the map becomes a column; they do not make this page "
+      + "a column calculation.",
+  },
 ];
 
 export const RCM_LIMITS: readonly LessonLimit[] = [
