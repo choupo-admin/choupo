@@ -83,12 +83,13 @@ struct Model
     std::string dict;
     double Tlo, Thi;
     bool pcsaft = false;
+    bool cycleAbsent = false;   // edge arm: the absent component cycles 0..n-1
 };
 
 struct Worst
 {
     double dx = 0, dT = 0, dP = 0, gd = 0, sym = 0, euler = 0, pid = 0, tid = 0,
-           defvs = 0, lnphiVs = 0;
+           defvs = 0, lnphiVs = 0, defvsLiquid = 0;
     int states = 0, skipped = 0, pseudo = 0, identityStates = 0;
 };
 
@@ -256,6 +257,17 @@ void checkStateImpl(const EquationOfState& e, bool liq, double T, double P,
         for (std::size_t i = 0; i < n; ++i) { bT[i] = ddT[i] * T; bP[i] = ddP[i] * P; }
         w.defvs = std::max({ w.defvs, relErr(dM, M), relErr(bT, aT), relErr(bP, aP) });
     }
+    //  REPORTED, not judged: the same comparison on the liquid-like states
+    //  (Z < 0.7) of a PC-SAFT package -- the figure that shows why the analytic
+    //  override exists (the default's liquid derivatives are wrong by order one).
+    if (compareDefault && gAnalytic && !pseudo && zGas < 0.7)
+    {
+        Vec dM, ddT, ddP;
+        e.EquationOfState::lnPhiDerivatives(T, P, x, liq, dM, ddT, ddP);
+        Vec bT(n), bP(n);
+        for (std::size_t i = 0; i < n; ++i) { bT[i] = ddT[i] * T; bP[i] = ddP[i] * P; }
+        w.defvsLiquid = std::max({ w.defvsLiquid, relErr(dM, M), relErr(bT, aT), relErr(bP, aP) });
+    }
 
     //  No identity holds on a pseudo-root (Z is not a root of the pressure
     //  equation): the finite-difference arm alone judges those states.
@@ -313,9 +325,11 @@ void printWorst(const std::string& tag, const Worst& w)
 {
     std::printf("RESULT %s states=%d skipped=%d pseudo=%d identityStates=%d dx=%.3e dT=%.3e "
                 "dP=%.3e gibbsDuhem=%.3e symmetry=%.3e euler=%.3e pIdentity=%.3e "
-                "tIdentity=%.3e defaultVsAnalytic=%.3e lnphiVsEngine=%.3e\n",
+                "tIdentity=%.3e defaultVsAnalytic=%.3e lnphiVsEngine=%.3e "
+                "defaultVsAnalyticLiquid=%.3e\n",
                 tag.c_str(), w.states, w.skipped, w.pseudo, w.identityStates, w.dx,
-                w.dT, w.dP, w.gd, w.sym, w.euler, w.pid, w.tid, w.defvs, w.lnphiVs);
+                w.dT, w.dP, w.gd, w.sym, w.euler, w.pid, w.tid, w.defvs, w.lnphiVs,
+                w.defvsLiquid);
 }
 } // namespace
 
@@ -348,7 +362,15 @@ int main(int argc, char** argv)
         { "PC-SAFT", { "CH4", "propane", "nButane", "nHexane" },
           "model PCSAFT; binaryInteractions ( { i CH4; j propane; kij 0.02; }"
           " { i propane; j nHexane; kij 0.01; } { i CH4; j nHexane; kij 0.04; } );",
-          200.0, 560.0, true } };
+          200.0, 560.0, true },
+        //  PC-SAFT with Wertheim association (C545 S4): ethanol and water carry
+        //  the catalogue's pcsaft blocks (2B); the two kij are ILLUSTRATIVE.
+        //  The edge arm cycles the absent component so ethanol (associating)
+        //  is at x = 0 and 1e-10 on purpose.
+        { "PC-SAFT+association", { "ethanol", "water", "nHexane", "propane" },
+          "model PCSAFT; binaryInteractions ( { i ethanol; j water; kij -0.05; }"
+          " { i ethanol; j nHexane; kij 0.03; } );",
+          290.0, 520.0, true, true } };
 
     for (const auto& m : models)
     {
@@ -391,7 +413,9 @@ int main(int argc, char** argv)
                     const double P = 1.0e5 * std::exp(std::log(0.5) + (std::log(80.0) - std::log(0.5)) * U(rng));
                     Vec x(n);
                     double sum = 0;
-                    const std::size_t absent = static_cast<std::size_t>(U(rng) * n) % n;
+                    const std::size_t absent = m.cycleAbsent
+                        ? static_cast<std::size_t>(s + liq) % n
+                        : static_cast<std::size_t>(U(rng) * n) % n;
                     for (std::size_t i = 0; i < n; ++i)
                     {
                         x[i] = (i == absent) ? 0.0 : -std::log(1.0 - U(rng) * 0.999);
@@ -428,9 +452,13 @@ int main(int argc, char** argv)
                     const double T = m.Tlo + (m.Thi - m.Tlo) * U(rng);
                     const double P = 1.0e5 * std::exp(std::log(0.5) + (std::log(80.0) - std::log(0.5)) * U(rng));
                     checkState(*e1, liq == 1, T, P, Vec{ 1.0 }, w, false);
-                    Vec M, dT, dP;
-                    e1->lnPhiDerivatives(T, P, Vec{ 1.0 }, liq == 1, M, dT, dP);
-                    w.gd = std::max(w.gd, std::fabs(M[0]));
+                    try
+                    {
+                        Vec M, dT, dP;
+                        e1->lnPhiDerivatives(T, P, Vec{ 1.0 }, liq == 1, M, dT, dP);
+                        w.gd = std::max(w.gd, std::fabs(M[0]));
+                    }
+                    catch (const std::exception&) { }   // counted by checkState above
                 }
             printWorst(m.name + " n=1", w);
         }

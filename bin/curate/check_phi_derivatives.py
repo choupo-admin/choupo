@@ -103,16 +103,16 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    models = ("SRK", "PR", "PR+MathiasCopeman+translation", "PC-SAFT")
+    models = ("SRK", "PR", "PR+MathiasCopeman+translation", "PC-SAFT", "PC-SAFT+association")
     wanted = [f"{m} {root_} random" for m in models for root_ in ("vapour", "liquid")]
     wanted += [f"{m} {e}" for m in models for e in ("x_i=0", "x_i=1e-10", "n=1")]
     for key in wanted:
         if key not in rows:
             failures.append(f"{key}: the probe printed no row (vacuous)")
-    summary = {}
+    summary, liquidDefault = {}, {}
     for key, v in rows.items():
         tag = key.split()[0]
-        pc = tag == "PC-SAFT"
+        pc = tag.startswith("PC-SAFT")
         limits = LIMITS_PCSAFT if pc else LIMITS
         if key.endswith("random"):
             if v["states"] < 0.85 * N_STATES:
@@ -126,12 +126,16 @@ def main():
         bad = [f"{k} {v[k]:.2e} >= {limits[k]:.0e}" for k in limits if not v[k] < limits[k]]
         if bad:
             failures.append(f"{key}: " + "; ".join(bad))
+        if pc:
+            liquidDefault[tag] = max(liquidDefault.get(tag, 0.0), v.get("defaultVsAnalyticLiquid", 0.0))
         w = summary.setdefault(tag, dict.fromkeys(LIMITS, 0.0))
         for k in LIMITS:
             w[k] = max(w[k], v[k])
     lines = [f"{t}: dx {w['dx']:.1e}, dT {w['dT']:.1e}, dP {w['dP']:.1e}, Gibbs-Duhem {w['gibbsDuhem']:.1e}, "
              f"symmetry {w['symmetry']:.1e}, P identity {w['pIdentity']:.1e}, T identity {w['tIdentity']:.1e}, "
-             f"default-vs-analytic {w['defaultVsAnalytic']:.1e}" for t, w in summary.items()]
+             f"default-vs-analytic {w['defaultVsAnalytic']:.1e}"
+             + (f" (liquid states, reported: {liquidDefault[t]:.1e})" if t in liquidDefault else "")
+             for t, w in summary.items()]
     return gatekit.verdict("check_phi_derivatives", failures,
                            "cubic analytic d ln phi/dn, dT, dP (SRK, PR, PR+Mathias-Copeman+translation, both roots, "
                            f"{N_STATES} seeded states per model and root) equal 4th-order central FD of the engine's ln phi, "

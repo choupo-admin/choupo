@@ -337,13 +337,19 @@ finite-difference default (mole numbers perturbed), announced once per run as
 column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;
 gate `check_phi_derivatives`.
 
-**Analytic d ln phi for PC-SAFT (C545 slice S3).**  PC-SAFT hard chain +
-dispersion (no associating component) overrides `lnPhiDerivatives` through a
+**Analytic d ln phi for PC-SAFT (C545 slices S3, S4).**  PC-SAFT hard chain +
+dispersion + Wertheim association overrides `lnPhiDerivatives` through a
 private Helmholtz density `Phi(T, rho_i) = rho a_res/(NkT)` with its gradient and
 Hessian in the partial densities (`PCSAFT::helmholtzDensity`), then the implicit
-density step: `M_ik = rho Phi_ik + 1 - p_i p_k/s`.  A package with an associating
-component returns `hasAnalyticPhiDerivatives() == false` and keeps the finite
-difference default.  `PCSAFT::lnPhiAnalytic` is the analytic first derivative
+density step: `M_ik = rho Phi_ik + 1 - p_i p_k/s`.  The association term (2B and
+4C by the same formulas, `PCSAFT::assocDensity`) is Michelsen's Q function with the
+site fractions X of the engine's own fixed point (`aAssoc`): first derivatives are
+explicit, the second need one dense 2n x 2n solve (`solver::luFactor`) written on
+the closure divided by `rho_i n_i`, so it stays non-singular at `x_i = 0`.
+`hasAnalyticPhiDerivatives()` is true for every PC-SAFT package.  Against the
+finite-difference default in a LIQUID the associating package differs by 0.77 (the
+default differences a noisy numeric ln phi; the reason the override exists).
+`PCSAFT::lnPhiAnalytic` is the analytic first derivative
 (`Phi_i - ln Z`), the gate's handle: the engine's numeric ln phi is noise-limited
 (about 1e-6), so the gate differences the analytic one.  `phi`, `Z`, `H_residual`
 are unchanged.  Theory Guide `sec:pcsaftPhiDerivatives`.

@@ -12593,16 +12593,15 @@ fractions and the closed-form oracle echoed at verbosity~3).
 
 \subsection{Analytic derivatives of $\ln\varphi$ for PC-SAFT}\label{sec:pcsaftPhiDerivatives}
 % Written 2026-11-29 against src/thermo/equationOfState/PCSAFT.cpp
-% (helmholtzDensity, lnPhiDerivatives, lnPhiAnalytic), EquationOfState.H and
-% DEV.md 4c C545 slice S3; the gate is bin/curate/check_phi_derivatives.py.
+% (helmholtzDensity, assocDensity, lnPhiDerivatives, lnPhiAnalytic), EquationOfState.H and
+% DEV.md 4c C545 slices S3 and S4; the gate is bin/curate/check_phi_derivatives.py.
 
 The Newton solvers that consume $M_{ik}=N\,\partial\ln\varphi_i/\partial n_k$,
 $\partial\ln\varphi_i/\partial T$ and $\partial\ln\varphi_i/\partial P$ (the
 convention, the identities and the finite-difference default are those of
 Section~\ref{sec:cubicPhiDerivatives}) get them analytically from PC-SAFT for the
-hard chain and the dispersion term.  A package with an associating component keeps
-the finite-difference default (\code{hasAnalyticPhiDerivatives()} is false for it;
-Wertheim's term is a later slice).  \code{phi}, \code{Z} and \code{H\_residual} are
+hard chain, the dispersion term and Wertheim's association term (2B and 4C), so
+\code{hasAnalyticPhiDerivatives()} is true for every PC-SAFT package.  \code{phi}, \code{Z} and \code{H\_residual} are
 not touched: no PC-SAFT case prints differently.
 
 \paragraph{The Helmholtz density.}  The natural variables of the model are the
@@ -12664,6 +12663,45 @@ nine partials of $g_{hs}=1/(1-\zeta_3)+3t/(1-\zeta_3)^2+2t^2/(1-\zeta_3)^3$,
 $t=\delta\zeta_2$, in $(\zeta_2,\zeta_3,\delta)$; its Hessian carries the
 $\zeta_2\zeta_3$ cross term.
 
+\paragraph{Association: the $Q$ function and one $2n\times2n$ solve.}
+With $a^D_i=n^D_iX^D_i$, $a^A_i=n^A_iX^A_i$ ($n^D_i$, $n^A_i$ the donor and
+acceptor site counts: 1 and 1 for 2B, 2 and 2 for 4C) and
+$W_{ij}=a^D_ia^A_j+a^A_ia^D_j$, Michelsen's function of the site fractions is
+\begin{equation}
+   Q=\sum_i\rho_i\Bigl[n^D_i\bigl(\ln X^D_i-X^D_i+1\bigr)+n^A_i\bigl(\ln X^A_i-X^A_i+1\bigr)\Bigr]
+     -\frac12\sum_{ij}\rho_i\rho_jW_{ij}\Delta_{ij}\,,
+   \label{eq:psd-Q}
+\end{equation}
+with $\Delta_{ij}=c_{ij}\,g_{ij}\,(e^{\varepsilon^{AB}_{ij}/T}-1)$ and
+$g_{ij}=g_{hs}(\zeta_2,\zeta_3,\delta_{ij})$, $\delta_{ij}=d_id_j/(d_i+d_j)$ (the
+engine's association strength, Wolbach--Sandler cross rules).  At the fixed point of
+the engine ($\partial Q/\partial X=0$) $Q=\rho\,a^{assoc}$, so the first derivatives
+are explicit, $\Phi_k=Q_k$ with $X$ held:
+$Q_k=e_k-\sum_j\rho_jW_{kj}\Delta_{kj}-\tfrac12\sum_{ij}\rho_i\rho_jW_{ij}\Delta_{ij,k}$,
+$e_k=n^D_k(\ln X^D_k-X^D_k+1)+n^A_k(\ln X^A_k-X^A_k+1)$.  The second derivatives need
+the response of $X$ to $\rho_l$ and $T$.  The closure is written divided by
+$\rho_in_i$,
+\begin{equation}
+   G^D_i=\frac1{X^D_i}-1-\sum_j\rho_ja^A_j\Delta_{ij}=0\,,\qquad
+   G^A_i:\ D\leftrightarrow A\,,
+   \label{eq:psd-G}
+\end{equation}
+so that $\partial G^D_i/\partial X^D_i=-1/(X^D_i)^2$,
+$\partial G^D_i/\partial X^A_j=-\rho_jn^A_j\Delta_{ij}$, and one dense
+$2n\times2n$ matrix is factored once (\code{solver::luFactor}) and solved against
+$n+1$ right-hand sides, $X_\lambda=-(\partial G/\partial X)^{-1}\partial G/\partial\lambda$,
+for $\lambda=\rho_1,\dots,\rho_n,T$.  Then
+$\Phi_{k\lambda}=Q_{k\lambda}+\sum_m Q_{k,X_m}X_{m,\lambda}$ with
+$Q_{k,X_m}=\rho_in_i\,\partial G_m/\partial\rho_k$ (the weights $\rho_in_i$ carry the
+division back).  Writing the system on $G$ and not on $Q_{XX}$ is deliberate:
+$Q_{XX}$ is singular when some $\rho_i=0$, $\partial G/\partial X$ is not, and a
+non-associating component carries $X=1$ and a $-1$ diagonal with no special case.  The
+fourth-rank tensor $\Delta_{ij,kl}$ is never formed: it contracts to three scalars
+($\sum\rho_i\rho_jW_{ij}c_{ij}E_{ij}\,g_{22},g_{23},g_{33}$) times outer products of
+$\zeta_{2,k}$ and $\zeta_{3,k}$.  With the associating component at $x_i=0$ the
+column of its mole number equals a one-sided finite difference to $5\times10^{-7}$
+(Gibbs--Duhem $10^{-15}$): nothing divides by $x_i$.
+
 \paragraph{Why the gate compares against the analytic first derivative.}
 The engine's own $\ln\varphi$ is a numerical derivative of $a^{res}$ at fixed
 volume minus $\ln Z_c$ with a numerical $Z_c$ (a difference of two numbers of
@@ -12681,14 +12719,18 @@ numerical $H^R$ at $2\times10^{-6}$ (measured $2\times10^{-9}$).  They are blind
 wrong kernel Hessian that respects homogeneity: the sabotages \emph{chainCross}
 (the $\zeta_2\zeta_3$ cross term dropped) and \emph{dispMixed} (the $A_1$--$\zeta$
 mixed block dropped) pass every identity and fail only the finite-difference arm
-by $0.3$ to $0.7$, which is why that arm cannot be dropped.  The base-class
+by $0.3$ to $0.7$, which is why that arm cannot be dropped.  The same holds for the
+association: the sabotage \emph{assocImplicit} (the $X$-response term dropped) passes
+every identity and fails the finite-difference arm of the associating package by
+$2$ (ethanol 2B, water 2B, $n$-hexane, propane; 200 states per root).  The base-class
 finite-difference default, which differences the noisy numerical $\ln\varphi$, agrees
-with the analytic result to $1.4\times10^{-2}$ in a gas and is wrong by order one in a
-liquid: the reason the override exists.
+with the analytic result to $1.4\times10^{-2}$ in a gas ($1.1\times10^{-2}$ for the
+associating package) and is wrong by order one in a liquid ($0.91$ and $0.77$): the
+reason the override exists.
 
 \paragraph{Validity and source.}  Hard chain and dispersion of Gross and Sadowski
-(2001), as implemented in \code{PCSAFT::aRes}; no association, polar or ion
-term.  The $k_{ij}$ are constant in $T$.  The derivation is the standard
+(2001) and Wertheim association (2B, 4C) as implemented in \code{PCSAFT::aRes} and
+\code{PCSAFT::aAssoc}; no polar or ion term.  The $k_{ij}$ are constant in $T$.  The derivation is the standard
 residual-Helmholtz route (Michelsen and Mollerup, \emph{Thermodynamic Models:
 Fundamentals and Computational Aspects}, Ch.~2), written in partial densities.
 

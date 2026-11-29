@@ -246,10 +246,10 @@ public:
     //  at the density solveDensity returns for the root asked (a pseudo-root
     //  is the other branch's density, priced as the cubics price theirs: the
     //  formulas hold at whatever density solves P(rho) = P).  Hard chain +
-    //  dispersion only: a package with an associating component keeps the
-    //  finite-difference default (slice S4 adds Wertheim).  phi, Z and
+    //  dispersion + Wertheim association (slice S4: Michelsen's Q function,
+    //  X from the aAssoc fixed point, one 2n x 2n solve).  phi, Z and
     //  H_residual are NOT touched: no PC-SAFT case moves.
-    bool hasAnalyticPhiDerivatives() const override { return !hasAssoc_; }
+    bool hasAnalyticPhiDerivatives() const override { return true; }
     void lnPhiDerivatives(scalar T_K, scalar P_Pa, const sVector& y,
                           bool liquidRoot, sVector& dlnphi_dn,
                           sVector& dlnphi_dT,
@@ -281,7 +281,7 @@ private:
     //  partial number densities r_i = rho x_i [1/m^3] and T, with its
     //  derivatives: order 1 fills Phi, Phi_i; order 2 adds Phi_ij (n*n,
     //  row-major, m^3), Phi_T and Phi_iT.  Hard sphere + hard chain +
-    //  dispersion; throws when the package associates (slice S4).
+    //  dispersion and, when the package associates, Wertheim (assocDensity).
     struct HelmholtzDensity
     {
         scalar  Phi = 0.0;
@@ -290,6 +290,13 @@ private:
     };
     void helmholtzDensity(scalar T, const sVector& r, int order,
                           HelmholtzDensity& out) const;
+    void assocDensity(scalar T, const sVector& r, int order,
+                      const sVector& d, const sVector& dp,
+                      const std::array<scalar, 4>& z,
+                      const std::array<scalar, 4>& zT,
+                      const std::array<sVector, 4>& Zi,
+                      const std::array<sVector, 4>& ZiT,
+                      HelmholtzDensity& out) const;
 
     // One body for both roots (C410): H^R / S^R at the root named.
     scalar H_residualAt(scalar T_K, scalar P_Pa, const sVector& y, bool liquid) const;

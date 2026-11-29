@@ -15,6 +15,7 @@
 
 #include "core/Constants.H"
 #include "core/Dictionary.H"
+#include "solver/LU.H"
 
 #include <algorithm>
 #include <array>
@@ -827,11 +828,6 @@ Arr6 prodRule(const Arr6& a, const Arr6& b)
 void PCSAFT::helmholtzDensity(scalar T, const sVector& r, int order,
                               HelmholtzDensity& out) const
 {
-    if (hasAssoc_)
-        throw std::runtime_error("PCSAFT: the analytic Helmholtz-density"
-            " derivatives cover hard chain + dispersion; an associating"
-            " package uses the finite-difference default (slice S4 adds"
-            " Wertheim)");
     const std::size_t n = n_;
     const scalar c6 = 6.0 / PI;
 
@@ -1026,7 +1022,11 @@ void PCSAFT::helmholtzDensity(scalar T, const sVector& r, int order,
         for (int a = 0; a < 7; ++a) v += Pu[a]*Ui[a][i];
         out.Phi_i[i] = v + (1.0 - m_[i])*L[i] + cL2*Zi[2][i] + cL3*Zi[3][i];
     }
-    if (order < 2) return;
+    if (order < 2)
+    {
+        if (hasAssoc_) assocDensity(T, r, 1, d, dp, z, zT, Zi, ZiT, out);
+        return;
+    }
 
     // ---- second order: Phi_ij, Phi_T, Phi_iT ----
     for (int a = 0; a < 3; ++a)
@@ -1112,6 +1112,189 @@ void PCSAFT::helmholtzDensity(scalar T, const sVector& r, int order,
         out.Phi_iT[i] += (1.0 - m_[i])*LT[i] + cA*Zi[2][i] + cL2*ZiT[2][i]
                        + cB*Zi[3][i] + cL3*ZiT[3][i];
     }
+    if (hasAssoc_) assocDensity(T, r, 2, d, dp, z, zT, Zi, ZiT, out);
+}
+
+//  Wertheim association in the Helmholtz density (C545 slice S4; Theory Guide
+//  sec:pcsaftPhiDerivatives).  Michelsen's Q function with the site fractions
+//  X from the engine's own fixed point (aAssoc):
+//      Q = sum_i r_i [nD_i (ln XD_i - XD_i + 1) + nA_i (ln XA_i - XA_i + 1)]
+//          - (1/2) sum_ij r_i r_j W_ij Delta_ij ,  W_ij = aD_i aA_j + aA_i aD_j,
+//  aD = nD XD, aA = nA XA.  At the closure dQ/dX = 0 and Q = rho a_assoc, so
+//  the first derivatives are explicit (X held) and the second need ONE dense
+//  2n x 2n solve, written on the closure divided by r_i n_i
+//  (G_Di = 1/XD_i - 1 - sum_j r_j aA_j Delta_ij), non-singular at r_i = 0.
+//  Delta_ij = cD_ij g_ij expm1(eps_ij/T): the n^4 tensor Delta_ij,kl is never
+//  formed (it contracts to scalars times outer products of zeta2,k and zeta3,k).
+//  Adds to out.Phi, Phi_i (order 1) and Phi_ij, Phi_T, Phi_iT (order 2).
+void PCSAFT::assocDensity(scalar T, const sVector& r, int order,
+                          const sVector& d, const sVector& dp,
+                          const std::array<scalar, 4>& z,
+                          const std::array<scalar, 4>& zT,
+                          const std::array<sVector, 4>& Zi,
+                          const std::array<sVector, 4>& ZiT,
+                          HelmholtzDensity& out) const
+{
+    const std::size_t n = n_;
+    scalar rho = 0.0;
+    for (std::size_t i = 0; i < n; ++i) rho += r[i];
+    sVector x(n);
+    for (std::size_t i = 0; i < n; ++i) x[i] = r[i] / rho;
+    std::vector<scalar> XD, XA;
+    aAssoc(T, rho, x, &XD, &XA);                    // converged or throws
+
+    auto on = [&](std::size_t i) { return nD_[i] || nA_[i]; };
+    sVector aD(n), aA(n), ek(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        aD[i] = nD_[i] * XD[i];
+        aA[i] = nA_[i] * XA[i];
+        if (on(i))
+            ek[i] = nD_[i] * (std::log(XD[i]) - XD[i] + 1.0)
+                  + nA_[i] * (std::log(XA[i]) - XA[i] + 1.0);
+    }
+
+    //  pair tables: cD E (Delta/g), E, E', g and partials, d_ij and its T-slope
+    const std::size_t nn = n * n;
+    sVector cDE(nn, 0.0), cD(nn, 0.0), E(nn, 0.0), Ep(nn, 0.0), dijT(nn, 0.0);
+    sVector Dl(nn, 0.0), W(nn, 0.0), rW(nn, 0.0);
+    std::vector<GHs> gg(nn, GHs{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0});
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const std::size_t ij = i*n + j;
+            W[ij]  = aD[i]*aA[j] + aA[i]*aD[j];
+            rW[ij] = r[i]*r[j]*W[ij];
+            if (!on(i) || !on(j)) continue;
+            const scalar dsum = d[i] + d[j];
+            const scalar dij = d[i]*d[j] / dsum;
+            dijT[ij] = (dp[i]*d[j]*d[j] + d[i]*d[i]*dp[j]) / (dsum*dsum);
+            gg[ij] = gHs(z[2], z[3], dij);
+            const scalar sij = 0.5 * (sigma_[i] + sigma_[j]);
+            const scalar eps = 0.5 * (epsABK_[i] + epsABK_[j]);
+            const scalar kap = std::sqrt(kappaAB_[i] * kappaAB_[j])
+                * std::pow(std::sqrt(sigma_[i]*sigma_[j]) / sij, 3);
+            cD[ij]  = sij*sij*sij * kap;
+            E[ij]   = std::expm1(eps / T);
+            Ep[ij]  = -(eps / (T*T)) * std::exp(eps / T);
+            cDE[ij] = cD[ij] * E[ij];
+            Dl[ij]  = cDE[ij] * gg[ij].g;
+        }
+
+    // ---- first order ----
+    scalar Q = 0.0, A2 = 0.0, A3 = 0.0;             // A2 = sum rW cDE g2, A3 likewise
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        Q += r[i]*ek[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const std::size_t ij = i*n + j;
+            Q  -= 0.5*rW[ij]*Dl[ij];
+            A2 += rW[ij]*cDE[ij]*gg[ij].g2;
+            A3 += rW[ij]*cDE[ij]*gg[ij].g3;
+        }
+    }
+    out.Phi += Q;
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        scalar s = 0.0;
+        for (std::size_t j = 0; j < n; ++j) s += W[k*n+j]*Dl[k*n+j]*r[j];
+        out.Phi_i[k] += ek[k] - s - 0.5*(A2*Zi[2][k] + A3*Zi[3][k]);
+    }
+    if (order < 2) return;
+
+    // ---- second order, X held ----
+    scalar S22 = 0.0, S23 = 0.0, S33 = 0.0;
+    scalar Sa = 0.0, Sb = 0.0, S2p = 0.0, S3p = 0.0, QT = 0.0;
+    sVector B2(n, 0.0), B3(n, 0.0), C2(n, 0.0), C3(n, 0.0);   // C: dG_D rows
+    sVector F2(n, 0.0), F3(n, 0.0);                            // F: dG_A rows
+    sVector DT(nn, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const std::size_t ij = i*n + j;
+            const GHs& g = gg[ij];
+            const scalar w = rW[ij]*cDE[ij];
+            S22 += w*g.g22;  S23 += w*g.g23;  S33 += w*g.g33;
+            const scalar gT = g.g2*zT[2] + g.g3*zT[3] + g.gd*dijT[ij];
+            const scalar ga = g.g22*zT[2] + g.g23*zT[3] + g.g2d*dijT[ij];
+            const scalar gb = g.g23*zT[2] + g.g33*zT[3] + g.g3d*dijT[ij];
+            Sa += w*ga;  Sb += w*gb;
+            S2p += rW[ij]*cD[ij]*Ep[ij]*g.g2;
+            S3p += rW[ij]*cD[ij]*Ep[ij]*g.g3;
+            DT[ij] = cD[ij]*(gT*E[ij] + g.g*Ep[ij]);
+            QT -= 0.5*rW[ij]*DT[ij];
+            const scalar wk = r[j]*W[ij]*cDE[ij];            // row i, sum over j
+            B2[i] += wk*g.g2;  B3[i] += wk*g.g3;
+            C2[i] += r[j]*aA[j]*cDE[ij]*g.g2;  C3[i] += r[j]*aA[j]*cDE[ij]*g.g3;
+            F2[i] += r[j]*aD[j]*cDE[ij]*g.g2;  F3[i] += r[j]*aD[j]*cDE[ij]*g.g3;
+        }
+
+    sVector Qkl(nn), QkT(n);
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        for (std::size_t l = 0; l < n; ++l)
+            Qkl[k*n+l] = -W[k*n+l]*Dl[k*n+l]
+                - (B2[k]*Zi[2][l] + B3[k]*Zi[3][l])
+                - (B2[l]*Zi[2][k] + B3[l]*Zi[3][k])
+                - 0.5*(S22*Zi[2][k]*Zi[2][l]
+                       + S23*(Zi[2][k]*Zi[3][l] + Zi[3][k]*Zi[2][l])
+                       + S33*Zi[3][k]*Zi[3][l]);
+        scalar s = 0.0;
+        for (std::size_t j = 0; j < n; ++j) s += W[k*n+j]*DT[k*n+j]*r[j];
+        QkT[k] = -s - 0.5*(Sa*Zi[2][k] + Sb*Zi[3][k] + A2*ZiT[2][k]
+                           + A3*ZiT[3][k] + S2p*Zi[2][k] + S3p*Zi[3][k]);
+    }
+
+    // ---- implicit step: dG/dX (2n x 2n), dG/d r_k, dG/dT ----
+    const std::size_t m = 2*n;
+    std::vector<sVector> J(m, sVector(m, 0.0));
+    std::vector<sVector> Gk(m, sVector(n, 0.0));     // dG_a / d r_k
+    sVector GT(m, 0.0), wgt(m);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        J[i][i]     = -1.0/(XD[i]*XD[i]);
+        J[n+i][n+i] = -1.0/(XA[i]*XA[i]);
+        wgt[i] = r[i]*nD_[i];  wgt[n+i] = r[i]*nA_[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            J[i][n+j] = -Dl[i*n+j]*r[j]*nA_[j];
+            J[n+i][j] = -Dl[i*n+j]*r[j]*nD_[j];
+            GT[i]   -= DT[i*n+j]*r[j]*aA[j];
+            GT[n+i] -= DT[i*n+j]*r[j]*aD[j];
+        }
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            Gk[i][k]   = -Dl[i*n+k]*aA[k] - (C2[i]*Zi[2][k] + C3[i]*Zi[3][k]);
+            Gk[n+i][k] = -Dl[i*n+k]*aD[k] - (F2[i]*Zi[2][k] + F3[i]*Zi[3][k]);
+        }
+    }
+    std::vector<std::size_t> piv;
+    solver::luFactor(J, piv);
+    std::vector<sVector> Xk(n);                      // dX/d r_k
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        sVector b(m);
+        for (std::size_t a = 0; a < m; ++a) b[a] = -Gk[a][k];
+        Xk[k] = solver::luSolve(J, piv, b);
+    }
+    sVector bT(m);
+    for (std::size_t a = 0; a < m; ++a) bT[a] = -GT[a];
+    const sVector XT = solver::luSolve(J, piv, bT);
+
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        for (std::size_t l = 0; l < n; ++l)
+        {
+            scalar v = Qkl[k*n+l];
+            for (std::size_t a = 0; a < m; ++a) v += wgt[a]*Gk[a][k]*Xk[l][a];
+            out.Phi_ij[k*n+l] += v;
+        }
+        scalar v = QkT[k];
+        for (std::size_t a = 0; a < m; ++a) v += wgt[a]*Gk[a][k]*XT[a];
+        out.Phi_iT[k] += v;
+    }
+    out.Phi_T += QT;
 }
 
 sVector PCSAFT::lnPhiAnalytic(scalar T, scalar P, const sVector& y,
@@ -1162,12 +1345,6 @@ void PCSAFT::lnPhiDerivatives(scalar T, scalar P, const sVector& y,
                               bool liquidRoot, sVector& dlnphi_dn,
                               sVector& dlnphi_dT, sVector& dlnphi_dP) const
 {
-    if (hasAssoc_)
-    {
-        EquationOfState::lnPhiDerivatives(T, P, y, liquidRoot, dlnphi_dn,
-                                          dlnphi_dT, dlnphi_dP);
-        return;
-    }
     sVector x = y;
     scalar sum = 0.0;
     for (auto v : x) sum += v;

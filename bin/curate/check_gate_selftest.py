@@ -476,6 +476,20 @@ SOURCE_SABOTAGES = [
                "the per-component finite-difference arm does.",
     },
     {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/assoc-implicit-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "            for (std::size_t a = 0; a < m; ++a) v += wgt[a]*Gk[a][k]*Xk[l][a];",
+        "replace": "            for (std::size_t a = 0; a < m; ++a) v += 0.0*wgt[a]*Gk[a][k]*Xk[l][a];",
+        "why": "C545 design sabotage `assocImplicit`: the implicit-step term (the site "
+               "fractions' own response to a density change, one 2n x 2n solve) dropped "
+               "from the association Hessian.  Gibbs-Duhem, symmetry and the sum "
+               "identities are BLIND to it (the error is symmetric and respects "
+               "homogeneity in the explicit part); only the per-component finite "
+               "difference of the analytic first derivative can fail, and only on the "
+               "associating package.",
+    },
+    {
         "gate": "check_density_pilot.py",
         "kind": "source/unit-keeps-its-own-number",
         "file": "src/unitOperations/rotating/Pump.cpp",
