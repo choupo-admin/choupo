@@ -6525,7 +6525,8 @@ $\tau'_{ij}=-b_{ij}/T^2$ and $G'_{ij}=-\alpha_{ij}\tau'_{ij}G_{ij}$,
 \end{align}
 The interface is \code{ActivityModel::lnGammaDerivatives} (convention in
 \file{ActivityModel.H}).  NRTL overrides it with
-\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}; every other model inherits
+\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}, as do UNIQUAC, Wilson, UNIFAC and
+UNIFAC-Dortmund below; every other model inherits
 the \emph{finite-difference fallback} --- central differences of the model's
 own $\gamma(T,x)$ perturbing the mole numbers, one-sided where $x_j\approx0$ --- announced once per run as
 ``finite-difference derivatives for $\langle$model$\rangle$'', so no model
@@ -6589,6 +6590,85 @@ $A_{ij}$ is constant in $T$ in the implementation, and $\Lambda'=0$ on the
 diagonal and on ideal-defaulted pairs; a sum over $k$ skips $S_k\le0$ as
 \code{Wilson::gamma()} does.  Source: Wilson \cite{Wilson}, differentiated
 here.  The same gate covers it.
+
+\paragraph{Analytic derivatives of $\ln\gamma$: UNIFAC.}\label{sec:unifacDerivatives}
+\code{UNIFAC::lnGammaDerivatives} writes the model of Section~\ref{sec:unifac}
+in component-level arrays and differentiates those, so the cost is
+$O(N G^2)$ to build and $O(N^2G)$ for the matrix ($N$ components, $G$ subgroups),
+and neither \code{gamma()} nor the $O(G^3)$ group routine is called.  With
+$e_{ip}=\nu_{ip}Q_p$ (so $q_i=\sum_pe_{ip}$), $a_{in}=\sum_pe_{ip}\Psi_{pn}$,
+$S_q=\sum_jq_jx_j$, $\theta_n=\sum_jx_je_{jn}/S_q$ and
+$E_n=\sum_m\theta_m\Psi_{mn}=\sum_jx_ja_{jn}/S_q$, the residual part of the
+code is
+$\ln\gamma^R_i=q_i-\sum_pe_{ip}\ln E_p-\sum_n\theta_na_{in}/E_n-\mathrm{ref}_i$,
+and the pure-component reference of the code's loop has the closed form
+\begin{equation}
+ \mathrm{ref}_i=\sum_p\nu_{ip}\ln\Gamma_p^{(i)}=-\sum_pe_{ip}\ln\frac{a_{ip}}{q_i},
+ \label{eq:unifac-ref}
+\end{equation}
+because $\theta^{(i)}_n=e_{in}/q_i$ and $E^{(i)}_n=a_{in}/q_i$ (the $1$ and the
+$s_2$ sum cancel); it depends on $T$ only and equals the loop to
+$2\times10^{-16}$.  The mole-number form of the interface is
+$M_{ik}=N\,\partial\ln\gamma_i/\partial n_k=\partial_{x_k}f-\sum_jx_j\partial_{x_j}f$:
+the second term (the homogeneity correction) vanishes for the residual part,
+which is of degree $0$ in $x$, but not for $\ln(r_i/S_r)$ of the combinatorial
+part.  With $V_k=r_k/S_r$, $F_k=q_k/S_q$, $S_l=\sum_jl_jx_j$ and
+$l_k=\tfrac z2(r_k-q_k)-(r_k-1)$:
+\begin{align}
+ M_{ik}&=\underbrace{1-V_k+\tfrac z2\,q_i(V_k-F_k)-V_i\,(l_k-V_kS_l)}_{\text{combinatorial}}\nonumber\\
+ &\quad+\frac1{S_q}\Bigl[q_iq_k-\sum_n\frac{e_{in}a_{kn}+e_{kn}a_{in}}{E_n}
+ +\sum_n\frac{\theta_na_{in}a_{kn}}{E_n^{2}}\Bigr],
+ \label{eq:unifac-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=-\sum_p\frac{e_{ip}E'_p}{E_p}
+ -\sum_n\frac{\theta_na'_{in}}{E_n}+\sum_n\frac{\theta_na_{in}E'_n}{E_n^{2}}
+ +\sum_{p:\,e_{ip}>0}\frac{e_{ip}a'_{ip}}{a_{ip}},
+ \label{eq:unifac-dlng-dT}
+\end{align}
+where $a'_{in}=\sum_pe_{ip}\Psi'_{pn}$, $E'_n=\sum_jx_ja'_{jn}/S_q$ and
+$\Psi'_{mn}=\Psi_{mn}\,a_{mn}/T^2$ ($0$ inside a main group).  The leading $1$ of
+the combinatorial bracket is the homogeneity term, the last line of
+\eqref{eq:unifac-dlng-dT} is $-\partial\,\mathrm{ref}_i/\partial T$, and the
+combinatorial part has no $T$.  The matrix is symmetric by construction of the
+residual bracket; the combinatorial one is symmetric because of the form of
+$l_k$.  The guards of \code{UNIFAC::gamma()} are kept: all zero when no
+component has a surface ($S_r$ or $S_q\le0$), the combinatorial row skipped for
+$r_i$ or $q_i\le0$, and no division by $a_{ip}$ where $e_{ip}=0$.
+
+\emph{Caveat, a known defect of the model as implemented, not of the
+derivative.}  A component authorised to carry no groups has $r=q=0$,
+$l=1$ and $\gamma$ pinned at $1$ in \code{UNIFAC::gamma()}, yet it enters
+$S_l$ and, through $x$, the others' combinatorial part.  Its row of
+\eqref{eq:unifac-dlng-dn} is zero, its \emph{column} is not, and the derivative
+matches the finite difference of the model as implemented; but such a model
+violates Gibbs--Duhem and symmetry (they hold for every system whose
+components all have groups).  The gate
+\file{check\_activity\_model\_derivatives} therefore contains no such system.
+Source: Fredenslund, Jones and Prausnitz \cite{Fredenslund1975},
+differentiated here; validity as for the model.  The gate compares every entry
+with a fourth-order central difference at 200 random $(T,x)$ on
+acetone/\emph{n}-hexane, ethanol/water/benzene and a five-component system,
+and checks Euler, Gibbs--Duhem and symmetry to $10^{-10}$.
+
+\paragraph{Analytic derivatives of $\ln\gamma$: UNIFAC-Dortmund.}\label{sec:unifacDortmundDerivatives}
+\code{UNIFACDortmund::lnGammaDerivatives} has the same residual part
+\eqref{eq:unifac-ref}, the residual bracket of \eqref{eq:unifac-dlng-dn} and
+\eqref{eq:unifac-dlng-dT} (the group-residual code is identical) with
+$\Psi_{mn}=\exp[-(a_{mn}+b_{mn}T+c_{mn}T^2)/T]$, hence
+$\Psi'_{mn}=\Psi_{mn}(a_{mn}/T^2-c_{mn})$: $b_{mn}$ drops out, $c_{mn}$ does
+not.  The combinatorial part of Section~\ref{sec:unifac-dortmund} uses
+$V'_k=r_k^{3/4}/S_{34}$ with $S_{34}=\sum_jr_j^{3/4}x_j$ beside the $V_k$, $F_k$
+of the original; the same homogeneity rule gives
+\begin{equation}
+ M^C_{ik}=(1-V'_i)(1-V'_k)-\tfrac z2\,S_q\,(F_i-V_i)(F_k-V_k),
+ \label{eq:unifacDortmund-dlng-dn-comb}
+\end{equation}
+with $z/2=5$ as in the code, added to the residual bracket.  It is symmetric by
+inspection.  There is no groupless branch (a component without groups is refused
+at construction).  Replacing $r^{3/4}$ by $r$ in $V'$ gives the exact
+derivative of a different, consistent model: Gibbs--Duhem, Euler and symmetry
+all still hold, so only the finite-difference arm of the gate can see it.
+Source: Gmehling, Li and Schiller \cite{Gmehling1993}, differentiated here.  The
+same gate covers it.
 
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid

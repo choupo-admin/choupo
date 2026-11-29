@@ -71,6 +71,12 @@ public:
     sVector gamma(scalar T_K, const sVector& x) const override;
     const std::string& modelName() const override { return name_; }
 
+    //  Analytic M_ik = N d ln gamma_i / d n_k and d ln gamma_i / dT (C545,
+    //  Theory Guide sec:unifacDortmundDerivatives).
+    bool hasAnalyticDerivatives() const override { return true; }
+    void lnGammaDerivatives(scalar T_K, const sVector& x,
+                            sVector& dlng_dn, sVector& dlng_dT) const override;
+
 private:
     // ln Gamma_k for a group composition X at the temperature whose Psi
     // matrix (row-major G x G) is `psi`.
@@ -79,6 +85,9 @@ private:
 
     // Psi(m,k) = exp(-(a + b T + c T^2)/T), built once per gamma() call.
     std::vector<double> psiMatrix(scalar T) const;
+
+    // dPsi(m,k)/dT at one T, row-major, from the same a (and c) tables.
+    std::vector<double> dPsiMatrix(scalar T, const std::vector<double>& psi) const;
 
     std::string name_;
     std::vector<std::string> names_;

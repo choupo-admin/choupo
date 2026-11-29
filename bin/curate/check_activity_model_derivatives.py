@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the UNIQUAC and Wilson ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
+"""Gate: the UNIQUAC, Wilson, UNIFAC and UNIFAC-Dortmund ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
 
     bin/curate/check_activity_model_derivatives.py
 
@@ -19,6 +19,20 @@ homogeneous of degree 0 in x (ln(phi_i/x_i) and ln S_i scale with sum x), so
 the plain unconstrained x-partials break Gibbs-Duhem by exactly 1.  The
 analytic override is the mole-number form M_ik = N d ln gamma_i/d n_k, which
 carries the +1/X term; dropping it is the defect this gate also bites.
+
+UNIFAC and UNIFAC-Dortmund (C545 slice, 2026-11-29) add a third trap: the
+combinatorial part carries a homogeneity term (the leading 1 of ln(r_i/S_r)),
+and Dortmund's r^(3/4) volume fraction can be mistaken for the plain r one
+without any identity noticing (the result is the exact derivative of a
+different, consistent model); only the finite difference sees that.  For them
+the systems are acetone/nHexane, ethanol/water/benzene and a five-component
+set, all from the component records; `--random` does not exist for them; the
+"defaulted to IDEAL" tests do not apply (no pair catalogue), and a run that
+prints `has no a_mn` is refused (a missing group pair would make part of the
+system athermal and the check weaker).  An authorised GROUPLESS component
+(r = q = 0, gamma pinned at 1) breaks Gibbs-Duhem and symmetry of the MODEL
+itself (known engine defect, its own slice): no such system is in this gate,
+and its identities are not asserted anywhere.
 
 WHAT IS CHECKED (test/activity_model_derivatives_check.cpp, built against
 libchoupo in a mkdtemp, run from the repository root so the catalogue pairs
@@ -50,13 +64,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
 SCAN_ROOTS = ("src/thermo/activityCoefficient", "test/activity_model_derivatives_check.cpp")
+GROUP_SYSTEMS = [
+    ("binary", ["acetone", "nHexane"]),
+    ("ternary", ["ethanol", "water", "benzene"]),
+    ("five", ["ethanol", "water", "acetone", "benzene", "nHexane"]),
+]
 SYSTEMS = [
     ("binary", ["methanol", "benzene"]),
     ("ternary", ["methanol", "benzene", "isopropanol"]),
     ("five-catalogue", ["methanol", "ethanol", "benzene", "isopropanol", "nButanol"]),
     ("five-random", ["--random", "methanol", "ethanol", "benzene", "isopropanol", "nButanol"]),
 ]
-MODELS = ("uniquac", "wilson")
+MODELS = ("uniquac", "wilson", "unifac", "unifacDortmund")
+GROUP_MODELS = ("unifac", "unifacDortmund")
 LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10}
 
 
@@ -79,7 +99,7 @@ def main():
             return gatekit.verdict("check_activity_model_derivatives",
                                    ["test/activity_model_derivatives_check.cpp did not compile: " + r.stderr[-800:]], "")
         for model in MODELS:
-            for label, args in SYSTEMS:
+            for label, args in (GROUP_SYSTEMS if model in GROUP_MODELS else SYSTEMS):
                 r = subprocess.run([str(exe), model, label, "200", "545", *args], capture_output=True, text=True,
                                    timeout=300, cwd=str(root))
                 m = re.search(r"^RESULT .*$", r.stdout, re.M)
@@ -91,9 +111,12 @@ def main():
                 n = int(re.search(r" n=(\d+)", m.group(0)).group(1))
                 npairs = n * (n - 1) // 2
                 ideal = len(re.findall(r"defaulted to IDEAL", r.stdout))
-                if label != "five-random" and label != "five-catalogue" and ideal:
+                if model in GROUP_MODELS:
+                    if "has no a_mn" in r.stdout + r.stderr:
+                        failures.append(f"{tag}: a group pair has no a_mn (part of the system athermal): the check would be weaker")
+                elif label != "five-random" and label != "five-catalogue" and ideal:
                     failures.append(f"{tag}: a pair was ideal-defaulted (catalogue not resolved): the check would be vacuous")
-                if label == "five-catalogue" and ideal >= npairs:
+                if model not in GROUP_MODELS and label == "five-catalogue" and ideal >= npairs:
                     failures.append(f"{tag}: every pair was ideal-defaulted: the check would be vacuous")
                 if not float(re.search(r"maxD=([0-9.eE+-]+)", m.group(0)).group(1)) > 0.05:
                     failures.append(f"{tag}: the derivatives are all ~0 (an ideal solution): the check is vacuous")
@@ -105,7 +128,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_model_derivatives", failures,
-                           " and ".join(m.upper() if m == "uniquac" else m.capitalize() for m in MODELS) + " analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
+                           ", ".join({"uniquac": "UNIQUAC", "wilson": "Wilson", "unifac": "UNIFAC", "unifacDortmund": "UNIFAC-Dortmund"}[m] for m in MODELS) + " analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
                            "Gibbs-Duhem + Euler to 1e-10 (" + "; ".join(lines) + ")")
 
 

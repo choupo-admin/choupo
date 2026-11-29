@@ -651,6 +651,47 @@ SOURCE_SABOTAGES = [
                "the mark prints a guess as a nominal datum.  Arm (5) must see "
                "the nominal line lose its ESTIMATE note.",
     },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-theta-norm-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '            acc += q_[i] * q_[k];',
+        "replace": '            acc += 0.0 * q_[i] * q_[k];',
+        "why": "C545 design sabotage `drop_qq`: the q_i q_k / S_q term of the residual "
+               "composition derivative (R1) dropped.  The finite difference, Gibbs-Duhem "
+               "and Euler arms of the UNIFAC rows must fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-ref-dT-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '        dT += refT;',
+        "replace": '        dT += 0.0 * refT;',
+        "why": "C545 design sabotage `dT_drop_pure`: the derivative of the pure-component "
+               "reference (last line of R2) dropped.  The identities are blind to it; only "
+               "the temperature finite difference of the gate can fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/dortmund-r34-as-r",
+        "file": "src/thermo/activityCoefficient/UNIFACDortmund.cpp",
+        "find": 'const double Vp_i = r34_[i] / S_34, Vp_k = r34_[k] / S_34;',
+        "replace": 'const double Vp_i = r_[i] / S_r, Vp_k = r_[k] / S_r;',
+        "why": "C545 design sabotage `r_not_r34`: V' of the Dortmund combinatorial (C2) "
+               "built with r instead of r^(3/4).  It is the exact derivative of a different, "
+               "consistent model: Gibbs-Duhem, Euler and symmetry all hold; only the "
+               "composition finite difference can fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/dortmund-psi-c-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFACDortmund.cpp",
+        "find": 'psi[ix] * (aSub_[ix] / (T * T) - cSub_[ix])',
+        "replace": 'psi[ix] * (aSub_[ix] / (T * T) - 0.0 * cSub_[ix])',
+        "why": "C545 design sabotage `dT_drop_c`: the c T^2 term of Dortmund's Psi dropped "
+               "from dPsi/dT.  The identities are blind to it; only the temperature finite "
+               "difference of the gate can fail.",
+    },
 ]
 
 

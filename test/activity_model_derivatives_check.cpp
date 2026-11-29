@@ -1,17 +1,21 @@
 // Copyright (C) 2026 Vítor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// C545 kernel test for the analytic UNIQUAC and Wilson derivatives (run by
+// C545 kernel test for the analytic UNIQUAC, Wilson, UNIFAC and UNIFAC-Dortmund derivatives (run by
 // bin/curate/check_activity_model_derivatives.py, which builds it against
 // libchoupo and runs it from the repository root).  The NRTL counterpart is
 // test/nrtl_derivatives_check.cpp; this one takes the model as an argument.
 //
-//   usage: activity_model_derivatives_check <uniquac|wilson> <label> <nSamples> <seed> comp1 comp2 ...
+//   usage: activity_model_derivatives_check <uniquac|wilson|unifac|unifacDortmund> <label> <nSamples> <seed> comp1 comp2 ...
 //          activity_model_derivatives_check <uniquac|wilson> <label> <nSamples> <seed> --random comp1 comp2 ...
 //
 // Components come from the catalogue (r, q and molar volumes are read from
 // their records, as the engine does).  With `--random` every pair carries
 // random inline parameters instead of catalogue records (fully non-ideal).
+// UNIFAC and UNIFAC-Dortmund take no pairs: the groups come from the component
+// records through injectUnifacGroups, as in the engine; `--random` is refused.
+// The two group-contribution models take no pairs: their groups come from the
+// component records (injectUnifacGroups, as the engine does) and `--random` is refused.
 //
 // For nSamples random (T, x) it compares, entry by entry,
 //   * the analytic M_ik = N d ln gamma_i / d n_k (mole-number form) and
@@ -25,6 +29,8 @@
 #include "core/Dictionary.H"
 #include "thermo/Database.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
+#include "thermo/activityCoefficient/UNIFAC.H"
+#include "thermo/activityCoefficient/UNIFACDortmund.H"
 #include "thermo/activityCoefficient/UNIQUAC.H"
 #include "thermo/activityCoefficient/Wilson.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
@@ -55,7 +61,9 @@ int main(int argc, char** argv)
     const int nSamples = std::atoi(argv[3]);
     std::mt19937 rng(static_cast<unsigned>(std::atoi(argv[4])));
     std::uniform_real_distribution<double> U(0.0, 1.0);
-    if (kind != "uniquac" && kind != "wilson") { std::cerr << "model must be uniquac or wilson\n"; return 2; }
+    const bool groupModel = (kind == "unifac" || kind == "unifacDortmund");
+    if (kind != "uniquac" && kind != "wilson" && !groupModel)
+    { std::cerr << "model must be uniquac, wilson, unifac or unifacDortmund\n"; return 2; }
 
     int first = 5;
     const bool random = std::string(argv[5]) == "--random";
@@ -63,6 +71,7 @@ int main(int argc, char** argv)
     std::vector<std::string> names;
     for (int a = first; a < argc; ++a) names.push_back(argv[a]);
     const std::size_t n = names.size();
+    if (groupModel && random) { std::cerr << "--random is refused for " << kind << " (no inline parameters)\n"; return 2; }
 
     //  Component records name their property models: install the factories as the binaries do.
     VaporPressureModel::registerBuiltins();
@@ -79,7 +88,8 @@ int main(int argc, char** argv)
     for (const auto& nm : names) comps.push_back(db.loadComponent(nm));
 
     std::ostringstream text;
-    text << "model " << (kind == "uniquac" ? "UNIQUAC" : "Wilson") << ";\n";
+    text << "model " << (kind == "uniquac" ? "UNIQUAC" : kind == "wilson" ? "Wilson"
+                          : kind == "unifac" ? "UNIFAC" : "UNIFACDortmund") << ";\n";
     if (random)
     {
         text << "pairs\n(\n";
@@ -103,6 +113,16 @@ int main(int argc, char** argv)
     {
         injectUniquacRQ(dict, names, comps);
         model = std::make_unique<UNIQUAC>(dict, names);
+    }
+    else if (kind == "unifac")
+    {
+        dict = injectUnifacGroups(dict, names, comps);
+        model = std::make_unique<UNIFAC>(dict, names);
+    }
+    else if (kind == "unifacDortmund")
+    {
+        dict = injectUnifacGroups(dict, names, comps);
+        model = std::make_unique<UNIFACDortmund>(dict, names);
     }
     else
         model = std::make_unique<Wilson>(dict, comps);

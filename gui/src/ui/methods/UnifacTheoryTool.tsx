@@ -68,7 +68,7 @@ export const UNIFAC_STEPS = [
       + "makes UNIFAC predictive is the next one.",
     assumes: "That a molecule's volume and surface are the sum of its "
       + "groups', independent of how they are joined.",
-    cites: "UNIFAC.cpp:153-154",
+    cites: "UNIFAC.cpp:164-165",
   },
   {
     n: 2,
@@ -86,7 +86,7 @@ export const UNIFAC_STEPS = [
       + "to this model — which is exactly where it fails when the "
       + "neighbouring group matters (proximity effects), and why UNIFAC "
       + "has main groups and subgroups at all.",
-    cites: "UNIFAC.cpp:288-292 (the mixture's group census)",
+    cites: "UNIFAC.cpp:308-312 (the mixture's group census)",
   },
   {
     n: 3,
@@ -103,7 +103,7 @@ export const UNIFAC_STEPS = [
       + "τ itself as well as through exp(−ατ).",
     assumes: "One number per ordered main-group pair, temperature-"
       + "independent, valid across every molecule those groups appear in.",
-    cites: "UNIFAC.cpp:248-254",
+    cites: "UNIFAC.cpp:256-268",
   },
   {
     n: 4,
@@ -122,7 +122,7 @@ export const UNIFAC_STEPS = [
       + "an existing one down a level, from molecules to their parts.",
     assumes: "Nothing new — this inherits every assumption of UNIQUAC's "
       + "residual term, now applied to groups.",
-    cites: "UNIFAC.cpp:257-273",
+    cites: "UNIFAC.cpp:270-296",
   },
   {
     n: 5,
@@ -140,8 +140,8 @@ export const UNIFAC_STEPS = [
       + "and q assembled from step 1, and γ_i = exp(ln γ_i^C + ln γ_i^R).",
     assumes: "That the two contributions add — the same plus sign, still "
       + "no better justified than on the two previous pages.",
-    cites: "UNIFAC.cpp:310-315 (residual), UNIFAC.cpp:299-307 "
-      + "(combinatorial), UNIFAC.cpp:317",
+    cites: "UNIFAC.cpp:331-334 (residual), UNIFAC.cpp:320-328 "
+      + "(combinatorial), UNIFAC.cpp:336",
   },
 ] as const;
 
@@ -288,8 +288,8 @@ export function UnifacTheoryTool(): JSX.Element {
           solved.
         </Text>
         <Text size="xs" c={INK} mt={6}>
-          <Code style={{ fontSize: 11 }}>UNIFAC.cpp:162-166, UNIFAC.cpp:176-185,
-          UNIFAC.cpp:207-222</Code>
+          <Code style={{ fontSize: 11 }}>UNIFAC.cpp:145-151, UNIFAC.cpp:196-208,
+          UNIFAC.cpp:225-253</Code>
         </Text>
       </Alert>
 
