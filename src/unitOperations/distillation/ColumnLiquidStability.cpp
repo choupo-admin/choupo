@@ -33,6 +33,7 @@ License
 #include <cstdlib>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <sstream>
 
 #include "core/Advisory.H"

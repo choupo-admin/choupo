@@ -2,10 +2,6 @@
 # count per case (bin/curate/header_numbers.py).  A ratchet: it may only
 # shrink; mark a number with <!--golden: ...--> or fix the header, then
 # re-pin with check_header_numbers.py --write.  DEV.md 4c C520.
-# 2026-11-25: six cases of a batch built before this ratchet existed are pinned
-# at their first count (hand numbers of the header: C512, C521, C527).
-# 2026-11-25 (batch 1125f): batch02, batch04, batch06 and ed03 gained one each though no header moved: the tool reads the
-# digits of propertyManifest hashes as inputs, and a re-pin changed them (C520).  optim09 is a new case.
 tutorials/batch/adsorber/batch09_adsorber_co2	4
 tutorials/batch/adsorber/batch10_adsorber_co2_n2	6
 tutorials/batch/adsorber/batch11_adsorber_henry	7
@@ -109,8 +105,8 @@ tutorials/steady/crystallisation/crystalliser07_nacl_antisolvent_cooled	2
 tutorials/steady/crystallisation/crystalliser09_KHT_KCl_series	1
 tutorials/steady/crystallisation/crystalliser11_kcl_antisolvent_ethanol	2
 tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent	2
-tutorials/steady/distillation/acetone06_luyben_column_C1	12
-tutorials/steady/distillation/acetone07_luyben_column_C2	8
+tutorials/steady/distillation/acetone06_luyben_column_C1	11
+tutorials/steady/distillation/acetone07_luyben_column_C2	6
 tutorials/steady/distillation/c3splitter01_propylene_propane	8
 tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij	1
 tutorials/steady/distillation/column03_azeotrope_mesh	8
