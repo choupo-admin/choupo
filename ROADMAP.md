@@ -179,3 +179,36 @@ is commissioned.
 - **C417** -- Vias reacionais orgânicas e inorgânicas em EduTools com questionários (asked 2026-11-16).
 - **C418** -- Áreas ainda não cobertas: bioprocesso, lamas ativadas, LCA e outros (asked 2026-11-16).
 - **C422** -- Lei de propriedade como rede neuronal ajustada (asked 2026-11-18).
+
+
+## Moved from the backlog, 29-11 (architect's triage; Vítor: "o por fazer continua em 68?!")
+
+Long programmes with no slice planned during the consolidation; each keeps its row in BACKLOG.tsv (status ROADMAP) and its DEV.md 4c entry.
+
+- **C124** Permutadores da coluna dimensionados em detalhe
+- **C135** kij que varia com T, regredido e lido por unidade
+- **C159** Do Explorer ao ajuste que fez um par, e ajuste do próprio aluno
+- **C205** Versões dinâmicas das unidades que não têm
+- **C209** Setor que diz quantas vezes se repete
+- **C214** Kernel do Choupo comparado com o do simulador aberto de referência
+- **C217** Fermentação fed-batch publicada com todos os parâmetros
+- **C218** EduTool de reversibilidade e extrator líquido-líquido (C218-C220)
+- **C240** Layout da fábrica NH3 completa continua fraco
+- **C261** Reconhecer créditos de colegas revisores (Reviews & Contributors)
+- **C263** Folha de especificação de compressores de alta pressão
+- **C306** Da lista de utilidades à energia integrada e tubagem de utilidades
+- **C309** Máximo de compostos: séries IUPAC de propriedades críticas
+- **C323** Sais fundidos como fluidos térmicos e diagramas de fases
+- **C329** Colunas rate-based e unidade de crude atmosférica
+- **C403** Difusividades próprias para 54 iões e ácido bórico
+- **C406** Especiação hidroalcoólica para vinho surrogate
+- **C408** Atacar o que falta de propriedades hoje
+- **C416** EduTool de controlo de qualidade
+- **C425** Componentes não convencionais (sólidos, carvão): lacuna da arquitetura
+- **C456** Linha de olefinas: sete artigos primários, um gate cada (encomenda via sessão da nuvem)
+- **C473** Choupo mais rápido do que o Cantera na cinética de lote
+- **C475** Microcinética de superfície (catálise heterogénea) ao lado do LHHW
+- **C507** Espaço para tirar o feixe do permutador no layout
+- **C513** Enchimentos aleatórios correntes e uma correlação para eles
+- **C522** Método de pontos interiores da casa (Choupo-IP)
+- **C523** EduTool: o perfil ótimo de temperatura
