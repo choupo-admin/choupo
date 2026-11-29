@@ -1515,10 +1515,13 @@ def main() -> int:
                             "stream (`.vf = vf_in`) -- the outlet means its "
                             "own equilibrium at (T, P, z_out) (DEV.md 4c C73)")
             k = len(re.findall(r"\breactorOutlet::outletState\s*\(", src))
-            if k != 2:
+            want = 3 if rel.endswith("PFR.cpp") else 2
+            if k != want:
                 fail.append(f"(n1) {rel} reaches the one outlet home "
                             f"(`reactorOutlet::outletState`) {k} time(s); "
-                            "expected 2 (single- and multi-reaction paths)")
+                            f"expected {want} (single- and multi-reaction "
+                            "paths" + (", and the not-converged feed outlet"
+                                       if want == 3 else "") + ")")
             k = len(re.findall(r"\.vf\s*=\s*outSt\.vf\b", src))
             if k != 2:
                 fail.append(f"(n1) {rel} publishes the resolved outlet state "

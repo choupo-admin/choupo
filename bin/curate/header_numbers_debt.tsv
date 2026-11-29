@@ -278,12 +278,11 @@ tutorials/steady/reactors/pfr04_adiabatic	2
 tutorials/steady/reactors/pfr05_cooled_multitubular	2
 tutorials/steady/rotating/compressor01_air	5
 tutorials/steady/rotating/compressor02_designspec_pout	1
-tutorials/steady/rotating/compressorTurbine01_turbo_booster	9
+tutorials/steady/rotating/compressorTurbine01_turbo_booster	8
 tutorials/steady/rotating/pump01_water	4
 tutorials/steady/rotating/pump02_pressure_spec	2
 tutorials/steady/rotating/pump03_generic_selection	6
 tutorials/steady/rotating/pump04_manufacturer_curve	3
-tutorials/steady/rotating/turbine01_air	1
 tutorials/steady/separation/psa01_h2_psa	1
 tutorials/steady/solids/centrifuge01_tubularBowl_geankoplis	3
 tutorials/steady/solids/centrifuge02_discStack_sigmaIdentity	9

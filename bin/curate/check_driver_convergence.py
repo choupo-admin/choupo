@@ -33,7 +33,7 @@ WHAT THIS GATE CHECKS.
   (a) PRESSURE LOOP (built here from the pipe01 water data): mixer -> pipe
       -> splitter with the recycle torn.  Newton AND Wegstein must exit
       non-zero, print `[recycle] tear 'recycle': ... PRESSURE`, and print no
-      "Recycle converged".  The NEGATIVE: the same loop with a valve to a
+      "Recycle converged".  The NEGATIVE: the same loop with a pump to a
       fixed pressure after the pipe converges (exit 0, "Recycle converged"),
       so the refusal is about the missing pressure, not about pressure.
   (b) ALL FAIL.  A copy of cavett01 with `recycleMaxIter 2` under a sweep, a
@@ -73,7 +73,7 @@ WHAT THIS GATE DOES NOT COVER, so its green line cannot imply it: whether a
 corpus loop with a pressure-changing unit SHOULD be pressure-consistent
 (the corpus cases run through bin/runTests --scope; this gate sees the
 refusal's shape); a loop whose pressure closes only through a unit this
-gate does not build (a pump, a compressor) -- the valve is the witness; the
+gate does not build (a compressor) -- the pump is the witness; the
 energy-tear (heat-link) Wegstein feedback, which is a different vector.
 
 SABOTAGE-VERIFIED 2026-11-01 by hand, each restored and the engine rebuilt
@@ -147,8 +147,12 @@ LOOP_UNITS = """units
     { name S1; type splitter; in downstream; outputs ( recycle product ); operation { fractions ( 0.5 0.5 ); } }
 );
 """
-VALVE = ("    { name V1; type valve; in piped; outputs ( downstream ); "
-         "operation { P 1.5 bar; } }")
+#  A pump to a fixed outlet pressure: the pipe drops P below the 5 bar the
+#  mixer takes, the pump raises it back, so every step of the iteration is
+#  physical (a valve to a fixed P would have to RAISE the pipe's outlet and
+#  refuses by name, correctly).
+VALVE = ("    { name PU1; type pump; in piped; outputs ( downstream ); "
+         "operation { P_out 5 bar; eta 0.7; } }")
 
 
 def make_loop(tmp: Path, tag: str, solver: str, valve: bool) -> Path:
@@ -243,7 +247,7 @@ def arm_pressure(tmp: Path):
             seen.append(solver)
         rc, out = run(make_loop(tmp, "valve" + solver, solver, True))
         if rc != 0 or "Recycle converged" not in out or "[recycle] tear" in out:
-            fails.append(f"(a) {solver}: the loop with a valve to a fixed P "
+            fails.append(f"(a) {solver}: the loop with a pump to a fixed P "
                          f"must converge (exit {rc}):\n" + out[-700:])
     return seen
 
@@ -551,7 +555,7 @@ def main() -> int:
     print("check_driver_convergence: OK -- a tear carries its pressure: a "
           "mixer -> pipe -> splitter recycle with no pressure set in the loop "
           f"is refused by tear name under {' and '.join(solvers)} (and the "
-          "same loop with a valve to a fixed P converges); an unconverged "
+          "same loop with a pump to a fixed P converges); an unconverged "
           "simulation is a failed point in "
           f"{', '.join(allfail)} (all-fail refuses by name, failed points "
           f"named with coordinates and published as nan: {nPart} of {nTot} "

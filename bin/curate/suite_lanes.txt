@@ -291,6 +291,7 @@ PRE  | ISO    | bin/curate/check_fit_verdict_channel.py            | ISO (privat
 PRE  | ISO      | bin/curate/check_origin_census.py                  | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: exit 1 in the traced sweep: its writes are not known in full
 PRE  | PAR    | bin/curate/check_origin_vocabulary.py              | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO    | bin/curate/check_standards_write_guard.py          | ISO (private slot tree; measured: writes curation/ethanol.dossier (+12 more))
+PRE  | PAR    | bin/curate/check_state_inversion_door.py           | PAR (reads src/ only)
 PRE  | PAR    | bin/curate/check_no_symlinks.py                    | reads the git index only; writes nothing; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_pair_names.py                     | reads data/ only; writes nothing; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_henry_records.py                  | reads data/ only; writes nothing; no make, no node, no nested walk, no pool
@@ -394,6 +395,7 @@ PRE  | ISO    | bin/curate/check_lee_kesler_ploecker.py              | C470 (202
 PRE  | ISO    | bin/curate/check_lesson_absence_claims.py            | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_lesson_knob_domains.py              | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | PAR    | bin/curate/check_lesson_prose_citations.py           | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
+PRE  | PAR    | bin/curate/check_unmanaged_line_citations.py         | 2026-11-28: pure file reading, no shared state, runs in ~1 s
 PRE  | ISO    | bin/curate/check_lesson_typed_numbers.py             | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_lhhw_detailed_balance.py            | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_liquid_density_entry_callers.py     | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
