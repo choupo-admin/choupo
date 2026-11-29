@@ -40513,6 +40513,36 @@ design record \file{docs/design/residue-curve-maps.md} states that arithmetic,
 the checks measured on it, and a proposed \code{residueCurveMap} operation
 that would move it into the engine.
 
+\paragraph{The map of a process case.}\label{sec:ternary-case-view}
+A process case may ask for the triangle of its own three components in
+\file{system/postDict} (\code{choupoSolve}, DEV.md 4c C542):
+\begin{verbatim}
+ternary ( { name ethanolWaterGlycol;
+            components ( ethanol water ethyleneGlycol );   // top, left, right
+            units ( extractiveColumn recoveryColumn );     // columns drawn as paths
+            residueCurves on; } );
+\end{verbatim}
+Here the engine does what the EduTool does, with one difference that matters:
+the field is the package the case's columns priced with, so the figure cannot
+draw a topology the column never saw.  At each node of a grid of $n=24$ nodes
+per edge the bubble temperature and $y^{*}$ come from that package; the curves
+integrate Eq.~\eqref{eq:residue-curve} by RK4 on a normalised step
+$0.25/n$ with $y^{*}$ interpolated linearly between nodes (the arithmetic of
+\file{gui/src/case/residueCurves.ts}); a binary azeotrope is the sign change of
+$y_a-x_a$ along an edge, then bisected on the package itself; an interior zero
+is refined by Newton on the package; each point is typed by the boiling
+temperatures on a ring around it, and the eigenvalue reading of
+$J=\partial(x-y^{*})/\partial x$ is printed beside it.  Each named column
+adds its liquid stage profile $x_i(\mathrm{stage})$ as a path, and the lever
+line through its distillate, its total feed (every inlet mixed) and its
+bottoms, with the residual $\max_i|(Dx_{D,i}+Bx_{B,i})/(D+B)-z_{F,i}|$
+printed.  Everything expands into ordinary views under
+\file{postProcessing/ternary\_<name>/}.  Validity: three components, the
+case-level package, the one-liquid VLE profile the column solved (no liquid
+stability test); distillation boundaries and the decanter tie line are not
+drawn yet.  Source of the method: Doherty and Perkins~\cite{DohertyPerkins1978};
+witness \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}.
+
 % ---------------------------------------------------------------------
 \section{Continuous dynamic CSTR with finite hold-up}\label{ch:dyn-cstr}
 

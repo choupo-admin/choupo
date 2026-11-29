@@ -104,3 +104,19 @@ utility solventCooler          cooling.coolingWater.duty_kW -676.486421218     1
 utility solventCooler          cooling.coolingWater.T 360                1e-4
 utility solventCooler          cooling.coolingWater.kg_s 16.1838856751      1e-4
 utility solventCooler          cooling.coolingWater.eur_h 0.974140446554     1e-4
+# C542 S1: the ternary map (postDict ternary).  singular.csv rows 0-3: pure ethanol, pure water, pure glycol, ethanol/water azeotrope;
+# type 1 unstable node, 2 stable node, 3 saddle (the ring reading); the azeotrope is the minimum-boiling unstable node.
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 0:T                  351.452745505      1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 1:T                  373.124295805      1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 2:T                  470.509178204      1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 3:T                  351.293076245      1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 3:xa                 0.894616043122     1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 0:type               3                  1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 1:type               3                  1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 2:type               2                  1e-4
+csv     postProcessing/ternary_ethanolWaterGlycol/singular.csv 3:type               1                  1e-4
+# the lever rule of each column closes: distillate, total feed and bottoms on one line
+csv     postProcessing/ternary_ethanolWaterGlycol/closure.csv  0:lever_residual     0                  abs:1e-9
+csv     postProcessing/ternary_ethanolWaterGlycol/closure.csv  1:lever_residual     0                  abs:1e-9
+csv     postProcessing/ternary_ethanolWaterGlycol/closure.csv  0:flow_residual      0                  abs:1e-9
+csv     postProcessing/ternary_ethanolWaterGlycol/closure.csv  1:flow_residual      0                  abs:1e-9

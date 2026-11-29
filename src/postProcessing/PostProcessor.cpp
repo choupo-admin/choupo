@@ -104,7 +104,7 @@ PostProcessor::buildChain(const DictPtr& postDict)
         //  `references`, `views` and `calibration` (C541: it expands into views) are NOT passes (C271): the case's declared
         //  figures and tables, read by views::Reader (choupoSolve's main), which
         //  arranges numbers the run published and adds none.
-        if (key == "references" || key == "views" || key == "calibration") continue;
+        if (key == "references" || key == "views" || key == "calibration" || key == "ternary") continue;
         // Each top-level entry of postDict is the *type* of a pass; the
         // associated sub-dict is the pass-specific configuration.
         auto sub = postDict->subDict(key);

@@ -45,3 +45,28 @@ this column and did NOT converge (the CMO phase stopped at |F| = 2.4 and the ful
 MESH did not finish after more than six minutes), so the case keeps
 `simultaneous`: read the duty as the CMO duty and the stage traffic as
 constant-molar-overflow traffic, not as a rigorous profile.
+
+## The ternary map (`system/postDict`, C542)
+
+`postDict` asks for the ethanol / water / glycol triangle with the package the
+columns priced with (`ternary`; see its header for what it computes and what it
+does not): the residue curves (36, all from a node to a node), the singular
+points, both columns' stage profiles as paths, and each column's lever line.
+Read from the run (`postProcessing/ternary_ethanolWaterGlycol/`):
+
+- **Pure ethanol and pure water are saddles, glycol the stable node** (470.51 K),
+  and the **ethanol/water azeotrope is the unstable node**, 351.29 K at
+  x(ethanol) = 0.8946 at 1.01325 bar (measured 0.894 at 351.34 K: Voutsas et al.
+  2011, Table 5).  Every residue curve leaves the azeotrope and ends at the
+  glycol corner: with glycol the heavy node, the azeotrope stops being a wall.
+- **No distillation boundary exists here**, because the only azeotrope sits on an
+  edge and glycol does not form one.  (Boundaries are not drawn by this slice.)
+- **The lever line closes**: distillate, total feed (mixture plus glycol) and
+  bottoms are collinear to 6e-16 (extractive) and 4e-13 (recovery), flow residual
+  0; a miss above 1e-6 would be printed as a finding.
+- The path is the one-liquid VLE profile the column solved; ethanol, water and
+  glycol are miscible, so no liquid-liquid check is lost.
+
+The golden pins the singular points (T, azeotrope x, type) and the lever closure
+(`csv` rows on `singular.csv` and `closure.csv`).  Theory Guide
+`sec:ternary-case-view`.

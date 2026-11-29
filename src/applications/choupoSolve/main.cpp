@@ -86,6 +86,7 @@ Description
 #include "postProcessing/PostProcessor.H"
 #include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
+#include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
@@ -846,8 +847,9 @@ try
     //  case that declares none builds nothing and writes nothing.
     std::unique_ptr<views::Reader> viewReader;
     std::vector<views::calibration::Request> calibrationRequests;   // C541
+    std::vector<views::ternary::Request> ternaryRequests;           // C542
     if (postDict && (postDict->found("views") || postDict->found("references")
-                     || postDict->found("calibration")))
+                     || postDict->found("calibration") || postDict->found("ternary")))
     {
         if (fs::exists("system/outerDict"))
             throw std::runtime_error("system/postDict declares `views`, and the case"
@@ -862,6 +864,13 @@ try
             calibrationRequests = views::calibration::parse(postDict);
             viewReader->addViews(views::calibration::expandedViews(calibrationRequests),
                                  "postDict calibration");
+        }
+        //  C542: the `ternary` request expands into ordinary views the same way.
+        if (postDict->found("ternary"))
+        {
+            ternaryRequests = views::ternary::parse(postDict);
+            viewReader->addViews(views::ternary::expandedViews(ternaryRequests),
+                                 "postDict ternary");
         }
         views::clearStale();
     }
@@ -1647,6 +1656,7 @@ try
         {
             auto runPubs = views::publicationsOfRun(result);
             views::calibration::publish(calibrationRequests, result, runPubs, verbosity);
+            views::ternary::publish(ternaryRequests, result, runPubs, verbosity);
             result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
         }
 

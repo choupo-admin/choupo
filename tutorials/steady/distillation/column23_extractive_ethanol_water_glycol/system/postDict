@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column23_extractive_ethanol_water_glycol -- the ternary map of the
+  separation (DEV.md 4c C542, slice 1).
+
+  The question: where does the extractive column go on the ethanol / water /
+  glycol triangle, and what does the ethanol-water azeotrope look like there?
+  `ternary` asks the engine to draw, with the package the columns priced with
+  (NRTL, ideal vapour, 1.01325 bar):
+
+    * the residue curves dx/dxi = x - y*, from a grid of seeds;
+    * the singular points (the three pure components and the azeotrope on the
+      ethanol-water edge) with their type, read from the boiling temperatures
+      around each;
+    * each column's liquid stage profile as a path on the triangle;
+    * the lever line of each column: its distillate, its total feed (the
+      mixture and the glycol mixed) and its bottoms, on one straight line.
+
+  It computes nothing the columns use and changes no number of the solve.  The
+  profile is the one-liquid VLE profile the column solved (the liquid-liquid
+  stability of a stage is not tested; ethanol, water and glycol are miscible).
+  No distillation boundary is drawn (slice S2): glycol is the heavy corner and
+  the only azeotrope sits on an edge.
+\*---------------------------------------------------------------------------*/
+
+ternary
+(
+    {
+        name          ethanolWaterGlycol;
+        components    ( ethanol water ethyleneGlycol );
+        units         ( extractiveColumn recoveryColumn );
+        residueCurves on;
+    }
+);

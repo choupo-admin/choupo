@@ -1214,3 +1214,30 @@ citation, an unknown key are refused by name.  v1: the case-level package
 (a unit's own variant is not read).  Witness
 `tutorials/steady/flash/flash24_methanol_water_calibration`; Theory Guide
 `sec:calibration-evidence`.
+
+### The ternary map of a process case (`ternary`, choupoSolve, C542)
+
+A top-level key of `system/postDict`, beside `views` and `calibration`: draw the
+triangle of three components with the residue curves of the package the case
+prices with, the singular points, each named column's liquid stage profile as
+a path and its lever line (distillate, total feed, bottoms).  It expands into
+ordinary views under `postProcessing/ternary_<name>/` (not under an `outerDict`).
+
+```
+ternary
+(
+    { name ethanolWaterGlycol;
+      components ( ethanol water ethyleneGlycol );     // exactly three: top, left, right
+      units ( extractiveColumn recoveryColumn );       // distillationColumn units
+      residueCurves on;                                // on | off
+      // pressure 1.01325 bar;  grid 24;  seeds 10;    // optional; P defaults to the first unit's
+    }
+);
+```
+
+The model is never written.  Refused by name: a binary case, more than three
+components (no projection rule in v1), a unit that is not a distillationColumn,
+`boundaries` and `decanter` (not built), an unknown key.  The run prints the
+singular points (T, type) and the lever residual.  Witness
+`tutorials/steady/distillation/column23_extractive_ethanol_water_glycol`;
+Theory Guide `sec:ternary-case-view`.
