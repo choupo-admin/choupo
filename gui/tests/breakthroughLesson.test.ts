@@ -77,9 +77,11 @@ describe("the breakthrough lesson", () => {
     expect(s1.formula).toContain(String.raw`\rho_b \frac{\partial q_i}{\partial t}`);
     expect(s1.formula).toContain(String.raw`D_\mathrm{ax} \frac{\partial^2 c_i}{\partial z^2}`);
     expect(s1.formula).toContain(String.raw`\frac{\partial q_i}{\partial t} &= k_i \left( q^*_i - q_i \right)`);
-    expect(prose(s1.note!)).toContain("linear driving force");
-    expect(prose(s1.note!)).toContain("first-order upwind");
-    expect(prose(s1.note!)).toContain("van Leer");
+    expect(prose(s1.body)).toContain("linear driving force");
+    //  the scheme is expert material and lives in Limits (round 3)
+    const num = prose(BREAKTHROUGH_LIMITS.find((l) => l.id === "numerics")!.body);
+    expect(num).toContain("first-order upwind");
+    expect(num).toContain("van Leer");
   });
 
   it("defines the mass-transfer zone and why it crawls", () => {
@@ -141,8 +143,10 @@ describe("the design consequence — a switched bed is only partly used", () => 
     expect(Math.round(Rf)).toBe(304);
     expect(declared("L") / declared("u")).toBe(10);
     const s2 = BREAKTHROUGH_STEPS.find((s) => s.n === 2)!;
-    expect(prose(s2.note!)).toContain("R_f ≈ 304");
-    expect(prose(s2.note!)).toContain("L/u = 10 s");
+    //  the formula is reproduced from numbers on the page (round 3)
+    expect(prose(s2.body)).toContain("R_f = ε + ρ_b q*/c_in");
+    expect(prose(s2.body)).toContain("640 × 2.87 / 6.05 = 303.6 and R_f = 0.4 + 303.6 = 304");
+    expect(prose(s2.note!)).toContain("10 s × 304.05");
     expect(prose(s2.note!)).toContain("3041 s");
   });
 });
@@ -372,7 +376,8 @@ describe("R_f is the RETENTION factor, everywhere (audited 2026-08-31)", () => {
 
   it("the transit time names the SUPERFICIAL velocity it is measured on", () => {
     const s = BREAKTHROUGH_STEPS.find((x) => x.n === 2)!;
-    const note = prose(s.note ?? "");
+    void s;
+    const note = prose(BREAKTHROUGH_LIMITS.find((l) => l.id === "numerics")!.body);
     expect(note).toContain("superficial");
     //  the interstitial number the page previously omitted
     expect(note).toContain("u/ε");
