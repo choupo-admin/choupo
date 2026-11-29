@@ -22820,6 +22820,36 @@ that the same case ran  returned $\beta = -0.5$ (clamped to
 zero on output) and the regime "two-phase liquid" with both phases
 indistinguishable --- the classic K = 1 trap.
 
+\subsection*{The answer is verified, never trusted (C538 slice C)}\label{sec:ll-verified}
+
+A multi-start simplex can stop in a \emph{local} minimum of the split.  For
+water / ethanol / benzene at 298.15\,K, feed $0.55/0.05/0.40$, six starts
+stopped at a split whose liquids differ in benzene activity by
+$\ln a = 0.4$, and an earlier flash published it at exit~0 with a warning
+only.  The flash now checks the answer it is about to publish:
+\begin{enumerate}
+\item the \emph{equal-activity residual}
+  $\max_i\,\lvert \ln(x_i\gamma_i)_\alpha - \ln(x_i\gamma_i)_\beta\rvert
+  \le 10^{-6}$ after the equal-activity Newton;
+\item the Michelsen tangent-plane test (Section~\ref{sec:tangent-plane}) of
+  \emph{each} published liquid, $tm \ge$ the test's tolerance (the same
+  \code{solver::michelsenTPD}, one home).
+\end{enumerate}
+If either fails the flash prints a \code{NOTE} naming the residual and the
+$tm$ values and \emph{restarts from the negative-TPD trial composition}
+(Michelsen's stability-then-split sequence: the incipient phase of the
+unstable liquid is the seed of the new phase), by the box-free route and by
+the simplex, each polished by the equal-activity Newton; the verified split of
+lowest Gibbs energy is published.  If nothing verifies the run is
+\emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
+residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
+not touched, so every earlier case is unchanged to the byte.  Witness
+\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
+restart finds the lower two-liquid stationary split, but its liquids are
+TPD-unstable, because the model's equilibrium for that feed has \emph{three}
+liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
+says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+
 \subsection*{Beyond two liquids: VLLE (delivered)}
 
 \begin{figure}[ht]

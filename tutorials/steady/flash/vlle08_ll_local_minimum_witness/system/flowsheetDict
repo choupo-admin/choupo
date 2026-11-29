@@ -1,0 +1,29 @@
+/*---------------------------------------------------------------------------*\
+  vlle08_ll_local_minimum_witness -- liquid-liquid flash of water + ethanol +
+  benzene at 298.15 K, one decanter, the three catalogue NRTL pairs.  WITNESS of
+  a local Gibbs minimum: the minimiser used to stop in one and publish it at
+  exit 0.  The run now verifies equal activities and the tangent plane of both
+  liquids; the verified split and the old wrong one are in the README.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( waterRich  organicRich );
+
+        operation
+        {
+            T          298.15 K;
+            P          1.01325 bar;
+            phaseSet   LL;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);
