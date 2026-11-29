@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1959,
+  "cases": 1960,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -27882,6 +27882,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/vlle08_ll_local_minimum_witness": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "expectedFail"
+   ],
+   "hasGolden": false
+  },
   "tutorials/steady/flowsheets/acetone03_luyben_reaction_section": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33184,6 +33200,7 @@
     "tutorials/steady/flash/vlle05_produced_feed",
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
+    "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -33975,6 +33992,7 @@
     "tutorials/steady/flash/vlle05_produced_feed",
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
+    "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -35182,6 +35200,7 @@
     "tutorials/steady/flash/vlle05_produced_feed",
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
+    "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
