@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1972,
+  "cases": 1970,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -27205,6 +27205,48 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/analysis01_water_analysis_inlet": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -27652,6 +27694,23 @@
    "hasGolden": true
   },
   "tutorials/steady/flash/flash23_gas_only_oh_quench": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "unitModels": [
+    "rachfordRice"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/flash_if97_nonvolatile_trace": {
    "application": "choupoSolve",
    "unitTypes": [
     "isothermalFlash"
@@ -28675,17 +28734,6 @@
    },
    "roles": [],
    "hasGolden": true
-  },
-  "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
-   "application": "choupoSolve",
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [],
-   "hasGolden": false
   },
   "tutorials/steady/heat/heatlink01_condenser_to_heater": {
    "application": "choupoSolve",
@@ -29885,35 +29933,6 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/power/rankine03_wet_exhaust": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "turbine"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [],
-   "hasGolden": true
-  },
-  "tutorials/steady/power/rankine04_wet_condenser": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "phaseChanger",
-    "turbine"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [],
-   "hasGolden": true
-  },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -30707,48 +30726,6 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
-    ]
-   },
-   "roles": [],
-   "hasGolden": true
-  },
-  "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "turbine"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "NRTL"
-    ]
-   },
-   "roles": [],
-   "hasGolden": true
-  },
-  "tutorials/steady/rotating/turbine04_fully_condensed_refusal": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "turbine"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "NRTL"
-    ]
-   },
-   "roles": [],
-   "hasGolden": false
-  },
-  "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "turbine"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "NRTL"
     ]
    },
    "roles": [],
@@ -33290,6 +33267,9 @@
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
     "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
+    "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
     "tutorials/steady/flash/analysis02_weighted_least_squares",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
@@ -33321,6 +33301,7 @@
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
+    "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
     "tutorials/steady/flash/leaf01_flash",
@@ -33390,7 +33371,6 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
-    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -33464,8 +33444,6 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
-    "tutorials/steady/power/rankine03_wet_exhaust",
-    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
@@ -33522,9 +33500,6 @@
     "tutorials/steady/rotating/pump04_manufacturer_curve",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
-    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
-    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -33617,7 +33592,10 @@
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
-    "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown"
+    "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
+    "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace"
    ],
    "agitatedVessel": [
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
@@ -34125,6 +34103,7 @@
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
+    "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
     "tutorials/steady/flash/leaf01_flash",
@@ -34229,7 +34208,6 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
-    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
    ],
    "pipe": [
@@ -34425,14 +34403,9 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
-    "tutorials/steady/power/rankine03_wet_exhaust",
-    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
-    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
-    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -35346,9 +35319,6 @@
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars",
-    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
-    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
@@ -36951,6 +36921,9 @@
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
     "tutorials/steady/flash/adiabaticFlash02_wet_water_letdown",
     "tutorials/steady/flash/adiabaticFlash03_near_pure_letdown",
+    "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
+    "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace",
     "tutorials/steady/flash/flash01_benzene_toluene",
     "tutorials/steady/flash/flash04_molarFlows_input",
     "tutorials/steady/flash/flash05_ternary_massFlows",
@@ -36958,6 +36931,7 @@
     "tutorials/steady/flash/flash07_gridsweep_TP",
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
+    "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
     "tutorials/steady/flash/leaf01_flash",
@@ -37009,7 +36983,6 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
-    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -37081,8 +37054,6 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
-    "tutorials/steady/power/rankine03_wet_exhaust",
-    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",

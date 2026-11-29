@@ -183,9 +183,14 @@ that does not satisfy its specification is never returned.
   it once the mixer priced its real two-phase state (column13 included; 7
   cases run, 0 announcements); a refusal of the home is `Converged: NO` with the
   reason.  The unit has no private T-from-H search left.
-  KNOWN, registered not fixed: water on the `pureFluids` IF97 override WITH a
-  trace of methanol in a gamma-phi mixture is refused (root not found) (the H step is not
-  resolved); the same feed on the catalogue water converges.
+  FIXED (D10, 2026-11-28): water on the `pureFluids` IF97 override WITH a trace of
+  methanol in a gamma-phi mixture was refused (no root): the mixture's vapour,
+  4e-4 K under the pure fluid's Tsat, was priced at (T, P) as LIQUID, so H
+  jumped by the latent heat across the band.  A vapour phase on the pure-fluid
+  route with x < 1 is now priced at its partial pressure when P is beyond the
+  band and x P is not (`pureFluidPhasePressure`).  Witness
+  `adiabaticFlash04_if97_trace_letdown`; moved: flashSpec03 mixFloor rows
+  (H -0.75 -> 22526 J/mol at VF 0.5: the old value had lost the latent heat).
 * **The adiabatic `mixer`: MIGRATED (2026-11-28, D9)** for fluid-only merges.
   Outlet = `specifiedFlash` PH at (P_out, SUM priceState inlets), 1e-6 J/mol
   ABSOLUTE; failure caught, `Converged: NO`, seed T published; a pure fluid on

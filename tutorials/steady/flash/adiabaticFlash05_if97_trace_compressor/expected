@@ -1,0 +1,46 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.0200002          1e-4
+stream  feed                   T                450                1e-4
+stream  hp                     F                0.00294497219139   1e-4
+stream  hp                     T                421.282002985      1e-4
+stream  liquid                 F                0.0170552278086    1e-4
+stream  liquid                 T                372.755409219      1e-4
+stream  vapor                  F                0.00294497219139   1e-4
+stream  vapor                  T                372.755409219      1e-4
+kpi     comp1                  F                0.00294497219139   1e-4
+kpi     comp1                  P_in             100000             1e-4
+kpi     comp1                  P_out            148829.32221       1e-4
+kpi     comp1                  T_in             372.755409219      1e-4
+kpi     comp1                  T_out            421.282002985      1e-4
+kpi     comp1                  T_out_isen       409.704006831      1e-4
+kpi     comp1                  W_isen           3750               1e-4
+kpi     comp1                  W_isen_kW        3.75               1e-4
+kpi     comp1                  W_shaft          5000               1e-4
+kpi     comp1                  W_shaft_kW       5                  1e-4
+kpi     comp1                  dS_gen           1.0217696064       1e-4
+kpi     comp1                  dT               48.5265937661      1e-4
+kpi     comp1                  dT_isen          36.9485976121      1e-4
+kpi     comp1                  eta_isen         0.75               1e-4
+kpi     comp1                  ratio            1.4882932221       1e-4
+kpi     flashAdiab             F_in             0.0200002          1e-4
+kpi     flashAdiab             F_liquid         0.0170552278086    1e-4
+kpi     flashAdiab             F_vapor          0.00294497219139   1e-4
+kpi     flashAdiab             H_residual       0.00115454508159   1e-4
+kpi     flashAdiab             P                100000             1e-4
+kpi     flashAdiab             T_drop           77.244590781       1e-4
+kpi     flashAdiab             T_feed           450                1e-4
+kpi     flashAdiab             T_out            372.755409219      1e-4
+kpi     flashAdiab             V_over_F         0.147247137098     1e-4
+boundary global               H_feeds_kW       270.172516605      1e-4
+boundary global               Q_boundary_kW    5                  1e-4
+boundary global               H_products_kW    275.172539583      1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 5                  1e-4
+boundary global               W_shaft_kW       5                  1e-4
+utility comp1                  power.electricity.duty_kW 5.26315789474      1e-4
+utility comp1                  power.electricity.T -1                 1e-4
+utility comp1                  power.electricity.kg_s 0                  1e-4
+utility comp1                  power.electricity.eur_h 0.526736842105     1e-4

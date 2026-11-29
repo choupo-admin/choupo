@@ -1,0 +1,30 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.010001           1e-4
+stream  feed                   T                372.7537           1e-4
+stream  liquid                 F                0.00459731536843   1e-4
+stream  liquid                 T                372.762            1e-4
+stream  vapor                  F                0.00540368463157   1e-4
+stream  vapor                  T                372.762            1e-4
+kpi     f1                     F_alpha          0.00459731536843   1e-4
+kpi     f1                     F_beta           0.00540368463157   1e-4
+kpi     f1                     F_in             0.010001           1e-4
+kpi     f1                     K_sucrose        0                  1e-4
+kpi     f1                     K_water          1.00021756558      1e-4
+kpi     f1                     P                100000             1e-4
+kpi     f1                     Q                219765.317452      1e-4
+kpi     f1                     Q_kW             219.765317452      1e-4
+kpi     f1                     T                372.762            1e-4
+kpi     f1                     V_over_F         0.540314431714     1e-4
+kpi     f1                     phaseSet         0                  1e-4
+boundary global               H_feeds_kW       75.209727311       1e-4
+boundary global               Q_boundary_kW    219.765317452      1e-4
+boundary global               H_products_kW    294.975044763      1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 219.765317452      1e-4
+utility f1                     heating.steamLP.duty_kW 219.765317452      1e-4
+utility f1                     heating.steamLP.T 372.762            1e-4
+utility f1                     heating.steamLP.kg_s 0.100533082091     1e-4
+utility f1                     heating.steamLP.eur_h 9.49386171391      1e-4

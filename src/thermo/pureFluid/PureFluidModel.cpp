@@ -206,6 +206,40 @@ scalar pureFluidStreamPressure(const PureFluidModel& m, scalar T_K,
     return onLine ? s.pEval : p_Pa;
 }
 
+//  The same rule for a PHASE of a mixture the pure-fluid route prices (x >= the
+//  pure threshold, a trace of something else).  A VAPOUR phase whose total
+//  pressure lies above the pure fluid's saturation band but whose PARTIAL
+//  pressure share*P does not is a legitimate vapour (the trace lowers the
+//  boiling point of the mixture below the pure fluid's: methanol 1e-5 in water,
+//  the band edge 4e-4 K under Tsat); pricing it at (T, P) would hand it the
+//  liquid branch and lose the latent heat across the whole two-phase band.
+//  Every other state is pureFluidStreamPressure's, bit for bit.
+scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K, scalar p_Pa,
+                              scalar vapFrac, scalar share)
+{
+    if (vapFrac >= 1.0 && share > 0.0 && share < 1.0
+        && pureFluidPhaseState(m, T_K, p_Pa, false).farAcross)
+    {
+        const scalar pw = share * p_Pa;
+        if (!pureFluidPhaseState(m, T_K, pw, false).farAcross)
+            return pureFluidStreamPressure(m, T_K, pw, 1.0);
+    }
+    //  The mirror: a LIQUID phase with a LESS volatile trace.  Raoult lowers the
+    //  liquid's own vapour pressure to share*psat, so the liquid is stable for
+    //  every P above share*psat, including the window psat(1 - band) > P >
+    //  share*psat where the pure fluid would be a vapour.  There the liquid is
+    //  priced on its saturated side (the router's liquid branch), never on the
+    //  vapour branch (T, P) would hand it.
+    if (vapFrac <= 0.0 && share > 0.0 && share < 1.0)
+    {
+        const PureFluidPhaseState sl = pureFluidPhaseState(m, T_K, p_Pa, true);
+        if (sl.branch == PureFluidPhaseBranch::saturatedLiquid && sl.farAcross
+            && p_Pa >= share * m.p_sat(T_K) * (1.0 - pureFluidSaturationBand))
+            return pureFluidStreamPressure(m, T_K, m.p_sat(T_K), 0.0);
+    }
+    return pureFluidStreamPressure(m, T_K, p_Pa, vapFrac);
+}
+
 // ===========================================================================
 //  Explicit factory (no auto-registration macros)
 // ===========================================================================

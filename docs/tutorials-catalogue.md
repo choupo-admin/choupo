@@ -28,6 +28,10 @@ of them for completeness' sake would bury the ones worth reading.
 | `adiabaticFlash01_benzene_toluene` | Outlet at (P, H_in) from the shared (P, H) flash (was a nested Newton over T); T_out 368.6618 K |
 | `adiabaticFlash02_wet_water_letdown` | Adiabatic flash of hot liquid water 450 K, 20 -> 1 bar: the outlet lies on the saturation plateau, T = Tsat(1 bar) = 372.756 K, V/F 0.147246 from the lever rule, energy closed (the old unit reported `Converged: NO`, V/F 1) |
 | `adiabaticFlash03_near_pure_letdown` | The same letdown with 1e-5 methanol: a near-pure feed, narrow two-phase band, balance closed to 0.01 J/mol (T 372.755 K, V/F 0.141) |
+| `adiabaticFlash04_if97_trace_letdown` | The same 1e-5 methanol letdown with water on IF97: the mixture's vapour is priced at its water partial pressure, not as liquid (T 372.755 K, V/F 0.147, balance closed) |
+| `adiabaticFlash05_if97_trace_compressor` | A compressor on the trace vapour of the IF97 letdown: the phase-holding enthalpy and entropy use the same partial-pressure rule (T 421.28 K out, shaft work and energy balance closed) |
+| `adiabaticFlash06_if97_heavy_trace` | The mirror: a LIQUID of IF97 water with 1e-4 of a less volatile species (ethylene glycol), stable below water's Psat by Raoult, is priced on the liquid branch inside the saturation band (T 372.7573 K out, before: no root) |
+| `flash_if97_nonvolatile_trace` | Isothermal flash of IF97 water with 1e-4 of a nonvolatile solute (sucrose) at 1 bar, 372.762 K: the equilibrium liquid sits at x Psat, on the edge of the liquid window; duty = latent heat of the vapour made, 40670 J/mol (V/F 0.540) |
 | `mixer01_water_steam_plateau` | Adiabatic mixer, IF97: 36 kmol/h water 300 K + 36 kmol/h steam 450 K at 1 bar; the summed enthalpy lies on the saturation plateau, T = Tsat = 372.756 K, vf 0.46678 (pinned quality), from the shared (P, H) flash |
 | `valve02_wet_letdown_water` | Throttle of hot liquid water 450 K, 20 -> 1 bar (IF97): the outlet is on the saturation plateau, T = Tsat(1 bar) = 372.756 K, vf 0.14725 from the lever rule, balance closed |
 | `bubbleT01_ethanol_water` | NRTL γ + Newton-1D in T |

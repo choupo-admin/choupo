@@ -1,0 +1,216 @@
+// [imported] origin "data/standards/components/ethyleneGlycol.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyleneGlycol  (CAS 107-21-1)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants are source data; Psat is an explicitly
+  estimated Ambrose-Walton corresponding-states closure.
+\*---------------------------------------------------------------------------*/
+
+name        ethyleneGlycol;
+CAS         107-21-1;
+formula     C2H6O2;      // counted from the ChemSep v8.3 structure formula "HOCH2CH2OH" (derived 2026-09-03; reproduces MW to 0.000 %)
+reviewStatus interim;
+MW          62.06784;      // kg/kmol [origin=ChemSep v8.3]
+Tc          719;      // K [origin=ChemSep v8.3]
+Pc          82;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.506776;      // [-] [origin=ChemSep v8.3]
+Tb          470.45;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   -392200;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     304.891;        // J/(mol.K)  third-law absolute
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (4.6569721  1661.610688  -113.27);
+    Trange        (433.1  647.39);
+}
+
+Vliq        5.59118e-05;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      53172.6;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (52.948  -604.61  5.207244721  0.00010607  -4.9352e-08);
+    Trange        (260.15  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (86.99  -72.326  2.838844721  0.0065456  -4.7e-06);
+    Trange        (260.15  493.15);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -309.38;
+        B     14928;
+        C     45.49;
+        D     -4.4405e-05;
+        E     2;
+        Tmin  260.15;
+        Tmax  576;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0.1684;
+        B     -313.75;
+        C     -1.072;
+        D     -5.8054e-05;
+        E     -3.2443e-06;
+        Tmin  260.15;
+        Tmax  470.45;
+    }
+}
+solubilityParameter 33840;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Ethylene glycol";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+surfaceTension
+{
+    A     0.06924398063;
+    B     0;
+    Tc    719;
+    n     0.6360246057;
+    Tmin  283.15;
+    Tmax  323.15;
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row A12 "Ethylene glycol":
+//  delta_d = 8.25, delta_p = 5.4, delta_h = 12.7 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    16875.2;        // Pa^0.5   = 8.25 (cal/cm3)^0.5, Table I row A12
+    dP    11045.6;        // Pa^0.5   = 5.4
+    dH    25977.6;        // Pa^0.5   = 12.7
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
+provenance
+{
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row A12 (Ethylene glycol); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row A12; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        predictive;
+        method        "Ambrose-Walton corresponding states";
+        methodVersion "choupo-aw-1989";
+        uncertainty   "not quantified; validate against saturation data";
+        notes         "computed from ChemSep Tc/Pc/omega";
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 3.207886;
+        Trange        (283.15 323.15);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1016/j.fluid.2008.08.015"; articleSha256 "377c38103add78655a4edeb2c7442ff3dbe8c3f5a006fe5a5628f18fe3a0d9da"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2010.09.003"; articleSha256 "af418740f9a2d90df5f9d6a0d4a77d4cc8515bbe7418ea29d132ffd168209ad3"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je025639s"; articleSha256 "18ce38f8c2f6cd384a6e431383cb5c9f0a5fd10d44abab90d9689f83a7453544"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je049591p"; articleSha256 "5969c2dd3398b590f9c1c58f19e19d133088967095fbc5f425eafc6c38ed6a7b"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je049919e"; articleSha256 "2df0414a94c81b4e3fac0dbc5afd4f79c9b12d0cc8919c56f5c6e091d7856e43"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je049955d"; articleSha256 "aff3676a3f5f5e9c7868500d7c25df386abdcece1c9b8fe3502814b49629ab12"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je050055m"; articleSha256 "820df8186a0cd88fe7bf365f145b680f0225edfef337dcfe213842a39c35cdff"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je800101v"; articleSha256 "ef04c3995a0c5fba471ad1257b77fa8b1878496011b0ffef00b8cdb098f77597"; pointsKept 5; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je800271e"; articleSha256 "a7033e993dbd310d7888106d7ded257eb91699beae614e2be36d1900e55b453a"; pointsKept 4; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     9;
+            pointsKept  42;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     2.547409;
+            max_pct     3.207886;
+        }
+    }
+}
+
+groups
+{
+    unifacDortmund ( { group DOH; count 1; } );   // C408 (c): P 1,2-ethanediol, Table III p. 182-183
+}
