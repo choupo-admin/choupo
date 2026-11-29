@@ -70,6 +70,8 @@ describe("the lesson is complete and numbered", () => {
   });
 });
 
+const limit = (id: string) => DRYING_LIMITS.find((l) => l.id === id)!;
+
 describe("the two regimes, and what controls each", () => {
   it("step 1 says the control changes hands, and defines X on the DRY basis", () => {
     const s = step(1);
@@ -94,7 +96,7 @@ describe("the two regimes, and what controls each", () => {
     //  Lewis = 1 is what makes the heat and mass statements the same one, and
     //  k_Y is DECLARED equipment data -- there is no Nusselt or Sherwood
     //  correlation anywhere in this unit, so the page must not suggest one.
-    const note = prose(step(2).note!);
+    const note = prose(limit("wet-bulb-solver").body);
     expect(note).toContain("Lewis = 1");
     expect(note).toContain("declared sample and equipment data");
     expect(note).toContain("not a correlation");
@@ -110,36 +112,40 @@ describe("the two regimes, and what controls each", () => {
 describe("the honesty half — what is DECLARED versus what is COMPUTED", () => {
   it("step 3 says plainly that X_c is an input, not a prediction", () => {
     const s = step(3);
-    const note = prose(s.note!);
-    expect(note).toContain("In this engine X_c is an input");
+    const note = prose(limit("declared-critical-moisture").body);
+    expect(note).toContain("is an input");
     expect(note).toContain("operation.criticalMoisture");
+    expect(prose(s.body)).toContain("here you declare it");
     //  And the corollary a student needs: reading the corner off the plot
     //  recovers the declaration, so it is not evidence of anything.
     expect(note).toContain("recovers what was");
+    expect(note).toContain("t_critical");
     //  Still true of the material: X_c moves with the drying conditions.
     expect(prose(s.body)).toContain("not a pure");
   });
 
   it("step 4 marks the falling-rate law a CHOICE and the warm-up NOT computed", () => {
-    const note = prose(step(4).note!);
-    expect(note).toContain("MODELLING CHOICE");
+    const note = prose(limit("falling-rate-law").body);
+    const body = prose(step(4).body);
+    expect(body).toContain("a modelling choice");
     expect(note).toContain("no internal diffusion coefficient");
     //  Until 2026-09-29 the note said the model had "only ONE falling-rate
     //  period"; a declared characteristic curve (a table) can carry two, so
     //  the note says whose choice the linear law is and forbids the old claim.
     expect(note).not.toContain("only ONE falling-rate period");
-    expect(note).toContain("this witness's choice, not the engine's only one");
+    expect(note).toContain("hypothetical teaching curve");
     expect(note).toContain("two falling-rate periods");
     //  The sharpest one: the page describes a warm-up the model does not
     //  integrate, and must say so in the same breath.
-    expect(note).toContain("not computed");
-    expect(note).toContain("temperature is not integrated");
-    expect(note).toContain("cannot tell you how hot it gets");
+    expect(body).toContain("does not compute the warm-up");
+    expect(body).toContain("temperature is not integrated");
+    expect(body).toContain("cannot tell you how hot it gets");
   });
 
   it("step 7 keeps X_eq a RESULT and does not claim it was declared", () => {
-    expect(prose(step(7).note!)).toContain("X_eq here is a result");
-    expect(prose(step(7).note!)).toContain("GAB isotherm");
+    expect(prose(step(7).body)).toContain("X_eq here is a result");
+    expect(prose(step(7).body)).toContain("GAB isotherm");
+    expect(prose(limit("time-to-target-and-floor").body)).toContain("GAB isotherm");
   });
 });
 
@@ -239,17 +245,17 @@ describe("the printed arithmetic is the arithmetic the engine runs", () => {
 });
 
 describe("every limit survives, and each says something specific", () => {
-  it("keeps all seven ids", () => {
+  it("keeps all ten ids", () => {
     const ids = DRYING_LIMITS.map((l) => l.id);
     for (const id of [
       "declared-critical-moisture", "falling-rate-law", "solid-temperature",
       "constant-air", "no-spatial-resolution",
       "declared-transfer-coefficient", "energy-from-outside",
+      "wet-bulb-solver", "time-to-target-and-floor", "spray-numbers",
     ]) expect(ids, `limit ${id} went missing`).toContain(id);
-    expect(DRYING_LIMITS).toHaveLength(7);
+    expect(DRYING_LIMITS).toHaveLength(10);
   });
 
-  const limit = (id: string) => DRYING_LIMITS.find((l) => l.id === id)!;
 
   it("names the absences that were actually checked in the source", () => {
     //  Each of these was read off BatchDryer.{H,cpp} before being asserted:

@@ -1228,8 +1228,8 @@ export function DryingCurveTool(): JSX.Element {
       + "0.5 m², moisture X, in kg of water per kg of dry solid, from 0.30 "
       + "to 0.05; X_c 0.12, X_eq about 0.016, R_c 7.0e-4 kg/(m² s), the "
       + "case's hand estimate): dividing the water by the constant rate gives "
-      + "1.43 ks, but the curve takes 1.69 ks, 1.03 ks constant plus 0.66 ks "
-      + "of tail.",
+      + "1.43 ks (kiloseconds), but the curve takes 1.69 ks, 1.03 ks constant "
+      + "plus 0.66 ks of tail.",
     question: "A tray of wet product goes into a warm air stream.  Pull it "
       + "out too soon and it is too damp to pack and spoils; leave it in and "
       + "the plant pays for hours of hot air for nothing.  The dryer is "
