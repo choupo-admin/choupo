@@ -171,6 +171,16 @@ jobs:
       #  --fast FIRST (DEV.md 4c C394): the sweep refuses to start unless
       #  `--fast` passed on this same tree, so the nightly runs it here, and a
       #  failure stops the job before the sweep, as it would on the laptop.
+      #  A scheduled run starts from the SHA of its trigger, and GitHub queues
+      #  it for hours: main moves meanwhile and check_workspace_truth refuses
+      #  ("behind origin/main", nights of 11-19 and 11-28; C485).  Test the
+      #  CURRENT tip of the branch; `make` rebuilds what newer sources need.
+      - name: Bring the checkout to the current tip of the branch
+        run: |
+          git fetch origin "${{ github.ref_name }}"
+          git checkout --detach "origin/${{ github.ref_name }}"
+          git log -1 --format='checked out %h %s'
+
       - name: bin/runTests --fast (first)
         run: |
           set -o pipefail
