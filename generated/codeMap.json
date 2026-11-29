@@ -1487,6 +1487,9 @@
   "LiquidMixingContext": [
    "src/thermo/transport/LiquidMixingContext.H"
   ],
+  "LiquidModel": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
   "LiquidPhase": [
    "src/thermo/phase/LiquidPhase.H"
   ],
@@ -1939,6 +1942,7 @@
    "src/unitOperations/membrane/massTransfer/Polarisation.H"
   ],
   "Polished": [
+   "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/flash/LiquidLiquidSplit.H"
   ],
   "PolyBreakdown": [
@@ -2572,6 +2576,9 @@
   "SpiralWoundModule": [
    "src/unitOperations/membrane/SpiralWoundModule.H"
   ],
+  "Split": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
   "SplitPassage": [
    "src/unitOperations/membrane/AqueousSplit.H"
   ],
@@ -2621,6 +2628,12 @@
   ],
   "SteamTables": [
    "src/propertyOps/SteamTables.H"
+  ],
+  "StepIn": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
+  "StepOut": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
   ],
   "StepSignal": [
    "src/control/signal/Signals.H"
@@ -13875,6 +13888,12 @@
    "src/thermo/transport/WilkeReduction.H",
    "src/unitOperations/distillation/ColumnLiquidStability.H"
   ],
+  "src/unitOperations/distillation/ColumnStageSplit.cpp": [
+   "src/core/InfeasibleTrial.H",
+   "src/core/Types.H",
+   "src/solver/NewtonND.H",
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
   "src/unitOperations/distillation/DistillationColumn.cpp": [
    "src/core/Advisory.H",
    "src/core/Constants.H",
@@ -13896,6 +13915,7 @@
    "src/solver/NewtonND.H",
    "src/solver/NewtonRaphson.H",
    "src/solver/PseudoTransient.H",
+   "src/solver/StabilityTest.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/Component.H",
@@ -13914,6 +13934,7 @@
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/equationOfState/EquationOfState.H",
+   "src/thermo/phase/Phase.H",
    "src/thermo/pureFluid/PureFluidModel.H",
    "src/thermo/reaction/KineticsLibrary.H",
    "src/thermo/reaction/Reaction.H",
@@ -13928,6 +13949,7 @@
    "src/unitOperations/distillation/ColumnDecanter.H",
    "src/unitOperations/distillation/ColumnDiagnosis.H",
    "src/unitOperations/distillation/ColumnLiquidStability.H",
+   "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/distillation/ColumnTypedProperties.H",
    "src/unitOperations/distillation/DistillationColumn.H",
    "src/unitOperations/distillation/PackingDelft.H",
@@ -19872,6 +19894,7 @@
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -21643,6 +21666,7 @@
    "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/ColumnDiagnosis.cpp",
    "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingBS.cpp",
    "src/unitOperations/distillation/PackingDelft.cpp",
@@ -23574,6 +23598,7 @@
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
@@ -23937,6 +23962,7 @@
    "src/propertyOps/PropertyScanBinary.cpp",
    "src/solver/StabilityTest.cpp",
    "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp"
   ],
   "src/solver/Wegstein.H": [
@@ -28536,6 +28562,7 @@
    "src/thermo/phase/VaporPhase.cpp",
    "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp"
   ],
   "src/thermo/phase/SaturatedVapour.H": [
@@ -30196,6 +30223,10 @@
   ],
   "src/unitOperations/distillation/ColumnLiquidStability.H": [
    "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
+  "src/unitOperations/distillation/ColumnStageSplit.H": [
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnTypedProperties.H": [
