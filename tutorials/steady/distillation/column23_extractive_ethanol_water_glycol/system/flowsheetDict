@@ -16,20 +16,18 @@
   to the top of the extractive column (a declared tear, Wegstein, solverDict).
 
   THE PROBLEM.  Ethanol/water forms a minimum-boiling azeotrope (x_ethanol
-  0.885 on this NRTL record, 0.894 measured at 1 atm, Voutsas et al. 2011,
-  Fluid Phase Equil. 308, 135, Table 5: 351.34 K; column03 shows the
-  ceiling).  Same extractive column with NO solvent, 40 stages, 75 kmol/h of
-  distillate: x_D(ethanol) 0.8714 at R = 3 and 0.8827 at R = 6, creeping up on
-  the azeotrope and never past it (measured in a scratch run of this column
-  with the glycol flow set to 0.001 kmol/h, not pinned).  With 120 kmol/h of
-  EG fed three stages from the top, at R = 3 and the same 75 kmol/h, the
-  distillate is 0.9937: the glycol drags the water down the column.
+  0.885 on this NRTL record, 0.894 measured at 1 atm (Voutsas et al. 2011, 351.34 K
+  at the azeotrope; Fluid Phase Equil. 308, 135, Table 5); column03 shows the
+  ceiling).  The same extractive column with NO solvent creeps up on the
+  azeotrope and never past it, while with EG fed three stages from the top
+  the glycol drags the water down the column and the distillate passes it
+  (scratch runs, not pinned; the numbers are in the README).
 
   FEED / SPECIFICATION.  100 kmol/h, 85/15 ethanol/water, liquid at 345 K,
   1.01325 bar (just on the ethanol side of the azeotrope).  Product spec:
   ethanol above the azeotrope, here x_D(ethanol) = 0.9986 (mole fraction, run).
   The distillate rate of the extractive column (84.5 kmol/h) and of the
-  recovery column (16 kmol/h) are the specifications; their sum is 100.5, the
+  recovery column (16 kmol/h) are the specifications; their sum equals the
   feed (100) plus the make-up (0.5).  THAT SUM IS THE EG BALANCE: the make-up
   is a fixed stream, so the two distillate rates must leave exactly what
   enters, otherwise the glycol inventory has no steady state (the first
@@ -51,17 +49,17 @@
   the announcement is the engine's convergence aid, never silent.  Recycle:
   converged in 3 Wegstein iterations.  Closures printed by the run: mass
   100.000 %, worst element 0.0000 %, plant-boundary first law residual
-  3.6e-12 kW.  The columns' own energy closures are BY CONSTRUCTION (the
+  at round-off.  The columns' own energy closures are BY CONSTRUCTION (the
   reboiler is the remainder) and are announced as not verified: CMO columns
   solve no stage energy balance, and the reboiler's envelope on the CMO
   traffic differs from the plug's by 10-30 % (the approximation, declared).
 
   WHAT IT DOES NOT CLAIM.  The glycol/ethanol and glycol/water pairs are
   Choupo's auto-promoted regressed NRTL records (reviewStatus autoPromoted,
-  no human review; water/EG grade SEVERE (max bubble-T deviation 2.49 K), ethanol/EG grade
-  `warning` (1.43 K max, rms 0.38 K), both in-sample bubble-T fits, so the
+  no human review; water/EG grade SEVERE (the run prints the max bubble-T deviation), ethanol/EG grade
+  `warning`, both in-sample bubble-T fits, so the
   solvent ratio is INDICATIVE; the EG vapour-pressure
-  Antoine window is 433-647 K and the case evaluates it down to 298 K
+  Antoine window starts well above ambient and the case evaluates it down to 298 K
   (announced by the run as extrapolated; EG is non-volatile there).  The
   vapour is ideal.  The solvent ratio (EG/feed 1.2 molar, about 1.8 by mass)
   was set by a scratch sweep for the purity, not by an economic optimum; the

@@ -17,13 +17,9 @@
 
   THE PRINCIPLE.  Acetone/methanol has a minimum-boiling azeotrope whose
   composition moves strongly with pressure.  On this NRTL record (T-x-y scans
-  of the engine, ideal vapour, 201 points each; scratch run, not pinned):
-      1.01325 bar   x_acetone 0.773   T 328.5 K  (measured: minimum T 55.4 C =
-                    328.55 K, DECHEMA Chem. Data Series Vol. I Part 2a, printed
-                    p. 86, 760 mmHg; azeotrope about 0.77-0.80 acetone)
-      5 bar         x_acetone 0.519   T 379.6 K
-      10 bar        x_acetone 0.390   T 406.6 K  (no measured value in hand)
-  The 1.01325 bar column cannot go past 0.773 at the top, but it CAN deliver
+  of the engine, ideal vapour, 201 points each; scratch run, not pinned; the values are in the README, with the measured
+  minimum boiling point of DECHEMA Chem. Data Series Vol. I Part 2a, p. 86).
+  The 1 atm column cannot go past that azeotrope at the top, but it CAN deliver
   pure methanol at the bottom if its feed is on the methanol side of that
   azeotrope.  Its distillate (about 0.77 acetone) is richer in acetone than the
   10 bar azeotrope (0.39), so the high-pressure column delivers pure acetone at ITS
@@ -34,22 +30,22 @@
   The design is Luyben's (Ind. Eng. Chem. Res. 47 (2008) 2696-2707, Fig. 2 p.
   2697, Table 1 p. 2698, reflux ratios p. 2699) scaled from 540 to 100 kmol/h:
   1 and 10 atm (1.01325 and 10.1325 bar); 52 and 62 stages, feed on stages 37
-  and 41, R = 2.84 and 3.11, distillates 84.94 and 34.89 kmol/h (458.7 and
-  188.4 of 540), `model fullMESH` here (CMO `simultaneous` gives the same duties within 0.1 % but a reboiler envelope that disagrees with its duty: README).  He specifies purities (bottoms 99.5 and
+  and 41, R = 2.84 and 3.11, distillates 84.94 and 34.89 kmol/h (the paper gives 458.7 and
+  188.4 of 540 kmol/h), `model fullMESH` here (CMO `simultaneous` gives the same duties within 0.1 % but a reboiler envelope that disagrees with its duty: README).  He specifies in the paper purities (bottoms 99.5 and
   99.4 mol %, distillates 0.75 and 0.40 acetone); here R and D are given and
   the purities are results: methanol product 0.99997 (LP bottoms, 337.7 K),
   acetone product 0.99897 (HP bottoms, 416.2 K), LP distillate 0.7562, HP
-  distillate 0.4079 acetone.  The README compares duties and compositions with
+  distillate in the README.  The README compares duties and compositions with
   his, number by number, and gives the reasons for each difference.
 
   HARDWARE BETWEEN THE COLUMNS (every pressure change is a unit).  A pump
   (dP 9.12 bar, eta 0.7, 2.1 kW) lifts the LP distillate to 10.1325 bar; the HP
   distillate is cooled to 320 K at 10.1325 bar by a `phaseChanger` (outletT, duty
-  -84 kW the result) so that the let-down valve (to 1.01325 bar) sends a
+  the result) so that the let-down valve (to 1.01325 bar) sends a
   subcooled liquid, not a flash, into the mixer.
 
   CLOSURES PRINTED BY THE RUN.  Mass 100.000 %, worst element 0.0000 %,
-  plant-boundary first law residual -1e-9 kW.  Recycle: 8 Wegstein
+  plant-boundary first law residual at round-off.  Recycle: 8 Wegstein
   iterations.  The columns' reboiler duties are the overall first law and each
   matches its own stage envelope (full MESH: verified).  The LP column announces that its MESH did not converge
   from the default seed and was re-solved from the thermodynamic profile.
