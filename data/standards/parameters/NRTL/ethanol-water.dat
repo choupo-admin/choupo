@@ -1,36 +1,287 @@
 /*---------------------------------------------------------------------------*\
-  NRTL binary interaction parameters --- ethanol(1) + water(2)
+  NRTL binary interaction parameters --- ethanol(i) + water(j)
+
+  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate declaration and
+  extraction, DEV.md 4c C282-C286; record
+  docs/design/binary-pairs-from-open-measurements.md) to measured bubble
+  temperatures of 16 laboratories, 255 kept points (256 fitted-for, 1 discarded by name), 13-101 kPa, 307-373 K.  ORIGIN:
+  the articles named under `evidence` (primary journal articles located
+  through the NIST/TRC ThermoML Archive; DOI and sha256 each).  NO MEASURED
+  POINT IS IN THIS RECORD OR THIS TREE: data/curation/pairs/ethanol-water
+  regenerates them (`bin/choupo-curate fetch`).  The PARAMETERS are
+  Choupo's own work.  This record REPLACES one that cited a printed
+  compilation as origin (licence debt, DEV.md 4c C335); no value of that
+  record survives.  A comparison with the earlier set is a cross-check
+  only and enters no value.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
+  FORM: a_ij, a_ji, b_ij, b_ji ALL FREE, alpha = 0.30 FIXED (the pipeline's
+  value; freeing alpha ran to its lower bound 0.1 with max |dT| 2.80 K and
+  mean 0.327 K, no gain).  FRAME: ideal-gas vapour, no Poynting term, the
+  catalogue's own vapour-pressure records.
+
+  GRADE: SEVERE (max |dT| 2.06 K over 255 kept points; mean 0.317 K; ideal
+  mixture 11.37 K; the earlier fixed-a=0 pipeline fit was severe at 2.53 K,
+  mean 0.48 K).  One point is discarded BY NAME, as the pipeline's rule
+  requires (acs.jced.6b00197 row 1, x = 0.0148 at 101.3 kPa, |dT| > 3 K after
+  the least-squares stage).  The remaining maximum sits on a neighbouring
+  dilute-ethanol point of the same laboratory that the other laboratories
+  contradict.  The fit is NOT individually identifiable (max |corr| 0.999:
+  a and b/T trade off over a 66 K window of isobaric bubble points): the
+  pair describes VLE well, and its temperature dependence (hence the excess
+  enthalpy it implies) is unconstrained by these data.  Azeotrope at
+  101.325 kPa, ideal vapour:
+  x_ethanol 0.912, T 351.34 K; the measured minimum-boiling points in the
+  same datasets lie at 351.20-351.35 K for x = 0.865-0.94 (a flat minimum).
+
+  reviewStatus autoPromoted; review { by none; }: NO HUMAN HAS REVIEWED IT.
+  The engine says so on every run that reads it.  Revert with
+  `bin/choupo-curate revert ethanol-water`.
+
+  REPRODUCE: run data/curation/pairs/ethanol-water (after `bin/choupo-curate
+  fetch` on it); its fit writes ethanol-water.proposal.dat, which
+  bin/curate/check_regressed_pairs.py holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
 schemaVersion 1;
 
+pair { i ethanol; j water; }
+
 components  ( ethanol  water );
 model       NRTL;
-
-pair { i ethanol; j water; }
 
 parameters
 {
     i           ethanol;
     j           water;
-    a_ij       -0.8009;
-    b_ij        246.18;             // K
-    a_ji        3.4578;
-    b_ji       -586.0809;            // K
-    alpha       0.30;
+    a_ij        -0.85783303;
+    b_ij        269.16412310;
+    a_ji        2.28937016;
+    b_ji        -210.45979568;
+    alpha       0.30000000;
 }
 
 provenance
 {
-    origin        literature;
-    citation      "Gmehling & Onken, DECHEMA Chemistry Data Series Vol. I Part 1, ethanol-water VLE-IG bank";
-    fitData       "<not refit>";
-    fitDate       "<literature, regressed ca. 1977>";
-    algorithm     "<not reported in source>";
-    chi2          "<not reported>";
-    nDataPoints   0;
-    validity { temperature { min 298.0 K; max 373.0 K; } }
-    author        "Curated from DECHEMA by V. Geraldes, 2026";
-    notes         "Widely used reference set for ethanol-water VLE at atmospheric pressure. Predicts the minimum-boiling azeotrope at x_ethanol ~ 0.894 (T_b ~ 351.4 K).";
+    origin        fitted;
+    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/pairs/ethanol-water";
+    reviewStatus  autoPromoted;
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    fitGrade      severe;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
+    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+    fitGradeMaxTemperatureError_K 2.062;
+    fitGradeIdealMaxTemperatureError_K 11.3721;   // DEV.md 4c C334: the ideal mixture on the same kept points
+    promotedBy    "bin/choupo-curate pair (declaration, extraction) + fitParameters with a_ij, a_ji, b_ij, b_ji free (DEV.md 4c C335 debt: DECHEMA record replaced)";
+    promotedDate  "2026-11-29";
+    reviewReason  "regressed by Choupo from ThermoML-located primary measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-11-29";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2011.06.009.dat";
+            doi       "10.1016/j.fluid.2011.06.009";
+            sha256    "288bc73f24c1c1e54f8f5685a6b1353d92378f093fd15271a27337b3a32e899d";
+            provenance measured;
+            archiveFile "j.fluid.2011.06.009.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.jct.2017.07.021.dat";
+            doi       "10.1016/j.jct.2017.07.021";
+            sha256    "34e70aa44eacade342b60377f2f79c0e2163bf4aae596406e8ad5f59c953c60b";
+            provenance measured;
+            archiveFile "j.jct.2017.07.021.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "ethanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-acs.jced.7b00827.dat";
+            doi       "10.1021/acs.jced.7b00827";
+            sha256    "cff1dc53c6a96e79e940e474dd68195052f0bc599a6b4138846653ee11a416a4";
+            provenance measured;
+            archiveFile "acs.jced.7b00827.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2009.11.014.dat";
+            doi       "10.1016/j.fluid.2009.11.014";
+            sha256    "e220aec7e051f1d49467b59c0d25144ca9127a9a3060fa2e92db6132656da691";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.014.xml";
+            system    "ethanol + water";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-je200655s.dat";
+            doi       "10.1021/je200655s";
+            sha256    "113ca65f4b4534f0262958bd20924f39450c2bd9576e0a79d385ec823fc5d6c4";
+            provenance measured;
+            archiveFile "je200655s.xml";
+            system    "ethanol + water";
+            pressure  "50660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2017.03.010.dat";
+            doi       "10.1016/j.fluid.2017.03.010";
+            sha256    "f76517310c2f79f2e843cca6eab7231034452264575986d00d18f625c49008c9";
+            provenance measured;
+            archiveFile "j.fluid.2017.03.010.xml";
+            system    "ethanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2018.07.014.dat";
+            doi       "10.1016/j.fluid.2018.07.014";
+            sha256    "fb5619dfa50a5394c38046141f3816af82a216b2f92c12c2882b6a0737d37374";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.014.xml";
+            system    "ethanol + water";
+            pressure  "91400.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-acs.jced.6b00197.dat";
+            doi       "10.1021/acs.jced.6b00197";
+            sha256    "e0784652f24547a53f2dada4a5ebd951e51b00bb5086fef33e141e366dbb2351";
+            provenance measured;
+            archiveFile "acs.jced.6b00197.xml";
+            system    "ethanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.jct.2013.08.020.dat";
+            doi       "10.1016/j.jct.2013.08.020";
+            sha256    "9ade859fa53eb443bb45a75f14e742056f0fb137bbfdf5fdc93dfa05d614a11a";
+            provenance measured;
+            archiveFile "j.jct.2013.08.020.xml";
+            system    "ethanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-je2005209.dat";
+            doi       "10.1021/je2005209";
+            sha256    "c672d099be09393b91fd1bbab925253d4a1566e92d05298f2534e2ded1bac066";
+            provenance measured;
+            archiveFile "je2005209.xml";
+            system    "ethanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-je3007138.dat";
+            doi       "10.1021/je3007138";
+            sha256    "8565742f1679e03ea3e8be95c27e067c561a39575ede5b993f3e2e44fbbfae27";
+            provenance measured;
+            archiveFile "je3007138.xml";
+            system    "ethanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-acs.jced.8b00005.dat";
+            doi       "10.1021/acs.jced.8b00005";
+            sha256    "874459bc275b1071ce96e84cacd058e21b0152c54f93224506a1ad54b286fb06";
+            provenance measured;
+            archiveFile "acs.jced.8b00005.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-je400238j.dat";
+            doi       "10.1021/je400238j";
+            sha256    "b6cdd8126de68ebe83eed932f5c4bfc71f3bfdde95aa91ab3f43adc8a70d5fb3";
+            provenance measured;
+            archiveFile "je400238j.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2014.07.022.dat";
+            doi       "10.1016/j.fluid.2014.07.022";
+            sha256    "f87641ac71980ca10cd635c55a91c6c095b4020c31bdc5131b984c8e1e34729d";
+            provenance measured;
+            archiveFile "j.fluid.2014.07.022.xml";
+            system    "ethanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "ethanol + water";
+            pressure  "77300.000000 Pa";
+        }
+    );
+    fingerprint "5a0d992d50b1ce5e";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          307.63990858;
+    rms_K         0.45555396;
+    nDataPoints   255;
+    identifiable  false;
+    maxAbsCorr    0.99864160;
+
+    validity
+    {
+        temperature { min 307.44 K; max 373.15 K; }
+        pressure    { min 13150 Pa; max 101325 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
+    evidence        allLaboratories;   // every study fitted, none held out
+    objective       twoStage;
+    outlierLimit    3 K;
+    outliersDropped 1;
+    pointsKept      255;
+    noBubblePoint   0;
+    maxAbsError     2.062 K;
+    meanAbsError    0.317 K;
+    acceptance      graded;
+    gradeLimits_K   (1 2 4);
+    grade           severe;
+    oneLiquid       true;
+    verdict         accepted;
 }

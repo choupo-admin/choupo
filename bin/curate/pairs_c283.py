@@ -205,7 +205,7 @@ def ideal_max(case, kind):
         j = t.index("name        fit_nrtl;")
         op = t[j:]
         inits = re.findall(r"initial\s+([-0-9.eE+]+);", op)
-        if len(inits) != 2 or any(float(v) != 0.0 for v in inits):
+        if len(inits) not in (2, 4) or any(float(v) != 0.0 for v in inits):   # 4: a_ij, a_ji, b_ij, b_ji free (ethanol-water, C335)
             refuse(f"{cc.label(case)}: the fit_nrtl op does not start at zero parameters "
                    f"({inits}) -- the ideal mixture cannot be read from it")
         t = t.replace("method twoStage;", "method leastSquares;")
