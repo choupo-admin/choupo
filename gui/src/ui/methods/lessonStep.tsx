@@ -75,7 +75,7 @@
   lessonTex.ts for why `throwOnError: false` is the wrong shape here.
 \*---------------------------------------------------------------------------*/
 
-import { Anchor, Box, Text, Title } from "@mantine/core";
+import { Anchor, Box, Stack, Text, Title, type TextProps } from "@mantine/core";
 
 import { renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
@@ -186,6 +186,24 @@ export function Tex(
   );
 }
 
+/** Prose that may run to several paragraphs: a blank line ("\n\n") in `text`
+ *  starts a new paragraph.  ONE helper for the screen view of every prose
+ *  string the lesson skeleton draws (step body and note, leadsTo, a limit's
+ *  body, the question).  A string with no blank line renders EXACTLY the one
+ *  <Text> it always did.  Each paragraph goes through TexText, so inline
+ *  symbols work inside every paragraph. */
+export function Prose({ text, ...rest }: { text: string } & TextProps): JSX.Element {
+  const parts = text.split(/\n{2,}/).map((x) => x.trim()).filter((x) => x !== "");
+  if (!text.includes("\n\n") || parts.length < 2) {
+    return <Text {...rest}><TexText text={text} /></Text>;
+  }
+  return (
+    <Stack gap="xs" data-lesson-paragraphs="">
+      {parts.map((x, i) => <Text key={i} {...rest}><TexText text={x} /></Text>)}
+    </Stack>
+  );
+}
+
 /** A line of text with its variables set as math: every `\(...\)` piece is
  *  drawn by KaTeX inline (a failure drawn AS a failure, like any `Tex`), the
  *  rest is plain text.  A string with no delimiter renders exactly as before,
@@ -222,7 +240,7 @@ export function LessonStepView(
   return (
     <Box>
       <Title order={5}>{step.n} · {step.title}</Title>
-      <Text size="sm" mt={4}><TexText text={step.body} /></Text>
+      <Prose size="sm" mt={4} text={step.body} />
       {step.derivation && step.derivation.length > 0 && (
         <Box my={8} px="sm" py={8}
           style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
@@ -263,7 +281,7 @@ export function LessonStepView(
           ))}
         </Box>
       )}
-      {step.note && <Text size="sm" c="dimmed"><TexText text={step.note} /></Text>}
+      {step.note && <Prose size="sm" c="dimmed" text={step.note} />}
       {step.leadsTo && (
         <Box my={10} px="sm" py={8}
           style={{ border: `1px solid ${BORDER}`, borderRadius: 4,
@@ -271,7 +289,7 @@ export function LessonStepView(
           <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={6}>
             where does this lead?
           </Text>
-          <Text size="sm"><TexText text={step.leadsTo.body} /></Text>
+          <Prose size="sm" text={step.leadsTo.body} />
           {step.leadsTo.chain && (
             <Box mt={6}><Tex src={step.leadsTo.chain} mode="display" /></Box>
           )}
@@ -320,7 +338,7 @@ export function LessonLimits(
         {limits.map((l) => (
           <Box key={l.id} mb={8} data-chapter-anchor={chapterSlug(l.title)}>
             <Text size="sm" fw={600}>{l.title}</Text>
-            <Text size="sm" c="dimmed"><TexText text={l.body} /></Text>
+            <Prose size="sm" c="dimmed" text={l.body} />
           </Box>
         ))}
       </Box>
