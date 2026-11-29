@@ -1576,6 +1576,7 @@ Gas-phase turbine (expander). Given the shaft power (negative, work extracted) a
 |---|:-:|---|---|---|
 | `W_shaft` | ✓ | number | W | Mechanical power extracted from the gas (negative). |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
+| `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 
 ## `valve`  (valve operation)
 

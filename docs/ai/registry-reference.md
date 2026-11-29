@@ -836,6 +836,7 @@ Gas-phase turbine (expander) [`src/unitOperations/rotating/Turbine.H`]
 ```
 W_shaft* n [W] <0
 eta* n >0 <=1
+maxExhaustMoisture n >0 <1 =0.12
 ```
 
 ### valve
