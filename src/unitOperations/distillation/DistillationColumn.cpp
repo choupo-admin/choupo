@@ -50,6 +50,11 @@ License
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
 #include "solver/PseudoTransient.H"
+#include "unitOperations/distillation/ColumnStageSplit.H"
+#include "unitOperations/distillation/ColumnLiquidStability.H"
+#include "thermo/phase/Phase.H"
+#include "solver/StabilityTest.H"
+#include "unitOperations/flash/IsothermalFlash.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/reaction/ReactionRate.H"
 #include "thermo/reaction/Reaction.H"   // Reaction::forwardOrder -- the ONE home of the forward order
@@ -1605,6 +1610,10 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     if (method == "simultaneous" || method == "MESH"
         || method == "NaphtaliSandholm" || method == "fullMESH")
         return solveSimultaneous(dict, thermo, verbosity);
+    if (operDict->found("liquidPhases") && operDict->lookupWord("liquidPhases") == "two")
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is built"
+            " for `model simultaneous;` and `model fullMESH;` (the stage rows carry the split unknowns);"
+            " the '" + method + "' model keeps the refusal of a stage that splits.");
 
     //  THE ELSE IS NOT A CATCH-ALL (2026-09-07).  Everything below this point
     //  is Wang-Henke, so a word the chain above does not recognise used to
@@ -2736,6 +2745,18 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
               " WangHenke;` only.  The simultaneous MESH paths return saturated"
               " reflux; remove the key or select WangHenke.");
     const bool partialCond = (condenser == CondenserType::partial);
+    //  TWO LIQUIDS ON A STAGE (C538 P3a): `liquidPhases one;` (default, the path every column has)
+    //  or `two;` -- solve one liquid first, test every stage, carry the flagged stages as two liquids.
+    const std::string liqWord = operDict->lookupWordOrDefault("liquidPhases", "one");
+    if (liqWord != "one" && liqWord != "two")
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
+            " `liquidPhases` must be `one` (default) or `two`, got '" + liqWord + "'.");
+    const bool twoLiq = (liqWord == "two");
+    if (twoLiq && (decant || specBoil))
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is built"
+            " for the (refluxRatio, distillateRate) columns without a decanter; "
+            + std::string(decant ? "the decanter" : "`bottomsRate` / `boilupRatio`")
+            + " is not combined with split stages yet.");
     scalar R = 0.0, D = 0.0, Bspec = 0.0, boilup = 0.0;
     if (specBoil)
     {
@@ -3713,15 +3734,27 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         trialRefused.store(false);
     };
 
-    auto residual = [&](const sVector& u) -> sVector {
+    //  TWO LIQUIDS ON A STAGE (C538 P3a, `liquidPhases two;`): the stages in the split set carry
+    //  their lever-rule liquid I; the vapour leaves in equilibrium with it (K at x^I), while every
+    //  balance keeps the stage's OVERALL liquid x.  `nullptr` is every column's one-liquid path.
+    struct SplitCtx
+    {
+        std::vector<char>             in;      // stage j is in the split set
+        std::vector<sVector>          xI;      // liquid I of each split stage
+        std::vector<sVector>          xII;
+        std::vector<scalar>           beta;
+    };
+    auto residualWith = [&](const sVector& u, const SplitCtx* sctx) -> sVector {
         std::vector<sVector> x(N), y(N), K(N);
         sVector T(N);
         for (std::size_t j = 0; j < N; ++j) {
             unpack(u, j, x[j], T[j]);
             requireFractions(x[j]);
-            K[j] = stageKOnTrial(T[j], x[j]);
+            const bool sp = sctx && sctx->in[j];
+            const sVector& xe = sp ? sctx->xI[j] : x[j];
+            K[j] = stageKOnTrial(T[j], xe);
             y[j].assign(n, 0.0);
-            for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * x[j][i];
+            for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * xe[i];
         }
         //  THE DECANTER INSIDE THE NEWTON: R is an unknown, the CMO traffic moves with it
         //  (every L_j and V_j shifts by (R - R_seed) D), the layers are unknowns.
@@ -3808,6 +3841,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         seedPriced.store(true);
         return g;
     };
+    auto residual = [&](const sVector& u) -> sVector { return residualWith(u, nullptr); };
 
     // Initial guess: linear T, feed composition at every stage; extents ξ_j = 0.
     //  Non-reactive: the primary feed z + a Tf-anchored ramp (unchanged).
@@ -4670,6 +4704,236 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     };
 
 
+    // ===== TWO LIQUIDS ON A STAGE (C538 P3a, `liquidPhases two;`) ============
+    //  The one-liquid solve above is the SEED.  The Michelsen tangent-plane test (the stage-
+    //  stability check's own search) flags the stages whose liquid splits; those form the split
+    //  set, which is FIXED for the rest of the solve (set updates with hysteresis are slice P3b).
+    //  Every stage block is padded to the same size (the base unknowns + n: xII and beta), so the
+    //  block-tridiagonal structure stays uniform; a stage outside the set carries identity rows.
+    SplitCtx splitCtx;
+    std::vector<char> splitIn(N, 0);
+    bool   splitRan = false;
+    int    splitIters = 0;
+    scalar splitIsoMax = 0.0, splitLeverMax = 0.0, splitBetaMin = 0.0, splitBetaMax = 0.0;
+    std::vector<scalar> splitTm(N, 0.0);
+    if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
+            " combined with a reacting column (the reactive equilibrium rows of a split stage are not built).");
+    auto twoLiquidSolve = [&](std::size_t mvB, sVector& wBase, const solver::NDOptions& obase,
+                              const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
+                              bool& converged, const std::string& modelName) -> bool
+    {
+        const auto liq = thermo.phasesOfType("liquid");
+        if (liq.empty() || n < 2) return false;
+        const Phase& ph = thermo.phase(liq[0]);
+        std::vector<sVector> xs(N, sVector(n, 0.0));
+        sVector Ts(N, 0.0);
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            scalar sx = 0.0;
+            for (std::size_t i = 0; i + 1 < n; ++i) { xs[j][i] = wBase[j*mvB + i]; sx += xs[j][i]; }
+            xs[j][n-1] = 1.0 - sx;
+            Ts[j] = wBase[j*mvB + (n-1)];
+        }
+        std::vector<solver::StabilityResult> stab;
+        try { stab = columnLiquidStability::stageStability(ph, P / 1.0e5, Ts, xs); }
+        catch (const std::exception& e)
+        {
+            std::cout << "  [two liquids] liquidPhases two: the stage liquids could not be tested ("
+                      << e.what() << "); the one-liquid profile stands\n";
+            return false;
+        }
+        constexpr scalar tmEnter = -1.0e-6;
+        std::vector<std::size_t> flagged;
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            splitTm[j] = stab[j].tmMin > -1.0e-10 ? 0.0 : stab[j].tmMin;
+            if (stab[j].tmMin < tmEnter) flagged.push_back(j);
+        }
+        if (flagged.empty())
+        {
+            if (verbosity >= 1)
+                std::cout << "  [two liquids] liquidPhases two: every stage liquid is stable as ONE liquid"
+                             " (tangent-plane test, " << N << " stages); the column is the one-liquid column.\n";
+            return false;
+        }
+        for (std::size_t j : flagged)
+            if (j + 3 > N)
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': stage " + std::to_string(j + 1)
+                    + " (T = " + std::to_string(Ts[j]) + " K, tm = " + std::to_string(stab[j].tmMin)
+                    + ") splits, and it is the reboiler or the stage above it: the reboiler's own energy envelope"
+                      " is priced for one liquid, so two liquids there are not built (stages 1 .. N-2 may split).");
+        //  Seeds: the liquid-liquid flash's own split of each flagged stage (Michelsen trial,
+        //  Gibbs minimisation, equal-activity polish: one home), then the kernel's Newton polish.
+        columnStageSplit::LiquidModel lm;
+        lm.gamma = [&](scalar T, const sVector& xx) { return ph.activityCoefficients(T, xx); };
+        lm.K = [&](scalar T, const sVector& xx) { return stageKOnTrial(T, xx); };
+        splitCtx.in.assign(N, 0);  splitCtx.xI.assign(N, sVector());  splitCtx.xII.assign(N, sVector());
+        splitCtx.beta.assign(N, 0.0);
+        std::vector<columnStageSplit::Split> seed(N);
+        for (std::size_t j : flagged)
+        {
+            columnStageSplit::Split sd;
+            bool seeded = false;
+            try
+            {
+                FlashInput fin;  fin.F = 1.0;  fin.T = Ts[j];  fin.P = P;  fin.z = xs[j];
+                FlashOptions fo;  fo.phaseSet = PhaseSet::LL;  fo.verbosity = 0;
+                const auto sol = IsothermalFlash::solveCore(fin, thermo, fo);
+                if (sol.converged && sol.liquidLiquid)
+                { sd = columnStageSplit::label(sol.x, sol.y, sol.V_over_F); seeded = true; }
+            }
+            catch (const std::exception&) {}
+            std::vector<columnStageSplit::Split> cands;
+            if (seeded) cands.push_back(sd);
+            if (!stab[j].trialY.empty())
+            {
+                //  The tangent-plane test's own trial pair (also the seed of a package with ONE named
+                //  liquid phase, which has no liquid-liquid flash): liquid II the incipient trial
+                //  composition, liquid I its mirror image through x, the displacement shortened in
+                //  steps (every component kept positive); the lever fraction follows from the pair.
+                const sVector& tr = stab[j].trialY;
+                for (scalar sh : {1.0, 0.5, 0.25, 0.1, 0.05})
+                {
+                    sVector xa = xs[j];
+                    bool ok = true;
+                    for (std::size_t i = 0; i < n; ++i)
+                    { xa[i] = xs[j][i] - sh * (tr[i] - xs[j][i]); if (!(xa[i] > 0.0)) ok = false; }
+                    if (ok) cands.push_back(columnStageSplit::label(xa, tr, columnStageSplit::betaOfPair(xs[j], xa, tr)));
+                }
+            }
+            if (cands.empty())
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': stage " + std::to_string(j + 1)
+                    + " is flagged by the tangent-plane test (tm = " + std::to_string(stab[j].tmMin)
+                    + ") but it gives no second-liquid trial composition: the split cannot be seeded.");
+            columnStageSplit::Polished pol;
+            std::string why;
+            for (const auto& c0 : cands)
+            {
+                pol = columnStageSplit::polish(lm, Ts[j], xs[j], c0);
+                if (pol.ok) break;
+                why = pol.reason;
+            }
+            if (!pol.ok)
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': the split of stage "
+                    + std::to_string(j + 1) + " did not polish from any of " + std::to_string(cands.size())
+                    + " seed pairs (" + why + ").");
+            seed[j] = pol.s;
+            splitIn[j] = 1;
+        }
+        const std::size_t bs = mvB + n;                       // the padded block
+        auto unpack2 = [&](const sVector& u2, SplitCtx& c, sVector& rowsAll) -> sVector
+        {
+            sVector wb(N * mvB, 0.0);
+            c.in = splitIn;  c.xI.assign(N, sVector());  c.xII.assign(N, sVector());  c.beta.assign(N, 0.0);
+            rowsAll.assign(N * n, 0.0);
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                for (std::size_t k = 0; k < mvB; ++k) wb[j*mvB + k] = u2[j*bs + k];
+                sVector xx(n, 0.0), xII(n, 0.0);
+                scalar sx = 0.0, s2 = 0.0;
+                for (std::size_t i = 0; i + 1 < n; ++i)
+                { xx[i] = u2[j*bs + i]; sx += xx[i]; xII[i] = u2[j*bs + mvB + i]; s2 += xII[i]; }
+                xx[n-1] = 1.0 - sx;  xII[n-1] = 1.0 - s2;
+                const scalar beta = u2[j*bs + mvB + n - 1];
+                sVector r;
+                if (splitIn[j])
+                {
+                    r = columnStageSplit::splitRows(lm, u2[j*bs + (n-1)], xx, xII, beta, c.xI[j]);
+                    c.xII[j] = xII;  c.beta[j] = beta;
+                }
+                else r = columnStageSplit::identityRows(xx, xII, beta);
+                for (std::size_t i = 0; i < n; ++i) rowsAll[j*n + i] = r[i];
+            }
+            return wb;
+        };
+        auto residual2 = [&](const sVector& u2) -> sVector
+        {
+            SplitCtx c;  sVector rowsAll;
+            const sVector wb = unpack2(u2, c, rowsAll);
+            const sVector g1 = resBase(wb, c);
+            sVector g2(N * bs, 0.0);
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                for (std::size_t k = 0; k < mvB; ++k) g2[j*bs + k] = g1[j*mvB + k];
+                for (std::size_t i = 0; i < n; ++i) g2[j*bs + mvB + i] = rowsAll[j*n + i];
+            }
+            return g2;
+        };
+        sVector u2(N * bs, 0.0);
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            for (std::size_t k = 0; k < mvB; ++k) u2[j*bs + k] = wBase[j*mvB + k];
+            for (std::size_t i = 0; i + 1 < n; ++i)
+                u2[j*bs + mvB + i] = splitIn[j] ? seed[j].xII[i] : xs[j][i];
+            u2[j*bs + mvB + n - 1] = splitIn[j] ? columnStageSplit::betaOfPair(xs[j], seed[j].xI, seed[j].xII) : 0.0;
+        }
+        solver::NDOptions ob = obase;
+        if (obase.blockTri.declared()) ob.blockTri = { N, bs };
+        const auto widen = [&](sVector& v, scalar fillVal)
+        {
+            if (v.empty()) return;
+            sVector w(N * bs, 0.0);
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                for (std::size_t k = 0; k < mvB; ++k) w[j*bs + k] = v[j*mvB + k];
+                for (std::size_t k = mvB; k < bs; ++k) w[j*bs + k] = fillVal;
+            }
+            v = w;
+        };
+        widen(ob.lower, 0.0);  widen(ob.upper, 1.0);
+        widen(ob.maxStep, 0.3);
+        widen(ob.typX, 1.0);
+        std::cout << "  [two liquids] liquidPhases two (" << modelName << "): the one-liquid profile is the seed; the"
+                     " tangent-plane test puts " << flagged.size() << " stage(s) in the split set (stage";
+        for (std::size_t j : flagged) std::cout << " " << (j + 1) << " tm " << std::setprecision(4) << splitTm[j];
+        std::cout << "), each seeded from the liquid-liquid flash and polished by Newton; blocks padded to "
+                  << bs << " unknowns (the n equal-activity rows and the lever rule on explicit xII, beta);"
+                     " the set is fixed during the solve.\n";
+        const solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
+        splitIters = r2.iterations;
+        SplitCtx cf;  sVector rowsF;
+        const sVector wb = unpack2(r2.x, cf, rowsF);
+        wBase = wb;
+        splitCtx = cf;
+        splitRan = true;
+        converged = r2.converged;
+        for (std::size_t j : flagged)
+        {
+            scalar iso = 0.0;
+            for (std::size_t i = 0; i < n; ++i) iso = std::max(iso, std::abs(rowsF[j*n + i]));
+            splitIsoMax = std::max(splitIsoMax, iso);
+            scalar lev = 0.0;
+            sVector xx(n, 0.0);  scalar sx = 0.0;
+            for (std::size_t i = 0; i + 1 < n; ++i) { xx[i] = wb[j*mvB + i]; sx += xx[i]; }
+            xx[n-1] = 1.0 - sx;
+            for (std::size_t i = 0; i < n; ++i)
+                lev = std::max(lev, std::abs(xx[i] - (1.0 - cf.beta[j]) * cf.xI[j][i] - cf.beta[j] * cf.xII[j][i]));
+            splitLeverMax = std::max(splitLeverMax, lev);
+            splitBetaMin = (splitBetaMin == 0.0) ? cf.beta[j] : std::min(splitBetaMin, cf.beta[j]);
+            splitBetaMax = std::max(splitBetaMax, cf.beta[j]);
+        }
+        std::cout << "  [two liquids] Newton on the padded system: " << (r2.converged ? "CONVERGED" : "did NOT converge")
+                  << " in " << r2.iterations << " iterations, |F| = " << std::scientific << std::setprecision(3)
+                  << r2.residual << std::defaultfloat << "\n";
+        for (std::size_t j : flagged)
+        {
+            std::cout << "    stage " << (j + 1) << ": T = " << std::fixed << std::setprecision(3) << wb[j*mvB + (n-1)]
+                      << " K, beta (liquid II) = " << std::setprecision(6) << cf.beta[j] << ", liquid I (";
+            for (std::size_t i = 0; i < n; ++i)
+                std::cout << (i ? ", " : "") << thermo.comp(i).name() << " " << cf.xI[j][i];
+            std::cout << "), liquid II (";
+            for (std::size_t i = 0; i < n; ++i)
+                std::cout << (i ? ", " : "") << thermo.comp(i).name() << " " << cf.xII[j][i];
+            std::cout << ")\n" << std::defaultfloat;
+        }
+        std::cout << "  [two liquids] logic: iso-activity max " << std::scientific << std::setprecision(2) << splitIsoMax
+                  << ", lever rule max " << splitLeverMax << std::defaultfloat
+                  << "; the vapour of a split stage is in equilibrium with liquid I (equal activities make it the"
+                     " vapour of liquid II too)\n";
+        return true;
+    };
+
     // ===== FULL-MESH refinement (Naphtali-Sandholm) =========================
     // `model fullMESH`: promote V_j, L_j to UNKNOWNS and add the per-stage TOTAL-
     // mass + ENERGY balances, SEEDED from the converged CMO profile (the cheap
@@ -4758,16 +5022,25 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       << f.str() << " kJ/kmol), so every row is a fraction and"
                          " the 1e-9 tolerance is relative\n";
         }
-        auto residualF = [&](const sVector& w) -> sVector {
+        auto residualFwith = [&](const sVector& w, const SplitCtx* sctx) -> sVector {
             std::vector<sVector> xs(N), ys(N);
             sVector Ts(N), Vs(N), Ls(N);
             for (std::size_t j = 0; j < N; ++j) {
                 unpackF(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
-                const auto Kj = stageKOnTrial(Ts[j], xs[j]);
+                const sVector& xe = (sctx && sctx->in[j]) ? sctx->xI[j] : xs[j];
+                const auto Kj = stageKOnTrial(Ts[j], xe);
                 ys[j].assign(n, 0.0);
-                for (std::size_t i = 0; i < n; ++i) ys[j][i] = Kj[i]*xs[j][i];
+                for (std::size_t i = 0; i < n; ++i) ys[j][i] = Kj[i]*xe[i];
             }
             auto hL = [&](const sVector& xx, scalar TT){ return hs.hL(xx, TT); };
+            //  The enthalpy of a stage's liquid: ONE liquid, or the lever-weighted enthalpy of the
+            //  two (the heat of demixing is inside it) on a stage of the split set.
+            auto hLs = [&](std::size_t j) {
+                if (sctx && sctx->in[j])
+                    return (1.0 - sctx->beta[j]) * hs.hL(sctx->xI[j], Ts[j])
+                                 + sctx->beta[j] * hs.hL(sctx->xII[j], Ts[j]);
+                return hs.hL(xs[j], Ts[j]);
+            };
             auto hV = [&](const sVector& yy, scalar TT){ return hs.hV(yy, TT); };
             sVector g(mU, 0.0);
             columnDecanter::Trial dtF;                       // the decanter inside the Newton
@@ -4850,7 +5123,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     {
                         g[j*mv + n+1] = energyScale * (
                               RtF*D*hL(dtF.xReflux, decSpec.T) + Vs[1]*hV(ys[1], Ts[1])
-                            - Ls[0]*hL(xs[0], Ts[0]) - Vs[0]*hV(ys[0], Ts[0]));
+                            - Ls[0]*hLs(0) - Vs[0]*hV(ys[0], Ts[0]));
                     }
                     else
                     {
@@ -4868,16 +5141,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                             " on this MESH trial");
                     g[j*mv + n+1] = energyScale * (
                           RtF*D*hL(yD, Treflux) + Vs[1]*hV(ys[1], Ts[1])
-                        - Ls[0]*hL(xs[0], Ts[0]) - Vs[0]*hV(ys[0], Ts[0]));
+                        - Ls[0]*hLs(0) - Vs[0]*hV(ys[0], Ts[0]));
                     }
                 }
                 else if (j == N-1)
                     g[j*mv + n+1] = (Ls[N-1] - BfF) * balanceScale; // bottoms spec
                 else {                                             // ENERGY balance (enthalpy residual)
                     g[j*mv + n+1] = energyScale * (
-                          Ls[j-1]*hL(xs[j-1],Ts[j-1]) + Vs[j+1]*hV(ys[j+1],Ts[j+1])
+                          Ls[j-1]*hLs(j-1) + Vs[j+1]*hV(ys[j+1],Ts[j+1])
                         + stageFeedEnthalpy[j]
-                        - (Ls[j]+Udraw[j])*hL(xs[j],Ts[j]) - (Vs[j]+Wdraw[j])*hV(ys[j],Ts[j]));
+                        - (Ls[j]+Udraw[j])*hLs(j) - (Vs[j]+Wdraw[j])*hV(ys[j],Ts[j]));
                 }
             }
             //  Rows beyond the stage blocks.
@@ -4902,6 +5175,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 }
             return g;
         };
+        auto residualF = [&](const sVector& w) -> sVector { return residualFwith(w, nullptr); };
         //  AN UNCONVERGED CMO PHASE SEEDS THE MESH ONLY AS AN ANNOUNCED SEED
         //  (DEV.md 4c C184 defect A).  This phase used to start on the model
         //  word alone: a CMO iterate that had NOT met its tolerance seeded the
@@ -5207,6 +5481,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         announceTrialRefusals();
         for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
+        if (twoLiq && resF.converged)
+        {
+            sVector wb = resF.x;
+            bool conv = true;
+            if (twoLiquidSolve(mv, wb, optsF,
+                               [&](const sVector& w, const SplitCtx& c) { return residualFwith(w, &c); },
+                               conv, "fullMESH"))
+            {
+                resF.x = wb;
+                res.iterations += splitIters;
+                for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
+                if (!conv) { resF.converged = false; res.converged = false; }
+            }
+        }
         if (reactive)
         {
             if (kinetic)
@@ -5241,6 +5529,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     else if (!res.converged)
         diagnoseFailure(residual, res, false, false, false);
+    else if (twoLiq)
+    {
+        sVector wb = res.x;
+        bool conv = true;
+        if (twoLiquidSolve(nv, wb, opts,
+                           [&](const sVector& w, const SplitCtx& c) { return residualWith(w, &c); },
+                           conv, "simultaneous"))
+        {
+            res.x = wb;
+            res.iterations += splitIters;
+            for (std::size_t j = 0; j < N; ++j) unpack(res.x, j, x[j], T[j]);
+            if (!conv) res.converged = false;
+        }
+    }
     // ========================================================================
 
     // Distillate: x_D = y_1 = K_1·x_1, normalised -- the condensate of stage
@@ -5262,6 +5564,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         for (std::size_t j = 0; j < N; ++j)
         {
             bool okj = true;
+            if (splitRan && splitIn[j])
+            {
+                //  the vapour is in equilibrium with liquid I; K_eff = y / x_overall keeps every
+                //  published `K x` the true vapour (equal activities: liquid II gives the same y)
+                const sVector KI = stageVapourK(thermo, T[j], P, splitCtx.xI[j], nullptr, &okj);
+                Kfin[j].assign(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i) Kfin[j][i] = KI[i] * splitCtx.xI[j][i] / x[j][i];
+            }
+            else
             Kfin[j] = stageVapourK(thermo, T[j], P, x[j], nullptr, &okj);
             allOk = allOk && okj;
         }
@@ -5286,6 +5597,21 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
     }
     profile_.markers.push_back({static_cast<scalar>(NF), "feed"});
+    if (splitRan)
+    {
+        //  What a stage with two liquids holds: beta (the lever fraction of liquid II, 0 elsewhere),
+        //  and the two liquids (the overall liquid where the stage is one liquid).
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            const bool sp = splitIn[j] != 0;
+            profile_.columns["beta"].push_back(sp ? splitCtx.beta[j] : 0.0);
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                profile_.columns["xI_" + thermo.comp(i).name()].push_back(sp ? splitCtx.xI[j][i] : x[j][i]);
+                profile_.columns["xII_" + thermo.comp(i).name()].push_back(sp ? splitCtx.xII[j][i] : x[j][i]);
+            }
+        }
+    }
 
     //  THE REACTIVE FULL MESH PUBLISHES WHAT ITS EQUILIBRIUM ROW IS MADE OF
     //  (C231): the activity coefficient of every reacting species, the
@@ -5461,6 +5787,27 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     kpis_["T_bottom"]   = T[N-1];
     publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Kfin);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
+    if (splitRan)
+    {
+        //  TWO LIQUIDS ON STAGES (C538 P3a): what the logic gates read.  Absent on a column
+        //  with no split stage, so `liquidPhases two;` on a stable column moves no published number.
+        scalar nSplit = 0.0, demix = 0.0;
+        for (std::size_t j = 0; j < N; ++j)
+            if (splitIn[j])
+            {
+                nSplit += 1.0;
+                const scalar hSplit = (1.0 - splitCtx.beta[j]) * hs.hL(splitCtx.xI[j], T[j])
+                                    + splitCtx.beta[j] * hs.hL(splitCtx.xII[j], T[j]);
+                demix += L[j] * (hSplit - hs.hL(x[j], T[j]));
+            }
+        kpis_["stagesTwoLiquids"]      = nSplit;
+        kpis_["twoLiquidIterations"]   = static_cast<scalar>(splitIters);
+        kpis_["splitIsoActivityMax"]   = splitIsoMax;
+        kpis_["splitLeverMax"]         = splitLeverMax;
+        kpis_["splitBetaMin"]          = splitBetaMin;
+        kpis_["splitBetaMax"]          = splitBetaMax;
+        kpis_["demixingHeat_kW"]       = demix;
+    }
 
     // Reactive distillation: total extent + conversion of the limiting reactant.
     if (reactive)
@@ -5646,6 +5993,58 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                                 terms,
                                                 "a column of fewer than two stages"));
             if (Q_own) kpis_["Q_reboiler_ownEnvelope_kW"] = *Q_own;
+        }
+        if (splitRan)
+        {
+            //  THE TWO-LIQUID ENERGY CLOSURE, NAMED (rule 4b, C538 P3a).  Each split stage's liquid
+            //  is priced as the lever-weighted enthalpy of its two liquids (the heat of demixing is
+            //  inside it).  Under the full MESH the stage energy rows were solved with that price;
+            //  here the same rows are re-read from the PUBLISHED profile (x, T, V, L, beta, xI, xII,
+            //  the vapour of K_eff) and must close to the row tolerance.  Under CMO no stage energy
+            //  row exists (the approximation it declares): the demixing heat the one-liquid price
+            //  would have missed is published, and the closure over the column stays the plug's.
+            ClosureVariable c;
+            c.balance  = "energy";
+            c.variable = "stageEnergyTwoLiquid_kW";
+            c.rule     = "the stage energy balance of every split stage, its liquid priced as (1-beta) h(xI) + beta h(xII)";
+            c.blindTo  = "a wrong split (the equal-activity rows are held by the logic gates, not by this balance)";
+            if (!fullMesh)
+                c.note = "CMO solves no stage energy balance; the demixing heat of the split stages (the"
+                         " enthalpy a one-liquid price would have missed) is published as demixingHeat_kW";
+            else
+            {
+                const auto hLsp = [&](std::size_t j) {
+                    return splitIn[j]
+                        ? (1.0 - splitCtx.beta[j]) * hs.hL(splitCtx.xI[j], T[j]) + splitCtx.beta[j] * hs.hL(splitCtx.xII[j], T[j])
+                        : hs.hL(x[j], T[j]);
+                };
+                scalar worst = 0.0, terms = 0.0;
+                for (std::size_t j = 1; j + 1 < N; ++j)
+                {
+                    if (!splitIn[j] && !splitIn[j-1] && !(j + 1 < N && splitIn[j+1])) continue;
+                    scalar hf = 0.0;
+                    for (const auto& fr : feedRecords)
+                        if (fr.j == j && fr.F > 0.0)
+                            hf += fr.state ? feedEnthalpy(*fr.state, fr.F, fr.T, fr.P > 0.0 ? fr.P : P, fr.z, thermo, hs)
+                                           : fr.F * hs.hQuality(1.0 - fr.q, fr.z, fr.T);
+                    const sVector yj = normalisedVapour(Kfin[j], x[j]);
+                    const sVector yp = normalisedVapour(Kfin[j+1], x[j+1]);
+                    const scalar a = L[j-1] * hLsp(j-1), b = V[j+1] * hs.hV(yp, T[j+1]);
+                    const scalar d = (L[j] + Udraw[j]) * hLsp(j), e = (V[j] + Wdraw[j]) * hs.hV(yj, T[j]);
+                    worst = std::max(worst, std::abs(a + b + hf - d - e));
+                    terms = std::max(terms, std::abs(a) + std::abs(b) + std::abs(hf) + std::abs(d) + std::abs(e));
+                }
+                c.check      = "the stage energy rows re-read from the published profile with the two-liquid price";
+                c.hasCheck   = true;
+                c.checkValue = worst;
+                c.gap        = worst;
+                c.tolerance  = 1.0e-5 + 1.0e-8 * terms;
+                c.mustAgree  = true;
+                c.verified   = std::abs(c.gap) <= c.tolerance;
+                if (!c.verified)
+                    c.note = "a split stage's energy row does not close on the published two-liquid profile";
+            }
+            closures_.push_back(c);
         }
         kpis_["nFeeds"]         = static_cast<scalar>(
             std::count_if(Ffeed.begin(), Ffeed.end(), [](scalar v){ return v > 0.0; }));

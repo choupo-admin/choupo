@@ -57,10 +57,18 @@ License
 
 #include "core/Types.H"
 #include "result/UnitProfile.H"
+#include "solver/StabilityTest.H"
 
-namespace Choupo { class ThermoPackage; }
+namespace Choupo { class ThermoPackage; class Phase; }
 
 namespace Choupo::columnLiquidStability {
+
+//  The per-stage tangent-plane test of the check below (its starts: pure components, binary
+//  midpoints, the neighbouring stages, an unstable stage's trial lent to the others), returned
+//  stage by stage.  ONE home: `check` and the column's two-liquid solve (liquidPhases two) call it.
+std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_bar,
+                                                    const std::vector<scalar>& T,
+                                                    const std::vector<sVector>& x);
 
 //  Returns 0, or 1 when a stage liquid is unstable beyond the threshold.
 //  Reads T and x_<comp> from `profile`, adds the `tpd` column and the KPIs.
