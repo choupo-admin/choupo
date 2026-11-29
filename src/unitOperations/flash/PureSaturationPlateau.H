@@ -239,38 +239,5 @@ inline std::optional<scalar> qualityAtJump(const BracketedRoot& r,
     return plateauQuality(hTarget, r.T, P, z, thermo);
 }
 
-//  A stream dict that DECLARES a pure two-phase state: pinned, 0 < vf < 1,
-//  one component.  Its quality, or nothing.
-//
-//  For such a stream (T, P) sit on the saturation curve and do not fix the
-//  split; the pin IS the state (CLAUDE.md §3).  A reader that resolves the
-//  stream by a flash at (T, P, z) gets one side of the curve, chosen by the
-//  last digits of T, and loses the pin -- so the one home that reads an
-//  inlet's vapour fraction, `flashState::resolvedInletVaporFraction` (and
-//  `resolveStreamThermalState` beside it), asks this first, for every unit
-//  (DEV.md C37 item 1); a unit calls it directly only to PRICE its inlet at
-//  the pin.  (The energy report does
-//  not need to: `flashState::priceState` prices the CARRIED vapour fraction
-//  whenever the resolution is not a split, which for a pure stream it never
-//  is.)
-inline std::optional<scalar> pinnedPureQuality(const DictPtr& streamDict,
-                                               const sVector& z)
-{
-    if (!streamDict) return std::nullopt;
-    //  A PRODUCED stream (not authored: `authoredInlet` 0) carries its
-    //  producer's answer, and for a pure fluid inside the dome that answer IS
-    //  the state exactly as a pin is (a condensing turbine's exhaust, a valve's
-    //  flash outlet).  Only an AUTHORED, unpinned stream is re-resolved.
-    const bool pinned   =
-        streamDict->lookupScalarOrDefault("phasePinned", 0.0) > 0.5;
-    const bool produced =
-        streamDict->lookupScalarOrDefault("authoredInlet", 0.0) < 0.5;
-    if (!pinned && !produced) return std::nullopt;
-    const scalar vf = streamDict->lookupScalarOrDefault("vf", 0.0);
-    if (!(vf > 0.0 && vf < 1.0)) return std::nullopt;
-    if (!soleComponent(z)) return std::nullopt;
-    return vf;
-}
-
 } // namespace flashState
 } // namespace Choupo

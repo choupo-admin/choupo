@@ -30000,6 +30000,10 @@ closure of $87.3\,\%=x$.  The one home for ``the quality a pure inlet carries'',
 the state), and \code{flashState::declaredInletEnthalpy} prices it by
 $h=(1-x)h_f+x\,h_g$ on the package's own surface, the rule the energy report
 applies.  An authored, unpinned inlet is still resolved at its own $(T,P,z)$.
+The carried quality is trusted only \emph{on} the saturation line, $|\ln K|$ within
+the flash's tolerance at the stream's own $(T,P)$: a produced stream off it (a
+stale quality) is dropped, announced and resolved at $(T,P)$, and a pinned one off
+it is refused by name, because no pure fluid is half vapour away from $T_{sat}(P)$.
 Witness \code{rankine04\_wet\_condenser} (rankine03's turbine and a condenser to
 saturated liquid): $Q=-37.66$~kW, hand check $0.8735\times0.018015\times2393.5$
 $=37.66$~kW (IAPWS-IF97); heater and heat-exchanger duties on the same feed

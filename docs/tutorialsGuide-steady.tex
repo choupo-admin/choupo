@@ -8904,6 +8904,20 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \end{tutgolden}
 
 \clearpage
+\tutentry{heater02\_wet\_inlet\_off\_saturation\_refusal}{tutorials/steady/heat/heater02\_wet\_inlet\_off\_saturation\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (H1) at (0.0,-0.0) {\textbf{H1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(H1.west)+(-1.05,0.00)$) -- ($(H1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {superheatedSteam};
+  \draw[->] ($(H1.east)+(0,0.00)$) -- ($(H1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser}
+\tutreadme{superheatedSteam declares pure water at 400 K, 10 bar, vaporFraction 0.5. At 10 bar water's saturation temperature is 453.04 K, so no pure fluid can be half vapour at 400 K: a pure fluid with 0 < vf < 1 must sit on its saturation line ( within the flash's tolerance). The engine REFUSES the stream by name instead of pricing a plateau state that does not exist (before the refusal a 5 kW cooling duty raised T by 53 K).}
+\tutreadme{A stream PRODUCED by a unit, carrying a stale quality off the line, is not refused: the carried quality is dropped, the stream is resolved at its own (T, P) and the drop is announced.}
+\tutreadme{Expected: exit non-zero, text must sit on its saturation line.}
+
+\clearpage
 \tutentry{heatlink01\_condenser\_to\_heater}{tutorials/steady/heat/heatlink01\_condenser\_to\_heater}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
