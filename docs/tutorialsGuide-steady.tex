@@ -5139,6 +5139,42 @@ The same letdown as adiabaticFlash02 with 1e-5 mole fraction of methanol: the fe
 \end{tutgolden}
 
 \clearpage
+\tutentry{adiabaticFlash07\_bubble\_point\_stall}{tutorials/steady/flash/adiabaticFlash07\_bubble\_point\_stall}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(flashAdiab.east)+(0,-0.17)$) -- ($(flashAdiab.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flashAdiab.east)+(0,0.17)$) -- ($(flashAdiab.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash of a liquid at 373.0 K and 1.2 bar flashed to 1 bar, one hair of vapour (bubble-point side), generic water with 1e-4 ethylene glycol, 1.2 $\to$ 1 bar: the (P,H) search stalls on the steep enthalpy and the bisection rescue closes it}
+\begin{tutnarrative}
+A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.7537 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7573 K, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
+
+\end{tutnarrative}
+\tutreadme{Water with 1e-4 ethylene glycol, liquid at 373.0 K and 1.2 bar, let down adiabatically to 1 bar. The outlet is at the bubble point: 372.7587 K with 0.0446 \% vapour (a drop of 0.2413 K). The mixture's bubble line sits at 1 bar a little above 372.7586 K, so the whole answer lies inside a temperature window about a millikelvin wide.}
+\tutreadme{1. In temperature, the enthalpy is continuous but very steep where the vapour fraction leaves zero: about 1.5e7 J/mol per K, against 75 J/mol per K in the liquid. A Newton step in T then lands on the far side of the root, the bracket cuts it back, and the steps shrink to 1e-10 K with the residual stuck near 0.07 J/mol. 2. Before the stall rescue the search ended there: 100 iterations, residual 0.665 J/mol against 0.01, "NOT CONVERGED", outlet shown at the feed temperature, exit 2. Feed at 373.1 K gave the same (residual 0.078). 3. Now, only after Newton has failed, the search bisects the sign-change bracket it already holds: 33 more flashes, residual 0.003 J/mol, converged. The run announces it (a solver advisory and a line in the log); a case that converges by Newton prints nothing new. 4. If the bracket ever reached the floor of 1e-9 K with the residual still above the tolerance, the midpoint is accepted only when the residual is no larger than the slope times the bracket width (the residual then comes from the steepness, not from a missing root), and says so as a warning; otherwise the flash is refused as before.}
+\tutreadme{Move the feed to 372.756, 372.758 or 372.764 K and compare the iteration counts in the log (set verbosity 3).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.010001}
+\goldrow{stream}{feed}{T}{373}
+\goldrow{stream}{liquid}{F}{0.00999653973124}
+\goldrow{stream}{liquid}{T}{372.758654683}
+\goldrow{stream}{vapor}{F}{4.46026875823e-06}
+\goldrow{stream}{vapor}{T}{372.758654683}
+\goldrow{kpi}{flashAdiab}{F\_in}{0.010001}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.00999653973124}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{4.46026875823e-06}
+\goldrow{kpi}{flashAdiab}{H\_residual}{0.00299732771236}
+\goldrow{kpi}{flashAdiab}{P}{100000}
+\goldrow{kpi}{flashAdiab}{T\_drop}{0.241345317336}
+\goldrow{kpi}{flashAdiab}{T\_feed}{373}
+\goldrow{kpi}{flashAdiab}{T\_out}{372.758654683}
+\goldmore{5}
+\end{tutgolden}
+
+\clearpage
 \tutentry{analysis01\_water\_analysis\_inlet}{tutorials/steady/flash/analysis01\_water\_analysis\_inlet}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

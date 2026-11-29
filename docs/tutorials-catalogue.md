@@ -28,6 +28,7 @@ of them for completeness' sake would bury the ones worth reading.
 | `adiabaticFlash01_benzene_toluene` | Outlet at (P, H_in) from the shared (P, H) flash (was a nested Newton over T); T_out 368.6618 K |
 | `adiabaticFlash02_wet_water_letdown` | Adiabatic flash of hot liquid water 450 K, 20 -> 1 bar: the outlet lies on the saturation plateau, T = Tsat(1 bar) = 372.756 K, V/F 0.147246 from the lever rule, energy closed (the old unit reported `Converged: NO`, V/F 1) |
 | `adiabaticFlash03_near_pure_letdown` | The same letdown with 1e-5 methanol: a near-pure feed, narrow two-phase band, balance closed to 0.01 J/mol (T 372.755 K, V/F 0.141) |
+| `adiabaticFlash07_bubble_point_stall` | Adiabatic letdown of a liquid to its bubble point, 1e-4 glycol in water: H(T) is 1.5e7 J/mol/K steep there, Newton in T stalled (100 iterations, NOT CONVERGED); the search now bisects its own bracket and announces it (T 372.7587 K, V/F 4.46e-4) |
 | `mixer01_water_steam_plateau` | Adiabatic mixer, IF97: 36 kmol/h water 300 K + 36 kmol/h steam 450 K at 1 bar; the summed enthalpy lies on the saturation plateau, T = Tsat = 372.756 K, vf 0.46678 (pinned quality), from the shared (P, H) flash |
 | `valve02_wet_letdown_water` | Throttle of hot liquid water 450 K, 20 -> 1 bar (IF97): the outlet is on the saturation plateau, T = Tsat(1 bar) = 372.756 K, vf 0.14725 from the lever rule, balance closed |
 | `bubbleT01_ethanol_water` | NRTL γ + Newton-1D in T |

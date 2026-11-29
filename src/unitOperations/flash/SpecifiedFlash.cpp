@@ -487,6 +487,8 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
     bool   haveAnswer = false;   // the plateau and the pure curve build theirs
     scalar rawInitial = 0.0;
     int    iterations = 0;
+    scalar stallAccepted = -1.0;    // >= 0: the residual accepted at the T floor
+    std::string stallNote;          // set when the stall rescue ran
 
     // ======================== (P, H) and (P, S) ==========================
     if (pair == SpecPair::PH || pair == SpecPair::PS)
@@ -560,14 +562,77 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
             o.tolerance = ctl.tolerance; o.maxIter = ctl.maxIter;
             o.lower = b.lo; o.upper = b.hi; o.bracket = true;
             o.monotoneIncreasing = true;
-            o.onIter = [&](const solver::NRTrace& tr) { trace(tr.iteration, tr.x, tr.f); };
+            scalar lastDx = std::numeric_limits<scalar>::infinity();
+            o.onIter = [&](const solver::NRTrace& tr)
+            { lastDx = std::fabs(tr.dx); trace(tr.iteration, tr.x, tr.f); };
             const auto r = solver::newton1D(f, df, x0, o);
             T = r.x;
             iterations = r.iterations;
+            //  A STALL is Newton failing with its steps already negligible
+            //  (below 1e-6 K); a budget declared too small to get there
+            //  (maxIter 3 ...) is the user's limit and still reports NOT
+            //  converged (check_iteration_budgets, check_reactor_limits).
+            if (!r.converged && lastDx < 1.0e-6)
+            {
+                //  THE STALL RESCUE (bubble-point stall, 2026-11-29).  H(T)
+                //  is continuous but very steep where V/F leaves 0 (slope
+                //  ~1e7 J/mol/K), and Newton can then take ~1e-10 K steps
+                //  with the residual stuck above the tolerance.  Only AFTER
+                //  Newton has failed (so no converging path changes): plain
+                //  bisection on the original sign-change bracket, until the
+                //  residual meets the tolerance or the bracket reaches the
+                //  T floor.  At the floor the midpoint is accepted only if
+                //  the residual is explained by the slope.
+                constexpr scalar widthFloor = 1.0e-9;       // K
+                scalar lo = b.lo, hi = b.hi, mid = 0.5 * (lo + hi), fm = NaN;
+                int k = 0;
+                for (; k < 200; ++k)
+                {
+                    mid = 0.5 * (lo + hi);
+                    fm = f(mid);
+                    trace(iterations + k + 1, mid, fm);
+                    if (std::fabs(fm) <= ctl.tolerance) break;
+                    if (hi - lo <= widthFloor) break;
+                    if (fm > 0.0) hi = mid; else lo = mid;
+                }
+                iterations += k + 1;
+                T = mid;
+                if (std::fabs(fm) > ctl.tolerance)
+                {
+                    const scalar slope = std::fabs(df(mid));
+                    const scalar width = hi - lo;
+                    if (std::isfinite(slope) && std::fabs(fm) <= slope * width)
+                    {
+                        stallAccepted = std::fabs(fm);
+                        stallNote = "specifiedFlash " + std::string(specPairWord(pair))
+                            + ": Newton in T stalled near a bubble or dew point"
+                              " (the property is continuous but steep there:"
+                              " |d"  + std::string(pair == SpecPair::PS ? "S" : "H")
+                            + "/dT| = " + num(slope, 4) + " per K); the search"
+                              " switched to bisection on its bracket and stopped"
+                              " at the T floor " + num(widthFloor, 3) + " K, T = "
+                            + num(mid) + " K, residual " + num(std::fabs(fm), 4)
+                            + " accepted because it is below slope x width = "
+                            + num(slope * width, 4) + ".";
+                        st.notes.push_back(stallNote);
+                    }
+                }
+                else
+                {
+                    stallNote = "specifiedFlash " + std::string(specPairWord(pair))
+                        + ": Newton in T stalled near a bubble or dew point; the"
+                          " search switched to bisection on its bracket and met"
+                          " the tolerance at T = " + num(mid) + " K.";
+                    st.notes.push_back(stallNote);
+                }
+            }
+            const std::string rescued = stallNote.empty() ? std::string()
+                : std::string(" (the stall rescue took over: bisection on the bracket)");
             st.route = Tsat ? std::string("pure component, single phase: ")
                               + (legL ? "liquid" : "vapour")
                               + " side of Tsat(P), bracketed Newton in T"
                             : "bracketed Newton in T over the isothermal flash";
+            st.route += rescued;
         }
     }
     // ======================== (P, V/F) and (T, V/F) ======================
@@ -751,12 +816,19 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
     const scalar phi = (pair == SpecPair::PH) ? st.H
                      : (pair == SpecPair::PS) ? st.S
                      : st.vaporFraction;
-    st.report = verdict(ctl, rawInitial, phi, target, iterations);
+    solver::ConvergenceControls ctlAns = ctl;
+    if (stallAccepted >= 0.0)       // the slope-explained residual at the T floor
+        ctlAns.tolerance = std::max(ctl.tolerance, stallAccepted * (1.0 + 1.0e-6));
+    st.report = verdict(ctlAns, rawInitial, phi, target, iterations);
     if (!st.report.converged)
         refuse(pair, "the search did not meet its tolerance: residual "
             + num(st.report.rawFinal) + " against " + num(ctl.tolerance)
             + " after " + std::to_string(iterations) + " iteration(s) ("
             + st.report.criterion + ").  The state found is NOT published.");
+    if (!stallNote.empty())
+        AdvisoryLog::instance().add("solver",
+            stallAccepted >= 0.0 ? "warning" : "info",
+            "specifiedFlash bubble-point stall", stallNote);
     if (!srch.discarded.empty()) st.notes.push_back(srch.discarded);
     return st;
 }
