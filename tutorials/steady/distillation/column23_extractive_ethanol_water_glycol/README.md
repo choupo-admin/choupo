@@ -32,3 +32,16 @@ temperature only (in-sample): water/ethylene glycol is graded SEVERE (max
 bubble-T deviation 2.49 K), ethanol/ethylene glycol `warning` (max 1.43 K, rms
 0.38 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
 pair would move the solvent flow the purity needs, not the qualitative lesson.
+
+**Which energy model the column uses.** The extractive column runs `model
+simultaneous`, the constant-molar-overflow (CMO) MESH Newton: the vapour flow is
+the same on every stage, so no stage energy balance is solved. Its reboiler duty
+(2876.7 kW) is the column's overall first law minus the condenser duty, which is
+right overall; but CMO assumes equal molar latent heats, and ethanol, water and
+ethylene glycol differ, so the reboiler's own envelope on the CMO traffic reads
+3903.8 kW, and the run announces the closure as by construction, not verified.
+`model fullMESH`, which removes that difference (as in column24), was tried on
+this column and did NOT converge (the CMO phase stopped at |F| = 2.4 and the full
+MESH did not finish after more than six minutes), so the case keeps
+`simultaneous`: read the duty as the CMO duty and the stage traffic as
+constant-molar-overflow traffic, not as a rigorous profile.
