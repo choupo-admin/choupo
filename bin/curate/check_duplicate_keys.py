@@ -56,6 +56,10 @@ DICT_NAMES = ("controlDict", "flowsheetDict", "thermoPhysPropDict", "solverDict"
               "outerDict", "postDict", "chemistryDict", "designDict",
               "propsDict", "reactions", "propertyManifest")
 
+#  What the gate reads (tracked_tree.tracked_files filters by these prefixes);
+#  declared so bin/integrate does not read the helper's `git ls-files` as a
+#  whole-tree walk.
+SCAN_ROOTS = ("data/standards", "tutorials", "docs/design")
 SCAN = [("data/standards", None),
         ("tutorials", None), ("docs/design", None)]
 
