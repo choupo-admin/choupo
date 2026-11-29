@@ -1193,7 +1193,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/DryerArrangements.tsx": 1,  # arrived from main 2026-11-21 (C465), unclassified at seeding
     "gui/src/ui/methods/dryerSelectionLesson.ts": 8,  # lowered 2026-11-25 (C508 reopened: two sentences rewritten); arrived from main 2026-11-21 (C459/C460/C463: 5; C465 arrangements section: +4), unclassified at seeding
     "gui/src/ui/methods/linearAlgebraLesson.ts": 8,  # arrived from main 2026-11-21 (C459/C460/C463), unclassified at seeding
-    "gui/src/ui/methods/AdsorptionIsothermsTool.tsx": 8,
+    "gui/src/ui/methods/AdsorptionIsothermsTool.tsx": 7,
     "gui/src/ui/methods/ApproachToEquilibriumTool.tsx": 1,
     "gui/src/ui/methods/BatchAdsorptionTool.tsx": 15,
     "gui/src/ui/methods/BatchMembraneTool.tsx": 8,
@@ -1293,7 +1293,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/databaseToParametersLesson.ts": 6,
     "gui/src/ui/methods/declaredPathwaysLesson.ts": 5,
     "gui/src/ui/methods/demandForecastLesson.ts": 3,
-    "gui/src/ui/methods/dryingLesson.ts": 8,
+    "gui/src/ui/methods/dryingLesson.ts": 7,
     "gui/src/ui/methods/economicsErrorsLesson.ts": 6,
     "gui/src/ui/methods/economicsErrorsMath.ts": 17,
     "gui/src/ui/methods/electrolyteModelsData.ts": 1,
@@ -1333,7 +1333,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/plantRunMath.ts": 2,
     "gui/src/ui/methods/processSafety.ts": 1,
     "gui/src/ui/methods/processSafetyLesson.ts": 2,
-    "gui/src/ui/methods/psychroLesson.ts": 3,
+    "gui/src/ui/methods/psychroLesson.ts": 2,
     "gui/src/ui/methods/pumpSystemLesson.ts": 14,
     "gui/src/ui/methods/rayleighLesson.ts": 3,
     "gui/src/ui/methods/reactorLadderLesson.ts": 3,

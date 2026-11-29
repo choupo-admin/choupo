@@ -16,7 +16,9 @@ The chain has three links and this gate walks all three:
 
     gui/src/ui/methods/registry.ts      the ONE home (METHOD_TOOLS)
       -> generated/methodTools.json     derived by bin/curate/method_tools.mjs
-        -> site/index.html              fetches it at runtime and draws cards
+        -> site/edutools.html           fetches it at runtime and draws cards
+        -> site/index.html              features the families and three tools,
+                                        written in by bin/buildSite (C537)
 
 WHAT IS CHECKED
 
@@ -33,9 +35,12 @@ WHAT IS CHECKED
       believes.
   4.  Every published `href` is the app's existing contract,
       `/app/?workspace=methods&tool=<id>` -- condition 2 of the same ruling.
-  5.  `site/index.html` fetches `/methodTools.json`, still carries the element
-      the script fills, and contains NO tool id, label or blurb as literal text
-      -- a card written into the page would be the second home the ruling bans.
+  5.  `site/edutools.html` (the full catalogue, its own page since C537)
+      fetches `/methodTools.json` and still carries the element the script
+      fills; it and `site/index.html` contain NO tool id, label, blurb or
+      family as literal text -- a card written into a page would be the second
+      home the ruling bans.  The landing's featured tools are the ids in
+      `site/featuredTools.txt`, each a live tool.
   6.  `bin/buildSite` publishes the artefact.  A landing that fetches a file the
       assembler never copies renders an empty section and blames the network.
 
@@ -108,6 +113,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GENERATOR = ROOT / "bin" / "curate" / "method_tools.mjs"
 ARTEFACT = ROOT / "generated" / "methodTools.json"
 LANDING = ROOT / "site" / "index.html"
+CATALOGUE = ROOT / "site" / "edutools.html"
+FEATURED = ROOT / "site" / "featuredTools.txt"
 BUILDSITE = ROOT / "bin" / "buildSite"
 
 CONTRACT = "/app/?workspace=methods&tool={id}"
@@ -298,48 +305,78 @@ def main():
     if not (ROOT / "gui" / "src" / "ui" / "MethodsWorkspace.tsx").read_text().count("<EduToolsHome />"):
         fails.append("MethodsWorkspace.tsx never renders <EduToolsHome />")
 
-    #  The landing itself.
-    if not LANDING.exists():
-        fails.append("site/index.html is missing")
-    else:
-        html = LANDING.read_text()
+    #  The two site pages (DEV.md 4c C537).  The CATALOGUE page,
+    #  site/edutools.html, draws the full list and so must fetch the artefact
+    #  and carry the element the script fills; the LANDING, site/index.html,
+    #  features the families and a few tools that bin/buildSite writes into it
+    #  from the same artefact.  NEITHER source may carry a tool, a family or
+    #  the blurb as literal text.
+    for page, name, draws_list in ((CATALOGUE, "site/edutools.html", True),
+                                   (LANDING, "site/index.html", False)):
+        if not page.exists():
+            fails.append(f"{name} is missing")
+            continue
+        html = page.read_text()
         #  The CALL, not the word.  A plain substring search passes on the
         #  section's own explanatory comment, which names the file: sabotage S2
         #  (repointing the fetch at /toolsList.json) was waved through by the
         #  first version of this arm.  A check satisfied by prose about the
         #  thing is not a check on the thing.
-        if not re.search(r"""fetch\(\s*["']/methodTools\.json["']""", html):
-            fails.append("site/index.html never fetches /methodTools.json -- "
+        if draws_list and not re.search(r"""fetch\(\s*["']/methodTools\.json["']""", html):
+            fails.append(f"{name} never fetches /methodTools.json -- "
                          "whatever it shows for EduTools is not this artefact")
-        if 'id="edutoolsGrid"' not in html:
-            fails.append('site/index.html has no element id="edutoolsGrid" -- '
+        if draws_list and 'id="edutoolsGrid"' not in html:
+            fails.append(f'{name} has no element id="edutoolsGrid" -- '
                          "the fetched list has nowhere to be drawn")
+        if not draws_list and html.count("<!--LEARN:BEGIN--><!--LEARN:END-->") != 1:
+            fails.append(f"{name} does not carry exactly one EMPTY "
+                         "<!--LEARN:BEGIN--><!--LEARN:END--> pair -- the featured "
+                         "families and tools are written there by bin/buildSite, "
+                         "never by hand")
         for tid, tool in sorted(live_tools.items()):
             if re.search(r'["\']%s["\']' % re.escape(tid), html) \
                     or f"tool={tid}" in html:
-                fails.append(f"site/index.html writes the tool id '{tid}' into "
+                fails.append(f"{name} writes the tool id '{tid}' into "
                              "the page -- that is the second hand-written list "
                              "the ruling bans")
             if tool.get("label") and tool["label"] in html:
-                fails.append(f"site/index.html writes the label "
+                fails.append(f"{name} writes the label "
                              f"{tool['label']!r} into the page -- same defect")
             if tool.get("teaches") and tool["teaches"] in html:
-                fails.append(f"site/index.html writes '{tid}'s blurb into the "
+                fails.append(f"{name} writes '{tid}'s blurb into the "
                              "page -- same defect")
         if "edutoolsPaths" in html or "Guided sequences" in html:
-            fails.append("site/index.html offers guided sequences -- the "
-                         "landing lists tools only (2026-11-09)")
-        for p in live_paths:
+            fails.append(f"{name} offers guided sequences -- the "
+                         "site lists tools and families only (2026-11-09)")
+        for p in list(live_paths) + list(live.get("families") or []):
             if p.get("intro") and p["intro"] in html:
-                fails.append(f"site/index.html writes the intro of path "
+                fails.append(f"{name} writes the intro of path or family "
+                             f"'{p.get('id')}' into the page -- same defect")
+            if f"family={p.get('id')}" in html:
+                fails.append(f"{name} writes the link of family "
                              f"'{p.get('id')}' into the page -- same defect")
         #  The plane's own one-paragraph blurb (EDUTOOLS_BLURB) is registry
         #  prose too: copied into the page it becomes the version a reader sees
         #  whenever the fetch fails, and it drifts silently.
         if live.get("blurb") and live["blurb"] in html:
-            fails.append("site/index.html writes the EduTools blurb into the "
+            fails.append(f"{name} writes the EduTools blurb into the "
                          "page -- it belongs to the registry and must arrive "
                          "with the artefact")
+
+    #  The landing's featured tools are named in ONE file, and each must be live.
+    if FEATURED.exists():
+        for tid in [l.strip() for l in FEATURED.read_text().splitlines()
+                    if l.strip() and not l.lstrip().startswith("#")]:
+            if tid not in live_tools:
+                fails.append(f"site/featuredTools.txt names '{tid}', which is not "
+                             "a live tool in the registry -- bin/buildSite would "
+                             "refuse to build the landing")
+    else:
+        fails.append("site/featuredTools.txt is missing -- the landing's Learn "
+                     "section has no featured tools to draw")
+    if not (live.get("families") or []):
+        fails.append("the registry publishes no METHOD_FAMILIES -- the landing's "
+                     "Learn section would be empty")
 
     if BUILDSITE.exists() and "edutoolsPaths" in BUILDSITE.read_text():
         fails.append("bin/buildSite still writes the guided-sequences section "

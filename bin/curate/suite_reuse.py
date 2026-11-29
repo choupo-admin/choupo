@@ -2336,7 +2336,29 @@ def tree_key():
                                                    if x)]
     H.save()
     dirty = "clean" if not diff and not unt.strip("\0") else "with local changes"
+    tree_key.parts = dict(pairs)      # for the mismatch report in fast_stamp
     return digest(pairs), head, dirty
+
+
+TREE_PARTS = ROOT / "build" / "treeKeyParts.json"
+
+
+def _report_tree_change():
+    """Name what moved between the key taken before --fast and now (C485: the
+    nightly CI went red four nights with 'the tree changed' and no file)."""
+    now = getattr(tree_key, "parts", {})
+    try:
+        before = json.loads(TREE_PARTS.read_text())
+    except (OSError, ValueError):
+        before = {}
+    moved = sorted(k for k in set(now) | set(before)
+                   if now.get(k) != before.get(k))
+    print("[fast first] components that differ (before -> now): "
+          + (", ".join(f"{k} {str(before.get(k))[:10]}->{str(now.get(k))[:10]}"
+                       for k in moved[:40]) or "none recorded (no before-file)"))
+    st = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                        capture_output=True, text=True).stdout
+    print("[fast first] git status --porcelain:\n" + (st or "  (clean)\n"), end="")
 
 
 def fast_stamp(argv):
@@ -2346,6 +2368,7 @@ def fast_stamp(argv):
             print("[fast first] NO STAMP WRITTEN: the tree changed while --fast "
                   "ran (HEAD, a tracked edit or an untracked file), so its pass "
                   "describes a tree that is no longer here")
+            _report_tree_change()
             return 1
         FAST_STAMP.parent.mkdir(parents=True, exist_ok=True)
         tmp = FAST_STAMP.with_suffix(f".{os.getpid()}.tmp")
@@ -2377,6 +2400,11 @@ def fast_stamp(argv):
         return 0
     if argv[:1] == ["key"]:
         print(tree_key()[0])
+        try:
+            TREE_PARTS.parent.mkdir(parents=True, exist_ok=True)
+            TREE_PARTS.write_text(json.dumps(tree_key.parts))
+        except OSError:
+            pass
         return 0
     return 2
 
@@ -2386,6 +2414,11 @@ def main(argv):
         return lookup(argv[1])
     if argv[:1] == ["tree-key"]:
         print(tree_key()[0])
+        try:
+            TREE_PARTS.parent.mkdir(parents=True, exist_ok=True)
+            TREE_PARTS.write_text(json.dumps(tree_key.parts))
+        except OSError:
+            pass
         return 0
     if argv[:1] == ["fast-stamp"]:
         return fast_stamp(argv[1:])

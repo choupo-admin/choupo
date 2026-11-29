@@ -66,7 +66,9 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "and the adiabatic-saturation temperature (where the gas would land "
       + "if it evaporated liquid into itself until full, step 3).  The "
       + "curves are computed for the pair you name, so the carrier's molar "
-      + "mass is part of the answer and not a decoration.",
+      + "mass is part of the answer and not a decoration.  Two numbers fix a "
+      + "state, but not yet how much vapour the gas can carry at all; that "
+      + "ceiling is step 2.",
     formula: String.raw`Y = \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]`,
     where: [
       { sym: "Y", means: "The humidity ratio: kg of condensable vapour carried "
@@ -94,10 +96,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "thing that passes through a heater, a dryer or a cooling coil "
       + "unchanged — nothing condenses it and nothing evaporates it — so per "
       + "kilogram of it every balance on this chart is a subtraction between "
-      + "two points.  Counted per kilogram of moist gas the denominator would "
-      + "move as the gas took up vapour, and every balance would have to "
-      + "solve for it as well.  Absorption makes the same move for the same "
-      + "reason when it works in mole ratios per mole of solute-free carrier.",
+      + "two points.",
   },
   {
     n: 2,
@@ -110,7 +109,9 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "gas at all, it is gas plus a mist.  Relative humidity is how far up "
       + "you are: φ = p_v/P_sat(T), a ratio of pressures and not of "
       + "humidities, so each φ curve is the saturation curve scaled at every "
-      + "temperature.",
+      + "temperature.  That says how full a gas is, but not what a wet "
+      + "surface in it will do; for that we need a temperature that comes "
+      + "from a balance, in step 3.",
     formula: String.raw`\begin{aligned}
 \varphi &= \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
 Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \varphi\, P_\mathrm{sat}(T)}\\[4pt]
@@ -139,12 +140,8 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
       + "variable you can do a mass balance in and φ is not.  It is also why "
       + "the dew point — where cooling at constant Y and constant P first "
       + "meets the saturation curve — is a horizontal walk to the left, and "
-      + "is a property of Y at the given P.  The curves stop before the condensable's "
-      + "boiling point on purpose: as P_sat approaches P the gas becomes pure "
-      + "vapour and Y runs to infinity, so the engine cuts every curve where "
-      + "the vapour would exceed 65 % of the total pressure — an asymptote "
-      + "carries no information and would flatten the rest of the chart onto "
-      + "the axis.",
+      + "is a property of Y at the given P (the curves stop before the boiling "
+      + "point; see the limits).",
   },
   {
     n: 3,
@@ -159,13 +156,14 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
       + "that floor is the adiabatic-saturation temperature of the next "
       + "step, and the two coincide only when the Lewis number is close to "
       + "one (it is heat diffusivity over vapour diffusivity, defined below), "
-      + "as it nearly is for air and water.  Enthalpy "
-      + "is why the adiabatic-saturation lines nearly coincide with the isenthalps (neither is exactly straight in T-Y, since the humid heat depends on Y).  Counted per kilogram of the same "
+      + "as it nearly is for air and water.  Counted "
+      + "per kilogram of the same "
       + "dry carrier, moist-gas enthalpy is sensible plus latent, and along "
       + "an adiabatic-saturation line the sensible heat given up is very "
       + "nearly the latent heat taken in — so the constant-enthalpy lines and "
       + "the adiabatic-saturation lines almost coincide, and an adiabatic "
-      + "humidification reads as a straight line at all.",
+      + "humidification reads as a nearly straight line at all (neither family is exactly straight, since the humid heat depends on Y).  With the coordinates, the ceiling and these two "
+      + "balance temperatures in hand, step 4 draws what is done to the gas.",
     formula: String.raw`\begin{aligned}
 \text{adiabatic saturation:}\quad & c_s (T - T_\mathrm{as}) = \left( Y_\mathrm{sat}(T_\mathrm{as}) - Y \right) \lambda(T_\mathrm{as})\\
 \text{humid heat:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}\\
@@ -236,15 +234,11 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
       + "saturated to the end; the wet-bulb temperature comes from the ratio "
       + "of heat transfer to mass transfer at a wet surface, and that ratio "
       + "brings in the Lewis number Le = α/D_AB.  They coincide when Le ≈ 1, "
-      + "and air-water, at 0.85 to 0.9, is close enough (the wet-bulb slope is "
-      + "scaled by Le^(2/3), so the gap is a few per cent of the slope) — a "
-      + "near-coincidence of two transport properties, not a law, and the "
-      + "reason a printed air-water chart can label one set of lines with both names.  This chart draws "
+      + "and air-water, at 0.85 to 0.9, is close enough — a "
+      + "near-coincidence of two transport properties, not a law.  This chart draws "
       + "them as separate families, dashed for adiabatic saturation and dotted "
       + "for the true wet bulb, so a pair with Le ≠ 1 shows the gap instead "
-      + "of hiding it.  There is no enthalpy scale drawn: the expression "
-      + "above is the reason the lines are straight, not a set of lines to "
-      + "trace a kJ/kg off.",
+      + "of hiding it.",
   },
   {
     n: 4,
@@ -294,16 +288,11 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
     ],
     note: "The mixing rule is the lever rule again — the same geometry as the "
       + "flash's tie line and the extraction triangle, and for the same "
-      + "reason: Y and h are both averages weighted by the dry-gas flow.  It "
-      + "is exact in Y and only very nearly right in T, because what mixes "
-      + "linearly is enthalpy and the humid heat carries a Y·c_p,vapour term, "
-      + "so the true point sits a little off the chord when the two streams "
-      + "differ in both temperature and humidity.  Two moves compose into a "
+      + "reason: Y and h are both averages weighted by the dry-gas flow.  Two "
+      + "moves compose into a "
       + "dryer: heat the gas (right), then pass it over the wet solid, where "
       + "it picks up moisture along an adiabatic-saturation line (up and "
-      + "left) — the "
-      + "heater is paying in sensible heat for the evaporation the dryer "
-      + "does.  Two more compose into a cooling coil: not all of the stream "
+      + "left).  Two more compose into a cooling coil: not all of the stream "
       + "reaches the cold surface, so the outlet sits on the mixing line "
       + "between saturated gas at the surface and feed that went through "
       + "untouched.",
@@ -311,7 +300,10 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
   {
     n: 5,
     title: "One chart, one pressure",
-    body: "The total pressure is in the definition of Y and is nowhere on the "
+    body: "Steps 1 to 4 answer the question: a state is a point fixed by "
+      + "two coordinates, the curves grade how full it is, and a process is "
+      + "one of four directions.  One caution remains, the commonest error "
+      + "in using the chart.  The total pressure is in the definition of Y and is nowhere on the "
       + "axes.  Every curve on this page was drawn at the pressure in the "
       + "setup, and at any other pressure the whole family moves: hold T and "
       + "φ and the vapour's partial pressure does not change — it depends "
@@ -324,10 +316,8 @@ Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \v
     note: "The remedy is not a correction factor: P is a knob here, so redraw "
       + "the chart at the pressure you actually have.  The same applies, far "
       + "more strongly, to a pressurised or a vacuum dryer.  What does not "
-      + "move with total pressure is P_sat(T) itself — that is a property of "
-      + "the condensable alone — which is why the boiling temperature falls "
-      + "with pressure while the vapour pressure at a given temperature does "
-      + "not.",
+      + "move with total pressure is P_sat(T) itself, a property of the "
+      + "condensable alone.",
   },
 ];
 
@@ -340,6 +330,30 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
       + "pressures. Nothing here warns you when you read a state off a chart "
       + "drawn at another P — the tool can only redraw at the pressure you "
       + "give it.",
+  },
+  {
+    id: "curve-cut",
+    title: "The curves stop before the vapour dominates.",
+    body: "As P_sat approaches P the gas becomes pure vapour and Y runs to "
+      + "infinity, so the engine cuts every curve where the vapour would "
+      + "exceed 65 % of the total pressure: an asymptote carries no "
+      + "information and would flatten the rest of the chart onto the axis.",
+  },
+  {
+    id: "mixing-chord",
+    title: "The mixing chord is exact in Y and nearly right in T.",
+    body: "What mixes linearly is enthalpy, and the humid heat carries a "
+      + "Y·c_p,vapour term, so the true mixed state sits a little off the "
+      + "straight segment when the two streams differ in both temperature "
+      + "and humidity.",
+  },
+  {
+    id: "dry-basis-elsewhere",
+    title: "Other chapters use the dry basis under other letters.",
+    body: "Absorption makes the same move for the same reason when it works "
+      + "in mole ratios per mole of solute-free carrier; Kremser's Y is such "
+      + "a mole ratio and the shortcut column's is a reduced stage "
+      + "coordinate: three quantities, one letter.",
   },
   {
     id: "ideal-gas",
@@ -370,7 +384,9 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
       + "means the data was missing, never that Le = 1 and the two families "
       + "coincide — and the run says which of those it is, "
       + "naming the reason no line was drawn. Le is also evaluated once per line, at its saturation "
-      + "anchor and in a carrier-dominated gas, rather than along it.",
+      + "anchor and in a carrier-dominated gas, rather than along it.  The "
+      + "wet-bulb slope is scaled by Le^(2/3), so for air-water the gap "
+      + "between the two families is a few per cent of the slope.",
   },
   {
     id: "no-enthalpy-lines",

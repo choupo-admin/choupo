@@ -55,24 +55,23 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "holds (mg/g, kg/kg or mmol/g).  Leave liquid and solid together and the two numbers "
       + "drift, then stop: that is EQUILIBRIUM, molecules leaving the solid as fast as they "
       + "arrive.  At one temperature each c has one equilibrium q, and the curve q against c "
-      + "is the ISOTHERM (\"same temperature\").  This page fits that curve to laboratory "
-      + "points and uses it once, to size a dose of adsorbent.",
-    note: "A measured c or q is only as good as the flask it came from: a solute can also be "
-      + "lost to the glass or by evaporation, so a flask with no adsorbent (a blank) is "
-      + "shaken alongside, and the loading is taken from the difference.",
+      + "is the ISOTHERM (\"same temperature\").  Step 2 shows how one flask gives one point "
+      + "of it; the page then fits the curve and uses it once, to size a dose of adsorbent.",
+    note: "Measured c and q are only as good as the flask: see Limits.",
   },
   {
     n: 2,
     title: "An isotherm is the loading against the fluid concentration, at one temperature",
-    body: "Put a known mass of adsorbent into a known volume of solution, shake it until "
+    body: "To measure an isotherm, put a known mass of adsorbent into a known volume of solution, shake it until "
       + "nothing changes any more, and measure what is left in the liquid.  The solute that "
       + "disappeared from the liquid is taken to be on the solid.  One flask gives one point: the "
       + "concentration left in the liquid, and the loading on the solid in equilibrium with "
       + "it.  A series of flasks at one temperature, with different starting concentrations "
-      + "or different doses, gives the isotherm.  Its SHAPE matters before any model does.  "
+      + "or different doses, gives the isotherm.  "
       + "A FAVOURABLE isotherm is concave: the solid fills quickly at low concentration, "
       + "then levels off.  A LINEAR one is a straight line through the origin.  An "
-      + "UNFAVOURABLE one is convex: the solid takes little until the concentration is high.",
+      + "UNFAVOURABLE one is convex: the solid takes little until the concentration is high.  "
+      + "The flask also gives us the balance on which every later step rests.",
     derivation: [
       { step: "A balance on the solute in one flask, between the start (concentration "
           + "c_0, adsorbent as charged) and equilibrium (concentration c, loading q):",
@@ -97,11 +96,10 @@ export const ISO_STEPS: readonly LessonStep[] = [
         + "concentration; the star marks equilibrium" },
       { sym: "T", means: "temperature, held fixed along one isotherm", unit: "K" },
     ],
-    note: "The shape decides how a packed bed behaves.  On a favourable isotherm a "
-      + "concentration front SHARPENS as it moves down the bed, because the high "
-      + "concentrations travel faster than the low ones, and the breakthrough curve is "
-      + "steep.  On an unfavourable one the front spreads out the further it travels.  "
-      + "The breakthrough page follows such a front through a bed.",
+    note: "The shape matters later, in a packed bed (a tube of adsorbent the liquid flows "
+      + "through).  The boundary between loaded and clean solid, the FRONT, SHARPENS on a "
+      + "favourable isotherm, because the high concentrations travel faster than the low "
+      + "ones; on an unfavourable one it spreads out.  The breakthrough page follows it.",
     leadsTo: {
       tool: "breakthrough", toolLabel: "Adsorption breakthrough",
       stepTitle: "The S-shaped breakthrough curve",
@@ -112,13 +110,15 @@ export const ISO_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Three models, three assumptions",
-    body: "Three equations describe most single-solute isotherms met in a laboratory.  "
+    body: "To use the curve between the measured points, we need an equation for it.  "
+      + "Three equations describe most single-solute isotherms met in a laboratory.  "
       + "The LINEAR isotherm (a Henry's law of the adsorbed phase) says the loading is "
       + "proportional to the concentration; an isotherm with a finite slope at the origin, Langmuir's "
       + "for one, becomes linear at low enough concentration.  The LANGMUIR isotherm counts SITES: a fixed number of identical, "
       + "independent sites, each holding one molecule, so the solid saturates at q_max.  "
       + "The FREUNDLICH isotherm is a power law with no saturation: it fits a surface whose "
-      + "sites are not alike, the strongest filling first.",
+      + "sites are not alike, the strongest filling first.  Which of them describes a given "
+      + "set of points is decided by fitting (step 4).",
     derivation: [
       { step: "Langmuir.  Let θ be the fraction of sites occupied.  Molecules land on "
           + "empty sites at a rate proportional to c and to (1 − θ), and leave occupied "
@@ -159,15 +159,14 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}q/\\mathrm{d}c", means: "the slope of the isotherm",
         unit: "(units of q)/(units of c)" },
     ],
-    note: "Langmuir's assumptions are rarely all true for a liquid on an activated carbon, "
-      + "and Freundlich's power law was proposed as an empirical description.  A model "
-      + "that fits is not thereby a mechanism: the page asks which equation DESCRIBES "
-      + "the points, which is a narrower question.",
+    note: "A model that fits is not thereby a mechanism: the page asks only which equation "
+      + "DESCRIBES the points (assumptions in Limits).",
   },
   {
     n: 4,
     title: "Fitting: straight lines in transformed variables, or least squares on q",
-    body: "Before computers, an isotherm was fitted by turning it into a straight line and "
+    body: "Each model has parameters (K; q_max and K_L; K_F and n) that the points must fix.  "
+      + "Before computers, an isotherm was fitted by turning it into a straight line and "
       + "drawing that line through the points.  Langmuir becomes straight when 1/q is "
       + "plotted against 1/c; Freundlich when log q is plotted against log c.  The slope "
       + "and the intercept give the parameters.  The catch is that a straight-line fit "
@@ -214,12 +213,9 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{T}", means: "the transpose" },
       { sym: "\\mathrm{diag}", means: "the diagonal of a matrix, as a diagonal matrix" },
     ],
-    note: "Langmuir has other straight-line forms (c/q against c is the common one); each "
-      + "weights the points differently and returns different parameters from the same data, "
-      + "so which line was used is part of the answer.  "
-      + "The page iterates on the logarithm of each positive parameter (q_max, K_L, K_F), "
-      + "so they cannot turn negative, and starts from the straight-line fit.  The linear "
-      + "model needs no iteration: K = Σ w² c q / Σ w² c².",
+    note: "Each straight-line form weights the points differently and returns different "
+      + "parameters from the same data, so which line was used is part of the answer "
+      + "(other forms, and the iteration, in Limits).",
   },
   {
     n: 5,
@@ -231,7 +227,10 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "points, in the units of q; the largest relative error says how badly the worst "
       + "point is missed.  Neither says how well the PARAMETERS are known: two parameters "
       + "that trade off against each other can both be uncertain while the curve fits "
-      + "well.  That is what the standard errors say.",
+      + "well.  That is what the STANDARD ERRORS say: how far each parameter could move, "
+      + "given the scatter of the points, and still fit.  When a standard error is as large "
+      + "as its parameter, the honest reading is that the data do not fix that parameter.  "
+      + "The page also asks whether the measured range COULD tell the models apart (Limits).",
     derivation: [
       { step: "Estimate the variance of a measurement from what the fit left, with one "
           + "degree of freedom spent on each parameter:",
@@ -253,14 +252,6 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{RMS}", means: "root-mean-square residual on q", unit: "units of q" },
       { sym: "e_\\mathrm{max}", means: "largest relative error over the points" },
     ],
-    note: "The standard errors assume the errors are independent, of equal size after "
-      + "weighting, and that the model is close to linear in its parameters over their "
-      + "uncertainty.  The last is the weakest: when a standard error is as large as its "
-      + "parameter, the linear approximation behind it is no longer good, and the honest "
-      + "reading is that the data do not fix that parameter.  The page also asks whether "
-      + "the measured range COULD tell the models apart: how many decades of c it spans, "
-      + "and how far up the fitted Langmuir plateau the highest point reaches.  A DECADE is a "
-      + "factor of ten in c: 0.1 to 10 mg/L spans two.",
   },
   {
     n: 6,
@@ -270,7 +261,8 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "lies on the isotherm AND on the balance.  Written as q against c, the balance is "
       + "a straight line -- the operating line -- that starts at (c_0, q_0) and falls with "
       + "slope −V/M.  Where it meets the isotherm is the answer.  Turned round: choose the "
-      + "concentration to reach, read q* there, and the balance gives the dose.",
+      + "concentration to reach, read q* there, and the balance gives the dose.  That "
+      + "answers the opening question, for one stage; the note says what the next page adds.",
     formula: String.raw`\begin{aligned} q &= q_0 + \frac{V}{M}\,(c_0 - c) \\ M &= \frac{V\,(c_0 - c)}{q^{*}(c) - q_0} \end{aligned}`,
     where: [
       { sym: "V", means: "volume of solution treated", unit: "L" },
@@ -315,12 +307,17 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
     title: "Outside the measured range the curve is not a prediction.",
     body: "Outside the concentrations measured, the three models diverge -- Freundlich keeps "
       + "rising where Langmuir levels off -- and nothing in the data says which is right.  "
-      + "The page shades that region on every plot and flags a batch target that falls in it.",
+      + "The page shades that region on every plot and flags a batch target that falls in it.  "
+      + "It also asks whether the measured range COULD tell the models apart: how many decades "
+      + "of c it spans (a DECADE is a factor of ten: 0.1 to 10 mg/L spans two) and how far up "
+      + "the fitted Langmuir plateau the highest point reaches.",
   },
   {
     id: "equilibrium",
     title: "Equilibrium only.",
-    body: "Each point is assumed to be at equilibrium.  A flask taken off the shaker too "
+    body: "A measured c or q is only as good as the flask it came from: a solute can also be "
+      + "lost to the glass or by evaporation, so a flask with no adsorbent (a blank) is "
+      + "shaken alongside, and the loading is taken from the difference.  Each point is assumed to be at equilibrium.  A flask taken off the shaker too "
       + "early reports a loading below the isotherm, and no model fitted to it can know.  "
       + "How fast the solid fills is a separate measurement.",
   },
@@ -333,6 +330,13 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
       + "The standard errors are only as good as the choice.",
   },
   {
+    id: "model-assumptions",
+    title: "Langmuir's assumptions are rarely all true.",
+    body: "For a liquid on an activated carbon the Langmuir assumptions (identical, independent "
+      + "sites) rarely all hold, and Freundlich's power law was proposed as an empirical "
+      + "description.",
+  },
+  {
     id: "conventions",
     title: "Conventions and sources.",
     body: "The Freundlich exponent is written n here, as in the course text this page follows "
@@ -341,6 +345,21 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
       + "1/q against 1/c, the form of that text; other books plot c/q against c (slope "
       + "1/q_max, intercept K_L/q_max), which distorts the points less.  The batch balance "
       + "reproduces that text's Example 28.2-1 (phenol on carbon).",
+  },
+  {
+    id: "fit-scheme",
+    title: "How the page iterates.",
+    body: "The page iterates on the logarithm of each positive parameter (q_max, K_L, K_F), "
+      + "so they cannot turn negative, and starts from the straight-line fit.  The linear "
+      + "model needs no iteration: K = Σ w² c q / Σ w² c².",
+  },
+  {
+    id: "se-assumptions",
+    title: "What the standard errors assume.",
+    body: "The standard errors assume the errors are independent, of equal size after "
+      + "weighting, and that the model is close to linear in its parameters over their "
+      + "uncertainty.  The last is the weakest: when a standard error is as large as its "
+      + "parameter, the linear approximation behind it is no longer good.",
   },
   {
     id: "no-engine",
