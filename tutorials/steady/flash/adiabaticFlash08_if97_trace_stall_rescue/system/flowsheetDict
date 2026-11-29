@@ -1,0 +1,21 @@
+/*---------------------------------------------------------------------------*\
+  A liquid just across water's own saturation line.  The feed is water with
+  1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar
+  and 372.756 K, let down adiabatically to 1 bar.  The glycol lowers the
+  liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is
+  stable down to that pressure, yet Psat_IF97(T) lies above 1 bar by more than
+  the 1e-6 band and (T, P) alone would price it as the pure vapour.  The
+  outlet is the liquid at 372.7573 K, V/F = 0.
+  Held: H_out = H_in, T_out above T_in by the sensible heat, V/F = 0.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        flashAdiab;
+        type        adiabaticFlash;
+        in          feed;
+        outputs     ( liquid  vapor );
+        operation   { P 1 bar; }
+    }
+);

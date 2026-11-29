@@ -5303,6 +5303,42 @@ A liquid just across water's own saturation line. The feed is water with 1e-4 et
 \end{tutgolden}
 
 \clearpage
+\tutentry{adiabaticFlash08\_if97\_trace\_stall\_rescue}{tutorials/steady/flash/adiabaticFlash08\_if97\_trace\_stall\_rescue}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(flashAdiab.east)+(0,-0.17)$) -- ($(flashAdiab.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flashAdiab.east)+(0,0.17)$) -- ($(flashAdiab.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash of a liquid, IAPWS-IF97 water with 1e-4 ethylene glycol, 1.2 $\to$ 1 bar, feed 372.756 K: Newton stalls and the bisection rescue closes it}
+\begin{tutnarrative}
+A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.756 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7573 K, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
+
+\end{tutnarrative}
+\tutreadme{IAPWS-IF97 water with 1e-4 ethylene glycol, a liquid at 372.756 K and 1.2 bar, let down adiabatically to 1 bar: the outlet is at the mixture's bubble point, about 372.7587 K, a window a millikelvin wide.}
+\tutreadme{1. The enthalpy in T is continuous but about 1e7 J/mol per K steep where the vapour fraction leaves zero. Newton oscillates between 372.7584 and 372.7596 K (residual -0.09 and +1e4 J/mol), then creeps in steps of about 1e-6 K with the residual stuck near -0.0717 J/mol until the budget is gone. 2. Its last step is NOT below 1e-6 K, so the first form of the rescue (see adiabaticFlash07\_bubble\_point\_stall) did not recognise it. The stall signature now also includes a Newton that used its whole declared budget, when that budget is at least 20 iterations; a smaller declared budget (maxIter 3) is the user's limit and still reports NOT converged. 3. The rescue bisects the sign-change bracket already held. A trial the package refuses on the hot side (IF97 cannot price a liquid that has lost its water) counts as above the root. The run announces the rescue.}
+\tutreadme{Feed 372.758 K behaves the same; 372.764 K was already rescued by the first form. Set verbosity 3 to see the iteration trace.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.010001}
+\goldrow{stream}{feed}{T}{372.756}
+\goldrow{stream}{liquid}{F}{0.0100009821164}
+\goldrow{stream}{liquid}{T}{372.758655168}
+\goldrow{stream}{vapor}{F}{1.7883578313e-08}
+\goldrow{stream}{vapor}{T}{372.758655168}
+\goldrow{kpi}{flashAdiab}{F\_in}{0.010001}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.0100009821164}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{1.7883578313e-08}
+\goldrow{kpi}{flashAdiab}{H\_residual}{0.00359925656903}
+\goldrow{kpi}{flashAdiab}{P}{100000}
+\goldrow{kpi}{flashAdiab}{T\_drop}{-0.00265516806394}
+\goldrow{kpi}{flashAdiab}{T\_feed}{372.756}
+\goldrow{kpi}{flashAdiab}{T\_out}{372.758655168}
+\goldmore{5}
+\end{tutgolden}
+
+\clearpage
 \tutentry{analysis01\_water\_analysis\_inlet}{tutorials/steady/flash/analysis01\_water\_analysis\_inlet}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

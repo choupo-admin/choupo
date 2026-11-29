@@ -20008,7 +20008,7 @@ bisects the sign-change bracket it already holds, until the residual meets the
 tolerance or the bracket is $10^{-9}$\,K wide.  At that floor the midpoint is
 accepted only if $|r|\le|\mathrm{d}\Phi/\mathrm{d}T|\,\Delta T$ (the
 residual is the steepness times the bracket width, not a missing root) and
-then as a named warning; otherwise the flash is refused as before.  Every
+then as a named warning; otherwise the flash is refused as before.  The same signature includes a Newton that spent its whole declared budget of at least $20$ iterations (oscillating, then creeping in steps near $10^{-6}$\,K), and a trial the package refuses on the hot side of the root counts as above it; a smaller declared budget is the user's limit and is never rescued (witness \code{adiabaticFlash08\_if97\_trace\_stall\_rescue}).  Every
 path that converged by Newton is unchanged, and the rescue announces itself
 (solver advisory ``specifiedFlash bubble-point stall'').  Witness:
 \code{tutorials/steady/flash/adiabaticFlash07\_bubble\_point\_stall}.

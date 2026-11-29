@@ -572,7 +572,13 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
             //  (below 1e-6 K); a budget declared too small to get there
             //  (maxIter 3 ...) is the user's limit and still reports NOT
             //  converged (check_iteration_budgets, check_reactor_limits).
-            if (!r.converged && lastDx < 1.0e-6)
+            //  The second stall signature: a budget of at least 20 iterations
+            //  used in full (steps oscillating, then creeping near 1e-6 K
+            //  with the residual stuck).  A declared budget below 20 is
+            //  never rescued.
+            const bool budgetSpent = r.iterations >= ctl.maxIter
+                                  && ctl.maxIter >= 20;
+            if (!r.converged && (lastDx < 1.0e-6 || budgetSpent))
             {
                 //  THE STALL RESCUE (bubble-point stall, 2026-11-29).  H(T)
                 //  is continuous but very steep where V/F leaves 0 (slope
@@ -589,7 +595,12 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                 for (; k < 200; ++k)
                 {
                     mid = 0.5 * (lo + hi);
-                    fm = f(mid);
+                    //  A trial the package REFUSES (IF97 on a liquid that
+                    //  has lost its water, say) lies on the hot side of
+                    //  the root: f is increasing, so it counts as above.
+                    try { fm = f(mid); }
+                    catch (const std::exception&)
+                    { fm = std::numeric_limits<scalar>::infinity(); }
                     trace(iterations + k + 1, mid, fm);
                     if (std::fabs(fm) <= ctl.tolerance) break;
                     if (hi - lo <= widthFloor) break;

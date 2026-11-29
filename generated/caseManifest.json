@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1980,
+  "cases": 1981,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -27278,6 +27278,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/adiabaticFlash08_if97_trace_stall_rescue": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/analysis01_water_analysis_inlet": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33407,6 +33421,7 @@
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace",
     "tutorials/steady/flash/adiabaticFlash07_bubble_point_stall",
+    "tutorials/steady/flash/adiabaticFlash08_if97_trace_stall_rescue",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
     "tutorials/steady/flash/analysis02_weighted_least_squares",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
@@ -33741,7 +33756,8 @@
     "tutorials/steady/flash/adiabaticFlash04_if97_trace_letdown",
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace",
-    "tutorials/steady/flash/adiabaticFlash07_bubble_point_stall"
+    "tutorials/steady/flash/adiabaticFlash07_bubble_point_stall",
+    "tutorials/steady/flash/adiabaticFlash08_if97_trace_stall_rescue"
    ],
    "agitatedVessel": [
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
@@ -37082,6 +37098,7 @@
     "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/flash/adiabaticFlash06_if97_heavy_trace",
     "tutorials/steady/flash/adiabaticFlash07_bubble_point_stall",
+    "tutorials/steady/flash/adiabaticFlash08_if97_trace_stall_rescue",
     "tutorials/steady/flash/flash01_benzene_toluene",
     "tutorials/steady/flash/flash04_molarFlows_input",
     "tutorials/steady/flash/flash05_ternary_massFlows",
