@@ -11,4 +11,4 @@ A stream PRODUCED by a unit, carrying a stale quality off the line, is not
 refused: the carried quality is dropped, the stream is resolved at its own
 (T, P) and the drop is announced.
 
-Expected: exit non-zero, text `must sit on its saturation line`.
+Expected: exit non-zero, text `OVER-SPECIFIED`.

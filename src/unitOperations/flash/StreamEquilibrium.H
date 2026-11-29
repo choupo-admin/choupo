@@ -615,6 +615,14 @@ inline scalar saturationTemperature(scalar T, scalar P, const sVector& z,
     return 0.5 * (lo + hi);
 }
 
+//  `%.<n>g` as a string (the refusal text of a wet pure stream).
+inline std::string fmtG(scalar v, int digits)
+{
+    char b[64];
+    std::snprintf(b, sizeof b, "%.*g", digits, v);
+    return b;
+}
+
 //  A stream dict that carries a pure two-phase state: one component, 0 < vf
 //  < 1, and either PINNED (authored) or PRODUCED (`authoredInlet` 0, absent
 //  meaning authored, as `consumerSearchApplies` reads it).  Its quality, or
@@ -664,12 +672,30 @@ inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
         //  Tsat is not computed far from the curve (see the early return in
         //  `pureSaturationProximity`), so the message finds it here.
         const scalar Tsat = saturationTemperature(T, P, z, thermo);
-        std::snprintf(buf, sizeof buf,
-            "stream %s declares vf=%.6g at T=%.10g K but Tsat(P=%.10g Pa)="
-            "%.10g K: a pure fluid with 0<vf<1 must sit on its saturation "
-            "line (|ln K| = %.3e > %.0e).",
-            locus.c_str(), vf, T, P, Tsat, std::fabs(sp->lnK), sp->band);
-        throw std::runtime_error(buf);
+        std::size_t idx = 0;
+        for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
+            if (z[i] > 0.0) idx = i;
+        const std::string cname  = thermo.comp(idx).name();
+        const std::string method = thermo.pureFluidMethod(idx);
+        const std::string source = method.empty()
+            ? "the case's own K-value model" : method;
+        //  The two-variable rule: a wet pure stream is T-or-P plus vf.
+        std::string msg = "stream " + locus + " is OVER-SPECIFIED: a wet pure "
+            "stream is fixed by TWO variables (P with the vapour fraction, or "
+            "T with the vapour fraction), and it declares T, P and a vapour "
+            "fraction (vaporFraction " + fmtG(vf, 6) + ") at T = "
+            + fmtG(T, 10) + " K, P = " + fmtG(P, 10) + " Pa.  The saturation "
+            "temperature at its P is Tsat(" + fmtG(P / 1.0e5, 6) + " bar) = "
+            + fmtG(Tsat, 7) + " K (" + source + "); the declared T differs by "
+            + fmtG(T - Tsat, 3) + " K (|ln K| = "
+            + fmtG(std::fabs(sp->lnK), 3) + " > " + fmtG(sp->band, 1) + ").";
+        if (cname == "water" && std::fabs(P - 101325.0) < 1.0)
+            msg += "  100 C (373.15 K) is not the boiling point of water at "
+                   "1 atm on ITS-90: it is 99.97 C.";
+        msg += "  Remedy: drop `T` and keep `P` and `vaporFraction` (or drop "
+               "`P` and keep `T` and `vaporFraction`) in the stream's 0/ "
+               "file.";
+        throw std::runtime_error(msg);
     }
     std::snprintf(buf, sizeof buf,
         "stream %s carries vf=%.6g at T=%.10g K, P=%.10g Pa, which is OFF "

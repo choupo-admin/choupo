@@ -30004,6 +30004,7 @@ The carried quality is trusted only \emph{on} the saturation line, $|\ln K|$ wit
 the flash's tolerance at the stream's own $(T,P)$: a produced stream off it (a
 stale quality) is dropped, announced and resolved at $(T,P)$, and a pinned one off
 it is refused by name, because no pure fluid is half vapour away from $T_{sat}(P)$.
+The refusal says why: a wet pure stream is fixed by \emph{two} variables ($P$ with $x$, or $T$ with $x$), so a stream that declares $T$, $P$ and $x$ is over-specified; the message prints $T_{sat}(P)$ with the package it comes from and the remedy (drop $T$ or drop $P$).  Witness \code{heater03\_wet\_water\_1atm\_overspecified}: $T=373.15$~K at 1~atm is not the boiling point (ITS-90: $373.124$~K, 99.97~$^\circ$C).
 Witness \code{rankine04\_wet\_condenser} (rankine03's turbine and a condenser to
 saturated liquid): $Q=-37.66$~kW, hand check $0.8735\times0.018015\times2393.5$
 $=37.66$~kW (IAPWS-IF97); heater and heat-exchanger duties on the same feed
