@@ -760,14 +760,23 @@ export function FugShortcutTool(): JSX.Element {
     lead: "The question: how many stages must a column have to make a given split, "
       + "before any rigorous column exists?  The one idea: two limits follow from "
       + "assumptions (Fenske at total reflux, Underwood at minimum reflux) and the stretch "
-      + "between them is only a fitted curve (Gilliland).  The first number: for 99 percent of "
-      + "the benzene overhead and 1 percent of the toluene, the separation factor is "
-      + "99 × 99 = 9801; with this page's relative volatility of 2.49 that is "
-      + "ln 9801 / ln 2.49 = 10.07 stages at best, and at 1.3 times the minimum reflux "
-      + "the column needs 21.6.",
-    question: "Where the first number you type into a rigorous column comes from — and "
-      + "which parts of it are consequences of an assumption, and which part is "
-      + "a curve somebody drew through data.",
+      + "between them is only a fitted curve (Gilliland).  The first number: ask for 99 percent "
+      + "of the benzene (the more volatile component) in the distillate, the overhead product, "
+      + "and only 1 percent of the toluene.  The benzene-to-toluene ratio is then 99 in the "
+      + "distillate and the toluene-to-benzene ratio 99 in the bottoms, so the separation factor "
+      + "is 99 × 99 = 9801.  A stage multiplies a ratio by at most the relative volatility "
+      + "(how much more benzene prefers the vapour than toluene does: 2.49 here), so at least "
+      + "ln 9801 / ln 2.49 = 10.07 stages are needed, and at 1.3 times the minimum reflux "
+      + "(the smallest reflux that works at any height) the column needs 21.6.",
+    question: "A column has to split benzene from toluene, and you must say how many stages "
+      + "it needs before anyone has built it.  Too few and the product misses its purity; "
+      + "too many and you pay for steel and heat that buy nothing.  Returning more of the "
+      + "condensed liquid to the top (the reflux) lets a shorter column do the job, so you might "
+      + "expect height and reflux to trade off without limit; they do not, for there is a "
+      + "shortest column and a smallest reflux below which no column works.  A rigorous column "
+      + "solve needs a stage count to start from: where does that first number come from, and "
+      + "which parts of it are consequences of an assumption and which part is a curve "
+      + "somebody drew through data?",
     steps: FUG_STEPS, quiz: FUG_QUIZ, limits: FUG_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],

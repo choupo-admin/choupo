@@ -63,7 +63,7 @@ describe("the lesson runs end to end", () => {
     const s1 = prose(step(1).body);
     expect(s1).toContain("McCabe-Thiele");
     expect(s1).toContain("binary");
-    const n1 = prose(step(1).note!);
+    const n1 = s1;  // the two limits are told in the body: a note is skipped
     expect(n1).toContain("45°");
     expect(n1).toContain("pinch");
   });
@@ -106,10 +106,12 @@ describe("Fenske: the minimum-stages limit, and the assumption under it", () => 
     const n = prose(step(2).note!);
     expect(n).toContain("α is constant here");
     expect(n).toContain("that is an assumption, not a fact");
-    expect(n).toContain("feed bubble point");
+    //  The textbook comparison lives in the Limits entry (expert material).
+    const l = prose(FUG_LIMITS.find((x) => x.id === "constant-alpha")!.body);
+    expect(l).toContain("feed bubble point");
     //  And it does not pretend Choupo's frozen α is the textbook α_avg.
-    expect(n).toContain("α_avg");
-    expect(n).toContain("geometric mean");
+    expect(l).toContain("α_avg");
+    expect(l).toContain("geometric mean");
   });
 });
 
@@ -132,7 +134,10 @@ describe("Underwood: the minimum-reflux limit and the root that is fiddly", () =
     //  ShortcutColumn.cpp bisects in (1, α_LK) precisely because every α_i is
     //  a pole.  If the page loses this, the reader has no way to know that a
     //  root from another branch looks exactly as plausible.
-    const n = prose(step(3).note!);
+    //  The root hunt is expert material: the step's note points to Limits,
+    //  where the full account lives.
+    expect(prose(step(3).note!)).toContain("trapped between the two key volatilities");
+    const n = prose(FUG_LIMITS.find((x) => x.id === "underwood-root")!.body);
     expect(n).toContain("asymptote at every component volatility");
     expect(n).toContain("between the two key volatilities");
     expect(n).toContain("θ ∈ (α_HK, α_LK)");
@@ -141,7 +146,9 @@ describe("Underwood: the minimum-reflux limit and the root that is fiddly", () =
     //  And the honest consequence of getting it wrong.
     expect(n).toContain("nothing about it looks wrong");
     //  Underwood's own second assumption, stated where it is used.
-    expect(n).toContain("constant molar overflow");
+    expect(prose(step(3).note!)).toContain("equal molar latent heats");
+    expect(prose(FUG_LIMITS.find((x) => x.id === "constant-molar-overflow")!.body))
+      .toContain("equal molar latent heats");
   });
 });
 
@@ -176,7 +183,7 @@ describe("Gilliland: the honesty point this page exists to make", () => {
   });
 
   it("separates the two KINDS of claim, and draws the consequence", () => {
-    const n = prose(step(4).note!);
+    const n = prose(step(4).body);  // the point is in the body, not a note
     expect(n).toContain("as good as their assumptions");
     expect(n).toContain("as good as a correlation");
     //  The consequence a reader can act on: the disagreement with a rigorous
