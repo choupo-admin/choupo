@@ -81,10 +81,15 @@ def landing_html(doc=None):
     out.append('<div class="prompt-list">')
     for s in doc["sections"]:
         out.append('<div class="prompt-card"><h3>%s</h3>' % inline(s["heading"]))
-        out.append('<pre class="prompt-text" id="prompt">%s</pre>'
-                   % (html.escape(s["prompt"], quote=False)))
+        #  THE BUTTON FIRST, THE TEXT FOLDED (DEV.md 4c C537): a first-time
+        #  visitor needs the action; the full prompt stays in the page (the
+        #  copy reads its textContent, open or closed) for whoever reads it.
         out.append('<button type="button" class="button light prompt-copy" '
                    'data-copy="prompt">Copy the prompt for your AI</button>')
+        out.append('<details class="prompt-details"><summary>Read the full prompt</summary>')
+        out.append('<pre class="prompt-text" id="prompt">%s</pre>'
+                   % (html.escape(s["prompt"], quote=False)))
+        out.append('</details>')
         for n in s["notes"]:
             out.append('<p class="prompt-note">%s</p>' % inline(n))
         out.append('</div>')

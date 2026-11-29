@@ -197,8 +197,11 @@ COMPETITOR_SKIP_PREFIX = ("generated/", "thirdParty/", "data/local/")
 #  the BLOCK between the two markers, never the file -- a name anywhere else
 #  on the page still fails, and a marker pair that goes missing fails too (an
 #  exemption nothing reads is a ban nobody enforces).
+#
+#  WITHDRAWN 2026-11-29 (DEV.md 4c C537): the comparison table left the
+#  landing, so no page holds an exemption and the ban applies to every line of
+#  it again.  The mechanism stays for a page that is one day granted a block.
 COMPARISON_BLOCKS = {
-    "site/index.html": ("<!-- COMPARISON:BEGIN", "<!-- COMPARISON:END -->"),
 }
 
 
