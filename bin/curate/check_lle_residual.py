@@ -73,6 +73,7 @@ import check_regressed_pairs as crp  # noqa: E402
 PROPS = ROOT / "choupoProps"
 CASE = ROOT / "tutorials" / "props" / "curation" / "curate13_synthetic_lle_butanol_water"
 TCASE = ROOT / "tutorials" / "props" / "curation" / "curate15_synthetic_ternary_lle"
+CCASE = ROOT / "tutorials" / "props" / "curation" / "curate16_synthetic_composite_fit"
 PREFIX = "equilibrium.liquid.activityModel.binaryParameters.nButanol-water"
 
 
@@ -223,6 +224,71 @@ def ternary_arm(tmp, fails):
     return len(rows)
 
 
+def composite_arm(tmp, fails):
+    """(f) the COMPOSITE residual (kind composite) on the SYNTHETIC witness: two pairs
+    free at once, from bubble rows of both and the ternary tie lines, recover the
+    generating values written in the datasets' own headers (never read from the run
+    being judged); the per-block report is present; refusals fire by name."""
+    exp = CCASE / "constant" / "experiments"
+    truth_ = {}
+    h1 = (exp / "ethanol-benzene-bubble-synthetic-fit.dat").read_text()
+    m1 = re.search(r"b_ij = (-?[0-9.]+) K, b_ji = (-?[0-9.]+) K", h1)
+    h2 = (exp / "ethanol-water-bubble-synthetic-fit.dat").read_text()
+    m2 = re.search(r"ethanol-water: alpha 0.30, a_ij = a_ji = 0, b_ij = (-?[0-9.]+) K, b_ji = (-?[0-9.]+) K", h2)
+    if not m1 or not m2:
+        fails.append("(f) a bubble dataset header carries no generating b_ij/b_ji")
+        return 0
+    truth_[0], truth_[1] = float(m1.group(1)), float(m1.group(2))
+    truth_[2], truth_[3] = float(m2.group(1)), float(m2.group(2))
+    work = tmp / "comp-shipped"
+    case_records.copytree(CCASE, work)
+    rc, out = run(work)
+    if rc != 0:
+        fails.append(f"(f) the composite witness exited {rc}: {out[-400:]}")
+        return 0
+    d = diagnostics(out).get("fit_composite", ({}, {}))[0]
+    for i, want in truth_.items():
+        got = d.get(f"fit.{i}.value")
+        if got is None or abs(got - want) > 1e-4 * max(abs(want), 1.0):
+            fails.append(f"(f) composite fit: parameter {i} = {got}, generating value {want}")
+    if d.get("n_blocks") != 3 or d.get("n_params") != 4 or d.get("converged") != 1:
+        fails.append(f"(f) composite fit: n_blocks {d.get('n_blocks')}, n_params {d.get('n_params')}, converged {d.get('converged')}")
+    for b in (0, 1, 2):
+        if d.get(f"block.{b}.max", 1.0) > 1e-4:
+            fails.append(f"(f) composite fit: block {b} max residual {d.get(f'block.{b}.max')} (expected < 1e-4)")
+    if "ERROR REPORT PER BLOCK" not in out or "PARAMETERS PER PAIR" not in out:
+        fails.append("(f) composite fit: the per-block / per-pair report is missing")
+    sig = ("                    sigma    0.2;\n"
+           "                    origin   \"declared by this case: 0.2 K, the uncertainty the dataset's own `uncertainty` block states for every point\";\n")
+    probes = (
+        ("comp-noSigma", "needs BOTH `sigma <K>;`",
+         lambda c: edit(c, "system/propsDict", sig, "", count=2)),
+        ("comp-badKind", "is not a block kind",
+         lambda c: edit(c, "system/propsDict", "kind     ternaryLLE;", "kind     VLE;")),
+        ("comp-noPair", "needs `pair ( a b );`",
+         lambda c: edit(c, "system/propsDict", "                    pair     ( ethanol water );\n", "")),
+        ("comp-evidenceBeside", "second home for the same declaration",
+         lambda c: edit(c, "system/propsDict", "        objective { method leastSquares; }",
+                        "        evidence ( { dataset \"constant/experiments/ethanol-water-bubble-synthetic-fit.dat\"; role fit; } );\n        objective { method leastSquares; }")),
+        ("comp-minimax", "keeps its own least-squares search",
+         lambda c: edit(c, "system/propsDict", "objective { method leastSquares; }", "objective { method minimax; }")),
+    )
+    for name, needle, mutate in probes:
+        c = tmp / ("probe-" + name)
+        case_records.copytree(CCASE, c)
+        try:
+            mutate(c)
+        except RuntimeError as e:
+            fails.append(f"(f) {name}: {e}")
+            continue
+        rc, o = run(c)
+        if rc == 0:
+            fails.append(f"(f) {name}: the run EXITED 0 -- it must refuse")
+        elif needle not in o:
+            fails.append(f"(f) {name}: it failed (exit {rc}) but not by the expected name {needle!r}: {o[-300:]}")
+    return len(probes)
+
+
 def main():
     if not PROPS.exists():
         print("check_lle_residual: FAILED\n  choupoProps is not built -- the "
@@ -327,6 +393,8 @@ def main():
                              "(a missing split is a MISS, never a skip)")
         # ---- (e) the ternary tie-line residual ---------------------------------
         n_tern = ternary_arm(tmp, fails)
+        # ---- (f) the composite residual ----
+        composite_arm(tmp, fails)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -346,7 +414,7 @@ def main():
           "notValidated miss.  (e) kind T_bubble+ternaryLLE on the SYNTHETIC "
           f"ethanol/water/benzene witness recovers the generating ethanol-benzene pair to 1e-5; "
           f"{n_tern} ternary tie lines re-evaluated by an independent multicomponent NRTL are iso-active "
-          "to 2e-3; four refusals fire by name (no sigma, weighting equal, validation role, a zero mole fraction).  NOT checked: any real water + 1-butanol "
+          "to 2e-3; four refusals fire by name (no sigma, weighting equal, validation role, a zero mole fraction).  (f) kind composite on the SYNTHETIC ethanol/water/benzene witness recovers BOTH free pairs (ethanol-benzene and ethanol-water, four parameters) to 1e-4 from two bubble datasets and the ternary tie lines together, the third pair held; five refusals fire by name (no sigma, bad block kind, no pair, a second evidence home, a method other than least squares).  NOT checked: any real water + 1-butanol "
           "measurement, the dilute-branch accuracy below the flash's 1e-4 "
           "floor.")
     return 0

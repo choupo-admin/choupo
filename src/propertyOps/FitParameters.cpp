@@ -408,7 +408,7 @@ int FitParameters::run(const DictPtr& dict,
 
     // -- residual block ----------------------------------------------------
     auto resDict = dict->subDict("residual");
-    const std::string kind = resDict->lookupWord("kind");
+    const std::string kind = resDict->lookupWord("kind"); if (kind == "composite") { std::vector<std::string> cPath; sVector cV, cLo, cHi; for (const auto& ps : params) { cPath.push_back(ps.path); cV.push_back(ps.value); cLo.push_back(ps.lo); cHi.push_back(ps.hi); } return runCompositeFit(dict, fitSource, cPath, cV, cLo, cHi, evalMode, replay, verbosity); }
     if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE && kind != lle::kindTern)
         throw std::runtime_error("fitParameters: kind must be T_bubble,"
                                  " P_bubble, T_bubble+LLE, T_bubble+HE or T_bubble+ternaryLLE  (got '" + kind + "')");

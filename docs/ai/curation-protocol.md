@@ -105,7 +105,11 @@ For a missing property / pair, the student may:
    when bubble temperatures alone leave H^E unconstrained, and
    `kind T_bubble+ternaryLLE` fits one pair of a three-component package to measured
    ternary tie lines (iso-activity rows from the full package; witness
-   `tutorials/props/curation/curate15_synthetic_ternary_lle`).
+   `tutorials/props/curation/curate15_synthetic_ternary_lle`).  When evidence lives on SEVERAL pairs at once (a bubble set on two
+   binaries plus ternary tie lines), `kind composite` with `blocks ( ... )` fits the union of the named free
+   pairs in one problem (witness `tutorials/props/curation/curate16_synthetic_composite_fit`; the
+   catalogue tools `pairs_c283.py` / `check_regressed_pairs.py` re-derive ONE pair record and do not
+   re-derive a composite).
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,

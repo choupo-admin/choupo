@@ -145,6 +145,8 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   When a ternary two-liquid region matters and one pair was fitted to VLE only, refit that pair to
   measured ternary tie lines with `kind T_bubble+ternaryLLE` (patterns.md; witness
   `tutorials/props/curation/curate15_synthetic_ternary_lle`).
+  When two or more pairs of a ternary carry evidence together, fit them jointly with `kind composite`
+  (patterns.md; witness `tutorials/props/curation/curate16_synthetic_composite_fit`).
 
 ## 6. Other fits
 

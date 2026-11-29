@@ -194,6 +194,18 @@ ternaryLLE { components ( A B C ); sigma 0.05; origin "..."; } }` (sigma in ln-a
 REQUIRED).  Rows are iso-activity differences at the measured compositions from the FULL package
 (the other two pairs held).  Fit-only.  Witness `tutorials/props/curation/curate15_synthetic_ternary_lle`.
 
+**Several pairs fitted TOGETHER — `kind composite`.**  When bubble temperatures of two binaries and ternary
+tie lines must constrain the same package, list every free parameter under `parameters` (the pairs they
+belong to are free, the rest are held) and declare the evidence as blocks, each with its own pair, dataset
+and sigma with its origin:
+`residual { kind composite; blocks ( { kind T_bubble; pair ( A B ); dataset "..."; sigma 0.2; origin "..."; }
+{ kind T_bubble; pair ( A C ); dataset "..."; sigma 0.2; origin "..."; }
+{ kind ternaryLLE; dataset "..."; ternaryLLE { components ( A B C ); sigma 0.05; origin "..."; } } ); }`.
+Block kinds: `T_bubble` (sigma in K; `P` when the dataset has no pressure), `LLE` (`liquidLiquid {}`), `HE`
+(`excessEnthalpy {}`), `ternaryLLE`.  No op-level `evidence`/`dataset` beside the blocks; fit only; least
+squares only.  The run prints per-block rows/AAD/max and per-pair parameters with the correlation matrix.
+Witness `tutorials/props/curation/curate16_synthetic_composite_fit`.
+
 **A partially miscible pair — `kind T_bubble+LLE` (since 2026-11-05).**
 Bubble temperatures alone leave the miscibility gap free (a pair can be
 `validated` and still split the liquid wherever it likes); measured binodal
