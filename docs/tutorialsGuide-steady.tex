@@ -2345,7 +2345,7 @@ WHAT IT DOES NOT CLAIM. The vapour is IDEAL at 10 bar, where the real one is not
 \begin{tutnarrative}
 column22's split (toluene from n-hexadecane, 100 kmol/h, 50/50, 1 atm, `model simultaneous;`) on 12 stages at reflux 3, with the DISTILLATE RATE DECLARED EQUAL TO THE TOLUENE FED (50 kmol/h).
 
-Pedagogical point: A SPECIFICATION CAN BE NEAR-SINGULAR, AND THE RUN NAMES IT. With D = F(toluene) and a relative volatility near 270 both products are nearly pure; the key recoveries sit on the boundary of the feasible set and the position of the composition front is fixed only by trace impurities, so the Newton has no direction to follow. The run stops, exit non-zero, and the failure diagnosis (Theory Guide `sec:column-near-singular`) says which specification pair does it, why, and what to declare instead: a distillate rate a few percent away from the key feed (D = 45 kmol/h converges), or a purity or recovery specification. `.expect-refusal` pins the printed text.
+Pedagogical point: A SPECIFICATION CAN BE NEAR-SINGULAR, AND THE RUN NAMES IT. With D = F(toluene) and a relative volatility near 270 both products are nearly pure; the key recoveries sit on the boundary of the feasible set and the position of the composition front is fixed only by trace impurities, so the Newton has no direction to follow. The run stops, exit non-zero, and the failure diagnosis (Theory Guide `sec:column-near-singular`) says which specification pair does it, why, and what to declare instead: a distillate rate a few percent away from the key feed (it converges), or a purity or recovery specification. `.expect-refusal` pins the printed text.
 
 \end{tutnarrative}
 
@@ -5284,7 +5284,7 @@ The same letdown as adiabaticFlash02 with 1e-5 mole fraction of methanol: the fe
 \end{tutscheme}
 \tutwhat{Adiabatic flash, water 450 K 20 bar $\to$ 1 bar: IAPWS-IF97 water with 1e-5 methanol}
 \begin{tutnarrative}
-The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is 0.99997+ water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
+The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is almost pure water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
 
 \end{tutnarrative}
 \tutreadme{The letdown of adiabaticFlash03\_near\_pure\_letdown (450 K, 20 bar to 1 bar, adiabatic, 1e-5 mole fraction of methanol) with water on the IAPWS-IF97 fundamental equation (pureFluids \{ water \{ method IF97; \} \}) and methanol on the generic chain. The outlet is the two-phase mixture at 372.7554 K, with 14.72 \% vapour, the energy balance closed. Figures are the case's expected rows.}
@@ -5322,7 +5322,7 @@ The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with wate
 \end{tutscheme}
 \tutwhat{Adiabatic flash then compressor on the vapour: IAPWS-IF97 water with 1e-5 methanol}
 \begin{tutnarrative}
-The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is 0.99997+ water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
+The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with water on IAPWS-IF97. Each phase is almost pure water, so it is priced on the fundamental equation; the vapour of the mixture lies 4e-4 K under the pure fluid's Tsat, where (T, P) alone would price it as liquid and lose the latent heat across the whole two-phase band (before: "no root"). The vapour is priced at its water partial pressure. Held: H\_out = H\_in.
 
 \end{tutnarrative}
 \tutreadme{The letdown of adiabaticFlash04\_if97\_trace\_letdown (IF97 water, 1e-5 mole fraction of methanol, 450 K, 20 bar to 1 bar) with a compressor on its vapour (W\_shaft 5 kW, eta 0.75). The vapour leaves the flash at 372.7554 K, 1 bar, and the compressor delivers it at 421.28 K, 1.488 bar, the global energy balance closed (5 kW shaft in, residual 2e-5 kW). Figures are the case's expected rows.}
@@ -5394,7 +5394,7 @@ A liquid just across water's own saturation line. The feed is water with 1e-4 et
 \end{tutscheme}
 \tutwhat{Adiabatic flash of a liquid at 373.0 K and 1.2 bar flashed to 1 bar, one hair of vapour (bubble-point side), generic water with 1e-4 ethylene glycol, 1.2 $\to$ 1 bar: the (P,H) search stalls on the steep enthalpy and the bisection rescue closes it}
 \begin{tutnarrative}
-A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.7537 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7573 K, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
+A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 373 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is at 372.7587 K<!--golden: kpi flashAdiab T\_out-$\to$, with a trace of vapour, V/F = 4.46e-4<!--golden: kpi flashAdiab V\_over\_F-$\to$. Held: H\_out = H\_in, T\_out below T\_in by the flash's own cooling, 0.241 K<!--golden: kpi flashAdiab T\_drop-$\to$.
 
 \end{tutnarrative}
 \tutreadme{Water with 1e-4 ethylene glycol, liquid at 373.0 K and 1.2 bar, let down adiabatically to 1 bar. The outlet is at the bubble point: 372.7587 K with 0.0446 \% vapour (a drop of 0.2413 K). The mixture's bubble line sits at 1 bar a little above 372.7586 K, so the whole answer lies inside a temperature window about a millikelvin wide.}
@@ -5430,7 +5430,7 @@ A liquid just across water's own saturation line. The feed is water with 1e-4 et
 \end{tutscheme}
 \tutwhat{Adiabatic flash of a liquid, IAPWS-IF97 water with 1e-4 ethylene glycol, 1.2 $\to$ 1 bar, feed 372.756 K: Newton stalls and the bisection rescue closes it}
 \begin{tutnarrative}
-A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.756 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7573 K, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
+A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.756 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7587 K<!--golden: kpi flashAdiab T\_out-$\to$, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
 
 \end{tutnarrative}
 \tutreadme{IAPWS-IF97 water with 1e-4 ethylene glycol, a liquid at 372.756 K and 1.2 bar, let down adiabatically to 1 bar: the outlet is at the mixture's bubble point, about 372.7587 K, a window a millikelvin wide.}
@@ -6819,7 +6819,7 @@ This is the state marcilla01 could not reach: there the UNIFAC (VLE) backbone ke
 \end{tutscheme}
 \tutwhat{Adiabatic mixer, IF97 water: 300 K liquid + 450 K steam at 1 bar end inside the saturation plateau}
 \begin{tutnarrative}
-Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 K, both at 1 bar (IF97). The summed enthalpy lies inside the saturation plateau of water at 1 bar: no temperature carries it (H jumps by the whole latent heat at Tsat), so the outlet is T = Tsat(1 bar) = 372.756 K with the vapour fraction of the lever rule on the saturated legs (0.4668), taken from the pure-fluid plateau route of flashState::specifiedFlash. Before (D9, 2026-11-28) the mixer's own inversion in T asked IF97 for 175 K and failed. Held: the energy report's mixer remainder (zero) and the mass balance.
+Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 K, both at 1 bar (IF97). The summed enthalpy lies inside the saturation plateau of water at 1 bar: no temperature carries it (H jumps by the whole latent heat at Tsat), so the outlet is T = Tsat(1 bar) = 372.756 K with the vapour fraction of the lever rule on the saturated legs (0.4668), taken from the pure-fluid plateau route of flashState::specifiedFlash. Before (D9, 2026-11-28) the mixer's own inversion in T asked IF97 for a temperature far below the coldest inlet and failed. Held: the energy report's mixer remainder (zero) and the mass balance.
 
 \end{tutnarrative}
 \tutreadme{An adiabatic mixer on water (IAPWS-IF97): 0.01 kmol/s of liquid at 300 K and 0.01 kmol/s of steam at 450 K, both at 1 bar. The mix ends on the saturation plateau at 372.76 K with a vapour fraction of 0.4668, outlet 0.02 kmol/s. H\_feeds = H\_products = 530.08 kW and Q = 0. Figures are the case's expected rows.}
@@ -8671,7 +8671,7 @@ Outlets: `gas` (the dry-ish product gas) + `condensate` (liquid water).
 \end{tutscheme}
 \tutwhat{REFUSAL WITNESS: gibbsReactor feed species missing from operation.species}
 \begin{tutnarrative}
-REFUSAL WITNESS: the feed carries CH4 but operation.species omits it; the unit must refuse by name (it used to drop 0.25 kmol/h silently). Water-gas shift reactor at 800 K, 1 bar. CO + water <$\to$ CO2 + H2 Equimolar feed. The Gibbs-minimisation reactor gives CO conversion \textasciitilde{} 67 \% (CO 0.50 $\to$ 0.164 mole fraction at equilibrium; CO2 = H2 = 0.336), consistent with the independent K(800 K) calculation in Smith, Van Ness, Abbott (Table 13.4).
+REFUSAL WITNESS: the feed carries CH4 but operation.species omits it; the unit must refuse by name (it used to drop 0.25 kmol/h silently). Water-gas shift reactor at 800 K, 1 bar. CO + water <$\to$ CO2 + H2 Equimolar feed. The Gibbs-minimisation reactor gives CO conversion of about two thirds (CO 0.50 $\to$ 0.164 mole fraction at equilibrium; CO2 = H2 = 0.336), consistent with the independent K(800 K) calculation in Smith, Van Ness, Abbott (Table 13.4).
 
 \end{tutnarrative}
 \tutreadme{A refusal witness. The water-gas shift reactor at 800 K and 1 bar is fed a mixture that carries CH4, but operation.species omits it. The unit must refuse by name: before, the CH4 moles (0.25 kmol/h) were dropped from the Gibbs inventory without a word.}
@@ -10312,11 +10312,11 @@ feed (N2, 8 bar, 300 K, 45 kmol/h) $\to$ [P1 pipe] D, L, roughness $\to$ P\_out 
 \end{tutscheme}
 \tutwhat{Water pump to 300 bar, above the critical pressure: single-phase compressed-liquid outlet, no T\_sat asked}
 \begin{tutnarrative}
-What it shows: a pump whose DISCHARGE PRESSURE lies above the fluid's critical pressure. Water on IF97 is pumped from 1 bar, 298.15 K to 300 bar (critical pressure 220.64 bar), eta = 0.65.
+What it shows: a pump whose DISCHARGE PRESSURE lies above the fluid's critical pressure. Water on IF97 is pumped from 1 bar, 298.15 K to 300 bar (above the critical pressure of water), eta = 0.65.
 
-Above p\_c there is no saturation line, so the pump does not ask for T\_sat(P\_out) (IF97 region 4 refuses it above 22.064 MPa); the outlet is single-phase compressed liquid and the liquid-branch ceiling check is skipped. Before the fix this case stopped with "IF97 region 4: Tsat(p) called at p = 30 MPa", a refusal of a perfectly good state.
+Above p\_c there is no saturation line, so the pump does not ask for T\_sat(P\_out) (IF97 region 4 refuses it above the critical pressure); the outlet is single-phase compressed liquid and the liquid-branch ceiling check is skipped. Before the fix this case stopped with "IF97 region 4: Tsat(p) called at p = 30 MPa", a refusal of a perfectly good state.
 
-Hand check: w\_real = v dP / eta with v \textasciitilde{} 1.8e-5 m3/mol, dP = 2.99e7 Pa gives \textasciitilde{} 830 J/mol; the part stored as pressure is v(1 - alpha T) dP, the rest heats the liquid by about 4-5 K (T\_out \textasciitilde{} 302.7 K, external review: 302.723 K). The run's energy balance closes: W\_shaft = F (h\_out - h\_in).
+Hand check: w\_real = v dP / eta with v \textasciitilde{} 1.8e-5 m3/mol, dP = 2.99e7 Pa gives \textasciitilde{} 831 J/mol<!--golden: kpi pump10 W\_shaft $\ast$0.1-$\to$; the part stored as pressure is v(1 - alpha T) dP, the rest heats the liquid by about 4-5 K (T\_out \textasciitilde{} 302.7 K, external review: 302.723 K). The run's energy balance closes: W\_shaft = F (h\_out - h\_in).
 
 \end{tutnarrative}
 \tutreadme{A water pump from 1 bar and 298.15 K to 300 bar, above the critical pressure of water, with efficiency 0.65 and flow 0.01 kmol/s. The outlet is a single-phase compressed liquid at 302.72 K (dT = 4.57 K). Head 3058 m, hydraulic work 5.40 kW, shaft work 8.31 kW. Figures are the case's expected rows.}
@@ -12585,7 +12585,7 @@ The textbook condensing turbine: superheated steam at 10 MPa and 773.15 K expand
 
 The hardware is W\_shaft and eta; P\_out is the RESULT (the back-pressure that produces that work). W\_shaft is the work the hand check below takes to the 0.1 bar exhaust (README.md).
 
-The liquid mass fraction of the exhaust exceeds the 12 \% default of `maxExhaustMoisture`, so the turbine announces its erosion advisory (the numbers are NOT changed by it).
+The liquid mass fraction of the exhaust exceeds the default of `maxExhaustMoisture`, so the turbine announces its erosion advisory (the numbers are NOT changed by it).
 
 \end{tutnarrative}
 \tutreadme{Superheated steam at 10 MPa and 773.15 K (500 degC) expands in a turbine of isentropic efficiency 0.85 and leaves inside the saturation dome: the wet exhaust of every condensing steam turbine. The working fluid is pure water on IAPWS-IF97.}
@@ -12629,7 +12629,7 @@ the wet exhaust of a steam turbine, condensed
 
 [steamTurbine]     wetExhaust     [condenser]     condensate 10 MPa, 500 degC x = 0.8735 saturated liquid, same P
 
-rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exhaust to saturated liquid at its own pressure. The exhaust is a PURE fluid INSIDE the dome: (T, P) name one condition for every quality, so the condenser prices its inlet at the vapour fraction the stream CARRIES (flashState::declaredInletEnthalpy $\to$ pinnedPureQuality), never by a (T, P) flash that names one side of the plateau. Its duty is Q = m (h\_exhaust - h\_f) = m x h\_fg (README.md). Until 2026-11-29 the condenser flashed (T, P), took the dew side, and declared -43.11 kW against the 37.66 kW the stream gives up: an energy closure of 87.3 \% (= x).
+rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exhaust to saturated liquid at its own pressure. The exhaust is a PURE fluid INSIDE the dome: (T, P) name one condition for every quality, so the condenser prices its inlet at the vapour fraction the stream CARRIES (flashState::declaredInletEnthalpy $\to$ pinnedPureQuality), never by a (T, P) flash that names one side of the plateau. Its duty is Q = m (h\_exhaust - h\_f) = m x h\_fg (README.md). Until 2026-11-29 the condenser flashed (T, P), took the dew side, and declared a larger duty, of the wrong sign, than the 37.66 kW<!--golden: kpi condenser Q\_kW $\ast$-1-$\to$ the stream gives up: an energy closure of 87.3 \% (= x).
 
 \end{tutnarrative}
 \tutreadme{rankine03\_wet\_exhaust's condensing turbine (pure water, IAPWS-IF97, 10 MPa / 773.15 K, eta 0.85, 19.72 kW) followed by a condenser: a phaseChanger with outletState saturatedLiquid. The exhaust leaves the turbine inside the saturation dome, quality 0.8735, and the condenser takes it to saturated liquid at the same pressure.}
@@ -14379,13 +14379,13 @@ an ADIABATIC plug-flow reactor. The temperature is a RESULT, marched with the sp
 
 dF\_i/dV = SUM\_j nu\_ij r\_j(F,T) dT/dV = SUM\_j (-dH\_j(T)) r\_j / SUM\_i F\_i cp\_i(T)
 
-The esterification is only mildly exothermic in the liquid (dH\_rxn about -2.7 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md), so the stream warms by only 6.6 K (356.6 K out, the hot spot is the outlet). The Arrhenius feedback is present but weak. T(V) is in the axial profile: plot it.
+The esterification is only mildly exothermic in the liquid (dH\_rxn about -2.7 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md), so the stream warms only slightly (the hot spot is the outlet). The Arrhenius feedback is present but weak. T(V) is in the axial profile: plot it.
 
 The original teaching point of this case (positive feedback, a hot spot \textasciitilde{}100 K above the feed) needs a genuinely exothermic reaction; a replacement case on such a reaction is planned. No parameter was changed.
 
 `thermalMode` takes `isothermal` (default -- T imposed, duty a result), `adiabatic` (here), or `heatExchange` (a jacket: U, areaPerVolume, T\_coolant). A non-isothermal reactor needs the heat of reaction, so every reacting species must carry `standardThermochemistry` -- a fictitious toy species cannot be used.
 
-The feed is declared at 15 bar, a leftover of the old design (a 454 K product had to be held liquid); at the corrected \textasciitilde{}357 K the outlet is liquid at 1 atm too.
+The feed is declared at 15 bar, a leftover of the old design (a much hotter product had to be held liquid); at the corrected temperature the outlet is liquid at 1 atm too.
 
 \end{tutnarrative}
 \tutreadme{A refusal witness (C532 c). The adiabatic bed of pfr04, fed at 450 K and 15 bar, marches to a state whose enthalpy the package cannot invert. The shared home (flashState::specifiedFlash, PH) refuses; the PFR catches it and prints}
@@ -14957,9 +14957,9 @@ The mirror of compressor01. Hot compressed air (10 bar, 900 K) drives an adiabat
 
 Hardware (the only things you specify): W\_shaft = -10 kW shaft power extracted (NEGATIVE = out) eta = 0.85 isentropic efficiency
 
-Sizing note: at 1 mol/s and 900 K inlet, the enthalpy available down to ambient bounds the extractable work to \textasciitilde{}15 kW. The 10 kW asked for here expands the gas to \textasciitilde{}1.32 bar (ratio \textasciitilde{}7.6); asking for much more (e.g. 30 kW) would drive the isentropic discharge below 0 K --- physically impossible, and the solver says so.
+Sizing note: at 1 mol/s and 900 K inlet, the enthalpy available down to ambient bounds the extractable work to \textasciitilde{}15 kW. The 10 kW asked for here expands the gas to \textasciitilde{}1.32 bar (ratio \textasciitilde{}7.6); asking for much more (e.g. twice the bound) would drive the isentropic discharge below 0 K --- physically impossible, and the solver says so.
 
-RESULTS the simulator computes (this run): P\_out \textasciitilde{}1.32 bar the discharge pressure the gas expands to T\_out \textasciitilde{}583 K the (real) exhaust temperature T\_out\_isen \textasciitilde{}524 K the ideal (isentropic) discharge T ratio \textasciitilde{}7.59 P\_in / P\_out (expansion ratio) W\_generated +10 kW what the shaft delivers to the grid
+RESULTS the simulator computes (this run): P\_out \textasciitilde{}1.32 bar the discharge pressure the gas expands to T\_out \textasciitilde{}583 K the (real) exhaust temperature T\_out\_isen \textasciitilde{}525 K<!--golden: kpi turbine01 T\_out\_isen-$\to$ the ideal (isentropic) discharge T ratio \textasciitilde{}7.59 P\_in / P\_out (expansion ratio) W\_generated +10 kW what the shaft delivers to the grid
 
 Per the credo, P\_out is a RESULT. If the turbine must exhaust at a fixed back-pressure (a condenser, the atmosphere), wrap the case in a DesignSpec that manipulates \$W\_shaft until turbine.P\_out hits it.
 
@@ -14993,7 +14993,7 @@ Per the credo, P\_out is a RESULT. If the turbine must exhaust at a fixed back-p
 \end{tutscheme}
 \tutwhat{Adiabatic turbine on N2, 600 K, 10 bar, eta 1: the published T\_out\_isen satisfies S(T\_out\_isen, P\_out) = S\_in}
 \begin{tutnarrative}
-witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (313.1225 K against 313.2192 K); the discharge now re-solves at P\_out.
+witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (about a tenth of a kelvin off); the discharge now re-solves at P\_out.
 
 \end{tutnarrative}
 \tutreadme{An adiabatic turbine on N2 with efficiency 1: 0.001 kmol/s at 600 K and 10 bar expanded to 1.188 bar (118 845.78 Pa). The outlet is at 329.02 K (dT = -270.98 K), the shaft work 8 kW generated. With eta = 1 the published T\_out\_isen equals T\_out, and the generated entropy dS\_gen is -6.8e-13, zero to round-off. Figures are the case's expected rows.}
@@ -15028,7 +15028,7 @@ witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen
 \end{tutscheme}
 \tutwhat{Adiabatic turbine on a wet ethanol-water vapour (NRTL gamma-phi): the isentropic discharge ends in the two-phase region}
 \begin{tutnarrative}
-turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (313.1225 K against 313.2192 K); the discharge now re-solves at P\_out.
+turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (about a tenth of a kelvin off); the discharge now re-solves at P\_out.
 
 \end{tutnarrative}
 \tutreadme{An adiabatic turbine (eta 1) takes 0.001 kmol/s of an ethanol (0.3) / water (0.7) vapour at 460 K and 8 bar, on a gamma-phi package (NRTL liquid, ideal-gas vapour), and extracts 4 kW. The isentropic discharge is 2.542 bar, 390.70 K and it lies inside the two-phase region: V/F = 0.9865, condensate 2.60e-4 kg/s. The run announces the discharge CONDENSES .... Figures are the case's expected rows.}
@@ -15064,7 +15064,7 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \end{tutscheme}
 \tutwhat{REFUSAL WITNESS: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge would be fully condensed and the unit refuses by name}
 \begin{tutnarrative}
-REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharge falls below its bubble point (357.87 K, 1.83 bar, all liquid); it used to be priced and published as dry vapour at exit 0. A turbine now refuses a fully condensed discharge by name.
+REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharge falls below its bubble point (1.83 bar, all liquid); it used to be priced and published as dry vapour at exit 0. A turbine now refuses a fully condensed discharge by name.
 
 \end{tutnarrative}
 \tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 5 kW extracted instead of 4. The discharge would be 357.87 K, 1.83 bar, below its bubble point: all liquid.}
@@ -15083,7 +15083,7 @@ REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharg
 \end{tutscheme}
 \tutwhat{Adiabatic turbine on a wet ethanol-water vapour (4.2 kW): the two-phase exhaust carries 1.2 \% liquid by mass, above the declared 1 \% moisture limit, and the run prints an erosion advisory}
 \begin{tutnarrative}
-ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The discharge (2.387 bar, 388.74 K) is two-phase, V/F = 0.9839: an exhaust moisture of 1.2 \% by mass. The case declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage erosion limit of steam turbines), so the run prints an ADVISORY; no number changes. A wet exhaust below the limit (turbine03, 1.35 \% by mole) prints none.
+ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The discharge (2.387 bar, 388.74 K) is two-phase, V/F = 0.9839: an exhaust moisture of 1.2 \% by mass. The case declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage erosion limit of steam turbines), so the run prints an ADVISORY; no number changes. A wet exhaust below the limit (see turbine03) prints none.
 
 \end{tutnarrative}
 \tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 4.2 kW extracted. The discharge is 2.387 bar, 388.74 K, V/F = 0.9839: 1.2 \% liquid by mass. The operation block declares maxExhaustMoisture 0.01 (liquid mass fraction; default 0.12).}
