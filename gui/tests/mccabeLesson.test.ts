@@ -22,10 +22,13 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { MCCABE_LIMITS, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
+import { buildMccabe, constantAlphaCurve, defaultSpec } from "../src/case/mccabeThiele.js";
+import { MCCABE_LEAD, MCCABE_LIMITS, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
 
 const WS = readFileSync(
   new URL("../src/ui/MethodsWorkspace.tsx", import.meta.url), "utf-8");
+const TOOL = readFileSync(
+  new URL("../src/ui/methods/McCabeTool.tsx", import.meta.url), "utf-8");
 const prose = (s: string): string => s.replace(/\s+/g, " ");
 
 describe("the lesson runs end to end", () => {
@@ -57,13 +60,13 @@ describe("the lesson runs end to end", () => {
   });
 
   it("says the straight lines are an assumption, in both places", () => {
-    //  Constant molal overflow is what makes the operating lines straight.
+    //  Constant molar overflow is what makes the operating lines straight.
     //  A page that draws them straight and never says why has taught a
     //  procedure and hidden its condition.
     const s2 = MCCABE_STEPS.find((s) => s.n === 2)!;
     expect(prose(s2.note!)).toContain("straight, and that is an assumption");
     const cmo = MCCABE_LIMITS.find((l) => l.id === "cmo")!;
-    expect(cmo.body).toContain("Constant molal overflow");
+    expect(cmo.body).toContain("Constant molar overflow");
   });
 
   it("brackets the design between the two limits, and names the working range", () => {
@@ -92,48 +95,53 @@ describe("the lesson runs end to end", () => {
   });
 });
 
-describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls, and no longer pins the plot into a fixed rail", () => {
-    const i = WS.indexOf("function McCabeTool(");
-    const j = WS.indexOf("// ---- Psychrometric chart ---");
-    expect(i).toBeGreaterThan(0);
-    const fn = WS.slice(i, j);
-    expect(fn).toContain('overflowY: "auto"');
-    expect(fn, "still built as a MethodSetupRail panel")
-      .not.toContain("MethodSetupRail");
+describe("the tool builds it as a lesson document", () => {
+  //  C535: the page left MethodsWorkspace.tsx for methods/McCabeTool.tsx and is
+  //  drawn by the one renderer.  The order is read from the document the tool
+  //  builds, not from where a constant is declared.
+  it("hands its own quiz, steps, limits and lead to the one renderer", () => {
+    expect(TOOL).toContain("<LessonDocument");
+    expect(TOOL).toMatch(/steps:\s*MCCABE_STEPS\b/);
+    expect(TOOL).toMatch(/quiz:\s*MCCABE_QUIZ\b/);
+    expect(TOOL).toMatch(/limits:\s*MCCABE_LIMITS\b/);
+    expect(TOOL).toContain("MCCABE_LEAD");
+    expect(TOOL, "no hand-drawn quiz left beside the document").not.toContain("<LessonQuiz");
   });
 
   it("renders step 1 before the diagram and the other steps after", () => {
-    //  The interactive is EARNED by the paragraphs above it.  Read the render
-    //  order, not where the constant is declared: the import sits at the top
-    //  of the file and a declaration-order test would pass whatever the page
-    //  looked like.
-    const i = WS.indexOf("function McCabeTool(");
-    const fn = WS.slice(i, WS.indexOf("// ---- Psychrometric chart ---"));
-    const plot = fn.indexOf("{plotPane}");
-    expect(plot).toBeGreaterThan(0);
     //  DEV.md 4c C277: the figure follows step 1; steps 2-5 follow it.
-    for (const n of [1])
-      expect(fn.indexOf(`{step(${n})}`), `step ${n} renders after the diagram`)
-        .toBeLessThan(plot);
-    for (const n of [2, 3, 4, 5])
-      expect(fn.indexOf(`{step(${n})}`), `step ${n} renders before the diagram`)
-        .toBeGreaterThan(plot);
+    const q = TOOL.indexOf("question: [{ kind: \"step\", n: 1 }]");
+    const bench = TOOL.indexOf("{plotPane}");
+    const see = TOOL.indexOf("see: [");
+    const why = TOOL.indexOf("why: [");
+    expect(q).toBeGreaterThan(0);
+    expect(bench).toBeGreaterThan(q);
+    expect(see).toBeGreaterThan(bench);
+    expect(why).toBeGreaterThan(see);
+    expect(TOOL).toMatch(/see: \[\{ kind: "step", n: 2 \}, \{ kind: "step", n: 3 \}, \{ kind: "step", n: 4 \}\]/);
+    expect(TOOL).toMatch(/why: \[\{ kind: "step", n: 5 \}\]/);
   });
 
-  it("did not leak the lesson into its neighbour", () => {
-    //  A whole-file replace put this lesson inside PsychroTool on the first
-    //  attempt, because both functions end with the same eight lines.  The
-    //  distillation steps must appear exactly once.
-    //  Counted inside the FUNCTION, not the file: the import line names the
-    //  constant too, and counting that made the first version of this test
-    //  fail on a page that was correct.  And it is the STEPPER that is
-    //  counted: the end-of-lesson quiz (C158) names the same list to point
-    //  back to its steps.
-    const i = WS.indexOf("function McCabeTool(");
-    const fn = WS.slice(i, WS.indexOf("// ---- Psychrometric chart ---"));
-    expect((fn.match(/lessonStepper\(MCCABE_STEPS\)/g) ?? []).length).toBe(1);
-    const p = WS.indexOf("function PsychroTool(");
-    expect(WS.slice(p)).not.toContain("MCCABE_");
+  it("is mounted lazily by the workspace and no longer defined there", () => {
+    expect(WS).toContain('import("./methods/McCabeTool.js")');
+    expect(WS).not.toContain("function McCabeTool(");
+    expect(WS).not.toContain("MCCABE_");
+  });
+});
+
+describe("the lead's numbers are the page's own arithmetic (constant alpha = 2.5)", () => {
+  //  Re-derived here so a changed default cannot leave the lead stale.
+  const curve = constantAlphaCurve(2.5, 401);
+  const at = (R: number) => buildMccabe(curve, defaultSpec({ R }));
+  it("R_min 1.10, N_min 7, and 11, 12, 15 stages at R = 2, 1.65, 1.3", () => {
+    expect(at(2).rMin).toBeCloseTo(1.1, 3);
+    expect(at(2).nMin).toBe(7);
+    expect(Math.log(19 * 19) / Math.log(2.5)).toBeCloseTo(6.4, 1);
+    expect(at(2).nStages).toBe(11);
+    expect(at(1.65).nStages).toBe(12);
+    expect(at(1.3).nStages).toBe(15);
+    for (const frag of ["R_min = (0.95 − 0.714)/(0.714 − 0.5) = 1.10",
+      "6.4, so 7 stages", "11 stages", "12, at R = 1.3 15"])
+      expect(prose(MCCABE_LEAD.number), frag).toContain(frag);
   });
 });

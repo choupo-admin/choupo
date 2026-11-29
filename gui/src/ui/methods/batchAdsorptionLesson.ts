@@ -45,7 +45,10 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The balance and the operating line",
-    body: "A tank holds V litres of solution at concentration c_0.  A mass M of adsorbent is "
+    body: "Two words first.  The LOADING q is the mass of solute held on the adsorbent, in mg per "
+      + "g of adsorbent.  An ISOTHERM q*(c) is the loading that adsorbent holds when it is in "
+      + "equilibrium with liquid at concentration c (the Isotherm chapter fits it to data; this "
+      + "page uses a linear, a Langmuir and a Freundlich one).  Now the tank: it holds V litres of solution at concentration c_0.  A mass M of adsorbent is "
       + "added and the tank is stirred until nothing changes.  Solute is neither made nor "
       + "destroyed: what the liquid loses, the solid gains.  Plotted as loading q against "
       + "concentration c, that balance is a straight line -- the OPERATING LINE -- which "
@@ -102,7 +105,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "The dose for a target, and why the last few percent are expensive",
-    body: "Turned round, the balance gives the dose.  Choose the concentration to reach, "
+    body: "The DOSE is the mass M of adsorbent added.  Turned round, the balance gives it.  Choose the concentration to reach, "
       + "read the isotherm there, and the balance gives M.  As the target removal approaches "
       + "100 %, two things happen at once: the solute still to be removed grows only a "
       + "little, but the loading the adsorbent can reach -- q* at the FINAL concentration, "
@@ -154,7 +157,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "that low c.  In stages, part of the adsorbent finishes at a higher concentration "
       + "and therefore carries more.  Countercurrent takes this furthest: with N stages "
       + "the solid that leaves stage 1 is in equilibrium with the liquid leaving stage 1 "
-      + "(q*(c_1)), and it approaches equilibrium with the FEED only as N grows without limit.",
+      + "(q*(c_1)), and the most it can ever carry is q*(c_0), equilibrium with the FEED, which it reaches only with an unlimited number of stages and the least possible dose; with more adsorbent than that, the balance, not the isotherm, sets q_1.",
     derivation: [
       { step: "Crossflow: stage k receives the liquid from stage k − 1 and its own fresh "
           + "mass M_k; each stage is the single-stage problem of step 1:",
@@ -205,7 +208,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "coefficient k_L, the external area of the particles, and the difference between "
       + "the bulk concentration c and the concentration c* in equilibrium with the "
       + "particle's loading.  The particle itself is taken as uniformly loaded -- no "
-      + "gradient inside it -- which is what 'film only' means.  For a linear isotherm the "
+      + "gradient inside it -- which is what 'film only' means.  The film coefficient comes from the SHERWOOD number Sh = k_L d/D_AB, the dimensionless film coefficient (d the particle diameter, D_AB the solute's diffusivity in the liquid).  For a linear isotherm the "
       + "equation integrates in closed form; for the others the page integrates it "
       + "numerically (fourth-order Runge-Kutta with step doubling) and says so.",
     derivation: [
@@ -260,12 +263,10 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "scales as d²: twice the diameter, four times as long.  That holds for all three "
       + "isotherms, because the diameter only multiplies the rate constant; the tests "
       + "check it to 1e-6.  It is the still-liquid result: in a stirred tank Sh grows "
-      + "with d (Treybal, Eq. 11.29, particles under 2 mm: Sh − 2 grows as d^0.83), so k_L "
-      + "falls only as d^−0.17 and the time grows nearer d^1.2.  And Sh = 2 itself gives a "
-      + "k_L one to two orders of magnitude below a stirred tank's (Treybal's Eq. 11.29 gives "
-      + "Sh near 190 for 0.5 mm particles at 1 kW/m³ in water; Seader's Example 15.10 "
-      + "measured k_L = 5×10⁻⁵ m/s, Sh about 75), so the times printed at Sh = 2 are "
-      + "an upper bound, not a prediction.  For Langmuir and Freundlich the curve drawn is "
+      + "with d, so k_L falls only slowly and the time grows nearer d^1.2.  And Sh = 2 "
+      + "itself gives a k_L more than ten times below a stirred tank's, so the times "
+      + "printed at Sh = 2 are an upper bound, not a prediction (sources in Limits and "
+      + "sources).  For Langmuir and Freundlich the curve drawn is "
       + "the numerical integral, not a closed form.",
   },
   {
@@ -274,11 +275,11 @@ export const BATCH_STEPS: readonly LessonStep[] = [
     body: "An adsorbent particle is porous, and the solute must diffuse through its pores "
       + "to reach most of its surface.  That is a second resistance, in series with the "
       + "film, and the film-only model of step 4 sets it to zero.  The mass-transfer Biot "
-      + "number compares the two.  A useful estimate of their ratio comes from Glueckauf's "
+      + "number Bi (film resistance against particle resistance) compares the two.  A useful estimate of their ratio comes from Glueckauf's "
       + "linear-driving-force approximation for a sphere, in which the inside of the "
-      + "particle behaves like a second film of coefficient 5 D_e/R.  When that ratio is "
+      + "particle behaves like a second film of coefficient 5 D_e/R, where R is the particle radius.  When that ratio is "
       + "small the film model is fine; when it is not, the film-only times on this page "
-      + "are too short.  The effective pore diffusivity D_e is an input the page cannot "
+      + "are too short.  The effective pore diffusivity D_e (the diffusivity of the solute inside the pores, averaged over the particle) is an input the page cannot "
       + "know: it is marked as an assumption.",
     derivation: [
       { step: "The two resistances in series, per unit of external area (Glueckauf):",
@@ -350,10 +351,14 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
     title: "Sh = 2 is a bound, not a stirred tank.",
     body: "Sh = 2 is a sphere in a liquid that does not move, and it is the DEFAULT only "
       + "because it is the one value that needs no impeller.  In a stirred tank the film "
-      + "coefficient is far larger -- Sh of tens to a few hundred for particles of a "
+      + "coefficient is far larger -- Sh of tens to about a hundred for particles of a "
       + "fraction of a millimetre -- and depends on the power per volume and the particle "
-      + "size (Treybal, Eq. 11.29; Harriott 1962 measured it).  The times at Sh = 2 are "
-      + "therefore one to two orders of magnitude too long for a well-stirred tank; the "
+      + "size.  Sources: Treybal, Eq. 11.29 (particles under 2 mm: Sh − 2 grows as d^0.83, "
+      + "so k_L falls as d^−0.17) gives Sh of about 50 for 0.5 mm particles at 1 kW/m³ in "
+      + "water (Re_p about 40, Sc 1000, Treybal's vessel-ratio factor about 0.85; his own "
+      + "worked agitated-vessel example, 1.4 mm particles at Sc 1586, gives 59.8); Seader's Example 15.10 measured k_L = 5×10⁻⁵ m/s, "
+      + "Sh about 75; Harriott 1962 measured it.  The times at Sh = 2 are "
+      + "therefore more than ten times too long for a well-stirred tank; the "
       + "page lets the Sherwood number be declared instead of taken as 2, and a student who "
       + "means a stirred tank should declare it.",
   },

@@ -63,12 +63,13 @@ License
   curve and put through the SAME arithmetic, labelled measured.  No case
   ships one today; the page says so rather than inventing one.
 
-  THE PAGE is a scrolling lesson (lubScaleupLesson.ts is the prose, as
-  data), ONE renderer for the no-curve state and the full page, so the
-  explanation never disappears exactly when there is nothing to explain.
+  THE PAGE is a LessonDoc (lubScaleupLesson.ts is the prose, as data) drawn
+  by lessonDocument.tsx, ONE document for the no-curve state and the full
+  page, so the explanation never disappears exactly when there is nothing
+  to explain.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   Alert, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
 } from "@mantine/core";
@@ -78,15 +79,16 @@ import type { CaseFiles } from "../../case/types.js";
 import { methodCase, useMethodRun } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { Plot, PLOT_COLORS, darkLayout } from "../plotting/plotly.js";
 import {
   BREAKTHROUGH_KNOBS, BREAKTHROUGH_WITNESS, type BreakthroughKnobValues,
   type KpiMap, decideNormalisation, defaultKnobValues, detectBreakthrough,
   extractFrontMarkers, knobOverrides,
 } from "./BreakthroughTool.js";
-import { LUB_SCALEUP_LIMITS, LUB_SCALEUP_QUIZ, LUB_SCALEUP_STEPS } from "./lubScaleupLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  LUB_SCALEUP_LEAD, LUB_SCALEUP_LIMITS, LUB_SCALEUP_QUIZ, LUB_SCALEUP_STEPS,
+} from "./lubScaleupLesson.js";
 import {
   type Curve, type LabColumn, type LubResult, type ScaleUpResult,
   type StoichiometricResult, MEASURED_CURVE_HEADER, MEASURED_CURVE_PATH,
@@ -301,18 +303,26 @@ export function LubScaleupTool(): JSX.Element {
     </>
   );
 
-  const lessonStep = lessonStepper(LUB_SCALEUP_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>Sizing a bed from a breakthrough curve</Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        The length-of-unused-bed method: a laboratory curve, two times read
-        off it, one length carried to the plant — and the engine&apos;s own
-        numbers beside every step of the hand arithmetic.
-      </Text>
-    </Box>
-  );
+  const lead = LUB_SCALEUP_LEAD;
+  const buildDoc = (bench2: ReactNode, b3: ReactNode, b4: ReactNode, b5: ReactNode): LessonDoc => ({
+    title: "Sizing a bed from a breakthrough curve",
+    lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
+    question: "The length-of-unused-bed method: a laboratory curve, two times read "
+      + "off it, one length carried to the plant, and the engine's own numbers "
+      + "beside every step of the hand arithmetic.",
+    steps: LUB_SCALEUP_STEPS, quiz: LUB_SCALEUP_QUIZ, limits: LUB_SCALEUP_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [{ kind: "step", n: 2 }, { kind: "bench", node: bench2 }],
+      see: [
+        { kind: "step", n: 3 }, ...(b3 === null ? [] : [{ kind: "bench" as const, node: b3 }]),
+        { kind: "step", n: 4 }, ...(b4 === null ? [] : [{ kind: "bench" as const, node: b4 }]),
+        { kind: "step", n: 5 }, ...(b5 === null ? [] : [{ kind: "bench" as const, node: b5 }]),
+        { kind: "step", n: 6 },
+      ],
+      why: [],
+    },
+  });
 
   const refusal = src === "classroom" && err !== null ? (
     <Alert color="red" variant="light"
@@ -323,23 +333,11 @@ export function LubScaleupTool(): JSX.Element {
     </Alert>
   ) : null;
 
-  const limits = (
-    <>
-      <LessonQuiz title="Check your understanding" questions={LUB_SCALEUP_QUIZ}
-        lesson={LUB_SCALEUP_STEPS} />
-      <LessonLimits limits={LUB_SCALEUP_LIMITS} title="What this does not model" />
-    </>
-  );
-
   // ---- No drawable view: the lesson still runs, then the honest state ------
   if (view === null || view.blocked) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-          {lessonHead}
-          {refusal}
-          {[1, 2, 3, 4, 5, 6].map(lessonStep)}
-          <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
+    const bench = (
+      <Stack gap="md">
+        <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
           <Box style={{ display: "flex", alignItems: "center",
             justifyContent: "center", padding: 12 }}>
             {view !== null && view.blocked ? (
@@ -368,10 +366,9 @@ export function LubScaleupTool(): JSX.Element {
               </Text>
             ) : null}
           </Box>
-          {limits}
-        </Stack>
-      </Box>
+      </Stack>
     );
+    return <LessonDocument tool="lub-scaleup" doc={buildDoc(bench, null, null, null)} alerts={refusal} />;
   }
 
   // ---- The figure ------------------------------------------------------------
@@ -465,14 +462,8 @@ export function LubScaleupTool(): JSX.Element {
   );
   const incomplete = cols.filter((a) => !a.stoich.complete);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        {lessonHead}
-        {lessonStep(1)}
-        {lessonStep(2)}
-
+  const bench2 = (
+    <Stack gap="md">
         <Box>
           <Title order={5}>Now read the two times off the curve</Title>
           <Text size="sm" mt={4}>
@@ -487,7 +478,6 @@ export function LubScaleupTool(): JSX.Element {
           </Text>
         </Box>
 
-        {refusal}
         <OriginMark of="engine" note="the laboratory column integrated in this browser (choupoBatch); a measured curve, when the case ships one, is drawn as markers and labelled measured" />
 
         <Box style={{ display: "grid", gap: 14,
@@ -527,7 +517,6 @@ export function LubScaleupTool(): JSX.Element {
             </Text>
           )}
         </Stack>
-
         <Box style={{ overflowX: "auto" }}>
           <OriginMark of={["engine", "page"]} note="times read off the curve on this page; the engine's KPIs on the rows that name them" />
           <Table withTableBorder withColumnBorders style={{ fontSize: 12 }} verticalSpacing={2}>
@@ -551,9 +540,11 @@ export function LubScaleupTool(): JSX.Element {
             the written samples.
           </Text>
         </Box>
-
-        {lessonStep(3)}
-
+    </Stack>
+  );
+  return (
+    <LessonDocument tool="lub-scaleup" alerts={refusal}
+      doc={buildDoc(bench2,
         <Box style={{ overflowX: "auto" }}>
           <OriginMark of={["engine", "page"]} note="the balance on this page; the rows that name the engine are its KPIs" />
           <Table withTableBorder withColumnBorders style={{ fontSize: 12 }} verticalSpacing={2}>
@@ -567,10 +558,7 @@ export function LubScaleupTool(): JSX.Element {
             </Table.Tbody>
           </Table>
           <LabColumnNote lab={lab} />
-        </Box>
-
-        {lessonStep(4)}
-
+        </Box>,
         <Box style={{ overflowX: "auto" }}>
           <OriginMark of={["page", "assumption"]} note="the LUB arithmetic on this page; L_lab is declared" />
           <Table withTableBorder withColumnBorders style={{ fontSize: 12 }} verticalSpacing={2}>
@@ -583,9 +571,7 @@ export function LubScaleupTool(): JSX.Element {
             </Table.Tbody>
           </Table>
         </Box>
-
-        {lessonStep(5)}
-
+,
         <Box style={{ overflowX: "auto" }}>
           <OriginMark of={["page", "assumption"]} note="the scale-up arithmetic on this page, from the design brief you set" />
           <Table withTableBorder withColumnBorders style={{ fontSize: 12 }} verticalSpacing={2}>
@@ -613,14 +599,7 @@ export function LubScaleupTool(): JSX.Element {
             here computes the bed&apos;s pressure drop, which can rule the
             design out (the limits below).
           </Text>
-        </Box>
-
-        {lessonStep(6)}
-        {limits}
-
-        <LessonReferences tool="lub-scaleup" />
-      </Stack>
-    </Box>
+        </Box>)} />
   );
 }
 
@@ -643,3 +622,4 @@ function LabColumnNote({ lab }: { lab: LabColumn }): JSX.Element {
     </Text>
   );
 }
+

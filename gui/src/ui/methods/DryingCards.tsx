@@ -352,7 +352,7 @@ export function TrayDayCard(): JSX.Element {
         A batch dryer does not dry all day: the tray is loaded, dried, unloaded and cleaned, and only
         the second step is the curve.  Perry says a compartment dryer is rarely economical except for a
         long cycle, several products that need strict batch identity, or a quantity too small for a
-        continuous dryer, because of the labour of loading and unloading (p. 12-39).  Declare your three
+        continuous dryer, because of the labour of loading and unloading (Perry, 9th ed.).  Declare your three
         handling times; the engine gives the drying time.
       </Text>
       <Group gap="md" mt={6} align="flex-end">
@@ -552,9 +552,11 @@ export function SprayChamberCard(): JSX.Element {
       <OriginMark of={["engine", "assumption"]}
         note="eight runs of sprayDryer01_sugar (choupoSolve), chamber height and wheel speed moved; the bars scale the engine's three times, the ratios are the page's" />
       <Text size="sm" mt={4}>
-        A droplet falls for the residence time and needs the constant-rate time plus the falling-rate
-        constant to dry.  Compare the three, run by run, with the moisture the powder leaves at
-        against its floor.
+        A droplet falls for the residence time.  The engine publishes two droplet times: the
+        constant-rate period (until X reaches X_crit) and tau_dry_constant, the heat-limited time
+        to evaporate ALL of the droplet&apos;s water at the constant (wet-bulb) rate, which ignores
+        the falling-rate tail and so is a floor, not the full drying time.  Compare the three, run
+        by run, with the moisture the powder leaves at against its floor.
       </Text>
       <Box mt={6} style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-spray-table="">
@@ -562,9 +564,9 @@ export function SprayChamberCard(): JSX.Element {
             <Table.Th>wheel, rpm</Table.Th><Table.Th>chamber, m</Table.Th>
             <Table.Th>droplet, µm</Table.Th>
             <Table.Th>residence, s</Table.Th><Table.Th>constant-rate time, s</Table.Th>
-            <Table.Th>falling-rate constant, s</Table.Th>
+            <Table.Th>all-water constant-rate time (tau_dry_constant), s</Table.Th>
             <Table.Th>X_final</Table.Th><Table.Th>X_eq</Table.Th>
-            <Table.Th>residence ÷ (constant + falling)</Table.Th>
+            <Table.Th>residence ÷ tau_dry_constant</Table.Th>
             <Table.Th>verdict</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -576,8 +578,8 @@ export function SprayChamberCard(): JSX.Element {
                 <Table.Td>{bar(r.tc, "#f59f00")}</Table.Td>
                 <Table.Td>{bar(r.tau, "#c92a2a")}</Table.Td>
                 <Table.Td>{g4(r.f.Xfinal)}</Table.Td><Table.Td>{g4(r.f.Xeq)}</Table.Td>
-                <Table.Td>{r.f.residence !== null && r.tc !== null && r.tau !== null
-                  ? g4(r.f.residence / (r.tc + r.tau)) : "—"}</Table.Td>
+                <Table.Td>{r.f.residence !== null && r.tau !== null && r.tau > 0
+                  ? g4(r.f.residence / r.tau) : "—"}</Table.Td>
                 <Table.Td>{r.v
                   ? <Badge variant="light" color={VERDICT_COLOR[r.v.verdict]} tt="none">
                     {r.v.verdict === "not-classified" ? "not classified" : r.v.verdict}</Badge>
@@ -590,8 +592,8 @@ export function SprayChamberCard(): JSX.Element {
       {expo !== null && ratioD !== null && ratioT !== null && (
         <Text size="sm" mt={6} data-size-law="">
           Between the {WHEEL_SPEEDS[0]} and {WHEEL_SPEEDS[1]} rpm sprays in the tallest chamber the
-          droplet is {g4(ratioD)} times larger and its falling-rate constant {g4(ratioT)} times
-          longer: the constant grows as the size to the power {g4(expo)} in the engine&apos;s runs.
+          droplet is {g4(ratioD)} times larger and its all-water constant-rate time {g4(ratioT)} times
+          longer: that time grows as the size to the power {g4(expo)} in the engine&apos;s runs.
           That is read from two runs, not asserted as a law; the engine&apos;s heat-transfer
           coefficient depends on the particle Reynolds number, so the time is not simply the square of
           the size.

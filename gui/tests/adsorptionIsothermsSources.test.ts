@@ -96,3 +96,17 @@ describe("the Freundlich exponent is written n, as the course text writes it", (
     expect(PARAM_NAMES.freundlich).toEqual(["K_F", "n"]);
   });
 });
+
+describe("the worked number of the page's ten-minute lead", () => {
+  it("resin set, 1 L of 20 mmol/L to 90 % removal: q* 1.663 mmol/g, 10.8 g", () => {
+    const resin = SYNTHETIC.find((s) => s.id === "resin")!;
+    const f = directFit("langmuir", syntheticPoints(resin));
+    const b = batchDose({
+      model: "langmuir", params: f.params,
+      cU: C_UNITS.find((u) => u.id === "mmol/L")!, qU: Q_UNITS.find((u) => u.id === "mmol/g")!,
+      V_L: 1, c0: 20, removal: 0.9, q0: 0,
+    });
+    expect(b.q).toBeCloseTo(1.663, 2);
+    expect(b.M_g).toBeCloseTo(10.8, 1);
+  });
+});

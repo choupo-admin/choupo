@@ -47,9 +47,16 @@ export const FUG_STEPS: readonly LessonStep[] = [
       + "it survives more than two components by reducing the mixture to two "
       + "of them: the light key, the least volatile species you want mostly in "
       + "the distillate, and the heavy key, the most volatile one you want "
-      + "mostly in the bottoms.  Everything else is priced by its volatility "
-      + "relative to the heavy key, and the separation is specified by the two "
-      + "key recoveries.",
+      + "mostly in the bottoms (the two keys sit next to each other in "
+      + "volatility).  Everything else is priced by its relative volatility, "
+      + "α: how many times more strongly a species prefers the vapour than the "
+      + "heavy key does (the ratio of their equilibrium ratios K = y/x, "
+      + "evaluated at the feed's bubble point, the temperature at which the "
+      + "feed liquid just starts to boil).  The separation is specified by the "
+      + "two key recoveries.  The answer is a count of theoretical stages "
+      + "(equilibrium stages: each leaves its vapour and liquid in exact "
+      + "equilibrium, so it is not a tray) at a chosen reflux ratio R, the "
+      + "liquid sent back to the top per mole of distillate drawn.",
     formula: String.raw`\begin{aligned}
 \alpha_{i,\mathrm{HK}} &= \frac{K_i}{K_\mathrm{HK}} &\qquad& \text{keys: LK (light) and HK (heavy)}\\[6pt]
 &\mathrm{recoveryLK},\ \mathrm{recoveryHK}: \text{ both the fraction of that key's feed}\\
@@ -245,8 +252,8 @@ R_\mathrm{min} + 1 &= \sum_i \frac{\alpha_i\, x_{D,i}}{\alpha_i - \theta}
       + "Gilliland fills in everything between them, and it is worth being "
       + "blunt about what it is: an algebraic curve fitted through a scatter "
       + "of points that were themselves calculated -- stepwise plate-to-plate "
-      + "(Lewis-Matheson) results, not plant measurements (Gilliland 1940, "
-      + "p. 1221) -- later put into a closed form a "
+      + "(Lewis-Matheson) results, not plant measurements (Gilliland 1940) "
+      + "-- later put into a closed form (Molokanov 1971) a "
       + "computer can evaluate.  Nothing about it is deduced from a material "
       + "balance or an "
       + "equilibrium relation.  It is written in two coordinates that put "
@@ -332,7 +339,7 @@ Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt
         unit: "dimensionless" },
     ],
     note: "So use it the way it was meant: the shortcut designs, the rigorous "
-      + "column verifies.  The comparison drawn above is that sentence with "
+      + "column verifies.  The comparison drawn below is that sentence with "
       + "numbers attached — the same feed, the same declared thermodynamics, "
       + "the same reflux, the same distillate rate and the same product "
       + "specification, put to both columns.  The gap between the two stage "
@@ -386,8 +393,10 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
     title: "The middle of the curve is a correlation, not a derivation.",
     body: "Fenske and Underwood are consequences of the assumptions above. "
       + "The closed form of Gilliland is a curve fitted through stepwise "
-      + "plate-to-plate calculations (not plant data), and it carries their "
-      + "scatter with it. Reading a stage "
+      + "plate-to-plate calculations (not plant data; Gilliland 1940, p. 1221, "
+      + "after the stepwise method of Lewis and Matheson), and it carries "
+      + "their scatter with it.  The closed form the engine evaluates is "
+      + "Molokanov's (1971) fit of that curve. Reading a stage "
       + "count off it is reading a fit, which is a different kind of claim "
       + "from reading a limit.",
   },

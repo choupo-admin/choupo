@@ -201,8 +201,8 @@ a lower bound for a tank.  What it is not is the value a stirred tank has.  Two 
 give the size of the gap:
 
 * T Eqs. (11.28)-(11.29), particles under 2 mm: at 1 kW/m3 in water (`rho` 1000, `mu` 1e-3 Pa s,
-  `Sc` 1000 for `D` 1e-9) and `d_p` 0.5 mm, `Re_p` is about 400 and `Sh` is about 190
-  (`d_i/T` taken as 1/3).
+  `Sc` 1000 for `D` 1e-9) and `d_p` 0.5 mm, `Re_p = d^(4/3) (eps/nu)^(1/3)` is about 40 and `Sh` is about 50
+  (`d_i/T` taken as 1/3; corrected 2026-11-28 from 400 and 190, a unit slip in `Re_p`).
 * S Example 15.10: `k_c = 5e-5 m/s` for 1.5 mm particles "in a well-agitated vessel", that is
   `Sh` about 75 at `D` 1e-9.
 

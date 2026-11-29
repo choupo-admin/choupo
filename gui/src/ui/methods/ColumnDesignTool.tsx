@@ -44,8 +44,7 @@ import {
 
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import {
   COLUMN_DESIGN_LIMITS, COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS,
 } from "./columnDesignLesson.js";
@@ -104,8 +103,7 @@ function Panel({ n, title, origin, originNote, children }: {
   return (
     <Box px="sm" py="sm" data-column-design-card={n}
       style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase">card {n}</Text>
-      <Title order={4} mb={4}>{title}</Title>
+      <Title order={5} mb={4}>{title}</Title>
       <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
       <Stack gap={10}>{children}</Stack>
     </Box>
@@ -293,7 +291,6 @@ export function ColumnDesignTool(): JSX.Element {
   const knobs = { energyPrice: price, capitalCharge: charge };
   const opt = useMemo(() => costOptimum(id, knobs), [id, price, charge]);   // eslint-disable-line react-hooks/exhaustive-deps
   const gap = limitGap(id);
-  const lessonStep = lessonStepper(COLUMN_DESIGN_STEPS);
   const xBlk = rec.spec.xB;      // the HEAVY key's purity in the bottoms, as specified
   const xBLight = 1 - rec.spec.xB;   // two components: the light key's share of the bottoms
   const reachable = distillateReachable(id, xD);
@@ -310,32 +307,10 @@ export function ColumnDesignTool(): JSX.Element {
     setXD(v === "ew" ? 0.85 : 0.95);
   };
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        <Box>
-          <Title order={3}>Designing a column for a real mixture</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Four questions in the order a design meets them: can it be done, how many stages
-            against how much reflux, what is the cheapest of those, and how far to trust the
-            shortcut that gave the first guess. The ideal mixture stays beside the real one as the
-            control.
-          </Text>
-        </Box>
-
-        <Group gap={10} align="center" wrap="wrap">
-          <Text size="sm" fw={600}>Mixture</Text>
-          <SegmentedControl size="xs" value={id} onChange={(v) => setMixture(v as SystemId)}
-            data={[{ label: "ethanol / water (real)", value: "ew" },
-              { label: "benzene / toluene (ideal control)", value: "bt" }]} />
-        </Group>
-
-        {/* ---------------- card 1 ---------------- */}
-        <Panel n={1} title="Feasibility: what can a simple column make from this feed?"
+  const card1 = (
+<Panel n={1} title="Try it: what can a simple column make from this feed?"
           origin={["engine", "page"]}
           originNote="the engine's boiling and condensing temperatures of the mixture (a recorded scan); the lever rule is this page's arithmetic">
-          {lessonStep(1)}
           <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
             <Stack gap={8}><KnobSlider knob={XD_KNOB} value={xD} onChange={setXD} showWhy /></Stack>
             <Stack gap={8}>
@@ -353,12 +328,12 @@ export function ColumnDesignTool(): JSX.Element {
           </Box>
           <ChartBox spec={txySpec(id, xD)} />
         </Panel>
+  );
 
-        {/* ---------------- card 2 ---------------- */}
-        <Panel n={2} title="The design curve: reflux against stages, at a fixed specification"
+  const card2 = (
+<Panel n={2} title="Try it: the design curve, reflux against stages"
           origin={["engine", "reference"]}
           originNote="a RECORDED run of the engine's rigorous simultaneous column, one designSpec per stage count">
-          {lessonStep(2)}
           <Group gap={8} wrap="wrap">
             <Chip filled color="teal">
               specification, held at every point: x_D = {f(rec.spec.xD, 2)} (light key), the heavy
@@ -395,12 +370,12 @@ export function ColumnDesignTool(): JSX.Element {
             and <code>feedStage</code>). The feed enters at {f(rec.feedFraction, 2)} of the column.
           </Text>
         </Panel>
+  );
 
-        {/* ---------------- card 3 ---------------- */}
-        <Panel n={3} title="The cost optimum on the design curve"
+  const card3 = (
+<Panel n={3} title="Try it: the cost optimum on the design curve"
           origin={["engine", "page", "assumption"]}
           originNote="capital, duties and utility prices are the engine's (recorded); the sum, the capital charge, the heat price and the hours are this page's">
-          {lessonStep(3)}
           <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
             <Stack gap={8}>
               <KnobSlider knob={PRICE_KNOB} value={price} onChange={setPrice} showWhy />
@@ -414,6 +389,10 @@ export function ColumnDesignTool(): JSX.Element {
                 <Chip color="gray">
                   at the engine&apos;s steam price and the default charge: N = {optAtEngine.N}
                 </Chip>
+                <Chip color="gray">
+                  R at the cheapest N is {f(optHere.R / nBig.R, 2)} times the recorded floor (R at N = {nBig.N}),
+                  which is itself above R_min
+                </Chip>
                 <Chip color="gray">operating hours fixed at {HOURS_PER_YEAR} h/yr</Chip>
               </Group>
               <Text size="xs" c="dimmed">
@@ -426,12 +405,12 @@ export function ColumnDesignTool(): JSX.Element {
           </Box>
           <ChartBox spec={costSpec(id, price, charge)} />
         </Panel>
+  );
 
-        {/* ---------------- card 4 ---------------- */}
-        <Panel n={4} title="The shortcut as a control: where it agrees and where it parts"
+  const card4 = (
+<Panel n={4} title="Try it: where the shortcut agrees and where it parts"
           origin={["engine", "page"]}
           originNote="Fenske-Underwood-Gilliland solved by the engine's shortcut column on the same mixture and the same products; the ratios are this page's">
-          {lessonStep(4)}
           <ChartBox spec={shortcutSpec(id)} />
           <Wide>
             <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="control">
@@ -504,14 +483,47 @@ export function ColumnDesignTool(): JSX.Element {
             </Text>
           </Alert>
         </Panel>
-
-        <LessonLimits limits={COLUMN_DESIGN_LIMITS} title="What this does not show" />
-
-        <LessonQuiz title="Check your understanding" questions={COLUMN_DESIGN_QUIZ}
-          lesson={COLUMN_DESIGN_STEPS} />
-
-        <LessonReferences tool="column-design" />
-      </Stack>
-    </Box>
   );
+
+  const lead = (
+    <>
+      The question: can a column make this split, how tall must it be, with how much reflux,
+      and what does that cost? The one idea: at a fixed specification the design is a curve of
+      reflux against stages, the cost has a minimum along it, and the shortcut formulas are
+      trusted only where an ideal control mixture agrees. The first number: a 30 % ethanol feed
+      with 85 % ethanol asked at the top and 1 % ethanol left in the bottoms sends the fraction
+      D/F = {f(leverD(FEED.ew.z, 0.85, 1 - systemRecord("ew").spec.xB), 3)} of the feed to the
+      distillate, and the shortcut, which would need only {f(limitGap("ew")!.fugRmin, 2)} as its
+      minimum reflux, is short by a factor of {f(limitGap("ew")!.rRatio, 2)} against the engine.
+    </>
+  );
+
+  const mixture = (
+    <Group gap={10} align="center" wrap="wrap">
+      <Text size="sm" fw={600}>Mixture</Text>
+      <SegmentedControl size="xs" value={id} onChange={(v) => setMixture(v as SystemId)}
+        data={[{ label: "ethanol / water (real)", value: "ew" },
+          { label: "benzene / toluene (ideal control)", value: "bt" }]} />
+    </Group>
+  );
+
+  const doc: LessonDoc = {
+    title: "Designing a column for a real mixture",
+    lead,
+    question: "Four questions in the order a design meets them: can it be done, how many stages "
+      + "against how much reflux, what is the cheapest of those, and how far to trust the "
+      + "shortcut that gave the first guess. The ideal mixture stays beside the real one as "
+      + "the control.",
+    steps: COLUMN_DESIGN_STEPS, quiz: COLUMN_DESIGN_QUIZ, limits: COLUMN_DESIGN_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [{ kind: "bench", node: card1 }],
+      see: [
+        { kind: "step", n: 2 }, { kind: "bench", node: card2 },
+        { kind: "step", n: 3 }, { kind: "bench", node: card3 },
+      ],
+      why: [{ kind: "step", n: 4 }, { kind: "bench", node: card4 }],
+    },
+  };
+  return <LessonDocument tool="column-design" doc={doc} alerts={mixture} />;
 }

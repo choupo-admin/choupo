@@ -33,7 +33,7 @@ import { applyScalarOverride } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
-  ENGINE_CHECK, FLASH_CSV, FLASH_LIMITS, FLASH_STEPS, FLASH_WITNESS,
+  ENGINE_CHECK, FLASH_CSV, FLASH_LEAD, FLASH_LIMITS, FLASH_STEPS, FLASH_WITNESS,
 } from "../src/ui/methods/FlashOperatingLineTool.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -171,6 +171,22 @@ describe("the lesson and its placement", () => {
     expect(s3.formula).toContain("slope } -L/V");
     expect(s3.note).toContain("vertical");
     expect(s3.note).toContain("horizontal");
+  });
+
+  it("defines the vocabulary before it is used, for a reader who has seen none", () => {
+    //  The first chapter of the Distillation family: every term the later
+    //  chapters take for granted is introduced here, in order of first use.
+    const text = (n: number): string => FLASH_STEPS.find((s) => s.n === n)!.body;
+    for (const w of ["mole fraction", "more volatile", "vapour fraction"])
+      expect(text(1)).toContain(w);
+    for (const w of ["x–y diagram", "equilibrium curve", "relative volatility",
+      "K-value", "bubble point", "dew point"])
+      expect(text(2)).toContain(w);
+    expect(text(3)).toContain("operating line");
+    //  and the lead carries the question, the idea and one worked number
+    expect(FLASH_LEAD.question).toContain("benzene");
+    expect(FLASH_LEAD.number).toContain("0.304");
+    expect(FLASH_LEAD.number).toContain("370.0 K");
   });
 
   it("names the binary limit rather than letting it be generalised", () => {

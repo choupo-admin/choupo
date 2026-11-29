@@ -50,7 +50,7 @@ CATALOGUE = ROOT / "generated" / "modelsCatalogue.json"
 #  when a record is added under one of them -- the slice (e) packings were
 #  not), and the count arm below REFUSES a counted source outside them, so the
 #  declaration cannot go stale.
-SCAN_ROOTS = ("data/standards", "data/groupEstimative")
+SCAN_ROOTS = ("data/standards", "data/groupEstimative", "bin")
 
 #  Directories the 2026-07-16 migrations retired.  A catalogue entry naming one
 #  is stale by construction, whatever the filesystem happens to hold.

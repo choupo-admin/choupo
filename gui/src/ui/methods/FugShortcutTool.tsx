@@ -69,10 +69,12 @@ License
   THE PAGE IS THE LESSON, not a panel of knobs with a caption.  The argument
   lives as DATA in `fugLesson.ts` (FUG_STEPS, FUG_LIMITS) so a test can assert
   it still runs end to end -- prose is the part of a tool that rots with
-  nothing failing.  Steps 1-4 build the construction BEFORE the plot; step 5
-  and the limits state the consequences AFTER it; and the lesson is rendered
-  from ONE hoisted renderer, so it is on screen whether or not the engine has
-  answered.
+  nothing failing.  The page is a LessonDoc drawn by lessonDocument.tsx (C535):
+  step 1 asks the question, the first bench (the two limits and Gilliland's
+  curve, one engine run per point) follows it, steps 2-4 explain what that
+  plot shows, and step 5 is followed by the second bench, the rigorous ladder,
+  because that card illustrates what step 5 says the shortcut cannot tell you.
+  The lesson is on screen whether or not the engine has answered.
 
   THE LIMITS ARE ON SCREEN, not omitted for clarity: constant relative
   volatility (frozen at the feed bubble point, so no azeotrope is
@@ -84,9 +86,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { Suspense, lazy, useMemo, useState, type ComponentProps } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
-  Alert, Badge, Box, Group, Loader, LoadingOverlay, SegmentedControl, Stack,
+  Alert, Badge, Box, Group, Loader, LoadingOverlay, Stack,
   Switch, Text, Title, Tooltip,
 } from "@mantine/core";
 
@@ -95,7 +96,7 @@ import {
   type PanelKnob,
 } from "./knobPanel.js";
 import { FUG_LIMITS, FUG_QUIZ, FUG_STEPS } from "./fugLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { useEngineSeries } from "../../case/engineSeries.js";
 import {
   FUG_KNOB_DEFAULTS, FUG_RIGOROUS_WITNESS, FUG_SHORTCUT_WITNESS,
@@ -349,11 +350,8 @@ const RigorousLadderPlot = lazy(async () => {
 
 // ---- The tool ---------------------------------------------------------------
 
-type Pane = "curve" | "ladder";
-
 export function FugShortcutTool(): JSX.Element {
   const [knobs, setKnobs] = useState<FugKnobValues>(FUG_KNOB_DEFAULTS);
-  const [pane, setPane] = useState<Pane>("curve");
   const [compare, setCompare] = useState(true);
 
   // ---- The shortcut series: one FUG solve per reflux factor ----------------
@@ -449,38 +447,14 @@ export function FugShortcutTool(): JSX.Element {
     </Group>
   );
 
-  // ---- The knobs ------------------------------------------------------------
+  // ---- The knobs of the first bench ------------------------------------------
   const setup = (
     <>
-      <OriginMark of="assumption" note="the separation and the windows you set" />
-      <KnobField label="pane">
-        <SegmentedControl size="xs" value={pane} fullWidth
-          onChange={(v) => setPane(v as Pane)}
-          data={[
-            { label: "Stages vs reflux", value: "curve" },
-            { label: "Rigorous ladder", value: "ladder" },
-          ]} />
-      </KnobField>
+      <OriginMark of="assumption" note="the separation and the reflux you set" />
       <KnobSlider knob={RECOVERY_KNOB} value={knobs.recoveryLK} showWhy
         onChange={(v) => setKnobs({ ...knobs, recoveryLK: v })} />
       <KnobSlider knob={REFLUX_KNOB} value={knobs.refluxFactor} showWhy
         onChange={(v) => setKnobs({ ...knobs, refluxFactor: v })} />
-      <KnobField
-        label="compare against the rigorous MESH column"
-        hint="Off, the page draws the shortcut alone and runs a dozen fewer solves.">
-        <Switch size="sm" checked={compare} onChange={(e) => setCompare(e.currentTarget.checked)}
-          label={compare ? "on" : "off"} />
-      </KnobField>
-      {compare && (
-        <>
-          <KnobNumber label="ladder: stage counts below the shortcut's answer"
-            value={knobs.ladderBelow} min={0} max={20} step={1} decimals={0}
-            onChange={(v) => setKnobs({ ...knobs, ladderBelow: v })} />
-          <KnobNumber label="ladder: stage counts above it"
-            value={knobs.ladderAbove} min={0} max={20} step={1} decimals={0}
-            onChange={(v) => setKnobs({ ...knobs, ladderAbove: v })} />
-        </>
-      )}
     </>
   );
 
@@ -512,42 +486,7 @@ export function FugShortcutTool(): JSX.Element {
     </>
   );
 
-  /*  ONE renderer for the lesson, hoisted above everything that can be empty:
-   *  the steps, the heading and the limits are rendered from the SAME place
-   *  whether the engine has answered or not.  A page that hides its
-   *  explanation exactly when there is nothing to explain is backwards, and
-   *  a second copy of the prose in the empty branch would be a second home
-   *  for it. */
-  const lessonStep = lessonStepper(FUG_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>
-        The shortcut: two limits with derivations, and a fit between them
-      </Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        Where the first number you type into a rigorous column comes from — and
-        which parts of it are consequences of an assumption, and which part is
-        a curve somebody drew through data.
-      </Text>
-    </Box>
-  );
-
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {FUG_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
-
-  // ---- The live numbers, as chips ------------------------------------------
+  // ---- The live numbers of the first bench, as chips ------------------------
   const chips = (
     <Group gap={8} align="center" wrap="wrap">
       {/* THE TWO LIMITS: reflux-independent, so they are shown from the
@@ -575,23 +514,6 @@ export function FugShortcutTool(): JSX.Element {
           Gilliland · N = {operating.N.toFixed(2)} at R = {operating.R.toFixed(3)}
         </Badge>
       )}
-      {/* THE JUXTAPOSITION.  This is the chip the tool exists for. */}
-      {operating && compare && crossing.nStages != null ? (
-        <Tooltip withArrow multiline w={340}
-          label="Both columns: same feed, same thermo, same reflux, same distillate rate, same product specification. The shortcut answers with a stage count in closed form; the rigorous MESH column is solved once per stage count until it reaches the same products.">
-          <Badge variant="filled" color="teal" size="lg"
-            styles={{ root: { textTransform: "none", cursor: "help" } }}>
-            shortcut prediction: {operating.N.toFixed(1)} stages
-            {" → "}{shortcutStages} whole stages
-            {"  ·  "}rigorous MESH: {crossing.nStages} stages
-          </Badge>
-        </Tooltip>
-      ) : compare && ladder.busy ? (
-        <Badge variant="light" color="gray" size="lg"
-          styles={{ root: { textTransform: "none" } }}>
-          rigorous ladder · solving {ladder.done}/{ladderPoints.length}
-        </Badge>
-      ) : null}
       {shortcut.busy && (
         <Badge variant="light" color="gray" size="lg"
           styles={{ root: { textTransform: "none" } }}>
@@ -601,7 +523,7 @@ export function FugShortcutTool(): JSX.Element {
     </Group>
   );
 
-  // ---- What the engine itself says about these runs ------------------------
+  // ---- What the engine itself says about the shortcut runs ------------------
   const alerts = (
     <>
       {/* THE ENGINE'S OWN VERDICT, verbatim.  Not a caption this file wrote. */}
@@ -620,7 +542,6 @@ export function FugShortcutTool(): JSX.Element {
           </Text>
         </Alert>
       ))}
-
       {shortcut.failures.length > 0 && (
         <Alert color="red" variant="light"
           title="choupoSolve (WASM) — shortcut points that refused">
@@ -632,6 +553,90 @@ export function FugShortcutTool(): JSX.Element {
           ))}
         </Alert>
       )}
+    </>
+  );
+
+  // ---- Bench 1: the two limits and the curve between them -------------------
+  const benchCurve = (
+    <Stack gap="sm">
+      <Box>
+        <Title order={5}>Watch the two limits on a solved column</Title>
+        <Text size="sm" mt={4}>
+          Everything here is an engine answer, not an illustration; the steps
+          that follow derive each limit. The plot draws N against R: the
+          horizontal dashed line is Fenske&apos;s N_min, the vertical dashed
+          line is Underwood&apos;s R_min, and the curve between them is
+          Gilliland — one solve of the shortcut column per point. The slider
+          for R/R_min sets where on the curve the column runs.
+        </Text>
+      </Box>
+      <OriginMark of="engine" note="every chip and every point: the shortcut column solved in this browser (choupoSolve), one run per point" />
+      {chips}
+      <Box style={{ display: "grid", gap: 14,
+        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={8}>{setup}</Stack>
+        <Box pos="relative" style={{ minWidth: 0, height: 460 }}>
+          <LoadingOverlay visible={shortcut.busy && !basis} zIndex={5}
+            overlayProps={{ blur: 1 }}
+            loaderProps={{ children: fallback }} />
+          {basis ? (
+            <Suspense fallback={fallback}>
+              <StagesVsRefluxPlot curve={curve} basis={basis} operating={operating}
+                rigorousN={compare ? crossing.nStages : null} />
+            </Suspense>
+          ) : !busy && shortcut.failures.length === 0 ? (
+            <Box p="xl">
+              <Text c="dimmed" size="sm" maw={560}>
+                No shortcut answer yet. The construction reads a{" "}
+                <code>shortcutColumn</code> run, and needs all of{" "}
+                <code>N_min</code>, <code>R_min</code>, <code>theta</code>,{" "}
+                <code>N_theoretical</code>, <code>R</code>,{" "}
+                <code>alpha_LK_HK</code>, <code>x_D_LK</code> and{" "}
+                <code>D</code> in one unit&apos;s KPIs.  (<code>feed_stage</code>{" "}
+                is not required: the engine withholds it when Kirkbride
+                cannot be formed, and the construction falls back to a
+                mid-column feed rather than disappearing.)
+              </Text>
+            </Box>
+          ) : null}
+        </Box>
+      </Box>
+      {provenance}
+    </Stack>
+  );
+
+  // ---- Bench 2: the rigorous column against the shortcut --------------------
+  const benchLadder = (
+    <Stack gap="sm">
+      <Box>
+        <Title order={5}>The rigorous column on the same separation</Title>
+        <Text size="sm" mt={4}>
+          The ladder runs the rigorous MESH column on the same feed, reflux and
+          products, one solve per stage count, and asks the only question that
+          settles the comparison: how many stages does it actually take to
+          reach the products the shortcut designed for?
+        </Text>
+      </Box>
+      <OriginMark of="engine" note="every rung: the simultaneous MESH column solved in this browser (choupoSolve), one run per stage count" />
+      {/* THE JUXTAPOSITION.  This is the chip the tool exists for. */}
+      <Group gap={8} align="center" wrap="wrap">
+        {operating && compare && crossing.nStages != null ? (
+          <Tooltip withArrow multiline w={340}
+            label="Both columns: same feed, same thermo, same reflux, same distillate rate, same product specification. The shortcut answers with a stage count in closed form; the rigorous MESH column is solved once per stage count until it reaches the same products.">
+            <Badge variant="filled" color="teal" size="lg"
+              styles={{ root: { textTransform: "none", cursor: "help" } }}>
+              shortcut prediction: {operating.N.toFixed(1)} stages
+              {" → "}{shortcutStages} whole stages
+              {"  ·  "}rigorous MESH: {crossing.nStages} stages
+            </Badge>
+          </Tooltip>
+        ) : compare && ladder.busy ? (
+          <Badge variant="light" color="gray" size="lg"
+            styles={{ root: { textTransform: "none" } }}>
+            rigorous ladder · solving {ladder.done}/{ladderPoints.length}
+          </Badge>
+        ) : null}
+      </Group>
       {ladder.failures.length > 0 && (
         <Alert color="red" variant="light"
           title="choupoSolve (WASM) — rigorous ladder rungs that refused">
@@ -665,139 +670,111 @@ export function FugShortcutTool(): JSX.Element {
           </Text>
         </Alert>
       )}
-    </>
+      <Box style={{ display: "grid", gap: 14,
+        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={8}>
+          <KnobField
+            label="compare against the rigorous MESH column"
+            hint="Off, the page draws the shortcut alone and runs a dozen fewer solves.">
+            <Switch size="sm" checked={compare} onChange={(e) => setCompare(e.currentTarget.checked)}
+              label={compare ? "on" : "off"} />
+          </KnobField>
+          {compare && (
+            <>
+              <KnobNumber label="ladder: stage counts below the shortcut's answer"
+                value={knobs.ladderBelow} min={0} max={20} step={1} decimals={0}
+                onChange={(v) => setKnobs({ ...knobs, ladderBelow: v })} />
+              <KnobNumber label="ladder: stage counts above it"
+                value={knobs.ladderAbove} min={0} max={20} step={1} decimals={0}
+                onChange={(v) => setKnobs({ ...knobs, ladderAbove: v })} />
+            </>
+          )}
+        </Stack>
+        <Box pos="relative" style={{ minWidth: 0, height: 460 }}>
+          {basis && rungs.length > 0 ? (
+            <Suspense fallback={fallback}>
+              <RigorousLadderPlot rungs={rungs} target={target}
+                shortcutStages={shortcutStages} crossing={crossing} />
+            </Suspense>
+          ) : basis && !compare ? (
+            <Box p="xl">
+              <Text c="dimmed" size="sm" maw={560}>
+                The rigorous comparison is switched off, so there is no ladder
+                to draw. Turn it back on in the knobs and the MESH column is
+                solved once per stage count around the shortcut&apos;s answer.
+              </Text>
+            </Box>
+          ) : basis ? (
+            <Box p="xl">
+              <Text c="dimmed" size="sm" maw={560}>
+                The rigorous ladder has no rungs yet
+                {ladderPoints.length > 0
+                  ? ` (${ladder.done} of ${ladderPoints.length} stage counts solved)`
+                  : ""}. Each rung is a full MESH solve of{" "}
+                <code>tutorials/{FUG_RIGOROUS_WITNESS}</code> in this browser,
+                and they run one after another so the reflux they all share is
+                the one the shortcut returned.
+              </Text>
+            </Box>
+          ) : null}
+        </Box>
+      </Box>
+
+      {/* THE LIMITS AGAINST THIS RUN'S OWN NUMBERS, not a footnote nobody
+          opens: the same four assumptions, priced where they can be. */}
+      <Text size="xs" c="dimmed">
+        <strong>What FUG assumed to get the numbers above.</strong> The
+        relative volatility is <strong>constant</strong> — one value, frozen
+        at the feed bubble point{basis
+          ? ` (α = ${basis.alpha.toFixed(3)} here)`
+          : ""} — so no azeotrope is representable at all, and the α that
+        actually varies down a real column is not in any of these numbers.
+        Underwood&apos;s derivation also assumes <strong>constant molar
+        overflow</strong>: equal molar latent heats, so the internal vapour
+        and liquid flows do not change from stage to stage. What comes out is
+        a <strong>stage count, not a design</strong> — no tray spacing, no
+        diameter, no hydraulics, no real trays at a Murphree efficiency.
+        And the Gilliland step is a <strong>correlation fitted to data</strong>,
+        not a derivation: it interpolates between two limits that are derived
+        (Fenske at total reflux, Underwood at minimum reflux) and carries the
+        scatter of the plate-to-plate calculations it was fitted to
+        (Gilliland 1940).
+        {compare && crossing.nStages != null && operating
+          ? ` Here the shortcut says ${operating.N.toFixed(2)} stages and the`
+            + ` rigorous MESH column reaches the same products at`
+            + ` ${crossing.nStages}; the gap is what the assumptions above`
+            + ` cost on this separation, and it is not a constant — take`
+            + ` the reflux up and Gilliland's contribution shrinks towards`
+            + ` Fenske's N_min.  Whether the two counts then meet is not`
+            + ` shown here: this ladder stops at 8 × R_min, the frozen`
+            + ` alpha's error has not been separated from Gilliland's`
+            + ` scatter on this separation, and the ladder reports an`
+            + ` integer where the shortcut's own N tends to ${basis ? basis.Nmin.toFixed(2) : "N_min"}.`
+          : ""}
+      </Text>
+    </Stack>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        {lessonHead}
-        {lessonStep(1)}
-
-        <Box>
-          <Title order={5}>Watch the two limits on a solved column</Title>
-          <Text size="sm" mt={4}>
-            Everything here is an engine answer, not an illustration; the steps that follow derive each limit. The
-            first pane draws N against R: the horizontal dashed line is
-            Fenske&apos;s N_min, the vertical dashed line is Underwood&apos;s
-            R_min, and the curve between them is Gilliland — one solve of the
-            shortcut column per point. The second pane runs the rigorous MESH
-            column on the same separation, one solve per stage count, and asks
-            the only question that settles the comparison: how many stages does
-            it actually take to reach the products the shortcut designed for?
-          </Text>
-        </Box>
-
-        <OriginMark of="engine" note="every chip and every point: shortcut and MESH columns solved in this browser (choupoSolve), one run per point" />
-        {chips}
-        {alerts}
-
-        <Box style={{ display: "grid", gap: 14,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-          <Stack gap={8}>{setup}</Stack>
-          <Box pos="relative" style={{ minWidth: 0, height: 460 }}>
-            <LoadingOverlay visible={busy && !basis} zIndex={5}
-              overlayProps={{ blur: 1 }}
-              loaderProps={{ children: fallback }} />
-            {basis && pane === "curve" ? (
-              <Suspense fallback={fallback}>
-                <StagesVsRefluxPlot curve={curve} basis={basis} operating={operating}
-                  rigorousN={compare ? crossing.nStages : null} />
-              </Suspense>
-            ) : basis && rungs.length > 0 ? (
-              <Suspense fallback={fallback}>
-                <RigorousLadderPlot rungs={rungs} target={target}
-                  shortcutStages={shortcutStages} crossing={crossing} />
-              </Suspense>
-            ) : basis && !compare ? (
-              <Box p="xl">
-                <Text c="dimmed" size="sm" maw={560}>
-                  The rigorous comparison is switched off, so there is no ladder
-                  to draw. Turn it back on in the knobs and the MESH column is
-                  solved once per stage count around the shortcut&apos;s answer.
-                </Text>
-              </Box>
-            ) : basis ? (
-              <Box p="xl">
-                <Text c="dimmed" size="sm" maw={560}>
-                  The rigorous ladder has no rungs yet
-                  {ladderPoints.length > 0
-                    ? ` (${ladder.done} of ${ladderPoints.length} stage counts solved)`
-                    : ""}. Each rung is a full MESH solve of{" "}
-                  <code>tutorials/{FUG_RIGOROUS_WITNESS}</code> in this browser,
-                  and they run one after another so the reflux they all share is
-                  the one the shortcut returned.
-                </Text>
-              </Box>
-            ) : !busy && shortcut.failures.length === 0 ? (
-              <Box p="xl">
-                <Text c="dimmed" size="sm" maw={560}>
-                  No shortcut answer yet. The construction reads a{" "}
-                  <code>shortcutColumn</code> run, and needs all of{" "}
-                  <code>N_min</code>, <code>R_min</code>, <code>theta</code>,{" "}
-                  <code>N_theoretical</code>, <code>R</code>,{" "}
-                  <code>alpha_LK_HK</code>, <code>x_D_LK</code> and{" "}
-                  <code>D</code> in one unit's KPIs.  (<code>feed_stage</code>{" "}
-                  is not required: the engine withholds it when Kirkbride
-                  cannot be formed, and the construction falls back to a
-                  mid-column feed rather than disappearing.)
-                </Text>
-              </Box>
-            ) : null}
-          </Box>
-        </Box>
-
-        {provenance}
-
-        {/* The figure comes second (DEV.md 4c C277): steps 2-4 now explain what
-            the student has just watched. */}
-        {lessonStep(2)}
-        {lessonStep(3)}
-        {lessonStep(4)}
-
-        {lessonStep(5)}
-
-        {/* THE LIMITS AGAINST THIS RUN'S OWN NUMBERS, not a footnote nobody
-            opens: the same four assumptions, priced where they can be. */}
-        <Text size="xs" c="dimmed">
-          <strong>What FUG assumed to get the numbers above.</strong> The
-          relative volatility is <strong>constant</strong> — one value, frozen
-          at the feed bubble point{basis
-            ? ` (α = ${basis.alpha.toFixed(3)} here)`
-            : ""} — so no azeotrope is representable at all, and the α that
-          actually varies down a real column is not in any of these numbers.
-          Underwood&apos;s derivation also assumes <strong>constant molar
-          overflow</strong>: equal molar latent heats, so the internal vapour
-          and liquid flows do not change from stage to stage. What comes out is
-          a <strong>stage count, not a design</strong> — no tray spacing, no
-          diameter, no hydraulics, no real trays at a Murphree efficiency.
-          And the Gilliland step is a <strong>correlation fitted to data</strong>,
-          not a derivation: it interpolates between two limits that are derived
-          (Fenske at total reflux, Underwood at minimum reflux) and carries the
-          scatter of the plate-to-plate calculations it was fitted to
-          (Gilliland 1940: calculated results, not plant measurements).
-          {compare && crossing.nStages != null && operating
-            ? ` Here the shortcut says ${operating.N.toFixed(2)} stages and the`
-              + ` rigorous MESH column reaches the same products at`
-              + ` ${crossing.nStages}; the gap is what the assumptions above`
-              + ` cost on this separation, and it is not a constant — take`
-              + ` the reflux up and Gilliland's contribution shrinks towards`
-              + ` Fenske's N_min.  Whether the two counts then meet is not`
-              + ` shown here: this ladder stops at 8 × R_min, the frozen`
-              + ` alpha's error has not been separated from Gilliland's`
-              + ` scatter on this separation, and the ladder reports an`
-              + ` integer where the shortcut's own N tends to ${basis ? basis.Nmin.toFixed(2) : "N_min"}.`
-            : ""}
-        </Text>
-
-        {lessonLimits}
-
-        <LessonQuiz title="Check your understanding" questions={FUG_QUIZ}
-          lesson={FUG_STEPS} />
-
-        <LessonReferences tool="fug" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "The shortcut: two limits with derivations, and a fit between them",
+    lead: "The question: how many stages must a column have to make a given split, "
+      + "before any rigorous column exists?  The one idea: two limits follow from "
+      + "assumptions (Fenske at total reflux, Underwood at minimum reflux) and the stretch "
+      + "between them is only a fitted curve (Gilliland).  The first number: for 99 percent of "
+      + "the benzene overhead and 1 percent of the toluene, the separation factor is "
+      + "99 × 99 = 9801; with this page's relative volatility of 2.49 that is "
+      + "ln 9801 / ln 2.49 = 10.07 stages at best, and at 1.3 times the minimum reflux "
+      + "the column needs 21.6.",
+    question: "Where the first number you type into a rigorous column comes from — and "
+      + "which parts of it are consequences of an assumption, and which part is "
+      + "a curve somebody drew through data.",
+    steps: FUG_STEPS, quiz: FUG_QUIZ, limits: FUG_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [{ kind: "bench", node: benchCurve }],
+      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }],
+      why: [{ kind: "step", n: 5 }, { kind: "bench", node: benchLadder }],
+    },
+  };
+  return <LessonDocument tool="fug" doc={doc} alerts={alerts} />;
 }

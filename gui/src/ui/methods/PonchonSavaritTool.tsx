@@ -53,16 +53,18 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Alert, Box, Code, Group, Loader, Slider, Stack, Switch, Text, Title }
+import { Alert, Box, Code, Group, Loader, Slider, Switch, Text, Title }
   from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import { readHxy, deltaD, hAt, leverLV, vapourEnthalpyAt }
   from "../../case/ponchonSavarit.js";
 import { PonchonPlot } from "../plotting/PonchonPlot.js";
-import { LessonStepView, LessonReferences, Tex } from "./lessonStep.js";
-import { PONCHON_QUIZ, PONCHON_STEPS } from "./ponchonLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import {
+  PONCHON_LEAD, PONCHON_LIMITS, PONCHON_QUIZ, PONCHON_STEPS,
+} from "./ponchonLesson.js";
 import { OriginMark } from "./origin.js";
 
 /** The op's output file, case-root-relative as csvFiles keys are. */
@@ -210,60 +212,25 @@ function ConstructionPane(): JSX.Element {
 }
 
 export function PonchonSavaritTool(): JSX.Element {
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap={14}>
-        <Box>
-          <Title order={3}>Ponchon-Savarit, derived</Title>
-          <Text size="sm" mt={4}>
-            The construction McCabe-Thiele is an approximation of.  Put
-            enthalpy on the vertical axis and the energy balance stops being
-            a separate calculation: it becomes a point on the diagram, and
-            constant molar overflow — the assumption McCabe-Thiele spends to
-            get straight lines — becomes something you can look at.
-          </Text>
-        </Box>
-
-        {PONCHON_STEPS.filter((s) => s.n === 1)
-          .map((s) => <LessonStepView key={s.n} step={s} />)}
-
-        {/* The figure comes second (DEV.md 4c C277): steps 2-4 now explain
-            what the student has just watched. */}
-        <ConstructionPane />
-
-        {PONCHON_STEPS.filter((s) => s.n !== 1)
-          .map((s) => <LessonStepView key={s.n} step={s} />)}
-
-        <Alert variant="light" color="orange"
-          title="What this construction does not do">
-          <Text size="sm">
-            The <strong>engine half exists</strong>.  The{" "}
-            <Code>enthalpyConcentration</Code> op publishes both saturation
-            curves and the equilibrium ties — one row per equilibrium,
-            carrying both ends and the temperature they share, so nothing
-            downstream pairs rows by index or interpolates one end of a tie.
-            Run it:{" "}
-            <Code>runCase tutorials/{PONCHON_WITNESS}</Code>.
-          </Text>
-          <Text size="sm" mt={6}>
-            The diagram above draws the curves, the ties, the difference
-            point and one ray — the top tray's.  It does not step a full
-            staircase down the column, and there is no second difference
-            point for the stripping section yet.  Stated rather than left
-            for you to discover: what is here is enough to see where{" "}
-            <Tex mode="inline" src={"\\Delta_D"} /> goes as the reflux moves, and not yet enough to count stages.
-          </Text>
-        </Alert>
-
-        <Text size="xs" c={INK}>
-          Theory: <Code>ch:ponchon</Code> in the Theory Guide.  Engine:{" "}
-          <Code>src/propertyOps/EnthalpyConcentration.{"{H,cpp}"}</Code>.
-        </Text>
-
-        <LessonQuiz title="Check your understanding" questions={PONCHON_QUIZ} lesson={PONCHON_STEPS} />
-
-        <LessonReferences tool="ponchon-savarit" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Ponchon-Savarit, derived",
+    lead: PONCHON_LEAD,
+    question: "The construction McCabe-Thiele is an approximation of: put "
+      + "enthalpy on the vertical axis and the energy balance becomes a point "
+      + "on the diagram, so constant molar overflow can be looked at instead "
+      + "of assumed.",
+    steps: PONCHON_STEPS, quiz: PONCHON_QUIZ, limits: PONCHON_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [],
+      // The card draws the curves (step 1), the difference point (step 2)
+      // and reads the lever back (step 3): it stands after step 3.
+      see: [
+        { kind: "step", n: 2 }, { kind: "step", n: 3 },
+        { kind: "bench", node: <ConstructionPane /> },
+      ],
+      why: [{ kind: "step", n: 4 }],
+    },
+  };
+  return <LessonDocument tool="ponchon-savarit" doc={doc} />;
 }

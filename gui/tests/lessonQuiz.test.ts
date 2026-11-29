@@ -379,7 +379,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   mccabe: {
     quiz: MCCABE_QUIZ, quizName: "MCCABE_QUIZ",
     lesson: MCCABE_STEPS, lessonName: "MCCABE_STEPS",
-    file: "src/ui/MethodsWorkspace.tsx",
+    file: "src/ui/methods/McCabeTool.tsx",
   },
   "data-reconciliation": {
     quiz: DR_QUIZ, quizName: "DR_QUIZ", lesson: DR_STEPS, lessonName: "DR_STEPS",
