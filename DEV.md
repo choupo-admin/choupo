@@ -5852,6 +5852,11 @@ accepts today, and that is a policy call.
 > map, organic reflux, warm decanter: the Young lesson), diagnosing a failure from the printed residuals, worked cases.
 > Written after the column bundle lands, so it describes main.
 
+> **C547. EDUTOOL CHAPTER: TWO ROOTS, SPINODALS, MAXWELL (Vitor, 2026-11-29: 'spinodals always felt a little magic').**
+> No EduTool explains them.  A chapter of the phase-equilibrium family: an engine P-v isotherm (IAPWS-95 water and a
+> cubic), the spinodals (dp/dv = 0), the unstable and metastable regions, Maxwell's equal areas giving Psat, what the
+> engine does to find them, and the link to the mixture TPD of how-many-phases.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
