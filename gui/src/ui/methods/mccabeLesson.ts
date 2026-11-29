@@ -47,19 +47,23 @@ export const MCCABE_LEAD: { question: string; idea: string; number: string } = {
     + "them, and because the feed splits it in two halves, each half has "
     + "its own straight material-balance line (an operating line).  The "
     + "reflux ratio R, the liquid sent back per mole of top product, moves "
-    + "those lines; a staircase between them and the equilibrium curve "
-    + "counts the stages.  There is a smallest R, the minimum reflux R_min, "
-    + "below which the staircase never gets there.",
+    + "those lines.  A staircase drawn between them and the equilibrium "
+    + "curve (the vapour composition that goes with each liquid "
+    + "composition) counts the stages.  Below a smallest R, the minimum "
+    + "reflux R_min, the staircase never gets there.",
   number: "Benzene/toluene as a constant relative volatility of 2.5 "
     + "(relative volatility: the ratio of the two components' K-values, so "
-    + "y*/(1 − y*) = 2.5 x/(1 − x)), feed 50 mol % benzene as saturated "
-    + "liquid, products at 95 % and 5 %.  By hand: y* at the feed = 0.714, "
-    + "so R_min = (0.95 − 0.714)/(0.714 − 0.5) = 1.10.  Total reflux needs "
-    + "ln(19 × 19)/ln 2.5 = 6.4, so 7 stages at least.  At R = 2 (1.8 R_min) "
-    + "the staircase has 11 stages, at R = 1.65 (1.5 R_min) 12, at "
-    + "R = 1.3 15: the closer to R_min, the more stages.  (The diagram "
-    + "draws the engine's own curve, not a constant 2.5, so its readout "
-    + "differs a little.)",
+    + "y*/(1 − y*) = 2.5 x/(1 − x), with x the benzene fraction in the "
+    + "liquid and y* in the vapour in equilibrium with it), feed 50 mol % "
+    + "benzene as saturated liquid, products at 95 % and 5 %.  By hand: "
+    + "y* at the feed = 0.714.  The operating line that touches the curve "
+    + "there gives R_min = (0.95 − 0.714)/(0.714 − 0.5) = 1.10.  Total "
+    + "reflux (all the top liquid returned, no product drawn) needs "
+    + "ln(19 × 19)/ln 2.5 = 6.4, so 7 stages at least (Fenske, step 4).  "
+    + "At R = 2 (1.8 R_min) the staircase has 11 stages, at R = 1.65 "
+    + "(1.5 R_min) 12, at R = 1.3 15: the closer to R_min, the more "
+    + "stages.  (The diagram draws the engine's own curve, not a constant "
+    + "2.5, so its readout differs a little.)",
 };
 
 export const MCCABE_STEPS: readonly LessonStep[] = [
@@ -72,27 +76,30 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "composition x.  A flash is one equilibrium stage: a balance line "
       + "meeting that curve, and the intersection is the answer.  A column is "
       + "a stack of those stages, each taking liquid from the one above and "
-      + "vapour from the one below.  The staircase is not a new idea — it is "
-      + "the flash construction walked repeatedly, and every corner of it is "
-      + "one of the two things you already know.",
-    note: "Horizontal to the curve = the equilibrium relation of one ideal "
-      + "stage: the vapour and liquid leaving it are in equilibrium.  "
-      + "Vertical to the line = the material balance carrying you to the next "
-      + "stage.  That is the whole construction.",
+      + "vapour from the one below.  The staircase in the diagram that "
+      + "follows is not a new idea: it is the flash construction walked "
+      + "repeatedly.  Every corner of it is one of two things you already "
+      + "know.  A horizontal move to the curve is the equilibrium relation of "
+      + "one ideal stage: the vapour and liquid leaving it are in equilibrium.  "
+      + "A vertical move to a line is the material balance carrying you to "
+      + "the next stage.  What we still need is the balance line itself, and "
+      + "a column has more than one.",
   },
   {
     n: 2,
     title: "Two operating lines, because the column has two halves",
-    body: "The condenser at the top turns the rising vapour into liquid; "
+    body: "The balance line changes where the feed enters.  The condenser at "
+      + "the top turns the rising vapour into liquid; "
       + "part is drawn off as the distillate D (the top product) and the rest "
       + "is returned as reflux L.  The reboiler at the bottom boils part of "
       + "the bottom liquid back as vapour and draws off the rest as the "
       + "bottoms B.  Above the feed, the liquid running down is the reflux.  "
       + "Below it, the liquid is that reflux plus the liquid the feed brings "
-      + "(qF, defined in the next step).  "
+      + "(how much, step 3 says).  "
       + "The two halves therefore obey different material balances, and each "
       + "gets its own line.  The reflux ratio R = L/D is what sets the slope "
-      + "of the upper one — which is why turning R moves the staircase.",
+      + "of the upper one, which is why turning R moves the staircase.  "
+      + "The two lines meet on a line that the feed fixes.",
     derivation: [
       { step: "Cut the column anywhere above the feed and write a balance on "
           + "the more volatile component over the envelope containing the "
@@ -168,18 +175,20 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
         + "marks a section, not an average — the feed changes both, which is "
         + "why the column needs two operating lines and not one" },
     ],
-    note: "Both lines are straight, and that is an assumption, not a fact — "
-      + "see the limits at the foot of this page.",
+    note: "Both lines are straight, and that is an assumption, not a fact "
+      + "(see the limits at the foot of this page).",
   },
   {
     n: 3,
     title: "The q-line: what the feed's condition does to the column",
     body: "The two operating lines meet on a third, fixed by the feed alone: "
       + "how much of it arrives as liquid.  q is the heat needed to bring one "
-      + "mole of feed to saturated vapour, over the molar latent heat — so "
+      + "mole of feed to saturated vapour, over the molar latent heat, so "
       + "q = 1 is a saturated liquid and q = 0 a saturated vapour.  Its slope "
       + "is q/(q−1), which is why a saturated-liquid feed gives a vertical "
-      + "q-line and a saturated vapour a horizontal one.",
+      + "q-line and a saturated vapour a horizontal one.  Feed condition is "
+      + "a design variable, not a given: it moves the intersection, and "
+      + "with it the stage count.  Next: how R trades against stages.",
     derivation: [
       { step: "q is defined as the heat needed to bring one mole of feed to "
           + "saturated vapour, divided by the molar latent heat.  Read off "
@@ -218,24 +227,28 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "z_F", means: "composition of the feed" },
     ],
     note: "q > 1 subcooled liquid, q = 1 saturated liquid, 0 < q < 1 partly "
-      + "vaporised, q = 0 saturated vapour, q < 0 superheated vapour.  Feed "
-      + "condition is a design variable, not a given: it moves the "
-      + "intersection, and with it the stage count.",
+      + "vaporised, q = 0 saturated vapour, q < 0 superheated vapour.",
   },
   {
     n: 4,
     title: "Two limits bracket every real column",
     body: "Total reflux (R → ∞) collapses both operating lines onto the "
       + "diagonal.  The staircase is then as wide as it can be and you get "
-      + "the minimum number of stages — with zero net product: R = L/D "
-      + "diverges because D → 0 (with no feed and no draw, the reboiler "
-      + "and condenser still run at a finite duty).  For a constant relative "
+      + "the minimum number of stages, with zero net product: R = L/D "
+      + "diverges because D → 0.  For a constant relative "
       + "volatility α that minimum is Fenske's N_min, the formula below.  "
       + "Minimum reflux (R → R_min) is the opposite: the operating "
       + "line touches the equilibrium curve, usually where the q-line meets "
       + "it, or at a tangent on a curve that bulges, as ethanol/water does.  "
+      + "For a saturated-liquid feed that point is at the feed, and "
+      + "R_min = (x_D − y*_F)/(y*_F − z_F), with y*_F the equilibrium vapour "
+      + "at the feed composition z_F.  "
       + "At that pinch the steps become infinitely small, so you need "
-      + "infinitely many.  Minimum energy, infinite column.",
+      + "infinitely many.  "
+      + "That answers the question: N runs from N_min at total reflux to "
+      + "infinity at R_min, and designs usually sit at R ≈ 1.1 to 1.5 × "
+      + "R_min, trading tray cost against reboiler duty.  Step 5 adds what "
+      + "can stop the construction altogether.",
     formula: String.raw`\begin{aligned}
 N_\mathrm{min} \text{ at } R \to \infty \qquad &\cdot \qquad N \to \infty \text{ at } R \to R_\mathrm{min}\\[4pt]
 N_\mathrm{min} &= \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]}{\ln\alpha}
@@ -254,24 +267,22 @@ N_\mathrm{min} &= \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]
         + "needing infinitely many stages" },
     ],
     note: "Neither is buildable, and that is what makes them useful: every "
-      + "real design sits between them, and the usual working range is "
-      + "R ≈ 1.1 to 1.5 × R_min, where the capital cost of trays and the "
-      + "running cost of reboiler duty trade off against each other.",
+      + "real design sits between them.",
   },
   {
     n: 5,
     title: "And what stops it working",
-    body: "Where the equilibrium curve crosses the diagonal, y* = x: a "
+    body: "Raising R buys stages only while the staircase can still step.  "
+      + "Where the equilibrium curve crosses the diagonal, y* = x: a "
       + "vapour with the same composition as its liquid.  No staircase can "
       + "step past that point, because a step needs the curve and the "
       + "diagonal to be apart.  That is an azeotrope, and the construction "
-      + "failing there is not a numerical problem — it is the physics saying "
+      + "failing there is not a numerical problem: it is the physics saying "
       + "this separation cannot be done by ordinary distillation at this "
-      + "pressure.",
-    note: "The usual answers are to change the pressure (which moves the "
-      + "azeotrope, and sometimes removes it), add an entrainer, or use "
-      + "something other than distillation.  Try ethanol/water in the "
-      + "pair selectors above and watch the staircase run into the wall.",
+      + "pressure.  The usual answers are to change the pressure (which "
+      + "moves the azeotrope, and sometimes removes it), add an entrainer, "
+      + "or use something other than distillation.  Try ethanol/water in "
+      + "the pair selectors above and watch the staircase run into the wall.",
   },
 ];
 
@@ -328,6 +339,13 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
       + "the reboiler sits above the condenser by the pressure drop of every "
       + "tray between them — so its equilibrium curve is different at every "
       + "stage.",
+  },
+  {
+    id: "total-reflux",
+    title: "Total reflux is a limit of the ratio, not of the duty.",
+    body: "R = L/D diverges at total reflux because D goes to zero: with no "
+      + "feed and no draw, the reboiler and the condenser still run at a "
+      + "finite duty.",
   },
   {
     id: "stage-count",

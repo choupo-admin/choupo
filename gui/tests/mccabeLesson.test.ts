@@ -44,8 +44,8 @@ describe("the lesson runs end to end", () => {
     //  is cut, the ordering of the whole EduTools list loses its point.
     const s1 = MCCABE_STEPS[0]!;
     expect(prose(s1.body)).toContain("A flash is one equilibrium stage");
-    expect(prose(s1.note!)).toContain("Horizontal to the curve");
-    expect(prose(s1.note!)).toContain("Vertical to the line");
+    expect(prose(s1.body)).toContain("A horizontal move to the curve");
+    expect(prose(s1.body)).toContain("A vertical move to a line");
   });
 
   it("carries the three lines a column actually has", () => {
@@ -76,7 +76,7 @@ describe("the lesson runs end to end", () => {
     const s4 = MCCABE_STEPS.find((s) => s.n === 4)!;
     expect(s4.body).toContain("Total reflux");
     expect(s4.body).toContain("Minimum reflux");
-    expect(prose(s4.note!)).toContain("1.1 to 1.5");
+    expect(prose(s4.body)).toContain("1.1 to 1.5");
   });
 
   it("explains the azeotrope as physics, not as a failure to converge", () => {
