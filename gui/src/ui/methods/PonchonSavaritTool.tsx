@@ -215,10 +215,19 @@ export function PonchonSavaritTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "Ponchon-Savarit, derived",
     lead: PONCHON_LEAD,
-    question: "The construction McCabe-Thiele is an approximation of: put "
-      + "enthalpy on the vertical axis and the energy balance becomes a point "
-      + "on the diagram, so constant molar overflow can be looked at instead "
-      + "of assumed.",
+    question: "A column's reflux sets its energy bill and, with the trays, "
+      + "its size: too little and the product misses its purity, too much "
+      + "and the plant pays for heat it did not need.  The McCabe-Thiele "
+      + "diagram chooses the reflux without an energy balance, assuming "
+      + "that each mole of vapour condensing on a tray boils exactly one "
+      + "mole of liquid, so the flows stay constant (constant molar "
+      + "overflow).  If that is wrong for your mixture, its reflux and "
+      + "trays are wrong too, and the diagram cannot show it.  You might "
+      + "expect that keeping the energy balance means a heavier "
+      + "calculation.  The question: Ponchon-Savarit, which McCabe-Thiele "
+      + "approximates, puts enthalpy on the vertical axis, and the energy "
+      + "balance becomes a point on the diagram, so constant molar "
+      + "overflow can be looked at instead of assumed.",
     steps: PONCHON_STEPS, quiz: PONCHON_QUIZ, limits: PONCHON_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],
