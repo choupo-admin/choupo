@@ -13911,6 +13911,7 @@
    "src/core/Types.H",
    "src/result/ClosureVariable.H",
    "src/result/UnitProfile.H",
+   "src/solver/BlockTridiagonal.H",
    "src/solver/Convergence.H",
    "src/solver/NewtonND.H",
    "src/solver/NewtonRaphson.H",
@@ -23300,6 +23301,7 @@
    "src/solver/ODE/Jacobian.cpp",
    "src/solver/ODE/Rosenbrock23.cpp",
    "src/solver/ODE/Seulex.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/membrane/transport/PoreNernstPlanck.cpp"
   ],
   "src/solver/Convergence.H": [

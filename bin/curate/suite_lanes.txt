@@ -322,6 +322,8 @@ PRE  | PAR    | bin/curate/check_column_liquid_stability.py        | C538 slice 
 PRE  | PAR    | bin/curate/check_pseudo_transient.py               | C538 P1: builds test/pseudo_transient_check.cpp in a mkdtemp and runs five small column cases from scratch copies, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_column_two_liquid.py                | C538 P3a: builds test/column_stage_split_check.cpp in a mkdtemp and runs column25b (both models) and three stable columns from scratch copies, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_murphree_mesh.py                    | C538 Murphree: runs about thirty small column solves on private copies of shipped cases, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_activity_derivatives.py           | C545: builds test/nrtl_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_psat_derivatives.py               | C545 step 3: builds test/psat_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
 PRE  | ISO    | bin/curate/check_two_liquids.py                    | ISO (private slot tree; measured: writes tutorials/steady/flash/flash17_two_liquids_reactive/converged (+13 more))
 PRE  | ISO    | bin/curate/check_stream_basis.py                   | ISO (private slot tree; measured: writes tutorials/steady/flash/flash18_water_analysis_basis/converged (+12 more))
 PRE  | ISO    | bin/curate/check_aqueous_reconciliation.py         | ISO (private slot tree; measured: writes tutorials/steady/flash/analysis02_weighted_least_squares/converged (+12 more))

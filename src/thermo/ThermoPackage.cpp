@@ -163,6 +163,15 @@ scalar ThermoPackage::Psat(std::size_t i, scalar T_K) const
                               T_K);
 }
 
+scalar ThermoPackage::dlnPsatdT(std::size_t i, scalar T_K) const
+{
+    const auto it = pureFluid_.find(i);
+    return saturationPressureLnSlope(components_.at(i),
+                                     it == pureFluid_.end() ? nullptr
+                                                            : it->second.get(),
+                                     T_K);
+}
+
 bool ThermoPackage::hasSaturationCurve(std::size_t i) const
 {
     return pureFluid_.count(i) > 0 || components_.at(i).hasVaporPressure();

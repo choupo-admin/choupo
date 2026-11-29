@@ -348,6 +348,36 @@ double psat(double T)
 }
 
 // ----------------------------------------------------------------------------
+//  d ln psat / dT of the equation above, closed form (C545 step 3).  With
+//  theta = T + n9/(T - n10), S = sqrt(B^2 - 4AC), x = 2C/(S - B), p = x^4:
+//      d ln p/dT = 4 (x'/x) theta' ,   theta' = 1 - n9/(T - n10)^2 ,
+//      x'/x = C'/C - (S' - B')/(S - B) ,   S' = (B B' - 2 (A' C + A C'))/S ,
+//  the primes on A, B, C being d/d theta of the three quadratics.
+double dlnpsat_dT(double T)
+{
+    if (!(T >= Tmin && T <= Tcrit))
+    {
+        std::ostringstream os;
+        os << "IF97 region 4: dlnpsat_dT(T) called at T = " << T
+           << " K -- the saturation equation is valid for 273.15 K <= T <= "
+              "647.096 K only (no extrapolation)";
+        throw std::runtime_error(os.str());
+    }
+    const double dT  = T - n4[9];
+    const double th  = T + n4[8] / dT;
+    const double dth = 1.0 - n4[8] / (dT * dT);
+    const double A  =        th * th + n4[0] * th + n4[1];
+    const double B  = n4[2] * th * th + n4[3] * th + n4[4];
+    const double C  = n4[5] * th * th + n4[6] * th + n4[7];
+    const double dA = 2.0 * th + n4[0];
+    const double dB = 2.0 * n4[2] * th + n4[3];
+    const double dC = 2.0 * n4[5] * th + n4[6];
+    const double S  = std::sqrt(B * B - 4.0 * A * C);
+    const double dS = (B * dB - 2.0 * (dA * C + A * dC)) / S;
+    return 4.0 * (dC / C - (dS - dB) / (S - B)) * dth;
+}
+
+// ----------------------------------------------------------------------------
 double Tsat(double p)
 {
     if (!(p >= psatTriple && p <= pcrit))

@@ -2132,6 +2132,63 @@ whenever you can.
 \end{intuition}
 
 % ---------------------------------------------------------------------
+\subsection{The slope $\mathrm d\ln\Psat/\mathrm dT$ of each form}\label{sec:psatDerivatives}
+A Newton method on a column stage needs $\partial K_i/\partial T$, and for an
+ideal vapour $\partial\ln K_i/\partial T=\partial\ln\gamma_i/\partial T
++\mathrm d\ln\Psat_i/\mathrm dT$ (\S\ref{sec:meshAnalyticJacobian}).  Each
+vapour-pressure form carries its own closed derivative, in the same home
+that evaluates the value (\code{VaporPressureModel::dlnPsat\_dT},
+\code{PureFluidModel::dlnp\_sat\_dT}, joined by
+\code{saturationPressureLnSlope} exactly as \code{saturationPressure} joins
+the values, \file{src/thermo/pureFluid/SaturationCurve.cpp}):
+\begin{itemize}
+\item \textbf{Antoine}, $\log_{10}P=A-B/(T+C)$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}=\frac{B\ln 10}{(T+C)^2}$.
+\item \textbf{Wagner}, $\ln(P/P_r)=(T_r/T)\,S$, $S=\sum_i a_i\tau^{e_i}$,
+      $\tau=1-T/T_r$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{T_r S}{T^2}-\frac1T\sum_i a_i e_i\tau^{e_i-1}$.
+\item \textbf{Ambrose--Walton}, $\ln P_r=G(\tau)/T_r$,
+      $G=g_0+\omega g_1+\omega^2 g_2$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{G'(\tau)\,T_r+G}{T_c\,T_r^2}$.
+\item \textbf{The continuation} outside $[T_{lo},T_{hi}]$, where
+      $\ln\Psat=\ln P_e+s_e(1/T-1/T_e)$:
+      $\mathrm d\ln\Psat/\mathrm dT=-s_e/T^2$, exact.
+\item \textbf{IF97 region 4} (the saturation line of water).  With
+      $\vartheta=T+n_9/(T-n_{10})$, the three quadratics
+      $A(\vartheta)$, $B(\vartheta)$, $C(\vartheta)$ of the release,
+      $S=\sqrt{B^2-4AC}$ and $p=\bigl[2C/(S-B)\bigr]^4$,
+      \begin{equation}
+      \frac{\mathrm d\ln p}{\mathrm dT}
+      =4\Bigl[\frac{C'}{C}-\frac{S'-B'}{S-B}\Bigr]
+       \Bigl[1-\frac{n_9}{(T-n_{10})^2}\Bigr],\qquad
+      S'=\frac{BB'-2(A'C+AC')}{S},
+      \label{eq:if97-dlnpsat}
+      \end{equation}
+      the primes being derivatives in $\vartheta$.  The Helmholtz route
+      (a Maxwell construction) is \emph{not} used for this slope.
+\item \textbf{A Helmholtz reference equation} (IAPWS-95 and the others in
+      \file{data/standards/parameters/Helmholtz/}): the Clapeyron slope of the
+      equation's own Maxwell solution,
+      $\mathrm dp^{\mathrm{sat}}/\mathrm dT=(s''-s')/(v''-v')$, exact on the
+      converged solution.
+\end{itemize}
+Outside a pure-fluid method's saturation window the value is the record's
+correlation times a constant (the join), so the logarithmic slope there is
+the record's own.  A form with no closed derivative at a temperature (a
+fractional power of $\tau$ exactly at the reducing temperature, or a future
+model that declares none) is differenced locally, fourth order, relative
+step $10^{-4}$, and says so once (\code{[psatSlopeFD]}).
+\emph{Validity:} each slope is the derivative of the value the engine
+returns, including where that value is an announced extrapolation; it claims
+nothing about the physics there.  \emph{Gate:}
+\file{bin/curate/check\_psat\_derivatives.py} compares every record's slope
+with a sixth-order central difference of its value over the record's
+declared range and on both continuations, and the pure-fluid kernels over
+their saturation windows (relative $<10^{-8}$), and fails when a form
+present in the catalogue was not exercised.
+
 \section{Sublimation: the solid-vapour curve and the triple point}\label{ch:sublimation}
 
 \begin{whatyoulllearn}
@@ -6455,6 +6512,56 @@ each cell $j$ and changing its tally. At infinite dilution
 $\ln\gamma_i^\infty$ collapses to a closed expression in the pair
 parameters --- the quantity most sensitive to a fit.
 \end{intuition}
+
+\paragraph{Analytic derivatives of $\ln\gamma$.}\label{sec:nrtlDerivatives}
+A Newton solver (the column MESH, a flash, a stability test) needs
+$\partial\ln\gamma_i/\partial x_j$ and $\partial\ln\gamma_i/\partial T$.
+Finite differences taken outside the model re-evaluate the whole thermodynamic
+package per Jacobian column; the model knows its formula and differentiates
+it.  Write $S_j=\sum_k G_{kj}x_k$, $D_j=\sum_k\tau_{kj}G_{kj}x_k$ and
+$c_j=D_j/S_j$, so that
+$\ln\gamma_i=c_i+\sum_j x_jG_{ij}(\tau_{ij}-c_j)/S_j$.  With \emph{every}
+$x_m$ independent (no sum constraint) one has
+$\partial c_j/\partial x_m=G_{mj}(\tau_{mj}-c_j)/S_j$ and
+\begin{equation}
+ D_{im}\equiv\frac{\partial\ln\gamma_i}{\partial x_m}
+ =\frac{G_{im}(\tau_{im}-c_m)}{S_m}+\frac{G_{mi}(\tau_{mi}-c_i)}{S_i}
+ -\sum_j\frac{x_jG_{ij}G_{mj}}{S_j^{2}}\bigl[(\tau_{ij}-c_j)+(\tau_{mj}-c_j)\bigr].
+ \label{eq:nrtl-dlng-dx}
+\end{equation}
+The interface returns the \emph{mole-number} form
+$M_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ (which depends on $x$ only),
+because it is the form every model satisfies exactly:
+$\sum_ix_iM_{ik}=0$ (Gibbs--Duhem), $M_{ik}=M_{ki}$ ($G^E$ is a state
+function) and $\sum_kx_kM_{ik}=0$ (Euler).  The plain partials of a
+formula as written (for UNIQUAC and Wilson, which are not homogeneous of
+degree $0$ in $x$) would break Gibbs--Duhem by a constant although correct.
+NRTL's $\ln\gamma$ \emph{is} homogeneous of degree $0$, so $M=D$ of
+\eqref{eq:nrtl-dlng-dx} (the row mean $\sum_kx_kD_{ik}$, zero by Euler, is
+subtracted anyway).  Conversions: along a direction $d$ with $\sum d=0$,
+$\mathrm d\ln\gamma_i=\sum_kM_{ik}d_k$; with $x_n=1-\sum_{k<n}x_k$ the
+constrained derivative is $M_{ik}-M_{in}$; at fixed other mole numbers
+$\partial\ln\gamma_i/\partial n_k=M_{ik}/N$.  For the temperature, with
+$\tau'_{ij}=-b_{ij}/T^2$ and $G'_{ij}=-\alpha_{ij}\tau'_{ij}G_{ij}$,
+\begin{align}
+ S'_j&=\sum_kG'_{kj}x_k,\quad
+ D'_j=\sum_k(\tau'_{kj}G_{kj}+\tau_{kj}G'_{kj})x_k,\quad
+ c'_j=\frac{D'_j-c_jS'_j}{S_j},\nonumber\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=c'_i+\sum_jx_j\Bigl[
+ \Bigl(\frac{G'_{ij}}{S_j}-\frac{G_{ij}S'_j}{S_j^2}\Bigr)(\tau_{ij}-c_j)
+ +\frac{G_{ij}(\tau'_{ij}-c'_j)}{S_j}\Bigr].
+ \label{eq:nrtl-dlng-dT}
+\end{align}
+The interface is \code{ActivityModel::lnGammaDerivatives} (convention in
+\file{ActivityModel.H}).  NRTL overrides it with
+\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}; every other model inherits
+the \emph{finite-difference fallback} --- central differences of the model's
+own $\gamma(T,x)$ perturbing the mole numbers, one-sided where $x_j\approx0$ --- announced once per run as
+``finite-difference derivatives for $\langle$model$\rangle$'', so no model
+stops working.  The gate \file{check\_activity\_derivatives} compares the
+analytic derivatives with a fourth-order central difference on 200 random
+$(T,x)$ for a binary, a ternary and two five-component systems, and checks the
+Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
 
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
@@ -12762,6 +12869,39 @@ taken}.  Each branch root is a safeguarded Newton inside its bracket.  A
 branch root that is mechanically stable but not thermally
 ($c_v \le 0$; nitrogen at 120\,K has such a stretch) is refused by name.
 
+The scan is 1201 evaluations of $(\partial p/\partial\delta)_T$ on a fixed
+grid (200 nodes log-spaced from $\delta = 10^{-10}$ to 0.05, 1001 linear to
+4), and a column's hydraulics asks a new temperature for every tray in every
+pass.  When the kernel has already solved an isotherm below $T$ and one
+above it, no more than 1\,K apart, the scan at $T$ reads only the grid
+cells between those two neighbours' crossings, two cells wider on each side,
+and bisects from the same two grid nodes the full scan would have reached:
+the answer is the full scan's, bit for bit, whenever its crossing lies in
+that window.  Three guards send an isotherm to the full scan instead: the
+neighbours' crossings lie more than eight cells apart on either side; the
+slope is not positive at the bottom of the vapour window or at the top of
+the liquid one; a window holds no crossing.  The first guard is there
+because a multiparameter equation can grow a new extremum \emph{outside}
+the old loop, and the first maximum or the last minimum then jumps ---
+nitrogen's $\delta_V$ from 0.924 to 0.482 between 115.75 and 116\,K, its
+$\delta_L$ from 1.200 to 1.449 between 120.25 and 120.5\,K.  What the
+guards cannot see is an extremum born and gone again between two isotherms
+less than 1\,K apart, outside the window: that is the assumption, and it is
+measured, not proven (2026-11-29: the five shipped equations, triple point
+to critical temperature, 32\,000 isotherms each asked in seven orders ---
+sweeps up and down at three spacings and one random order --- 155\,300 of
+the 160\,000 answered by the bounded scan and not one different from the
+full scan in any bit).
+
+A sweep in one direction --- a column's trays, top to bottom --- never finds
+a neighbour ahead of it.  So when $T$ has a neighbour within 1\,K on one
+side only, the full scan this isotherm was going to cost is spent on the
+isotherm 1\,K beyond that neighbour instead, and $T$, now between the two,
+takes the bounded scan: the same one full scan, and every later temperature
+of the sweep inside that kelvin is bounded.  A temperature with no neighbour
+within 1\,K on either side is scanned in full, as before.  The route depends
+on what a run asked earlier; the value does not.
+
 The \textbf{saturation} pressure at $T$ is the Maxwell criterion, equal $p$
 and equal $g$ in the two phases, solved by Newton on $p$ with the
 Gibbs--Duhem slope
@@ -12773,7 +12913,20 @@ safeguarded inside the window $\left(p(\delta_L), p(\delta_V)\right)$ the
 spinodals give.  No ancillary equation is used, not even as a seed.  At
 $(T, p)$ off the saturation curve the stable branch is the one $p_\sigma(T)$
 names (the liquid when $p \ge p_\sigma$); above $T_c$ the isotherm is scanned
-and the lowest $g$ among mechanically stable roots is taken.  The props
+and the lowest $g$ among mechanically stable roots is taken.
+
+Naming the branch does not need $p_\sigma$ itself.  Above $p(\delta_V)$ only
+the liquid root exists and below $p(\delta_L)$ only the vapour one; between
+them $g_L - g_V$ falls monotonically with $p$
+(Eq.~\ref{eq:helmholtz-maxwell}, the slope is negative) and vanishes at
+$p_\sigma$, so its \emph{sign} at $p$ is the side of the line $p$ is on.
+The kernel reads that sign from the two branch roots at $p$ and takes it
+when $|g_L - g_V| > 10^{-9}RT$; closer to the line than that --- the Maxwell
+solve converges to $10^{-15}RT$, so the two can never disagree outside it
+--- the converged $p_\sigma$ answers as before.  A liquid density asked
+well inside the liquid (water on a distillation tray below its own boiling
+point) thus costs two branch roots and no saturation solve; a state on the
+line, or a constituent priced at its saturated liquid, still solves it.  The props
 operation lists every root it found, with its branch.
 
 \subsection{The check-value contract}\label{sec:helmholtz-eos-checks}
@@ -24635,6 +24788,38 @@ balances, normalised by the feed they telescope to.
 
 The simulator's implementation is in
 \file{src/unitOperations/distillation/DistillationColumn.cpp}.
+
+\paragraph{The analytic MESH Jacobian.}\label{sec:meshAnalyticJacobian}
+In the constant-molar-overflow simultaneous MESH the only thermodynamic
+quantity in the residual is the stage K-value, $y_{ji}=K_{ji}(T_j,x_j)x_{ji}$.
+Where the package is gamma--phi with a composition-independent vapour and
+every component volatile, $K_{ji}=\gamma_{ji}(T_j,x_j)\,R_{ji}(T_j,P)$, so
+with the carried unknowns $u_m=x_m$ ($m<n$) and $x_n=1-\sum x_m$
+\begin{equation}
+ \frac{\partial y_i}{\partial x_m}=K_i\,(\delta_{im}-\delta_{in})
+ +y_i\,(M_{im}-M_{in}),\qquad
+ \frac{\partial y_i}{\partial T}=y_i\Bigl(\frac{\partial\ln\gamma_i}{\partial T}
+ +\frac{\mathrm d\ln R_i}{\mathrm dT}\Bigr),
+ \label{eq:mesh-dy}
+\end{equation}
+with $M$ and $\partial\ln\gamma/\partial T$ from the activity model
+(\S\ref{sec:nrtlDerivatives}).  With an ideal vapour and no saturated-vapour
+or Poynting factor, $R_i=\Psat_i(T)/P$ and $\mathrm d\ln R_i/\mathrm dT$ is
+the closed derivative of the record's own vapour-pressure form
+(\S\ref{sec:psatDerivatives}); with a real vapour, where $\phi$ and the
+reference factor also move with $T$, it is a forward difference of the
+temperature factor alone (no activity model inside), and the run says which.
+The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
+the constant-molar-overflow flows as coefficients, so the three block bands of
+the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+decanter columns, Henry solutes, associating or equation-of-state vapours and
+models without analytic derivatives keep the coloured finite differences,
+announced.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
+everywhere (for comparison), \code{jacobian analytic;} refuses where the
+analytic path does not apply.  The first iteration still builds the dense
+finite-difference Jacobian and prints the largest departure of the analytic
+bands from it.
 
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]

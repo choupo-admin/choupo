@@ -1061,6 +1061,11 @@ distillationColumn            // the `simultaneous` MESH model
     maxStepX    0.1;          // largest mole-fraction change per Newton step
     murphreeEfficiency 0.7;   // operation key, every column model (C538): in the MESH rows y_j = y_{j+1} + E (K_j x_j - y_{j+1}) on the trays; reboiler and partial condenser at equilibrium; dense FD Jacobian, announced
     liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; with a decanter condenser too, C538 P3c)
+    jacobian    auto;         // auto (default) | fd | analytic: the MESH Jacobian (C545);
+                              // auto = chain rule on the activity model's analytic
+                              // d ln gamma where the package allows (NRTL, non-reactive,
+                              // gamma-phi, no decanter), else coloured finite differences;
+                              // fd forces the differences; analytic refuses where it cannot apply
     pseudoTransient           // march to the steady state, then the Newton (C538 P1)
     {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
         maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional

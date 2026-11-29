@@ -8820,6 +8820,34 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/mmgate.$$
+    # Activity-model derivative gate (C545): the analytic NRTL d ln gamma/dx and
+    # d ln gamma/dT equal a fourth-order finite difference at random states and
+    # satisfy Euler and Gibbs-Duhem; a wrong derivative would silently degrade
+    # the column MESH's Newton (it converges slower, never fails loudly).
+    if gate_exec "$ROOT/bin/curate/check_activity_derivatives.py" > /tmp/adgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-derivatives-gate" "$(head -1 /tmp/adgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_derivatives.py)\n" "activity-derivatives-gate"
+        cat /tmp/adgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/adgate.$$
+
+    # Vapour-pressure slope gate (C545 step 3): the analytic d ln Psat/dT of
+    # every record's vapour-pressure law, of the IF97 region-4 equation and of
+    # each Helmholtz reference equation equals a sixth-order finite difference
+    # of the value; a wrong slope would silently degrade the column MESH's
+    # chain-rule Jacobian (slower Newton, never a loud failure).
+    if gate_exec "$ROOT/bin/curate/check_psat_derivatives.py" > /tmp/psgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "psat-derivatives-gate" "$(head -1 /tmp/psgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_psat_derivatives.py)\n" "psat-derivatives-gate"
+        cat /tmp/psgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/psgate.$$
 
     # Second-liquid gate: the reactive three-phase answer really carries two
     # liquids, and the activity equality that ties them holds at the answer.

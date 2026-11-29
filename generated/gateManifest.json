@@ -2030,6 +2030,16 @@
       "exit": 0,
       "claim": "check_murphree_mesh: OK -- Wang-Henke vs simultaneous on 3 columns: max |dx| 2.0e-09 at E = 1, 1.7e-09 at E = 0.7; simultaneous x_D at E 0.3/0.5/0.7/0.9/1: 0.8391/0.9100/0.9506/0.9738/0.9813; fullMESH x_D at E 0.3/0.5/0.7/0.9/1: 0.8367/0.9059/0.9459/0.9697/0.9776; witness x_D 0.9459, own-envelope reboiler duty equal to 0.0e+00; two-liquid column converges at E = 0.7 with its convention printed",
       "seconds": 4.1
+    },
+    "check_activity_derivatives": {
+      "exit": 0,
+      "claim": "check_activity_derivatives: OK -- NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (binary: dx 9.6e-10, dT 2.9e-13, Gibbs-Duhem 4.4e-16; ternary: dx 9.0e-08, dT 1.0e-12, Gibbs-Duhem 7.8e-16; five-catalogue: dx 1.6e-08, dT 4.7e-13, Gibbs-Duhem 5.6e-16; five-random: dx 2.9e-08, dT 7.3e-13, Gibbs-Duhem 7.8e-16)",
+      "seconds": 2.1
+    },
+    "check_psat_derivatives": {
+      "exit": 0,
+      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 32 records/768 points 3.3e-12; AmbroseWalton:continued 32 records/203 points 6.3e-13; Antoine 509 records/12216 points 7.0e-12; Antoine:continued 509 records/6108 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 2 records/48 points 1.9e-12; Wagner:continued 2 records/24 points 4.5e-13)",
+      "seconds": 17.6
     }
   }
 }
