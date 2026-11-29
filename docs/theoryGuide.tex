@@ -6574,6 +6574,42 @@ VLLE measurement was available, and the model's three-phase point
 primary measurement (cases \code{vlle06\_benzene\_water\_ll\_298},
 \code{vlle07\_ethanol\_benzene\_water\_azeotrope}).
 
+\paragraph{The two benzene pairs fitted together to public measurements: measured, not promoted.}\label{sec:pairs-benzene-joint}
+The case \code{data/curation/pairs/ethanol-water-benzene} fits ethanol + benzene and
+benzene + water in one problem (\code{kind composite}, \S\ref{sec:fit-composite}) with
+ethanol + water held at the catalogue record.  Evidence, all primary and read at its source:
+bubble temperatures of ethanol + benzene at 101.33\,kPa (Wang et al., 10.1016/j.fluid.2015.09.030,
+19 points, 341--350\,K); the mutual solubility of benzene + water (Jou and Mather,
+10.1021/je034033g, 279--398\,K); and the ternary tie lines at 25\,$^\circ$C of Bancroft and
+Hubard, \emph{J.~Am.\ Chem.\ Soc.}\ 64 (1942) 347, Table~IV (12 lines, weight per cent to 0.1,
+converted with $M=46.069$, $18.015$, $78.114$\,kg/kmol).  The tie lines of Chang and Moulton,
+\emph{Ind.\ Eng.\ Chem.}\ 45 (1953) 2350, Table~VI (10 lines, water by difference) are kept
+beside and not fitted.  Both tables were read from the page images by two independent readers
+whose transcriptions agreed digit for digit.  Free: the four $\tau$ coefficients of each pair;
+$\alpha$ is fixed at 0.30 (ethanol + benzene) and 0.26 (benzene + water).
+The run gives: bubble temperature AAD 0.18\,K, maximum 0.33\,K; mutual solubility AAD
+$1.6\times10^{-4}$ in mole fraction; tie lines AAD 0.28, maximum 0.85 in $\ln(\gamma x)$
+(Chang and Moulton, not fitted: 0.25).  Flashed from the measured layers, the model's ethanol
+distribution (organic over aqueous mole fraction) is 31\,\% high on the most dilute line and
+21 to 72\,\% low on the other eleven, against a band of 30\,\% declared before the fit: the
+model's two-liquid region is too wide towards the plait point.  With either $\alpha$ free the
+tie-line residual falls to 0.12--0.14 and the package acquires a second two-liquid solution
+over part of the triangle between 298 and 345\,K, a third liquid the measurements do not
+show; a composite fit has no stability row, so $\alpha$ was scanned by hand and the values
+above are the best fit found with one, tangent-plane-stable solution at 171 compositions and
+nine temperatures from 298.15 to 345\,K (an outside scan).  Loosening the weight of the
+mutual solubility tenfold and forty-fold did not bring the distribution inside the band.
+The set's ternary heteroazeotrope at 1\,atm is 337.76\,K with a vapour of
+0.265 / 0.197 / 0.539 (ethanol / water / benzene), against 338.0\,K and 0.228 / 0.233 / 0.539
+measured by Young, \emph{J.~Chem.\ Soc., Trans.}\ 81 (1902) 707; condensed at 335\,K that
+vapour splits 0.62 organic, and its aqueous layer holds 0.42 ethanol and 0.12 benzene.
+Because the band was missed the catalogue records are unchanged, and no ethanol-dehydration
+column is shipped: with this set a fixed boil-up relaxation of the 40-stage column (outside
+the engine) ends at 0.967 ethanol in the bottoms with a decanter ``aqueous'' layer of 0.39
+benzene, which is not the process.  What would change the answer is a stability row in the
+fit, a tie-line residual on flashed compositions instead of activities at the measured ones,
+or a model with more freedom than three NRTL pairs with one of them held.
+
 \subsection{Wilson (1964)}\label{sec:wilson}
 
 Simpler in form than NRTL, faster numerically (no $\alpha$, no nested
@@ -35312,7 +35348,7 @@ at specifications that no column can meet (see the design paragraph below) and d
 any start; designed by the balances below and run on a privately fitted pair set it converges, from a
 declared profile in a few Newton iterations and from the default start through retry rung~3
 (\S\ref{sec:column-pseudo-transient}), every stage one liquid by the tangent-plane test.  No
-ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and those records were not examined at a decanter temperature (queued).  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and a joint fit of the two benzene pairs to public tie lines missed its declared band and was not promoted (\S\ref{sec:pairs-benzene-joint}).  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
 and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
 checks only: the closure above, the lever rule recomputed from the published full-precision
 KPIs, mass, element and energy balances.

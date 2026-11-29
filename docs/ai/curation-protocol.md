@@ -109,7 +109,9 @@ For a missing property / pair, the student may:
    binaries plus ternary tie lines), `kind composite` with `blocks ( ... )` fits the union of the named free
    pairs in one problem (witness `tutorials/props/curation/curate16_synthetic_composite_fit`; the
    catalogue tools `pairs_c283.py` / `check_regressed_pairs.py` re-derive ONE pair record and do not
-   re-derive a composite).
+   re-derive a composite).  A composite fit has NO stability row: scan the fitted package for a second
+   two-liquid solution before using it (measured case `data/curation/pairs/ethanol-water-benzene`:
+   real tie lines, band missed, NOT promoted; Theory Guide sec:pairs-benzene-joint).
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,

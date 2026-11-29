@@ -21,19 +21,19 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 700,
-    "regressionChecks": 675,
+    "runnableCases": 703,
+    "regressionChecks": 678,
     "byTier": {
-      "witness": 629,
+      "witness": 632,
       "tutorial": 55,
       "showcase": 16
     }
   },
   "curationTraces": {
-    "cases": 1026,
+    "cases": 1028,
     "regressionChecks": 1025,
     "byOrigin": {
-      "pairs": 850,
+      "pairs": 852,
       "components": 103,
       "batches": 6,
       "electrolytes": 67

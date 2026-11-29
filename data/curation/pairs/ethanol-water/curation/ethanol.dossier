@@ -31,15 +31,15 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ij  -0.86;   // +/- 0.20 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ji  2.29;   // +/- 0.38 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ij  269;   // +/- 68 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ji  -210;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ij  -2.309;   // +/- 0.056 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ji  5.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ij  805;   // +/- 28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ji  -1255;   // +/- 28 (1 sigma, from the fit)
     }
 
     evidence
     {
-        partitionFingerprint  "5a0d992d50b1ce5e";   // frozen before the fit
+        partitionFingerprint  "6af3f2dbcb39b124";   // frozen before the fit
 
         datasets
         (
@@ -198,12 +198,30 @@ properties
             system    "ethanol + water";
             pressure  "77300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+            doi       "10.1016/j.jct.2005.06.018";
+            sha256    "7453c06a028ddd095cf5994612c633831206eca5045cf4cae8d2b0413c92ff28";
+            provenance measured;
+            archiveFile "j.jct.2005.06.018.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethanol + water";
+        }
         );
 
         domain
         {
             coordinate  x1;
-            fit         { min 0.001; max 0.9815; n 255; }
+            fit         { min 0.001; max 0.9815; n 339; }
         }
     }
 
@@ -224,15 +242,15 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ij  -0.78;   // +/- 0.20 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ji  2.18;   // +/- 0.38 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ij  244;   // +/- 67 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ji  -170;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ij  -2.309;   // +/- 0.056 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.a_ji  5.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ij  805;   // +/- 28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-water.b_ji  -1255;   // +/- 28 (1 sigma, from the fit)
     }
 
     evidence
     {
-        partitionFingerprint  "5a0d992d50b1ce5e";   // frozen before the fit
+        partitionFingerprint  "6af3f2dbcb39b124";   // frozen before the fit
 
         datasets
         (
@@ -391,12 +409,30 @@ properties
             system    "ethanol + water";
             pressure  "77300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+            doi       "10.1016/j.jct.2005.06.018";
+            sha256    "7453c06a028ddd095cf5994612c633831206eca5045cf4cae8d2b0413c92ff28";
+            provenance measured;
+            archiveFile "j.jct.2005.06.018.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethanol + water";
+        }
         );
 
         domain
         {
             coordinate  x1;
-            fit         { min 0.001; max 0.9815; n 255; }
+            fit         { min 0.001; max 0.9815; n 339; }
         }
     }
 

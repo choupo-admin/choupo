@@ -147,6 +147,8 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   `tutorials/props/curation/curate15_synthetic_ternary_lle`).
   When two or more pairs of a ternary carry evidence together, fit them jointly with `kind composite`
   (patterns.md; witness `tutorials/props/curation/curate16_synthetic_composite_fit`).
+  Measured example that MISSED its band and was not promoted: `data/curation/pairs/ethanol-water-benzene`
+  (check a fitted ternary for a spurious third liquid; the fit does not).
 
 ## 6. Other fits
 

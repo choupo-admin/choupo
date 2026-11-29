@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1961,
+  "cases": 1966,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -16937,6 +16937,40 @@
    ],
    "hasGolden": true
   },
+  "data/curation/pairs/ethanol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
+  "data/curation/pairs/ethanol-water-benzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
   "data/curation/pairs/ethylAcetate-ethylLactate": {
    "application": "choupoProps",
    "ops": [
@@ -23460,6 +23494,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/curation/curate15_synthetic_ternary_lle": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/curation/curate16_synthetic_composite_fit": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/aminoBuffers01_tris_glycine": {
    "application": "choupoProps",
    "thermo": {
@@ -26258,6 +26320,23 @@
     "formulation": "gammaGamma",
     "activityModels": [
      "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column27_murphree_fullMESH": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
     ]
    },
    "roles": [],
@@ -32609,6 +32688,8 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -32879,6 +32960,8 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
@@ -33113,6 +33196,7 @@
     "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/column25b_two_liquid_stages",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33738,6 +33822,7 @@
     "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/column25b_two_liquid_stages",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -34946,6 +35031,8 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -35193,6 +35280,8 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
     "tutorials/props/molecular/eval_nrtl_catalogue",
     "tutorials/props/molecular/eval_nrtl_pinned",
@@ -36316,6 +36405,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -36772,6 +36862,7 @@
     "tutorials/steady/distillation/column17_exchanger_design",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37797,6 +37888,8 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -38045,6 +38138,8 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/labban2017_dspmde_validation",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
@@ -38805,6 +38900,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
