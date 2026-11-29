@@ -689,7 +689,8 @@ inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
             + fmtG(Tsat, 7) + " K (" + source + "); the declared T differs by "
             + fmtG(T - Tsat, 3) + " K (|ln K| = "
             + fmtG(std::fabs(sp->lnK), 3) + " > " + fmtG(sp->band, 1) + ").";
-        if (cname == "water" && std::fabs(P - 101325.0) < 1.0)
+        if (cname == ThermoPackage::defaultAqueousSolvent()
+            && std::fabs(P - 101325.0) < 1.0)
             msg += "  100 C (373.15 K) is not the boiling point of water at "
                    "1 atm on ITS-90: it is 99.97 C.";
         msg += "  Remedy: drop `T` and keep `P` and `vaporFraction` (or drop "

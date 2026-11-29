@@ -678,10 +678,19 @@ def worst_closure(js: dict, unit: str, ins, outs, nu):
     return worst, where, f_in
 
 
+#  A case carrying `.expect-refusal` is refused by design (bin/runTests holds
+#  that it refuses by name, exit 2): no column closure exists to read.  Named
+#  in the verdict, never silently dropped.
+REFUSED_BY_DESIGN = set()
+
+
 def column_cases(models):
     out = []
     for fs in sorted(ROOT.glob("tutorials/**/system/flowsheetDict")):
         if "distillationColumn" not in fs.read_text():
+            continue
+        if (fs.parent.parent / ".expect-refusal").exists():
+            REFUSED_BY_DESIGN.add(str(fs.parent.parent.relative_to(ROOT)))
             continue
         cols = [c for c in column_units(fs) if c[1] in models]
         if cols:
@@ -1187,7 +1196,11 @@ def main() -> int:
              a7[4]["stage"][0], a7[4]["stage"][1], ", ".join(a8), TINY,
              HUGE, SCALE_TOL,
              ", ".join("%s (%d KPIs, worst %.1e)" % t for t in a9), ORDER_TOL,
-             ", ".join(a10)))
+             ", ".join(a10))
+          + ("  NOT RUN, refused by design (.expect-refusal, held by"
+             " bin/runTests) (%d): %s." % (len(REFUSED_BY_DESIGN),
+                                          " | ".join(sorted(REFUSED_BY_DESIGN)))
+             if REFUSED_BY_DESIGN else ""))
     return 0
 
 
