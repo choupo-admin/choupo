@@ -6549,6 +6549,54 @@ Section~\ref{sec:pair-span} checks, and the record's \code{validation} belongs
 to the preferred set only.  The numbers of different sets are never mixed: a set is used whole.
 The contract is held by a probe in the gate \code{check\_record\_form} (arm \code{pair-sets}), which turns a temporary copy of a catalogue record into two sets and checks the selection, the printing and the refusal; no shipped tutorial carries a made-up set.
 
+\subsubsection{Extended NRTL with a ternary term (Connemann, Keil; M\"uller and Marquardt, 1997)}\label{sec:nrtl-ternary}
+
+Some ternary systems --- ethanol/water/cyclohexane is the one Choupo
+carries --- are represented poorly by binary parameters alone.  The
+extended form of Connemann et al.\ (1990) and Keil et al.\ (1994), as
+printed in the appendix of M\"uller and Marquardt \cite{MullerMarquardt1997}
+(eq.\ 4, p.\ 5418), lets each interaction parameter depend on composition:
+\begin{equation}\label{eq:nrtl-ternary-tau}
+   \tau'_{ij} \;=\; \frac{g_{ij}-g_{jj} + \sum_{k\ne i,j} x_k\,\Delta g_{ijk}}{RT},
+   \qquad G'_{ij}=\exp(-\alpha_{ij}\tau'_{ij}),
+\end{equation}
+with $\Gex/RT$ the \emph{same} NRTL sum \eqref{eq:nrtl-GE} written with
+$\tau'$ and $G'$.  In Choupo's binary form $\tau_{ij}=a_{ij}+b_{ij}/T$,
+so the paper's $(g_{ij}-g_{jj})/R$ is $b_{ij}$ with $a_{ij}=0$.
+
+\paragraph{Activity coefficients.}  Because $\tau'$ depends on the mole
+numbers $n_m$, $\ln\gamma_l$ is \emph{not} the plain NRTL expression with
+$\tau'$ inserted; it is the exact derivative of $n\Gex/RT$.  With
+$S_i=\sum_j\tau'_{ji}G'_{ji}n_j$, $D_i=\sum_k G'_{ki}n_k$ and
+$n\Gex/RT=\sum_i n_iS_i/D_i$ (evaluated at $N=\sum n=1$, $x=n$):
+\begin{align}
+ \ln\gamma_l &= \frac{S_l}{D_l}+\sum_i x_i\,\frac{S_i'D_i-S_iD_i'}{D_i^2},\\
+ \frac{\partial\tau'_{ji}}{\partial n_l} &= \frac{\Delta g_{jil}-\sum_m x_m\Delta g_{jim}}{RT},\\
+ S_i' &= \tau'_{li}G'_{li}+\sum_j x_jG'_{ji}\bigl(1-\alpha_{ji}\tau'_{ji}\bigr)\frac{\partial\tau'_{ji}}{\partial n_l},\\
+ D_i' &= G'_{li}-\sum_k x_k\,\alpha_{ki}G'_{ki}\,\frac{\partial\tau'_{ki}}{\partial n_l}.
+\end{align}
+With every $\Delta g_{ijk}=0$ these reduce term by term to the plain
+NRTL $\ln\gamma$; in the code the plain path is taken whenever no
+\texttt{ternaryTerms} entry is declared, so every existing case is
+byte-identical.
+
+\paragraph{Declaration.}  The $\Delta g_{ijk}$ (J/mol) are carried by the
+case, never by the catalogue, as \texttt{ternaryTerms ( \{ i ethanol; j water;
+k cyclohexane; dg 5789.98; \} )} inside the \texttt{activityModel} block, one
+entry per ordered $(i,j;k)$.  Six entries cover a ternary; an unlisted triple
+is zero.
+
+\paragraph{Validity and proof.}  The parameters hold only for the system and
+temperature they were fitted to (Table~4 of the paper: $p(x,T)$ at 333.1~K);
+elsewhere the form interpolates, it does not predict.  Implemented in
+\file{src/thermo/activityCoefficient/NRTL.cpp} (\texttt{gammaTernary});
+\file{test/nrtl\_ternary\_check.cpp} holds the analytic $\ln\gamma$ to the
+finite difference of $n\Gex/RT$ and to the Gibbs--Duhem identity.  The witness
+case \file{tutorials/props/scan/nrtl\_ternary\_mueller1997} carries the paper's
+Tables~3 and~4 as two named sets of each pair record (\texttt{vle333},
+\texttt{lle298}); Table~3 is plain NRTL (no ternary term).  The paper prints no
+number of its own model (Fig.~2 is graphical), so nothing printed is reproduced.
+
 \subsection{Wilson (1964)}\label{sec:wilson}
 
 Simpler in form than NRTL, faster numerically (no $\alpha$, no nested
@@ -37877,6 +37925,9 @@ Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
 
+\bibitem{MullerMarquardt1997} M\"uller, D., \& Marquardt, W., ``Experimental Verification of
+  Multiple Steady States in Heterogeneous Azeotropic Distillation,'' \emph{Ind.\ Eng.\ Chem.\ Res.}
+  \textbf{36}, 5410--5418 (1997), Appendix, Tables~3--4.
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.

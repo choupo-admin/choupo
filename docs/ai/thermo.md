@@ -166,6 +166,12 @@ would need the same `sets` / `preferred` reader at ITS loader (the one place it
 reads `parameters`).  The contract is held by a probe in `bin/curate/check_record_form.py` (arm
 `pair-sets`) on a temporary copy of a catalogue record; no shipped tutorial carries a made-up set.
 
+EXTENDED NRTL (ternary term).  `activityModel { model NRTL; ... ternaryTerms ( { i ethanol; j water; k cyclohexane; dg 5789.98; } ... ); }`
+(`dg` in J/mol, case-carried, never in the catalogue) makes tau'_ij = tau_ij + sum_k x_k dg_ijk/(RT) inside the
+same NRTL G^E/RT sum (Muller & Marquardt 1997 Appendix eq. 4); ln gamma is the exact derivative of n G^E/RT.  Absent =
+plain NRTL, byte-identical.  Witness `tutorials/props/scan/nrtl_ternary_mueller1997` (also the shipped case that carries two named
+pair sets, `vle333` and `lle298`); Theory Guide `sec:nrtl-ternary`.
+
 Every declared file is loaded and verified at assembly — a
 declared-but-missing file REFUSES loudly, naming the entry to add.
 

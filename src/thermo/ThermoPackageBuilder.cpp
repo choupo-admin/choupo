@@ -2398,16 +2398,21 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
         // An unknown key here would be a silently-dropped declaration
         // -- refuse.
         for (const auto& k : am->keys())
-            if (k != "model" && k != "source" && k != "binaryParameters")
+            if (k != "model" && k != "source" && k != "binaryParameters"
+                && k != "ternaryTerms")
                 throw std::runtime_error("thermophysicalPropertySystem:"
                     " activityModel key '" + k + "' is not part of the"
-                    " grammar (have: model / source / binaryParameters"
+                    " grammar (have: model / source / binaryParameters / ternaryTerms"
                     + std::string(k == "pairs"
                         ? "; pairs are declared as binaryParameters"
                           " { <i>-<j> {...} }"
                         : "") + ").");
         if (am->found("source"))
             activityDict->insert("source", am->entryValue("source"));
+        //  The extended NRTL's case-carried ternary terms (Delta g_ijk), passed
+        //  verbatim to the model, which alone reads them.
+        if (am->found("ternaryTerms"))
+            activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
         if (am->found("binaryParameters"))
         {
             const fs::path repoRoot =
@@ -2608,6 +2613,8 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
     {
         auto activityDict = std::make_shared<Dictionary>("activity");
         activityDict->insert("model", am->lookupWord("model"));
+        if (am->found("ternaryTerms"))
+            activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
         if (!am->found("binaryParameters")) return activityDict;
         auto bp = am->subDict("binaryParameters");
         std::vector<DictPtr> pairDicts;

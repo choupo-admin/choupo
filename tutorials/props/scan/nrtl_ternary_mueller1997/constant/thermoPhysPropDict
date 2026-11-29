@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- ethanol / water / cyclohexane, gamma-phi, EXTENDED NRTL.
+
+  WHAT IT IS.  The activity model Mueller & Marquardt (1997, Ind. Eng. Chem.
+  Res. 36, 5410) use for the VLLE of their azeotropic column, as printed in
+  their Appendix: standard NRTL with the interaction parameter made linear in
+  the third component's mole fraction,
+      tau'_ij = ( g_ij - g_jj + sum_k x_k dg_ijk ) / RT,   (eq. 4, p. 5418)
+  parameters of Table 4 (p. 5418), fitted by Keil et al. (1994) to p(x,T) data
+  at 333.1 K.  `b_ij` below is (g_ij - g_jj)/R in kelvin (R = 8.314462618),
+  from the J/mol the table prints; alpha is the table's.  The six `dg` are
+  J/mol, case-carried (never in data/standards).  Ideal-gas vapour, the
+  catalogue's pure-component records.
+
+  The catalogue has NO ethanol-cyclohexane or water-cyclohexane pair and its
+  ethanol-water pair is a different fit: this case carries the paper's own
+  three pairs as records in constant/parameters/NRTL/, each with TWO named
+  sets -- vle333 (Table 4, the preferred set, read here) and lle298 (Table 3,
+  plain NRTL fitted to the LLE at 298.15 K, the decanter), which the `lle`
+  operation of system/propsDict selects with `set lle298;` through its own
+  `thermo {}` override.  The ternary terms are NOT pair data: they live
+  here, in the case.
+
+  Direction (Table 4 reading): pair (1,2) ethanol/water: b_ij(ethanol->water)
+  = (g12-g22)/R = 241.824/R, b_ji = (g21-g11)/R = 4634.91/R; (1,3)
+  ethanol/cyclohexane: 3663.26/R and (g31-g11) 5966.76/R; (2,3)
+  water/cyclohexane: 36767.0/R and (g32-g22) 14036.3/R.
+  dg123 5789.98 -> tau'_12 (x_cyclohexane); dg132 2573.26 -> tau'_13
+  (x_water); dg231 17804.3 -> tau'_23 (x_ethanol); dg213 -9645.53 -> tau'_21
+  (x_cyclohexane); dg312 -6122.53 -> tau'_31 (x_water); dg321 151.907 ->
+  tau'_32 (x_ethanol).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( ethanol water cyclohexane );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water { }
+                ethanol-cyclohexane { }
+                water-cyclohexane { }
+            }
+            ternaryTerms
+            (
+                { i ethanol;     j water;       k cyclohexane; dg  5789.98; }   // dg123
+                { i ethanol;     j cyclohexane; k water;       dg  2573.26; }   // dg132
+                { i water;       j cyclohexane; k ethanol;     dg 17804.3;  }   // dg231
+                { i water;       j ethanol;     k cyclohexane; dg -9645.53; }   // dg213
+                { i cyclohexane; j ethanol;     k water;       dg -6122.53; }   // dg312
+                { i cyclohexane; j water;       k ethanol;     dg   151.907; }  // dg321
+            );
+        }
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
