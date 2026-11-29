@@ -26180,7 +26180,7 @@
     "valve"
    ],
    "unitModels": [
-    "simultaneous"
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaPhi",
