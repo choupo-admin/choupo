@@ -1,0 +1,119 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column23_extractive_ethanol_water_glycol / flowsheetDict
+  =========================================================
+
+  WHAT IT IS.  Extractive distillation of the ethanol/water azeotrope with a
+  heavy solvent, ethylene glycol (EG): extractive column, solvent recovery
+  column, the recovered EG cooled and mixed with a make-up stream, and returned
+  to the top of the extractive column (a declared tear, Wegstein, solverDict).
+
+  THE PROBLEM.  Ethanol/water forms a minimum-boiling azeotrope (x_ethanol
+  0.885 on this NRTL record, 0.894 measured at 1 atm; column03 shows the
+  ceiling).  Same extractive column with NO solvent, 40 stages, 75 kmol/h of
+  distillate: x_D(ethanol) 0.8714 at R = 3 and 0.8827 at R = 6, creeping up on
+  the azeotrope and never past it (measured in a scratch run of this column
+  with the glycol flow set to 0.001 kmol/h, not pinned).  With 120 kmol/h of
+  EG fed three stages from the top, at R = 3 and the same 75 kmol/h, the
+  distillate is 0.9937: the glycol drags the water down the column.
+
+  FEED / SPECIFICATION.  100 kmol/h, 85/15 ethanol/water, liquid at 345 K,
+  1.01325 bar (just on the ethanol side of the azeotrope).  Product spec:
+  ethanol above the azeotrope, here x_D(ethanol) = 0.9986 (mole fraction, run).
+  The distillate rate of the extractive column (84.5 kmol/h) and of the
+  recovery column (16 kmol/h) are the specifications; their sum is 100.5, the
+  feed (100) plus the make-up (0.5).  THAT SUM IS THE EG BALANCE: the make-up
+  is a fixed stream, so the two distillate rates must leave exactly what
+  enters, otherwise the glycol inventory has no steady state (the first
+  attempt used 15 kmol/h and the tear grew by 0.5 kmol/h every Wegstein
+  iteration, never converging: the loop is ill-posed, not slow).  The glycol
+  that leaves is the 0.5 kmol/h in the water product (3.1 mol %).
+
+  EXTRACTIVE COLUMN.  40 stages, R = 1.5, 1.01325 bar, `model simultaneous`
+  (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2387 kW,
+  reboiler 2877 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
+  condenser -578 kW, reboiler 791 kW; the bottoms are 100 % EG at 470.5 K.
+  SOLVENT COOLER: a `phaseChanger` with `outletT 360 K` (the duty, -676 kW, is
+  the result; Choupo's heater takes a duty, so the temperature specification
+  is the phaseChanger's, as the acetone plant's vaporiser does).
+
+  READ THE RUN, NOT THE NAMES.  Both columns announce, on the first pass of
+  every recycle iteration, that the MESH did not converge from the default
+  seed and was re-solved from the thermodynamic profile (the same equations);
+  the announcement is the engine's convergence aid, never silent.  Recycle:
+  converged in 3 Wegstein iterations.  Closures printed by the run: mass
+  100.000 %, worst element 0.0000 %, plant-boundary first law residual
+  3.6e-12 kW.  The columns' own energy closures are BY CONSTRUCTION (the
+  reboiler is the remainder) and are announced as not verified: CMO columns
+  solve no stage energy balance, and the reboiler's envelope on the CMO
+  traffic differs from the plug's by 10-30 % (the approximation, declared).
+
+  WHAT IT DOES NOT CLAIM.  The glycol/ethanol and glycol/water pairs are
+  Choupo's auto-promoted regressed NRTL records (reviewStatus autoPromoted,
+  no human review; ethanol/EG grade `warning`); the EG vapour-pressure
+  Antoine window is 433-647 K and the case evaluates it down to 298 K
+  (announced by the run as extrapolated; EG is non-volatile there).  The
+  vapour is ideal.  The solvent ratio (EG/feed 1.2 molar, about 1.8 by mass)
+  was set by a scratch sweep for the purity, not by an economic optimum; the
+  effect of the glycol on this regressed pair was judged only by the
+  column runs above; a stage-by-stage solvent fraction was not scanned.  No published stream table is reproduced; the scheme
+  is the textbook one: Seader, Henley & Roper, Separation Process Principles, 4th ed. (Wiley 2016), Sec. 11.2 Extractive Distillation, p. 332 (location read from the table of contents of ~/Choupo-Literature; no number of theirs is reproduced here).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        M1;
+        type        mixer;
+        inputs      ( makeup  solventRecycle );
+        outputs     ( solvent );
+    }
+    {
+        name        extractiveColumn;
+        type        distillationColumn;
+        model       simultaneous;
+        inputs      ( feed  solvent );
+        outputs     ( ethanolProduct  bottoms1 );
+        operation
+        {
+            nStages 40;
+            refluxRatio 1.5;
+            distillateRate 84.5 kmol/h;
+            P              1.01325 bar;
+            feeds
+            (
+                { stream solvent; stage 3;  }
+                { stream feed;    stage 28; }
+            );
+        }
+    }
+    {
+        name        recoveryColumn;
+        type        distillationColumn;
+        model       simultaneous;
+        in          bottoms1;
+        outputs     ( waterProduct  glycolBottoms );
+        operation
+        {
+            nStages 20;
+            feedStage 10;
+            refluxRatio 2.0;
+            distillateRate 16 kmol/h;
+            P              1.01325 bar;
+        }
+    }
+    {
+        name        solventCooler;
+        type        phaseChanger;
+        in          glycolBottoms;
+        outputs     ( solventRecycle );
+        operation   { outletT 360 K;  P 1.01325 bar; }
+    }
+);
