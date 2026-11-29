@@ -22,9 +22,10 @@ the run is not converged.
 ## The remedy
 
 A column that carries two liquids on a stage is not built yet (C538
-slice B).  A condensate that splits belongs in a decanter (an
-`isothermalFlash` with `phaseSet LL`, see `vlle01_waterButanol`).  Choose a
-specification whose stage liquids stay outside the gap, or wait for slice B.
+slice B).  A condensate that splits belongs in the overhead decanter
+(`condenser { type decanter; T <K>; reflux organic; }`, witness
+`column26_butanol_water_decanter`).  Choose a specification whose stage
+liquids stay outside the gap, or wait for slice B.
 
 ## The data
 

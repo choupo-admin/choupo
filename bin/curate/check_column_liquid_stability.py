@@ -17,7 +17,11 @@ RUNS it and asserts the refusal:
 and the mirror, so an engine that refused everything could not pass:
 
   3. `column01_benzene_toluene` (ideal liquid) must RUN and publish tpdMin
-     >= -1e-9 with 0 unstable stages and the `tpd` profile.
+     >= -1e-9 with 0 unstable stages and the `tpd` profile;
+  4. (C538 B4) `column26_butanol_water_decanter` must solve with decanterLLclosure
+     < 1e-9, and the same case with a total condenser must be refused naming the
+     overhead condensate and `type decanter` (defect: a total condenser publishing
+     a two-liquid overhead as one liquid).
 """
 import re
 import subprocess
@@ -110,6 +114,28 @@ else:
         bad.append(f"{STABLE.name}: tpdMin / stagesUnstable not published")
     elif float(mt.group(1)) < -1.0e-9 or float(mu.group(1)) != 0.0:
         bad.append(f"{STABLE.name}: an ideal liquid reads tpdMin {mt.group(1)}, {mu.group(1)} unstable")
+
+#  ---- 4. the decanter (C538 B4): the SAME column with a declared decanter solves, prints
+#  the liquid-liquid closure below 1e-9 and a split; with a TOTAL condenser the heteroazeotropic
+#  top is refused naming the decanter.
+DEC = ROOT / "tutorials/steady/distillation/column26_butanol_water_decanter"
+rcd, outd = run(DEC)
+if rcd != 0:
+    bad.append(f"{DEC.name}: exited {rcd} -- the declared decanter must solve")
+else:
+    mc = re.search(r'"decanterLLclosure": (\S+?)[,\s}]', outd)
+    ms = re.search(r'"decanterSplit": (\S+?)[,\s}]', outd)
+    if not mc or not ms:
+        bad.append(f"{DEC.name}: decanterLLclosure / decanterSplit not published")
+    elif float(mc.group(1)) > 1.0e-9 or float(ms.group(1)) != 1.0:
+        bad.append(f"{DEC.name}: decanter closure {mc.group(1)} (limit 1e-9) or no split ({ms.group(1)})")
+with gatekit.probe_copy(DEC) as dst:
+    fd = dst / "system/flowsheetDict"
+    fd.write_text(re.sub(r"condenser\s*\{[^}]*\}", "condenser { type total; }", fd.read_text()))
+    rct, outt = gatekit.run(SOLVE, dst, timeout=600)
+if rct == 0 or "overhead condensate" not in outt or "type decanter" not in outt:
+    bad.append("column26 with a TOTAL condenser: expected the refusal naming the overhead condensate and "
+               f"`type decanter`, got rc {rct}: {outt.strip().splitlines()[-1][:160] if outt.strip() else '(no output)'}")
 
 if bad:
     print("column-liquid-stability: FAILED")

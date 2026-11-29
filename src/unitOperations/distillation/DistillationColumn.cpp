@@ -69,6 +69,7 @@ License
 #include <stdexcept>
 #include <vector>
 #include "thermo/activityCoefficient/ActivityModel.H"
+#include "unitOperations/distillation/ColumnDecanter.H"
 
 namespace Choupo {
 
@@ -139,7 +140,12 @@ const char* const kStageOneDrawRemedy =
 //  one more tray under Wang-Henke than under the MESH.  Declared in the
 //  condenser's own block, beside its utility:
 //      operation { condenser { type total|partial;  utility coolingWater; } }
-enum class CondenserType { total, partial };
+//    decanter  (C538 B4) a total condenser whose condensate is cooled to a
+//            declared T and split into two liquids by the flash's own LL
+//            kernel; the reflux is one liquid (or a declared mix), the
+//            distillate the rest.  `condenser { type decanter; T 313 K;
+//            reflux organic; }`  (ColumnDecanter.H; simultaneous and fullMESH).
+enum class CondenserType { total, partial, decanter };
 
 CondenserType readCondenserType(const DictPtr&     operDict,
                                 const std::string& unit,
@@ -164,10 +170,10 @@ CondenserType readCondenserType(const DictPtr&     operDict,
             declared = true;
         }
     }
-    if (word != "total" && word != "partial")
+    if (word != "total" && word != "partial" && word != "decanter")
         throw std::runtime_error("DistillationColumn '" + unit + "': "
             + registryRefusal::message("condenser type", word,
-                {"total", "partial"}, "Accepted"));
+                {"total", "partial", "decanter"}, "Accepted"));
 
     //  A DEFAULT THAT IS USED IS ANNOUNCED, once per column per process (a
     //  recycle or a sweep solves the column many times); a declared type
@@ -185,7 +191,8 @@ CondenserType readCondenserType(const DictPtr&     operDict,
                          " condenser above stage 1 is not one of them, and the"
                          " reflux and the distillate leave it at x_D = y_1.\n";
     }
-    return word == "partial" ? CondenserType::partial : CondenserType::total;
+    return word == "partial" ? CondenserType::partial
+         : word == "decanter" ? CondenserType::decanter : CondenserType::total;
 }
 
 //  THE CONDENSER DUTY HAS ONE HOME FOR EVERY METHOD (C123), because the
@@ -294,6 +301,10 @@ struct CondenserTop
     scalar  T2    = 0.0;   // partial: stage 2 temperature
     scalar  L1    = 0.0;   // partial: the reflux, the liquid leaving stage 1
     sVector x1;            // partial: its composition
+    bool    decanter = false;   // decanter (C538 B4): the condensate is split at Tdec
+    scalar  Lr    = 0.0;        // decanter: the reflux flow
+    sVector xR;                 // decanter: the reflux composition
+    sVector xDist;              // decanter: the distillate composition
     //  total, when the distillate is NOT a declared liquid (its bubble point
     //  was not solved): the distillate's enthalpy [kW] priced on the state
     //  the stream CARRIES, so the condenser condenses only the reflux it
@@ -442,6 +453,10 @@ scalar condenserDuty(const ColumnEnthalpy& h, CondenserType condenser,
         return -( t.Vin * h.hV(t.y2, t.T2)
                 - t.L1  * h.hL(t.x1, t.T1)
                 - t.D   * h.hV(t.yD, t.T1));
+    if (t.decanter)       //  the liquids leave at the decanter T: reflux and distillate
+        return -( t.Vtop * h.hV(t.yD, t.T1)
+                - t.Lr * h.hL(t.xR, t.Tcond)
+                - t.D  * h.hL(t.xDist, t.Tcond));
     if (t.distillateCarried)
         return -( t.Vtop * h.hV(t.yD, t.T1)
                 - (t.Vtop - t.D) * h.hL(t.yD, t.Tcond)
@@ -1671,6 +1686,10 @@ int DistillationColumn::solveModel(const DictPtr& dict,
             + std::to_string(Nint) + ").  Raise nStages or lower feedStage.");
 
     const CondenserType condenser = readCondenserType(operDict, dict->name(), verbosity);
+    if (condenser == CondenserType::decanter)
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { type decanter; }`"
+            " is built for `model simultaneous;` and `model fullMESH;` only (%s)."
+            "  Use one of those, or `type total` and a `splitter` after the distillate.");
     const bool partialCond = (condenser == CondenserType::partial);
     if (partialCond && NFint == 1)
         throw std::runtime_error("DistillationColumn '" + dict->name()
@@ -2437,7 +2456,9 @@ int DistillationColumn::solveForRecovery(const DictPtr& dict,
     const scalar Pc = operDict->lookupScalarOrDefault("P", 0.0, Dims::pressure);
     //  The condenser type too: read (and refused, if misspelled) here on the
     //  case's own dict, for the same reason as the geometry above.
-    (void)readCondenserType(operDict, dict->name(), verbosity);
+    if (readCondenserType(operDict, dict->name(), verbosity) == CondenserType::decanter)
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { type decanter; }`"
+            " is built for `model simultaneous;` and `model fullMESH;` only (not the rate-based column).");
     if (nFd < 2 || nFd > nSt)
         throw std::runtime_error("DistillationColumn: feedStage " +
             std::to_string(nFd) + " is outside 2.." + std::to_string(nSt) +
@@ -2705,6 +2726,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool hasBu = operDict->found("boilupRatio");
     const bool specBoil = hasBr || hasBu;
     const CondenserType condenser = readCondenserType(operDict, dict->name(), verbosity);
+    const bool decant = (condenser == CondenserType::decanter);
+    columnDecanter::Spec decSpec;
+    if (decant) decSpec = columnDecanter::read(operDict->subDict("condenser"), dict->name());
     if (operDict->found("refluxTemperature"))
         throw std::runtime_error("DistillationColumn '" + dict->name()
             + "': `refluxTemperature` (subcooled reflux) is read by `model"
@@ -3393,6 +3417,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  to converge under it, and the other four took 13-60 iterations where
     //  the feed scale takes 5-20 on all but stripper02.
     const scalar balanceScale = 1.0 / totFeed;     // totFeed > Bf > 0 (above)
+    //  THE DECANTER'S REFLUX (C538 B4): the condensate (the vapour y_1 leaving
+    //  stage 1, flow C) is split at the decanter T by the flash's own LL kernel
+    //  and the reflux Lr is drawn from the declared liquid.  A trial the liquid
+    //  cannot supply is continued by the other liquid (continuous residual); the
+    //  converged column that stands on it is refused by name below.
+    auto decanterReflux = [&](const sVector& yv, scalar C, scalar Lr)
+    {
+        sVector yy = yv;
+        scalar sy = 0.0;
+        for (auto& v : yy) { v = std::max<scalar>(v, 0.0); sy += v; }
+        if (sy > 0.0) for (auto& v : yy) v /= sy;
+        return columnDecanter::split(thermo, decSpec, P, yy, C, Lr);
+    };
     if (verbosity >= 2)
     {
         std::ostringstream f;                      // leave std::cout's format as found
@@ -3644,10 +3681,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 else
                     xi = u[N*nv + ext];                    // equilibrium: a free unknown
             }
+            sVector xRdec;                                   // decanter: the reflux composition
+            if (j == 0 && decant)
+                xRdec = decanterReflux(y[0], (R + 1.0) * D, R * D).xReflux;
             for (std::size_t i = 0; i + 1 < n; ++i) {       // M_{j,i}  (out − in − generation)
                 scalar m;
                 if (j == 0)                                  // stage 1 (see readCondenserType)
+                {
                     m = L[0]*x[0][i] + D*y[0][i] - V[1]*y[1][i];
+                    if (decant) m += R*D*(y[0][i] - xRdec[i]);   // the reflux is not x_D
+                }
                 else if (j == N-1)                           // partial reboiler
                     m = V[N-1]*y[N-1][i] + Bf*x[N-1][i]
                         + Udraw[N-1]*x[N-1][i] + Wdraw[N-1]*y[N-1][i]
@@ -4414,10 +4457,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 : (totFeed + sumNuAll*xiSum - Dd - totDrawF);
             for (std::size_t j = 0; j < N; ++j) {
                 const scalar xij = xiOf(j);
+                sVector xRdecF;                                  // decanter: the reflux composition
+                if (j == 0 && decant)
+                    xRdecF = decanterReflux(ys[0], (R + 1.0) * D, R * D).xReflux;
                 for (std::size_t i = 0; i + 1 < n; ++i) {        // component balances
                     scalar m;
                     if (j == 0)
+                    {
                         m = Ls[0]*xs[0][i] + Dd*ys[0][i] - Vs[1]*ys[1][i];
+                        if (decant) m += R*D*(ys[0][i] - xRdecF[i]);   // the reflux is not x_D
+                    }
                     else if (j == N-1)
                         m = Vs[N-1]*ys[N-1][i] + Ls[N-1]*xs[N-1][i]
                             + Udraw[N-1]*xs[N-1][i] + Wdraw[N-1]*ys[N-1][i]
@@ -4455,6 +4504,14 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     sVector yD = ys[0];
                     { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
                       if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
+                    if (decant)       //  the reflux leaves the decanter at ITS temperature
+                    {
+                        g[j*mv + n+1] = energyScale * (
+                              R*D*hL(xRdecF, decSpec.T) + Vs[1]*hV(ys[1], Ts[1])
+                            - Ls[0]*hL(xs[0], Ts[0]) - Vs[0]*hV(ys[0], Ts[0]));
+                    }
+                    else
+                    {
                     //  C245 3c: the reflux temperature is an INNER bubble
                     //  point.  Its verdict was dropped, so a trial whose
                     //  bubble point did not converge fed an arbitrary T into
@@ -4470,6 +4527,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     g[j*mv + n+1] = energyScale * (
                           R*D*hL(yD, Treflux) + Vs[1]*hV(ys[1], Ts[1])
                         - Ls[0]*hL(xs[0], Ts[0]) - Vs[0]*hV(ys[0], Ts[0]));
+                    }
                 }
                 else if (j == N-1)
                     g[j*mv + n+1] = (Ls[N-1] - BfF) * balanceScale; // bottoms spec
@@ -4972,6 +5030,31 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
     produced_.clear();
     ProcessStream dStream = makeDistillate(thermo, xD, D, P, T[0], condenser);
+    //  THE DECANTER (C538 B4): the condensate xD is split at the decanter T; the
+    //  reflux actually returned is the declared liquid, and the distillate is
+    //  what is left of the condensate, a liquid at the decanter temperature.
+    columnDecanter::Result decRes;
+    sVector xDist = xD;
+    scalar  decC  = (R + 1.0) * D;
+    if (decant)
+    {
+        decRes = decanterReflux(xD, decC, R * D);
+        if (!decRes.feasible)
+        {
+            const std::string msg = "DistillationColumn '" + dict->name() + "': decanter: " + decRes.why;
+            std::cerr << msg << "\n";
+            AdvisoryLog::instance().add("model", "error", "distillationColumn", msg);
+            return 1;
+        }
+        for (std::size_t i = 0; i < n; ++i)
+            xDist[i] = (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
+        dStream.z           = xDist;
+        dStream.T           = decSpec.T;
+        dStream.vf          = 0.0;
+        dStream.phasePinned = true;
+        if (verbosity >= 1)
+            columnDecanter::print(thermo, decSpec, P, decRes, decC, R * D, D, xDist);
+    }
     produced_.push_back(dStream);
     ProcessStream bStream;
     bStream.name = "bottoms"; bStream.F = Bf; bStream.T = T[N-1]; bStream.P = P;
@@ -5097,6 +5180,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             top.distillateCarried = true;
             top.Hdist = Hdist;
         }
+        if (decant)
+        {
+            top.decanter = true;  top.Lr = R * D;
+            top.xR = decRes.xReflux;  top.xDist = xDist;
+        }
         if (partialCond)
         {
             top.Vin = V[1];
@@ -5146,6 +5234,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const scalar dH = Hout - Hin;
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = dH - Q_cond;
+        if (decant)
+        {
+            kpis_["decanterT_K"]        = decSpec.T;
+            kpis_["decanterSplit"]      = decRes.split ? 1.0 : 0.0;
+            kpis_["decanterLLclosure"]  = columnDecanter::closure(thermo, decSpec.T, decRes);
+            kpis_["decanterOrganicFraction"] = decRes.wOrg;
+        }
 
         //  THE PLUG IS NOT EVIDENCE (C174): the reboiler's own envelope on
         //  the solver's stage traffic, feed by feed on its stage priced by
@@ -6498,7 +6593,33 @@ int DistillationColumn::solve(const DictPtr& dict,
     scalar P = 0.0;
     if (operDict->found("P")) P = operDict->lookupScalar("P", Dims::pressure);
     else if (dict->found("feed")) P = dict->subDict("feed")->lookupScalar("P", Dims::pressure);
-    return columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_);
+    //  The stage liquids first (the message that names the stage), then the overhead
+    //  condensate of a total condenser (the message that names the decanter).
+    if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_) != 0)
+        return 1;
+    if (readCondenserType(operDict, dict->name(), 0) == CondenserType::total
+        && !produced_.empty() && profile_.xAxis == "stage")
+    {
+        //  The condensate of a total condenser is y_1 at the distillate's bubble point.
+        const std::size_t nn = thermo.n();
+        sVector xc(nn, 0.0);
+        bool ok = true;
+        scalar sc = 0.0;
+        for (std::size_t i = 0; i < nn && ok; ++i)
+        {
+            const auto it = profile_.columns.find("y_" + thermo.comp(i).name());
+            if (it == profile_.columns.end() || it->second.empty()) ok = false;
+            else { xc[i] = std::max<scalar>(it->second[0], 0.0); sc += xc[i]; }
+        }
+        if (ok && sc > 0.0 && produced_[0].T > 0.0)
+        {
+            for (auto& v : xc) v /= sc;
+            if (columnLiquidStability::checkCondensate(dict->name(), thermo, P / 1.0e5,
+                                                       produced_[0].T, xc) != 0)
+                return 1;
+        }
+    }
+    return 0;
 }
 
 } // namespace Choupo

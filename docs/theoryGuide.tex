@@ -35078,7 +35078,8 @@ lowers the Gibbs energy of the stage.
 \item $\mathrm{tm}_{\min} < -10^{-3}$: the run is \emph{not converged} (exit 1).
   The message names the stage, $T$, $P$, $\mathbf{x}$, the trial liquid and
   $\mathrm{tm}$, and the remedy: a column carrying two liquids on a stage is not
-  built yet, and a condensate that splits belongs in a decanter.
+  built yet, and a condensate that splits belongs in the overhead decanter
+  (section~\ref{sec:column-decanter}).
 \item $-10^{-3} \le \mathrm{tm}_{\min} < 0$: a printed advisory (a stage at the
   edge of a gap); the run stands.
 \item otherwise the stage is stable and nothing changes.  Values within
@@ -35101,6 +35102,59 @@ and \texttt{column20\_mtbe\_kinetic\_mesh}, whose stages 10--14 carry a
 methanol-rich second liquid (stage~10, 325.22~K, 7~bar, $\mathrm{tm} = -0.0164$).
 Tangent-plane stability per stage follows Michelsen (1982) and its use in
 column calculations (Cairns and Furzer, 1990; Higler et al., 2004).
+\end{pitfall}
+
+\subsection{The overhead decanter: a condensate that splits into two liquids}\label{sec:column-decanter}
+
+A heteroazeotropic overhead (water with 1-butanol, with a higher alcohol or an
+ester) condenses into two liquids.  A total condenser that returns it as one
+liquid is refused by the tangent-plane test of
+section~\ref{sec:column-liquid-stability} applied to the condensate; the remedy
+that is built is the decanter,
+\begin{verbatim}
+condenser { type decanter; T 313.15 K; reflux organic; }   // or aqueous, or ( fOrg fAq )
+\end{verbatim}
+for \texttt{model simultaneous;} and \texttt{model fullMESH;} with the
+\texttt{refluxRatio}/\texttt{distillateRate} pair.  The package declares two
+named liquid phases and a vapour (\texttt{formulation gammaGamma}).
+
+\paragraph{Equations as implemented.}  The condensate is the vapour leaving
+stage~1, of normalised composition $\mathbf{y}_1$ and flow $C=(R+1)D$.  It is
+cooled to the decanter temperature $T_d$ at the column-top pressure and split by
+the liquid--liquid flash's own kernel (Michelsen decision, Gibbs minimisation,
+equal-activity Newton polish; one home, not a copy):
+\begin{equation}
+  \ln\!\left(\gamma_i^{\mathrm{I}}x_i^{\mathrm{I}}\right)=\ln\!\left(\gamma_i^{\mathrm{II}}x_i^{\mathrm{II}}\right),\qquad
+  \mathbf{y}_1=(1-\beta)\,\mathbf{x}^{\mathrm{I}}+\beta\,\mathbf{x}^{\mathrm{II}} .
+  \label{eq:column-decanter-split}
+\end{equation}
+The aqueous liquid is the one richer in the component named \texttt{water}.  The
+reflux $L_r=RD$ is taken from the declared liquid (a pair $(f_{\mathrm{org}},f_{\mathrm{aq}})$ gives the
+share drawn from each), so its composition is $\mathbf{x}_R=f_{\mathrm{org}}\mathbf{x}^{\mathrm{org}}+f_{\mathrm{aq}}\mathbf{x}^{\mathrm{aq}}$, and the distillate is what is left,
+\begin{equation}
+  D\,\mathbf{x}_D=C\,\mathbf{y}_1-L_r\,\mathbf{x}_R .
+\end{equation}
+The top-tray balance becomes
+$L_1x_{1,i}+(R{+}1)D\,y_{1,i}-R D\,x_{R,i}-V_2y_{2,i}=0$ (the old row plus
+$RD\,(y_{1,i}-x_{R,i})$, zero when $\mathbf{x}_R=\mathbf{y}_1$), and under the full MESH
+the tray-1 energy row takes the reflux enthalpy $h^L(\mathbf{x}_R,T_d)$.  The condenser
+duty is $-(V_{\mathrm{top}}h^V(\mathbf{y}_1)-L_rh^L(\mathbf{x}_R,T_d)-Dh^L(\mathbf{x}_D,T_d))$, so it
+includes the subcooling to $T_d$.  A condensate that is one liquid at $T_d$ behaves as a
+total condenser (announced).  The run prints the decanter block: $T_d$, $P$, both
+liquids and their fractions, which liquid refluxes, the surplus of it that leaves with the
+distillate, and the closure $\max_i|\ln(\gamma x)^{\mathrm{I}}_i-\ln(\gamma x)^{\mathrm{II}}_i|$
+(KPI \texttt{decanterLLclosure}).
+
+\begin{pitfall}
+If the declared liquid is less than $RD$ the converged column is refused by name: the
+reflux ratio is a specification, not a result, and the decanter cannot return more of a
+layer than the condensate holds.  On a Newton trial the shortfall is made up by the other
+liquid so the residual stays continuous.  The distillate is published as one liquid at
+$T_d$; when a surplus of the organic layer leaves with it that stream is really two
+liquids, priced as one mixed liquid.  A split of the \emph{stage} liquids, a decanter on a
+partial condenser, and Wang--Henke or rate-based columns are not built.  Witness:
+\texttt{column26\_butanol\_water\_decanter}; no published target, logic checks only (the
+closure above, the lever rule, mass, element and energy balances).
 \end{pitfall}
 
 \subsection{A starting profile from the package's own equilibrium, and the retry that uses it}\label{sec:column-thermo-seed}

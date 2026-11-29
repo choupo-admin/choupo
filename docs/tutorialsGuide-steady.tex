@@ -2233,9 +2233,50 @@ water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the u
 \end{tutnarrative}
 \tutreadme{Water + 1-butanol (50/50, 100 kmol/h feed at 340 K, 1 atm) in a 15-stage column: feed on stage 8, R = 3, distillate 50 kmol/h, model simultaneous;, UNIQUAC liquid with an ideal-gas vapour. This case is refused on purpose (.expect-nonconvergence): the run exits 1 and says why.}
 \tutreadme{The column solves vapour and one liquid on every stage. Water and 1-butanol are partially miscible, so on the upper stages the liquid the column converged to lies inside the miscibility gap. After the model converges, the Michelsen tangent-plane test (the same code the liquid-liquid flash uses) is run on every stage liquid. Here it reads, at the stage it names, stage 7: T = 367.42 K, x(water) = 0.8194, x(1-butanol) = 0.1806, with a second liquid of composition water 0.9831 lowering the Gibbs energy: tm = -0.0245 (below -1e-3 means a liquid phase is missing). Stages 1-12 are affected. The temperatures, K-values and duties of those stages would be those of a liquid that cannot exist, so the run is not converged.}
-\tutreadme{A column that carries two liquids on a stage is not built yet (C538 slice B). A condensate that splits belongs in a decanter (an isothermalFlash with phaseSet LL, see vlle01\_waterButanol). Choose a specification whose stage liquids stay outside the gap, or wait for slice B.}
+\tutreadme{A column that carries two liquids on a stage is not built yet (C538 slice B). A condensate that splits belongs in the overhead decanter (condenser \{ type decanter; T <K>; reflux organic; \}, witness column26\_butanol\_water\_decanter). Choose a specification whose stage liquids stay outside the gap, or wait for slice B.}
 \tutreadme{The UNIQUAC pair is the case's own record in constant/parameters/UNIQUAC/: Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, doi 10.1016/j.fluid.2009.06.013, Table 2, p. 73 (the liquid-liquid fit, valid 273-363 K), the same record as vlle01\_waterButanol. A fit made to vapour-liquid data alone may show no gap at all; this one is fitted to the liquid-liquid equilibrium, which is why it predicts the split.}
 \tutreadme{The sweep skips a refusal marker, so bin/curate/check\_column\_liquid\_stability.py runs this case and asserts the message (stage, T, x, trial liquid, tm below -1e-3, the remedy), and cross-checks the refused stage against the liquid-liquid flash: two codes, one verdict.}
+
+\clearpage
+\tutentry{column26\_butanol\_water\_decanter}{tutorials/steady/distillation/column26\_butanol\_water\_decanter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column26) at (0.0,-0.0) {\textbf{column26}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column26.west)+(-1.05,0.00)$) -- ($(column26.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column26.east)+(0,-0.17)$) -- ($(column26.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column26.east)+(0,0.17)$) -- ($(column26.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water + 1-butanol column with an overhead decanter on the heteroazeotrope (C538 B4)}
+\begin{tutnarrative}
+wet 1-butanol dried in ONE column whose overhead is the water + 1-butanol HETEROAZEOTROPE, split in a decanter (C538 B4). The classic arrangement: the butanol-rich layer is refluxed, the water-rich layer leaves; dry butanol is the bottoms.
+
+`condenser \{ type decanter; T 313.15 K; reflux organic; \}` cools the condensate to 313.15 K at the column-top pressure and splits it with the flash's own liquid-liquid kernel (one home). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Wet 1-butanol (30 kmol/h water + 70 kmol/h 1-butanol, 100 kmol/h, 370 K, 1 atm) in a 10-stage column, model simultaneous;, feed on stage 5, R = 1.5, distillate 29 kmol/h. UNIQUAC liquid, ideal-gas vapour, the liquid-liquid fit of the water + 1-butanol pair (constant/parameters/UNIQUAC/, Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, Table 2).}
+\tutreadme{Water + 1-butanol is a heteroazeotrope: the overhead vapour condenses into two liquids. A total condenser that returns it as ONE liquid is refused (the condensate is tested like a stage liquid, see column25\_refused\_two\_liquids). The remedy is the decanter:}
+\tutreadme{The condensate (the vapour leaving stage 1) is cooled to 313.15 K at the column-top pressure and split by the same liquid-liquid kernel the flash uses (phaseSet LL: tangent-plane decision, Gibbs minimisation, equal-activity Newton polish). The butanol-rich layer is the reflux, the water-rich layer leaves as the distillate; the bottoms are dry butanol.}
+\tutreadme{The run prints the decanter block: both liquids, the fraction of the condensate that is each, which liquid refluxes, the distillate, and the liquid-liquid closure max .}
+\tutreadme{The column keeps its two specifications (R, D). The reflux flow R D is drawn from the declared liquid (organic, aqueous, or reflux ( fOrg fAq ); the fractions of the reflux taken from each); what is not refluxed is the distillate. So if the condensate holds less of that liquid than R D, the converged column is refused by name (the decanter cannot supply the reflux), and on a Newton trial the shortfall is made up by the other liquid so that the residual stays continuous. Here the organic layer is 60.8 \% of the 72.5 kmol/h condensate, 44.1 kmol/h, and 43.5 kmol/h return: 0.59 kmol/h of organic liquid leave with the distillate (printed as the "surplus"). The same column under model fullMESH; solves with an energy-consistent top vapour that is richer in water, so the organic layer is smaller and R = 1.5 is refused there; a lower reflux ratio (0.7 was run) converges under both.}
+\tutreadme{A condensate that is one liquid at the decanter temperature behaves as a total condenser (announced). The condenser duty includes the subcooling to the decanter temperature, and the reflux enters the top tray at that temperature.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0197222222222}
+\goldrow{stream}{bottoms}{T}{389.398341034}
+\goldrow{stream}{distillate}{F}{0.00805555555556}
+\goldrow{stream}{distillate}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column26}{B}{0.0197222222222}
+\goldrow{kpi}{column26}{D}{0.00805555555556}
+\goldrow{kpi}{column26}{Q\_condenser\_kW}{-990.080640026}
+\goldrow{kpi}{column26}{Q\_reboiler\_kW}{1021.00490327}
+\goldrow{kpi}{column26}{Q\_reboiler\_ownEnvelope\_kW}{947.95433049}
+\goldrow{kpi}{column26}{R}{1.5}
+\goldrow{kpi}{column26}{T\_bottom}{389.398341034}
+\goldrow{kpi}{column26}{T\_top}{371.575146302}
+\goldmore{26}
+\end{tutgolden}
 
 \clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}

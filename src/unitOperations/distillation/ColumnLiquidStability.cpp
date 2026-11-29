@@ -185,7 +185,39 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     for (std::size_t j = 0; j < N; ++j)
         if (tpd[j] < tmTol) m << " " << (j + 1);
     m << ") are those of a liquid that cannot exist.  A column carrying two liquids on a stage is"
-         " not built yet (C538 slice B); a condensate that splits belongs in a decanter.";
+         " not built yet (C538 slice B).  (An overhead condensate that splits is the decanter's:"
+         " `condenser { type decanter; T <K>; reflux organic; }`.)";
+    std::cerr << m.str() << "\n";
+    AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+    return 1;
+}
+
+
+int checkCondensate(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                    scalar T_cond, const sVector& xD)
+{
+    if (thermo.n() < 2 || thermo.hasReactiveEquilibrium()) return 0;
+    if (const char* sw = std::getenv("CHOUPO_COLUMN_STABILITY"))
+        if (std::string(sw) == "off") return 0;
+    const auto liq = thermo.phasesOfType("liquid");
+    if (liq.empty()) return 0;
+    constexpr scalar tmTol = -1.0e-3;
+    solver::StabilityStarts st;
+    st.binaryMidpoints = true;
+    solver::StabilityResult r;
+    try { r = solver::michelsenTPD(thermo.phase(liq[0]), T_cond, P_bar, xD, tmTol, 100, 1.0e-6, st); }
+    catch (const std::exception&) { return 0; }
+    if (!(r.tmMin < tmTol)) return 0;
+    std::ostringstream m;
+    m << std::setprecision(5);
+    m << "distillationColumn '" << unitName << "': the overhead condensate (T = " << T_cond
+      << " K, P = " << P_bar << " bar, x = " << fmtX(xD, thermo) << ") is unstable as ONE liquid:"
+         " a second liquid of composition y = (" << fmtX(r.trialY, thermo) << ") lowers the Gibbs"
+         " energy, tm = " << r.tmMin << " (Michelsen tangent-plane distance).  A total condenser"
+         " returns it as one liquid, so the reflux and the distillate are those of a liquid that"
+         " cannot exist.  This is a heteroazeotropic top: declare the decanter that splits it,"
+         " `condenser { type decanter; T <K>; reflux organic|aqueous; }` (needs two named liquid"
+         " phases in thermoPhysPropDict).";
     std::cerr << m.str() << "\n";
     AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
     return 1;
