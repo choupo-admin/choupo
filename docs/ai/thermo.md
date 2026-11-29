@@ -326,6 +326,17 @@ never fake a liquid root), so it is never a legal liquid slot.  No
 near-critical splits will be off).  SRK/PR read each component's `Tc`, `Pc`,
 `omega` — no model-specific data files.
 
+**Analytic d ln phi for the cubics (C545, the phi side).**  `EquationOfState`
+carries `lnPhiDerivatives(T, P, y, liquidRoot, M, dT, dP)` with `M_ik = N d ln
+phi_i/d n_k` (the degree-0 mole-number form, the same as the gamma side) and
+`hasAnalyticPhiDerivatives()`.  SRK and PR with the one-fluid rule (Soave, PR78
+or Mathias-Copeman alpha, kij, volume translation, both roots, the pseudo-root)
+answer analytically; MHV1/MHV2 and every other model inherit a central
+finite-difference default (mole numbers perturbed), announced once per run as
+`finite-difference phi derivatives for <model>`.  Nothing calls it yet: the
+column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;
+gate `check_phi_derivatives`.
+
 **The cubic's alpha function (C408 slice 0, opt-in).**  The default is Soave
 for `SRK` and the PR78 slope for `PengRobinson`, one curve in omega for every
 fluid; with the records' own Tc, Pc, omega it misses the normal-boiling

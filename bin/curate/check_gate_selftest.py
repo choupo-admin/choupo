@@ -433,6 +433,27 @@ SABOTAGES += [
 
 SOURCE_SABOTAGES = [
     {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/implicit-step-IB",
+        "file": "src/thermo/equationOfState/CubicEoS.cpp",
+        "find": "    const scalar IB  = Z / den;",
+        "replace": "    const scalar IB  = 0.0;",
+        "why": "C545 design sabotage `cubicIB`: the d I/dB term of the cubic's d ln phi "
+               "dropped.  Every derivative of every state is then wrong; the finite "
+               "difference arm, Gibbs-Duhem, symmetry and both sum identities must fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/beta-T-dropped",
+        "file": "src/thermo/equationOfState/CubicEoS.cpp",
+        "find": "    direction(-B / T, mx.betaT, zero, mx.betabarT, dlnphi_dT);",
+        "replace": "    direction(-B / T, 0.0, zero, mx.betabarT, dlnphi_dT);",
+        "why": "C545 design sabotage `cubicBetaT`: d beta/dT dropped in the temperature "
+               "direction, i.e. a wrong dZ/dT.  The sum identity sum x dlnphi/dT = "
+               "-H^R/RT^2 is BLIND to it (G^R/RT is stationary in Z); only the "
+               "per-component finite difference of the gate can fail.",
+    },
+    {
         "gate": "check_density_pilot.py",
         "kind": "source/unit-keeps-its-own-number",
         "file": "src/unitOperations/rotating/Pump.cpp",

@@ -192,6 +192,22 @@ public:
     bool    vapourRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const override;
     bool    liquidRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const override;
 
+    //  ANALYTIC d ln phi (C545; Theory Guide sec:cubicPhiDerivatives; the
+    //  convention and identities are in EquationOfState.H).  One body for both
+    //  roots, the pseudo-root included (analytic through the spinodal relation
+    //  beta = h(u)).  Available when the mixing rule has second partials (the
+    //  one-fluid rule); an excess-Gibbs rule keeps the finite-difference
+    //  default.  Covers SRK and PR, the Soave / PR78 and Mathias-Copeman
+    //  alpha, kij and the volume translation.
+    bool hasAnalyticPhiDerivatives() const override
+    {
+        return rule_->hasSecondPartials();
+    }
+    void lnPhiDerivatives(scalar T_K, scalar P_Pa, const sVector& y,
+                          bool liquidRoot, sVector& dlnphi_dn,
+                          sVector& dlnphi_dT,
+                          sVector& dlnphi_dP) const override;
+
     scalar  H_residual(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  S_residual(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  H_residualLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;

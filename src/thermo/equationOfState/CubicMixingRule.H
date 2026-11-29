@@ -107,6 +107,7 @@ Description
 #include <functional>
 #include <map>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -137,6 +138,13 @@ public:
         std::vector<scalar> X;      // betabar_i/beta              (partials)
         //  The pair matrix of the one-fluid rule (ledger); empty otherwise.
         std::vector<std::vector<scalar>> aij;
+        //  SECOND PARTIALS (C545), filled by mixSecond only, at the NORMALISED
+        //  composition.  betabarK[i*n + k] = N d betabar_i / d n_k (symmetric,
+        //  sum_k y_k betabarK[i,k] = 0); betabarT[i] = d betabar_i/dT at fixed
+        //  composition; betaT = d beta/dT, beta = a/(b R T).
+        std::vector<scalar> betabarK;
+        std::vector<scalar> betabarT;
+        scalar              betaT = 0.0;
     };
 
     virtual ~CubicMixingRule() = default;
@@ -146,6 +154,21 @@ public:
     //                always fills dadT, its cost being nil.
     virtual void mix(scalar T, const sVector& y, const Pure& pure,
                      Mixed& out, bool partials, bool temperature) const = 0;
+
+    //  THE SECOND PARTIALS the analytic d ln phi needs (C545).  A rule that
+    //  has them says so and fills, besides everything `mix` fills with
+    //  partials and temperature, Mixed::betabarK, betabarT and betaT.  `y`
+    //  MUST be normalised (the one-fluid rule's a and b are not degree 0 in a
+    //  raw y).  The one-fluid rule has them; the excess-Gibbs rules are the
+    //  next slice and answer false, so a cubic on them keeps the
+    //  finite-difference default of EquationOfState::lnPhiDerivatives.
+    virtual bool hasSecondPartials() const { return false; }
+    virtual void mixSecond(scalar /*T*/, const sVector& /*y*/,
+                           const Pure& /*pure*/, Mixed& /*out*/) const
+    {
+        throw std::runtime_error("CubicMixingRule '" + name()
+            + "': no analytic second partials");
+    }
 
     //  The grammar's word.
     virtual const std::string& name() const = 0;

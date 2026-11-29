@@ -12095,6 +12095,122 @@ the rule to be an interpolation of its fit; pairs inside their fitted span
 which is the point of the rule and also its risk); the Huron--Vidal,
 Wong--Sandler and PSRK members of the family are later slices.
 
+\subsection{Analytic derivatives of $\ln\varphi$ for the cubics}\label{sec:cubicPhiDerivatives}
+% Written 2026-11-29 against src/thermo/equationOfState/CubicEoS.cpp
+% (lnPhiDerivatives), CubicMixingRule.cpp (VanDerWaalsOneFluid::mixSecond),
+% EquationOfState.H / .cpp (the interface and its finite-difference default)
+% and DEV.md 4c C545; the gate is bin/curate/check_phi_derivatives.py.
+
+A Newton solver on a column, a flash or a stability test needs
+$\partial\ln\varphi_i/\partial x_k$, $\partial\ln\varphi_i/\partial T$ and
+$\partial\ln\varphi_i/\partial P$, not only $\ln\varphi_i$.  The base class
+\code{EquationOfState} offers them through \code{lnPhiDerivatives}, with a
+finite-difference default for every model and an analytic override where the
+model supplies one; \code{hasAnalyticPhiDerivatives()} says which a caller gets.
+The cubics (SRK and PR, Soave, PR78 and Mathias--Copeman alpha, the
+one-fluid rule with $k_{ij}$, a volume translation, both roots and the
+pseudo-root) have the override; the excess-Gibbs rules MHV1 and MHV2 keep the
+default until their own slice.
+
+\paragraph{The convention.}  The interface returns the mole-number form
+\begin{equation}
+   M_{ik} \;=\; N\left(\frac{\partial\ln\varphi_i}{\partial n_k}\right)_{T,P,n_{j\neq k}}\,,
+   \label{eq:cpd-M}
+\end{equation}
+the derivative of the degree-0 homogeneous form
+$\ln\varphi_i(T,P,\mathbf x/\sum x)$ with each $x_k$ independent, evaluated at
+$\sum x=1$.  It is the only well-posed form: the engine's own $\varphi$ is
+\emph{not} degree 0 in a raw $\mathbf y$ (the one-fluid $a$ and $b$ of
+Eq.~\eqref{eq:cmr-vdw} are not normalised), and a finite difference that
+perturbed a raw $y_k$ would return a different matrix.  Its properties, all held
+by the gate at both roots, are
+\begin{align}
+   \sum_i x_i M_{ik} &= 0 \quad\text{(Gibbs--Duhem)},\qquad M_{ik}=M_{ki},\qquad
+   \sum_k x_k M_{ik}=0,\nonumber\\
+   \sum_i x_i\frac{\partial\ln\varphi_i}{\partial P} &= \frac{Z-1}{P}\,,\qquad
+   \sum_i x_i\frac{\partial\ln\varphi_i}{\partial T} = -\frac{H^R}{\Rgas T^2}\,,
+   \label{eq:cpd-identities}
+\end{align}
+and per component $\partial\ln\varphi_i/\partial T=-\bar H^R_i/(\Rgas T^2)$,
+$\partial\ln\varphi_i/\partial P=\bar V_i/(\Rgas T)-1/P$.
+
+\paragraph{The derivation.}  With $\beta=a/(b\Rgas T)$, $\bar\beta_i=\partial(n\beta)/\partial n_i$,
+$B=bP/\Rgas T$, $A=\beta B$ and $I=\ln[(Z+\sigma B)/(Z+\epsilon B)]/(\sigma-\epsilon)$,
+\begin{equation}
+   \ln\varphi_i=\frac{b_i}{b}(Z-1)-\ln(Z-B)-\bar\beta_i I-\frac{c_iP}{\Rgas T}\,,
+   \label{eq:cpd-lnphi}
+\end{equation}
+($b$ is linear in $\mathbf x$ under every rule of the engine, so $\bar b_i=b_i$; $c_i$ is the
+volume shift, zero when no translation is declared).  The root enters through
+$f(Z;A,B)=Z^3+c_2Z^2+c_1Z+c_0=0$, differentiated implicitly:
+\begin{align}
+   f_Z&=3Z^2+2c_2Z+c_1,\qquad f_A=Z-B,\nonumber\\
+   f_B&=(\epsilon+\sigma-1)Z^2+[2\epsilon\sigma B-(\epsilon+\sigma)(2B+1)]Z-[\epsilon\sigma(3B^2+2B)+A],\nonumber\\
+   Z_A&=-f_A/f_Z,\qquad Z_B=-f_B/f_Z,
+   \label{eq:cpd-implicit}
+\end{align}
+and for any parameter $\theta$, $\mathrm dZ=Z_A\,\mathrm dA+Z_B\,\mathrm dB$,
+$\mathrm dA=\beta\,\mathrm dB+B\,\mathrm d\beta$.  With
+$I_Z=-B/[(Z+\sigma B)(Z+\epsilon B)]$ and $I_B=Z/[(Z+\sigma B)(Z+\epsilon B)]$,
+\begin{equation}
+   \mathrm d\ln\varphi_i=\mathrm d\!\left(\frac{b_i}{b}\right)(Z-1)+\frac{b_i}{b}\mathrm dZ
+   -\frac{\mathrm dZ-\mathrm dB}{Z-B}-I\,\mathrm d\bar\beta_i-\bar\beta_i\,(I_Z\,\mathrm dZ+I_B\,\mathrm dB)
+   -\mathrm d\!\left(\frac{c_iP}{\Rgas T}\right).
+   \label{eq:cpd-differential}
+\end{equation}
+The three directions differ only in their inputs:
+\begin{center}
+\begin{tabular}{lcccc}
+ $\theta$ & $\mathrm dB$ & $\mathrm d\beta$ & $\mathrm d(b_i/b)$ & $\mathrm d\bar\beta_i$\\\hline
+ $x_k$ ($n\,\mathrm d/\mathrm dn_k$) & $B(b_k-b)/b$ & $\bar\beta_k-\beta$ & $-b_i(b_k-b)/b^2$ & $\bar\beta_{ik}$\\
+ $T$ & $-B/T$ & $\beta_T$ & $0$ & $\bar\beta_{i,T}$\\
+ $P$ & $B/P$ & $0$ & $0$ & $0$
+\end{tabular}
+\end{center}
+and the translation adds $+c_iP/(\Rgas T^2)$ to the $T$ derivative and $-c_i/(\Rgas T)$ to the
+$P$ derivative.  The one-fluid rule supplies the second partials,
+with $S_i=\sum_j x_j a_{ij}$, $a_{ij}=(1-k_{ij})|s_i||s_j|$ and $a_T=\sum\sum x_ix_j\,\partial a_{ij}/\partial T$:
+\begin{align}
+   \bar\beta_{ik}&=\frac{1}{\Rgas T}\Big[\frac{2a_{ik}}{b}-\frac{2(S_ib_k+S_kb_i)}{b^2}+\frac{2a\,b_ib_k}{b^3}\Big],\nonumber\\
+   \beta_T&=\frac{a_T-a/T}{b\Rgas T},\qquad
+   \bar\beta_{i,T}=\frac{1}{\Rgas T}\Big[\frac{2S_{i,T}}{b}-\frac{a_Tb_i}{b^2}\Big]-\frac{\bar\beta_i}{T}.
+   \label{eq:cpd-vdw}
+\end{align}
+Only the first $T$-derivative of the signed root $s_i$ enters, so the Soave, PR78 and
+Mathias--Copeman alphas share these lines and the alpha minimum ($s_i=0$) is finite.
+
+\paragraph{The pseudo-root.}  When the requested phase has no root, the engine returns
+$Z=B\,u_s$ with $u_s$ the spinodal volume of that phase, $\beta=h(u)$,
+$h(u)=(u+\epsilon)^2(u+\sigma)^2/[(2u+\epsilon+\sigma)(u-1)^2]$.  The same
+Eq.~\eqref{eq:cpd-differential} holds with
+\begin{equation}
+   h'(u)=h(u)\Big[\tfrac{2}{u+\epsilon}+\tfrac{2}{u+\sigma}-\tfrac{2}{2u+\epsilon+\sigma}-\tfrac{2}{u-1}\Big],\quad
+   Z_A=\frac1{h'(u)},\quad Z_B=u-\frac{\beta}{h'(u)}.
+   \label{eq:cpd-pseudo}
+\end{equation}
+No identity of Eq.~\eqref{eq:cpd-identities} holds there ($Z$ is not a root of the pressure
+equation, so $\ln\varphi$ is the derivative of no Gibbs energy); the derivative itself is
+exact for the engine's value and discontinuous at the spinodal.
+
+\paragraph{What the checks can and cannot see.}  The sum identities of
+Eq.~\eqref{eq:cpd-identities} are \emph{blind to an error in the implicit step}:
+$\sum x_i\ln\varphi_i=G^R/\Rgas T$ is stationary in $Z$ at a root, so a wrong
+$\mathrm dZ$ cancels in the sum.  Gibbs--Duhem and the symmetry are blind to any error that
+respects homogeneity.  A deliberately wrong $\mathrm d\beta/\mathrm dT$ in the temperature
+direction passes both sum identities and fails only the per-component finite difference, which
+is why the gate holds both arms.
+
+\begin{tutoriallink}
+Implementation: \code{CubicEoS::lnPhiDerivatives}, \code{VanDerWaalsOneFluid::mixSecond},
+\code{EquationOfState::lnPhiDerivatives} (the finite-difference default, announced once per
+model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
+\emph{Thermodynamic Models}, 2nd ed.\ (2007), Ch.~4 (the derivatives of $\ln\varphi_i$ of a cubic
+in $n$, $T$, $P$); the pseudo-root relation is this code's.
+\end{tutoriallink}
+
+\paragraph{Validity.}  SRK and PR with the one-fluid rule; MHV1 and MHV2 use the
+finite-difference default; no temperature-dependent $k_{ij}$ (the engine has none).
+
 \subsection{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture}\label{sec:mixture-envelope}
 % Written 2026-11-15 against src/propertyOps/PhaseEnvelope.{H,cpp} (the
 % pressure march, BubblePoint::compute and DewPoint::compute, the
