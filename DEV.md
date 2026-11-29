@@ -5820,6 +5820,12 @@ accepts today, and that is a policy call.
 > (e.g. the NRTL pair of a column: T-x-y/x-y points from the case's constant/experiments, the model curve, the deviation),
 > as a figure and table in the reports and the GUI.  The props-case piece exists (evidence01_methanol_water_points).
 
+> **C542. THE TERNARY TRAJECTORY IN THE CASE (Vitor, 2026-11-29: 'I always found that diagram mysterious').**  A
+> postDict-requested view draws the ternary triangle (residue curves and boundaries from the existing residue-curves
+> machinery), the column's stage profile as a trajectory on it, the feed mixing lines, and the decanter tie-line
+> jumping the boundary -- the picture that explains WHY the azeotrope breaks.  Demonstrable on column23/24 now; on the
+> Young plant when benzene-water exists.  Short design first; only on request, like C541.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
