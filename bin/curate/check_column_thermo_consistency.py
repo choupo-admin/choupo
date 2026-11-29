@@ -241,19 +241,31 @@ def lsq2(rows):
 
     Returns u, w, the 2-norm of the residual, and the smallest singular value
     of the 2-column matrix -- the conditioning that says how well the
-    published state DETERMINES (u, w)."""
-    saa = sum(a * a for a, b, c in rows)
-    sab = sum(a * b for a, b, c in rows)
-    sbb = sum(b * b for a, b, c in rows)
-    sac = sum(a * c for a, b, c in rows)
-    sbc = sum(b * c for a, b, c in rows)
-    det = saa * sbb - sab * sab
-    u = (sac * sbb - sab * sbc) / det
-    w = (saa * sbc - sab * sac) / det
+    published state DETERMINES (u, w).
+
+    Solved by a QR factorisation (Gram-Schmidt on the two columns), NOT by
+    the normal equations: on a near-pure stage the columns are collinear to
+    1e-6 (column24's bottom trays) and the normal equations square that, so
+    their determinant lost ~1e-16/sigma_min^2 = 1e-6 of the feed to rounding
+    and the verdict moved between runs whose published profiles agree to
+    1e-12 (a2-recon 2.5e-07 on one binary, 1.6e-06 on the next; the stable
+    residual is 7e-13 on both)."""
+    r11 = math.sqrt(sum(a * a for a, b, c in rows))
+    q1 = [a / r11 for a, b, c in rows]
+    r12 = sum(q * b for q, (a, b, c) in zip(q1, rows))
+    t = [b - r12 * q for q, (a, b, c) in zip(q1, rows)]
+    r22 = math.sqrt(sum(v * v for v in t))
+    q2 = [v / r22 for v in t] if r22 > 0 else [0.0] * len(t)
+    c1 = sum(q * c for q, (a, b, c) in zip(q1, rows))
+    c2 = sum(q * c for q, (a, b, c) in zip(q2, rows))
+    w = c2 / r22 if r22 > 0 else 0.0
+    u = (c1 - r12 * w) / r11
+    #  the residual from the explicit difference, not the cancelling sum
     rho = math.sqrt(sum((a * u + b * w - c) ** 2 for a, b, c in rows))
-    tr = saa + sbb
-    lmin = 0.5 * (tr - math.sqrt(max(tr * tr - 4.0 * det, 0.0)))
-    return u, w, rho, math.sqrt(max(lmin, 1e-300))
+    #  singular values of R = [[r11, r12], [0, r22]]: s_min = |det| / s_max
+    f2 = r11 * r11 + r12 * r12 + r22 * r22
+    smax = math.sqrt(0.5 * (f2 + math.sqrt(max(f2 * f2 - 4.0 * (r11 * r22) ** 2, 0.0))))
+    return u, w, rho, max(r11 * r22 / smax, 1e-150)
 
 
 def norm(v):
