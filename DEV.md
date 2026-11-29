@@ -5826,6 +5826,14 @@ accepts today, and that is a policy call.
 > jumping the boundary -- the picture that explains WHY the azeotrope breaks.  Demonstrable on column23/24 now; on the
 > Young plant when benzene-water exists.  Short design first; only on request, like C541.
 
+> **C543. THE HISTORICAL ALCOHOL PANEL, BLOCK BY BLOCK (Vitor, 2026-11-29).**  The Young molasses plant grows to
+> every block of a historical panel of the alcohol apparatus (photograph and inventory in the private literature
+> folder), all but instrumentation and valves: mash column and rectifier (in the case), condensers and separators as
+> piped items (C539), a heads purification column (needs impurity components and pairs), the benzene dehydration set
+> (dehydrating column, decanter C538 B4, benzene recovery; benzene-water pair curated), the tanks.  Roles of the
+> low-confidence blocks wait for a legend Vitor is looking for.  End: a panel-block -> case-unit table and the 3D
+> beside the photograph.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
