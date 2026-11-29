@@ -149,6 +149,9 @@ ROOT = Path(__file__).resolve().parents[2]
 #  private pair files answered this gate's probes differently from a clean
 #  clone.  Every engine process this gate starts reads a throw-away root whose
 #  data/ is the TRACKED standards and no `local` (bin/curate/tracked_tree.py).
+#  Declared reads (the engine it drives and the data it copies); without it
+#  bin/integrate read tracked_tree.py's `git ls-files` as a whole-tree walk.
+SCAN_ROOTS = ("src", "data", "tutorials/props/curation")
 import atexit as _atexit
 import contextlib as _contextlib
 import os as _os

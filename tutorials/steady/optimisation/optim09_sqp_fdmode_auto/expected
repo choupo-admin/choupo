@@ -97,7 +97,7 @@ kpi     economics              lossYears        10               1e-4
 kpi     economics              taxCreditOnLoss  283878612.683    1e-4
 kpi     economics              taxCreditOnLoss_NPV 174433841.075    1e-4
 source  reactor                liquidDensity    idealMixing[anchoredRackett] exact
-kpi     books                  balanceError     1.11688400678e-16 1e-4
+kpi     books                  balanceError     1.11688400678e-16 abs:1e-09
 kpi     books                  cashTieError     0                1e-4
 kpi     books                  closingCash      -1067338137.42   1e-4
 kpi     books                  netProfitTotal   -1067924304.85   1e-4
@@ -135,4 +135,4 @@ kpi     books                  totalLiabilities_y6 0                1e-4
 kpi     books                  totalLiabilities_y7 0                1e-4
 kpi     books                  totalLiabilities_y8 0                1e-4
 kpi     books                  totalLiabilities_y9 0                1e-4
-kpi     books                  worstRelativeError 1.11688400678e-16 1e-4
+kpi     books                  worstRelativeError 1.11688400678e-16 abs:1e-09

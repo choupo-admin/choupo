@@ -30,8 +30,6 @@ import { describe, expect, it } from "vitest";
 
 import { PSYCHRO_LIMITS, PSYCHRO_STEPS } from "../src/ui/methods/psychroLesson.js";
 
-const WS = readFileSync(
-  new URL("../src/ui/MethodsWorkspace.tsx", import.meta.url), "utf-8");
 //  C535 S4: the page moved to its own file and is drawn by LessonDocument.
 const PSY = readFileSync(
   new URL("../src/ui/methods/PsychroTool.tsx", import.meta.url), "utf-8");
@@ -185,8 +183,8 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect((fn.match(/<PsychroPlot/g) ?? []).length,
       "the chart is drawn more than once").toBe(1);
     const at = (s: string): number => fn.indexOf(s);
-    expect(at("In ten minutes")).toBeGreaterThan(0);
-    expect(at("In ten minutes")).toBeLessThan(at("{ kind: \"step\", n: 1 }"));
+    expect(at("lead:")).toBeGreaterThan(0);
+    expect(at("lead:")).toBeLessThan(at("{ kind: \"step\", n: 1 }"));
     expect(at("{ kind: \"step\", n: 1 }")).toBeLessThan(at("try:"));
     expect(at("question:")).toBeLessThan(at("try:"));
     expect(at("try:")).toBeLessThan(at("see:"));
@@ -216,14 +214,13 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect((fn.match(/PSYCHRO_STEPS/g) ?? []).length).toBeGreaterThanOrEqual(1);
     expect((fn.match(/PSYCHRO_LIMITS/g) ?? []).length).toBeGreaterThanOrEqual(1);
 
-    const i = WS.indexOf("function McCabeTool(");
-    //  McCabe runs to the next top-level declaration (the psychrometric page
-    //  moved to methods/PsychroTool.tsx in C535 S4, taking its marker with it).
-    const next = WS.slice(i + 1).search(/\n(?:export )?(?:function|const) /);
-    const mccabe = next < 0 ? WS.slice(i) : WS.slice(i, i + 1 + next);
-    expect(i).toBeGreaterThan(0);
+    //  McCabe-Thiele moved to its own file (methods/McCabeTool.tsx) when the
+    //  distillation family went onto the lesson skeleton (C535): the two
+    //  lessons now live in two files, and each must hold only its own.
+    const mccabe = readFileSync(
+      new URL("../src/ui/methods/McCabeTool.tsx", import.meta.url), "utf-8");
     expect(mccabe, "the psychrometric lesson leaked into McCabe-Thiele")
       .not.toContain("PSYCHRO_");
-    expect((mccabe.match(/lessonStepper\(MCCABE_STEPS\)/g) ?? []).length).toBe(1);
+    expect(mccabe).toContain("MCCABE_");
   });
 });

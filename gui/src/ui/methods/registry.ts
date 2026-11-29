@@ -333,6 +333,32 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "why-did-it-not-dry", label: "Diagnose", why: "Why a run ended wetter than hoped." },
     ],
   },
+  {
+    id: "adsorption",
+    title: "Adsorption",
+    intro: "From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.",
+    steps: [
+      { tool: "adsorption-isotherms", label: "Isotherm", why: "How much solute the solid holds at each concentration." },
+      { tool: "batch-adsorption", label: "Batch", why: "Dose, stage and time a stirred tank." },
+      { tool: "breakthrough", label: "Bed", why: "When the solute first leaves a packed bed." },
+      { tool: "lub-scaleup", label: "Scale-up", why: "Size a plant bed from a laboratory breakthrough curve." },
+      { tool: "chromatography", label: "Chromatography", why: "Separating two solutes on one column." },
+      { tool: "adsorbent-selection", label: "Choose", why: "Which adsorbent suits the separation." },
+    ],
+  },
+  {
+    id: "distillation",
+    title: "Distillation",
+    intro: "From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.",
+    steps: [
+      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: the balance line meets the equilibrium curve." },
+      { tool: "mccabe", label: "McCabe", why: "That stage repeated down a column as a staircase." },
+      { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
+      { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
+      { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
+      { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
+    ],
+  },
 ];
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>

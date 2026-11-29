@@ -48,7 +48,7 @@ License
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Box, Group, NumberInput, Select, Stack, Table, Text, Title,
+  Alert, Group, NumberInput, Select, Table, Text,
 } from "@mantine/core";
 
 import { MODELS, MODEL_LABEL, PARAM_NAMES, type ModelId } from "../../case/adsorptionIsotherms.js";
@@ -58,16 +58,13 @@ import {
   removalPct, stageEquilibrium, timeToTarget, type FilmInput, type Isotherm,
 } from "../../case/batchAdsorption.js";
 import { MODEL_COLOR, Panel, Wide, XYPlot, fmt } from "./AdsorptionIsothermsTool.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
 import { BATCH_LIMITS, BATCH_QUIZ, BATCH_STEPS } from "./batchAdsorptionLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 
 type XY = readonly [number, number];
 const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 const CROSS = "#2a78d6", COUNTER = "#d4572a", ANSWER = "#1baf7a";
-
-const step = lessonStepper(BATCH_STEPS);
 
 /** Parameter units in the page's one basis (mg/L, mg/g). */
 const PARAM_UNIT: Readonly<Record<ModelId, readonly string[]>> = {
@@ -180,21 +177,9 @@ export function BatchAdsorptionTool(): JSX.Element {
 
   const tankPlotMax = ok ? Math.max(c0, s1 ? s1.c : 0) * 1.08 : 1;
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto", minWidth: 0 }}>
-        <Box>
-          <Title order={3}>Batch adsorption in a stirred tank</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            You have a tank of solution and an adsorbent with a known isotherm.  How much
-            adsorbent do you need, is it better split into stages, and how long does it take?
-            Choose the isotherm and the tank below; each step answers one part of the question
-            on them.  Every number here is computed by this page in your browser; the engine's
-            batch adsorber contacts a gas, not a liquid.
-          </Text>
-        </Box>
 
-        <Panel title="the isotherm and the tank" origin="assumption"
+  const isoPanel = (
+<Panel title="the isotherm and the tank" origin="assumption"
           originNote={ex ? "an example isotherm with this page's own illustrative numbers, and your tank"
             : "your isotherm and your tank"}>
           <Select label="isotherm" allowDeselect={false} value={system}
@@ -239,10 +224,9 @@ export function BatchAdsorptionTool(): JSX.Element {
             </Alert>
           )}
         </Panel>
+  );
 
-        {step(1)}
-
-        {ok && s1 && (
+  const stagePanel = ok && s1 ? (
           <Panel title="one stage at equilibrium" origin="page"
             originNote="the root of the balance by bisection, and the closed form where one exists, by this page">
             <Text size="sm">
@@ -267,11 +251,9 @@ export function BatchAdsorptionTool(): JSX.Element {
                 { name: "equilibrium", color: ANSWER, points: [[s1.c, s1.q]] },
               ]} />
           </Panel>
-        )}
+  ) : null;
 
-        {step(2)}
-
-        {ok && dose && (
+  const dosePanel = ok && dose ? (
           <Panel title="the dose for a target removal" origin={["page", "assumption"]}
             originNote="the balance of step 2 on the isotherm above, by this page; the target is your input">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -316,11 +298,9 @@ export function BatchAdsorptionTool(): JSX.Element {
               ) : null;
             })()}
           </Panel>
-        )}
+  ) : null;
 
-        {step(3)}
-
-        {ok && staged && (
+  const stagedPanel = ok && staged ? (
           <Panel title="the same adsorbent in stages" origin="page"
             originNote="crossflow by the stage solve of step 1, countercurrent by shooting on the outlet concentration, both by this page; fresh adsorbent">
             <Wide>
@@ -389,11 +369,9 @@ export function BatchAdsorptionTool(): JSX.Element {
               equal-split value: below zero the split beats half and half.
             </Text>
           </Panel>
-        )}
+  ) : null;
 
-        {step(4)}
-
-        {ok && (
+  const filmPanel = ok ? (
           <Panel title="the uptake in time, film resistance only" origin={["page", "assumption"]}
             originNote="the film model of step 4 by this page; the particle size, density, diffusivity and Sherwood number are your inputs">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -408,10 +386,8 @@ export function BatchAdsorptionTool(): JSX.Element {
               ρ_p is the PARTICLE density (a particle's mass over its own volume, pores included),
               which is what turns a mass of adsorbent into a number of spheres.  Sh = 2 is a sphere
               in still liquid: a lower bound, and a poor stand-in for a stirred tank, where
-              Sh is tens to a few hundred for particles of this size (Treybal's Eq. 11.29 gives
-              about 190 at 1 kW/m³ in water for 0.5 mm; the stirred-tank example in Seader's
-              chapter 15 has k_L = 5×10⁻⁵ m/s, Sh about 75).  With Sh = 2 the times below are
-              therefore one to two orders of magnitude too long for a well-stirred tank: read them
+              Sh is tens to about a hundred for particles of this size (sources in Limits and sources).
+              With Sh = 2 the times below are therefore more than ten times too long for a well-stirred tank: read them
               as the still-liquid upper bound, and declare an Sh to see the tank you mean.  The default
               target is 95 % of the way from c₀ to this dose's equilibrium,{" "}
               {fmt(cInfFresh)} mg/L.
@@ -466,18 +442,16 @@ export function BatchAdsorptionTool(): JSX.Element {
                 <Text size="xs" c="dimmed">
                   Half the diameter, a quarter of the time; twice, four times: with Sh fixed every
                   time scales as d², for every isotherm, because d only multiplies k_L a.  That is the
-                  still-liquid result.  In a stirred tank Sh itself grows with d (Treybal's Eq. 11.29:
-                  Sh − 2 grows as d^0.83 for particles under 2 mm), k_L falls only as d^−0.17, and the
+                  still-liquid result.  In a stirred tank Sh itself grows with d (Sh − 2 grows as d^0.83 for
+                  particles under 2 mm), k_L falls only as d^−0.17, and the
                   time grows nearer d^1.2 than d².
                 </Text>
               </>
             )}
           </Panel>
-        )}
+  ) : null;
 
-        {step(5)}
-
-        {kin && (
+  const biotPanel = kin ? (
           <Panel title="is the film-only answer reliable? the Biot number" origin={["page", "assumption"]}
             originNote="the Biot number and Glueckauf's series resistance by this page; the effective pore diffusivity is your assumption">
             <Group gap="sm" align="flex-end" wrap="wrap">
@@ -517,16 +491,41 @@ export function BatchAdsorptionTool(): JSX.Element {
               </Alert>
             )}
           </Panel>
-        )}
+  ) : null;
 
-        {step(6)}
-
-        <LessonQuiz title="Check your understanding" questions={BATCH_QUIZ}
-          lesson={BATCH_STEPS} />
-
-        <LessonLimits limits={BATCH_LIMITS} />
-        <LessonReferences tool="batch-adsorption" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Batch adsorption in a stirred tank",
+    lead: (
+      <>
+        <b>The question:</b> how much adsorbent does a tank need to clean a solution, and
+        is it better split into stages?  <b>The one idea:</b> what the liquid loses the
+        solid gains, so the end state is where a straight operating line (slope −V/M)
+        meets the isotherm, the loading q the adsorbent holds against a concentration c.
+        The last percent costs the most, because the adsorbent
+        finishes in equilibrium with a very dilute liquid and so carries little.
+        <b>One number:</b> for the Freundlich example below (K_F = 30, n = 0.3,
+        V = 100 L, c₀ = 50 mg/L), removing 90 %, 99 % and 99.9 % takes 92, 203 and
+        409 g of adsorbent: each extra nine roughly doubles the dose.
+      </>
+    ),
+    question: "You have a tank of solution and an adsorbent with a known isotherm. How much adsorbent do you need, is it better split into stages, and how long does it take? Choose the isotherm and the tank below; each step answers one part of the question on them. Every number here is computed by this page in your browser; the engine's batch adsorber contacts a gas, not a liquid.",
+    steps: BATCH_STEPS, quiz: BATCH_QUIZ, limits: BATCH_LIMITS,
+    sections: {
+      question: [
+        { kind: "bench", node: isoPanel }, { kind: "step", n: 1 },
+        { kind: "bench", node: stagePanel },
+      ],
+      try: [
+        { kind: "step", n: 2 }, { kind: "bench", node: dosePanel },
+        { kind: "step", n: 3 }, { kind: "bench", node: stagedPanel },
+      ],
+      see: [
+        { kind: "step", n: 4 }, { kind: "bench", node: filmPanel },
+      ],
+      why: [
+        { kind: "step", n: 5 }, { kind: "bench", node: biotPanel }, { kind: "step", n: 6 },
+      ],
+    },
+  };
+  return <LessonDocument tool="batch-adsorption" doc={doc} />;
 }

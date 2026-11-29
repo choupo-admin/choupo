@@ -33,12 +33,44 @@ import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** The ten-minute lead (C535).  Every number is the hand arithmetic of the
+ *  page's own formulas on a constant relative volatility of 2.5, re-checked
+ *  against gui/src/case/mccabeThiele.ts's staircase walk (N = 11, 12, 15 for
+ *  R = 2, 1.65, 1.3).  The diagram itself draws the ENGINE's curve, so its
+ *  readout differs a little: the lead says so. */
+export const MCCABE_LEAD: { question: string; idea: string; number: string } = {
+  question: "A column has to split a two-component mixture into a top "
+    + "product and a bottom product of stated purity.  How many equilibrium "
+    + "stages does it need, and how does that number depend on how much "
+    + "liquid you send back down the column?",
+  idea: "One stage is the flash you have already drawn.  A column stacks "
+    + "them, and because the feed splits it in two halves, each half has "
+    + "its own straight material-balance line (an operating line).  The "
+    + "reflux ratio R, the liquid sent back per mole of top product, moves "
+    + "those lines; a staircase between them and the equilibrium curve "
+    + "counts the stages.  There is a smallest R, the minimum reflux R_min, "
+    + "below which the staircase never gets there.",
+  number: "Benzene/toluene as a constant relative volatility of 2.5 "
+    + "(relative volatility: the ratio of the two components' K-values, so "
+    + "y*/(1 − y*) = 2.5 x/(1 − x)), feed 50 mol % benzene as saturated "
+    + "liquid, products at 95 % and 5 %.  By hand: y* at the feed = 0.714, "
+    + "so R_min = (0.95 − 0.714)/(0.714 − 0.5) = 1.10.  Total reflux needs "
+    + "ln(19 × 19)/ln 2.5 = 6.4, so 7 stages at least.  At R = 2 (1.8 R_min) "
+    + "the staircase has 11 stages, at R = 1.65 (1.5 R_min) 12, at "
+    + "R = 1.3 15: the closer to R_min, the more stages.  (The diagram "
+    + "draws the engine's own curve, not a constant 2.5, so its readout "
+    + "differs a little.)",
+};
+
 export const MCCABE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "You have already drawn one of these",
-    body: "A flash is one equilibrium stage: a balance line meeting the "
-      + "equilibrium curve, and the intersection is the answer.  A column is "
+    body: "Here x is the mole fraction of the more volatile component in "
+      + "the liquid and y the same in the vapour.  The equilibrium curve "
+      + "y*(x) gives the vapour composition in equilibrium with a liquid of "
+      + "composition x.  A flash is one equilibrium stage: a balance line "
+      + "meeting that curve, and the intersection is the answer.  A column is "
       + "a stack of those stages, each taking liquid from the one above and "
       + "vapour from the one below.  The staircase is not a new idea — it is "
       + "the flash construction walked repeatedly, and every corner of it is "
@@ -51,9 +83,13 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Two operating lines, because the column has two halves",
-    body: "Above the feed, the liquid running down is reflux returned from "
-      + "the condenser.  Below it, the liquid is that reflux plus the liquid "
-      + "the feed brings (qF).  "
+    body: "The condenser at the top turns the rising vapour into liquid; "
+      + "part is drawn off as the distillate D (the top product) and the rest "
+      + "is returned as reflux L.  The reboiler at the bottom boils part of "
+      + "the bottom liquid back as vapour and draws off the rest as the "
+      + "bottoms B.  Above the feed, the liquid running down is the reflux.  "
+      + "Below it, the liquid is that reflux plus the liquid the feed brings "
+      + "(qF, defined in the next step).  "
       + "The two halves therefore obey different material balances, and each "
       + "gets its own line.  The reflux ratio R = L/D is what sets the slope "
       + "of the upper one — which is why turning R moves the staircase.",
@@ -90,9 +126,8 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { step: "In the engine the stripping line is not asked for as an "
           + "input at all.  It is determined: the line through (x_B, x_B) "
           + "and the point where the rectifying line meets the q-line, so it "
-          + "pivots about the bottoms as R and q move.  Two lines, one "
-          + "degree of freedom.  (strippingLine in "
-          + "gui/src/case/mccabeThiele.ts is the six lines that do it.)" },
+          + "pivots about the bottoms as R and q move.  For given feed and "
+          + "products, two lines with one degree of freedom: R." },
     ],
     formula: String.raw`\begin{aligned}
 \text{rectifying:}\quad y &= \frac{R}{R+1}\,x + \frac{x_D}{R+1}\\[4pt]
@@ -171,8 +206,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
           + "that point on the diagonal; and at q = 1 the slope is "
           + "infinite, which is why a saturated-liquid feed gives a vertical "
           + "q-line — the engine tests for it and handles it apart rather "
-          + "than dividing by zero.  (qLine in "
-          + "gui/src/case/mccabeThiele.ts carries that test.)" },
+          + "than dividing by zero." },
     ],
     formula: String.raw`\text{q-line:}\quad y = \frac{q}{q-1}\,x - \frac{z_F}{q-1}`,
     where: [
@@ -194,15 +228,24 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     body: "Total reflux (R → ∞) collapses both operating lines onto the "
       + "diagonal.  The staircase is then as wide as it can be and you get "
       + "the minimum number of stages — with zero net product: R = L/D "
-      + "diverges because D → 0, while the reboiler and condenser duties can "
-      + "stay finite.  Minimum reflux (R → R_min) is the opposite: the operating "
-      + "line touches the equilibrium curve, and at that pinch the steps "
-      + "become infinitely small, so you need infinitely many.  Minimum "
-      + "energy, infinite column.",
-    formula: String.raw`N_\mathrm{min} \text{ at } R \to \infty \qquad \cdot \qquad N \to \infty \text{ at } R \to R_\mathrm{min}`,
+      + "diverges because D → 0 (with no feed and no draw, the reboiler "
+      + "and condenser still run at a finite duty).  For a constant relative "
+      + "volatility α that minimum is Fenske's N_min, the formula below.  "
+      + "Minimum reflux (R → R_min) is the opposite: the operating "
+      + "line touches the equilibrium curve, usually where the q-line meets "
+      + "it, or at a tangent on a curve that bulges, as ethanol/water does.  "
+      + "At that pinch the steps become infinitely small, so you need "
+      + "infinitely many.  Minimum energy, infinite column.",
+    formula: String.raw`\begin{aligned}
+N_\mathrm{min} \text{ at } R \to \infty \qquad &\cdot \qquad N \to \infty \text{ at } R \to R_\mathrm{min}\\[4pt]
+N_\mathrm{min} &= \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]}{\ln\alpha}
+\end{aligned}`,
     where: [
       { sym: "N", means: "number of equilibrium stages — ideal ones; a real "
         + "column needs more" },
+      { sym: "\\alpha", means: "relative volatility, the ratio of the two "
+        + "components' K-values; Fenske's formula takes it as constant over "
+        + "the column" },
       { sym: "N_\\mathrm{min}",
         means: "the fewest stages that can make the separation, "
         + "reached at total reflux (Fenske)" },
@@ -228,15 +271,24 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     note: "The usual answers are to change the pressure (which moves the "
       + "azeotrope, and sometimes removes it), add an entrainer, or use "
       + "something other than distillation.  Try ethanol/water in the "
-      + "chooser and watch the staircase run into the wall.",
+      + "pair selectors above and watch the staircase run into the wall.",
   },
 ];
 
 export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
+    id: "where-in-code",
+    title: "Where the lines are computed.",
+    body: "The stripping line is strippingLine and the q-line, with its "
+      + "vertical case at q = 1, is qLine, both in gui/src/case/mccabeThiele.ts; "
+      + "the equilibrium curve itself is a choupoProps run, and the page only "
+      + "does the geometry on it.  The diagram's controls call the bottoms "
+      + "composition x_W where this text calls it x_B.",
+  },
+  {
     id: "cmo",
     title: "The operating lines are straight only because of an assumption.",
-    body: "Constant molal overflow: every mole of vapour that condenses "
+    body: "Constant molar overflow: every mole of vapour that condenses "
       + "boils a mole of liquid, so the molar flows are constant in each "
       + "section. It holds when the two components have similar molar latent "
       + "heats and the column is near-adiabatic. Where it does not, the "

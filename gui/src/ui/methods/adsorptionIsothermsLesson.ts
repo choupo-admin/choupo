@@ -44,10 +44,29 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export const ISO_STEPS: readonly LessonStep[] = [
   {
     n: 1,
+    title: "The words: adsorbate, adsorbent, concentration, loading",
+    body: "ADSORPTION is the sticking of molecules from a fluid onto the SURFACE of a solid "
+      + "(absorption, with a b, is dissolving into the bulk, a different thing).  The "
+      + "molecule that sticks is the ADSORBATE, here a solute in water.  The solid it sticks "
+      + "to is the ADSORBENT, such as activated carbon or a resin; it is porous, so a gram "
+      + "carries hundreds of square metres of internal surface.  Two numbers say where the "
+      + "solute is.  The CONCENTRATION c is how much solute each litre of liquid holds "
+      + "(mg/L, g/L or mmol/L).  The LOADING q is how much solute each gram of adsorbent "
+      + "holds (mg/g, kg/kg or mmol/g).  Leave liquid and solid together and the two numbers "
+      + "drift, then stop: that is EQUILIBRIUM, molecules leaving the solid as fast as they "
+      + "arrive.  At one temperature each c has one equilibrium q, and the curve q against c "
+      + "is the ISOTHERM (\"same temperature\").  This page fits that curve to laboratory "
+      + "points and uses it once, to size a dose of adsorbent.",
+    note: "A measured c or q is only as good as the flask it came from: a solute can also be "
+      + "lost to the glass or by evaporation, so a flask with no adsorbent (a blank) is "
+      + "shaken alongside, and the loading is taken from the difference.",
+  },
+  {
+    n: 2,
     title: "An isotherm is the loading against the fluid concentration, at one temperature",
     body: "Put a known mass of adsorbent into a known volume of solution, shake it until "
       + "nothing changes any more, and measure what is left in the liquid.  The solute that "
-      + "disappeared from the liquid is on the solid.  One flask gives one point: the "
+      + "disappeared from the liquid is taken to be on the solid.  One flask gives one point: the "
       + "concentration left in the liquid, and the loading on the solid in equilibrium with "
       + "it.  A series of flasks at one temperature, with different starting concentrations "
       + "or different doses, gives the isotherm.  Its SHAPE matters before any model does.  "
@@ -91,12 +110,12 @@ export const ISO_STEPS: readonly LessonStep[] = [
     },
   },
   {
-    n: 2,
+    n: 3,
     title: "Three models, three assumptions",
     body: "Three equations describe most single-solute isotherms met in a laboratory.  "
       + "The LINEAR isotherm (a Henry's law of the adsorbed phase) says the loading is "
-      + "proportional to the concentration; every isotherm becomes linear at low enough "
-      + "concentration.  The LANGMUIR isotherm counts SITES: a fixed number of identical, "
+      + "proportional to the concentration; an isotherm with a finite slope at the origin, Langmuir's "
+      + "for one, becomes linear at low enough concentration.  The LANGMUIR isotherm counts SITES: a fixed number of identical, "
       + "independent sites, each holding one molecule, so the solid saturates at q_max.  "
       + "The FREUNDLICH isotherm is a power law with no saturation: it fits a surface whose "
       + "sites are not alike, the strongest filling first.",
@@ -134,8 +153,8 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "K_F", means: "the Freundlich capacity factor: the loading at c = 1 in the "
         + "units chosen, so its value depends on those units",
         unit: "(units of q)·(units of c)^(−n)" },
-      { sym: "n", means: "the Freundlich exponent, written n here as in the course "
-        + "text (some books write the exponent 1/n): n below 1 is favourable, n = 1 is "
+      { sym: "n", means: "the Freundlich exponent, written n here (some books write it 1/n; see the "
+        + "limits): n below 1 is favourable, n = 1 is "
         + "linear, above 1 unfavourable" },
       { sym: "\\mathrm{d}q/\\mathrm{d}c", means: "the slope of the isotherm",
         unit: "(units of q)/(units of c)" },
@@ -146,7 +165,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "the points, which is a narrower question.",
   },
   {
-    n: 3,
+    n: 4,
     title: "Fitting: straight lines in transformed variables, or least squares on q",
     body: "Before computers, an isotherm was fitted by turning it into a straight line and "
       + "drawing that line through the points.  Langmuir becomes straight when 1/q is "
@@ -195,17 +214,15 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{T}", means: "the transpose" },
       { sym: "\\mathrm{diag}", means: "the diagonal of a matrix, as a diagonal matrix" },
     ],
-    note: "Langmuir has more than one straight-line form.  This page draws 1/q against 1/c, "
-      + "the form of the course text; other books plot c/q against c (slope 1/q_max, intercept "
-      + "K_L/q_max, with K_L the half-saturation concentration written here), which "
-      + "distorts the points less, and each form weights them differently and returns "
-      + "different parameters from the same data.  "
+    note: "Langmuir has other straight-line forms (c/q against c is the common one); each "
+      + "weights the points differently and returns different parameters from the same data, "
+      + "so which line was used is part of the answer.  "
       + "The page iterates on the logarithm of each positive parameter (q_max, K_L, K_F), "
       + "so they cannot turn negative, and starts from the straight-line fit.  The linear "
       + "model needs no iteration: K = Σ w² c q / Σ w² c².",
   },
   {
-    n: 4,
+    n: 5,
     title: "Which model: residuals, errors and the standard error of each parameter",
     body: "A fit is judged by what it leaves behind.  The residuals of a model that "
       + "describes the data scatter about zero with no pattern; a model with the wrong "
@@ -242,12 +259,13 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "parameter, the linear approximation behind it is no longer good, and the honest "
       + "reading is that the data do not fix that parameter.  The page also asks whether "
       + "the measured range COULD tell the models apart: how many decades of c it spans, "
-      + "and how far up the fitted Langmuir plateau the highest point reaches.",
+      + "and how far up the fitted Langmuir plateau the highest point reaches.  A DECADE is a "
+      + "factor of ten in c: 0.1 to 10 mg/L spans two.",
   },
   {
-    n: 5,
+    n: 6,
     title: "Using it: how much adsorbent a single flask or tank needs",
-    body: "The balance of step 1 is also a design equation.  For a tank of solution "
+    body: "The balance of step 2 is also a design equation.  For a tank of solution "
       + "treated with a dose of adsorbent and left to reach equilibrium, the final state "
       + "lies on the isotherm AND on the balance.  Written as q against c, the balance is "
       + "a straight line -- the operating line -- that starts at (c_0, q_0) and falls with "
@@ -264,7 +282,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
         unit: "units of q" },
     ],
     note: "The target concentration is where the isotherm is READ, so it should lie inside "
-      + "the measured range; the page says when it does not.  One stage only: two smaller "
+      + "the measured range; the page says when it does not.  One stage only: on a favourable isotherm, two smaller "
       + "doses in two stages, or a column, use less adsorbent for the same removal, which "
       + "this page does not compute.",
     leadsTo: {
@@ -315,6 +333,16 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
       + "The standard errors are only as good as the choice.",
   },
   {
+    id: "conventions",
+    title: "Conventions and sources.",
+    body: "The Freundlich exponent is written n here, as in the course text this page follows "
+      + "(Geankoplis, Hersel and Lepek, 5th ed., ch. 28); other books write the exponent as "
+      + "1/n, and then 1/n below 1 is favourable.  The Langmuir straight line drawn here is "
+      + "1/q against 1/c, the form of that text; other books plot c/q against c (slope "
+      + "1/q_max, intercept K_L/q_max), which distorts the points less.  The batch balance "
+      + "reproduces that text's Example 28.2-1 (phenol on carbon).",
+  },
+  {
     id: "no-engine",
     title: "This page's arithmetic, not the engine's.",
     body: "Choupo's engine carries the Henry and Langmuir isotherms for a GAS, in partial "
@@ -328,7 +356,21 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
  *  Vitor's review, each testing a step and naming it. */
 export const ISO_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "favourable", steps: [1],
+    id: "words", steps: [1],
+    q: "A flask holds 1 L of solution and 2 g of adsorbent.  After shaking, the liquid has lost 3 mmol of solute.  What is the loading q?",
+    options: [
+      "3 mmol/L",
+      "1.5 mmol/g",
+      "6 mmol/g",
+      "0.67 mmol/g",
+    ],
+    correct: 1,
+    feedback: "The loading is solute held per gram of adsorbent: 3 mmol on 2 g is "
+      + "1.5 mmol/g.  A concentration is per litre of liquid, a loading per gram of "
+      + "solid (step 1).",
+  },
+  {
+    id: "favourable", steps: [2],
     q: "An isotherm is concave: the solid fills quickly at low concentration, then levels off.  What does that shape tell you about a packed bed?",
     options: [
       "The concentration front spreads out the further it travels",
@@ -339,10 +381,10 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A favourable (concave) isotherm lets high concentrations travel "
       + "faster than low ones, so the front sharpens.  An unfavourable (convex) "
-      + "one spreads it out (step 1).",
+      + "one spreads it out (step 2).",
   },
   {
-    id: "langmuir-sites", steps: [2],
+    id: "langmuir-sites", steps: [3],
     q: "Which assumption does the Langmuir isotherm make that the Freundlich power law does not?",
     options: [
       "The solid is not saturable",
@@ -353,10 +395,10 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "Langmuir counts sites and saturates.  Freundlich lacks a "
       + "saturation and describes unlike sites; the linear isotherm is "
-      + "proportional.  A model that fits is not thereby a mechanism (step 2).",
+      + "proportional.  A model that fits is not thereby a mechanism (step 3).",
   },
   {
-    id: "linearised-fit", steps: [3],
+    id: "linearised-fit", steps: [4],
     q: "Why can a straight-line fit of 1/q against 1/c give different parameters from a direct fit of q?",
     options: [
       "The transformed fit minimises squared errors of the transformed variable, and 1/q lets the least precise low-concentration points decide the line",
@@ -368,10 +410,10 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     feedback: "Taking 1/q stretches the smallest loadings into the largest "
       + "values, so the points that are usually the least precise dominate.  "
       + "The direct fit minimises the errors in q, which is what was measured "
-      + "(step 3).",
+      + "(step 4).",
   },
   {
-    id: "good-fit-uncertain", steps: [4],
+    id: "good-fit-uncertain", steps: [5],
     q: "A curve passes close to all the points, yet a parameter's standard error is as large as the parameter.  What is the honest reading?",
     options: [
       "The model is wrong and must be replaced",
@@ -382,6 +424,6 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The RMS residual says how far the curve is from the points, not "
       + "how well the parameters are known; parameters that trade off can both "
-      + "be uncertain while the fit looks good (step 4).",
+      + "be uncertain while the fit looks good (step 5).",
   },
 ];

@@ -50,13 +50,33 @@ describe("method families", () => {
   });
   it("familyOf answers", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
-    expect(familyOf("mccabe")).toBeNull();
+    for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
+      expect(familyOf(id)?.id).toBe("adsorption");
+    for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "equilibrium-or-rate-based"] as const)
+      expect(familyOf(id)?.id).toBe("distillation");
+    expect(familyOf("psychro")?.id).toBe("drying");
   });
   it("the family URL opens the first chapter", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=drying" } };
     try { expect(bootTool()).toBe("psychro"); } finally { g.window = saved; }
+  });
+  it("the adsorption family URL opens the Isotherm chapter", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=adsorption" } };
+    try { expect(bootTool()).toBe("adsorption-isotherms"); } finally { g.window = saved; }
+  });
+  it("the distillation family URL opens the Flash chapter", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=distillation" } };
+    try { expect(bootTool()).toBe("flash-operating-line"); } finally { g.window = saved; }
+  });
+  it("Scale-up follows Bed in the adsorption family", () => {
+    const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);
+    expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("breakthrough") + 1);
   });
   it("the row shows the four labels with the open one current", () => {
     setActiveMethodTool("why-did-it-not-dry");

@@ -160,3 +160,33 @@ describe("a refused node is never bridged", () => {
     expect(hAt(r, 0.5)).toBeNull();
   });
 });
+
+//  THE LESSON'S WORKED NUMBER (hand check, C535).  Rows of the engine's own
+//  run of tutorials/props/scan/hxy01_ethanol_water_1atm around x = y = 0.8
+//  (verbatim from enthalpyConcentration.csv).  By hand: h_D = -274.011,
+//  H_1 = -232.989 kJ/mol, gap 41.022, |Q_C|/D = (R+1) x gap = 123.06 for
+//  R = 2, Delta_D = h_D + 123.06 = -150.95 kJ/mol.
+describe("the lesson's worked number, ethanol/water x_D = 0.80, R = 2", () => {
+  const W = [
+    "x1,y1,T_K,h_liquid_J_per_mol,H_vapour_J_per_mol,role,status",
+    "7.00000000e-01,7.53843039e-01,3.51736252e+02,-2.75023399e+05,-2.33378218e+05,bubble,ok",
+    "7.50000000e-01,7.84620525e-01,3.51546569e+02,-2.74519210e+05,-2.33119801e+05,bubble,ok",
+    "7.75000000e-01,8.01273807e-01,3.51469556e+02,-2.74265523e+05,-2.32978475e+05,bubble,ok",
+    "8.00000000e-01,8.18839382e-01,3.51405429e+02,-2.74010625e+05,-2.32828376e+05,bubble,ok",
+    "8.25000000e-01,8.37373611e-01,3.51354958e+02,-2.73754400e+05,-2.32668937e+05,bubble,ok",
+    "9.00000000e-01,8.99418017e-01,3.51293466e+02,-2.72976514e+05,-2.32128233e+05,bubble,ok",
+    "7.34929356e-01,7.75000000e-01,3.51598902e+02,-2.74671602e+05,-2.33200980e+05,dew,ok",
+    "7.73134029e-01,8.00000000e-01,3.51474869e+02,-2.74284498e+05,-2.32989320e+05,dew,ok",
+    "8.08460005e-01,8.25000000e-01,3.51386781e+02,-2.73924073e+05,-2.32775497e+05,dew,ok",
+  ].join("\n");
+  const rows = readHxy(W);
+  it("reproduces the hand values", () => {
+    const hD = hAt(rows, 0.8)!;
+    const H1 = vapourEnthalpyAt(rows, 0.8)!;
+    expect(hD).toBeCloseTo(-274010.625, 3);
+    expect(H1).toBeCloseTo(-232989.32, 2);
+    expect((H1 - hD) / 1000).toBeCloseTo(41.02, 2);
+    expect(3 * (H1 - hD) / 1000).toBeCloseTo(123.06, 2);
+    expect(deltaD(rows, 0.8, 2)!.y / 1000).toBeCloseTo(-150.95, 2);
+  });
+});

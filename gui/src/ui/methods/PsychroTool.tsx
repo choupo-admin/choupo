@@ -191,21 +191,14 @@ export function PsychroTool({ catalogue, componentFiles }: {
 
   const doc: LessonDoc = {
     title: "Moist gas, read as a map",
-    question: "The densest diagram you will use, and it rewards being read the "
-      + "way a map is: every point is a state, and every process is a line "
-      + "on it with a direction that means something.",
-    steps: PSYCHRO_STEPS, quiz: PSYCHRO_QUIZ, limits: PSYCHRO_LIMITS,
-    sections: {
-      question: [
-        { kind: "bench", node: (
-          <Box>
-            <Title order={5}>In ten minutes</Title>
-            <Text size="sm" mt={4}>
+    lead: (
+      <>
+            <Text size="sm" fw={400} mt={4}>
               <b>The question.</b> How do you read, from one picture, how
               humid a gas is and what heating, cooling or wetting it will do
               to it?
             </Text>
-            <Text size="sm" mt={4}>
+            <Text size="sm" fw={400} mt={4}>
               <b>The one idea.</b> Two numbers fix the state of moist gas: its
               temperature on an ordinary thermometer (dry bulb) and its
               humidity ratio Y, the kilograms of vapour per kilogram of dry
@@ -213,14 +206,20 @@ export function PsychroTool({ catalogue, componentFiles }: {
               is read off that point, and every process is a move along a
               direction on the map.
             </Text>
-            <Text size="sm" mt={4}>
+            <Text size="sm" fw={400} mt={4}>
               <b>One worked number.</b> Air at 60 °C and 1 atm can carry at
               most Y = 0.1525 kg of water vapour per kg of dry air (the top of
               the chart at 60 °C); the same chart drawn for nitrogen reads
               0.1576, because nitrogen is lighter than air (step 1).
             </Text>
-          </Box>
-        ) },
+      </>
+    ),
+    question: "The densest diagram you will use, and it rewards being read the "
+      + "way a map is: every point is a state, and every process is a line "
+      + "on it with a direction that means something.",
+    steps: PSYCHRO_STEPS, quiz: PSYCHRO_QUIZ, limits: PSYCHRO_LIMITS,
+    sections: {
+      question: [
         { kind: "step", n: 1 },
       ],
       try: [

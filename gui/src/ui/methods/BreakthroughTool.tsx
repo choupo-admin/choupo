@@ -77,7 +77,6 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
   Alert, Box, Group, Loader, SegmentedControl, Stack, Switch, Table, Text,
   Title,
@@ -91,8 +90,8 @@ import {
   TrajectoryPlot, type EventMarker, type GhostTrace,
 } from "../plotting/TrajectoryPlot.js";
 import { PLOT_COLORS } from "../plotting/plotly.js";
-import { BREAKTHROUGH_LIMITS, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS } from "./breakthroughLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { BREAKTHROUGH_LEAD, BREAKTHROUGH_LIMITS, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS } from "./breakthroughLesson.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 
 /** Per-unit KPI block as the adapter delivers it (RunResult.kpis[unit]). */
@@ -582,40 +581,10 @@ export function BreakthroughTool(): JSX.Element {
     </>
   );
 
-  /*  ONE renderer for the lesson, above BOTH returns: the no-curve state and
-   *  the full page show the same steps.  An explanation that lives only in
-   *  the branch that HAS a plot disappears exactly when there is nothing to
-   *  explain -- which is when a reader most needs it. */
-  const lessonStep = lessonStepper(BREAKTHROUGH_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>Adsorption, and the separation that has no steady state</Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        The first construction here whose answer is a time rather than an
-        operating point — a bed does not settle, it fills up.
-      </Text>
-    </Box>
-  );
-
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {BREAKTHROUGH_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
-
   /*  The engine's refusal or failure, VERBATIM.  A refusal is a teaching
    *  surface: it is never paraphrased, and it rides ABOVE whatever curve is
    *  still on screen from the previous knob setting. */
-  const refusal = src === "classroom" && err !== null ? (
+  const alerts = src === "classroom" && err !== null ? (
     <Alert color="red" variant="light"
       title="The engine refused or failed — its message, verbatim">
       <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
@@ -624,14 +593,26 @@ export function BreakthroughTool(): JSX.Element {
     </Alert>
   ) : null;
 
-  // ---- No drawable view yet: the lesson still runs, then the honest state --
-  if (view === null) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-          {lessonHead}
-          {refusal}
-          {[1, 2, 3, 4, 5].map(lessonStep)}
+  const hasThermal = hasThermalColumns;
+  const filterVars = view === null ? [] : [
+    ...view.plotted,
+    ...(thermal && hasThermal ? detection.thermalColumns : []),
+  ];
+
+  const lead = BREAKTHROUGH_LEAD;
+  const doc: LessonDoc = {
+    title: "Adsorption, and the separation that has no steady state",
+    lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
+    question: "The first construction here whose answer is a time rather than an "
+      + "operating point — a bed does not settle, it fills up.",
+    steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,
+    limits: BREAKTHROUGH_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: view === null ? [
+        { kind: "step", n: 2 }, { kind: "step", n: 3 },
+        { kind: "bench", node: (
+          <>
           <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
           {src === "classroom" && err === null && (
             <Box style={{ display: "flex", alignItems: "center",
@@ -663,45 +644,24 @@ export function BreakthroughTool(): JSX.Element {
               </Text>
             </Box>
           )}
-          {lessonLimits}
-        </Stack>
-      </Box>
-    );
-  }
-
-  const hasThermal = hasThermalColumns;
-  const filterVars = [
-    ...view.plotted,
-    ...(thermal && hasThermal ? detection.thermalColumns : []),
-  ];
-
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        {lessonHead}
-        {lessonStep(1)}
-        {lessonStep(2)}
-        {lessonStep(3)}
-
+          </>
+        ) },
+      ] : [
+        { kind: "step", n: 2 }, { kind: "step", n: 3 },
+        { kind: "bench", node: (
+          <Stack gap="md">
         <Box>
           <Title order={5}>Now read the bed the engine integrated</Title>
           <Text size="sm" mt={4}>
             The curve below is the outlet history the engine produced; the
             three vertical markers are its own 5 %, 50 % and 95 % crossings,
             and the step is the ideal front at the stoichiometric time it
-            announced before integrating.  Lengthen the bed and the front
-            arrives later while the zone stays about as wide, so the wasted
-            fraction falls.  Raise the temperature and the front arrives
-            sooner — b falls, the solid holds less.  Raise the pressure and
-            watch the retention factor in the table go down rather than up:
-            the feed concentration rises in proportion to P, but a saturating
-            isotherm cannot, so each mole of gas is carrying less capacity
-            with it.
+            announced before integrating.  The knobs beside it re-run the bed
+            in this browser; what to try with them comes after step 5, once
+            the unused length and the effect of temperature have been
+            explained.
           </Text>
         </Box>
-
-        {refusal}
 
         {/* Knobs beside the engine's curve + the KPI front construction. */}
         <OriginMark of="engine" note="the bed integrated in this browser (choupoBatch); the ideal step is drawn at the engine's own t_st" />
@@ -722,6 +682,12 @@ export function BreakthroughTool(): JSX.Element {
           </Box>
         </Box>
 
+          </Stack>
+        ) },
+      ],
+      see: view === null ? [] : [
+        { kind: "bench", node: (
+          <Stack gap="md">
         {/* Caption: the pedagogy of the construction + the normalisation
             provenance, both stated rather than implied. */}
         <Stack gap={2}>
@@ -773,9 +739,26 @@ export function BreakthroughTool(): JSX.Element {
           </Text>
         </Box>
 
-        {/* The transport-correlation comparison: the declared Dax / k_LDF
-            beside each correlation's estimate, verbatim from the KPIs of a
-            case that declares operation.transportCorrelations (batch30). */}
+          </Stack>
+        ) },
+      ],
+      why: view === null ? [{ kind: "step", n: 4 }, { kind: "step", n: 5 }] : [
+        { kind: "step", n: 4 }, { kind: "step", n: 5 },
+        { kind: "bench", node: (
+          <Stack gap="md">
+        <Box>
+          <Text size="sm">
+            Back at the bench above: lengthen the bed and the front arrives
+            later while the zone stays about as wide, so the wasted fraction
+            falls.  Raise the temperature and the front arrives sooner — b
+            falls, the solid holds less.  Raise the pressure and watch the
+            retention factor in the table go down rather than up: the feed
+            concentration rises in proportion to P, but a saturating
+            isotherm cannot, so each mole of gas is carrying less capacity
+            with it.
+          </Text>
+        </Box>
+
         {(() => {
           const rows = correlationComparison(view.unitKpis);
           if (rows.length === 0) {
@@ -836,16 +819,10 @@ export function BreakthroughTool(): JSX.Element {
           );
         })()}
 
-        {lessonStep(4)}
-        {lessonStep(5)}
-
-        {lessonLimits}
-
-        <LessonQuiz title="Check your understanding" questions={BREAKTHROUGH_QUIZ}
-          lesson={BREAKTHROUGH_STEPS} />
-
-        <LessonReferences tool="breakthrough" />
-      </Stack>
-    </Box>
-  );
+          </Stack>
+        ) },
+      ],
+    },
+  };
+  return <LessonDocument tool="breakthrough" doc={doc} alerts={alerts} />;
 }

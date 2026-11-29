@@ -108,8 +108,9 @@ a human, leaving the worktree where it stopped:
               cases name), the verdict says so with the reason and stops at
               "needs Vítor's authorisation" (CLAUDE.md 0.4).
  7. GATE MANIFEST.  Every gate the branch changed, or whose claim moved in
-    the validation run, is re-observed with `gate_manifest.py --only` --
-    never a full regeneration.
+    the validation run, is written to the manifest: from the claim run_gates already observed
+    (`gate_manifest.py --record`, no second run), else re-observed with
+    `--only` -- never a full regeneration.
  8. VERDICT.  What was merged, regenerated, rebuilt, which checks ran with
     their claims, the golden rows that MOVED (listed, never re-recorded: the
     decision is Vítor's), and either `ready: fast-forward main with ...` or
@@ -279,6 +280,29 @@ def resolve_refs(repo: Path, branch: str, base: str):
     return label, br_sha, base_sha, slug
 
 
+#  Untracked REFERENCE files two gates read (check_thermo_tables,
+#  check_rrho_thermo hold the NASA transcription to the report's PDF).  They
+#  are not in git by licence hygiene, so a fresh worktree lacks them and both
+#  gates fail for a reason that has nothing to do with the branch: on
+#  2026-11-28 that cost two integrations of 80 minutes each.  Copied from the
+#  primary checkout when it has them; said aloud either way.
+SEED_REFERENCE_FILES = ("thirdParty/nasa-tp2002/NASA-TP-2002-211556.pdf",)
+
+
+def seed_reference_files(repo: Path, wt: Path):
+    for rel in SEED_REFERENCE_FILES:
+        src, dst = repo / rel, wt / rel
+        if dst.exists():
+            continue
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            say(f"[{stamp()}] seeded {rel} from the primary checkout")
+        else:
+            say(f"[{stamp()}] NOT seeded: {rel} is absent from the primary "
+                "checkout; the gates that read it will say how to fetch it")
+
+
 def prepare_worktree(repo: Path, wt: Path, slug: str, base_sha: str,
                      discard: bool = False):
     branch = f"integ/{slug}"
@@ -287,6 +311,7 @@ def prepare_worktree(repo: Path, wt: Path, slug: str, base_sha: str,
             "one)")
         git(repo, "worktree", "add", "--quiet", "-B", branch, str(wt),
             base_sha)
+        seed_reference_files(repo, wt)
         return
     #  A REUSED worktree is reset only if everything in it is ours to discard.
     common = git(wt, "rev-parse", "--path-format=absolute",
@@ -998,6 +1023,52 @@ def reach(root: Path, base: str, files):
             scoped[stem] = hit
         else:
             gates[stem] = hit
+    #  THE NIGHTLY TIER (suite_lanes.txt `NIGHTLY` lines, the one list, read
+    #  as runTests nightly_set reads it): a gate there does not run in any
+    #  default mode, so the plan must not make this integration run it either
+    #  (CLAUDE.md rule 4e(4): gates that test gates, or re-prove what did not
+    #  change, belong to the nightly tier).  Measured 2026-11-28: a spurious
+    #  reach (BACKLOG.tsv under a whole-tree walk; a gate's SOURCE naming
+    #  check_golden_comparator.py) ran check_gate_selftest in all three
+    #  integrations (about 3000 s) and the other three nightly gates once
+    #  (1848 s).  EXCEPTION, because the reason a gate is nightly is that its
+    #  subject "did not change": a nightly gate whose OWN source or whose
+    #  bin/curate helper modules (non-check_*, the machinery it runs on) are
+    #  in the diff stays in the plan, since that change is exactly what it
+    #  judges.  What is dropped is PRINTED ("nightly, not run here").
+    nightly = set()
+    lanes = root / "bin" / "curate" / "suite_lanes.txt"
+    if lanes.is_file():
+        for ln in lanes.read_text(errors="ignore").splitlines():
+            f = [x.strip() for x in ln.split("|")]
+            if len(f) >= 3 and f[0] == "NIGHTLY":
+                nightly.add(Path(f[2].split()[0]).stem)
+    deferred = {}
+    for stem in sorted(nightly):
+        if stem not in gates and stem not in scoped:
+            continue
+        gp = root / "bin" / "curate" / f"{stem}.py"
+        machinery = {f"bin/curate/{stem}.py"}
+        if gp.is_file():
+            #  ...helpers it names by path (check_gates_judge_tracked judges
+            #  tracked_tree.py and imports nothing of it)
+            for h in re.findall(r"bin/curate/([A-Za-z0-9_]+)\.py",
+                                gp.read_text(errors="ignore")):
+                if not h.startswith("check_"):
+                    machinery.add(f"bin/curate/{h}.py")
+            todo, seen = [gp], set()
+            while todo:
+                q = todo.pop()
+                if q in seen:
+                    continue
+                seen.add(q)
+                for n in gsr._module(q, root).imports():
+                    if not n.startswith("check_"):
+                        machinery.add(f"bin/curate/{n}.py")
+                        todo.append(root / "bin" / "curate" / f"{n}.py")
+        if machinery & set(files):
+            continue            # its own subject moved: it stays
+        deferred[stem] = gates.pop(stem, None) or scoped.pop(stem, None) or []
     gates = dict(sorted(gates.items()))
     #  ...AND the non-check gates (review SE-09): the `--check` arm of every
     #  generator generated_artefacts registers, reached through the scan
@@ -1006,7 +1077,7 @@ def reach(root: Path, base: str, files):
     #  plan names them so a reader sees what the diff can move.
     generators = gsr.generators_reached(files, root)
     return dict(cases=cases, gates=gates, scoped_gates=scoped, gui=gui,
-                generators=generators,
+                generators=generators, nightly_deferred=deferred,
                 fast=fast, full=full, why=why)
 
 
@@ -1022,6 +1093,11 @@ def print_plan(plan):
     for g, hit in plan["gates"].items():
         say(f"    {g:<44} <- {hit[0]}" + (f" (+{len(hit) - 1})"
                                           if len(hit) > 1 else ""))
+    nd = plan.get("nightly_deferred") or {}
+    if nd:
+        say(f"  nightly, not run here -- the nightly CI tier runs them "
+            f"(ci.yml schedule) ({len(nd)}): "
+            + ", ".join(f"{g} <- {h[0] if h else '?'}" for g, h in nd.items()))
     gens = plan.get("generators") or {}
     say(f"  generator checks ({len(gens)}), run by the regeneration step:")
     for name, (cmd, hits) in sorted(gens.items()):
@@ -1105,12 +1181,114 @@ def run_scope(wt, cases, logdir, results, moved):
                             m.group(3)[:300]))
 
 
-def run_gates(wt, gates, logdir, results, observed):
+OBSERVED_SECS = {}   # gate -> seconds of its passing run_gates run
+
+
+def gate_lanes(wt):
+    """{gate stem: (lane, weight)} for the gates bin/curate/suite_lanes.txt
+    lists with the bare argv `bin/curate/<stem>.py` (what run_gates runs), the
+    ONE list runTests pools by.  PAR and ISO only; SERIAL and an unlisted gate
+    are absent, so they stay alone (the safe default).  Same line grammar as
+    runTests' gate_segments: `SECTION | LANE[*W] | argv | reason`."""
+    lanes = {}
+    f = wt / "bin" / "curate" / "suite_lanes.txt"
+    if not f.is_file():
+        return lanes
+    for ln in f.read_text().splitlines():
+        parts = [x.strip() for x in ln.split("|", 3)]
+        if len(parts) < 3 or parts[0] not in ("PRE", "POST"):
+            continue
+        lane, _, w = parts[1].partition("*")
+        m = re.fullmatch(r"bin/curate/(\w+)\.py", parts[2])
+        if lane in ("PAR", "ISO") and m:
+            lanes[m.group(1)] = (lane, int(w) if w.isdigit() else 1)
+    return lanes
+
+
+def _gate_result(g, rc, out, secs, claim_mod, observed):
+    claim = claim_mod.claim_in(out, g)
+    if rc is None or rc == 124:
+        return (g, None, f"TIMED OUT after {GATE_TIMEOUT}s -- "
+                "run `make all` before believing anything after "
+                "it (a killed gate may leave a sabotaged build)")
+    if rc == 0:
+        observed[g] = claim
+        OBSERVED_SECS[g] = secs
+        if claim:
+            shown = claim
+        elif out.strip():
+            shown = "(marks no claim) " + out.strip().splitlines()[0][:150]
+        else:
+            shown = "(no output)"
+        return (g, True, f"{shown}  [{secs:.1f}s]")
+    return (g, False, f"exit {rc}  [{secs:.1f}s]\n" + tail(out, 15))
+
+
+def run_gates(wt, gates, logdir, results, observed, jobs=None):
+    """Run the gates; PAR/ISO ones N-wide through bin/curate/gate_pool.py (the
+    ONE home of how gates run side by side, the lanes of suite_lanes.txt), the
+    SERIAL and unlisted ones alone AFTER the pool.  Verdicts are appended in
+    the order of `gates`, whatever the finishing order.  N = `jobs`, else
+    CHOUPO_GATE_JOBS, else 4; N = 1 is the plain serial loop."""
     claim_mod = curate_module(wt, "gate_claim")
     ds = None
     if (wt / "bin" / "curate" / "destructive_session.py").is_file():
         ds = curate_module(wt, "destructive_session")
+    jobs = jobs or int(os.environ.get("CHOUPO_GATE_JOBS", "4"))
+    pool_py = wt / "bin" / "curate" / "gate_pool.py"
+    lanes = gate_lanes(wt) if jobs > 1 and pool_py.is_file() else {}
+    pooled = [g for g in gates if g in lanes]
+    done = {}                                  # gate -> result tuple
+    leak = None
+
+    if len(pooled) > 1:
+        if ds:
+            try:
+                ds.assert_tree_undisturbed("bin/integrate")
+            except SystemExit:
+                for g in gates:
+                    results.append((g, None, "NOT RUN -- a destructive "
+                                    "session is open in the worktree"))
+                return
+        pf = logdir / "gate-pool"
+        shutil.rmtree(pf, ignore_errors=True)
+        pf.mkdir(parents=True)
+        # same argv and timeout as the serial path; `timeout` exits 124
+        spec = "".join(
+            f'{g}\t{lanes[g][0]}\t{lanes[g][1]}\t'
+            f'timeout {GATE_TIMEOUT} python3 "$ROOT/bin/curate/{g}.py"\n'
+            for g in pooled)
+        say(f"[{stamp()}] gates: {len(pooled)} pooled {jobs}-wide "
+            f"(lanes of suite_lanes.txt), {len(gates) - len(pooled)} alone after")
+        r = subprocess.run([sys.executable, str(pool_py), "run", "--root",
+                            str(wt), "--out", str(pf), "--jobs", str(jobs)],
+                           input=spec, text=True, cwd=str(wt),
+                           env=tree_env(wt), capture_output=True)
+        for g in pooled:
+            try:
+                rc = int((pf / f"{g}.rc").read_text())
+                out = (pf / f"{g}.out").read_text(errors="replace")
+                secs = float((pf / f"{g}.sec").read_text())
+            except (OSError, ValueError):
+                done[g] = (g, False, "gate pool left no verdict:\n"
+                           + tail((r.stdout or "") + (r.stderr or ""), 10))
+                continue
+            (logdir / f"gate-{g}.log").write_text(out)
+            done[g] = _gate_result(g, rc, out, secs, claim_mod, observed)
+        if r.returncode == 4 and (pf / "LEAK").is_file():
+            leak = ("gate-isolation-leak", False,
+                    "an ISO gate wrote into the real tree (make it SERIAL in "
+                    "bin/curate/suite_lanes.txt):\n"
+                    + tail((pf / "LEAK").read_text(), 10))
+        subprocess.run([sys.executable, str(pool_py), "clean", "--root",
+                        str(wt)], cwd=str(wt), capture_output=True)
+    else:
+        pooled = []
+
     for g in gates:
+        if g in pooled:
+            results.append(done[g])
+            continue
         if ds:
             try:
                 ds.assert_tree_undisturbed("bin/integrate")
@@ -1122,26 +1300,10 @@ def run_gates(wt, gates, logdir, results, observed):
         rc, out = run([sys.executable, f"bin/curate/{g}.py"], wt,
                       env=tree_env(wt), timeout=GATE_TIMEOUT,
                       log=logdir / f"gate-{g}.log")
-        secs = time.monotonic() - t
-        claim = claim_mod.claim_in(out, g)
-        if rc is None:
-            results.append((g, None, f"TIMED OUT after {GATE_TIMEOUT}s -- "
-                            "run `make all` before believing anything after "
-                            "it (a killed gate may leave a sabotaged build)"))
-            continue
-        if rc == 0:
-            observed[g] = claim
-            if claim:
-                shown = claim
-            elif out.strip():
-                shown = ("(marks no claim) "
-                         + out.strip().splitlines()[0][:150])
-            else:
-                shown = "(no output)"
-            results.append((g, True, f"{shown}  [{secs:.1f}s]"))
-        else:
-            results.append((g, False, f"exit {rc}  [{secs:.1f}s]\n"
-                            + tail(out, 15)))
+        results.append(_gate_result(g, rc, out, time.monotonic() - t,
+                                    claim_mod, observed))
+    if leak:
+        results.append(leak)
 
 
 def repoint_citations(wt, gui_out, logdir, results):
@@ -1216,7 +1378,22 @@ def run_tier(wt, flag, logdir, results):
 #  7. gate manifest
 # --------------------------------------------------------------------------
 
-def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results):
+def record_split(want, observed, tree_changed):
+    """(recorded, rerun) for the gates whose manifest entry must move.  A
+    gate observed PASS by run_gates is RECORDED only while the tree it ran on
+    is the tree being committed; after a `--gui` tier (repoint_citations
+    edits files) or a moved HEAD its observation describes another tree, so
+    every gate goes to `--only`."""
+    want = set(want)
+    if tree_changed:
+        return {}, sorted(want)
+    rec = {g: {"claim": observed[g], "seconds": round(OBSERVED_SECS.get(g, 0.0), 1)}
+           for g in sorted(want) if observed.get(g)}
+    return rec, sorted(want - set(rec))
+
+
+def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
+                     tree_changed=False):
     man_p = wt / "generated" / "gateManifest.json"
     if not man_p.is_file():
         return []
@@ -1244,12 +1421,32 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results):
              if c and have.get(g, {}).get("claim") != c}
     if not want:
         return []
-    say(f"[{stamp()}] gate_manifest.py --only {' '.join(sorted(want))}")
-    rc, out = run([sys.executable, "bin/curate/gate_manifest.py", "--only"]
-                  + sorted(want), wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
-                  log=logdir / "gate-manifest.log")
-    results.append(("gate_manifest --only", rc == 0, tail(out, 12).strip()))
-    return sorted(want) if rc == 0 else []
+    #  A gate run_gates saw PASS, with a marked claim, on this very tree is
+    #  RECORDED, not re-run (gate_manifest.py --record; same claim_in, same
+    #  entry shape).  Only gates not observed in this run still go to --only.
+    rec, rerun = record_split(want, observed, tree_changed)
+    done = []
+    if rec:
+        say(f"[{stamp()}] gate_manifest.py --record {' '.join(rec)}")
+        rec_p = logdir / "gate-manifest-observed.json"
+        rec_p.write_text(json.dumps(rec))
+        rc, out = run([sys.executable, "bin/curate/gate_manifest.py",
+                       "--record", str(rec_p)], wt, env=tree_env(wt),
+                      timeout=GATE_TIMEOUT, log=logdir / "gate-manifest-record.log")
+        results.append(("gate_manifest --record", rc == 0, tail(out, 12).strip()))
+        if rc != 0:
+            return []
+        done = sorted(rec)
+    if rerun:
+        say(f"[{stamp()}] gate_manifest.py --only {' '.join(rerun)}")
+        rc, out = run([sys.executable, "bin/curate/gate_manifest.py", "--only"]
+                      + rerun, wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
+                      log=logdir / "gate-manifest.log")
+        results.append(("gate_manifest --only", rc == 0, tail(out, 12).strip()))
+        if rc != 0:
+            return []
+        done = sorted(set(done) | set(rerun))
+    return done
 
 
 # --------------------------------------------------------------------------
@@ -1429,6 +1626,7 @@ def main(argv):
                           verdict["moved"])
             gates = sorted(set(plan["gates"]) | {"check_doc_references"})
             run_gates(wt, gates, logdir, verdict["results"], observed)
+            head_gates = git(wt, "rev-parse", "HEAD")
             rc, out = run([sys.executable,
                            "bin/curate/generated_artefacts.py", "--check"],
                           wt, env=tree_env(wt))
@@ -1439,7 +1637,9 @@ def main(argv):
             if plan["fast"]:
                 run_tier(wt, "--fast", logdir, verdict["results"])
             verdict["manifest"] = refresh_manifest(
-                wt, base_sha, br_sha, observed, logdir, verdict["results"])
+                wt, base_sha, br_sha, observed, logdir, verdict["results"],
+                tree_changed=bool(plan["gui"])
+                or git(wt, "rev-parse", "HEAD") != head_gates)
             sha = commit(wt, ["generated/gateManifest.json"]
                          if verdict["manifest"] else [],
                          f"integrate {label}: gate-manifest claims "
