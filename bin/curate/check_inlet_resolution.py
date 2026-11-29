@@ -145,8 +145,9 @@ WHAT THIS CHECKS, all from fresh runs of corpus cases:
              vf with the pin any more (`s.vf = *q`, `qInPinned ? *qInPinned`
              -- a second home for the rule beside the one home).
         (k2) OUTPUT: a fixture -- heatExchanger03's own water record and its
-             published wetFeed (pure water, 515.579742 K, 40 bar, pinned
-             `vaporFraction 0.09917968728`) declared as an AUTHORED inlet to
+             published wetFeed (pure water at the plateau state the
+             case's own run publishes, T = Tsat(40 bar) = 523.5036 K,
+             pinned `vaporFraction 0.083998`, derived at gate time) declared as an AUTHORED inlet to
              a splitter, a unit with no pre-check of its own -- must publish
              BOTH branches at that vapour fraction, and the plant must close
              its first law to 1e-6 kW.
@@ -1285,7 +1286,29 @@ def main() -> int:
 
         # (k2) OUTPUT: an authored pinned pure two-phase inlet to a splitter.
         pp_src = ROOT / PURE_PIN_SRC
+        #  The pin is DERIVED from a real run of heatExchanger03: the pure
+        #  two-phase stream it publishes (T, P, vf on the plateau), written
+        #  over the seed file's flows.  A stale seed (515.58 K at 40 bar,
+        #  Tsat = 523.50 K) is refused by the off-saturation check and would
+        #  not be a state of this fluid.
+        he_run = tmp / "purePinSource"
+        shutil.copytree(pp_src, he_run)
+        he_rc, he_log = run(he_run)
+        mpub = re.search(r'"' + PURE_PIN_STREAM + r'":\s*\{[^}]*?"T":\s*'
+                         r'([-0-9.eE+]+),\s*"P":\s*([-0-9.eE+]+),\s*"vf":'
+                         r'\s*([-0-9.eE+]+)', he_log)
         pin_txt = (pp_src / "0" / PURE_PIN_STREAM).read_text()
+        if he_rc != 0 or not mpub:
+            fail.append("(k2) heatExchanger03 did not run or did not publish "
+                        f"`{PURE_PIN_STREAM}` (rc={he_rc})")
+        else:
+            pin_txt = re.sub(r"^T\s+[^;]*;", f"T               {mpub.group(1)} K;",
+                             pin_txt, flags=re.M)
+            pin_txt = re.sub(r"^P\s+[^;]*;", f"P               {mpub.group(2)} Pa;",
+                             pin_txt, flags=re.M)
+            pin_txt = re.sub(r"^vaporFraction\s+[^;]*;",
+                             f"vaporFraction   {mpub.group(3)};",
+                             pin_txt, flags=re.M)
         mq = re.search(r"^\s*vaporFraction\s+([0-9.eE+-]+)\s*;", pin_txt,
                        re.M)
         pp = tmp / "purePinSplitter"

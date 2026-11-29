@@ -158,7 +158,7 @@ use the resolved one in the first law).
 |---|---|---|
 | `T` + `P` | resolves the split at `(T,P,z)`; the table and JSON show that `vf` | the implemented closure |
 | `T` + `P` + `phase gas;` / `phase liquid;` | prices the DECLARED phase (R-E2) | the single-phase pin |
-| `T` + `P` + `vaporFraction q` | **REFUSED** (over-specified) | the message names the three values and the two remedies |
+| `T` + `P` + `vaporFraction q` | **REFUSED** (over-specified) | the message names the three values and the remedy: keep all three with `T = Tsat(P)` as printed, or take it from `flashSpec` PVF |
 | `T` + `P` + `vaporFraction 0` or `1` | **REFUSED**, naming `phase liquid;` / `phase gas;` | a phase spelled as a number |
 | `P` + `vaporFraction` or `T` + `vaporFraction` (no `T` / no `P`) | **REFUSED**, naming the missing variable (was: the absent one read as 0 and reached the units as `P = 0 Pa`, review PA-09) | the engine does not solve `T` or `P` from a declared `β` at stream read; take it from choupoProps `flashSpec` (pair `PVF` / `TVF`) and write both |
 | a stream with `T` but no `P`, or `P` but no `T` (any pin: `phase`, none) | **REFUSED**, naming the missing variable (was: the absent one read as 0, `P = 0 Pa` or `T = 0 K`, exit 0; PA-09 sibling) | declare both; `T` and `P` are the stream's state |

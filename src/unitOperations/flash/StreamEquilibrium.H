@@ -693,9 +693,13 @@ inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
             && std::fabs(P - 101325.0) < 1.0)
             msg += "  100 C (373.15 K) is not the boiling point of water at "
                    "1 atm on ITS-90: it is 99.97 C.";
-        msg += "  Remedy: drop `T` and keep `P` and `vaporFraction` (or drop "
-               "`P` and keep `T` and `vaporFraction`) in the stream's 0/ "
-               "file.";
+        msg += "  Remedy: keep T, P and vaporFraction but write T = Tsat(P) "
+               "on this package's own curve, T = " + fmtG(Tsat, 12)
+            + " K at P = " + fmtG(P, 10) + " Pa (or obtain it from "
+               "choupoProps `flashSpec` with pair PVF); the engine does not "
+               "solve a missing T from vaporFraction when it reads a stream, "
+               "so T must stay in the 0/ file.  For a single phase, drop "
+               "`vaporFraction`.";
         throw std::runtime_error(msg);
     }
     std::snprintf(buf, sizeof buf,
