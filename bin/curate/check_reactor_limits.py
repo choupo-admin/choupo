@@ -531,8 +531,11 @@ def main() -> int:
                 ok = False
         af = probe(T / "steady/flash/adiabaticFlash01_benzene_toluene", td / "r8_af")
         out = expect_runs("R8 adiabaticFlash01", af)
+        #  Since C532 c the outer search is the one door's (P, H) flash: its flag
+        #  is the "Outlet route:" line (NOT CONVERGED when the door refuses).
         if out is not None and ("Inner flash converged:     yes  (0 trial(s) refused)"
-                                not in out or "Outer T search converged:  yes" not in out):
+                                not in out or "Outlet route:" not in out
+                                or "Outlet route:  NOT CONVERGED" in out):
             failures.append("R8 (3g): adiabaticFlash01 does not report both flags"
                             " (outer yes, inner yes, 0 trials refused)")
             ok = False
@@ -547,7 +550,7 @@ def main() -> int:
             fd.write_text(txt[:m.end()] + " maxOuterIter 3;" + txt[m.end():])
             rc, out = run(af3)
             if rc == 0 or "Converged:     NO" not in out \
-                    or "Outer T search converged:  NO" not in out:
+                    or "Outlet route:  NOT CONVERGED" not in out:
                 failures.append("R8 (3g): maxOuterIter 3 did not report NOT converged"
                                 f" (exit {rc})")
                 ok = False

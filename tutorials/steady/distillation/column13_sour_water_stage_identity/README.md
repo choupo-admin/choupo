@@ -122,17 +122,17 @@ auditing curated records that are perfectly correct.
 
 `column12` re-flashes **adiabatically**, so recovering the stage
 temperature there is a *result* of an energy balance.  This case now does
-the same.  It could not at first: the adiabatic flash's outer Newton had no
-strategy for a trial temperature the reactive package cannot answer, and
-its very first trial is the mixer's fictitious dominant-phase readout
-(483 K<!--golden: kpi recombine T_out--> on a 367 K stage — the carried enthalpy is exact, the temperature is
-not), where the ReactiveVLE has no liquid to speciate and refuses
-(`|r|max = 4.83 after 20 outer iterations`).  The flash now treats an
-unanswerable trial as **above** the answer (H rises with T; the reactive
-path loses its liquid on the high side), announces every such trial, and
-re-seeds by bisection.  Watch the log: 483.02 K refused, re-seeded by
-bisection, further refusals at the dew-point edge (371.51 K and 372.01 K), then a clean
-Newton to 366.8775 K<!--golden: kpi restage T_out--> — the column's own stage-2 temperature, recovered as a
+the same.  It could not at first: the mixer upstream used to publish a
+fictitious dominant-phase readout (483 K on a 367 K stage) where the
+reactive package has no liquid to speciate, and the adiabatic flash needed a
+private high-side rule to survive that first trial.  Since 2026-11-28 the
+mixer and the adiabatic flash both take their outlet from the shared (P, H)
+flash (`flashState::specifiedFlash`), which prices the package's REAL
+two-phase state: the recombined stream is published at
+366.8775 K<!--golden: kpi recombine T_out--> with a vapour fraction equal to
+the stage's own vapour draw, and the adiabatic re-flash lands on
+366.8775 K<!--golden: kpi restage T_out--> — the column's own stage-2
+temperature, recovered as a
 result.  So:
 
 * the **equilibrium** half of the identity is claimed here (R1: the ion
