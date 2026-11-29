@@ -621,17 +621,24 @@ export function DryerSelectionTool(): JSX.Element {
     title: "Which dryer for which product",
     lead: "The question: which dryers can take this feed, at this "
       + "temperature limit, scale and mode, so that you know what to put in a drying test.  "
-      + "The one idea: the form of the feed rules out most types at once (Mujumdar's Table 1.1 "
-      + "ticks the spray dryer for liquids, solution, slurry and paste, and never for a cake; "
-      + "a rotary, fluidised-bed or tray dryer takes the cake), and the product's temperature "
-      + "limit and the scale cut what is left.  One number: 1000 kg/h of dry solid dried from "
-      + "1.5 to 0.05 kg of water per kg of dry solid (the dry basis) must evaporate 1450 kg/h "
-      + "of water, which a spray dryer does at about 1,800 to 4,600 kW (Table 1.4's 4,500 to "
-      + "11,500 kJ per kg of water).",
-    question: "This is a shortlist to take to a test, not a design; "
-      + "the pages of the books are in Limits and sources.  The Chart page defines the wet-bulb "
-      + "temperature and the Curve page the falling-rate period, and each is defined again "
-      + "in one line where this page first uses it.",
+      + "The one idea: the form of the feed rules out most types at once (Table 1.1 of "
+      + "Mujumdar's Handbook of Industrial Drying ticks the spray dryer for liquids, solution, "
+      + "slurry and paste, and never for a cake; a rotary, fluidised-bed or tray dryer takes the "
+      + "cake), and the product's temperature limit and the scale cut what is left.  One number: "
+      + "the Handbook's Table 1.4 gives a spray dryer 4,500 to 11,500 kJ per kg of water "
+      + "evaporated, so 1000 kg/h of dry solid dried from 1.5 to 0.05 kg of water per kg of dry "
+      + "solid (the dry basis) must evaporate 1450 kg/h of water, which takes about 1,800 to "
+      + "4,600 kW.",
+    question: "A plant has a wet product to dry: a solution from a reactor, a damp cake off a "
+      + "filter, a paste.  A dryer that cannot take the feed as it arrives blocks; one that is "
+      + "too hot spoils the product; a large continuous dryer bought for a few kilograms an hour "
+      + "costs more to run than the product is worth.  You might expect any dryer to do if it is "
+      + "big and hot enough, but the form of the feed and the temperature the product can stand "
+      + "rule most types out before cost is discussed.  So which dryers can take this feed, at "
+      + "this temperature limit, scale and mode?  The answer is a shortlist to take to a test, "
+      + "not a design; the pages of the books are in Limits and sources, and the wet-bulb "
+      + "temperature and the falling-rate period are defined in one line where this page first "
+      + "uses them.",
     steps: DRYER_SELECTION_STEPS,
     quiz: DRYER_SELECTION_QUIZ,
     limits: DRYER_SELECTION_LIMITS,

@@ -49,7 +49,7 @@ import {
   ARRANGEMENT_CASES, ARRANGEMENT_IDS, ARRANGEMENT_USES, outletOfUnit, profileOfUnit,
   type ArrangementId,
 } from "../src/ui/methods/dryerArrangements.js";
-import { DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS } from "../src/ui/methods/dryerSelectionLesson.js";
+import { DRYER_SELECTION_LIMITS, DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS } from "../src/ui/methods/dryerSelectionLesson.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { witnessOutput } from "./witnessRead.js";
@@ -210,7 +210,10 @@ describe("the readers refuse a profile they cannot read", () => {
 });
 
 describe("(d) the lesson's engine citations are held to the line", () => {
-  const lessonText = DRYER_SELECTION_STEPS.flatMap((s) => [s.body, s.note ?? ""]).join("\n");
+  const lessonText = [
+    ...DRYER_SELECTION_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
+    ...DRYER_SELECTION_LIMITS.map((l) => l.body),
+  ].join("\n");
   const cited = new Set([...lessonText.matchAll(/(ConvectiveDryer\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
   const CLAIMS: Record<string, string> = {
     "ConvectiveDryer.H:51": "S dX/dxi = - R A",
