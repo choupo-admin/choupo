@@ -10,12 +10,10 @@
   0.922 water, 0.072 ethanol, 0.006 benzene; benzene-rich liquid 0.030 / 0.060
   / 0.909; vapour 0.249 / 0.143 / 0.608.  Scanning the same feed: two liquids
   and no vapour up to 339.0 K, three phases at 339.6 K, vapour + one liquid at
-  340.2 K, so the model's heteroazeotrope lies near 339.9 K.  The value usually
-  quoted for the ternary azeotrope, about 337.9 K with a vapour near 0.54
-  benzene, 0.23 ethanol, 0.23 water (mole), was NOT read from a primary paper
-  here; against it the model is about 2 K high and its vapour is richer in
-  benzene and leaner in ethanol.  A MISMATCH, reported as found: the three pairs
-  were fitted independently and nothing ties the ternary together.
+  340.2 K, so the model heteroazeotrope lies near 339.9 K.  THE HETEROAZEOTROPE
+  HERE IS A PREDICTION from LLE-fitted pairs (the archive cache holds no
+  benzene-water VLLE or bubble series); the 339.6-340 K and the vapour of 0.61
+  benzene STAND UNCOMPARED until a primary measurement is read.
 \*---------------------------------------------------------------------------*/
 
 units

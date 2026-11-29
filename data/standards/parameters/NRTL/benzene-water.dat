@@ -36,8 +36,11 @@
   claim.  reviewStatus interim: transcribed, not read back against the
   articles; promotion to `reviewed` is Vitor's.
 
-  WHAT IT IS NOT FOR: heteroazeotrope / VLLE at 1 atm are PREDICTIONS (see
-  tutorials/props/curation/curate15_benzene_water_ternary_azeotrope).
+  WHAT IT IS NOT FOR: the heteroazeotrope / VLLE at 1 atm is a PREDICTION from
+  LLE-fitted pairs (no benzene-water VLLE data in the archive cache); the
+  model's 339.6-340 K and a vapour of 0.61 benzene in the ternary with ethanol
+  (tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope) stand
+  UNCOMPARED until a primary measurement is read.
   PHASE STABILITY: the pair splits the liquid across its span, as the tie lines
   require (check_regressed_pairs arm (f), tie-line form).
   REPRODUCE: run data/curation/pairs/benzene-water -- its fit_binodal operation
