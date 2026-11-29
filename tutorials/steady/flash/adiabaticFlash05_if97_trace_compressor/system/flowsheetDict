@@ -8,7 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   The letdown of adiabaticFlash03 (450 K, 20 -> 1 bar, 1e-5 methanol) with
-  water on IAPWS-IF97.  Each phase is 0.99997+ water, so it is priced on the
+  water on IAPWS-IF97.  Each phase is almost pure water, so it is priced on the
   fundamental equation; the vapour of the mixture lies 4e-4 K under the pure
   fluid's Tsat, where (T, P) alone would price it as liquid and lose the
   latent heat across the whole two-phase band (before: "no root").  The

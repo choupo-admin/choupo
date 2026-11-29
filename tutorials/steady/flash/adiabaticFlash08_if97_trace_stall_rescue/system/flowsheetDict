@@ -5,7 +5,7 @@
   liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is
   stable down to that pressure, yet Psat_IF97(T) lies above 1 bar by more than
   the 1e-6 band and (T, P) alone would price it as the pure vapour.  The
-  outlet is the liquid at 372.7573 K, V/F = 0.
+  outlet is the liquid at 372.7587 K<!--golden: kpi flashAdiab T_out-->, V/F = 0.
   Held: H_out = H_in, T_out above T_in by the sensible heat, V/F = 0.
 \*---------------------------------------------------------------------------*/
 
