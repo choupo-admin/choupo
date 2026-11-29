@@ -30,7 +30,7 @@ import { Box, Paper, Stack, Text, Title } from "@mantine/core";
 
 import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
 import {
-  LessonLimits, LessonReferences, LessonStepView, type LessonLimit, type LessonStep,
+  LessonLimits, LessonReferences, LessonStepView, Prose, type LessonLimit, type LessonStep,
 } from "./lessonStep.js";
 import type { MethodToolId } from "./registry.js";
 
@@ -76,12 +76,14 @@ export function LessonDocument(
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
         <Box>
           <Title order={3}>{doc.title}</Title>
-          <Text size="sm" c="dimmed" mt="xs">{doc.question}</Text>
+          {doc.question.includes("\n\n")
+            ? <Prose size="sm" c="dimmed" mt="xs" text={doc.question} />
+            : <Text size="sm" c="dimmed" mt="xs">{doc.question}</Text>}
           {doc.lead && (
             <Paper withBorder p="sm" radius="sm" mt="xs" data-lesson-lead
               style={{ borderLeft: "4px solid var(--mantine-color-blue-6)" }}>
               <Text size="xs" fw={700} tt="uppercase" c="blue">In ten minutes</Text>
-              <Box fz="sm" fw={500} mt={4}>{doc.lead}</Box>
+              <Box fz="sm" fw={500} mt={4}>{typeof doc.lead === "string" && doc.lead.includes("\n\n") ? <Prose size="sm" fw={500} text={doc.lead} /> : doc.lead}</Box>
             </Paper>
           )}
         </Box>

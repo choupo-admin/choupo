@@ -119,3 +119,31 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     }
   });
 });
+
+describe("LessonDocument prose paragraphs (a blank line splits)", () => {
+  const mk = (body: string, question = "Q"): LessonDoc => ({
+    title: "T", question, steps: [{ ...WHY_STEPS[0]!, body }], quiz: [], limits: [],
+    sections: { question: [{ kind: "step", n: WHY_STEPS[0]!.n }], try: [], see: [], why: [] },
+  });
+  const draw = (doc: LessonDoc): string =>
+    wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
+
+  it("a body with a blank line gives two paragraphs, each kept", () => {
+    const html = draw(mk("FIRST-PARA text.\n\nSECOND-PARA text."));
+    expect(html).toContain("data-lesson-paragraphs");
+    const m = /data-lesson-paragraphs[^>]*>(.*?)<\/div>/s.exec(html)!;
+    expect([...m[1]!.matchAll(/<p\b/g)].length).toBe(2);
+    expect(m[1]).toContain("FIRST-PARA");
+    expect(m[1]).toContain("SECOND-PARA");
+  });
+
+  it("a body without one renders as one paragraph, no wrapper", () => {
+    const html = draw(mk("ONLY-PARA text."));
+    expect(html).not.toContain("data-lesson-paragraphs");
+    expect(html).toContain("ONLY-PARA text.");
+  });
+
+  it("the question splits too", () => {
+    expect(draw(mk("b", "Q-ONE.\n\nQ-TWO."))).toContain("data-lesson-paragraphs");
+  });
+});
