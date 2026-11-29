@@ -5747,6 +5747,16 @@ accepts today, and that is a policy call.
 > page ("learning the curvature without computing it") is NOT a new tool while C535 stands: its picture is a chapter of
 > `optimizers`, its algebra a chapter of `linear-algebra-without-pain`.
 
+> **C538. COLUMNS WITH TWO LIQUIDS (Vitor, 2026-11-29: "isso é realmente importante").**  Every column model, the reactive
+> MESH included, prices one liquid per stage and runs no stability test: a stage that should split is answered wrong and
+> silently.  Design (Fable) and independent review: ~/.cache/choupo/vlle-column/DESIGN.md and REVIEW.md, ADOPT WITH
+> CHANGES.  DECIDED: slice A first (Michelsen TPD on every converged stage liquid, pure and binary-midpoint starts, refusal
+> by name below tm -1e-3, advisory in [-1e-3, 0), the untestable packages counted); then the decanter; then three-phase
+> stages by an overall-liquid stage with a nested split (a Newton-tolerance split kernel, a bounded announced set-change
+> policy, the Jacobian measured first); reactive with a split stays refused.  One measured anchor: Cairns & Furzer 1990
+> (to obtain), Kovach & Seider 1987 (in the folder, to read); Schmitt 2006 anchors the decanter.  Missing data: DECHEMA
+> Vol. V (LLE).
+>
 > **C537. THE LANDING PAGE FOR A FIRST-TIME VISITOR (Vitor, 2026-11-29, with an external review he relayed: "o conteúdo
 > cresceu mais depressa do que a organização").**  Editorial work on site/index.html: keep the identity, the aesthetics and
 > the slogan; three doors to what exists (Learn, Simulate, Work with AI); the reference ammonia plant early, its numbers
