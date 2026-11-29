@@ -39,10 +39,9 @@ export type { LessonStep, SymbolGloss };
  *  R = 2, 1.65, 1.3).  The diagram itself draws the ENGINE's curve, so its
  *  readout differs a little: the lead says so. */
 export const MCCABE_LEAD: { question: string; idea: string; number: string } = {
-  question: "A column has to split a two-component mixture into a top "
-    + "product and a bottom product of stated purity.  How many equilibrium "
-    + "stages does it need, and how does that number depend on how much "
-    + "liquid you send back down the column?",
+  question: "How many equilibrium stages does a column need to split a "
+    + "two-component mixture into products of stated purity, and how does "
+    + "that depend on the liquid sent back down?",
   idea: "One stage is the flash you have already drawn.  A column stacks "
     + "them, and because the feed splits it in two halves, each half has "
     + "its own straight material-balance line (an operating line).  The "
@@ -62,8 +61,7 @@ export const MCCABE_LEAD: { question: string; idea: string; number: string } = {
     + "ln(19 × 19)/ln 2.5 = 6.4, so 7 stages at least (Fenske, step 4).  "
     + "At R = 2 (1.8 R_min) the staircase has 11 stages, at R = 1.65 "
     + "(1.5 R_min) 12, at R = 1.3 15: the closer to R_min, the more "
-    + "stages.  (The diagram draws the engine's own curve, not a constant "
-    + "2.5, so its readout differs a little.)",
+    + "stages (the diagram's readout differs a little; see Limits).",
 };
 
 export const MCCABE_STEPS: readonly LessonStep[] = [
@@ -75,11 +73,9 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "y*(x) gives the vapour composition in equilibrium with a liquid of "
       + "composition x.  A flash is one equilibrium stage: a balance line "
       + "meeting that curve, and the intersection is the answer.  A column is "
-      + "a stack of those stages, each taking liquid from the one above and "
-      + "vapour from the one below.  The staircase in the diagram that "
-      + "follows is not a new idea: it is the flash construction walked "
-      + "repeatedly.  Every corner of it is one of two things you already "
-      + "know.  A horizontal move to the curve is the equilibrium relation of "
+      + "a stack of those stages.  The staircase in the diagram that "
+      + "follows is the flash construction walked repeatedly; every corner "
+      + "of it is one of two things you already know.  A horizontal move to the curve is the equilibrium relation of "
       + "one ideal stage: the vapour and liquid leaving it are in equilibrium.  "
       + "A vertical move to a line is the material balance carrying you to "
       + "the next stage.  What we still need is the balance line itself, and "
@@ -95,11 +91,10 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "the bottom liquid back as vapour and draws off the rest as the "
       + "bottoms B.  Above the feed, the liquid running down is the reflux.  "
       + "Below it, the liquid is that reflux plus the liquid the feed brings "
-      + "(how much, step 3 says).  "
+      + "(step 3).  "
       + "The two halves therefore obey different material balances, and each "
       + "gets its own line.  The reflux ratio R = L/D is what sets the slope "
-      + "of the upper one, which is why turning R moves the staircase.  "
-      + "The two lines meet on a line that the feed fixes.",
+      + "of the upper one, which is why turning R moves the staircase.",
     derivation: [
       { step: "Cut the column anywhere above the feed and write a balance on "
           + "the more volatile component over the envelope containing the "
@@ -187,8 +182,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "q = 1 is a saturated liquid and q = 0 a saturated vapour.  Its slope "
       + "is q/(q−1), which is why a saturated-liquid feed gives a vertical "
       + "q-line and a saturated vapour a horizontal one.  Feed condition is "
-      + "a design variable, not a given: it moves the intersection, and "
-      + "with it the stage count.  Next: how R trades against stages.",
+      + "a design choice: it moves the intersection and the stage count.",
     derivation: [
       { step: "q is defined as the heat needed to bring one mole of feed to "
           + "saturated vapour, divided by the molar latent heat.  Read off "
@@ -239,16 +233,14 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "volatility α that minimum is Fenske's N_min, the formula below.  "
       + "Minimum reflux (R → R_min) is the opposite: the operating "
       + "line touches the equilibrium curve, usually where the q-line meets "
-      + "it, or at a tangent on a curve that bulges, as ethanol/water does.  "
-      + "For a saturated-liquid feed that point is at the feed, and "
-      + "R_min = (x_D − y*_F)/(y*_F − z_F), with y*_F the equilibrium vapour "
+      + "it (at the feed, for a saturated liquid).  "
+      + "There R_min = (x_D − y*_F)/(y*_F − z_F), with y*_F the equilibrium vapour "
       + "at the feed composition z_F.  "
       + "At that pinch the steps become infinitely small, so you need "
       + "infinitely many.  "
-      + "That answers the question: N runs from N_min at total reflux to "
-      + "infinity at R_min, and designs usually sit at R ≈ 1.1 to 1.5 × "
-      + "R_min, trading tray cost against reboiler duty.  Step 5 adds what "
-      + "can stop the construction altogether.",
+      + "That answers the question; designs usually sit at R ≈ 1.1 to "
+      + "1.5 × R_min, trading tray cost against reboiler duty.  Step 5 adds "
+      + "what can stop the construction.",
     formula: String.raw`\begin{aligned}
 N_\mathrm{min} \text{ at } R \to \infty \qquad &\cdot \qquad N \to \infty \text{ at } R \to R_\mathrm{min}\\[4pt]
 N_\mathrm{min} &= \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]}{\ln\alpha}
@@ -279,10 +271,9 @@ N_\mathrm{min} &= \frac{\ln\!\left[\dfrac{x_D}{1-x_D}\,\dfrac{1-x_B}{x_B}\right]
       + "diagonal to be apart.  That is an azeotrope, and the construction "
       + "failing there is not a numerical problem: it is the physics saying "
       + "this separation cannot be done by ordinary distillation at this "
-      + "pressure.  The usual answers are to change the pressure (which "
-      + "moves the azeotrope, and sometimes removes it), add an entrainer, "
-      + "or use something other than distillation.  Try ethanol/water in "
-      + "the pair selectors above and watch the staircase run into the wall.",
+      + "pressure.  The usual answers are to change the pressure, add an "
+      + "entrainer, or use something other than distillation.  Try ethanol/water in "
+      + "the pair selectors.",
   },
 ];
 
@@ -339,6 +330,16 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
       + "the reboiler sits above the condenser by the pressure drop of every "
       + "tray between them — so its equilibrium curve is different at every "
       + "stage.",
+  },
+  {
+    id: "readout-and-pinch",
+    title: "The lead's numbers, the pinch and the azeotrope's pressure.",
+    body: "The diagram draws the engine's own equilibrium curve, not a "
+      + "constant relative volatility of 2.5, so its readout differs a "
+      + "little from the lead's hand arithmetic.  The minimum-reflux pinch "
+      + "is usually at the q-line, but on a curve that bulges, as "
+      + "ethanol/water does, it is a tangent.  Changing the pressure moves "
+      + "an azeotrope and sometimes removes it.",
   },
   {
     id: "total-reflux",

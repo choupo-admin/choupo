@@ -192,14 +192,14 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
   const doc: LessonDoc = {
     title: "Distillation, one step at a time",
     lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
-    question: "A distillation column splits a mixture into a purer top and a "
-      + "purer bottom product.  Every extra stage (a tray, in effect) makes "
-      + "the column dearer; every extra bit of liquid sent back down from "
-      + "the top (the reflux) costs reboiler energy for as long as the plant "
-      + "runs.  You might expect less reflux to need only a few more trays.  "
-      + "Up to a point it does, and then no number of stages is enough.  "
-      + "So how many stages does the split need, and how does that depend "
-      + "on the reflux?",
+    question: "A distillation column splits a mixture into a top and a "
+      + "bottom product.  Every extra stage makes "
+      + "the column dearer, and every bit of liquid sent back down from the "
+      + "top (the reflux) costs reboiler energy as long as the plant runs.  "
+      + "You might expect less reflux to need only a few more trays; up to "
+      + "a point it does, and then no number of stages is enough.  So how "
+      + "many stages does the split need, and how does that depend on the "
+      + "reflux?",
     steps: MCCABE_STEPS, quiz: MCCABE_QUIZ, limits: MCCABE_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],
