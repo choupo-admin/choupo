@@ -12165,8 +12165,9 @@ finite-difference default for every model and an analytic override where the
 model supplies one; \code{hasAnalyticPhiDerivatives()} says which a caller gets.
 The cubics (SRK and PR, Soave, PR78 and Mathias--Copeman alpha, the
 one-fluid rule with $k_{ij}$, a volume translation, both roots and the
-pseudo-root) have the override; the excess-Gibbs rules MHV1 and MHV2 keep the
-default until their own slice.
+pseudo-root) have the override, and so do the excess-Gibbs rules MHV1 and MHV2
+(Eq.~\eqref{eq:cpd-mhv}), their activity model supplying $\partial\ln\gamma/\partial n$ and
+$\partial\ln\gamma/\partial T$ analytically.
 
 \paragraph{The convention.}  The interface returns the mole-number form
 \begin{equation}
@@ -12235,6 +12236,28 @@ with $S_i=\sum_j x_j a_{ij}$, $a_{ij}=(1-k_{ij})|s_i||s_j|$ and $a_T=\sum\sum x_
 Only the first $T$-derivative of the signed root $s_i$ enters, so the Soave, PR78 and
 Mathias--Copeman alphas share these lines and the alpha minimum ($s_i=0$) is finite.
 
+\paragraph{The excess-Gibbs rules (MHV1, MHV2).}  Here
+$\bar\beta_i=N_i/D$ with $D=q_1+2q_2\beta$ and
+$N_i=q_1\beta_i+q_2(\beta^2+\beta_i^2)+\ln\gamma_i+\ln(b/b_i)+b_i/b-1$
+(Eq.~\eqref{eq:cmr-derivative}; $q_2=0$ for MHV1).  Differentiating along a mole number
+($n\,\mathrm d\beta/\mathrm dn_k=\bar\beta_k-\beta$) and in $T$ at fixed composition,
+with $G_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ and $\beta_i'=\mathrm d\beta_i/\mathrm dT$,
+\begin{align}
+   \bar\beta_{ik}&=\frac{2q_2\beta(\bar\beta_k-\beta)+G_{ik}+\dfrac{b_k-b}{b}-\dfrac{b_i(b_k-b)}{b^2}}{D}
+      -\frac{2q_2\,N_i\,(\bar\beta_k-\beta)}{D^2},\nonumber\\
+   \beta_T&=\frac{\sum_i x_i\,(q_1+2q_2\beta_i)\beta_i'+\sum_i x_i\,\partial\ln\gamma_i/\partial T}{D},\nonumber\\
+   \bar\beta_{i,T}&=\frac{q_1\beta_i'+2q_2(\beta\beta_T+\beta_i\beta_i')+\partial\ln\gamma_i/\partial T}{D}
+      -\frac{2q_2\,N_i\,\beta_T}{D^2}.
+   \label{eq:cpd-mhv}
+\end{align}
+$G_{ik}$ and $\partial\ln\gamma_i/\partial T$ come from the activity model's own
+\code{lnGammaDerivatives} (analytic for NRTL, UNIQUAC and Wilson); the rule never differences
+anything.  One inconsistency stands: the first-derivative $\mathrm da/\mathrm dT$ that feeds
+$H^R$ still takes the slope of $G^E$ from \code{ActivityModel::excessEnthalpy}, a $0.05$~K central
+difference by default, while Eq.~\eqref{eq:cpd-mhv} uses the analytic slope; the temperature
+identity of Eq.~\eqref{eq:cpd-identities} therefore closes to that difference (limit $2\times10^{-6}$ in the
+gate; measured $2\times10^{-10}$ on methanol--water, the two $H^E$ agreeing to $3.5\times10^{-9}\,\Rgas T$).
+
 \paragraph{The pseudo-root.}  When the requested phase has no root, the engine returns
 $Z=B\,u_s$ with $u_s$ the spinodal volume of that phase, $\beta=h(u)$,
 $h(u)=(u+\epsilon)^2(u+\sigma)^2/[(2u+\epsilon+\sigma)(u-1)^2]$.  The same
@@ -12258,14 +12281,14 @@ is why the gate holds both arms.
 
 \begin{tutoriallink}
 Implementation: \code{CubicEoS::lnPhiDerivatives}, \code{VanDerWaalsOneFluid::mixSecond},
-\code{EquationOfState::lnPhiDerivatives} (the finite-difference default, announced once per
-model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
+\code{ExcessGibbsRule::mixSecond}, \code{EquationOfState::lnPhiDerivatives} (the finite-difference
+default, announced once per model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
 \emph{Thermodynamic Models}, 2nd ed.\ (2007), Ch.~4 (the derivatives of $\ln\varphi_i$ of a cubic
 in $n$, $T$, $P$); the pseudo-root relation is this code's.
 \end{tutoriallink}
 
-\paragraph{Validity.}  SRK and PR with the one-fluid rule; MHV1 and MHV2 use the
-finite-difference default; no temperature-dependent $k_{ij}$ (the engine has none).
+\paragraph{Validity.}  SRK and PR with the one-fluid rule; SRK with MHV1 or MHV2 on an
+activity model (checked on NRTL, UNIQUAC and Wilson pairs of the catalogue); no temperature-dependent $k_{ij}$ (the engine has none).
 
 \subsection{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture}\label{sec:mixture-envelope}
 % Written 2026-11-15 against src/propertyOps/PhaseEnvelope.{H,cpp} (the

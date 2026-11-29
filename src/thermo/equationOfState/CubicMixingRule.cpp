@@ -422,6 +422,87 @@ namespace {
             }
         }
 
+        //  THE SECOND PARTIALS (C545 S2; design equations (C8), (C9)).  With
+        //  Dn = q1 + 2 q2 beta, betabar_i = N_i/Dn and
+        //    N_i = q1 beta_i + q2 (beta^2 + beta_i^2) + ln gamma_i
+        //          + ln(b/b_i) + b_i/b - 1,
+        //  the mole-number derivative (n d/dn_k; n d beta/dn_k = betabar_k - beta) is
+        //    betabar_ik = [2 q2 beta (betabar_k - beta) + G_ik + (b_k - b)/b
+        //                  - b_i (b_k - b)/b^2]/Dn
+        //                 - N_i 2 q2 (betabar_k - beta)/Dn^2                (C8)
+        //  and the temperature derivative at fixed composition
+        //    beta_T      = [sum z_i (q1 + 2 q2 beta_i) beta_i' + dGE]/Dn
+        //    betabar_i,T = [q1 beta_i' + 2 q2 (beta beta_T + beta_i beta_i')
+        //                   + d ln gamma_i/dT]/Dn - N_i 2 q2 beta_T/Dn^2    (C9)
+        //  G_ik = N d ln gamma_i/dn_k and d ln gamma_i/dT come from the G^E
+        //  model's own ActivityModel::lnGammaDerivatives (analytic for NRTL,
+        //  UNIQUAC, Wilson; the model's announced finite-difference default
+        //  otherwise); dGE = d(G^E/RT)/dT = sum z_i d ln gamma_i/dT.
+        //  KNOWN INCONSISTENCY: Mixed::dadT, filled by `mix`, still takes the
+        //  slope of G^E from ActivityModel::excessEnthalpy (a 0.05 K central
+        //  difference by default) and feeds H^R and S^R; Mixed::betaT and
+        //  betabarT here use the ANALYTIC slope.  The two differ by that
+        //  difference's truncation (measured by the gate, check_phi_derivatives).
+        bool hasSecondPartials() const override { return true; }
+
+        void mixSecond(scalar T, const sVector& y, const Pure& pure,
+                       Mixed& out) const override
+        {
+            mix(T, y, pure, out, /*partials*/ true, /*temperature*/ true);
+            const scalar RT = constant::R * T;
+            const scalar q1 = row_.q1, q2 = row_.q2;
+            scalar ysum = 0.0;
+            for (std::size_t i = 0; i < n_; ++i) ysum += y[i];
+            sVector z(n_);
+            for (std::size_t i = 0; i < n_; ++i) z[i] = y[i] / ysum;
+
+            const scalar b = out.b;
+            const scalar beta = out.a / (b * RT);
+            const scalar Dn = q1 + 2.0 * q2 * beta;
+
+            std::vector<scalar> beta_i(n_), dbeta_i(n_), lng(n_);
+            const sVector gam = act_->gamma(T, z);
+            for (std::size_t i = 0; i < n_; ++i)
+            {
+                beta_i[i]  = pure.a[i] / (pure.b[i] * RT);
+                dbeta_i[i] = (T * pure.dadT[i] - pure.a[i])
+                           / (pure.b[i] * RT * T);
+                lng[i] = std::log(gam[i]);
+            }
+            sVector G, dlngT;
+            act_->lnGammaDerivatives(T, z, G, dlngT);
+
+            scalar num = 0.0;
+            for (std::size_t i = 0; i < n_; ++i)
+                num += z[i] * ((q1 + 2.0 * q2 * beta_i[i]) * dbeta_i[i] + dlngT[i]);
+            const scalar beta_T = num / Dn;
+            out.betaT = beta_T;
+
+            out.betabarK.assign(n_ * n_, 0.0);
+            out.betabarT.assign(n_, 0.0);
+            for (std::size_t i = 0; i < n_; ++i)
+            {
+                const scalar bi = pure.b[i];
+                const scalar N_i = q1 * beta_i[i]
+                    + q2 * (beta * beta + beta_i[i] * beta_i[i])
+                    + lng[i] + std::log(b / bi) + bi / b - 1.0;
+                for (std::size_t k = 0; k < n_; ++k)
+                {
+                    const scalar betabar_k = beta * out.X[k];
+                    const scalar dbk = betabar_k - beta;
+                    out.betabarK[i * n_ + k] =
+                        ( 2.0 * q2 * beta * dbk + G[i * n_ + k]
+                        + (pure.b[k] - b) / b - bi * (pure.b[k] - b) / (b * b) ) / Dn
+                        - N_i * 2.0 * q2 * dbk / (Dn * Dn);
+                }
+                out.betabarT[i] =
+                    ( q1 * dbeta_i[i]
+                    + 2.0 * q2 * (beta * beta_T + beta_i[i] * dbeta_i[i])
+                    + dlngT[i] ) / Dn
+                    - N_i * 2.0 * q2 * beta_T / (Dn * Dn);
+            }
+        }
+
         std::vector<std::string> viewLines() const override
         {
             std::vector<std::string> d;

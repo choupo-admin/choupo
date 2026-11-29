@@ -22,7 +22,13 @@ WHAT IS CHECKED (bin/curate/_phiDerivativeProbe.cpp, built against libchoupo in 
 mkdtemp, run from the repository root so the catalogue records resolve):
   models: SRK and PR (propane, n-butane, n-hexane, benzene, with kij) and PR +
   Mathias-Copeman alpha + Jhaveri-Youngren volume translation (methanol +
-  water; the shifts and kij are ILLUSTRATIVE, they exercise the code path), 200
+  water; the shifts and kij are ILLUSTRATIVE, they exercise the code path), and
+  (C545 S2) SRK on the zero-pressure excess-Gibbs rules MHV1 and MHV2 with the
+  catalogue's NRTL pair (methanol-water), a UNIQUAC pair (benzene-ethanol) and a
+  Wilson pair (benzene-ethanol), the second partials fed by the activity model's
+  analytic lnGammaDerivatives; the T identity there is held to 2e-6 against the
+  engine's H^R because the engine's H^E is a 0.05 K finite difference
+  (ActivityModel::excessEnthalpy) while the analytic derivative is not; 200
   seeded random (T, P, x) per model and per root, T 250-620 K, P 0.5-80 bar
   log-uniform, so liquid-like, vapour-like, supercritical and pseudo-root
   states all occur.
@@ -41,8 +47,9 @@ mkdtemp, run from the repository root so the catalogue records resolve):
       below 1e-4.
 The self-test (bin/curate/check_gate_selftest.py, nightly tier) re-builds the
 engine with the design's sabotages `cubicIB` (the d I/dB term dropped) and
-`cubicBetaT` (d beta/dT dropped in the temperature direction) and demands this
-gate FAIL on each.
+`cubicBetaT` (d beta/dT dropped in the temperature direction) and `mhvQ2` (the q2
+term of the MHV composition derivative (C8) dropped) and demands this gate FAIL
+on each.
 """
 import re
 import shutil
@@ -66,6 +73,12 @@ LIMITS = {"dx": 1e-5, "dT": 1e-5, "dP": 1e-5, "gibbsDuhem": 1e-10, "symmetry": 1
 # (Z >= 0.7: in a liquid its noise over a 1e-6 step is order one, measured 0.9, the
 # reason the override exists).
 LIMITS_PCSAFT = dict(LIMITS, tIdentity=2e-6, pIdentity=1e-8, defaultVsAnalytic=5e-2)
+# MHV (C545 S2): the engine's H^R carries H^E from ActivityModel::excessEnthalpy, a
+# 0.05 K central difference, while the analytic d ln phi/dT carries the analytic
+# d ln gamma/dT: the T identity closes to that difference's truncation (2e-6), not to
+# round-off.  Every other limit is the cubic's.
+LIMITS_MHV = dict(LIMITS, tIdentity=2e-6, defaultVsAnalytic=5e-4)
+MHV_MODELS = ("SRK-MHV1-NRTL", "SRK-MHV2-NRTL", "SRK-MHV1-UNIQUAC", "SRK-MHV2-Wilson")
 N_STATES = 200
 SEED = 545
 
@@ -78,7 +91,7 @@ def main():
         return gatekit.verdict("check_phi_derivatives", ["no compiler or no libchoupo.so (make all)"], "")
     lib = libs[0]
     work = Path(tempfile.mkdtemp(prefix="phideriv_"))
-    failures, rows = [], {}
+    failures, rows, info = [], {}, []
     try:
         exe = work / "phiderivprobe"
         r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-I", str(root / "src"), "-I", str(root),
@@ -95,6 +108,9 @@ def main():
             return gatekit.verdict("check_phi_derivatives",
                                    ["the probe died: " + (r.stdout + r.stderr)[-500:]], "")
         for ln in r.stdout.splitlines():
+            if ln.startswith("INFO heFdVsAnalytic"):
+                info.append(ln[len("INFO heFdVsAnalytic "):])
+                continue
             if not ln.startswith("RESULT "):
                 continue
             m = re.match(r"RESULT (.*?) states=", ln)
@@ -103,7 +119,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    models = ("SRK", "PR", "PR+MathiasCopeman+translation", "PC-SAFT")
+    models = ("SRK", "PR", "PR+MathiasCopeman+translation", "PC-SAFT") + MHV_MODELS
     wanted = [f"{m} {root_} random" for m in models for root_ in ("vapour", "liquid")]
     wanted += [f"{m} {e}" for m in models for e in ("x_i=0", "x_i=1e-10", "n=1")]
     for key in wanted:
@@ -113,7 +129,7 @@ def main():
     for key, v in rows.items():
         tag = key.split()[0]
         pc = tag == "PC-SAFT"
-        limits = LIMITS_PCSAFT if pc else LIMITS
+        limits = LIMITS_PCSAFT if pc else LIMITS_MHV if tag in MHV_MODELS else LIMITS
         if key.endswith("random"):
             if v["states"] < 0.85 * N_STATES:
                 failures.append(f"{key}: only {v['states']:.0f} of {N_STATES} states compared "
@@ -136,7 +152,8 @@ def main():
                            "cubic analytic d ln phi/dn, dT, dP (SRK, PR, PR+Mathias-Copeman+translation, both roots, "
                            f"{N_STATES} seeded states per model and root) equal 4th-order central FD of the engine's ln phi, "
                            "Gibbs-Duhem + symmetry + Euler to 1e-10, P identity 1e-10, T identity 1e-8, edge arms n=1 / x_i=0 / x_i=1e-10 ("
-                           + "; ".join(lines) + ")")
+                           + "; ".join(lines) + ")"
+                           + (" [MHV standing inconsistency, H^E FD vs analytic: " + "; ".join(info) + "]" if info else ""))
 
 
 if __name__ == "__main__":

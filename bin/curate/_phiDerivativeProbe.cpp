@@ -46,6 +46,7 @@ Description
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/Component.H"
+#include "thermo/Database.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/equationOfState/PCSAFT.H"
@@ -83,6 +84,9 @@ struct Model
     std::string dict;
     double Tlo, Thi;
     bool pcsaft = false;
+    //  An excess-Gibbs (MHV) rule: the one-component arm needs its own
+    //  activityModel block, and the model's H^E is compared FD vs analytic.
+    bool mhv = false;
 };
 
 struct Worst
@@ -325,6 +329,9 @@ int main(int argc, char** argv)
     HeatCapacityModel::registerBuiltins();
     ActivityModel::registerBuiltins();
     EquationOfState::registerBuiltins();
+    //  the catalogue root, so a `binaryParameters { a-b { } }` pair resolves its record
+    const char* home = std::getenv("CHOUPO_HOME");
+    Database database(std::string(home ? home : ".") + "/data");
     const int N = argc > 1 ? std::atoi(argv[1]) : 200;
     const unsigned long seed = argc > 2 ? std::strtoul(argv[2], nullptr, 10) : 545UL;
 
@@ -348,7 +355,23 @@ int main(int argc, char** argv)
         { "PC-SAFT", { "CH4", "propane", "nButane", "nHexane" },
           "model PCSAFT; binaryInteractions ( { i CH4; j propane; kij 0.02; }"
           " { i propane; j nHexane; kij 0.01; } { i CH4; j nHexane; kij 0.04; } );",
-          200.0, 560.0, true } };
+          200.0, 560.0, true },
+        //  C545 S2: the zero-pressure excess-Gibbs rules on SRK, G^E from the
+        //  catalogue's NRTL pair (methanol-water), a UNIQUAC pair and a Wilson
+        //  pair (benzene-ethanol).  T 300-600 K keeps the matched beta in the
+        //  rule's fitted neighbourhood; the pairs are the catalogue's own.
+        { "SRK-MHV1-NRTL", { "methanol", "water" },
+          "model SRK; mixingRule MHV1; activityModel { model NRTL; binaryParameters {"
+          " methanol-water { } } }", 300.0, 600.0, false, true },
+        { "SRK-MHV2-NRTL", { "methanol", "water" },
+          "model SRK; mixingRule MHV2; activityModel { model NRTL; binaryParameters {"
+          " methanol-water { } } }", 300.0, 600.0, false, true },
+        { "SRK-MHV1-UNIQUAC", { "benzene", "ethanol" },
+          "model SRK; mixingRule MHV1; activityModel { model UNIQUAC; binaryParameters {"
+          " benzene-ethanol { } } }", 300.0, 600.0, false, true },
+        { "SRK-MHV2-Wilson", { "benzene", "ethanol" },
+          "model SRK; mixingRule MHV2; activityModel { model Wilson; binaryParameters {"
+          " benzene-ethanol { } } }", 300.0, 600.0, false, true } };
 
     for (const auto& m : models)
     {
@@ -375,6 +398,36 @@ int main(int argc, char** argv)
                 checkState(*eos, liq == 1, T, P, x, w, true);
             }
             printWorst(m.name + (liq ? " liquid" : " vapour") + " random", w);
+        }
+
+        //  The standing inconsistency of the MHV rule (C545 S2): `mix` takes
+        //  dbeta/dT from ActivityModel::excessEnthalpy (a 0.05 K central
+        //  difference), the second partials from the analytic d ln gamma/dT.
+        //  INFO line, not judged: |H^E_FD - H^E_analytic|/(R T) over random states.
+        if (m.mhv && m.name.find("NRTL") != std::string::npos)
+        {
+            auto act = ActivityModel::New(Dictionary::fromString(
+                "model NRTL; binaryParameters { methanol-water { } }"), comps);
+            double worst = 0, worstRel = 0;
+            std::mt19937_64 r2(seed + 313);
+            for (int s = 0; s < N; ++s)
+            {
+                const double T = m.Tlo + (m.Thi - m.Tlo) * U(r2);
+                Vec x(n);
+                double sum = 0;
+                for (auto& v : x) { v = -std::log(1.0 - U(r2) * 0.999); sum += v; }
+                for (auto& v : x) v /= sum;
+                Vec dn, dTg;
+                act->lnGammaDerivatives(T, x, dn, dTg);
+                double hAn = 0;
+                for (std::size_t i = 0; i < n; ++i) hAn -= x[i] * dTg[i];
+                hAn *= constant::R * T * T;
+                const double hFd = act->excessEnthalpy(T, x);
+                worst = std::max(worst, std::fabs(hFd - hAn) / (constant::R * T));
+                worstRel = std::max(worstRel, std::fabs(hFd - hAn) / std::max(1.0, std::fabs(hAn)));
+            }
+            std::printf("INFO heFdVsAnalytic %s maxAbsOverRT=%.3e maxRel=%.3e\n",
+                        m.name.c_str(), worst, worstRel);
         }
 
         //  (d) edge states: x_i = 0 and x_i = 1e-10 (one component absent or
@@ -415,6 +468,9 @@ int main(int argc, char** argv)
             //  a single-component package carries no pair list and only its own shift
             std::string d1b = m.dict.substr(0, m.dict.find("model ") + 6);
             d1b = "model " + std::string(m.pcsaft ? "PCSAFT" : m.name.compare(0, 3, "SRK") == 0 ? "SRK" : "PR") + ";";
+            if (m.mhv)
+                d1b += std::string(" mixingRule ") + (m.name.find("MHV2") != std::string::npos ? "MHV2" : "MHV1")
+                     + "; activityModel { model NRTL; }";
             if (m.name.find("MathiasCopeman") != std::string::npos)
                 d1b += " alphaFunction MathiasCopeman; volumeTranslation { model JhaveriYoungren;"
                        " components { " + m.comps[0] + " { s -0.05; source \"probe, illustrative\"; } } }";

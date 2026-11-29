@@ -331,7 +331,10 @@ carries `lnPhiDerivatives(T, P, y, liquidRoot, M, dT, dP)` with `M_ik = N d ln
 phi_i/d n_k` (the degree-0 mole-number form, the same as the gamma side) and
 `hasAnalyticPhiDerivatives()`.  SRK and PR with the one-fluid rule (Soave, PR78
 or Mathias-Copeman alpha, kij, volume translation, both roots, the pseudo-root)
-answer analytically; MHV1/MHV2 and every other model inherit a central
+answer analytically; so does SRK with MHV1/MHV2 (C545 S2: `ExcessGibbsRule::mixSecond`,
+equations (C8)-(C9) of the Theory Guide, fed by the activity model's analytic
+`lnGammaDerivatives`; the first-derivative `da/dT` for H^R still takes H^E from
+`excessEnthalpy`, so the T identity there closes to 2e-6, measured 2e-10); every other model inherits a central
 finite-difference default (mole numbers perturbed), announced once per run as
 `finite-difference phi derivatives for <model>`.  Nothing calls it yet: the
 column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;
