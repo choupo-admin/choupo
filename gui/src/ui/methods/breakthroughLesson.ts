@@ -72,9 +72,8 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "A bed has no steady state — it has a life",
-    body: "Every construction before this one settled.  A flash, a column, an "
-      + "absorber, an extractor: you draw one operating point and the plant "
-      + "sits on it.  A fixed bed never does.  Feed enters clean solid, the "
+    body: "Every construction before this one settled.  You draw one operating "
+      + "point and the plant sits on it.  A fixed bed never does.  Feed enters clean solid, the "
       + "solid fills up, and what leaves the outlet changes with the clock — "
       + "so the answer is not a point but a history, and the number a designer "
       + "acts on is a time.  What the engine integrates is a concentration "
@@ -121,23 +120,22 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
         + "declared rate constant standing for the pore, film and crystal "
         + "resistances together", unit: "1/s" },
     ],
-    note: "Those two lines are what this unit actually solves — no more.  One "
+    note: "Those two lines are all this unit solves: one "
       + "dimension (axial), a declared mesh of finite volumes, advection by "
-      + "the second-order van Leer scheme (the default: a limited scheme "
-      + "that adds almost no numerical smearing; a case may declare "
-      + "first-order upwind instead, which smears more), and a linear driving force for the "
-      + "uptake: the "
-      + "solid chases its own equilibrium loading q* at a rate k, and the "
-      + "whole of pore diffusion, film resistance and crystal uptake is "
-      + "lumped into that one declared coefficient.",
+      + "the second-order van Leer scheme (the default, which adds almost no "
+      + "numerical smearing; first-order upwind smears more), and a linear driving force for the "
+      + "uptake: the solid chases its own equilibrium loading q* at a rate k, "
+      + "and pore diffusion, film resistance and crystal uptake are all "
+      + "lumped into that one declared coefficient.  Where in the bed does the "
+      + "loading happen, and how fast does that place move?",
   },
   {
     n: 2,
     title: "The mass-transfer zone: a band of half-loaded solid, travelling",
     body: "The solid nearest the inlet saturates first; far downstream it is "
       + "still clean.  Between the two sits a band where the loading runs from "
-      + "full to zero — the mass-transfer zone — and it is the only part of "
-      + "the bed where anything is happening at all.  It forms near the inlet "
+      + "full to zero — the mass-transfer zone — and it is the only part "
+      + "where anything happens.  It forms near the inlet "
       + "and then travels, and it travels far more slowly than the gas, "
       + "because nearly every mole that enters leaves the gas and sits on the "
       + "solid.  The ratio of the two speeds is the retention factor, and it "
@@ -164,13 +162,14 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
     ],
     note: "The engine prints all three before it integrates and publishes R_f "
       + "and t_st as KPIs — so the arrival time is a prediction you can check "
-      + "against the curve, not a number read off it afterwards.  On the "
+      + "against the curve.  On the "
       + "classroom witness R_f ≈ 304, and it is measured against the "
       + "superficial velocity: L/u = 10 s of empty-tube transit against a "
       + "front that needs about 3040 s.  The gas actually moving between the "
       + "particles is faster — u/ε = 0.125 m/s, 4 s across the bed — so "
-      + "against the real gas the lag is R_f/ε.  That is exactly why R_f "
-      + "carries the + ε term.",
+      + "against the real gas the lag is R_f/ε.  That is why R_f "
+      + "carries the + ε term.  A sharp front would arrive at t_st; what does "
+      + "the outlet actually show?",
   },
   {
     n: 3,
@@ -192,11 +191,11 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
     ],
     note: "That identity is exact for the conservative scheme, and the engine "
       + "publishes both sides — integral_anchor beside t_stoichiometric — "
-      + "which is why they agree here to about 7.6 digits (a relative gap of 2.5e-8: the trapezoid is truncated at the end time).  It also says what "
+      + "which is why they agree here to a relative gap of 2.5e-8 (the trapezoid is truncated at the end time).  It also says what "
       + "the square wave means: the solute that leaks out before t_st and the "
       + "capacity still being filled after it are equal in area.  The real "
       + "curve and the ideal step carry the same total; only their timing "
-      + "differs.",
+      + "differs, and the timing is what we must act on.",
   },
   {
     n: 4,
@@ -239,7 +238,7 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
   {
     n: 5,
     title: "What makes the zone sharp or broad — and why beds work in pairs",
-    body: "Two things fight.  The isotherm decides whether the front sharpens "
+    body: "What sets the width of the zone?  Two things fight.  The isotherm decides whether the front sharpens "
       + "itself: on a favourable isotherm — concave and saturating, the "
       + "Langmuir shape this case uses — the concentrated part of the wave "
       + "travels faster than the dilute part (its speed is "
@@ -253,7 +252,8 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
       + "up with the gas going past it, and axial dispersion smears the front "
       + "directly.  Slow uptake or a low Péclet number (Pe = uL/D_ax, advection over "
       + "dispersion: 250 on the witness) widens the zone, and "
-      + "the wasted length of step 4 grows with it.",
+      + "the wasted length of step 4 grows with it.  To follow the isotherm's "
+      + "part we need its equation.",
     formula: String.raw`\begin{aligned}
 q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}\\[4pt]
 b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \frac{1}{T} - \frac{1}{T_\mathrm{ref}} \right) \right]
@@ -300,10 +300,10 @@ b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \
       + "regeneration pulls, and it is why a bed is a batch operation run in "
       + "pairs: one loads while the other is purged, heated or depressurised, "
       + "so the breakthrough time bounds the loading step: the bed must be "
-      + "switched by t_b, and in a two-bed cycle the regeneration of its "
-      + "partner must finish within that interval.  It is not the cycle time itself, but it "
-      + "sets how often you switch, how much adsorbent you buy and how much "
-      + "regeneration duty you pay for.  This tool draws one loading step from a clean bed.",
+      + "switched by t_b, and in a two-bed cycle the partner's regeneration "
+      + "must finish within that interval.  It sets how often you switch, how "
+      + "much adsorbent you buy and how much regeneration duty you pay for.  "
+      + "This tool draws one loading step from a clean bed.",
   },
 ];
 
