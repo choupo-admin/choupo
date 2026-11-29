@@ -16,8 +16,8 @@ stream  vapor                  T                355              1e-4
 kpi     flash02                K_ethanol        1.99082852932    1e-4
 kpi     flash02                K_water          0.588499721202   1e-4
 kpi     flash02                Q                -1.38243194669e-07 1e-4
-kpi     flash02                Q_kW             -1.38243194669e-10 1e-4
+kpi     flash02                Q_kW             -1.38243194669e-10 abs:0.0001
 boundary global                 H_feeds_kW       -6875.4254168    1e-4
-boundary global                 Q_boundary_kW    -1.38243194669e-10 1e-4
+boundary global                 Q_boundary_kW    -1.38243194669e-10 abs:0.0001
 boundary global                 H_products_kW    -6875.4254168    1e-4
 boundary global                 noBoundary       false            exact

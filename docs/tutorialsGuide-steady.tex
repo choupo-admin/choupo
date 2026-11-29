@@ -1584,7 +1584,7 @@ WHY THE DRAWS ARE ON ONE STAGE AND NOT TWO. Both draws come off stage 5. A liqui
 \begin{tutnarrative}
 THE STAGE IDENTITY, UNDER CHEMISTRY.
 
-This is column12 (`column12\_stage\_is\_a\_flash`) with one thing changed: the thermodynamic package resolves an aqueous EQUILIBRIUM. Read that case first -- the construction, the mixer's fictitious temperature and the tolerance are all explained there and not repeated here.
+This is column12 (`column12\_stage\_is\_a\_flash`) with one thing changed: the thermodynamic package resolves an aqueous EQUILIBRIUM. Read that case first -- the construction, the construction and the tolerance are explained there (its mixer's former fictitious temperature is history here: see `restage`) and not repeated here.
 
 feed -$\to$ [tower] -$\to$ distillate, bottoms -$\to$ stageLiquid, stageVapour (stage 2) stageLiquid + stageVapour -$\to$ [recombine] -$\to$ stageMix stageMix -$\to$ [restage] -$\to$ checkLiquid, checkVapour
 
@@ -1615,8 +1615,8 @@ WHAT THE COLUMN ACTUALLY DOES, since it is worth reading the profile. It converg
 \tutreadme{The ion inventories agreeing is the claim that a comparison of apparent compositions alone would miss: an effective K could reproduce the apparent split while resting on a different chemistry underneath.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0259166666667}
-\goldrow{stream}{checkLiquid}{F}{0.000416666648318}
-\goldrow{stream}{checkVapour}{F}{0.000138888907237}
+\goldrow{stream}{checkLiquid}{F}{0.000416666666672}
+\goldrow{stream}{checkVapour}{F}{0.000138888888883}
 \goldrow{stream}{distillate}{F}{0.000833333333333}
 \goldrow{stream}{feed}{F}{0.0273055555556}
 \goldrow{stream}{stageLiquid}{F}{0.000416666666667}
@@ -1624,9 +1624,9 @@ WHAT THE COLUMN ACTUALLY DOES, since it is worth reading the profile. It converg
 \goldrow{stream}{stageVapour}{F}{0.000138888888889}
 \goldrow{kpi}{recombine}{F\_out}{0.000555555555556}
 \goldrow{kpi}{recombine}{P\_out}{101325}
-\goldrow{kpi}{recombine}{T\_out}{482.89249658}
+\goldrow{kpi}{recombine}{T\_out}{366.877511915}
 \goldrow{kpi}{recombine}{n\_in}{2}
-\goldrow{kpi}{recombine}{vf}{0}
+\goldrow{kpi}{recombine}{vf}{0.24999999999}
 \goldrow{kpi}{restage}{F\_in}{0.000555555555556}
 \goldmore{47}
 \end{tutgolden}
@@ -3963,21 +3963,21 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{chilledEffluent}{F}{10.534092622}
-\goldrow{stream}{chilledEffluent}{T}{312.680836627}
+\goldrow{stream}{chilledEffluent}{F}{10.5340929293}
+\goldrow{stream}{chilledEffluent}{T}{312.680836875}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
-\goldrow{stream}{compMakeup}{T}{656.394257943}
-\goldrow{stream}{compRecycle}{F}{9.27949174913}
-\goldrow{stream}{compRecycle}{T}{263.73601403}
-\goldrow{stream}{cooledEffluent}{F}{10.534092622}
-\goldrow{stream}{cooledEffluent}{T}{482.133200784}
+\goldrow{stream}{compMakeup}{T}{656.394258382}
+\goldrow{stream}{compRecycle}{F}{9.27949202849}
+\goldrow{stream}{compRecycle}{T}{263.736029627}
+\goldrow{stream}{cooledEffluent}{F}{10.5340929293}
+\goldrow{stream}{cooledEffluent}{T}{482.13321183}
 \goldrow{stream}{cw}{F}{138.888888889}
 \goldrow{stream}{cw}{T}{298.15}
 \goldrow{stream}{cwOut}{F}{138.888888889}
-\goldrow{stream}{cwOut}{T}{303.625058007}
-\goldrow{stream}{hotEffluent}{F}{10.5340926318}
-\goldrow{stream}{hotEffluent}{T}{824.89340201}
-\goldmore{311}
+\goldrow{stream}{cwOut}{T}{303.625058492}
+\goldrow{stream}{hotEffluent}{F}{10.5340929393}
+\goldrow{stream}{hotEffluent}{T}{824.893402181}
+\goldmore{371}
 \end{tutgolden}
 
 \clearpage
@@ -5160,25 +5160,97 @@ The outlet pressure is a plain editable value -- tweak it in the GUI's Propertie
 
 \end{tutnarrative}
 \tutreadme{A benzene/toluene liquid (40/60 mol, 100 kmol/h) at 380 K and 3 bar is let down to 1 atm across a drum with no heat added. Nothing tells the drum what temperature to settle at. The energy balance does: the outlet comes out at 368.66 K, an 11.34 K drop, with 5.22 \% of the feed flashed to vapour (5.22 kmol/h vapour, 94.78 kmol/h liquid). Every number here is the case's own golden (expected), which bin/runTests re-checks.}
-\tutreadme{1. Q = 0 is a definition, not a setting. The dict declares only the outlet pressure (system/flowsheetDict, operation \{ P 1.01325 bar; \}). There is no T to give; an adiabatic drum has none to receive. 2. Two Newtons, one inside the other. The outer one walks T until the outlet enthalpy equals the inlet's; at every trial T the inner one solves the Rachford-Rice flash. Watch it in the Log tab --- each outer step prints its H-residual, and the last one prints H\_residual at the round-off floor (-2.2e-3 J/mol; over the whole 100 kmol/h stream that is 6.2e-5 kW against a 1091 kW throughput). 3. Where the 11 K went. Vaporising 5 \% of the feed costs latent heat, and the only place it can come from is the sensible heat of the liquid. Open Streams: the vapour is benzene-rich, the liquid barely moved in composition, and both leave at the same 368.66 K. 4. Compare with flash01\_benzene\_toluene --- the same feed held at a $\ast$fixed$\ast$ 370 K. There the temperature is an input and the drum needs a duty to hold it. The two cases are the same split asked two ways.}
+\tutreadme{1. Q = 0 is a definition, not a setting. The dict declares only the outlet pressure (system/flowsheetDict, operation \{ P 1.01325 bar; \}). There is no T to give; an adiabatic drum has none to receive. 2. A Newton in T over a flash. The unit asks the shared (P,H) flash, which walks T until the outlet enthalpy equals the inlet's; at every trial T an isothermal flash is solved. Watch it in the Log tab --- each step prints its H-residual, and the last one prints H\_residual at the round-off floor (-2.8e-7 J/mol). 3. Where the 11 K went. Vaporising 5 \% of the feed costs latent heat, and the only place it can come from is the sensible heat of the liquid. Open Streams: the vapour is benzene-rich, the liquid barely moved in composition, and both leave at the same 368.66 K. 4. Compare with flash01\_benzene\_toluene --- the same feed held at a $\ast$fixed$\ast$ 370 K. There the temperature is an input and the drum needs a duty to hold it. The two cases are the same split asked two ways.}
 \tutreadme{5. Read the caveat the engine prints --- it is about THIS case. The feed is at 380 K, and benzene's Antoine fit is declared for 287.7--354.07 K. The run says so on the console ([psat] ? OUTSIDE its declared Trange) and again in the caveat block at the end: the vapour pressure was $\ast$extrapolated$\ast$, still returned, and the answer stands with that stated. A number you were warned about is a number you can defend; one you were not is the dangerous kind.}
 \tutreadme{Click the drum and edit P in the Properties box on the right --- the Case tab is a read-only view of the files, so nothing is typed there. Set 0.5 bar and run again: a deeper let-down flashes more, and the drum ends colder. The edit is transient --- it never touches the file, the node shows it in amber until you reset it, and Reset puts the declared value back.}
 \tutreadme{Now try the other direction, because it teaches more than it looks. Raise P to 1.5 bar and nothing happens: V/F goes to 0 and the temperature does not drop at all. That is not a broken run --- this feed's bubble pressure at 380 K is 1.4088 bar, so 1.5 bar leaves it 0.09 bar subcooled and there is nothing to flash. The engine says so in as many words (Regime: subcooled liquid). The wall is much closer above than below. Then look at the stream table printed $\ast$before$\ast$ the solve --- it shows the 0/ seed values, which look like an answer and are not one; the converged table further down is the answer.}
 \begin{tutgolden}
-\goldrow{kpi}{flashAdiab}{T\_out}{368.663785648}
-\goldrow{kpi}{flashAdiab}{V\_over\_F}{0.052161162592}
+\goldrow{kpi}{flashAdiab}{T\_out}{368.663786091}
+\goldrow{kpi}{flashAdiab}{V\_over\_F}{0.0521612252195}
 \goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{liquid}{F}{0.0263288565947}
-\goldrow{stream}{vapor}{F}{0.00144892118311}
+\goldrow{stream}{liquid}{F}{0.026328854855}
+\goldrow{stream}{vapor}{F}{0.00144892292276}
 \goldrow{stream}{feed}{T}{380}
-\goldrow{stream}{liquid}{T}{368.663785648}
-\goldrow{stream}{vapor}{T}{368.663785648}
+\goldrow{stream}{liquid}{T}{368.663786091}
+\goldrow{stream}{vapor}{T}{368.663786091}
 \goldrow{kpi}{flashAdiab}{F\_in}{0.0277777777778}
-\goldrow{kpi}{flashAdiab}{F\_liquid}{0.0263288565947}
-\goldrow{kpi}{flashAdiab}{F\_vapor}{0.00144892118311}
-\goldrow{kpi}{flashAdiab}{H\_residual}{-0.0020987453172}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.026328854855}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{0.00144892292276}
+\goldrow{kpi}{flashAdiab}{H\_residual}{-2.80422682408e-07}
 \goldrow{kpi}{flashAdiab}{P}{101325}
-\goldrow{kpi}{flashAdiab}{T\_drop}{11.3362143518}
+\goldrow{kpi}{flashAdiab}{T\_drop}{11.3362139086}
+\goldmore{5}
+\end{tutgolden}
+
+\clearpage
+\tutentry{adiabaticFlash02\_wet\_water\_letdown}{tutorials/steady/flash/adiabaticFlash02\_wet\_water\_letdown}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(flashAdiab.east)+(0,-0.17)$) -- ($(flashAdiab.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flashAdiab.east)+(0,0.17)$) -- ($(flashAdiab.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash, IF97 water 450 K 20 bar $\to$ 1 bar: the outlet lies inside the saturation plateau}
+\begin{tutnarrative}
+Adiabatic flash of hot liquid water (IF97), 20 bar $\to$ 1 bar. The flashed enthalpy lies inside the saturation plateau of water at 1 bar: no temperature carries it (H jumps by the whole latent heat at Tsat), so the outlet is T = Tsat(1 bar) = 372.756 K with the vapour fraction of the lever rule on the saturated legs (0.147), taken from the pure-fluid plateau route of flashState::specifiedFlash. Held: the unit's own balance H\_out = H\_in, and the mass balance.
+
+\end{tutnarrative}
+\tutreadme{Water (IAPWS-IF97), 0.02 kmol/s at 450 K and 20 bar, is let down to 1 bar in an adiabatic drum. The feed is compressed liquid. The energy balance puts the outlet on the saturation plateau: 372.76 K (a 77.24 K drop), with 14.72 \% of the feed flashed to vapour (0.00294 kmol/s vapour, 0.01706 kmol/s liquid). Both leave at the same temperature. The figures are the case's expected rows.}
+\tutreadme{1. On the plateau a pure fluid's temperature is fixed by the pressure, so (P, H) has no root in T. The vapour fraction carries the enthalpy. 2. The unit asks the shared (P,H) flash (flashState::specifiedFlash); the Log prints its bracketed Newton in T and the outlet route it took. 3. The energy closure is exact: H\_feeds = H\_products = 270.17 kW, Q = 0.}
+\tutreadme{Change P in the Properties box and watch the plateau temperature follow the saturation line. Compare adiabaticFlash03\_near\_pure\_letdown, which adds a trace of methanol, and valve02\_wet\_letdown\_water, the same letdown through a valve.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.02}
+\goldrow{stream}{feed}{T}{450}
+\goldrow{stream}{liquid}{F}{0.0170550749691}
+\goldrow{stream}{liquid}{T}{372.755918611}
+\goldrow{stream}{vapor}{F}{0.00294492503094}
+\goldrow{stream}{vapor}{T}{372.755918611}
+\goldrow{kpi}{flashAdiab}{F\_in}{0.02}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.0170550749691}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{0.00294492503094}
+\goldrow{kpi}{flashAdiab}{H\_residual}{0}
+\goldrow{kpi}{flashAdiab}{P}{100000}
+\goldrow{kpi}{flashAdiab}{T\_drop}{77.2440813887}
+\goldrow{kpi}{flashAdiab}{T\_feed}{450}
+\goldrow{kpi}{flashAdiab}{T\_out}{372.755918611}
+\goldmore{5}
+\end{tutgolden}
+
+\clearpage
+\tutentry{adiabaticFlash03\_near\_pure\_letdown}{tutorials/steady/flash/adiabaticFlash03\_near\_pure\_letdown}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flashAdiab) at (0.0,-0.0) {\textbf{flashAdiab}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(flashAdiab.west)+(-1.05,0.00)$) -- ($(flashAdiab.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(flashAdiab.east)+(0,-0.17)$) -- ($(flashAdiab.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flashAdiab.east)+(0,0.17)$) -- ($(flashAdiab.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic flash, water 450 K 20 bar $\to$ 1 bar: the same letdown with 1e-5 methanol: a near-pure feed}
+\begin{tutnarrative}
+The same letdown as adiabaticFlash02 with 1e-5 mole fraction of methanol: the feed is NEARLY pure, the plateau is a narrow two-phase band, and the (P, H) search must still close its balance to the unit's absolute 0.01 J/mol (a relative tolerance would stall at \textasciitilde{}1e-7 J/mol and refuse). Held: the energy balance H\_out = H\_in and the mass balance.
+
+\end{tutnarrative}
+\tutreadme{The letdown of adiabaticFlash02\_wet\_water\_letdown (450 K, 20 bar to 1 bar, adiabatic) with 1e-5 mole fraction of methanol added. A near-pure feed is the edge of the plateau case: the mixture is no longer pure, so a (P,H) root in T exists, but it lies almost flat. The outlet is 372.7554 K (drop 77.2446 K), with 14.10 \% vapour; the pure-water case gives 372.7559 K and 14.72 \%. Figures are the case's expected rows.}
+\tutreadme{1. A trace of a second component turns a plateau into a very flat curve. The solver must still find the root, and it does, with the same shared (P,H) flash. 2. The energy-balance residual is 1.5e-4 J/mol, against a feed enthalpy of -5498 kW on the elements datum; H\_feeds and H\_products agree to 3e-9 kW. 3. The two temperatures differ by 0.5 mK: the plateau of the pure case is the limit of this one.}
+\tutreadme{Raise the methanol fraction and watch the outlet temperature leave the plateau value.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0200002}
+\goldrow{stream}{feed}{T}{450}
+\goldrow{stream}{liquid}{F}{0.0171794711941}
+\goldrow{stream}{liquid}{T}{372.755401731}
+\goldrow{stream}{vapor}{F}{0.00282072880588}
+\goldrow{stream}{vapor}{T}{372.755401731}
+\goldrow{kpi}{flashAdiab}{F\_in}{0.0200002}
+\goldrow{kpi}{flashAdiab}{F\_liquid}{0.0171794711941}
+\goldrow{kpi}{flashAdiab}{F\_vapor}{0.00282072880588}
+\goldrow{kpi}{flashAdiab}{H\_residual}{0.000152203661855}
+\goldrow{kpi}{flashAdiab}{P}{100000}
+\goldrow{kpi}{flashAdiab}{T\_drop}{77.2445982692}
+\goldrow{kpi}{flashAdiab}{T\_feed}{450}
+\goldrow{kpi}{flashAdiab}{T\_out}{372.755401731}
 \goldmore{5}
 \end{tutgolden}
 
@@ -6504,6 +6576,77 @@ This is the state marcilla01 could not reach: there the UNIFAC (VLE) backbone ke
 \end{tutgolden}
 
 \clearpage
+\tutentry{mixer01\_water\_steam\_plateau}{tutorials/steady/flash/mixer01\_water\_steam\_plateau}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mix) at (0.0,-0.0) {\textbf{mix}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(mix.west)+(-1.05,-0.17)$) -- ($(mix.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {liquid};
+  \draw[->] ($(mix.west)+(-1.05,0.17)$) -- ($(mix.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] ($(mix.east)+(0,0.00)$) -- ($(mix.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic mixer, IF97 water: 300 K liquid + 450 K steam at 1 bar end inside the saturation plateau}
+\begin{tutnarrative}
+Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 K, both at 1 bar (IF97). The summed enthalpy lies inside the saturation plateau of water at 1 bar: no temperature carries it (H jumps by the whole latent heat at Tsat), so the outlet is T = Tsat(1 bar) = 372.756 K with the vapour fraction of the lever rule on the saturated legs (0.4668), taken from the pure-fluid plateau route of flashState::specifiedFlash. Before (D9, 2026-11-28) the mixer's own inversion in T asked IF97 for an impossibly low temperature and failed. Held: the energy report's mixer remainder (zero) and the mass balance.
+
+\end{tutnarrative}
+\tutreadme{An adiabatic mixer on water (IAPWS-IF97): 0.01 kmol/s of liquid at 300 K and 0.01 kmol/s of steam at 450 K, both at 1 bar. The mix ends on the saturation plateau at 372.76 K with a vapour fraction of 0.4668, outlet 0.02 kmol/s. H\_feeds = H\_products = 530.08 kW and Q = 0. Figures are the case's expected rows.}
+\tutreadme{1. The mixer fixes the outlet by an enthalpy balance at the outlet pressure, and asks the shared (P,H) flash (flashState::specifiedFlash) for the state. 2. On the plateau the temperature is the saturation temperature of 1 bar, the vapour fraction does the balancing. The same 372.76 K appears in the two letdown cases at 1 bar. 3. The case witnesses that the mixer handles an outlet inside the plateau.}
+\tutreadme{Change the liquid flow and watch the vapour fraction move while T stays put, until one phase disappears.}
+\begin{tutgolden}
+\goldrow{stream}{liquid}{F}{0.01}
+\goldrow{stream}{liquid}{T}{300}
+\goldrow{stream}{out}{F}{0.02}
+\goldrow{stream}{out}{T}{372.755918611}
+\goldrow{stream}{steam}{F}{0.01}
+\goldrow{stream}{steam}{T}{450}
+\goldrow{kpi}{mix}{F\_out}{0.02}
+\goldrow{kpi}{mix}{P\_out}{100000}
+\goldrow{kpi}{mix}{T\_out}{372.755918611}
+\goldrow{kpi}{mix}{n\_in}{2}
+\goldrow{kpi}{mix}{vf}{0.46678299337}
+\goldrow{boundary}{global}{H\_feeds\_kW}{530.075245771}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldrow{boundary}{global}{H\_products\_kW}{530.075245771}
+\goldmore{1}
+\end{tutgolden}
+
+\clearpage
+\tutentry{valve02\_wet\_letdown\_water}{tutorials/steady/flash/valve02\_wet\_letdown\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (letdown) at (0.0,-0.0) {\textbf{letdown}\\[-1pt]{\tiny valve}};
+  \draw[->] ($(letdown.west)+(-1.05,0.00)$) -- ($(letdown.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(letdown.east)+(0,0.00)$) -- ($(letdown.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Valve, IF97 water 450 K 20 bar $\to$ 1 bar: the throttle ends inside the saturation plateau}
+\begin{tutnarrative}
+Isenthalpic let-down of hot liquid water (IF97), 20 bar $\to$ 1 bar. The throttled enthalpy lies inside the saturation plateau of water at 1 bar: no temperature carries it (H jumps by the whole latent heat at Tsat), so the outlet is T = Tsat(1 bar) = 372.756 K with the vapour fraction of the lever rule on the saturated legs (0.147), taken from the pure-fluid plateau route of flashState::specifiedFlash. Held: the valve's own balance H\_out = H\_in, and the mass balance.
+
+\end{tutnarrative}
+\tutreadme{An isenthalpic valve on water (IAPWS-IF97): 0.02 kmol/s at 450 K and 20 bar to 1 bar. The outlet is a wet mixture at 372.76 K (dT = -77.24 K). The density falls from 891.05 kg/m3 in the liquid feed to 3.99 kg/m3 for the two-phase outlet, with phase densities 958.64 (liquid) and 0.590 (vapour) kg/m3. Figures are the case's expected rows.}
+\tutreadme{1. The valve now solves through the shared (P,H) flash (flashState::specifiedFlash), the same routine as the adiabatic drum: with adiabaticFlash02\_wet\_water\_letdown the outlet temperature is identical, 372.755918611 K. 2. A valve drops pressure at constant enthalpy; the temperature falls because part of the liquid vaporises. 3. The outlet is a mixture, so the printed density is the mixture's, not either phase's.}
+\tutreadme{Compare with valve\_refusal\_pressure\_raise: the same unit asked to raise the pressure refuses by name.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.02}
+\goldrow{stream}{feed}{T}{450}
+\goldrow{stream}{out}{F}{0.02}
+\goldrow{stream}{out}{T}{372.755918611}
+\goldrow{kpi}{letdown}{F}{0.02}
+\goldrow{kpi}{letdown}{P\_in}{2000000}
+\goldrow{kpi}{letdown}{P\_out}{100000}
+\goldrow{kpi}{letdown}{Q\_in}{0.000404355790572}
+\goldrow{kpi}{letdown}{Q\_out}{0.0901931838107}
+\goldrow{kpi}{letdown}{T\_in}{450}
+\goldrow{kpi}{letdown}{T\_out}{372.755918611}
+\goldrow{kpi}{letdown}{dP}{1900000}
+\goldrow{kpi}{letdown}{dT}{-77.2440813887}
+\goldrow{kpi}{letdown}{massFlow}{0.3603}
+\goldmore{12}
+\end{tutgolden}
+
+\clearpage
 \tutentry{vlle01\_waterButanol}{tutorials/steady/flash/vlle01\_waterButanol}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7519,6 +7662,24 @@ Two-sector demo plant. UMBRELLA holding two sectors that share the plant-level c
 \tutreadme{Zip the folder (the compiled code/.build/ and any logs are NOT needed --- the collaborator rebuilds with buildCode):}
 \tutreadme{- The chemistry is synthetic (a structure demo, not a validated process). - compA/compB/compC happen to share names with the standard VLLE-audit components, so the engine prints a [overlay] notice when this case shadows them --- that is the no-silent-crutch honesty working, not an error. - The custom ops are black-box (algebraic), so they run regardless of the thermo; the 10 pairs are curated data for the props bench / activity-using ops, not evaluated by these two ops.}
 
+\clearpage
+\tutentry{valve\_refusal\_pressure\_raise}{tutorials/steady/flowsheets/valve\_refusal\_pressure\_raise}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (V1) at (0.0,-0.0) {\textbf{V1}\\[-1pt]{\tiny valve}};
+  \draw[->] ($(V1.west)+(-1.05,0.00)$) -- ($(V1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(V1.east)+(0,0.00)$) -- ($(V1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSAL WITNESS: valve asked to raise pressure}
+\begin{tutnarrative}
+REFUSAL WITNESS: a valve asked to RAISE pressure (10 $\to$ 30 bar) must refuse by name (it used to warn and report w = 0, delta s < 0). Use a pump.
+
+\end{tutnarrative}
+\tutreadme{A refusal witness. A valve is given a 10 bar feed and asked for 30 bar out. An isenthalpic raise has w = 0 and a negative entropy change, which violates the second law; the unit used to warn and report it anyway.}
+\tutreadme{ERROR: Valve: outlet P (30.000000 bar) is above the inlet P (10.000000 bar). A valve only drops pressure ... use a pump (liquid) or a compressor (gas).}
+\tutreadme{The case ends with an error by design (an EXPECTED-FAIL in the suite).}
+
 \subsection{gas-solid}
 \grouptheory{gas-solid}
 \clearpage
@@ -8266,6 +8427,25 @@ Outlets: `gas` (the dry-ish product gas) + `condensate` (liquid water).
 \goldrow{kpi}{wgs}{lambda\_H}{-24724.0041247}
 \goldmore{20}
 \end{tutgolden}
+
+\clearpage
+\tutentry{gibbs09\_refusal\_unlisted\_feed\_species}{tutorials/steady/gibbs/gibbs09\_refusal\_unlisted\_feed\_species}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (wgs) at (0.0,-0.0) {\textbf{wgs}\\[-1pt]{\tiny gibbsReactor}};
+  \draw[->] ($(wgs.west)+(-1.05,0.00)$) -- ($(wgs.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(wgs.east)+(0,0.00)$) -- ($(wgs.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {products};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSAL WITNESS: gibbsReactor feed species missing from operation.species}
+\begin{tutnarrative}
+REFUSAL WITNESS: the feed carries CH4 but operation.species omits it; the unit must refuse by name (it used to drop 0.25 kmol/h silently). Water-gas shift reactor at 800 K, 1 bar. CO + water <$\to$ CO2 + H2 Equimolar feed. The Gibbs-minimisation reactor gives CO conversion about two thirds (CO 0.50 $\to$ 0.164 mole fraction at equilibrium; CO2 = H2 = 0.336), consistent with the independent K(800 K) calculation in Smith, Van Ness, Abbott (Table 13.4).
+
+\end{tutnarrative}
+\tutreadme{A refusal witness. The water-gas shift reactor at 800 K and 1 bar is fed a mixture that carries CH4, but operation.species omits it. The unit must refuse by name: before, the CH4 moles (0.25 kmol/h) were dropped from the Gibbs inventory without a word.}
+\tutreadme{ERROR: GibbsReactor: the feed carries species not listed in operation.species: CH4. Their moles would be dropped from the Gibbs inventory. Add them to operation.species, or remove them from the feed.}
+\tutreadme{The case ends with an error by design (an EXPECTED-FAIL in the suite).}
+\tutreadme{A reactor that silently ignores a species breaks the mass balance. Naming the species and the two remedies is the whole fix.}
 
 \clearpage
 \tutentry{gibbs09\_wgs\_cooled\_directmin}{tutorials/steady/gibbs/gibbs09\_wgs\_cooled\_directmin}
@@ -9848,6 +10028,45 @@ feed (N2, 8 bar, 300 K, 45 kmol/h) $\to$ [P1 pipe] D, L, roughness $\to$ P\_out 
 \goldrow{kpi}{P1}{deltaP\_meanDensity}{252012.288555}
 \goldrow{kpi}{P1}{density}{8.984505285}
 \goldmore{15}
+\end{tutgolden}
+
+\clearpage
+\tutentry{pump10\_supercritical\_outlet}{tutorials/steady/hydraulics/pump10\_supercritical\_outlet}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pump10) at (0.0,-0.0) {\textbf{pump10}\\[-1pt]{\tiny pump}};
+  \draw[->] ($(pump10.west)+(-1.05,0.00)$) -- ($(pump10.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(pump10.east)+(0,0.00)$) -- ($(pump10.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water pump to 300 bar, above the critical pressure: single-phase compressed-liquid outlet, no T\_sat asked}
+\begin{tutnarrative}
+What it shows: a pump whose DISCHARGE PRESSURE lies above the fluid's critical pressure. Water on IF97 is pumped from 1 bar, 298.15 K to 300 bar (above the critical pressure), eta = 0.65.
+
+Above p\_c there is no saturation line, so the pump does not ask for T\_sat(P\_out) (IF97 region 4 refuses it above the critical pressure); the outlet is single-phase compressed liquid and the liquid-branch ceiling check is skipped. Before the fix this case stopped with "IF97 region 4: Tsat(p) called at p = 30 MPa", a refusal of a perfectly good state.
+
+Hand check: w\_real = v dP / eta with v \textasciitilde{} 1.8e-5 m3/mol, dP = 2.99e7 Pa gives a work of the order of 1e3 J/mol; the part stored as pressure is v(1 - alpha T) dP, the rest heats the liquid by about 4-5 K (T\_out \textasciitilde{} 302.7 K, external review: 302.723 K). The run's energy balance closes: W\_shaft = F (h\_out - h\_in).
+
+\end{tutnarrative}
+\tutreadme{A water pump from 1 bar and 298.15 K to 300 bar, above the critical pressure of water, with efficiency 0.65 and flow 0.01 kmol/s. The outlet is a single-phase compressed liquid at 302.72 K (dT = 4.57 K). Head 3058 m, hydraulic work 5.40 kW, shaft work 8.31 kW. Figures are the case's expected rows.}
+\tutreadme{1. Above the critical pressure there is no saturation temperature, so a pump must not ask for T\_sat: the case witnesses that it does not. 2. The outlet is a single-phase compressed liquid; the case asks for no T\_sat. 3. The shaft work is the hydraulic work over the efficiency: 5.40 / 0.65 = 8.31 kW.}
+\tutreadme{Lower the outlet pressure below the critical pressure and compare.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.01}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{out}{F}{0.01}
+\goldrow{stream}{out}{T}{302.722638153}
+\goldrow{kpi}{pump10}{F}{0.01}
+\goldrow{kpi}{pump10}{P\_in}{100000}
+\goldrow{kpi}{pump10}{P\_out}{30000000}
+\goldrow{kpi}{pump10}{T\_in}{298.15}
+\goldrow{kpi}{pump10}{T\_out}{302.722638153}
+\goldrow{kpi}{pump10}{W\_hydraulic}{5402.43604137}
+\goldrow{kpi}{pump10}{W\_shaft}{8311.44006364}
+\goldrow{kpi}{pump10}{W\_shaft\_kW}{8.31144006364}
+\goldrow{kpi}{pump10}{dP}{29900000}
+\goldrow{kpi}{pump10}{dT}{4.57263815285}
+\goldmore{14}
 \end{tutgolden}
 
 \clearpage
@@ -11906,12 +12125,12 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{combustor}{Q}{20000}
 \goldrow{kpi}{combustor}{Q\_kW}{20}
 \goldrow{kpi}{combustor}{Q\_per\_mol}{20000}
-\goldrow{kpi}{combustor}{T\_in}{633.374172563}
-\goldrow{kpi}{combustor}{T\_out}{1246.40394079}
-\goldrow{kpi}{combustor}{dT}{613.029768231}
+\goldrow{kpi}{combustor}{T\_in}{633.37417254}
+\goldrow{kpi}{combustor}{T\_out}{1246.4039402}
+\goldrow{kpi}{combustor}{dT}{613.029767665}
 \goldrow{kpi}{compressor}{F}{0.001}
 \goldrow{kpi}{compressor}{P\_in}{100000}
-\goldmore{42}
+\goldmore{44}
 \end{tutgolden}
 
 \clearpage
@@ -11992,8 +12211,8 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{compressor}{P\_in}{100000}
 \goldrow{kpi}{compressor}{P\_out}{828817.033759}
 \goldrow{kpi}{compressor}{T\_in}{300}
-\goldrow{kpi}{compressor}{T\_out}{592.090873473}
-\goldmore{121}
+\goldrow{kpi}{compressor}{T\_out}{592.090873455}
+\goldmore{123}
 \end{tutgolden}
 
 \clearpage
@@ -12018,13 +12237,13 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{cooler}{Q}{-5000}
 \goldrow{kpi}{cooler}{Q\_kW}{-5}
 \goldrow{kpi}{cooler}{Q\_per\_mol}{-5000}
-\goldrow{kpi}{cooler}{T\_in}{530.878445241}
-\goldrow{kpi}{cooler}{T\_out}{388.087132345}
-\goldrow{kpi}{cooler}{dT}{-142.791312896}
+\goldrow{kpi}{cooler}{T\_in}{530.878444954}
+\goldrow{kpi}{cooler}{T\_out}{388.087132043}
+\goldrow{kpi}{cooler}{dT}{-142.79131291}
 \goldrow{kpi}{generator}{W\_electric}{9700}
 \goldrow{kpi}{generator}{W\_electric\_kW}{9.7}
 \goldrow{kpi}{generator}{W\_losses}{300}
-\goldmore{34}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -12254,20 +12473,20 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \tutreadme{A quench converter follows the locus instead --- in a staircase. Inside a bed the gas climbs its adiabatic line; at the cold shot it drops vertically (cold gas removes heat, and dilutes, but converts nothing). Up, down, up, down, up. That zigzag is the whole design.}
 \tutreadme{The picture is Dyson and Simon's. The rate contours in the conversion--temperature plane, the descending locus of maximum rate, and a cold-shot trajectory drawn as a zigzag about it, are Figure 2 of D. C. Dyson and J. M. Simon, $\ast$A kinetic expression with diffusion correction for ammonia synthesis on industrial catalyst$\ast$, Ind. Eng. Chem. Fundam. 7 (1968) 605--610. This case executes that figure with equilibrium beds. Their rate law is what would put the contours on it; see ?6.}
 \begin{tutgolden}
-\goldrow{stream}{bed1Out}{F}{3.31962494411}
-\goldrow{stream}{bed1Out}{T}{820.544775459}
-\goldrow{stream}{bed2Feed}{F}{5.24573084228}
-\goldrow{stream}{bed2Feed}{T}{666.449918424}
-\goldrow{stream}{bed2Out}{F}{4.90898795683}
-\goldrow{stream}{bed2Out}{T}{779.844351186}
-\goldrow{stream}{bed3Feed}{F}{7.06622656278}
-\goldrow{stream}{bed3Feed}{T}{665.985347182}
-\goldrow{stream}{chilledEffluent}{F}{6.67967636467}
-\goldrow{stream}{chilledEffluent}{T}{324.424644376}
+\goldrow{stream}{bed1Out}{F}{3.31962507115}
+\goldrow{stream}{bed1Out}{T}{820.544776882}
+\goldrow{stream}{bed2Feed}{F}{5.24573103297}
+\goldrow{stream}{bed2Feed}{T}{666.449926271}
+\goldrow{stream}{bed2Out}{F}{4.90898814908}
+\goldrow{stream}{bed2Out}{T}{779.844354476}
+\goldrow{stream}{bed3Feed}{F}{7.06622682632}
+\goldrow{stream}{bed3Feed}{T}{665.985355122}
+\goldrow{stream}{chilledEffluent}{F}{6.67967663036}
+\goldrow{stream}{chilledEffluent}{T}{324.424644019}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
-\goldrow{stream}{compMakeup}{T}{656.394257943}
-\goldrow{stream}{compRecycle}{F}{5.48220137045}
-\goldrow{stream}{compRecycle}{T}{273.421976894}
+\goldrow{stream}{compMakeup}{T}{656.394258382}
+\goldrow{stream}{compRecycle}{F}{5.48220162505}
+\goldrow{stream}{compRecycle}{T}{273.422005439}
 \goldmore{287}
 \end{tutgolden}
 
@@ -13433,6 +13652,110 @@ NOT here, and said: any rate (whisker and encapsulating carbon and their kinetic
 \end{tutgolden}
 
 \clearpage
+\tutentry{equil05\_order\_independent\_a}{tutorials/steady/reactors/equil05\_order\_independent\_a}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reformer) at (0.0,-0.0) {\textbf{reformer}\\[-1pt]{\tiny equilibriumReactor}};
+  \draw[->] ($(reformer.west)+(-1.05,0.00)$) -- ($(reformer.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(reformer.east)+(0,0.00)$) -- ($(reformer.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {syngas};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Equilibrium reactor (REquil): SMR + WGS to SIMULTANEOUS equilibrium at 1100 K}
+\begin{tutnarrative}
+the EQUILIBRIUM reactor (REquil) with MULTIPLE simultaneous reactions.
+
+Steam-methane reforming: two independent reactions are driven to SIMULTANEOUS chemical equilibrium at 1100 K, 1 bar -- no kinetics, no residence time. The two extents are a RESULT of each reaction's Kp(T) (from the standardThermochemistry data), solved together by the multivariate Newton:
+
+smr : CH4 + H2O <$\to$ CO + 3 H2 (strongly endothermic) wgs : CO + H2O <$\to$ CO2 + H2 (mildly exothermic)
+
+The stoichiometry lives in constant/reactions and is referenced BY NAME -- the same `reactions ( r1 r2 );` grammar the batch / dynamic reactors take.
+
+Feed: 1 kmol/h CH4 + 3 kmol/h steam (steam-to-carbon = 3). At 1100 K, 1 bar the reforming is near-complete (Le Chatelier favours the mole-increasing SMR at low pressure); the shift then sets the CO/CO2 split. This is the classic syngas problem -- the reactor a `conversionReactor` cannot do (it needs the extents GIVEN) and a `cstr`/`pfr` cannot do without rate data.
+
+\end{tutnarrative}
+\tutreadme{Methane reforming and water-gas shift (SMR + WGS) to simultaneous equilibrium at 1100 K, listed ( smr wgs ). The case and its twin \_b, which lists ( wgs smr ), must give the same answer. Here the reformer takes 6 kmol/h in and gives 5.9974 kmol/h out, with Kp\_smr = 312.74 and Kp\_wgs = 0.9784, duty 6.21 kW, converged by Newton in 11 iterations. Figures are the case's expected rows.}
+\tutreadme{1. Equilibrium at fixed T and P is a property of the species set, not of the order in which the reactions are written. 2. The reaction list is an input, so a result that followed its order would be a bug. The twin case holds that. 3. The extents come out as one solution: extent\_smr -0.0013, extent\_wgs -0.6707 kmol/h.}
+\tutreadme{Compare the expected files of \_a and \_b: the stream flows and Kp agree.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.00166666666667}
+\goldrow{stream}{feed}{T}{1100}
+\goldrow{stream}{syngas}{F}{0.00166593958576}
+\goldrow{stream}{syngas}{T}{1100}
+\goldrow{kpi}{reformer}{F\_in\_kmol\_h}{6}
+\goldrow{kpi}{reformer}{F\_out\_kmol\_h}{5.99738250873}
+\goldrow{kpi}{reformer}{Kp\_smr}{312.740523794}
+\goldrow{kpi}{reformer}{Kp\_wgs}{0.978425617548}
+\goldrow{kpi}{reformer}{Q\_kW}{6.20687718107}
+\goldrow{kpi}{reformer}{T}{1100}
+\goldrow{kpi}{reformer}{conversion\_smr}{-0.00130874563718}
+\goldrow{kpi}{reformer}{conversion\_wgs}{-0.670693979077}
+\goldrow{kpi}{reformer}{extent\_smr\_kmol\_h}{-0.00130874563718}
+\goldrow{kpi}{reformer}{extent\_wgs\_kmol\_h}{-0.670693979077}
+\goldmore{9}
+\end{tutgolden}
+
+\clearpage
+\tutentry{equil05\_order\_independent\_b}{tutorials/steady/reactors/equil05\_order\_independent\_b}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reformer) at (0.0,-0.0) {\textbf{reformer}\\[-1pt]{\tiny equilibriumReactor}};
+  \draw[->] ($(reformer.west)+(-1.05,0.00)$) -- ($(reformer.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(reformer.east)+(0,0.00)$) -- ($(reformer.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {syngas};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Equilibrium reactor (REquil): SMR + WGS to SIMULTANEOUS equilibrium at 1100 K}
+\begin{tutnarrative}
+the EQUILIBRIUM reactor (REquil) with MULTIPLE simultaneous reactions.
+
+Steam-methane reforming: two independent reactions are driven to SIMULTANEOUS chemical equilibrium at 1100 K, 1 bar -- no kinetics, no residence time. The two extents are a RESULT of each reaction's Kp(T) (from the standardThermochemistry data), solved together by the multivariate Newton:
+
+smr : CH4 + H2O <$\to$ CO + 3 H2 (strongly endothermic) wgs : CO + H2O <$\to$ CO2 + H2 (mildly exothermic)
+
+The stoichiometry lives in constant/reactions and is referenced BY NAME -- the same `reactions ( r1 r2 );` grammar the batch / dynamic reactors take.
+
+Feed: 1 kmol/h CH4 + 3 kmol/h steam (steam-to-carbon = 3). At 1100 K, 1 bar the reforming is near-complete (Le Chatelier favours the mole-increasing SMR at low pressure); the shift then sets the CO/CO2 split. This is the classic syngas problem -- the reactor a `conversionReactor` cannot do (it needs the extents GIVEN) and a `cstr`/`pfr` cannot do without rate data.
+
+\end{tutnarrative}
+\tutreadme{Methane reforming and water-gas shift (SMR + WGS) to simultaneous equilibrium at 1100 K, listed ( wgs smr ). The case and its twin \_a, which lists ( smr wgs ), must give the same answer. Here the reformer takes 6 kmol/h in and gives 5.9974 kmol/h out, with Kp\_smr = 312.74 and Kp\_wgs = 0.9784, duty 6.21 kW, converged by Newton in 11 iterations. Figures are the case's expected rows.}
+\tutreadme{1. Equilibrium at fixed T and P is a property of the species set, not of the order in which the reactions are written. 2. The reaction list is an input, so a result that followed its order would be a bug. The twin case holds that. 3. The extents come out as one solution: extent\_smr -0.0013, extent\_wgs -0.6707 kmol/h.}
+\tutreadme{Compare the expected files of \_a and \_b: the stream flows and Kp agree.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.00166666666667}
+\goldrow{stream}{feed}{T}{1100}
+\goldrow{stream}{syngas}{F}{0.00166593958576}
+\goldrow{stream}{syngas}{T}{1100}
+\goldrow{kpi}{reformer}{F\_in\_kmol\_h}{6}
+\goldrow{kpi}{reformer}{F\_out\_kmol\_h}{5.99738250873}
+\goldrow{kpi}{reformer}{Kp\_smr}{312.740523794}
+\goldrow{kpi}{reformer}{Kp\_wgs}{0.978425617548}
+\goldrow{kpi}{reformer}{Q\_kW}{6.20687718107}
+\goldrow{kpi}{reformer}{T}{1100}
+\goldrow{kpi}{reformer}{conversion\_smr}{-0.00130874563718}
+\goldrow{kpi}{reformer}{conversion\_wgs}{-0.670693979077}
+\goldrow{kpi}{reformer}{extent\_smr\_kmol\_h}{-0.00130874563718}
+\goldrow{kpi}{reformer}{extent\_wgs\_kmol\_h}{-0.670693979077}
+\goldmore{9}
+\end{tutgolden}
+
+\clearpage
+\tutentry{equil06\_refusal\_no\_carbon\_feed}{tutorials/steady/reactors/equil06\_refusal\_no\_carbon\_feed}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reformer) at (0.0,-0.0) {\textbf{reformer}\\[-1pt]{\tiny equilibriumReactor}};
+  \draw[->] ($(reformer.west)+(-1.05,0.00)$) -- ($(reformer.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(reformer.east)+(0,0.00)$) -- ($(reformer.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {syngas};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Equilibrium reactor (REquil): SMR + WGS to SIMULTANEOUS equilibrium at 1100 K}
+\begin{tutnarrative}
+a DELIBERATE REFUSAL (C532 c).
+
+The reforming reactor of equil01 is fed steam ONLY: no carbon enters, so no reaction path can give CH4 or CO2 a foothold for the interior-point Newton. The engine refuses and NAMES those species and the reactions that touch them (it used to say only "some participating species"), and the case must exit non-zero with that text (.expect-refusal).
+
+\end{tutnarrative}
+\tutreadme{Deliberate refusal. The steam-methane reforming equilibrium reactor is fed steam only. No reaction can make CH4 or CO2 positive, so the interior starting point cannot be built, and the engine names those species and their reactions. Runs under .expect-refusal (exit non-zero plus the named text).}
+
+\clearpage
 \tutentry{ladder01\_wgs\_three\_rungs}{tutorials/steady/reactors/ladder01\_wgs\_three\_rungs}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13678,6 +14001,37 @@ WHERE EACH NUMBER COMES FROM. Zuluaga-Botero, Dobrosz-Gomez \& Gomez-Garcia, Cat
 \goldrow{kpi}{reactor}{Pr\_wall\_in}{0.776054107796}
 \goldmore{80}
 \end{tutgolden}
+
+\clearpage
+\tutentry{pfr06\_refusal\_unreachable\_enthalpy}{tutorials/steady/reactors/pfr06\_refusal\_unreachable\_enthalpy}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (reactor) at (0.0,-0.0) {\textbf{reactor}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(reactor.west)+(-1.05,0.00)$) -- ($(reactor.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(reactor.east)+(0,0.00)$) -- ($(reactor.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {reactorOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSAL WITNESS: an adiabatic PFR whose outlet-temperature inversion is refused by the shared enthalpy home reports Converged: NO with its reason}
+\begin{tutnarrative}
+REFUSAL WITNESS (C532 c): the adiabatic bed of pfr04 fed at 450 K, 15 bar. The marched enthalpy lands on a state the package cannot invert (the shared flashState::specifiedFlash PH refuses); the unit prints "Converged: NO" with the home's reason and the flowsheet fails by name, never an exception leaving a recycle.
+
+an ADIABATIC plug-flow reactor. The temperature is a RESULT, marched with the species by the same RK4:
+
+dF\_i/dV = SUM\_j nu\_ij r\_j(F,T) dT/dV = SUM\_j (-dH\_j(T)) r\_j / SUM\_i F\_i cp\_i(T)
+
+The esterification is only mildly exothermic in the liquid (dH\_rxn about -2.7 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md), so the stream warms by only a few kelvin (the hot spot is the outlet). The Arrhenius feedback is present but weak. T(V) is in the axial profile: plot it.
+
+The original teaching point of this case (positive feedback, a hot spot \textasciitilde{}100 K above the feed) needs a genuinely exothermic reaction; a replacement case on such a reaction is planned. No parameter was changed.
+
+`thermalMode` takes `isothermal` (default -- T imposed, duty a result), `adiabatic` (here), or `heatExchange` (a jacket: U, areaPerVolume, T\_coolant). A non-isothermal reactor needs the heat of reaction, so every reacting species must carry `standardThermochemistry` -- a fictitious toy species cannot be used.
+
+The feed is declared at 15 bar, a leftover of the old design (a much hotter product had to be held liquid); at the corrected outlet temperature the outlet is liquid at 1 atm too.
+
+\end{tutnarrative}
+\tutreadme{A refusal witness (C532 c). The adiabatic bed of pfr04, fed at 450 K and 15 bar, marches to a state whose enthalpy the package cannot invert. The shared home (flashState::specifiedFlash, PH) refuses; the PFR catches it and prints}
+\tutreadme{Converged: NO The outlet-temperature inversion (flashState::specifiedFlash, PH) was refused: ...}
+\tutreadme{then the flowsheet stops by name (unit 'reactor' failed to converge). Before, the exception left the unit and could end a recycle.}
+\tutreadme{Set the feed back to 350 K (pfr04) and the bed runs: T is a result, 6.6 K of warming.}
 
 \clearpage
 \tutentry{pfr\_polyesterification}{tutorials/steady/reactors/pfr\_polyesterification}
@@ -14057,13 +14411,13 @@ The wire makes the energy flow visible at the case level --- a single edge in th
 \goldrow{kpi}{compressor}{P\_in}{100000}
 \goldrow{kpi}{compressor}{P\_out}{890211.642995}
 \goldrow{kpi}{compressor}{T\_in}{298.15}
-\goldrow{kpi}{compressor}{T\_out}{633.374206884}
-\goldrow{kpi}{compressor}{T\_out\_isen}{551.37943898}
+\goldrow{kpi}{compressor}{T\_out}{633.374206837}
+\goldrow{kpi}{compressor}{T\_out\_isen}{551.396476548}
 \goldrow{kpi}{compressor}{W\_isen}{3750}
 \goldrow{kpi}{compressor}{W\_isen\_kW}{3.75}
 \goldrow{kpi}{compressor}{W\_shaft}{5000}
 \goldrow{kpi}{compressor}{W\_shaft\_kW}{5}
-\goldmore{27}
+\goldmore{29}
 \end{tutgolden}
 
 \clearpage
@@ -14243,9 +14597,9 @@ The mirror of compressor01. Hot compressed air (10 bar, 900 K) drives an adiabat
 
 Hardware (the only things you specify): W\_shaft = -10 kW shaft power extracted (NEGATIVE = out) eta = 0.85 isentropic efficiency
 
-Sizing note: at 1 mol/s and 900 K inlet, the enthalpy available down to ambient bounds the extractable work to \textasciitilde{}15 kW. The 10 kW asked for here expands the gas to \textasciitilde{}1.32 bar (ratio \textasciitilde{}7.6); asking for much more (e.g. 30 kW) would drive the isentropic discharge below 0 K --- physically impossible, and the solver says so.
+Sizing note: at 1 mol/s and 900 K inlet, the enthalpy available down to ambient bounds the extractable work to \textasciitilde{}15 kW. The 10 kW asked for here expands the gas to \textasciitilde{}1.32 bar (ratio \textasciitilde{}7.6); asking for much more (e.g. three times the work) would drive the isentropic discharge below 0 K --- physically impossible, and the solver says so.
 
-RESULTS the simulator computes (this run): P\_out \textasciitilde{}1.32 bar the discharge pressure the gas expands to T\_out \textasciitilde{}583 K the (real) exhaust temperature T\_out\_isen \textasciitilde{}524 K the ideal (isentropic) discharge T ratio \textasciitilde{}7.59 P\_in / P\_out (expansion ratio) W\_generated +10 kW what the shaft delivers to the grid
+RESULTS the simulator computes (this run): P\_out \textasciitilde{}1.32 bar the discharge pressure the gas expands to T\_out \textasciitilde{}583 K the (real) exhaust temperature T\_out\_isen (see KPIs) the ideal (isentropic) discharge T ratio \textasciitilde{}7.59 P\_in / P\_out (expansion ratio) W\_generated +10 kW what the shaft delivers to the grid
 
 Per the credo, P\_out is a RESULT. If the turbine must exhaust at a fixed back-pressure (a condenser, the atmosphere), wrap the case in a DesignSpec that manipulates \$W\_shaft until turbine.P\_out hits it.
 
@@ -14257,15 +14611,50 @@ Per the credo, P\_out is a RESULT. If the turbine must exhaust at a fixed back-p
 \goldrow{kpi}{turbine01}{P\_in}{1000000}
 \goldrow{kpi}{turbine01}{P\_out}{131729.126973}
 \goldrow{kpi}{turbine01}{T\_in}{900}
-\goldrow{kpi}{turbine01}{T\_out}{582.935206477}
-\goldrow{kpi}{turbine01}{T\_out\_isen}{524.463853734}
+\goldrow{kpi}{turbine01}{T\_out}{582.935206382}
+\goldrow{kpi}{turbine01}{T\_out\_isen}{524.574044253}
 \goldrow{kpi}{turbine01}{W\_gen\_kW}{10}
 \goldrow{kpi}{turbine01}{W\_generated}{10000}
 \goldrow{kpi}{turbine01}{W\_shaft}{-10000}
-\goldrow{kpi}{turbine01}{dS\_gen}{3.19034018436}
-\goldrow{kpi}{turbine01}{dT}{-317.064793523}
-\goldrow{kpi}{turbine01}{dT\_isen}{-375.536146266}
-\goldmore{9}
+\goldrow{kpi}{turbine01}{dS\_gen}{3.19034017942}
+\goldrow{kpi}{turbine01}{dT}{-317.064793618}
+\goldrow{kpi}{turbine01}{dT\_isen}{-375.425955747}
+\goldmore{11}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine02\_n2\_isentropic\_state}{tutorials/steady/rotating/turbine02\_n2\_isentropic\_state}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic turbine on N2, 600 K, 10 bar, eta 1: the published T\_out\_isen satisfies S(T\_out\_isen, P\_out) = S\_in}
+\begin{tutnarrative}
+witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (a difference in the fourth figure); the discharge now re-solves at P\_out.
+
+\end{tutnarrative}
+\tutreadme{An adiabatic turbine on N2 with efficiency 1: 0.001 kmol/s at 600 K and 10 bar expanded to 1.188 bar (118 845.78 Pa). The outlet is at 329.02 K (dT = -270.98 K), the shaft work 8 kW generated. With eta = 1 the published T\_out\_isen equals T\_out, and the generated entropy dS\_gen is -6.8e-13, zero to round-off. Figures are the case's expected rows.}
+\tutreadme{1. The isentropic outlet is not a formula in T: it is the root of S(T\_out\_isen, P\_out) = S\_in on the package's own entropy surface. 2. With eta = 1 the real and isentropic states coincide, so the entropy generation is a direct check of that root. 3. dS\_gen at round-off is the case's witness that the root is right.}
+\tutreadme{Set eta below 1: T\_out rises above T\_out\_isen and dS\_gen becomes positive.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{329.019573516}
+\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{T}{600}
+\goldrow{kpi}{turbine}{F}{0.001}
+\goldrow{kpi}{turbine}{P\_in}{1000000}
+\goldrow{kpi}{turbine}{P\_out}{118845.780457}
+\goldrow{kpi}{turbine}{T\_in}{600}
+\goldrow{kpi}{turbine}{T\_out}{329.019573516}
+\goldrow{kpi}{turbine}{T\_out\_isen}{329.019573516}
+\goldrow{kpi}{turbine}{W\_gen\_kW}{8}
+\goldrow{kpi}{turbine}{W\_generated}{8000}
+\goldrow{kpi}{turbine}{W\_shaft}{-8000}
+\goldrow{kpi}{turbine}{W\_shaft\_kW}{-8}
+\goldmore{11}
 \end{tutgolden}
 
 \subsection{separation}
@@ -15338,19 +15727,19 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \begin{tutgolden}
 \goldrow{stream}{expanded}{F}{0.0138888888889}
 \goldrow{stream}{feed}{F}{0.0138888888889}
-\goldrow{stream}{liquid}{F}{0.00946427990629}
-\goldrow{stream}{vapor}{F}{0.00442460898259}
-\goldrow{kpi}{flash}{F\_alpha}{0.00946427990629}
-\goldrow{kpi}{flash}{F\_beta}{0.00442460898259}
+\goldrow{stream}{liquid}{F}{0.00946427990105}
+\goldrow{stream}{vapor}{F}{0.00442460898784}
+\goldrow{kpi}{flash}{F\_alpha}{0.00946427990105}
+\goldrow{kpi}{flash}{F\_beta}{0.00442460898784}
 \goldrow{kpi}{flash}{F\_in}{0.0138888888889}
 \goldrow{kpi}{flash}{K\_ethanol}{1.45034938624}
-\goldrow{kpi}{flash}{K\_water}{0.650061126046}
+\goldrow{kpi}{flash}{K\_water}{0.650061126047}
 \goldrow{kpi}{flash}{P}{100000}
-\goldrow{kpi}{flash}{Q}{-451021.728762}
-\goldrow{kpi}{flash}{Q\_kW}{-451.021728762}
+\goldrow{kpi}{flash}{Q}{-451005.163167}
+\goldrow{kpi}{flash}{Q\_kW}{-451.005163167}
 \goldrow{kpi}{flash}{T}{353}
-\goldrow{kpi}{flash}{V\_over\_F}{0.318571846747}
-\goldmore{35}
+\goldrow{kpi}{flash}{V\_over\_F}{0.318571847124}
+\goldmore{37}
 \end{tutgolden}
 
 \clearpage

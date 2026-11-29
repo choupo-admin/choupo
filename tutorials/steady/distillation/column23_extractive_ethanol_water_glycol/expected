@@ -40,7 +40,7 @@ kpi     extractiveColumn       feed_solvent_q   1.4009573599     1e-4
 kpi     extractiveColumn       nFeeds           2                1e-4
 kpi     extractiveColumn       nSideDraws       0                1e-4
 kpi     extractiveColumn       nStages          40               1e-4
-kpi     extractiveColumn       retryHistoryStartsAt 65               1e-4
+kpi     extractiveColumn       retryHistoryStartsAt 80               1e-4
 kpi     extractiveColumn       x_B_ethanol      0.00424540964087 1e-4
 kpi     extractiveColumn       x_B_ethyleneGlycol 0.886027906694   1e-4
 kpi     extractiveColumn       x_B_water        0.109726683665   1e-4
@@ -62,9 +62,9 @@ kpi     recoveryColumn         feed_bottoms1_q  1                1e-4
 kpi     recoveryColumn         nFeeds           1                1e-4
 kpi     recoveryColumn         nSideDraws       0                1e-4
 kpi     recoveryColumn         nStages          20               1e-4
-kpi     recoveryColumn         x_B_ethanol      6.62935541629e-14 1e-4
+kpi     recoveryColumn         x_B_ethanol      6.62938254195e-14 1e-4
 kpi     recoveryColumn         x_B_ethyleneGlycol 0.999999951162   1e-4
-kpi     recoveryColumn         x_B_water        4.88379120591e-08 1e-4
+kpi     recoveryColumn         x_B_water        4.88379120594e-08 1e-4
 kpi     recoveryColumn         x_D_ethanol      0.0360859819473  1e-4
 kpi     recoveryColumn         x_D_ethyleneGlycol 0.0312375731803  1e-4
 kpi     recoveryColumn         x_D_water        0.932676444872   1e-4

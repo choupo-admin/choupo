@@ -21,13 +21,13 @@
   Sizing note: at 1 mol/s and 900 K inlet, the enthalpy available
   down to ambient bounds the extractable work to ~15 kW.  The 10 kW
   asked for here expands the gas to ~1.32 bar (ratio ~7.6); asking for
-  much more (e.g. 30 kW) would drive the isentropic discharge below 0 K
+  much more (e.g. three times the work) would drive the isentropic discharge below 0 K
   --- physically impossible, and the solver says so.
 
   RESULTS the simulator computes (this run):
       P_out        ~1.32 bar   the discharge pressure the gas expands to
       T_out        ~583 K      the (real) exhaust temperature
-      T_out_isen   ~524 K      the ideal (isentropic) discharge T
+      T_out_isen   (see KPIs) the ideal (isentropic) discharge T
       ratio        ~7.59       P_in / P_out (expansion ratio)
       W_generated  +10 kW      what the shaft delivers to the grid
 

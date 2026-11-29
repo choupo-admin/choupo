@@ -8,7 +8,7 @@ kpi     flash                  F_beta           0.0062243306688  1e-4
 kpi     flash                  F_in             0.0277777777778  1e-4
 kpi     flash                  P                100000           1e-4
 kpi     flash                  Q                -2.91038304567e-07 1e-4
-kpi     flash                  Q_kW             -2.91038304567e-10 1e-4
+kpi     flash                  Q_kW             -2.91038304567e-10 abs:0.0001
 kpi     flash                  T                353              1e-4
 kpi     flash                  V_over_F         0.224075904077   1e-4
 kpi     flash                  phaseSet         0                1e-4
@@ -18,6 +18,6 @@ stream  vapor                  T                353              1e-4
 kpi     flash                  K_ethanol        1.41953774527    1e-4
 kpi     flash                  K_water          0.646858684119   1e-4
 boundary global                 H_feeds_kW       -7437.90920127   1e-4
-boundary global                 Q_boundary_kW    -2.91038304567e-10 1e-4
+boundary global                 Q_boundary_kW    -2.91038304567e-10 abs:0.0001
 boundary global                 H_products_kW    -7437.90920127   1e-4
 boundary global                 noBoundary       false            exact

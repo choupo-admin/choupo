@@ -123,8 +123,8 @@ P is increasing in T (Cp > 0; dS/dT = Cp/T).
 3. A target the window [Tmin, Tmax] cannot reach REFUSES naming both ends
    and their values.  A trial the package cannot answer REFUSES naming the
    trial T and the package's sentence — no high-side rule is assumed here
-   (`adiabaticFlash` assumes one for the reactive path and says so; a
-   general specification has no grounds to).
+   (`adiabaticFlash` assumed one for the reactive path until 2026-11-28 and
+   no longer does).
 
 **(P, V/F) and (T, V/F).**  The unknown is T (or ln P).
 1. A pure stream: the state is ON its curve with the vapour fraction the
@@ -161,8 +161,61 @@ that does not satisfy its specification is never returned.
   `tutorials/props/thermo/flashSpec01_wet_steam_expansion`: steam at 80 bar
   and 500 °C expanded isentropically to 0.1 bar on IF97, ending wet — the
   answer a student checks against the steam table.
-* **`adiabaticFlash`, `valve`, `compressor`, `turbine`: NOT migrated** —
-  §6.
+* **`valve`: MIGRATED (2026-11-28, D5).**  Its outlet is `specifiedFlash`
+  PH at (P_out, H_in); the private T search is gone.  Water IF97 450 K,
+  20 -> 1 bar: 372.756 K, vf 0.14725 (before: vf 0, "Converged: NO").  No
+  shipped valve golden moved.  The inner flash is the unit's own (1e-9) and
+  the verdict tolerance 1e-9 normalised, because the energy report re-prices
+  the published stream.  `check_state_inversion_door` pins the 14 unit files
+  that still run their own T-from-H search; it may only shrink.
+* **`adiabaticFlash`: MIGRATED (2026-11-28, D8).**  Outlet = `specifiedFlash`
+  PH at (P_out, H_in); tolerance 0.01 J/mol ABSOLUTE (the raw verdict:
+  with terms {phi, target} the normalisation is degenerate, so a "1e-9"
+  declared there is 1e-9 J/mol, which stalls a near-pure feed -- review of the
+  valve, same day).  A failed (P, H) flash is caught in the unit: it reports
+  `Converged: NO` and publishes the feed T at P_out, so one bad tear iterate
+  in a recycle does not abort the run; the supercritical-discard note is
+  printed.  IF97 water 450 K, 20 -> 1 bar: 372.756 K, V/F 0.147246, residual 0
+  (before: "Outer T search converged: NO", V/F 1, 3.5e4 J/mol open).  Witnesses
+  `adiabaticFlash02_wet_water_letdown`, `adiabaticFlash03_near_pure_letdown`.
+  The unit's former private search (its declared HIGH-SIDE rule for an
+  unanswerable reactive trial) was REMOVED 2026-11-28: no shipped case reached
+  it once the mixer priced its real two-phase state (column13 included; 7
+  cases run, 0 announcements); a refusal of the home is `Converged: NO` with the
+  reason.  The unit has no private T-from-H search left.
+  KNOWN, registered not fixed: water on the `pureFluids` IF97 override WITH a
+  trace of methanol in a gamma-phi mixture is refused (root not found) (the H step is not
+  resolved); the same feed on the catalogue water converges.
+* **The adiabatic `mixer`: MIGRATED (2026-11-28, D9)** for fluid-only merges.
+  Outlet = `specifiedFlash` PH at (P_out, SUM priceState inlets), 1e-6 J/mol
+  ABSOLUTE; failure caught, `Converged: NO`, seed T published; a pure fluid on
+  its plateau is pinned.  IF97 36 kmol/h water 300 K + 36 kmol/h steam 450 K, 1 bar:
+  372.756 K, vf 0.46678 (before: asked IF97 for 175 K and failed).  Witness
+  `mixer01_water_steam_plateau`.  **SOLIDS EXCEPTION (registered debt):** a merge
+  carrying crystals keeps `reactorOutlet::temperatureOfEnthalpy`, because the
+  home prices no solids at T_out; Mixer.cpp stays in the door ratchet for it.
+  Moved golden (a CORRECTION): `column13_sour_water_stage_identity`'s `recombine`
+  was the reactive package's fictitious 483 K readout, now the real two-phase
+  state 366.8775 K, vf 0.25; adiabaticFlash's high-side fallback was not
+  reached by any shipped case and is now removed.  `compressor`, `turbine`: NOT migrated — §6.
+
+* **`reactorOutlet::temperatureOfEnthalpy`: MIGRATED (2026-11-28, C532 c)** for
+  fluid streams (the PFR's march is its caller).  **The PFR, MIGRATED (2026-11-28, C532 c):**
+  the home's refusal is caught where the march inverts, and the unit reports
+  "Converged: NO" with the home's reason and publishes the feed as the outlet,
+  never an exception through a recycle (witness
+  `tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy`; PFR.cpp is
+  out of the door ratchet).  A thin wrapper over `specifiedFlash` PH: window [10, 6000] K cut to
+  the package's own temperature domain (`packageTemperatureDomain`, IF97 water
+  [273.15, 1073.15] K), 1e-6 J/mol ABSOLUTE verdict; on a plateau it keeps the
+  old contract (T = Tsat, `unmatched_J_per_mol` carries the jump).  **SOLIDS
+  EXCEPTION (registered debt):** a stream with crystals keeps the private search
+  (`solidsCarryingInversion`, the home prices no solids at T_out).  No shipped
+  golden moved (48 PFR/mixer cases scoped, FAIL 0).  Honest limit: no witness
+  of the old failure was built, because IF97 refuses mixtures and a PFR needs a
+  reacting second species.  Folded in: the equilibrium reactor's refusal now
+  names the species no reaction can start (witness
+  `equil06_refusal_no_carbon_feed`, `.expect-refusal`).
 
 A PURE state ON its curve (the plateau, a pure (T, V/F) or (P, V/F)) is
 priced on the saturated legs (`pureSaturationLegs` and its entropy twin
@@ -174,13 +227,13 @@ lost — the first build did exactly that and its own verdict refused it
 
 ## 6. What is NOT done, and why
 
-* The four rotating/flash units keep their own searches.  Each would MOVE a
+* (HISTORY; `valve` and `adiabaticFlash` have since migrated, section 5.)  The four rotating/flash units kept their own searches.  Each would MOVE a
   published number if routed through this home, so none is migrated in this
   slice (CLAUDE.md §10, a golden re-record is a claim): `adiabaticFlash` and
   `valve` converge to 0.01 J/mol from a different bracket (200–700 K) and
   step limit, so a tighter, differently seeded search lands on a T that
-  differs in the last printed digits, and `adiabaticFlash` carries a
-  declared high-side rule for an unanswerable reactive trial this home
+  differs in the last printed digits, and `adiabaticFlash` carried a
+  declared high-side rule (since removed) for an unanswerable reactive trial this home
   refuses; the compressor and turbine solve P_out for a given shaft work
   (their unknown is the pressure, not the state at a pressure), price on
   `H_real`/`S_real` at the overall composition, and an equilibrium outlet

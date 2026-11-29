@@ -104,8 +104,11 @@ move T or P to enter the band if a real split is what you wanted.
 <!-- END GENERATED unit-acceptance isothermalFlash,flash -->
 
 ### `adiabaticFlash`
-Same as isothermalFlash but the outer Newton finds T such that
-`H_out = H_in`.  Spec the pressure only:
+Same as isothermalFlash but the outlet is the (P, H) flash of the inlet's
+enthalpy (`flashState::specifiedFlash`): T such that `H_out = H_in`, to 0.01 J/mol.  A pure fluid
+flashed into its saturation plateau leaves at Tsat(P) with the lever-rule vapour
+fraction (`adiabaticFlash02_wet_water_letdown`; a near-pure mixture: `adiabaticFlash03_near_pure_letdown`).
+If the (P, H) flash cannot answer, the unit reports `Converged: NO` and still publishes.  Spec the pressure only:
 ```
 operation { P <Pa>; }
 ```
@@ -226,6 +229,7 @@ liquid concentrations whatever the phase).  One case is announced rather
 than closed: a PURE product at its own saturation temperature, where (T, P)
 do not fix its quality (`[cstr|pfr] ... found no outlet temperature at which
 the published state carries the enthalpy it conserved`).
+A non-isothermal `pfr` whose enthalpy inversion the shared home (`flashState::specifiedFlash`, PH) refuses prints `Converged: NO` with the home's reason and publishes the feed as the outlet (witness `pfr06_refusal_unreachable_enthalpy`); the exception never leaves a recycle.
 
 **Rate laws** (`kinetics { type ... }`, shared by `cstr` and `pfr` via `RateLaw`).
 Two families, one formula.  With `theta_i` the concentration (mol/m³) or, when
@@ -587,6 +591,8 @@ when you have neither rate data nor an equilibrium.  Example:
 `tutorials/steady/reactors/conversion02_parallel_selectivity` (75 % selectivity).
 
 ### `equilibriumReactor`  (alias `REquil`)
+
+When no reaction can give a species a foothold from the feed, the start is refused BY NAME: the species and the reactions that touch them are listed (witness `equil06_refusal_no_carbon_feed`).
 Stoichiometric **equilibrium** reactor (the "REquil" of process simulators): you give a
 **set of reactions**, each driven to **simultaneous** chemical equilibrium via its
 `Kp(T)` (from the species' `standardThermochemistry`, `K = exp(-ΔG°/RT)`) — **no kinetics, no
@@ -640,6 +646,7 @@ double cannot carry it), `extent_<name>_kmol_h`, `conversion_<name>`,
 `Q_kW`, `newtonResidual`; with an approach, `T_Kp_<name>` (where each Kp was evaluated)
 and `temperatureApproach_K` (the global magnitude, when declared).
 Examples: `tutorials/steady/reactors/equil01_reforming` (SMR + water-gas-shift together);
+`tutorials/steady/reactors/equil05_order_independent_a` / `_b` (the order of the `reactions` list does not change the start or the answer);
 `tutorials/steady/reactors/equil02_methanol_declared_pathways` (one syngas, three
 equilibria: Gibbs over every species makes methane, the declared list without methanation
 makes methanol, the complete list reproduces Gibbs);
@@ -668,6 +675,7 @@ Refused by name: two solids supersaturated at once, a solid in the feed.  The sa
 rules, one home: `src/unitOperations/reactor/PureSolidPhase.H`.
 
 ### `gibbsReactor`
+A feed species with non-zero flow that is missing from `operation.species` is REFUSED by name (it would silently leave the Gibbs inventory).
 Equilibrium by direct Gibbs minimisation with atom-balance
 constraints.  Four selectable `model`s:
 - `elementPotential` (default; Lagrange multipliers; gas + 1 ideal
@@ -3207,7 +3215,11 @@ carries that enthalpy, and the outlet is published with the vapour fraction
 it resolves to — a two-phase merge leaves as ONE combined two-phase stream
 (the mixer does not SEPARATE; put a flash after it to split the phases).  A
 pure fluid inside its saturation jump (steam into condensate) leaves at its
-saturation T with its quality pinned.  Until 2026-10-24 the balance used one
+saturation T with its quality pinned.  Since 2026-11-28 (D9) a fluid-only merge takes
+that state from `flashState::specifiedFlash` (PH at (P_out, SUM H_in), 1e-6 J/mol absolute;
+witness `mixer01_water_steam_plateau`: 36 kmol/h water 300 K + 36 kmol/h steam 450 K, IF97, 1 bar -> 372.756 K, vf 0.46678);
+a failed flash reports `Converged: NO` and publishes the seed T.  A merge carrying crystals keeps
+the older inversion (the home does not price solids).  The same inversion (`reactorOutlet::temperatureOfEnthalpy`, the PFR's march too) takes a fluid stream's T from `specifiedFlash` since 2026-11-28 (C532 c).  Until 2026-10-24 the balance used one
 dominant phase and published that label, which the report contradicted: the
 first law of `cavett01` was open by 88 % on its two mixers.  Without
 formation data on every component the sensible dominant-phase balance is
@@ -3285,9 +3297,9 @@ operation { fractions ( 0.6  0.4 ); }
 <!-- END GENERATED unit-acceptance splitter -->
 
 ### `valve`
-Isenthalpic throttle: drops pressure to `P` at constant enthalpy; `T_out`
+Isenthalpic throttle (outlet = the (P, H) flash via `flashState::specifiedFlash`; a pure fluid thrown into its saturation plateau leaves at Tsat(P) with the lever-rule vapour fraction: `valve02_wet_letdown_water`): drops pressure to `P` at constant enthalpy; `T_out`
 and the vapour fraction are RESULTS (a real-gas EoS flashes the let-down).
-Use it upstream of a flash to set the drum pressure.  Warns if `P >= P_in`.
+Use it upstream of a flash to set the drum pressure.  REFUSES by name if `P > P_in` (a raise has w = 0 and delta s < 0; use a `pump` or `compressor`).
 ```
 in  feed;  outputs (throttled );
 operation { P  1.0 bar; }          // the downstream pressure (the only knob)
