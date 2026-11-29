@@ -94,6 +94,12 @@ public:
     std::size_t n() const override { return n_; }
     sVector gamma(scalar T_K, const sVector& x) const override;
 
+    //  Analytic M_ik = N d ln gamma_i / d n_k and d ln gamma_i / dT (C545,
+    //  Theory Guide sec:uniquacDerivatives).
+    bool hasAnalyticDerivatives() const override { return true; }
+    void lnGammaDerivatives(scalar T_K, const sVector& x,
+                            sVector& dlng_dn, sVector& dlng_dT) const override;
+
     const std::string& modelName() const override { return name_; }
 
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
