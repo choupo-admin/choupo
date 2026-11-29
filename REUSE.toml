@@ -31,6 +31,7 @@ path = [
   "gui/public/manifest.webmanifest",
   "gui/tests/thermomlShapes.synthetic.xml",
   "site/frozenApps.txt",
+  "site/featuredTools.txt",
   "bin/curate/migrate_thermoPhysProp.skipped.txt",
   "bin/curate/recording_platform.txt",
   "bin/curate/suite_lanes.txt",
