@@ -61,7 +61,7 @@ export interface PostAxis {
 export interface PostOrigin {
   op: string;
   origin: "default" | "declared";
-  /** series | profile | parity | residuals | table */
+  /** series | profile | parity | residuals | table | ternary (a postDict `ternary` map, C542) */
   type: string;
   /** the case's own caveat for this view (`note "...";`, DEV.md 4c C154):
    *  what a reader must know to read it right; "" none */
@@ -172,6 +172,8 @@ export function shapePostProcessing(raw: unknown): PostProcessingBlock | undefin
       type: str(it.type) || (it.kind === "plot" ? "series" : "table"),
       note: str(it.note),
     };
+    //  C542: the map of a postDict `ternary` request is its own view type
+    if (it.kind === "plot" && name === "map" && str(it.op).startsWith("ternary:")) from.type = "ternary";
     if (it.kind === "plot") {
       items.push({
         ...from,

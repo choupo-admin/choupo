@@ -58,6 +58,9 @@ import Plotly from "plotly.js-basic-dist-min";
 
 import { Plot, PLOT_CONFIG, darkLayout } from "./plotly.js";
 import { axisRange, axisTitle, viewAxesExtras } from "./viewAxes.js";
+import { postDictKeyOfView, postDictKeyTheoryLink } from "../../case/modelDocs.js";
+import { ternaryLayout, ternaryTraces } from "./ternaryPlot.js";
+import { ternaryData } from "../../case/ternaryView.js";
 export { axisRange, axisTitle };
 import {
   csvHeader, formatCell, plotSeries, tableRows,
@@ -199,6 +202,38 @@ function PlotFigure({ item, csv, references, onEnlarge, height }: {
   /* eslint-enable @typescript-eslint/no-explicit-any */
 }
 
+/** The ternary map of a postDict `ternary` request (C542): the engine's
+ *  equilateral coordinates drawn by the ordinary scatter (src/case/ternaryView.ts
+ *  reads the files, ternaryPlot.ts builds the traces). */
+function TernaryBlock({ item, csv, singularCsv, references, onEnlarge, height }: {
+  item: PostPlot; csv: string; singularCsv?: string; references?: readonly PostReference[];
+  onEnlarge?: () => void; height?: number | string;
+}) {
+  const gd = useRef<HTMLElement | null>(null);
+  const data = useMemo(() => ternaryData(item, csv, singularCsv), [item, csv, singularCsv]);
+  const traces = useMemo(() => ternaryTraces(data), [data]);
+  const layout = useMemo(() => ternaryLayout(data, darkLayout), [data]);
+  const save = (format: "png" | "svg") => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if (gd.current) void (Plotly as any).downloadImage(gd.current, { format, filename: exportName(item),
+                                                                      width: 1200, height: 1000, scale: 2 });
+  };
+  return (
+    <Stack gap={4}>
+      <ExportButtons item={item} csv={csv} png={save} references={references} onEnlarge={onEnlarge} />
+      <Box style={{ height: height ?? 460 }} data-view-plot={`${item.op || "case"}/${item.name}`}
+        data-ternary="">
+        <Plot data={traces} layout={layout} config={PLOT_CONFIG}
+          useResizeHandler style={{ width: "100%", height: "100%" }}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          onInitialized={(_f: any, el: HTMLElement) => { gd.current = el; }}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          onUpdate={(_f: any, el: HTMLElement) => { gd.current = el; }} />
+      </Box>
+    </Stack>
+  );
+}
+
 function TableFigure({ item, csv, references }: {
   item: PostSeriesTable | PostRowsTable; csv: string; references?: readonly PostReference[];
 }) {
@@ -281,9 +316,14 @@ function ViewNote({ note }: { note: string }) {
 /** One view, drawn: its title, the case's note, the figure or table, its
  *  exports, its sources.  `references` (the run's reference list) lets the
  *  exported CSV cite what each column reads. */
-export function ViewFigure({ item, csv, references }: {
+export function ViewFigure({ item, csv, references, files }: {
   item: PostItem; csv: string | undefined; references?: readonly PostReference[];
+  /** the run's other CSVs, for a view that reads a sibling (the ternary map's singular.csv) */
+  files?: Readonly<Record<string, string>>;
 }) {
+  const key = postDictKeyOfView(item);
+  const theory = key ? postDictKeyTheoryLink(key) : null;
+  const singularCsv = files?.[item.file.replace(/map\.csv$/, "singular.csv")];
   const [big, setBig] = useState(false);
   return (
     <Box data-view={`${item.op || "case"}/${item.name}`}
@@ -292,12 +332,21 @@ export function ViewFigure({ item, csv, references }: {
                background: "light-dark(var(--mantine-color-white), var(--mantine-color-dark-7))",
                minWidth: 0 }}>
       <Stack gap={6}>
-        <Text size="sm" fw={600} style={{ lineHeight: 1.3 }}>{item.title}</Text>
+        <Group gap={8} justify="space-between" wrap="nowrap" align="flex-start">
+          <Text size="sm" fw={600} style={{ lineHeight: 1.3 }}>{item.title}</Text>
+          {theory && (
+            <Text component="a" size="xs" href={theory} target="_blank" rel="noreferrer"
+              data-view-theory={postDictKeyOfView(item) ?? ""} style={{ whiteSpace: "nowrap" }}>Theory</Text>
+          )}
+        </Group>
         <ViewNote note={item.note} />
         {csv === undefined ? (
           <Text size="sm" c="red.5">
             The run wrote no {item.file} -- the engine's views did not finish (see the Log).
           </Text>
+        ) : item.kind === "plot" && item.type === "ternary" ? (
+          <TernaryBlock item={item} csv={csv} singularCsv={singularCsv}
+            references={references} onEnlarge={() => setBig(true)} />
         ) : item.kind === "plot" ? (
           <PlotFigure item={item} csv={csv} references={references} onEnlarge={() => setBig(true)} />
         ) : (
@@ -311,7 +360,10 @@ export function ViewFigure({ item, csv, references }: {
           {big && (
             <Stack gap={6}>
               <ViewNote note={item.note} />
-              <PlotFigure item={item} csv={csv} references={references} height="72vh" />
+              {item.type === "ternary"
+                ? <TernaryBlock item={item} csv={csv} singularCsv={singularCsv}
+                    references={references} height="72vh" />
+                : <PlotFigure item={item} csv={csv} references={references} height="72vh" />}
             </Stack>
           )}
         </Modal>
