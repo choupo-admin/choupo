@@ -49,17 +49,18 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Put enthalpy on the vertical axis instead of vapour composition",
-    body: "McCabe-Thiele plots y against x: equilibrium and material balance, "
-      + "and it does not write an energy balance (it replaces it by an assumption, "
-      + "constant molar overflow, taken up in step 4).  Ponchon-Savarit adds "
-      + "the energy balance.  It plots the molar enthalpy — the heat content "
-      + "of one mole of a stream, measured from a fixed datum — against "
-      + "composition.  Two curves appear: the saturated liquid (a liquid at "
-      + "its bubble point, the first vapour about to form) below, and the "
-      + "saturated vapour (a vapour at its dew point, the first liquid about "
-      + "to form) above.  An equilibrium pair is a tie line joining a point "
-      + "on one curve to a point on the other, at the temperature they "
-      + "share.  Everything that follows is geometry on that diagram.",
+    body: "McCabe-Thiele plots y against x and writes no energy balance "
+      + "(constant molar overflow replaces it, step 4).  Ponchon-Savarit adds "
+      + "the energy balance, so it needs the molar enthalpy — the heat content "
+      + "of one mole of a stream, measured from a fixed datum (which cancels "
+      + "in every construction below, since only differences are used).  It "
+      + "plots that against composition, and two curves appear: the saturated "
+      + "liquid (a liquid at its bubble point, the first vapour about to form) "
+      + "below, and the saturated vapour (a vapour at its dew point, the "
+      + "first liquid about to form) above.  An equilibrium pair is a tie "
+      + "line joining a point on one curve to a point on the other, at the "
+      + "temperature they share.  Everything that follows is geometry on "
+      + "that diagram, starting at the top of the column.",
     formula: String.raw`\begin{aligned}
 &\text{saturated liquid:}\ h(x) \qquad \text{saturated vapour:}\ H(y)\\
 &\text{one tie line: } (x, h) \,\text{---}\, (y, H) \text{ at the temperature they share}
@@ -74,11 +75,6 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       { sym: "H", means: "molar enthalpy of the saturated vapour",
         unit: "J/mol" },
     ],
-    note: "The datum of the enthalpies cancels in every construction below, "
-      + "which only ever uses differences of enthalpy.  The engine publishes exactly this and nothing more: one row per "
-      + "equilibrium, carrying both ends of the tie and the temperature they "
-      + "share, so nothing downstream has to pair rows or interpolate one "
-      + "end of a tie.",
   },
   {
     n: 2,
@@ -90,9 +86,9 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "total one: it condenses the top "
       + "vapour entirely, so the distillate is a liquid at h_D and the "
       + "vapour leaving the top tray carries the same composition as it, "
-      + "y₁ = x_D.  A partial condenser is a different diagram — its "
+      + "y₁ = x_D.  A partial condenser is a different diagram (its "
       + "distillate is a vapour, and the reflux is the liquid in "
-      + "equilibrium with it, one tie line away.  Confusing the two moves "
+      + "equilibrium with it, one tie line away); confusing the two moves "
       + "the difference point.",
     derivation: [
       { step: "Total, component and energy balances over the top envelope.  "
@@ -168,7 +164,10 @@ V H &= L h + D\, h_D - Q_C
     body: "Because the three points are collinear, the ratio of the flows is "
       + "the ratio of the segments — the ordinary lever rule of any "
       + "two-phase mixture, now doing the work a numerical balance does in "
-      + "McCabe-Thiele.",
+      + "McCabe-Thiele.  Stepping off stages would be the same alternation "
+      + "as McCabe's, a tie line from a liquid to its equilibrium vapour, "
+      + "then a ray from the difference point to the next tray; this page "
+      + "draws only the first ray.",
     derivation: [
       { step: "The internal reflux ratio at the top is a ratio of two "
           + "lengths measured on the vertical axis, between the difference "
@@ -187,46 +186,33 @@ V H &= L h + D\, h_D - Q_C
     ],
     formula: String.raw`\frac{L}{V} = \frac{\Delta_D - H}{\Delta_D - h}`,
     where: [],
-    note: "Stepping off stages is then the same alternation as McCabe: a tie "
-      + "line to move from a liquid to the vapour in equilibrium with it, "
-      + "then a ray from the difference point to move to the next tray.",
   },
   {
     n: 4,
     title: "What Ponchon-Savarit adds, and it is the point of the whole page",
-    body: "McCabe-Thiele's operating lines are straight because of constant "
-      + "molar overflow: the assumption that one mole condensing releases "
-      + "exactly the heat one mole needs to vaporise, so the liquid and "
-      + "vapour flows L and V never change within a section.  Nothing on that page can show you what "
-      + "the assumption costs, because the assumption is what makes the "
-      + "page drawable.  Ponchon-Savarit adds the energy balance, drawn: the energy "
-      + "balance is drawn, the flows L and V may change from tray to tray, "
-      + "the feed's thermal condition is a position (its enthalpy h_F) "
-      + "rather than a separate number q, and both duties are lengths.",
+    body: "With the energy balance drawn, we can ask what McCabe-Thiele's "
+      + "assumption costs.  Its operating lines are straight because of "
+      + "constant molar overflow: the assumption that one mole condensing "
+      + "releases exactly the heat one mole needs to vaporise, so the liquid "
+      + "and vapour flows L and V never change within a section.  Ponchon-Savarit draws "
+      + "the energy balance instead: the flows L and V may change from tray "
+      + "to tray, the feed's thermal condition is a position (its enthalpy "
+      + "h_F) rather than a separate number q, and both duties are lengths.",
     derivation: [
       { step: "Here nothing was assumed about the latent heats.  L and V "
           + "can vary from tray to tray, and that variation is carried by the "
           + "shape of the two enthalpy curves — which the engine computes "
           + "from the same thermophysical system the rest of the case "
           + "declares.", eq: "" },
-      { step: "Two parallel straight lines are enough for constant molar "
-          + "overflow, and the argument is short.  Write the liquid line as "
-          + "h = a + b·x and the vapour line as H = a + b·y + λ, the same "
-          + "slope and a constant gap λ.  Put both into a tray's energy "
-          + "balance: the a and b terms cancel against the tray's total and "
-          + "component balances, and what is left is λ times the vapour "
-          + "leaving equal to λ times the vapour entering — so V, and with "
-          + "it L, does not change from tray to tray.", eq: "" },
-      { step: "That is a sufficient condition, not a measure of error.  Look "
-          + "at h(x) and H(y) for your system: where they depart from "
-          + "parallel and straight, the internal flows can vary within a "
-          + "section.  How much that changes the reflux or the stage count "
-          + "is a different number, and it is obtained only by solving both "
-          + "models for the same specifications — same thermodynamics, "
-          + "pressure, feed, products and condenser and reboiler convention "
-          + "— where a departure that is small far from a pinch can matter "
-          + "a great deal near one.  This page does not make that "
-          + "comparison.", eq: "" },
+      { step: "Constant molar overflow is exactly the case of a liquid "
+          + "curve and a vapour curve that are parallel straight lines, a "
+          + "constant gap apart (the short proof is in the limits below).  "
+          + "That is a sufficient condition, not a measure of error: where "
+          + "h(x) and H(y) depart from parallel and straight, the internal "
+          + "flows can vary within a section.  How much that changes the "
+          + "reflux or the stage count is a different number, which this "
+          + "page does not compute (the limits say what it would take).",
+        eq: "" },
       { step: "Read it on the witness.  For ethanol/water at 1 atm the gap "
           + "between the vapour curve (at y = x) and the liquid curve runs "
           + "from 40.7 to 42.3 kJ/mol over the whole composition range, "
@@ -237,11 +223,12 @@ V H &= L h + D\, h_D - Q_C
           + "overflow: the diagram is how you see that, rather than a place "
           + "where the assumption fails.  The liquid curve also carries no "
           + "heat of mixing (see the limits below).", eq: "" },
+      { step: "That answers the page's question: with the energy balance "
+          + "drawn, constant molar overflow can be looked at instead of "
+          + "assumed, and for ethanol/water it holds closely.  The two "
+          + "constructions are not rivals: one is the other with an "
+          + "assumption spent, and here the assumption becomes visible.", eq: "" },
     ],
-    note: "So the two constructions are not rivals.  One is the other with "
-      + "an assumption spent, and this diagram is where the assumption "
-      + "becomes visible instead of remaining a sentence at the foot of a "
-      + "page.",
   },
 ] as const;
 
@@ -314,15 +301,21 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
  *  readings of the engine's rows). */
 export const PONCHON_LEAD: string =
   "The question: McCabe-Thiele leaves the energy balance out and assumes instead that "
-  + "the liquid and vapour flows stay constant in a section; what does the "
-  + "column look like if you keep the energy balance?  The one idea: put the "
-  + "molar enthalpy on the vertical axis, and the energy balance becomes one "
-  + "fixed point, the difference point, from which the reflux ratio and the "
+  + "the liquid and vapour flows stay constant in a section; what changes "
+  + "if you keep the energy balance?  The one idea: put the "
+  + "molar enthalpy (the heat content of one mole of a stream) on the "
+  + "vertical axis, and the energy balance of the top of the column becomes "
+  + "one fixed point on the diagram, the difference point, from which the "
+  + "reflux ratio R (liquid returned per mole of distillate) and the "
   + "condenser duty are read as lengths.  The first number: ethanol/water at "
-  + "1 atm, x_D = 0.80, R = 2: the vapour-to-liquid enthalpy gap at the top is "
-  + "41.0 kJ/mol, so the condenser removes 3 x 41.0 = 123.1 kJ per mole of "
-  + "distillate and the difference point sits at -150.9 kJ/mol.  The page "
-  + "draws one ray, not a staircase, so it does not count stages.";
+  + "1 atm, distillate 80 mol % ethanol (x_D = 0.80), R = 2.  The vapour "
+  + "leaving the top tray has an enthalpy 41.0 kJ/mol above the "
+  + "distillate's, so the condenser, which turns R + 1 = 3 moles of vapour "
+  + "into liquid per mole of distillate, removes 3 x 41.0 = 123.1 kJ per "
+  + "mole of distillate (from the unrounded gap, 41.02).  The difference "
+  + "point sits that far above the distillate's own enthalpy, "
+  + "-274.0 kJ/mol: -274.0 + 123.1 = -150.9 kJ/mol.  The page draws one ray, "
+  + "not a staircase, so it does not count stages.";
 
 export const PONCHON_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
@@ -339,6 +332,21 @@ export const PONCHON_LIMITS: readonly { id: string; title: string; body: string 
       + "goes as the reflux moves and cannot count stages, nor measure what "
       + "constant molar overflow costs in reflux or stages (that needs both "
       + "models solved for the same specifications).",
+  },
+  {
+    id: "overflow-cost",
+    title: "Constant molar overflow, proved, and what its cost would take.",
+    body: "Write the liquid line as h = a + b·x and the vapour line as "
+      + "H = a + b·y + λ: the same slope and a constant gap λ.  Put both "
+      + "into a tray's energy balance: the a and b terms cancel against the "
+      + "tray's total and component balances, and what is left is λ times "
+      + "the vapour leaving equal to λ times the vapour entering, so V, and "
+      + "with it L, does not change from tray to tray.  What the departure "
+      + "costs in reflux or stages is obtained only by solving both models "
+      + "for the same specifications (same thermodynamics, pressure, feed, "
+      + "products and condenser and reboiler convention), where a departure "
+      + "that is small far from a pinch can matter a great deal near one.  "
+      + "This page does not make that comparison.",
   },
   {
     id: "readback-identity",
