@@ -350,9 +350,13 @@ export function FlashOperatingLineTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "The flash, and the line that solves it",
     lead: `The question. ${FLASH_LEAD.question}  The one idea. ${FLASH_LEAD.idea}  One number. ${FLASH_LEAD.number}`,
-    question: "The first graphical construction, and the one every other is "
-      + "built from.  Two facts about a drum, drawn as two curves; where "
-      + "they cross is the answer.",
+    question: "A drum heats a liquid mixture until part of it boils and "
+      + "sends the vapour and the liquid away as two products.  "
+      + "Boil too little and you have made almost no vapour; boil too much "
+      + "and the vapour is hardly richer than the feed.  One expects the "
+      + "vapour to carry the feed's composition; it does not, and how far "
+      + "it differs depends on how much has boiled.  So what do the two "
+      + "products contain, and how much of each is there?",
     steps: FLASH_STEPS, quiz: FLASH_QUIZ, limits: FLASH_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }, { kind: "step", n: 2 }],

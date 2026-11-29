@@ -41,11 +41,13 @@ export const FLASH_LEAD: { question: string; idea: string; number: string } = {
     + "curve).  The material balance says the feed is shared out between "
     + "the two products (a straight line, the operating line).  Where the "
     + "two cross is the flash.",
-  number: "At 1 bar, with the feed at z = 0.40 and a vapour fraction "
-    + "V/F = 0.304 (the value the engine's own flash returns at 370 K), the "
-    + "crossing is at x = 0.334 in the liquid and y = 0.551 in the vapour, "
-    + "at 370.0 K, inside the band between this feed's bubble point (367.8 K) "
-    + "and its dew point (374.2 K).",
+  number: "The drum is at 1 bar and the feed is z = 0.40, its benzene mole "
+    + "fraction.  Let the fraction of the feed that leaves as vapour be "
+    + "V/F = 0.304 (the value the engine's own flash returns at 370 K).  "
+    + "The crossing is then at x = 0.334 in the liquid and y = 0.551 in the "
+    + "vapour (the benzene mole fractions of the two products), at 370.0 K, "
+    + "inside the band between this feed's bubble point (367.8 K) and its "
+    + "dew point (374.2 K), both defined in step 2.",
 };
 
 /** The lesson, as data, so a test can assert the argument still runs end to
@@ -60,14 +62,15 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "is a flash: the simplest separation there is, and one drum on a "
       + "P&ID.  Everything harder — a column, an absorber, an extraction "
       + "cascade — is this same step performed again and again, so it is "
-      + "worth being able to draw it before drawing anything else.  Two words "
+      + "worth being able to draw it first.  Two words "
       + "first.  A mole fraction is the moles of one component divided by "
       + "the moles of everything in that stream; this page follows the "
       + "more volatile component of a pair, the one that boils at the lower "
       + "temperature when pure (benzene, about 353 K at 1 bar, against about "
       + "383 K for toluene).  And the vapour fraction ψ is the moles of "
       + "vapour made per mole of feed: 0 means nothing has boiled, 1 means "
-      + "everything has.",
+      + "everything has.  Two facts fix the drum: what the phases can be at "
+      + "equilibrium, taken first, and how the feed is shared.",
   },
   {
     n: 2,
@@ -75,8 +78,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     body: "An x–y diagram has the liquid mole fraction x of the more "
       + "volatile component along the horizontal axis and the vapour mole "
       + "fraction y it makes in equilibrium along the vertical.  For each x "
-      + "the engine computes the y that stands in equilibrium with it, and "
-      + "the line through those points is the equilibrium curve y*(x).  It "
+      + "the engine computes the equilibrium y, and the line through "
+      + "those points is the equilibrium curve y*(x).  It "
       + "depends on the pressure and the mixture, and knows nothing about how "
       + "much feed you have.  The dashed diagonal y = x is the reference: a "
       + "curve above it means the vapour is richer in the volatile component "
@@ -84,15 +87,12 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "anything.  The relative volatility α measures how far above: it is "
       + "the ratio of the two components' K-values, where a K-value is "
       + "y divided by x for that component.  If α were 1 the curve would lie "
-      + "on the diagonal and no boiling could separate the pair.  For this "
-      + "ideal pair at 1 bar the engine's table gives α from about 2.4 to "
-      + "2.6 across the whole range, so the curve bows well above the "
-      + "diagonal.  Two temperatures belong to a feed of composition z: the "
-      + "bubble point, where a liquid of that composition first makes a "
-      + "bubble of vapour, and the dew point, where a vapour of that "
-      + "composition first makes a drop of liquid.  Between them the feed is "
-      + "part liquid and part vapour, and only there is there a flash to "
-      + "draw.",
+      + "on the diagonal and no boiling could separate the pair.  Two "
+      + "temperatures belong to a feed of composition z: the bubble point, where a liquid "
+      + "of that composition first makes a bubble of vapour, and the dew "
+      + "point, where a vapour of that composition first makes a drop of "
+      + "liquid.  Only between them is the feed part liquid and part vapour, "
+      + "so only there is there a flash to draw.",
     formula: String.raw`\alpha = \frac{y/x}{(1-y)/(1-x)}`,
     where: [
       { sym: "\\alpha", means: "relative volatility of the more volatile component over the other" },
@@ -103,21 +103,16 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The balance is a straight line, and it pivots on the feed",
-    body: "Equilibrium alone does not fix the answer: the feed must also be "
-      + "shared out.  Whatever leaves as liquid plus whatever leaves as vapour "
-      + "is what came in, in total and for each component.  On this page — a "
-      + "binary at a fixed pressure and a fixed vapour fraction (the two "
-      + "sliders you set), with an equilibrium curve that rises "
-      + "monotonically — the balance and the curve together give exactly "
-      + "one answer.  That is a property of this configuration, not a "
-      + "theorem about every flash: a non-ideal or multiphase mixture can "
-      + "have several states that satisfy both, which is why an engine also "
-      + "tests the stability of the phases it finds.  Divide the component "
-      + "balance by F and the result is a straight line on the x–y diagram, "
-      + "called the operating line.  Two things about it do all the "
-      + "teaching.  It passes through (z, z), a point on the diagonal, no "
-      + "matter what ψ is: the line pivots about the feed.  And its slope is "
-      + "−L/V, the ratio of liquid to vapour.",
+    body: "Equilibrium alone does not fix the answer: the feed must also "
+      + "be shared out.  Whatever leaves as liquid plus whatever leaves as "
+      + "vapour is what came in, in total and for each component.  Here, for "
+      + "a binary at a fixed pressure and a vapour fraction you will set "
+      + "below, the balance and the curve together give one answer (Limits says when that holds).  Divide the component balance by F "
+      + "and the result is a straight line on the x–y diagram, called the "
+      + "operating line.  Two properties matter.  It "
+      + "passes through (z, z), a point on the diagonal, no matter what ψ "
+      + "is: the line pivots about the feed.  And its slope is −L/V, the "
+      + "ratio of liquid to vapour.",
     derivation: [
       { step: "Total balance: feed equals liquid plus vapour, then divide by F.", eq: String.raw`F = L + V \;\Rightarrow\; 1 = (1-\psi) + \psi` },
       { step: "Balance on the more volatile component, divided by F.", eq: String.raw`F\,z = L\,x + V\,y \;\Rightarrow\; z = (1-\psi)\,x + \psi\,y` },
@@ -136,7 +131,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
     note: "ψ → 0 turns it vertical (nothing has boiled: the liquid is the "
       + "feed — the bubble point).  ψ → 1 turns it horizontal (everything has "
       + "boiled: the vapour is the feed — the dew point).  Between those two "
-      + "the line sweeps out every split the drum can produce.",
+      + "the line sweeps out every split the drum can produce.  The line and the "
+      + "curve now share one diagram, so the answer is where they meet.",
   },
   {
     n: 4,
@@ -147,7 +143,9 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "off the horizontal axis for the liquid, y off the vertical for the "
       + "vapour.  And the feed pivot splits the segment between them in the "
       + "ratio of the two products — the lever rule, which is the material "
-      + "balance read as a length.",
+      + "balance read as a length.  That answers the question: the crossing "
+      + "gives each product's composition, the lever rule how much of each.  "
+      + "What follows checks it and says where it stops.",
     formula: String.raw`\frac{V}{F} = \frac{z - x}{y - x}`,
     where: [
       { sym: "V", means: "molar flow of vapour leaving", unit: "mol/s" },
@@ -156,10 +154,8 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       { sym: "x", means: "mole fraction of the more volatile component in the liquid" },
       { sym: "y", means: "mole fraction of the more volatile component in the vapour" },
     ],
-    note: "That intersection is the Rachford-Rice equation, the one the "
-      + "engine solves numerically for the vapour fraction, solved with a "
-      + "ruler.  The engine gets the same point — which is what the check "
-      + "below compares.",
+    note: "This is the Rachford-Rice solution the engine finds numerically, "
+      + "read with a ruler; the check below compares the two.",
   },
 ];
 
@@ -176,10 +172,20 @@ export const FLASH_LIMITS: readonly LessonLimit[] = [
       + "multicomponent flash is a drawing.",
   },
   {
+    id: "unique",
+    title: "One answer is a property of this configuration, not of every flash.",
+    body: "A binary at fixed pressure and vapour fraction, with an "
+      + "equilibrium curve that rises monotonically, has exactly one state "
+      + "satisfying both the balance and the curve.  A non-ideal or "
+      + "multiphase mixture can have several, which is why an engine also "
+      + "tests the stability of the phases it finds.",
+  },
+  {
     id: "ideal",
     title: "This pair is ideal and monotone, chosen so the curve does not fight the lesson.",
     body: "Benzene/toluene has no azeotrope: y*(x) stays above the diagonal "
-      + "the whole way, so the only thing moving is the operating line. A "
+      + "the whole way (the engine's table gives α from about 2.4 to 2.6 at "
+      + "1 bar), so the only thing moving is the operating line. A "
       + "real non-ideal pair can cross the diagonal, and there the "
       + "construction still works but the reading changes completely — the "
       + "corpus carries one at props/compare/acetone01_ipa_water_azeotrope, "
