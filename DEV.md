@@ -5800,6 +5800,24 @@ accepts today, and that is a policy call.
 > interactive pieces; a family per operation with one door.  PILOT: Drying (choose, curve, diagnose, chart).  He judges
 > the pilot on screen as a teacher; only then the other families, one at a time, the old pages working meanwhile.
 
+
+> **C539. COLUMN AUXILIARIES BY DERIVED STREAMS (Vitor, 2026-11-29, a diagnosis from a case session on a molasses
+> distillery, reproducer outside the repo in ~/.cache/choupo/cassequel).**  Condensers, reflux drums and reboilers are
+> drawn unpiped in the 3D (internals of the column; the layout routes only flowsheet streams), elevated items float with
+> no structure, and the layout audit reports 0 findings with both present; condenser/reboiler sizing asks for a hand
+> LMTD although the engine holds the overhead state (wrong by construction for a mixture's glide); no reflux/bottoms
+> pumps, so no NPSH.  DECIDED (evolve, do not redesign): the column PUBLISHES read-only derived streams (overhead,
+> reflux, distillate, toReboiler, boilup) as a projection of its profile (docs/design/internal-states-are-a-projection-
+> of-profiles.md), no new degree of freedom, the solver never reads them; the layout pipes them between the column's
+> sub-items; sizing computes Q(T) and a zoned LMTD from them (a hand LMTD where the stream exists is refused or
+> flagged); new audit findings (unpiped item, elevated item without structure, NPSHa below margin); a layout pack of
+> implantation rules.  Auxiliaries that change the solution (partial condenser, condenser as feed preheater, live steam,
+> decanter, side draws) are real units, later increments.  Architecture item: parallel readers, a Fable design, an
+> independent review, then short slices.  The designSpec failure at 3x-4x scale goes to C538 P1's retry rung first.
+
+> **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
+> ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
+> case, never in standards without check_source_licence.
 > **C534. PSYCHROMETRIC CHARTS: ONE HOME, THREE DOORS (Vitor, 2026-11-25, for Saturday 28 November).**  The chart
 > stays in its EduTool; the Explorer gets a card (a gas and a vapour) that opens it with the pair filled; Find answers
 > "humid air", "wet bulb", "dew point"; a link carries gas, vapour and pressure; air + water is the default (N2 + water
