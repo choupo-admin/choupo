@@ -603,8 +603,13 @@ export function BreakthroughTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "Adsorption, and the separation that has no steady state",
     lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
-    question: "The first construction here whose answer is a time rather than an "
-      + "operating point — a bed does not settle, it fills up.",
+    question: "A plant dries or cleans a gas by passing it through a tube packed "
+      + "with porous grains that hold the unwanted molecule on their surface.  "
+      + "At first the outlet is pure; slowly the grains fill up, and one day "
+      + "it is not.  Switch too late and you ship off-specification gas; too "
+      + "early and you regenerate a bed that still had capacity.  So when do "
+      + "you switch?  The answer is a time, not an operating point, because "
+      + "the bed does not settle: it fills up.",
     steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,
     limits: BREAKTHROUGH_LIMITS,
     sections: {

@@ -498,17 +498,19 @@ export function BatchAdsorptionTool(): JSX.Element {
     lead: (
       <>
         <b>The question:</b> how much adsorbent does a tank need to clean a solution, and
-        is it better split into stages?  <b>The one idea:</b> what the liquid loses the
-        solid gains, so the end state is where a straight operating line (slope −V/M)
-        meets the isotherm, the loading q the adsorbent holds against a concentration c.
-        The last percent costs the most, because the adsorbent
-        finishes in equilibrium with a very dilute liquid and so carries little.
-        <b>One number:</b> for the Freundlich example below (K_F = 30, n = 0.3,
-        V = 100 L, c₀ = 50 mg/L), removing 90 %, 99 % and 99.9 % takes 92, 203 and
-        409 g of adsorbent: each extra nine roughly doubles the dose.
+        is it better split into stages?  <b>The one idea:</b> let V be the volume of
+        liquid, M the mass of adsorbent, c the concentration in the liquid (mg/L) and q the
+        loading, the mg of solute held per g of adsorbent.  The isotherm q*(c) is the loading
+        held in equilibrium with concentration c.  What the liquid loses the solid gains, so
+        the end state is where a straight operating line (slope −V/M, in a plot of q against c)
+        meets the isotherm.  The last percent costs the most, because the adsorbent finishes
+        in equilibrium with a very dilute liquid and so carries little.
+        <b>One number:</b> for the Freundlich example below (isotherm q* = K_F c^n, K_F = 30,
+        n = 0.3) in V = 100 L at starting concentration c₀ = 50 mg/L, removing 90 %, 99 % and
+        99.9 % takes 92, 203 and 409 g of adsorbent: each extra nine roughly doubles the dose.
       </>
     ),
-    question: "You have a tank of solution and an adsorbent with a known isotherm. How much adsorbent do you need, is it better split into stages, and how long does it take? Choose the isotherm and the tank below; each step answers one part of the question on them. Every number here is computed by this page in your browser; the engine's batch adsorber contacts a gas, not a liquid.",
+    question: "A factory takes a dye out of a tank of water by stirring in a porous powder that holds the molecule on its surface, then filtering the powder off. Too little powder and the water leaves off-specification; too much and you pay for adsorbent that did little. You would expect the dose to follow the amount removed, but the last few percent cost far more than the first. So: given a tank of solution and an adsorbent whose isotherm (how much it holds at each concentration) is known, how much adsorbent do you need, is it better split into stages, and how long does it take? Choose the isotherm and tank below. Every number is computed by this page in your browser; the engine's batch adsorber contacts a gas, not a liquid.",
     steps: BATCH_STEPS, quiz: BATCH_QUIZ, limits: BATCH_LIMITS,
     sections: {
       question: [

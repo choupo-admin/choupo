@@ -1455,6 +1455,7 @@ static std::string genericDefaultViews(const Publication& pub)
     for (const auto& tab : pub.tables)
     {
         if (tab.name != "fitPoints") continue;
+        if (tab.rows.empty()) continue;   // a tie-line-only fit publishes no bubble rows: nothing to draw
         if (tab.columnIndex("measured") < 0 || tab.columnIndex("model") < 0
             || tab.columnIndex("residual") < 0 || tab.columns.size() < 5)
             continue;

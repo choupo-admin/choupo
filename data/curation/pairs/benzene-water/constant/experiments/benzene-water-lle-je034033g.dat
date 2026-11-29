@@ -1,0 +1,60 @@
+/*--------------------------------------------------------------------------*\
+  MEASURED LIQUID-LIQUID EVIDENCE for benzene + water, read from a ThermoML file by
+  a curator script (data/curation/pairs/benzene-water/curation/make_tielines.py).
+
+  system       benzene + water   (x is benzene's liquid mole fraction)
+  tie lines    10   (x_benzene in the water-rich liquid = phase1, in the benzene-rich liquid = phase2;
+               the benzene-rich value is 1 - x_water as the article measured it)
+  pressure     saturation pressure of the mixture (not a variable of the binodal)
+  dropped      none (a temperature measured on one liquid only)
+  The role this evidence plays -- fit or held-out validation -- is NOT set
+  here.  It is declared in the operation that consumes it, before any
+  fitting runs (src/propertyOps/EvidencePartition.H).
+
+  REDISTRIBUTION.  These are measured values reported in the article cited
+  below, located through the NIST/TRC ThermoML Archive (a finding aid;
+  thirdParty/thermoml/README.md).  The article is the source; the archive's
+  arrangement is not reproduced.  Nobody has read the numbers back against
+  the article: reviewStatus says so.
+\*--------------------------------------------------------------------------*/
+
+property     binaryLLE.binodal;
+system       ( benzene water );
+
+provenance
+{
+    source       measured;
+    reviewStatus transcribedNotCheckedAgainstArticle;
+    citation     "Jou, F.-Y.; Mather, A. E. Liquid-Liquid Equilibria for Binary Mixtures of Water + Benzene, + Toluene, and + p-Xylene from 273 K to 458 K. J. Chem. Eng. Data. doi:10.1021/je034033g";
+    archiveFile  "je034033g.xml";
+    archive      "ThermoML.v2020-09-30.tgz (NIST/TRC ThermoML Archive, doi:10.18434/mds2-2422)";
+    doi          "10.1021/je034033g";
+    sha256       "0d4f82c54dcac2e97b22423bdef7cd680e8f0aae5af703fd60bb3ad3e926a0e4";
+    identity
+    {
+        benzene        { cas "71-43-2"; inchiKey "UHOVQNZJYSORNB-UHFFFAOYSA-N"; }
+        water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        rule           "the archive's standard InChIKey matched to the catalogue record's CAS through two resolvers that agree (PubChem PUG REST and NCI CACTUS), molecular formula checked -- never by name";
+    }
+}
+
+columns
+(
+    { name T;                  unit K;  }
+    { name x_benzene_phase1;   unit -;  }
+    { name x_benzene_phase2;   unit -;  }
+);
+
+data
+(
+      279.15  0.000406  0.99832
+      288.15  0.000408  0.997715
+      298.15  0.000406  0.9968
+      313.15  0.000441  0.99508
+      333.15  0.000531  0.99099
+      343.15  0.00061  0.9887
+      353.15  0.000673  0.9843
+      363.15  0.000759  0.9796
+      373.15  0.000879  0.9742
+      398.15  0.00132  0.9539
+);

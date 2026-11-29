@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- acetone / methanol, NRTL, ideal vapour.
+  The pair resolves from the catalogue by name (acetone-methanol: regressed by
+  the curation pipeline to bubble temperatures at about 1 atm, autoPromoted,
+  humanReviewed false -- the run says so).  IDEAL VAPOUR AT 10 BAR is the
+  case's weak point, stated in flowsheetDict: the pressure shift of the
+  azeotrope is the lesson, its 10 bar composition is not a measurement.
+  Used by column24_pressure_swing_acetone_methanol.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components      ( acetone  methanol );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                acetone-methanol { }
+            }
+        }
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

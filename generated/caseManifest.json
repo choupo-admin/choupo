@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1953,
+  "cases": 1959,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -13771,6 +13771,22 @@
    ],
    "hasGolden": true
   },
+  "data/curation/pairs/benzene-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
   "data/curation/pairs/benzoBThiophene-nDodecane": {
    "application": "choupoProps",
    "ops": [
@@ -26153,6 +26169,46 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "mixer",
+    "phaseChanger"
+   ],
+   "unitModels": [
+    "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "mixer",
+    "phaseChanger",
+    "pump",
+    "valve"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column25_refused_two_liquids": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -26171,6 +26227,24 @@
     "expectedFail"
    ],
    "hasGolden": false
+  },
+  "tutorials/steady/distillation/column26_butanol_water_decanter": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
   },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
@@ -27770,6 +27844,34 @@
    ],
    "unitModels": [
     "gibbsMinimisation"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/vlle06_benzene_water_ll_298": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
    ],
    "thermo": {
     "formulation": "gammaGamma",
@@ -32297,6 +32399,7 @@
     "data/curation/pairs/benzene-nNonane",
     "data/curation/pairs/benzene-oXylene",
     "data/curation/pairs/benzene-thiophene",
+    "data/curation/pairs/benzene-water",
     "data/curation/pairs/benzoBThiophene-nDodecane",
     "data/curation/pairs/bromobenzene-dimethylSulfoxide",
     "data/curation/pairs/bromobenzene-nHeptane",
@@ -32972,7 +33075,10 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_refused_two_liquids",
+    "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33076,6 +33182,8 @@
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",
+    "tutorials/steady/flash/vlle06_benzene_water_ll_298",
+    "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -33554,6 +33662,9 @@
     "tutorials/steady/gas-solid/cyclone05_dirgo_leith_validation",
     "tutorials/steady/gas-solid/cyclone06_barth"
    ],
+   "decanter": [
+    "tutorials/steady/distillation/column26_butanol_water_decanter"
+   ],
    "dewT": [
     "tutorials/steady/flash/dewT01_ethanol_water"
    ],
@@ -33587,7 +33698,10 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_refused_two_liquids",
+    "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33859,6 +33973,8 @@
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",
+    "tutorials/steady/flash/vlle06_benzene_water_ll_298",
+    "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -33899,6 +34015,8 @@
     "tutorials/plant/swro01_campoDalias",
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -33951,6 +34069,8 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
    ],
@@ -33989,6 +34109,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/line01_pumped_drum",
     "tutorials/plant/swro01_campoDalias",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/hydraulics/pumpSystem01_operating_point",
     "tutorials/steady/membranes/membrane21_two_stage_nf_array",
     "tutorials/steady/membranes/membrane22_two_stage_nf_array_dspmde",
@@ -34152,6 +34273,7 @@
    ],
    "valve": [
     "tutorials/plant/aceticAcid02_plant",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing"
@@ -34610,6 +34732,7 @@
     "data/curation/pairs/benzene-nNonane",
     "data/curation/pairs/benzene-oXylene",
     "data/curation/pairs/benzene-thiophene",
+    "data/curation/pairs/benzene-water",
     "data/curation/pairs/benzoBThiophene-nDodecane",
     "data/curation/pairs/bromobenzene-dimethylSulfoxide",
     "data/curation/pairs/bromobenzene-nHeptane",
@@ -35046,6 +35169,8 @@
     "tutorials/steady/absorption/extraction01_waterButanol",
     "tutorials/steady/distillation/column03_azeotrope_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/dewT01_ethanol_water",
     "tutorials/steady/flash/flash02_ethanol_water",
@@ -35055,6 +35180,8 @@
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",
+    "tutorials/steady/flash/vlle06_benzene_water_ll_298",
+    "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
@@ -35121,6 +35248,7 @@
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/column25_refused_two_liquids",
+    "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/vlle01_waterButanol",
@@ -37453,6 +37581,7 @@
     "data/curation/pairs/benzene-nNonane",
     "data/curation/pairs/benzene-oXylene",
     "data/curation/pairs/benzene-thiophene",
+    "data/curation/pairs/benzene-water",
     "data/curation/pairs/benzoBThiophene-nDodecane",
     "data/curation/pairs/bromobenzene-dimethylSulfoxide",
     "data/curation/pairs/bromobenzene-nHeptane",

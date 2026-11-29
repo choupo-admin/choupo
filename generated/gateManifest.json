@@ -93,8 +93,8 @@
     },
     "check_backlog": {
       "exit": 0,
-      "claim": "check_backlog: OK -- 499 items, every one headed in DEV.md 4c has its row (DONE 390, PARTIAL 14, OPEN 10, ROADMAP 47, DROPPED 6, NOT-AN-ITEM 32); every open or partial item has a rank and a reason; 371 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
-      "seconds": 4.9
+      "claim": "check_backlog: OK -- 501 items, every one headed in DEV.md 4c has its row (DONE 390, PARTIAL 14, OPEN 12, ROADMAP 47, DROPPED 6, NOT-AN-ITEM 32); every open or partial item has a rank and a reason; 371 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
+      "seconds": 3.6
     },
     "check_bashrc_path": {
       "exit": 0,
@@ -198,13 +198,13 @@
     },
     "check_case_records": {
       "exit": 0,
-      "claim": "check_case_records: OK -- 612 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (1952 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
-      "seconds": 4.4
+      "claim": "check_case_records: OK -- 614 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (1954 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
+      "seconds": 3.6
     },
     "check_case_tiers": {
       "exit": 0,
-      "claim": "check_case_tiers: OK -- 621 witness(es), 48 tutorial(s), 16 showcase(s), recounted from the tree rather than trusted.  Every showcase is a multi-unit or sectored flowsheet; every tutorial carries a README; absence of a `tier` key means WITNESS, so a slice's witness is born classified by its author doing nothing.  NOT CHECKED: whether any case sits in the RIGHT tier (a reading judgement about audience, which no gate can make), and coverage -- nothing here demands the learning surface grow, because deliberate smallness is the point.",
-      "seconds": 0.5
+      "claim": "check_case_tiers: OK -- 626 witness(es), 52 tutorial(s), 16 showcase(s), recounted from the tree rather than trusted.  Every showcase is a multi-unit or sectored flowsheet; every tutorial carries a README; absence of a `tier` key means WITNESS, so a slice's witness is born classified by its author doing nothing.  NOT CHECKED: whether any case sits in the RIGHT tier (a reading judgement about audience, which no gate can make), and coverage -- nothing here demands the learning surface grow, because deliberate smallness is the point.",
+      "seconds": 0.2
     },
     "check_caveat_surface": {
       "exit": 0,
@@ -258,8 +258,8 @@
     },
     "check_column_thermo_consistency": {
       "exit": 0,
-      "claim": "check_column_thermo_consistency: OK -- 60 case(s) + 3 probe(s); every column's condenser, every full-MESH stage and reboiler on the streams' surface, fugacity equality at the published y, the reactive full-MESH refusal and the enthalpic CMO q [a 44/44, a2-reboiler 7/7, a2-recon 7/7, a2-stages 7/7, b 39/39, b-skip 5/5, c 3/3, d 1/1, skip 1/1, skip-inputs 18/18]; NOT checked: feed stages, Kremser units, shortcutColumn; skipped BY NAME for want of inputs (18): tutorials/steady/distillation/packing01_schulz_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing02_schulz_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing03_schulz_delft_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing04_schulz_delft_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing05_schulz_record_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased01_schulz_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased02_schulz_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7 :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency01_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency02_yanagi08 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency04_yanagi08_165kPa :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency05_chanFair_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency06_syedaChuang_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency07_syedaChuang_yanagi08 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked",
-      "seconds": 105.0
+      "claim": "check_column_thermo_consistency: OK -- 62 case(s) + 3 probe(s); every column's condenser, every full-MESH stage and reboiler on the streams' surface, fugacity equality at the published y, the reactive full-MESH refusal and the enthalpic CMO q [a 48/48, a2-reboiler 9/9, a2-recon 9/9, a2-stages 9/9, b 43/43, b-skip 5/5, c 3/3, d 1/1, skip 1/1, skip-inputs 18/18]; NOT checked: feed stages, Kremser units, shortcutColumn; skipped BY NAME for want of inputs (18): tutorials/steady/distillation/packing01_schulz_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing02_schulz_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing03_schulz_delft_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing04_schulz_delft_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/packing05_schulz_record_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased01_schulz_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased02_schulz_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7 :: column: publishes no `nStages`, `R`, `D`, `B` -- a packed column has no stage count; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency01_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency02_yanagi08 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency04_yanagi08_165kPa :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency05_chanFair_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency06_syedaChuang_yanagi14 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked | tutorials/steady/distillation/trayEfficiency07_syedaChuang_yanagi08 :: column: publishes no `R`, `D`, `B` -- a total-reflux column has no reflux ratio / product flows; every arm needs them, so this column is NOT checked",
+      "seconds": 121.0
     },
     "check_compaction_bench": {
       "exit": 0,
@@ -323,8 +323,8 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 264 external references (no values shipped), 442 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (8614 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
-      "seconds": 0.5
+      "claim": "cosmo-scrub: OK -- 264 external references (no values shipped), 442 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (8613 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "seconds": 1.1
     },
     "check_cost_provenance": {
       "exit": 0,
@@ -393,8 +393,8 @@
     },
     "check_degenerate_limits": {
       "exit": 0,
-      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 24 MESH columns in 22 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 20 WANG-HENKE columns in 20 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.  With `components` REVERSED, column01_benzene_toluene (16 KPIs, worst 0.0e+00), acetone06_luyben_column_C1 (17 KPIs, worst 7.4e-12) publish every KPI they share to 1e-07 (A9, C504: x_D_LK / x_B_HK are the keys', never a position's); and membrane07_scaling_si (145 KPIs, worst 0.0e+00), ed09_wine_multiionic (115 KPIs, worst 0.0e+00), phasechange01_partial_condenser (11 KPIs, worst 0.0e+00), vlle03_audit_artificial (17 KPIs, worst 5.7e-07) give the same KPIs with `components` reversed (A10).",
-      "seconds": 44.7
+      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 28 MESH columns in 24 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 20 WANG-HENKE columns in 20 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.  With `components` REVERSED, column01_benzene_toluene (16 KPIs, worst 0.0e+00), acetone06_luyben_column_C1 (17 KPIs, worst 7.4e-12) publish every KPI they share to 1e-07 (A9, C504: x_D_LK / x_B_HK are the keys', never a position's); and membrane07_scaling_si (145 KPIs, worst 0.0e+00), ed09_wine_multiionic (115 KPIs, worst 0.0e+00), phasechange01_partial_condenser (11 KPIs, worst 0.0e+00), vlle03_audit_artificial (17 KPIs, worst 5.7e-07) give the same KPIs with `components` reversed (A10).",
+      "seconds": 69.8
     },
     "check_density_pilot": {
       "exit": 0,
@@ -468,8 +468,8 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 11917 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
-      "seconds": 4.1
+      "claim": "check_duplicate_keys: OK -- each of 11927 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "seconds": 4.4
     },
     "check_duty_inversion": {
       "exit": 0,
@@ -548,8 +548,8 @@
     },
     "check_element_closure": {
       "exit": 0,
-      "claim": "check_element_closure: OK -- the engine's own elementBalance report, read and never recomputed here: 322 case(s) close EVERY element of their boundary within 0.01 pp, and 0 more are PINNED with the worst deviation they are known to carry, none of which has grown past its ratchet (0.002 pp) or quietly started closing.  The pin list is a ledger of plants that do NOT conserve atoms, not exemptions.  The band is per ELEMENT and the pin is per CASE's worst element, so closing one element while opening another cannot read as an improvement.  NOT CHECKED: whether a pinned deviation is acceptable (it is not); whether the element inventory is RIGHT, since a species the formula parser refuses is excluded from both sides and closes perfectly (check_element_balance arm 2); PER-UNIT atom closure, where a plant can close globally with two units cancelling; and CHARGE, which is eight named cases in check_charge_balance and is the row beside this one in the same coverage map.",
-      "seconds": 0.5
+      "claim": "check_element_closure: OK -- the engine's own elementBalance report, read and never recomputed here: 324 case(s) close EVERY element of their boundary within 0.01 pp, and 0 more are PINNED with the worst deviation they are known to carry, none of which has grown past its ratchet (0.002 pp) or quietly started closing.  The pin list is a ledger of plants that do NOT conserve atoms, not exemptions.  The band is per ELEMENT and the pin is per CASE's worst element, so closing one element while opening another cannot read as an improvement.  NOT CHECKED: whether a pinned deviation is acceptable (it is not); whether the element inventory is RIGHT, since a species the formula parser refuses is excluded from both sides and closes perfectly (check_element_balance arm 2); PER-UNIT atom closure, where a plant can close globally with two units cancelling; and CHARGE, which is eight named cases in check_charge_balance and is the row beside this one in the same coverage map.",
+      "seconds": 0.2
     },
     "check_element_composition": {
       "exit": 0,
@@ -743,8 +743,8 @@
     },
     "check_future_dates": {
       "exit": 0,
-      "claim": "check_future_dates: OK -- 63361 files, no date after 2026-11-29 outside the 15 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
-      "seconds": 1.1
+      "claim": "check_future_dates: OK -- 63396 files, no date after 2026-11-29 outside the 15 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
+      "seconds": 1.4
     },
     "check_gas_only": {
       "exit": 0,
@@ -798,8 +798,8 @@
     },
     "check_glossary_bans": {
       "exit": 0,
-      "claim": "check_glossary_bans: OK -- 58011 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 62813 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
-      "seconds": 19.2
+      "claim": "check_glossary_bans: OK -- 58042 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 62848 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
+      "seconds": 21.4
     },
     "check_gmp_layout": {
       "exit": 0,
@@ -808,8 +808,8 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 193916 golden row(s) have a class (condition 4114, count 8318, direct 135403, objective 42844, parameter 752, residual_boundary 86, residual_charge 145, residual_closure 540, residual_energy_closure 34, residual_hx 20, residual_identity 89, residual_identity_books 6, residual_ledger 34, residual_mass_abs 109, residual_newton 29, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 634, zero_pressure_drop 10); the 1778 closure-residual row(s) carry the absolute form on disk (86 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (18 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
-      "seconds": 191.8
+      "claim": "check_golden_bands: OK -- all 194153 golden row(s) have a class (condition 4114, count 8318, direct 135635, objective 42844, parameter 752, residual_boundary 86, residual_charge 145, residual_closure 540, residual_energy_closure 34, residual_hx 20, residual_identity 89, residual_identity_books 6, residual_ledger 34, residual_mass_abs 109, residual_newton 29, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 639, zero_pressure_drop 10); the 1778 closure-residual row(s) carry the absolute form on disk (86 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (18 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "seconds": 173.2
     },
     "check_golden_comparator": {
       "exit": 0,
@@ -833,8 +833,8 @@
     },
     "check_guides_static": {
       "exit": 0,
-      "claim": "check_guides_static: OK -- [guide_anchors] all 301 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 29 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 66 into per-entry guide, THEORY_DEST 68 into theoryGuide, op:<type> fallback 57 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5360 environment openings across 27 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 1983 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
-      "seconds": 0.4
+      "claim": "check_guides_static: OK -- [guide_anchors] all 301 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 29 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 66 into per-entry guide, THEORY_DEST 68 into theoryGuide, op:<type> fallback 57 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5368 environment openings across 27 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 1985 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
+      "seconds": 0.3
     },
     "check_h_surface": {
       "exit": 0,
@@ -933,7 +933,7 @@
     },
     "check_ion_pins": {
       "exit": 0,
-      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1868 component record(s) scanned (data/standards/components + every tutorial constant/components) the 56 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
+      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1867 component record(s) scanned (data/standards/components + every tutorial constant/components) the 56 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
       "seconds": 0.2
     },
     "check_iteration_budgets": {
@@ -983,8 +983,8 @@
     },
     "check_lesson_absence_claims": {
       "exit": 0,
-      "claim": "check_lesson_absence_claims: OK 14 absence claim(s) held by 18 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 811 unclassified sentence(s) in 171 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
-      "seconds": 1.9
+      "claim": "check_lesson_absence_claims: OK 14 absence claim(s) held by 18 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 808 unclassified sentence(s) in 171 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
+      "seconds": 1.8
     },
     "check_lesson_knob_domains": {
       "exit": 0,
@@ -1368,7 +1368,7 @@
     },
     "check_provenance_home": {
       "exit": 0,
-      "claim": "check_provenance_home: OK -- 3564 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
+      "claim": "check_provenance_home: OK -- 3563 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
       "seconds": 3.3
     },
     "check_psat_continuity": {
@@ -1443,7 +1443,7 @@
     },
     "check_readme_numbers": {
       "exit": 0,
-      "claim": "check_readme_numbers: OK -- 524 marked README number(s) in 48 case(s) agree with their golden rows at the precision written",
+      "claim": "check_readme_numbers: OK -- 528 marked README number(s) in 49 case(s) agree with their golden rows at the precision written",
       "seconds": 0.2
     },
     "check_record_form": {
@@ -1568,8 +1568,8 @@
     },
     "check_schema_coverage": {
       "exit": 0,
-      "claim": "check_schema_coverage: OK -- every one of the 126 registered operations carries a schema (119 exercised by the corpus over 1824 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
-      "seconds": 64.4
+      "claim": "check_schema_coverage: OK -- every one of the 126 registered operations carries a schema (119 exercised by the corpus over 1834 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
+      "seconds": 69.1
     },
     "check_sdem": {
       "exit": 0,
@@ -1578,8 +1578,8 @@
     },
     "check_seal_drift": {
       "exit": 0,
-      "claim": "check_seal_drift: OK -- 1543 sealed manifest(s) and 6560 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2035 record(s), 901 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
-      "seconds": 47.4
+      "claim": "check_seal_drift: OK -- 1545 sealed manifest(s) and 6560 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2035 record(s), 901 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
+      "seconds": 28.4
     },
     "check_seal_growth": {
       "exit": 0,
@@ -1598,8 +1598,8 @@
     },
     "check_sealed_corpus": {
       "exit": 0,
-      "claim": "check_sealed_corpus: OK -- every top-level case under tutorials/ carries its .cho marker (so none is invisible to this search) and is either SEALED with a constant/propertyManifest (72), PINNED to the catalogue by its manifest (600, C413) or a live-overlay demo exempt by design (3), 0 unsealed; and the 2287 records those manifests name are each on disk under the case's constant/ AND not ignored by git, so a case runs from what git holds (C378 pilot review, PA-01).  NOT CHECKED: that a named record's content matches the hash its manifest claims (the runtime's seal check and check_seal_drift hold that), that a case reads no record its manifest does not name (a sealed case reading the installation catalogue, review PC-10), or that any sealed value is right.",
-      "seconds": 0.5
+      "claim": "check_sealed_corpus: OK -- every top-level case under tutorials/ carries its .cho marker (so none is invisible to this search) and is either SEALED with a constant/propertyManifest (74), PINNED to the catalogue by its manifest (614, C413) or a live-overlay demo exempt by design (3), 0 unsealed; and the 2369 records those manifests name are each on disk under the case's constant/ AND not ignored by git, so a case runs from what git holds (C378 pilot review, PA-01).  NOT CHECKED: that a named record's content matches the hash its manifest claims (the runtime's seal check and check_seal_drift hold that), that a case reads no record its manifest does not name (a sealed case reading the installation catalogue, review PC-10), or that any sealed value is right.",
+      "seconds": 0.6
     },
     "check_sector_hierarchy": {
       "exit": 0,
@@ -1668,8 +1668,8 @@
     },
     "check_source_licence": {
       "exit": 0,
-      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5294 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 1 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 10248 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5295 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3316 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 18655 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
-      "seconds": 12.2
+      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5294 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 1 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 10252 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5295 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3316 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 18686 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
+      "seconds": 11.2
     },
     "check_species_c373": {
       "exit": 0,
@@ -1908,8 +1908,8 @@
     },
     "check_utility_allocation_pinned": {
       "exit": 0,
-      "claim": "check_utility_allocation_pinned: OK -- 1775 utility-allocation quantit(ies) pinned across 219 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
-      "seconds": 426.3
+      "claim": "check_utility_allocation_pinned: OK -- 1823 utility-allocation quantit(ies) pinned across 221 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
+      "seconds": 427.9
     },
     "check_utility_tag_symmetry": {
       "exit": 0,
@@ -2003,8 +2003,8 @@
     },
     "check_utility_limits": {
       "exit": 0,
-      "claim": "check_utility_limits: OK -- 57 shipped exchanger-like steady cases: no outlet beyond the stream that heats or cools it, no phase exhausted, every profile conserves energy by segment; NOT checked: entropy, batch and dynamic jackets, dryers",
-      "seconds": 36.9
+      "claim": "check_utility_limits: OK -- 59 shipped exchanger-like steady cases: no outlet beyond the stream that heats or cools it, no phase exhausted, every profile conserves energy by segment; NOT checked: entropy, batch and dynamic jackets, dryers",
+      "seconds": 44.3
     },
     "check_multicomponent": {
       "exit": 0,

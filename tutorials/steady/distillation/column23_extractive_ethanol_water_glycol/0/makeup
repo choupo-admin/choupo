@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- fresh ethylene glycol: replaces what leaves with the two products. ---*/
+componentMolarFlows { ethanol 0 kmol/h; water 0 kmol/h; ethyleneGlycol 0.5 kmol/h; }
+T 298.15 K;
+P 1.01325 bar;
+phase liquid;

@@ -6549,6 +6549,31 @@ Section~\ref{sec:pair-span} checks, and the record's \code{validation} belongs
 to the preferred set only.  The numbers of different sets are never mixed: a set is used whole.
 The contract is held by a probe in the gate \code{check\_record\_form} (arm \code{pair-sets}), which turns a temporary copy of a catalogue record into two sets and checks the selection, the printing and the refusal; no shipped tutorial carries a made-up set.
 
+\paragraph{A pair fitted to tie lines alone: benzene + water.}\label{sec:pair-benzene-water}
+A nearly immiscible pair has no usable bubble-temperature series, so the
+fit's evidence is the binodal.  \code{fitParameters} with
+\code{kind T\_bubble+LLE} and no bubble row adjusts $(a_{ij}, b_{ij}, a_{ji},
+b_{ji}, \alpha)$ of $\tau_{ij}=a_{ij}+b_{ij}/T$ so that the liquid--liquid
+flash (equal activities, Gibbs minimisation) reproduces the measured
+$(T, x_1^{\mathrm{I}}, x_1^{\mathrm{II}})$.  The scale of the residual decides
+what is fitted: rows relative on $x_{\mathrm{benzene}}$ weigh the dilute side
+(benzene in water, $4\times10^{-4}$) but see water in benzene only through
+$1-x_{\mathrm{water}}$, and the first fit put $1.1\times10^{-4}$ of water in
+benzene against $3.2\times10^{-3}$ measured; absolute rows of $\sigma=5\times10^{-5}$
+weigh the minority component of each liquid alike and are what the shipped
+record uses.  Fit: Jou and Mather (10.1021/je034033g), 279--398\,K; held out:
+Neely et al.\ (10.1021/je700449z), 299--400\,K, mean $|\Delta x|=0.0019$
+against a band of $0.01$ declared before the fit.  At 298.15\,K the flash gives
+$x_{\mathrm{benzene}}=3.8\times10^{-4}$ in the water-rich and
+$x_{\mathrm{water}}=3.0\times10^{-3}$ in the benzene-rich liquid (measured
+$4.1\times10^{-4}$, $3.2\times10^{-3}$).  The record is
+\code{reviewStatus interim}.  The ternary heteroazeotrope with ethanol is a
+\emph{prediction} from three independently fitted pairs: no benzene + water
+VLLE measurement was available, and the model's three-phase point
+(about 339.6--340\,K, vapour about 0.61 benzene) is not yet compared with a
+primary measurement (cases \code{vlle06\_benzene\_water\_ll\_298},
+\code{vlle07\_ethanol\_benzene\_water\_azeotrope}).
+
 \subsection{Wilson (1964)}\label{sec:wilson}
 
 Simpler in form than NRTL, faster numerically (no $\alpha$, no nested

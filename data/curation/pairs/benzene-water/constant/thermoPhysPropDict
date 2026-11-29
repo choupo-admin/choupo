@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  benzene-water -- the thermophysical system of the fit.
+
+  TWO LIQUIDS, ONE ACTIVITY MODEL (as curate14_nrtl_butanol_water): the tie-line
+  residual asks the liquid-liquid flash, which needs two liquid phases in the
+  package.  The inline pair is the FIT'S STARTING POINT, not a result: it splits
+  the liquid at every measured tie line (an ideal start would split none and
+  the run refuses it by name).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( benzene  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters   // the FIT'S starting point -- see the header
+            {
+                benzene-water
+                {
+                    i benzene;
+                    j water;
+                    a_ij 0;
+                    b_ij 1500;
+                    a_ji 0;
+                    b_ji 2500;
+                    alpha 0.30;
+                }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
