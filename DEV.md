@@ -5839,6 +5839,12 @@ accepts today, and that is a policy call.
 > would break the g++-and-make rule.  CPU threads first on independent evaluations (sweeps, the C542 grid, optimiser
 > populations).  Reopen only on a measured FP32-tolerant grid that dominates a run, as an optional, FP64-verified step.
 
+> **C545. ANALYTIC MESH JACOBIAN FROM MODEL DERIVATIVES (Vitor, 2026-11-29: 'that is not top notch').**  The package
+> interface offers analytic derivatives (d ln gamma / dx, dT; d ln phi / dx, dT, dP; dh / dx, dT) that each model
+> implements; the MESH assembles its Jacobian by the chain rule and falls back to finite differences, announced, only
+> for a model without them.  Order: NRTL with a gate against FD; then the simultaneous and full MESH, cost measured;
+> then the other models by use.  Measured against C544 step 4 before the column Jacobian is threaded.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
