@@ -18,9 +18,11 @@
   THE PRINCIPLE.  Acetone/methanol has a minimum-boiling azeotrope whose
   composition moves strongly with pressure.  On this NRTL record (T-x-y scans
   of the engine, ideal vapour, 201 points each; scratch run, not pinned):
-      1.01325 bar   x_acetone 0.773   T 328.5 K
+      1.01325 bar   x_acetone 0.773   T 328.5 K  (measured: minimum T 55.4 C =
+                    328.55 K, DECHEMA Chem. Data Series Vol. I Part 2a, printed
+                    p. 86, 760 mmHg; azeotrope about 0.77-0.80 acetone)
       5 bar         x_acetone 0.519   T 379.6 K
-      10 bar        x_acetone 0.390   T 406.6 K
+      10 bar        x_acetone 0.390   T 406.6 K  (no measured value in hand)
   The 1.01325 bar column cannot go past 0.773 at the top, but it CAN deliver
   pure methanol at the bottom if its feed is on the methanol side of that
   azeotrope.  Its distillate (about 0.77 acetone) is richer in acetone than the
@@ -62,7 +64,9 @@
   pressure it was fitted at.  The SHAPE (strong shift of the azeotrope with
   pressure, two columns, a recycle of azeotropic composition) is the lesson;
   do not read the 0.390 as a measurement.  No published stream table is
-  reproduced; the scheme is the textbook one: Seader, Henley & Roper, Separation Process Principles,
+  reproduced; the scheme is the textbook one (Fig. 11.23b; the book's own
+  pressure-swing example 11.5 is ethanol/benzene at 30 and 106 kPa, and the 1 and
+  10 bar pair here is this case's choice): Seader, Henley & Roper, Separation Process Principles,
   4th ed. (Wiley 2016), Sec. 11.4 Pressure-Swing Distillation, p. 337 (location
   read from the table of contents of ~/Choupo-Literature; no number of theirs is
   reproduced here).

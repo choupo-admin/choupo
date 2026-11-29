@@ -16,7 +16,8 @@
   to the top of the extractive column (a declared tear, Wegstein, solverDict).
 
   THE PROBLEM.  Ethanol/water forms a minimum-boiling azeotrope (x_ethanol
-  0.885 on this NRTL record, 0.894 measured at 1 atm; column03 shows the
+  0.885 on this NRTL record, 0.894 measured at 1 atm, Voutsas et al. 2011,
+  Fluid Phase Equil. 308, 135, Table 5: 351.34 K; column03 shows the
   ceiling).  Same extractive column with NO solvent, 40 stages, 75 kmol/h of
   distillate: x_D(ethanol) 0.8714 at R = 3 and 0.8827 at R = 6, creeping up on
   the azeotrope and never past it (measured in a scratch run of this column
@@ -57,14 +58,18 @@
 
   WHAT IT DOES NOT CLAIM.  The glycol/ethanol and glycol/water pairs are
   Choupo's auto-promoted regressed NRTL records (reviewStatus autoPromoted,
-  no human review; ethanol/EG grade `warning`); the EG vapour-pressure
+  no human review; water/EG grade SEVERE (max bubble-T deviation 2.49 K), ethanol/EG grade
+  `warning` (1.43 K max, rms 0.38 K), both in-sample bubble-T fits, so the
+  solvent ratio is INDICATIVE; the EG vapour-pressure
   Antoine window is 433-647 K and the case evaluates it down to 298 K
   (announced by the run as extrapolated; EG is non-volatile there).  The
   vapour is ideal.  The solvent ratio (EG/feed 1.2 molar, about 1.8 by mass)
   was set by a scratch sweep for the purity, not by an economic optimum; the
   effect of the glycol on this regressed pair was judged only by the
   column runs above; a stage-by-stage solvent fraction was not scanned.  No published stream table is reproduced; the scheme
-  is the textbook one: Seader, Henley & Roper, Separation Process Principles, 4th ed. (Wiley 2016), Sec. 11.2 Extractive Distillation, p. 332 (location read from the table of contents of ~/Choupo-Literature; no number of theirs is reproduced here).
+  is the textbook one (Table 11.1 lists EG for ethanol/water; Example 11.3, p. 333, is
+  the scale: S/F 1.5, 28 stages, R 4, recovery 16 stages, R 2, with a water
+  solvent on acetone/methanol): Seader, Henley & Roper, Separation Process Principles, 4th ed. (Wiley 2016), Sec. 11.2 Extractive Distillation, p. 332 (location read from the table of contents of ~/Choupo-Literature; only the scale of Example 11.3 is compared, no stream table).
 \*---------------------------------------------------------------------------*/
 
 units

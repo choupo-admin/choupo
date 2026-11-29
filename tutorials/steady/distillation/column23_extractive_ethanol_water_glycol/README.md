@@ -6,7 +6,7 @@
 leaves with the water at the bottom, a 20-stage recovery column takes the
 water off the top, and the glycol (cooled to 360 K) goes back. Ethanol comes
 off the top at **x = 0.9986**, above the azeotrope (0.885 on this NRTL record,
-0.894 measured).
+0.894 measured: Voutsas et al. 2011, Fluid Phase Equil. 308, 135, Table 5, 351.34 K).
 
 ## The lesson
 
@@ -21,5 +21,14 @@ off the top at **x = 0.9986**, above the azeotrope (0.885 on this NRTL record,
    law 3.6e-12 kW; recycle converged in 3 Wegstein iterations.
 
 Scheme: Seader, Henley & Roper, *Separation Process Principles*, 4th ed.,
-Sec. 11.2. Nothing is validated against a measured plant; the glycol pairs are
-auto-promoted, unreviewed regressions.
+Sec. 11.2; Table 11.1 lists ethylene glycol for ethanol/water. The scale
+followed is their Example 11.3 (p. 333; acetone/methanol with a WATER solvent,
+not this system): S/F 1.5, 28 stages, R 4, recovery column 16 stages, R 2; this
+case uses S/F 1.2, 40 and 20 stages, R 1.5 and 2.
+
+Nothing is validated against a measured plant. Both glycol pairs are
+auto-promoted NRTL regressions, not reviewed by a person, fitted to bubble
+temperature only (in-sample): water/ethylene glycol is graded SEVERE (max
+bubble-T deviation 2.49 K), ethanol/ethylene glycol `warning` (max 1.43 K, rms
+0.38 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
+pair would move the solvent flow the purity needs, not the qualitative lesson.
