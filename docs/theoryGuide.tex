@@ -30885,6 +30885,15 @@ air-water is exactly where they are trusted.  All four are \textbf{adiabatic}
 The liquid density still comes from the Rackett branch, $\sim$12\,\% low for
 water --- it biases the \emph{absolute} $\Delta P$, not the model structure.
 
+A PURE fluid with $0<V/F<1$ (wet steam) is not a mixture the inlet flash can
+split: its quality is the stream's own declaration, read through the one door
+(\code{flashState::pinnedPureQuality}), and re-flashing $(T,P)$ would return
+whichever side of the plateau the last digits of $P$ fall on.  The pipe
+therefore REFUSES a wet pure-fluid inlet by name (never a gas line with
+$V/F=1$ published from a wet feed); declare \code{phase liquid;} or
+\code{phase vapour;}, or separate the phases first
+(\file{tutorials/steady/hydraulics/pipe10\_wet\_steam\_refusal}).
+
 \begin{tutoriallink}
 \file{tutorials/steady/hydraulics/pipe02\_airwater\_twophase} --- air (N$_2$) +
 water; the two-phase path activates on its own, prints $X$, $\phi_L^2$, the
