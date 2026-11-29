@@ -1182,6 +1182,11 @@ inline std::optional<scalar> declaredInletEnthalpy(const DictPtr&       streamDi
                                                    const std::string&   locus)
 {
     if (!streamDict) return std::nullopt;
+    //  A pure fluid INSIDE the dome, pinned or produced (a wet turbine
+    //  exhaust): its quality is the state, priced at that quality, never by
+    //  a (T, P) flash that names one side of the plateau.
+    if (const auto q = pinnedPureQuality(streamDict, z))
+        return thermo.H_stream_formation(T, P, *q, z);
     if (streamDict->lookupScalarOrDefault("phasePinned", 0.0) < 0.5)
         return std::nullopt;
     //  `resolveStreamThermalState` is the one reading of a pinned dict: a

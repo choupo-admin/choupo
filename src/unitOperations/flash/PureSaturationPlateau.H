@@ -257,8 +257,15 @@ inline std::optional<scalar> pinnedPureQuality(const DictPtr& streamDict,
                                                const sVector& z)
 {
     if (!streamDict) return std::nullopt;
-    if (streamDict->lookupScalarOrDefault("phasePinned", 0.0) < 0.5)
-        return std::nullopt;
+    //  A PRODUCED stream (not authored: `authoredInlet` 0) carries its
+    //  producer's answer, and for a pure fluid inside the dome that answer IS
+    //  the state exactly as a pin is (a condensing turbine's exhaust, a valve's
+    //  flash outlet).  Only an AUTHORED, unpinned stream is re-resolved.
+    const bool pinned   =
+        streamDict->lookupScalarOrDefault("phasePinned", 0.0) > 0.5;
+    const bool produced =
+        streamDict->lookupScalarOrDefault("authoredInlet", 0.0) < 0.5;
+    if (!pinned && !produced) return std::nullopt;
     const scalar vf = streamDict->lookupScalarOrDefault("vf", 0.0);
     if (!(vf > 0.0 && vf < 1.0)) return std::nullopt;
     if (!soleComponent(z)) return std::nullopt;

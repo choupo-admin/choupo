@@ -29985,6 +29985,26 @@ fluids and the compressor keep the $(T,P)$ route.  Witness
 3.6~kmol/h): $P_{out}=0.098$~bar, $x=0.8735$; steam-table hand check at 0.1~bar,
 $x=0.873$ (IAPWS-IF97).
 
+\paragraph{A unit fed a wet pure fluid prices its inlet at the carried quality.}
+The same fact bites on the \emph{inlet} of a unit.  A stream of a pure fluid
+inside the dome (a condensing turbine's exhaust, a valve's flash outlet) carries
+its vapour fraction $x$ as the state: $T=T_{sat}(P)$ for every $x$, so a flash at
+$(T,P)$ returns one side of the plateau, chosen by the last digits of $P$, and
+loses $x$.  \code{phaseChanger}, \code{heater} and \code{heatExchanger} priced
+the inlet that way, and a condenser on the exhaust above booked
+$Q=m\,h_{fg}$ (dry saturated vapour) where the stream gives up
+$Q=m\,(h_{in}-h_f)=m\,x\,h_{fg}$: $-43.11$~kW against $-37.66$~kW, an energy
+closure of $87.3\,\%=x$.  The one home for ``the quality a pure inlet carries'',
+\code{flashState::pinnedPureQuality}, now answers for a pinned stream
+\emph{and} for a produced one (\code{authoredInlet} 0: the producer's answer is
+the state), and \code{flashState::declaredInletEnthalpy} prices it by
+$h=(1-x)h_f+x\,h_g$ on the package's own surface, the rule the energy report
+applies.  An authored, unpinned inlet is still resolved at its own $(T,P,z)$.
+Witness \code{rankine04\_wet\_condenser} (rankine03's turbine and a condenser to
+saturated liquid): $Q=-37.66$~kW, hand check $0.8735\times0.018015\times2393.5$
+$=37.66$~kW (IAPWS-IF97); heater and heat-exchanger duties on the same feed
+close to the stream's own enthalpy.
+
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}
 state of that point, the surface the energy report uses.  If the gas

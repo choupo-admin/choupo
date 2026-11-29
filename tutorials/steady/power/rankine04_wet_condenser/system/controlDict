@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  rankine03_wet_exhaust  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}
