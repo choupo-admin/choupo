@@ -30,8 +30,6 @@ import { describe, expect, it } from "vitest";
 
 import { PSYCHRO_LIMITS, PSYCHRO_STEPS } from "../src/ui/methods/psychroLesson.js";
 
-const WS = readFileSync(
-  new URL("../src/ui/MethodsWorkspace.tsx", import.meta.url), "utf-8");
 //  C535 S4: the page moved to its own file and is drawn by LessonDocument.
 const PSY = readFileSync(
   new URL("../src/ui/methods/PsychroTool.tsx", import.meta.url), "utf-8");
