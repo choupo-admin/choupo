@@ -23,8 +23,8 @@ diag    txy_wilson             n_failures       0                1e-4
 diag    txy_wilson             n_points         51               1e-4
 aad     etoh_water_1atm        txy_ideal.T_bubble.aadAbs 5.495826575      1e-4
 aad     etoh_water_1atm        txy_ideal.y_eq_ethanol.aadAbs 0.087393041525   1e-4
-aad     etoh_water_1atm        txy_nrtl.T_bubble.aadAbs 0.127515842917   1e-4
-aad     etoh_water_1atm        txy_nrtl.y_eq_ethanol.aadAbs 0.00612971534125 1e-4
+aad     etoh_water_1atm        txy_nrtl.T_bubble.aadAbs 0.1065550075     1e-4
+aad     etoh_water_1atm        txy_nrtl.y_eq_ethanol.aadAbs 0.00751881451417 1e-4
 aad     etoh_water_1atm        txy_unifac.T_bubble.aadAbs 0.2279614175     1e-4
 aad     etoh_water_1atm        txy_unifac.y_eq_ethanol.aadAbs 0.00526699668542 1e-4
 aad     etoh_water_1atm        txy_wilson.T_bubble.aadAbs 0.141945682083   1e-4

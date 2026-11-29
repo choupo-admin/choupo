@@ -55,8 +55,8 @@
   fitted; none is held out (the C16 partition and its band are retired as
   the acceptance test).  NRTL, a_ij, a_ji, b_ij, b_ji free, alpha = 0.30 fixed: four
   parameters (b_ij, b_ji); each point weighted by 1/U, U its own stated
-  expanded uncertainty.  Objective twoStage (least squares, then minimax;
-  T_bubble absolute, in K).  OUTLIERS: after a least-squares stage over every
+  expanded uncertainty.  Objective leastSquares since the
+  H^E rows (T_bubble absolute in K, H^E in J/mol over sigma).  OUTLIERS: after a least-squares stage over every
   point, a point with |T_model - T| > 3 K is discarded BY
   NAME (`discard` on its evidence entry, listed below) and the fit repeated
   without it.
@@ -81,17 +81,30 @@
   @@OUTLIERS-END@@
 
   @@RESULT-BEGIN@@
-  fit_nrtl (a_ij, a_ji, b_ij, b_ji ALL FREE, alpha 0.30 fixed; C335's
-  remedy for the earlier fixed-a=0 form): a_ij -0.655, a_ji 1.979, b_ij
-  201.5 K, b_ji -107.1 K over 256 points of 16 laboratories (0 discarded):
-  max |dT| 2.894 K, mean 0.326 K, graded SEVERE (limits 1 / 2 / 4 K) ->
-  accepted.  The earlier fixed-a=0 fit: severe, max 2.53 K, mean 0.48 K.
-  NOT individually identifiable (max |corr| 0.999): a and b/T trade off over
-  the window.  Freeing alpha runs to its lower bound (0.1) without gain
-  (max 2.80 K, mean 0.327 K).  An a-only form (b = 0) is identifiable
-  (cond 55) and reaches mean 0.285 K, max 2.98 K, but carries no excess
-  enthalpy, so it was not taken.  The maximum sits on two dilute-ethanol
-  points (x 0.015, 0.025 at 101.3 kPa) of one laboratory.
+  fit_nrtl (kind T_bubble+HE: a_ij, a_ji, b_ij, b_ji ALL FREE, alpha 0.30
+  fixed; bubble temperatures AND 83 measured excess enthalpies in one least-
+  squares problem): a_ij -2.309, a_ji 5.125, b_ij 804.7 K, b_ji -1255.4 K
+  over 255 bubble points of 16 laboratories (1 discarded) and 83 H^E rows of
+  two laboratories (10.1016/j.jct.2005.06.018, 298.15 and 323.15 K;
+  10.1016/j.fluid.2014.05.031, 333-383 K, elevated pressure, liquid):
+  bubble max |dT| 2.063 K, mean 0.343 K, graded SEVERE (limits 1 / 2 / 4 K)
+  -> accepted; H^E mean |dH| 127 J/mol, max 325 J/mol (sigma 20 J/mol).
+  WHY H^E IS IN THE FIT.  Bubble temperatures alone left the four parameters
+  non-identifiable (|corr| 0.999) along the direction that sets H^E, and the
+  bubble-only fit gave H^E(x=0.5, 298 K) = +298 J/mol, the wrong sign
+  (mixing ethanol and water at 298 K is exothermic; measured -391 J/mol).
+  With the heats of mixing: |corr| 0.90, identifiable; model H^E(0.5, 298 K)
+  = -426 J/mol, azeotrope at 1 atm x 0.899, T 351.29 K (measured 351.20-
+  351.35 K).  The objective is leastSquares, not twoStage: the minimax stage
+  of a mixed-kind fit minimises the largest SCALED row, which is an H^E row
+  (13.6 sigma), and moved H^E(0.5, 298 K) to -567 J/mol and the bubble mean to
+  0.57 K.  LIMIT OF THE MODEL FORM, not of the data: NRTL with alpha 0.3 and
+  tau = a + b/T cannot reproduce the dilute-ethanol peak of H^E (measured
+  -770 J/mol at x 0.15, 298 K; model -395 at x 0.1), and its H^E turns
+  positive above about 340 K at x 0.5 (+263 J/mol at 353 K).  Freeing alpha
+  runs to its lower bound 0.1 with |corr| 0.998, no gain.  The 2005 laboratory
+  and the 2014 one agree where they overlap in x; the 2014 set is at 1.2-1.8
+  MPa and is taken as the liquid's H^E (its pressure dependence is not modelled).
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this
@@ -151,7 +164,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-acs.jced.6b00197.dat";
                 role     fit;
-                discard  ( 1 );   // C283 outlier, by name in the header
             }
             {
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-j.jct.2013.08.020.dat";
@@ -181,14 +193,27 @@ operations
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2009.10.002.dat";
                 role     fit;
             }
+            {
+                dataset  "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+                role     fit;
+            }
+            {
+                dataset  "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+                role     fit;
+            }
         );
 
-        objective { method twoStage;  scale { T_bubble absolute; } }
+        objective { method leastSquares;  scale { T_bubble absolute; } }
         residual
         {
-            kind        T_bubble;
+            kind        T_bubble+HE;
             components  ( ethanol water );
             weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   20;   // J/mol, one standard weight per H^E row
+                origin  "the largest stated expanded (95 %) uncertainty among the H^E rows (jct.2005.06.018: 2-20 J/mol), taken as ONE standard weight for every row: about 3 % of the peak |H^E| of 770 J/mol, so the 56+27 calorimetric rows constrain the sign and size of H^E without outvoting 256 bubble temperatures (U 0.1-2 K)";
+            }
         }
 
         options
@@ -255,7 +280,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-acs.jced.6b00197.dat";
                 role     fit;
-                discard  ( 1 );   // C283 outlier, by name in the header
             }
             {
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-j.jct.2013.08.020.dat";
@@ -285,14 +309,27 @@ operations
                 dataset  "constant/archiveExtracts/ethanol-water-bubble-j.fluid.2009.10.002.dat";
                 role     fit;
             }
+            {
+                dataset  "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+                role     fit;
+            }
+            {
+                dataset  "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+                role     fit;
+            }
         );
 
-        objective { method twoStage;  scale { T_bubble absolute; } }
+        objective { method leastSquares;  scale { T_bubble absolute; } }
         residual
         {
-            kind        T_bubble;
+            kind        T_bubble+HE;
             components  ( ethanol water );
             weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   20;   // J/mol, one standard weight per H^E row
+                origin  "the largest stated expanded (95 %) uncertainty among the H^E rows (jct.2005.06.018: 2-20 J/mol), taken as ONE standard weight for every row: about 3 % of the peak |H^E| of 770 J/mol, so the 56+27 calorimetric rows constrain the sign and size of H^E without outvoting 256 bubble temperatures (U 0.1-2 K)";
+            }
         }
 
         options

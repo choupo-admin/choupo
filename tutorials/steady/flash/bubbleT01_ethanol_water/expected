@@ -2,10 +2,10 @@
 # kind   name      key         expected        reltol
 stream  feed                   F                0.0277777777778  1e-4
 kpi     bubble01               P                101325           1e-4
-kpi     bubble01               T_bubble         354.941329595    1e-4
+kpi     bubble01               T_bubble         354.913720734    1e-4
 kpi     bubble01               converged        1                1e-4
-kpi     bubble01               y_ethanol        0.583813662126   1e-4
-kpi     bubble01               y_water          0.416186337876   1e-4
+kpi     bubble01               y_ethanol        0.587069005353   1e-4
+kpi     bubble01               y_water          0.412930994649   1e-4
 stream  feed                   T                350              1e-4
 boundary global                 H_feeds_kW       0                1e-4
 boundary global                 Q_boundary_kW    0                1e-4

@@ -1,23 +1,23 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 stream  feed                   F                0.0277777777778  1e-4
-stream  liquid                 F                0.0227567428174  1e-4
-stream  vapor                  F                0.00502103496034 1e-4
-kpi     flash                  F_alpha          0.0227567428174  1e-4
-kpi     flash                  F_beta           0.00502103496034 1e-4
+stream  liquid                 F                0.021553447109   1e-4
+stream  vapor                  F                0.0062243306688  1e-4
+kpi     flash                  F_alpha          0.021553447109   1e-4
+kpi     flash                  F_beta           0.0062243306688  1e-4
 kpi     flash                  F_in             0.0277777777778  1e-4
 kpi     flash                  P                100000           1e-4
-kpi     flash                  Q                -2.99122701916e-07 1e-4
-kpi     flash                  Q_kW             -2.99122701916e-10 1e-4
+kpi     flash                  Q                -2.91038304567e-07 1e-4
+kpi     flash                  Q_kW             -2.91038304567e-10 1e-4
 kpi     flash                  T                353              1e-4
-kpi     flash                  V_over_F         0.180757258572   1e-4
+kpi     flash                  V_over_F         0.224075904077   1e-4
 kpi     flash                  phaseSet         0                1e-4
 stream  feed                   T                353              1e-4
 stream  liquid                 T                353              1e-4
 stream  vapor                  T                353              1e-4
-kpi     flash                  K_ethanol        1.38749800204    1e-4
-kpi     flash                  K_water          0.66011530348    1e-4
-boundary global                 H_feeds_kW       -7487.48804539   1e-4
-boundary global                 Q_boundary_kW    -2.99122701916e-10 1e-4
-boundary global                 H_products_kW    -7487.48804539   1e-4
+kpi     flash                  K_ethanol        1.41953774527    1e-4
+kpi     flash                  K_water          0.646858684119   1e-4
+boundary global                 H_feeds_kW       -7437.90920127   1e-4
+boundary global                 Q_boundary_kW    -2.91038304567e-10 1e-4
+boundary global                 H_products_kW    -7437.90920127   1e-4
 boundary global                 noBoundary       false            exact

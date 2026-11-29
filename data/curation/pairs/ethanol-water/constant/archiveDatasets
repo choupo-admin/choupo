@@ -310,4 +310,42 @@ datasets
             water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
         }
     }
+    {
+        file          "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+        role          fit;   // H^E rows of kind T_bubble+HE: the heat of mixing pins the direction bubble temperatures cannot
+        extractor     excessEnthalpy;
+        doi           "10.1016/j.jct.2005.06.018";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2005.06.018.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2005.06.018.json";
+        articleFile   "j.jct.2005.06.018.xml";
+        articleSha256 "7453c06a028ddd095cf5994612c633831206eca5045cf4cae8d2b0413c92ff28";
+        block         3;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-he <article file> --block 3 --into <dir>";
+        sha256        "636b3c1ee0b686dffd15f14b7736bc2969bfe33d99c0a24a998d66d335f2dd33";
+        identity
+        {
+            ethanol        { cas "64-17-5"; inchiKey "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+        role          fit;   // H^E rows of kind T_bubble+HE: the heat of mixing pins the direction bubble temperatures cannot
+        extractor     excessEnthalpy;
+        doi           "10.1016/j.fluid.2014.05.031";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2014.05.031.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2014.05.031.json";
+        articleFile   "j.fluid.2014.05.031.xml";
+        articleSha256 "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+        block         3;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-he <article file> --block 3 --into <dir>";
+        sha256        "8c27a020d1e3a7f63613affb9503a2d0eb321c79d153e15ef0b42855f87f9b24";
+        identity
+        {
+            ethanol        { cas "64-17-5"; inchiKey "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
 );

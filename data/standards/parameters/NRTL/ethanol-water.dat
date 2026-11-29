@@ -4,7 +4,8 @@
   REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate declaration and
   extraction, DEV.md 4c C282-C286; record
   docs/design/binary-pairs-from-open-measurements.md) to measured bubble
-  temperatures of 16 laboratories, 255 kept points (256 fitted-for, 1 discarded by name), 13-101 kPa, 307-373 K.  ORIGIN:
+  temperatures of 16 laboratories (256 points, none discarded, 13-101 kPa, 307-373 K) AND 83 measured excess
+  enthalpies of two laboratories (10.1016/j.jct.2005.06.018, 10.1016/j.fluid.2014.05.031; 298-383 K).  ORIGIN:
   the articles named under `evidence` (primary journal articles located
   through the NIST/TRC ThermoML Archive; DOI and sha256 each).  NO MEASURED
   POINT IS IN THIS RECORD OR THIS TREE: data/curation/pairs/ethanol-water
@@ -16,24 +17,28 @@
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
   Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  FORM: a_ij, a_ji, b_ij, b_ji ALL FREE, alpha = 0.30 FIXED (the pipeline's
-  value; freeing alpha ran to its lower bound 0.1 with max |dT| 2.80 K and
-  mean 0.327 K, no gain).  FRAME: ideal-gas vapour, no Poynting term, the
-  catalogue's own vapour-pressure records.
+  FORM: a_ij, a_ji, b_ij, b_ji ALL FREE, alpha = 0.30 FIXED (freeing alpha ran to
+  its lower bound 0.1 with |corr| 0.998, no gain).  FIT: bubble temperatures
+  (T_model - T)/U and heats of mixing (H^E_model - H^E)/sigma, sigma = 20 J/mol,
+  in one least-squares problem (kind T_bubble+HE).  WHY: bubble temperatures alone
+  left the four parameters non-identifiable (|corr| 0.999) along the direction
+  that sets H^E, and the bubble-only fit had the WRONG SIGN, H^E(0.5, 298 K)
+  = +298 J/mol against a measured -391.  FRAME: ideal-gas vapour, no Poynting
+  term, the catalogue's own vapour-pressure records.
 
-  GRADE: SEVERE (max |dT| 2.06 K over 255 kept points; mean 0.317 K; ideal
-  mixture 11.37 K; the earlier fixed-a=0 pipeline fit was severe at 2.53 K,
-  mean 0.48 K).  One point is discarded BY NAME, as the pipeline's rule
-  requires (acs.jced.6b00197 row 1, x = 0.0148 at 101.3 kPa, |dT| > 3 K after
-  the least-squares stage).  The remaining maximum sits on a neighbouring
-  dilute-ethanol point of the same laboratory that the other laboratories
-  contradict.  The fit is NOT individually identifiable (max |corr| 0.999:
-  a and b/T trade off over a 66 K window of isobaric bubble points): the
-  pair describes VLE well, and its temperature dependence (hence the excess
-  enthalpy it implies) is unconstrained by these data.  Azeotrope at
-  101.325 kPa, ideal vapour:
-  x_ethanol 0.912, T 351.34 K; the measured minimum-boiling points in the
-  same datasets lie at 351.20-351.35 K for x = 0.865-0.94 (a flat minimum).
+  GRADE: SEVERE (max |dT| 2.94 K over 256 points; mean 0.353 K; the bubble-only
+  fit was severe at 2.06 K, mean 0.317 K, the earlier fixed-a=0 pipeline fit at
+  2.53 K, mean 0.48 K).  The maximum sits on a dilute-ethanol point (x 0.0148,
+  101.3 kPa) of one laboratory that the other laboratories contradict; under the
+  H^E-constrained parameters it is no longer beyond the 3 K outlier rule, so
+  nothing is discarded.  Excess enthalpy: mean |dH^E| 127 J/mol, max 325 J/mol
+  over 83 rows; the model H^E(0.5, 298 K) = -426 J/mol (measured -391).  LIMIT
+  OF THE MODEL FORM: NRTL with alpha 0.3 cannot reproduce the dilute-ethanol peak
+  (measured -770 J/mol at x 0.15, model -395 at x 0.1), and its H^E turns positive
+  above about 340 K at x 0.5.  The fit IS identifiable now (max |corr| 0.90).
+  Azeotrope at 101.325 kPa, ideal vapour: x_ethanol 0.899, T 351.29 K; the
+  measured minimum-boiling points in the same datasets lie at 351.20-351.35 K
+  for x = 0.865-0.94 (a flat minimum).
 
   reviewStatus autoPromoted; review { by none; }: NO HUMAN HAS REVIEWED IT.
   The engine says so on every run that reads it.  Revert with
@@ -56,26 +61,26 @@ parameters
 {
     i           ethanol;
     j           water;
-    a_ij        -0.85783303;
-    b_ij        269.16412310;
-    a_ji        2.28937016;
-    b_ji        -210.45979568;
+    a_ij        -2.30868844;
+    b_ij        804.73962627;
+    a_ji        5.12458889;
+    b_ji        -1255.41078574;
     alpha       0.30000000;
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
     fittedInCase  "data/curation/pairs/ethanol-water";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      severe;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 2.062;
+    fitGradeMaxTemperatureError_K 2.9432;
     fitGradeIdealMaxTemperatureError_K 11.3721;   // DEV.md 4c C334: the ideal mixture on the same kept points
-    promotedBy    "bin/choupo-curate pair (declaration, extraction) + fitParameters with a_ij, a_ji, b_ij, b_ji free (DEV.md 4c C335 debt: DECHEMA record replaced)";
+    promotedBy    "bin/choupo-curate pair (declaration, extraction) + fitParameters with a_ij, a_ji, b_ij, b_ji free, bubble temperatures AND measured excess enthalpies (DEV.md 4c C335 debt: DECHEMA record replaced)";
     promotedDate  "2026-11-29";
     reviewReason  "regressed by Choupo from ThermoML-located primary measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
@@ -238,21 +243,39 @@ provenance
             system    "ethanol + water";
             pressure  "77300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.jct.2005.06.018.dat";
+            doi       "10.1016/j.jct.2005.06.018";
+            sha256    "7453c06a028ddd095cf5994612c633831206eca5045cf4cae8d2b0413c92ff28";
+            provenance measured;
+            archiveFile "j.jct.2005.06.018.xml";
+            system    "ethanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-water-HE-j.fluid.2014.05.031.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethanol + water";
+        }
     );
-    fingerprint "5a0d992d50b1ce5e";   // of the declaration, frozen before the fit
+    fingerprint "6af3f2dbcb39b124";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          307.63990858;
-    rms_K         0.45555396;
-    nDataPoints   255;
-    identifiable  false;
-    maxAbsCorr    0.99864160;
+    chi2          5511.17816148;
+    rms_K         0.51933574;
+    nDataPoints   339;
+    identifiable  true;
+    maxAbsCorr    0.90017605;
 
     validity
     {
-        temperature { min 307.44 K; max 373.15 K; }
+        temperature { min 298.15 K; max 383.15 K; }
         pressure    { min 13150 Pa; max 101325 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -272,13 +295,13 @@ curation
 {
     rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
     evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
+    objective       leastSquares;   // bubble T (dT/U) and H^E (dH/sigma) rows in one chi2
     outlierLimit    3 K;
-    outliersDropped 1;
-    pointsKept      255;
+    outliersDropped 0;
+    pointsKept      256;
     noBubblePoint   0;
-    maxAbsError     2.062 K;
-    meanAbsError    0.317 K;
+    maxAbsError     2.9432 K;
+    meanAbsError    0.3534 K;
     acceptance      graded;
     gradeLimits_K   (1 2 4);
     grade           severe;

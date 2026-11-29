@@ -2,7 +2,7 @@
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 diag    freeze                 first_L1         273.15           1e-4
-diag    freeze                 first_ice        264.15           1e-4
+diag    freeze                 first_ice        263.15           1e-4
 diag    freeze                 last_L1          253.15           1e-4
 diag    freeze                 last_ice         253.15           1e-4
 diag    freeze                 n_announcements  6                1e-4
@@ -11,7 +11,7 @@ diag    freeze                 n_points         21               1e-4
 diag    freeze                 n_refused        0                1e-4
 diag    freeze                 n_solved         21               1e-4
 diag    freeze                 points_L1        21               1e-4
-diag    freeze                 points_ice       12               1e-4
+diag    freeze                 points_ice       11               1e-4
 # The CSV cells below are AUTHORED from the recorded run (the `csv` kind pins
 # one cell: <row>:<column>, row 0 = the first data row).  Row 9 is the first
 # point with ice (264.15 K), row 15 is flash21's own operating point (258.15 K
