@@ -275,6 +275,11 @@ private:
     //  -- the case's dicts or the flowsheet -- and not on the unit.  Worth
     //  knowing before writing the next one: the member compiles, runs, and
     //  silently does nothing.
+    //
+    //  The warm start that DOES exist (C545) follows that rule: the flowsheet
+    //  holds each unit's converged profile of the previous recycle pass and
+    //  hands it over before solve (UnitOperation::previousPassProfile); the
+    //  simultaneous MESH starts from it, announced (solveSimultaneous).
     std::vector<ProcessStream>     produced_;
     std::map<std::string, scalar>  kpis_;
     //  Subcooled reflux (`refluxTemperature`): internal/external reflux - 1,

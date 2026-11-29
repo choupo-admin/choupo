@@ -4101,6 +4101,44 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     };
     decanterTop(Tseed, xseed);
     sVector u0 = packSeed(Tseed, xseed);
+    //  THE WARM START FROM THE PREVIOUS RECYCLE PASS (C545).  Inside a recycle
+    //  the flowsheet hands this column the profile its own converged solve
+    //  published on the previous pass (UnitOperation::previousPassProfile; the
+    //  unit keeps nothing between passes).  From the second pass on the first
+    //  Newton starts there instead of repeating, on every pass, whatever the
+    //  default seed costs -- measured on column23: a default-seed Newton that
+    //  fails through its Levenberg-Marquardt steps and is rescued by the
+    //  thermodynamic profile, on every pass.  A START, never an answer: same
+    //  equations, same tolerance, same box (built from the default seed
+    //  below).  A declared stageProfile wins; reactive and decanter columns
+    //  carry unknowns the stage profile does not hold and are not warm-started;
+    //  a profile that does not describe this column (stage count, component
+    //  set, a non-finite entry) is not used.  When the Newton from it does not
+    //  converge the pass is re-solved from the default seed with the whole
+    //  ladder, announced.
+    sVector uWarm;
+    if (!seedDeclared && !reactive && !decant)
+        if (const UnitProfile* pp = previousPassProfile())
+        {
+            bool ok = (pp->xAxis == "stage");
+            sVector Tw;  std::vector<sVector> xw(N, sVector(n, 0.0));
+            auto tcol = pp->columns.find("T");
+            ok = ok && tcol != pp->columns.end() && tcol->second.size() == N;
+            if (ok) Tw = tcol->second;
+            for (std::size_t i = 0; ok && i < n; ++i)
+            {
+                auto xc = pp->columns.find("x_" + thermo.comp(i).name());
+                ok = xc != pp->columns.end() && xc->second.size() == N;
+                for (std::size_t j = 0; ok && j < N; ++j) xw[j][i] = xc->second[j];
+            }
+            for (std::size_t j = 0; ok && j < N; ++j)
+            {
+                ok = std::isfinite(Tw[j]) && Tw[j] > 0.0;
+                for (std::size_t i = 0; ok && i < n; ++i)
+                    ok = std::isfinite(xw[j][i]) && xw[j][i] >= 0.0 && xw[j][i] <= 1.0;
+            }
+            if (ok) uWarm = packSeed(Tw, xw);
+        }
 
     solver::NDOptions opts;
     opts.tolerance = 1.0e-9;
@@ -4678,7 +4716,52 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         return polish;
     };
-    auto res = ptAsked ? ptSolve(u0, "explicit pseudoTransient block", true) : cmoPhases(u0);
+    const bool warmStart = !uWarm.empty() && !ptAsked;
+    const bool historyEmptyBefore = residuals().empty();
+    //  A warm start that is near converges in a handful of iterations; one
+    //  that has not in kWarmMaxIter is not near, and the pass goes back to the
+    //  default seed rather than spend the full budget finding that out.
+    constexpr int kWarmMaxIter = 40;
+    const int maxIterDeclared = opts.maxIter;
+    if (warmStart) opts.maxIter = std::min(opts.maxIter, kWarmMaxIter);
+    auto res = ptAsked ? ptSolve(u0, "explicit pseudoTransient block", true)
+                       : cmoPhases(warmStart ? uWarm : u0);
+    opts.maxIter = maxIterDeclared;
+    if (warmStart)
+    {
+        if (res.converged)
+        {
+            //  Once per column per run: the console line is the published
+            //  (loud) pass's, and the advisory log is the published pass's.
+            if (verbosity >= 2)
+                std::cout << "  [seed] warm start from the previous recycle pass: the"
+                             " first Newton started from this column's own converged"
+                             " profile of the previous pass (the same equations and"
+                             " tolerance; the seed above is what a first pass starts"
+                             " from) and converged in " << res.iterations
+                          << " iterations\n";
+            AdvisoryLog::instance().add("solver", "info", "distillationColumn",
+                "column '" + dict->name() + "': warm start from the previous recycle"
+                " pass -- inside the recycle each pass after the first started from"
+                " this column's own converged profile of the pass before (the same"
+                " equations and tolerance), not from the default seed");
+        }
+        else
+        {
+            const std::string msg = "column '" + dict->name() + "': the warm start from the"
+                " previous recycle pass did NOT converge (|F| = " + sciStr(res.residual)
+                + " after " + std::to_string(res.iterations) + " of at most "
+                + std::to_string(std::min(maxIterDeclared, kWarmMaxIter))
+                + " iterations); this pass is re-solved from the default seed, with the whole seed ladder";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", msg);
+            std::cerr << "  [solver] " << msg << "\n";
+            if (historyEmptyBefore) clearResiduals();
+            { std::lock_guard<std::mutex> lk(trialRefusalLock); trialRefusal.clear(); }
+            trialRefused.store(false);
+            seedPriced.store(false);
+            res = cmoPhases(u0);
+        }
+    }
     //  THE DECANTER'S HOMOTOPY (C538 B4b), announced and counted: a first Newton that did not
     //  converge is retried while the reflux composition is blended from the total condensate
     //  (s = 0) to the refluxed layer (s = 1), each rung started from the last.
