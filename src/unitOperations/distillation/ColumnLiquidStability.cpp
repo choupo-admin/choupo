@@ -143,9 +143,11 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
                 if (r.tmMin < tpd[k]) { tpd[k] = r.tmMin; res[k] = r; }
             }
 
-    //  The trivial solution Y = z returns tm = 0 to roundoff (|tm| ~ 1e-16):
-    //  that is "stable", not an edge, and must not flicker between platforms.
-    for (auto& t : tpd) if (t > -1.0e-10 && t < 0.0) t = 0.0;
+    //  The trivial solution Y = z returns tm = 0 to roundoff (|tm| ~ 1e-16, either sign, set by the order of the starts):
+    //  that is "stable", not an edge; it is published as 0 so that neither the
+    //  platform nor the order of the components picks tpdMinStage among the noise
+    //  (ties go to the lowest stage).
+    for (auto& t : tpd) if (t > -1.0e-10) t = 0.0;
 
     std::size_t jMin = 0, nBad = 0, nWarn = 0;
     for (std::size_t j = 0; j < N; ++j)

@@ -203,6 +203,6 @@ kpi     C1                     tpdMin           0                1e-4
 kpi     C1                     tpdMinStage      1                1e-4
 kpi     C1                     tpdTested        1                1e-4
 kpi     C2                     stagesUnstable   0                1e-4
-kpi     C2                     tpdMin           3.28626015289e-14 1e-4
-kpi     C2                     tpdMinStage      19               1e-4
+kpi     C2                     tpdMin           0                1e-4
+kpi     C2                     tpdMinStage      1                1e-4
 kpi     C2                     tpdTested        1                1e-4

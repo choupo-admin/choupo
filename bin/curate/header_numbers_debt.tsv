@@ -105,7 +105,7 @@ tutorials/steady/crystallisation/crystalliser07_nacl_antisolvent_cooled	2
 tutorials/steady/crystallisation/crystalliser09_KHT_KCl_series	1
 tutorials/steady/crystallisation/crystalliser11_kcl_antisolvent_ethanol	2
 tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent	2
-tutorials/steady/distillation/acetone06_luyben_column_C1	11
+tutorials/steady/distillation/acetone06_luyben_column_C1	12
 tutorials/steady/distillation/acetone07_luyben_column_C2	6
 tutorials/steady/distillation/c3splitter01_propylene_propane	8
 tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij	1

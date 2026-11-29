@@ -39,5 +39,5 @@ boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1994.50066109    1e-4
 kpi     column16               stagesUnstable   0                1e-4
 kpi     column16               tpdMin           0                1e-4
-kpi     column16               tpdMinStage      2                1e-4
+kpi     column16               tpdMinStage      1                1e-4
 kpi     column16               tpdTested        1                1e-4

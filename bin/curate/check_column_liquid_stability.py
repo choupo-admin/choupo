@@ -27,6 +27,9 @@ import shutil
 import json
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gatekit  # noqa: E402  (the ONE probe-copy home, C421)
+
 ROOT = Path(__file__).resolve().parents[2]
 SOLVE = ROOT / "choupoSolve"
 REFUSED = ROOT / "tutorials/steady/distillation/column25_refused_two_liquids"
@@ -35,12 +38,8 @@ bad = []
 
 
 def run(case):
-    with tempfile.TemporaryDirectory() as d:          # leave no `converged/` in the tree
-        dst = Path(d) / case.name
-        shutil.copytree(case, dst, symlinks=True)
-        p = subprocess.run([str(SOLVE), str(dst)], capture_output=True,
-                           text=True, timeout=600)
-    return p.returncode, p.stdout + p.stderr
+    with gatekit.probe_copy(case) as dst:             # leave no `converged/` in the tree
+        return gatekit.run(SOLVE, dst, timeout=600)
 
 
 rc, out = run(REFUSED)
@@ -70,18 +69,15 @@ FLASH = ROOT / "tutorials/steady/flash/vlle01_waterButanol"
 
 
 def flash_beta(T, xw, xb):
-    with tempfile.TemporaryDirectory() as d:
-        dst = Path(d) / "f"
-        shutil.copytree(FLASH, dst, symlinks=True)
+    with gatekit.probe_copy(FLASH) as dst:
         (dst / "0/feed").write_text(
             "componentMolarFlows\n{\n    water    %.6f kmol/h;\n    nButanol    %.6f kmol/h;\n}\n"
             "T  %.4f K;\nP  101300 Pa;\n" % (100 * xw, 100 * xb, T))
         fd = dst / "system/flowsheetDict"
         fd.write_text(re.sub(r"T\s+320\.0 K;", "T          %.4f K;" % T, fd.read_text()))
-        p = subprocess.run([str(SOLVE), str(dst)], capture_output=True, text=True, timeout=300)
-    out = p.stdout + p.stderr
+        rc_, out = gatekit.run(SOLVE, dst, timeout=300)
     m = re.search(r'"betaFraction": ([-\d.eE+]+)', out)
-    return p.returncode, (float(m.group(1)) if m else None)
+    return rc_, (float(m.group(1)) if m else None)
 
 
 mx = re.search(r"stage \d+ liquid \(T = ([\d.]+) K, P = [\d.]+ bar, x = water ([\d.eE+-]+), nButanol ([\d.eE+-]+)\)", out)
@@ -116,8 +112,8 @@ else:
         bad.append(f"{STABLE.name}: an ideal liquid reads tpdMin {mt.group(1)}, {mu.group(1)} unstable")
 
 if bad:
-    print("column liquid-stability gate FAILED:")
+    print("column-liquid-stability: FAILED")
     for b in bad:
         print("  " + b)
     sys.exit(1)
-print("column liquid-stability gate: water + butanol refused by stage, T, x and tm; ideal liquid stable")
+print("column-liquid-stability: OK -- water + butanol (column25) and the kinetic MTBE column (column20) are refused by stage, T, x and tm < -1e-3, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).")

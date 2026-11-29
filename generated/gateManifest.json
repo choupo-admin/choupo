@@ -2010,6 +2010,11 @@
       "exit": 0,
       "claim": "check_multicomponent: OK -- 18 checks on synthetic two-solid and two-gas cases (order swapped, a component split in two identical halves, each specification recomputed on the published outlet); NOT checked: spray, batch and solid dryers, crystallisers",
       "seconds": 6.1
+    },
+    "check_column_liquid_stability": {
+      "exit": 0,
+      "claim": "column-liquid-stability: OK -- water + butanol (column25) and the kinetic MTBE column (column20) are refused by stage, T, x and tm < -1e-3, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).",
+      "seconds": 5.1
     }
   }
 }

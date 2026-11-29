@@ -2114,7 +2114,7 @@ WHAT THE LAW DOES NOT CARRY: the effectiveness factor (internal diffusion in the
 Nothing here was read off, or fitted to, any simulator's result.
 
 \end{tutnarrative}
-\tutreadme{> THIS CASE IS REFUSED, ON PURPOSE (C538 slice A). Stages 10-14 of this > kinetic MTBE column carry a methanol-rich second liquid: stage 10 at > 325.22 K and 7 bar has a Michelsen tangent-plane distance tm = -0.0164 > (trial liquid methanol 0.706). Methanol and C4 hydrocarbons are partially > miscible, so the single-liquid answer this case used to print was not valid > there, and the run now stops at exit 1 naming the stage. It will run again > when C538 slice B computes three-phase stages. column19 (equilibrium-reactive, > same chemistry) tests stable (tm 0) and stays the working MTBE case. The > rate-law text below stays correct; its arithmetic is still checked by > check\_kinetic\_mesh with the stage-liquid test switched off.}
+\tutreadme{THIS CASE IS REFUSED, ON PURPOSE (C538 slice A). Stages 10-14 of this kinetic MTBE column carry a methanol-rich second liquid: stage 10 at 325.22 K and 7 bar has a Michelsen tangent-plane distance tm = -0.0164 (trial liquid methanol 0.706). Methanol and C4 hydrocarbons are partially miscible, so the single-liquid answer this case used to print was not valid there, and the run now stops at exit 1 naming the stage. It will run again when C538 slice B computes three-phase stages. column19 (equilibrium-reactive, same chemistry) tests stable (tm 0) and stays the working MTBE case. The rate-law text below stays correct; its arithmetic is still checked by check\_kinetic\_mesh with the stage-liquid test switched off.}
 \tutreadme{column19's problem (methanol + isobutene $\rightleftharpoons$ MTBE, Sum nu = -1; 15 stages, partial condenser, reactive stages 6-10, 7 bar, bottomsRate 240 kmol/h and boilupRatio 5, UNIFAC liquid, SRK vapour) with the reaction closed by a rate law instead of an equilibrium quotient. On each reactive stage the extent is $\ast$computed$\ast$, xi\_j = r(T\_j, a\_j) m\_cat,j, from the law and the catalyst the stage holds; there is no extent unknown, and still no heat-of-reaction term in the stage energy rows (they price on the elements datum, which already holds it).}
 \tutreadme{Rehfinger \& Hoffmann, $\ast$Chem. Eng. Sci.$\ast$ 45 (1990) 1605-1617, doi 10.1016/0009-2509(90)80013-5, Amberlyst 15:}
 \tutreadme{in liquid-phase activities, r per acid equivalent; k(90 C) = 243.8 mmol/(s eq) and E = 92.4 kJ/mol (Eq. 15, Table 4); K\_a(T) from their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4: the value the fit returned together with k and E, so the three are the pair the paper fitted -- Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is 5.8 \% lower); acid capacity 4.9 meq/g (p. 1606). The law is written in the case with named definitions and a[<component>] = gamma\_i x\_i, the package's activity at the stage.}
@@ -2135,7 +2135,7 @@ Nothing here was read off, or fitted to, any simulator's result.
 \goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7650.97142322}
 \goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7650.97142322}
 \goldrow{kpi}{mtbeColumn}{R}{1.75623043453}
-\goldmore{29}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -2231,6 +2231,11 @@ Expected: T\_top \textasciitilde{} 383.8 K, T\_bottom \textasciitilde{} 559.7 K 
 water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the upper stages the liquid sits inside the miscibility gap of the pair; the column solves one liquid per stage, so the run says which stage splits, at what T, x and tm, and stops at exit 1. Marker: .expect-nonconvergence; the message is asserted by bin/curate/check\_column\_liquid\_stability.py.
 
 \end{tutnarrative}
+\tutreadme{Water + 1-butanol (50/50, 100 kmol/h feed at 340 K, 1 atm) in a 15-stage column: feed on stage 8, R = 3, distillate 50 kmol/h, model simultaneous;, UNIQUAC liquid with an ideal-gas vapour. This case is refused on purpose (.expect-nonconvergence): the run exits 1 and says why.}
+\tutreadme{The column solves vapour and one liquid on every stage. Water and 1-butanol are partially miscible, so on the upper stages the liquid the column converged to lies inside the miscibility gap. After the model converges, the Michelsen tangent-plane test (the same code the liquid-liquid flash uses) is run on every stage liquid. Here it reads, at the stage it names, stage 7: T = 367.42 K, x(water) = 0.8194, x(1-butanol) = 0.1806, with a second liquid of composition water 0.9831 lowering the Gibbs energy: tm = -0.0245 (below -1e-3 means a liquid phase is missing). Stages 1-12 are affected. The temperatures, K-values and duties of those stages would be those of a liquid that cannot exist, so the run is not converged.}
+\tutreadme{A column that carries two liquids on a stage is not built yet (C538 slice B). A condensate that splits belongs in a decanter (an isothermalFlash with phaseSet LL, see vlle01\_waterButanol). Choose a specification whose stage liquids stay outside the gap, or wait for slice B.}
+\tutreadme{The UNIQUAC pair is the case's own record in constant/parameters/UNIQUAC/: Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, doi 10.1016/j.fluid.2009.06.013, Table 2, p. 73 (the liquid-liquid fit, valid 273-363 K), the same record as vlle01\_waterButanol. A fit made to vapour-liquid data alone may show no gap at all; this one is fitted to the liquid-liquid equilibrium, which is why it predicts the split.}
+\tutreadme{The sweep skips a refusal marker, so bin/curate/check\_column\_liquid\_stability.py runs this case and asserts the message (stage, T, x, trial liquid, tm below -1e-3, the remedy), and cross-checks the refused stage against the liquid-liquid flash: two codes, one verdict.}
 
 \clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
