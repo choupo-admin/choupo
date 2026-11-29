@@ -196,6 +196,15 @@ struct NDOptions
     //  acetone06: 2 of 15), so a strict default would turn working cases
     //  into failures; the count travels in NDResult::stalledSteps.
     int       maxStalledSteps  = 25;
+    //- A STALLED SOLVE (C536 extractive diagnosis).  stallWindow > 0: when the
+    //  BEST |F| seen has not fallen below stallFactor x the best of stallWindow
+    //  iterations earlier, the solve stops NOT converged and returns the best
+    //  iterate, naming the numbers in stopReason.  The measured stall: a full
+    //  MESH from a bad seed went 2.411 -> 2.379 in 57 iterations at 4 s each;
+    //  a converging solve falls by orders of magnitude in 20.  0 = off (the
+    //  default: nothing changes for a caller that does not ask).
+    int       stallWindow      = 0;
+    scalar    stallFactor      = 0.5;
     // Parallelise the finite-difference Jacobian across cores.  Opt-in: set ONLY
     // when the residual F is thread-safe (a pure function, no shared mutable
     // state).  The recycle / flowsheet Newton mutates unit state -> leave false.

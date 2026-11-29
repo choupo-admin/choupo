@@ -27,6 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "Component.H"
+#include <mutex>
+#include <shared_mutex>
 #include "core/PropertySourceLog.H"
 #include "thermo/PropertyDomainError.H"
 #include "thermo/DerivedClosures.H"
@@ -1481,6 +1483,11 @@ scalar Component::Hvap_latent(scalar T) const
 
 const Component::DatumBridge298& Component::datumBridge298() const
 {
+    //  read by the H formation of every thread of a parallel Jacobian (CacheGuard.H):
+    //  resolved ONCE under the lock; no call below takes bridgeGuard_ again.
+    {   std::shared_lock<std::shared_mutex> lk(bridgeGuard_.m);
+        if (bridgeResolved_) return bridge_;   }
+    std::unique_lock<std::shared_mutex> bridgeLock(bridgeGuard_.m);
     if (bridgeResolved_) return bridge_;
     bridge_.H = Hvap_latent(298.15);
     bridge_.pRefPa = vp_ ? vp().Psat_Pa(298.15) : 0.0;
@@ -1945,9 +1952,13 @@ void Component::buildCp_(const std::string& key, std::size_t idx)
 
 const recordLaws::Block* Component::recordLaws(const std::string& property) const
 {
-    auto it = laws_.find(property);
-    if (it != laws_.end()) return &it->second;
-    if (lawsError_.count(property)) return nullptr;
+    {   // lazy parse of the transport blocks: one writer at a time (CacheGuard.H);
+        // map nodes are stable, so the returned pointer outlives the lock
+        std::shared_lock<std::shared_mutex> lk(lawsGuard_.m);
+        auto it = laws_.find(property);
+        if (it != laws_.end()) return &it->second;
+        if (lawsError_.count(property)) return nullptr;
+    }
     //  The three liquid transport blocks are parsed HERE, at the first
     //  request: a record that is never priced for a property is never
     //  refused for it (a refusal waits for first use, as it always did).
@@ -1955,6 +1966,12 @@ const recordLaws::Block* Component::recordLaws(const std::string& property) cons
                   : property == "liquidThermalConductivity" ? liquidCondDict_
                   : property == "surfaceTension"            ? surfaceTensionDict_ : nullptr;
     if (!block) return nullptr;
+    std::unique_lock<std::shared_mutex> lawsLock(lawsGuard_.m);
+    {
+        auto it = laws_.find(property);
+        if (it != laws_.end()) return &it->second;
+        if (lawsError_.count(property)) return nullptr;
+    }
     try
     {
         std::function<bool(const std::string&)> isType;
@@ -1978,6 +1995,7 @@ const recordLaws::Block* Component::recordLaws(const std::string& property) cons
 std::string Component::lawsError(const std::string& property) const
 {
     (void)recordLaws(property);
+    std::shared_lock<std::shared_mutex> lk(lawsGuard_.m);
     auto it = lawsError_.find(property);
     return it == lawsError_.end() ? std::string() : it->second;
 }

@@ -1241,3 +1241,10 @@ components (no projection rule in v1), a unit that is not a distillationColumn,
 singular points (T, type) and the lever residual.  Witness
 `tutorials/steady/distillation/column23_extractive_ethanol_water_glycol`;
 Theory Guide `sec:ternary-case-view`.
+
+Threads: the grid nodes and the residue-curve seeds are evaluated in parallel when
+their probed serial cost exceeds 20 ms (not a dictionary key: the environment
+variable `CHOUPO_THREADS` caps the thread count, default allowed CPUs - 2, and
+`CHOUPO_PARALLEL_MIN_MS` changes the 20 ms threshold, 0 forces the pool).  The
+published files and printed numbers are byte-identical at any thread count; the
+run prints cost per slot and threads used on stderr.

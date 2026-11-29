@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "VaporPressureModel.H"
+#include <mutex>
 #include "Antoine.H"
 #include "AmbroseWalton.H"
 #include "Wagner.H"
@@ -90,7 +91,7 @@ static std::string trimNum(scalar v)
 
 void VaporPressureModel::noteRange(scalar T_K) const
 {
-    if (announcedOutside_ && announcedTrial_) return;   // two bool tests, hot path
+    if (announcedOutside_.get() && announcedTrial_.get()) return;   // two bool tests, hot path
 
     const auto [lo, hi] = range();
     if (lo == 0.0 && hi == 0.0) return;            // no window declared
@@ -107,8 +108,7 @@ void VaporPressureModel::noteRange(scalar T_K) const
     //  is taken only past the window test, so a state inside the window pays
     //  nothing for it.
     const bool trialNow = AdvisoryLog::instance().anyTrialFrameOpen();
-    if (trialNow ? announcedTrial_ : announcedOutside_) return;
-    if (trialNow) announcedTrial_ = true; else announcedOutside_ = true;
+    if ((trialNow ? announcedTrial_ : announcedOutside_).exchange()) return;
     const std::string who =
         owner_.empty() ? modelName() + " vapour pressure"
                        : "component '" + owner_ + "'";
@@ -279,8 +279,27 @@ void VaporPressureModel::buildContinuation() const
     //  inject a NaN into a solver.
     if (!c.hasLo) c.lo = -inf;
     if (!c.hasHi) c.hi = inf;
-    c.ready = true;
+    //  built outside the lock (a pure function of the model); the first thread
+    //  to arrive publishes it, `ready` last, so a reader that sees it sees all.
+    static std::mutex buildMutex;
+    std::lock_guard<std::mutex> lk(buildMutex);
+    if (cont_.ready.get()) return;
     cont_ = c;
+    cont_.ready.set();
+}
+
+void VaporPressureModel::runFirstUse() const
+{
+    std::function<void(const VaporPressureModel&)> f;
+    {
+        static std::mutex m;
+        std::lock_guard<std::mutex> lk(m);
+        if (!firstUsePending_.get()) return;
+        f = std::move(onFirstUse_);
+        onFirstUse_ = nullptr;
+        firstUsePending_.set(false);
+    }
+    if (f) f(*this);        // outside the lock: the callback may query the model
 }
 
 scalar VaporPressureModel::continuedPsat(scalar T_K) const
@@ -289,10 +308,9 @@ scalar VaporPressureModel::continuedPsat(scalar T_K) const
     const bool above = (T_K > cont_.hi);
     if (!above && !(T_K > 0.0)) return 0.0;        // the limit as T -> 0
 
-    bool& announced = above ? cont_.announcedHi : cont_.announcedLo;
-    if (!announced)
+    CacheFlag& announced = above ? cont_.announcedHi : cont_.announcedLo;
+    if (!announced.exchange())
     {
-        announced = true;
         const scalar Te = above ? cont_.hi : cont_.lo;
         const std::string who =
             owner_.empty() ? modelName() + " vapour pressure"

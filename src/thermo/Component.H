@@ -38,6 +38,7 @@ Description
 
 #pragma once
 
+#include "core/CacheGuard.H"
 #include "core/Identifiers.H"
 #include "core/Dictionary.H"
 #include "core/Origin.H"
@@ -922,6 +923,7 @@ private:
     scalar      omega_   = 0.0;
     scalar      Tb_      = 0.0;
     scalar      Hvap_Tb_ = 0.0;
+    mutable CacheGuard     bridgeGuard_;               // datumBridge298 is read by parallel Jacobians
     mutable bool           bridgeResolved_ = false;   // datumBridge298 cache
     mutable DatumBridge298 bridge_;
     scalar      K_b_anchor_ = 0.0;   // declared value, kept as a cross-check
@@ -1031,6 +1033,7 @@ private:
     // Several named laws per property (C398 slice (b)): the parsed blocks,
     // the choice per property, and the record dictionary the transport
     // blocks are parsed from on request.
+    mutable CacheGuard                               lawsGuard_;   // recordLaws() parses lazily
     mutable std::map<std::string, recordLaws::Block> laws_;
     mutable std::map<std::string, std::string>       lawsError_;
     std::map<std::string, LawChoice>                 lawChoice_;

@@ -35091,6 +35091,33 @@ situations and in no other:
   \code{stageProfile} the case declares always wins, over the retry too.
 \end{enumerate}
 
+\paragraph{The seed ladder under \code{model fullMESH}, and a stalled full MESH.}\label{sec:column-fullmesh-seed-stall}
+The full MESH is started from the constant-molal-overflow (CMO) Newton, so
+that Newton has to converge or the failed iterate becomes the full MESH's
+seed.  The retry above is therefore given to the CMO phase under
+\code{model fullMESH} as well (announced as \code{fullMESH, CMO seed phase}),
+and the full MESH keeps its own rung from the profile.  The measured defect
+(extractive ethanol/water/glycol, \code{column23}): from the default seed the
+cold stages hold nearly pure glycol, $\sum_i K_i x_i\approx 0.02$ there, the
+summation row $\sum_i y_i-1$ sits at $-0.98$ on stage~2 and the CMO phase stops
+at $\|F\|=2.4$; the rigorous Newton from that iterate crawled from $2.41$ to
+$2.38$ in 57 iterations at about $4\,\mathrm{s}$ each.  From the profile the CMO
+phase converges in 6--7 iterations and the full MESH in 4, quadratically, and
+its reboiler duty equals the reboiler's own envelope on its stage traffic.
+A full MESH can still stall.  The Newton therefore carries a declared window
+(\code{NDOptions::stallWindow}, 5 iterations for the full MESH): if the best
+$\|F\|$ has not fallen below $0.9$ of its value five iterations earlier, the
+solve stops \emph{not converged} and returns the best iterate.  A converging
+Newton leaves such a plateau within a few iterations (the corpus's full-MESH
+cases fall by orders of magnitude in the same window); the stalled runs
+measured sat at a fall of $2$--$10\,\%$ per window.  The unit then prints the
+stage and the kind of equation (component balance, $\sum y-1$, total balance,
+energy balance) holding the largest residual, the remedy (a seed that
+converges, or a specification away from the light key fed), and exits
+\emph{not converged}; the column diagnosis that follows is unchanged.  The
+rule costs ten to fifteen iterations on a failing column instead of the
+iteration limit and a timeout, and it moves no number of a converged run.
+
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
 column pressure:
@@ -40543,6 +40570,26 @@ stability test); distillation boundaries and the decanter tie line are not
 drawn yet.  Source of the method: Doherty and Perkins~\cite{DohertyPerkins1978};
 witness \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}.
 
+\emph{Parallel evaluation (C544).}  The $(n+1)(n+2)/2$ grid nodes are independent
+bubble-temperature solves of a read-only package, and each residue-curve seed
+integrates its two half curves from a read-only field; both loops run on
+\code{std::thread} through the one helper \file{src/solver/ParallelFor.H}.  Each
+task writes only its own output slot and the curves are assembled afterwards in
+seed order, so the published files and the printed numbers are the same bits at any
+thread count (checked: \code{CHOUPO\_THREADS} 1, 2 and 10 give byte-identical
+\file{postProcessing/ternary\_<name>/} and run log); an exception is the one of the
+lowest index.  The package's lazy caches are guarded by a reader/writer lock
+(\file{src/core/CacheGuard.H}) and the parallel grid runs clean under
+ThreadSanitizer.  The pool is used only when it pays: the first 16 slots run in
+the calling thread and are timed, and the rest go to workers only if their
+projected serial time exceeds $20$~ms (\code{CHOUPO\_PARALLEL\_MIN\_MS} changes the
+threshold, $0$ forces the pool).  Measured on this case (NRTL, ideal vapour) a node
+costs about $7~\mu$s and a thread start $50$--$100~\mu$s, so $n=24$ (2~ms) and
+$n=60$ (13~ms) run serially; an equation-of-state or group-contribution package,
+50 to 500 times dearer per node, crosses the threshold.  The thread count is the
+allowed CPUs minus two, capped by \code{CHOUPO\_THREADS}; the run prints, on the
+error stream, the cost per slot, the projected time and the threads used.
+
 % ---------------------------------------------------------------------
 \section{Continuous dynamic CSTR with finite hold-up}\label{ch:dyn-cstr}
 
@@ -42322,6 +42369,12 @@ taken inside a free-stepped run is the interpolated state, so a restart from
 it matches the original run within the interpolation error.
 
 \subsection{Independent vessels, each on its own step}\label{sec:batch-vessels-separate}
+\emph{One threading rule for the engine.}  Wherever Choupo spreads independent work over threads
+(the parallel Jacobian, these vessels, the ternary grid of Section~\ref{sec:ternary-case-view}) it uses the one helper
+\file{src/solver/ParallelFor.H}: each task writes only its own slot, the lowest-index error wins, the results are the same bits
+at any thread count, the count is the allowed CPUs minus two capped by \code{CHOUPO\_THREADS}, and a loop whose measured work is
+below the cost of starting the pool stays serial.
+
 
 A \code{choupoBatch} run may hold several vessels, and until C473\,g the
 adaptive driver packed all of them into one state vector and advanced it with

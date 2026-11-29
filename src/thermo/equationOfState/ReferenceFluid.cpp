@@ -26,6 +26,8 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+#include <mutex>
+#include <shared_mutex>
 #include "ReferenceFluid.H"
 
 #include "core/Advisory.H"
@@ -362,8 +364,11 @@ scalar ReferenceFluid::branchRoot(scalar T, scalar p, bool liquid,
 void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
 {
     // a pure function of T: cached (a flowsheet asks the same isotherm many times)
-    const auto hit = spinCache_.find(T);
-    if (hit != spinCache_.end()) { dV = hit->second.first; dL = hit->second.second; return; }
+    {   // the fluid is one shared object (a registry entry): CacheGuard.H
+        std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+        const auto hit = spinCache_.find(T);
+        if (hit != spinCache_.end()) { dV = hit->second.first; dL = hit->second.second; return; }
+    }
     // A scan in delta over (0, 4]: the loop of a subcritical isotherm of
     // every fluid lies between the gas and ~3x the critical density.
     // dV = the FIRST maximum (the vapour branch rises from delta = 0 to it).
@@ -415,8 +420,11 @@ void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
     // a hair ABOVE the minimum (both monotone strictly inside)
     dV *= (1.0 - 1.0e-12);
     dL *= (1.0 + 1.0e-12);
-    if (spinCache_.size() > 4096) spinCache_.clear();
-    spinCache_.emplace(T, std::make_pair(dV, dL));
+    {
+        std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+        if (spinCache_.size() > 4096) spinCache_.clear();
+        spinCache_.emplace(T, std::make_pair(dV, dL));
+    }
 }
 
 // ===========================================================================
@@ -424,8 +432,11 @@ void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
 // ===========================================================================
 Saturation ReferenceFluid::saturation(scalar T) const
 {
-    const auto hit = satCache_.find(T);
-    if (hit != satCache_.end()) return hit->second;
+    {
+        std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+        const auto hit = satCache_.find(T);
+        if (hit != satCache_.end()) return hit->second;
+    }
 
     if (T == Tc_)
     {
@@ -473,8 +484,11 @@ Saturation ReferenceFluid::saturation(scalar T) const
         {
             out.psat = p; out.rhoL = rL; out.rhoV = rV;
             out.liquid = L; out.vapour = V;
-            if (satCache_.size() > 4096) satCache_.clear();
-            satCache_.emplace(T, out);
+            {
+                std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+                if (satCache_.size() > 4096) satCache_.clear();
+                satCache_.emplace(T, out);
+            }
             return out;
         }
         p = pn;

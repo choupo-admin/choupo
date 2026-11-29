@@ -38,11 +38,15 @@ Description
 
 #include "postProcessing/views/Ternary.H"
 
+#include "solver/ParallelFor.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/ThermoPackage.H"
 
 #include <algorithm>
 #include <array>
+#include <chrono>
+#include <cstdlib>
+#include <functional>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -59,6 +63,51 @@ namespace {
 
 const scalar kNaN = std::numeric_limits<scalar>::quiet_NaN();
 const scalar kSqrt3 = std::sqrt(3.0);
+//  Parallel evaluation of independent slots.  The first kProbe slots run in this thread and
+//  are timed; the rest go to worker threads only when their projected serial time exceeds
+//  the start-up cost of the pool (kMinWorkMs; CHOUPO_PARALLEL_MIN_MS overrides, 0 forces
+//  the pool).  Measured on column23's package (NRTL, ideal vapour): a grid node costs about
+//  7 microseconds and a thread start about 50-100, so the 325 nodes of grid 24 (2 ms) and
+//  the 1891 of grid 60 (13 ms) stay serial; an equation-of-state or UNIFAC package, 50-500
+//  times dearer per node, goes parallel.  The slots write only their own output, so the
+//  result is the same bits on either path.
+const std::size_t kProbe = 16;
+const double kMinWorkMs = 20.0;
+
+double minWorkMs()
+{
+    if (const char* e = std::getenv("CHOUPO_PARALLEL_MIN_MS"))
+    {
+        char* end = nullptr;
+        const double v = std::strtod(e, &end);
+        if (end != e && *end == '\0' && v >= 0.0) return v;
+    }
+    return kMinWorkMs;
+}
+
+//  body(slot) for every slot; returns the thread count used and writes the note.
+std::size_t runSlots(std::size_t n, const std::string& who, std::string& note,
+                     const std::function<void(std::size_t)>& body)
+{
+    using clock = std::chrono::steady_clock;
+    const std::size_t probe = std::min(kProbe, n);
+    const auto t0 = clock::now();
+    for (std::size_t i = 0; i < probe; ++i) body(i);
+    const double perMs = probe ? std::chrono::duration<double, std::milli>(clock::now() - t0).count() / probe : 0.0;
+    const std::size_t rest = n - probe;
+    const double projMs = perMs * rest;
+    std::size_t threads = 1;
+    if (rest > 0 && projMs >= minWorkMs()) threads = solver::workerThreads(0, rest, who);
+    std::ostringstream o;
+    o << who << ": " << n << " slots, " << std::fixed << std::setprecision(1) << perMs * 1000.0 << " us each, projected "
+      << std::setprecision(2) << perMs * n << " ms serial; " << threads << " thread(s)"
+      << (threads > 1 ? std::string(" (one output slot per task, same bits on any count; CHOUPO_THREADS caps)")
+                      : " (serial: below " + std::to_string(static_cast<int>(minWorkMs())) + " ms of work, or CHOUPO_THREADS=1)");
+    note = o.str();
+    if (rest > 0)
+        solver::parallelFor(rest, threads, [&](std::size_t k) { body(probe + k); });
+    return threads;
+}
 
 [[noreturn]] void refuse(const std::string& where, const std::string& what)
 {
@@ -686,16 +735,24 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         Field f;
         f.n = q.grid;
         f.nodes.assign(static_cast<std::size_t>(f.n + 1) * (f.n + 1), Node());
-        int nMissing = 0;
+        //  The grid nodes are INDEPENDENT bubble-T solves (the package is const and its
+        //  caches are guarded, core/CacheGuard.H): each writes only its own slot, so the
+        //  field is the same bits on any thread count.  Below kParallelMinNodes the
+        //  thread start-up costs more than the solves (Theory Guide, sec:ternary-case-view).
+        std::vector<std::pair<int, int>> cells;
         for (int i = 0; i <= f.n; ++i)
-            for (int j = 0; j <= f.n - i; ++j)
-            {
-                const Vec3 x = { static_cast<scalar>(i) / f.n, static_cast<scalar>(j) / f.n,
-                                 static_cast<scalar>(f.n - i - j) / f.n };
-                Node nd = ev.eval(x);
-                if (!nd.ok) ++nMissing;
-                f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j] = nd;
-            }
+            for (int j = 0; j <= f.n - i; ++j) cells.emplace_back(i, j);
+        std::string gridNote;
+        runSlots(cells.size(), "ternary grid", gridNote, [&](std::size_t c)
+        {
+            const int i = cells[c].first, j = cells[c].second;
+            const Vec3 x = { static_cast<scalar>(i) / f.n, static_cast<scalar>(j) / f.n,
+                             static_cast<scalar>(f.n - i - j) / f.n };
+            f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j] = ev.eval(x);
+        });
+        int nMissing = 0;
+        for (const auto& c : cells)
+            if (!f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second].ok) ++nMissing;
         const auto sps = singularPoints(f, ev);
         PublishedTable gridT = makeTable("grid", "the field the curves integrate: bubble temperature and equilibrium vapour at each node (i, j) of the triangular grid, x = (i, j, n-i-j)/n",
                                          { "node", "i", "j", "xa", "xb", "xc", "T", "ya", "yb", "yc" });
@@ -724,6 +781,8 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
 
         std::cout << "  " << q.name << "  (components " << q.comps[0] << " / " << q.comps[1] << " / "
                   << q.comps[2] << ", P " << num(P / 1.0e5, 6) << " bar, grid " << q.grid << ", package: the case's own)\n";
+        //  on stderr: the log's numbers are thread-independent, the timing is not
+        std::cerr << "    [threads] " << gridNote << "\n";
         if (nMissing)
             std::cout << "    NOTE  " << nMissing << " grid node(s) the package could not solve are left out of the field\n";
 
@@ -762,26 +821,37 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                                           { "row", "curve", "xa", "xb", "xc", "T", "X", "Y" });
             int nCurves = 0, nEnd = 0;
             const int k = q.seeds;
+            std::vector<Vec2> seedPts;
             for (int i = 1; i < k; ++i)
                 for (int j = 1; j < k - i; ++j)
+                    seedPts.push_back({ static_cast<scalar>(i) / k, static_cast<scalar>(j) / k });
+            //  each seed integrates its two half curves into its own slot (the field is read-only)
+            std::vector<std::pair<HalfCurve, HalfCurve>> halves(seedPts.size());
+            std::string seedNote;
+            runSlots(seedPts.size(), "residue-curve seeds", seedNote, [&](std::size_t sd)
+            {
+                halves[sd].first = halfCurve(f, seedPts[sd], -1, sps);
+                halves[sd].second = halfCurve(f, seedPts[sd], 1, sps);
+            });
+            std::cerr << "    [threads] " << seedNote << "\n";
+            for (const auto& hv : halves)
+            {
+                const HalfCurve& back = hv.first;
+                const HalfCurve& fwd = hv.second;
+                std::vector<Vec2> ps(back.pts.rbegin(), back.pts.rend());
+                ps.insert(ps.end(), fwd.pts.begin() + 1, fwd.pts.end());
+                ++nCurves;
+                if (back.hit >= 0 && fwd.hit >= 0) ++nEnd;
+                if (nCurves > 1) ct.rows.push_back({ static_cast<scalar>(ct.rows.size() + 1), kNaN, kNaN, kNaN, kNaN, kNaN, kNaN, kNaN });
+                for (const Vec2& p : ps)
                 {
-                    const Vec2 seed = { static_cast<scalar>(i) / k, static_cast<scalar>(j) / k };
-                    const HalfCurve back = halfCurve(f, seed, -1, sps);
-                    const HalfCurve fwd = halfCurve(f, seed, 1, sps);
-                    std::vector<Vec2> ps(back.pts.rbegin(), back.pts.rend());
-                    ps.insert(ps.end(), fwd.pts.begin() + 1, fwd.pts.end());
-                    ++nCurves;
-                    if (back.hit >= 0 && fwd.hit >= 0) ++nEnd;
-                    if (nCurves > 1) ct.rows.push_back({ static_cast<scalar>(ct.rows.size() + 1), kNaN, kNaN, kNaN, kNaN, kNaN, kNaN, kNaN });
-                    for (const Vec2& p : ps)
-                    {
-                        const Vec3 x = full(p);
-                        Node nd;
-                        const scalar T = fieldAt(f, p[0], p[1], nd) ? nd.T : kNaN;
-                        const Vec2 pl = planar(x);
-                        ct.rows.push_back({ static_cast<scalar>(ct.rows.size() + 1), static_cast<scalar>(nCurves), x[0], x[1], x[2], T, pl[0], pl[1] });
-                    }
+                    const Vec3 x = full(p);
+                    Node nd;
+                    const scalar T = fieldAt(f, p[0], p[1], nd) ? nd.T : kNaN;
+                    const Vec2 pl = planar(x);
+                    ct.rows.push_back({ static_cast<scalar>(ct.rows.size() + 1), static_cast<scalar>(nCurves), x[0], x[1], x[2], T, pl[0], pl[1] });
                 }
+            }
             std::cout << "    residue curves: " << nCurves << " (dx/dxi = x - y*), " << nEnd
                       << " run from a node to a node\n";
             pub.tables.push_back(std::move(ct));
