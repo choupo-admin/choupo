@@ -52,34 +52,51 @@ License
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The ten-minute lead: the question, the one idea, one worked number (the
+ *  number is the page's own sum of step 3, 1.0 wt% x 2500 kJ/kg / 1.0). */
+export const ADS_SEL_LEAD: string =
+  "In ten minutes.  The question: which common adsorbent (a porous solid that holds "
+  + "molecules on its inner surface) does the literature name for my separation, and why?  "
+  + "The one idea: three properties decide most choices, the size of the pore, whether the "
+  + "surface likes water or oil (polarity), and how strongly it holds the molecule (the heat "
+  + "of adsorption).  One number: a gas carrying 1.0 wt% of an adsorbate with a heat of "
+  + "adsorption of 2500 kJ/kg and a heat capacity of 1.0 kJ/(kg K) can warm a bed by at most "
+  + "0.010 x 2500 / 1.0 = 25 K, so the same bed at 0.05 wt% warms by 1.25 K and may be "
+  + "treated as isothermal.  This page is a reading of four books, not a ranking; their pages "
+  + "are in Limits and sources and beside every value in the tables.  It follows the "
+  + "Isotherm (how much a solid holds), Batch, Bed and Chromatography pages, and each term "
+  + "from them is defined again here in a line where it is first used.";
+
 export const ADS_SEL_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Three properties decide most choices: size, polarity, strength",
-    body: "A molecule is either small enough for the pore or it is not. If it fits, "
-      + "polarity decides who wins: a hydrophilic surface holds water, a hydrophobic "
-      + "one holds organics. Strength, the heat of adsorption, decides how hard the "
-      + "bed is to regenerate and how hot it gets while it works.",
-    note: "Perry sorts separations into equilibrium, rate and molecular sieving "
-      + "(Table 16-1, p. 16-5) and adsorbents into hydrophobic or hydrophilic, "
-      + "amorphous or structured (Table 16-3, p. 16-7).",
+    body: "An adsorbent is a porous solid that holds molecules on its inner surface; "
+      + "regeneration drives them off by heating (TSA) or by lowering the pressure (PSA). "
+      + "A molecule fits the pore or is excluded; if it fits, polarity decides: a "
+      + "hydrophilic (water-loving) surface holds water, a hydrophobic one organics. "
+      + "Strength, the heat released per kilogram, sets how hard regeneration is.",
+    note: "A third way to separate is by rate: one species diffuses in faster. A bed is "
+      + "the packed column; its capacity per concentration is the isotherm. Perry (2019).",
   },
   {
     n: 2,
     title: "The eight adsorbents side by side",
-    body: "The zeolites 3A, 4A, 5A and 13X differ chiefly in their window: 0.3, 0.4, "
-      + "0.5 and 1.0 nm. Silica gel and alumina are hydrophilic solids with pores of "
-      + "a few nanometres; activated carbon is hydrophobic. A carbon molecular sieve is "
-      + "carbon with zeolite-like pores. Every value below carries its page.",
+    body: "A zeolite is a crystalline aluminosilicate with identical cages and windows. "
+      + "3A, 4A, 5A and 13X differ chiefly in it; the nominal sizes 0.3, 0.4, 0.5 and 1.0 nm "
+      + "are labels, not apertures (4A is about 0.38 nm, 13X about 0.75 nm; see Details). "
+      + "Silica gel and alumina are hydrophilic, carbon hydrophobic. Bulk density is "
+      + "solid mass per bed volume.",
     note: "Where two books print different figures, both are shown and not "
-      + "reconciled: alumina pore size, 5A bulk density, silica gel in PSA.",
+      + "reconciled: alumina pore size, bulk densities, silica gel in PSA.",
   },
   {
     n: 3,
     title: "Heat of adsorption: how hot the bed gets",
-    body: "Adsorption releases heat, and the same heat must be put back to regenerate. "
-      + "For a dilute adsorbate in a gas, with no heat lost, the bed's temperature rise "
-      + "is limited by dividing the released heat over the gas that carries it.",
+    body: "Adsorption releases heat, and regeneration must put it back. For a dilute "
+      + "adsorbate whose heat goes only into the carrier gas, the bed warms by at most the heat "
+      + "released divided by what the gas absorbs per kelvin. It is an upper bound: the solid "
+      + "and the wall also take heat.",
     derivation: [
       { step: "Per kilogram of gas, a mass fraction y of adsorbate is taken up and "
           + "releases y times the heat of adsorption per kilogram of adsorbate:",
@@ -98,9 +115,9 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       { sym: "C_{p,f}", means: "heat capacity of the feed gas, per kg of gas", unit: "kJ/(kg K)" },
       { sym: "Q", means: "heat released per kg of gas passing", unit: "kJ/kg" },
     ],
-    note: "Wankat's Eq. (17-25), p. 640: 1000 to 4000 kJ/kg, about 2500 on average, "
-      + "gives 25 deg C for 1.0 wt% adsorbate and 1.25 deg C for 0.05 wt%. The page "
-      + "redoes this arithmetic; it is not a measurement.",
+    note: "Wankat (2007), Eq. (17-25): 1000-4000 kJ/kg, about 2500 on average, "
+      + "gives 25 deg C at 1.0 wt% adsorbate, 1.25 deg C at 0.05 wt%; under 1 to 2 deg C "
+      + "a bed is isothermal. The page redoes the sum.",
   },
   {
     n: 4,
@@ -124,8 +141,8 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "From the record to the case",
-    body: "Three of the eight are catalogue records, each with the isotherm and heat of "
-      + "adsorption of its gas pairs. Open the record, then the case that uses it. Where "
+    body: "Three of the eight are catalogue records, each with the isotherm (the capacity of "
+      + "the solid for a gas at a given pressure) and heat of adsorption of its gas pairs. Open the record, then the case that uses it. Where "
       + "the book prints a heat for the same pair, the two are set side by side.",
     note: "Activated carbon has a record and five pair records, and no tutorial case "
       + "uses it today.",
@@ -146,6 +163,21 @@ export const ADS_SEL_LIMITS: readonly LessonLimit[] = [
     body: "LiX and LiLSX zeolites (oxygen from air), mordenite, clinoptilolite, the "
       + "titanosilicate ETS-4, polymeric resins for VOCs and MOFs are named in the "
       + "handbook and are left out: the scope is the eight the lecture course meets.",
+  },
+  {
+    id: "where-read",
+    title: "Where each statement of the steps was read",
+    body: "Perry (2019, section 16): equilibrium, rate and sieving separations, Table 16-1, "
+      + "p. 16-5; hydrophobic and hydrophilic, amorphous and structured adsorbents, Table 16-3, "
+      + "p. 16-7; pore sizes and bulk densities, Table 16-5, p. 16-9; drying of cracked gas by "
+      + "3A and pore-closed 4A, p. 16-40; the layers of a hydrogen PSA bed, p. 16-42; air "
+      + "separation, p. 16-43. Wankat (2007): the adsorbent properties, Table 17-1, p. 614; "
+      + "silica gel and alumina, p. 615; the temperature rise, Eq. (17-25), p. 640. Ruthven, "
+      + "Farooq and Knaebel (1994): nitrogen from air on a carbon molecular sieve, p. 85; "
+      + "the heats of O2, N2 and Ar, Table 2.4, p. 32; silica gel in PSA, p. 21. Where Perry "
+      + "(instrument-air dryers use alumina or silica gel) and the 1994 book (silica gel is "
+      + "not commonly used in PSA) differ, both are shown and not reconciled: they speak "
+      + "of a dryer duty and of mechanical strength.",
   },
   {
     id: "heat-gaps",
@@ -177,7 +209,7 @@ export const ADS_SEL_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "Size, not strength or price: the window passes the small water molecule "
-      + "and keeps the hydrocarbons out, which raises their recovery (Perry, p. 16-40). "
+      + "and keeps the hydrocarbons out, which raises their recovery (Perry 2019). "
       + "All the zeolites in the table are hydrophilic.",
     steps: [1, 2],
     origins: ["reference"],
@@ -192,8 +224,8 @@ export const ADS_SEL_QUIZ: readonly QuizQuestion[] = [
       "The carbon is hydrophilic and rejects oxygen",
     ],
     correct: 0,
-    feedback: "It is a rate-selective separation (Ruthven, Farooq and Knaebel, p. 85; Perry "
-      + "Table 16-1, p. 16-5): the cycle must stop before the slow nitrogen has time to "
+    feedback: "It is a rate-selective separation (Ruthven, Farooq and Knaebel 1994; Perry "
+      + "2019): the cycle must stop before the slow nitrogen has time to "
       + "load, so the contact time is the design variable.",
     steps: [1, 4],
     origins: ["reference"],
@@ -204,7 +236,7 @@ export const ADS_SEL_QUIZ: readonly QuizQuestion[] = [
       + "the gas has a heat capacity of 1.0 kJ/(kg K). What is the largest temperature rise?",
     options: ["25 K", "2.5 K", "250 K", "0.25 K"],
     correct: 0,
-    feedback: "0.01 x 2500 / 1.0 = 25 K, the worked figure of Wankat's Eq. (17-25). "
+    feedback: "0.01 x 2500 / 1.0 = 25 K, the worked figure of Wankat (2007). "
       + "At 0.05 wt% it falls to 1.25 K, which is why dilute beds are treated as "
       + "isothermal and concentrated ones are not.",
     steps: [3],

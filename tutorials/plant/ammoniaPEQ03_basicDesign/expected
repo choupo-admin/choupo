@@ -1275,8 +1275,8 @@ kpi     FEHE                   UA_segments      867327.597042    1e-4
 kpi     FEHE                   dT_min_segments  63.2376393984    1e-4
 kpi     FEHE                   profile_residual 1.26344819578e-13 abs:1e-9
 kpi     FEHE                   profile_segmentwise 1                1e-4
-kpi     books                  balanceError     1.62508544381e-16 1e-4
-kpi     books                  cashTieError     1.01567840238e-17 1e-4
+kpi     books                  balanceError     1.62508544381e-16 abs:1e-09
+kpi     books                  cashTieError     1.01567840238e-17 abs:1e-09
 kpi     books                  closingCash      -5868456455.87   1e-4
 kpi     books                  netProfitTotal   -5977632335.02   1e-4
 kpi     books                  shareCapitalPaidIn 109175879.145    1e-4
@@ -1334,5 +1334,5 @@ kpi     books                  totalLiabilities_y8 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y9 46555654.0428    1e-4
 kpi     books                  totalLiabilities_ym1 0                1e-4
 kpi     books                  totalLiabilities_ym2 0                1e-4
-kpi     books                  worstRelativeError 1.62508544381e-16 1e-4
+kpi     books                  worstRelativeError 1.62508544381e-16 abs:1e-09
 kpi     pinch                  candidates_mer_compatible 16               1e-4

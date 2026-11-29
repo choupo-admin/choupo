@@ -170,7 +170,7 @@ import gatekit  # noqa: E402
 
 # Every directory walk in this gate is over its own scratch probe copies
 # (gatekit.probe_copy); it reads no tree root a case plan could miss.
-SCAN_ROOTS = ()
+SCAN_ROOTS = ("src",)  # src: compiled against (-I src); the run itself is in a private copy
 
 FD = "tutorials/batch/combustion/ignition01_h2o2"
 JAC = "tutorials/batch/combustion/ignition01_h2o2_jac"

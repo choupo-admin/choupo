@@ -501,7 +501,7 @@ equipment WaterCooler            tagNo            E-105            exact
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -57705.3246957   1e-4
 boundary global                 H_products_kW    -57172.3448967   1e-4
-boundary global                 residual_kW      0.0809408666391  abs:2.389
+boundary global                 residual_kW      0.0809408666391  abs:0.001
 boundary global                 W_shaft_kW       6548             1e-4
 utility Aftercooler            cooling.coolingWater.duty_kW -3205.48652495   1e-4
 utility Aftercooler            cooling.coolingWater.T 313.15           1e-4
@@ -612,7 +612,7 @@ utility LetdownHP              cooling.refrigerationNH3.duty_kW -27.0506312442  
 utility LetdownHP              cooling.refrigerationNH3.T 253.15           1e-4
 utility LetdownHP              cooling.refrigerationNH3.kg_s 0.01974592316    1e-4
 utility LetdownHP              cooling.refrigerationNH3.eur_h 1.54253519607    1e-4
-kpi     books                  balanceError     1.50078003544e-16 1e-4
+kpi     books                  balanceError     1.50078003544e-16 abs:1e-09
 kpi     books                  cashTieError     0                1e-4
 kpi     books                  closingCash      -6354524273.29   1e-4
 kpi     books                  netProfitTotal   -6439326331.54   1e-4
@@ -665,5 +665,5 @@ kpi     books                  totalLiabilities_y6 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y7 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y8 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y9 46555654.0428    1e-4
-kpi     books                  worstRelativeError 1.50078003544e-16 1e-4
+kpi     books                  worstRelativeError 1.50078003544e-16 abs:1e-09
 kpi     pinch                  candidates_mer_compatible 9                1e-4

@@ -162,6 +162,18 @@ def claim_of(path):
             head[0].strip() if head else "", round(time.monotonic() - t0, 1))
 
 
+def _shown(p):
+    try:
+        return p.relative_to(ROOT)
+    except ValueError:
+        return p
+
+
+def entry(rc, claim, secs):
+    """The ONE shape of a manifest entry (--only, --record and the full arm)."""
+    return {"exit": rc, "claim": claim, "seconds": secs}
+
+
 def main() -> int:
     names = [p.stem for p in gates()]
 
@@ -172,11 +184,13 @@ def main() -> int:
     #  the commander asking for the usage.  The one argument this script
     #  takes without a flag is a gate NAME after `--only`.
     args = sys.argv[1:]
-    if args and args[0] not in ("--check", "--only"):
+    if args and args[0] not in ("--check", "--only", "--record"):
         print(__doc__.split("\n\n")[0].strip())
         print("\ngate_manifest: unknown argument %r -- nothing was run.  The "
               "full regeneration takes NO argument; `--check` compares names "
-              "only; `--only NAME ...` re-observes the named gates."
+              "only; `--only NAME ...` re-observes the named gates; "
+              "`--record FILE.json` writes claims a validation run already "
+              "observed."
               % args[0])
         return 0 if args[0] in ("-h", "--help") else 2
     if args[:1] == ["--check"] and len(args) > 1:
@@ -210,6 +224,45 @@ def main() -> int:
               "cannot tell whether a recorded claim is still the one the gate "
               "prints.  Regenerating is what refreshes a claim, and it is slow "
               "by nature (several gates build or run the engine).")
+        return 0
+
+    #  --record FILE.json: write claims a gate run ALREADY observed.
+    #
+    #  bin/integrate runs every gate its change reaches (run_gates) and then
+    #  needed the claim of those same gates in the manifest; `--only` re-ran
+    #  them (about 4000 s of pure duplicate).  FILE is {gate: {"claim": text
+    #  or null, "seconds": s}} for gates that EXITED 0 on this tree.  The
+    #  claim is the one `claim_in` extracted from the gate's output by the
+    #  caller (bin/integrate calls the very same gate_claim.claim_in), and
+    #  the entry is built by `entry()`, the same function --only uses, so
+    #  the written entry has the identical shape.  The same refusals apply:
+    #  unknown name, or an unmarked pass.  Nothing runs here.
+    if args[:1] == ["--record"]:
+        assert_tree_undisturbed("gate_manifest --record")
+        if len(args) != 2 or not OUT.exists():
+            print("gate_manifest: FAILED -- --record takes ONE json file and "
+                  "needs an existing manifest.")
+            return 1
+        rec = json.loads(Path(args[1]).read_text())
+        unknown = [w for w in rec if w not in names]
+        unmarked = [w for w in rec if not rec[w].get("claim")]
+        if not rec or unknown or unmarked:
+            print("gate_manifest: REFUSING TO WRITE -- unknown gates: "
+                  f"{unknown or '(none)'}; passes marking no claim: "
+                  f"{unmarked or '(none)'}.  Nothing was written.")
+            return 1
+        doc = json.loads(OUT.read_text())
+        for w in rec:
+            before = doc["gates"].get(w, {}).get("claim", "")
+            doc["gates"][w] = entry(0, rec[w]["claim"], rec[w]["seconds"])
+            print(f"  {w}: {'claim UNCHANGED' if before == rec[w]['claim'] else 'claim updated'}"
+                  " (recorded from the validation run)")
+        for k in [k for k in list(doc["gates"]) if k not in names]:
+            del doc["gates"][k]
+            print(f"  {k}: dropped -- no such gate any more")
+        OUT.write_text(json.dumps(doc, indent=2, sort_keys=False) + "\n")
+        print(f"recorded {len(rec)} observed gate(s) into "
+              f"{_shown(OUT)}; no gate was re-run.")
         return 0
 
     #  --only NAME [NAME ...]: re-observe a subset.
@@ -264,7 +317,7 @@ def main() -> int:
                       "written.")
                 return 1
             before = doc["gates"].get(w, {}).get("claim", "")
-            doc["gates"][w] = {"exit": rc, "claim": claim, "seconds": secs}
+            doc["gates"][w] = entry(rc, claim, secs)
             print(f"  {w}: {'claim UNCHANGED' if before == claim else 'claim updated'}"
                   f" ({secs:.1f}s)")
         #  A RENAMED GATE LEAVES A GHOST.  --only merges an entry in; it
@@ -279,7 +332,7 @@ def main() -> int:
             print(f"  {k}: dropped -- no such gate any more")
         OUT.write_text(json.dumps(doc, indent=2, sort_keys=False) + "\n")
         print(f"merged {len(want)} re-observed gate(s) into "
-              f"{OUT.relative_to(ROOT)}; every OTHER entry is untouched and "
+              f"{_shown(OUT)}; every OTHER entry is untouched and "
               "as old as its last observation.")
         return 0
 
@@ -346,7 +399,7 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, sort_keys=False) + "\n")
-    print(f"\nwrote {OUT.relative_to(ROOT)} ({len(out['gates'])} gates, "
+    print(f"\nwrote {_shown(OUT)} ({len(out['gates'])} gates, "
           f"every one observed passing)")
     if unmarked:
         print(f"\nGATES THAT PASS WITHOUT MARKING A CLAIM ({len(unmarked)}), "

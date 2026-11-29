@@ -93,8 +93,8 @@
     },
     "check_backlog": {
       "exit": 0,
-      "claim": "check_backlog: OK -- 401 items, every one headed in DEV.md 4c has its row (DONE 288, PARTIAL 55, OPEN 44, DROPPED 2, NOT-AN-ITEM 12); every open or partial item has a rank and a reason; 330 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
-      "seconds": 1.0
+      "claim": "check_backlog: OK -- 499 items, every one headed in DEV.md 4c has its row (DONE 390, PARTIAL 14, OPEN 10, ROADMAP 47, DROPPED 6, NOT-AN-ITEM 32); every open or partial item has a rank and a reason; 371 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
+      "seconds": 4.9
     },
     "check_bashrc_path": {
       "exit": 0,
@@ -113,8 +113,8 @@
     },
     "check_batch_dense_output": {
       "exit": 0,
-      "claim": "check_batch_dense_output: OK -- free stepping: 30 accepted steps for 1201 write points against 1208 with the step cut at each; rows equal the cut run's to 7.4e-08 relative in T (tol 1e-5) and 1.1e-06 of the total moles (tol 5e-4); default tolerances: ignition delay within 1.0e-08 s and T(41 us) within 1.4e-03 of a tight reference; interpolated rows keep the atoms to 2.0e-09; fixed-bed and untilCSS directories restartable; nox03 grid vs tight reference: seulex 6.8e-05, Rodas4 6.1e-05, Rosenbrock23 4.2e-03, seulex+hermite 4.0e-02, batch06 seulex 3.7e-05; 100 directories by default, 12 at interval 100 x writeInterval, trajectory.csv keeps 1201 rows",
-      "seconds": 24.8
+      "claim": "check_batch_dense_output: OK -- free stepping: 30 accepted steps for 1201 write points against 1208 with the step cut at each; rows equal the cut run's to 7.1e-08 relative in T (tol 1e-5) and 1.2e-06 of the total moles (tol 5e-4); default tolerances: ignition delay within 1.0e-08 s and T(41 us) within 1.4e-03 of a tight reference; interpolated rows keep the atoms to 2.0e-09; fixed-bed and untilCSS directories restartable; nox03 grid vs tight reference: seulex 6.8e-05, Rodas4 6.1e-05, Rosenbrock23 4.2e-03, seulex+hermite 4.0e-02, batch06 seulex 1.0e-06; 100 directories by default, 12 at interval 100 x writeInterval, trajectory.csv keeps 1201 rows",
+      "seconds": 29.9
     },
     "check_batch_dryer": {
       "exit": 0,
@@ -153,8 +153,8 @@
     },
     "check_boron_split": {
       "exit": 0,
-      "claim": "check_boron_split: OK -- the record is the databank's (log K -9.24, dH 3.224 kcal); on swro01_campoDalias alpha is 0.10774 at pass 1 (pH 8.2, I 0.593, Davies) and 0.85814 at pass 2 (pH 10, I 0.0019), recomputed from the record, the declared pH and the activity model; the acid's rejection (0.9321 at pass 1, 0.7900 at pass 2) is recomputed from the rated test and the salt-like base (0.9978, 0.9939), R_eff, the permeate shares of the two forms and the closure of the permeate boron reproduce; the pass-2 pH moved 10 -> 9 lowers R_eff 0.96495 -> 0.86680 as alpha(9) predicts and raises the product boron 0.0425 -> 0.1412 mg/L; TWO rated tests (alpha 0.0546, 0.8542; the second a SYNTHETIC fixture) give R_acid 0.9322 and R_base 0.9952 = the 2x2 recomputed; 8 fixtures refuse by name; HELD-OUT (a lab membrane, NOT the plant's; pH 7 fixes the acid): predicted 92.91 % at pH 8 against 93.5 % measured (-0.59 pp, band +-1.0), 98.06 % at pH 10 against > 98 %.  PRINTED, never gated: the engine's apparent pKa at seawater strength 9.118 against Dickson's pK*B 8.597 (S 35, 25 C, total scale).  NOT CHECKED: Davies at seawater strength (outside its band, announced), the Toray numbers (the fit), any boron measurement of the plant.",
-      "seconds": 1.1
+      "claim": "check_boron_split: OK -- the record is the databank's (log K -9.24, dH 3.224 kcal); on swro01_campoDalias alpha is 0.10776 at pass 1 (pH 8.2, I 0.591, Davies) and 0.85812 at pass 2 (pH 10, I 0.0019), recomputed from the record, the declared pH and the activity model; the acid's rejection (0.9309 at pass 1, 0.7855 at pass 2) is recomputed from the rated test and the salt-like base (0.9978, 0.9938), R_eff, the permeate shares of the two forms and the closure of the permeate boron reproduce; the pass-2 pH moved 10 -> 9 lowers R_eff 0.96425 -> 0.86399 as alpha(9) predicts and raises the product boron 0.0423 -> 0.1412 mg/L; TWO rated tests (alpha 0.0546, 0.8542; the second a SYNTHETIC fixture) give R_acid 0.9311 and R_base 0.9951 = the 2x2 recomputed; 8 fixtures refuse by name; HELD-OUT (a lab membrane, NOT the plant's; pH 7 fixes the acid): predicted 92.91 % at pH 8 against 93.5 % measured (-0.59 pp, band +-1.0), 98.06 % at pH 10 against > 98 %.  PRINTED, never gated: the engine's apparent pKa at seawater strength 9.118 against Dickson's pK*B 8.597 (S 35, 25 C, total scale).  NOT CHECKED: Davies at seawater strength (outside its band, announced), the Toray numbers (the fit), any boron measurement of the plant.",
+      "seconds": 2.0
     },
     "check_both_bases": {
       "exit": 0,
@@ -163,8 +163,8 @@
     },
     "check_brain_fresh": {
       "exit": 0,
-      "claim": "check_brain_fresh: OK -- FACTS block equals a fresh render from the tracked tree; BRAIN.md 165/250 lines; STATE BY AREA has a `judged` column.  Does NOT judge whether a dated judgement is still true.",
-      "seconds": 0.8
+      "claim": "check_brain_fresh: OK -- FACTS block equals a fresh render from the tracked tree; BRAIN.md 155/250 lines; STATE BY AREA has a `judged` column.  Does NOT judge whether a dated judgement is still true.",
+      "seconds": 0.4
     },
     "check_build_fresh": {
       "exit": 0,
@@ -183,13 +183,13 @@
     },
     "check_campaign_ledger_pinned": {
       "exit": 0,
-      "claim": "check_campaign_ledger_pinned: OK -- 404 campaign-ledger quantit(ies) pinned across 148 (subject, kind) group(s) in 77 candidate choupoBatch case(s), in both directions (published implies pinned, pinned implies published); 25 candidate(s) publish no ledger at all and pass silently.  The MATERIAL ledger's per-component `dn`, its transported `H_kJ` and both ledgers' validity WORD are pinned by `ledger` rows; the ENERGY ledger's per-(unit, kind) total is pinned by the `kpi E_<kind>_total_kJ` row that is its one home, and the block is required to REPRODUCE it (and the campaign's `moles_kmol_external_out`) within 1e-9.  NOT CHECKED: whether any ledger number is RIGHT; the TIME DISTRIBUTION (a row is the campaign aggregate, so moving an amount between instants moves no row); `basis`, `T_service_K`, `tStart`/`tEnd` and the `H_missing`/`E_missing` reason lists, which no row kind reads; and any ledger outside choupoBatch, of which there is none.  NOT JUDGED: 3 batch case(s) carrying a declared opt-out marker (batch12_adsorber_refused_P, ignition01_h2o2_eulersi, ignition01_h2o2_rk4) -- they produce no answer to pin.",
-      "seconds": 140.1
+      "claim": "check_campaign_ledger_pinned: OK -- 407 campaign-ledger quantit(ies) pinned across 149 (subject, kind) group(s) in 78 candidate choupoBatch case(s), in both directions (published implies pinned, pinned implies published); 25 candidate(s) publish no ledger at all and pass silently.  The MATERIAL ledger's per-component `dn`, its transported `H_kJ` and both ledgers' validity WORD are pinned by `ledger` rows; the ENERGY ledger's per-(unit, kind) total is pinned by the `kpi E_<kind>_total_kJ` row that is its one home, and the block is required to REPRODUCE it (and the campaign's `moles_kmol_external_out`) within 1e-9.  NOT CHECKED: whether any ledger number is RIGHT; the TIME DISTRIBUTION (a row is the campaign aggregate, so moving an amount between instants moves no row); `basis`, `T_service_K`, `tStart`/`tEnd` and the `H_missing`/`E_missing` reason lists, which no row kind reads; and any ledger outside choupoBatch, of which there is none.  NOT JUDGED: 3 batch case(s) carrying a declared opt-out marker (batch12_adsorber_refused_P, ignition01_h2o2_eulersi, ignition01_h2o2_rk4) -- they produce no answer to pin.",
+      "seconds": 168.9
     },
     "check_capability_index": {
       "exit": 0,
-      "claim": "check_capability_index: OK: 317 typed name(s) resolved against their registries, 181 path(s) present (158 witness case(s)), 190 untyped name(s) found in the tree; every concept names a typed name and a witness (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
-      "seconds": 20.4
+      "claim": "check_capability_index: OK: 330 typed name(s) resolved against their registries, 237 path(s) present (193 witness case(s)), 237 untyped name(s) found in the tree; every concept names a typed name and a witness (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
+      "seconds": 12.0
     },
     "check_carried_kinds": {
       "exit": 0,
@@ -198,8 +198,8 @@
     },
     "check_case_records": {
       "exit": 0,
-      "claim": "check_case_records: OK -- 606 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (1945 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
-      "seconds": 4.5
+      "claim": "check_case_records: OK -- 612 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (1952 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
+      "seconds": 4.4
     },
     "check_case_tiers": {
       "exit": 0,
@@ -323,7 +323,7 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 262 external references (no values shipped), 442 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (8296 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "claim": "cosmo-scrub: OK -- 264 external references (no values shipped), 442 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (8614 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
       "seconds": 0.5
     },
     "check_cost_provenance": {
@@ -383,7 +383,7 @@
     },
     "check_decision_index": {
       "exit": 0,
-      "claim": "check_decision_index: OK -- all 262 design record(s) appear in the index, and its stated counts (184 state a rejected alternative, 78 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
+      "claim": "check_decision_index: OK -- all 267 design record(s) appear in the index, and its stated counts (189 state a rejected alternative, 78 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
       "seconds": 0.0
     },
     "check_default_reports": {
@@ -393,13 +393,13 @@
     },
     "check_degenerate_limits": {
       "exit": 0,
-      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 22 MESH columns in 20 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 18 WANG-HENKE columns in 18 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.",
-      "seconds": 62.8
+      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 24 MESH columns in 22 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 20 WANG-HENKE columns in 20 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.  With `components` REVERSED, column01_benzene_toluene (16 KPIs, worst 0.0e+00), acetone06_luyben_column_C1 (17 KPIs, worst 7.4e-12) publish every KPI they share to 1e-07 (A9, C504: x_D_LK / x_B_HK are the keys', never a position's); and membrane07_scaling_si (145 KPIs, worst 0.0e+00), ed09_wine_multiionic (115 KPIs, worst 0.0e+00), phasechange01_partial_condenser (11 KPIs, worst 0.0e+00), vlle03_audit_artificial (17 KPIs, worst 5.7e-07) give the same KPIs with `components` reversed (A10).",
+      "seconds": 44.7
     },
     "check_density_pilot": {
       "exit": 0,
-      "claim": "check_density_pilot: OK -- 42 of 42 arms hold (wiring per method, D1-D5, the measurement's witness, the package's line, and the review's rows PA-02..05, PC-05, PB-04 and S3).  NOT CHECKED: the accuracy scores on the mirror's measured sets (score_pilot.py).",
-      "seconds": 3.6
+      "claim": "check_density_pilot: OK -- 44 of 44 arms hold (wiring per method, D1-D5, the measurement's witness, the package's line, and the review's rows PA-02..05, PC-05, PB-04 and S3).  NOT CHECKED: the accuracy scores on the mirror's measured sets (score_pilot.py).",
+      "seconds": 4.9
     },
     "check_departure_convention": {
       "exit": 0,
@@ -423,8 +423,8 @@
     },
     "check_dimerisation_constants": {
       "exit": 0,
-      "claim": "check_dimerisation_constants: OK -- logK25 3.107 = ethanoic Tables 11/12 (3.107) and dH -63180 J/mol = -63180; 40 case mirror(s) carry the same pair.  NOT checked: the table values themselves (page-checked 2026-11-02), nor any dimerisation record other than acetic acid's",
-      "seconds": 0.1
+      "claim": "check_dimerisation_constants: OK -- logK25 3.107 = ethanoic Tables 11/12 (3.107) and dH -63180 J/mol = -63180; 6 case mirror(s) carry the same pair.  NOT checked: the table values themselves (page-checked 2026-11-02), nor any dimerisation record other than acetic acid's",
+      "seconds": 0.2
     },
     "check_distillation_seed": {
       "exit": 0,
@@ -433,8 +433,8 @@
     },
     "check_doc_references": {
       "exit": 0,
-      "claim": "check_doc_references: OK -- 1204 path mention(s) and 316 case name(s) across 26 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 10 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
-      "seconds": 3.0
+      "claim": "check_doc_references: OK -- 1390 path mention(s) and 322 case name(s) across 27 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
+      "seconds": 3.8
     },
     "check_doctrine": {
       "exit": 0,
@@ -468,8 +468,8 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 11517 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
-      "seconds": 3.5
+      "claim": "check_duplicate_keys: OK -- each of 11917 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "seconds": 4.1
     },
     "check_duty_inversion": {
       "exit": 0,
@@ -488,8 +488,8 @@
     },
     "check_dynamic_views": {
       "exit": 0,
-      "claim": "check_dynamic_views: OK -- 27 time-integrated cases declare views; 40 views, 117 series, every series carries points inside its declared axis windows; a window beyond the run's end is seen; 2 case(s) with an outerDict draw nothing by design (ctrl16_williams_otto_optimal, ctrl20_bode_cstr); NOT CHECKED: that a figure answers its question or that a note's numbers equal the run's",
-      "seconds": 35.6
+      "claim": "check_dynamic_views: OK -- 28 time-integrated cases declare views; 42 views, 123 series, every series carries points inside its declared axis windows; a window beyond the run's end is seen; 2 case(s) with an outerDict draw nothing by design (ctrl16_williams_otto_optimal, ctrl20_bode_cstr); NOT CHECKED: that a figure answers its question or that a note's numbers equal the run's",
+      "seconds": 101.5
     },
     "check_ebullioscopic": {
       "exit": 0,
@@ -523,8 +523,8 @@
     },
     "check_edutool_form": {
       "exit": 0,
-      "claim": "check_edutool_form: OK -- all 102 LIVE registry id(s) resolve through the workspace to a source (2 defined inline in MethodsWorkspace.tsx, which the file-glob this gate replaced could not see at all).  101 are scrolling lessons, each with a scroll container and at least one equation block -- and the split is reported because the routes do not prove the same thing: 87 hand their steps to the shared LaTeX step renderer, so their equations are the `formula` and `derivation[].eq` fields check_lesson_symbols holds to a glossed vocabulary; 7 display their own KaTeX equations (what-is-temperature, what-is-entropy, what-is-exergy, thermometer-trust, pcsaft-theory, reactor-ladder, route-screening), parsed by each page's own test but read by no vocabulary gate; while 7 draw their own pre-LaTeX monospace block (property-origins, property-trust, cosmo-sac-theory, local-composition, unifac-theory, claus-gibbs, sour-water) and for those this gate proves only that the TYPEFACE is used -- it cannot tell an equation from a table cell, because the equation is bound in from a data field whose name each tool chooses.  1 are index pages whose equations live in the guide they deep-link (quoting them on the page would be a second home); 0 are instrument panels, every one NAMED in debt_registry.EDUTOOL_STILL_A_PANEL with its remedy, and no pin has outlived its violation.  On the Explorer side, viewsFor() is still gated on a component SELECTION and the pellet is not among its 16 registered view(s).  NOT CHECKED, and it is the half that matters most: whether the prose is any good, whether the equations are the right ones, or whether the steps are in a sensible order -- teaching judgements no gate can make.  This buys only that the SHAPE cannot regress and the debt cannot be forgotten.",
-      "seconds": 0.1
+      "claim": "check_edutool_form: OK -- all 112 LIVE registry id(s) resolve through the workspace to a source (0 defined inline in MethodsWorkspace.tsx, which the file-glob this gate replaced could not see at all).  111 are scrolling lessons, each with a scroll container and at least one equation block -- and the split is reported because the routes do not prove the same thing: 97 hand their steps to the shared LaTeX step renderer, so their equations are the `formula` and `derivation[].eq` fields check_lesson_symbols holds to a glossed vocabulary; 7 display their own KaTeX equations (what-is-temperature, what-is-entropy, what-is-exergy, thermometer-trust, pcsaft-theory, reactor-ladder, route-screening), parsed by each page's own test but read by no vocabulary gate; while 7 draw their own pre-LaTeX monospace block (property-origins, property-trust, cosmo-sac-theory, local-composition, unifac-theory, claus-gibbs, sour-water) and for those this gate proves only that the TYPEFACE is used -- it cannot tell an equation from a table cell, because the equation is bound in from a data field whose name each tool chooses.  1 are index pages whose equations live in the guide they deep-link (quoting them on the page would be a second home); 0 are instrument panels, every one NAMED in debt_registry.EDUTOOL_STILL_A_PANEL with its remedy, and no pin has outlived its violation.  On the Explorer side, viewsFor() is still gated on a component SELECTION and the pellet is not among its 16 registered view(s).  NOT CHECKED, and it is the half that matters most: whether the prose is any good, whether the equations are the right ones, or whether the steps are in a sensible order -- teaching judgements no gate can make.  This buys only that the SHAPE cannot regress and the debt cannot be forgotten.",
+      "seconds": 0.0
     },
     "check_edwards_model": {
       "exit": 0,
@@ -548,8 +548,8 @@
     },
     "check_element_closure": {
       "exit": 0,
-      "claim": "check_element_closure: OK -- the engine's own elementBalance report, read and never recomputed here: 311 case(s) close EVERY element of their boundary within 0.01 pp, and 1 more are PINNED with the worst deviation they are known to carry, none of which has grown past its ratchet (0.002 pp) or quietly started closing.  The pin list is a ledger of plants that do NOT conserve atoms, not exemptions: 0 of the 1 are real, undiagnosed leaks and 14 of those are membrane cases, so the leak is a FAMILY and not a scatter; the remaining 1 is named in NOT_A_LEAK with its reason (a softener moves calcium onto a resin, and a resin is not a stream).  The band is per ELEMENT and the pin is per CASE's worst element, so closing one element while opening another cannot read as an improvement.  NOT CHECKED: whether a pinned deviation is acceptable (it is not); whether the element inventory is RIGHT, since a species the formula parser refuses is excluded from both sides and closes perfectly (check_element_balance arm 2); PER-UNIT atom closure, where a plant can close globally with two units cancelling; and CHARGE, which is eight named cases in check_charge_balance and is the row beside this one in the same coverage map.",
-      "seconds": 0.1
+      "claim": "check_element_closure: OK -- the engine's own elementBalance report, read and never recomputed here: 322 case(s) close EVERY element of their boundary within 0.01 pp, and 0 more are PINNED with the worst deviation they are known to carry, none of which has grown past its ratchet (0.002 pp) or quietly started closing.  The pin list is a ledger of plants that do NOT conserve atoms, not exemptions.  The band is per ELEMENT and the pin is per CASE's worst element, so closing one element while opening another cannot read as an improvement.  NOT CHECKED: whether a pinned deviation is acceptable (it is not); whether the element inventory is RIGHT, since a species the formula parser refuses is excluded from both sides and closes perfectly (check_element_balance arm 2); PER-UNIT atom closure, where a plant can close globally with two units cancelling; and CHARGE, which is eight named cases in check_charge_balance and is the row beside this one in the same coverage map.",
+      "seconds": 0.5
     },
     "check_element_composition": {
       "exit": 0,
@@ -598,8 +598,8 @@
     },
     "check_equipment_pinned": {
       "exit": 0,
-      "claim": "check_equipment_pinned: OK -- 6835 equipment key(s) across 31 sizing case(s) are pinned in their goldens, in both directions (published implies pinned, pinned implies published), by the generator's own emission rule (basis when stated, every sizing value, every held-inventory quantity, the three cost totals; never the costing factors, which check_cost_provenance recomputes from).  1 golden-less sweep(s) excused by name.  NOT CHECKED: whether any size or cost is RIGHT, whether a sizer STATES a basis (task #78), or the pinned numbers' agreement with the run (bin/runTests' job for every row).",
-      "seconds": 92.7
+      "claim": "check_equipment_pinned: OK -- 7080 equipment key(s) across 34 sizing case(s) are pinned in their goldens, in both directions (published implies pinned, pinned implies published), by the generator's own emission rule (basis when stated, every sizing value, every held-inventory quantity, the three cost totals; never the costing factors, which check_cost_provenance recomputes from).  1 golden-less sweep(s) excused by name.  NOT CHECKED: whether any size or cost is RIGHT, whether a sizer STATES a basis (task #78), or the pinned numbers' agreement with the run (bin/runTests' job for every row).",
+      "seconds": 140.8
     },
     "check_estimate_class": {
       "exit": 0,
@@ -638,8 +638,8 @@
     },
     "check_evidence_records": {
       "exit": 0,
-      "claim": "check_evidence_records: OK -- 173 of 192 dataset(s) under constant/experiments parse, name their subject, cite and carry a sha256; the other 19 are the MEASURED legacy set pinned in debt_registry.EVIDENCE_LEGACY_DATASETS, each lacking exactly what its pin says (a pin that grows or shrinks fails); none declares a `role`; data/local/evidence README tracked and .dat ignored; the witness evaluates at its 13 declared points (3 ops, CSV = dataset x to 1e-12, announced, n_points 13); 3 probes refuse by name.  NOT checked: any value against its article; the sha256 against the data block.",
-      "seconds": 0.3
+      "claim": "check_evidence_records: OK -- 174 of 193 dataset(s) under constant/experiments parse, name their subject, cite and carry a sha256; the other 19 are the MEASURED legacy set pinned in debt_registry.EVIDENCE_LEGACY_DATASETS, each lacking exactly what its pin says (a pin that grows or shrinks fails); none declares a `role`; data/local/evidence README tracked and .dat ignored; the witness evaluates at its 13 declared points (3 ops, CSV = dataset x to 1e-12, announced, n_points 13); 3 probes refuse by name.  NOT checked: any value against its article; the sha256 against the data block.",
+      "seconds": 0.2
     },
     "check_exchanger_phase_change": {
       "exit": 0,
@@ -678,8 +678,8 @@
     },
     "check_feature_documented": {
       "exit": 0,
-      "claim": "check_feature_documented: OK -- 299 registered names, 271 documented in a labelled guide section and the catalogue, 28 pinned as debt (ActivityModel 1, AqueousVolumetric 2, Atomizer 1, BatchUnitOperation 1, BedWallHeatTransfer 1, ConstantEstimator 3, DynamicUnitOperation 1, EquipmentSize 1, FrictionFactorCorrelation 1, HeatCapacityModel 4, HeatTransferCorrelation 1, IsothermModel 1, ODEIntegrator 1, PhaseChangeHTC 3, Report 2, Signal 1, SizeDistribution 1, TransportModel 1, UnitOperation 1); NOT COVERED: that the section's equations match the implementation",
-      "seconds": 0.3
+      "claim": "check_feature_documented: OK -- 300 registered names, 272 documented in a labelled guide section and the catalogue, 28 pinned as debt (ActivityModel 1, AqueousVolumetric 2, Atomizer 1, BatchUnitOperation 1, BedWallHeatTransfer 1, ConstantEstimator 3, DynamicUnitOperation 1, EquipmentSize 1, FrictionFactorCorrelation 1, HeatCapacityModel 4, HeatTransferCorrelation 1, IsothermModel 1, ODEIntegrator 1, PhaseChangeHTC 3, Report 2, Signal 1, SizeDistribution 1, TransportModel 1, UnitOperation 1); NOT COVERED: that the section's equations match the implementation",
+      "seconds": 0.5
     },
     "check_feed_switch": {
       "exit": 0,
@@ -693,8 +693,8 @@
     },
     "check_fit_then_simulate": {
       "exit": 0,
-      "claim": "check_fit_then_simulate: OK -- (a) zero-noise data the props bench generated at r_p 0.62 nm, X_d -25 are fitted back to 1e-5 (identifiable, chi2 < 1e-12, validated); (b) the witness membrane24 fits r_p 0.6748 nm, X_d -10.525 mol/m3 to Fernandez de Labastida & Yaroshchuk 2021 (verdict validated) and rewrites its record byte-identically at 6 figures; (c) Process mode reads it and names the fit; (d) a moved dataset, fit block, base record or hand-edited value refuses Process mode with the remedy, a comment does not, and the remedy works; (e) runCase runs both modes and refuses a missing one; (f) six grammar refusals fire.  NOT CHECKED: that NF270 is this pore (the held-out salts are of the same study), the other three laws on real data, and the thermophysical package, which is not fingerprinted",
-      "seconds": 6.9
+      "claim": "check_fit_then_simulate: OK -- (a) zero-noise data the props bench generated at r_p 0.62 nm, X_d -25 are fitted back to 1e-5 (identifiable, chi2 < 1e-12, validated); (b) the witness membrane24 fits r_p 0.6748 nm, X_d -10.524 mol/m3 to Fernandez de Labastida & Yaroshchuk 2021 (verdict validated) and rewrites its record byte-identically at 6 figures; (c) Process mode reads it and names the fit; (d) a moved dataset, fit block, base record or hand-edited value refuses Process mode with the remedy, a comment does not, and the remedy works; (e) runCase runs both modes and refuses a missing one; (f) six grammar refusals fire.  NOT CHECKED: that NF270 is this pore (the held-out salts are of the same study), the other three laws on real data, and the thermophysical package, which is not fingerprinted",
+      "seconds": 6.5
     },
     "check_fit_verdict_channel": {
       "exit": 0,
@@ -723,12 +723,12 @@
     },
     "check_flash_specification": {
       "exit": 0,
-      "claim": "check_flash_specification: OK -- (P,H) and (P,S) recover T on 7 states of 3 corpus mixtures (flash01 ideal, flash02 NRTL, flash09 SRK; liquid, vapour and 3 two-phase), (P,V/F) and (T,V/F) recover T and P on each two-phase state, worst relative error 1.3e-11 (<= 1e-8); the bubble/dew edge is the flash's (Tb 367.8458 K, Td 374.1877 K, probed at 1e-7); the witness's wet isentropic expansion, throttle, Tsat and Psat match the IF97 steam table; the entropy is the enthalpy's partner (dH = T dS single-phase to 1.1e-07, the ideal mixing entropy exact, benzene's latent T dS/dH within 3.7e-03); 8 refusals by name; the convergence verdict announced; source arm (one flash home).  NOT checked: any measured entropy; the two-phase MIXTURE entropy blend beyond its round trip; a VLLE specification; the units that keep their own search (adiabaticFlash, valve, compressor, turbine).",
-      "seconds": 0.2
+      "claim": "check_flash_specification: OK -- (P,H) and (P,S) recover T on 7 states of 3 corpus mixtures (flash01 ideal, flash02 NRTL, flash09 SRK; liquid, vapour and 3 two-phase), (P,V/F) and (T,V/F) recover T and P on each two-phase state, worst relative error 5.0e-12 (<= 1e-8); the bubble/dew edge is the flash's (Tb 367.8458 K, Td 374.1877 K, probed at 1e-7); the witness's wet isentropic expansion, throttle, Tsat and Psat match the IF97 steam table; the entropy is the enthalpy's partner (dH = T dS single-phase to 1.3e-07, the ideal mixing entropy exact, benzene's latent T dS/dH within 3.4e-03); 8 refusals by name; the convergence verdict announced; source arm (one flash home).  NOT checked: any measured entropy; the two-phase MIXTURE entropy blend beyond its round trip; a VLLE specification; the units that keep their own search (adiabaticFlash, valve, compressor, turbine).",
+      "seconds": 0.9
     },
     "check_floor_scale_ratchet": {
       "exit": 0,
-      "claim": "check_floor_scale_ratchet: OK -- 1087 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 20 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
+      "claim": "check_floor_scale_ratchet: OK -- 1121 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 20 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
       "seconds": 0.3
     },
     "check_forward_order": {
@@ -743,8 +743,8 @@
     },
     "check_future_dates": {
       "exit": 0,
-      "claim": "check_future_dates: OK -- 62518 files, no date after 2026-11-24 outside the 16 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
-      "seconds": 0.9
+      "claim": "check_future_dates: OK -- 63361 files, no date after 2026-11-29 outside the 15 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
+      "seconds": 1.1
     },
     "check_gas_only": {
       "exit": 0,
@@ -753,8 +753,8 @@
     },
     "check_gate_selftest": {
       "exit": 0,
-      "claim": "check_gate_selftest: OK -- every sabotage below was OBSERVED failing its gate, not assumed to.  check_ebullioscopic.py [detection] -> exit 1; check_ebullioscopic.py [vacuity] -> exit 1; check_ice_freezing.py [detection] -> exit 1; check_ion_pins.py [vacuity] -> exit 1; check_glossary_bans.py [detection] -> exit 1; check_lesson_references.py [detection] -> exit 1; check_feature_documented.py [detection] -> exit 1; check_lesson_references.py [vacuity] -> exit 1; check_variant_same_values.py [vacuity] -> exit 1; check_variant_same_values.py [detection] -> exit 1; check_golden_comparator.py [detection] -> exit 1; check_golden_comparator.py [detection] -> exit 1; check_golden_bands.py [detection] -> exit 1; check_golden_bands.py [detection] -> exit 1; check_workspace_truth.py [detection/poisoned-overlay] -> exit 1; check_legacy_schema.py [detection] -> exit 1; check_cosmo_scrub.py [detection] -> exit 1; check_validity_windows.py [detection] -> exit 1; check_retired_names.py [detection] -> exit 1; check_property_route_bench.py [detection] -> exit 1; check_liquid_property_ratchet.py [detection] -> exit 1; check_liquid_property_ratchet.py [detection] -> exit 1; check_vliq_datum.py [detection] -> exit 1; check_source_headers.py [detection] -> exit 1; check_liquid_density_entry_callers.py [detection] -> exit 1; check_density_pilot.py [source/unit-keeps-its-own-number] -> exit 1; check_pure_fluid_phase_asked.py [source/phase-dropped] -> exit 1; check_property_route_bench.py [source/route-relabelled] -> exit 1; check_property_source_witnesses.py [source/site-retagged] -> exit 1; check_lumped_cp_note.py [source/guard-removed] -> exit 1; check_convergence_residual.py [source/acceptance-always-true] -> exit 1; check_model_boundary_ledger.py [source/filter-restored] -> exit 1; check_estimated_species_announced.py [detection] -> exit 1; check_ratebased_segment.py [source/interface-energy-dropped] -> exit 1; check_packing_record.py [source/reads-not-carried-back] -> exit 1; check_packing_record.py [source/range-check-off] -> exit 1; check_packing_record.py [source/estimate-mark-dropped] -> exit 1.  COVERAGE IS 28 of 385 gates, and the other 357 are UNAUDITED -- not implied sound.  Both sabotage kinds are exercised at the DATA tier: an input REMOVED (the check_true_ions shape, where the subject disappears and the gate agrees with nothing) and a value CORRUPTED.  The SOURCE tier (2026-08-14) edits the ENGINE, rebuilds, and requires the gate to fail on the rebuilt binary -- with the build's exit status AND a newer artefact both checked, because a sabotage that does not compile silently tests the previous binary.  THE POOL (C394): 37 arms in 8 worker copies of this tree, 2 of them for the source tier, at most 8 jobs and one build at a time (sync 2 s, arms 404 s, 609 s in all), each covered gate first required to PASS unsabotaged in the pool (28 controls); this tree was never edited and its build never rebuilt, verified by sha256 of the 27 sabotage subjects and every built artefact.  NOT COVERED: the gates not listed, and any defect needing more than a single-substring edit to express.",
-      "seconds": 608.6
+      "claim": "check_gate_selftest: OK -- every sabotage below was OBSERVED failing its gate, not assumed to.  check_ebullioscopic.py [detection] -> exit 1; check_ebullioscopic.py [vacuity] -> exit 1; check_ice_freezing.py [detection] -> exit 1; check_ion_pins.py [vacuity] -> exit 1; check_glossary_bans.py [detection] -> exit 1; check_lesson_references.py [detection] -> exit 1; check_feature_documented.py [detection] -> exit 1; check_lesson_references.py [vacuity] -> exit 1; check_variant_same_values.py [vacuity] -> exit 1; check_variant_same_values.py [detection] -> exit 1; check_golden_comparator.py [detection] -> exit 1; check_golden_comparator.py [detection] -> exit 1; check_golden_bands.py [detection] -> exit 1; check_golden_bands.py [detection] -> exit 1; check_workspace_truth.py [detection/poisoned-overlay] -> exit 1; check_legacy_schema.py [detection] -> exit 1; check_cosmo_scrub.py [detection] -> exit 1; check_validity_windows.py [detection] -> exit 1; check_retired_names.py [detection] -> exit 1; check_property_route_bench.py [detection] -> exit 1; check_liquid_property_ratchet.py [detection] -> exit 1; check_liquid_property_ratchet.py [detection] -> exit 1; check_vliq_datum.py [detection] -> exit 1; check_source_headers.py [detection] -> exit 1; check_liquid_density_entry_callers.py [detection] -> exit 1; check_density_pilot.py [source/unit-keeps-its-own-number] -> exit 1; check_pure_fluid_phase_asked.py [source/phase-dropped] -> exit 1; check_property_route_bench.py [source/route-relabelled] -> exit 1; check_property_source_witnesses.py [source/site-retagged] -> exit 1; check_lumped_cp_note.py [source/guard-removed] -> exit 1; check_convergence_residual.py [source/acceptance-always-true] -> exit 1; check_model_boundary_ledger.py [source/filter-restored] -> exit 1; check_estimated_species_announced.py [detection] -> exit 1; check_ratebased_segment.py [source/interface-energy-dropped] -> exit 1; check_packing_record.py [source/reads-not-carried-back] -> exit 1; check_packing_record.py [source/range-check-off] -> exit 1; check_packing_record.py [source/estimate-mark-dropped] -> exit 1.  COVERAGE IS 28 of 400 gates, and the other 372 are UNAUDITED -- not implied sound.  Both sabotage kinds are exercised at the DATA tier: an input REMOVED (the check_true_ions shape, where the subject disappears and the gate agrees with nothing) and a value CORRUPTED.  The SOURCE tier (2026-08-14) edits the ENGINE, rebuilds, and requires the gate to fail on the rebuilt binary -- with the build's exit status AND a newer artefact both checked, because a sabotage that does not compile silently tests the previous binary.  THE POOL (C394): 37 arms in 8 worker copies of this tree, 2 of them for the source tier, at most 8 jobs and one build at a time (sync 2 s, arms 401 s, 614 s in all), each covered gate first required to PASS unsabotaged in the pool (28 controls); this tree was never edited and its build never rebuilt, verified by sha256 of the 27 sabotage subjects and every built artefact.  NOT COVERED: the gates not listed, and any defect needing more than a single-substring edit to express.",
+      "seconds": 614.0
     },
     "check_gates_judge_tracked": {
       "exit": 0,
@@ -798,8 +798,8 @@
     },
     "check_glossary_bans": {
       "exit": 0,
-      "claim": "check_glossary_bans: OK -- 57431 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 62121 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
-      "seconds": 16.1
+      "claim": "check_glossary_bans: OK -- 58011 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 62813 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
+      "seconds": 19.2
     },
     "check_gmp_layout": {
       "exit": 0,
@@ -808,13 +808,13 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 192512 golden row(s) have a class (condition 4114, count 8317, direct 134033, objective 42844, parameter 752, residual_boundary 86, residual_charge 145, residual_closure 532, residual_energy_closure 33, residual_hx 20, residual_identity 89, residual_ledger 33, residual_mass_abs 107, residual_newton 29, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 619, zero_pressure_drop 10); the 1760 closure-residual row(s) carry the absolute form on disk (86 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (18 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
-      "seconds": 130.0
+      "claim": "check_golden_bands: OK -- all 193916 golden row(s) have a class (condition 4114, count 8318, direct 135403, objective 42844, parameter 752, residual_boundary 86, residual_charge 145, residual_closure 540, residual_energy_closure 34, residual_hx 20, residual_identity 89, residual_identity_books 6, residual_ledger 34, residual_mass_abs 109, residual_newton 29, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 634, zero_pressure_drop 10); the 1778 closure-residual row(s) carry the absolute form on disk (86 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (18 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "seconds": 191.8
     },
     "check_golden_comparator": {
       "exit": 0,
-      "claim": "check_golden_comparator: OK -- bin/curate/within_tol.awk, the one file bin/runTests runs, gives the wanted verdict on 243 table rows: tiny, large and boundary values moved 1e-3 and 1e-6 relative, exact-zero expecteds, sign flips, NaN/inf/non-numbers in the actual (FAIL) and the expected (REFUSED), missing rows, malformed bands, and every class of golden_bands.tsv just inside and just outside its band.  NOT CHECKED: that a golden's band is the right one (check_golden_bands) or that a run's number is right.",
-      "seconds": 0.4
+      "claim": "check_golden_comparator: OK -- bin/curate/within_tol.awk, the one file bin/runTests runs, gives the wanted verdict on 248 table rows: tiny, large and boundary values moved 1e-3 and 1e-6 relative, exact-zero expecteds, sign flips, NaN/inf/non-numbers in the actual (FAIL) and the expected (REFUSED), missing rows, malformed bands, and every class of golden_bands.tsv just inside and just outside its band.  NOT CHECKED: that a golden's band is the right one (check_golden_bands) or that a run's number is right.",
+      "seconds": 0.9
     },
     "check_groups": {
       "exit": 0,
@@ -823,8 +823,8 @@
     },
     "check_gui_static": {
       "exit": 0,
-      "claim": "check_gui_static: OK -- [glob_raw] 20 source file(s) call import.meta.glob; every glob over a non-JavaScript pattern asks for it raw, so rollup receives strings and never tries to parse a .dat as JavaScript.  The probe (the exact construct that blocked three site publishes on 2026-08-31) is still rejected.  NOT CHECKED: this is a SOURCE scan, not a build -- it cannot see any OTHER way to break `vite build`, and it does not run rollup. || [viewport_units] the full-viewport height has ONE home (gui/src/theme-overrides.css: `100vh` with an `@supports (height: 100dvh)` upgrade), 11 site(s) read var(--choupo-vh), and no bare `100vh` remains in gui/src code except a declaration restated in `100dvh` for a document that cannot inherit the variable.  NOT CHECKED: `100vw` (a different defect with a different remedy, and nothing here was changed for it), whether the app actually fits a phone (no script sees a rendered page), and any stylesheet outside gui/src.",
-      "seconds": 0.5
+      "claim": "check_gui_static: OK -- [glob_raw] 20 source file(s) call import.meta.glob; every glob over a non-JavaScript pattern asks for it raw, so rollup receives strings and never tries to parse a .dat as JavaScript.  The probe (the exact construct that blocked three site publishes on 2026-08-31) is still rejected.  NOT CHECKED: this is a SOURCE scan, not a build -- it cannot see any OTHER way to break `vite build`, and it does not run rollup. || [viewport_units] the full-viewport height has ONE home (gui/src/theme-overrides.css: `100vh` with an `@supports (height: 100dvh)` upgrade), 12 site(s) read var(--choupo-vh), and no bare `100vh` remains in gui/src code except a declaration restated in `100dvh` for a document that cannot inherit the variable.  NOT CHECKED: `100vw` (a different defect with a different remedy, and nothing here was changed for it), whether the app actually fits a phone (no script sees a rendered page), and any stylesheet outside gui/src.",
+      "seconds": 0.6
     },
     "check_guide_pdf_fresh": {
       "exit": 0,
@@ -833,8 +833,8 @@
     },
     "check_guides_static": {
       "exit": 0,
-      "claim": "check_guides_static: OK -- [guide_anchors] all 293 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 29 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 59 into per-entry guide, THEORY_DEST 67 into theoryGuide, op:<type> fallback 57 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5189 environment openings across 27 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 1913 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
-      "seconds": 0.3
+      "claim": "check_guides_static: OK -- [guide_anchors] all 301 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 29 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 66 into per-entry guide, THEORY_DEST 68 into theoryGuide, op:<type> fallback 57 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5360 environment openings across 27 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 1983 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
+      "seconds": 0.4
     },
     "check_h_surface": {
       "exit": 0,
@@ -853,8 +853,8 @@
     },
     "check_header_numbers": {
       "exit": 0,
-      "claim": "check_header_numbers: OK -- 27 marked header number(s) agree with their golden rows; suspect header numbers 1560 in 302 case(s) held at the pinned debt (may only shrink)",
-      "seconds": 3.3
+      "claim": "check_header_numbers: OK -- 27 marked header number(s) agree with their golden rows; suspect header numbers 1569 in 303 case(s) held at the pinned debt (may only shrink)",
+      "seconds": 3.5
     },
     "check_heavy_water": {
       "exit": 0,
@@ -933,7 +933,7 @@
     },
     "check_ion_pins": {
       "exit": 0,
-      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1804 component record(s) scanned (data/standards/components + every tutorial constant/components) the 53 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
+      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1868 component record(s) scanned (data/standards/components + every tutorial constant/components) the 56 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
       "seconds": 0.2
     },
     "check_iteration_budgets": {
@@ -963,8 +963,8 @@
     },
     "check_layering": {
       "exit": 0,
-      "claim": "check_layering: OK -- 82 subsystem edge(s) measured across all 16 declared subsystems.",
-      "seconds": 0.1
+      "claim": "check_layering: OK -- 84 subsystem edge(s) measured across all 16 declared subsystems.",
+      "seconds": 0.2
     },
     "check_ldlt_inertia": {
       "exit": 0,
@@ -983,32 +983,32 @@
     },
     "check_lesson_absence_claims": {
       "exit": 0,
-      "claim": "check_lesson_absence_claims: OK 13 absence claim(s) held by 17 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 820 unclassified sentence(s) in 169 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
-      "seconds": 1.8
+      "claim": "check_lesson_absence_claims: OK 14 absence claim(s) held by 18 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 811 unclassified sentence(s) in 171 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
+      "seconds": 1.9
     },
     "check_lesson_knob_domains": {
       "exit": 0,
-      "claim": "check_lesson_knob_domains: OK 17 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 217 undeclared knob(s) in 56 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
+      "claim": "check_lesson_knob_domains: OK 57 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 220 undeclared knob(s) in 57 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
       "seconds": 0.3
     },
     "check_lesson_prose_citations": {
       "exit": 0,
-      "claim": "check_lesson_prose_citations: OK 460 unmanaged prose citation(s) in 84 file(s), each file at its pin (ratchet: may only fall); 527 managed citation(s) are kept by repoint_lesson_citations.  NOT checked here: whether a managed one is current (repoint --check) or true (the lesson tests).",
-      "seconds": 1.4
+      "claim": "check_lesson_prose_citations: OK 453 unmanaged prose citation(s) in 82 file(s), each file at its pin (ratchet: may only fall); 635 managed citation(s) are kept by repoint_lesson_citations.  NOT checked here: whether a managed one is current (repoint --check) or true (the lesson tests).",
+      "seconds": 1.7
     },
     "check_lesson_references": {
       "exit": 0,
-      "claim": "check_lesson_references: OK -- 85 of 100 mounted EduTool pages carry references, 340 entries (183 with a DOI); verified by crossref 164, pdf 69, catalogue 75, official 30; every entry records how, where and when, no lesson repeats a work, a DOI reads the same on every page, and every listed page draws its block.  WHAT THIS DOES NOT CHECK: it is network-free, so it holds that a verification was RECORDED, never that it was true -- re-resolving a DOI or reopening a PDF is the evidence string's to start.",
+      "claim": "check_lesson_references: OK -- 95 of 112 mounted EduTool pages carry references, 388 entries (221 with a DOI); verified by crossref 200, pdf 75, catalogue 79, official 32; every entry records how, where and when, no lesson repeats a work, a DOI reads the same on every page, and every listed page draws its block.  WHAT THIS DOES NOT CHECK: it is network-free, so it holds that a verification was RECORDED, never that it was true -- re-resolving a DOI or reopening a PDF is the evidence string's to start.",
       "seconds": 0.0
     },
     "check_lesson_symbols": {
       "exit": 0,
-      "claim": "check_lesson_symbols: OK -- 98 of 98 lesson module(s) gloss every symbol their 867 LaTeX equation(s) use; 0 are NAMED as unglossed in the debt registry (0 symbol(s) outstanding across them) and none may grow a new one.  The symbols are READ FROM THE LaTeX, not guessed from running text: `\\text{}` is prose and is not scanned, `\\ce{}` is a substance and is not scanned, and every other command must be one of the 123 enumerated operators, 43 symbol commands or 11 accents -- an unknown one REFUSES rather than being classed either way.  THE DOMAIN, because '98 of 98' reads as complete and is not: this is every module whose steps reach the SHARED step renderer, and a live EduTool that draws its own equation block instead is outside it -- how many, and which, is check_edutool_form's OK line, where the fact is derived rather than restated here.  WHAT THIS DOES NOT CHECK, and it is the half that matters: whether a definition is CORRECT, whether it is useful, or whether the symbol needed one -- 'X  the reflux ratio' in the drying lesson would pass here and be nonsense on the page.  Nor whether the EQUATION is right; that it PARSES is gui/tests/lessonTex.test.ts, that it is TRUE is a reader.",
+      "claim": "check_lesson_symbols: OK -- 108 of 108 lesson module(s) gloss every symbol their 970 LaTeX equation(s) use; 0 are NAMED as unglossed in the debt registry (0 symbol(s) outstanding across them) and none may grow a new one.  The symbols are READ FROM THE LaTeX, not guessed from running text: `\\text{}` is prose and is not scanned, `\\ce{}` is a substance and is not scanned, and every other command must be one of the 123 enumerated operators, 43 symbol commands or 11 accents -- an unknown one REFUSES rather than being classed either way.  THE DOMAIN, because '108 of 108' reads as complete and is not: this is every module whose steps reach the SHARED step renderer, and a live EduTool that draws its own equation block instead is outside it -- how many, and which, is check_edutool_form's OK line, where the fact is derived rather than restated here.  WHAT THIS DOES NOT CHECK, and it is the half that matters: whether a definition is CORRECT, whether it is useful, or whether the symbol needed one -- 'X  the reflux ratio' in the drying lesson would pass here and be nonsense on the page.  Nor whether the EQUATION is right; that it PARSES is gui/tests/lessonTex.test.ts, that it is TRUE is a reader.",
       "seconds": 0.1
     },
     "check_lesson_typed_numbers": {
       "exit": 0,
-      "claim": "check_lesson_typed_numbers: OK 52 typed number(s) equal their golden row to half a unit of the last digit; 0 unregistered candidate(s) in 0 file(s) each at its pin (ratchet: may only fall, a fall may be DRIFT).  NOT checked: a number derived from several rows, a literal that already differs from every row, a case a lesson does not name.",
+      "claim": "check_lesson_typed_numbers: OK 59 typed number(s) equal their golden row to half a unit of the last digit; 0 unregistered candidate(s) in 0 file(s) each at its pin (ratchet: may only fall, a fall may be DRIFT).  NOT checked: a number derived from several rows, a literal that already differs from every row, a case a lesson does not name.",
       "seconds": 0.5
     },
     "check_lhhw_detailed_balance": {
@@ -1033,7 +1033,7 @@
     },
     "check_liquid_property_ratchet": {
       "exit": 0,
-      "claim": "check_liquid_property_ratchet: OK -- 557 files of src/unitOperations and src/postProcessing hold 3 raw liquid-property site(s) (vliq 0, direct 0, phaseVariable 0, literal 2, keyRead 1, conversion 0), each within its pin; none new; the two door reviews' 38 probe lines all caught (direct and phaseVariable per statement).  NOT CHECKED: a value built from a non-literal term under a name that says no property (a variable read under an unrelated key, a constant spelled otherwise in another header), a brine density outside 997-1030 under a name that says no sea/brine, a conversion line that names no volume or flow, the kernel itself under src/thermo/ (propertyOps IS scanned since C402); a duty line that carries none of the exempt markers is counted although false (none today); the exemptions are listed in FALSE_POSITIVES; a phase-variable density call guarded by if/else rather than a ternary would be counted too (none today).",
+      "claim": "check_liquid_property_ratchet: OK -- 563 files of src/unitOperations and src/postProcessing hold 3 raw liquid-property site(s) (vliq 0, direct 0, phaseVariable 0, literal 2, keyRead 1, conversion 0), each within its pin; none new; the two door reviews' 38 probe lines all caught (direct and phaseVariable per statement).  NOT CHECKED: a value built from a non-literal term under a name that says no property (a variable read under an unrelated key, a constant spelled otherwise in another header), a brine density outside 997-1030 under a name that says no sea/brine, a conversion line that names no volume or flow, the kernel itself under src/thermo/ (propertyOps IS scanned since C402); a duty line that carries none of the exempt markers is counted although false (none today); the exemptions are listed in FALSE_POSITIVES; a phase-variable density call guarded by if/else rather than a ternary would be counted too (none today).",
       "seconds": 4.1
     },
     "check_lithium_routes": {
@@ -1148,12 +1148,12 @@
     },
     "check_no_symlinks": {
       "exit": 0,
-      "claim": "check_no_symlinks: OK -- 47863 tracked entries under data/, none is a symlink (mode 120000).  NOT CHECKED: untracked links, links outside data/, the gitignored data/local tier.",
+      "claim": "check_no_symlinks: OK -- 48079 tracked entries under data/, none is a symlink (mode 120000).  NOT CHECKED: untracked links, links outside data/, the gitignored data/local tier.",
       "seconds": 0.1
     },
     "check_no_unit_chemistry": {
       "exit": 0,
-      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 65 case(s) declare an aqueous activity model, all implemented; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
+      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 66 case(s) declare an aqueous activity model, all implemented; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
       "seconds": 1.4
     },
     "check_ode_block_structure": {
@@ -1173,18 +1173,18 @@
     },
     "check_optimiser_converged": {
       "exit": 0,
-      "claim": "check_optimiser_converged: OK -- an unconverged simulation is a FAILED evaluation, never an objective: on cavett01 copies whose recycle stops at recycleMaxIter 2, nelderMead (23 evaluations FAILED by name), sqp (2 evaluations FAILED by name), integer (69 evaluations FAILED by name) each refuse by name and print no optimum; with recycleMaxIter 8 the Nelder-Mead search counts 3 of 8 evaluations failed (did not converge), reports a finite best and replays a converged recycle; the converging copy prints no FAILED line and ends 'status: converged' (held); 0 designSpec start(s) checked against the case's own value (none restates it, none is claimed equal while it differs); 4 `simulator_(` call site(s) read the verdict through simulationFailure() before the result is read.  NOT covered: the sweep, gridSweep and designSpec drivers; whether a corpus optimisation SHOULD converge; the choupoCtrl functor.",
-      "seconds": 28.2
+      "claim": "check_optimiser_converged: OK -- an unconverged simulation is a FAILED evaluation, never an objective: on cavett01 copies whose recycle stops at recycleMaxIter 2, nelderMead (23 evaluations FAILED by name), sqp (2 evaluations FAILED by name), integer (69 evaluations FAILED by name) each refuse by name and print no optimum; with recycleMaxIter 8 the Nelder-Mead search counts 3 of 8 evaluations failed (did not converge), reports a finite best and replays a converged recycle; the converging copy prints no FAILED line and ends 'status: converged' (held); 0 designSpec start(s) checked against the case's own value (none restates it, none is claimed equal while it differs); 8 `simulator_(` call site(s) read the verdict through simulationFailure() before the result is read.  NOT covered: the sweep, gridSweep and designSpec drivers; whether a corpus optimisation SHOULD converge; the choupoCtrl functor.",
+      "seconds": 29.9
     },
     "check_origin_census": {
       "exit": 0,
-      "claim": "check_origin_census: OK -- recounted at BOTH depths over 4048 file(s) carrying a `provenance {}`: 2379 origin declaration(s) as direct children and 6519 nested one level deeper in per-value blocks (8898 total; the largest are literature 4772, estimated 414, fitted 395, predictive 340), and the five-axes record states exactly those numbers.  The record had this size wrong twice, each time by counting at one depth, and its own lesson is that praising a form and never reading its values is how a census misses the population it was written to find.  NOT DONE HERE: the migration itself -- whether `predictive` and `estimated` may collapse into one word is a scientific classification the contract and `core/Origin.H` disagree about, and is reserved; nor is any individual mark judged RIGHT for its value; nor is data/local/ or the groupEstimative lake read.",
+      "claim": "check_origin_census: OK -- recounted at BOTH depths over 4256 file(s) carrying a `provenance {}`: 2379 origin declaration(s) as direct children and 7053 nested one level deeper in per-value blocks (9432 total; the largest are literature 5036, definition 609, estimated 414, fitted 395), and the five-axes record states exactly those numbers.  The record had this size wrong twice, each time by counting at one depth, and its own lesson is that praising a form and never reading its values is how a census misses the population it was written to find.  NOT DONE HERE: the migration itself -- whether `predictive` and `estimated` may collapse into one word is a scientific classification the contract and `core/Origin.H` disagree about, and is reserved; nor is any individual mark judged RIGHT for its value; nor is data/local/ or the groupEstimative lake read.",
       "seconds": 1.7
     },
     "check_origin_vocabulary": {
       "exit": 0,
-      "claim": "check_origin_vocabulary: OK -- 218 `origin <word>;` forms in 101 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
-      "seconds": 1.2
+      "claim": "check_origin_vocabulary: OK -- 219 `origin <word>;` forms in 102 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
+      "seconds": 1.4
     },
     "check_overlay_aad_pinned": {
       "exit": 0,
@@ -1208,8 +1208,8 @@
     },
     "check_pair_names": {
       "exit": 0,
-      "claim": "check_pair_names: OK -- 696 component stems (2 named debt), 1957 symmetric pair files (NRTL 793, UNIQUAC 374, Wilson 790) in byte order over existing components, each declaring its directory's model, a pair-case record naming a case of its pair, 2276 fittedInCase paths resolve, no case-insensitive collisions.  NOT APPLIED: Henry, Pitzer, EdwardsPitzer, eNRTL, UNIFAC, SRK, adsorption, solution.",
-      "seconds": 0.4
+      "claim": "check_pair_names: OK -- 656 component stems (2 named debt), 1957 symmetric pair files (NRTL 793, UNIQUAC 374, Wilson 790) in byte order over existing components, each declaring its directory's model, a pair-case record naming a case of its pair, 2278 fittedInCase paths resolve, no case-insensitive collisions.  NOT APPLIED: Henry, Pitzer, EdwardsPitzer, eNRTL, UNIFAC, SRK, adsorption, solution.",
+      "seconds": 0.2
     },
     "check_panel": {
       "exit": 0,
@@ -1293,8 +1293,8 @@
     },
     "check_pore_solver": {
       "exit": 0,
-      "claim": "check_pore_solver: OK -- the probe (compiled here) converges to the ambipolar analytic limit at observed order 1.97-2.00 on the uniform grid and 1.99-2.00 on the face-graded one (whose error is 1.5-2.1x the uniform grid's at 100 intervals -- why uniform stays the default), to 1e-8 at 1600 intervals and to 1e-10 on every grid at Peclet 440; a stiff pore (migration 2.89e+05 x its net flux) shows Richardson order 2.00-2.01 with ||F||, flux constancy, zero current and electroneutrality at machine level; the ANALYTIC Jacobian matches finite differences within 4.5e-08 of its row on 50 random states of five problems, with exactly 0 off the bands; three stations with the wall and the water flux folded in reproduce the interface balance, the closure and the wall electroneutrality recomputed here within 3.3e-16 and the finite-difference Newton's answer; 56/56 sweep problems from a crude seed converge (14 by continuation); a warm start reproduces a cold solve; the SOLUTION-ADAPTIVE grid (C144) settles strictly ordered, carries its grid to a warm start, leaves 0.76-0.76x the uniform grid's error on an interior front at 50/100/200 intervals (a margin, not an order: why uniform stays the default) and 0.81-0.93x on the ambipolar limit, exact at Peclet 440; 4 probe refusals fire.  The witness's four units announce method, nodes, iterations, residual, the structure and the analytic Jacobian, and teach the pair (NaCl R_obs 0.4973 with the pore's own permeate, 0.3080 with the B_s wall; MgSO4 equal to 1e-5); END TO END the engine matches the analytic limit within 3.9e-08 at every station of an uncharged Born-free variant; membrane10/11 run the DEFAULT solved pore, say so on every unit and reproduce 82 golden rows to 1e-10; the witness on `grid adaptive;` announces it, settles on every station and agrees with the uniform run within 6.8e-11; 12 refusals fire by name, the retired closed form among them.  NOT CHECKED here: NanoFiltran (held by check_nanofiltran_reference), the batch diafilter under the solved pore, whether a case's grid is enough, wall-clock speed.",
-      "seconds": 20.6
+      "claim": "check_pore_solver: OK -- the probe (compiled here) converges to the ambipolar analytic limit at observed order 1.97-2.00 on the uniform grid and 1.99-2.00 on the face-graded one (whose error is 1.5-2.1x the uniform grid's at 100 intervals -- why uniform stays the default), to 1e-8 at 1600 intervals and to 1e-10 on every grid at Peclet 440; a stiff pore (migration 2.89e+05 x its net flux) shows Richardson order 2.00-2.01 with ||F||, flux constancy, zero current and electroneutrality at machine level; the ANALYTIC Jacobian matches finite differences within 4.5e-08 of its row on 50 random states of five problems, with exactly 0 off the bands; three stations with the wall and the water flux folded in reproduce the interface balance, the closure and the wall electroneutrality recomputed here within 3.3e-16 and the finite-difference Newton's answer; 56/56 sweep problems from a crude seed converge (14 by continuation); a warm start reproduces a cold solve; the SOLUTION-ADAPTIVE grid (C144) settles strictly ordered, carries its grid to a warm start, leaves 0.76-0.76x the uniform grid's error on an interior front at 50/100/200 intervals (a margin, not an order: why uniform stays the default) and 0.81-0.93x on the ambipolar limit, exact at Peclet 440; 4 probe refusals fire.  The witness's four units announce method, nodes, iterations, residual, the structure and the analytic Jacobian, and teach the pair (NaCl R_obs 0.4978 with the pore's own permeate, 0.3090 with the B_s wall; MgSO4 equal to 1e-5); END TO END the engine matches the analytic limit within 3.9e-08 at every station of an uncharged Born-free variant; membrane10/11 run the DEFAULT solved pore, say so on every unit and reproduce 92 golden rows to 1e-10; the witness on `grid adaptive;` announces it, settles on every station and agrees with the uniform run within 6.8e-11; 12 refusals fire by name, the retired closed form among them.  NOT CHECKED here: NanoFiltran (held by check_nanofiltran_reference), the batch diafilter under the solved pore, whether a case's grid is enough, wall-clock speed.",
+      "seconds": 17.0
     },
     "check_positivity_mask": {
       "exit": 0,
@@ -1323,8 +1323,8 @@
     },
     "check_pressure_si": {
       "exit": 0,
-      "claim": "check_pressure_si: OK -- 429 files of src/unitOperations, src/dynamicDriver, src/applications, src/postProcessing: no pressure-named operand is multiplied by 1e5 and no pressure member is documented in bar; both rules caught all their probe lines.  NOT CHECKED: a rescaling by a named constant, a pressure under a name that does not start with P, and whether a number that is only compared is in the right unit.",
-      "seconds": 0.3
+      "claim": "check_pressure_si: OK -- 437 files of src/unitOperations, src/dynamicDriver, src/applications, src/postProcessing: no pressure-named operand is multiplied by 1e5 and no pressure member is documented in bar; both rules caught all their probe lines.  NOT CHECKED: a rescaling by a named constant, a pressure under a name that does not start with P, and whether a number that is only compared is in the right unit.",
+      "seconds": 0.4
     },
     "check_problem_divergence": {
       "exit": 0,
@@ -1363,18 +1363,18 @@
     },
     "check_props_order": {
       "exit": 0,
-      "claim": "check_props_order: OK -- 57 registered op types each carry a file-traffic row; 57 guarded writes in their sources match a write slot; the GUI's published copy (gui/schemas/propsFileTraffic.json) is the engine's table and no op schema keeps its own writes; 57 op schemas' x-choupo data match the table; 195 corpus propsDicts in declared order (194 pass; 1 declaring a process-run input refuse, on a copy without run outputs, naming the Flowsheet run); a read of a later write, by path, default path, membrane name and by construction, refuses with the remedy and the right order passes; ctrl17's absent trajectory refuses before operation [0] naming the Flowsheet run, and four writtenBy misdeclarations refuse.  NOT checked: that the table lists every key an op reads (no single home for reads), computed paths, registry reads other than membranes, the package",
-      "seconds": 3.1
+      "claim": "check_props_order: OK -- 57 registered op types each carry a file-traffic row; 57 guarded writes in their sources match a write slot; the GUI's published copy (gui/schemas/propsFileTraffic.json) is the engine's table and no op schema keeps its own writes; 57 op schemas' x-choupo data match the table; 196 corpus propsDicts in declared order (195 pass; 1 declaring a process-run input refuse, on a copy without run outputs, naming the Flowsheet run); a read of a later write, by path, default path, membrane name and by construction, refuses with the remedy and the right order passes; ctrl17's absent trajectory refuses before operation [0] naming the Flowsheet run, and four writtenBy misdeclarations refuse.  NOT checked: that the table lists every key an op reads (no single home for reads), computed paths, registry reads other than membranes, the package",
+      "seconds": 2.5
     },
     "check_provenance_home": {
       "exit": 0,
-      "claim": "check_provenance_home: OK -- 3500 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
-      "seconds": 2.7
+      "claim": "check_provenance_home: OK -- 3564 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
+      "seconds": 3.3
     },
     "check_psat_continuity": {
       "exit": 0,
-      "claim": "check_psat_continuity: OK -- Psat(T) is finite, positive and strictly increasing on [50 K, 1.5 Tc] for 12 components over the three models (Antoine: benzene, toluene, water; Ambrose-Walton: three records; Wagner: heavyWater and two fixtures); d ln Psat/dT is continuous across Tmin and Tc to 1e-6; inside the window the entry point equals the model's own formula bit for bit; water's saturation pressure is continuous across both IF97 window edges to 1e-9; the continuation is announced once per side.  NOT covered: that a continuation is a physical vapour pressure, water H(vf), the z = 0.999 pure-fluid wall, direct p_sat calls in ThermoPackage.cpp, phi_sat near 0.99 Tc, the flash.",
-      "seconds": 0.9
+      "claim": "check_psat_continuity: OK -- Psat(T) is finite, positive and strictly increasing on [50 K, 1.5 Tc] for 12 components over the three models (Antoine: benzene, toluene; Ambrose-Walton: three records; Wagner: heavyWater, water (IAPWS, its kink above its own reducing T pinned below 1e-2) and two fixtures); d ln Psat/dT is continuous across Tmin and Tc to 1e-6; inside the window the entry point equals the model's own formula bit for bit; water's saturation pressure is continuous across both IF97 window edges to 1e-9; the continuation is announced once per side.  NOT covered: that a continuation is a physical vapour pressure, water H(vf), the z = 0.999 pure-fluid wall, direct p_sat calls in ThermoPackage.cpp, phi_sat near 0.99 Tc, the flash.",
+      "seconds": 1.4
     },
     "check_psat_range": {
       "exit": 0,
@@ -1443,8 +1443,8 @@
     },
     "check_readme_numbers": {
       "exit": 0,
-      "claim": "check_readme_numbers: OK -- 499 marked README number(s) in 44 case(s) agree with their golden rows at the precision written",
-      "seconds": 0.1
+      "claim": "check_readme_numbers: OK -- 524 marked README number(s) in 48 case(s) agree with their golden rows at the precision written",
+      "seconds": 0.2
     },
     "check_record_form": {
       "exit": 0,
@@ -1453,8 +1453,8 @@
     },
     "check_record_law_pins": {
       "exit": 0,
-      "claim": "check_record_law_pins: OK -- a pinned record law gives every number the same law gives when preferred, in 14 arms: the five formulations and the paths a pin takes (gammaPhi benzene.vaporPressure: pinned = preferred over 177 numbers, 113 moved by the law; gammaPhi benzene.liquidHeatCapacity: pinned = preferred over 177 numbers, 6 moved by the law; diluteSolution water.vaporPressure: pinned = preferred over 60 numbers, 29 moved by the law; electrolyteGammaPhi water.vaporPressure: pinned = preferred over 105 numbers, 44 moved by the law; electrolyteGammaPhi reactive ethanol.vaporPressure: pinned = preferred over 84 numbers, 8 moved by the law; electrolyteGammaPhi reactive water.liquidHeatCapacity: pinned = preferred over 84 numbers, 6 moved by the law; gammaGamma compA.vaporPressure: pinned = preferred over 65 numbers, 27 moved by the law; phiPhi propane.vaporPressure: pinned = preferred over 63 numbers, 0 moved by the law (the property does not enter this result); SL-05 ideal-gas law isopropanol.idealGasHeatCapacity: pinned = preferred over 631 numbers, 524 moved by the law; solid sucrose.solidHeatCapacity: pinned = preferred over 198 numbers, 32 moved by the law; transport water.liquidViscosity: pinned = preferred over 82 numbers, 3 moved by the law; variant benzene.vaporPressure: pinned = preferred over 11 numbers, 5 moved by the law; sector dictionary CH4.idealGasHeatCapacity: pinned = preferred over 20 numbers, 15 moved by the law; speciate solvent leg water.vaporPressure: pinned = preferred over 103 numbers, 28 moved by the law; the record grammar refuses a `domain`, by name).  NOT CHECKED: whether either law is right; the time-integrated binaries.",
-      "seconds": 5.7
+      "claim": "check_record_law_pins: OK -- a pinned record law gives every number the same law gives when preferred, in 14 arms: the five formulations and the paths a pin takes (gammaPhi benzene.vaporPressure: pinned = preferred over 177 numbers, 113 moved by the law; gammaPhi benzene.liquidHeatCapacity: pinned = preferred over 177 numbers, 6 moved by the law; diluteSolution water.vaporPressure: pinned = preferred over 60 numbers, 29 moved by the law; electrolyteGammaPhi water.vaporPressure: pinned = preferred over 105 numbers, 44 moved by the law; electrolyteGammaPhi reactive ethanol.vaporPressure: pinned = preferred over 84 numbers, 8 moved by the law; electrolyteGammaPhi reactive water.liquidHeatCapacity: pinned = preferred over 84 numbers, 6 moved by the law; gammaGamma compA.vaporPressure: pinned = preferred over 65 numbers, 27 moved by the law; phiPhi propane.vaporPressure: pinned = preferred over 63 numbers, 0 moved by the law (the property does not enter this result); SL-05 ideal-gas law isopropanol.idealGasHeatCapacity: pinned = preferred over 635 numbers, 524 moved by the law; solid sucrose.solidHeatCapacity: pinned = preferred over 198 numbers, 32 moved by the law; transport water.liquidViscosity: pinned = preferred over 82 numbers, 3 moved by the law; variant benzene.vaporPressure: pinned = preferred over 11 numbers, 5 moved by the law; sector dictionary CH4.idealGasHeatCapacity: pinned = preferred over 20 numbers, 14 moved by the law; speciate solvent leg water.vaporPressure: pinned = preferred over 103 numbers, 28 moved by the law; the record grammar refuses a `domain`, by name).  NOT CHECKED: whether either law is right; the time-integrated binaries.",
+      "seconds": 4.8
     },
     "check_record_law_values": {
       "exit": 0,
@@ -1468,7 +1468,7 @@
     },
     "check_record_self_consistency": {
       "exit": 0,
-      "claim": "check_record_self_consistency: OK -- 3 record(s) ship a permeability set and every one declares its provenance (a fitted set must also name the case it was fitted against).  0 of 35 asset record(s) state header values this gate can compare, and every one agrees with what is shipped within 3x, except 0 pinned contradiction(s) awaiting a ruling.  The other 35 document no comparable number, so they are UNCHECKED, not clean.  The gate reports a disagreement; it does not choose which side is right.",
+      "claim": "check_record_self_consistency: OK -- 3 record(s) ship a permeability set and every one declares its provenance (a fitted set must also name the case it was fitted against).  0 of 40 asset record(s) state header values this gate can compare, and every one agrees with what is shipped within 3x, except 0 pinned contradiction(s) awaiting a ruling.  The other 40 document no comparable number, so they are UNCHECKED, not clean.  The gate reports a disagreement; it does not choose which side is right.",
       "seconds": 0.0
     },
     "check_recycle_acceleration": {
@@ -1548,8 +1548,8 @@
     },
     "check_rrho_thermo": {
       "exit": 0,
-      "claim": "check_rrho_thermo: OK  (a) 6 validation species, S298 within 1 J/(mol K) and Cp within tolerance [SKIPPED: H2O]; (b) 9 records equal the tool's output; (c) anchors and fits held; (d) one home; (e) 1 component record(s) carry the tool's blocks",
-      "seconds": 1.6
+      "claim": "check_rrho_thermo: OK  (a) 7 validation species, S298 within 1 J/(mol K) and Cp within tolerance; (b) 9 records equal the tool's output; (c) anchors and fits held; (d) one home; (e) 1 component record(s) carry the tool's blocks",
+      "seconds": 2.5
     },
     "check_rules_of_thumb": {
       "exit": 0,
@@ -1563,13 +1563,13 @@
     },
     "check_scan_roots": {
       "exit": 0,
-      "claim": "check_scan_roots: OK -- 69 of 385 gates carry a walk the plan cannot see, each pinned by name in debt_registry.SCAN_ROOTS_UNRESOLVED, and none was added.  NOT checked: whether a declared SCAN_ROOTS is complete, or walks inside an imported helper.",
-      "seconds": 2.7
+      "claim": "check_scan_roots: OK -- 67 of 400 gates carry a walk the plan cannot see, each pinned by name in debt_registry.SCAN_ROOTS_UNRESOLVED, and none was added.  NOT checked: whether a declared SCAN_ROOTS is complete, or walks inside an imported helper.",
+      "seconds": 51.4
     },
     "check_schema_coverage": {
       "exit": 0,
-      "claim": "check_schema_coverage: OK -- every one of the 118 registered operations carries a schema (115 exercised by the corpus over 1776 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
-      "seconds": 88.0
+      "claim": "check_schema_coverage: OK -- every one of the 126 registered operations carries a schema (119 exercised by the corpus over 1824 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
+      "seconds": 64.4
     },
     "check_sdem": {
       "exit": 0,
@@ -1578,8 +1578,8 @@
     },
     "check_seal_drift": {
       "exit": 0,
-      "claim": "check_seal_drift: OK -- 1529 sealed manifest(s) and 6480 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (1944 record(s), 859 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
-      "seconds": 22.7
+      "claim": "check_seal_drift: OK -- 1543 sealed manifest(s) and 6560 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2035 record(s), 901 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
+      "seconds": 47.4
     },
     "check_seal_growth": {
       "exit": 0,
@@ -1668,8 +1668,8 @@
     },
     "check_source_licence": {
       "exit": 0,
-      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5079 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 1 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 9898 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5080 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3214 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 18000 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 63 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
-      "seconds": 11.7
+      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5294 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 1 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 10248 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5295 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3316 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 18655 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
+      "seconds": 12.2
     },
     "check_species_c373": {
       "exit": 0,
@@ -1723,8 +1723,8 @@
     },
     "check_stagek_continuity": {
       "exit": 0,
-      "claim": "check_stagek_continuity: OK -- stageK's KNOWN_STEP in T is pinned two-sided at 2 stripper01 tray liquids (worst relative step over 1e-6 K: 5.07e-01, 4.15e-02; DEV.md 4c C245 slice 3), the same (T, z) gives bit-identical K, no K is infinite or NaN; NOT checked: a heeled mixture (stripper02's H2S)",
-      "seconds": 4.6
+      "claim": "check_stagek_continuity: OK -- stageK's KNOWN_STEP in T is pinned two-sided at 2 stripper01 tray liquids (worst relative step over 1e-6 K: 5.07e-01, 4.70e-02; DEV.md 4c C245 slice 3), the same (T, z) gives bit-identical K, no K is infinite or NaN; NOT checked: a heeled mixture (stripper02's H2S)",
+      "seconds": 3.4
     },
     "check_standards_write_guard": {
       "exit": 0,
@@ -1758,8 +1758,8 @@
     },
     "check_swro_plant": {
       "exit": 0,
-      "claim": "check_swro_plant: OK -- on swro01_campoDalias the product is 98668.7 m3/day (the PDF's 98 664), the first pass recovers 47.20 % (47.2) and the second 87.0 % (84-90), the recycle is what the second pass did not permeate, the plant's mass closes and the exchanger balances, the product holds 2.0 mg/L TDS (1.0716 x NaCl-eq) and 0.043 mg/L boron against < 400 and < 0.5, all recomputed from stream masses; the feed is Table 2's twelve ions in osmotic NaCl equivalence and 5.3 mg/L boron; the boron tests are the PDF's (91 % at pH 8, 95 % at pH 10), each module splits boron into acid and borate at its DECLARED pH, the derived pair reproduces the test at the test's pH, relabelling the test's pH moves the acid rejection and not the effective one at the test, and a second pass declared at pH 9 raises the product's boron (the pH couples; the old pinned limitation is gone); 4 fixtures refuse by name (a boron solute with no rejection, a record with no boron test, 30 bays in a 22-bay car park, `at` on an east side); the layout's 59 footprints overlap nowhere and stand inside the fence, none of 5 roads crosses one, the gate opens on the north line and the three boundary pipes cross at published points on the fence labelled `(not drawn)`, each tank's box holds its sized volume.  THE PLANT IS 6 TRAINS (the PDF's six skids of 16 442 m3/d): every pump, exchanger and bank family has one item per train, the per-train flows, shaft powers, vessels, membrane area and devices times 6 reproduce the plant's, and the specific shaft energy is 2.810 kWh/m3; the pump counts are ceil(flow per train / the declared largest pump) from the stream masses (HP 1, booster 1, second pass 1 per train, intake station 3, plus declared spares); each train's exchanger array is 6 devices inside the Q650's 250-650 gpm window and under 83 bar; the 18 vessel banks' length, racks, rack envelope, loading clearance and plan box are recomputed from the dicts; 42 bank, pump and array items stand in the 4 rooms of the RO building; 6 more fixtures refuse by name (a pump with no rating, one too small for its train, a bank with no rack size, vessels the trains cannot share, an exchanger above its pressure rating, per-train sizing with no trains declared).  NOT CHECKED: that any number is the real plant's (the PDF is a manufacturer's claim at assumed test conditions; every pump, vessel and rack number not read from a page is ASSUMED and says so), the layout against any code or the real site, the first law, and boron's pH computed from the carbonate system (Stage 2: the pH is a declared label).  THE HEADERS (C199): the 54 header items (feed, brine and permeate of three banks, six trains) have their required bore, nominal bore, velocity inside the declared window, Reynolds number, Churchill friction factor and pressure drop per metre recomputed from the dicts and the stream masses (the density is the package's, range-checked only); 4 more fixtures refuse by name (no velocity window, no bore that fits, a window above the nearest bore, no viscosity).  NOT CHECKED: that the window or the list of bores is a standard's (both are the case's, assumed), the header's length, fittings and wall.",
-      "seconds": 4.2
+      "claim": "check_swro_plant: OK -- on swro01_campoDalias the product is 98643.7 m3/day (the PDF's 98 664), the first pass recovers 47.21 % (47.2) and the second 86.5 % (84-90), the recycle is what the second pass did not permeate, the plant's mass closes and the exchanger balances, the product holds 2.0 mg/L TDS (1.0716 x NaCl-eq) and 0.042 mg/L boron against < 400 and < 0.5, all recomputed from stream masses; the feed is Table 2's twelve ions in osmotic NaCl equivalence and 5.3 mg/L boron; the boron tests are the PDF's (91 % at pH 8, 95 % at pH 10), each module splits boron into acid and borate at its DECLARED pH, the derived pair reproduces the test at the test's pH, relabelling the test's pH moves the acid rejection and not the effective one at the test, and a second pass declared at pH 9 raises the product's boron (the pH couples; the old pinned limitation is gone); 4 fixtures refuse by name (a boron solute with no rejection, a record with no boron test, 30 bays in a 22-bay car park, `at` on an east side); the layout's 59 footprints overlap nowhere and stand inside the fence, none of 5 roads crosses one, the gate opens on the north line and the three boundary pipes cross at published points on the fence labelled `(not drawn)`, each tank's box holds its sized volume.  THE PLANT IS 6 TRAINS (the PDF's six skids of 16 442 m3/d): every pump, exchanger and bank family has one item per train, the per-train flows, shaft powers, vessels, membrane area and devices times 6 reproduce the plant's, and the specific shaft energy is 2.798 kWh/m3; the pump counts are ceil(flow per train / the declared largest pump) from the stream masses (HP 1, booster 1, second pass 1 per train, intake station 3, plus declared spares); each train's exchanger array is 7 devices inside the Q650's 250-650 gpm window and under 83 bar; the 18 vessel banks' length, racks, rack envelope, loading clearance and plan box are recomputed from the dicts; 42 bank, pump and array items stand in the 4 rooms of the RO building; 6 more fixtures refuse by name (a pump with no rating, one too small for its train, a bank with no rack size, vessels the trains cannot share, an exchanger above its pressure rating, per-train sizing with no trains declared).  NOT CHECKED: that any number is the real plant's (the PDF is a manufacturer's claim at assumed test conditions; every pump, vessel and rack number not read from a page is ASSUMED and says so), the layout against any code or the real site, the first law, and boron's pH computed from the carbonate system (Stage 2: the pH is a declared label).  THE HEADERS (C199): the 54 header items (feed, brine and permeate of three banks, six trains) have their required bore, nominal bore, velocity inside the declared window, Reynolds number, Churchill friction factor and pressure drop per metre recomputed from the dicts and the stream masses (the density is the package's, range-checked only); 4 more fixtures refuse by name (no velocity window, no bore that fits, a window above the nearest bore, a viscosity typed in the header).  NOT CHECKED: that the window or the list of bores is a standard's (both are the case's, assumed), the header's length, fittings and wall.",
+      "seconds": 6.8
     },
     "check_table_laws": {
       "exit": 0,
@@ -1783,8 +1783,8 @@
     },
     "check_theory_citations": {
       "exit": 0,
-      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 71 of 102 chapters that carry numbered equations carry a citation (31 pinned as owing one, ratcheting down); 230 \\cite keys all resolve, 230 \\bibitem entries all cited (0 orphans pinned); 29 of 29 engine-cited surnames the guide names reach the bibliography; 12 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 779 numbered equation environments individually, and the other seven guides.",
-      "seconds": 2.8
+      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 80 of 111 chapters that carry numbered equations carry a citation (31 pinned as owing one, ratcheting down); 256 \\cite keys all resolve, 256 \\bibitem entries all cited (0 orphans pinned); 29 of 29 engine-cited surnames the guide names reach the bibliography; 12 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 855 numbered equation environments individually, and the other seven guides.",
+      "seconds": 3.5
     },
     "check_thermal_bed": {
       "exit": 0,
@@ -1798,8 +1798,8 @@
     },
     "check_thermo_tables": {
       "exit": 0,
-      "claim": "check_thermo_tables: OK  (a) 894 files = INDEX; (b) SKIPPED (CHOUPO_ALLOW_NO_NASA_PDF=1, report absent); (c) 894 records, one home vs components/; (d) witness reads the table only when declared, refuses it undeclared and an unknown table; (e) Database.cpp guard present.  Domain: the NASA-TP-2002-211556 home only; not that the report is right, not curator read-back.",
-      "seconds": 0.2
+      "claim": "check_thermo_tables: OK  (a) 894 files = INDEX; (b) 894 records held to the report; (c) 894 records, one home vs components/; (d) witness reads the table only when declared, refuses it undeclared and an unknown table; (e) Database.cpp guard present.  Domain: the NASA-TP-2002-211556 home only; not that the report is right, not curator read-back.",
+      "seconds": 1.0
     },
     "check_thermoml_index": {
       "exit": 0,
@@ -1828,8 +1828,8 @@
     },
     "check_transport_records": {
       "exit": 0,
-      "claim": "check_transport_records: OK -- 92 fitted liquid-viscosity / liquid-thermal-conductivity record(s) held to the dataset (parameters, window, D/E written as zero, review by none, fitGradeBasis inSample, grade limits 5/10/20 %, C300 cap words, Trange = window, nothing below warning or with one parameter), and, when the ThermoML archive cache is reachable, each refit from it (parameters, window and max error equal the stored ones at 1e-6).  NOT CHECKED: that a fit agrees with the articles' own tables (a machine read them), surface tension (its own arm, `verify --surface-tension`), any molecule outside the written records.",
-      "seconds": 19.9
+      "claim": "check_transport_records: OK -- 92 fitted liquid-viscosity / liquid-thermal-conductivity record(s) held to the dataset (parameters, window, D/E written as zero, review by none, fitGradeBasis inSample, grade limits 10/20/30 %, class B, C300 cap words, Trange = window, nothing below warning or with one parameter), and, when the ThermoML archive cache is reachable, each refit from it (parameters, window and max error equal the stored ones at 1e-6).  NOT CHECKED: that a fit agrees with the articles' own tables (a machine read them), surface tension (its own arm, `verify --surface-tension`), any molecule outside the written records.",
+      "seconds": 0.2
     },
     "check_tray_chemistry": {
       "exit": 0,
@@ -1878,8 +1878,8 @@
     },
     "check_unifac_key": {
       "exit": 0,
-      "claim": "check_unifac_key: OK -- the key has one home; 192 imported record(s) carry groups, all in the catalogue's own vocabulary; UNIFAC runs on 11Dimethylcyclohexane, gamma -> 1 in its pure limit.  NOT RUN (the ChemSep archive is gitignored and absent here, so these have no evidence to check against and are reported rather than passed): (b) the derivation's self-consistency; (c) the id round-trip of every written block; (d) the no-partial-decomposition check; (a) whether the 192 imported record(s) that carry UNIFAC groups still agree with ChemSep -- the archive is gitignored and absent, so they were written by a run that had it and this run can neither confirm nor contradict them (bin/curate/chemsep_to_choupo.py names the install).  NOT COVERED: whether the CURATED decompositions are right (they are inherited -- the catalogue is the one home for what a group name means), whether ChemSep's are, the 53 undetermined ids beyond their correct refusal, UnifacLLE and ModifiedUnifac (different subgroup sets, not imported), and any agreement with MEASURED activity coefficients -- gamma -> 1 in a pure limit is a check on the plumbing, not a validation.",
-      "seconds": 0.2
+      "claim": "check_unifac_key: OK -- the key has one home; 316 imported record(s) carry groups, all in the catalogue's own vocabulary (124 cut from structure, against groups.dat); UNIFAC runs on 11Dimethylcyclohexane, gamma -> 1 in its pure limit.  NOT RUN (the ChemSep archive is gitignored and absent here, so these have no evidence to check against and are reported rather than passed): (b) the derivation's self-consistency; (c) the id round-trip of every written block; (d) the no-partial-decomposition check; (a) whether the 316 imported record(s) that carry UNIFAC groups still agree with ChemSep -- the archive is gitignored and absent, so they were written by a run that had it and this run can neither confirm nor contradict them (bin/curate/chemsep_to_choupo.py names the install).  NOT COVERED: whether the CURATED decompositions are right (they are inherited -- the catalogue is the one home for what a group name means), whether ChemSep's are, the 53 undetermined ids beyond their correct refusal, UnifacLLE and ModifiedUnifac (different subgroup sets, not imported), and any agreement with MEASURED activity coefficients -- gamma -> 1 in a pure limit is a check on the plumbing, not a validation.",
+      "seconds": 0.3
     },
     "check_unit_acceptance": {
       "exit": 0,
@@ -1893,8 +1893,8 @@
     },
     "check_unit_duty_allocation": {
       "exit": 0,
-      "claim": "check_unit_duty_allocation: OK -- every boundary heat duty a unit publishes reaches the utility allocation through ONE home (reporting::unitHeatDuties); source: one home, 6 duty port(s) read; witness: the interbed coolers -> steamGenerationHP, credit -15029392 EUR/yr, 1 unserved counted; coverage: 17 published duty/duties over 6 case(s), each with a row; undeclared: CONVERTER.InterbedCooler1 auto-pick coolingWater, never the credit; undeclared: CONVERTER.InterbedCooler2 auto-pick coolingWater, never the credit; refusals: 4/4 fired with their reason.  NOT CHECKED: whether a declared price is right, the GUI half (gui/tests/reactorDutyStub.test.ts), and the pinch / utilities-consumption readers, which ask other questions.",
-      "seconds": 22.7
+      "claim": "check_unit_duty_allocation: OK -- every boundary heat duty a unit publishes reaches the utility allocation through ONE home (reporting::unitHeatDuties); source: one home, 6 duty port(s) read; witness: the interbed coolers -> steamGenerationHP, credit -15029392 EUR/yr, 1 unserved counted; coverage: 17 published duty/duties over 6 case(s), each with a row; undeclared: CONVERTER.InterbedCooler1 auto-pick coolingWater, never the credit; undeclared: CONVERTER.InterbedCooler2 auto-pick coolingWater, never the credit; refusals: 4/4 fired with their reason; rectifier at eta 0.9: unit and bill both W_DC/eta, a cost; a two-wire rectifier is a rectifier; a turbine generator, and a load chained behind it, stay generated.  NOT CHECKED: whether a declared price is right, the GUI half (gui/tests/reactorDutyStub.test.ts), and the pinch / utilities-consumption readers, which ask other questions.",
+      "seconds": 31.9
     },
     "check_unit_families": {
       "exit": 0,
@@ -1908,8 +1908,8 @@
     },
     "check_utility_allocation_pinned": {
       "exit": 0,
-      "claim": "check_utility_allocation_pinned: OK -- 1743 utility-allocation quantit(ies) pinned across 216 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
-      "seconds": 412.0
+      "claim": "check_utility_allocation_pinned: OK -- 1775 utility-allocation quantit(ies) pinned across 219 emitting case(s), in both directions (published implies pinned, pinned implies published), with the chosen utility's NAME in each row's key so a different pick reports MISSING rather than shifting a number.  1 emitting case(s) ship no golden and are exempt: tutorials/steady/economics/sugarPlantEconomicsSweep.  NOT CHECKED: whether a choice is GOOD (an expensive utility pins as happily as a cheap one), and whether a catalogue price may be quoted as a cost at all -- that is check_economics_honesty's.",
+      "seconds": 426.3
     },
     "check_utility_tag_symmetry": {
       "exit": 0,
@@ -1968,8 +1968,8 @@
     },
     "check_volume_translation": {
       "exit": 0,
-      "claim": "check_volume_translation: OK -- ONE translated fluid: ln phi_i moves by -c_i P/RT per component, root and cubic (probe, 4 states, 1e-9) and G^R = H^R - T S^R closes with the shift off and on; equilibrium byte-identical under the shift (5-point bubble scan); v_liq and v_vap drop by sum x_i c_i (Eq. 6, Eq. 8) on 3 states to 1e-9; H_R moves by -P c, S_R by 0; PR + Jhaveri-Youngren c = s b (Eq. 17-18) on 3 states likewise; a component without Z_RA, and a Table-2 family on hexane, are refused by name.",
-      "seconds": 1.0
+      "claim": "check_volume_translation: OK -- ONE translated fluid: ln phi_i moves by -c_i P/RT per component, root and cubic (probe, 4 states, 1e-9) and G^R = H^R - T S^R closes with the shift off and on, on the vapour AND the liquid root (the departures a phiPhi liquid stream is priced on, C410); equilibrium byte-identical under the shift (5-point bubble scan); v_liq and v_vap drop by sum x_i c_i (Eq. 6, Eq. 8) on 3 states to 1e-9; H_R moves by -P c, S_R by 0; PR + Jhaveri-Youngren c = s b (Eq. 17-18) on 3 states likewise; a component without Z_RA, and a Table-2 family on hexane, are refused by name.",
+      "seconds": 2.9
     },
     "check_volumetric_rung1": {
       "exit": 0,

@@ -74,7 +74,7 @@ Z_C3 = 0.4728164999111161
 P_PA = 3962103.535596157
 # The walks read only the built binary under build/ (to copy it into the
 # gate's scratch tree) and the gate's own scratch copy.
-SCAN_ROOTS = ("build",)
+SCAN_ROOTS = ("build", "src")  # src: copied and rebuilt in a private tree
 STRIP = ("expected", "converged", "constant/propertyManifest", "reports")
 WM_THERMO = """recordType    thermophysicalPropertySystem;
 schemaVersion 1;

@@ -251,64 +251,56 @@ describe("the limits survive", () => {
   });
 });
 
-describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain("maxWidth: 940");
+describe("the tool renders it as a lesson document", () => {
+  it("is built as a LessonDoc and drawn by the one renderer", () => {
+    expect(SRC).toContain("<LessonDocument");
+    expect(SRC).toContain('tool="fug"');
+    expect(SRC).toContain("steps: FUG_STEPS");
+    expect(SRC).toContain("limits: FUG_LIMITS");
     expect(SRC).not.toContain("MethodSetupRail");
+    // the scroll container is the renderer's, not a private one
+    expect(SRC).not.toContain('overflowY: "auto"');
   });
 
-  it("renders step 1 before the plot and the derivations after it", () => {
-    //  The RENDER site, not the lazy import at the top of the file -- the
-    //  plot pane is declared as a lazy module hundreds of lines above where
-    //  it actually appears, and matching the declaration would compare the
-    //  steps against the wrong line entirely.
-    const plot = SRC.indexOf("<StagesVsRefluxPlot");
-    expect(plot).toBeGreaterThan(0);
-    //  DEV.md 4c C277: the figure comes second -- step 1 opens the page, the
-    //  plot follows, and steps 2-4 explain what the student has just watched.
-    expect(SRC.indexOf("{lessonStep(1)}"), "step 1 is not before the plot")
-      .toBeLessThan(plot);
-    for (const n of [2, 3, 4])
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is not after the plot`)
-        .toBeGreaterThan(plot);
-    expect(SRC.indexOf("{lessonStep(5)}"),
-      "the consequences step must come after the plot")
-      .toBeGreaterThan(plot);
-    expect(SRC.indexOf("{lessonLimits}"),
-      "the limits must come after the plot")
-      .toBeGreaterThan(plot);
+  it("opens with the ten-minute lead: question, one idea, one worked number", () => {
+    const docAt = SRC.indexOf("const doc: LessonDoc");
+    const lead = prose(SRC.slice(SRC.indexOf("lead:", docAt),
+      SRC.indexOf('question: "', docAt)));
+    expect(lead).toContain("The question:");
+    expect(lead).toContain("The one idea:");
+    expect(lead).toContain("The first number:");
+    // the worked number is Fenske on the page's own separation, by hand
+    expect(lead).toContain("99 × 99 = 9801");
+    expect(lead).toContain("10.07");
+    expect(lead).toContain("21.6");
   });
 
-  it("renders the lesson from ONE hoisted renderer", () => {
-    //  A second copy of the prose in the empty branch would be a second home
-    //  for it, and the two would drift.
-    expect(SRC.match(/const lessonStep = /g) ?? []).toHaveLength(1);
-    expect(SRC.match(/const lessonLimits = /g) ?? []).toHaveLength(1);
-    //  ...and the renderer reads the DATA, never an inlined string.
-    //  The bordered formula box and the step walk now live in ONE
-    //  place (methods/lessonStep.tsx), so pinning them in THIS
-    //  tool's source pinned a copy that no longer exists.  The
-    //  stronger claim, and the one that survives the next change to
-    //  how a step is drawn, is that the tool uses the shared
-    //  renderer rather than a seventeenth private one.
-    expect(SRC).toContain("lessonStepper(FUG_STEPS)");
-    expect(SRC).not.toContain("FUG_STEPS.find");
-    expect(SRC).toContain("FUG_LIMITS.map");
+  it("places step 1 first, the plot card after it, steps 2-4 after the plot, step 5 then the ladder", () => {
+    const secs = prose(SRC.slice(SRC.indexOf("sections: {")));
+    const at = (needle: string) => {
+      const i = secs.indexOf(needle);
+      expect(i, `${needle} missing from the sections`).toBeGreaterThan(-1);
+      return i;
+    };
+    expect(at('{ kind: "step", n: 1 }')).toBeLessThan(at("benchCurve"));
+    expect(at("benchCurve")).toBeLessThan(at('{ kind: "step", n: 2 }'));
+    expect(at('{ kind: "step", n: 4 }')).toBeLessThan(at('{ kind: "step", n: 5 }'));
+    expect(at('{ kind: "step", n: 5 }')).toBeLessThan(at("benchLadder"));
+  });
+
+  it("keeps the curve plot and the ladder plot in their own cards", () => {
+    const curve = SRC.indexOf("<StagesVsRefluxPlot");
+    expect(curve).toBeGreaterThan(SRC.indexOf("const benchCurve"));
+    expect(curve).toBeLessThan(SRC.indexOf("const benchLadder"));
+    expect(SRC.indexOf("<RigorousLadderPlot"))
+      .toBeGreaterThan(SRC.indexOf("const benchLadder"));
   });
 
   it("keeps the lesson on screen when the engine has produced nothing", () => {
-    //  The empty state lives INSIDE the same scrolling lesson: step 1 above
-    //  it, step 5 and the limits below it.  A tool that hides its explanation
-    //  exactly when there is nothing to explain is backwards.
-    const empty = SRC.indexOf("No shortcut answer yet");
-    expect(empty).toBeGreaterThan(0);
-    expect(SRC.indexOf("{lessonStep(1)}")).toBeLessThan(empty);
-    expect(SRC.indexOf("{lessonStep(5)}")).toBeGreaterThan(empty);
-    expect(SRC.indexOf("{lessonLimits}")).toBeGreaterThan(empty);
-    //  ...and there is exactly one scroll container, so there is no second
-    //  early-return branch that could omit it.
-    expect(SRC.match(/overflowY: "auto"/g) ?? []).toHaveLength(1);
+    //  The empty state lives INSIDE the first card, and the steps are the
+    //  document's, so they render whether or not the engine answered.
+    expect(SRC).toContain("No shortcut answer yet");
+    expect(SRC.match(/<LessonDocument/g) ?? []).toHaveLength(1);
   });
 
   it("keeps the honesty surfaces the tool already had", () => {
@@ -331,9 +323,10 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect(src).toContain("stage count, not a design");
   });
 
-  it("puts the knobs in a two-column grid beside the plot", () => {
-    expect(SRC).toContain('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
-    const grid = SRC.indexOf('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
-    expect(grid).toBeLessThan(SRC.indexOf("<StagesVsRefluxPlot"));
+  it("puts the knobs in a two-column grid beside each plot", () => {
+    const grid = 'gridTemplateColumns: "minmax(200px, 240px) 1fr"';
+    expect(SRC.match(/gridTemplateColumns: "minmax\(200px, 240px\) 1fr"/g) ?? [])
+      .toHaveLength(2);
+    expect(SRC.indexOf(grid)).toBeLessThan(SRC.indexOf("<StagesVsRefluxPlot"));
   });
 });

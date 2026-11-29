@@ -265,7 +265,7 @@ equipment waterCooler            tagNo            E-102            exact
 boundary global                 H_feeds_kW       -39777222.178    1e-4
 boundary global                 Q_boundary_kW    -10318.7989487   1e-4
 boundary global                 H_products_kW    -39787539.6196   1e-4
-boundary global                 residual_kW      -1.35735925287   abs:0.6636
+boundary global                 residual_kW      -1.35735925287   abs:0.001
 boundary global                 W_shaft_kW       28000            1e-4
 boundary mass                   process_in_kg_per_h 70636.62         1e-4
 boundary mass                   process_out_kg_per_h 70634.8778064    1e-4
@@ -326,8 +326,8 @@ utility letdown                cooling.refrigerationNH3.duty_kW -226.257560857  
 utility letdown                cooling.refrigerationNH3.T 250              1e-4
 utility letdown                cooling.refrigerationNH3.kg_s 0.165159340302   1e-4
 utility letdown                cooling.refrigerationNH3.eur_h 12.9021111503    1e-4
-kpi     books                  balanceError     7.94308434883e-17 1e-4
-kpi     books                  cashTieError     4.96442771802e-17 1e-4
+kpi     books                  balanceError     7.94308434883e-17 abs:1e-09
+kpi     books                  cashTieError     4.96442771802e-17 abs:1e-09
 kpi     books                  closingCash      187599181.117    1e-4
 kpi     books                  netProfitTotal   151094221.078    1e-4
 kpi     books                  shareCapitalPaidIn 36504960.0394    1e-4
@@ -385,4 +385,4 @@ kpi     books                  totalLiabilities_y8 8846751.2246     1e-4
 kpi     books                  totalLiabilities_y9 4552211.79518    1e-4
 kpi     books                  totalLiabilities_ym1 22970044.0863    1e-4
 kpi     books                  totalLiabilities_ym2 8424221.54755    1e-4
-kpi     books                  worstRelativeError 7.94308434883e-16 1e-4
+kpi     books                  worstRelativeError 7.94308434883e-16 abs:1e-09

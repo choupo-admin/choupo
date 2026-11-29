@@ -1515,8 +1515,8 @@ equipment finalBlender           values.V_required 1.33333333333    1e-4
 equipment finalBlender           values.fill_installed 0.666666666667   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 42.4792020254    1e-4
-kpi     books                  balanceError     2.20150259429e-16 1e-4
-kpi     books                  cashTieError     2.75187824287e-17 1e-4
+kpi     books                  balanceError     2.20150259429e-16 abs:1e-09
+kpi     books                  cashTieError     2.75187824287e-17 abs:1e-09
 kpi     books                  closingCash      270745285.197    1e-4
 kpi     books                  netProfitTotal   234768790.156    1e-4
 kpi     books                  shareCapitalPaidIn 35976495.0412    1e-4
@@ -1556,4 +1556,4 @@ kpi     books                  totalLiabilities_y7 565248.115718    1e-4
 kpi     books                  totalLiabilities_y8 565248.115718    1e-4
 kpi     books                  totalLiabilities_y9 565248.115718    1e-4
 kpi     books                  totalLiabilities_ym1 0                1e-4
-kpi     books                  worstRelativeError 3.30225389144e-16 1e-4
+kpi     books                  worstRelativeError 3.30225389144e-16 abs:1e-09

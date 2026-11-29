@@ -50,11 +50,16 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Put enthalpy on the vertical axis instead of vapour composition",
     body: "McCabe-Thiele plots y against x: equilibrium and material balance, "
-      + "and no energy anywhere.  Ponchon-Savarit plots enthalpy against "
-      + "composition.  Two curves appear — the saturated liquid below, the "
-      + "saturated vapour above — and an equilibrium pair is a tie line "
-      + "joining a point on one to a point on the other.  Everything that "
-      + "follows is geometry on that diagram.",
+      + "and it does not write an energy balance (it replaces it by an assumption, "
+      + "constant molar overflow, taken up in step 4).  Ponchon-Savarit adds "
+      + "the energy balance.  It plots the molar enthalpy — the heat content "
+      + "of one mole of a stream, measured from a fixed datum — against "
+      + "composition.  Two curves appear: the saturated liquid (a liquid at "
+      + "its bubble point, the first vapour about to form) below, and the "
+      + "saturated vapour (a vapour at its dew point, the first liquid about "
+      + "to form) above.  An equilibrium pair is a tie line joining a point "
+      + "on one curve to a point on the other, at the temperature they "
+      + "share.  Everything that follows is geometry on that diagram.",
     formula: String.raw`\begin{aligned}
 &\text{saturated liquid:}\ h(x) \qquad \text{saturated vapour:}\ H(y)\\
 &\text{one tie line: } (x, h) \,\text{---}\, (y, H) \text{ at the temperature they share}
@@ -69,7 +74,8 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       { sym: "H", means: "molar enthalpy of the saturated vapour",
         unit: "J/mol" },
     ],
-    note: "The engine publishes exactly this and nothing more: one row per "
+    note: "The datum of the enthalpies cancels in every construction below, "
+      + "which only ever uses differences of enthalpy.  The engine publishes exactly this and nothing more: one row per "
       + "equilibrium, carrying both ends of the tie and the temperature they "
       + "share, so nothing downstream has to pair rows or interpolate one "
       + "end of a tie.",
@@ -78,8 +84,9 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Two balances at once, and why that forces a straight line",
     body: "Take any envelope around the top of the column — the condenser, "
-      + "the trays above the cut, and the distillate leaving.  Write both "
-      + "balances over it: material, and energy.  The condenser here is a "
+      + "the trays (the equilibrium stages) above the cut, and the distillate "
+      + "leaving.  Write both balances over it: material, and energy.  The "
+      + "condenser here is a "
       + "total one: it condenses the top "
       + "vapour entirely, so the distillate is a liquid at h_D and the "
       + "vapour leaving the top tray carries the same composition as it, "
@@ -99,6 +106,12 @@ V H &= L h + D\, h_D - Q_C
           + "belongs to the product.  Define one quantity for it — the net "
           + "enthalpy leaving the top per mole of distillate.",
         eq: String.raw`\Delta_D \equiv h_D - \frac{Q_C}{D}`},
+      { step: "The condenser duty is therefore a length on the diagram.  Cut "
+          + "just below the condenser, where the vapour is y₁ = x_D with "
+          + "enthalpy H₁ and the liquid returned is the reflux, L₀ = R·D "
+          + "at enthalpy h_D.  The energy balance gives the duty, and the "
+          + "difference point follows from it.",
+        eq: String.raw`|Q_C| = (R+1)\,D\,(H_1 - h_D) \qquad\text{so}\qquad \Delta_D = h_D + (R+1)\,(H_1 - h_D)`},
       { step: "Eliminate V and L between the three balances.  What survives "
           + "is a statement that three points are collinear: the liquid "
           + "(x, h), the vapour (y, H), and a single point Δ at "
@@ -123,6 +136,10 @@ V H &= L h + D\, h_D - Q_C
       { sym: "L", means: "liquid molar flow falling past the cut",
         unit: "mol/s" },
       { sym: "D", means: "distillate molar flow", unit: "mol/s" },
+      { sym: "R", means: "external reflux ratio: the liquid returned to the "
+        + "top tray per mole of distillate, L₀/D" },
+      { sym: "H_1", means: "molar enthalpy of the vapour leaving the top "
+        + "tray, at composition x_D", unit: "J/mol" },
       { sym: "B", means: "bottoms molar flow", unit: "mol/s" },
       { sym: "x_D", means: "distillate composition" },
       { sym: "h_D", means: "molar enthalpy of the distillate", unit: "J/mol" },
@@ -162,10 +179,11 @@ V H &= L h + D\, h_D - Q_C
           + "point further from the curves and the reflux rises (L/V → 1); push it "
           + "away to infinity and the rays become vertical, which is total "
           + "reflux and the minimum stage count.", eq: "" },
-      { step: "And minimum reflux is where a ray coincides with a tie line: "
-          + "the two ends of the step meet and no separation is bought.  "
-          + "The pinch is a geometric coincidence you can point at, not a "
-          + "root-finding problem.", eq: "" },
+      { step: "And minimum reflux is where a ray coincides with a tie line "
+          + "(for a well-behaved equilibrium curve, the tie line through the "
+          + "feed point): the two ends of the step meet and no separation "
+          + "is bought, which is the pinch.  It is a geometric coincidence "
+          + "you can point at, not a root-finding problem.", eq: "" },
     ],
     formula: String.raw`\frac{L}{V} = \frac{\Delta_D - H}{\Delta_D - h}`,
     where: [],
@@ -175,16 +193,19 @@ V H &= L h + D\, h_D - Q_C
   },
   {
     n: 4,
-    title: "What this buys, and it is the point of the whole page",
+    title: "What Ponchon-Savarit adds, and it is the point of the whole page",
     body: "McCabe-Thiele's operating lines are straight because of constant "
       + "molar overflow: the assumption that one mole condensing releases "
-      + "exactly the heat one mole needs to vaporise, so L and V never "
-      + "change within a section.  Nothing on that page can show you what "
+      + "exactly the heat one mole needs to vaporise, so the liquid and "
+      + "vapour flows L and V never change within a section.  Nothing on that page can show you what "
       + "the assumption costs, because the assumption is what makes the "
-      + "page drawable.",
+      + "page drawable.  Ponchon-Savarit adds the energy balance, drawn: the energy "
+      + "balance is drawn, the flows L and V may change from tray to tray, "
+      + "the feed's thermal condition is a position (its enthalpy h_F) "
+      + "rather than a separate number q, and both duties are lengths.",
     derivation: [
       { step: "Here nothing was assumed about the latent heats.  L and V "
-          + "vary from tray to tray, and that variation is carried by the "
+          + "can vary from tray to tray, and that variation is carried by the "
           + "shape of the two enthalpy curves — which the engine computes "
           + "from the same thermophysical system the rest of the case "
           + "declares.", eq: "" },
@@ -206,10 +227,16 @@ V H &= L h + D\, h_D - Q_C
           + "— where a departure that is small far from a pinch can matter "
           + "a great deal near one.  This page does not make that "
           + "comparison.", eq: "" },
-      { step: "For ethanol/water the curves are visibly neither, which is "
-          + "why the witness uses that pair — and it is also the usual "
-          + "reason a shortcut method survives: for many hydrocarbon pairs "
-          + "they are very nearly both.", eq: "" },
+      { step: "Read it on the witness.  For ethanol/water at 1 atm the gap "
+          + "between the vapour curve (at y = x) and the liquid curve runs "
+          + "from 40.7 to 42.3 kJ/mol over the whole composition range, "
+          + "about 4 %, and each curve stays within 1 kJ/mol of a straight "
+          + "chord (the liquid within 0.9, the vapour within 0.2, over a "
+          + "rise of about 8).  So the curves are nearly parallel and "
+          + "nearly straight here, and this pair is close to constant molar "
+          + "overflow: the diagram is how you see that, rather than a place "
+          + "where the assumption fails.  The liquid curve also carries no "
+          + "heat of mixing (see the limits below).", eq: "" },
     ],
     note: "So the two constructions are not rivals.  One is the other with "
       + "an assumption spent, and this diagram is where the assumption "
@@ -218,7 +245,7 @@ V H &= L h + D\, h_D - Q_C
   },
 ] as const;
 
-/** Four questions that close the lesson (DEV.md 4c C158). */
+/** Questions that close the lesson (DEV.md 4c C158). */
 export const PONCHON_QUIZ: readonly QuizQuestion[] = [
   {
     id: "tie-line", steps: [1],
@@ -245,6 +272,18 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     feedback: "Combining the material and energy balances over the top envelope gives three collinear points: the liquid, the vapour and a single fixed point that does not move from tray to tray.  It often lies far off the diagram (step 2).",
   },
   {
+    id: "condenser-duty", steps: [2],
+    q: "At x_D = 0.80 and R = 2 on the witness the vapour-to-liquid gap H_1 - h_D is 41.0 kJ/mol.  What does a total condenser remove per mole of distillate?",
+    options: [
+      "41.0 kJ, the gap itself",
+      "82.0 kJ, R times the gap",
+      "123.1 kJ, (R + 1) times the gap",
+      "150.9 kJ, the value of Delta_D",
+    ],
+    correct: 2,
+    feedback: "The vapour condensed is the reflux plus the distillate, R + 1 moles per mole of distillate, and each mole gives up H_1 - h_D: 3 x 41.0 = 123.1 kJ.  Delta_D (-150.9 kJ/mol) is a coordinate on the diagram, not a duty (step 2).",
+  },
+  {
     id: "reflux-position", steps: [3],
     q: "What sets the internal reflux ratio L/V on the diagram?",
     options: [
@@ -267,5 +306,72 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 3,
     feedback: "No assumption is made about latent heats: L and V vary with the shape of the two enthalpy curves, which the engine computes.  Constant molar overflow is the assumption that is spent here (step 4).",
+  },
+];
+
+/** The ten-minute lead: the question, the one idea, one worked number the page
+ *  already prints (witness hxy01, x_D = 0.80, R = 2, the page's own linear
+ *  readings of the engine's rows). */
+export const PONCHON_LEAD: string =
+  "The question: McCabe-Thiele leaves the energy balance out and assumes instead that "
+  + "the liquid and vapour flows stay constant in a section; what does the "
+  + "column look like if you keep the energy balance?  The one idea: put the "
+  + "molar enthalpy on the vertical axis, and the energy balance becomes one "
+  + "fixed point, the difference point, from which the reflux ratio and the "
+  + "condenser duty are read as lengths.  The first number: ethanol/water at "
+  + "1 atm, x_D = 0.80, R = 2: the vapour-to-liquid enthalpy gap at the top is "
+  + "41.0 kJ/mol, so the condenser removes 3 x 41.0 = 123.1 kJ per mole of "
+  + "distillate and the difference point sits at -150.9 kJ/mol.  The page "
+  + "draws one ray, not a staircase, so it does not count stages.";
+
+export const PONCHON_LIMITS: readonly { id: string; title: string; body: string }[] = [
+  {
+    id: "engine-half",
+    title: "The engine half exists; the drawing is one ray.",
+    body: "The enthalpyConcentration op publishes both saturation curves and "
+      + "the equilibrium ties, one row per equilibrium, carrying both ends "
+      + "and the temperature they share, so nothing downstream pairs rows by "
+      + "index or interpolates one end of a tie.  Run it: runCase "
+      + "tutorials/props/scan/hxy01_ethanol_water_1atm.  The diagram draws the "
+      + "curves, the ties, the difference point and the top tray's ray.  It "
+      + "draws only the first ray: the staircase down the column and a second "
+      + "difference point for the stripping section are left out, so it shows where Δ_D "
+      + "goes as the reflux moves and cannot count stages, nor measure what "
+      + "constant molar overflow costs in reflux or stages (that needs both "
+      + "models solved for the same specifications).",
+  },
+  {
+    id: "readback-identity",
+    title: "The lever readback is an identity, not a check.",
+    body: "Δ_D is placed from R, so L/V = R/(R+1) comes out whatever H_1 "
+      + "is.  The check that would bite is the next tray's lever, L_1/V_2, "
+      + "compared with V_2 = L_1 + D; it needs the staircase.",
+  },
+  {
+    id: "no-heat-of-mixing",
+    title: "The liquid curve carries no heat of mixing.",
+    body: "No ethanol/water pair of the case declares a calorimetric fit, so "
+      + "the op leaves the excess enthalpy out and the liquid line is ideal "
+      + "mixing of the pure liquids (excess_enthalpy_included 0 in the op's "
+      + "meta).  A real liquid curve would depart from it by the heat of "
+      + "mixing, so the 0.9 kJ/mol departure from a chord quoted in step 4 "
+      + "is for this model, not a measurement.",
+  },
+  {
+    id: "latent-heats",
+    title: "The gaps are the engine's, and are not anchored to a measurement.",
+    body: "At the pure ends the gap is 41.5 kJ/mol for water (373.1 K) and "
+      + "40.7 kJ/mol for ethanol (351.5 K); commonly tabulated latent heats "
+      + "at the normal boiling point are about 40.7 and 38.6 kJ/mol, so the "
+      + "engine's are about 2 % and 5 % higher.  The cause has not been "
+      + "traced; the construction is geometry on whatever the engine "
+      + "publishes.",
+  },
+  {
+    id: "partial-condenser",
+    title: "Total condenser only.",
+    body: "The difference point is placed for a total condenser, y₁ = x_D.  A "
+      + "partial condenser, whose distillate is a vapour, is a different "
+      + "diagram.",
   },
 ];

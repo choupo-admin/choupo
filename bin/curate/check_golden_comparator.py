@@ -165,6 +165,7 @@ SAMPLES = [
     ("residual_pore", "diag", "t", "poreResidual_p1", "1e-12", []),
     ("residual_newton", "kpi", "t", "newtonResidual", "1e-13", []),
     ("residual_identity", "diag", "t", "worst_rel_err", "1e-12", []),
+    ("residual_identity_books", "kpi", "books", "balanceError", "1e-16", []),
     ("residual_saturation", "diag", "t", "SI_calcite", "1e-12", []),
     ("zero_balance", "kpi", "t", "carrier_fabricated_mol", "1e-12", []),
     ("zero_pressure_drop", "kpi", "t", "deltaP_first_to_out_Pa", "1e-9", []),

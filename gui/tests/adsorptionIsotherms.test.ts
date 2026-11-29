@@ -308,7 +308,7 @@ describe("the page", () => {
     const b = METHOD_TOOLS.find((m) => m.id === "breakthrough")!;
     expect(t.status).toBe("live");
     expect(t.discipline).toBe(b.discipline);
-    expect(ISO_STEPS[0]!.leadsTo?.tool).toBe("breakthrough");
+    expect(ISO_STEPS[1]!.leadsTo?.tool).toBe("breakthrough");
   });
 
   it("renders its lesson, a synthetic set and its fits with no engine", () => {

@@ -3335,8 +3335,8 @@ layout  routeCorner:deliveries:3 radius           10               1e-4
 layout  carPark:carPark        bays             12               1e-4
 layout  carPark:carPark        capacity         12               1e-4
 layout  carPark:carPark        area             448              1e-4
-kpi     books                  balanceError     2.07485374608e-16 1e-4
-kpi     books                  cashTieError     9.2215722048e-17 1e-4
+kpi     books                  balanceError     2.07485374608e-16 abs:1e-09
+kpi     books                  cashTieError     9.2215722048e-17 abs:1e-09
 kpi     books                  closingCash      -19392613.8148   1e-4
 kpi     books                  netProfitTotal   -168993702.868   1e-4
 kpi     books                  shareCapitalPaidIn 149601089.053    1e-4
@@ -3391,7 +3391,7 @@ kpi     books                  totalLiabilities_y7 11989156.7628    1e-4
 kpi     books                  totalLiabilities_y8 11989156.7628    1e-4
 kpi     books                  totalLiabilities_y9 11989156.7628    1e-4
 kpi     books                  totalLiabilities_ym1 0                1e-4
-kpi     books                  worstRelativeError 1.65988299686e-15 1e-4
+kpi     books                  worstRelativeError 1.65988299686e-15 abs:1e-09
 kpi     economics              breakEven_npv_fraction 2.59450000983    1e-4
 kpi     economics              breakEven_operating_fraction 2.05253757327    1e-4
 kpi     economics              sens_FCI_NPV_high -282282832.045   1e-4

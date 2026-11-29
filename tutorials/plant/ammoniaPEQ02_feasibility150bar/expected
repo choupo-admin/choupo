@@ -550,7 +550,7 @@ equipment WaterCooler            tagNo            E-106            exact
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -57705.5652759   1e-4
 boundary global                 H_products_kW    -57174.2552395   1e-4
-boundary global                 residual_kW      1.75070349823    abs:2.092
+boundary global                 residual_kW      1.75070349823    abs:0.001
 boundary global                 W_shaft_kW       13670            1e-4
 utility Aftercooler            cooling.coolingWater.duty_kW -5482.93802652   1e-4
 utility Aftercooler            cooling.coolingWater.T 313.15           1e-4
@@ -669,8 +669,8 @@ utility LetdownHP              cooling.refrigerationNH3.duty_kW -123.017268105  
 utility LetdownHP              cooling.refrigerationNH3.T 253.15           1e-4
 utility LetdownHP              cooling.refrigerationNH3.kg_s 0.0897978868377  1e-4
 utility LetdownHP              cooling.refrigerationNH3.eur_h 7.01493669642    1e-4
-kpi     books                  balanceError     2.25133238774e-16 1e-4
-kpi     books                  cashTieError     9.38055161558e-18 1e-4
+kpi     books                  balanceError     2.25133238774e-16 abs:1e-09
+kpi     books                  cashTieError     9.38055161558e-18 abs:1e-09
 kpi     books                  closingCash      -6354066073.94   1e-4
 kpi     books                  netProfitTotal   -6444968933.75   1e-4
 kpi     books                  shareCapitalPaidIn 90902859.8115    1e-4
@@ -722,5 +722,5 @@ kpi     books                  totalLiabilities_y6 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y7 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y8 46555654.0428    1e-4
 kpi     books                  totalLiabilities_y9 46555654.0428    1e-4
-kpi     books                  worstRelativeError 2.25133238774e-16 1e-4
+kpi     books                  worstRelativeError 2.25133238774e-16 abs:1e-09
 kpi     pinch                  candidates_mer_compatible 11               1e-4
