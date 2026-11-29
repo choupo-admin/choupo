@@ -2132,6 +2132,63 @@ whenever you can.
 \end{intuition}
 
 % ---------------------------------------------------------------------
+\subsection{The slope $\mathrm d\ln\Psat/\mathrm dT$ of each form}\label{sec:psatDerivatives}
+A Newton method on a column stage needs $\partial K_i/\partial T$, and for an
+ideal vapour $\partial\ln K_i/\partial T=\partial\ln\gamma_i/\partial T
++\mathrm d\ln\Psat_i/\mathrm dT$ (\S\ref{sec:meshAnalyticJacobian}).  Each
+vapour-pressure form carries its own closed derivative, in the same home
+that evaluates the value (\code{VaporPressureModel::dlnPsat\_dT},
+\code{PureFluidModel::dlnp\_sat\_dT}, joined by
+\code{saturationPressureLnSlope} exactly as \code{saturationPressure} joins
+the values, \file{src/thermo/pureFluid/SaturationCurve.cpp}):
+\begin{itemize}
+\item \textbf{Antoine}, $\log_{10}P=A-B/(T+C)$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}=\frac{B\ln 10}{(T+C)^2}$.
+\item \textbf{Wagner}, $\ln(P/P_r)=(T_r/T)\,S$, $S=\sum_i a_i\tau^{e_i}$,
+      $\tau=1-T/T_r$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{T_r S}{T^2}-\frac1T\sum_i a_i e_i\tau^{e_i-1}$.
+\item \textbf{Ambrose--Walton}, $\ln P_r=G(\tau)/T_r$,
+      $G=g_0+\omega g_1+\omega^2 g_2$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{G'(\tau)\,T_r+G}{T_c\,T_r^2}$.
+\item \textbf{The continuation} outside $[T_{lo},T_{hi}]$, where
+      $\ln\Psat=\ln P_e+s_e(1/T-1/T_e)$:
+      $\mathrm d\ln\Psat/\mathrm dT=-s_e/T^2$, exact.
+\item \textbf{IF97 region 4} (the saturation line of water).  With
+      $\vartheta=T+n_9/(T-n_{10})$, the three quadratics
+      $A(\vartheta)$, $B(\vartheta)$, $C(\vartheta)$ of the release,
+      $S=\sqrt{B^2-4AC}$ and $p=\bigl[2C/(S-B)\bigr]^4$,
+      \begin{equation}
+      \frac{\mathrm d\ln p}{\mathrm dT}
+      =4\Bigl[\frac{C'}{C}-\frac{S'-B'}{S-B}\Bigr]
+       \Bigl[1-\frac{n_9}{(T-n_{10})^2}\Bigr],\qquad
+      S'=\frac{BB'-2(A'C+AC')}{S},
+      \label{eq:if97-dlnpsat}
+      \end{equation}
+      the primes being derivatives in $\vartheta$.  The Helmholtz route
+      (a Maxwell construction) is \emph{not} used for this slope.
+\item \textbf{A Helmholtz reference equation} (IAPWS-95 and the others in
+      \file{data/standards/parameters/Helmholtz/}): the Clapeyron slope of the
+      equation's own Maxwell solution,
+      $\mathrm dp^{\mathrm{sat}}/\mathrm dT=(s''-s')/(v''-v')$, exact on the
+      converged solution.
+\end{itemize}
+Outside a pure-fluid method's saturation window the value is the record's
+correlation times a constant (the join), so the logarithmic slope there is
+the record's own.  A form with no closed derivative at a temperature (a
+fractional power of $\tau$ exactly at the reducing temperature, or a future
+model that declares none) is differenced locally, fourth order, relative
+step $10^{-4}$, and says so once (\code{[psatSlopeFD]}).
+\emph{Validity:} each slope is the derivative of the value the engine
+returns, including where that value is an announced extrapolation; it claims
+nothing about the physics there.  \emph{Gate:}
+\file{bin/curate/check\_psat\_derivatives.py} compares every record's slope
+with a sixth-order central difference of its value over the record's
+declared range and on both continuations, and the pure-fluid kernels over
+their saturation windows (relative $<10^{-8}$), and fails when a form
+present in the catalogue was not exercised.
+
 \section{Sublimation: the solid-vapour curve and the triple point}\label{ch:sublimation}
 
 \begin{whatyoulllearn}
@@ -24700,8 +24757,12 @@ with the carried unknowns $u_m=x_m$ ($m<n$) and $x_n=1-\sum x_m$
  \label{eq:mesh-dy}
 \end{equation}
 with $M$ and $\partial\ln\gamma/\partial T$ from the activity model
-(\S\ref{sec:nrtlDerivatives}) and $\mathrm d\ln R/\mathrm dT$ by a central
-difference of the vapour-pressure factor alone (no activity model inside).
+(\S\ref{sec:nrtlDerivatives}).  With an ideal vapour and no saturated-vapour
+or Poynting factor, $R_i=\Psat_i(T)/P$ and $\mathrm d\ln R_i/\mathrm dT$ is
+the closed derivative of the record's own vapour-pressure form
+(\S\ref{sec:psatDerivatives}); with a real vapour, where $\phi$ and the
+reference factor also move with $T$, it is a forward difference of the
+temperature factor alone (no activity model inside), and the run says which.
 The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
 the constant-molar-overflow flows as coefficients, so the three block bands of
 the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;

@@ -79,6 +79,21 @@ scalar HelmholtzPureFluid::cp_molar(scalar T, scalar p) const
 scalar HelmholtzPureFluid::p_sat(scalar T) const
 { return f().saturation(T).psat; }
 
+//  The Clapeyron slope of the equation's own Maxwell solution (exact on the
+//  converged solution; the same slope T_sat's Newton uses), C545 step 3:
+//      d psat/dT = (s'' - s') / (1/rho'' - 1/rho') .
+//  At the critical temperature the two phases coincide (0/0): the base
+//  class's one-sided difference answers there.
+scalar HelmholtzPureFluid::dlnp_sat_dT(scalar T) const
+{
+    const helmholtz::Saturation s = f().saturation(T);
+    const scalar dv = 1.0 / s.rhoV - 1.0 / s.rhoL;
+    const scalar slope = (s.vapour.s - s.liquid.s) / dv;
+    if (!(dv > 0.0) || !std::isfinite(slope) || !(s.psat > 0.0))
+        return PureFluidModel::dlnp_sat_dT(T);
+    return slope / s.psat;
+}
+
 scalar HelmholtzPureFluid::T_sat(scalar p) const
 {
     // Newton on ln p along the equation's own saturation curve, with the

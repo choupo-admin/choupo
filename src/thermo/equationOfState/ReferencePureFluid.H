@@ -78,6 +78,7 @@ public:
     scalar v_molar (scalar T_K, scalar p_Pa) const override;
     scalar cp_molar(scalar T_K, scalar p_Pa) const override;
     scalar p_sat(scalar T_K) const override;
+    scalar dlnp_sat_dT(scalar T_K) const override;                 // Clapeyron, same Maxwell solution
     scalar T_sat(scalar p_Pa) const override;
     std::pair<scalar, scalar> saturationWindow() const override;
     double verify() const override;

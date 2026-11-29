@@ -456,7 +456,7 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "DistillationColumn.cpp:1872 and folds it into an effective K-value at "
       + "DistillationColumn.cpp:2004; the simultaneous MESH method stops with an error on one at "
       + "DistillationColumn.cpp:2717; the tray efficiency from geometry is "
-      + "implemented for a binary only, at DistillationColumn.cpp:5679.  The "
+      + "implemented for a binary only, at DistillationColumn.cpp:6308.  The "
       + "engine's HETP relation is at PackingDelft.cpp:131.  The rate-based bed "
       + "publishes the molar flows V and L at RateBasedSegment.cpp:955 and "
       + "RateBasedSegment.cpp:956, H_OG at RateBasedSegment.cpp:957, H_G and H_L at "

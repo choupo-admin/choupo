@@ -27,6 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/pureFluid/PureFluidModel.H"
+
+#include <cmath>
 #include "thermo/pureFluid/IF97WaterFluid.H"
 #include "thermo/equationOfState/ReferencePureFluid.H"
 #include "thermo/iapws/IF97.H"
@@ -70,6 +72,27 @@ scalar IF97WaterFluid::cp_molar(scalar T_K, scalar p_Pa) const
 scalar IF97WaterFluid::p_sat(scalar T_K) const
 {
     return IF97::psat(T_K);   // region 4, [Pa]
+}
+
+scalar IF97WaterFluid::dlnp_sat_dT(scalar T_K) const
+{
+    return IF97::dlnpsat_dT(T_K);   // region 4, closed form, [1/K]
+}
+
+//  The default: a kernel that declares no closed slope is differenced on its
+//  own p_sat (fourth-order central, relative step 1e-4; second-order one-sided
+//  within two steps of a window edge).  Documented local fallback (C545 step 3).
+scalar PureFluidModel::dlnp_sat_dT(scalar T_K) const
+{
+    const auto w = saturationWindow();
+    const scalar h = 1.0e-4 * T_K;
+    auto lnP = [this](scalar T) { return std::log(p_sat(T)); };
+    if (T_K - 2.0 * h < w.first)
+        return (-3.0 * lnP(T_K) + 4.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (2.0 * h);
+    if (T_K + 2.0 * h > w.second)
+        return ( 3.0 * lnP(T_K) - 4.0 * lnP(T_K - h) + lnP(T_K - 2.0 * h)) / (2.0 * h);
+    return (lnP(T_K - 2.0 * h) - 8.0 * lnP(T_K - h)
+            + 8.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (12.0 * h);
 }
 
 scalar IF97WaterFluid::T_sat(scalar p_Pa) const

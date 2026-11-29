@@ -327,4 +327,52 @@ bool VaporPressureModel::hasModel(const std::string& name)
     return registry().count(name) > 0;
 }
 
+// ---------------------------------------------------------------------------
+//  d ln Psat / dT of the surface `Psat_Pa` returns (C545 step 3; the header
+//  says what and why).  Appended after every pre-existing function: the GUI's
+//  run-log citations read the lines above by number.
+// ---------------------------------------------------------------------------
+scalar VaporPressureModel::dlnPsat_dT(scalar T_K) const
+{
+    if (!(T_K == T_K)) return T_K;                 // NaN in, NaN out
+    if (!cont_.ready) buildContinuation();
+    if (T_K < cont_.lo || T_K > cont_.hi)
+    {
+        //  ln Psat = ln P_e + s_e (1/T - 1/T_e)  =>  d ln Psat/dT = -s_e / T^2
+        if (!(T_K > 0.0)) return 0.0;              // Psat is held at its T -> 0 limit
+        const scalar sE = (T_K > cont_.hi) ? cont_.sHi : cont_.sLo;
+        return -sE / (T_K * T_K);
+    }
+    const scalar d = computeDlnPsatDT(T_K);
+    if (std::isfinite(d)) return d;
+
+    //  NO CLOSED DERIVATIVE at this T (a model that declares none, or a
+    //  fractional-power term exactly at its reducing temperature): the
+    //  documented local fallback, a fourth-order central difference of
+    //  ln computePsat with a relative step 1e-4 (truncation ~ h^4, round-off
+    //  ~ eps/h: about 1e-10 relative on a smooth curve), stepped INWARD at a
+    //  window edge.  Announced once per model instance and component.
+    if (!announcedFdSlope_)
+    {
+        announcedFdSlope_ = true;
+        const std::string who =
+            owner_.empty() ? modelName() + " vapour pressure"
+                           : "component '" + owner_ + "'";
+        const std::string msg = "d ln Psat/dT of " + modelName() + " has no"
+            " closed form at T = " + trimNum(T_K) + " K: it is taken by a"
+            " fourth-order central difference of the correlation itself"
+            " (relative step 1e-4), not analytically";
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "psatSlopeFD:" + owner_ + ":" + modelName(), "solver", "info",
+                who, msg))
+            std::cerr << "[psatSlopeFD] " << who << ": " << msg << ".\n";
+    }
+    auto lnP = [this](scalar T) { return std::log(computePsat(T)); };
+    const scalar h = 1.0e-4 * T_K;
+    if (T_K - 2.0 * h < cont_.lo) return edgeSlope(lnP, T_K, +1);
+    if (T_K + 2.0 * h > cont_.hi) return edgeSlope(lnP, T_K, -1);
+    return (lnP(T_K - 2.0 * h) - 8.0 * lnP(T_K - h)
+            + 8.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (12.0 * h);
+}
+
 } // namespace Choupo

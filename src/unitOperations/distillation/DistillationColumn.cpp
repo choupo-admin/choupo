@@ -4122,8 +4122,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  gamma_i(T, x) R_i(T, P) (ThermoPackage::gammaTimesTemperatureFactorK)
     //  and the activity model differentiates itself (NRTL), the CMO MESH's
     //  Jacobian bands are assembled by the CHAIN RULE from the model's
-    //  d ln gamma / dx, d ln gamma / dT and a forward difference of ln R on
-    //  the vapour-pressure factor alone, instead of ~3 nv residual
+    //  d ln gamma / dx, d ln gamma / dT and d ln R / dT (the analytic
+    //  d ln Psat / dT of each record's own correlation where R = Psat/P; a
+    //  forward difference of ln R otherwise, said), instead of ~3 nv residual
     //  evaluations that each re-price every stage.  `solverDict { jacobian
     //  fd; }` forces the coloured differences; `analytic` refuses where the
     //  analytic path does not apply; the default `auto` takes it where it
@@ -4152,6 +4153,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         throw std::runtime_error("DistillationColumn(simultaneous): solverDict `jacobian"
             " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
     const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
+    //  R_i = Psat_i(T)/P exactly when the vapour is ideal and no saturated-
+    //  vapour / Poynting factor is priced: then d ln R_i/dT is the vapour-
+    //  pressure correlation's own closed derivative (C545 step 3;
+    //  ThermoPackage::dlnPsatdT), with no extra pricing of the stage.  With a
+    //  real vapour (phi and the reference factor move with T) ln R is still
+    //  differenced forward, and the run says which.
+    const bool psatOnlyR = !thermo.phiSatActive() && thermo.eos().isIdeal();
     const auto analyticBands = [&](const sVector& u, solver::BlockBands& B)
     {
         //  per stage: x (n), K, y, and d y_i / d u_m (m < n-1) and d y_i / dT
@@ -4165,12 +4173,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             requireFractions(xs[j]);
             const sVector gam = thermo.gammaForK(Tj, xs[j]);
             const sVector R   = thermo.KvecAtGamma(Tj, P, xs[j], xs[j], Kone);
-            //  d ln R / dT by a FORWARD difference (2 vapour-pressure sets per
-            //  stage, not 3: the saturation curve of a Helmholtz fluid is the
-            //  costly part of a stage's pricing; error h/2 |ln R''| ~ 1e-6 of
-            //  d ln R/dT, far below the Newton's need and measured by the audit)
+            //  d ln R / dT: analytic where R = Psat/P (see psatOnlyR); else a
+            //  FORWARD difference (error h/2 |ln R''| ~ 1e-6 of d ln R/dT, far
+            //  below the Newton's need and measured by the audit)
             const scalar hT = 0.01;                        // K
-            const sVector Rp = thermo.KvecAtGamma(Tj + hT, P, xs[j], xs[j], Kone);
+            sVector Rp;
+            if (!psatOnlyR) Rp = thermo.KvecAtGamma(Tj + hT, P, xs[j], xs[j], Kone);
             sVector Dg, dlg;
             thermo.activity().lnGammaDerivatives(Tj, xs[j], Dg, dlg);
             ys[j].assign(n, 0.0);
@@ -4183,7 +4191,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                         " Jacobian: a trial with gamma or R <= 0 (infeasible trial)");
                 const scalar K = gam[i] * R[i];
                 ys[j][i] = K * xs[j][i];
-                const scalar dlnRdT = (std::log(Rp[i]) - std::log(R[i])) / hT;
+                const scalar dlnRdT = psatOnlyR
+                    ? thermo.dlnPsatdT(i, Tj)
+                    : (std::log(Rp[i]) - std::log(R[i])) / hT;
                 dydT[j][i] = ys[j][i] * (dlg[i] + dlnRdT);
                 for (std::size_t m = 0; m + 1 < n; ++m)
                 {
@@ -4192,7 +4202,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 }
             }
             std::lock_guard<std::mutex> g(analyticCountLock);
-            analyticPackageEvals += 1;                    // one gamma + derivative set, 2 R
+            analyticPackageEvals += 1;                    // one gamma + derivative set, 1 R (2 when differenced)
         }
         //  coefficient of x_j, y_j (own), x_{j-1}, y_{j+1} in the stage-j balance
         for (std::size_t j = 0; j < N; ++j)
@@ -4738,7 +4748,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                      " limited by NDOptions::maxStalledSteps)\n";
     if (verbosity >= 2 && analyticJac && std::isfinite(res.analyticMismatch))
         std::cout << "  [solver] ANALYTIC MESH Jacobian (chain rule on the activity model's"
-                     " d ln gamma/dx, d ln gamma/dT; ln R(T) by a forward difference): largest"
+                     " d ln gamma/dx, d ln gamma/dT; " << (psatOnlyR
+                         ? "d ln Psat/dT analytic, each record's own correlation"
+                         : "ln R(T) by a forward difference: a real vapour") << "): largest"
                      " departure from the dense finite-difference Jacobian on the first"
                      " iteration = " << std::scientific << std::setprecision(2)
                   << res.analyticMismatch << std::defaultfloat << " (relative to the row's"
