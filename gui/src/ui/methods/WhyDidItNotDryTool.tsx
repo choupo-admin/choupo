@@ -453,11 +453,21 @@ export function WhyDidItNotDryTool(): JSX.Element {
 
   const doc: LessonDoc = {
     title: "Why did it not dry?",
-    lead: "The question: a dryer left the product wet; was it the air, the clock "
-      + "or the floor?  The one idea: three ceilings, and the numbers say which one you hit.  "
-      + "The first number: cutting a feed from 50 to 10 percent moisture on the wet basis "
-      + "removes 88.9 percent of its water (X falls from 1 to 0.111), not 40.",
-    question: "Every number below the lead is an engine run of a bundled case.",
+    lead: "The question: a dryer left the product wetter than it should be; "
+      + "what stopped it?  The one idea: three ceilings (the air's room and "
+      + "heat, the time the product is given, the lowest moisture the solid "
+      + "reaches in that air), and the numbers say which one you hit.  The "
+      + "first number: moisture X is kilograms of water per kilogram of "
+      + "bone-dry solid, and cutting a feed from 50 to 10 percent moisture of "
+      + "the wet product removes 88.9 percent of its water (X falls from 1 to "
+      + "0.111), not 40.",
+    question: "A dryer is meant to deliver product at a specified moisture, and "
+      + "a batch comes out wetter.  Ship it and the powder cakes and spoils; "
+      + "pad the run with more air, time or dryer and the plant pays for "
+      + "energy and steel that may change nothing.  You might "
+      + "expect a wet product to need only more drying; but three different "
+      + "limits can stop a dryer, and only one answers to time.  Which one stopped this "
+      + "dryer?  Every number below is an engine run of a bundled case.",
     steps: WHY_STEPS, quiz: WHY_QUIZ, limits: WHY_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],

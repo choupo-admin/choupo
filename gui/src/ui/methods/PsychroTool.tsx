@@ -202,8 +202,10 @@ export function PsychroTool({ catalogue, componentFiles }: {
               <b>The one idea.</b> Two numbers fix the state of moist gas: its
               temperature on an ordinary thermometer (dry bulb) and its
               humidity ratio Y, the kilograms of vapour per kilogram of dry
-              gas.  Everything else (relative humidity, dew point, wet bulb)
-              is read off that point, and every process is a move along a
+              gas.  Everything else is read off that point: the relative
+              humidity (how full the gas is), the dew point (the temperature
+              where cooling first makes liquid) and the wet bulb (what a wet
+              wick in the stream reads).  Every process is a move along a
               direction on the map.
             </Text>
             <Text size="sm" fw={400} mt={4}>
@@ -214,9 +216,17 @@ export function PsychroTool({ catalogue, componentFiles }: {
             </Text>
       </>
     ),
-    question: "The densest diagram you will use, and it rewards being read the "
-      + "way a map is: every point is a state, and every process is a line "
-      + "on it with a direction that means something.",
+    question: "A dryer blows heated air over a wet product, and a cooling coil "
+      + "chills air to pull water out of it.  Take the air for drier than it "
+      + "is and the dryer is too small and the product stays damp; take it "
+      + "for wetter and you pay to heat air for nothing.  You would expect "
+      + "air that is only heated to keep its humidity, yet the percentage on "
+      + "a weather report (relative humidity) falls, so that percentage "
+      + "cannot be what a balance is written in.  One picture, the "
+      + "psychrometric chart, holds both the water the air carries and its "
+      + "temperature, and it is the door to the drying chapters that follow.  "
+      + "How do you read, from that picture, how humid a gas is and what "
+      + "heating, cooling or wetting it will do to it?",
     steps: PSYCHRO_STEPS, quiz: PSYCHRO_QUIZ, limits: PSYCHRO_LIMITS,
     sections: {
       question: [
