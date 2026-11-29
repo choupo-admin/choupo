@@ -1,0 +1,13 @@
+#  The EduTool behind each course card of the landing's "Teach with Choupo"
+#  section (C548): one line per card, `<slot> <registry id>`.  The landing's
+#  source carries the marker <!--TEACH:<slot>--> and never the tool itself;
+#  bin/buildSite writes the link there, with the registry's own label, from
+#  generated/methodTools.json, and REFUSES a slot with no line here, a line
+#  with no marker, or an id that is not a live tool.  The card's prose (what
+#  students do, what they should see) is in site/index.html and was read
+#  against each tool's lesson and tests; when a tool here changes, re-read it.
+thermodynamics four-ways-mixture
+separations mccabe
+transport thiele
+reactors vanheerden
+design plant-cost

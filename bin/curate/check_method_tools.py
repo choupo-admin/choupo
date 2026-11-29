@@ -115,6 +115,7 @@ ARTEFACT = ROOT / "generated" / "methodTools.json"
 LANDING = ROOT / "site" / "index.html"
 CATALOGUE = ROOT / "site" / "edutools.html"
 FEATURED = ROOT / "site" / "featuredTools.txt"
+TEACH = ROOT / "site" / "teachTools.txt"
 BUILDSITE = ROOT / "bin" / "buildSite"
 
 CONTRACT = "/app/?workspace=methods&tool={id}"
@@ -374,6 +375,33 @@ def main():
     else:
         fails.append("site/featuredTools.txt is missing -- the landing's Learn "
                      "section has no featured tools to draw")
+    #  The landing's "Teach with Choupo" cards (C548): each slot's tool is named
+    #  in ONE file, each must be live, and the page's markers and the file's
+    #  slots must be the same set -- bin/buildSite refuses otherwise, and a
+    #  refused build is found here first.
+    if TEACH.exists():
+        slots = {}
+        for l in TEACH.read_text().splitlines():
+            if not l.strip() or l.lstrip().startswith("#"):
+                continue
+            parts = l.split()
+            if len(parts) != 2 or parts[0] in slots:
+                fails.append(f"site/teachTools.txt: malformed or repeated line {l.strip()!r}")
+                continue
+            slots[parts[0]] = parts[1]
+            if parts[1] not in live_tools:
+                fails.append(f"site/teachTools.txt names '{parts[1]}', which is not "
+                             "a live tool in the registry -- bin/buildSite would "
+                             "refuse to build the landing")
+        marked = re.findall(r"<!--TEACH:([a-z-]+)-->",
+                            LANDING.read_text() if LANDING.exists() else "")
+        if sorted(marked) != sorted(slots):
+            fails.append(f"site/index.html carries the TEACH markers {sorted(marked)} "
+                         f"and site/teachTools.txt the slots {sorted(slots)} -- a "
+                         "course card would have no activity, or a pick no card")
+    else:
+        fails.append("site/teachTools.txt is missing -- the landing's Teach "
+                     "section has no tool to link")
     if not (live.get("families") or []):
         fails.append("the registry publishes no METHOD_FAMILIES -- the landing's "
                      "Learn section would be empty")

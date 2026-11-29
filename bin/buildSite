@@ -382,6 +382,40 @@ i, j = src.index(begin) + len(begin), src.index(end)
 open(page, "w", encoding="utf-8").write(src[:i] + "\n" + body + "\n" + src[j:])
 print("learn: %d families and %d featured tools written into the landing" % (len(families), len(ids)))
 PY
+#  TEACH WITH CHOUPO (C548): one card per course, each naming ONE EduTool.  The
+#  landing's source carries only the marker <!--TEACH:<slot>-->; which tool a
+#  slot opens is site/teachTools.txt, and the link's label and address are the
+#  registry's own, from the same artefact.  A marker with no line, a line with
+#  no marker or an id that is not a live tool FAILS the build: a course card
+#  without its activity is the defect this step exists to prevent.
+python3 - "$dist/index.html" "$root/generated/methodTools.json" "$src/teachTools.txt" <<'PY' || { echo "[buildSite] ERROR: the Teach section's tool links could not be written into the landing" >&2; exit 1; }
+import html, json, re, sys
+page, art, picks = sys.argv[1:4]
+e = lambda s: html.escape(str(s or ""), quote=True)
+by_id = {t["id"]: t for t in json.load(open(art, encoding="utf-8"))["tools"]}
+slots = {}
+for l in open(picks, encoding="utf-8"):
+    if l.strip() and not l.lstrip().startswith("#"):
+        parts = l.split()
+        if len(parts) != 2 or parts[0] in slots:
+            sys.exit("teachTools.txt: malformed or repeated line %r" % l.strip())
+        slots[parts[0]] = parts[1]
+missing = sorted(i for i in slots.values() if i not in by_id)
+if missing or not slots:
+    sys.exit("teachTools.txt names no live tool, or one that is not: %s" % missing)
+src = open(page, encoding="utf-8").read()
+marked = re.findall(r"<!--TEACH:([a-z-]+)-->", src)
+if sorted(marked) != sorted(slots):
+    sys.exit("TEACH markers %s do not match the slots of teachTools.txt %s"
+             % (sorted(marked), sorted(slots)))
+for slot, tid in slots.items():
+    t = by_id[tid]
+    src = src.replace("<!--TEACH:%s-->" % slot,
+                      '<a class="text-link" href="%s" target="_blank" rel="noopener">Open the EduTool: %s</a>'
+                      % (e(t["href"]), e(t["label"])))
+open(page, "w", encoding="utf-8").write(src)
+print("teach: %d course cards linked to their EduTool" % len(slots))
+PY
 #  WORK WITH YOUR AI ASSISTANT (DEV.md 4c C252).  The landing section's text is
 #  INJECTED from docs/ai/prompts.md, the one home of the three student prompts
 #  (bin/curate/prompts_home.py reads it); a page that cannot carry them, or a

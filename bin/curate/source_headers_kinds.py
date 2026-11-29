@@ -172,6 +172,7 @@ EXCLUSIONS = [
        "names, file lists): not a code kind",
        patterns=["*/.gitignore", "gui/src/ui/methods/*.layoutDict", "site/CNAME",
                  "site/analytics.conf", "site/frozenApps.txt", "site/featuredTools.txt",
+                 "site/teachTools.txt",
                  "bin/curate/recording_platform.txt",
                  "bin/curate/suite_lanes.txt",
                  "bin/curate/refusal_probes/*.probes",
