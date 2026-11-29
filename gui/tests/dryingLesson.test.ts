@@ -137,9 +137,9 @@ describe("the honesty half — what is DECLARED versus what is COMPUTED", () => 
     expect(note).toContain("cannot tell you how hot it gets");
   });
 
-  it("step 5 keeps X_eq a RESULT and does not claim it was declared", () => {
-    expect(prose(step(5).note!)).toContain("X_eq here is a result");
-    expect(prose(step(5).note!)).toContain("GAB isotherm");
+  it("step 7 keeps X_eq a RESULT and does not claim it was declared", () => {
+    expect(prose(step(7).note!)).toContain("X_eq here is a result");
+    expect(prose(step(7).note!)).toContain("GAB isotherm");
   });
 });
 
@@ -168,7 +168,7 @@ describe("the design consequences, which are the point of the page", () => {
   });
 
   it("states the equilibrium floor and what actually moves it", () => {
-    const body = prose(step(5).body);
+    const body = prose(step(7).body);
     expect(body).toContain("X_eq is a floor");
     expect(body).toContain("no amount of extra time");
     expect(body).toContain("drier or hotter air, not a longer run");

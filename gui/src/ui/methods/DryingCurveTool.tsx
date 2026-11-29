@@ -1219,23 +1219,25 @@ export function DryingCurveTool(): JSX.Element {
     title: "The drying curve, and what decides the time",
     lead: "The question: how long does a wet solid take to "
       + "dry, and what sets that time?  The one idea: the curve has two "
-      + "parts, a constant-rate period while the surface is wet, where the "
-      + "air sets the rate, and a falling-rate period below the critical "
-      + "moisture X_c, where the solid does; the wet-bulb temperature T_wb "
-      + "is the temperature a wet surface settles at in the moving air "
-      + "(the Chart chapter draws it).  One number, from this page's own "
-      + "sucrose tray (2.0 kg dry solid on 0.5 m², X from 0.30 to 0.05, "
-      + "X_c 0.12, X_eq about 0.016, R_c 7.0e-4 kg/(m² s), the case's hand "
-      + "estimate): dividing the water by the constant rate gives 1.43 ks, "
-      + "but the curve takes 1.69 ks, 1.03 ks constant plus 0.66 ks of tail.",
+      + "parts.  While the surface is wet (the constant-rate period) the air "
+      + "sets the rate R_c, the kg of water leaving each square metre per "
+      + "second; below the critical moisture X_c, where the surface stops "
+      + "being wet, the solid sets it (the falling-rate period), and the tail "
+      + "ends at X_eq, the lowest moisture the air can bring the solid to.  "
+      + "One number, from this page's own sucrose tray (2.0 kg dry solid on "
+      + "0.5 m², moisture X, in kg of water per kg of dry solid, from 0.30 "
+      + "to 0.05; X_c 0.12, X_eq about 0.016, R_c 7.0e-4 kg/(m² s), the "
+      + "case's hand estimate): dividing the water by the constant rate gives "
+      + "1.43 ks, but the curve takes 1.69 ks, 1.03 ks constant plus 0.66 ks "
+      + "of tail.",
     question: "A tray of wet product goes into a warm air stream.  Pull it "
       + "out too soon and it is too damp to pack and spoils; leave it in and "
       + "the plant pays for hours of hot air for nothing.  The dryer is "
-      + "sized from the drying time, so everything rests on knowing what "
-      + "sets it.  How long does a wet solid take to dry?  The air controls "
-      + "the first half and the solid the second, and a dryer sized on the "
-      + "first half is too small.  The Try-it run below is that tray, "
-      + "integrated by the engine.",
+      + "sized from the drying time, and you might expect the tray to lose "
+      + "water at one steady pace until it is dry; it does not, and a dryer "
+      + "sized on that expectation is too small.  How long does a wet solid "
+      + "take to dry?  The run below is that tray (2 kg of dry sucrose solid "
+      + "on 0.5 m²), integrated by the engine.",
     steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],
