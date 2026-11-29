@@ -78,6 +78,7 @@ SourceFiles
 #pragma once
 
 #include "HelmholtzEnergy.H"
+#include "core/CacheGuard.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 
@@ -203,6 +204,7 @@ private:
     scalar Tmin_ = 0.0, Tmax_ = 0.0, pMax_ = 0.0;
     ReducedHelmholtz alpha_;
     DictPtr checks_;
+    mutable CacheGuard cacheGuard_;     // satCache_/spinCache_ are shared by a parallel Jacobian
     mutable std::map<scalar, Saturation> satCache_;
     mutable std::map<scalar, std::pair<scalar, scalar>> spinCache_;
 };

@@ -67,6 +67,7 @@ Description
 #include "Component.H"
 #include "core/Identifiers.H"
 #include "PackageAudit.H"
+#include "core/CacheGuard.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 #include "solver/Convergence.H"
@@ -1222,6 +1223,13 @@ private:
     mutable std::map<std::size_t, const PureFluidModel*> solventRefModel_;   // C377; nullptr = none
     mutable std::map<std::size_t, std::pair<scalar, scalar>> pressureRef_;   // i -> (Tref, Pref)
     mutable std::map<std::size_t, std::string> pressureLegExpensive_;   // "": cheap; else the volume method
+    //  ONE lock for the four memos above and the lazy `associationResolved_` /
+    //  `speciator_`: a parallel Jacobian shares this const package (CacheGuard.H).
+    CacheGuard cacheGuard_;
+    bool pressureLegKind(std::size_t i, std::string& kind) const;
+    void setPressureLegKind(std::size_t i, const std::string& kind) const;
+    bool pressureLegGridNode(std::size_t i, scalar P, long n, PressureLegNode& out) const;
+    void pressureLegGridPut(std::size_t i, scalar P, long n, const PressureLegNode& node) const;
     mutable bool        associationResolved_ = false;
     mutable std::size_t associationIndex_    = 0;      // n() when none
     mutable vapourAssociation::Dimerisation associationDim_;

@@ -27,6 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "ThermoPackage.H"
+#include <mutex>
+#include <shared_mutex>
 #include "PropertyDomainError.H"
 
 // The concrete model families the interface only forward-declares (build
@@ -183,6 +185,7 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
             " constant/thermoPhysPropDict:\n"
             "    equilibrium { aqueous { activityModel { model davies; } } }\n"
             "(independent of `formulation`).  No default is applied.");
+    std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);   // built once, by one thread
     if (!speciator_)
     {
         speciator_ = std::make_unique<electrolyte::SpeciationSolver>(
@@ -790,6 +793,9 @@ bool ThermoPackage::isHenrySolute(std::size_t i) const
 //  never disagree about whether a substance dimerises).
 std::size_t ThermoPackage::associatingComponent() const
 {
+    {   std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+        if (associationResolved_) return associationIndex_;   }
+    std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
     if (!associationResolved_)
     {
         associationResolved_ = true;
@@ -1987,10 +1993,13 @@ ThermoPackage::solventLiquidAboveWindowHS(std::size_t i, scalar T) const
     if (!(Tcap > 0.0) || !(T > Tcap)) return std::nullopt;
     if (c.Tc() > 0.0 && T >= c.Tc()) return std::nullopt;   // no liquid: polynomial, as before
 
-    auto it = solventRefModel_.find(i);
-    if (it == solventRefModel_.end())
+    const PureFluidModel* pm = nullptr;
+    bool haveRef = false;
+    { std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+      const auto it = solventRefModel_.find(i);
+      if (it != solventRefModel_.end()) { pm = it->second; haveRef = true; } }
+    if (!haveRef)
     {
-        const PureFluidModel* pm = nullptr;
         if (const auto pf = pureFluid_.find(i); pf != pureFluid_.end()) pm = pf->second.get();
         else
         {
@@ -2004,9 +2013,9 @@ ThermoPackage::solventLiquidAboveWindowHS(std::size_t i, scalar T) const
             }
             catch (const std::exception&) { pm = nullptr; }
         }
-        it = solventRefModel_.emplace(i, pm).first;
+        std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+        pm = solventRefModel_.emplace(i, pm).first->second;
     }
-    const PureFluidModel* pm = it->second;
     if (!pm) return std::nullopt;
 
     scalar dh = 0.0, ds = 0.0;
@@ -4108,39 +4117,40 @@ ThermoPackage::liquidPressureLeg(std::size_t i, scalar T, scalar P) const
 {
     //  A component whose volume is a REFERENCE equation (or a case's pure-fluid
     //  selection) costs a saturation solve per new T: grid and interpolate.
-    const auto known = pressureLegExpensive_.find(i);
-    if (known != pressureLegExpensive_.end() && known->second == "\x01never")
+    //  (the memos are shared by the threads of a parallel Jacobian: CacheGuard.H)
+    std::string kind;
+    const bool known = pressureLegKind(i, kind);
+    if (known && kind == "\x01never")
         return LiquidPressureLeg();                  // no saturation line or no liquid volume, for good
-    if (known != pressureLegExpensive_.end() && known->second.empty())
+    if (known && kind.empty())
         return liquidPressureLegExact(i, T, P);
-    if (known == pressureLegExpensive_.end())
+    if (!known)
     {
         const LiquidPressureLeg first = liquidPressureLegExact(i, T, P);
         if (!first.priced) return first;                       // undecided: ask again
         const bool exp = first.source.find("referenceEquation") != std::string::npos
                       || first.source.find("pureFluid") != std::string::npos;
-        pressureLegExpensive_[i] = exp ? first.source : std::string();
+        //  a decision (cheap / "\x01never") a thread took meanwhile is not overwritten
+        { std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+          pressureLegExpensive_.emplace(i, exp ? first.source : std::string()); }
         return first;
     }
     constexpr scalar hGrid = 4.0;                    // K (interpolation error measured: 4e-5 J/mol)
     const long k = static_cast<long>(std::floor(T / hGrid));
-    auto& col = pressureLegGrid_[{ i, P }];
-    if (col.size() > 4000) col.clear();
     scalar hv[4], sv[4];
     for (int q = 0; q < 4; ++q)
     {
         const long n = k - 1 + q;
-        auto it = col.find(n);
-        if (it == col.end())
+        PressureLegNode node;                      // a COPY: the column may be cleared by another thread
+        if (!pressureLegGridNode(i, P, n, node))
         {
-            PressureLegNode node;
-            const LiquidPressureLeg e = liquidPressureLegExact(i, n * hGrid, P);
+            const LiquidPressureLeg e = liquidPressureLegExact(i, n * hGrid, P);   // outside any lock
             node.ok = e.priced && !e.clamped;
             node.h = e.h; node.s = e.s;
-            it = col.emplace(n, node).first;
+            pressureLegGridPut(i, P, n, node);
         }
-        if (!it->second.ok) return liquidPressureLegExact(i, T, P);   // kink or window edge: exact
-        hv[q] = it->second.h; sv[q] = it->second.s;
+        if (!node.ok) return liquidPressureLegExact(i, T, P);   // kink or window edge: exact
+        hv[q] = node.h; sv[q] = node.s;
     }
     const scalar t = T / hGrid - static_cast<scalar>(k);
     const scalar w[4] = { -t * (t - 1.0) * (t - 2.0) / 6.0,
@@ -4150,9 +4160,45 @@ ThermoPackage::liquidPressureLeg(std::size_t i, scalar T, scalar P) const
     LiquidPressureLeg leg;
     leg.priced = true;
     for (int q = 0; q < 4; ++q) { leg.h += w[q] * hv[q]; leg.s += w[q] * sv[q]; }
-    leg.source = known->second;
+    leg.source = kind;
     leg.corrStates = false;
     return leg;
+}
+
+//  The four accessors of the pressure-leg memos: the ONLY places they are read
+//  or written (CacheGuard.H discipline: shared lock to read, unique to insert).
+bool ThermoPackage::pressureLegKind(std::size_t i, std::string& kind) const
+{
+    std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+    const auto it = pressureLegExpensive_.find(i);
+    if (it == pressureLegExpensive_.end()) return false;
+    kind = it->second;
+    return true;
+}
+
+void ThermoPackage::setPressureLegKind(std::size_t i, const std::string& kind) const
+{
+    std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+    pressureLegExpensive_[i] = kind;
+}
+
+bool ThermoPackage::pressureLegGridNode(std::size_t i, scalar P, long n, PressureLegNode& out) const
+{
+    std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+    const auto col = pressureLegGrid_.find({ i, P });
+    if (col == pressureLegGrid_.end()) return false;
+    const auto it = col->second.find(n);
+    if (it == col->second.end()) return false;
+    out = it->second;
+    return true;
+}
+
+void ThermoPackage::pressureLegGridPut(std::size_t i, scalar P, long n, const PressureLegNode& node) const
+{
+    std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+    auto& col = pressureLegGrid_[{ i, P }];
+    if (col.size() > 4000) col.clear();
+    col.emplace(n, node);
 }
 
 ThermoPackage::LiquidPressureLeg
@@ -4169,7 +4215,7 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
     //  the leg is held at P = psat(T) (the liquid does not exist further down).
     LiquidPressureLeg leg;
     if (i >= n()) return leg;
-    if (!hasSaturationCurve(i) || isHenrySolute(i)) { pressureLegExpensive_[i] = "\x01never"; return leg; }
+    if (!hasSaturationCurve(i) || isHenrySolute(i)) { setPressureLegKind(i, "\x01never"); return leg; }
     const Component& c = components_[i];
     if (c.Tc() > 0.0 && T >= c.Tc()) return leg;           // no saturation line at T
     scalar ps = 0.0;
@@ -4177,17 +4223,22 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
     catch (const std::exception& ex) { leg.unpricedWhy = std::string("the saturation pressure could not be evaluated: ") + ex.what(); return leg; }
     if (!(ps > 0.0) || !std::isfinite(ps)) return leg;
 
-    auto refIt = pressureRef_.find(i);
-    if (refIt == pressureRef_.end())
+    std::pair<scalar, scalar> ref{ 0.0, 0.0 };
+    bool haveRef = false;
+    { std::shared_lock<std::shared_mutex> lk(cacheGuard_.m);
+      const auto it = pressureRef_.find(i);
+      if (it != pressureRef_.end()) { ref = it->second; haveRef = true; } }
+    if (!haveRef)
     {
         const scalar Tr = (c.Tc() > 0.0) ? std::min<scalar>(298.15, 0.9 * c.Tc()) : 298.15;
         scalar Pr = 0.0;
         try { Pr = Psat(i, Tr); } catch (const std::exception&) { Pr = 0.0; }
-        if (!(Pr > 0.0) || !std::isfinite(Pr)) { pressureLegExpensive_[i] = "\x01never"; return leg; }
-        refIt = pressureRef_.emplace(i, std::make_pair(Tr, Pr)).first;
+        if (!(Pr > 0.0) || !std::isfinite(Pr)) { setPressureLegKind(i, "\x01never"); return leg; }
+        { std::unique_lock<std::shared_mutex> lk(cacheGuard_.m);
+          ref = pressureRef_.emplace(i, std::make_pair(Tr, Pr)).first->second; }
     }
-    const scalar Pref = refIt->second.second;
-    leg.Tref = refIt->second.first; leg.Pref = Pref;
+    const scalar Pref = ref.second;
+    leg.Tref = ref.first; leg.Pref = Pref;
     const bool clamped = !(P > ps);
     const scalar Peff = clamped ? ps : P;
     leg.clamped = clamped;
@@ -4200,7 +4251,7 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
     {
         //  No liquid volume: no term, for good -- but SAID, never swallowed (a probe that had not
         //  registered the density methods landed here silently and hid 43 findings, C390).
-        pressureLegExpensive_[i] = "\x01never";
+        setPressureLegKind(i, "\x01never");
         leg.unpricedWhy = std::string("no liquid volume could be resolved: ") + ex.what();
         return leg;
     }

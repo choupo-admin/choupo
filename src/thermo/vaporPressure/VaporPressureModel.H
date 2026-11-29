@@ -87,6 +87,7 @@ Description
 
 #pragma once
 
+#include "core/CacheGuard.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 
@@ -130,9 +131,9 @@ public:
         //  the record grammar until its own slice); its soft window is noted
         //  below.  The law's first evaluation describes it (review CV-07).
         //  Callers never see computePsat without this note having run.
-        if (onFirstUse_) { const auto f = std::move(onFirstUse_); onFirstUse_ = nullptr; f(*this); }
+        if (firstUsePending_.get()) runFirstUse();
         noteRange(T_K);
-        if (!cont_.ready) buildContinuation();
+        if (!cont_.ready.get()) buildContinuation();
         if (T_K >= cont_.lo && T_K <= cont_.hi)
             return computePsat(T_K);                 // the model's own formula
         return continuedPsat(T_K);                   // ln P linear in 1/T
@@ -142,7 +143,7 @@ public:
     //  class description).  hi = +infinity when no upper bound exists.
     std::pair<scalar, scalar> continuationWindow() const
     {
-        if (!cont_.ready) buildContinuation();
+        if (!cont_.ready.get()) buildContinuation();
         return {cont_.lo, cont_.hi};
     }
 
@@ -174,7 +175,7 @@ public:
     //  Run once, at the law's first evaluation inside its window: the law
     //  describes itself and its datum's provenance is voiced (C398 review
     //  rows CV-07, CN-06).  One pointer test per call after the first.
-    void setOnFirstUse(std::function<void(const VaporPressureModel&)> f) { onFirstUse_ = std::move(f); }
+    void setOnFirstUse(std::function<void(const VaporPressureModel&)> f) { onFirstUse_ = std::move(f); firstUsePending_.set(bool(onFirstUse_)); }
 
     // ---- Factory -----------------------------------------------------------
     using Factory = std::function<std::unique_ptr<VaporPressureModel>(const DictPtr&)>;
@@ -223,19 +224,24 @@ protected:
     scalar       domainLo_ = 0.0, domainHi_ = 0.0;
     std::function<void(scalar)> onOutsideDomain_;
     mutable std::function<void(const VaporPressureModel&)> onFirstUse_;
-    mutable bool announcedOutside_ = false;   // an excursion at an ANSWER was announced
-    mutable bool announcedTrial_   = false;   // ... or at a trial state of a search (PO-02)
+    //  The lazy state below is touched by every thread of a parallel Jacobian
+    //  (Psat is in every MESH residual): latches are CacheFlags, the one-time
+    //  builds run under a process-wide mutex (CacheGuard.H).
+    mutable CacheFlag firstUsePending_;
+    mutable CacheFlag announcedOutside_;      // an excursion at an ANSWER was announced
+    mutable CacheFlag announcedTrial_;        // ... or at a trial state of a search (PO-02)
+    void runFirstUse() const;
 
     //  The continuation, built lazily on the first call (the owner and Tc are
     //  stamped AFTER construction, so the constructor cannot build it).
     struct Continuation
     {
-        bool   ready = false;
+        CacheFlag ready;                 // set LAST, after every field below is written
         scalar lo = 0.0, hi = 0.0;       // [T_lo, T_hi]
         scalar lnLo = 0.0, sLo = 0.0;    // ln Psat and d ln Psat/d(1/T) at lo
         scalar lnHi = 0.0, sHi = 0.0;    // ... at hi
         bool   hasLo = false, hasHi = false;
-        bool   announcedLo = false, announcedHi = false;
+        CacheFlag announcedLo, announcedHi;
     };
     mutable Continuation cont_;
     void   buildContinuation() const;
