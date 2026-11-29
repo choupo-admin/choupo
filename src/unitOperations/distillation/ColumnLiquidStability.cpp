@@ -219,7 +219,8 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     for (std::size_t j = 0; j < N; ++j)
         if (tpd[j] < tmTol) m << " " << (j + 1);
     m << ") are those of a liquid that cannot exist.  A column carrying two liquids on a stage is"
-         " not built yet (C538 slice B).  (An overhead condensate that splits is the decanter's:"
+         " built for `model simultaneous` / `fullMESH` under `liquidPhases two;` (C538 slice B), and the"
+         " one-liquid column is refused until that is declared.  (An overhead condensate that splits is the decanter's:"
          " `condenser { type decanter; T <K>; reflux organic; }`.)";
     std::cerr << m.str() << "\n";
     AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());

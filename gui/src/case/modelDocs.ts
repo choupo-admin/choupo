@@ -462,6 +462,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   // "<unit type>.<dict path>:<token>", the path as the case writes it
   // (`model` is the unit-level slot; the rest sit under `operation`).
   "distillationColumn.pseudoTransient":                            { guide: "theory", dest: "sec:column-pseudo-transient" },
+  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },
   "distillationColumn.model:rateBased":                            { guide: "theory", dest: "sec:rateBasedSegment" },
   "distillationColumn.operation.condenser.type:decanter":          { guide: "theory", dest: "sec:column-decanter" },

@@ -35422,6 +35422,51 @@ model; a real start-up needs a dynamic column.  No literature source for the
 method is cited here because none could be verified in the project's literature
 folder.
 
+\subsection{Two liquids on a stage: the split kernel and \texttt{liquidPhases two}}\label{sec:column-two-liquid-stages}
+A stage whose liquid sits inside a miscibility gap carries two liquids.  Under
+\texttt{liquidPhases two;} (\texttt{model simultaneous} and \texttt{model
+fullMESH}, non-reactive, no decanter) the column solves its one-liquid profile
+first, runs the Michelsen tangent-plane test on every stage (the stage-stability
+check's own search), and puts the stages with $t_m<-10^{-6}$ in the \emph{split
+set}.  The set is fixed during the solve; updating it with hysteresis is a later
+slice.  Every stage block is padded to the same size so the block-tridiagonal
+structure stays uniform.
+
+\paragraph{Equations as implemented.}  A split stage carries, beside its overall
+liquid $x$ and $T$, the explicit unknowns $x^{II}_0\ldots x^{II}_{n-2}$ and the lever fraction
+$\beta$ of liquid~II ($n$ unknowns), with liquid~I given by the lever rule,
+$x^{I}=(x-\beta x^{II})/(1-\beta)$, so that $x=(1-\beta)x^{I}+\beta x^{II}$ holds identically.
+The $n$ rows are the equal-activity law
+\begin{equation}
+  \ln\!\left(\gamma_i^{I}x_i^{I}\right)-\ln\!\left(\gamma_i^{II}x_i^{II}\right)=0,\qquad i=1\ldots n .
+\end{equation}
+Liquid~I is the one richer in the first-listed component.  A stage outside the set
+carries the identity rows $x^{II}_i-x_i=0$ and $\beta=0$.  The vapour of a split
+stage is $y_i=K_i(x^{I})x^{I}_i$ (equal activities make it the vapour of liquid~II
+too); every balance keeps the stage's overall liquid.  The seed of a split is the
+liquid-liquid flash's own answer when the package names two liquids, otherwise the
+tangent-plane test's trial composition and its mirror image through $x$; a Newton
+polish of the $n$ rows at fixed $(x,T)$ precedes the column Newton, which converges
+in a few iterations from it.  The same kernel offers an implicit stage step whose
+holdup and time step come from the caller (a steady solve passes fictitious
+holdups, a dynamic column physical ones).
+
+\paragraph{Energy.}  The liquid enthalpy of a split stage is
+$h_L=(1-\beta)h(x^{I})+\beta h(x^{II})$; the heat of demixing is inside it.  Under
+the full MESH the stage energy rows use this price and a named closure,
+\texttt{stageEnergyTwoLiquid\_kW}, re-reads those rows from the published profile.  Under the
+constant-molal-overflow model there is no stage energy row; the demixing heat is
+published as \texttt{demixingHeat\_kW}.
+
+\paragraph{Validity and limits.}  The reboiler and the stage above it may not split
+(the reboiler envelope is priced for one liquid); a split top stage under a total
+condenser leaves a two-liquid condensate, which stays refused (use a partial condenser
+or the decanter).  A heteroazeotropic column puts every split stage on the three-phase
+invariant: all share $T$ and the vapour composition.  Logic gates: three-phase fugacity
+equality, $0<\beta<1$ on split stages and $0$ elsewhere, every published liquid
+tangent-plane stable, and a stable-everywhere column unchanged by the key.
+Witness: \texttt{column25b\_two\_liquid\_stages}.
+
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the
 geometry}\label{ch:ponchon}
