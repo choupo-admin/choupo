@@ -2125,6 +2125,257 @@ def _sha256_of(path):
     return h.hexdigest()
 
 
+#  extract-he (H^E fitting): ONE binary EXCESS-ENTHALPY (heat of mixing) series --
+#  a liquid mixture's H^E in J/mol at a stated T and x.  The residual kind
+#  `T_bubble+HE` of fitParameters reads it (src/propertyOps/LleResidual.H):
+#  bubble temperatures leave the NRTL parameters non-identifiable along the
+#  direction that sets H^E (|corr| 0.999), and a calorimeter is the only
+#  measurement that pins it.
+HE_SUPPORTED = ("a binary liquid excess molar enthalpy block (property name "
+                "'Excess molar enthalpy (molar enthalpy of mixing)', composition "
+                "as a mole fraction, T a variable or a constraint)")
+
+
+class HeRefusal(Exception):
+    pass
+
+
+def _he_unit_factor(prop_name):
+    """J/mol per the unit written after the last comma of the ThermoML name."""
+    unit = prop_name.rsplit(",", 1)[-1].strip().lower()
+    if unit == "kj/mol":
+        return 1000.0
+    if unit == "j/mol":
+        return 1.0
+    raise HeRefusal(f"unit '{unit}' of the property is not kJ/mol or J/mol")
+
+
+def _he_blocks(root):
+    """[(index, pom)] of the binary H^E blocks."""
+    out = []
+    for i, pom in enumerate(find_all(root, "PureOrMixtureData")):
+        names = [e.text or "" for e in find_all(pom, "ePropName")]
+        if any("xcess molar enthalpy" in n for n in names) and \
+                len([c for c in pom if local(c.tag) == "Component"]) == 2:
+            out.append((i, pom))
+    return out
+
+
+def _he_label(root, comps, pom):
+    orgs = {find_text(c, "nOrgNum"): k for k, c in enumerate(find_all(root, "Compound"))}
+    names = [comps[orgs[find_text(c, "nOrgNum")]]["name"] for c in pom if local(c.tag) == "Component"]
+    n = len([e for e in pom if local(e.tag) == "NumValues"])
+    return " + ".join(names) + f", {n} rows"
+
+
+def extract_binary_he(root, block=None):
+    """One binary H^E series.  Returns {block, members, system, points
+    [(T, x1, HE_J_per_mol, U_J_per_mol|None)], uT_level, doi}."""
+    comps = compounds_published(root)
+    cands = _he_blocks(root)
+    if not cands:
+        raise HeRefusal("the file declares no binary excess-molar-enthalpy block")
+    if block is None:
+        if len(cands) != 1:
+            raise HeRefusal("several binary H^E blocks: "
+                            + ", ".join(f"{i} ({_he_label(root, comps, pom)})" for i, pom in cands)
+                            + " -- name one with --block N")
+        idx, pom = cands[0]
+    else:
+        m = dict(cands)
+        if block not in m:
+            raise HeRefusal(f"block {block} is not a binary H^E block (those are "
+                            + ", ".join(str(i) for i, _ in cands) + ")")
+        idx, pom = block, m[block]
+    members = [find_text(c, "nOrgNum") for c in pom if local(c.tag) == "Component"]
+    #  compound index by nOrgNum, from the <Compound> list in file order
+    orgs = {find_text(c, "nOrgNum"): k for k, c in enumerate(find_all(root, "Compound"))}
+    system = [comps[orgs[o]]["name"] for o in members]
+    pname = [e.text for e in find_all(pom, "ePropName") if "xcess molar enthalpy" in (e.text or "")][0]
+    fac = _he_unit_factor(pname)
+    #  variables: composition (of which member), temperature; constraints: T
+    vt = {}
+    xmember = None
+    for v in pom:
+        if local(v.tag) != "Variable":
+            continue
+        n = find_text(v, "nVarNumber")
+        if find_all(v, "eComponentComposition"):
+            if "ole fraction" not in find_text(v, "eComponentComposition"):
+                raise HeRefusal("the composition variable is not a mole fraction")
+            vt[n] = "x"
+            xmember = find_text(v, "nOrgNum")
+        elif find_all(v, "eTemperature"):
+            vt[n] = "T"
+        elif find_all(v, "ePressure"):
+            vt[n] = "P"
+        else:
+            vt[n] = "?"
+    if "x" not in vt.values():
+        raise HeRefusal("no mole-fraction variable")
+    tconst = None
+    for c in find_all(pom, "Constraint"):
+        if find_all(c, "eTemperature"):
+            tconst = float(find_text(c, "nConstraintValue"))
+    if "T" not in vt.values() and tconst is None:
+        raise HeRefusal("temperature is neither a variable nor a constraint")
+    if xmember not in members:
+        raise HeRefusal("the composition variable names a compound outside the pair")
+    pts = []
+    for nv in pom:
+        if local(nv.tag) != "NumValues":
+            continue
+        r = {}
+        for vv in nv:
+            if local(vv.tag) == "VariableValue":
+                r[vt.get(find_text(vv, "nVarNumber"), "?")] = float(find_text(vv, "nVarValue"))
+        pv = [e for e in nv if local(e.tag) == "PropertyValue"]
+        if not pv:
+            continue
+        h = float(find_text(pv[0], "nPropValue")) * fac
+        u = find_text(pv[0], "nCombExpandUncertValue")
+        pts.append((r.get("T", tconst), r["x"], h, float(u) * fac if u else None))
+    lev = find_text(pom, "nCombUncertLevOfConfid")
+    #  x of the SECOND member is converted exactly (a binary: x1 = 1 - x2)
+    if xmember != members[0]:
+        pts = [(t, 1.0 - x, h, u) for t, x, h, u in pts]
+    return {"block": idx, "members": members, "system": system, "points": pts,
+            "uT_level": lev, "doi": find_text(root, "sDOI")}
+
+
+def cmd_extract_he(a):
+    """Write ONE Choupo excess-enthalpy dataset from a binary H^E block."""
+    src = pathlib.Path(a.file)
+    if not src.is_file():
+        print(f"choupo-thermoml extract-he: no such file: {src}")
+        return 1
+    try:
+        root = ET.parse(src).getroot()
+    except ET.ParseError as ex:
+        print(f"choupo-thermoml extract-he: {src.name} is not parseable XML: {ex}")
+        return 1
+    if detect_dialect(root) != "published":
+        print("choupo-thermoml extract-he: REFUSED\n  the reader is written against "
+              "the published archive dialect only.")
+        return 1
+    try:
+        rec = extract_binary_he(root, block=a.block)
+    except HeRefusal as ex:
+        print(f"choupo-thermoml extract-he: REFUSED\n  This extractor supports {HE_SUPPORTED}.\n"
+              f"  {src.name}: {ex}\n  Nothing was written.")
+        return 1
+    ident = _identity_map()
+    if ident is None:
+        print("choupo-thermoml extract-he: REFUSED\n  no identity.json in the cache; run "
+              "`choupo-thermoml identity` first (a dataset is joined to the catalogue by "
+              "InChIKey, never by name).")
+        return 1
+    orgs = {find_text(c, "nOrgNum"): c for c in find_all(root, "Compound")}
+    names, identity = [], []
+    for org, arch_name in zip(rec["members"], rec["system"]):
+        key = find_text(orgs[org], "sStandardInChIKey")
+        hit = ident.get(key)
+        if not hit:
+            print("choupo-thermoml extract-he: REFUSED\n  the archive compound "
+                  f"'{arch_name}' (InChIKey {key or 'none'}) resolves to no catalogue component.")
+            return 1
+        names.append(hit[0])
+        identity.append((hit[0], hit[1], key))
+    c1, c2 = names
+    xof = getattr(a, "x_of", None)
+    pts = rec["points"]
+    if xof is not None and xof != c1:
+        if xof != c2:
+            print(f"choupo-thermoml extract-he: REFUSED\n  --x-of {xof}: the system is {c1} + {c2}.")
+            return 1
+        c1, c2 = c2, c1
+        identity = identity[::-1]
+        pts = [(t, 1.0 - x, h, u) for t, x, h, u in pts]
+    keep = [p for p in pts if 0.0 < p[1] < 1.0]
+    dropped = [p for p in pts if p not in keep]
+    if a.tmin is not None:
+        keep = [p for p in keep if p[0] >= a.tmin]
+    if a.tmax is not None:
+        keep = [p for p in keep if p[0] <= a.tmax]
+    if len(keep) < 2:
+        print("choupo-thermoml extract-he: REFUSED\n  fewer than two interior points remain.")
+        return 1
+    dest = pathlib.Path(a.into)
+    dest.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    out = dest / f"{c1}-{c2}-HE-{src.stem}.dat".replace(" ", "_")
+    doi = rec["doi"] or "none-declared"
+    authors = [e.text.strip() for e in find_all(root, "sAuthor") if e.text and e.text.strip()]
+    au = "; ".join(x.split("[")[0].strip() for x in authors[:6]) + (" et al." if len(authors) > 6 else "")
+    citation = (f"{au} ({find_text(root, 'yrPubYr')}). {find_text(root, 'sTitle')}. "
+                f"{find_text(root, 'sPubName')}. doi:{doi}").replace('"', "'")
+    ts = sorted({p[0] for p in keep})
+    lines = [
+        "/*--------------------------------------------------------------------------*\\",
+        "  BINARY EXCESS-ENTHALPY EVIDENCE, extracted from a ThermoML file by",
+        "  bin/choupo-thermoml extract-he.",
+        "",
+        f"  system       {c1} + {c2}   (x is {c1}'s liquid mole fraction)",
+        f"  points       {len(keep)} at {len(ts)} temperature(s): "
+        + ", ".join(f"{t:g}" for t in ts) + " K",
+        "  quantity     H^E, J per mole of MIXTURE (the heat of mixing at constant T)",
+        "",
+        "  READ BY fitParameters kind T_bubble+HE (src/propertyOps/LleResidual.H):",
+        "  bubble temperatures cannot fix the direction of the NRTL parameters that",
+        "  sets H^E (|corr| 0.999); a measured heat of mixing can.  The role (fit)",
+        "  is declared in the consuming operation, not here.",
+        "",
+        "  REDISTRIBUTION.  Measured values reported in the article cited below,",
+        "  located through the NIST/TRC ThermoML Archive (a finding aid).  The",
+        "  article is the source; the archive's arrangement is not reproduced.",
+        "\\*--------------------------------------------------------------------------*/",
+        "",
+        "property     binaryHE.excessEnthalpy;",
+        f"system       ( {c1} {c2} );",
+        "",
+        "provenance", "{", "    source       measured;",
+        "    reviewStatus transcribedNotCheckedAgainstArticle;",
+        f'    citation     "{citation}";',
+        f'    archiveFile  "{src.name}";',
+        f'    archive      "{SYNC_TARBALL} (NIST/TRC ThermoML Archive, doi:{ARCHIVE_DOI})";',
+        f"    block        {rec['block']};",
+        f'    doi          "{doi}";',
+        f'    sha256       "{sha}";',
+        "    identity", "    {",
+    ]
+    for comp, cas, key in identity:
+        lines.append(f'        {comp:<14} {{ cas "{cas}"; inchiKey "{key}"; }}')
+    lines += [f'        rule           "{IDENTITY_RULE}";', "    }", "}", ""]
+    u = [p[3] for p in keep]
+    if all(v is not None for v in u):
+        lines += ["uncertainty", "{", "    HE", "    {",
+                  "        kind    expandedCombined;   // ThermoML nCombExpandUncertValue",
+                  f"        level   {rec['uT_level'] or 'undeclared'};",
+                  "        unit    J/mol;",
+                  "        values  ( " + " ".join(f"{v:g}" for v in u) + " );   // per point, in `data` order",
+                  "    }", "}", ""]
+    else:
+        lines += ["uncertainty", "{", "    HE  none;   // the archive declares no uncertainty for this series", "}", ""]
+    if dropped:
+        lines += ["selection", "{", "    //  H^E = 0 at a pure component by definition: set aside, not deleted.",
+                  "    pureEndpoints", "    ("]
+        for t, x, h, _ in dropped:
+            lines.append(f"        {{ T {t:g} K; x {x:g}; H_E {h:g} J/mol; }}")
+        lines += ["    );", "}", ""]
+    lines += ["columns", "(", "    { name T;  unit K;  }", f"    {{ name x[{c1}];  unit -;  }}",
+              "    { name H_E;  unit J/mol;  }", ");", "", "data", "("]
+    for t, x, h, _ in keep:
+        lines.append(f"    {t:.2f}  {x:.5f}  {h:.4f}")
+    lines += [");", ""]
+    out.write_text("\n".join(lines))
+    print(f"choupo-thermoml extract-he: {out}  ({len(keep)} points)")
+    print(f"  system    {c1} + {c2}")
+    for comp, cas, key in identity:
+        print(f"  identity  {comp:<14} CAS {cas}  InChIKey {key}")
+    print(f"  sha256    {sha}")
+    return 0
+
+
 def cmd_sync(a):
     """Download the archive FROM NIST and unpack it into the cache.
 
@@ -2507,6 +2758,16 @@ def main():
     ep.add_argument("--allow-multi-isotherm", action="store_true",
                     help="read a block whose temperature takes several stated "
                          "values (written as a T column); off by default")
+    eh = sub.add_parser("extract-he",
+                        help="write ONE dataset from a binary excess-enthalpy (heat of "
+                             "mixing) block")
+    eh.add_argument("file", help="the ThermoML .xml to read")
+    eh.add_argument("--block", type=int, default=None)
+    eh.add_argument("--into", required=True, help="destination directory")
+    eh.add_argument("--x-of", default=None,
+                    help="write the series in the mole fraction of THIS member")
+    eh.add_argument("--tmin", type=float, default=None, help="drop rows below this T (K)")
+    eh.add_argument("--tmax", type=float, default=None, help="drop rows above this T (K)")
     xv = sub.add_parser("extract-vp",
                         help="write ONE pure-component vapour-pressure dataset "
                              "from one article file, for one InChIKey")
@@ -2545,7 +2806,7 @@ def main():
         return cmd_search_online(a)
     return {"sync": cmd_sync, "index": cmd_index, "search": cmd_search,
             "extract": cmd_extract, "extract-vle": cmd_extract_vle, "extract-px": cmd_extract_px,
-            "extract-vp": cmd_extract_vp,
+            "extract-vp": cmd_extract_vp, "extract-he": cmd_extract_he,
             "identity": cmd_identity, "vle-index": cmd_vle_index,
             "vle-search": cmd_vle_search}[a.cmd](a)
 

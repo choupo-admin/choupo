@@ -873,7 +873,10 @@ def point_map(case, studies_files, discards):
 def evidence_files(case):
     t = crp.strip_comments((case / "system" / "propsDict").read_text())
     op = t[t.index("fit_nrtl;"):t.index("fit_nrtl_start2;")]
-    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op)]
+    #  the H^E datasets of kind T_bubble+HE (`-HE-` in the extract's name) are
+    #  rows AFTER the bubble rows, not bubble points: parity, outliers and the
+    #  grade's evidence counts read the bubble sets only
+    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op) if "-HE-" not in Path(m).name]
 
 
 def outliers_of(case, rows, files):
