@@ -108,7 +108,7 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     const ws = readFileSync(join(__dirname, "../src/ui/MethodsWorkspace.tsx"), "utf8");
     for (const fam of METHOD_FAMILIES) {
       for (const s of fam.steps) {
-        const m = new RegExp(`tool === "${s.tool}" \\? <(\\w+)`).exec(ws);
+        const m = new RegExp(`tool === "${s.tool}" \\? \\(?\\s*<(\\w+)`).exec(ws);
         expect(m, `no component found for ${s.tool}`).not.toBeNull();
         expect(declaresLead(`${m![1]}.tsx`), `${m![1]} has no lead`).toBe(true);
       }
