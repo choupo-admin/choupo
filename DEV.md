@@ -5834,6 +5834,11 @@ accepts today, and that is a policy call.
 > low-confidence blocks wait for a legend Vitor is looking for.  End: a panel-block -> case-unit table and the 3D
 > beside the photograph.
 
+> **C544. GPU ONLY WHERE PARETO, GALL AND THE ARCHITECTURE ALLOW (Vitor, 2026-11-29) -- not now.**  Algorithms
+> and CPU threads dominate the gains; laptop GPUs run FP64 at 1/32-1/64 speed and WebGPU has no FP64 core; CUDA/OpenCL
+> would break the g++-and-make rule.  CPU threads first on independent evaluations (sweeps, the C542 grid, optimiser
+> populations).  Reopen only on a measured FP32-tolerant grid that dominates a run, as an optional, FP64-verified step.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
