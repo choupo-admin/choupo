@@ -57,7 +57,7 @@ operation
     distillateRate  50 kmol/h; // XOR  distillateRecovery { component benzene; fraction 0.99; }
     P               1.01325 bar;   // optional single-feed (default = feed P); REQUIRED with several feeds
     condenser       { type total; }   // total (default) | partial (condenser IS stage 1, distillate leaves as vapour)
-    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; specify distillateRate only, R is a result; simultaneous or fullMESH; column26_butanol_water_decanter)
+    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; specify distillateRate only, R is a result solved inside the column Newton with the two layers, started on the heterogeneous branch; a design whose overhead cannot be heterogeneous may not converge (ethanol dehydration with benzene did not); simultaneous or fullMESH; column26_butanol_water_decanter)
     murphreeEfficiency 0.7;    // optional; WangHenke only; nStages then counts REAL trays
 }
 compositionTol 1e-7;           // unit-level keys, OUTSIDE operation (WangHenke): default 1e-6

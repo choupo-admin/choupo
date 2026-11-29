@@ -35159,9 +35159,25 @@ distillate, so the decanter fixes the reflux: $L_r=C\,w_{\mathrm{ch}}$, $D=C\,w_
 \begin{equation}
   R=\frac{L_r}{D}=\frac{w_{\mathrm{ch}}}{w_{\mathrm{oth}}},\qquad \mathbf{x}_R=\mathbf{x}^{\mathrm{ch}},\qquad \mathbf{x}_D=\mathbf{x}^{\mathrm{oth}} ,
 \end{equation}
-$R$ is a result (a \texttt{refluxRatio} beside a decanter is refused), found by an
-outer fixed-point iteration of the column because $w$ depends on the top vapour
-$\mathbf{y}_1$.
+$R$ is a result (a \texttt{refluxRatio} beside a decanter is refused).  Since C538~B4b it is found \emph{inside} the column's Newton, not by an outer
+loop: the decanter adds $2n$ unknowns to the stage unknowns, $[\,R,\;w,\;x^{\mathrm{org}}_{1..n-1},\;
+x^{\mathrm{aq}}_{1..n-1}\,]$ ($w$ the organic mole fraction of the condensate), and $2n$ rows:
+the $n$ iso-activity rows of equation~\eqref{eq:column-decanter-split}
+($\ln\gamma_i^{\mathrm{org}}x_i^{\mathrm{org}}-\ln\gamma_i^{\mathrm{aq}}x_i^{\mathrm{aq}}=0$, the same liquid-phase
+\texttt{activityCoefficients} the flash's equal-activity polish uses), $n-1$ lever rows
+$y_{1,i}-w\,x^{\mathrm{org}}_i-(1-w)\,x^{\mathrm{aq}}_i=0$, and the reflux row
+$R\,(1-w)-w=0$ (organic reflux) or $R\,w-(1-w)=0$ (aqueous).  With $R$ an unknown the constant-molal
+traffic moves with it ($L_j$, $V_j$ shift by $(R-R_{\mathrm{seed}})D$), and the top-tray row below uses the
+refluxed layer.  A condensate that is one liquid has only the trivial solution
+$\mathbf{x}^{\mathrm{org}}=\mathbf{x}^{\mathrm{aq}}$ of these rows, so the Newton is started on the heterogeneous branch:
+the heteroazeotropic vapour from a three-phase (or edge-of-the-two-liquid-region) flash scan
+of a few overall compositions, split at $T_d$ for the layers and $R_{\mathrm{seed}}=w/(1-w)$, and the
+rectifying stages seeded benzene-rich (the refluxed layer blends linearly to the feed stage).  If the first Newton does not converge, an
+announced, counted continuation weight $s$ blends every decanter row toward a held decanter
+(layers and $R$ frozen, $s=0$ the plain total-condenser column) and the reflux composition from the
+condensate to the layer; the printed run says how many rungs and iterations it took.  Under the
+full MESH the same $2n$ unknowns ride at the tail of its unknown vector, started from the
+converged constant-molal solution.
 The top-tray balance becomes
 $L_1x_{1,i}+(R{+}1)D\,y_{1,i}-R D\,x_{R,i}-V_2y_{2,i}=0$ (the old row plus
 $RD\,(y_{1,i}-x_{R,i})$, zero when $\mathbf{x}_R=\mathbf{y}_1$), and under the full MESH
@@ -35180,7 +35196,11 @@ would publish two liquids as one.  A share of each layer refluxed
 (\texttt{reflux ( fOrg fAq )}) would leave a two-liquid distillate and is refused.  A condensate
 that is one liquid at $T_d$ is refused (nothing to decant).  A split of the \emph{stage}
 liquids, a decanter on a partial condenser, and Wang--Henke or rate-based columns are not
-built.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+built.  Measured limit (C538~B4b, Young's ethanol dehydration with benzene, ethanol/water/benzene
+on the NRTL records, $N$ 20--40, $D$ 1.6--3.4 kmol/h): the Newton started on the heterogeneous
+branch does not converge, and the continuation from the total-condenser column stops at
+$s\approx 2\times10^{-3}$, because the one-liquid column at the held reflux ratio has an overhead outside the
+gap and the heterogeneous solution is not connected to it by this path; no ethanol-dehydration case is shipped.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
 and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
 checks only: the closure above, the lever rule recomputed from the published full-precision
 KPIs, mass, element and energy balances.

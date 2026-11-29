@@ -29,7 +29,7 @@ kpi     column26               tpdTested        1                1e-4
 kpi     column26               x_B_HK           0.965440831938   1e-4
 kpi     column26               x_D_LK           0.713957510943   1e-4
 boundary global                 H_feeds_kW       -8421.21767529   1e-4
-boundary global                 Q_boundary_kW    31.0188115233    1e-4
+boundary global                 Q_boundary_kW    31.0188115232    1e-4
 boundary global                 H_products_kW    -8390.19886377   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1898.16246182    1e-4
@@ -41,11 +41,11 @@ utility column26               cooling.coolingWater.duty_kW -933.571825149   1e-
 utility column26               cooling.coolingWater.T 371.284813751    1e-4
 utility column26               cooling.coolingWater.kg_s 22.3342541902    1e-4
 utility column26               cooling.coolingWater.eur_h 1.34434342821    1e-4
-kpi     column26               decanterLLclosure 5.44009282066e-15 1e-4
+kpi     column26               decanterLLclosure 2.44249065418e-15 1e-4
 kpi     column26               decanterOrganicFraction 0.591264608433   1e-4
 kpi     column26               decanterSplit    1                1e-4
 kpi     column26               decanterT_K      313.15           1e-4
-kpi     column26               decanterLeverResidual 5.55111512313e-17 1e-4
+kpi     column26               decanterLeverResidual 8.67361737988e-19 1e-4
 kpi     column26               decanterRefluxRatio 1.44657061911    1e-4
 kpi     column26               decanterXaq_nButanol 0.0174378607309  1e-4
 kpi     column26               decanterXaq_water 0.982562139269   1e-4

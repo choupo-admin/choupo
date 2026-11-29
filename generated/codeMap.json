@@ -2390,6 +2390,9 @@
   "SedimentingCentrifuge": [
    "src/unitOperations/solids/SedimentingCentrifuge.H"
   ],
+  "Seed": [
+   "src/unitOperations/distillation/ColumnDecanter.H"
+  ],
   "SegmentLayout": [
    "src/unitOperations/distillation/RateBasedSegment.H"
   ],
@@ -2759,6 +2762,9 @@
   ],
   "TrayHydraulics": [
    "src/unitOperations/distillation/TrayHydraulics.H"
+  ],
+  "Trial": [
+   "src/unitOperations/distillation/ColumnDecanter.H"
   ],
   "TubeBundle": [
    "src/unitOperations/heatTransfer/htc/ShellTubeDesign.H"
@@ -13798,6 +13804,7 @@
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
    "src/core/Identifiers.H",
+   "src/core/InfeasibleTrial.H",
    "src/core/Origin.H",
    "src/core/ReadLog.H",
    "src/core/Types.H",
@@ -19852,6 +19859,7 @@
    "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/batch/BatchUnitOperation.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",

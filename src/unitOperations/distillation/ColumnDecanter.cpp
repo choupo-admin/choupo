@@ -33,7 +33,9 @@ License
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
+#include <vector>
 
+#include "core/InfeasibleTrial.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/phase/Phase.H"
 #include "unitOperations/flash/IsothermalFlash.H"
@@ -147,6 +149,173 @@ scalar closure(const ThermoPackage& thermo, scalar T, const Result& r)
         if (r.xAlpha[i] > 1.0e-14 && r.xBeta[i] > 1.0e-14)
             m = std::max(m, std::abs(std::log(gA[i] * r.xAlpha[i]) - std::log(gB[i] * r.xBeta[i])));
     return m;
+}
+
+Trial unpack(const Spec& spec, std::size_t n, const sVector& u, std::size_t off,
+             const sVector& y1, scalar s)
+{
+    Trial t;
+    t.R = u[off];
+    t.w = u[off + 1];
+    t.xOrg.assign(n, 0.0);  t.xAq.assign(n, 0.0);
+    scalar so = 0.0, sa = 0.0;
+    for (std::size_t i = 0; i + 1 < n; ++i)
+    {
+        t.xOrg[i] = u[off + 2 + i];            so += t.xOrg[i];
+        t.xAq[i]  = u[off + 2 + (n - 1) + i];  sa += t.xAq[i];
+    }
+    t.xOrg[n - 1] = 1.0 - so;
+    t.xAq[n - 1]  = 1.0 - sa;
+    sVector yy = y1;
+    scalar sy = 0.0;
+    for (auto& v : yy) { v = std::max<scalar>(v, 0.0); sy += v; }
+    if (sy > 0.0) for (auto& v : yy) v /= sy;
+    const sVector& lay = (spec.word == "organic") ? t.xOrg : t.xAq;
+    t.xReflux.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i) t.xReflux[i] = (1.0 - s) * yy[i] + s * lay[i];
+    return t;
+}
+
+sVector rows(const ThermoPackage& thermo, const Spec& spec, const Trial& t, const sVector& y1,
+             scalar s, const Trial* frozen)
+{
+    const std::size_t n = thermo.n();
+    const auto liq = thermo.phasesOfType("liquid");
+    const auto gO = thermo.phase(liq[0]).activityCoefficients(spec.T, t.xOrg);
+    const auto gA = thermo.phase(liq[0]).activityCoefficients(spec.T, t.xAq);
+    sVector g(2 * n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar ao = gO[i] * t.xOrg[i], aa = gA[i] * t.xAq[i];
+        if (!(ao > 0.0) || !(aa > 0.0))
+            throw InfeasibleTrial("decanter: a layer trial has gamma x <= 0 for '"
+                                  + thermo.comp(i).name() + "' (infeasible trial)");
+        g[i] = std::log(ao) - std::log(aa);
+    }
+    for (std::size_t i = 0; i + 1 < n; ++i)
+        g[n + i] = y1[i] - t.w * t.xOrg[i] - (1.0 - t.w) * t.xAq[i];
+    const scalar lever = (spec.word == "organic") ? t.R * (1.0 - t.w) - t.w
+                                                  : t.R * t.w - (1.0 - t.w);
+    g[2 * n - 1] = lever;
+    if (frozen && s < 1.0)
+    {
+        for (std::size_t k = 0; k < 2 * n; ++k) g[k] *= s;
+        for (std::size_t i = 0; i + 1 < n; ++i)
+        {
+            g[i]     += (1.0 - s) * (t.xOrg[i] - frozen->xOrg[i]);
+            g[n + i] += (1.0 - s) * (t.xAq[i]  - frozen->xAq[i]);
+        }
+        g[n - 1]     += (1.0 - s) * (t.w - frozen->w);
+        g[2 * n - 1] += (1.0 - s) * (t.R - frozen->R);
+    }
+    return g;
+}
+
+void pack(const Result& r, scalar R, sVector& u, std::size_t off)
+{
+    const std::size_t n = r.xOrg.size();
+    u[off] = R;
+    u[off + 1] = r.wOrg;
+    for (std::size_t i = 0; i + 1 < n; ++i)
+    {
+        u[off + 2 + i]           = r.xOrg[i];
+        u[off + 2 + (n - 1) + i] = r.xAq[i];
+    }
+}
+
+Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+                       const sVector& zOverall)
+{
+    Seed sd;
+    sVector z = zOverall;
+    { scalar s = 0.0; for (auto v : z) s += v; if (s > 0.0) for (auto& v : z) v /= s; }
+    //  Route 1: the heterogeneous vapour from the three-phase flash.  The vapour of a
+    //  three-phase state does not depend on where the overall composition sits inside its
+    //  triangle, so a handful of overall compositions are tried (the feed, the equimolar
+    //  mixture, each pair's midpoint) and the first that shows three phases while heated
+    //  from the decanter T gives the condensate.
+    std::vector<sVector> cands{ z, sVector(z.size(), 1.0 / static_cast<scalar>(z.size())) };
+    //  pair mixtures lightly blended with the equimolar one first (they keep every component
+    //  in the seed, which a ternary needs), then the pure pairs.
+    for (scalar blend : {0.3, 0.0})
+        for (std::size_t a = 0; a < z.size(); ++a)
+            for (std::size_t b = a + 1; b < z.size(); ++b)
+                for (scalar f : {0.5, 0.75, 0.25, 0.9, 0.1})
+                {
+                    sVector c(z.size(), 0.0);  c[a] = f;  c[b] = 1.0 - f;
+                    for (auto& v : c) v = (1.0 - blend) * v + blend / static_cast<scalar>(z.size());
+                    cands.push_back(c);
+                }
+    //  One flash of the candidate at T: 0 = two liquids, 1 = three phases (vapour in `v`),
+    //  2 = vapour + one liquid (vapour in `v`), -1 = nothing usable.
+    const auto flashAt = [&](const sVector& zc, scalar T, sVector& v) -> int
+    {
+        try
+        {
+            FlashInput in;
+            in.F = 1.0; in.T = T; in.P = P_Pa; in.z = zc;
+            FlashOptions opts;
+            opts.phaseSet  = PhaseSet::VLLE;
+            opts.verbosity = 0;
+            const auto sol = IsothermalFlash::solveCore(in, thermo, opts);
+            if (!sol.converged) return -1;
+            if (sol.threePhase && !sol.xVapor.empty()) { v = sol.xVapor; return 1; }
+            if (sol.liquidLiquid) return 0;
+            if (sol.V_over_F > 0.0 && sol.V_over_F < 1.0 && !sol.y.empty()) { v = sol.y; return 2; }
+            return -1;
+        }
+        catch (const std::exception&) { return -1; }
+    };
+    for (const auto& zc : cands)
+    {
+        if (sd.ok) break;
+        sVector v;
+        if (flashAt(zc, spec.T, v) != 0) continue;           // not two liquids at the decanter T
+        scalar Tlo = spec.T, Thi = 0.0;
+        int kind = -1;
+        for (scalar T = spec.T + 1.0; T <= spec.T + 120.0; T += 1.0)
+        {
+            kind = flashAt(zc, T, v);
+            if (kind == 1 || kind == 2) { Thi = T; break; }
+            if (kind == 0) Tlo = T;
+        }
+        if (Thi <= 0.0) continue;
+        //  The three-phase state is an invariant (binary at fixed P) or a narrow window
+        //  (ternary): bisect to the edge where the second liquid disappears; the vapour just
+        //  above it is the heterogeneous vapour.
+        for (int it = 0; it < 40 && kind != 1 && Thi - Tlo > 1.0e-6; ++it)
+        {
+            const scalar Tm = 0.5 * (Tlo + Thi);
+            sVector vm;
+            const int km = flashAt(zc, Tm, vm);
+            if (km == 0) Tlo = Tm;
+            else if (km == 1 || km == 2) { Thi = Tm; v = vm; kind = km; }
+            else break;
+        }
+        sd.yCond = v;  sd.Tvlle = Thi;
+        sd.layers = split(thermo, spec, P_Pa, sd.yCond, 1.0, 1.0);
+        if (sd.layers.split)
+        {
+            sd.ok = true;
+            sd.how = std::string(kind == 1 ? "the three-phase (VLLE) flash" : "the edge of the two-liquid region")
+                     + " at " + std::to_string(Thi) + " K gives the heterogeneous vapour";
+        }
+    }
+    //  Route 2: the overall composition itself, if it is inside the gap at the decanter T.
+    if (!sd.ok)
+    {
+        sd.yCond = z;
+        sd.layers = split(thermo, spec, P_Pa, z, 1.0, 1.0);
+        if (sd.layers.split)
+        {
+            sd.ok = true;
+            sd.how = "the overall composition is itself two liquids at the decanter T";
+        }
+    }
+    if (sd.ok)
+        sd.R = (spec.word == "organic") ? sd.layers.wOrg / sd.layers.wAq
+                                        : sd.layers.wAq / sd.layers.wOrg;
+    return sd;
 }
 
 void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
