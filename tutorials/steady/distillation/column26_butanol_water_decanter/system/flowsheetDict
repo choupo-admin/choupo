@@ -22,14 +22,14 @@ units
         {
             nStages        10;
             feedStage      5;
-            refluxRatio    1.5;
-            distillateRate 29 kmol/h;
+            
+            distillateRate 28 kmol/h;
             P              1.01325 bar;
             condenser
             {
                 type    decanter;
                 T       313.15 K;
-                reflux  organic;
+                reflux  organic;     // the whole butanol layer returns; R is a result
             }
         }
 

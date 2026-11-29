@@ -61,9 +61,8 @@ Spec read(const DictPtr& cd, const std::string& unit)
     if (!(s.T > 0.0))
         throw std::runtime_error(who + ": `T` must be a positive temperature.");
     if (!cd->found("reflux"))
-        throw std::runtime_error(who + " needs `reflux organic;`, `reflux aqueous;` or"
-            " `reflux ( fOrganic fAqueous );` (the fractions of the reflux flow drawn"
-            " from each liquid, summing to 1): which liquid the column takes back.");
+        throw std::runtime_error(who + " needs `reflux organic;` or"
+            " `reflux aqueous;`: which layer the column takes back whole.");
     std::string word;
     bool isWord = true;
     try { word = cd->lookupWord("reflux"); } catch (const std::exception&) { isWord = false; }
@@ -73,23 +72,19 @@ Spec read(const DictPtr& cd, const std::string& unit)
         else if (word == "aqueous") { s.word = "aqueous"; s.fOrg = 0.0; s.fAq = 1.0; }
         else
             throw std::runtime_error(who + ": `reflux " + word + ";` is not known."
-                "  Accepted: organic, aqueous, or a pair ( fOrganic fAqueous ).");
+                "  Accepted: organic, aqueous.");
     }
     else
-    {
-        const auto f = cd->lookupList("reflux");
-        if (f.size() != 2 || f[0] < 0.0 || f[1] < 0.0 || std::abs(f[0] + f[1] - 1.0) > 1.0e-9)
-            throw std::runtime_error(who + ": `reflux ( fOrganic fAqueous );` takes two"
-                " non-negative fractions of the reflux flow that sum to 1.");
-        s.word = "mix"; s.fOrg = f[0]; s.fAq = f[1];
-    }
+        throw std::runtime_error(who + ": `reflux ( fOrganic fAqueous );` is not built: a share of EACH"
+            " layer refluxed leaves a distillate that is two liquids, and this column publishes one"
+            " liquid per product.  Write `reflux organic;` or `reflux aqueous;` (the whole layer"
+            " returns, the whole other layer is the distillate).");
     return s;
 }
 
 Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
              const sVector& zin, scalar C, scalar Lr)
 {
-    const std::size_t n = thermo.n();
     Result r;
     sVector z = zin;
     { scalar s = 0.0; for (auto v : z) s += v; if (s > 0.0) for (auto& v : z) v /= s; }
@@ -102,10 +97,9 @@ Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
             " with a vapour block); this package declares "
             + std::to_string(thermo.phasesOfType("liquid").size()) + ".");
     const std::size_t iW = waterIndex(thermo);
-    if (spec.word != "mix" && iW == static_cast<std::size_t>(-1))
+    if (iW == static_cast<std::size_t>(-1))
         throw std::runtime_error("`reflux organic|aqueous` names the aqueous liquid as the one"
-            " richer in the component `water`, and this package has none; declare"
-            " `reflux ( fOrganic fAqueous );` instead.");
+            " richer in the component `water`, and this package has none.");
 
     FlashInput in;
     in.F = 1.0; in.T = spec.T; in.P = P_Pa; in.z = z;
@@ -134,31 +128,11 @@ Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
         return r;
     }
 
-    const scalar eps = 1.0e-9;
-    //  The liquid asked for may not carry the whole reflux on a Newton TRIAL.  So the
-    //  residual stays continuous, the shortfall is made up by the other liquid there
-    //  (an extension of the iterate, never of the answer); `feasible` is false and
-    //  the converged column is REFUSED by name when it stands on it.
-    scalar dO = std::min(spec.fOrg * Lr, C * r.wOrg);
-    scalar dA = Lr - dO;
-    if (dA > C * r.wAq) { dA = C * r.wAq; dO = Lr - dA; }
-    if (spec.fOrg * Lr > C * r.wOrg * (1.0 + eps) || spec.fAq * Lr > C * r.wAq * (1.0 + eps))
-    {
-        r.feasible = false;
-        r.why = "the reflux asks " + std::to_string(spec.fOrg * Lr * 3600.0) + " kmol/h of the organic liquid and "
-            + std::to_string(spec.fAq * Lr * 3600.0) + " of the aqueous one, and the condensate carries only "
-            + std::to_string(C * r.wOrg * 3600.0) + " and " + std::to_string(C * r.wAq * 3600.0)
-            + " kmol/h: lower the reflux ratio or draw the reflux from the other liquid.";
-    }
-    else
-    {
-        dO = spec.fOrg * Lr; dA = spec.fAq * Lr;
-    }
-    r.xReflux.assign(n, 0.0);
-    if (Lr > 0.0)
-        for (std::size_t i = 0; i < n; ++i) r.xReflux[i] = (dO * r.xOrg[i] + dA * r.xAq[i]) / Lr;
-    else
-        r.xReflux = z;
+    //  THE WHOLE CHOSEN LAYER REFLUXES AND THE WHOLE OTHER LAYER IS THE DISTILLATE: the
+    //  decanter fixes the reflux, so R is a RESULT (R = w_chosen / w_other, found by the
+    //  column's outer iteration), never a specification.
+    r.xReflux = (spec.word == "organic") ? r.xOrg : r.xAq;
+    (void)C; (void)Lr;
     return r;
 }
 
@@ -199,16 +173,11 @@ void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
     };
     line("organic", r.xOrg, r.wOrg);
     line("aqueous", r.xAq, r.wAq);
-    std::cout << "    reflux   " << spec.word;
-    if (spec.word == "mix") std::cout << " (" << spec.fOrg << " organic, " << spec.fAq << " aqueous)";
-    std::cout << ",  " << std::setprecision(4) << Lr * 3600.0 << " kmol/h returned, distillate "
-              << D * 3600.0 << " kmol/h\n";
-    {
-        const scalar surplus = C * (spec.word == "aqueous" ? r.wAq : r.wOrg) - Lr * (spec.word == "mix" ? spec.fOrg : 1.0);
-        if (spec.word != "mix")
-            std::cout << "    surplus of the refluxed liquid sent to the distillate: "
-                      << std::setprecision(4) << surplus * 3600.0 << " kmol/h\n";
-    }
+    std::cout << "    reflux   the whole " << spec.word << " layer, " << std::setprecision(4)
+              << Lr * 3600.0 << " kmol/h returned; the whole other layer is the distillate, "
+              << D * 3600.0 << " kmol/h\n"
+              << "    reflux ratio R = " << std::setprecision(8) << Lr / D
+              << "  (a RESULT of the decanter, not a specification)\n";
     std::cout << "    distillate x = (";
     for (std::size_t i = 0; i < n; ++i)
         std::cout << (i ? ", " : "") << thermo.comp(i).name() << " " << std::setprecision(6) << xDist[i];

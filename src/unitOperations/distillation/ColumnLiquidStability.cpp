@@ -223,4 +223,30 @@ int checkCondensate(const std::string& unitName, const ThermoPackage& thermo, sc
     return 1;
 }
 
+
+int checkProduct(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                 scalar T, const sVector& x, const std::string& what)
+{
+    if (thermo.n() < 2 || thermo.hasReactiveEquilibrium()) return 0;
+    if (const char* sw = std::getenv("CHOUPO_COLUMN_STABILITY"))
+        if (std::string(sw) == "off") return 0;
+    const auto liq = thermo.phasesOfType("liquid");
+    if (liq.empty()) return 0;
+    constexpr scalar tmTol = -1.0e-3;
+    solver::StabilityStarts st;
+    st.binaryMidpoints = true;
+    solver::StabilityResult r;
+    try { r = solver::michelsenTPD(thermo.phase(liq[0]), T, P_bar, x, tmTol, 100, 1.0e-6, st); }
+    catch (const std::exception&) { return 0; }
+    if (!(r.tmMin < tmTol)) return 0;
+    std::ostringstream m;
+    m << std::setprecision(5);
+    m << "distillationColumn '" << unitName << "': the published " << what << " (T = " << T
+      << " K, P = " << P_bar << " bar, x = " << fmtX(x, thermo) << ") is unstable as ONE liquid: tm = "
+      << r.tmMin << " (Michelsen tangent-plane distance); it is two liquids published as one.";
+    std::cerr << m.str() << "\n";
+    AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+    return 1;
+}
+
 }

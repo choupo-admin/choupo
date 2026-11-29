@@ -2766,6 +2766,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             throw std::runtime_error("DistillationColumn '" + dict->name()
                 + "': `bottomsRate` and `boilupRatio` must be positive.");
     }
+    else if (decant)
+    {
+        if (hasR)
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` with"
+                " `condenser { type decanter; reflux " + decSpec.word + "; }`: the decanter returns the"
+                " WHOLE " + decSpec.word + " layer, so it fixes the reflux and R is a RESULT (printed in"
+                " the decanter block), not a specification.  Remove `refluxRatio`; the column's"
+                " specification is `distillateRate`.");
+        if (!hasD)
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': a decanter column is"
+                " specified by `distillateRate` alone (the decanter fixes the reflux).");
+        R = decanterR_;
+        D = operDict->lookupScalar("distillateRate", Dims::molarFlow);
+    }
     else
     {
         R = operDict->lookupScalar("refluxRatio");
@@ -5039,13 +5053,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     if (decant)
     {
         decRes = decanterReflux(xD, decC, R * D);
-        if (!decRes.feasible)
+        if (!decRes.split)
         {
-            const std::string msg = "DistillationColumn '" + dict->name() + "': decanter: " + decRes.why;
+            const std::string msg = "DistillationColumn '" + dict->name() + "': decanter: the condensate is"
+                " ONE liquid at " + std::to_string(decSpec.T) + " K, so there is no layer to return:"
+                " `type decanter` with a whole-layer reflux needs a condensate inside the miscibility gap."
+                "  Use `type total`, or a lower decanter T.";
             std::cerr << msg << "\n";
             AdvisoryLog::instance().add("model", "error", "distillationColumn", msg);
+            decanterOneLiquid_ = true;
             return 1;
         }
+        decanterRnew_ = (decSpec.word == "organic") ? decRes.wOrg / decRes.wAq
+                                                    : decRes.wAq / decRes.wOrg;
         for (std::size_t i = 0; i < n; ++i)
             xDist[i] = (decC * xD[i] - R * D * decRes.xReflux[i]) / D;
         dStream.z           = xDist;
@@ -5240,6 +5260,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             kpis_["decanterSplit"]      = decRes.split ? 1.0 : 0.0;
             kpis_["decanterLLclosure"]  = columnDecanter::closure(thermo, decSpec.T, decRes);
             kpis_["decanterOrganicFraction"] = decRes.wOrg;
+            kpis_["decanterRefluxRatio"]     = R;
+            scalar lev = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                const std::string c = thermo.comp(i).name();
+                kpis_["decanterY1_" + c]  = xD[i];
+                kpis_["decanterXorg_" + c] = decRes.xOrg[i];
+                kpis_["decanterXaq_" + c]  = decRes.xAq[i];
+                lev = std::max(lev, std::abs(xD[i] - decRes.wOrg*decRes.xOrg[i] - decRes.wAq*decRes.xAq[i]));
+            }
+            kpis_["decanterLeverResidual"] = lev;
         }
 
         //  THE PLUG IS NOT EVIDENCE (C174): the reboiler's own envelope on
@@ -6587,7 +6618,49 @@ int DistillationColumn::solve(const DictPtr& dict,
                               const ThermoPackage& thermo,
                               int verbosity)
 {
-    const int rc = solveModel(dict, thermo, verbosity);
+    int rc = 0;
+    {
+        auto od0 = dict->subDict("operation");
+        const bool dec = od0->found("condenser")
+            && readCondenserType(od0, dict->name(), 0) == CondenserType::decanter;
+        if (!dec)
+            rc = solveModel(dict, thermo, verbosity);
+        else
+        {
+            //  THE DECANTER FIXES THE REFLUX (C538 B4): R = w_chosen / w_other of the
+            //  condensate's lever rule, and the condensate is the column's own top vapour,
+            //  so R is found by an outer fixed-point iteration, each pass a silent solve of
+            //  the same equations; the last pass runs at the converged R with the user's
+            //  verbosity.  Announced.
+            decanterR_ = 1.0;  decanterOneLiquid_ = false;
+            int k = 0;
+            scalar resid = 1.0;
+            for (; k < 60; ++k)
+            {
+                rc = solveModel(dict, thermo, 0);
+                if (rc != 0) break;
+                resid = std::abs(decanterRnew_ - decanterR_) / std::max<scalar>(1.0, decanterR_);
+                if (resid < 1.0e-12) break;
+                decanterR_ = decanterRnew_;
+            }
+            if (rc == 0 && resid >= 1.0e-12)
+            {
+                std::cerr << "DistillationColumn '" << dict->name() << "': the decanter's reflux ratio did"
+                             " not settle in 60 outer iterations (last change " << resid << ").\n";
+                return 1;
+            }
+            if (rc != 0 && !decanterOneLiquid_ && verbosity >= 1)
+                rc = solveModel(dict, thermo, verbosity);     // say why, at the user's verbosity
+            if (rc == 0)
+            {
+                rc = solveModel(dict, thermo, verbosity);
+                if (rc == 0 && verbosity >= 1)
+                    std::cout << "  [decanter] the reflux ratio R = " << std::setprecision(10) << decanterR_
+                              << " is a RESULT of the decanter's lever rule, settled in " << (k + 1)
+                              << " outer iteration(s) of the column.\n";
+            }
+        }
+    }
     if (rc != 0) return rc;
     auto operDict = dict->subDict("operation");
     scalar P = 0.0;
@@ -6596,6 +6669,10 @@ int DistillationColumn::solve(const DictPtr& dict,
     //  The stage liquids first (the message that names the stage), then the overhead
     //  condensate of a total condenser (the message that names the decanter).
     if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_) != 0)
+        return 1;
+    if (!produced_.empty() && readCondenserType(operDict, dict->name(), 0) == CondenserType::decanter
+        && columnLiquidStability::checkProduct(dict->name(), thermo, P / 1.0e5, produced_[0].T,
+                                               produced_[0].z, "distillate") != 0)
         return 1;
     if (readCondenserType(operDict, dict->name(), 0) == CondenserType::total
         && !produced_.empty() && profile_.xAxis == "stage")

@@ -29,7 +29,7 @@ License
 /*---------------------------------------------------------------------------*\
   ColumnDecanter -- the overhead decanter of a distillation column (C538 B4).
 
-  `condenser { type decanter; T <K>; reflux organic|aqueous|( fI fII ); }`
+  `condenser { type decanter; T <K>; reflux organic|aqueous; }`
 
   The condensate of a total condenser (the composition y_1 of the vapour
   leaving stage 1) is cooled to the decanter temperature T at the column-top
@@ -37,12 +37,14 @@ License
   (IsothermalFlash::solveCore, phaseSet LL: Michelsen TPD decision, Gibbs
   minimisation, equal-activity Newton polish).  One home for the law.
 
-  The reflux (R D, from the column's own specification) is drawn from the
-  declared liquid: `organic` or `aqueous` (the aqueous liquid is the one richer
-  in the component named `water`), or a pair of fractions ( fI fII ) of the
-  reflux flow taken from the organic and from the aqueous liquid.  What is not
-  refluxed leaves as the distillate.  A condensate that is ONE liquid at the
-  decanter temperature behaves as a total condenser (announced).
+  The WHOLE chosen layer (`organic`, or `aqueous` = the one richer in the
+  component named `water`) is the reflux and the WHOLE other layer is the
+  distillate: the decanter fixes the reflux, so `refluxRatio` is not a
+  specification (it is refused with a decanter) but a RESULT, R = w_chosen /
+  w_other of the condensate's lever rule, found by an outer iteration of the
+  column and printed in the decanter block.  The column's specification is
+  `distillateRate`.  A condensate that is ONE liquid at the decanter
+  temperature has nothing to decant: the run is refused by name.
 
   What is not built: a split of the STAGE liquids (slice B2), a decanter on a
   partial condenser, a decanter in Wang-Henke or rate-based columns.

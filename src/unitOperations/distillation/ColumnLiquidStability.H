@@ -73,4 +73,9 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
 int checkCondensate(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
                     scalar T_cond, const sVector& xD);
 
+//  A published liquid product (the decanter's distillate): refused when it is two
+//  liquids published as one.  Returns 0 or 1.
+int checkProduct(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                 scalar T, const sVector& x, const std::string& what);
+
 }

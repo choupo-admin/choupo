@@ -18,10 +18,12 @@ and the mirror, so an engine that refused everything could not pass:
 
   3. `column01_benzene_toluene` (ideal liquid) must RUN and publish tpdMin
      >= -1e-9 with 0 unstable stages and the `tpd` profile;
-  4. (C538 B4) `column26_butanol_water_decanter` must solve with decanterLLclosure
-     < 1e-9, and the same case with a total condenser must be refused naming the
-     overhead condensate and `type decanter` (defect: a total condenser publishing
-     a two-liquid overhead as one liquid).
+  4. (C538 B4) `column26_butanol_water_decanter` must solve under simultaneous AND
+     fullMESH with decanterLLclosure < 1e-9, the lever rule recomputed from the
+     full-precision KPIs, R equal to the lever ratio, and a distillate the engine
+     itself tangent-plane tests; with `refluxRatio` it must be refused (R is a
+     result); with a total condenser it must be refused naming the overhead
+     condensate and `type decanter` (defect: a two-liquid overhead published as one).
 """
 import re
 import subprocess
@@ -119,20 +121,55 @@ else:
 #  the liquid-liquid closure below 1e-9 and a split; with a TOTAL condenser the heteroazeotropic
 #  top is refused naming the decanter.
 DEC = ROOT / "tutorials/steady/distillation/column26_butanol_water_decanter"
+
+
+def kpi(out, name):
+    m = re.search(r'"%s": ([-\d.eE+]+)' % re.escape(name), out)
+    return float(m.group(1)) if m else None
+
+
+def decanter_checks(label, out):
+    """Closure < 1e-9, a split, the lever rule from the engine's full-precision KPIs, and R
+    equal to the lever ratio (the decanter fixes the reflux)."""
+    cl, sp, w = kpi(out, "decanterLLclosure"), kpi(out, "decanterSplit"), kpi(out, "decanterOrganicFraction")
+    R = kpi(out, "decanterRefluxRatio")
+    if None in (cl, sp, w, R):
+        bad.append(f"{label}: decanter KPIs not published")
+        return
+    if cl > 1.0e-9 or sp != 1.0:
+        bad.append(f"{label}: decanter closure {cl} (limit 1e-9) or no split ({sp})")
+    for c in ("water", "nButanol"):
+        y, xo, xa = (kpi(out, f"decanter{k}_{c}") for k in ("Y1", "Xorg", "Xaq"))
+        if None in (y, xo, xa) or abs(y - w * xo - (1 - w) * xa) > 1e-12:
+            bad.append(f"{label}: lever rule y1 = w x_org + (1-w) x_aq fails for {c}: {y} vs {w*xo+(1-w)*xa if None not in (xo, xa) else None}")
+    if abs(R - w / (1 - w)) > 1e-9 * R:
+        bad.append(f"{label}: R = {R} is not the lever ratio w_org/w_aq = {w/(1-w)}")
+
+
 rcd, outd = run(DEC)
 if rcd != 0:
-    bad.append(f"{DEC.name}: exited {rcd} -- the declared decanter must solve")
+    bad.append(f"{DEC.name}: exited {rcd} -- the declared decanter must solve (its published distillate is itself "
+               f"tangent-plane tested by the engine: two liquids published as one would refuse it)")
 else:
-    mc = re.search(r'"decanterLLclosure": (\S+?)[,\s}]', outd)
-    ms = re.search(r'"decanterSplit": (\S+?)[,\s}]', outd)
-    if not mc or not ms:
-        bad.append(f"{DEC.name}: decanterLLclosure / decanterSplit not published")
-    elif float(mc.group(1)) > 1.0e-9 or float(ms.group(1)) != 1.0:
-        bad.append(f"{DEC.name}: decanter closure {mc.group(1)} (limit 1e-9) or no split ({ms.group(1)})")
-with gatekit.probe_copy(DEC) as dst:
-    fd = dst / "system/flowsheetDict"
-    fd.write_text(re.sub(r"condenser\s*\{[^}]*\}", "condenser { type total; }", fd.read_text()))
-    rct, outt = gatekit.run(SOLVE, dst, timeout=600)
+    decanter_checks(DEC.name, outd)
+
+
+def variant(edit):
+    with gatekit.probe_copy(DEC) as dst:
+        fd = dst / "system/flowsheetDict"
+        fd.write_text(edit(fd.read_text()))
+        return gatekit.run(SOLVE, dst, timeout=600)
+
+
+rcf, outf = variant(lambda t: t.replace("model       simultaneous;", "model       fullMESH;"))
+if rcf != 0:
+    bad.append(f"{DEC.name} under fullMESH: exited {rcf} -- the decanter must solve under both models")
+else:
+    decanter_checks(DEC.name + " (fullMESH)", outf)
+rcr, outr = variant(lambda t: t.replace("distillateRate", "refluxRatio 1.5;\n            distillateRate"))
+if rcr == 0 or "RESULT" not in outr:
+    bad.append("column26 with refluxRatio: a whole-layer decanter fixes the reflux, so refluxRatio must be refused by name")
+rct, outt = variant(lambda t: re.sub(r"condenser\s*\{[^}]*\}", "condenser { type total; }\n            refluxRatio 1.45;", t))
 if rct == 0 or "overhead condensate" not in outt or "type decanter" not in outt:
     bad.append("column26 with a TOTAL condenser: expected the refusal naming the overhead condensate and "
                f"`type decanter`, got rc {rct}: {outt.strip().splitlines()[-1][:160] if outt.strip() else '(no output)'}")
