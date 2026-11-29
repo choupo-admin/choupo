@@ -5756,6 +5756,18 @@ accepts today, and that is a policy call.
 > one designer, an independent reviewer), the full sweep alone, goldens moved with their reason.  Evidence:
 > ~/.cache/choupo/latent-heat/REPORT.md.
 >
+> DECIDED 2026-11-29 (architect, after a Fable design ~/.cache/choupo/c536/DESIGN.md and an independent review
+> REVIEW.md, ADOPT WITH CHANGES): ONE law, the liquid surface anchored at Tb, where the record holds a measured latent
+> heat (the Kirchhoff bridge Component.cpp already uses for dimers becomes the general rule; Watson only as the announced
+> fallback for a record without the data).  CHANGE FROM THE REVIEW: the ENTROPY is anchored at Tb too, held by a gate
+> that g_liq = g_vap at Psat(Tb) for every record with the data (the design's split left dG(Tb) = +322 J/mol for
+> ethanol, felt by liquid-phase K and the second-law ledger).  The `latentHeat` property and every Hvap_latent caller
+> (psychrometry, dryers, cooling tower, relief sizing, electrolytes) read the SAME surface: one home.  No piecewise
+> anchor (two arithmetics).  Slices: 0 measure in a worktree (g_liq(298), one liquid-phase K, the duties of the
+> low-boilers at their operating T), no landing; 1 glass box (the print, props rows; text goldens only); 2 the callers
+> that carry their own Watson move to the surface before the bridge moves; 3 Tb >= 298 (full sweep alone); 4 Tb < 298
+> (NH3, propane, the reference plant: read their duties at operating T before landing; own full sweep); 5 guides.
+>
 > **C535. EDUTOOLS BY FAMILY, ONE SKELETON (Vitor, 2026-11-25: "voltes a um ponto em que está simples e funciona ... O
 > EduTool Why did it not dry? é claramente um remendo").**  Weighed: the page's content is sound (four engine runs, a
 > verdict); the patch is its packaging: a new top-level tool for one day's question, the 110th of a flat list.  RULE: a
