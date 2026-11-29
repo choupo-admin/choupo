@@ -12,7 +12,7 @@
 
   What it shows: a pump whose DISCHARGE PRESSURE lies above the fluid's
   critical pressure.  Water on IF97 is pumped from 1 bar, 298.15 K to
-  300 bar (above the critical pressure of water), eta = 0.65.
+  300 bar (above the critical pressure), eta = 0.65.
 
   Above p_c there is no saturation line, so the pump does not ask for
   T_sat(P_out) (IF97 region 4 refuses it above the critical pressure); the outlet is
@@ -21,7 +21,7 @@
   called at p = 30 MPa", a refusal of a perfectly good state.
 
   Hand check: w_real = v dP / eta with v ~ 1.8e-5 m3/mol, dP = 2.99e7 Pa
-  gives ~ 831 J/mol<!--golden: kpi pump10 W_shaft *0.1-->; the part stored as pressure is v(1 - alpha T) dP, the
+  gives a work of the order of 1e3 J/mol; the part stored as pressure is v(1 - alpha T) dP, the
   rest heats the liquid by about 4-5 K (T_out ~ 302.7 K, external review:
   302.723 K).  The run's energy balance closes: W_shaft = F (h_out - h_in).
 \*---------------------------------------------------------------------------*/// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only

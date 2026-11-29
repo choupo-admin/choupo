@@ -2,7 +2,7 @@
   turbine02_n2_isentropic_state -- witness: the PUBLISHED isentropic discharge
   temperature satisfies S(T_out_isen, P_out) = S_in.  An external review found
   T_out_isen taken at a finite-difference neighbour pressure of the outer
-  Newton (about a tenth of a kelvin off); the discharge now re-solves at P_out.
+  Newton (a difference in the fourth figure); the discharge now re-solves at P_out.
 \*---------------------------------------------------------------------------*/
 units
 (
