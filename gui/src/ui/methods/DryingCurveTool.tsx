@@ -1228,9 +1228,14 @@ export function DryingCurveTool(): JSX.Element {
       + "X_c 0.12, X_eq about 0.016, R_c 7.0e-4 kg/(m² s), the case's hand "
       + "estimate): dividing the water by the constant rate gives 1.43 ks, "
       + "but the curve takes 1.69 ks, 1.03 ks constant plus 0.66 ks of tail.",
-    question: "The air controls the first half and the solid controls the second — "
-      + "and a dryer sized on the first half is a dryer that is too small.  "
-      + "The Try-it run below is that tray, integrated by the engine.",
+    question: "A tray of wet product goes into a warm air stream.  Pull it "
+      + "out too soon and it is too damp to pack and spoils; leave it in and "
+      + "the plant pays for hours of hot air for nothing.  The dryer is "
+      + "sized from the drying time, so everything rests on knowing what "
+      + "sets it.  How long does a wet solid take to dry?  The air controls "
+      + "the first half and the solid the second, and a dryer sized on the "
+      + "first half is too small.  The Try-it run below is that tray, "
+      + "integrated by the engine.",
     steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],

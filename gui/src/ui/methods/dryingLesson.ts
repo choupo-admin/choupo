@@ -49,7 +49,8 @@ export const DRYING_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "One curve, two completely different operations",
-    body: "Plot the moisture of a wet solid against time and, for many "
+    body: "A drying test measures the moisture left in the solid "
+      + "as the minutes pass.  Plot it against time and, for many "
       + "materials — this witness's among them — you get a straight stretch "
       + "that bends into a long tail.  The straight stretch is the "
       + "constant-rate period, where the drying flux (kg of water leaving "
@@ -62,15 +63,14 @@ export const DRYING_STEPS: readonly LessonStep[] = [
       + "than free (many hygroscopic and biological materials), shows no "
       + "straight stretch at all and dries in the falling regime from the "
       + "start.  The two-period curve below is a model of one class of "
-      + "materials.  Where it holds, the bend is not a "
-      + "numerical artefact and it is not a smooth transition of one "
-      + "mechanism: it is the point where the operation changes hands.  "
-      + "Before it, the rate is set by the air.  After it, the rate is set by "
-      + "the solid.  Everything else on this page follows from that, "
-      + "including the two ways a dryer gets sized wrong.  Moisture is "
+      + "materials.  Where it holds, the bend is not a numerical artefact and not a smooth "
+      + "transition of one mechanism: it is the point where the "
+      + "operation changes hands: before it the rate is set by the air, "
+      + "after it the rate is set by the solid.  Moisture is "
       + "counted on the dry basis — kg of water per kg of bone-dry solid — "
       + "because the dry solid is the one quantity in the tray that does not "
-      + "change while it dries.",
+      + "change while it dries.  First, the stretch where the surface is "
+      + "still wet: what holds its rate steady?",
     formula: String.raw`X = \frac{m_\mathrm{moisture}}{m_\mathrm{drySolid}} \qquad [\text{kg/kg dry solid}]`,
     where: [
       { sym: "X", means: "The moisture content on the dry basis: kg of "
@@ -87,9 +87,8 @@ export const DRYING_STEPS: readonly LessonStep[] = [
         means: "The bone-dry solid mass, fixed once at the "
         + "start and constant thereafter.  Written m_s below.", unit: "kg" },
     ],
-    note: "The dry basis is why X can exceed 1 and why the axis has no "
-      + "ceiling: a solid holding twice its own dry weight in water sits at "
-      + "X = 2.  A wet-basis fraction would compress the whole interesting "
+    note: "The axis has no ceiling: a solid holding twice its own dry weight in water sits at "
+      + "X = 2; a wet-basis fraction would compress the whole interesting "
       + "part of the curve against its own upper bound.  The witness is an "
       + "amorphous, syrup-like sucrose solid (X_0 = 0.30); crystalline "
       + "sucrose would hold far less water in the same air.",
@@ -97,8 +96,7 @@ export const DRYING_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Constant rate: the surface is free liquid, and it stays cool",
-    body: "While the surface is kept wet, the solid is barely in the problem. "
-      + " The water evaporating there behaves like a free liquid pool: the "
+    body: "While the surface is kept wet, the solid is barely in the problem.  The water evaporating there behaves like a free liquid pool: the "
       + "rate is set by transfer through the air film, and the solid supplies "
       + "moisture as fast as the air can take it away.  The consequence "
       + "students under-use is thermal.  Evaporation cools the surface until "
@@ -112,7 +110,8 @@ export const DRYING_STEPS: readonly LessonStep[] = [
       + "either.  So the material sits cool "
       + "while it dries, which is why the constant-rate period is the safe one "
       + "for a heat-sensitive product, and why hot air is not automatically a "
-      + "danger to it.",
+      + "danger to it.  The flux needs a moisture to start from and a "
+      + "moisture to end at; the next step says where this period ends.",
     formula: String.raw`\begin{aligned}
 Y_\mathrm{sat}(T_\mathrm{wb}) - Y &= \frac{(\mathrm{cp}_c + Y\,\mathrm{cp}_v)(T_\mathrm{air} - T_\mathrm{wb})}{\lambda(T_\mathrm{wb})}\\[4pt]
 R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg/(m}^2\,\text{s)}]
@@ -175,16 +174,14 @@ R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg/(m}
       + "(The Lewis number is the ratio of the air's thermal to its mass "
       + "diffusivity; for air and water it is about 0.85 to 0.9, so the "
       + "assumption is a close one, not an exact one.)  "
-      + "And k_Y is declared sample and equipment data (air velocity, tray "
-      + "geometry), not a correlation: this model does not predict a transfer "
-      + "coefficient from the air's condition, so changing the air temperature "
-      + "moves T_wb and the driving force, and leaves k_Y exactly where you "
-      + "put it.",
+      + "And k_Y is declared sample and equipment data, not a correlation: "
+      + "this model does not predict a transfer coefficient from the air's "
+      + "condition.",
   },
   {
     n: 3,
     title: "The critical moisture — and in this model you declare it",
-    body: "Eventually the solid can no longer deliver moisture to the surface "
+    body: "The wet surface cannot last for ever.  Eventually the solid can no longer deliver moisture to the surface "
       + "fast enough to keep it wet.  The moisture content at which that "
       + "happens is the critical moisture X_c, and it is the corner in the "
       + "rate curve.  Be clear about what it is not: it is not a pure "
@@ -192,7 +189,7 @@ R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg/(m}
       + "air — reaches the limit at a higher moisture, because the surface is "
       + "being stripped faster than the interior can resupply.  X_c belongs to "
       + "the material and the conditions together, which is why it is "
-      + "measured.",
+      + "measured.  How long, then, does the constant stretch last?",
     formula: String.raw`t_c = \frac{m_s (X_0 - X_c)}{R_c\, A} \qquad \text{(the constant-rate leg)}`,
     where: [
       { sym: "t_c", means: "The break time — the instant the moisture crosses "
@@ -225,7 +222,7 @@ R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg/(m}
   {
     n: 4,
     title: "Falling rate: now the solid controls, and the surface warms",
-    body: "Below X_c the wet surface is gone.  Moisture now has to travel from "
+    body: "We know how fast the wet surface dries; what happens once it is no longer wet?  Below X_c the wet surface is gone.  Moisture now has to travel from "
       + "inside the solid to a receding or partly dry surface, and that "
       + "journey — not the air film — sets the pace.  The rate falls, and "
       + "keeps falling, all the way to the equilibrium moisture X_eq where it "
@@ -233,7 +230,8 @@ R_c &= k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \qquad [\text{kg/(m}
       + "evaporation to cool it, the surface leaves the wet bulb and climbs "
       + "toward the air's dry-bulb temperature.  That is where a "
       + "heat-sensitive product is actually at risk, and it is the opposite "
-      + "end of the curve from where the hot air first worried you.",
+      + "end of the curve from where the hot air first worried you.  How is "
+      + "that tail described, and how far does it go?",
     formula: String.raw`\begin{aligned}
 R &= R_c\, f(\Phi), \qquad \Phi = \frac{X - X_\mathrm{eq}}{X_c - X_\mathrm{eq}},
 \qquad f(\Phi) = \Phi^{n}\\[4pt]
@@ -271,18 +269,17 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
         + "n > 1 drops it early and leaves a slower, algebraic tail.",
         unit: "—" },
     ],
-    note: "Two honesty marks on this step.  The linear falling-rate law "
+    note: "Two honesty marks.  The linear falling-rate law "
       + "(n = 1) is a MODELLING CHOICE, not a mechanism: no internal "
       + "diffusion coefficient, no receding front.  Undeclared, the engine "
       + "announces it on every run in those words; this witness declares it "
       + "as the power curve f = Φⁿ with n = 1 — so the n knob has a number "
       + "to move — and the engine then quotes the declaration and its "
-      + "source, which says it is a hypothetical teaching curve.  It is this "
-      + "witness's choice, not the engine's only one: a case may declare the "
-      + "material's measured characteristic drying curve instead (van Meel's normalised "
-      + "rate against normalised moisture — a power law or a table of points, "
-      + "which can carry the two falling-rate periods many real materials "
-      + "show; the witness dryer02_characteristic_curves runs four).  And the "
+      + "source, which says it is a hypothetical teaching curve.  It is this witness's choice, not the engine's only one: a case may "
+      + "declare the material's measured characteristic drying curve instead "
+      + "(a power law or a table of points, which can carry the two "
+      + "falling-rate periods many real materials show; the witness "
+      + "dryer02_characteristic_curves runs four).  And the "
       + "warm-up toward the dry bulb is described here but not computed by "
       + "this witness (dryer01): the solid's own "
       + "temperature is not integrated at all, which the engine also announces "
@@ -295,7 +292,8 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
   {
     n: 5,
     title: "Two consequences you have to size for",
-    body: "First: where the water and the time go.  The constant-rate "
+    body: "With both periods described, what must a dryer be sized for?  "
+      + "First: where the water and the time go.  The constant-rate "
       + "stretch removes X_0 − X_c of moisture in t_c = L (X_0 − X_c)/R_c, "
       + "and the falling-rate tail from X_c down to a target X takes "
       + "τ ln[(X_c − X_eq)/(X − X_eq)] (n = 1).  Which period holds the "
@@ -313,10 +311,7 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
       + "dividing the water to be removed by the constant rate always "
       + "underestimates the drying time, because it prices the whole job at "
       + "the fastest rate it ever achieves (here 1.43 ks against 1.69 ks to "
-      + "X = 0.05, and 1.54 ks against 2.21 ks to X = 0.03).  Read the break "
-      + "time against the run's horizon on the plot above to see the split "
-      + "for yourself.  "
-      + "Second: X_eq is a floor.  The rate vanishes there by construction, so "
+      + "X = 0.05, and 1.54 ks against 2.21 ks to X = 0.03).  Second: X_eq is a floor.  The rate vanishes there by construction, so "
       + "no amount of extra time gets you below it; drier product needs drier "
       + "or hotter air, not a longer run.  A dryer specified to a moisture "
       + "below the equilibrium value of the air it is fed cannot meet its "
@@ -330,19 +325,19 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
       + "as a function of water activity, a_w: the vapour pressure of the "
       + "air's moisture over its saturation pressure) evaluated at the "
       + "water activity of the declared air — so it moves when you move the air's "
-      + "humidity, and that is the knob that raises or lowers the floor.",
+      + "humidity, and that is the knob that raises or lowers the floor.  "
+      + "Both times can be shortened; which lever works?",
   },
   {
     n: 6,
     title: "To dry faster, load less: what the time is proportional to",
-    body: "The flat stretch of the curve is set by the air film: R_c is k_Y "
+    body: "Two levers shorten the time.  The flat stretch of the curve is set by the air film: R_c is k_Y "
       + "times the driving force Y_sat(T_wb) − Y.  Heating the air does "
       + "raise it, but less than the air's own rise, because the wet bulb "
       + "climbs too: going from 60 to 80 °C at Y = 0.010 lifts T_wb by about "
       + "4 K and the driving force by about half, so every time on the curve "
       + "shortens by about a third (k_Y held where you typed it).  The other "
-      + "lever on R_c is the air velocity, through k_Y, which this model takes "
-      + "as declared data.  The lever the tray itself gives you, and the one "
+      + "lever on R_c, the air velocity, acts through k_Y, declared data here.  The lever the tray itself gives you, and the one "
       + "that moves the whole curve proportionally, is how much "
       + "solid sits on each square metre of exposed surface.  Write the dry "
       + "solid per unit area as the loading L.  The time to reach the corner "
@@ -352,7 +347,9 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
       + "against t/L.  That is the model's law, set by the declared falling-"
       + "rate curve: a real bed whose falling rate is governed by diffusion "
       + "inside the material takes longer than the loading says, and only a "
-      + "drying test on the real loading settles by how much.",
+      + "drying test on the real loading settles by how much.  Loading sets "
+      + "the time to the corner; what about the time to a given moisture "
+      + "below it?",
     formula: String.raw`L = \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L}{R_c}\,(X_c - X_\mathrm{eq})`,
     where: [
       { sym: "L", means: "The tray loading: kilograms of dry solid per square "
@@ -380,7 +377,7 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
   {
     n: 7,
     title: "The last percent: the time to a specification, read off the curve",
-    body: "Turn the curve on its side and ask how long each moisture takes.  "
+    body: "A customer's specification is a moisture, not a time, so turn the curve on its side and ask how long each moisture takes.  "
       + "For the linear falling-rate curve, every halving of the free "
       + "moisture takes the same time, so the last few percent cost as much "
       + "as the many before them, and the time to a target grows without "
@@ -388,9 +385,9 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
       + "that formula: for the curve you set, including exponents other than "
       + "one, it reads the time off the engine's own emitted curve, "
       + "interpolating between the two samples that bracket the target, and "
-      + "says when the run did not get there.  Which is the more useful "
-      + "statement for a specification: a time, or a floor?  Both: if the "
-      + "target is at or below the floor of the air, no time reaches it.",
+      + "says when the run did not get there.  If the "
+      + "target is at or below the floor of the air, no time reaches it.  "
+      + "All of this is for a tray; does it hold in a spray chamber?",
     formula: String.raw`t(\Phi_2) - t(\Phi_1) = \tau\,\ln\frac{\Phi_1}{\Phi_2} \qquad (n = 1,\ \Phi_2 < \Phi_1 \le 1)`,
     where: [
       { sym: "t", means: "The time at which the free moisture has fallen to "
@@ -407,7 +404,8 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
   {
     n: 8,
     title: "The spray chamber: a droplet's clock against the chamber's",
-    body: "A spray dryer's chamber is not sized by the time one droplet needs.  "
+    body: "In a spray dryer the same two periods act on one falling droplet, "
+      + "yet the chamber is not sized by the time one droplet needs.  "
       + "The engine gives the droplet a single size and lets it fall for a "
       + "time fixed by the chamber's height and its speed.  The runs below "
       + "show a tall chamber whose residence is several times the heat-limited "
