@@ -171,7 +171,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       + "the same test the flash's phaseSet auto runs "
       + "(HansenMixture.cpp:418-420; a minimum tangent-plane "
       + "distance below the tolerance of -1e-3 means a second liquid, "
-      + "StabilityTest.cpp:221) -- and "
+      + "StabilityTest.cpp:241) -- and "
       + "publishes a word.  Homogeneous: one liquid, the rule applies with "
       + "its assumptions.  Two-phase: a second liquid; the engine refuses to "
       + "represent the pair as one homogeneous solvent there -- no averaged "

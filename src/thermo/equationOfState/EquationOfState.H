@@ -200,6 +200,46 @@ public:
         return false;
     }
 
+    // ---- Derivatives of ln phi (C545): the model supplies them -----------
+    // A Newton solver (the column MESH, the flash, a stability test) needs
+    // d ln phi_i / d x_k, d ln phi_i / dT and d ln phi_i / dP.  The mirror of
+    // ActivityModel::lnGammaDerivatives, in the same convention.
+    //
+    //   dlnphi_dn[i*n + k] = M_ik = N d ln phi_i / d n_k   (row-major n x n;
+    //     N = total moles, n_k the mole numbers, x = n/N, T and P fixed; M
+    //     depends on x only).  This is the MOLE-NUMBER form: the derivative of
+    //     the DEGREE-0 homogeneous ln phi_i(T, P, x/sum x).  The engine's own
+    //     phi is NOT degree 0 in a raw y (the one-fluid cubic's a and b are
+    //     not normalised), so the mole-number form is the only well-posed one.
+    //     Identities (all held by the gate bin/curate/check_phi_derivatives.py
+    //     at the root asked, vapour or liquid):
+    //         sum_i x_i M_ik = 0                  (Gibbs-Duhem, fixed T, P)
+    //         M_ik = M_ki                          (G^R is a state function)
+    //         sum_k x_k M_ik = 0                  (Euler, degree 0 in n)
+    //         sum_i x_i dlnphi_i/dP = (Z - 1)/P
+    //         sum_i x_i dlnphi_i/dT = -H^R/(R T^2)
+    //     CONVERSIONS as on the gamma side: along sum d = 0,
+    //     d ln phi_i = sum_k M_ik d_k; independent x_1..x_{n-1} with x_n = 1 -
+    //     sum: M_ik - M_in; the derivative with respect to n_k is M_ik / N.
+    //     Per component dlnphi_i/dT = -Hbar_i^R/(R T^2) and
+    //     dlnphi_i/dP = Vbar_i/(R T) - 1/P.  The sum identities are BLIND to an
+    //     error in the implicit root step (sum x ln phi = G^R/RT is stationary
+    //     in Z), so the per-component finite-difference arm of the gate is the
+    //     one that cannot be dropped.
+    //   dlnphi_dT[i] = d ln phi_i / dT at fixed P and x;  dlnphi_dP[i] likewise.
+    //   `liquidRoot` selects the root exactly as phi / phiLiquid do (phiLiquid
+    //   for true); a model without a liquid root refuses, as phiLiquid does.
+    //
+    // DEFAULT: central finite differences of phi / phiLiquid, PERTURBING MOLE
+    // NUMBERS (n_k + h, the composition renormalised; one-sided where x_k is at
+    // or near zero), T and P by a relative step; announced ONCE per run per
+    // model as "finite-difference phi derivatives for <model>"; every model
+    // keeps working.  hasAnalyticPhiDerivatives() says which one a caller gets.
+    virtual bool hasAnalyticPhiDerivatives() const { return false; }
+    virtual void lnPhiDerivatives(scalar T_K, scalar P_Pa, const sVector& y,
+                                  bool liquidRoot, sVector& dlnphi_dn,
+                                  sVector& dlnphi_dT, sVector& dlnphi_dP) const;
+
     virtual const std::string& modelName() const = 0;
 
     // A NON-DEFAULT choice inside the model that the resolved view and the

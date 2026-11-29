@@ -7821,6 +7821,19 @@ PYEOF
     fi
     rm -f /tmp/pcsa.$$
 
+    # PC-SAFT root labelling gate (C545): a single density root is flagged on
+    # the other label (vapour/liquidRootIsPseudo), two roots unflagged; ln Z
+    # accuracy at its stated figure; sabotage-verified (overrides -> false).
+    if gate_exec "$ROOT/bin/curate/check_pcsaft_root_label.py" > /tmp/pcsrl.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pcsaft-root-label-gate" "$(tail -1 /tmp/pcsrl.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pcsaft_root_label.py)\n" "pcsaft-root-label-gate"
+        cat /tmp/pcsrl.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pcsrl.$$
+
     # Doc-reference gate: every repo path and tutorial case name mentioned in
     # the AI-facing docs (what bin/llmctx feeds an assistant) must exist.  A
     # dead path there is an instruction the reader follows into nothing.
@@ -8802,6 +8815,75 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/brgate.$$
+
+    # Column liquid-stability gate (C538 slice A): a stage liquid inside a
+    # miscibility gap is refused by name (stage, T, x, tm); an ideal liquid
+    # solves and publishes tpdMin.  column23 is `.expect-nonconvergence`, so
+    # the sweep skips it; without this gate its refusal could rot.
+    if gate_exec "$ROOT/bin/curate/check_column_liquid_stability.py" > /tmp/clsgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-liquid-stability-gate" "$(head -1 /tmp/clsgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_liquid_stability.py)\n" "column-liquid-stability-gate"
+        cat /tmp/clsgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/clsgate.$$
+
+    # Column pseudo-transient gate (C538 P1): the time term damps (one relaxation
+    # step reduces the error by the implicit-Euler factor: the sign error found in
+    # review would amplify it), no block + a ladder that succeeds is today's path,
+    # a very large Co publishes Newton's profile, and rung 2 rescues a column whose
+    # declared start Newton cannot solve.
+    if gate_exec "$ROOT/bin/curate/check_pseudo_transient.py" > /tmp/ptgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pseudo-transient-gate" "$(head -1 /tmp/ptgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pseudo_transient.py)\n" "pseudo-transient-gate"
+        cat /tmp/ptgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ptgate.$$
+
+    # Activity-model derivative gate (C545): the analytic NRTL d ln gamma/dx and
+    # d ln gamma/dT equal a fourth-order finite difference at random states and
+    # satisfy Euler and Gibbs-Duhem; a wrong derivative would silently degrade
+    # the column MESH's Newton (it converges slower, never fails loudly).
+    if gate_exec "$ROOT/bin/curate/check_activity_derivatives.py" > /tmp/adgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-derivatives-gate" "$(head -1 /tmp/adgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_derivatives.py)\n" "activity-derivatives-gate"
+        cat /tmp/adgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/adgate.$$
+
+    # Phi-derivative gate (C545, the phi side): the cubic's analytic d ln phi/dn,
+    # dT, dP equal a fourth-order finite difference of the engine's ln phi at
+    # seeded states on both roots and satisfy Gibbs-Duhem, symmetry and the
+    # (Z-1)/P and -H^R/RT^2 sum identities.
+    if gate_exec "$ROOT/bin/curate/check_phi_derivatives.py" > /tmp/pdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phi-derivatives-gate" "$(head -1 /tmp/pdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phi_derivatives.py)\n" "phi-derivatives-gate"
+        cat /tmp/pdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pdgate.$$
+    # UNIQUAC and Wilson analytic derivative gate (C545): same defect as the
+    # NRTL gate above (a wrong entry degrades the MESH Newton silently), plus
+    # the +1/X homogeneity term their formulas need for Gibbs-Duhem.
+    if gate_exec "$ROOT/bin/curate/check_activity_model_derivatives.py" > /tmp/amdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-model-derivatives-gate" "$(head -1 /tmp/amdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_model_derivatives.py)\n" "activity-model-derivatives-gate"
+        cat /tmp/amdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/amdgate.$$
 
     # Second-liquid gate: the reactive three-phase answer really carries two
     # liquids, and the activity equality that ties them holds at the answer.

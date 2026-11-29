@@ -39,3 +39,4 @@ boundary global                 residual_kW      0                abs:0.001322
 kpi     tower                  Q_reboiler_ownEnvelope_kW 85.6650014612    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 131.69963169     1e-4
+kpi     tower                  tpdTested        0                1e-4

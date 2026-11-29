@@ -31,3 +31,7 @@ utility column01               cooling.coolingWater.duty_kW -1700.08230114     1
 utility column01               cooling.coolingWater.T 354.271550857      1e-4
 utility column01               cooling.coolingWater.kg_s 40.6718253861      1e-4
 utility column01               cooling.coolingWater.eur_h 2.44811851364      1e-4
+kpi     column01               stagesUnstable   0                1e-4
+kpi     column01               tpdMin           0                1e-4
+kpi     column01               tpdMinStage      1                1e-4
+kpi     column01               tpdTested        1                1e-4

@@ -1,0 +1,5 @@
+# DELIBERATE REFUSAL, not a bug (C538 slice C).
+# The LL flash of this feed finds a two-liquid split with equal activities, but both
+# liquids are TPD-unstable: on this NRTL model a third liquid is favoured, and phaseSet LL
+# cannot represent three. The run exits 2 and says so instead of publishing the split.
+LL flash did not reach equilibrium

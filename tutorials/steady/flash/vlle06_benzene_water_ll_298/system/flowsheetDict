@@ -1,0 +1,33 @@
+/*---------------------------------------------------------------------------*\
+  vlle06_benzene_water_ll_298 -- liquid-liquid flash of benzene + water at
+  298.15 K with the catalogue's NRTL pair benzene-water (fitted to measured
+  tie lines, data/curation/pairs/benzene-water).
+
+  WITNESS of the mutual solubility the pair was fitted to.  Published measurement
+  at 298 K (Jou & Mather, doi 10.1021/je034033g, fit set), x_benzene in water 4.06e-4;
+  water in benzene x_water 3.2e-3 (x_benzene 0.9968).  (Neely et al.,
+  10.1021/je700449z, held out, 299 K, 4.13e-4 and 3.2e-3.)  The model's
+  split is printed by the run and pinned in `expected`.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( waterRich  organicRich );
+
+        operation
+        {
+            T          298.15 K;
+            P          1.013 bar;
+            phaseSet   LL;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);

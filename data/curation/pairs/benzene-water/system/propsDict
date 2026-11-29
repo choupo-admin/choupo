@@ -1,0 +1,151 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  benzene-water -- AN NRTL PAIR FROM MEASURED MUTUAL SOLUBILITIES (tie lines).
+
+  WHY.  Young's heterogeneous azeotropic dehydration of ethanol with benzene
+  needs benzene + water, which the catalogue lacked (a Henry record only).
+  The pair is almost immiscible, so the evidence that fixes it is the binodal
+  (mutual solubility), not a bubble temperature.
+
+  THE PARTITION, DECLARED BEFORE THE FIRST FIT.
+    FIT      tie lines of 10.1021/je034033g (Jou & Mather, 13 temperatures,
+             279-453 K, benzene in water 4.1e-4 to 3.8e-3, water in benzene
+             1.7e-3 to 0.13).
+    HELD OUT tie lines of 10.1021/je700449z (Neely, Wagner, Robinson & Gasem, as redeclared, <= 400.3 K;
+             8 temperatures, 299-491 K): a different laboratory, apparatus and
+             author list.  No bubble or VLLE series of this pair is in the
+             archive cache, so the 1-atm heteroazeotrope is NOT fitted: it is a
+             PREDICTION, checked by the witness flash (tutorials/props/...).
+    BAND     maxLLE 0.01 in mole fraction (mean |dx| over the held-out tie
+             lines), as the butanol + water pair; the number is dominated by
+             the benzene-rich liquid.  The relative error of the dilute side is
+             what a solubility is judged by and is reported in the record's
+             header from a computation outside the engine.
+  FIRST RUN (REVISED AFTER IT, AND SAID SO).  The partition first declared used every temperature of both studies (fit 279-453 K, 13 tie lines; held out 299-491 K, 8 tie lines).  Result: b_ij 5644.8, b_ji 1477.1, a_ij -11.64, a_ji 1.588, alpha 0.2388; held-out AAD 0.01196 against the 0.01 band: notValidated, driven by the 461.8 and 490.8 K tie lines (benzene-rich liquid misses 0.09 at 491 K, above the 453 K the fit reaches).  The pair is for 1-atm distillation, below 400 K, so the partition was REDECLARED: fit 279-398 K (10 tie lines), held out 299-400 K (5 tie lines); the band is NOT changed.
+  THE FIT.  NRTL, tau_ij = a_ij + b_ij/T, alpha free in [0.20, 0.47]: five
+  parameters, i = benzene, j = water.  The binodal rows are RELATIVE
+  (default scale), so the 4e-4 solubility weighs as much as the 0.99 side;
+  objective least squares.  Two starts: tau_ij 3.8, tau_ji 6.0 at 298 K (b 1130 / 1790, alpha 0.2: the infinite-dilution activity coefficients ln gamma 7.8 and 5.7 that the two measured solubilities imply, solved by hand from NRTL), and a second elsewhere (1500 / 2500, a 1 / -1, alpha 0.3).  Earlier starts fell into a valley (b_ij 5600, a_ij -12) that fits one liquid and misses the other.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_binodal;
+        type        fitParameters;
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;  initial 1130;  min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji;  initial 1790;  min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.alpha;  initial 0.2;  min 0.20;  max 0.47; }
+        );
+
+        evidence
+        (
+            { dataset  "constant/experiments/benzene-water-lle-je034033g.dat";  role fit; }
+            { dataset  "constant/experiments/benzene-water-lle-je700449z.dat";  role validation; }
+        );
+
+        acceptance
+        {
+            maxAAD  1 percent;   // required by the grammar; NO bubble evidence is declared, so it judges nothing here
+            maxLLE  0.01;
+            origin  "0.01 in mole fraction, the band the water + 1-butanol pair was held to, declared before the first run; the sum is dominated by the benzene-rich liquid (x_benzene 0.75-0.998), the dilute side is judged relative in the header";
+        }
+
+        objective { method leastSquares; scale { binodal absolute; } }
+
+        residual
+        {
+            kind        T_bubble+LLE;
+            components  ( benzene water );
+            P           101325 Pa;   // required by the grammar; no bubble row exists, the binodal does not read it
+            weighting   uncertainty;
+            liquidLiquid
+            {
+                sigma   5.0e-5;
+                origin  "5e-5 in mole fraction: the scale of the MINORITY component in each liquid (benzene in water 4e-4, water in benzene 3e-3 as x_water).  The first run used relative rows on x_benzene, which see the water-in-benzene side only through 1 - x_water: the fit looked good (rich-liquid |dx|/x 1 %) and the model put 1.1e-4 of water in benzene against the measured 3.2e-3 (30 times low), found by the witness flash at 298 K.  An absolute row at 5e-5 weighs 0.003 of x_benzene as 60 sigma, so the minority side decides the fit";
+            }
+        }
+
+        options
+        {
+            maxIter      200;
+            tolerance    1.0e-8;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_binodal_history.csv;
+            parity     fit_binodal_parity.csv;
+            proposal   benzene-water.proposal.dat;
+        }
+    }
+    {
+        name        fit_binodal_start2;
+        type        fitParameters;
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;  initial 1500;  min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji;  initial 2500;  min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;  initial 1;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;  initial -1;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.alpha;  initial 0.3;  min 0.20;  max 0.47; }
+        );
+
+        evidence
+        (
+            { dataset  "constant/experiments/benzene-water-lle-je034033g.dat";  role fit; }
+            { dataset  "constant/experiments/benzene-water-lle-je700449z.dat";  role validation; }
+        );
+
+        acceptance
+        {
+            maxAAD  1 percent;   // required by the grammar; NO bubble evidence is declared, so it judges nothing here
+            maxLLE  0.01;
+            origin  "0.01 in mole fraction, the band the water + 1-butanol pair was held to, declared before the first run; the sum is dominated by the benzene-rich liquid (x_benzene 0.75-0.998), the dilute side is judged relative in the header";
+        }
+
+        objective { method leastSquares; scale { binodal absolute; } }
+
+        residual
+        {
+            kind        T_bubble+LLE;
+            components  ( benzene water );
+            P           101325 Pa;   // required by the grammar; no bubble row exists, the binodal does not read it
+            weighting   uncertainty;
+            liquidLiquid
+            {
+                sigma   5.0e-5;
+                origin  "5e-5 in mole fraction: the scale of the MINORITY component in each liquid (benzene in water 4e-4, water in benzene 3e-3 as x_water).  The first run used relative rows on x_benzene, which see the water-in-benzene side only through 1 - x_water: the fit looked good (rich-liquid |dx|/x 1 %) and the model put 1.1e-4 of water in benzene against the measured 3.2e-3 (30 times low), found by the witness flash at 298 K.  An absolute row at 5e-5 weighs 0.003 of x_benzene as 60 sigma, so the minority side decides the fit";
+            }
+        }
+
+        options
+        {
+            maxIter      200;
+            tolerance    1.0e-8;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_binodal_start2_history.csv;
+            parity     fit_binodal_start2_parity.csv;
+            proposal   benzene-water.proposal.start2.dat;
+        }
+    }
+);

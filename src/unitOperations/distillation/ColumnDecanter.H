@@ -1,0 +1,158 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ColumnDecanter -- the overhead decanter of a distillation column (C538 B4).
+
+  `condenser { type decanter; T <K>; reflux organic|aqueous; }`
+
+  The condensate of a total condenser (the composition y_1 of the vapour
+  leaving stage 1) is cooled to the decanter temperature T at the column-top
+  pressure and split by the SAME liquid-liquid kernel the flash uses
+  (IsothermalFlash::solveCore, phaseSet LL: Michelsen TPD decision, Gibbs
+  minimisation, equal-activity Newton polish).  One home for the law.
+
+  The WHOLE chosen layer (`organic`, or `aqueous` = the one richer in the
+  component named `water`) is the reflux and the WHOLE other layer is the
+  distillate: the decanter fixes the reflux, so `refluxRatio` is not a
+  specification (it is refused with a decanter) but a RESULT, R = w_chosen /
+  w_other of the condensate's lever rule, solved inside the column Newton (B4b: the decanter rows and unknowns ride at its tail; there is no outer iteration) of the
+  column and printed in the decanter block.  The column's specification is
+  `distillateRate`.  A condensate that is ONE liquid at the decanter
+  temperature has nothing to decant: the run is refused by name.
+
+  What is not built: a split of the STAGE liquids (slice B2), a decanter on a
+  partial condenser, a decanter in Wang-Henke or rate-based columns.
+\*---------------------------------------------------------------------------*/
+
+#pragma once
+
+#include <string>
+
+#include "core/Dictionary.H"
+#include "core/Types.H"
+
+namespace Choupo { class ThermoPackage; }
+
+namespace Choupo::columnDecanter {
+
+struct Spec
+{
+    bool        declared = false;
+    scalar      T        = 0.0;      // [K]
+    std::string word;                // "organic" | "aqueous" | "mix"
+    scalar      fOrg     = 0.0;      // fraction of the reflux drawn from the organic liquid
+    scalar      fAq      = 0.0;      // ... and from the aqueous liquid
+};
+
+struct Result
+{
+    bool    split    = false;        // two liquids at (T, P)?
+    scalar  wOrg     = 1.0;          // mole fraction of the condensate that is the organic liquid
+    scalar  wAq      = 0.0;
+    sVector xOrg, xAq;               // liquid compositions (one liquid: both = z)
+    sVector xAlpha, xBeta;           // the same two, in the kernel's order (phase 1, phase 2)
+    sVector xReflux;                 // composition of the reflux
+    bool    feasible = true;         // the declared liquid can supply the reflux flow
+    std::string why;
+};
+
+//  Reads `condenser { T; reflux; }` (the block already verified to say
+//  `type decanter`).  Throws by name on a missing T or a bad `reflux`.
+Spec read(const DictPtr& condenserDict, const std::string& unit);
+
+//  Splits the condensate z (normalised) and fixes the reflux composition for a
+//  reflux flow `Lr` out of a condensate flow `C` (same units).  Throws
+//  std::runtime_error when the package cannot split liquids (needs two named
+//  liquid phases) or has no component `water` while the word needs one.
+Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+             const sVector& z, scalar C, scalar Lr);
+
+//  Printed block for the converged column.
+void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+           const Result& r, scalar C, scalar Lr, scalar D, const sVector& xDist);
+
+//  ---- THE DECANTER INSIDE THE COLUMN'S NEWTON (C538 B4b) ------------------
+//
+//  The decanter is part of the column's Newton system, never an outer loop.
+//  Its 2n unknowns ride at the tail of the column's unknown vector:
+//      [ R, w, x_org(0..n-2), x_aq(0..n-2) ]
+//  R = reflux ratio (a RESULT: it is solved, never declared), w = the organic
+//  mole fraction of the condensate, x_org / x_aq = the two liquid layers.
+//  Its 2n rows (kernel: the equal-activity law of the flash's liquid-liquid
+//  split, the same `activityCoefficients` of the same liquid phases):
+//      n    ln(gamma x)_org,i - ln(gamma x)_aq,i = 0          (iso-activity)
+//      n-1  y_1,i - w x_org,i - (1 - w) x_aq,i = 0            (lever, condensate = y_1)
+//      1    R (1 - w) - w = 0   (reflux organic)   or   R w - (1 - w) = 0   (aqueous)
+//  The reflux composition is the refluxed layer's (whole-layer reflux); a
+//  continuation weight s blends it from the condensate y_1 (s = 0, a total
+//  condenser) to the layer (s = 1, the declared column).
+constexpr std::size_t nUnknowns(std::size_t n) { return 2 * n; }
+
+struct Trial
+{
+    scalar  R = 0.0;
+    scalar  w = 0.0;                 // organic fraction of the condensate
+    sVector xOrg, xAq, xReflux;
+};
+
+//  Reads the tail starting at `off` of `u`; builds xReflux from the layer and y1 (blend s).
+Trial unpack(const Spec& spec, std::size_t n, const sVector& u, std::size_t off,
+             const sVector& y1, scalar s);
+
+//  The 2n rows above (in that order: iso-activity, lever, R).
+//  With the continuation weight s < 1 every row blends toward "the unknown equals its value
+//  in `frozen`" (a decanter held at a given split and reflux ratio), so s = 0 is the plain
+//  total-condenser column at R = frozen.R, and the frozen rows keep the layer block regular
+//  while the condensate is still one liquid.
+sVector rows(const ThermoPackage& thermo, const Spec& spec, const Trial& t, const sVector& y1,
+             scalar s = 1.0, const Trial* frozen = nullptr);
+
+//  Writes a converged split (and the reflux ratio) into the tail of u.
+void pack(const Result& r, scalar R, sVector& u, std::size_t off);
+
+//  A HETEROGENEOUS START (no outer loop, no guess): the condensate of the
+//  heteroazeotrope found by scanning the three-phase flash of the OVERALL
+//  composition upward from the decanter T (its vapour is the heterogeneous
+//  vapour), split at the decanter T.  `how` says which route was taken.
+struct Seed
+{
+    bool        ok = false;
+    std::string how;
+    sVector     yCond;
+    Result      layers;
+    scalar      R = 0.0;       // the lever-rule reflux ratio of the seed layers
+    scalar      Tvlle = 0.0;
+};
+Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+                       const sVector& zOverall);
+
+//  max_i |ln(gamma^I x^I) - ln(gamma^II x^II)| (the equal-activity closure).
+scalar closure(const ThermoPackage& thermo, scalar T, const Result& r);
+
+}

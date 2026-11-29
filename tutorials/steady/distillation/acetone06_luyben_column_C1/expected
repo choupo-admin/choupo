@@ -49,3 +49,13 @@ boundary global                 H_feeds_kW       -5415.56076627   1e-4
 boundary global                 Q_boundary_kW    32.958539016    1e-4
 boundary global                 H_products_kW    -5382.81589507   1e-4
 boundary global                 residual_kW      1.81898940355e-12 abs:0.0205
+kpi     C1                     Q_reboiler_ownEnvelope_kW 1359.82324399    1e-4
+kpi     C1                     feed_F1_T_bubble 334.640036346    1e-4
+kpi     C1                     feed_F1_T_dew    355.6185122      1e-4
+kpi     C1                     feed_F1_q        1.02611275305    1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 2049.17114869    1e-4
+kpi     C1                     stagesUnstable   0                1e-4
+kpi     C1                     tpdMin           0                1e-4
+kpi     C1                     tpdMinStage      1                1e-4
+kpi     C1                     tpdTested        1                1e-4

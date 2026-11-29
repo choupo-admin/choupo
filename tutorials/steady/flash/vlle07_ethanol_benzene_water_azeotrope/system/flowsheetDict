@@ -1,0 +1,37 @@
+/*---------------------------------------------------------------------------*\
+  vlle07_ethanol_benzene_water_azeotrope -- the three-phase (V + two liquids)
+  equilibrium of ethanol + benzene + water at 1.01325 bar, the heterogeneous
+  azeotropic dehydration system of Young (1902), from the THREE catalogue pairs:
+  ethanol-water and benzene-ethanol (bubble-temperature fits) and benzene-water
+  (tie-line fit, data/curation/pairs/benzene-water).
+
+  WHAT THE RUN SHOWS (pinned in `expected`).  Feed 45 / 10 / 45 mol % of
+  water / ethanol / benzene at 339.6 K: three phases (a water-rich liquid, a
+  benzene-rich liquid and a vapour; their compositions and the temperature scan
+  around the three-phase point are in the README, not repeated here).  THE
+  HETEROAZEOTROPE HERE IS A PREDICTION from LLE-fitted pairs (the archive cache
+  holds no benzene-water VLLE or bubble series); its temperature and vapour
+  STAND UNCOMPARED until a primary measurement is read.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( vapor  waterRich  organicRich );
+
+        operation
+        {
+            T          339.6 K;
+            P          1.01325 bar;
+            phaseSet   VLLE;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);

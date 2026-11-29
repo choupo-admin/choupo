@@ -1,0 +1,359 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+#include "unitOperations/distillation/ColumnDecanter.H"
+
+#include <algorithm>
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+#include "core/InfeasibleTrial.H"
+#include "thermo/ThermoPackage.H"
+#include "thermo/phase/Phase.H"
+#include "unitOperations/flash/IsothermalFlash.H"
+
+namespace Choupo::columnDecanter {
+
+namespace {
+std::size_t waterIndex(const ThermoPackage& thermo)
+{
+    for (std::size_t i = 0; i < thermo.n(); ++i)
+        if (thermo.comp(i).name() == "water") return i;
+    return static_cast<std::size_t>(-1);
+}
+}
+
+Spec read(const DictPtr& cd, const std::string& unit)
+{
+    const std::string who = "DistillationColumn '" + unit + "': `condenser { type decanter; }`";
+    Spec s;
+    s.declared = true;
+    if (!cd->found("T"))
+        throw std::runtime_error(who + " needs the decanter temperature: `T 313.15 K;`"
+            " (the condensate is cooled to it and split there).");
+    s.T = cd->lookupScalar("T", Dims::temperature);
+    if (!(s.T > 0.0))
+        throw std::runtime_error(who + ": `T` must be a positive temperature.");
+    if (!cd->found("reflux"))
+        throw std::runtime_error(who + " needs `reflux organic;` or"
+            " `reflux aqueous;`: which layer the column takes back whole.");
+    std::string word;
+    bool isWord = true;
+    try { word = cd->lookupWord("reflux"); } catch (const std::exception&) { isWord = false; }
+    if (isWord)
+    {
+        if (word == "organic")      { s.word = "organic"; s.fOrg = 1.0; s.fAq = 0.0; }
+        else if (word == "aqueous") { s.word = "aqueous"; s.fOrg = 0.0; s.fAq = 1.0; }
+        else
+            throw std::runtime_error(who + ": `reflux " + word + ";` is not known."
+                "  Accepted: organic, aqueous.");
+    }
+    else
+        throw std::runtime_error(who + ": `reflux ( fOrganic fAqueous );` is not built: a share of EACH"
+            " layer refluxed leaves a distillate that is two liquids, and this column publishes one"
+            " liquid per product.  Write `reflux organic;` or `reflux aqueous;` (the whole layer"
+            " returns, the whole other layer is the distillate).");
+    return s;
+}
+
+Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+             const sVector& zin, scalar C, scalar Lr)
+{
+    Result r;
+    sVector z = zin;
+    { scalar s = 0.0; for (auto v : z) s += v; if (s > 0.0) for (auto& v : z) v /= s; }
+    r.xOrg = z; r.xAq = z; r.xAlpha = z; r.xBeta = z; r.xReflux = z;
+
+    if (thermo.phasesOfType("liquid").size() < 2)
+        throw std::runtime_error("the decanter splits the condensate with the liquid-liquid"
+            " flash, which needs TWO named liquid phases in thermoPhysPropDict"
+            " (`formulation gammaGamma; liquidPhases ( {name waterRich;} {name organicRich;} );`"
+            " with a vapour block); this package declares "
+            + std::to_string(thermo.phasesOfType("liquid").size()) + ".");
+    const std::size_t iW = waterIndex(thermo);
+    if (iW == static_cast<std::size_t>(-1))
+        throw std::runtime_error("`reflux organic|aqueous` names the aqueous liquid as the one"
+            " richer in the component `water`, and this package has none.");
+
+    FlashInput in;
+    in.F = 1.0; in.T = spec.T; in.P = P_Pa; in.z = z;
+    FlashOptions opts;
+    opts.phaseSet  = PhaseSet::LL;
+    opts.verbosity = 0;
+    const auto sol = IsothermalFlash::solveCore(in, thermo, opts);
+
+    if (sol.converged && sol.liquidLiquid)
+    {
+        r.split  = true;
+        r.xAlpha = sol.x;
+        r.xBeta  = sol.y;
+        const scalar bBeta = sol.V_over_F;
+        bool alphaIsAq = true;
+        if (iW != static_cast<std::size_t>(-1)) alphaIsAq = sol.x[iW] >= sol.y[iW];
+        r.xAq  = alphaIsAq ? sol.x : sol.y;
+        r.xOrg = alphaIsAq ? sol.y : sol.x;
+        r.wAq  = alphaIsAq ? 1.0 - bBeta : bBeta;
+        r.wOrg = 1.0 - r.wAq;
+    }
+
+    if (!r.split)
+    {
+        r.xReflux = z;           // one liquid: a total condenser
+        return r;
+    }
+
+    //  THE WHOLE CHOSEN LAYER REFLUXES AND THE WHOLE OTHER LAYER IS THE DISTILLATE: the
+    //  decanter fixes the reflux, so R is a RESULT (R = w_chosen / w_other, found by the
+    //  column's outer iteration), never a specification.
+    r.xReflux = (spec.word == "organic") ? r.xOrg : r.xAq;
+    (void)C; (void)Lr;
+    return r;
+}
+
+scalar closure(const ThermoPackage& thermo, scalar T, const Result& r)
+{
+    if (!r.split) return 0.0;
+    const auto liq = thermo.phasesOfType("liquid");
+    const auto gA = thermo.phase(liq[0]).activityCoefficients(T, r.xAlpha);
+    const auto gB = thermo.phase(liq[1]).activityCoefficients(T, r.xBeta);
+    scalar m = 0.0;
+    for (std::size_t i = 0; i < r.xAlpha.size(); ++i)
+        if (r.xAlpha[i] > 1.0e-14 && r.xBeta[i] > 1.0e-14)
+            m = std::max(m, std::abs(std::log(gA[i] * r.xAlpha[i]) - std::log(gB[i] * r.xBeta[i])));
+    return m;
+}
+
+Trial unpack(const Spec& spec, std::size_t n, const sVector& u, std::size_t off,
+             const sVector& y1, scalar s)
+{
+    Trial t;
+    t.R = u[off];
+    t.w = u[off + 1];
+    t.xOrg.assign(n, 0.0);  t.xAq.assign(n, 0.0);
+    scalar so = 0.0, sa = 0.0;
+    for (std::size_t i = 0; i + 1 < n; ++i)
+    {
+        t.xOrg[i] = u[off + 2 + i];            so += t.xOrg[i];
+        t.xAq[i]  = u[off + 2 + (n - 1) + i];  sa += t.xAq[i];
+    }
+    t.xOrg[n - 1] = 1.0 - so;
+    t.xAq[n - 1]  = 1.0 - sa;
+    sVector yy = y1;
+    scalar sy = 0.0;
+    for (auto& v : yy) { v = std::max<scalar>(v, 0.0); sy += v; }
+    if (sy > 0.0) for (auto& v : yy) v /= sy;
+    const sVector& lay = (spec.word == "organic") ? t.xOrg : t.xAq;
+    t.xReflux.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i) t.xReflux[i] = (1.0 - s) * yy[i] + s * lay[i];
+    return t;
+}
+
+sVector rows(const ThermoPackage& thermo, const Spec& spec, const Trial& t, const sVector& y1,
+             scalar s, const Trial* frozen)
+{
+    const std::size_t n = thermo.n();
+    const auto liq = thermo.phasesOfType("liquid");
+    const auto gO = thermo.phase(liq[0]).activityCoefficients(spec.T, t.xOrg);
+    const auto gA = thermo.phase(liq[0]).activityCoefficients(spec.T, t.xAq);
+    sVector g(2 * n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar ao = gO[i] * t.xOrg[i], aa = gA[i] * t.xAq[i];
+        if (!(ao > 0.0) || !(aa > 0.0))
+            throw InfeasibleTrial("decanter: a layer trial has gamma x <= 0 for '"
+                                  + thermo.comp(i).name() + "' (infeasible trial)");
+        g[i] = std::log(ao) - std::log(aa);
+    }
+    for (std::size_t i = 0; i + 1 < n; ++i)
+        g[n + i] = y1[i] - t.w * t.xOrg[i] - (1.0 - t.w) * t.xAq[i];
+    const scalar lever = (spec.word == "organic") ? t.R * (1.0 - t.w) - t.w
+                                                  : t.R * t.w - (1.0 - t.w);
+    g[2 * n - 1] = lever;
+    if (frozen && s < 1.0)
+    {
+        for (std::size_t k = 0; k < 2 * n; ++k) g[k] *= s;
+        for (std::size_t i = 0; i + 1 < n; ++i)
+        {
+            g[i]     += (1.0 - s) * (t.xOrg[i] - frozen->xOrg[i]);
+            g[n + i] += (1.0 - s) * (t.xAq[i]  - frozen->xAq[i]);
+        }
+        g[n - 1]     += (1.0 - s) * (t.w - frozen->w);
+        g[2 * n - 1] += (1.0 - s) * (t.R - frozen->R);
+    }
+    return g;
+}
+
+void pack(const Result& r, scalar R, sVector& u, std::size_t off)
+{
+    const std::size_t n = r.xOrg.size();
+    u[off] = R;
+    u[off + 1] = r.wOrg;
+    for (std::size_t i = 0; i + 1 < n; ++i)
+    {
+        u[off + 2 + i]           = r.xOrg[i];
+        u[off + 2 + (n - 1) + i] = r.xAq[i];
+    }
+}
+
+Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+                       const sVector& zOverall)
+{
+    Seed sd;
+    sVector z = zOverall;
+    { scalar s = 0.0; for (auto v : z) s += v; if (s > 0.0) for (auto& v : z) v /= s; }
+    //  Route 1: the heterogeneous vapour from the three-phase flash.  The vapour of a
+    //  three-phase state does not depend on where the overall composition sits inside its
+    //  triangle, so a handful of overall compositions are tried (the feed, the equimolar
+    //  mixture, each pair's midpoint) and the first that shows three phases while heated
+    //  from the decanter T gives the condensate.
+    std::vector<sVector> cands{ z, sVector(z.size(), 1.0 / static_cast<scalar>(z.size())) };
+    //  pair mixtures lightly blended with the equimolar one first (they keep every component
+    //  in the seed, which a ternary needs), then the pure pairs.
+    for (scalar blend : {0.3, 0.0})
+        for (std::size_t a = 0; a < z.size(); ++a)
+            for (std::size_t b = a + 1; b < z.size(); ++b)
+                for (scalar f : {0.5, 0.75, 0.25, 0.9, 0.1})
+                {
+                    sVector c(z.size(), 0.0);  c[a] = f;  c[b] = 1.0 - f;
+                    for (auto& v : c) v = (1.0 - blend) * v + blend / static_cast<scalar>(z.size());
+                    cands.push_back(c);
+                }
+    //  One flash of the candidate at T: 0 = two liquids, 1 = three phases (vapour in `v`),
+    //  2 = vapour + one liquid (vapour in `v`), -1 = nothing usable.
+    const auto flashAt = [&](const sVector& zc, scalar T, sVector& v) -> int
+    {
+        try
+        {
+            FlashInput in;
+            in.F = 1.0; in.T = T; in.P = P_Pa; in.z = zc;
+            FlashOptions opts;
+            opts.phaseSet  = PhaseSet::VLLE;
+            opts.verbosity = 0;
+            const auto sol = IsothermalFlash::solveCore(in, thermo, opts);
+            if (!sol.converged) return -1;
+            if (sol.threePhase && !sol.xVapor.empty()) { v = sol.xVapor; return 1; }
+            if (sol.liquidLiquid) return 0;
+            if (sol.V_over_F > 0.0 && sol.V_over_F < 1.0 && !sol.y.empty()) { v = sol.y; return 2; }
+            return -1;
+        }
+        catch (const std::exception&) { return -1; }
+    };
+    for (const auto& zc : cands)
+    {
+        if (sd.ok) break;
+        sVector v;
+        if (flashAt(zc, spec.T, v) != 0) continue;           // not two liquids at the decanter T
+        scalar Tlo = spec.T, Thi = 0.0;
+        int kind = -1;
+        for (scalar T = spec.T + 1.0; T <= spec.T + 120.0; T += 1.0)
+        {
+            kind = flashAt(zc, T, v);
+            if (kind == 1 || kind == 2) { Thi = T; break; }
+            if (kind == 0) Tlo = T;
+        }
+        if (Thi <= 0.0) continue;
+        //  The three-phase state is an invariant (binary at fixed P) or a narrow window
+        //  (ternary): bisect to the edge where the second liquid disappears; the vapour just
+        //  above it is the heterogeneous vapour.
+        for (int it = 0; it < 40 && kind != 1 && Thi - Tlo > 1.0e-6; ++it)
+        {
+            const scalar Tm = 0.5 * (Tlo + Thi);
+            sVector vm;
+            const int km = flashAt(zc, Tm, vm);
+            if (km == 0) Tlo = Tm;
+            else if (km == 1 || km == 2) { Thi = Tm; v = vm; kind = km; }
+            else break;
+        }
+        sd.yCond = v;  sd.Tvlle = Thi;
+        sd.layers = split(thermo, spec, P_Pa, sd.yCond, 1.0, 1.0);
+        if (sd.layers.split)
+        {
+            sd.ok = true;
+            sd.how = std::string(kind == 1 ? "the three-phase (VLLE) flash" : "the edge of the two-liquid region")
+                     + " at " + std::to_string(Thi) + " K gives the heterogeneous vapour";
+        }
+    }
+    //  Route 2: the overall composition itself, if it is inside the gap at the decanter T.
+    if (!sd.ok)
+    {
+        sd.yCond = z;
+        sd.layers = split(thermo, spec, P_Pa, z, 1.0, 1.0);
+        if (sd.layers.split)
+        {
+            sd.ok = true;
+            sd.how = "the overall composition is itself two liquids at the decanter T";
+        }
+    }
+    if (sd.ok)
+        sd.R = (spec.word == "organic") ? sd.layers.wOrg / sd.layers.wAq
+                                        : sd.layers.wAq / sd.layers.wOrg;
+    return sd;
+}
+
+void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+           const Result& r, scalar C, scalar Lr, scalar D, const sVector& xDist)
+{
+    const std::size_t n = thermo.n();
+    std::cout << "\n  [decanter] T = " << std::fixed << std::setprecision(2) << spec.T
+              << " K,  P = " << std::setprecision(4) << P_Pa / 1.0e5 << " bar,  condensate "
+              << std::setprecision(4) << C * 3600.0 << " kmol/h\n";
+    if (!r.split)
+    {
+        std::cout << "  [decanter] the condensate is ONE liquid at the decanter temperature:"
+                     " the decanter behaves as a total condenser (reflux = distillate"
+                     " composition).\n";
+        return;
+    }
+    const auto line = [&](const char* nm, const sVector& x, scalar w)
+    {
+        std::cout << "    " << std::left << std::setw(8) << nm << std::right << " fraction "
+                  << std::setprecision(6) << w << "  x = (";
+        for (std::size_t i = 0; i < n; ++i)
+            std::cout << (i ? ", " : "") << thermo.comp(i).name() << " " << std::setprecision(6) << x[i];
+        std::cout << ")\n";
+    };
+    line("organic", r.xOrg, r.wOrg);
+    line("aqueous", r.xAq, r.wAq);
+    std::cout << "    reflux   the whole " << spec.word << " layer, " << std::setprecision(4)
+              << Lr * 3600.0 << " kmol/h returned; the whole other layer is the distillate, "
+              << D * 3600.0 << " kmol/h\n"
+              << "    reflux ratio R = " << std::setprecision(8) << Lr / D
+              << "  (a RESULT of the decanter, not a specification)\n";
+    std::cout << "    distillate x = (";
+    for (std::size_t i = 0; i < n; ++i)
+        std::cout << (i ? ", " : "") << thermo.comp(i).name() << " " << std::setprecision(6) << xDist[i];
+    std::cout << ")\n";
+    std::cout << "    LL closure max|ln(gamma x)_I - ln(gamma x)_II| = " << std::scientific
+              << std::setprecision(3) << closure(thermo, spec.T, r) << "\n"
+              << std::defaultfloat;
+}
+
+}

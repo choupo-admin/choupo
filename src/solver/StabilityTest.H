@@ -85,6 +85,19 @@ struct StabilityResult
     int       probeIndex = -1;        // which pure-component probe gave tmMin
 };
 
+//  EXTRA TRIAL STARTS (C538 slice A).  The default is the flash's own set
+//  (one start per pure component plus one perturbed feed), unchanged byte for
+//  byte.  A caller that must not miss a gap far from every vertex (the
+//  column's stage liquids) asks for the binary midpoints (x_i = x_j = 0.5,
+//  every pair) and may pass compositions of its own (neighbouring stages).
+//  They are starts, not a proof: a test that finds no tm < 0 does not prove
+//  stability.
+struct StabilityStarts
+{
+    bool                 binaryMidpoints = false;
+    std::vector<sVector> compositions;
+};
+
 // Run the Michelsen stability test.
 //   phase  — the liquid phase whose γ(T,x) is queried
 //   T      — temperature [K]
@@ -97,6 +110,7 @@ StabilityResult michelsenTPD(const Phase&    phase,
     const sVector&  z,
     scalar          tmTol     = -1.0e-3,
     int             maxIter   = 100,
-    scalar          ssTol     = 1.0e-6);
+    scalar          ssTol     = 1.0e-6,
+    const StabilityStarts& extra = StabilityStarts{});
 
 } // namespace Choupo::solver

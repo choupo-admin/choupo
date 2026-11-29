@@ -37,3 +37,7 @@ kpi     column                 feed_feed_T_dew  364.422027397    1e-4
 kpi     column                 feed_feed_q      1.00030700981    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1996.90741686    1e-4
+kpi     column                 stagesUnstable   0                1e-4
+kpi     column                 tpdMin           0                1e-4
+kpi     column                 tpdMinStage      1                1e-4
+kpi     column                 tpdTested        1                1e-4

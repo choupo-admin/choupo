@@ -117,7 +117,7 @@ F\,z &= D\,x_D + B\,x_B\\
       + "targets, solves two equations in two unknowns with a Newton iteration "
       + "(repeated linearisation) on the whole column, once per N "
       + "(DesignSpec.cpp:375). The purities it matches are the column's own "
-      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:661-662). Every "
+      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:702-703). Every "
       + "point on the curve is therefore on specification, which is what makes the "
       + "curve a design tool: moving along it trades stages against reflux and "
       + "nothing else. Its two asymptotes are the two limits of the column. With "

@@ -773,3 +773,7 @@ layout  nozzle:reactor:H1      nozzleClass      300              exact
 layout  nozzle:reactor:H1      nozzleFacing     RF               exact
 layout  nozzle:reactor:H1      nozzleDesignP    3200000          1e-4
 layout  nozzle:reactor:H1      nozzleDesignT    485              1e-4
+kpi     lightsColumn           stagesUnstable   0                1e-4
+kpi     lightsColumn           tpdMin           0                1e-4
+kpi     lightsColumn           tpdMinStage      1                1e-4
+kpi     lightsColumn           tpdTested        1                1e-4

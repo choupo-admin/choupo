@@ -937,29 +937,202 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         // The hints NAME the two liquids; they never choose them.
         llSplit::labelByHints(iA, iB, betaFinal, xA, xB);
 
-        // ---- TPD on the CONVERGED phases (advisory, 2026-07-25) ----------
-        //  Multi-start minimisation reduces the local-minimum risk but does
-        //  not prove global stability; the honest closing act is to ask the
-        //  tangent-plane question OF THE ANSWER: is either product phase
-        //  itself unstable (a third phase thermodynamically favourable)?
-        //  ADVISORY posture (WARN, never refuse) until corpus evidence
-        //  justifies promotion -- the same warn-first path every new guard
-        //  has walked (bounds, utility-port cabling).
-        auto tpdAdvisory = [&](const char* nm, const sVector& xc)
+        // ---- VERIFY THE ANSWER, RESTART IF IT FAILS (C538 slice C) -------
+        //  A Gibbs minimiser with a handful of starts can stop in a LOCAL
+        //  minimum of the split (ethanol/water/benzene at 298 K, feed
+        //  .55/.05/.40: a split whose layers still differ in activity by
+        //  ln a = 0.4, published at exit 0 with only a warning).  The answer
+        //  is therefore verified, never trusted: (1) equal activities,
+        //  max_i |ln(x_i gamma_i)^alpha - ln(x_i gamma_i)^beta| <= LL_RES_TOL;
+        //  (2) Michelsen's tangent-plane test of each published liquid is
+        //  stable (solver::michelsenTPD, the one home of that test).  A
+        //  failure restarts from the negative-TPD trial compositions (the
+        //  incipient phase of the unstable liquid is the seed of the new
+        //  phase), polishes by the equal-activity Newton, and keeps the
+        //  verified state of lowest Gibbs energy.  The restart is ANNOUNCED
+        //  on stderr; when nothing verifies the run is REFUSED (not
+        //  converged), never published as an equilibrium.
+        const scalar LL_RES_TOL = 1.0e-6;
+        struct LLCheck
         {
-            auto st = solver::michelsenTPD(thermo.phase(phaseAlpha),
-                                           in.T, in.P, xc);
-            if (st.unstable)
-                std::cerr << "WARNING: LL flash: converged phase " << nm
-                          << " is TPD-unstable (tm = " << st.tmMin
-                          << ") -- a further split may be thermodynamically"
-                             " favourable; the reported 2-phase answer may be"
-                             " a local minimum.  Consider phaseSet VLLE.\n";
+            scalar res = 0.0;
+            scalar tmA = 0.0, tmB = 0.0;
+            bool   uA = false, uB = false;
         };
-        tpdAdvisory("L-alpha", xA);
-        tpdAdvisory("L-beta",  xB);
+        auto llOk = [&](const LLCheck& c)
+        { return c.res <= LL_RES_TOL && !c.uA && !c.uB; };
+        sVector tpdTrialA, tpdTrialB;
+        auto verifyLL = [&](const sVector& xa, const sVector& xb,
+                            sVector* trialA, sVector* trialB) -> LLCheck
+        {
+            LLCheck c;
+            const auto gA = thermo.phase(phaseAlpha).activityCoefficients(in.T, xa);
+            const auto gB = thermo.phase(phaseBeta ).activityCoefficients(in.T, xb);
+            for (std::size_t i : act)
+            {
+                const scalar d = (std::log(std::max<scalar>(xa[i], 1.0e-300))
+                                  + std::log(std::max<scalar>(gA[i], 1.0e-300)))
+                               - (std::log(std::max<scalar>(xb[i], 1.0e-300))
+                                  + std::log(std::max<scalar>(gB[i], 1.0e-300)));
+                c.res = std::max(c.res, std::abs(d));
+            }
+            const auto sa = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xa);
+            const auto sb = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xb);
+            c.tmA = sa.tmMin; c.uA = sa.unstable;
+            c.tmB = sb.tmMin; c.uB = sb.unstable;
+            if (trialA) *trialA = sa.trialY;
+            if (trialB) *trialB = sb.trialY;
+            return c;
+        };
+        LLCheck chk = verifyLL(xA, xB, &tpdTrialA, &tpdTrialB);
+        bool restarted = false;
+        if (!llOk(chk))
+        {
+            restarted = true;
+            std::ostringstream hdr;
+            hdr << std::scientific << std::setprecision(3)
+                << "LL flash: the Gibbs minimisation's split did not verify"
+                   " (equal-activity residual " << chk.res << ", TPD tm "
+                << chk.tmA << " / " << chk.tmB << "); restarting from the"
+                   " negative-TPD trial compositions";
+            std::cerr << "NOTE: " << hdr.str() << ".\n";
 
-        sol.regime     = viaTpd.accepted
+            scalar bestGr = std::numeric_limits<scalar>::infinity();
+            sVector bxA, bxB; scalar bbeta = 0.0; LLCheck bchk;
+            bool haveBest = false;
+            //  the best stationary split that failed ONLY the tangent-plane
+            //  test: a third liquid is favoured, the refusal says so
+            bool haveStat = false; LLCheck statChk; sVector statTrial;
+            scalar statG = 0.0;
+            auto consider = [&](scalar b0, const sVector& a0, const sVector& b0v)
+            {
+                const auto pr = llSplit::polishEqualActivity(
+                    thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T,
+                    in.z, act, b0, a0, b0v,
+                    std::numeric_limits<scalar>::infinity());
+                if (!pr.accepted) return;
+                const LLCheck c = verifyLL(pr.xA, pr.xB, nullptr, nullptr);
+                if (!llOk(c))
+                {
+                    const scalar gs = llSplit::gibbsOfSplit(thermo.phase(phaseAlpha),
+                        thermo.phase(phaseBeta), in.T, act, pr.beta, pr.xA, pr.xB);
+                    if (c.res <= LL_RES_TOL && (!haveStat || gs < statG))
+                    {
+                        haveStat = true; statChk = c; statG = gs;
+                        verifyLL(pr.xA, pr.xB, &statTrial, nullptr);
+                    }
+                    return;
+                }
+                const scalar g = llSplit::gibbsOfSplit(thermo.phase(phaseAlpha),
+                    thermo.phase(phaseBeta), in.T, act, pr.beta, pr.xA, pr.xB);
+                if (g < bestGr)
+                {
+                    bestGr = g; bxA = pr.xA; bxB = pr.xB; bbeta = pr.beta;
+                    bchk = c; haveBest = true;
+                }
+            };
+            std::vector<sVector> trials;
+            if (chk.uA) trials.push_back(tpdTrialA);
+            if (chk.uB) trials.push_back(tpdTrialB);
+            trials.push_back(stab.trialY);
+            std::vector<sVector> seeds;      // packed (beta, xA[act 0..nA-2])
+            for (const auto& wt : trials)
+            {
+                sVector w(n, 0.0); scalar sw = 0.0;
+                for (std::size_t i : act)
+                    if (i < wt.size()) { w[i] = std::max<scalar>(wt[i], 1.0e-9); sw += w[i]; }
+                if (!(sw > 0.0)) continue;
+                for (std::size_t i : act) w[i] /= sw;
+                const auto viaW = llSplit::splitFromIncipientPhase(
+                    thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T,
+                    in.z, act, w, gFeed);
+                if (viaW.accepted) consider(viaW.beta, viaW.xA, viaW.xB);
+                scalar betaMax = 1.0;
+                for (std::size_t i : act)
+                    if (w[i] > in.z[i]) betaMax = std::min(betaMax, in.z[i] / w[i]);
+                for (scalar frac : { 0.9, 0.5, 0.2, 0.02 })
+                {
+                    const scalar b = frac * betaMax;
+                    if (!(b > 1.0e-6 && b < 1.0 - 1.0e-6)) continue;
+                    sVector other(n, 0.0); bool ok = true;
+                    for (std::size_t i : act)
+                    {
+                        other[i] = (in.z[i] - b * w[i]) / (1.0 - b);
+                        if (!(other[i] > 1.0e-6)) ok = false;
+                    }
+                    if (!ok) continue;
+                    //  w as liquid beta (packed state carries x_alpha)
+                    sVector sB(nA, 0.0);
+                    sB[0] = b;
+                    for (std::size_t a = 0; a < nA - 1; ++a) sB[1 + a] = other[act[a]];
+                    seeds.push_back(sB);
+                    //  w as liquid alpha, the rest as beta
+                    sVector sA(nA, 0.0);
+                    sA[0] = 1.0 - b;
+                    for (std::size_t a = 0; a < nA - 1; ++a) sA[1 + a] = w[act[a]];
+                    seeds.push_back(sA);
+                }
+            }
+            for (const auto& sd : seeds)
+            {
+                const auto res = solver::nelderMead(gibbsObjective, sd, lo, hi, nmo);
+                scalar b2; sVector a2, b2v;
+                if (!unpack(res.x, b2, a2, b2v)) continue;
+                consider(b2, a2, b2v);
+            }
+            if (haveBest)
+            {
+                betaFinal = bbeta; xA = bxA; xB = bxB; chk = bchk;
+                std::ostringstream ok;
+                ok << std::scientific << std::setprecision(3)
+                   << "LL flash: restart verified a split (equal-activity"
+                      " residual " << chk.res << ", TPD tm " << chk.tmA << " / "
+                   << chk.tmB << ", G/RT " << bestGr << ")";
+                std::cerr << "NOTE: " << ok.str() << ".\n";
+            }
+            else
+            {
+                std::ostringstream m;
+                m << std::scientific << std::setprecision(3)
+                  << "LL flash did not reach equilibrium: residual " << chk.res
+                  << ", TPD " << std::min(chk.tmA, chk.tmB);
+                if (haveStat)
+                {
+                    m << " (a two-liquid split with equal activities exists"
+                         " (residual " << statChk.res << ") but its liquids are"
+                         " TPD-unstable, tm " << std::min(statChk.tmA, statChk.tmB)
+                      << ", toward";
+                    for (std::size_t i : act)
+                        if (i < statTrial.size())
+                        {
+                            scalar sw = 0.0;
+                            for (scalar t : statTrial) sw += t;
+                            m << " " << thermo.comp(i).name() << " "
+                              << std::defaultfloat << std::setprecision(3)
+                              << statTrial[i] / sw;
+                        }
+                    m << ": a third liquid is favoured and phaseSet LL cannot"
+                         " represent three liquids)";
+                }
+                else
+                    m << " (the Gibbs minimisation's split failed verification"
+                         " and the restart from the negative-TPD trial found"
+                         " no verified split)";
+                m << "; no answer is published as an equilibrium";
+                sol.regime    = m.str();
+                sol.V_over_F  = 0.0;
+                sol.x         = in.z;
+                sol.y.assign(n, 0.0);
+                sol.K.assign(n, 1.0);
+                sol.converged = false;
+                if (opts.verbosity >= 1) std::cerr << "WARNING: " << m.str() << ".\n";
+                return sol;
+            }
+        }
+
+        sol.regime     = restarted
+            ? "two-phase liquid (LL, restarted from the negative-TPD trial and verified)"
+            : viaTpd.accepted
             ? "two-phase liquid (LL via the stability test's incipient phase)"
             : "two-phase liquid (LL via Gibbs minimisation)";
         sol.liquidLiquid = true;
@@ -970,7 +1143,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                                             in.T, in.P, xA, xB);
         sol.iterations = totalEvals;
         sol.residual   = pol.accepted ? pol.residual : bestG;
-        sol.converged  = pol.accepted || bestConv;
+        sol.converged  = pol.accepted || bestConv || restarted;
         if (!sol.converged)
             sol.regime = "two-phase liquid (LL), NOT converged: the Gibbs"
                          " minimisation stopped at its iteration cap and the"
@@ -3280,3 +3453,4 @@ UnitAcceptance IsothermalFlash::acceptance() const
 }
 
 } // namespace Choupo
+

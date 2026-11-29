@@ -1435,7 +1435,14 @@ is the package's at the vapour that stage sends up.
   SAME equations are re-solved from it, announced in the log and as an
   advisory, the verdict is that model's own residual, and the `[diagnosis]`
   block says a retry was tried when it fails too.  A converged column is never
-  retried.  A declared `stageProfile` always wins.  `WangHenke` has neither.
+  retried.  A declared `stageProfile` always wins.  When that ladder fails too
+  (`simultaneous`, non-reactive), RETRY RUNG 2 marches the column by pseudo-transient
+  continuation and hands off to the steady Newton at |F| <= 0.1 (C538 P1; Theory Guide
+  `sec:column-pseudo-transient`; announced with rung, steps, rejections and the hand-off
+  residual); `distillationColumn { pseudoTransient { ... } }` in system/solverDict asks for it
+  as the first attempt (9 keys, all defaulted and printed: Co0, maxCo, growthMax, serExponent,
+  nOuterCorrectors, maxSteps, handOffTol, acceptRatio, maxRejected).  It never changes the
+  answer, only the path; it is refused on a reactive column and on `fullMESH`.  `WangHenke` has neither.
 - `fullMESH`  (aliases `MESH`, `NaphtaliSandholm` -- they are NOT aliases of
   `simultaneous`: `DistillationColumn.cpp` runs all three names as the full
   MESH).  Converges the `simultaneous` CMO problem first, then promotes the

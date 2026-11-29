@@ -53,6 +53,17 @@ public:
 
     bool isIdeal() const override { return true; }
 
+    // phi = 1: every derivative of ln phi is zero (exact, not finite-difference).
+    bool hasAnalyticPhiDerivatives() const override { return true; }
+    void lnPhiDerivatives(scalar, scalar, const sVector&, bool,
+                          sVector& dlnphi_dn, sVector& dlnphi_dT,
+                          sVector& dlnphi_dP) const override
+    {
+        dlnphi_dn.assign(n_ * n_, 0.0);
+        dlnphi_dT.assign(n_, 0.0);
+        dlnphi_dP.assign(n_, 0.0);
+    }
+
     scalar molarVolume(scalar T_K, scalar P_Pa, const sVector&) const override
     {
         // R [J/(mol·K)] · T [K] / P [Pa]  =  v [m³/mol].

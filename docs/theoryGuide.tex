@@ -6484,6 +6484,112 @@ $\ln\gamma_i^\infty$ collapses to a closed expression in the pair
 parameters --- the quantity most sensitive to a fit.
 \end{intuition}
 
+\paragraph{Analytic derivatives of $\ln\gamma$.}\label{sec:nrtlDerivatives}
+A Newton solver (the column MESH, a flash, a stability test) needs
+$\partial\ln\gamma_i/\partial x_j$ and $\partial\ln\gamma_i/\partial T$.
+Finite differences taken outside the model re-evaluate the whole thermodynamic
+package per Jacobian column; the model knows its formula and differentiates
+it.  Write $S_j=\sum_k G_{kj}x_k$, $D_j=\sum_k\tau_{kj}G_{kj}x_k$ and
+$c_j=D_j/S_j$, so that
+$\ln\gamma_i=c_i+\sum_j x_jG_{ij}(\tau_{ij}-c_j)/S_j$.  With \emph{every}
+$x_m$ independent (no sum constraint) one has
+$\partial c_j/\partial x_m=G_{mj}(\tau_{mj}-c_j)/S_j$ and
+\begin{equation}
+ D_{im}\equiv\frac{\partial\ln\gamma_i}{\partial x_m}
+ =\frac{G_{im}(\tau_{im}-c_m)}{S_m}+\frac{G_{mi}(\tau_{mi}-c_i)}{S_i}
+ -\sum_j\frac{x_jG_{ij}G_{mj}}{S_j^{2}}\bigl[(\tau_{ij}-c_j)+(\tau_{mj}-c_j)\bigr].
+ \label{eq:nrtl-dlng-dx}
+\end{equation}
+The interface returns the \emph{mole-number} form
+$M_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ (which depends on $x$ only),
+because it is the form every model satisfies exactly:
+$\sum_ix_iM_{ik}=0$ (Gibbs--Duhem), $M_{ik}=M_{ki}$ ($G^E$ is a state
+function) and $\sum_kx_kM_{ik}=0$ (Euler).  The plain partials of a
+formula as written (for UNIQUAC and Wilson, which are not homogeneous of
+degree $0$ in $x$) would break Gibbs--Duhem by a constant although correct.
+NRTL's $\ln\gamma$ \emph{is} homogeneous of degree $0$, so $M=D$ of
+\eqref{eq:nrtl-dlng-dx} (the row mean $\sum_kx_kD_{ik}$, zero by Euler, is
+subtracted anyway).  Conversions: along a direction $d$ with $\sum d=0$,
+$\mathrm d\ln\gamma_i=\sum_kM_{ik}d_k$; with $x_n=1-\sum_{k<n}x_k$ the
+constrained derivative is $M_{ik}-M_{in}$; at fixed other mole numbers
+$\partial\ln\gamma_i/\partial n_k=M_{ik}/N$.  For the temperature, with
+$\tau'_{ij}=-b_{ij}/T^2$ and $G'_{ij}=-\alpha_{ij}\tau'_{ij}G_{ij}$,
+\begin{align}
+ S'_j&=\sum_kG'_{kj}x_k,\quad
+ D'_j=\sum_k(\tau'_{kj}G_{kj}+\tau_{kj}G'_{kj})x_k,\quad
+ c'_j=\frac{D'_j-c_jS'_j}{S_j},\nonumber\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=c'_i+\sum_jx_j\Bigl[
+ \Bigl(\frac{G'_{ij}}{S_j}-\frac{G_{ij}S'_j}{S_j^2}\Bigr)(\tau_{ij}-c_j)
+ +\frac{G_{ij}(\tau'_{ij}-c'_j)}{S_j}\Bigr].
+ \label{eq:nrtl-dlng-dT}
+\end{align}
+The interface is \code{ActivityModel::lnGammaDerivatives} (convention in
+\file{ActivityModel.H}).  NRTL overrides it with
+\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}; every other model inherits
+the \emph{finite-difference fallback} --- central differences of the model's
+own $\gamma(T,x)$ perturbing the mole numbers, one-sided where $x_j\approx0$ --- announced once per run as
+``finite-difference derivatives for $\langle$model$\rangle$'', so no model
+stops working.  The gate \file{check\_activity\_derivatives} compares the
+analytic derivatives with a fourth-order central difference on 200 random
+$(T,x)$ for a binary, a ternary and two five-component systems, and checks the
+Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
+
+\paragraph{Analytic derivatives of $\ln\gamma$: UNIQUAC.}\label{sec:uniquacDerivatives}
+UNIQUAC overrides \code{lnGammaDerivatives} too
+(\code{UNIQUAC::lnGammaDerivatives}).  Write $X=\sum_jx_j$,
+$R=\sum_jr_jx_j$, $Q=\sum_jq_jx_j$, $L=\sum_jl_jx_j$,
+$\theta_j=q_jx_j/Q$, $\tau_{ij}=\exp[-(a_{ij}+b_{ij}T+c_{ij}T^2)/T]$ and
+$D_m=\sum_k\theta_k\tau_{km}$.  The combinatorial term as printed in the code,
+$\ln(\phi_i/x_i)=\ln(r_i/R)$, is \emph{not} homogeneous of degree $0$ in $x$
+(it scales as $-\ln X$); the degree-$0$ form is $\ln(r_iX/R)$, and the
+mole-number form $M_{ik}$ of the interface is its partial, so a term $1/X$
+(equal to $1$ on the simplex) appears in every entry.  Dropping it leaves the
+entries correct against finite differences of the formula as written but breaks
+Gibbs--Duhem by exactly $1$.  With $\mathrm d\theta_j/\mathrm dx_k=(q_k/Q)(\delta_{jk}-\theta_j)$
+and $\mathrm dD_m/\mathrm dx_k=(q_k/Q)(\tau_{km}-D_m)$:
+\begin{align}
+ M_{ik}&=\frac1X-\frac{r_k}{R}+\frac z2\,q_i\Bigl(\frac{r_k}{R}-\frac{q_k}{Q}\Bigr)
+ -\frac{r_i}{R}\Bigl(l_k-\frac{r_kL}{R}\Bigr)\nonumber\\
+ &\quad+\frac{q_iq_k}{Q}\Bigl[1-\frac{\tau_{ki}}{D_i}-\frac{\tau_{ik}}{D_k}
+ +\sum_j\frac{\theta_j\tau_{ij}\tau_{kj}}{D_j^{2}}\Bigr],
+ \label{eq:uniquac-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=q_i\Bigl[-\frac{D'_i}{D_i}
+ -\sum_j\theta_j\Bigl(\frac{\tau'_{ij}}{D_j}-\frac{\tau_{ij}D'_j}{D_j^{2}}\Bigr)\Bigr],
+ \quad\tau'_{ij}=\tau_{ij}\Bigl(\frac{a_{ij}}{T^2}-c_{ij}\Bigr),\;
+ D'_m=\sum_k\theta_k\tau'_{km}.
+ \label{eq:uniquac-dlng-dT}
+\end{align}
+The combinatorial part has no temperature dependence and $b_{ij}$ drops out of
+$\tau'$.  The guards of \code{UNIQUAC::gamma()} are kept: a row is zero where
+$\gamma=1$ is returned ($r_i$, $q_i$, $R$ or $Q\le0$), and a sum over $j$ skips
+$D_j\le0$.  Source: Abrams and Prausnitz \cite{Abrams1975}, differentiated here;
+validity as for the model.  The gate
+\file{check\_activity\_model\_derivatives} compares every entry with a
+fourth-order central difference at 200 random $(T,x)$ on a binary, a ternary and
+two five-component systems (one with random inline pairs including $b_{ij},c_{ij}$)
+and checks Euler, Gibbs--Duhem and symmetry to $10^{-10}$.
+
+\paragraph{Analytic derivatives of $\ln\gamma$: Wilson.}\label{sec:wilsonDerivatives}
+Wilson overrides the interface the same way (\code{Wilson::lnGammaDerivatives}).
+With $S_i=\sum_jx_j\Lambda_{ij}$ and $\Lambda_{ij}=(V_j/V_i)\exp[-A_{ij}/(RT)]$
+($\Lambda=1$ on the diagonal and on ideal-defaulted pairs), the formula
+$\ln\gamma_i=1-\ln S_i-\sum_kx_k\Lambda_{ki}/S_k$ is again not homogeneous of
+degree $0$ ($\ln S_i$ scales with $X$); the degree-$0$ form uses
+$\ln(S_i/X)$ and gives
+\begin{align}
+ M_{im}&=-\frac{\Lambda_{im}}{S_i}-\frac{\Lambda_{mi}}{S_m}
+ +\sum_k\frac{x_k\Lambda_{ki}\Lambda_{km}}{S_k^{2}}+\frac1X,
+ \label{eq:wilson-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=-\frac{S'_i}{S_i}
+ -\sum_kx_k\Bigl(\frac{\Lambda'_{ki}}{S_k}-\frac{\Lambda_{ki}S'_k}{S_k^{2}}\Bigr),
+ \quad\Lambda'_{ij}=\frac{\Lambda_{ij}A_{ij}}{RT^2},\;S'_i=\sum_jx_j\Lambda'_{ij}.
+ \label{eq:wilson-dlng-dT}
+\end{align}
+$A_{ij}$ is constant in $T$ in the implementation, and $\Lambda'=0$ on the
+diagonal and on ideal-defaulted pairs; a sum over $k$ skips $S_k\le0$ as
+\code{Wilson::gamma()} does.  Source: Wilson \cite{Wilson}, differentiated
+here.  The same gate covers it.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry
@@ -6576,6 +6682,31 @@ nothing new.  The set's own \code{validity} is the span the guard of
 Section~\ref{sec:pair-span} checks, and the record's \code{validation} belongs
 to the preferred set only.  The numbers of different sets are never mixed: a set is used whole.
 The contract is held by a probe in the gate \code{check\_record\_form} (arm \code{pair-sets}), which turns a temporary copy of a catalogue record into two sets and checks the selection, the printing and the refusal; no shipped tutorial carries a made-up set.
+
+\paragraph{A pair fitted to tie lines alone: benzene + water.}\label{sec:pair-benzene-water}
+A nearly immiscible pair has no usable bubble-temperature series, so the
+fit's evidence is the binodal.  \code{fitParameters} with
+\code{kind T\_bubble+LLE} and no bubble row adjusts $(a_{ij}, b_{ij}, a_{ji},
+b_{ji}, \alpha)$ of $\tau_{ij}=a_{ij}+b_{ij}/T$ so that the liquid--liquid
+flash (equal activities, Gibbs minimisation) reproduces the measured
+$(T, x_1^{\mathrm{I}}, x_1^{\mathrm{II}})$.  The scale of the residual decides
+what is fitted: rows relative on $x_{\mathrm{benzene}}$ weigh the dilute side
+(benzene in water, $4\times10^{-4}$) but see water in benzene only through
+$1-x_{\mathrm{water}}$, and the first fit put $1.1\times10^{-4}$ of water in
+benzene against $3.2\times10^{-3}$ measured; absolute rows of $\sigma=5\times10^{-5}$
+weigh the minority component of each liquid alike and are what the shipped
+record uses.  Fit: Jou and Mather (10.1021/je034033g), 279--398\,K; held out:
+Neely et al.\ (10.1021/je700449z), 299--400\,K, mean $|\Delta x|=0.0019$
+against a band of $0.01$ declared before the fit.  At 298.15\,K the flash gives
+$x_{\mathrm{benzene}}=3.8\times10^{-4}$ in the water-rich and
+$x_{\mathrm{water}}=3.0\times10^{-3}$ in the benzene-rich liquid (measured
+$4.1\times10^{-4}$, $3.2\times10^{-3}$).  The record is
+\code{reviewStatus interim}.  The ternary heteroazeotrope with ethanol is a
+\emph{prediction} from three independently fitted pairs: no benzene + water
+VLLE measurement was available, and the model's three-phase point
+(about 339.6--340\,K, vapour about 0.61 benzene) is not yet compared with a
+primary measurement (cases \code{vlle06\_benzene\_water\_ll\_298},
+\code{vlle07\_ethanol\_benzene\_water\_azeotrope}).
 
 \subsection{Wilson (1964)}\label{sec:wilson}
 
@@ -12048,6 +12179,145 @@ the rule to be an interpolation of its fit; pairs inside their fitted span
 which is the point of the rule and also its risk); the Huron--Vidal,
 Wong--Sandler and PSRK members of the family are later slices.
 
+\subsection{Analytic derivatives of $\ln\varphi$ for the cubics}\label{sec:cubicPhiDerivatives}
+% Written 2026-11-29 against src/thermo/equationOfState/CubicEoS.cpp
+% (lnPhiDerivatives), CubicMixingRule.cpp (VanDerWaalsOneFluid::mixSecond),
+% EquationOfState.H / .cpp (the interface and its finite-difference default)
+% and DEV.md 4c C545; the gate is bin/curate/check_phi_derivatives.py.
+
+A Newton solver on a column, a flash or a stability test needs
+$\partial\ln\varphi_i/\partial x_k$, $\partial\ln\varphi_i/\partial T$ and
+$\partial\ln\varphi_i/\partial P$, not only $\ln\varphi_i$.  The base class
+\code{EquationOfState} offers them through \code{lnPhiDerivatives}, with a
+finite-difference default for every model and an analytic override where the
+model supplies one; \code{hasAnalyticPhiDerivatives()} says which a caller gets.
+The cubics (SRK and PR, Soave, PR78 and Mathias--Copeman alpha, the
+one-fluid rule with $k_{ij}$, a volume translation, both roots and the
+pseudo-root) have the override, and so do the excess-Gibbs rules MHV1 and MHV2
+(Eq.~\eqref{eq:cpd-mhv}), their activity model supplying $\partial\ln\gamma/\partial n$ and
+$\partial\ln\gamma/\partial T$ analytically.
+
+\paragraph{The convention.}  The interface returns the mole-number form
+\begin{equation}
+   M_{ik} \;=\; N\left(\frac{\partial\ln\varphi_i}{\partial n_k}\right)_{T,P,n_{j\neq k}}\,,
+   \label{eq:cpd-M}
+\end{equation}
+the derivative of the degree-0 homogeneous form
+$\ln\varphi_i(T,P,\mathbf x/\sum x)$ with each $x_k$ independent, evaluated at
+$\sum x=1$.  It is the only well-posed form: the engine's own $\varphi$ is
+\emph{not} degree 0 in a raw $\mathbf y$ (the one-fluid $a$ and $b$ of
+Eq.~\eqref{eq:cmr-vdw} are not normalised), and a finite difference that
+perturbed a raw $y_k$ would return a different matrix.  Its properties, all held
+by the gate at both roots, are
+\begin{align}
+   \sum_i x_i M_{ik} &= 0 \quad\text{(Gibbs--Duhem)},\qquad M_{ik}=M_{ki},\qquad
+   \sum_k x_k M_{ik}=0,\nonumber\\
+   \sum_i x_i\frac{\partial\ln\varphi_i}{\partial P} &= \frac{Z-1}{P}\,,\qquad
+   \sum_i x_i\frac{\partial\ln\varphi_i}{\partial T} = -\frac{H^R}{\Rgas T^2}\,,
+   \label{eq:cpd-identities}
+\end{align}
+and per component $\partial\ln\varphi_i/\partial T=-\bar H^R_i/(\Rgas T^2)$,
+$\partial\ln\varphi_i/\partial P=\bar V_i/(\Rgas T)-1/P$.
+
+\paragraph{The derivation.}  With $\beta=a/(b\Rgas T)$, $\bar\beta_i=\partial(n\beta)/\partial n_i$,
+$B=bP/\Rgas T$, $A=\beta B$ and $I=\ln[(Z+\sigma B)/(Z+\epsilon B)]/(\sigma-\epsilon)$,
+\begin{equation}
+   \ln\varphi_i=\frac{b_i}{b}(Z-1)-\ln(Z-B)-\bar\beta_i I-\frac{c_iP}{\Rgas T}\,,
+   \label{eq:cpd-lnphi}
+\end{equation}
+($b$ is linear in $\mathbf x$ under every rule of the engine, so $\bar b_i=b_i$; $c_i$ is the
+volume shift, zero when no translation is declared).  The root enters through
+$f(Z;A,B)=Z^3+c_2Z^2+c_1Z+c_0=0$, differentiated implicitly:
+\begin{align}
+   f_Z&=3Z^2+2c_2Z+c_1,\qquad f_A=Z-B,\nonumber\\
+   f_B&=(\epsilon+\sigma-1)Z^2+[2\epsilon\sigma B-(\epsilon+\sigma)(2B+1)]Z-[\epsilon\sigma(3B^2+2B)+A],\nonumber\\
+   Z_A&=-f_A/f_Z,\qquad Z_B=-f_B/f_Z,
+   \label{eq:cpd-implicit}
+\end{align}
+and for any parameter $\theta$, $\mathrm dZ=Z_A\,\mathrm dA+Z_B\,\mathrm dB$,
+$\mathrm dA=\beta\,\mathrm dB+B\,\mathrm d\beta$.  With
+$I_Z=-B/[(Z+\sigma B)(Z+\epsilon B)]$ and $I_B=Z/[(Z+\sigma B)(Z+\epsilon B)]$,
+\begin{equation}
+   \mathrm d\ln\varphi_i=\mathrm d\!\left(\frac{b_i}{b}\right)(Z-1)+\frac{b_i}{b}\mathrm dZ
+   -\frac{\mathrm dZ-\mathrm dB}{Z-B}-I\,\mathrm d\bar\beta_i-\bar\beta_i\,(I_Z\,\mathrm dZ+I_B\,\mathrm dB)
+   -\mathrm d\!\left(\frac{c_iP}{\Rgas T}\right).
+   \label{eq:cpd-differential}
+\end{equation}
+The three directions differ only in their inputs:
+\begin{center}
+\begin{tabular}{lcccc}
+ $\theta$ & $\mathrm dB$ & $\mathrm d\beta$ & $\mathrm d(b_i/b)$ & $\mathrm d\bar\beta_i$\\\hline
+ $x_k$ ($n\,\mathrm d/\mathrm dn_k$) & $B(b_k-b)/b$ & $\bar\beta_k-\beta$ & $-b_i(b_k-b)/b^2$ & $\bar\beta_{ik}$\\
+ $T$ & $-B/T$ & $\beta_T$ & $0$ & $\bar\beta_{i,T}$\\
+ $P$ & $B/P$ & $0$ & $0$ & $0$
+\end{tabular}
+\end{center}
+and the translation adds $+c_iP/(\Rgas T^2)$ to the $T$ derivative and $-c_i/(\Rgas T)$ to the
+$P$ derivative.  The one-fluid rule supplies the second partials,
+with $S_i=\sum_j x_j a_{ij}$, $a_{ij}=(1-k_{ij})|s_i||s_j|$ and $a_T=\sum\sum x_ix_j\,\partial a_{ij}/\partial T$:
+\begin{align}
+   \bar\beta_{ik}&=\frac{1}{\Rgas T}\Big[\frac{2a_{ik}}{b}-\frac{2(S_ib_k+S_kb_i)}{b^2}+\frac{2a\,b_ib_k}{b^3}\Big],\nonumber\\
+   \beta_T&=\frac{a_T-a/T}{b\Rgas T},\qquad
+   \bar\beta_{i,T}=\frac{1}{\Rgas T}\Big[\frac{2S_{i,T}}{b}-\frac{a_Tb_i}{b^2}\Big]-\frac{\bar\beta_i}{T}.
+   \label{eq:cpd-vdw}
+\end{align}
+Only the first $T$-derivative of the signed root $s_i$ enters, so the Soave, PR78 and
+Mathias--Copeman alphas share these lines and the alpha minimum ($s_i=0$) is finite.
+
+\paragraph{The excess-Gibbs rules (MHV1, MHV2).}  Here
+$\bar\beta_i=N_i/D$ with $D=q_1+2q_2\beta$ and
+$N_i=q_1\beta_i+q_2(\beta^2+\beta_i^2)+\ln\gamma_i+\ln(b/b_i)+b_i/b-1$
+(Eq.~\eqref{eq:cmr-derivative}; $q_2=0$ for MHV1).  Differentiating along a mole number
+($n\,\mathrm d\beta/\mathrm dn_k=\bar\beta_k-\beta$) and in $T$ at fixed composition,
+with $G_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ and $\beta_i'=\mathrm d\beta_i/\mathrm dT$,
+\begin{align}
+   \bar\beta_{ik}&=\frac{2q_2\beta(\bar\beta_k-\beta)+G_{ik}+\dfrac{b_k-b}{b}-\dfrac{b_i(b_k-b)}{b^2}}{D}
+      -\frac{2q_2\,N_i\,(\bar\beta_k-\beta)}{D^2},\nonumber\\
+   \beta_T&=\frac{\sum_i x_i\,(q_1+2q_2\beta_i)\beta_i'+\sum_i x_i\,\partial\ln\gamma_i/\partial T}{D},\nonumber\\
+   \bar\beta_{i,T}&=\frac{q_1\beta_i'+2q_2(\beta\beta_T+\beta_i\beta_i')+\partial\ln\gamma_i/\partial T}{D}
+      -\frac{2q_2\,N_i\,\beta_T}{D^2}.
+   \label{eq:cpd-mhv}
+\end{align}
+$G_{ik}$ and $\partial\ln\gamma_i/\partial T$ come from the activity model's own
+\code{lnGammaDerivatives} (analytic for NRTL, UNIQUAC and Wilson); the rule never differences
+anything.  One inconsistency stands: the first-derivative $\mathrm da/\mathrm dT$ that feeds
+$H^R$ still takes the slope of $G^E$ from \code{ActivityModel::excessEnthalpy}, a $0.05$~K central
+difference by default, while Eq.~\eqref{eq:cpd-mhv} uses the analytic slope; the temperature
+identity of Eq.~\eqref{eq:cpd-identities} therefore closes to that difference (limit $2\times10^{-6}$ in the
+gate; measured $2\times10^{-10}$ on methanol--water, the two $H^E$ agreeing to $3.5\times10^{-9}\,\Rgas T$).
+
+\paragraph{The pseudo-root.}  When the requested phase has no root, the engine returns
+$Z=B\,u_s$ with $u_s$ the spinodal volume of that phase, $\beta=h(u)$,
+$h(u)=(u+\epsilon)^2(u+\sigma)^2/[(2u+\epsilon+\sigma)(u-1)^2]$.  The same
+Eq.~\eqref{eq:cpd-differential} holds with
+\begin{equation}
+   h'(u)=h(u)\Big[\tfrac{2}{u+\epsilon}+\tfrac{2}{u+\sigma}-\tfrac{2}{2u+\epsilon+\sigma}-\tfrac{2}{u-1}\Big],\quad
+   Z_A=\frac1{h'(u)},\quad Z_B=u-\frac{\beta}{h'(u)}.
+   \label{eq:cpd-pseudo}
+\end{equation}
+No identity of Eq.~\eqref{eq:cpd-identities} holds there ($Z$ is not a root of the pressure
+equation, so $\ln\varphi$ is the derivative of no Gibbs energy); the derivative itself is
+exact for the engine's value and discontinuous at the spinodal.
+
+\paragraph{What the checks can and cannot see.}  The sum identities of
+Eq.~\eqref{eq:cpd-identities} are \emph{blind to an error in the implicit step}:
+$\sum x_i\ln\varphi_i=G^R/\Rgas T$ is stationary in $Z$ at a root, so a wrong
+$\mathrm dZ$ cancels in the sum.  Gibbs--Duhem and the symmetry are blind to any error that
+respects homogeneity.  A deliberately wrong $\mathrm d\beta/\mathrm dT$ in the temperature
+direction passes both sum identities and fails only the per-component finite difference, which
+is why the gate holds both arms.
+
+\begin{tutoriallink}
+Implementation: \code{CubicEoS::lnPhiDerivatives}, \code{VanDerWaalsOneFluid::mixSecond},
+\code{ExcessGibbsRule::mixSecond}, \code{EquationOfState::lnPhiDerivatives} (the finite-difference
+default, announced once per model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
+\emph{Thermodynamic Models}, 2nd ed.\ (2007), Ch.~4 (the derivatives of $\ln\varphi_i$ of a cubic
+in $n$, $T$, $P$); the pseudo-root relation is this code's.
+\end{tutoriallink}
+
+\paragraph{Validity.}  SRK and PR with the one-fluid rule; SRK with MHV1 or MHV2 on an
+activity model (checked on NRTL, UNIQUAC and Wilson pairs of the catalogue); no temperature-dependent $k_{ij}$ (the engine has none).
+
 \subsection{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture}\label{sec:mixture-envelope}
 % Written 2026-11-15 against src/propertyOps/PhaseEnvelope.{H,cpp} (the
 % pressure march, BubblePoint::compute and DewPoint::compute, the
@@ -12304,6 +12574,27 @@ identity $\sum x_i\ln\hat\varphi_i = g^{\mathrm{res}}/RT$, and the
 step-convergence plateau of the numeric derivative, and \emph{refuses}
 a parameter set that fails any of the three.
 
+\emph{Root labelling and the accuracy of $\ln Z$.}  At a given $(T,P)$
+the density is bracketed on a packing-fraction grid; the lowest root is
+the vapour, the highest the liquid.  Where the isotherm has a van der
+Waals loop but only \emph{one} root exists (liquid-only above the vapour
+spinodal pressure, vapour-only below the liquid spinodal pressure), that
+root is returned under both labels, and \code{vapourRootIsPseudo} or
+\code{liquidRootIsPseudo} is true for the label whose own root is
+missing --- the same contract as the cubics' pseudo-root; the density
+itself is unchanged.  Measured, n-hexane: 300 K and 10 bar is
+liquid-only (vapour flag true), 495 K and 1 bar vapour-only (liquid flag
+true), 300 K and 0.2 bar has two roots (both flags false).  Because
+$Z = 1 + \rho\,\partial\tilde a/\partial\rho$ is a sum of two
+numbers near $\pm 1$ for a liquid, the central difference leaves an
+\emph{absolute} error of about $10^{-9}$ in $Z$, so the relative error of
+$Z$ (and of every $\ln\hat\varphi_i$, which subtracts $\ln Z$) grows as
+$1/Z$: $3\times10^{-8}$ at $Z=0.053$ (n-hexane liquid, 300 K, 10 bar),
+$6\times10^{-8}$ at $Z=0.015$ (ethanol/water), and $10^{-6}$ near
+$Z = 2\times10^{-3}$ (a liquid at about 1 bar).  Using the pressure
+already passed in place of the density derivative would remove this term;
+it is a named possibility, not done.
+
 Unlike the cubics, PC-SAFT's parameters cannot be derived from
 $\{T_c,P_c,\omega\}$: each component carries its fitted
 $\{m,\sigma,\varepsilon/k\}$ in its own record's \code{pcsaft\{\}}
@@ -12406,6 +12697,149 @@ known ones.  Pure-fluid witnesses:
 \file{tutorials/props/molecular/pcsaft03\_association\_pure} (2B water + 2B ethanol, site
 fractions and the closed-form oracle echoed at verbosity~3).
 \end{tutoriallink}
+
+\subsection{Analytic derivatives of $\ln\varphi$ for PC-SAFT}\label{sec:pcsaftPhiDerivatives}
+% Written 2026-11-29 against src/thermo/equationOfState/PCSAFT.cpp
+% (helmholtzDensity, assocDensity, lnPhiDerivatives, lnPhiAnalytic), EquationOfState.H and
+% DEV.md 4c C545 slices S3 and S4; the gate is bin/curate/check_phi_derivatives.py.
+
+The Newton solvers that consume $M_{ik}=N\,\partial\ln\varphi_i/\partial n_k$,
+$\partial\ln\varphi_i/\partial T$ and $\partial\ln\varphi_i/\partial P$ (the
+convention, the identities and the finite-difference default are those of
+Section~\ref{sec:cubicPhiDerivatives}) get them analytically from PC-SAFT for the
+hard chain, the dispersion term and Wertheim's association term (2B and 4C), so
+\code{hasAnalyticPhiDerivatives()} is true for every PC-SAFT package.  \code{phi}, \code{Z} and \code{H\_residual} are
+not touched: no PC-SAFT case prints differently.
+
+\paragraph{The Helmholtz density.}  The natural variables of the model are the
+partial number densities $\rho_i=\rho x_i$, so write
+$\Phi(T,\rho_1,\dots,\rho_n)=\rho\,a^{res}/(NkT)$.  Then
+\begin{align}
+   \frac{\mu_i^{res}}{kT}&=\Phi_i\,,\qquad
+   \frac{P}{kT}=\rho-\Phi+\sum_j\rho_j\Phi_j\,,\qquad
+   \ln\varphi_i=\Phi_i-\ln Z,\quad Z=\frac{P}{\rho kT}\,,\label{eq:psd-mu}\\
+   p_j&=1+\sum_i\rho_i\Phi_{ij}\;\Bigl(=\tfrac1{kT}\tfrac{\partial P}{\partial\rho_j}\Bigr),\qquad
+   s=\sum_j x_jp_j\;\Bigl(=\tfrac1{kT}\bigl(\tfrac{\partial P}{\partial\rho}\bigr)_{x}\Bigr)\,,\label{eq:psd-p}
+\end{align}
+with subscripts on $\Phi$ the partial derivatives in $\rho_i$ and $T$.  The
+implicit density step at fixed $P$ is inside the three results
+\begin{align}
+   M_{ik}&=\rho\,\Phi_{ik}+1-\frac{p_ip_k}{s}\,,\label{eq:psd-M}\\
+   \frac{\partial\ln\varphi_i}{\partial P}&=\frac{p_i}{\rho kT\,s}-\frac1P\,,\label{eq:psd-P}\\
+   \frac{\partial\ln\varphi_i}{\partial T}&=\Phi_{iT}+\frac1T-\frac{p_i}{\rho kT\,s}\,P_T\,,\qquad
+   P_T=\frac PT+kT\Bigl(-\Phi_T+\sum_j\rho_j\Phi_{jT}\Bigr)\,.\label{eq:psd-T}
+\end{align}
+The derivation is $dP=kT\sum_jp_j\,d\rho_j+P_T\,dT=0$: it gives
+$(\partial\rho/\partial P)_{T,x}=1/(kT\,s)$ and
+$n\,(\partial\rho/\partial n_k)_{T,P}=\rho(1-p_k/s)$.  A state with $s\le0$ is
+on the spinodal side of the loop and is refused by name.  The density is the one
+\code{solveDensity} returns for the root asked; a pseudo-root (the other
+branch's density under the asked label) is still a root of $P(\rho)=P$, so the
+same formulas hold there.
+
+\paragraph{The structure that keeps the Hessian small.}  $\Phi$ depends on the
+$\rho_i$ only through seven scalars,
+$u=(\zeta_0,\zeta_1,\zeta_2,\zeta_3,\rho,A_1,A_2)$: the four moments
+$\zeta_k=\frac\pi6\sum_i\rho_im_id_i^k$ (linear in $\rho_i$), $\rho$, and the two
+dispersion sums $A_1=\sum_{ij}\rho_i\rho_jm_im_j(\varepsilon_{ij}/T)\sigma_{ij}^3$,
+$A_2$ with $(\varepsilon_{ij}/T)^2$ (quadratic), plus the chain sum.  With
+the kernel $\Psi(u)$,
+\begin{equation}
+   \Phi_i=\Psi_a\,u_{a,i}\,,\qquad
+   \Phi_{ij}=u_{a,i}\Psi_{ab}u_{b,j}+\Psi_a\,u_{a,ij}\,,\qquad
+   \Phi_{T}=\Psi_au_{a,T}\,,\qquad
+   \Phi_{iT}=u_{a,i}\Psi_{ab}u_{b,T}+\Psi_au_{a,iT}\,,
+   \label{eq:psd-kernel}
+\end{equation}
+so only one $7\times7$ kernel Hessian is formed, and every $\rho_i$-dependence
+is a rank-one or constant outer product (no tensor of rank four).
+The kernel is the hard sphere $\Psi_{hs}=\frac6\pi\bigl[3\zeta_1\zeta_2/(1-\zeta_3)
++\zeta_2^3/(\zeta_3(1-\zeta_3)^2)+(\zeta_2^3/\zeta_3^2-\zeta_0)\ln(1-\zeta_3)\bigr]$
+and the dispersion term
+$\Psi_{disp}=-2\pi A_1I_1(\eta,\bar m)-\pi A_2\,\bar m\,C_1I_2$, with
+$\eta=\zeta_3$ and $\bar m=(6/\pi)\zeta_0/\rho$ (the engine's
+$\rho a_{disp}$ carries $\bar m$, not $\rho\bar m$).  The integrals $I_1$, $I_2$
+and $C_1$ need their five partials up to second order in $(\eta,\bar m)$
+(the $\bar m$-derivatives of $a_n(\bar m)=a_{0n}+\frac{\bar m-1}{\bar m}a_{1n}
++\frac{\bar m-1}{\bar m}\frac{\bar m-2}{\bar m}a_{2n}$ are $a_n'=a_{1n}/\bar m^2
++a_{2n}(3/\bar m^2-4/\bar m^3)$ and
+$a_n''=-2a_{1n}/\bar m^3+a_{2n}(-6/\bar m^3+12/\bar m^4)$), a product rule, and a lift from
+$(\eta,\bar m)$ to $(\zeta_0,\zeta_3,\rho)$.  The hard-chain term
+$\sum_i\rho_i(1-m_i)\ln g_{ii}(\zeta_2,\zeta_3,d_i/2)$ is added per component, with the
+nine partials of $g_{hs}=1/(1-\zeta_3)+3t/(1-\zeta_3)^2+2t^2/(1-\zeta_3)^3$,
+$t=\delta\zeta_2$, in $(\zeta_2,\zeta_3,\delta)$; its Hessian carries the
+$\zeta_2\zeta_3$ cross term.
+
+\paragraph{Association: the $Q$ function and one $2n\times2n$ solve.}
+With $a^D_i=n^D_iX^D_i$, $a^A_i=n^A_iX^A_i$ ($n^D_i$, $n^A_i$ the donor and
+acceptor site counts: 1 and 1 for 2B, 2 and 2 for 4C) and
+$W_{ij}=a^D_ia^A_j+a^A_ia^D_j$, Michelsen's function of the site fractions is
+\begin{equation}
+   Q=\sum_i\rho_i\Bigl[n^D_i\bigl(\ln X^D_i-X^D_i+1\bigr)+n^A_i\bigl(\ln X^A_i-X^A_i+1\bigr)\Bigr]
+     -\frac12\sum_{ij}\rho_i\rho_jW_{ij}\Delta_{ij}\,,
+   \label{eq:psd-Q}
+\end{equation}
+with $\Delta_{ij}=c_{ij}\,g_{ij}\,(e^{\varepsilon^{AB}_{ij}/T}-1)$ and
+$g_{ij}=g_{hs}(\zeta_2,\zeta_3,\delta_{ij})$, $\delta_{ij}=d_id_j/(d_i+d_j)$ (the
+engine's association strength, Wolbach--Sandler cross rules).  At the fixed point of
+the engine ($\partial Q/\partial X=0$) $Q=\rho\,a^{assoc}$, so the first derivatives
+are explicit, $\Phi_k=Q_k$ with $X$ held:
+$Q_k=e_k-\sum_j\rho_jW_{kj}\Delta_{kj}-\tfrac12\sum_{ij}\rho_i\rho_jW_{ij}\Delta_{ij,k}$,
+$e_k=n^D_k(\ln X^D_k-X^D_k+1)+n^A_k(\ln X^A_k-X^A_k+1)$.  The second derivatives need
+the response of $X$ to $\rho_l$ and $T$.  The closure is written divided by
+$\rho_in_i$,
+\begin{equation}
+   G^D_i=\frac1{X^D_i}-1-\sum_j\rho_ja^A_j\Delta_{ij}=0\,,\qquad
+   G^A_i:\ D\leftrightarrow A\,,
+   \label{eq:psd-G}
+\end{equation}
+so that $\partial G^D_i/\partial X^D_i=-1/(X^D_i)^2$,
+$\partial G^D_i/\partial X^A_j=-\rho_jn^A_j\Delta_{ij}$, and one dense
+$2n\times2n$ matrix is factored once (\code{solver::luFactor}) and solved against
+$n+1$ right-hand sides, $X_\lambda=-(\partial G/\partial X)^{-1}\partial G/\partial\lambda$,
+for $\lambda=\rho_1,\dots,\rho_n,T$.  Then
+$\Phi_{k\lambda}=Q_{k\lambda}+\sum_m Q_{k,X_m}X_{m,\lambda}$ with
+$Q_{k,X_m}=\rho_in_i\,\partial G_m/\partial\rho_k$ (the weights $\rho_in_i$ carry the
+division back).  Writing the system on $G$ and not on $Q_{XX}$ is deliberate:
+$Q_{XX}$ is singular when some $\rho_i=0$, $\partial G/\partial X$ is not, and a
+non-associating component carries $X=1$ and a $-1$ diagonal with no special case.  The
+fourth-rank tensor $\Delta_{ij,kl}$ is never formed: it contracts to three scalars
+($\sum\rho_i\rho_jW_{ij}c_{ij}E_{ij}\,g_{22},g_{23},g_{33}$) times outer products of
+$\zeta_{2,k}$ and $\zeta_{3,k}$.  With the associating component at $x_i=0$ the
+column of its mole number equals a one-sided finite difference to $5\times10^{-7}$
+(Gibbs--Duhem $10^{-15}$): nothing divides by $x_i$.
+
+\paragraph{Why the gate compares against the analytic first derivative.}
+The engine's own $\ln\varphi$ is a numerical derivative of $a^{res}$ at fixed
+volume minus $\ln Z_c$ with a numerical $Z_c$ (a difference of two numbers of
+order one when $Z\sim10^{-3}$): it is good to about $10^{-6}$ in a low-pressure
+liquid.  A finite difference of that over a step of $10^{-5}$ is noise.  The gate
+(\code{bin/curate/check\_phi\_derivatives.py}) therefore differences the analytic
+first derivative $\Phi_i-\ln Z$ (the density polished on the analytic pressure, so
+it is smooth in $T,P,x$), holds the analytic second derivatives to that at
+$10^{-5}$ (measured $10^{-8}$ to $10^{-7}$ over 200 seeded states per root), and holds
+the analytic first derivative to the engine's $\ln\varphi$ at $10^{-5}$ (measured
+$7\times10^{-7}$ absolute).  The identities of Section~\ref{sec:cubicPhiDerivatives}
+hold at round-off ($10^{-14}$ for Gibbs--Duhem and symmetry) and
+$\sum_ix_i\partial\ln\varphi_i/\partial T=-H^R/(RT^2)$ against the engine's
+numerical $H^R$ at $2\times10^{-6}$ (measured $2\times10^{-9}$).  They are blind to a
+wrong kernel Hessian that respects homogeneity: the sabotages \emph{chainCross}
+(the $\zeta_2\zeta_3$ cross term dropped) and \emph{dispMixed} (the $A_1$--$\zeta$
+mixed block dropped) pass every identity and fail only the finite-difference arm
+by $0.3$ to $0.7$, which is why that arm cannot be dropped.  The same holds for the
+association: the sabotage \emph{assocImplicit} (the $X$-response term dropped) passes
+every identity and fails the finite-difference arm of the associating package by
+$2$ (ethanol 2B, water 2B, $n$-hexane, propane; 200 states per root).  The base-class
+finite-difference default, which differences the noisy numerical $\ln\varphi$, agrees
+with the analytic result to $1.4\times10^{-2}$ in a gas ($1.1\times10^{-2}$ for the
+associating package) and is wrong by order one in a liquid ($0.91$ and $0.77$): the
+reason the override exists.
+
+\paragraph{Validity and source.}  Hard chain and dispersion of Gross and Sadowski
+(2001) and Wertheim association (2B, 4C) as implemented in \code{PCSAFT::aRes} and
+\code{PCSAFT::aAssoc}; no polar or ion term.  The $k_{ij}$ are constant in $T$.  The derivation is the standard
+residual-Helmholtz route (Michelsen and Mollerup, \emph{Thermodynamic Models:
+Fundamentals and Computational Aspects}, Ch.~2), written in partial densities.
 
 % ---------------------------------------------------------------------
 \section{Lee--Kesler--Pl\"ocker: corresponding states as an equation of state}\label{sec:lkp}
@@ -22856,6 +23290,36 @@ that the same case ran  returned $\beta = -0.5$ (clamped to
 zero on output) and the regime "two-phase liquid" with both phases
 indistinguishable --- the classic K = 1 trap.
 
+\subsection*{The answer is verified, never trusted (C538 slice C)}\label{sec:ll-verified}
+
+A multi-start simplex can stop in a \emph{local} minimum of the split.  For
+water / ethanol / benzene at 298.15\,K, feed $0.55/0.05/0.40$, six starts
+stopped at a split whose liquids differ in benzene activity by
+$\ln a = 0.4$, and an earlier flash published it at exit~0 with a warning
+only.  The flash now checks the answer it is about to publish:
+\begin{enumerate}
+\item the \emph{equal-activity residual}
+  $\max_i\,\lvert \ln(x_i\gamma_i)_\alpha - \ln(x_i\gamma_i)_\beta\rvert
+  \le 10^{-6}$ after the equal-activity Newton;
+\item the Michelsen tangent-plane test (Section~\ref{sec:tangent-plane}) of
+  \emph{each} published liquid, $tm \ge$ the test's tolerance (the same
+  \code{solver::michelsenTPD}, one home).
+\end{enumerate}
+If either fails the flash prints a \code{NOTE} naming the residual and the
+$tm$ values and \emph{restarts from the negative-TPD trial composition}
+(Michelsen's stability-then-split sequence: the incipient phase of the
+unstable liquid is the seed of the new phase), by the box-free route and by
+the simplex, each polished by the equal-activity Newton; the verified split of
+lowest Gibbs energy is published.  If nothing verifies the run is
+\emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
+residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
+not touched, so every earlier case is unchanged to the byte.  Witness
+\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
+restart finds the lower two-liquid stationary split, but its liquids are
+TPD-unstable, because the model's equilibrium for that feed has \emph{three}
+liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
+says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+
 \subsection*{Beyond two liquids: VLLE (delivered)}
 
 \begin{figure}[ht]
@@ -24651,6 +25115,34 @@ balances, normalised by the feed they telescope to.
 
 The simulator's implementation is in
 \file{src/unitOperations/distillation/DistillationColumn.cpp}.
+
+\paragraph{The analytic MESH Jacobian.}\label{sec:meshAnalyticJacobian}
+In the constant-molar-overflow simultaneous MESH the only thermodynamic
+quantity in the residual is the stage K-value, $y_{ji}=K_{ji}(T_j,x_j)x_{ji}$.
+Where the package is gamma--phi with a composition-independent vapour and
+every component volatile, $K_{ji}=\gamma_{ji}(T_j,x_j)\,R_{ji}(T_j,P)$, so
+with the carried unknowns $u_m=x_m$ ($m<n$) and $x_n=1-\sum x_m$
+\begin{equation}
+ \frac{\partial y_i}{\partial x_m}=K_i\,(\delta_{im}-\delta_{in})
+ +y_i\,(M_{im}-M_{in}),\qquad
+ \frac{\partial y_i}{\partial T}=y_i\Bigl(\frac{\partial\ln\gamma_i}{\partial T}
+ +\frac{\mathrm d\ln R_i}{\mathrm dT}\Bigr),
+ \label{eq:mesh-dy}
+\end{equation}
+with $M$ and $\partial\ln\gamma/\partial T$ from the activity model
+(\S\ref{sec:nrtlDerivatives}) and $\mathrm d\ln R/\mathrm dT$ by a central
+difference of the vapour-pressure factor alone (no activity model inside).
+The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
+the constant-molar-overflow flows as coefficients, so the three block bands of
+the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+decanter columns, Henry solutes, associating or equation-of-state vapours and
+models without analytic derivatives keep the coloured finite differences,
+announced.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
+everywhere (for comparison), \code{jacobian analytic;} refuses where the
+analytic path does not apply.  The first iteration still builds the dense
+finite-difference Jacobian and prints the largest departure of the analytic
+bands from it.
 
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]
@@ -35285,6 +35777,135 @@ letter it prints there is the \emph{right} one is a judgement the owner of that
 plant makes.  A column that converges prints nothing of this.
 \end{pitfall}
 
+\subsection{When a stage liquid would split: the tangent-plane test on every stage}\label{sec:column-liquid-stability}
+
+Every column model of this chapter solves vapour and \emph{one} liquid on each
+stage.  A stage whose liquid lies inside a miscibility gap is then published as
+one liquid: its K-values, its temperature and the duties that follow are those
+of a liquid that cannot exist, and nothing in the converged balances shows it.
+After the model converges, the column therefore tests the liquid of every stage
+of the published profile with the Michelsen tangent-plane distance of the
+liquid--liquid flash (the same code, \texttt{solver::michelsenTPD}, and the same
+threshold):
+\begin{equation}
+  \mathrm{tm}(\mathbf{y}) = 1 + \sum_i Y_i\left(\ln Y_i + \ln\gamma_i(\mathbf{y}) - \ln x_i - \ln\gamma_i(\mathbf{x}) - 1\right),
+  \qquad \mathbf{y} = \mathbf{Y}\Big/\textstyle\sum Y_i ,
+  \label{eq:column-tpd}
+\end{equation}
+minimised over trial liquids $\mathbf{y}$ by successive substitution from
+several starts: each pure component, each binary mid-point
+($x_i = x_j = 1/2$), the neighbouring stages' liquids, and the trial liquid of any
+stage already found unstable.  The result is
+$\mathrm{tm}_{\min} < 0$ when a second liquid of composition $\mathbf{y}$
+lowers the Gibbs energy of the stage.
+
+\begin{itemize}
+\item $\mathrm{tm}_{\min} < -10^{-3}$: the run is \emph{not converged} (exit 1).
+  The message names the stage, $T$, $P$, $\mathbf{x}$, the trial liquid and
+  $\mathrm{tm}$, and the remedy: a column carrying two liquids on a stage is not
+  built yet, and a condensate that splits belongs in the overhead decanter
+  (section~\ref{sec:column-decanter}).
+\item $-10^{-3} \le \mathrm{tm}_{\min} < 0$: a printed advisory (a stage at the
+  edge of a gap); the run stands.
+\item otherwise the stage is stable and nothing changes.  Values within
+  $10^{-10}$ of zero are roundoff of the trivial solution and are published as $0$.
+\end{itemize}
+The profile gains a column \texttt{tpd} ($\mathrm{tm}_{\min}$ per stage) and the
+KPIs \texttt{tpdMin}, \texttt{tpdMinStage}, \texttt{stagesUnstable} and
+\texttt{tpdTested}.  The test is announced as \emph{not tested}, once per
+column and counted (\texttt{tpdTested} $=0$), where it cannot be run: a package
+with reactive equilibrium, a package whose liquid has no activity model, and the
+packed and rate-based models, whose profile carries no stage compositions.
+
+\begin{pitfall}
+The test is a search by starts, not a proof of stability: a column that passes
+has had no $\mathrm{tm} < 0$ found, not none proved absent.  It judges the
+\emph{activity model} of the package: a model fitted to vapour--liquid data
+alone may predict a gap that does not exist, and one that misses a real gap
+passes.  Witnesses: \texttt{column25\_refused\_two\_liquids} (water + 1-butanol)
+and \texttt{column20\_mtbe\_kinetic\_mesh}, whose stages 10--14 carry a
+methanol-rich second liquid (stage~10, 325.22~K, 7~bar, $\mathrm{tm} = -0.0164$).
+Tangent-plane stability per stage follows Michelsen (1982) and its use in
+column calculations (Cairns and Furzer, 1990; Higler et al., 2004).
+\end{pitfall}
+
+\subsection{The overhead decanter: a condensate that splits into two liquids}\label{sec:column-decanter}
+
+A heteroazeotropic overhead (water with 1-butanol, with a higher alcohol or an
+ester) condenses into two liquids.  A total condenser that returns it as one
+liquid is refused by the tangent-plane test of
+section~\ref{sec:column-liquid-stability} applied to the condensate; the remedy
+that is built is the decanter,
+\begin{verbatim}
+condenser { type decanter; T 313.15 K; reflux organic; }   // or aqueous; specify distillateRate only
+\end{verbatim}
+for \texttt{model simultaneous;} and \texttt{model fullMESH;} with
+\texttt{distillateRate} as the only rate specification.  The package declares two
+named liquid phases and a vapour (\texttt{formulation gammaGamma}).
+
+\paragraph{Equations as implemented.}  The condensate is the vapour leaving
+stage~1, of normalised composition $\mathbf{y}_1$ and flow $C=(R+1)D$.  It is
+cooled to the decanter temperature $T_d$ at the column-top pressure and split by
+the liquid--liquid flash's own kernel (Michelsen decision, Gibbs minimisation,
+equal-activity Newton polish; one home, not a copy):
+\begin{equation}
+  \ln\!\left(\gamma_i^{\mathrm{I}}x_i^{\mathrm{I}}\right)=\ln\!\left(\gamma_i^{\mathrm{II}}x_i^{\mathrm{II}}\right),\qquad
+  \mathbf{y}_1=(1-\beta)\,\mathbf{x}^{\mathrm{I}}+\beta\,\mathbf{x}^{\mathrm{II}} .
+  \label{eq:column-decanter-split}
+\end{equation}
+The aqueous liquid is the one richer in the component named \texttt{water}.  The
+\emph{whole} chosen layer is the reflux and the \emph{whole} other layer the
+distillate, so the decanter fixes the reflux: $L_r=C\,w_{\mathrm{ch}}$, $D=C\,w_{\mathrm{oth}}$,
+\begin{equation}
+  R=\frac{L_r}{D}=\frac{w_{\mathrm{ch}}}{w_{\mathrm{oth}}},\qquad \mathbf{x}_R=\mathbf{x}^{\mathrm{ch}},\qquad \mathbf{x}_D=\mathbf{x}^{\mathrm{oth}} ,
+\end{equation}
+$R$ is a result (a \texttt{refluxRatio} beside a decanter is refused).  Since C538~B4b it is found \emph{inside} the column's Newton, not by an outer
+loop: the decanter adds $2n$ unknowns to the stage unknowns, $[\,R,\;w,\;x^{\mathrm{org}}_{1..n-1},\;
+x^{\mathrm{aq}}_{1..n-1}\,]$ ($w$ the organic mole fraction of the condensate), and $2n$ rows:
+the $n$ iso-activity rows of equation~\eqref{eq:column-decanter-split}
+($\ln\gamma_i^{\mathrm{org}}x_i^{\mathrm{org}}-\ln\gamma_i^{\mathrm{aq}}x_i^{\mathrm{aq}}=0$, the same liquid-phase
+\texttt{activityCoefficients} the flash's equal-activity polish uses), $n-1$ lever rows
+$y_{1,i}-w\,x^{\mathrm{org}}_i-(1-w)\,x^{\mathrm{aq}}_i=0$, and the reflux row
+$R\,(1-w)-w=0$ (organic reflux) or $R\,w-(1-w)=0$ (aqueous).  With $R$ an unknown the constant-molal
+traffic moves with it ($L_j$, $V_j$ shift by $(R-R_{\mathrm{seed}})D$), and the top-tray row below uses the
+refluxed layer.  A condensate that is one liquid has only the trivial solution
+$\mathbf{x}^{\mathrm{org}}=\mathbf{x}^{\mathrm{aq}}$ of these rows, so the Newton is started on the heterogeneous branch:
+the heteroazeotropic vapour from a three-phase (or edge-of-the-two-liquid-region) flash scan
+of a few overall compositions, split at $T_d$ for the layers and $R_{\mathrm{seed}}=w/(1-w)$, and the
+rectifying stages seeded benzene-rich (the refluxed layer blends linearly to the feed stage).  If the first Newton does not converge, an
+announced, counted continuation weight $s$ blends every decanter row toward a held decanter
+(layers and $R$ frozen, $s=0$ the plain total-condenser column) and the reflux composition from the
+condensate to the layer; the printed run says how many rungs and iterations it took.  Under the
+full MESH the same $2n$ unknowns ride at the tail of its unknown vector, started from the
+converged constant-molal solution.
+The top-tray balance becomes
+$L_1x_{1,i}+(R{+}1)D\,y_{1,i}-R D\,x_{R,i}-V_2y_{2,i}=0$ (the old row plus
+$RD\,(y_{1,i}-x_{R,i})$, zero when $\mathbf{x}_R=\mathbf{y}_1$), and under the full MESH
+the tray-1 energy row takes the reflux enthalpy $h^L(\mathbf{x}_R,T_d)$.  The condenser
+duty is $-(V_{\mathrm{top}}h^V(\mathbf{y}_1)-L_rh^L(\mathbf{x}_R,T_d)-Dh^L(\mathbf{x}_D,T_d))$, so it
+includes the subcooling to $T_d$.  A condensate that is one liquid at $T_d$ behaves as a
+total condenser (announced).  The run prints the decanter block: $T_d$, $P$, both
+liquids and their fractions, which liquid refluxes, the surplus of it that leaves with the
+distillate, and the closure $\max_i|\ln(\gamma x)^{\mathrm{I}}_i-\ln(\gamma x)^{\mathrm{II}}_i|$
+(KPI \texttt{decanterLLclosure}).
+
+\begin{pitfall}
+The distillate is the other layer itself, one liquid at the binodal; the engine
+tangent-plane tests every published liquid, the distillate included, and refuses a column that
+would publish two liquids as one.  A share of each layer refluxed
+(\texttt{reflux ( fOrg fAq )}) would leave a two-liquid distillate and is refused.  A condensate
+that is one liquid at $T_d$ is refused (nothing to decant).  A split of the \emph{stage}
+liquids, a decanter on a partial condenser, and Wang--Henke or rate-based columns are not
+built.  Measured limit (C538~B4b, Young's ethanol dehydration with benzene, ethanol/water/benzene
+on the NRTL records, $N$ 20--40, $D$ 1.6--3.4 kmol/h): the Newton started on the heterogeneous
+branch does not converge, and the continuation from the total-condenser column stops at
+$s\approx 2\times10^{-3}$, because the one-liquid column at the held reflux ratio has an overhead outside the
+gap and the heterogeneous solution is not connected to it by this path; no ethanol-dehydration case is shipped.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
+checks only: the closure above, the lever rule recomputed from the published full-precision
+KPIs, mass, element and energy balances.
+\end{pitfall}
+
 \subsection{A starting profile from the package's own equilibrium, and the retry that uses it}\label{sec:column-thermo-seed}
 
 The stage Newton of the previous subsections needs a starting profile, and
@@ -35384,6 +36005,92 @@ because a key that was asked for is never silently ignored.  The Wang--Henke
 method has no Newton and no retry.  The profile is a heuristic of this code, not a
 published correlation: Fenske's equation and Gilliland's correlation are the
 sources of the \emph{form}, and the factor $1/2$ is a judgement.
+
+\subsection{Pseudo-transient continuation: marching the column to its steady state}\label{sec:column-pseudo-transient}
+
+Newton's method for $F(w)=0$ converges from a start inside its basin and may
+stall outside it (column22: $|F| = 0.053$ after 80 iterations from the default
+ramp).  Pseudo-transient continuation replaces the one big step by a sequence of
+implicit \emph{relaxation} steps.  The unknowns are exactly the simultaneous
+MESH's $w=(x_{j,1..n-1},T_j)_{j}$ and $F$ is exactly its residual.  Each
+component row carries an accumulation term and the bubble-point row ($\sum y=1$)
+does not, because the temperature follows the composition instantly (an index-1
+differential-algebraic system):
+\begin{equation}\label{eq:pt-step}
+  G(w;\,w_{\mathrm{old}},\Delta\tau)\;=\;F(w)\;+\;\frac{1}{\Delta\tau}\,D\,(w-w_{\mathrm{old}})\;=\;0,
+  \qquad D_{kk}=\begin{cases}1&\text{component row}\\0&\text{bubble-point row.}\end{cases}
+\end{equation}
+\emph{The sign damps.}  A balance row is $F=\text{out}-\text{in}-\text{generation}$,
+the accumulation is $H\,\dot x=-F$, and the implicit Euler step of that equation is
+\eqref{eq:pt-step} with a plus sign.  The holdup is taken as the column's total
+feed, the row's own scale ($F$ is divided by the total feed), so $\Delta\tau$ is
+in units of that residence time and one global $\Delta\tau$ is used (no local time
+stepping).  For a linear $F=A(x-x^*)$ one step gives
+$e_{\mathrm{new}}=(I+\Delta\tau A)^{-1}e_{\mathrm{old}}$ exactly; the gate
+\code{check\_pseudo\_transient} holds this identity per component.
+Each step is solved by $n_{\mathrm{inner}}$ (default 3) Newton iterations on $G$,
+with the production box and line search of the column.  A step is
+\emph{accepted} when the steady residual $|F|_2$ falls to $0.9$ of its start,
+and \emph{rejected} otherwise ($\Delta\tau$ halved, same $w$).  After an
+accepted step the step grows by switched evolution relaxation,
+\begin{equation}\label{eq:pt-ser}
+  \Delta\tau_{m+1}=\min\!\Big(\Delta\tau_{\max},\;\Delta\tau_m\;
+  \mathrm{clamp}\big[(|F_{m-1}|/|F_m|)^{p},\,\tfrac12,\,4\big]\Big),
+\end{equation}
+$p=1$ (\code{serExponent}); the first accepted step grows by the maximum.
+
+\paragraph{Step 0: consistent temperatures.}  The march first sets every stage's
+$T_j$ to the bubble point of its seed composition.  Without it the algebraic row
+is violated by hundreds of kelvin and every step is rejected (measured on
+column22: 61 of 61).  It is accepted only if it lowers $|F|$.
+
+\paragraph{Hand-off.}  When $|F|_2\le 0.1$ (\code{handOffTol}; the measured
+basin of today's Newton on column22 is $|F|\approx 0.15$--$0.3$) the march stops
+and today's steady Newton runs from that point to the usual $10^{-9}$ tolerance.
+The published answer is that Newton's: fixed points of $G$ are those of $F$ for
+every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
+
+\paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
+and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
+case declared a \code{stageProfile}, which the retry never overrides), the march
+runs from the default seed and, if it converges, its answer is published; (ii)
+on request, \code{pseudoTransient \{ ... \}} in the column's block of
+\code{system/solverDict} makes it the first attempt.  The block takes nine
+keys, all defaulted and all printed with ``default'' or ``declared'':
+\code{Co0} (first $\Delta\tau$, 1), \code{maxCo} ($10^{6}$), \code{growthMax} (4),
+\code{serExponent} (1), \code{nOuterCorrectors} (3), \code{maxSteps} (500),
+\code{handOffTol} (0.1), \code{acceptRatio} (0.9), \code{maxRejected} (60).
+A column that converges without it (no block) takes today's path unchanged,
+byte for byte.  Every use is announced in the log and as an advisory naming the
+rung, the steps taken, the rejections, the inner iterations, $|F|$ at the start
+and at the hand-off, and the polish.  It is wired to the non-reactive CMO
+\code{simultaneous} MESH; a reactive column and \code{fullMESH} refuse the
+block by name.
+
+\paragraph{Fall-back.}  An aid that was asked for must not turn a converging
+column into a failing one.  Newton starts from the better of the march's final
+iterate and the plain seed; and when the march does not reach the hand-off, or
+the Newton after it does not converge, the column announces ``falling back to
+the seed ladder'' and runs today's ladder from the plain seed, failing only if
+that fails too.  Measured on a 4$\times$-scaled CMO rectifier at fixed $R$ and
+$D$ (59 plain Newton iterations): the march reached $|F|=0.099$ in 32 steps and
+the Newton then stalled, so the fall-back is what converges it; the march gave
+\emph{no benefit} there.  On a designSpec run of the same column (3$\times$)
+rung~2 ran and also failed: the cause was the outer designSpec's absolute
+finite-difference step, not the column's start.
+
+\paragraph{Cost, and what it does not promise.}  Where Newton converges from the
+default seed the march is 2--30 times slower (5--140 ms against 1.5--3 ms on the
+CMO tutorials), which is why it is a rung and an opt-in, never the default.  It
+does \emph{not} select between two stable steady states, and it does not
+guarantee that an unstable one is avoided: once $\Delta\tau$ is large an implicit
+step damps even an unstable mode and the iteration \emph{is} Newton.  An
+odd number of real unstable modes cannot be removed by any positive scaling of the
+time term, so such a state is not approached while $\Delta\tau$ stays small, but
+that is a statement about the path.  The holdup is a scaling, not a start-up
+model; a real start-up needs a dynamic column.  No literature source for the
+method is cited here because none could be verified in the project's literature
+folder.
 
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the

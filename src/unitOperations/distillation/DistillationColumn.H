@@ -152,6 +152,9 @@ public:
     { return { "stageProfile" }; }
 
 private:
+    //  The model dispatch; `solve` wraps it with the stage-liquid stability test (C538 A).
+    int solveModel(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
     //  Seed T and x from the case's DECLARED interior, if it declared one.
     //
     //  Returns true when the declaration was used.  A declaration that does
@@ -277,6 +280,10 @@ private:
     //  Subcooled reflux (`refluxTemperature`): internal/external reflux - 1,
     //  carried between the passes of `solve` that settle it.
     scalar                         subcoolPhi_  = 0.0;
+    //  Decanter (C538 B4): R is a RESULT; the outer iteration in `solve` carries it.
+    scalar                         decanterR_    = 1.0;
+    scalar                         decanterRnew_ = 0.0;
+    bool                           decanterOneLiquid_ = false;
     int                            subcoolPass_ = 0;
     UnitProfile                    profile_;
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):

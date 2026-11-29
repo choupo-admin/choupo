@@ -128,6 +128,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 import case_records  # noqa: E402  (the probe copy has one home)
+import gatekit  # noqa: E402  (is_refusal_witness: `.expect-nonconvergence` is a refusal, not a run)
 BUILD = ROOT / "build" / "linux64Gcc"
 SOLVE = ROOT / "choupoSolve"
 PROBE = BUILD / "columnThermoProbe"
@@ -192,7 +193,7 @@ def discover():
             case = f.parent.parent
             while not (case / "system" / "controlDict").exists() and case != ROOT:
                 case = case.parent
-            if (case / ".expect-refusal").exists():
+            if (case / ".expect-refusal").exists() or gatekit.is_refusal_witness(case):
                 REFUSED_BY_DESIGN.append(str(case.relative_to(ROOT)))
                 continue
             cases.add(case)
@@ -740,7 +741,7 @@ def main(argv):
         skipnote = ("; skipped BY NAME for want of inputs (%d): %s"
                     % (len(skipped), " | ".join(skipped)))
     if REFUSED_BY_DESIGN:
-        skipnote += ("; NOT RUN, refused by design (.expect-refusal, held by"
+        skipnote += ("; NOT RUN, refused by design (.expect-refusal or .expect-nonconvergence, held by"
                      " bin/runTests) (%d): %s"
                      % (len(set(REFUSED_BY_DESIGN)),
                         " | ".join(sorted(set(REFUSED_BY_DESIGN)))))

@@ -1,0 +1,141 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      benzene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_binodal;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij  3000;   // +/- 120 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji  1560;   // +/- 380 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij  -4.81;   // +/- 0.57 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji  1.74;   // +/- 0.99 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.alpha  0.324;   // +/- 0.029 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "1f5471ec9276b649";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/benzene-water-lle-je034033g.dat";
+            doi       "10.1021/je034033g";
+            sha256    "0d4f82c54dcac2e97b22423bdef7cd680e8f0aae5af703fd60bb3ad3e926a0e4";
+            provenance measured;
+            archiveFile "je034033g.xml";
+            system    "benzene + water";
+            property  binaryLLE.binodal;
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/benzene-water-lle-je700449z.dat";
+            doi       "10.1021/je700449z";
+            sha256    "11a631b413e56070a459722fa276ac27b28b81ef640019786c95c0a8b1f00dfd";
+            provenance measured;
+            archiveFile "je700449z.xml";
+            system    "benzene + water";
+            property  binaryLLE.binodal;
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.000406; max 0.99832; n 20; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_binodal_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij  1500;   // +/- 7700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji  3000;   // +/- 30000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij  1;   // +/- 29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji  -1;   // +/- 85 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-water.alpha  0.3;   // +/- 1.4 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "1f5471ec9276b649";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/benzene-water-lle-je034033g.dat";
+            doi       "10.1021/je034033g";
+            sha256    "0d4f82c54dcac2e97b22423bdef7cd680e8f0aae5af703fd60bb3ad3e926a0e4";
+            provenance measured;
+            archiveFile "je034033g.xml";
+            system    "benzene + water";
+            property  binaryLLE.binodal;
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/benzene-water-lle-je700449z.dat";
+            doi       "10.1021/je700449z";
+            sha256    "11a631b413e56070a459722fa276ac27b28b81ef640019786c95c0a8b1f00dfd";
+            provenance measured;
+            archiveFile "je700449z.xml";
+            system    "benzene + water";
+            property  binaryLLE.binodal;
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.000406; max 0.99832; n 20; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

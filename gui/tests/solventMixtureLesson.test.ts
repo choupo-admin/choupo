@@ -280,7 +280,7 @@ describe("solvent-mixture: the lesson text", () => {
       "HansenMixture.cpp:442": 'const scalar n0 = basis == "mass" ? f0 / solvents[0].MW : f0;',
       "HansenMixture.cpp:512": "if (p.hasRa && (!best || p.Ra < best->Ra)) best = &p;",
       "HansenMixture.cpp:557": "Ra IS AN AFFINITY, NOT A SOLUBILITY",
-      "StabilityTest.cpp:221": "best.unstable = (best.tmMin < tmTol);",
+      "StabilityTest.cpp:241": "best.unstable = (best.tmMin < tmTol);",
       //  C259: the step-5 formula now carries ln gamma_i(y) at the TRIAL
       //  composition, and its gloss cites the engine line that adds it.
       "StabilityTest.cpp:69": "tm += Yi * (std::log(Yi) + lnGamma[i] - h[i] - 1.0);",

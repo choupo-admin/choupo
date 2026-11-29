@@ -555,7 +555,10 @@ int FitParameters::run(const DictPtr& dict,
             pExp.push_back(pt.z);
             if (pt.hasZ()) ++nWithP;
         }
-        if (xExp.empty())
+        //  A tie-line-only fit (a nearly immiscible pair has no usable bubble
+        //  series): the mixed kind with no bubble rows is allowed when the fit
+        //  carries tie lines; the tie-line rows are appended below.
+        if (xExp.empty() && !(lleMode && !lle::lleSets(part.fit()).empty()))
             throw std::runtime_error("fitParameters: the fit evidence loaded "
                 "ZERO points -- check the declared column names (x1 and T) "
                 "and units in the datasets carrying `role fit`.");

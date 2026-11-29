@@ -1,0 +1,252 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+#include "unitOperations/distillation/ColumnLiquidStability.H"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <sstream>
+
+#include "core/Advisory.H"
+#include "solver/StabilityTest.H"
+#include "thermo/ThermoPackage.H"
+#include "thermo/phase/Phase.H"
+
+namespace Choupo::columnLiquidStability {
+
+namespace {
+std::string fmtX(const sVector& v, const ThermoPackage& th)
+{
+    std::ostringstream o;
+    o << std::setprecision(4);
+    for (std::size_t i = 0; i < v.size(); ++i)
+        o << (i ? ", " : "") << th.comp(i).name() << " " << v[i];
+    return o.str();
+}
+}
+
+int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+          UnitProfile& profile, std::map<std::string, scalar>& kpis)
+{
+    const std::size_t n = thermo.n();
+    const auto notTested = [&](const std::string& why)
+    {
+        kpis["tpdTested"] = 0.0;
+        const std::string msg = "distillationColumn '" + unitName
+            + "': liquid-liquid stability of the stage liquids not tested: " + why;
+        if (AdvisoryLog::instance().add("model", "warning", "distillationColumn", msg))
+            std::cout << "  [tpd] " << msg << "\n";
+        return 0;
+    };
+
+    //  A MEASUREMENT SWITCH, ANNOUNCED, NOT A CASE KEYWORD (C538 slice A).  A gate
+    //  that checks arithmetic unrelated to stability (the kinetic mesh's rate law
+    //  recomputed from published numbers) must be able to read a profile that
+    //  the test would refuse.  The run says so and counts as not tested; a case
+    //  has no way to ask for it.
+    if (const char* sw = std::getenv("CHOUPO_COLUMN_STABILITY"))
+        if (std::string(sw) == "off")
+            return notTested("switched off by CHOUPO_COLUMN_STABILITY=off (a gate's measurement, never a case setting)");
+
+    const auto itT = profile.columns.find("T");
+    if (itT == profile.columns.end() || profile.xAxis != "stage")
+        return notTested("the profile carries no stage compositions on this model");
+    const std::size_t N = itT->second.size();
+    std::vector<const std::vector<scalar>*> xc(n, nullptr);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        auto it = profile.columns.find("x_" + thermo.comp(i).name());
+        if (it == profile.columns.end() || it->second.size() != N)
+            return notTested("the profile carries no stage compositions on this model");
+        xc[i] = &it->second;
+    }
+    if (n < 2) return notTested("a single component has no liquid-liquid split");
+    if (thermo.hasReactiveEquilibrium())
+        return notTested("the package resolves reactive equilibrium (its stage liquid is the"
+                         " apparent-species one)");
+    const auto liq = thermo.phasesOfType("liquid");
+    if (liq.empty())
+        return notTested("the package has no liquid phase");
+    const Phase& ph = thermo.phase(liq[0]);
+
+    std::vector<sVector> x(N, sVector(n));
+    for (std::size_t j = 0; j < N; ++j)
+    {
+        scalar s = 0.0;
+        for (std::size_t i = 0; i < n; ++i) { x[j][i] = std::max<scalar>((*xc[i])[j], 0.0); s += x[j][i]; }
+        if (s <= 0.0) return notTested("a stage composition is empty");
+        for (auto& v : x[j]) v /= s;
+    }
+
+    constexpr scalar tmTol = -1.0e-3;
+    std::vector<scalar> tpd(N, 0.0);
+    std::vector<solver::StabilityResult> res(N);
+    try
+    {
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            solver::StabilityStarts st;
+            st.binaryMidpoints = true;
+            if (j > 0)     st.compositions.push_back(x[j - 1]);
+            if (j + 1 < N) st.compositions.push_back(x[j + 1]);
+            res[j] = solver::michelsenTPD(ph, itT->second[j], P_bar, x[j], tmTol,
+                                          100, 1.0e-6, st);
+            tpd[j] = res[j].tmMin;
+        }
+    }
+    catch (const std::exception& e)
+    {
+        return notTested(std::string("the liquid phase cannot be priced by an activity model (")
+                         + e.what() + ")");
+    }
+
+    //  A stage that is unstable gives its trial composition to the stages
+    //  whose own starts missed it (the gap may open far from every vertex).
+    for (std::size_t j = 0; j < N; ++j)
+        if (res[j].unstable && !res[j].trialY.empty())
+            for (std::size_t k = 0; k < N; ++k)
+            {
+                if (k == j || res[k].unstable) continue;
+                solver::StabilityStarts st;
+                st.compositions.push_back(res[j].trialY);
+                const auto r = solver::michelsenTPD(ph, itT->second[k], P_bar, x[k], tmTol,
+                                                    100, 1.0e-6, st);
+                if (r.tmMin < tpd[k]) { tpd[k] = r.tmMin; res[k] = r; }
+            }
+
+    //  The trivial solution Y = z returns tm = 0 to roundoff (|tm| ~ 1e-16, either sign, set by the order of the starts):
+    //  that is "stable", not an edge; it is published as 0 so that neither the
+    //  platform nor the order of the components picks tpdMinStage among the noise
+    //  (ties go to the lowest stage).
+    for (auto& t : tpd) if (t > -1.0e-10) t = 0.0;
+
+    std::size_t jMin = 0, nBad = 0, nWarn = 0;
+    for (std::size_t j = 0; j < N; ++j)
+    {
+        if (tpd[j] < tpd[jMin]) jMin = j;
+        if (tpd[j] < tmTol) ++nBad; else if (tpd[j] < 0.0) ++nWarn;
+    }
+    profile.columns["tpd"] = tpd;
+    kpis["tpdTested"]      = 1.0;
+    kpis["tpdMin"]         = tpd[jMin];
+    kpis["tpdMinStage"]    = static_cast<scalar>(jMin + 1);
+    kpis["stagesUnstable"] = static_cast<scalar>(nBad);
+
+    if (nWarn > 0)
+    {
+        std::ostringstream m;
+        m << "distillationColumn '" << unitName << "': " << nWarn
+          << " stage liquid(s) sit within 1e-3 of the edge of a liquid-liquid gap (tangent-plane"
+             " distance in [-1e-3, 0)); the single-liquid profile stands, the stage K-values are"
+             " those of a liquid at the edge of a split.";
+        if (AdvisoryLog::instance().add("model", "warning", "distillationColumn", m.str()))
+            std::cout << "  [tpd] " << m.str() << "\n";
+    }
+    if (nBad == 0) return 0;
+
+    std::ostringstream m;
+    m << std::setprecision(5);
+    m << "distillationColumn '" << unitName << "': stage " << (jMin + 1) << " liquid (T = "
+      << itT->second[jMin] << " K, P = " << P_bar << " bar, x = " << fmtX(x[jMin], thermo)
+      << ") is unstable as ONE liquid: a second liquid of composition y = ("
+      << fmtX(res[jMin].trialY, thermo) << ") lowers the Gibbs energy, tm = " << tpd[jMin]
+      << " (Michelsen tangent-plane distance, below -1e-3 means a liquid phase is missing)."
+         " This column solves vapour + one liquid per stage, so its K-values, temperatures and"
+         " duties on the " << nBad << " affected stage(s) (stages";
+    for (std::size_t j = 0; j < N; ++j)
+        if (tpd[j] < tmTol) m << " " << (j + 1);
+    m << ") are those of a liquid that cannot exist.  A column carrying two liquids on a stage is"
+         " not built yet (C538 slice B).  (An overhead condensate that splits is the decanter's:"
+         " `condenser { type decanter; T <K>; reflux organic; }`.)";
+    std::cerr << m.str() << "\n";
+    AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+    return 1;
+}
+
+
+int checkCondensate(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                    scalar T_cond, const sVector& xD)
+{
+    if (thermo.n() < 2 || thermo.hasReactiveEquilibrium()) return 0;
+    if (const char* sw = std::getenv("CHOUPO_COLUMN_STABILITY"))
+        if (std::string(sw) == "off") return 0;
+    const auto liq = thermo.phasesOfType("liquid");
+    if (liq.empty()) return 0;
+    constexpr scalar tmTol = -1.0e-3;
+    solver::StabilityStarts st;
+    st.binaryMidpoints = true;
+    solver::StabilityResult r;
+    try { r = solver::michelsenTPD(thermo.phase(liq[0]), T_cond, P_bar, xD, tmTol, 100, 1.0e-6, st); }
+    catch (const std::exception&) { return 0; }
+    if (!(r.tmMin < tmTol)) return 0;
+    std::ostringstream m;
+    m << std::setprecision(5);
+    m << "distillationColumn '" << unitName << "': the overhead condensate (T = " << T_cond
+      << " K, P = " << P_bar << " bar, x = " << fmtX(xD, thermo) << ") is unstable as ONE liquid:"
+         " a second liquid of composition y = (" << fmtX(r.trialY, thermo) << ") lowers the Gibbs"
+         " energy, tm = " << r.tmMin << " (Michelsen tangent-plane distance).  A total condenser"
+         " returns it as one liquid, so the reflux and the distillate are those of a liquid that"
+         " cannot exist.  This is a heteroazeotropic top: declare the decanter that splits it,"
+         " `condenser { type decanter; T <K>; reflux organic|aqueous; }` (needs two named liquid"
+         " phases in thermoPhysPropDict).";
+    std::cerr << m.str() << "\n";
+    AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+    return 1;
+}
+
+
+int checkProduct(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                 scalar T, const sVector& x, const std::string& what)
+{
+    if (thermo.n() < 2 || thermo.hasReactiveEquilibrium()) return 0;
+    if (const char* sw = std::getenv("CHOUPO_COLUMN_STABILITY"))
+        if (std::string(sw) == "off") return 0;
+    const auto liq = thermo.phasesOfType("liquid");
+    if (liq.empty()) return 0;
+    constexpr scalar tmTol = -1.0e-3;
+    solver::StabilityStarts st;
+    st.binaryMidpoints = true;
+    solver::StabilityResult r;
+    try { r = solver::michelsenTPD(thermo.phase(liq[0]), T, P_bar, x, tmTol, 100, 1.0e-6, st); }
+    catch (const std::exception&) { return 0; }
+    if (!(r.tmMin < tmTol)) return 0;
+    std::ostringstream m;
+    m << std::setprecision(5);
+    m << "distillationColumn '" << unitName << "': the published " << what << " (T = " << T
+      << " K, P = " << P_bar << " bar, x = " << fmtX(x, thermo) << ") is unstable as ONE liquid: tm = "
+      << r.tmMin << " (Michelsen tangent-plane distance); it is two liquids published as one.";
+    std::cerr << m.str() << "\n";
+    AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+    return 1;
+}
+
+}
