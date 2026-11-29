@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column27_murphree_fullMESH
+  ==========================
+
+  WHAT IT IS.  The benzene/toluene column of column06_fullMESH with ONE line
+  added: `murphreeEfficiency 0.70;`.  Fourteen REAL trays and a reboiler,
+  solved by the full MESH (component, total-mass and ENERGY balance on every
+  stage, V_j and L_j unknowns), with the Murphree vapour efficiency inside
+  the rows:
+
+      y_15 = K_15 x_15                               (reboiler: equilibrium)
+      y_j  = y_{j+1} + E_MV ( K_j x_j - y_{j+1} )    (trays j = 14 ... 1)
+
+  Stages count from the top; the condenser is total, so stage 1 is the top
+  tray and the condenser above it is not a stage.  Every balance reads this
+  y_j; the summation row keeps each tray's liquid at its bubble point.
+
+  WHY.  column11_murphree declares the same efficiency on the bubble-point
+  (Wang-Henke) method, which assumes constant molal overflow.  A column whose
+  stage flows must follow the latent heats, a decanter, or a stage with two
+  liquids is solved by `simultaneous` / `fullMESH`; before this case those
+  models refused the keyword, so a real tray could not be declared there.
+
+  TARGET (this tree's engine, 2026-11-29; nothing measured stands behind it):
+      E_MV = 1.00 (column06)   x_D(benzene) = 0.9776
+      E_MV = 0.70 (this case)  x_D(benzene) = 0.9459
+  Fourteen real trays do less than fourteen ideal ones.  E_MV is a DECLARED
+  number (a correlation, a chart, plant data); the engine does not invent it.
+
+  NUMERICS, said by the run.  The vapour of a tray now depends on every stage
+  below it, so the Jacobian is not block-tridiagonal: the Newton takes the
+  dense finite-difference Jacobian.
+
+  DATA.  The case's own constant/ (the same public records as column06).
+  Theory Guide: "Murphree efficiency in the MESH rows".
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column27;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;          // 14 real trays + the reboiler
+            murphreeEfficiency 0.70;    // every tray; the reboiler stays an equilibrium stage
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            // feedQuality deleted (C169): the CMO q is the stream's, from its
+            // enthalpy -- a declared 1.0 contradicted this subcooled feed.
+            P              1.01325 bar;
+        }
+    }
+);

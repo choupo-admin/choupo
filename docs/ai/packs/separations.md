@@ -57,8 +57,8 @@ operation
     distillateRate  50 kmol/h; // XOR  distillateRecovery { component benzene; fraction 0.99; }
     P               1.01325 bar;   // optional single-feed (default = feed P); REQUIRED with several feeds
     condenser       { type total; }   // total (default) | partial (condenser IS stage 1, distillate leaves as vapour)
-    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous or fullMESH; column26_butanol_water_decanter); `liquidPhases two;` may sit beside it (padded split stages + decanter tail in one Newton; a Newton that fails is marched pseudo-transient and its split set re-seeded, announced); stage liquids that split: operation `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter; column25b)
-    murphreeEfficiency 0.7;    // optional; WangHenke only; nStages then counts REAL trays
+    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous|fullMESH; column26_butanol_water_decanter); stage liquids that split: `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter, also beside a decanter; column25b)
+    murphreeEfficiency 0.7;    // any model; nStages counts REAL trays
 }
 compositionTol 1e-7;           // unit-level keys, OUTSIDE operation (WangHenke): default 1e-6
 maxOuterIter   600;            //   default 200
@@ -75,24 +75,23 @@ operation { nStages 15; refluxRatio 3.0; distillateRate 42 kmol/h; P 1.01325 bar
 }
 ```
 
-Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes (333 on the example below), can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes (use it for any non-ideal system); both assume constant molar overflow. `fullMESH` adds stage energy balances, so the traffic follows real latent heats; use it when CMO is doubtful (very different latent heats, big heat of mixing). Murphree and reactive columns are not available with fullMESH.
+Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes (333 on the example below), can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes (any non-ideal system); both assume constant molar overflow. `fullMESH` adds stage energy balances, so the traffic follows real latent heats; use it when CMO is doubtful (unequal latent heats, heat of mixing).
 
 DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both `distillateRate` and `distillateRecovery` → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate. Use it inside recycles, where the feed moves.
 
-Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `D`, `B`, `T_top`, `T_bottom`, `L_rect`, `V_rect`, `L_strip`, `V_strip`, `x_D_LK`, `x_B_HK` (purities of the KEYS: declare `lightKey <name>; heavyKey <name>;` in `operation`; a binary without them gets the component with the larger K; THREE OR MORE components without them publish `x_D_<component>` and `x_B_<component>` instead, never the two LK/HK names), `iterations`, plus `profile` (T and x,y per stage). The reboiler duty is the remainder of the column's energy balance (not an independent check) — judge the condenser duty against `(R+1)·D·λ`.
+Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `D`, `B`, `T_top`, `T_bottom`, `L_rect`, `V_rect`, `L_strip`, `V_strip`, `x_D_LK`, `x_B_HK` (the KEYS' purities: `lightKey <name>; heavyKey <name>;` in `operation`; a binary without them takes the larger-K component; three or more components without them publish `x_D_<component>`, `x_B_<component>`), `iterations`, plus `profile` (T and x,y per stage). The reboiler duty is the remainder of the column's energy balance (not an independent check) — judge the condenser duty against `(R+1)·D·λ`.
 
-Feed state: a stream is read for what it means (subcooled liquid q>1, two-phase q = 1−vf, vapour q<0); announced as `[column] … CMO q = …`. Never also write `feedQuality`; if you do and it disagrees with the stream it is refused.
+Feed state: read from the stream (subcooled liquid q>1, two-phase q = 1−vf, vapour q<0), announced. A `feedQuality` that disagrees with the stream is refused.
 
 Refusals you will meet:
 - `feedStage (n) must lie in 1..N-1 (strictly above the bottom stage …)` (DistillationColumn.cpp:1383); simultaneous: stage 1 refused by name.
 - `multiple feeds (inputs/feeds), side draws, or reactive distillation require model simultaneous;` (:1288).
-- `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;` (C231; the reactive full MESH carries the extents, the mole change and the heat of reaction on the elements datum). Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; a mixture of the two pairs and a reacting species with no `standardThermochemistry` each refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): the extent of each reactive stage is r(T, x, gamma) x catalyst mass, the law may read `a[<component>]` (gamma x; only the column offers it), no heat term; a value-less trial is an announced infeasible trial, a floor is written in the law. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
+- `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;` (C231: extents, mole change, heat of reaction on the elements datum). Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; mixed pairs and a reacting species without `standardThermochemistry` refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): stage extent = r(T, x, gamma) x catalyst mass; the law may read `a[<component>]` (gamma x, column only); a value-less trial is an announced infeasible trial. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
 - `distillateRate AND distillateRecovery are BOTH declared` (:1961).
-- `murphreeEfficiency is not implemented for method simultaneous` (:2235).
-- `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter.  `refluxRatio` beside a decanter is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
-- Dehydrating column with an entrainer and a decanter: `distillateRate` is the aqueous layer (it carries the feed water), the entrainer make-up equals its losses (more leaves in the product, less empties the column), the boil-up sits well above the minimum (R is a result and large: lever rule w = 1 - D/V), the feed enters a few stages below the top, the decanter runs warm (check the pair set for a spurious third liquid at the decanter T).  A declared `stageProfile` also seeds the decanter (layers and R from its top vapour); a default start that stalls is marched by retry rung 3, announced.
-- `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a stage liquid is in a miscibility gap (tm < -1e-3); exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`; a split condensate goes in the overhead decanter.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
-- unknown `model` word → lists the accepted words (:1261 region). Typos are refused, never defaulted.
+- `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter.  `refluxRatio` beside it is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
+- Dehydrating column with an entrainer and a decanter: `distillateRate` is the aqueous layer (it carries the feed water), the entrainer make-up equals its losses, the boil-up sits well above the minimum (R is a result and large: lever rule w = 1 - D/V), the feed enters a few stages below the top, the decanter runs warm (check the pair set for a spurious third liquid at its T).  A declared `stageProfile` also seeds the decanter; a default start that stalls is marched by retry rung 3, announced.
+- `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a miscibility gap on a stage (tm < -1e-3); exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
+- unknown `model` word → lists the accepted words; typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
 
 ## 4. absorber / stripper  (Kremser, Henry's law)
@@ -159,7 +158,7 @@ Decanter (two liquids, no vapour): needs a `gammaGamma` package as in §5 (or a 
 5. Feed stage ≈ Kirkbride's, rounded; an off-optimum feed stage costs purity, not feasibility.
 6. FUG → rigorous: take `nStages = ceil(N_theoretical)`, `feedStage = round(feed_stage)`, `refluxRatio = R`, `distillateRate = recoveryLK·F·z_LK + recoveryHK·F·z_HK`. The rigorous purity differs slightly (FUG is approximate); iterate on `refluxRatio` or `nStages` until the specification is met.
 7. Sanity: `Q_condenser ≈ (R+1)·D·λ`; distillate T ≈ pure-LK boiling point at P; bottoms T ≈ HK's. Check `massBalance` closes (it does; the energy plug in the reboiler is not a check).
-8. Real trays: ideal stages / overall efficiency (50–80 %); or declare `murphreeEfficiency` (WangHenke) and `nStages` counts real trays.
+8. Real trays: ideal stages / overall efficiency (50–80 %); or declare `murphreeEfficiency` (any model; reboiler and partial condenser stay equilibrium) and `nStages` counts real trays.
 9. To predict efficiency, pressure drop and flooding from the internals of a test column (binary, total reflux): `model totalReflux;` with `efficiency { model AIChE|ChanFair|SyedaChuang; }` on trays or `packing { model RochaBravoFair|Delft; }` for a packed bed (a RANDOM packing: `model rateBased;` with `packing { record PallRing-metal-25; model BilletSchultes; }`) -- `docs/ai/unit-ops.md`, witnesses `trayEfficiency01_yanagi14`, `packing03_schulz_delft_0p10bar`, `ratebased05_billetSchultes_pall25_c6c7`.
 
 ## 8. Example: benzene/toluene, shortcut then rigorous
@@ -258,7 +257,7 @@ Result (WangHenke, 333 passes, converged): benzene in distillate 0.99392, toluen
  P default = feed P ................................ DistillationColumn.cpp:1338; multi-feed P required :2248
  feedStage range WH 1..N-1 ......................... DistillationColumn.cpp:1382-1385; sim 2..N :2374; recovery :1999
  maxOuterIter 200, compositionTol 1e-6 (unit level)  DistillationColumn.cpp:1445-1446
- murphreeEfficiency default 1, simultaneous refuses  DistillationColumn.cpp:1514,2235
+ murphreeEfficiency default 1, every model .........  DistillationColumn.cpp:1856,2710
  condenser { type total|partial } .................. DistillationColumn.cpp:136-160
  feeds {stream; stage; quality}, sideDraws {stage; rate; phase} ..  DistillationColumn.cpp:2378-2410,2416-2432
  distillateRecovery {component; fraction}, XOR rate  DistillationColumn.cpp:2002-2014,2085-2087

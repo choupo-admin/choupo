@@ -35815,10 +35815,71 @@ with $y_{j+1}$ taken from the \emph{previous} outer pass.  Every equation in the
 tridiagonal sweep is untouched: $y_j = K^{\mathrm{eff}}_j x_j$ as before.  The lag
 vanishes at convergence, where $y^{\mathrm{old}} = y$, so the converged profile
 satisfies Eq.~\eqref{eq:murphree} exactly.  The outer loop pays for the coupling,
-and it is visible in the iteration count.  The simultaneous MESH method has no
-outer pass to lag against --- there the relation would have to enter the residual
-and the Jacobian --- so it \emph{refuses} the keyword rather than quietly handing
-back ideal stages.
+and it is visible in the iteration count.
+
+\subsubsection{Murphree efficiency in the MESH rows}\label{sec:murphree-mesh}
+
+The simultaneous methods (\code{model simultaneous;} and \code{model fullMESH;})
+have no outer pass to lag against, so there the relation enters the residual
+itself.  Neither Newton carries the vapour composition as an unknown: on
+equilibrium stages it is eliminated, $y_j = K_j x_j$.  With a declared
+\code{murphreeEfficiency} the elimination becomes a recursion from the reboiler
+upwards.  Stages count from the top ($j = 1$ is the top tray under a total
+condenser or a decanter, the condenser itself under a partial one; $j = N$ is
+the reboiler):
+
+\begin{equation}
+y_N = K_N x_N, \qquad
+y_j \;=\; y_{j+1} \;+\; E_{MV}\,\bigl(K_j x_j - y_{j+1}\bigr),
+\quad j = N-1, \dots, j_{\mathrm{top}},
+\label{eq:murphree-mesh}
+\end{equation}
+
+with $j_{\mathrm{top}} = 1$ under a total condenser or a decanter and
+$j_{\mathrm{top}} = 2$ under a partial condenser, whose stage~1 stays
+$y_1 = K_1 x_1$.  The reboiler and a partial condenser are equilibrium devices,
+not trays, exactly as on the bubble-point path.  Every component balance and,
+under the full MESH, every enthalpy balance then reads this $y_j$; the
+summation row stays $\sum_i y_{j,i} = 1$.  Because the vapour from below
+already sums to one, that row still gives $\sum_i K_{j,i} x_{j,i} = 1$ for
+$E_{MV} \ne 0$: \emph{the liquid leaving a real tray is at its bubble point};
+it is the vapour that is not at its dew point.
+
+\paragraph{The Jacobian.}  $y_j$ now depends on every stage below $j$, with a
+weight $(1 - E_{MV})^{k}$ on the stage $k$ trays down.  The block-tridiagonal
+structure of the equilibrium-stage rows is therefore false, and it is \emph{not
+declared}: the Newton takes the dense finite-difference Jacobian ($N n_v$
+residual evaluations per iteration instead of about $3 n_v$), and the run says
+so.  At $E_{MV} = 1$ none of this code runs and every existing case keeps its
+bytes.
+
+\paragraph{A stage with two liquids.}  On a stage of the split set
+(\code{liquidPhases two;}) the equilibrium vapour is the vapour in equilibrium
+with \emph{both} liquids: equal activities give
+$y^{*}_{j,i} = K^{I}_{j,i} x^{I}_{j,i} = K^{II}_{j,i} x^{II}_{j,i}$, so
+Eq.~\eqref{eq:murphree-mesh} with $y^{*}_j$ in place of $K_j x_j$ does not
+depend on which liquid is named.  The stage's overall (lever-rule) liquid has
+no $K$ of its own and is not used in the definition; it enters the balances
+only.  This is a modelling choice --- no measurement in the project's
+literature separates the efficiencies of the two liquids on a tray --- and the
+run prints it whenever it applies.
+
+\paragraph{What is published.}  The profile, the distillate, the vapour
+draws, the duties and the hydraulics read an effective
+$K^{\mathrm{eff}}_{j,i} = y_{j,i}/x_{j,i}$ of the converged rows, the same
+fold as Eq.~\eqref{eq:keff}; the light and heavy keys are chosen on the
+equilibrium $K$.
+
+\paragraph{Limits.}  One number for every tray and every component (a
+component-wise efficiency is not declared; in a multicomponent mixture the
+Murphree efficiencies of the components differ and may leave $[0,1]$).  The
+efficiency \emph{computed} from the tray geometry
+(Section~\ref{sec:tray-efficiency}) is on the bubble-point and total-reflux
+paths only.  A feed's vapour is not part of $y_{j+1}$: the definition is on the
+vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
+simultaneous column agrees with the bubble-point column as closely as the two
+agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
+\file{column27\_murphree\_fullMESH} is the witness under the full MESH.
 
 \subsection{Entrainment flooding: Souders--Brown and Fair}
 

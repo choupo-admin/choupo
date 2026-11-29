@@ -2688,20 +2688,30 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             "model", operDict->lookupWordOrDefault("method", "WangHenke"));
         return m == "fullMESH" || m == "MESH" || m == "NaphtaliSandholm";
     }();
-    // Murphree efficiency is implemented on the Wang-Henke path only (folded into
-    // an effective K, with the vapour from below lagged one outer pass).  The MESH
-    // Newton has no outer pass to lag against: the relation would have to enter the
-    // residual and the Jacobian.  Refuse rather than silently return ideal stages.
-    //  `!= 1.0`, not `< 1.0`: the moment E_MV above unity became admissible (a
-    //  real cross-flow measurement -- see the bound at the top of the
-    //  Wang-Henke path), a `< 1.0` test would have let 1.191 through THIS gate
-    //  and then quietly solved ideal stages.  A refusal that only catches half
-    //  its subject is the silent fallback it was written to prevent.
-    if (operDict->lookupScalarOrDefault("murphreeEfficiency", 1.0) != 1.0)
-        throw std::runtime_error("DistillationColumn: `murphreeEfficiency` is not "
-            "implemented for `method simultaneous` -- it would have to enter the MESH "
-            "residual and Jacobian, and Choupo will not quietly hand you ideal stages "
-            "instead.  Use the Wang-Henke method, or drop the efficiency.");
+    //  MURPHREE VAPOUR EFFICIENCY IN THE MESH ROWS (C538).  The vapour is not an
+    //  unknown of either Newton below: it is eliminated, y_j = K_j x_j.  With a
+    //  declared efficiency the elimination becomes a recursion from the reboiler
+    //  upwards,
+    //
+    //      y_j = y_{j+1} + E_MV ( y*_j - y_{j+1} ),      y*_j = K_j x_j,
+    //
+    //  on every TRAY; the reboiler (last stage) and a partial condenser (stage 1)
+    //  are equilibrium devices, as on the Wang-Henke path.  Stages count from the
+    //  top; under a total condenser stage 1 is the top tray.  Every balance row
+    //  then reads this y; the summation row  sum_i y_j,i = 1  still puts the
+    //  liquid at its bubble point (sum y_{j+1} = 1 below it).  y_j now depends on
+    //  every stage below, so the Jacobian is no longer block-tridiagonal: the
+    //  structure is NOT declared and the Newton takes the dense finite-difference
+    //  Jacobian, said aloud.  E_MV = 1 never enters this code: same bytes.
+    //  On a stage with TWO LIQUIDS y*_j is the vapour in equilibrium with both
+    //  (equal activities: K^I x^I = K^II x^II), so the definition does not
+    //  depend on which liquid is named; the overall liquid x_j has no K of its
+    //  own and is not used.  A modelling choice, printed when it applies.
+    const scalar EmvMesh = operDict->lookupScalarOrDefault("murphreeEfficiency", 1.0);
+    if (EmvMesh <= 0.0)
+        throw std::runtime_error("DistillationColumn: murphreeEfficiency must be "
+            "POSITIVE -- a tray that transfers nothing is not a tray");
+    const bool murphreeMesh = (EmvMesh != 1.0);
     // A MULTI-FEED column takes its feeds as flowsheet STREAMS (`inputs (...)` ->
     // `inputStreams`), so the plant-boundary mass + energy balance sees them.  A
     // single-feed column keeps the legacy `in feed;` (-> `feed{}` + `composition{}`).
@@ -2745,6 +2755,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
               " WangHenke;` only.  The simultaneous MESH paths return saturated"
               " reflux; remove the key or select WangHenke.");
     const bool partialCond = (condenser == CondenserType::partial);
+    const bool murphreeTopIsDevice = partialCond;   // a decanter, like a total condenser, sits above tray 1
+    auto applyMurphree = [EmvMesh, murphreeTopIsDevice](std::vector<sVector>& y)
+    {
+        const std::size_t Ns = y.size();
+        const std::size_t jTop = murphreeTopIsDevice ? 1 : 0;
+        if (Ns < 2) return;
+        for (std::size_t j = Ns - 1; j-- > jTop; )
+            for (std::size_t i = 0; i < y[j].size(); ++i)
+                y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);
+    };
     //  TWO LIQUIDS ON A STAGE (C538 P3a): `liquidPhases one;` (default, the path every column has)
     //  or `two;` -- solve one liquid first, test every stage, carry the flagged stages as two liquids.
     const std::string liqWord = operDict->lookupWordOrDefault("liquidPhases", "one");
@@ -3807,6 +3827,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             y[j].assign(n, 0.0);
             for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * xe[i];
         }
+        if (murphreeMesh) applyMurphree(y);                // C538: trays at E_MV, see the top
         //  THE DECANTER INSIDE THE NEWTON: R is an unknown, the CMO traffic moves with it
         //  (every L_j and V_j shifts by (R - R_seed) D), the layers are unknowns.
         std::vector<scalar> Lc = L, Vc = V;
@@ -4177,7 +4198,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the dense Jacobian and refuses by name if false; the measured
     //  off-band maximum is announced below, because a declared structure
     //  is a solver aid and aids report aloud (the no-silent-crutch rule).
-    opts.blockTri = { N, nv };
+    if (!murphreeMesh) opts.blockTri = { N, nv };   // C538: Murphree couples every stage below
     if (verbosity >= 3)
         opts.onIter = [this](const solver::NDTrace& tr) {
             recordResidual(tr.normF);
@@ -5210,6 +5231,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 ys[j].assign(n, 0.0);
                 for (std::size_t i = 0; i < n; ++i) ys[j][i] = Kj[i]*xe[i];
             }
+            if (murphreeMesh) applyMurphree(ys);            // C538: trays at E_MV, see the top
             auto hL = [&](const sVector& xx, scalar TT){ return hs.hL(xx, TT); };
             //  The enthalpy of a stage's liquid: ONE liquid, or the lever-weighted enthalpy of the
             //  two (the heat of demixing is inside it) on a stage of the split set.
@@ -5843,6 +5865,45 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         if (!allOk) announceUnconvergedVapour(dict->name());
     }
+    //  THE EQUILIBRIUM K (what the key choice reads) and, under a Murphree
+    //  efficiency, the EFFECTIVE K = y_j / x_j of the vapour the trays really
+    //  send up -- the same fold the Wang-Henke path publishes, so every
+    //  `K x` below (profile, distillate, draws, duties, hydraulics) is the
+    //  vapour of the converged rows.  A component absent from a stage's
+    //  liquid keeps its equilibrium K there (y ~ 0 either way).
+    const std::vector<sVector> Keq = Kfin;
+    if (murphreeMesh)
+    {
+        std::vector<sVector> yM(N, sVector(n, 0.0));
+        for (std::size_t j = 0; j < N; ++j)
+            for (std::size_t i = 0; i < n; ++i) yM[j][i] = Kfin[j][i] * x[j][i];
+        applyMurphree(yM);
+        for (std::size_t j = 0; j < N; ++j)
+            for (std::size_t i = 0; i < n; ++i)
+                if (x[j][i] > 1.0e-12) Kfin[j][i] = yM[j][i] / x[j][i];
+        if (verbosity >= 1)
+        {
+            const std::size_t jTop = partialCond ? 2 : 1;
+            std::cout << "  [column] Murphree vapour efficiency E_MV = " << EmvMesh
+                      << " in the MESH rows: y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1})"
+                         " on stages " << jTop << " to " << (N - 1) << " (REAL trays,"
+                         " counted from the top); the reboiler (stage " << N << ")"
+                      << (partialCond ? " and the partial condenser (stage 1) are"
+                                        " equilibrium devices" : " is an equilibrium device")
+                      << ".  The vapour of a tray depends on every stage below it,"
+                         " so the Newton used the dense finite-difference Jacobian"
+                         " (no block-tridiagonal structure declared).\n";
+            if (splitRan)
+                std::cout << "  [column] Murphree on a stage with two liquids: y* is the"
+                             " vapour in equilibrium with BOTH liquids (equal activities,"
+                             " K^I x^I = K^II x^II); the overall liquid has no K of its"
+                             " own and is not used (a modelling choice).\n";
+            if (EmvMesh > 1.0)
+                std::cout << "  [column] E_MV EXCEEDS 1: physical on a cross-flow tray"
+                             " whose liquid is not well mixed; NOT CHECKED: the plug-flow"
+                             " ceiling (needs the point efficiency and mV/L).\n";
+        }
+    }
     const auto& K0 = Kfin[0];
     sVector xD(n);
     { scalar s = 0.0;
@@ -6032,6 +6093,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
 
     kpis_.clear();
+    if (murphreeMesh) kpis_["murphreeEfficiency"] = EmvMesh;
     for (const auto& pf : feedQualityPublished)
     {
         kpis_["feed_" + pf.first + "_q"]          = pf.second.q;
@@ -6050,7 +6112,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     kpis_["B"]          = Bf;
     kpis_["T_top"]      = T[0];
     kpis_["T_bottom"]   = T[N-1];
-    publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Kfin);
+    publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
     if (splitRan)
     {

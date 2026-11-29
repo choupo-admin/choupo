@@ -2288,9 +2288,8 @@ exactly.
 
 \subsubsection{Real trays: Murphree efficiency}\label{sec:murphree}
 
-Add \code{murphreeEfficiency 0.70;} to \code{operation}
-(\code{WangHenke} only --- \code{simultaneous} refuses the keyword
-rather than silently returning ideal stages) and \code{nStages} stops
+Add \code{murphreeEfficiency 0.70;} to \code{operation} (any column model; under \code{simultaneous} and \code{fullMESH} it enters the MESH rows, Theory Guide Section \emph{Murphree efficiency in the MESH rows})
+and \code{nStages} stops
 counting ideal stages and starts counting \emph{real trays}:
 $y_j = E\,K_j x_j + (1-E)\,y_{j+1}$, folded into an effective $K$.
 $E$ is a \emph{declared} number --- O'Connell's correlation, a chart, or

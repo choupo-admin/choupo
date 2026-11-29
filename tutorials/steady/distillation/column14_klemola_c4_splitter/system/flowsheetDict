@@ -286,12 +286,12 @@
   10.  METHOD -- Wang-Henke, and it is not a preference
   ---------------------------------------------------------------------------
 
-  `model simultaneous` REFUSES a murphreeEfficiency other than 1: there the
-  Murphree relation would have to enter the residual and the Jacobian, and it
-  does not. The efficiency is implemented on the Wang-Henke path only, folded
-  into an effective K with the vapour from the tray below lagged one outer
-  pass, so this case is Wang-Henke because that is where the measured input is
-  honoured.  It costs iterations: the corpus's other columns converge in tens
+  On the Wang-Henke path the efficiency is folded into an effective K with
+  the vapour from the tray below lagged one outer pass.  (`model simultaneous`
+  carries the same relation inside its rows since C538, but its Newton does
+  not converge this 75-stage column from the default start, with or without
+  the efficiency: measured 2026-11-29, exit 2 at E = 1 too.)  So this case is
+  Wang-Henke.  It costs iterations: the corpus's other columns converge in tens
   of outer passes, this one in several hundred, because 74 trays of a
   close-boiling pair is a long cascade.  maxOuterIter is raised accordingly.
 

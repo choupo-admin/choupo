@@ -2025,6 +2025,11 @@
       "exit": 0,
       "claim": "check_column_two_liquid: OK -- 14 kernel arms PASS; (b) simultaneous: 12 split stages, iso 3.4e-10, beta 0.513..0.918; (c) fullMESH: 12 split stages, iso 1.1e-14, beta 0.513..0.921; stable columns unmoved",
       "seconds": 10.2
+    },
+    "check_murphree_mesh": {
+      "exit": 0,
+      "claim": "check_murphree_mesh: OK -- Wang-Henke vs simultaneous on 3 columns: max |dx| 2.0e-09 at E = 1, 1.7e-09 at E = 0.7; simultaneous x_D at E 0.3/0.5/0.7/0.9/1: 0.8391/0.9100/0.9506/0.9738/0.9813; fullMESH x_D at E 0.3/0.5/0.7/0.9/1: 0.8367/0.9059/0.9459/0.9697/0.9776; witness x_D 0.9459, own-envelope reboiler duty equal to 0.0e+00; two-liquid column converges at E = 0.7 with its convention printed",
+      "seconds": 4.1
     }
   }
 }

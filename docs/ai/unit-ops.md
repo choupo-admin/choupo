@@ -1432,7 +1432,7 @@ is the package's at the vapour that stage sends up.
   ENERGY balance, so the traffic follows the real latent heats instead of
   CMO.  A two-phase feed enters each energy row at its own equilibrium
   (x, y), the same pricing the duty and the energy report use.  Same stage-1
-  restriction.  Murphree efficiency is refused (Wang-Henke only).  With a
+  restriction.  A declared `murphreeEfficiency` enters the rows (below).  With a
   `reaction {}` block the full MESH carries the reaction (since C231): see
   **Reactive distillation** below -- it is the model for a reaction that
   CHANGES THE NUMBER OF MOLES (Σν ≠ 0).  A kinetic `reaction` under the full
@@ -1552,12 +1552,20 @@ units ( { ... inputs ( feed feed2 );  outputs ( distillate bottoms intermediateC
 (A single feed keeps the legacy `in feed;` + `feedStage`.)
 
 **Murphree tray efficiency** (optional `operation { murphreeEfficiency <0..1>; }`,
-`WangHenke` ONLY — `simultaneous` REFUSES it rather than returning ideal stages).
+every model: `WangHenke`, `simultaneous`, `fullMESH`).
 `y_j = E·K_j·x_j + (1−E)·y_{j+1}`, folded into an effective K with `y_{j+1}` lagged one
 outer pass (exact at convergence).  Default `1` = the ideal stage, byte-exact.  With
 `E < 1`, `nStages` counts **real trays** — which is what the hydraulics pass then sizes.
 `E` is DECLARED (O'Connell, a chart, or plant data); the engine never invents it.
 Example: `column11_murphree` (E = 0.70 → distillate 98.12 % → 95.05 %).
+Under `simultaneous` / `fullMESH` (C538) the vapour is eliminated by the recursion
+`y_N = K_N x_N; y_j = y_{j+1} + E (K_j x_j − y_{j+1})` from the reboiler up, on the trays
+only (reboiler and a partial condenser stay equilibrium devices; stage 1 is the top tray
+under a total condenser or a decanter).  The Jacobian is then dense FD (announced), not
+block-tridiagonal.  On a two-liquid stage `y*` is the vapour in equilibrium with both
+liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` stays
+on `WangHenke` / `totalReflux`.  Witness: `column27_murphree_fullMESH`; gate
+`check_murphree_mesh` (simultaneous vs Wang-Henke at E = 0.7, E = 1 bytes, monotone sweep).
 
 **A column that does not converge says which of four things it is** (C184 slice 1;
 Theory Guide `sec:column-diagnosis`).  When a Newton returns NOT converged the run prints
