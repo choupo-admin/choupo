@@ -125,7 +125,7 @@ int Heater::solve(const DictPtr& dict,
     //  component): on its saturation curve (T, P) do not fix the split, and
     //  the one home returns the pin as its vf (DEV.md C37 item 1).  It is
     //  kept besides to PRICE the inlet at it (C36 item 3).
-    const auto   qInPinned = flashState::pinnedPureQuality(feedDict, z);
+    const auto   qInPinned = flashState::pinnedPureQuality(feedDict, T_in, P_in, z, thermo, "heater inlet");
     const scalar vf_in  = flashState::resolvedInletVaporFraction(
         feedDict, T_in, P_in, z, thermo, "heater inlet");
     const bool   useGas = vf_in >= 0.5;

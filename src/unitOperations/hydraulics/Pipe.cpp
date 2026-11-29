@@ -163,7 +163,9 @@ int Pipe::solve(const DictPtr& dict,
         //  correlations below need the phase split of a feed whose pressure
         //  moves along the line; on a pure fluid the plateau moves with P and
         //  this unit carries no (P, H) outlet quality, so it names the refusal.
-        if (const auto qWet = flashState::pinnedPureQuality(feedDict, z))
+        if (const auto qWet = flashState::pinnedPureQuality(
+                feedDict, T, Pin, z, thermo,
+                "pipe '" + (dict->name().empty() ? type() : dict->name()) + "'"))
         {
             std::ostringstream m;
             m << "pipe '" << (dict->name().empty() ? type() : dict->name())

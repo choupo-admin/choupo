@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1971,
+  "cases": 1972,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -28676,6 +28676,17 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
+   "application": "choupoSolve",
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/heat/heatlink01_condenser_to_heater": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33379,6 +33390,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -36997,6 +37009,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
