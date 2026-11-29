@@ -6506,6 +6506,41 @@ analytic derivatives with a fourth-order central difference on 200 random
 $(T,x)$ for a binary, a ternary and two five-component systems, and checks the
 Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
 
+\paragraph{Analytic derivatives of $\ln\gamma$: UNIQUAC.}\label{sec:uniquacDerivatives}
+UNIQUAC overrides \code{lnGammaDerivatives} too
+(\code{UNIQUAC::lnGammaDerivatives}).  Write $X=\sum_jx_j$,
+$R=\sum_jr_jx_j$, $Q=\sum_jq_jx_j$, $L=\sum_jl_jx_j$,
+$\theta_j=q_jx_j/Q$, $\tau_{ij}=\exp[-(a_{ij}+b_{ij}T+c_{ij}T^2)/T]$ and
+$D_m=\sum_k\theta_k\tau_{km}$.  The combinatorial term as printed in the code,
+$\ln(\phi_i/x_i)=\ln(r_i/R)$, is \emph{not} homogeneous of degree $0$ in $x$
+(it scales as $-\ln X$); the degree-$0$ form is $\ln(r_iX/R)$, and the
+mole-number form $M_{ik}$ of the interface is its partial, so a term $1/X$
+(equal to $1$ on the simplex) appears in every entry.  Dropping it leaves the
+entries correct against finite differences of the formula as written but breaks
+Gibbs--Duhem by exactly $1$.  With $\mathrm d\theta_j/\mathrm dx_k=(q_k/Q)(\delta_{jk}-\theta_j)$
+and $\mathrm dD_m/\mathrm dx_k=(q_k/Q)(\tau_{km}-D_m)$:
+\begin{align}
+ M_{ik}&=\frac1X-\frac{r_k}{R}+\frac z2\,q_i\Bigl(\frac{r_k}{R}-\frac{q_k}{Q}\Bigr)
+ -\frac{r_i}{R}\Bigl(l_k-\frac{r_kL}{R}\Bigr)\nonumber\\
+ &\quad+\frac{q_iq_k}{Q}\Bigl[1-\frac{\tau_{ki}}{D_i}-\frac{\tau_{ik}}{D_k}
+ +\sum_j\frac{\theta_j\tau_{ij}\tau_{kj}}{D_j^{2}}\Bigr],
+ \label{eq:uniquac-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=q_i\Bigl[-\frac{D'_i}{D_i}
+ -\sum_j\theta_j\Bigl(\frac{\tau'_{ij}}{D_j}-\frac{\tau_{ij}D'_j}{D_j^{2}}\Bigr)\Bigr],
+ \quad\tau'_{ij}=\tau_{ij}\Bigl(\frac{a_{ij}}{T^2}-c_{ij}\Bigr),\;
+ D'_m=\sum_k\theta_k\tau'_{km}.
+ \label{eq:uniquac-dlng-dT}
+\end{align}
+The combinatorial part has no temperature dependence and $b_{ij}$ drops out of
+$\tau'$.  The guards of \code{UNIQUAC::gamma()} are kept: a row is zero where
+$\gamma=1$ is returned ($r_i$, $q_i$, $R$ or $Q\le0$), and a sum over $j$ skips
+$D_j\le0$.  Source: Abrams and Prausnitz \cite{Abrams1975}, differentiated here;
+validity as for the model.  The gate
+\file{check\_activity\_model\_derivatives} compares every entry with a
+fourth-order central difference at 200 random $(T,x)$ on a binary, a ternary and
+two five-component systems (one with random inline pairs including $b_{ij},c_{ij}$)
+and checks Euler, Gibbs--Duhem and symmetry to $10^{-10}$.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry

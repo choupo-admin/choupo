@@ -321,6 +321,7 @@ PRE  | ISO      | bin/curate/check_basis_rank.py                     | C167 slic
 PRE  | PAR    | bin/curate/check_column_liquid_stability.py        | C538 slice A: runs two cases from a scratch copy, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_pseudo_transient.py               | C538 P1: builds test/pseudo_transient_check.cpp in a mkdtemp and runs five small column cases from scratch copies, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_activity_derivatives.py           | C545: builds test/nrtl_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_activity_model_derivatives.py     | C545: builds test/activity_model_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
 PRE  | ISO    | bin/curate/check_two_liquids.py                    | ISO (private slot tree; measured: writes tutorials/steady/flash/flash17_two_liquids_reactive/converged (+13 more))
 PRE  | ISO    | bin/curate/check_stream_basis.py                   | ISO (private slot tree; measured: writes tutorials/steady/flash/flash18_water_analysis_basis/converged (+12 more))
 PRE  | ISO    | bin/curate/check_aqueous_reconciliation.py         | ISO (private slot tree; measured: writes tutorials/steady/flash/analysis02_weighted_least_squares/converged (+12 more))
