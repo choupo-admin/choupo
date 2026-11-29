@@ -2025,6 +2025,11 @@
       "exit": 0,
       "claim": "check_activity_derivatives: OK -- NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (binary: dx 9.6e-10, dT 2.9e-13, Gibbs-Duhem 4.4e-16; ternary: dx 9.0e-08, dT 1.0e-12, Gibbs-Duhem 7.8e-16; five-catalogue: dx 1.6e-08, dT 4.7e-13, Gibbs-Duhem 5.6e-16; five-random: dx 2.9e-08, dT 7.3e-13, Gibbs-Duhem 7.8e-16)",
       "seconds": 2.1
+    },
+    "check_pcsaft_root_label": {
+      "exit": 0,
+      "claim": "check_pcsaft_root_label: OK -- for n-hexane through the case's own package, two density roots leave both pseudo flags false, a liquid-only state flags the vapour label and a vapour-only state the liquid label, and Z() from the density derivative agrees with P v/RT within 1e-7 at three states; mixtures, associating fluids and near-critical loops the 400-point grid cannot resolve are NOT checked",
+      "seconds": 2.8
     }
   }
 }

@@ -7798,6 +7798,19 @@ PYEOF
     fi
     rm -f /tmp/pcsa.$$
 
+    # PC-SAFT root labelling gate (C545): a single density root is flagged on
+    # the other label (vapour/liquidRootIsPseudo), two roots unflagged; ln Z
+    # accuracy at its stated figure; sabotage-verified (overrides -> false).
+    if gate_exec "$ROOT/bin/curate/check_pcsaft_root_label.py" > /tmp/pcsrl.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pcsaft-root-label-gate" "$(tail -1 /tmp/pcsrl.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pcsaft_root_label.py)\n" "pcsaft-root-label-gate"
+        cat /tmp/pcsrl.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pcsrl.$$
+
     # Doc-reference gate: every repo path and tutorial case name mentioned in
     # the AI-facing docs (what bin/llmctx feeds an assistant) must exist.  A
     # dead path there is an instruction the reader follows into nothing.
