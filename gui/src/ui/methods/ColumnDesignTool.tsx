@@ -487,14 +487,17 @@ export function ColumnDesignTool(): JSX.Element {
 
   const lead = (
     <>
-      The question: can a column make this split, how tall must it be, with how much reflux,
-      and what does that cost? The one idea: at a fixed specification the design is a curve of
-      reflux against stages, the cost has a minimum along it, and the shortcut formulas are
-      trusted only where an ideal control mixture agrees. The first number: a 30 % ethanol feed
-      with 85 % ethanol asked at the top and 1 % ethanol left in the bottoms sends the fraction
+      The question: can a column make this split, with how many equilibrium stages and how much
+      reflux (the liquid sent back to the top, as a multiple of the product drawn off), and at
+      what cost? The one idea: at a fixed specification the design is a curve of reflux against
+      stages, the cost has a minimum along it, and the shortcut formulas (step 4) are trusted
+      only where an ideal control mixture agrees. The first number: a feed F of 30 % ethanol,
+      with 85 % ethanol asked in the distillate D and 1 % left in the bottoms, sends
       D/F = {f(leverD(FEED.ew.z, 0.85, 1 - systemRecord("ew").spec.xB), 3)} of the feed to the
-      distillate, and the shortcut, which would need only {f(limitGap("ew")!.fugRmin, 2)} as its
-      minimum reflux, is short by a factor of {f(limitGap("ew")!.rRatio, 2)} against the engine.
+      distillate (the lever rule of step 1, (0.30 - 0.01) / (0.85 - 0.01)); the shortcut would
+      need only {f(limitGap("ew")!.fugRmin, 2)} as its minimum reflux (the least any column needs,
+      with unlimited stages), short by a factor of {f(limitGap("ew")!.rRatio, 2)} against the
+      engine's rigorous column (step 2).
     </>
   );
 
@@ -510,10 +513,15 @@ export function ColumnDesignTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "Designing a column for a real mixture",
     lead,
-    question: "Four questions in the order a design meets them: can it be done, how many stages "
-      + "against how much reflux, what is the cheapest of those, and how far to trust the "
-      + "shortcut that gave the first guess. The ideal mixture stays beside the real one as "
-      + "the control.",
+    question: "A column that separates ethanol from water costs money twice: a tall shell with "
+      + "many trays to build, and steam in the reboiler every hour it runs. With too few stages "
+      + "the product misses its purity unless more reflux, the liquid returned to the top, is "
+      + "sent; with too many you pay for trays that save little energy. One expects a purer "
+      + "product to need only a bigger column, yet for ethanol and water, at one composition, "
+      + "no stages and no reflux go further. So four questions follow, in the order a design "
+      + "meets them: can the split be done, how many stages against how much reflux, which is "
+      + "cheapest, and how far the shortcut formulas can be trusted. An ideal mixture stays "
+      + "beside the real one as the control.",
     steps: COLUMN_DESIGN_STEPS, quiz: COLUMN_DESIGN_QUIZ, limits: COLUMN_DESIGN_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],
