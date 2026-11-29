@@ -1,0 +1,2 @@
+unit,in_kg_per_h,out_kg_per_h,diff_kg_per_h,closure_pct,byConstruction
+flashAdiab,648.7634,648.7634,-0.0000,100.0000,

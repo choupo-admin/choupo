@@ -19998,6 +19998,22 @@ activity pairs are calorimetrically fitted).  The units \code{adiabaticFlash},
 searches; the turbine's is over a single-phase vapour and cannot land inside
 the dome.
 
+\emph{A stall near a bubble point.}  Where the vapour fraction of a mixture
+leaves $0$, $H(T)$ is continuous but its slope jumps from the liquid's
+$C_P$ (about $75$\,J\,mol$^{-1}$\,K$^{-1}$ for water) to the latent-heat
+scale, of order $10^{7}$\,J\,mol$^{-1}$\,K$^{-1}$, and the bracketed Newton
+in $T$ can end in steps of $10^{-10}$\,K with the residual stuck above the
+tolerance.  \emph{Only after} Newton has failed to meet it with its steps already below $10^{-6}$\,K (a stall, not a budget declared too small), the search
+bisects the sign-change bracket it already holds, until the residual meets the
+tolerance or the bracket is $10^{-9}$\,K wide.  At that floor the midpoint is
+accepted only if $|r|\le|\mathrm{d}\Phi/\mathrm{d}T|\,\Delta T$ (the
+residual is the steepness times the bracket width, not a missing root) and
+then as a named warning; otherwise the flash is refused as before.  Every
+path that converged by Newton is unchanged, and the rescue announces itself
+(solver advisory ``specifiedFlash bubble-point stall'').  Witness:
+\code{tutorials/steady/flash/adiabaticFlash07\_bubble\_point\_stall}.
+Implemented in \code{flashState::specifiedFlash}.
+
 \emph{Edges of the search.}  The search window is first cut to the
 temperature domain of the package (IAPWS-IF97 water: $273.15$--$1073.15$\,K),
 so no trial state is priced where the package refuses; a root that falls

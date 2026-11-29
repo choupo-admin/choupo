@@ -1,0 +1,9 @@
+unit,H_in_kW,H_out_kW,dH_kW,energy_items_kW,energy_closure_pct,reference,raw_imbalance_kW,boundary_step_kW,remaining_kW,adjusted_closure_pct,boundary,byConstruction
+flashAdiab,-2807.9335,-2807.9335,0.0000,0.0000,,elements,0.0000,0.0000,0.0000,,none,
+
+# model-boundary ledger (H is the conserved truth; T is the model-dependent readout)
+unit,status,upstream_world,downstream_world,rule,sign,units,magnitude,raw_imbalance_kW,boundary_step_kW,remaining_kW,norm_residual,criterion,per_stream_step_kW,reason
+flashAdiab,none,formulation:gammaPhi|liquid:ideal|vapour:idealGas,<none declared>,no model boundary declared for this unit,0,kW,0.0000,0.0000,0.0000,0.0000,0.000000e+00,,,
+
+# declared energy items (kW)
+unit,item,value
