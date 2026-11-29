@@ -31,6 +31,7 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "solver/NewtonRaphson.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
+#include "unitOperations/flash/SpecifiedFlash.H"
 
 #include "core/Advisory.H"
 
@@ -299,7 +300,39 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
 
     scalar T_isen_warm = std::max(T_isen_guess0, 120.0);
 
+    //  A PURE-FLUID EXPANSION is resolved on the saturation plateau by the one
+    //  door (see DischargeResult): (P_out, S_in) for the isentropic discharge,
+    //  (P_out, H_out) for the real one.  Before, T(S) was Newton-searched on
+    //  the (T, P) surface, which has no state on the plateau: a wet exhaust
+    //  (every condensing steam turbine) drove the search below the IF97 box.
+    bool pureDoor = false;
+    if (expansion)
+    {
+        std::size_t dom = 0;
+        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom]) dom = i;
+        pureDoor = thermo.hasPureFluid(dom)
+                && ThermoPackage::isEffectivelyPure(y, dom);
+    }
+    auto doorState = [&](flashState::SpecPair pair, scalar P_out, scalar target,
+                         scalar seedT)
+    {
+        flashState::FlashSpecification spec;
+        spec.pair   = pair;
+        spec.P      = P_out;
+        spec.target = target;
+        spec.seed   = seedT;
+        return flashState::specifiedFlash(thermo, y, spec, 0,
+                                          /*wantS=*/true);
+    };
+
     auto outerResidual = [&](scalar P_out) {
+        if (pureDoor)
+        {
+            const auto st = doorState(flashState::SpecPair::PS, P_out, s_in,
+                                      T_isen_warm);
+            T_isen_warm = st.T;
+            return st.H - h_out_isen_target;
+        }
         T_isen_warm = solveT_for_S(thermo, s_in, P_out, y, T_isen_warm);
         return outletH(thermo, T_isen_warm, P_out, y) - h_out_isen_target;
     };
@@ -350,6 +383,26 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     if (!r.converged) return res;     // converged stays false
 
     res.P_out      = r.x;
+    if (pureDoor)
+    {
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        //  A fully liquid discharge is outside the model, refused by name.
+        if (iso.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", iso.T, res.P_out, "isentropic");
+        if (rl.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", rl.T, res.P_out, "real");
+        res.T_out_isen    = iso.T;
+        res.T_out         = rl.T;
+        res.vf            = rl.vaporFraction;
+        res.wet           = rl.vaporFraction < 1.0 - 1.0e-12;
+        res.s_out         = rl.S;
+        res.pureFluidState = true;
+        res.converged     = true;
+        return res;
+    }
     //  T_isen_warm holds the root at the LAST pressure the outer Newton
     //  evaluated, which is a finite-difference neighbour of P_out (the
     //  derivative's P +- dP), not P_out itself: published as is it satisfied

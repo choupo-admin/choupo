@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1969,
+  "cases": 1970,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -29874,6 +29874,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/rankine03_wet_exhaust": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33423,6 +33437,7 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
@@ -34381,6 +34396,7 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
@@ -37034,6 +37050,7 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",

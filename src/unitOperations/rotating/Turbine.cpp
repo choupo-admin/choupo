@@ -115,7 +115,8 @@ int Turbine::solve(const DictPtr& dict,
     recordResidual(0.0);
 
     // ---- Diagnostics -----------------------------------------------------
-    const scalar s_out_real = rotating::outletS(thermo, T_out, P_out, y);
+    const scalar s_out_real = disc.pureFluidState
+        ? disc.s_out : rotating::outletS(thermo, T_out, P_out, y);
     const scalar dS_gen     = s_out_real - s_in;
     const scalar ratio      = P_in / P_out;            // expansion ratio
     const scalar W_gen_kW   = -W_shaft / 1000.0;        // positive: generated
@@ -160,7 +161,17 @@ int Turbine::solve(const DictPtr& dict,
     //  C493: the discharge is resolved on its equilibrium state; a dry outlet
     //  keeps vf 1 (bit for bit), a condensing one is announced and published
     //  with its vapour fraction.
-    const auto outPh = rotating::outletPhase(thermo, T_out, P_out, y);
+    auto outPh = rotating::outletPhase(thermo, T_out, P_out, y);
+    if (disc.pureFluidState)
+    {
+        //  pure fluid: the discharge state is the door's, not (T, P)'s
+        outPh = rotating::OutletPhase();
+        outPh.vf        = disc.vf;
+        outPh.condenses = disc.wet;
+        scalar mw = 0.0;
+        for (std::size_t i = 0; i < n; ++i) mw += y[i] * thermo.comp(i).MW();
+        outPh.condMW    = mw;
+    }
     out.vf   = outPh.vf;
     if (outPh.condenses)
         rotating::announceCondensing("turbine",
