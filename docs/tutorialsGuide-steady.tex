@@ -2216,6 +2216,24 @@ Expected: T\_top \textasciitilde{} 383.8 K, T\_bottom \textasciitilde{} 559.7 K 
 \end{tutgolden}
 
 \clearpage
+\tutentry{column25\_near\_singular\_spec\_refusal}{tutorials/steady/distillation/column25\_near\_singular\_spec\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A near-singular specification (distillate rate = the light key fed) that the column run names and refuses (toluene / n-hexadecane)}
+\begin{tutnarrative}
+column22's split (toluene from n-hexadecane, 100 kmol/h, 50/50, 1 atm, `model simultaneous;`) on 12 stages at reflux 3, with the DISTILLATE RATE DECLARED EQUAL TO THE TOLUENE FED (50 kmol/h).
+
+Pedagogical point: A SPECIFICATION CAN BE NEAR-SINGULAR, AND THE RUN NAMES IT. With D = F(toluene) and a relative volatility near 270 both products are nearly pure; the key recoveries sit on the boundary of the feasible set and the position of the composition front is fixed only by trace impurities, so the Newton has no direction to follow. The run stops, exit non-zero, and the failure diagnosis (Theory Guide `sec:column-near-singular`) says which specification pair does it, why, and what to declare instead: a distillate rate a few percent away from the key feed (D = 45 kmol/h converges), or a purity or recovery specification. `.expect-refusal` pins the printed text.
+
+\end{tutnarrative}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

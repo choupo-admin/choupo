@@ -35070,6 +35070,27 @@ difference at a relative step of $10^{-6}$ is good to about $10^{-9}$), above
 which the direction of the Newton step is not meaningful.  The analysis is
 dense, $O(n^3)$, and is skipped past 1500 unknowns (the run says so).
 
+\paragraph{(A2) A near-singular specification.}\label{sec:column-near-singular}
+A column can be asked for something feasible and yet leave its profile almost
+undetermined.  Let $F_i$ be the feed of component $i$ and $D$, $B=F-D$ the
+declared rates.  If $|D-F_i|\le 0.05\,F_i$ (or $|B-F_i|\le 0.05\,F_i$) and
+both products are meant to be nearly pure, the recoveries of the two key
+components are pinned at the boundary of the feasible set ($D=F_i$ puts the whole of
+$i$ overhead and the rest below), the position of the composition front is
+fixed only by trace impurities, and the stage equations lose the direction a
+Newton step needs.  Measured on twelve variants of a toluene / $n$-hexadecane
+column ($D$ = toluene fed, 10, 12 and 15 stages, reflux 0.5 to 3): all twelve
+fail, and three of them converge with no other change at $D=45$ instead of 50
+kmol/h.  The diagnosis reads only the \emph{declared} numbers (an unconverged
+iterate cannot testify to a purity), names the specification pair, the
+component whose feed the rate equals, and what to declare instead: a rate a
+few percent away from that feed, or a purity or recovery specification of a key
+component.  It is a \emph{named suspect}, printed first beside the verdict and never
+changing its letter: a hard but feasible column (50 stages, $R=60$, $D$ the
+benzene fed) sits in the same window.  The 5~\% window is a judgement, not a
+derived constant.  It moves no number and adds no solver rung; the column still stops not converged.
+Case: \code{column25\_near\_singular\_spec\_refusal}.
+
 \paragraph{(D) An implementation fault.}  A residual or a derivative that is
 not a finite number at the best iterate, an equation that contains none of the
 unknowns, or an unknown that appears in no equation, is a defect of the

@@ -41,6 +41,7 @@ namespace {
 
 constexpr std::size_t kMaxUnknownsAnalysed = 1500;   // the dense analysis is O(n^3)
 constexpr double      kIllConditioned      = 1.0e9;   // of the ROW-EQUILIBRATED Jacobian
+constexpr double      kNearKeyFeed         = 0.05;    // D or B within 5 % of one component's feed (A2)
 
 std::string num(double v, int digits = 4)
 {
@@ -396,6 +397,36 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
     if (f.reflux < 0.0)
     { specLines.push_back("the reflux ratio is " + num(f.reflux) + ": it cannot be negative"); specHard = true; }
 
+    //  (A2) a NEAR-SINGULAR specification (C184 closing slice): the declared D
+    //  (or B = F - D) lies within kNearKeyFeed of the feed of ONE component.  If
+    //  both products are also asked nearly pure, the key recoveries are pinned
+    //  at the boundary of the feasible set (D = F_light means the light key
+    //  leaves entirely overhead and the heavy key entirely below), the front's
+    //  position is fixed only by trace impurities, and the Newton has no
+    //  direction to follow.  Read from the DECLARED numbers only; it is reported
+    //  as a named suspect beside the verdict, never as the verdict's cause.
+    std::string nearLine;
+    if (!f.rateIsUnknown && !specHard && bottoms > 0.0 && f.feedComponent.size() == L.comp.size())
+    {
+        for (std::size_t i = 0; i < f.feedComponent.size() && nearLine.empty(); ++i)
+        {
+            const double Fi = f.feedComponent[i];
+            if (!(Fi > 0.0)) continue;
+            const bool dNear = std::fabs(f.distillate - Fi) <= kNearKeyFeed * Fi;
+            const bool bNear = std::fabs(bottoms - Fi) <= kNearKeyFeed * Fi;
+            if (!dNear && !bNear) continue;
+            nearLine = std::string("the specification pair (distillateRate = ") + num(f.distillate * 3600.0)
+                + " kmol/h, refluxRatio = " + num(f.reflux) + ") is NEAR-SINGULAR: "
+                + (dNear ? "the distillate rate" : "the bottoms rate (feed - distillate = " + num(bottoms * 3600.0) + " kmol/h)")
+                + " equals the " + L.comp[i] + " fed (" + num(Fi * 3600.0) + " kmol/h) to within "
+                + num(100.0 * kNearKeyFeed, 2) + " %, so if both products are meant to be nearly pure the key"
+                " recoveries are pinned at the boundary of the feasible set and the position of the composition"
+                " front is fixed only by trace impurities.  Declare a distillateRate a few percent away from the "
+                + L.comp[i] + " feed (for example " + num(0.9 * Fi * 3600.0) + " kmol/h), or specify a purity or recovery"
+                " of a key component instead of the rate";
+        }
+    }
+
     //  WHAT IS DELIBERATELY NOT READ HERE: the best iterate's component flows and
     //  stage flows.  A first version called the specification "probably infeasible"
     //  when the unconverged iterate had a negative distillate component or a dry
@@ -567,6 +598,11 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
         if (f.seedFailed)
             v.lines.push_back("the constant-molal-overflow seed had not converged either");
     }
+    //  (A2) is a NAMED SUSPECT, not a cause: a hard but feasible column (50 stages,
+    //  R = 60, D = the benzene fed) sits in the same window, so it never changes the
+    //  verdict's letter; it leads the lines, and the advisory quotes it first.
+    if (!nearLine.empty())
+        v.lines.insert(v.lines.begin(), nearLine);
     if (v.cause != Cause::infeasibleSpecification && !softLines.empty())
     {
         v.lines.push_back("notices from this solve about the column's components (extrapolating a narrow"
