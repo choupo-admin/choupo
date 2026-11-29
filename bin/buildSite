@@ -314,13 +314,24 @@ tools = doc.get("tools") or []
 if not tools:
     sys.exit(0)
 e = lambda s: html.escape(str(s or ""), quote=True)
-card = lambda t: ('<a class="edutool" href="%s" data-q="%s" target="_blank" rel="noopener">'
-                  '<h3>%s</h3><p class="edutool-blurb">%s</p><p class="edutool-teaches">%s</p>'
+#  THE LEVEL (C548), as the page's own script draws it: the registry's word on
+#  each card, and within a shelf introductory, core, advanced (stable, so the
+#  registry's order holds inside a level).  The card prints the one-line blurb;
+#  the long `teaches` text stays searchable in data-q.
+levels = doc.get("levels") or []
+level_ids = [l.get("id") for l in levels]
+rank = lambda t: level_ids.index(t.get("level")) if t.get("level") in level_ids else len(level_ids)
+by_level = lambda items: sorted(items, key=rank)
+level_label = lambda t: ('<span class="edutool-level" data-level="%s">%s</span>'
+                         % (e(t.get("level")), e(levels[rank(t)].get("label")))
+                         if rank(t) < len(levels) else "")
+card = lambda t: ('<a class="edutool" href="%s" data-q="%s" data-level="%s" target="_blank" rel="noopener">'
+                  '%s<h3>%s</h3><p class="edutool-blurb">%s</p>'
                   '<span class="edutool-go">Open in Choupo &rarr;</span></a>'
                   % (e(t.get("href")), e(" ".join(str(t.get(k) or "") for k in ("label", "blurb", "teaches")).lower()),
-                     e(t.get("label")), e(t.get("blurb")), e(t.get("teaches"))))
+                     e(t.get("level")), level_label(t), e(t.get("label")), e(t.get("blurb"))))
 discs = doc.get("disciplines") or []
-shelved = [(d, [t for t in tools if t.get("discipline") == d]) for d in discs]
+shelved = [(d, by_level([t for t in tools if t.get("discipline") == d])) for d in discs]
 shelved = [(d, items) for d, items in shelved if items]
 off = [t for t in tools if t.get("discipline") not in discs]
 if shelved and not off:
@@ -329,7 +340,7 @@ if shelved and not off:
                    % (e(d), len(items), "".join(map(card, items)))
                    for d, items in shelved)
 else:
-    body = '<div class="edutool-cards">%s</div>' % "".join(map(card, tools))
+    body = '<div class="edutool-cards">%s</div>' % "".join(map(card, by_level(tools)))
 src = open(page, encoding="utf-8").read()
 hook = '<p class="edutool-msg" id="edutoolsLoading">Loading the EduTools…</p>'
 if hook in src:
