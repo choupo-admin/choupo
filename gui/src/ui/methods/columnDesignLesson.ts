@@ -55,26 +55,30 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Feasibility first: what can a simple column make from this feed?",
-    body: "Before any stage is counted, ask which products are possible at all. "
-      + "A simple column takes one feed and makes two products, the distillate off "
-      + "the top and the bottoms from the base, and a split is specified on two "
-      + "key components: the light key, the more volatile of the pair whose split "
-      + "matters, and the heavy key, the other. A mass balance fixes how much of "
-      + "each product: the feed, the distillate and the bottoms lie on one straight "
-      + "line, and the amounts are the lever rule. What the balance cannot say is "
-      + "whether the products are reachable, and that is a property of the mixture. "
-      + "Boiling carves the composition space into regions, and the lines that "
-      + "divide them are distillation boundaries a column cannot cross at fixed "
+    body: "Before counting stages, ask whether the products are possible at all. A "
+      + "simple column takes one feed and makes two products, the distillate off "
+      + "the top and the bottoms from the base. A split is specified on two key "
+      + "components: the light key, the more volatile of the pair whose split "
+      + "matters, and the heavy key, the other.\n\n"
+      + "A mass balance fixes how much of each product: the feed, the distillate "
+      + "and the bottoms lie on one straight line, and the amounts are the lever "
+      + "rule below. What the balance cannot say is whether the products are "
+      + "reachable, and that is a property of the mixture.\n\n"
+      + "Boiling carves composition space into regions, and the lines that divide "
+      + "them are distillation boundaries a column cannot cross at fixed "
       + "pressure. For two components the only boundary is an azeotrope: a "
       + "composition at which the vapour in equilibrium has the liquid's own "
-      + "composition (a relative volatility of one), so no stage changes it any "
-      + "more. A distillate beyond it is a limit of the mixture and out of reach "
-      + "for any design. A mixture without an azeotrope is free of that limit, and "
-      + "every purity is reachable for a price in stages and reflux. The page "
-      + "puts the engine's own bubble curve (the temperature at which a liquid of "
-      + "composition x starts to boil) and dew curve (the temperature at which a "
-      + "vapour of composition y starts to condense) of both mixtures side by "
-      + "side, so the azeotrope can be seen as the place where the two curves touch.",
+      + "composition (a relative volatility of one, the ratio of the two "
+      + "K-values, so no stage changes it any more).\n\nA distillate beyond it is a "
+      + "limit of the mixture and out of reach for any design; a mixture without "
+      + "an azeotrope is free of that limit, and every purity is reachable for a "
+      + "price in stages and reflux.\n\n"
+      + "The page puts the engine's bubble curve (the temperature at which a "
+      + "liquid of composition x starts to boil) and dew curve (the temperature "
+      + "at which a vapour of composition y starts to condense) of both mixtures "
+      + "side by side: the azeotrope is where the two curves touch.\n\nReachable is "
+      + "not yet designed: many columns meet one specification, trading stages "
+      + "for reflux, and step 2 draws that trade.",
     formula: String.raw`\begin{aligned}
 F &= D + B\\
 F\,z &= D\,x_D + B\,x_B\\
@@ -106,27 +110,25 @@ F\,z &= D\,x_D + B\,x_B\\
   {
     n: 2,
     title: "Fix the specification, and let the engine find the reflux for every stage count",
-    body: "A design is a point on a curve, not a number. Hold the specification "
-      + "fixed, both key purities, and ask for each integer stage count N the "
-      + "reflux ratio R at which the column meets it. An equilibrium stage is a "
-      + "tray from which vapour and liquid leave in equilibrium, and the reflux "
-      + "ratio is the liquid returned to the top divided by the distillate drawn "
-      + "off. Two things are unknown (the reflux R and the distillate rate D) and "
-      + "two things are specified (x_D and x_B), so the engine's designSpec, its "
-      + "outer driver that adjusts named unknowns until named results hit their "
-      + "targets, solves two equations in two unknowns with a Newton iteration "
-      + "(repeated linearisation) on the whole column, once per N "
-      + "(DesignSpec.cpp:375). The purities it matches are the column's own "
-      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:661-662). Every "
-      + "point on the curve is therefore on specification, which is what makes the "
-      + "curve a design tool: moving along it trades stages against reflux and "
-      + "nothing else. Its two asymptotes are the two limits of the column. With "
-      + "very many stages the reflux falls to a floor, the minimum reflux R_min, "
-      + "where a pinch forms (a region where the compositions stop changing from "
-      + "stage to stage, so extra stages stop helping); with a very large reflux "
-      + "the stage count falls to a floor, the minimum stages N_min, where the "
-      + "column is at total reflux (all the overhead returned) and makes no "
-      + "product. No column can lie below either.",
+    body: "A taller column needs less reflux, so a design is a point on a curve, "
+      + "not a number. Hold the specification fixed, both key purities, and ask "
+      + "for each integer stage count N the reflux ratio R at which the column "
+      + "meets it. An equilibrium stage is a tray from which vapour and liquid "
+      + "leave in equilibrium, and the reflux ratio is the liquid returned to the "
+      + "top divided by the distillate drawn off.\n\n"
+      + "Two things are unknown (R and the distillate rate D) and two are "
+      + "specified (x_D and x_B), so the engine's designSpec, its outer driver "
+      + "that adjusts named unknowns until named results hit their targets, "
+      + "solves two equations in two unknowns on the whole column, once per N "
+      + "(Limits). Every point on the curve is therefore on specification, which "
+      + "is what makes it a design tool: moving along it trades stages against "
+      + "reflux and nothing else.\n\n"
+      + "The curve has two limits. With very many stages the reflux falls to a "
+      + "floor, the minimum reflux R_min, where a pinch forms (a region where the "
+      + "compositions stop changing from stage to stage, so extra stages stop "
+      + "helping).\n\nWith a very large reflux the stage count falls to a floor, the "
+      + "minimum stages N_min, where the column is at total reflux (all the "
+      + "overhead returned) and makes no product. No column can lie below either.",
     formula: String.raw`\begin{aligned}
 g(R, D;\, N) &= \begin{pmatrix} x_D(R, D;\, N) - x_D^{*} \\ x_B(R, D;\, N) - x_B^{*} \end{pmatrix} = 0\\[8pt]
 R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrightarrow \infty \quad (N \to N_\mathrm{min})
@@ -158,27 +160,23 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
   {
     n: 3,
     title: "The cost optimum: stages cost capital, reflux costs energy",
-    body: "On the curve every point meets the specification, so the choice between "
-      + "them is economic. Moving up the curve to more stages makes a taller, "
-      + "dearer shell and more trays, but lowers the reflux, so the reboiler and "
-      + "the condenser shrink and the energy bill falls. The vapour traffic falls "
-      + "with the reflux too, and so does the tower's diameter: the table under the design curve "
-      + "prints it. The annual cost is the sum of those two terms, and a sum of "
-      + "a rising term and a falling one has a minimum. The capital is the "
-      + "engine's own: the column is sized by its tray hydraulics (the diameter "
-      + "that keeps the busiest tray at the fraction of flooding it is given, "
-      + "flooding being the vapour velocity at which liquid can no longer flow "
-      + "down and the tray stops working) and costed item by item by the Turton "
-      + "bare-module method (a published correlation from equipment size and "
-      + "material to installed cost) for the shell, the trays, the condenser, the "
-      + "reboiler and the reflux drum. The reboiler's duty is the column's "
-      + "published Q_reboiler_kW (DistillationColumn.cpp:5148). The page adds two "
+    body: "Every point on the curve meets the specification, so the choice between "
+      + "them is economic. More stages make a taller, dearer shell and more "
+      + "trays, but lower the reflux, so the reboiler and the condenser shrink "
+      + "and the energy bill falls. The vapour traffic falls with the reflux too, "
+      + "and so does the tower's diameter: the table under the design curve "
+      + "prints it. The annual cost is the sum of those two terms, and a sum of a "
+      + "rising term and a falling one has a minimum.\n\n"
+      + "The capital is the engine's own: the tower is sized by its tray "
+      + "hydraulics and costed item by item for the shell, the trays, the "
+      + "condenser, the reboiler and the reflux drum (Limits). The page adds two "
       + "numbers it owns, a capital charge and the price of the heat, and both "
       + "are knobs: dearer energy moves the optimum to more stages and less "
-      + "reflux, and a dearer capital charge moves it back. The optimum is "
-      + "searched over the stage counts the engine was run at, a grid and not a "
-      + "root. Where textbooks put the optimum reflux, and how this page's "
-      + "compares, is under Limits and sources.",
+      + "reflux, and a dearer capital charge moves it back. The optimum is the "
+      + "cheapest of the stage counts the engine was run at.\n\n"
+      + "That answers the first three questions; step 4 tests the shortcut that "
+      + "would give them by hand. Where textbooks put the optimum reflux, and how "
+      + "this page's compares, is under Limits and sources.",
     formula: String.raw`C_A(N) = f_c\, C_\mathrm{inst}(N) \;+\; h\, p_E\, Q_\mathrm{reb}(N) \;+\; C_\mathrm{cool}(N)`,
     where: [
       { sym: "C_A", means: "Annualised cost of the column at N stages.", unit: "EUR/yr" },
@@ -203,27 +201,27 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
   {
     n: 4,
     title: "The shortcut as a control: it agrees near ideal and parts near the azeotrope",
-    body: "Three classical formulas give the two asymptotes and the curve between "
-      + "them in closed form: Fenske's for the minimum stages at total reflux, "
+    body: "Three classical formulas give the two limits and the curve between them "
+      + "in closed form: Fenske's for the minimum stages at total reflux, "
       + "Underwood's for the minimum reflux, and Gilliland's correlation for the "
       + "stage count in between. They take one relative volatility (the ratio of "
       + "the light key's K-value to the heavy key's, a measure of how easily the "
-      + "pair separates) frozen at the feed's bubble point "
-      + "(ShortcutColumn.cpp:136), and an empirical interpolation "
-      + "(ShortcutColumn.cpp:306). Run on the ideal benzene/toluene mixture, "
-      + "whose relative volatility barely changes down the column, they land on "
-      + "the rigorous curve's limits. Run on ethanol/water with the same method, "
-      + "the same kind of specification and the same engine, they take the "
-      + "volatility the feed sees, which is large, and the column they describe "
-      + "is far easier than the rigorous one, whose volatility collapses to one "
-      + "at the azeotrope. The two ratios below, rigorous over shortcut, are the "
-      + "size of that failure: close to one for the control, far from one for the "
-      + "real mixture, and growing as the distillate is asked closer to the "
-      + "azeotrope. A rigorous minimum reflux for a non-ideal mixture comes from "
-      + "the pinch in the rectifying section (the part above the feed) and, past "
-      + "an azeotrope, from a boundary value construction; that calculation is "
-      + "the next step for the engine, and until it exists the rigorous R_min on "
-      + "this page is bracketed by the curve itself.",
+      + "pair separates) frozen at the feed's bubble point, and an empirical "
+      + "interpolation.\n\n"
+      + "Run on the ideal benzene/toluene mixture, whose relative volatility "
+      + "barely changes down the column, they land on the rigorous curve's "
+      + "limits. Run on ethanol/water with the same method, the same kind of "
+      + "specification and the same engine, they take the volatility the feed "
+      + "sees, which is large, and the column they describe is far easier than "
+      + "the rigorous one, whose volatility collapses to one at the azeotrope.\n\n"
+      + "The two ratios below, rigorous over shortcut, are the size of that "
+      + "failure: close to one for the control, far from one for the real "
+      + "mixture, and growing as the distillate is asked closer to the "
+      + "azeotrope.\n\n"
+      + "That answers the last question: trust the shortcut where the volatility "
+      + "is nearly constant, not near an azeotrope. A rigorous minimum reflux for "
+      + "a non-ideal mixture is the engine's next step, so the rigorous floor "
+      + "here is the curve's own.",
     formula: String.raw`\rho_R = \frac{R^{\mathrm{rig}}(N_\mathrm{big})}{R_\mathrm{min}^{\mathrm{FUG}}}, \qquad
 \rho_N = \frac{N_\mathrm{min}^{\mathrm{rig}}}{N_\mathrm{min}^{\mathrm{FUG}}}`,
     where: [
@@ -252,6 +250,25 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
 ];
 
 export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: string }[] = [
+  {
+    id: "engine-details",
+    title: "How the engine finds and prices each point.",
+    body: "The designSpec solves the two equations in two unknowns with a Newton "
+      + "iteration (repeated linearisation) on the whole column, once per N "
+      + "(DesignSpec.cpp:375). The purities it matches are the column's own "
+      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:661-662). The "
+      + "tower is sized by its tray hydraulics: the diameter that keeps the "
+      + "busiest tray at the fraction of flooding it is given, flooding being "
+      + "the vapour velocity at which liquid can no longer flow down and the "
+      + "tray stops working. It is costed item by item by the Turton "
+      + "bare-module method (a published correlation from equipment size and "
+      + "material to installed cost). The reboiler's duty is the column's "
+      + "published Q_reboiler_kW (DistillationColumn.cpp:5148). The optimum "
+      + "is searched over the stage counts the engine was run at, a grid and "
+      + "not a root. The shortcut freezes its relative volatility at the "
+      + "feed's bubble point (ShortcutColumn.cpp:136) and interpolates with "
+      + "an empirical correlation (ShortcutColumn.cpp:306).",
+  },
   {
     id: "recorded-run",
     title: "A recorded run, not a live one.",

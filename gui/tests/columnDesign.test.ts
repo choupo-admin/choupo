@@ -249,9 +249,9 @@ describe("the lesson", () => {
     expect([...t.origins].sort()).toEqual(["assumption", "engine", "page", "reference"]);
     expect(t.theory).toBe("ch:column-design");
   });
-  it("has four steps, eight limits and a quiz that names its steps", () => {
+  it("has four steps, nine limits and a quiz that names its steps", () => {
     expect(COLUMN_DESIGN_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4]);
-    expect(COLUMN_DESIGN_LIMITS.length).toBe(8);
+    expect(COLUMN_DESIGN_LIMITS.length).toBe(9);
     for (const q of COLUMN_DESIGN_QUIZ) for (const n of q.steps)
       expect(COLUMN_DESIGN_STEPS.some((s) => s.n === n)).toBe(true);
   });
