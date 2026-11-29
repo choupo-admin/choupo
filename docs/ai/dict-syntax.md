@@ -1063,7 +1063,7 @@ distillationColumn            // the `simultaneous` MESH model
     pseudoTransient           // march to the steady state, then the Newton (C538 P1)
     {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
         maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional
-    }                         // absent: today's path, plus retry rung 2 when the ladder fails
+    }                         // absent: today's path, plus retry rung 2 when the ladder fails, then rung 3 (the same march to handOffTol x 1e-4, >= 3000 steps)
 }
 cstr                          // the multi-reaction CSTR
 {

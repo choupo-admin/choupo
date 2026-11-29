@@ -4661,7 +4661,41 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 evidenceFrozen = false;
                 retryNote.clear();
             }
-            else { opts = optsBefore; trialRefused.store(false); }
+            else
+            {
+                opts = optsBefore; trialRefused.store(false);
+                //  RETRY RUNG 3 (C538 Young): THE MARCH CARRIED TO A TIGHT HAND-OFF.  Rung 2 hands
+                //  the column to the steady Newton as soon as |F| falls under the default hand-off;
+                //  a column whose composition front must still travel many stages (a heteroazeotropic
+                //  dehydration: the entrainer's front is sharp and its inventory settles slowly) is
+                //  then inside that tolerance and far from the answer, and the Newton stalls on the
+                //  front.  The same march is therefore repeated to a hand-off ten thousand times
+                //  tighter with a longer step budget -- same equations, same finisher, announced --
+                //  and only after rung 2 has failed, so no converging column is touched.
+                const solver::PTOptions ptBefore = ptOpt;
+                ptOpt.handOffTol = ptBefore.handOffTol * 1.0e-4;
+                if (ptOpt.maxSteps < 3000) ptOpt.maxSteps = 3000;
+                const std::string ptTableBefore = ptTable;
+                ptTable = "the settings of rung 2 except handOffTol " + sciStr(ptOpt.handOffTol)
+                          + " and maxSteps " + std::to_string(ptOpt.maxSteps) + " (set by retry rung 3)";
+                std::cerr << "  [solver] column '" << dict->name() << "' (retry rung 3): the pseudo-transient"
+                             " march is repeated to a tight hand-off (|F| <= " << sciStr(ptOpt.handOffTol)
+                          << ", at most " << ptOpt.maxSteps << " steps) because the steady Newton stalled"
+                             " from the default hand-off\n";
+                try
+                {
+                    const solver::NDResult r4 = ptSolve(u0, "simultaneous, retry rung 3 (tight hand-off)", false);
+                    ptOpt = ptBefore;  ptTable = ptTableBefore;
+                    if (r4.converged)
+                    {
+                        res = r4;
+                        evidenceFrozen = false;
+                        retryNote.clear();
+                    }
+                    else { opts = optsBefore; trialRefused.store(false); }
+                }
+                catch (...) { ptOpt = ptBefore;  ptTable = ptTableBefore;  throw; }
+            }
         }
         catch (const std::exception& e)
         {

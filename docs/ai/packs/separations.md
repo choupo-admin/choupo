@@ -90,6 +90,7 @@ Refusals you will meet:
 - `distillateRate AND distillateRecovery are BOTH declared` (:1961).
 - `murphreeEfficiency is not implemented for method simultaneous` (:2235).
 - `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter.  `refluxRatio` beside a decanter is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
+- Dehydrating column with an entrainer and a decanter: `distillateRate` is the aqueous layer (it carries the feed water), the entrainer make-up equals its losses (more leaves in the product, less empties the column), the boil-up sits well above the minimum (R is a result and large: lever rule w = 1 - D/V), the feed enters a few stages below the top, the decanter runs warm (check the pair set for a spurious third liquid at the decanter T).  A declared `stageProfile` also seeds the decanter (layers and R from its top vapour); a default start that stalls is marched by retry rung 3, announced.
 - `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a stage liquid is in a miscibility gap (tm < -1e-3); exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`; a split condensate goes in the overhead decanter.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
 - unknown `model` word → lists the accepted words (:1261 region). Typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.

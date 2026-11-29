@@ -35226,15 +35226,39 @@ would publish two liquids as one.  A share of each layer refluxed
 (\texttt{reflux ( fOrg fAq )}) would leave a two-liquid distillate and is refused.  A condensate
 that is one liquid at $T_d$ is refused (nothing to decant).  A split of the \emph{stage}
 liquids, a decanter on a partial condenser, and Wang--Henke or rate-based columns are not
-built.  Measured limit (C538~B4b, Young's ethanol dehydration with benzene, ethanol/water/benzene
-on the NRTL records, $N$ 20--40, $D$ 1.6--3.4 kmol/h): the Newton started on the heterogeneous
-branch does not converge, and the continuation from the total-condenser column stops at
-$s\approx 2\times10^{-3}$, because the one-liquid column at the held reflux ratio has an overhead outside the
-gap and the heterogeneous solution is not connected to it by this path; no ethanol-dehydration case is shipped.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+built.  Measured (C538~B4b, then C538 Young): Young's ethanol dehydration with benzene was first tried
+at specifications that no column can meet (see the design paragraph below) and did not converge from
+any start; designed by the balances below and run on a privately fitted pair set it converges, from a
+declared profile in a few Newton iterations and from the default start through retry rung~3
+(\S\ref{sec:column-pseudo-transient}), every stage one liquid by the tangent-plane test.  No
+ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and those records were not examined at a decanter temperature (queued).  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
 and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
 checks only: the closure above, the lever rule recomputed from the published full-precision
 KPIs, mass, element and energy balances.
 \end{pitfall}
+
+\paragraph{Designing a dehydrating column with a whole-layer reflux (C538 Young).}
+With the whole organic layer refluxed the distillate \emph{is} the aqueous layer, and three balances
+fix the specifications before any Newton runs.  (i)~$D$ carries essentially all the feed water,
+$D\,x^{\mathrm{aq}}_{w}\approx F z_w$: a larger \texttt{distillateRate} only sends more alcohol out with
+the water, a smaller one leaves water in the product.  (ii)~The lever rule gives the organic fraction of
+the condensate, $w=1-D/V_{\mathrm{top}}$, so $R=w/(1-w)$ follows from the boil-up; the overhead is the
+heteroazeotrope only at the smallest vapour rate, and above it the overhead is drier, close to the
+organic branch of the binodal at $T_d$, and $R$ is large and sensitive.  (iii)~The entrainer make-up
+equals its losses, $D\,x^{\mathrm{aq}}_{e}+B\,x_{B,e}$: more than the aqueous layer carries leaves in the
+product, less empties the column of entrainer and the stripping section falls back onto the binary
+azeotrope (the make-up is an inventory control, not a free feed).  Water leaves the alcohol only on
+stages where the entrainer lifts its volatility above the stripping section's $L/V$, so such a column
+needs a boil-up well above the minimum (an organic reflux of several times the feed), an entrainer
+front that reaches the lower stages, and the feed a few stages below the top; at the minimum vapour
+rate the same feed has no solution with a dry product, whatever the solver.  The pair set must also be
+examined \emph{at the decanter temperature}: parameters fitted to tie lines at one temperature can carry
+a spurious three-liquid region at another, where a two-liquid decanter has no unique answer and the
+Newton's decanter rows jump between two splits; decanting warm, a few kelvin under the head
+temperature, as the historical plants did, avoids it.  A declared \texttt{stageProfile} seeds the
+decanter as well: the declared top stage's own vapour is condensed at $T_d$ and, when it is two
+liquids, its layers and its lever-rule $R$ start the decanter's unknowns (announced), so the profile
+and the reflux ratio it implies enter the Newton together.
 
 \subsection{A starting profile from the package's own equilibrium, and the retry that uses it}\label{sec:column-thermo-seed}
 
@@ -35383,7 +35407,14 @@ every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
 \paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
 and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
 case declared a \code{stageProfile}, which the retry never overrides), the march
-runs from the default seed and, if it converges, its answer is published; (ii)
+runs from the default seed and, if it converges, its answer is published; when
+the steady Newton stalls from that hand-off, \emph{retry rung 3} repeats the same
+march to a hand-off $10^{4}$ times tighter (\code{handOffTol}$\times10^{-4}$, at
+least 3000 steps) before the Newton runs again, announced by name: a column whose
+composition front must still travel many stages (the entrainer front of a
+heteroazeotropic dehydration, whose inventory settles slowly) is inside the default
+hand-off long before it is near its answer, and a Newton started there stalls on
+the front; (ii)
 on request, \code{pseudoTransient \{ ... \}} in the column's block of
 \code{system/solverDict} makes it the first attempt.  The block takes nine
 keys, all defaulted and all printed with ``default'' or ``declared'':
@@ -35486,8 +35517,9 @@ stage pinned at $\beta\in\{0,1\}$ or misses an unstable stage is re-tested and r
 failed solve are named.  Limits, measured: with a whole-organic-layer reflux the stage liquids of a
 butanol or benzene column are one liquid (the gap lies on the aqueous side), so the combination is
 exercised on its acceptance and its unmoved numbers (\texttt{column26}), not on a split stage;
-the ethanol--water--benzene dehydration column does not converge from these starts (its
-residual stalls near $10^{-2}$ of the feed; the stripping section stays on the ethanol--water pinch).
+the ethanol--water--benzene dehydration column did not converge at its first specifications,
+which were infeasible by balance (Section~\ref{sec:column-decanter}, design paragraph); designed by those
+balances it converges with every stage one liquid, so it does not exercise a split stage either.
 
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the
