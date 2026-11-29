@@ -5815,6 +5815,11 @@ accepts today, and that is a policy call.
 > decanter, side draws) are real units, later increments.  Architecture item: parallel readers, a Fable design, an
 > independent review, then short slices.  The designSpec failure at 3x-4x scale goes to C538 P1's retry rung first.
 
+> **C541. THE CALIBRATION DATA BESIDE THE MODEL, ON REQUEST (Vitor, 2026-11-29).**  A process case's dictionary may ask
+> (postDict, only when the user writes it) to draw the measured datasets that calibrated a thermophysical model it uses
+> (e.g. the NRTL pair of a column: T-x-y/x-y points from the case's constant/experiments, the model curve, the deviation),
+> as a figure and table in the reports and the GUI.  The props-case piece exists (evidence01_methanol_water_points).
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
