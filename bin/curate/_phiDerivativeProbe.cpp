@@ -48,6 +48,7 @@ Description
 #include "thermo/Component.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "thermo/equationOfState/EquationOfState.H"
+#include "thermo/equationOfState/PCSAFT.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 
@@ -81,14 +82,21 @@ struct Model
     std::vector<std::string> comps;
     std::string dict;
     double Tlo, Thi;
+    bool pcsaft = false;
 };
 
 struct Worst
 {
     double dx = 0, dT = 0, dP = 0, gd = 0, sym = 0, euler = 0, pid = 0, tid = 0,
-           defvs = 0;
+           defvs = 0, lnphiVs = 0;
     int states = 0, skipped = 0, pseudo = 0, identityStates = 0;
 };
+
+//  PC-SAFT arm: the engine's numeric ln phi (a finite difference of a_res) is
+//  noise-limited near 1e-6, so the finite-difference arm differences the
+//  ANALYTIC first derivative (PCSAFT::lnPhiAnalytic) instead, and a separate
+//  row holds that first derivative to the engine's ln phi.  Null for cubics.
+const PCSAFT* gAnalytic = nullptr;
 
 //  ln phi of the engine at (T, P, x), x normalised here (degree-0 form).
 Vec lnphi(const EquationOfState& e, bool liq, double T, double P, Vec x)
@@ -96,6 +104,7 @@ Vec lnphi(const EquationOfState& e, bool liq, double T, double P, Vec x)
     double s = 0;
     for (double v : x) s += v;
     for (double& v : x) v /= s;
+    if (gAnalytic) return gAnalytic->lnPhiAnalytic(T, P, x, liq);
     const Vec f = liq ? e.phiLiquid(T, P, x) : e.phi(T, P, x);
     Vec l(x.size());
     for (std::size_t i = 0; i < x.size(); ++i) l[i] = std::log(f[i]);
@@ -195,7 +204,7 @@ double relErr(const Vec& a, const Vec& b, double sa = 1.0)
 }
 
 //  One state, one root: update the worst-case record.
-void checkState(const EquationOfState& e, bool liq, double T, double P,
+void checkStateImpl(const EquationOfState& e, bool liq, double T, double P,
                 const Vec& x, Worst& w, bool compareDefault)
 {
     const std::size_t n = x.size();
@@ -211,6 +220,14 @@ void checkState(const EquationOfState& e, bool liq, double T, double P,
     ++w.states;
     if (pseudo) ++w.pseudo;
 
+    //  PC-SAFT: the analytic first derivative against the engine's numeric ln phi.
+    if (gAnalytic)
+    {
+        const Vec fa = gAnalytic->lnPhiAnalytic(T, P, x, liq);
+        const Vec f = liq ? e.phiLiquid(T, P, x) : e.phi(T, P, x);
+        for (std::size_t i = 0; i < n; ++i)
+            w.lnphiVs = std::max(w.lnphiVs, std::fabs(fa[i] - std::log(f[i])));
+    }
     //  (a) analytic against the engine's own finite difference.
     w.dx = std::max(w.dx, relErr(M, fd.M));
     Vec aT(n), fT(n), aP(n), fP(n);
@@ -223,7 +240,15 @@ void checkState(const EquationOfState& e, bool liq, double T, double P,
     w.dP = std::max(w.dP, relErr(aP, fP));
 
     //  base-class default (finite differences inside the model) against analytic.
-    if (compareDefault && !pseudo)
+    //  PC-SAFT: only on gas-like states (Z >= 0.7): the default differences the
+    //  engine's NUMERIC ln phi, whose noise (about 1e-6 in a liquid) over a step
+    //  of 1e-6 makes the default's liquid derivatives wrong by order one -- the
+    //  reason the override exists, reported by the gate and not judged.
+    double zGas = 1.0;
+    if (gAnalytic)
+        zGas = P * (liq ? e.molarVolumeLiquid(T, P, x) : e.molarVolume(T, P, x))
+             / (constant::R * T);
+    if (compareDefault && !pseudo && zGas >= 0.7)
     {
         Vec dM, ddT, ddP;
         e.EquationOfState::lnPhiDerivatives(T, P, x, liq, dM, ddT, ddP);
@@ -234,7 +259,9 @@ void checkState(const EquationOfState& e, bool liq, double T, double P,
 
     //  No identity holds on a pseudo-root (Z is not a root of the pressure
     //  equation): the finite-difference arm alone judges those states.
-    if (pseudo) return;
+    //  (a PC-SAFT pseudo-root is the other branch's density: still a root of
+    //  P(rho) = P, so the identities hold there and are checked.)
+    if (pseudo && !gAnalytic) return;
     ++w.identityStates;
     double scale = 1.0;
     for (double v : M) scale = std::max(scale, std::fabs(v));
@@ -267,13 +294,28 @@ void checkState(const EquationOfState& e, bool liq, double T, double P,
     w.tid = std::max(w.tid, std::fabs(T * sT + HR / RT) / std::max(1.0, std::fabs(HR / RT)));
 }
 
+//  A state the engine refuses (PC-SAFT outside its packing domain) is skipped
+//  and counted, never silently dropped.
+void checkState(const EquationOfState& e, bool liq, double T, double P,
+                const Vec& x, Worst& w, bool compareDefault)
+{
+    try
+    {
+        checkStateImpl(e, liq, T, P, x, w, compareDefault);
+    }
+    catch (const std::exception&)
+    {
+        ++w.skipped;
+    }
+}
+
 void printWorst(const std::string& tag, const Worst& w)
 {
     std::printf("RESULT %s states=%d skipped=%d pseudo=%d identityStates=%d dx=%.3e dT=%.3e "
                 "dP=%.3e gibbsDuhem=%.3e symmetry=%.3e euler=%.3e pIdentity=%.3e "
-                "tIdentity=%.3e defaultVsAnalytic=%.3e\n",
+                "tIdentity=%.3e defaultVsAnalytic=%.3e lnphiVsEngine=%.3e\n",
                 tag.c_str(), w.states, w.skipped, w.pseudo, w.identityStates, w.dx,
-                w.dT, w.dP, w.gd, w.sym, w.euler, w.pid, w.tid, w.defvs);
+                w.dT, w.dP, w.gd, w.sym, w.euler, w.pid, w.tid, w.defvs, w.lnphiVs);
 }
 } // namespace
 
@@ -300,13 +342,21 @@ int main(int argc, char** argv)
           "model PR; mixingRule vanDerWaalsOneFluid;" + kijHC, 250.0, 620.0 },
         { "PR+MathiasCopeman+translation", { "methanol", "water" },
           "model PR; alphaFunction MathiasCopeman; binaryInteractions ( { i methanol;"
-          " j water; kij -0.05; } );" + vtMC, 300.0, 620.0 } };
+          " j water; kij -0.05; } );" + vtMC, 300.0, 620.0 },
+        //  PC-SAFT hard chain + dispersion (non-associating components; the kij
+        //  are ILLUSTRATIVE: they exercise the pair sums, they are not data).
+        { "PC-SAFT", { "CH4", "propane", "nButane", "nHexane" },
+          "model PCSAFT; binaryInteractions ( { i CH4; j propane; kij 0.02; }"
+          " { i propane; j nHexane; kij 0.01; } { i CH4; j nHexane; kij 0.04; } );",
+          200.0, 560.0, true } };
 
     for (const auto& m : models)
     {
         std::vector<Component> comps;
         for (const auto& c : m.comps) comps.push_back(fromCatalogue(c));
         auto eos = EquationOfState::New(Dictionary::fromString(m.dict), comps);
+        gAnalytic = m.pcsaft ? dynamic_cast<const PCSAFT*>(eos.get()) : nullptr;
+        if (m.pcsaft && !gAnalytic) return 2;
         const std::size_t n = comps.size();
         std::mt19937_64 rng(seed);
         std::uniform_real_distribution<double> U(0.0, 1.0);
@@ -364,11 +414,12 @@ int main(int argc, char** argv)
             one.push_back(fromCatalogue(m.comps[0]));
             //  a single-component package carries no pair list and only its own shift
             std::string d1b = m.dict.substr(0, m.dict.find("model ") + 6);
-            d1b = "model " + std::string(m.name.compare(0, 3, "SRK") == 0 ? "SRK" : "PR") + ";";
+            d1b = "model " + std::string(m.pcsaft ? "PCSAFT" : m.name.compare(0, 3, "SRK") == 0 ? "SRK" : "PR") + ";";
             if (m.name.find("MathiasCopeman") != std::string::npos)
                 d1b += " alphaFunction MathiasCopeman; volumeTranslation { model JhaveriYoungren;"
                        " components { " + m.comps[0] + " { s -0.05; source \"probe, illustrative\"; } } }";
             auto e1 = EquationOfState::New(Dictionary::fromString(d1b), one);
+            gAnalytic = m.pcsaft ? dynamic_cast<const PCSAFT*>(e1.get()) : nullptr;
             Worst w;
             rng.seed(seed + 211);
             for (int liq = 0; liq < 2; ++liq)

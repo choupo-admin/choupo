@@ -56,7 +56,16 @@ import gatekit  # noqa: E402
 
 SCAN_ROOTS = ("src/thermo/equationOfState", "bin/curate/_phiDerivativeProbe.cpp")
 LIMITS = {"dx": 1e-5, "dT": 1e-5, "dP": 1e-5, "gibbsDuhem": 1e-10, "symmetry": 1e-10,
-          "euler": 1e-10, "pIdentity": 1e-10, "tIdentity": 1e-8, "defaultVsAnalytic": 1e-4}
+          "euler": 1e-10, "pIdentity": 1e-10, "tIdentity": 1e-8, "defaultVsAnalytic": 1e-4,
+          "lnphiVsEngine": 1e-5}
+# PC-SAFT: the T identity is held against the engine's NUMERIC H^R (a finite
+# difference of a_res: 2e-6); the P identity against the engine's own density, a
+# root of a numerically differentiated pressure that is chaotic at its 1e-9 noise
+# floor (a perturbation of 1e-16 in x moves it), so 1e-8; and the base-class default,
+# which differences the engine's NUMERIC ln phi, is compared on gas-like states only
+# (Z >= 0.7: in a liquid its noise over a 1e-6 step is order one, measured 0.9, the
+# reason the override exists).
+LIMITS_PCSAFT = dict(LIMITS, tIdentity=2e-6, pIdentity=1e-8, defaultVsAnalytic=5e-2)
 N_STATES = 200
 SEED = 545
 
@@ -94,7 +103,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    models = ("SRK", "PR", "PR+MathiasCopeman+translation")
+    models = ("SRK", "PR", "PR+MathiasCopeman+translation", "PC-SAFT")
     wanted = [f"{m} {root_} random" for m in models for root_ in ("vapour", "liquid")]
     wanted += [f"{m} {e}" for m in models for e in ("x_i=0", "x_i=1e-10", "n=1")]
     for key in wanted:
@@ -103,16 +112,18 @@ def main():
     summary = {}
     for key, v in rows.items():
         tag = key.split()[0]
+        pc = tag == "PC-SAFT"
+        limits = LIMITS_PCSAFT if pc else LIMITS
         if key.endswith("random"):
             if v["states"] < 0.85 * N_STATES:
                 failures.append(f"{key}: only {v['states']:.0f} of {N_STATES} states compared "
                                 f"({v['skipped']:.0f} skipped at a root switch): the arm is thin")
-            if v["pseudo"] < 5 or v["identityStates"] < 50:
+            if (v["pseudo"] < 5 and not pc) or v["identityStates"] < 50:
                 failures.append(f"{key}: {v['pseudo']:.0f} pseudo-root and {v['identityStates']:.0f} identity "
                                 "states: the sample does not exercise both paths")
         elif v["states"] < 20:
             failures.append(f"{key}: only {v['states']:.0f} states compared")
-        bad = [f"{k} {v[k]:.2e} >= {LIMITS[k]:.0e}" for k in LIMITS if not v[k] < LIMITS[k]]
+        bad = [f"{k} {v[k]:.2e} >= {limits[k]:.0e}" for k in limits if not v[k] < limits[k]]
         if bad:
             failures.append(f"{key}: " + "; ".join(bad))
         w = summary.setdefault(tag, dict.fromkeys(LIMITS, 0.0))

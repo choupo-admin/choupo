@@ -12591,6 +12591,107 @@ known ones.  Pure-fluid witnesses:
 fractions and the closed-form oracle echoed at verbosity~3).
 \end{tutoriallink}
 
+\subsection{Analytic derivatives of $\ln\varphi$ for PC-SAFT}\label{sec:pcsaftPhiDerivatives}
+% Written 2026-11-29 against src/thermo/equationOfState/PCSAFT.cpp
+% (helmholtzDensity, lnPhiDerivatives, lnPhiAnalytic), EquationOfState.H and
+% DEV.md 4c C545 slice S3; the gate is bin/curate/check_phi_derivatives.py.
+
+The Newton solvers that consume $M_{ik}=N\,\partial\ln\varphi_i/\partial n_k$,
+$\partial\ln\varphi_i/\partial T$ and $\partial\ln\varphi_i/\partial P$ (the
+convention, the identities and the finite-difference default are those of
+Section~\ref{sec:cubicPhiDerivatives}) get them analytically from PC-SAFT for the
+hard chain and the dispersion term.  A package with an associating component keeps
+the finite-difference default (\code{hasAnalyticPhiDerivatives()} is false for it;
+Wertheim's term is a later slice).  \code{phi}, \code{Z} and \code{H\_residual} are
+not touched: no PC-SAFT case prints differently.
+
+\paragraph{The Helmholtz density.}  The natural variables of the model are the
+partial number densities $\rho_i=\rho x_i$, so write
+$\Phi(T,\rho_1,\dots,\rho_n)=\rho\,a^{res}/(NkT)$.  Then
+\begin{align}
+   \frac{\mu_i^{res}}{kT}&=\Phi_i\,,\qquad
+   \frac{P}{kT}=\rho-\Phi+\sum_j\rho_j\Phi_j\,,\qquad
+   \ln\varphi_i=\Phi_i-\ln Z,\quad Z=\frac{P}{\rho kT}\,,\label{eq:psd-mu}\\
+   p_j&=1+\sum_i\rho_i\Phi_{ij}\;\Bigl(=\tfrac1{kT}\tfrac{\partial P}{\partial\rho_j}\Bigr),\qquad
+   s=\sum_j x_jp_j\;\Bigl(=\tfrac1{kT}\bigl(\tfrac{\partial P}{\partial\rho}\bigr)_{x}\Bigr)\,,\label{eq:psd-p}
+\end{align}
+with subscripts on $\Phi$ the partial derivatives in $\rho_i$ and $T$.  The
+implicit density step at fixed $P$ is inside the three results
+\begin{align}
+   M_{ik}&=\rho\,\Phi_{ik}+1-\frac{p_ip_k}{s}\,,\label{eq:psd-M}\\
+   \frac{\partial\ln\varphi_i}{\partial P}&=\frac{p_i}{\rho kT\,s}-\frac1P\,,\label{eq:psd-P}\\
+   \frac{\partial\ln\varphi_i}{\partial T}&=\Phi_{iT}+\frac1T-\frac{p_i}{\rho kT\,s}\,P_T\,,\qquad
+   P_T=\frac PT+kT\Bigl(-\Phi_T+\sum_j\rho_j\Phi_{jT}\Bigr)\,.\label{eq:psd-T}
+\end{align}
+The derivation is $dP=kT\sum_jp_j\,d\rho_j+P_T\,dT=0$: it gives
+$(\partial\rho/\partial P)_{T,x}=1/(kT\,s)$ and
+$n\,(\partial\rho/\partial n_k)_{T,P}=\rho(1-p_k/s)$.  A state with $s\le0$ is
+on the spinodal side of the loop and is refused by name.  The density is the one
+\code{solveDensity} returns for the root asked; a pseudo-root (the other
+branch's density under the asked label) is still a root of $P(\rho)=P$, so the
+same formulas hold there.
+
+\paragraph{The structure that keeps the Hessian small.}  $\Phi$ depends on the
+$\rho_i$ only through seven scalars,
+$u=(\zeta_0,\zeta_1,\zeta_2,\zeta_3,\rho,A_1,A_2)$: the four moments
+$\zeta_k=\frac\pi6\sum_i\rho_im_id_i^k$ (linear in $\rho_i$), $\rho$, and the two
+dispersion sums $A_1=\sum_{ij}\rho_i\rho_jm_im_j(\varepsilon_{ij}/T)\sigma_{ij}^3$,
+$A_2$ with $(\varepsilon_{ij}/T)^2$ (quadratic), plus the chain sum.  With
+the kernel $\Psi(u)$,
+\begin{equation}
+   \Phi_i=\Psi_a\,u_{a,i}\,,\qquad
+   \Phi_{ij}=u_{a,i}\Psi_{ab}u_{b,j}+\Psi_a\,u_{a,ij}\,,\qquad
+   \Phi_{T}=\Psi_au_{a,T}\,,\qquad
+   \Phi_{iT}=u_{a,i}\Psi_{ab}u_{b,T}+\Psi_au_{a,iT}\,,
+   \label{eq:psd-kernel}
+\end{equation}
+so only one $7\times7$ kernel Hessian is formed, and every $\rho_i$-dependence
+is a rank-one or constant outer product (no tensor of rank four).
+The kernel is the hard sphere $\Psi_{hs}=\frac6\pi\bigl[3\zeta_1\zeta_2/(1-\zeta_3)
++\zeta_2^3/(\zeta_3(1-\zeta_3)^2)+(\zeta_2^3/\zeta_3^2-\zeta_0)\ln(1-\zeta_3)\bigr]$
+and the dispersion term
+$\Psi_{disp}=-2\pi A_1I_1(\eta,\bar m)-\pi A_2\,\bar m\,C_1I_2$, with
+$\eta=\zeta_3$ and $\bar m=(6/\pi)\zeta_0/\rho$ (the engine's
+$\rho a_{disp}$ carries $\bar m$, not $\rho\bar m$).  The integrals $I_1$, $I_2$
+and $C_1$ need their five partials up to second order in $(\eta,\bar m)$
+(the $\bar m$-derivatives of $a_n(\bar m)=a_{0n}+\frac{\bar m-1}{\bar m}a_{1n}
++\frac{\bar m-1}{\bar m}\frac{\bar m-2}{\bar m}a_{2n}$ are $a_n'=a_{1n}/\bar m^2
++a_{2n}(3/\bar m^2-4/\bar m^3)$ and
+$a_n''=-2a_{1n}/\bar m^3+a_{2n}(-6/\bar m^3+12/\bar m^4)$), a product rule, and a lift from
+$(\eta,\bar m)$ to $(\zeta_0,\zeta_3,\rho)$.  The hard-chain term
+$\sum_i\rho_i(1-m_i)\ln g_{ii}(\zeta_2,\zeta_3,d_i/2)$ is added per component, with the
+nine partials of $g_{hs}=1/(1-\zeta_3)+3t/(1-\zeta_3)^2+2t^2/(1-\zeta_3)^3$,
+$t=\delta\zeta_2$, in $(\zeta_2,\zeta_3,\delta)$; its Hessian carries the
+$\zeta_2\zeta_3$ cross term.
+
+\paragraph{Why the gate compares against the analytic first derivative.}
+The engine's own $\ln\varphi$ is a numerical derivative of $a^{res}$ at fixed
+volume minus $\ln Z_c$ with a numerical $Z_c$ (a difference of two numbers of
+order one when $Z\sim10^{-3}$): it is good to about $10^{-6}$ in a low-pressure
+liquid.  A finite difference of that over a step of $10^{-5}$ is noise.  The gate
+(\code{bin/curate/check\_phi\_derivatives.py}) therefore differences the analytic
+first derivative $\Phi_i-\ln Z$ (the density polished on the analytic pressure, so
+it is smooth in $T,P,x$), holds the analytic second derivatives to that at
+$10^{-5}$ (measured $10^{-8}$ to $10^{-7}$ over 200 seeded states per root), and holds
+the analytic first derivative to the engine's $\ln\varphi$ at $10^{-5}$ (measured
+$7\times10^{-7}$ absolute).  The identities of Section~\ref{sec:cubicPhiDerivatives}
+hold at round-off ($10^{-14}$ for Gibbs--Duhem and symmetry) and
+$\sum_ix_i\partial\ln\varphi_i/\partial T=-H^R/(RT^2)$ against the engine's
+numerical $H^R$ at $2\times10^{-6}$ (measured $2\times10^{-9}$).  They are blind to a
+wrong kernel Hessian that respects homogeneity: the sabotages \emph{chainCross}
+(the $\zeta_2\zeta_3$ cross term dropped) and \emph{dispMixed} (the $A_1$--$\zeta$
+mixed block dropped) pass every identity and fail only the finite-difference arm
+by $0.3$ to $0.7$, which is why that arm cannot be dropped.  The base-class
+finite-difference default, which differences the noisy numerical $\ln\varphi$, agrees
+with the analytic result to $1.4\times10^{-2}$ in a gas and is wrong by order one in a
+liquid: the reason the override exists.
+
+\paragraph{Validity and source.}  Hard chain and dispersion of Gross and Sadowski
+(2001), as implemented in \code{PCSAFT::aRes}; no association, polar or ion
+term.  The $k_{ij}$ are constant in $T$.  The derivation is the standard
+residual-Helmholtz route (Michelsen and Mollerup, \emph{Thermodynamic Models:
+Fundamentals and Computational Aspects}, Ch.~2), written in partial densities.
+
 % ---------------------------------------------------------------------
 \section{Lee--Kesler--Pl\"ocker: corresponding states as an equation of state}\label{sec:lkp}
 % Written 2026-11-16 against src/thermo/equationOfState/LeeKeslerPloecker.{H,cpp}

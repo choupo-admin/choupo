@@ -774,4 +774,436 @@ scalar PCSAFT::polishDensity(scalar T, scalar P, const sVector& x, scalar rho,
     return rho;
 }
 
+// ---- ANALYTIC d ln phi (C545 slice S3) --------------------------------------
+//  Phi(T, r_i) = rho a_res/(NkT), r_i = rho x_i.  Phi depends on the r_i only
+//  through seven scalars u = (zeta0, zeta1, zeta2, zeta3, rho, A1, A2), each
+//  linear (zeta_k, rho) or quadratic (A1, A2) in r, plus the hard-chain sum;
+//  with the kernel Psi(u) the gradient and Hessian are
+//      Phi_i  = Psi_a u_a,i
+//      Phi_ij = u_a,i Psi_ab u_b,j + Psi_a u_a,ij
+//  (Theory Guide sec:pcsaftPhiDerivatives, equations P1-P3).
+namespace
+{
+//  g_hs(zeta2, zeta3, delta) of GS 10 and its partials (hard chain).
+struct GHs
+{
+    scalar g, g2, g3, gd, g22, g23, g33, g2d, g3d;
+};
+
+GHs gHs(scalar z2, scalar z3, scalar dl)
+{
+    const scalar om = 1.0 - z3;
+    const scalar t = dl * z2;
+    const scalar g = 1.0/om + 3.0*t/(om*om) + 2.0*t*t/(om*om*om);
+    const scalar gt  = 3.0/(om*om) + 4.0*t/(om*om*om);
+    const scalar gtt = 4.0/(om*om*om);
+    GHs o;
+    o.g   = g;
+    o.g3  = 1.0/(om*om) + 6.0*t/(om*om*om) + 6.0*t*t/(om*om*om*om);
+    o.g33 = 2.0/(om*om*om) + 18.0*t/(om*om*om*om)
+          + 24.0*t*t/(om*om*om*om*om);
+    const scalar gt3 = 6.0/(om*om*om) + 12.0*t/(om*om*om*om);
+    o.g2  = gt * dl;
+    o.gd  = gt * z2;
+    o.g22 = gtt * dl * dl;
+    o.g23 = gt3 * dl;
+    o.g2d = gtt * dl * z2 + gt;
+    o.g3d = gt3 * z2;
+    return o;
+}
+
+using Arr6 = std::array<scalar, 6>;      // (v, d_eta, d_m, d_eta_eta, d_eta_m, d_m_m)
+using Arr7 = std::array<scalar, 7>;
+
+Arr6 prodRule(const Arr6& a, const Arr6& b)
+{
+    return { a[0]*b[0], a[1]*b[0] + a[0]*b[1], a[2]*b[0] + a[0]*b[2],
+             a[3]*b[0] + 2.0*a[1]*b[1] + a[0]*b[3],
+             a[4]*b[0] + a[1]*b[2] + a[2]*b[1] + a[0]*b[4],
+             a[5]*b[0] + 2.0*a[2]*b[2] + a[0]*b[5] };
+}
+} // namespace
+
+void PCSAFT::helmholtzDensity(scalar T, const sVector& r, int order,
+                              HelmholtzDensity& out) const
+{
+    if (hasAssoc_)
+        throw std::runtime_error("PCSAFT: the analytic Helmholtz-density"
+            " derivatives cover hard chain + dispersion; an associating"
+            " package uses the finite-difference default (slice S4 adds"
+            " Wertheim)");
+    const std::size_t n = n_;
+    const scalar c6 = 6.0 / PI;
+
+    // segment diameters, d d/dT, and the zeta gradients (GS 4, 8)
+    sVector d(n), dp(n);
+    std::array<sVector, 4> Zi, ZiT;
+    for (int k = 0; k < 4; ++k) { Zi[k].assign(n, 0.0); ZiT[k].assign(n, 0.0); }
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar ex = std::exp(-3.0 * epsK_[i] / T);
+        d[i]  = sigma_[i] * (1.0 - 0.12 * ex);
+        dp[i] = -0.12 * sigma_[i] * ex * 3.0 * epsK_[i] / (T * T);
+        scalar dk = 1.0;                                  // d^k
+        for (int k = 0; k < 4; ++k)
+        {
+            Zi[k][i] = (PI / 6.0) * m_[i] * dk;
+            if (k > 0)
+                ZiT[k][i] = (PI / 6.0) * m_[i] * k * (dk / d[i]) * dp[i];
+            dk *= d[i];
+        }
+    }
+    std::array<scalar, 4> z{}, zT{};
+    scalar rho = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        rho += r[i];
+        for (int k = 0; k < 4; ++k) { z[k] += Zi[k][i]*r[i]; zT[k] += ZiT[k][i]*r[i]; }
+    }
+
+    // dispersion double sums: P1_ij = m_i m_j sigma_ij^3 eps_ij/T, P2 with (eps/T)^2
+    sVector P1(n*n), P2(n*n), A1i(n, 0.0), A2i(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const scalar sij = 0.5 * (sigma_[i] + sigma_[j]);
+            const scalar eij = std::sqrt(epsK_[i]*epsK_[j]) * (1.0 - kij_[i*n+j]);
+            const scalar mm = m_[i]*m_[j]*sij*sij*sij;
+            P1[i*n+j] = mm * eij / T;
+            P2[i*n+j] = mm * (eij / T) * (eij / T);
+            A1i[i] += 2.0 * P1[i*n+j] * r[j];
+            A2i[i] += 2.0 * P2[i*n+j] * r[j];
+        }
+    scalar A1 = 0.0, A2 = 0.0;
+    for (std::size_t i = 0; i < n; ++i) { A1 += 0.5*r[i]*A1i[i]; A2 += 0.5*r[i]*A2i[i]; }
+
+    const scalar z0 = z[0], z1 = z[1], z2 = z[2], z3 = z[3];
+    const scalar om = 1.0 - z3;
+    const scalar lo = std::log(om);
+
+    // ---- kernel Psi(u): gradient Pu (7) and Hessian Puu (7x7) ----
+    std::array<scalar, 7> Pu{};
+    std::array<Arr7, 7> Puu{};
+    for (auto& row : Puu) row.fill(0.0);
+
+    // (P1) hard sphere (6/pi) S(zeta)
+    const scalar S = 3.0*z1*z2/om + z2*z2*z2/(z3*om*om)
+                   + (z2*z2*z2/(z3*z3) - z0) * lo;
+    const scalar w1 = -1.0/(z3*z3*om*om) + 2.0/(z3*om*om*om);
+    const scalar w2 = 2.0/(z3*z3*z3*om*om) - 4.0/(z3*z3*om*om*om)
+                    + 6.0/(z3*om*om*om*om);
+    Pu[0] = c6 * (-lo);
+    Pu[1] = c6 * 3.0*z2/om;
+    Pu[2] = c6 * (3.0*z1/om + 3.0*z2*z2/(z3*om*om) + 3.0*z2*z2*lo/(z3*z3));
+    Pu[3] = c6 * (3.0*z1*z2/(om*om) + z2*z2*z2*w1
+                  - 2.0*z2*z2*z2*lo/(z3*z3*z3) - (z2*z2*z2/(z3*z3) - z0)/om);
+    if (order >= 2)
+    {
+        scalar H[4][4] = {};
+        H[0][3] = 1.0/om;
+        H[1][2] = 3.0/om;
+        H[1][3] = 3.0*z2/(om*om);
+        H[2][2] = 6.0*z2/(z3*om*om) + 6.0*z2*lo/(z3*z3);
+        H[2][3] = 3.0*z1/(om*om) + 3.0*z2*z2*w1
+                + 3.0*z2*z2*(-2.0*lo/(z3*z3*z3) - 1.0/(z3*z3*om));
+        H[3][3] = 6.0*z1*z2/(om*om*om) + z2*z2*z2*w2
+                + 6.0*z2*z2*z2*lo/(z3*z3*z3*z3)
+                + 4.0*z2*z2*z2/(z3*z3*z3*om) - (z2*z2*z2/(z3*z3) - z0)/(om*om);
+        for (int a = 0; a < 4; ++a)
+            for (int b = 0; b < 4; ++b)
+                Puu[a][b] += c6 * ((a <= b) ? H[a][b] : H[b][a]);
+    }
+
+    // (P2) dispersion -2 pi A1 I1(eta, mbar) - pi A2 mbar C1 I2
+    const scalar eta = z3;
+    const scalar mb = c6 * z0 / rho;
+    const scalar f1 = (mb - 1.0)/mb, f1p = 1.0/(mb*mb), f1pp = -2.0/(mb*mb*mb);
+    const scalar f2 = 1.0 - 3.0/mb + 2.0/(mb*mb);
+    const scalar f2p = 3.0/(mb*mb) - 4.0/(mb*mb*mb);
+    const scalar f2pp = -6.0/(mb*mb*mb) + 12.0/(mb*mb*mb*mb);
+    Arr7 e0{}, e1{}, e2{};
+    for (int k = 0; k < 7; ++k)
+    {
+        e0[k] = std::pow(eta, k);
+        e1[k] = (k >= 1) ? k * std::pow(eta, k - 1) : 0.0;
+        e2[k] = (k >= 2) ? k * (k - 1) * std::pow(eta, k - 2) : 0.0;
+    }
+    auto poly = [&](const std::array<scalar, 7>& c0, const std::array<scalar, 7>& c1,
+                    const std::array<scalar, 7>& c2) -> Arr6
+    {
+        Arr6 o{};
+        for (int k = 0; k < 7; ++k)
+        {
+            const scalar a   = c0[k] + f1*c1[k] + f2*c2[k];
+            const scalar ap  = f1p*c1[k] + f2p*c2[k];
+            const scalar app = f1pp*c1[k] + f2pp*c2[k];
+            o[0] += a*e0[k];   o[1] += a*e1[k];  o[2] += ap*e0[k];
+            o[3] += a*e2[k];   o[4] += ap*e1[k]; o[5] += app*e0[k];
+        }
+        return o;
+    };
+    const Arr6 I1 = poly(a0_, a1_, a2_);
+    const Arr6 I2 = poly(b0_, b1_, b2_);
+    const scalar om2 = om*om, om4 = om2*om2;
+    const scalar pn  = 8.0*eta - 2.0*eta*eta, pn1 = 8.0 - 4.0*eta, pn2 = -4.0;
+    const scalar pp  = pn/om4;
+    const scalar p1  = pn1/om4 + 4.0*pn/(om4*om);
+    const scalar p2  = pn2/om4 + 8.0*pn1/(om4*om) + 20.0*pn/(om4*om2);
+    const scalar qn  = 20.0*eta - 27.0*eta*eta + 12.0*eta*eta*eta - 2.0*eta*eta*eta*eta;
+    const scalar qn1 = 20.0 - 54.0*eta + 36.0*eta*eta - 8.0*eta*eta*eta;
+    const scalar qn2 = -54.0 + 72.0*eta - 24.0*eta*eta;
+    const scalar rr  = 2.0 - 3.0*eta + eta*eta, rr1 = -3.0 + 2.0*eta, rr2 = 2.0;
+    const scalar qq  = qn/(rr*rr);
+    const scalar q1  = qn1/(rr*rr) - 2.0*qn*rr1/(rr*rr*rr);
+    const scalar q2  = qn2/(rr*rr) - 4.0*qn1*rr1/(rr*rr*rr)
+                     - 2.0*qn*rr2/(rr*rr*rr) + 6.0*qn*rr1*rr1/(rr*rr*rr*rr);
+    const scalar D   = 1.0 + mb*pp + (1.0 - mb)*qq;
+    const scalar De  = mb*p1 + (1.0 - mb)*q1, Dm = pp - qq;
+    const scalar Dee = mb*p2 + (1.0 - mb)*q2, Dem = p1 - q1;
+    const Arr6 C = { 1.0/D, -De/(D*D), -Dm/(D*D),
+                     2.0*De*De/(D*D*D) - Dee/(D*D),
+                     2.0*De*Dm/(D*D*D) - Dem/(D*D),
+                     2.0*Dm*Dm/(D*D*D) };
+    const Arr6 K = prodRule(C, I2);
+    const Arr6 K2 = { mb*K[0], mb*K[1], K[0] + mb*K[2], mb*K[3],
+                      K[1] + mb*K[4], 2.0*K[2] + mb*K[5] };
+    // lift (eta, mbar) -> (zeta0, zeta3, rho): gradient and symmetric Hessian
+    auto lift = [&](const Arr6& G, std::array<scalar, 3>& g,
+                    scalar Hh[3][3])
+    {
+        const scalar m0 = c6/rho, mr = -mb/rho;
+        g = { G[2]*m0, G[1], G[2]*mr };
+        scalar h[3][3] = {};
+        h[0][0] = G[5]*m0*m0;
+        h[0][1] = G[4]*m0;
+        h[0][2] = G[5]*m0*mr - G[2]*c6/(rho*rho);
+        h[1][1] = G[3];
+        h[1][2] = G[4]*mr;
+        h[2][2] = G[5]*mr*mr + 2.0*G[2]*mb/(rho*rho);
+        for (int a = 0; a < 3; ++a)
+            for (int b = 0; b < 3; ++b)
+                Hh[a][b] = (a <= b) ? h[a][b] : h[b][a];
+    };
+    std::array<scalar, 3> g1, g2;
+    scalar H1[3][3], H2[3][3];
+    lift(I1, g1, H1);
+    lift(K2, g2, H2);
+    const int ix[3] = { 0, 3, 4 };
+    for (int a = 0; a < 3; ++a)
+        Pu[ix[a]] += -2.0*PI*A1*g1[a] - PI*A2*g2[a];
+    Pu[5] = -2.0*PI*I1[0];
+    Pu[6] = -PI*K2[0];
+    const scalar Psi = c6*S - 2.0*PI*A1*I1[0] - PI*A2*K2[0];
+
+    // gradients of u with respect to r_i
+    std::array<sVector, 7> Ui;
+    for (int k = 0; k < 4; ++k) Ui[k] = Zi[k];
+    Ui[4].assign(n, 1.0);
+    Ui[5] = A1i;
+    Ui[6] = A2i;
+
+    // (P3) hard chain: sum_i r_i (1 - m_i) ln g_ii(zeta2, zeta3, d_i/2)
+    sVector L(n), L2(n), L3(n), Ld(n), ci(n);
+    std::vector<GHs> gg(n);
+    scalar Phi = Psi;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        gg[i] = gHs(z2, z3, d[i]/2.0);
+        L[i]  = std::log(gg[i].g);
+        L2[i] = gg[i].g2/gg[i].g;
+        L3[i] = gg[i].g3/gg[i].g;
+        Ld[i] = gg[i].gd/gg[i].g;
+        ci[i] = r[i]*(1.0 - m_[i]);
+        Phi  += ci[i]*L[i];
+    }
+    scalar cL2 = 0.0, cL3 = 0.0;
+    for (std::size_t i = 0; i < n; ++i) { cL2 += ci[i]*L2[i]; cL3 += ci[i]*L3[i]; }
+    out.Phi = Phi;
+    out.Phi_i.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        scalar v = 0.0;
+        for (int a = 0; a < 7; ++a) v += Pu[a]*Ui[a][i];
+        out.Phi_i[i] = v + (1.0 - m_[i])*L[i] + cL2*Zi[2][i] + cL3*Zi[3][i];
+    }
+    if (order < 2) return;
+
+    // ---- second order: Phi_ij, Phi_T, Phi_iT ----
+    for (int a = 0; a < 3; ++a)
+        for (int b = 0; b < 3; ++b)
+            Puu[ix[a]][ix[b]] += -2.0*PI*A1*H1[a][b] - PI*A2*H2[a][b];
+    for (int a = 0; a < 3; ++a)
+    {
+        Puu[5][ix[a]] += -2.0*PI*g1[a];  Puu[ix[a]][5] += -2.0*PI*g1[a];
+        Puu[6][ix[a]] += -PI*g2[a];      Puu[ix[a]][6] += -PI*g2[a];
+    }
+    Arr7 UT{};
+    for (int k = 0; k < 4; ++k) UT[k] = zT[k];
+    UT[5] = -A1/T;  UT[6] = -2.0*A2/T;
+    std::array<sVector, 7> UiT;
+    for (int k = 0; k < 4; ++k) UiT[k] = ZiT[k];
+    for (int k = 4; k < 7; ++k) UiT[k].assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        UiT[5][i] = -A1i[i]/T;
+        UiT[6][i] = -2.0*A2i[i]/T;
+    }
+    // W[a][j] = sum_b Puu[a][b] Ui[b][j];  PuuUT[a] = sum_b Puu[a][b] UT[b]
+    std::array<sVector, 7> W;
+    Arr7 PuuUT{};
+    for (int a = 0; a < 7; ++a)
+    {
+        W[a].assign(n, 0.0);
+        for (int b = 0; b < 7; ++b)
+        {
+            PuuUT[a] += Puu[a][b]*UT[b];
+            for (std::size_t j = 0; j < n; ++j) W[a][j] += Puu[a][b]*Ui[b][j];
+        }
+    }
+    out.Phi_ij.assign(n*n, 0.0);
+    out.Phi_iT.assign(n, 0.0);
+    out.Phi_T = 0.0;
+    for (int a = 0; a < 7; ++a) out.Phi_T += Pu[a]*UT[a];
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            scalar v = 0.0;
+            for (int a = 0; a < 7; ++a) v += Ui[a][i]*W[a][j];
+            out.Phi_ij[i*n+j] = v + Pu[5]*2.0*P1[i*n+j] + Pu[6]*2.0*P2[i*n+j];
+        }
+        scalar v = 0.0;
+        for (int a = 0; a < 7; ++a) v += Ui[a][i]*PuuUT[a] + Pu[a]*UiT[a][i];
+        out.Phi_iT[i] = v;
+    }
+
+    // chain second derivatives, with c_i = r_i (1 - m_i)
+    sVector LT(n);
+    scalar cL22 = 0.0, cL23 = 0.0, cL33 = 0.0, cLT = 0.0;
+    scalar cA = 0.0, cB = 0.0;     // sums of the zeta2 / zeta3 rows of Phi_iT
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar g = gg[i].g;
+        const scalar L22 = gg[i].g22/g - L2[i]*L2[i];
+        const scalar L23 = gg[i].g23/g - L2[i]*L3[i];
+        const scalar L33 = gg[i].g33/g - L3[i]*L3[i];
+        const scalar L2d = gg[i].g2d/g - L2[i]*Ld[i];
+        const scalar L3d = gg[i].g3d/g - L3[i]*Ld[i];
+        const scalar dlt = dp[i]/2.0;
+        LT[i] = L2[i]*zT[2] + L3[i]*zT[3] + Ld[i]*dlt;   // dL_i/dT at fixed r
+        cL22 += ci[i]*L22;  cL23 += ci[i]*L23;  cL33 += ci[i]*L33;
+        cLT  += ci[i]*LT[i];
+        cA += ci[i]*(L22*zT[2] + L23*zT[3] + L2d*dlt);
+        cB += ci[i]*(L23*zT[2] + L33*zT[3] + L3d*dlt);
+    }
+    out.Phi_T += cLT;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar a2i = (1.0 - m_[i])*L2[i], a3i = (1.0 - m_[i])*L3[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const scalar a2j = (1.0 - m_[j])*L2[j], a3j = (1.0 - m_[j])*L3[j];
+            out.Phi_ij[i*n+j] += a2i*Zi[2][j] + Zi[2][i]*a2j
+                               + a3i*Zi[3][j] + Zi[3][i]*a3j
+                               + cL22*Zi[2][i]*Zi[2][j]
+                               + cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])
+                               + cL33*Zi[3][i]*Zi[3][j];
+        }
+        out.Phi_iT[i] += (1.0 - m_[i])*LT[i] + cA*Zi[2][i] + cL2*ZiT[2][i]
+                       + cB*Zi[3][i] + cL3*ZiT[3][i];
+    }
+}
+
+sVector PCSAFT::lnPhiAnalytic(scalar T, scalar P, const sVector& y,
+                              bool liquidRoot) const
+{
+    sVector x = y;
+    scalar sum = 0.0;
+    for (auto v : x) sum += v;
+    for (auto& v : x) v /= sum;                     // degree-0 form
+    scalar rho = solveDensity(T, P, x, liquidRoot);
+    //  Newton in ln rho on the ANALYTIC pressure P/kT = rho - Phi + sum r_j
+    //  Phi_j, from the engine's density (which is a root of a numerically
+    //  differentiated pressure, good to about 1e-8): the root becomes smooth in
+    //  (T, P, x), so a finite difference of this function is not root noise.
+    const scalar kT = constant::kB * T;
+    sVector r(n_);
+    HelmholtzDensity h;
+    for (int it = 0; it < 8; ++it)
+    {
+        for (std::size_t i = 0; i < n_; ++i) r[i] = rho * x[i];
+        helmholtzDensity(T, r, 2, h);
+        scalar Pk = rho - h.Phi, s = 0.0;
+        for (std::size_t j = 0; j < n_; ++j)
+        {
+            Pk += r[j] * h.Phi_i[j];
+            scalar pj = 1.0;
+            for (std::size_t i = 0; i < n_; ++i) pj += r[i] * h.Phi_ij[i*n_+j];
+            s += x[j] * pj;
+        }
+        const scalar g = std::log(Pk * kT / P);
+        const scalar dg = rho * kT * s / P;
+        if (!(dg > 0.0) || std::abs(g) < 1.0e-15) break;
+        rho *= std::exp(-g / dg);
+    }
+    for (std::size_t i = 0; i < n_; ++i) r[i] = rho * x[i];
+    helmholtzDensity(T, r, 1, h);
+    const scalar lnZ = std::log(P / (rho * constant::kB * T));
+    sVector out(n_);
+    for (std::size_t i = 0; i < n_; ++i) out[i] = h.Phi_i[i] - lnZ;
+    return out;
+}
+
+//  M_ik = rho Phi_ik + 1 - p_i p_k / s,  dlnphi_i/dP = p_i/(rho kT s) - 1/P,
+//  dlnphi_i/dT = Phi_iT + 1/T - [p_i/(rho kT s)] P_T, with
+//  p_j = 1 + sum_i r_i Phi_ij (= (1/kT) dP/dr_j), s = sum x_j p_j, and
+//  P_T = P/T + kT (-Phi_T + sum_j r_j Phi_jT)  (design P5-P7).
+void PCSAFT::lnPhiDerivatives(scalar T, scalar P, const sVector& y,
+                              bool liquidRoot, sVector& dlnphi_dn,
+                              sVector& dlnphi_dT, sVector& dlnphi_dP) const
+{
+    if (hasAssoc_)
+    {
+        EquationOfState::lnPhiDerivatives(T, P, y, liquidRoot, dlnphi_dn,
+                                          dlnphi_dT, dlnphi_dP);
+        return;
+    }
+    sVector x = y;
+    scalar sum = 0.0;
+    for (auto v : x) sum += v;
+    for (auto& v : x) v /= sum;                     // degree-0 form
+    const std::size_t n = n_;
+    const scalar rho = solveDensity(T, P, x, liquidRoot);
+    const scalar kT = constant::kB * T;
+    sVector r(n);
+    for (std::size_t i = 0; i < n; ++i) r[i] = rho * x[i];
+    HelmholtzDensity h;
+    helmholtzDensity(T, r, 2, h);
+
+    sVector p(n, 1.0);
+    scalar s = 0.0;
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        for (std::size_t i = 0; i < n; ++i) p[j] += r[i]*h.Phi_ij[i*n+j];
+        s += x[j]*p[j];
+    }
+    if (!(s > 0.0))
+        throw std::runtime_error("PCSAFT: lnPhiDerivatives at a state with"
+            " (dP/drho)_x <= 0 (an unstable density: the spinodal)");
+    dlnphi_dn.assign(n*n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t k = 0; k < n; ++k)
+            dlnphi_dn[i*n+k] = rho*h.Phi_ij[i*n+k] + 1.0 - p[i]*p[k]/s;
+    scalar PT = P / T - kT*h.Phi_T;
+    for (std::size_t j = 0; j < n; ++j) PT += kT*r[j]*h.Phi_iT[j];
+    dlnphi_dT.assign(n, 0.0);
+    dlnphi_dP.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar vbar = p[i] / (rho*kT*s);       // Vbar_i/kT [1/Pa]
+        dlnphi_dP[i] = vbar - 1.0/P;
+        dlnphi_dT[i] = h.Phi_iT[i] + 1.0/T - vbar*PT;
+    }
+}
+
 } // namespace Choupo

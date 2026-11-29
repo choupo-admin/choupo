@@ -337,6 +337,17 @@ finite-difference default (mole numbers perturbed), announced once per run as
 column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;
 gate `check_phi_derivatives`.
 
+**Analytic d ln phi for PC-SAFT (C545 slice S3).**  PC-SAFT hard chain +
+dispersion (no associating component) overrides `lnPhiDerivatives` through a
+private Helmholtz density `Phi(T, rho_i) = rho a_res/(NkT)` with its gradient and
+Hessian in the partial densities (`PCSAFT::helmholtzDensity`), then the implicit
+density step: `M_ik = rho Phi_ik + 1 - p_i p_k/s`.  A package with an associating
+component returns `hasAnalyticPhiDerivatives() == false` and keeps the finite
+difference default.  `PCSAFT::lnPhiAnalytic` is the analytic first derivative
+(`Phi_i - ln Z`), the gate's handle: the engine's numeric ln phi is noise-limited
+(about 1e-6), so the gate differences the analytic one.  `phi`, `Z`, `H_residual`
+are unchanged.  Theory Guide `sec:pcsaftPhiDerivatives`.
+
 **The cubic's alpha function (C408 slice 0, opt-in).**  The default is Soave
 for `SRK` and the PR78 slope for `PengRobinson`, one curve in omega for every
 fluid; with the records' own Tc, Pc, omega it misses the normal-boiling

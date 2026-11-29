@@ -454,6 +454,28 @@ SOURCE_SABOTAGES = [
                "per-component finite difference of the gate can fail.",
     },
     {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/chain-cross-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "                               + cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])",
+        "replace": "                               + 0.0*cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])",
+        "why": "C545 design sabotage `chainCross`: the zeta2-zeta3 cross term of the "
+               "PC-SAFT hard-chain Hessian dropped.  Gibbs-Duhem, symmetry and both sum "
+               "identities are BLIND to it (the error respects homogeneity and is "
+               "symmetric); only the per-component finite difference of the analytic "
+               "first derivative can fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/dispersion-mixed-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "        Puu[5][ix[a]] += -2.0*PI*g1[a];  Puu[ix[a]][5] += -2.0*PI*g1[a];",
+        "replace": "",
+        "why": "C545 design sabotage `dispMixed`: the A1-zeta mixed block of the "
+               "dispersion kernel Hessian dropped.  The identities do not see it; only "
+               "the per-component finite-difference arm does.",
+    },
+    {
         "gate": "check_density_pilot.py",
         "kind": "source/unit-keeps-its-own-number",
         "file": "src/unitOperations/rotating/Pump.cpp",

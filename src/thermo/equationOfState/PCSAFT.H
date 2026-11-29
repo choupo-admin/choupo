@@ -238,6 +238,32 @@ public:
     scalar  H_residualLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  S_residualLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;
 
+    //  ANALYTIC d ln phi (C545 slice S3; Theory Guide
+    //  sec:pcsaftPhiDerivatives; the convention and identities are in
+    //  EquationOfState.H).  The Helmholtz-density formulation: Phi(T, rho_i) =
+    //  rho a_res/(NkT) with its gradient and Hessian in the partial densities
+    //  (hard sphere, hard chain, dispersion), then the implicit density step
+    //  at the density solveDensity returns for the root asked (a pseudo-root
+    //  is the other branch's density, priced as the cubics price theirs: the
+    //  formulas hold at whatever density solves P(rho) = P).  Hard chain +
+    //  dispersion only: a package with an associating component keeps the
+    //  finite-difference default (slice S4 adds Wertheim).  phi, Z and
+    //  H_residual are NOT touched: no PC-SAFT case moves.
+    bool hasAnalyticPhiDerivatives() const override { return !hasAssoc_; }
+    void lnPhiDerivatives(scalar T_K, scalar P_Pa, const sVector& y,
+                          bool liquidRoot, sVector& dlnphi_dn,
+                          sVector& dlnphi_dT,
+                          sVector& dlnphi_dP) const override;
+
+    //  ln phi_i = Phi_i - ln(P/(rho kT)) from the ANALYTIC gradient of the
+    //  Helmholtz density (no numeric derivative anywhere), at the root asked,
+    //  the density polished on the analytic pressure (smooth in T, P, x).
+    //  The handle of the gate check_phi_derivatives: the engine's own numeric
+    //  ln phi is noise-limited (about 1e-6 in a low-pressure liquid), so the
+    //  gate differences THIS function and holds it to phi() at 1e-5.
+    sVector lnPhiAnalytic(scalar T_K, scalar P_Pa, const sVector& y,
+                          bool liquidRoot) const;
+
     const std::string& modelName() const override { return name_; }
     std::vector<std::string> requiredComponentProperties() const override
     {
@@ -251,6 +277,20 @@ public:
     scalar verify(int verbosity = 0) const;
 
 private:
+    //  The Helmholtz density Phi = rho a_res/(NkT) as a function of the
+    //  partial number densities r_i = rho x_i [1/m^3] and T, with its
+    //  derivatives: order 1 fills Phi, Phi_i; order 2 adds Phi_ij (n*n,
+    //  row-major, m^3), Phi_T and Phi_iT.  Hard sphere + hard chain +
+    //  dispersion; throws when the package associates (slice S4).
+    struct HelmholtzDensity
+    {
+        scalar  Phi = 0.0;
+        sVector Phi_i, Phi_ij, Phi_iT;
+        scalar  Phi_T = 0.0;
+    };
+    void helmholtzDensity(scalar T, const sVector& r, int order,
+                          HelmholtzDensity& out) const;
+
     // One body for both roots (C410): H^R / S^R at the root named.
     scalar H_residualAt(scalar T_K, scalar P_Pa, const sVector& y, bool liquid) const;
     scalar S_residualAt(scalar T_K, scalar P_Pa, const sVector& y, bool liquid) const;
