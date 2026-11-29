@@ -35414,6 +35414,37 @@ situations and in no other:
   \code{stageProfile} the case declares always wins, over the retry too.
 \end{enumerate}
 
+\paragraph{Inside a recycle: the warm start from the previous pass.}\label{par:column-recycle-warm-start}
+A flowsheet with a tear solves each column once per recycle pass, and between
+two passes the column's feed moves a little.  Starting every pass from the
+crude seed repeats, on every pass, whatever the first pass needed: on a column
+whose default seed fails and is rescued by the retry above, the failed Newton
+(with its Levenberg--Marquardt steps) and the retry are paid again each time.
+From the second pass on, the column therefore starts from \emph{its own
+converged profile of the previous pass} ($T_j$, $x_{ji}$ of every stage), which
+the flowsheet holds and hands to the unit; the unit itself keeps nothing
+between passes.  The rules:
+\begin{itemize}
+\item It is a \emph{start}, never an answer: the same equations are solved to
+  the same tolerance, and the verdict is the model's own residual.
+\item If the Newton from the warm start does not converge within 40
+  iterations (a start that is near needs a handful), that is announced
+  and the pass is solved again exactly as it always was: the default seed
+  first, then every rung of the ladder above, each with its own announcement.
+\item A \code{stageProfile} the case declares wins over the warm start, on
+  every pass.  Reactive columns and columns with a decanter are not
+  warm-started (their extra unknowns are not in the stage profile).  A
+  flowsheet without a tear solves each column once and is unaffected.
+\item It is announced once per column per run, in the log
+  (``\code{[seed] warm start from the previous recycle pass}'') and as an
+  advisory naming the unit.
+\end{itemize}
+What moves in the output is the \emph{path}, not the answer: the iteration
+count and the convergence history of the published pass are those of a Newton
+started near its solution, and \code{retryHistoryStartsAt} is absent when the
+published pass needed no retry.  The first pass has no previous profile and
+runs the ladder as before.
+
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
 column pressure:

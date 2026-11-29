@@ -1258,6 +1258,15 @@ void runUnit(const DictPtr&                                          udict,
         auto di = declaredInteriors.find(uname);
         if (di != declaredInteriors.end()) unit->setDeclaredInterior(di->second);
     }
+    //  THE PROFILE THIS UNIT CONVERGED TO ON THE PREVIOUS RECYCLE PASS of this
+    //  run (`unitProfiles` is emptied when a solve begins and written only
+    //  after a unit returned converged).  The unit decides whether to start
+    //  from it, and announces it when it does; on a first or single pass
+    //  there is none.
+    {
+        auto pp = unitProfiles.find(uname);
+        if (pp != unitProfiles.end()) unit->setPreviousPassProfile(pp->second);
+    }
 
     // Silence inner logs during outer Wegstein iterations except the last one
     int vUsed = quiet ? 0 : verbosity;

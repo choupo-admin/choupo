@@ -194,6 +194,17 @@ public:
         return it == declaredInterior_.end() ? nullptr : &it->second;
     }
 
+    //  THE UNIT'S OWN PROFILE OF THE PREVIOUS RECYCLE PASS, held by the
+    //  flowsheet (a unit is rebuilt on every pass and keeps nothing) and
+    //  handed over BEFORE solve() from the second pass of a run on.  It is
+    //  the profile a CONVERGED solve of this same unit published in this same
+    //  run -- a unit that fails throws, so no other kind is ever stored.  A
+    //  unit may START from it (a convergence aid: announced by the unit, and
+    //  a declared interior wins over it); a unit that ignores it is unchanged.
+    void setPreviousPassProfile(UnitProfile p) { previousPassProfile_ = std::move(p); }
+    const UnitProfile* previousPassProfile() const
+    { return previousPassProfile_ ? &*previousPassProfile_ : nullptr; }
+
     //  THE SEED THIS UNIT WOULD USE IF THE CASE DECLARED NOTHING, published
     //  so `choupo-init0` can MATERIALISE it as a `0/internalStates/` file.
     //
@@ -284,6 +295,7 @@ public:
 private:
     std::vector<scalar>                    residuals_;
     std::map<std::string, UnitProfile>     declaredInterior_;
+    std::optional<UnitProfile>             previousPassProfile_;
     static std::map<std::string, Factory>& registry();
 };
 
