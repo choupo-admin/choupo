@@ -43814,6 +43814,30 @@ Refused by name: an unknown spacing word, \code{writeStart}/\code{writePerDecade
 $(t_{\mathrm{start}}, t_{\mathrm{end}})$, a non-integer \code{writePerDecade}, a fixed-step run, and \code{solutionControl \{ interval \}} (a log grid has no whole multiples).
 A view on a log time axis cannot draw $t=0$; the published \code{trajectory} table omits that row on a log grid.
 
+\subsection{The measurements a pair stands on, in a process case}\label{sec:calibration-evidence}
+
+A process case prices every mixture with a binary pair whose parameters were fitted to measured points somewhere else; the student sees the unit's answer and never the evidence.
+The \code{calibration} list of \file{system/postDict} (\code{choupoSolve}) draws it: the measured T--$x$--$y$ (or $x$--$y$) points of the pair beside the model the case itself prices with, with the deviations.
+\begin{verbatim}
+calibration ( { name methanolWater;  unitOp drum;  pair ( methanol water );
+                kind txy;  data ( "constant/experiments/<dataset>.dat" ); } );
+\end{verbatim}
+The model is \emph{not} written in the request: it is the case's own package, so the figure cannot disagree with the unit.
+The request expands into ordinary views (the figure, one deviation figure per measured quantity, a per-dataset table) over three tables published on the named unit; there is no new chart type and the GUI computes nothing.
+
+\paragraph{The residual as implemented.}  For a dataset point $k$ with liquid mole fraction $x_k$ of the first component and pressure $P_k$ the engine solves the bubble point of the package at \emph{that} $(x_k,P_k)$,
+$\sum_i K_i(T,P_k,\mathbf{x}_k)\,x_{i,k}=1$, and reports $\Delta T_k=T^{\mathrm{model}}_k-T^{\mathrm{exp}}_k$ and $\Delta y_k=K_1x_{1,k}-y^{\mathrm{exp}}_k$; the statistics are $\mathrm{AAD}=\frac1n\sum|\Delta|$ and $\max|\Delta|$ with the $x$ where it occurs.
+$P_k$ is the dataset's own pressure (a \code{P} column, else its declared \code{pressure}) --- never the pressure of any unit in the flowsheet.
+This is the residual of the Property Explorer's evidence view (\file{tutorials/props/compare/evidence01\_methanol\_water\_points}), to $10^{-8}$.
+The line drawn through the figure is the model at the first dataset's pressure.
+
+\paragraph{What the run says.}  The record that priced the pair (path, level, provenance), the dataset's citation and review status, the statistics, and one note: whether the record's own \code{evidence} lists this dataset with \code{role fit} (the deviations are in-sample), \code{role validation} (held out), or does not list it (a validation of the record).
+A record that states no evidence is reported as unknown, never guessed.
+A deviation never fails the run; a missing file, a pair outside the case's components, a dataset with no citation or pressure, or a column that is not the pair's is refused by name.
+
+\paragraph{Validity.}  Binary pairs; \code{txy} and \code{xy}; the case-level package (a unit's own property variant is not read); one pressure per point, so a column's pressure profile is not compared --- the figure shows the model near the data, not at the column's conditions.
+Source of the data: the cited article, carried in the case under \file{constant/experiments/}.
+
 \subsection{Declared figures of a time-integrated flowsheet run}\label{sec:dynamic-views}
 
 A dynamic run has dozens of recorded variables and a control engineer looks at three of them: what is held, where it is held to, and what moves to hold it.

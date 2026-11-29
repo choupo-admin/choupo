@@ -1186,3 +1186,31 @@ isoButane; } key top_wt; } }`).  Views are parsed before the solve; unit and
 stream names are held to the run after it (a refusal lists what exists).
 An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`.  Witness: `tutorials/steady/distillation/
 column14_klemola_c4_splitter` (the measured plant, drawn against the run).
+
+### The measurements a pair stands on (`calibration`, choupoSolve, C541)
+
+A third top-level key of `system/postDict`, beside `views`: draw the measured
+T-x-y (or x-y) points of the pair the case prices with, beside the model, with
+the deviations.  It expands into ordinary views over tables published on the
+named unit (nothing new to draw; not under an `outerDict`).
+
+```
+calibration
+(
+    { name methanolWater;  unitOp drum;  pair ( methanol water );  kind txy;   // txy | xy
+      data ( "constant/experiments/methanol-water-bubble-je200341c.dat" ); }   // IN the case
+);
+```
+
+The model is never written: it is the case's own package, asked at EACH
+MEASURED POINT's own x and pressure (the dataset's `P` column, else its
+`pressure`), never at a unit's pressure.  The dataset is the props grammar
+(`columns` `x[<first of pair>]`, `T_bubble`, `y_eq_<first>`; `provenance {
+citation ...; }` required).  The run prints the record that priced the pair,
+the citation, AAD and max |dT|, |dy|, and whether the record's own `evidence`
+lists the dataset as `fit` (in-sample), `validation` (held out) or not at all.
+A deviation never fails the run; a missing file, a pair outside the case, no
+citation, an unknown key are refused by name.  v1: the case-level package
+(a unit's own variant is not read).  Witness
+`tutorials/steady/flash/flash24_methanol_water_calibration`; Theory Guide
+`sec:calibration-evidence`.

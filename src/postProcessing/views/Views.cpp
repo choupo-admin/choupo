@@ -1126,6 +1126,24 @@ Reader::Reader(const DictPtr& propsDict, const std::vector<std::string>& declare
     }
 }
 
+void Reader::addViews(const std::vector<DictPtr>& list, const std::string& at)
+{
+    Impl& I = *impl_;
+    g_dictName = "system/" + I.dictName;
+    for (std::size_t k = 0; k < list.size(); ++k)
+    {
+        const std::string where = at + "[" + std::to_string(k) + "]";
+        Item it = I.parseView(list[k], where, "declared", "");
+        for (const auto& o : I.items)
+            if (o.home == it.home && o.name == it.name)
+                refuse("view '" + it.name + "'", "a second view named '" + it.name
+                       + "' in postProcessing/" + (it.home.empty() ? "case" : folderOf(it.home))
+                       + "/ -- both would write one file");
+        I.items.push_back(std::move(it));
+        refuseUnread(*list[k], where);
+    }
+}
+
 Reader::~Reader() = default;
 
 namespace {

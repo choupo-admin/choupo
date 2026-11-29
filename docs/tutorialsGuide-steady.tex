@@ -6317,6 +6317,46 @@ The refusal half -- the same feed declared as a SATURATED LIQUID, a state with n
 \end{tutgolden}
 
 \clearpage
+\tutentry{flash24\_methanol\_water\_calibration}{tutorials/steady/flash/flash24\_methanol\_water\_calibration}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (drum) at (0.0,-0.0) {\textbf{drum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(drum.west)+(-1.05,0.00)$) -- ($(drum.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(drum.east)+(0,-0.17)$) -- ($(drum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(drum.east)+(0,0.17)$) -- ($(drum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Isothermal flash 50/50 methanol/water at 350 K (NRTL), with the measured T-x-y data of the pair drawn beside the model}
+\begin{tutnarrative}
+isothermal flash, methanol/water, NRTL
+
+NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.01325;` (no unit) $\to$ parsed as 1.01325 Pa, not bar. At \textasciitilde{}1 Pa the K-values blow up to O(1e5), so the flash silently reported a fully superheated vapour (V/F = 1, phaseSet = 0) and "Converged: yes" with no warning -- a wrong all-vapour answer for a 50/50 ethanol/water at 355 K, 1 atm, which MUST be two-phase. Adding the `bar` unit restores the physically-correct partial vaporisation; the `expected` golden was re-recorded accordingly (was the wrong all-vapour result).
+
+\end{tutnarrative}
+\tutreadme{A 50/50 methanol/water feed (50 kmol/h of each) in one isothermalFlash (drum, 350 K, 1 atm) priced with the catalogue NRTL pair. The flash is flash02's, on another pair; what is new is system/postDict: a calibration request that draws the measured T-x-y points of the pair beside the model the case prices with, with the deviations.}
+\tutreadme{The golden: V/F = 0.4023, K\_methanol = 2.0197, K\_water = 0.4399.}
+\tutreadme{$\ast$ The model is not written. The request names the unit, the pair, the kind (txy) and the dataset; the curve is the case's own package, so the figure cannot disagree with the drum. $\ast$ The model is asked at each measured point's own x and pressure. The dataset (constant/experiments/methanol-water-bubble-je200341c.dat, Yang, Ma \& Yin, J. Chem. Eng. Data 2011, doi 10.1021/je200341c, 13 points at 101.32 kPa; a copy of the one in evidence01\_methanol\_water\_points) is at 101.32 kPa; the drum is at 101.325 kPa by coincidence, and the figure would say 101.32 kPa if the drum ran at 5 bar. The model sits near the data, not at the drum's conditions. $\ast$ A validation, said so. The pair record's own evidence lists this dataset with role validation: it was held out of the record's fit. The run prints AAD(T) 0.5724 K, the largest 2.49 K at x = 0.152, and AAD(y) 0.0123 --- the numbers of the record's held-out block, and of evidence01\_methanol\_water\_points (equal to the print precision of its CSV, 6e-7 K). $\ast$ A deviation never fails the run. A missing file, a pair outside the case, or a dataset with no citation is refused by name before the solve.}
+\tutreadme{Outputs: postProcessing/unit\_drum/calibration\_methanolWater\_$\ast$.csv/json (T-x-y figure, two deviation figures, a per-dataset table), listed in postProcessing/views.index. Theory Guide sec:calibration-evidence.}
+\tutreadme{Change kind to xy, or point data at a second file of your own with the same columns (x[methanol], T\_bubble, y\_eq\_methanol) and a provenance \{ citation ...; \}; then run again with activityModel ideal in constant/thermoPhysPropDict and read the deviation grow.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{350}
+\goldrow{stream}{liquid}{F}{0.0166033679538}
+\goldrow{stream}{liquid}{T}{350}
+\goldrow{stream}{vapor}{F}{0.0111744098239}
+\goldrow{stream}{vapor}{T}{350}
+\goldrow{kpi}{drum}{F\_alpha}{0.0166033679538}
+\goldrow{kpi}{drum}{F\_beta}{0.0111744098239}
+\goldrow{kpi}{drum}{F\_in}{0.0277777777778}
+\goldrow{kpi}{drum}{K\_methanol}{2.01967933769}
+\goldrow{kpi}{drum}{K\_water}{0.439856864496}
+\goldrow{kpi}{drum}{P}{101325}
+\goldrow{kpi}{drum}{Q}{-5.04466394583e-07}
+\goldrow{kpi}{drum}{Q\_kW}{-5.04466394583e-10}
+\goldmore{7}
+\end{tutgolden}
+
+\clearpage
 \tutentry{flash\_polymer\_devolatilisation}{tutorials/steady/flash/flash\_polymer\_devolatilisation}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

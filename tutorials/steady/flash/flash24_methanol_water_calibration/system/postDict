@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flash24_methanol_water_calibration -- the evidence the case's pair stands on
+  (DEV.md 4c C541).
+
+  The question: the drum prices methanol + water with the catalogue NRTL pair.
+  What does that pair do against MEASURED bubble points?  `calibration` asks
+  the engine to draw the measured T-x-y of the pair beside the model curve,
+  with the deviations, as ordinary views (figure, deviation figures, table):
+
+    * the model is NOT written here: it is the package the case prices with;
+    * the model is asked AT EACH MEASURED POINT's own x and pressure (the
+      dataset's 101.32 kPa), never at the drum's pressure or off a grid --
+      the very residual of tutorials/props/compare/evidence01_methanol_water_points,
+      whose numbers it reproduces to 1e-8;
+    * the dataset is carried in the case (constant/experiments/, a copy of
+      evidence01's, with its provenance): Yang, Ma & Yin, J. Chem. Eng. Data
+      (2011), doi 10.1021/je200341c;
+    * the run prints the record that priced the pair, the dataset's citation,
+      the AAD and the largest deviation, and says whether the record was
+      fitted to this dataset or held it out.  A deviation never fails a run.
+
+  It computes nothing the drum uses and changes no number of the solve.
+\*---------------------------------------------------------------------------*/
+
+calibration
+(
+    {
+        name    methanolWater;
+        unitOp  drum;
+        pair    ( methanol water );
+        kind    txy;
+        data    ( "constant/experiments/methanol-water-bubble-je200341c.dat" );
+    }
+);
