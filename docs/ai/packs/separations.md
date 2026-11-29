@@ -75,7 +75,7 @@ operation { nStages 15; refluxRatio 3.0; distillateRate 42 kmol/h; P 1.01325 bar
 }
 ```
 
-Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes (333 on the example below), can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes (any non-ideal system); both assume constant molar overflow. `fullMESH` adds stage energy balances, so the traffic follows real latent heats; use it when CMO is doubtful (unequal latent heats, heat of mixing).
+Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes (333 on the example below), can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes (any non-ideal system); both assume constant molar overflow. `fullMESH` adds stage energy balances; use it when CMO is doubtful (unequal latent heats, heat of mixing). How-to (specs, seed ladder, two liquids, design, diagnosis): User Guide `sec:column-practice`.
 
 DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both `distillateRate` and `distillateRecovery` → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate. Use it inside recycles, where the feed moves.
 
