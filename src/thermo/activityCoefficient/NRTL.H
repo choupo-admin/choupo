@@ -94,7 +94,7 @@ public:
     //  sec:nrtlDerivatives).  Convention in ActivityModel.H.
     bool hasAnalyticDerivatives() const override { return true; }
     void lnGammaDerivatives(scalar T_K, const sVector& x,
-                            sVector& dlng_dx, sVector& dlng_dT) const override;
+                            sVector& dlng_dn, sVector& dlng_dT) const override;
 
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
     //  declared once, beside the formula that gives it its unit (the .cpp).

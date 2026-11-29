@@ -9,7 +9,7 @@
 //          nrtl_derivatives_check <label> <nSamples> <seed> --random n
 //
 // For nSamples random (T, x) it compares, entry by entry,
-//   * the analytic D_ij = d ln gamma_i / d x_j and d ln gamma_i / dT of
+//   * the analytic M_ik = N d ln gamma_i / d n_k (mole-number form, C545) and d ln gamma_i / dT of
 //     NRTL::lnGammaDerivatives against a 4th-order central finite difference
 //     of ln gamma(T, x) (h = 1e-3 in x, 0.1 K in T);
 //   * the base class's default finite-difference implementation against the
@@ -70,7 +70,7 @@ int main(int argc, char** argv)
     };
     auto relErr = [](double a, double f) { return std::fabs(a - f) / std::max(std::fabs(f), 1.0e-2); };
 
-    double worstX = 0, worstT = 0, worstDef = 0, worstEuler = 0, worstGD = 0, maxD = 0;
+    double worstX = 0, worstT = 0, worstDef = 0, worstEuler = 0, worstGD = 0, maxD = 0, worstSym = 0;
     for (int s = 0; s < nSamples; ++s)
     {
         sVector x(n);
@@ -89,7 +89,7 @@ int main(int argc, char** argv)
         for (std::size_t j = 0; j < n; ++j)
         {
             sVector xp = x;
-            auto at = [&](double d) { xp[j] = x[j] + d; return lng(T, xp); };
+            auto at = [&](double d) { xp = x; xp[j] += d; double sm = 0; for (double v : xp) sm += v; for (auto& v : xp) v /= sm; return lng(T, xp); };
             const sVector f1 = at(h), f_1 = at(-h), f2 = at(2 * h), f_2 = at(-2 * h);
             for (std::size_t i = 0; i < n; ++i)
             {
@@ -113,6 +113,9 @@ int main(int argc, char** argv)
             for (std::size_t j = 0; j < n; ++j) e += x[j] * D[i * n + j];
             worstEuler = std::max(worstEuler, std::fabs(e));
         }
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = 0; j < n; ++j)
+                worstSym = std::max(worstSym, std::fabs(D[i*n+j] - D[j*n+i]));
         for (std::size_t j = 0; j < n; ++j)
         {
             double e = 0;
@@ -121,7 +124,7 @@ int main(int argc, char** argv)
         }
     }
     std::printf("RESULT %s n=%zu samples=%d dx_rel=%.2e dT_rel=%.2e default_vs_analytic=%.2e "
-                "euler=%.2e gibbsDuhem=%.2e maxD=%.3f\n",
-                label.c_str(), n, nSamples, worstX, worstT, worstDef, worstEuler, worstGD, maxD);
+                "euler=%.2e gibbsDuhem=%.2e symmetry=%.2e maxD=%.3f\n",
+                label.c_str(), n, nSamples, worstX, worstT, worstDef, worstEuler, worstGD, worstSym, maxD);
     return 0;
 }

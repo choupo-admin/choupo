@@ -2020,6 +2020,11 @@
       "exit": 0,
       "claim": "check_pseudo_transient: OK -- 8 kernel arms PASS (implicit-Euler factor, algebraic row, fixed point); one step |F| 3.852e-01 -> 2.815e-01; large-Co profile equals Newton's to 1.0e-09; column22 via rung 2: 70 steps, 4 rejected, same answer to 1.0e-09 K; a march that cannot hand off falls back to the ladder and converges",
       "seconds": 2.7
+    },
+    "check_activity_derivatives": {
+      "exit": 0,
+      "claim": "check_activity_derivatives: OK -- NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (binary: dx 9.6e-10, dT 2.9e-13, Gibbs-Duhem 4.4e-16; ternary: dx 9.0e-08, dT 1.0e-12, Gibbs-Duhem 7.8e-16; five-catalogue: dx 1.6e-08, dT 4.7e-13, Gibbs-Duhem 5.6e-16; five-random: dx 2.9e-08, dT 7.3e-13, Gibbs-Duhem 7.8e-16)",
+      "seconds": 2.1
     }
   }
 }

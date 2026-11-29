@@ -6456,6 +6456,56 @@ $\ln\gamma_i^\infty$ collapses to a closed expression in the pair
 parameters --- the quantity most sensitive to a fit.
 \end{intuition}
 
+\paragraph{Analytic derivatives of $\ln\gamma$.}\label{sec:nrtlDerivatives}
+A Newton solver (the column MESH, a flash, a stability test) needs
+$\partial\ln\gamma_i/\partial x_j$ and $\partial\ln\gamma_i/\partial T$.
+Finite differences taken outside the model re-evaluate the whole thermodynamic
+package per Jacobian column; the model knows its formula and differentiates
+it.  Write $S_j=\sum_k G_{kj}x_k$, $D_j=\sum_k\tau_{kj}G_{kj}x_k$ and
+$c_j=D_j/S_j$, so that
+$\ln\gamma_i=c_i+\sum_j x_jG_{ij}(\tau_{ij}-c_j)/S_j$.  With \emph{every}
+$x_m$ independent (no sum constraint) one has
+$\partial c_j/\partial x_m=G_{mj}(\tau_{mj}-c_j)/S_j$ and
+\begin{equation}
+ D_{im}\equiv\frac{\partial\ln\gamma_i}{\partial x_m}
+ =\frac{G_{im}(\tau_{im}-c_m)}{S_m}+\frac{G_{mi}(\tau_{mi}-c_i)}{S_i}
+ -\sum_j\frac{x_jG_{ij}G_{mj}}{S_j^{2}}\bigl[(\tau_{ij}-c_j)+(\tau_{mj}-c_j)\bigr].
+ \label{eq:nrtl-dlng-dx}
+\end{equation}
+The interface returns the \emph{mole-number} form
+$M_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ (which depends on $x$ only),
+because it is the form every model satisfies exactly:
+$\sum_ix_iM_{ik}=0$ (Gibbs--Duhem), $M_{ik}=M_{ki}$ ($G^E$ is a state
+function) and $\sum_kx_kM_{ik}=0$ (Euler).  The plain partials of a
+formula as written (for UNIQUAC and Wilson, which are not homogeneous of
+degree $0$ in $x$) would break Gibbs--Duhem by a constant although correct.
+NRTL's $\ln\gamma$ \emph{is} homogeneous of degree $0$, so $M=D$ of
+\eqref{eq:nrtl-dlng-dx} (the row mean $\sum_kx_kD_{ik}$, zero by Euler, is
+subtracted anyway).  Conversions: along a direction $d$ with $\sum d=0$,
+$\mathrm d\ln\gamma_i=\sum_kM_{ik}d_k$; with $x_n=1-\sum_{k<n}x_k$ the
+constrained derivative is $M_{ik}-M_{in}$; at fixed other mole numbers
+$\partial\ln\gamma_i/\partial n_k=M_{ik}/N$.  For the temperature, with
+$\tau'_{ij}=-b_{ij}/T^2$ and $G'_{ij}=-\alpha_{ij}\tau'_{ij}G_{ij}$,
+\begin{align}
+ S'_j&=\sum_kG'_{kj}x_k,\quad
+ D'_j=\sum_k(\tau'_{kj}G_{kj}+\tau_{kj}G'_{kj})x_k,\quad
+ c'_j=\frac{D'_j-c_jS'_j}{S_j},\nonumber\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=c'_i+\sum_jx_j\Bigl[
+ \Bigl(\frac{G'_{ij}}{S_j}-\frac{G_{ij}S'_j}{S_j^2}\Bigr)(\tau_{ij}-c_j)
+ +\frac{G_{ij}(\tau'_{ij}-c'_j)}{S_j}\Bigr].
+ \label{eq:nrtl-dlng-dT}
+\end{align}
+The interface is \code{ActivityModel::lnGammaDerivatives} (convention in
+\file{ActivityModel.H}).  NRTL overrides it with
+\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}; every other model inherits
+the \emph{finite-difference fallback} --- central differences of the model's
+own $\gamma(T,x)$ perturbing the mole numbers, one-sided where $x_j\approx0$ --- announced once per run as
+``finite-difference derivatives for $\langle$model$\rangle$'', so no model
+stops working.  The gate \file{check\_activity\_derivatives} compares the
+analytic derivatives with a fourth-order central difference on 200 random
+$(T,x)$ for a binary, a ternary and two five-component systems, and checks the
+Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry
@@ -24635,6 +24685,34 @@ balances, normalised by the feed they telescope to.
 
 The simulator's implementation is in
 \file{src/unitOperations/distillation/DistillationColumn.cpp}.
+
+\paragraph{The analytic MESH Jacobian.}\label{sec:meshAnalyticJacobian}
+In the constant-molar-overflow simultaneous MESH the only thermodynamic
+quantity in the residual is the stage K-value, $y_{ji}=K_{ji}(T_j,x_j)x_{ji}$.
+Where the package is gamma--phi with a composition-independent vapour and
+every component volatile, $K_{ji}=\gamma_{ji}(T_j,x_j)\,R_{ji}(T_j,P)$, so
+with the carried unknowns $u_m=x_m$ ($m<n$) and $x_n=1-\sum x_m$
+\begin{equation}
+ \frac{\partial y_i}{\partial x_m}=K_i\,(\delta_{im}-\delta_{in})
+ +y_i\,(M_{im}-M_{in}),\qquad
+ \frac{\partial y_i}{\partial T}=y_i\Bigl(\frac{\partial\ln\gamma_i}{\partial T}
+ +\frac{\mathrm d\ln R_i}{\mathrm dT}\Bigr),
+ \label{eq:mesh-dy}
+\end{equation}
+with $M$ and $\partial\ln\gamma/\partial T$ from the activity model
+(\S\ref{sec:nrtlDerivatives}) and $\mathrm d\ln R/\mathrm dT$ by a central
+difference of the vapour-pressure factor alone (no activity model inside).
+The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
+the constant-molar-overflow flows as coefficients, so the three block bands of
+the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+decanter columns, Henry solutes, associating or equation-of-state vapours and
+models without analytic derivatives keep the coloured finite differences,
+announced.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
+everywhere (for comparison), \code{jacobian analytic;} refuses where the
+analytic path does not apply.  The first iteration still builds the dense
+finite-difference Jacobian and prints the largest departure of the analytic
+bands from it.
 
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]

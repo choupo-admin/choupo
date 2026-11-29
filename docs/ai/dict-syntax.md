@@ -1059,6 +1059,11 @@ distillationColumn            // the `simultaneous` MESH model
                               // -- declare it once, both at once is refused
     maxStepT    10 K;         // largest stage-temperature change per Newton step
     maxStepX    0.1;          // largest mole-fraction change per Newton step
+    jacobian    auto;         // auto (default) | fd | analytic: the MESH Jacobian (C545);
+                              // auto = chain rule on the activity model's analytic
+                              // d ln gamma where the package allows (NRTL, non-reactive,
+                              // gamma-phi, no decanter), else coloured finite differences;
+                              // fd forces the differences; analytic refuses where it cannot apply
     pseudoTransient           // march to the steady state, then the Newton (C538 P1)
     {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
         maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional

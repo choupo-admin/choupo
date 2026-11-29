@@ -80,7 +80,7 @@ std::string ActivityModel::pairParameterUnit(const std::string& model,
 }
 
 void ActivityModel::lnGammaDerivatives(scalar T, const sVector& x,
-                                       sVector& dlng_dx, sVector& dlng_dT) const
+                                       sVector& dlng_dn, sVector& dlng_dT) const
 {
     static std::set<std::string> announced;
     if (announced.insert(modelName()).second)
@@ -95,21 +95,27 @@ void ActivityModel::lnGammaDerivatives(scalar T, const sVector& x,
         for (std::size_t i = 0; i < nc; ++i) l[i] = std::log(g[i]);
         return l;
     };
-    dlng_dx.assign(nc * nc, 0.0);
+    dlng_dn.assign(nc * nc, 0.0);
     dlng_dT.assign(nc, 0.0);
-    sVector xp = x;
+    //  mole numbers n = x (N = 1): add h to n_k, renormalise, M_ik = d ln gamma_i / d n_k
     for (std::size_t j = 0; j < nc; ++j)
     {
         const scalar h = 1.0e-6;
         const bool central = x[j] > 2.0 * h;
-        xp[j] = x[j] + h;
-        const sVector up = lng(T, xp);
-        xp[j] = central ? x[j] - h : x[j];
-        const sVector dn = lng(T, xp);
-        xp[j] = x[j];
+        auto at = [&](scalar d)
+        {
+            sVector xp = x;
+            xp[j] += d;
+            scalar s = 0.0;
+            for (auto v : xp) s += v;
+            for (auto& v : xp) v /= s;
+            return lng(T, xp);
+        };
+        const sVector up = at(h);
+        const sVector dn = at(central ? -h : 0.0);
         const scalar den = central ? 2.0 * h : h;
         for (std::size_t i = 0; i < nc; ++i)
-            dlng_dx[i * nc + j] = (up[i] - dn[i]) / den;
+            dlng_dn[i * nc + j] = (up[i] - dn[i]) / den;
     }
     const scalar hT = 1.0e-5 * T;
     const sVector up = lng(T + hT, x);

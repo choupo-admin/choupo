@@ -49,6 +49,7 @@ License
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
+#include "solver/BlockTridiagonal.H"
 #include "solver/PseudoTransient.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/reaction/ReactionRate.H"
@@ -532,6 +533,30 @@ bool vapourFugacityDependsOnY(const ThermoPackage& thermo)
 {
     return !thermo.hasReactiveEquilibrium() && thermo.hasEos()
         && thermo.vapourFugacityDependsOnComposition();
+}
+
+//  C545: TRUE when every K_i of the package is gamma_i(T, x) R_i(T, P) with R_i
+//  from KvecAtGamma(T, P, x, y, 1): a gamma-phi package (the vapour does not
+//  carry the liquid's phi), every component volatile and with a liquid model,
+//  no Henry solute (its K has no gamma), no associating vapour, no reactive
+//  equilibrium, no electrolyte engine.  Then d ln K_i / dx_j and d ln K_i / dT
+//  are the activity model's own derivatives plus d ln R_i / dT (the MESH's
+//  analytic Jacobian, C545).
+bool gammaTimesTemperatureFactorK(const ThermoPackage& thermo)
+{
+    if (!thermo.hasEos() || !thermo.liquidGammaIndependentOfVapour()
+        || thermo.hasReactiveEquilibrium() || thermo.activity().asElectrolyte())
+        return false;
+    if (thermo.associatingComponent() < thermo.n() && thermo.vapourAssociationPriced())
+        return false;
+    for (std::size_t i = 0; i < thermo.n(); ++i)
+    {
+        const Component& c = thermo.comp(i);
+        if (c.isNonvolatile() || c.isGasOnly() || c.hasNoLiquidModel()
+            || thermo.isHenrySolute(i))
+            return false;
+    }
+    return true;
 }
 
 sVector stageVapourK(const ThermoPackage& thermo, scalar T, scalar P,
@@ -4093,6 +4118,122 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  off-band maximum is announced below, because a declared structure
     //  is a solver aid and aids report aloud (the no-silent-crutch rule).
     opts.blockTri = { N, nv };
+    //  THE ANALYTIC MESH JACOBIAN (C545).  Where every K_i of the package is
+    //  gamma_i(T, x) R_i(T, P) (ThermoPackage::gammaTimesTemperatureFactorK)
+    //  and the activity model differentiates itself (NRTL), the CMO MESH's
+    //  Jacobian bands are assembled by the CHAIN RULE from the model's
+    //  d ln gamma / dx, d ln gamma / dT and a forward difference of ln R on
+    //  the vapour-pressure factor alone, instead of ~3 nv residual
+    //  evaluations that each re-price every stage.  `solverDict { jacobian
+    //  fd; }` forces the coloured differences; `analytic` refuses where the
+    //  analytic path does not apply; the default `auto` takes it where it
+    //  applies and says so.  The first iteration's dense FD audit still
+    //  measures the analytic bands against finite differences.
+    const std::string jacWord = dict->lookupWordOrDefault("jacobian", "auto");
+    if (jacWord != "auto" && jacWord != "fd" && jacWord != "analytic")
+        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
+            " `jacobian` must be auto, fd or analytic, got '" + jacWord + "'");
+    long analyticPackageEvals = 0;
+    std::mutex analyticCountLock;
+    std::string analyticWhyNot;
+    {
+        if (reactive)             analyticWhyNot = "a reactive column";
+        else if (decant)          analyticWhyNot = "a decanter column";
+        else if (!gammaTimesTemperatureFactorK(thermo))
+                                  analyticWhyNot = "the package's K is not gamma x R(T)";
+        else if (vapourFugacityDependsOnY(thermo))
+                                  analyticWhyNot = "the vapour fugacity depends on its composition";
+        else if (!thermo.activity().hasAnalyticDerivatives())
+                                  analyticWhyNot = "the activity model '" + thermo.activity().modelName()
+                                                 + "' has no analytic derivatives";
+        else if (!(N > 1))        analyticWhyNot = "a single stage";
+    }
+    if (jacWord == "analytic" && !analyticWhyNot.empty())
+        throw std::runtime_error("DistillationColumn(simultaneous): solverDict `jacobian"
+            " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
+    const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
+    const auto analyticBands = [&](const sVector& u, solver::BlockBands& B)
+    {
+        //  per stage: x (n), K, y, and d y_i / d u_m (m < n-1) and d y_i / dT
+        std::vector<sVector> xs(N), ys(N), dydT(N);
+        std::vector<std::vector<sVector>> dy(N);          // [j][i][m]
+        sVector Kone(n, 1.0);
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            scalar Tj;
+            unpack(u, j, xs[j], Tj);
+            requireFractions(xs[j]);
+            const sVector gam = thermo.gammaForK(Tj, xs[j]);
+            const sVector R   = thermo.KvecAtGamma(Tj, P, xs[j], xs[j], Kone);
+            //  d ln R / dT by a FORWARD difference (2 vapour-pressure sets per
+            //  stage, not 3: the saturation curve of a Helmholtz fluid is the
+            //  costly part of a stage's pricing; error h/2 |ln R''| ~ 1e-6 of
+            //  d ln R/dT, far below the Newton's need and measured by the audit)
+            const scalar hT = 0.01;                        // K
+            const sVector Rp = thermo.KvecAtGamma(Tj + hT, P, xs[j], xs[j], Kone);
+            sVector Dg, dlg;
+            thermo.activity().lnGammaDerivatives(Tj, xs[j], Dg, dlg);
+            ys[j].assign(n, 0.0);
+            dydT[j].assign(n, 0.0);
+            dy[j].assign(n, sVector(n, 0.0));
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                if (!(gam[i] > 0.0) || !(R[i] > 0.0))
+                    throw InfeasibleTrial("DistillationColumn(simultaneous): analytic"
+                        " Jacobian: a trial with gamma or R <= 0 (infeasible trial)");
+                const scalar K = gam[i] * R[i];
+                ys[j][i] = K * xs[j][i];
+                const scalar dlnRdT = (std::log(Rp[i]) - std::log(R[i])) / hT;
+                dydT[j][i] = ys[j][i] * (dlg[i] + dlnRdT);
+                for (std::size_t m = 0; m + 1 < n; ++m)
+                {
+                    const scalar dx = (i == m ? 1.0 : 0.0) - (i == n - 1 ? 1.0 : 0.0);
+                    dy[j][i][m] = K * dx + ys[j][i] * (Dg[i*n + m] - Dg[i*n + (n-1)]);
+                }
+            }
+            std::lock_guard<std::mutex> g(analyticCountLock);
+            analyticPackageEvals += 1;                    // one gamma + derivative set, 2 R
+        }
+        //  coefficient of x_j, y_j (own), x_{j-1}, y_{j+1} in the stage-j balance
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            scalar a, b, c = 0.0, d = 0.0;
+            if (j == 0)          { a = L[0];            b = D;                    d = V[1]; }
+            else if (j == N - 1) { a = Bf + Udraw[j];   b = V[j] + Wdraw[j];      c = L[j-1]; }
+            else                 { a = L[j] + Udraw[j]; b = V[j] + Wdraw[j];      c = L[j-1]; d = V[j+1]; }
+            auto& sub  = B.b[j][0];
+            auto& diag = B.b[j][1];
+            auto& sup  = B.b[j][2];
+            for (std::size_t i = 0; i + 1 < n; ++i)       // component rows
+            {
+                for (std::size_t m = 0; m < n; ++m)       // own block: m < n-1 are x, m = n-1 is T
+                {
+                    scalar v = 0.0;
+                    if (m + 1 < n) v = a * (i == m ? 1.0 : 0.0) + b * dy[j][i][m];
+                    else           v = b * dydT[j][i];
+                    diag[i][m] = v * balanceScale;
+                }
+                if (j > 0)                                // x_{j-1}: only the x block
+                    for (std::size_t m = 0; m + 1 < n; ++m)
+                        sub[i][m] = -c * (i == m ? 1.0 : 0.0) * balanceScale;
+                if (j + 1 < N)                            // y_{j+1}
+                {
+                    for (std::size_t m = 0; m + 1 < n; ++m)
+                        sup[i][m] = -d * dy[j+1][i][m] * balanceScale;
+                    sup[i][n-1] = -d * dydT[j+1][i] * balanceScale;
+                }
+            }
+            for (std::size_t m = 0; m < n; ++m)           // E_j = sum y - 1
+            {
+                scalar s = 0.0;
+                for (std::size_t i = 0; i < n; ++i)
+                    s += (m + 1 < n) ? dy[j][i][m] : dydT[j][i];
+                diag[n-1][m] = s;
+            }
+        }
+    };
+    if (analyticJac)
+        opts.blockTri.jacobian = analyticBands;
     if (verbosity >= 3)
         opts.onIter = [this](const solver::NDTrace& tr) {
             recordResidual(tr.normF);
@@ -4595,12 +4736,24 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << " floor-damped line-search step(s) were taken (the line"
                      " search exhausted without reducing |F|; announced,"
                      " limited by NDOptions::maxStalledSteps)\n";
+    if (verbosity >= 2 && analyticJac && std::isfinite(res.analyticMismatch))
+        std::cout << "  [solver] ANALYTIC MESH Jacobian (chain rule on the activity model's"
+                     " d ln gamma/dx, d ln gamma/dT; ln R(T) by a forward difference): largest"
+                     " departure from the dense finite-difference Jacobian on the first"
+                     " iteration = " << std::scientific << std::setprecision(2)
+                  << res.analyticMismatch << std::defaultfloat << " (relative to the row's"
+                     " largest entry; " << analyticPackageEvals << " stage gamma-derivative"
+                     " evaluations in all)\n";
+    else if (verbosity >= 2 && jacWord == "auto" && !analyticWhyNot.empty())
+        std::cout << "  [solver] MESH Jacobian by coloured finite differences (" << analyticWhyNot << ")\n";
     if (verbosity >= 2 && std::isfinite(res.offBandMax))
         std::cout << "  [solver] block-tridiagonal structure VERIFIED on the"
                      " first iteration: max |J| outside the bands = "
                   << std::scientific << std::setprecision(2) << res.offBandMax
                   << std::defaultfloat
-                  << "; Jacobians built with 3-color finite differences ("
+                  << (analyticJac ? "; Jacobians assembled analytically (the residual evaluations counted"
+                                    " are the first iteration's dense audit: "
+                                  : "; Jacobians built with 3-color finite differences (")
                   << res.jacobianEvals << " residual evaluations total)\n";
 
     if (decant)      //  R is the Newton's result: the CMO traffic moves with it

@@ -8796,6 +8796,20 @@ PYEOF
     fi
     rm -f /tmp/ptgate.$$
 
+    # Activity-model derivative gate (C545): the analytic NRTL d ln gamma/dx and
+    # d ln gamma/dT equal a fourth-order finite difference at random states and
+    # satisfy Euler and Gibbs-Duhem; a wrong derivative would silently degrade
+    # the column MESH's Newton (it converges slower, never fails loudly).
+    if gate_exec "$ROOT/bin/curate/check_activity_derivatives.py" > /tmp/adgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-derivatives-gate" "$(head -1 /tmp/adgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_derivatives.py)\n" "activity-derivatives-gate"
+        cat /tmp/adgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/adgate.$$
+
     # Second-liquid gate: the reactive three-phase answer really carries two
     # liquids, and the activity equality that ties them holds at the answer.
     # No golden-master KPI can see this -- the two liquids leave as ONE

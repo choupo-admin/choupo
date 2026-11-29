@@ -433,7 +433,9 @@ sVector NRTL::gamma(scalar T, const sVector& x) const
 //  ---- Analytic derivatives of ln gamma (C545) ------------------------------
 //  With  S_j = sum_k G_kj x_k,  T_j = sum_k tau_kj G_kj x_k,  c_j = T_j / S_j:
 //      ln gamma_i = c_i + sum_j x_j G_ij (tau_ij - c_j) / S_j
-//  dc_j/dx_m = G_mj (tau_mj - c_j) / S_j, so, every x_m independent,
+//  dc_j/dx_m = G_mj (tau_mj - c_j) / S_j, so, every x_m independent (ln gamma is
+//  degree 0 in x, hence the mole-number form M_im = N d ln gamma_i/d n_m equals D_im;
+//  the row mean sum_m x_m D_im, zero by Euler, is subtracted to make M exact),
 //      D_im = G_im (tau_im - c_m)/S_m + G_mi (tau_mi - c_i)/S_i
 //             - sum_j x_j G_ij G_mj / S_j^2 [ (tau_ij - c_j) + (tau_mj - c_j) ].
 //  Temperature (tau' = -b/T^2, G' = -alpha tau' G, primes are d/dT):
@@ -443,7 +445,7 @@ sVector NRTL::gamma(scalar T, const sVector& x) const
 //                                           (tau_ij - c_j)
 //                                         + G_ij (tau'_ij - c_j')/S_j }.
 void NRTL::lnGammaDerivatives(scalar T, const sVector& x,
-                              sVector& dlng_dx, sVector& dlng_dT) const
+                              sVector& dlng_dn, sVector& dlng_dT) const
 {
     if (x.size() != n_)
         throw std::runtime_error("NRTL::lnGammaDerivatives: x.size() != n_components");
@@ -477,7 +479,7 @@ void NRTL::lnGammaDerivatives(scalar T, const sVector& x,
             dc[j] = (dT[j] - c[j] * dS[j]) / S[j];
         }
     }
-    dlng_dx.assign(n*n, 0.0);
+    dlng_dn.assign(n*n, 0.0);
     dlng_dT.assign(n, 0.0);
     for (std::size_t i = 0; i < n; ++i)
     {
@@ -492,7 +494,12 @@ void NRTL::lnGammaDerivatives(scalar T, const sVector& x,
                 d -= x[j] * G[i*n+j] * G[m*n+j] / (S[j] * S[j])
                    * ((tau[i*n+j] - c[j]) + (tau[m*n+j] - c[j]));
             }
-            dlng_dx[i*n+m] = d;
+            dlng_dn[i*n+m] = d;
+        }
+        {
+            scalar mean = 0.0;
+            for (std::size_t m = 0; m < n; ++m) mean += x[m] * dlng_dn[i*n+m];
+            for (std::size_t m = 0; m < n; ++m) dlng_dn[i*n+m] -= mean;
         }
         scalar d = dc[i];
         for (std::size_t j = 0; j < n; ++j)

@@ -174,7 +174,7 @@ Liquid `activityModel` choices:
 | `model` | What it is | When to use |
 |---|---|---|
 | `ideal`  | γᵢ = 1 (Raoult).  Trivial baseline. | Air, dilute, hydrocarbons-only. |
-| `NRTL`   | Renon & Prausnitz (1968).  Handles LLE. | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
+| `NRTL`   | Renon & Prausnitz (1968).  Handles LLE.  Supplies ANALYTIC `d ln gamma/dx` and `d ln gamma/dT` (`ActivityModel::lnGammaDerivatives`, C545; every other model inherits a central finite-difference default, announced once per run as `finite-difference derivatives for <model>`); the simultaneous MESH uses them for its Jacobian (Theory Guide `sec:nrtlDerivatives`, `sec:meshAnalyticJacobian`; gate `check_activity_derivatives`). | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
 | `UNIQUAC`| Abrams & Prausnitz (1975). | Alternative to NRTL where UNIQUAC pairs exist. |
 | `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural). | Mild non-ideality, no expected liquid split. |
 | `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |

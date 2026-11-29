@@ -453,9 +453,9 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
     id: "engine-lines",
     title: "Where the engine is read, line by line.",
     body: "The Wang-Henke column reads the declared Murphree efficiency at "
-      + "DistillationColumn.cpp:1827 and folds it into an effective K-value at "
-      + "DistillationColumn.cpp:1959; the simultaneous MESH method stops with an error on one at "
-      + "DistillationColumn.cpp:2670; the tray efficiency from geometry is "
+      + "DistillationColumn.cpp:1872 and folds it into an effective K-value at "
+      + "DistillationColumn.cpp:2004; the simultaneous MESH method stops with an error on one at "
+      + "DistillationColumn.cpp:2717; the tray efficiency from geometry is "
       + "implemented for a binary only, at DistillationColumn.cpp:5679.  The "
       + "engine's HETP relation is at PackingDelft.cpp:131.  The rate-based bed "
       + "publishes the molar flows V and L at RateBasedSegment.cpp:955 and "

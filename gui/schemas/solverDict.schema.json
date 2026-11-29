@@ -61,6 +61,7 @@
         "lineSearch": { "type": "string", "enum": ["armijo", "none"], "default": "armijo" },
         "maxStepT":   { "type": "number", "exclusiveMinimum": 0, "unit": "K", "description": "Largest stage-temperature change per Newton step." },
         "maxStepX":   { "type": "number", "exclusiveMinimum": 0, "description": "Largest mole-fraction change per Newton step." },
+        "jacobian":   { "type": "string", "enum": ["auto", "fd", "analytic"], "default": "auto", "description": "How the simultaneous MESH builds its Jacobian (C545). auto = chain rule on the activity model's analytic d ln gamma/dx and /dT (NRTL) where the package allows it (non-reactive, gamma-phi, no decanter), else coloured finite differences; fd forces the finite differences everywhere; analytic is refused where the analytic path does not apply." },
         "pseudoTransient": {
           "type": "object",
           "description": "Pseudo-transient continuation (C538 P1): marches the non-reactive CMO simultaneous MESH to its steady state by implicit relaxation steps, then hands off to the steady Newton at |F| <= handOffTol. Present = the first attempt; absent = a retry rung after the seed ladder fails. Refused on a reactive column and on fullMESH.",

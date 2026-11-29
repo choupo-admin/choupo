@@ -110,31 +110,32 @@ public:
     // OUTSIDE the model re-evaluate the whole package per column; the model
     // knows its own formula and can differentiate it.
     //
-    //   dlng_dx[i*n + j] = D_ij = d ln gamma_i / d x_j  at fixed T, where gamma
-    //     is the model's function of the n mole fractions with EVERY x_j
-    //     treated as independent (no sum constraint imposed).  For a model
-    //     whose ln gamma is homogeneous of degree 0 in x (NRTL, Wilson,
-    //     UNIQUAC, UNIFAC: they depend on x through ratios) this is the
-    //     natural extension, and then, exactly,
-    //         sum_j x_j D_ij = 0                     (Euler),
-    //         sum_i x_i D_ij = 0                     (Gibbs-Duhem, n-form),
-    //         x_i D_ij = x_j D_ji                    (G^E is a state function).
-    //     CONVERSIONS.  Along a composition change that keeps sum x = 1 (a
-    //     direction d with sum d = 0) the change is  d ln gamma_i = sum_j D_ij d_j.
-    //     Independent variables x_1..x_{n-1} with x_n = 1 - sum: the constrained
-    //     derivative is D_ij - D_in.  Mole numbers n_j (x = n/N):
-    //         d ln gamma_i / d n_j = ( D_ij - sum_k x_k D_ik ) / N,
-    //     which equals D_ij / N when the Euler identity holds.
+    //   dlng_dn[i*n + k] = M_ik = N d ln gamma_i / d n_k   (N = total moles,
+    //     n_k the mole numbers, x = n/N; M depends on x only).  This is the
+    //     MOLE-NUMBER form, the one every model satisfies exactly, whether or
+    //     not its formula happens to be homogeneous of degree 0 in x (UNIQUAC's
+    //     and Wilson's are not, so unconstrained x-partials of their formulas
+    //     break Gibbs-Duhem by a constant):
+    //         sum_i x_i M_ik = 0                     (Gibbs-Duhem),
+    //         M_ik = M_ki                              (G^E is a state function),
+    //         sum_k x_k M_ik = 0                     (Euler, degree 0 in n).
+    //     CONVERSIONS.  Along a composition change with sum d = 0 (x stays on
+    //     the simplex) d ln gamma_i = sum_k M_ik d_k.  Independent x_1..x_{n-1}
+    //     with x_n = 1 - sum: the constrained derivative is M_ik - M_in.  The
+    //     derivative with respect to n_k at fixed other n_j is M_ik / N.
+    //     For a model whose ln gamma is degree 0 in x, M_ik equals the plain
+    //     partial d ln gamma_i / d x_k.
     //   dlng_dT[i] = d ln gamma_i / dT  at fixed x.
     //
-    // DEFAULT: central finite differences of gamma(T, x) inside the model (a
-    // one-sided step where x_j is at or near zero), announced ONCE per run per
+    // DEFAULT: central finite differences of gamma(T, x) inside the model, PERTURBING
+    // MOLE NUMBERS (n_k + h, the composition renormalised; one-sided where x_k is
+    // at or near zero), announced ONCE per run per
     // model as "finite-difference derivatives for <model>"; every model keeps
     // working.  NRTL overrides it analytically.  hasAnalyticDerivatives()
     // says which one a caller gets.
     virtual bool hasAnalyticDerivatives() const { return false; }
     virtual void lnGammaDerivatives(scalar T_K, const sVector& x,
-                                    sVector& dlng_dx, sVector& dlng_dT) const;
+                                    sVector& dlng_dn, sVector& dlng_dT) const;
 
     // Minimum-parameter-set MANIFEST (validation boundary, NOT the hot path):
     // per-component property keys this model needs.  Default none.  (NRTL/Wilson/

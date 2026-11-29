@@ -21,10 +21,11 @@ mkdtemp, run from the repository root so the catalogue pairs resolve):
     catalogue system (methanol, ethanol, acetone, benzene, water; 7 of its 10 pairs are catalogue records,
     the other 3 are announced ideal defaults) and a
     five-component system with RANDOM inline pair parameters (fully non-ideal) --
-    analytic against a 4th-order central difference of ln gamma, every entry,
+    analytic M_ik = N d ln gamma_i/d n_k (mole-number form: valid for every model, homogeneous in x
+    or not) against a 4th-order central difference of ln gamma perturbing the mole numbers, every entry,
     relative error (entry-wise, floor 1e-2) < 1e-6;
-  * the Gibbs-Duhem identity in mole-number form sum_i x_i D_ij = 0 and the
-    Euler identity sum_j x_j D_ij = 0 below 1e-10;
+  * the Gibbs-Duhem identity sum_i x_i M_ik = 0, the Euler identity sum_k x_k M_ik = 0 and the
+    symmetry M_ik = M_ki below 1e-10;
   * the base-class DEFAULT (finite differences inside the model, what every
     other model gets) agrees with the analytic derivatives below 1e-4.
 """
@@ -45,7 +46,7 @@ SYSTEMS = [
     ("five-catalogue", ["methanol", "ethanol", "acetone", "benzene", "water"]),
     ("five-random", ["--random", "5"]),
 ]
-LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10}
+LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10}
 
 
 def main():
@@ -87,7 +88,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_derivatives", failures,
-                           "NRTL analytic d ln gamma/dx and /dT equal 4th-order central FD at 200 random states per system, "
+                           "NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
                            "Gibbs-Duhem + Euler to 1e-10 (" + "; ".join(lines) + ")")
 
 
