@@ -57,7 +57,7 @@ operation
     distillateRate  50 kmol/h; // XOR  distillateRecovery { component benzene; fraction 0.99; }
     P               1.01325 bar;   // optional single-feed (default = feed P); REQUIRED with several feeds
     condenser       { type total; }   // total (default) | partial (condenser IS stage 1, distillate leaves as vapour)
-    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; specify distillateRate only, R is a result solved inside the column Newton with the two layers, started on the heterogeneous branch; a design whose overhead cannot be heterogeneous may not converge (ethanol dehydration with benzene did not); simultaneous or fullMESH; column26_butanol_water_decanter)
+    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; give distillateRate only, R is a result solved in the column Newton; a design whose overhead cannot be heterogeneous may not converge; simultaneous or fullMESH; column26_butanol_water_decanter)
     murphreeEfficiency 0.7;    // optional; WangHenke only; nStages then counts REAL trays
 }
 compositionTol 1e-7;           // unit-level keys, OUTSIDE operation (WangHenke): default 1e-6
@@ -89,8 +89,8 @@ Refusals you will meet:
 - `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;` (C231; the reactive full MESH carries the extents, the mole change and the heat of reaction on the elements datum). Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; a mixture of the two pairs and a reacting species with no `standardThermochemistry` each refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): the extent of each reactive stage is r(T, x, gamma) x catalyst mass, the law may read `a[<component>]` (gamma x; only the column offers it), no heat term; a value-less trial is an announced infeasible trial, a floor is written in the law. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
 - `distillateRate AND distillateRecovery are BOTH declared` (:1961).
 - `murphreeEfficiency is not implemented for method simultaneous` (:2235).
-- `the overhead condensate ... is unstable as ONE liquid` (C538 B4): a heteroazeotropic top on a total condenser; declare the decanter.  `refluxRatio` beside a decanter is refused (R is a result).  KPIs `decanterLLclosure`, `decanterSplit`.
-- `stage N liquid ... is unstable as ONE liquid ... tm = ..` (C538 A): a stage liquid lies in a miscibility gap (tangent-plane test, tm < -1e-3); one liquid per stage, so exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`; a split condensate goes in the overhead decanter (below).  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
+- `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter.  `refluxRatio` beside a decanter is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
+- `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a stage liquid is in a miscibility gap (tm < -1e-3); exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`; a split condensate goes in the overhead decanter.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
 - unknown `model` word → lists the accepted words (:1261 region). Typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
 
