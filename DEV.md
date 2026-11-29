@@ -5747,6 +5747,13 @@ accepts today, and that is a policy call.
 > page ("learning the curvature without computing it") is NOT a new tool while C535 stands: its picture is a chapter of
 > `optimizers`, its algebra a chapter of `linear-algebra-without-pain`.
 
+> **C537. THE LANDING PAGE FOR A FIRST-TIME VISITOR (Vitor, 2026-11-29, with an external review he relayed: "o conteúdo
+> cresceu mais depressa do que a organização").**  Editorial work on site/index.html: keep the identity, the aesthetics and
+> the slogan; three doors to what exists (Learn, Simulate, Work with AI); the reference ammonia plant early, its numbers
+> GENERATED from the engine; six EduTools featured, the full catalogue in its own indexable section; code-size counts,
+> install steps, duplicated stable/dev statistics and the comparison table move down or to their own pages; glass box,
+> validation, provenance and self-directed learning move up.  No invented feature, no second home for a number.
+>
 > **C536. THE LIQUID'S LATENT HEAT AT THE BOILING POINT IS NOT THE RECORD'S (architect, 2026-11-29, measured).**  The
 > liquid enthalpy is the ideal-gas datum minus a latent heat bridged at 298.15 K by Watson from HvapTb
 > (src/thermo Component.cpp:1474-1485, DerivedClosures.H:82), then carried to Tb by Kirchhoff with the record's constant
