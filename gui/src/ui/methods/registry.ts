@@ -371,8 +371,30 @@ export function familyOf(tool: MethodToolId): MethodPath | null {
 export const pathById = (id: string | null | undefined): MethodPath | null =>
   METHOD_PATHS.find((p) => p.id === id) ?? null;
 
+/** HOW MUCH A TOOL ASSUMES OF ITS READER (C548).  Three steps, in reading
+ *  order: `intro` asks for no prerequisite (first year), `core` is a topic of
+ *  a standard undergraduate course, `advanced` is graduate or research
+ *  material, or needs a derivation.  ONE HOME: the app's EduTools home and
+ *  the site's catalogue (through methodTools.json) both print the label from
+ *  here and the catalogue filters and orders by it. */
+export const METHOD_LEVELS = ["intro", "core", "advanced"] as const;
+
+export type MethodLevel = typeof METHOD_LEVELS[number];
+
+export const METHOD_LEVEL_LABEL: Record<MethodLevel, string> = {
+  intro: "Introductory",
+  core: "Core",
+  advanced: "Advanced",
+};
+
+/** The catalogue card prints `blurb` alone; this is the length it is held to
+ *  (characters), beside the twelve-word rule. */
+export const METHOD_BLURB_MAX_CHARS = 90;
+
 export interface MethodTool {
   id: MethodToolId;
+  /** What the tool assumes of its reader (METHOD_LEVELS). */
+  level: MethodLevel;
   label: string;
   /** TWELVE WORDS, NOT SIXTY (DEV.md 4c C221): what the tool lets a student
    *  DO or SEE, never the label.  The landing card prints it large;
@@ -454,7 +476,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  moved to `property-trust`; the gas thermometer, ITS-90's own fixed
     //  points and the Chang/epistemology material moved to the deep dive
     //  `thermometer-trust`; the Newton-iteration analogy was deleted.
-    id: "what-is-temperature", blurb: "See what temperature really decides: the direction of heat.", label: "What is a temperature?",
+    id: "what-is-temperature", level: "intro", blurb: "See what temperature really decides: the direction of heat.", label: "What is a temperature?",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["page", "reference", "assumption"],
@@ -476,7 +498,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  ledger line cites the code computing it; the live centre runs the
     //  entropy01_air_ledger witness and RE-ADDS the engine's own published
     //  lines in front of the reader.
-    id: "what-is-entropy", blurb: "Balance entropy on two blocks: transfer in, generation never negative.", label: "What is entropy?",
+    id: "what-is-entropy", level: "intro", blurb: "Balance entropy on two blocks: transfer in, generation never negative.", label: "What is entropy?",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -499,7 +521,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  published legs (dh and T0*ds); the structural zero at the dead state
     //  is on screen.  Built the day the `exergy` bench op landed, so every
     //  claim has an engine surface to cite (the citation-first rule).
-    id: "what-is-exergy", blurb: "See why the same heat buys different work at different temperatures.", label: "What is exergy?",
+    id: "what-is-exergy", level: "core", blurb: "See why the same heat buys different work at different temperatures.", label: "What is exergy?",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -521,7 +543,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  metrology and the epistemology after the engineering -- split out so
     //  nobody has to cross the philosophy of science to learn to interrogate
     //  a Pt100.
-    id: "thermometer-trust", blurb: "Judge when a thermometer reading deserves your trust.", label: "How do we know a thermometer is right?",
+    id: "thermometer-trust", level: "core", blurb: "Judge when a thermometer reading deserves your trust.", label: "How do we know a thermometer is right?",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -544,7 +566,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  runs the Joback estimation of acetone beside the case's own cited
     //  reference values, so the method's error is on screen, computed on
     //  the page from the engine's published numbers.
-    id: "property-origins", blurb: "Trace each property value to measured, fitted or estimated.",
+    id: "property-origins", level: "core", blurb: "Trace each property value to measured, fitted or estimated.",
     label: "Where do properties come from? (estimation, Joback)",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
@@ -565,7 +587,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  rule is written at, measured / fitted / estimated, a real catalogue
     //  record quoted line by line, and an exercise.  Between the page that
     //  says how an estimate is made and the page that tests a record.
-    id: "property-data-sources", blurb: "Find a property datum and decide whether it may be published.",
+    id: "property-data-sources", level: "intro", blurb: "Find a property datum and decide whether it may be published.",
     label: "Where to find property data",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
@@ -596,7 +618,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Choupo record or comparison, and one thesis idea.  Every example says
     //  whether it was run.  It sits beside `property-data-sources`: that page
     //  is about measured values, this one about computed ones.
-    id: "open-molecular-tools", blurb: "Find the open program that answers a question about a molecule.",
+    id: "open-molecular-tools", level: "advanced", blurb: "Find the open program that answers a question about a molecule.",
     label: "From molecules to properties: the open tools",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
@@ -619,7 +641,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  kinetics told as a lesson.  A NOTES page; every table is a RECORDED
     //  run (the work counters need an environment variable a browser cannot
     //  set), and the page says so.
-    id: "stiff-chemistry", blurb: "Why combustion chemistry needs a stiff solver, and what makes one fast.",
+    id: "stiff-chemistry", level: "advanced", blurb: "Why combustion chemistry needs a stiff solver, and what makes one fast.",
     label: "Why is chemistry stiff, and how do solvers go fast?",
     discipline: "Flowsheeting & numerics",
     kind: "notes", status: "live",
@@ -640,7 +662,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  page, teaching the right words in the wrong place: the ladder's
     //  subject is not what a temperature is, it is when a database can be
     //  believed.
-    id: "property-trust", blurb: "Test a property record for consistency before you believe it.", label: "When a property database lies to you",
+    id: "property-trust", level: "core", blurb: "Test a property record for consistency before you believe it.", label: "When a property database lies to you",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
@@ -657,7 +679,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  lesson, and its rule run by the engine on a ThermoML file the student
     //  loads (gui/src/case/thermomlReader.ts, held to bin/choupo-thermoml).
     //  After least-squares on the shelf and on the path.
-    id: "database-to-parameters", blurb: "Turn a ThermoML file into an NRTL pair, and grade it.",
+    id: "database-to-parameters", level: "advanced", blurb: "Turn a ThermoML file into an NRTL pair, and grade it.",
     label: "From a database to binary parameters",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
@@ -681,7 +703,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  methanol-water, six pages, each showing a real artefact of the tree:
     //  the shipped fit case's declaration, its two measured series, its golden,
     //  the engine's per-point tables and the catalogue record the fit became.
-    id: "sentence-to-decision", blurb: "Walk one request from a sentence to a defensible decision.",
+    id: "sentence-to-decision", level: "advanced", blurb: "Walk one request from a sentence to a defensible decision.",
     label: "From a sentence to a decision: fit, test, verdict",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
@@ -704,7 +726,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  own validation block; PC-SAFT and COSMO-SAC carry their honest
     //  cards (the twin-flash cost; the synthetic-surrogate licence
     //  posture) instead of rows an AAD table could not defend.
-    id: "four-ways-mixture", blurb: "Compare four ways of pricing one mixture, by what each knew.",
+    id: "four-ways-mixture", level: "advanced", blurb: "Compare four ways of pricing one mixture, by what each knew.",
     //  THE MODELS ARE IN THE LABEL, not only in `teaches`.  "Four ways to
     //  price a mixture" is a good title and a bad index entry: a reader
     //  looking for PC-SAFT scanned the Thermodynamics shelf, saw no model
@@ -730,7 +752,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  answers "which rung, and what did it know", this answers "where does
     //  the number come from".  Growing the derivation inside a card would
     //  have made one page answer two questions badly.
-    id: "cosmo-sac-theory", blurb: "Follow COSMO-SAC from sigma-profile to activity coefficient.",
+    id: "cosmo-sac-theory", level: "advanced", blurb: "Follow COSMO-SAC from sigma-profile to activity coefficient.",
     label: "COSMO-SAC, derived (σ-profiles → activity coefficient)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
@@ -763,7 +785,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Wilson, NRTL and UNIQUAC share a trunk (local composition, Boltzmann
     //  weighting); three pages would repeat it three times and bury what
     //  actually separates them, which is what each is willing to pay for.
-    id: "local-composition", blurb: "See Wilson, NRTL and UNIQUAC as one idea at three distances.",
+    id: "local-composition", level: "advanced", blurb: "See Wilson, NRTL and UNIQUAC as one idea at three distances.",
     label: "Local composition, derived (Wilson · NRTL · UNIQUAC)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
@@ -789,7 +811,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  re-deriving the lattice a third time would teach that they are
     //  unrelated.  Points at sec:unifac, which already exists -- checked
     //  before writing the field, after the COSMO-SAC draft invented one.
-    id: "unifac-theory", blurb: "Predict a binary pair nobody measured, from its groups.",
+    id: "unifac-theory", level: "advanced", blurb: "Predict a binary pair nobody measured, from its groups.",
     label: "UNIFAC, derived (a pair nobody has measured)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
@@ -809,7 +831,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  THE FIRST EQUATION OF STATE on this shelf, and the page opens on
     //  that difference rather than on a formula: the other four build an
     //  excess Gibbs energy and cannot say what a density is.
-    id: "pcsaft-theory", blurb: "Build a PC-SAFT surface from chain, dispersion and association.",
+    id: "pcsaft-theory", level: "advanced", blurb: "Build a PC-SAFT surface from chain, dispersion and association.",
     label: "PC-SAFT, derived (chains, dispersion, association)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
@@ -835,7 +857,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  molar overflow to get straight operating lines, and until this page
     //  that assumption could only be BELIEVED -- nothing let a reader see
     //  what it costs.  Ordered by the owner, 2026-08-31.
-    id: "ponchon-savarit", blurb: "Solve distillation on the enthalpy diagram with a difference point.",
+    id: "ponchon-savarit", level: "core", blurb: "Solve distillation on the enthalpy diagram with a difference point.",
     label: "Ponchon-Savarit, derived (the enthalpy diagram)",
     discipline: "Separations & phase equilibria",
     kind: "notes", status: "live",
@@ -860,7 +882,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  minimised twice, 900 K apart, and the sulfur allotrope flips.  A
     //  one-unit page could not show it, which is why it is not a method
     //  page with a worked example.
-    id: "claus-gibbs", blurb: "Find the sulfur allotropes a Claus plant needs but nobody declared.",
+    id: "claus-gibbs", level: "advanced", blurb: "Find the sulfur allotropes a Claus plant needs but nobody declared.",
     label: "The allotrope nobody declared (a Claus plant)",
     discipline: "Reaction engineering",
     kind: "notes", status: "live",
@@ -891,7 +913,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  It does NOT claim the two streams join, and its last box says so --
     //  a rich-amine acid gas is not a sour-water overhead, and the tidy
     //  story would be worth less than the distinction.
-    id: "sour-water", blurb: "Watch dissolved H2S split into species as the pH moves.",
+    id: "sour-water", level: "core", blurb: "Watch dissolved H2S split into species as the pH moves.",
     label: "The same sulfur, one unit earlier (sour water)",
     discipline: "Separations & phase equilibria",
     kind: "notes", status: "live",
@@ -921,7 +943,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  row deep-links into the guide's own chapter.  What it adds is a filter
     //  across all sixty titles at once and the guide's framing kept in front
     //  of the reader.
-    id: "rules-of-thumb", blurb: "Pick starting equipment from process-design rules of thumb.",
+    id: "rules-of-thumb", level: "intro", blurb: "Pick starting equipment from process-design rules of thumb.",
     label: "Rules of thumb (what equipment do I even pick?)",
     discipline: "Heat transfer & energy",
     kind: "notes", status: "live",
@@ -947,7 +969,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  student met the STAIRCASE before ever meeting one STEP -- which is how
     //  people end up able to draw the construction without being able to say
     //  what either line means.
-    id: "flash-operating-line", blurb: "Find a single flash stage where the operating line meets equilibrium.", label: "Flash (operating line)",
+    id: "flash-operating-line", level: "core", blurb: "Find a single flash stage where the operating line meets equilibrium.", label: "Flash (operating line)",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -969,7 +991,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  being solutions anybody could make.  The witness declares `pH solve;`,
     //  so every point had to be a beaker and the abscissa came back out of
     //  charge.  The diagram is the same; the lesson is not.
-    id: "bjerrum", blurb: "Plot speciation against pH from real equilibrium calculations.", label: "Speciation vs pH (Bjerrum)",
+    id: "bjerrum", level: "core", blurb: "Plot speciation against pH from real equilibrium calculations.", label: "Speciation vs pH (Bjerrum)",
     discipline: "Thermodynamics",
     kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -992,7 +1014,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  a solid.  Computed on the page (no engine operation fits or predicts
   //  the solubility of a molecular solid), from cited measurements.
   {
-    id: "sle-pair", blurb: "Fit an NRTL pair to how much solid a solvent dissolves.",
+    id: "sle-pair", level: "advanced", blurb: "Fit an NRTL pair to how much solid a solvent dissolves.",
     label: "Pair parameters from the solubility of a solid",
     discipline: "Property data & parameters", kind: "construction", status: "live",
     origins: ["page", "reference", "assumption"],
@@ -1015,7 +1037,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  et al. (1993) at one temperature and held out at the others.  The
     //  page's Pitzer arithmetic is its own (saltMixingMath.ts), held by a
     //  test to the engine's pitzerHMW and pitzerActivity.
-    id: "salt-mixing", blurb: "Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.",
+    id: "salt-mixing", level: "advanced", blurb: "Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.",
     label: "Salt mixtures: Pitzer mixing parameters from ternary solubility",
     discipline: "Property data & parameters",
     kind: "construction", status: "live",
@@ -1040,7 +1062,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  law, phi and Pi from a_w, deviations from the tree's measured tables
   //  (gui/src/case/electrolyteModels.ts).  25 C only, by the scope.
   {
-    id: "electrolyte-models", blurb: "Compare Davies, Pitzer and eNRTL on one salt against measurement.",
+    id: "electrolyte-models", level: "advanced", blurb: "Compare Davies, Pitzer and eNRTL on one salt against measurement.",
     label: "Choosing an electrolyte activity model",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1058,7 +1080,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:electrolytes",
   },
   {
-    id: "mccabe", blurb: "Count the stages a reflux ratio buys.", label: "Distillation (McCabe-Thiele)",
+    id: "mccabe", level: "core", blurb: "Count the stages a reflux ratio buys.", label: "Distillation (McCabe-Thiele)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Operating lines, the q-line and the staircase: how reflux R and feed quality q set the number of ideal stages.",
@@ -1087,7 +1109,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  are spelled out one line below, in `teaches`, where there is room for
   //  them.  Do not lengthen it back without re-running bin/checkGui.
   {
-    id: "fug", blurb: "Estimate minimum stages, minimum reflux and stages before a rigorous column.", label: "Distillation shortcut (FUG)",
+    id: "fug", level: "core", blurb: "Estimate minimum stages, minimum reflux and stages before a rigorous column.", label: "Distillation shortcut (FUG)",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
     origins: ["engine", "assumption"],
@@ -1107,7 +1129,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  comparisons, and a decision table in which every row names its origin.
   //  Record: docs/design/equilibrium-or-rate-based.md.
   {
-    id: "equilibrium-or-rate-based", blurb: "Decide when equilibrium stages with one efficiency are enough for a column.",
+    id: "equilibrium-or-rate-based", level: "advanced", blurb: "Decide when equilibrium stages with one efficiency are enough for a column.",
     label: "Equilibrium stages or rate-based?",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1123,14 +1145,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:ratebased",
   },
   {
-    id: "psychro", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",
+    id: "psychro", level: "core", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
     teaches: "The humid-gas state map: saturation, relative-humidity and adiabatic-saturation / wet-bulb lines locate the common drying and conditioning paths.",
     theory: "ch:drying",
   },
   {
-    id: "kremser", blurb: "See how stage count sets solute recovery in an absorber.", label: "Absorption (Kremser)",
+    id: "kremser", level: "core", blurb: "See how stage count sets solute recovery in an absorber.", label: "Absorption (Kremser)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The absorption factor A = L/(mV): how solute recovery scales with stage count when both lines are straight in the same basis — judged against the engine's stagewise absorber, which is itself a model (Henry's law, constant total flows), not a general rigorous absorber.",
@@ -1143,7 +1165,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's source line); the last step runs the shipped rate-based
   //  bed ratebased01 and reads its published H_OG, m, V, L and KPIs.
   {
-    id: "transfer-unit", blurb: "See a packed height split into separation difficulty and packing quality.",
+    id: "transfer-unit", level: "core", blurb: "See a packed height split into separation difficulty and packing quality.",
     label: "Why the transfer unit was invented",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
@@ -1166,7 +1188,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  read in a filed source at the equation it names; the engine is cited where
   //  its rate-based segment and Henry records use one of the forms.
   {
-    id: "one-flux-many-units", blurb: "Convert film coefficients and Henry constants; see a film reaction speed absorption.",
+    id: "one-flux-many-units", level: "core", blurb: "Convert film coefficients and Henry constants; see a film reaction speed absorption.",
     label: "One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film",
     discipline: "Separations & phase equilibria", kind: "notes", status: "live",
     origins: ["page", "reference", "assumption"],
@@ -1179,21 +1201,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:rateBasedSegment",
   },
   {
-    id: "pinch-composite", blurb: "Find the pinch and the minimum hot and cold utility.", label: "Pinch composite curves",
+    id: "pinch-composite", level: "core", blurb: "Find the pinch and the minimum hot and cold utility.", label: "Pinch composite curves",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Hot and cold composite curves: the pinch splits the problem and fixes Q_H,min / Q_C,min before any exchanger is drawn — the engine's targets and problem table (problemTable.csv) read back, not recomputed in the page.",
     theory: "ch:pinch",
   },
   {
-    id: "entu", blurb: "See when more heat-exchanger area stops paying.", label: "Heat exchanger (ε-NTU)",
+    id: "entu", level: "core", blurb: "See when more heat-exchanger area stops paying.", label: "Heat exchanger (ε-NTU)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Effectiveness vs NTU at a capacity ratio: why counter-current wins and when extra area stops paying — the run's exchanger placed on its own curve.",
     theory: "ch:hx-entu",
   },
   {
-    id: "pump-system", blurb: "Find a pump's operating point where it meets the system curve.", label: "Pump vs system curve",
+    id: "pump-system", level: "core", blurb: "Find a pump's operating point where it meets the system curve.", label: "Pump vs system curve",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The operating point is an intersection: the pump model's rise falling with flow (a constant-power model, not a centrifugal pump's measured curve, and no basis for selecting one) against the pipe system's demand rising with it — crossed where the engine's own columns cross.",
@@ -1207,7 +1229,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  rotating equipment moving a fluid against a pressure.  `theory` is the
   //  Theory Guide's compressor-design section.
   {
-    id: "compression", blurb: "Compress a gas in stages: work, discharge temperature, intercooling, real gas.",
+    id: "compression", level: "core", blurb: "Compress a gas in stages: work, discharge temperature, intercooling, real gas.",
     label: "Compressing a gas: work, discharge temperature and staging",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1229,7 +1251,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  engine models open their tutorial case.  `theory` is the Theory Guide's
   //  drying chapter.
   {
-    id: "dryer-selection", blurb: "Choose a dryer type from the feed, heat sensitivity, scale and mode.",
+    id: "dryer-selection", level: "core", blurb: "Choose a dryer type from the feed, heat sensitivity, scale and mode.",
     label: "Which dryer for which product",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1259,7 +1281,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  seeded CHALLENGES with a hidden fault at the end.  The sources are two
   //  textbooks read at the page; the diagnosis literature is named only.
   {
-    id: "fault-diagnosis", blurb: "Find what is wrong with a plant from its measurements.",
+    id: "fault-diagnosis", level: "core", blurb: "Find what is wrong with a plant from its measurements.",
     label: "How a plant tells you something is wrong",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["page", "reference", "assumption"],
@@ -1288,7 +1310,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  reactor chapter whose controller contract the runs use, and a limit
   //  says so.
   {
-    id: "loop-placement", blurb: "Count valves, hold the inventory, pair loops by relative gain.",
+    id: "loop-placement", level: "core", blurb: "Count valves, hold the inventory, pair loops by relative gain.",
     label: "Where to put a control loop",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1312,7 +1334,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  student's, because the engine has no characteristic map (so surge itself,
   //  speed control and suction throttling are not built, and the page says why).
   {
-    id: "compressor-choice", blurb: "Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.",
+    id: "compressor-choice", level: "core", blurb: "Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.",
     label: "Which compressor, and how far can I turn it down?",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1334,7 +1356,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  cavitation are letdown.ts's.  The last card, the fail position, is
   //  authored text and says so.
   {
-    id: "control-valve", blurb: "See what a line does to a control valve: authority, gain, rangeability.",
+    id: "control-valve", level: "core", blurb: "See what a line does to a control valve: authority, gain, rangeability.",
     label: "Why does a correctly sized valve still control badly?",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1361,7 +1383,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Nusselt are only its two examples.  `theory` is the Theory Guide's
   //  transport chapter.
   {
-    id: "correlation-simplicity", blurb: "Understand why engineering correlations stay simple.",
+    id: "correlation-simplicity", level: "intro", blurb: "Understand why engineering correlations stay simple.",
     label: "Why engineering correlations are simple",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1391,7 +1413,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  subtracts the two curves.  It continues `correlation-simplicity`'s page
   //  4 and leads to `thiele`.  Record: docs/design/fast-and-slow.md.
   {
-    id: "fast-and-slow", blurb: "Drop a fast variable, measure the error, see why correlations stay simple.",
+    id: "fast-and-slow", level: "advanced", blurb: "Drop a fast variable, measure the error, see why correlations stay simple.",
     label: "When the fast obeys the slow: separation of time scales",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1416,7 +1438,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the cell of a flash-photolysis experiment, the O Conaire 2004 mechanism, a
   //  trace of OH or of H2O2) and the fits of case/knowK.ts on its signals.
   {
-    id: "how-do-we-know-k", blurb: "Measure a rate constant on the engine: decay, slope, Arrhenius, fall-off.",
+    id: "how-do-we-know-k", level: "core", blurb: "Measure a rate constant on the engine: decay, slope, Arrhenius, fall-off.",
     label: "How do we know k?",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1441,7 +1463,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  point, the same vessel, only the reaction sets differ) and a recorded table of 31
   //  points (docs/reviews/2026-11-22-methane-lesson/).
   {
-    id: "methane-assembly", blurb: "Assemble methane combustion from the reaction library, against a shock tube.",
+    id: "methane-assembly", level: "advanced", blurb: "Assemble methane combustion from the reaction library, against a shock tube.",
     label: "Assemble methane combustion",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "reference", "assumption"],
@@ -1476,7 +1498,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  an adiabatic flash), the closest chapter it has.  First version, for
   //  Vitor's review.
   {
-    id: "letdown", blurb: "See what a large pressure letdown does: choking, cavitation, flashing.",
+    id: "letdown", level: "advanced", blurb: "See what a large pressure letdown does: choking, cavitation, flashing.",
     label: "Large pressure letdown: choked flow, cavitation, flashing and noise",
     discipline: "Hydraulics & control", kind: "construction",
     status: "live",
@@ -1498,14 +1520,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:bubble-dew-ref",
   },
   {
-    id: "merkel", blurb: "Read a cooling tower's driving force off Merkel's diagram.", label: "Cooling tower (Merkel)",
+    id: "merkel", level: "core", blurb: "Read a cooling tower's driving force off Merkel's diagram.", label: "Cooling tower (Merkel)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Merkel's one diagram: saturated-air enthalpy above, the operating line below, and the shaded gap between them is the driving force the packing must buy.",
     theory: "ch:coolingTower",
   },
   {
-    id: "rayleigh", blurb: "Integrate a batch still's composition history graphically.", label: "Batch still (Rayleigh)",
+    id: "rayleigh", level: "core", blurb: "Integrate a batch still's composition history graphically.", label: "Batch still (Rayleigh)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The graphical Rayleigh integration for a simple still: the area under 1/(y*−x) between the charge and the pot IS ln(W0/W) — drawn from the engine's own equilibrium curve, judged against the engine's time integration of the same still.",
@@ -1519,7 +1541,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  rule (gui/src/case/residueCurves.ts).  The proposal for a durable
   //  engine home is in docs/design/residue-curve-maps.md.
   {
-    id: "residue-curves", blurb: "Map where a boiling ternary goes and which products a column reaches.",
+    id: "residue-curves", level: "advanced", blurb: "Map where a boiling ternary goes and which products a column reaches.",
     label: "Residue curve maps (azeotropic and extractive distillation)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
@@ -1543,7 +1565,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  beside the rigorous result.  gui/src/case/columnDesign.ts holds the
   //  arithmetic, the recording is bin/curate/c501_column_design_table.py.
   {
-    id: "column-design", blurb: "Reflux against stages, cost optimum and the shortcut's error, real mixture.",
+    id: "column-design", level: "core", blurb: "Reflux against stages, cost optimum and the shortcut's error, real mixture.",
     label: "Column design (real mixture)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1557,7 +1579,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "result, agreeing on the ideal mixture and parting near the azeotrope.",
   },
   {
-    id: "levenspiel", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
+    id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "One chart, two areas: the PFR's integral under 1/(−r) against the CSTR's rectangle at the outlet rate — why a CSTR needs more volume for the same conversion under positive-order kinetics.",
@@ -1568,7 +1590,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  its approach temperature), the rate law -- in the order industry climbs
   //  them rather than the order a rate-first course teaches them.
   {
-    id: "reactor-ladder", blurb: "Climb from stoichiometry to equilibrium to what the rate delivers.",
+    id: "reactor-ladder", level: "intro", blurb: "Climb from stoichiometry to equilibrium to what the rate delivers.",
     label: "The reactor ladder (stoichiometry, limit, rate)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "assumption"],
@@ -1600,7 +1622,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  construction here.  It is a chapter you scroll with the engine running
   //  inside it, which is the shape `what-is-temperature` established.
   {
-    id: "approach-to-equilibrium", blurb: "See how close a Gibbs reactor can get to equilibrium.",
+    id: "approach-to-equilibrium", level: "core", blurb: "See how close a Gibbs reactor can get to equilibrium.",
     label: "Approach to equilibrium (Gibbs reactor)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "assumption"],
@@ -1620,7 +1642,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  enthalpy is a 25 C number and no reactor runs there -- "isso é
   //  realmente importante".
   {
-    id: "reaction-enthalpy", blurb: "Move a reaction enthalpy across temperature with Kirchhoff.",
+    id: "reaction-enthalpy", level: "core", blurb: "Move a reaction enthalpy across temperature with Kirchhoff.",
     label: "Reaction enthalpy and temperature (Kirchhoff)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1640,7 +1662,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  moves with T against P, priced by the engine), then the reference and
   //  its correction, only then the degree sign.
   {
-    id: "standard-state", blurb: "See what the degree sign means for enthalpy and equilibrium.",
+    id: "standard-state", level: "core", blurb: "See what the degree sign means for enthalpy and equilibrium.",
     label: "Enthalpy, standard state and equilibrium (what ° means)",
     discipline: "Thermodynamics", kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1663,7 +1685,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the architect "because it introduces many variables".  The page shows
   //  it introduces fewer than it seems.
   {
-    id: "limiting-reactant", blurb: "Find the limiting reactant in a recycle loop's two ratios.",
+    id: "limiting-reactant", level: "intro", blurb: "Find the limiting reactant in a recycle loop's two ratios.",
     label: "Limiting reactant and feed ratio in a recycle loop",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["page", "assumption"],
@@ -1690,7 +1712,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  GLOBAL caveat drawn on thermal NO, and the enzyme-versus-converter
   //  contrast read off the ammonia witness's own anchor cells.
   {
-    id: "equilibrium-landscapes", blurb: "Read what equilibrium can reach from thermicity and mole change.",
+    id: "equilibrium-landscapes", level: "core", blurb: "Read what equilibrium can reach from thermicity and mole change.",
     label: "Equilibrium landscapes (what an approach can reach)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1723,7 +1745,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  nothing, because nothing in the tree documents a catalyst's
   //  selectivity.
   {
-    id: "declared-pathways", blurb: "Compare equilibrium over every pathway against the reactions you allow.",
+    id: "declared-pathways", level: "advanced", blurb: "Compare equilibrium over every pathway against the reactions you allow.",
     label: "Declared pathways (equilibrium over the reactions you allow)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "assumption"],
@@ -1753,7 +1775,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the reverse shift on CO2 and H2) and psa01 (pure hydrogen).  `theory`
   //  is the Gibbs-reactor chapter: the Theory Guide has no syngas section.
   {
-    id: "syngas", blurb: "See what H2/CO ratio and carbon content make syngas good for.",
+    id: "syngas", level: "core", blurb: "See what H2/CO ratio and carbon content make syngas good for.",
     label: "Synthesis gas: one gas, many products",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1773,7 +1795,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:gibbs-reactor",
   },
   {
-    id: "vanheerden", blurb: "Find the three steady states of one reactor and its ignition.", label: "Ignition / extinction (Van Heerden)",
+    id: "vanheerden", level: "core", blurb: "Find the three steady states of one reactor and its ignition.", label: "Ignition / extinction (Van Heerden)",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Heat generated against heat removed: a straight line can cut a sigmoid three times, so in this example the same reactor with the same feed has three steady states — and the middle one fails the open-loop slope test, a necessary condition only: the page computes no dynamics.",
@@ -1788,7 +1810,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  converts bases (dryingBalance.ts).  The tray page `drying` and the
   //  selection page `dryer-selection` keep their ids and links.
   {
-    id: "why-did-it-not-dry", blurb: "Find whether air, clock or isotherm stopped a dryer.",
+    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, clock or isotherm stopped a dryer.",
     label: "Why did it not dry?",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1804,7 +1826,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:drying-three-ceilings",
   },
   {
-    id: "drying", blurb: "Read the constant- and falling-rate periods off a drying curve.", label: "Drying curve (batch tray)",
+    id: "drying", level: "core", blurb: "Read the constant- and falling-rate periods off a drying curve.", label: "Drying curve (batch tray)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
     teaches: "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",
@@ -1820,7 +1842,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Freundlich -- measured and proposed in
   //  docs/design/adsorption-isotherms-from-laboratory-data.md.
   {
-    id: "adsorption-isotherms", blurb: "Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.",
+    id: "adsorption-isotherms", level: "core", blurb: "Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.",
     label: "Adsorption isotherms from laboratory data",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
@@ -1844,7 +1866,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  fixed bed contact a gas -- measured and proposed in
   //  docs/design/batch-adsorption-in-a-stirred-tank.md.
   {
-    id: "batch-adsorption", blurb: "Dose, stage and time a tank of solution on a known isotherm.",
+    id: "batch-adsorption", level: "core", blurb: "Dose, stage and time a tank of solution on a known isotherm.",
     label: "Batch adsorption in a stirred tank",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
@@ -1872,7 +1894,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  2nd ed. (gui/src/ui/methods/adsorbentSelectionData.ts); the only
   //  arithmetic is Wankat's Eq. (17-25), marked page.  No engine run.
   {
-    id: "adsorbent-selection", blurb: "Match eight industrial adsorbents to five separations, each claim with its page.",
+    id: "adsorbent-selection", level: "core", blurb: "Match eight industrial adsorbents to five separations, each claim with its page.",
     label: "Which adsorbent for which separation",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["page", "reference", "assumption"],
@@ -1880,7 +1902,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:adsorbent-selection",
   },
   {
-    id: "breakthrough", blurb: "Watch a bed's mass-transfer zone eat capacity before saturation.", label: "Adsorption breakthrough",
+    id: "breakthrough", level: "core", blurb: "Watch a bed's mass-transfer zone eat capacity before saturation.", label: "Adsorption breakthrough",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
     teaches: "The S-shaped breakthrough curve: the mass-transfer zone consumes bed capacity long before the bed saturates — the ideal square wave drawn at the engine's stoichiometric time.",
@@ -1897,7 +1919,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Arrives live AND mounted in one change, as every tool after hunter-nash
   //  must.
   {
-    id: "lub-scaleup", blurb: "Size a plant bed from a laboratory breakthrough curve.", label: "Sizing a bed from a breakthrough curve (LUB)",
+    id: "lub-scaleup", level: "core", blurb: "Size a plant bed from a laboratory breakthrough curve.", label: "Sizing a bed from a breakthrough curve (LUB)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "How a laboratory breakthrough curve sizes a plant bed: t_b and t_st read off the data, the capacity they imply checked against the isotherm, LUB = L(1 − t_b/t_st) carried to full scale at the same velocity — L_full = L_es + LUB, the diameter from the design flow, and why a longer bed wastes a smaller fraction.",
@@ -1914,7 +1936,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  route; the page says so.  Record:
   //  docs/design/chromatography-peaks-and-resolution.md.
   {
-    id: "chromatography", blurb: "Separate two solutes on a column: retention, peak width, resolution, overload.",
+    id: "chromatography", level: "core", blurb: "Separate two solutes on a column: retention, peak width, resolution, overload.",
     label: "Chromatography: peaks, plates and resolution",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -1942,7 +1964,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  (PneumaticConveyor.cpp) in the same form and says so.  Record:
   //  docs/design/fluidised-bed-hydrodynamics.md.
   {
-    id: "fluidised-beds", blurb: "Find when a bed lifts, how it bubbles and what gas bypasses.",
+    id: "fluidised-beds", level: "core", blurb: "Find when a bed lifts, how it bubbles and what gas bypasses.",
     label: "Fluidised beds: minimum fluidisation, regimes and bubbles",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
@@ -1968,7 +1990,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `washoutIdeal_<s>` built from THIS run's own initial R, so the gap
   //  cannot have been arranged.
   {
-    id: "batch-membrane", blurb: "Compare concentration and diafiltration modes for a UF/NF batch.", label: "Batch membrane filtration (UF/NF)",
+    id: "batch-membrane", level: "core", blurb: "Compare concentration and diafiltration modes for a UF/NF batch.", label: "Batch membrane filtration (UF/NF)",
     discipline: "Separations & phase equilibria", kind: "construction",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -1997,7 +2019,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the id — and the fallback itself REFUSES BY NAME, so the trap that made
   //  the caution necessary is closed for every tool after this one.
   {
-    id: "hunter-nash", blurb: "Step off extraction stages from one difference point.", label: "Extraction (Hunter-Nash)",
+    id: "hunter-nash", level: "core", blurb: "Step off extraction stages from one difference point.", label: "Extraction (Hunter-Nash)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "One point rules the whole column: the difference point Δ = F − E₁ = R_j − E_{j+1} lies on every operating line, so the triangle alternates tie-lines with lines through Δ — and the rigorous cascade's own stages are laid on it as the test.",
@@ -2019,7 +2041,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  MethodsWorkspace refuses an unmounted id by name now, so a `planned`
   //  placeholder here would have helped nobody.
   {
-    id: "thiele", blurb: "Watch concentration collapse inside a pellet as the Thiele modulus grows.", label: "Catalyst pellet (Thiele modulus)",
+    id: "thiele", level: "core", blurb: "Watch concentration collapse inside a pellet as the Thiele modulus grows.", label: "Catalyst pellet (Thiele modulus)",
     discipline: "Reaction engineering", kind: "construction",
     status: "live",
     origins: ["engine", "assumption"],
@@ -2039,7 +2061,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  heuristics in TypeScript, the standing "zero physics in TS" rule applied
   //  to guidance.
   {
-    id: "column-control", blurb: "See which measurements a column's composition loops can use.", label: "Column control (structure & instruments)",
+    id: "column-control", level: "core", blurb: "See which measurements a column's composition loops can use.", label: "Column control (structure & instruments)",
     discipline: "Hydraulics & control",
     kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -2064,7 +2086,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  leaving a reader to find it by following the link.  Writing the guide
   //  section is the remedy and it is not a gui/ change.
   {
-    id: "bode", blurb: "Check a loop's stability and margins before switching it on.", label: "Frequency response (Bode diagram)",
+    id: "bode", level: "core", blurb: "Check a loop's stability and margins before switching it on.", label: "Frequency response (Bode diagram)",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "Whether a loop will be stable BEFORE it is switched on, and how "
@@ -2088,7 +2110,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  it labels.  Not the panel workspace (slices S2-S4, not built).  Record:
   //  docs/design/operator-panels-good-practice.md.
   {
-    id: "operator-panels", blurb: "Choose what an operator sees, in what form, and which alarms.",
+    id: "operator-panels", level: "core", blurb: "Choose what an operator sees, in what form, and which alarms.",
     label: "Operator panels and alarms",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -2112,7 +2134,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  witness reconcile01_recycle_loop runs in the browser and every number
     //  is the engine's `dataReconciliation` op, which hands its weighted least
     //  squares to the one home the active-set page already teaches.
-    id: "data-reconciliation", blurb: "Make noisy plant meters close a mass balance, with Bayes.",
+    id: "data-reconciliation", level: "advanced", blurb: "Make noisy plant meters close a mass balance, with Bayes.",
     label: "Data reconciliation, and how Bayes helps",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
@@ -2147,7 +2169,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  anchor is an honest mismatch its own limits block declares):
   //  ch:newton-tears, ch:wegstein and ch:active-set-qp all exist.
   {
-    id: "tear-streams", blurb: "Choose which stream to cut when a flowsheet recycles.", label: "Tear streams (where to cut a recycle)",
+    id: "tear-streams", level: "core", blurb: "Choose which stream to cut when a flowsheet recycles.", label: "Tear streams (where to cut a recycle)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
@@ -2161,7 +2183,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:newton-tears",
   },
   {
-    id: "linear-algebra-without-pain", blurb: "Why Newton steps are linear solves: LU, pivoting, the bowl.",
+    id: "linear-algebra-without-pain", level: "core", blurb: "Why Newton steps are linear solves: LU, pivoting, the bowl.",
     label: "Linear algebra without the pain",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
@@ -2179,7 +2201,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:linear-algebra-without-pain",
   },
   {
-    id: "relaxation", blurb: "Why a recycle is iterated, and how a step factor tames it.",
+    id: "relaxation", level: "core", blurb: "Why a recycle is iterated, and how a step factor tames it.",
     label: "Relaxation (the first rung of recycle numerics)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
@@ -2196,7 +2218,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:relaxation",
   },
   {
-    id: "wegstein", blurb: "Watch Wegstein accelerate a mixed tear vector, variable by variable.", label: "Wegstein acceleration (closing a recycle)",
+    id: "wegstein", level: "core", blurb: "Watch Wegstein accelerate a mixed tear vector, variable by variable.", label: "Wegstein acceleration (closing a recycle)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
@@ -2211,7 +2233,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:wegstein",
   },
   {
-    id: "active-set-qp", blurb: "Follow the working set of a constrained quadratic program.",
+    id: "active-set-qp", level: "advanced", blurb: "Follow the working set of a constrained quadratic program.",
     label: "Quadratic programming with constraints (active set)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
@@ -2235,7 +2257,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", blurb: "Compare Nelder-Mead, SQP and MADS on a smooth and a stepped landscape.",
+    id: "optimizers", level: "advanced", blurb: "Compare Nelder-Mead, SQP and MADS on a smooth and a stepped landscape.",
     label: "Three ways to optimise a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -2262,7 +2284,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  cushion along the walls that deflates, a list of points never to go back to,
     //  a check that the ground is a bowl, and the Gibbs reactor's price tags.  A
     //  NOTES page; every number is a RECORDED engine run (the page runs nothing).
-    id: "interior-point", blurb: "See an interior-point optimizer work: cushion, filter, bowl check.",
+    id: "interior-point", level: "advanced", blurb: "See an interior-point optimizer work: cushion, filter, bowl check.",
     label: "How does an interior-point method find the minimum?",
     discipline: "Flowsheeting & numerics",
     kind: "notes", status: "live",
@@ -2280,7 +2302,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:ip-barrier",
   },
   {
-    id: "least-squares", blurb: "See what a fitted parameter is worth, and when it is not.",
+    id: "least-squares", level: "core", blurb: "See what a fitted parameter is worth, and when it is not.",
     label: "Least squares: what a fitted parameter is worth",
     discipline: "Property data & parameters", kind: "construction",
     status: "live",
@@ -2302,7 +2324,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  how the simulator arrives at an answer.  Every iterate it draws is a row
   //  of the engine's own `newtonLog` (GibbsReactor.cpp / GibbsLog.cpp).
   {
-    id: "element-potential", blurb: "See how a Gibbs reactor solves with one potential per element.",
+    id: "element-potential", level: "advanced", blurb: "See how a Gibbs reactor solves with one potential per element.",
     label: "How a Gibbs reactor solves (element potentials)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
@@ -2327,7 +2349,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  reader break a copy and read the refusal.  First version, for Vitor's
   //  review ("Avanca que eu depois revejo e dou te feedback").
   {
-    id: "case-assembly", blurb: "See how the dictionaries of a case assemble on disk.",
+    id: "case-assembly", level: "intro", blurb: "See how the dictionaries of a case assemble on disk.",
     label: "How dictionaries assemble a case",
     discipline: "How Choupo works", kind: "notes",
     status: "live",
@@ -2351,7 +2373,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the browser, every line classified by the marker the engine printed it
   //  with.  First version, for Vitor's review ("Faz esse!").
   {
-    id: "run-log", blurb: "Read a run's log: its header, iterations and verdict.",
+    id: "run-log", level: "intro", blurb: "Read a run's log: its header, iterations and verdict.",
     label: "How to read a run's log",
     discipline: "How Choupo works", kind: "notes",
     status: "live",
@@ -2377,7 +2399,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's one home (src/postProcessing/EstimateClass.H) by its
   //  test.  First version, for Vitor's review.
   {
-    id: "front-end-loading", blurb: "See how industry stages a design behind decision gates.",
+    id: "front-end-loading", level: "intro", blurb: "See how industry stages a design behind decision gates.",
     label: "Front-End Loading: how industry stages a design",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2405,7 +2427,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  bubble points (bubble01), the two C57 feasibility loops and Z at each
   //  converter feed (relief01).  Corrected twice on reviews Vitor relayed.
   {
-    id: "process-safety", blurb: "Remove the hazard before you pile protective layers on it.",
+    id: "process-safety", level: "intro", blurb: "Remove the hazard before you pile protective layers on it.",
     label: "Process safety: remove the hazard before you add a layer",
     discipline: "Process safety", kind: "notes",
     status: "live",
@@ -2441,7 +2463,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Design Guide's relief chapter is deep-linked from the page itself.
   //  First version, for Vitor's review.
   {
-    id: "overpressure", blurb: "Pick the credible overpressure scenario that sizes a relief device.",
+    id: "overpressure", level: "core", blurb: "Pick the credible overpressure scenario that sizes a relief device.",
     label: "Designing for overpressure: scenarios, devices and relief sizing",
     discipline: "Process safety", kind: "construction",
     status: "live",
@@ -2477,7 +2499,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the Theory Guide has no fire chapter.  First version, for Vitor's
   //  review.
   {
-    id: "pool-fire", blurb: "Compute how far a pool fire's radiation reaches.",
+    id: "pool-fire", level: "core", blurb: "Compute how far a pool fire's radiation reaches.",
     label: "Pool-fire radiation and the distance it sets",
     discipline: "Process safety", kind: "construction",
     status: "live",
@@ -2506,7 +2528,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  a plant sends to its neighbours.  Which coefficients were read and which
   //  were not is stated on the page itself.
   {
-    id: "stack-dispersion", blurb: "Find the stack height that keeps ground concentration under a limit.",
+    id: "stack-dispersion", level: "core", blurb: "Find the stack height that keeps ground concentration under a limit.",
     label: "How tall must the stack be? Gaussian plume dispersion",
     discipline: "Process safety", kind: "construction",
     status: "live",
@@ -2539,7 +2561,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  containment chapter (the Design Guide's section is linked from the
   //  page).  First version, for Vitor's review.
   {
-    id: "bund", blurb: "Size a bund as a passive barrier among the protection layers.",
+    id: "bund", level: "core", blurb: "Size a bund as a passive barrier among the protection layers.",
     label: "Secondary containment: designing a bund",
     discipline: "Process safety", kind: "construction",
     status: "live",
@@ -2576,7 +2598,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Guide has no layout chapter, and a vessel's D and H -- the footprint the
   //  layout reads -- are what that section derives.
   {
-    id: "plant-layout", blurb: "Decide where each item stands by safety, access and pipe.",
+    id: "plant-layout", level: "core", blurb: "Decide where each item stands by safety, access and pipe.",
     label: "Plant layout: where each item stands, and why",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
@@ -2607,7 +2629,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  layout chapter (the Design Guide's GMP section is the prose home, and it
   //  names this tool).
   {
-    id: "gmp-layout", blurb: "Lay out a tablet plant's rooms, air grades and routes.",
+    id: "gmp-layout", level: "core", blurb: "Lay out a tablet plant's rooms, air grades and routes.",
     label: "The GMP interior of a tablet plant: rooms, air and the ways through them",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
@@ -2646,7 +2668,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  tenant is what the shelf rule forbids.  `theory` is the vessel-sizing
   //  section, where the wall the bench changes is derived.
   {
-    id: "materials", blurb: "Choose materials of construction, seals and gaskets by the Pareto.",
+    id: "materials", level: "core", blurb: "Choose materials of construction, seals and gaskets by the Pareto.",
     label: "Materials of construction, seals and gaskets: the Pareto, and how to choose",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2681,7 +2703,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  under.  Its reaction-engineering filters (equilibrium, heat,
   //  selectivity) are the content of that screening, not its question.
   {
-    id: "route-screening", blurb: "Screen routes to a product cheapest filter first.",
+    id: "route-screening", level: "core", blurb: "Screen routes to a product cheapest filter first.",
     label: "Screening routes to a product (methanol)",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2711,7 +2733,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `theory` is the discounted-cash-flow section, the appraisal the page
   //  uses.
   {
-    id: "sines-pta", blurb: "Read the risks of a real plant's appraisal from public documents.",
+    id: "sines-pta", level: "core", blurb: "Read the risks of a real plant's appraisal from public documents.",
     label: "Economic appraisal and project risk: lessons from the Sines PTA plant",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2744,7 +2766,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  exclusive period or a licence enters a project only through the
   //  appraisal.
   {
-    id: "ip-strategy", blurb: "Decide between a patent and a trade secret.",
+    id: "ip-strategy", level: "intro", blurb: "Decide between a patent and a trade secret.",
     label: "Intellectual property as competitive strategy",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2788,7 +2810,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  balances chapter: the page's one equation is the element balance and
   //  the mass arithmetic built on it.
   {
-    id: "tree-of-chemistry", blurb: "See commodity chemicals as one tree from eleven roots.",
+    id: "tree-of-chemistry", level: "intro", blurb: "See commodity chemicals as one tree from eleven roots.",
     label: "The tree of chemistry: a hundred products, eleven roots",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2819,7 +2841,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `rampUp` and the one `price` of the case should be.  `theory` is the
   //  discounted-cash-flow chapter, whose present value the page uses.
   {
-    id: "patent-expiry", blurb: "See how patent expiry and generic entry reshape price.",
+    id: "patent-expiry", level: "intro", blurb: "See how patent expiry and generic entry reshape price.",
     label: "Patent expiry and generic entry",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2842,7 +2864,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `patent-expiry`: the arithmetic of the economics chapter and the
   //  demand forecast upstream of it.
   {
-    id: "economics-errors", blurb: "Spot eight recurring mistakes in a plant economics chapter.",
+    id: "economics-errors", level: "core", blurb: "Spot eight recurring mistakes in a plant economics chapter.",
     label: "Ways a pharmaceutical-plant economics goes wrong",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2860,7 +2882,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:economics",
   },
   {
-    id: "demand-forecast", blurb: "Compare three forecast methods on one editable demand history.",
+    id: "demand-forecast", level: "core", blurb: "Compare three forecast methods on one editable demand history.",
     label: "Demand forecast for a drug product",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2877,7 +2899,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:economics",
   },
   {
-    id: "plant-cost", blurb: "Estimate what a plant costs to build and why methods disagree.",
+    id: "plant-cost", level: "core", blurb: "Estimate what a plant costs to build and why methods disagree.",
     label: "What a plant costs to build",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2899,7 +2921,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  plant as one example.  A NOTES page, no engine run, beside
   //  `economics-errors`.
   {
-    id: "plant-running-cost", blurb: "Turn balances and investment into a cost of production and verdict.",
+    id: "plant-running-cost", level: "core", blurb: "Turn balances and investment into a cost of production and verdict.",
     label: "What a plant costs to run, and when it pays",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2922,7 +2944,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  build, which route, and what the product sells for at the plant gate.
   //  A NOTES page, no engine run; ships no weight, margin or tax rate.
   {
-    id: "site-process-price", blurb: "Rank sites and processes before the cost pages begin.",
+    id: "site-process-price", level: "core", blurb: "Rank sites and processes before the cost pages begin.",
     label: "Where to build it, what to make, and what it sells for",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2945,7 +2967,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  (held by a test to what the engine published for two cases) and the
   //  engine's own published plans drawn with the same bars.
   {
-    id: "campaign-plan", blurb: "Move a live Gantt chart: lots, campaigns, limiting stage and hours.",
+    id: "campaign-plan", level: "core", blurb: "Move a live Gantt chart: lots, campaigns, limiting stage and hours.",
     label: "How a batch plant is organised: lots, campaigns and the Gantt chart",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
@@ -2972,7 +2994,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  three parameters are, beside the Hildebrand lesson.  `theory` is the
   //  Theory Guide subsection written for it.
   {
-    id: "solvent-mixture", blurb: "Choose a solvent or blend by Hansen distance.",
+    id: "solvent-mixture", level: "core", blurb: "Choose a solvent or blend by Hansen distance.",
     label: "Choosing a solvent, or a solvent mixture",
     discipline: "Thermodynamics", kind: "selection", status: "live",
     origins: ["engine", "reference", "assumption"],
@@ -3001,7 +3023,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  sizer.  The minimum pipe bore, the rating at the student's margin and the
   //  cover test are the page's arithmetic and say so.
   {
-    id: "calculated-to-bought", blurb: "Round an exchanger, pipe and driver up to what you can buy.",
+    id: "calculated-to-bought", level: "core", blurb: "Round an exchanger, pipe and driver up to what you can buy.",
     label: "From the calculated to the bought",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -3020,7 +3042,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  and the cycle; the curve is algebra on them (filterCycle.ts) and six more
   //  engine runs of the same case sit on it.
   {
-    id: "filter-press-cycle", blurb: "Find the cake size that gives a press its best rate.",
+    id: "filter-press-cycle", level: "core", blurb: "Find the cake size that gives a press its best rate.",
     label: "When do I open the press?",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
@@ -3039,7 +3061,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  of tutorials/steady/hydraulics/pipe09_isothermal_gas_line, held to its
   //  golden by gasLine.test.ts.  On the pump and pipe shelf.
   {
-    id: "gas-line", blurb: "See how a gas line chokes, and where the textbook shortcut fails.",
+    id: "gas-line", level: "core", blurb: "See how a gas line chokes, and where the textbook shortcut fails.",
     label: "How far can a gas line go?",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -3060,7 +3082,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  tutorials/props/scan/binary04_tangent_plane_water_nbutanol (the optional
   //  `stability` block of propertyScanBinary).
   {
-    id: "how-many-phases", blurb: "Find out why equal fugacities do not prove a split.",
+    id: "how-many-phases", level: "advanced", blurb: "Find out why equal fugacities do not prove a split.",
     label: "How many phases? Gibbs energy and the tangent plane",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
