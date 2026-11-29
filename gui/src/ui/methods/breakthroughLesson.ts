@@ -62,18 +62,22 @@ export const BREAKTHROUGH_LEAD: { question: string; idea: string; number: string
     + "at the exhaustion time (95 % here).  You switch at t_b, and the gap to "
     + "t_st is bed you paid for and did not load.",
   number: "On the classroom bed (0.5 m, u = 0.05 m/s, CO2 at 15 % on 13X): "
-    + "the isotherm gives q* = 5 × 9 × 0.15 / (1 + 9 × 0.15) = 2.87 mol/kg, "
-    + "the retention factor is R_f = 304, so t_st = (L/u) R_f = 10 s × 304 = "
-    + "3040 s.  The engine's curve reaches 5 % at t_b = 2934 s, so the unused "
-    + "length is 0.5 m × (1 − 2934/3041) = 1.75 cm, 3.5 % of the bed.",
+    + "the gas needs L/u = 10 s to cross the empty tube.  The solid holds "
+    + "q* = 5 × 9 × 0.15 / (1 + 9 × 0.15) = 2.87 mol/kg of CO2 at that feed "
+    + "(5 mol/kg is its capacity, 9 per bar its affinity for CO2, 0.15 bar "
+    + "the CO2 pressure: the Langmuir isotherm, step 5), so the front needs "
+    + "R_f = 304 gas-transit times to arrive (the retention factor, step 2).  Hence t_st = (L/u) R_f = 10 s × 304.05 = "
+    + "3041 s.  The engine's curve reaches 5 % at t_b = 2934 s, so the unused "
+    + "length is about 0.5 m × (1 − 2934/3041) = 1.75 cm, 3.5 % of the bed.",
 };
 
 export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "A bed has no steady state — it has a life",
-    body: "Every construction before this one settled.  You draw one operating "
-      + "point and the plant sits on it.  A fixed bed never does.  Feed enters clean solid, the "
+    body: "Every construction before this one settled: a flash drum, a column, "
+      + "an absorber and an extractor each draw ONE operating point and the "
+      + "plant sits on it.  A fixed bed never does.  Feed enters clean solid, the "
       + "solid fills up, and what leaves the outlet changes with the clock — "
       + "so the answer is not a point but a history, and the number a designer "
       + "acts on is a time.  What the engine integrates is a concentration "
@@ -122,8 +126,8 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     ],
     note: "Those two lines are all this unit solves: one "
       + "dimension (axial), a declared mesh of finite volumes, advection by "
-      + "the second-order van Leer scheme (the default, which adds almost no "
-      + "numerical smearing; first-order upwind smears more), and a linear driving force for the "
+      + "the second-order van Leer scheme (a limited scheme: the default, which adds almost no "
+      + "numerical smearing; a case may declare first-order upwind, which smears more), and a linear driving force for the "
       + "uptake: the solid chases its own equilibrium loading q* at a rate k, "
       + "and pore diffusion, film resistance and crystal uptake are all "
       + "lumped into that one declared coefficient.  Where in the bed does the "
@@ -135,7 +139,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     body: "The solid nearest the inlet saturates first; far downstream it is "
       + "still clean.  Between the two sits a band where the loading runs from "
       + "full to zero — the mass-transfer zone — and it is the only part "
-      + "where anything happens.  It forms near the inlet "
+      + "still changing.  It forms near the inlet "
       + "and then travels, and it travels far more slowly than the gas, "
       + "because nearly every mole that enters leaves the gas and sits on the "
       + "solid.  The ratio of the two speeds is the retention factor, and it "
@@ -160,12 +164,12 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
         + "reach the exit if it were infinitely sharp", unit: "s" },
       { sym: "L", means: "the length of the bed", unit: "m" },
     ],
-    note: "The engine prints all three before it integrates and publishes R_f "
+    note: "The engine prints R_f, u_zone and t_st before it integrates and publishes R_f "
       + "and t_st as KPIs — so the arrival time is a prediction you can check "
       + "against the curve.  On the "
       + "classroom witness R_f ≈ 304, and it is measured against the "
       + "superficial velocity: L/u = 10 s of empty-tube transit against a "
-      + "front that needs about 3040 s.  The gas actually moving between the "
+      + "front that needs t_st = 3041 s (10 s × 304.05; 304 is R_f rounded).  The gas actually moving between the "
       + "particles is faster — u/ε = 0.125 m/s, 4 s across the bed — so "
       + "against the real gas the lag is R_f/ε.  That is why R_f "
       + "carries the + ε term.  A sharp front would arrive at t_st; what does "
@@ -189,7 +193,7 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
         means: "concentration leaving the bed — the curve this "
         + "whole page is about", unit: "mol/m³" },
     ],
-    note: "That identity is exact for the conservative scheme, and the engine "
+    note: "That integral identity is exact for the conservative scheme, and the engine "
       + "publishes both sides — integral_anchor beside t_stoichiometric — "
       + "which is why they agree here to a relative gap of 2.5e-8 (the trapezoid is truncated at the end time).  It also says what "
       + "the square wave means: the solute that leaks out before t_st and the "
@@ -203,13 +207,14 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
     body: "You cannot run to t_st: the outlet leaves your purity limit as soon "
       + "as the zone's leading edge arrives, which is before t_st.  You "
       + "switch at breakthrough — t_b, the time the outlet first reaches a "
-      + "small chosen fraction of the feed value, 5 % here; the exhaustion "
+      + "small chosen fraction of the feed value, 5 % here (the purity limit of a "
+      + "typical downstream user; it is a choice); the exhaustion "
       + "time, 95 % here, is when the bed is spent (3166 s on the witness).  At that "
       + "instant everything upstream of the zone is saturated, everything "
       + "downstream is still clean, and the zone itself is somewhere in "
       + "between: the capacity you bought and did not use is set entirely by "
       + "how wide the zone is.  The usual bookkeeping turns that width into a "
-      + "length of bed thrown away at every switch.",
+      + "length of bed left unloaded at every switch.",
     formula: String.raw`\mathrm{LUB} = L \left( 1 - \frac{t_b}{t_\mathrm{st}} \right) \qquad \text{(length of unused bed)}`,
     where: [
       { sym: "\\mathrm{LUB}",
@@ -224,16 +229,18 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
         + "it is a choice and not a property of the bed; in this engine it "
         + "is not a knob at all — the unit publishes crossings at a fixed "
         + "5 %, 50 % and 95 % of the feed value, and the 5 % one is what "
-        + "this page reads", unit: "s" },
+        + "this page reads.  It is not the cycle time itself, but it sets "
+        + "how often you switch", unit: "s" },
     ],
     note: "On the witness's own numbers t_b(5 %) = 2934 s against t_st = "
       + "3041 s, so about 3.5 % of the 0.5 m bed — some 1.75 cm — is unused when "
-      + "it is switched.  A sharp zone means a bed you can use almost fully; a "
+      + "it is switched (the formula is exact only for a symmetric zone that "
+      + "keeps its shape, hence \"about\").  A sharp zone means a bed you can use almost fully; a "
       + "broad one means switching early and paying for adsorbent you never "
-      + "loaded.  The design move is to make the bed comfortably longer than "
-      + "the zone, since the zone's width is set by the rates rather than by "
-      + "L — but that argument assumes the zone has settled into a shape that "
-      + "stops changing as it travels, which is the next step's subject.",
+      + "loaded.  If the zone has settled into a shape that "
+      + "stops changing as it travels (a constant pattern, the next step's "
+      + "subject), its width is set by the rates rather than by L, and the "
+      + "design move is to make the bed comfortably longer than the zone.",
   },
   {
     n: 5,
@@ -252,8 +259,8 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
       + "up with the gas going past it, and axial dispersion smears the front "
       + "directly.  Slow uptake or a low Péclet number (Pe = uL/D_ax, advection over "
       + "dispersion: 250 on the witness) widens the zone, and "
-      + "the wasted length of step 4 grows with it.  To follow the isotherm's "
-      + "part we need its equation.",
+      + "the wasted length of step 4 grows with it.  The isotherm itself, "
+      + "the Langmuir form with its temperature law, is written below.",
     formula: String.raw`\begin{aligned}
 q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}\\[4pt]
 b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \frac{1}{T} - \frac{1}{T_\mathrm{ref}} \right) \right]
@@ -294,13 +301,14 @@ b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \
         + "distillation page calls R, and not the retention factor R_f "
         + "above", unit: "J/(mol·K)" },
     ],
-    note: "ΔH_ads is negative — adsorption is exothermic — so b falls as T "
+    note: "ΔH_ads is negative — adsorption is exothermic — so b, the Langmuir affinity above, falls as T "
       + "rises and a warm bed holds less: raise the temperature knob and the "
       + "front arrives sooner.  That is the lever temperature-swing "
       + "regeneration pulls, and it is why a bed is a batch operation run in "
       + "pairs: one loads while the other is purged, heated or depressurised, "
       + "so the breakthrough time bounds the loading step: the bed must be "
-      + "switched by t_b, and in a two-bed cycle the partner's regeneration "
+      + "switched by t_b (the grains are not lost: the bed is regenerated, but "
+      + "switching early wastes capacity and regeneration energy), and in a two-bed cycle the partner's regeneration "
       + "must finish within that interval.  It sets how often you switch, how "
       + "much adsorbent you buy and how much regeneration duty you pay for.  "
       + "This tool draws one loading step from a clean bed.",

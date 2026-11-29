@@ -143,7 +143,7 @@ describe("the design consequence — a switched bed is only partly used", () => 
     const s2 = BREAKTHROUGH_STEPS.find((s) => s.n === 2)!;
     expect(prose(s2.note!)).toContain("R_f ≈ 304");
     expect(prose(s2.note!)).toContain("L/u = 10 s");
-    expect(prose(s2.note!)).toContain("3040 s");
+    expect(prose(s2.note!)).toContain("3041 s");
   });
 });
 
