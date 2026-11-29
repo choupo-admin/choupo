@@ -5747,6 +5747,15 @@ accepts today, and that is a policy call.
 > page ("learning the curvature without computing it") is NOT a new tool while C535 stands: its picture is a chapter of
 > `optimizers`, its algebra a chapter of `linear-algebra-without-pain`.
 
+> **C536. THE LIQUID'S LATENT HEAT AT THE BOILING POINT IS NOT THE RECORD'S (architect, 2026-11-29, measured).**  The
+> liquid enthalpy is the ideal-gas datum minus a latent heat bridged at 298.15 K by Watson from HvapTb
+> (src/thermo Component.cpp:1474-1485, DerivedClosures.H:82), then carried to Tb by Kirchhoff with the record's constant
+> liquid Cp: the latent heat priced at Tb is 41.46 kJ/mol for water (+2.0 %) and 40.68 for ethanol (+5.5 %) against
+> 40.66 and 38.56 (Poling, Prausnitz & O'Connell 5th ed., Appendix A).  Reach: every non-IF97 case whose liquid enthalpy
+> comes from the element datum; reboiler and condenser duties 2-5 % high.  A shared path: long-context design (readers,
+> one designer, an independent reviewer), the full sweep alone, goldens moved with their reason.  Evidence:
+> ~/.cache/choupo/latent-heat/REPORT.md.
+>
 > **C535. EDUTOOLS BY FAMILY, ONE SKELETON (Vitor, 2026-11-25: "voltes a um ponto em que está simples e funciona ... O
 > EduTool Why did it not dry? é claramente um remendo").**  Weighed: the page's content is sound (four engine runs, a
 > verdict); the patch is its packaging: a new top-level tool for one day's question, the 110th of a flat list.  RULE: a
