@@ -126,6 +126,14 @@ public:
     // reach into a specific kernel.
     virtual scalar p_sat(scalar T_K) const = 0;
 
+    // The sign of  p - factor * p_sat(T):  +1, -1, or 0 on equality -- the
+    // question pureFluidPhaseState asks of the line.  The default evaluates
+    // p_sat.  A kernel whose p_sat is an iterative solve may answer from a
+    // cheaper exact criterion wherever that DECIDES the sign, and must fall
+    // back on this default wherever it does not (the Helmholtz kernel: the
+    // sign of g_L - g_V at p / factor; C545).  Inside the saturation window.
+    virtual int compareToSaturation(scalar T_K, scalar p_Pa, scalar factor) const;
+
     // d ln p_sat / dT [1/K] at T, on the kernel's own saturation line (C545
     // step 3).  A kernel overrides it with its closed form (IF97: the
     // derivative of the region-4 equation; a Helmholtz fluid: the Clapeyron

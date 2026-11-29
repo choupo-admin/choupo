@@ -12869,6 +12869,39 @@ taken}.  Each branch root is a safeguarded Newton inside its bracket.  A
 branch root that is mechanically stable but not thermally
 ($c_v \le 0$; nitrogen at 120\,K has such a stretch) is refused by name.
 
+The scan is 1201 evaluations of $(\partial p/\partial\delta)_T$ on a fixed
+grid (200 nodes log-spaced from $\delta = 10^{-10}$ to 0.05, 1001 linear to
+4), and a column's hydraulics asks a new temperature for every tray in every
+pass.  When the kernel has already solved an isotherm below $T$ and one
+above it, no more than 1\,K apart, the scan at $T$ reads only the grid
+cells between those two neighbours' crossings, two cells wider on each side,
+and bisects from the same two grid nodes the full scan would have reached:
+the answer is the full scan's, bit for bit, whenever its crossing lies in
+that window.  Three guards send an isotherm to the full scan instead: the
+neighbours' crossings lie more than eight cells apart on either side; the
+slope is not positive at the bottom of the vapour window or at the top of
+the liquid one; a window holds no crossing.  The first guard is there
+because a multiparameter equation can grow a new extremum \emph{outside}
+the old loop, and the first maximum or the last minimum then jumps ---
+nitrogen's $\delta_V$ from 0.924 to 0.482 between 115.75 and 116\,K, its
+$\delta_L$ from 1.200 to 1.449 between 120.25 and 120.5\,K.  What the
+guards cannot see is an extremum born and gone again between two isotherms
+less than 1\,K apart, outside the window: that is the assumption, and it is
+measured, not proven (2026-11-29: the five shipped equations, triple point
+to critical temperature, 32\,000 isotherms each asked in seven orders ---
+sweeps up and down at three spacings and one random order --- 155\,300 of
+the 160\,000 answered by the bounded scan and not one different from the
+full scan in any bit).
+
+A sweep in one direction --- a column's trays, top to bottom --- never finds
+a neighbour ahead of it.  So when $T$ has a neighbour within 1\,K on one
+side only, the full scan this isotherm was going to cost is spent on the
+isotherm 1\,K beyond that neighbour instead, and $T$, now between the two,
+takes the bounded scan: the same one full scan, and every later temperature
+of the sweep inside that kelvin is bounded.  A temperature with no neighbour
+within 1\,K on either side is scanned in full, as before.  The route depends
+on what a run asked earlier; the value does not.
+
 The \textbf{saturation} pressure at $T$ is the Maxwell criterion, equal $p$
 and equal $g$ in the two phases, solved by Newton on $p$ with the
 Gibbs--Duhem slope
@@ -12880,7 +12913,20 @@ safeguarded inside the window $\left(p(\delta_L), p(\delta_V)\right)$ the
 spinodals give.  No ancillary equation is used, not even as a seed.  At
 $(T, p)$ off the saturation curve the stable branch is the one $p_\sigma(T)$
 names (the liquid when $p \ge p_\sigma$); above $T_c$ the isotherm is scanned
-and the lowest $g$ among mechanically stable roots is taken.  The props
+and the lowest $g$ among mechanically stable roots is taken.
+
+Naming the branch does not need $p_\sigma$ itself.  Above $p(\delta_V)$ only
+the liquid root exists and below $p(\delta_L)$ only the vapour one; between
+them $g_L - g_V$ falls monotonically with $p$
+(Eq.~\ref{eq:helmholtz-maxwell}, the slope is negative) and vanishes at
+$p_\sigma$, so its \emph{sign} at $p$ is the side of the line $p$ is on.
+The kernel reads that sign from the two branch roots at $p$ and takes it
+when $|g_L - g_V| > 10^{-9}RT$; closer to the line than that --- the Maxwell
+solve converges to $10^{-15}RT$, so the two can never disagree outside it
+--- the converged $p_\sigma$ answers as before.  A liquid density asked
+well inside the liquid (water on a distillation tray below its own boiling
+point) thus costs two branch roots and no saturation solve; a state on the
+line, or a constituent priced at its saturated liquid, still solves it.  The props
 operation lists every root it found, with its branch.
 
 \subsection{The check-value contract}\label{sec:helmholtz-eos-checks}
