@@ -183,6 +183,17 @@ excessEnthalpy { sigma 20; origin "..."; } }` (sigma in J/mol, REQUIRED, with it
 Use `objective { method leastSquares; }`.  Fit-only evidence.  Witness:
 `data/curation/pairs/ethanol-water` (the NRTL record carries `fitParameters(T_bubble+HE)`).
 
+**A pair that fixes a TERNARY two-liquid region — `kind T_bubble+ternaryLLE`.**
+Binary VLE/LLE fits of the three pairs of a ternary can predict a far too small
+(or a spurious third-liquid) region.  Fit ONE pair to measured ternary tie lines:
+`{ dataset "constant/archiveExtracts/<A>-<B>-<C>-TERN-<article>.dat"; role fit; }` (`property
+ternaryLLE.tieLines;`, columns `T`, `x_<c>_phase1`, `x_<c>_phase2` for the three components,
+provenance with DOI, table, page, sha256) with the bubble set of the fitted pair, and
+`residual { kind T_bubble+ternaryLLE; components ( A B ); weighting uncertainty;
+ternaryLLE { components ( A B C ); sigma 0.05; origin "..."; } }` (sigma in ln-activity units,
+REQUIRED).  Rows are iso-activity differences at the measured compositions from the FULL package
+(the other two pairs held).  Fit-only.  Witness `tutorials/props/curation/curate15_synthetic_ternary_lle`.
+
 **A partially miscible pair — `kind T_bubble+LLE` (since 2026-11-05).**
 Bubble temperatures alone leave the miscibility gap free (a pair can be
 `validated` and still split the liquid wherever it likes); measured binodal

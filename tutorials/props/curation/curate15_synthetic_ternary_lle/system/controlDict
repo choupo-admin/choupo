@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  curate15_synthetic_ternary_lle: a SYNTHETIC end-to-end check of the
+    ternary tie-line residual of fitParameters (kind T_bubble+ternaryLLE).
+    See system/propsDict for the whole story.  */
+
+application   choupoProps;
+description   "SYNTHETIC ethanol/water/benzene: ONE NRTL pair (ethanol-benzene) recovered from engine-generated bubble temperatures AND ternary tie lines in one fit, the other two pairs held";
+verbosity     2;

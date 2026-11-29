@@ -57,7 +57,7 @@
         "kind": {
           "type": "string",
           "title": "Residual kind",
-          "description": "T_bubble (isobaric VLE: the bubble temperature at a fixed P, residual in K), P_bubble (isothermal VLE: the bubble PRESSURE at a fixed T, residual RELATIVE -- for a cubic's kij against high-pressure solubilities; since 2026-10-21, DEV.md 4c C123), isotherm (adsorption). T_bubble+LLE (bubble temperatures AND measured binodal compositions of a partially miscible binary in ONE fit: tie-line datasets `property binaryLLE.binodal;`, `weighting uncertainty` and `liquidLiquid { sigma; origin; }` required, the case's package must declare two liquid phases; since 2026-11-05, DEV.md 4c C226). membrane (a membrane record's transport parameters against measured rejections / fluxes, one operating point per dataset row; since 2026-10-25, DEV.md 4c C149/C152). T_bubble+HE (bubble temperatures AND measured excess enthalpies H^E in J/mol of a binary liquid in ONE fit; bubble T alone leaves the NRTL a_ij/b_ij non-identifiable along the direction that sets H^E; datasets `property binaryHE.excessEnthalpy` from `choupo-thermoml extract-he`; `weighting uncertainty` and `residual.excessEnthalpy { sigma; origin; }` are REQUIRED)."
+          "description": "T_bubble (isobaric VLE: the bubble temperature at a fixed P, residual in K), P_bubble (isothermal VLE: the bubble PRESSURE at a fixed T, residual RELATIVE -- for a cubic's kij against high-pressure solubilities; since 2026-10-21, DEV.md 4c C123), isotherm (adsorption). T_bubble+LLE (bubble temperatures AND measured binodal compositions of a partially miscible binary in ONE fit: tie-line datasets `property binaryLLE.binodal;`, `weighting uncertainty` and `liquidLiquid { sigma; origin; }` required, the case's package must declare two liquid phases; since 2026-11-05, DEV.md 4c C226). membrane (a membrane record's transport parameters against measured rejections / fluxes, one operating point per dataset row; since 2026-10-25, DEV.md 4c C149/C152). T_bubble+HE (bubble temperatures AND measured excess enthalpies H^E in J/mol of a binary liquid in ONE fit; bubble T alone leaves the NRTL a_ij/b_ij non-identifiable along the direction that sets H^E; datasets `property binaryHE.excessEnthalpy` from `choupo-thermoml extract-he`; `weighting uncertainty` and `residual.excessEnthalpy { sigma; origin; }` are REQUIRED). T_bubble+ternaryLLE (bubble temperatures of the fitted pair AND measured TERNARY tie lines in ONE fit: three iso-activity rows ln(gamma x)^I - ln(gamma x)^II per tie line from the full three-component package, only the named parameters move; datasets `property ternaryLLE.tieLines`; `weighting uncertainty` and `residual.ternaryLLE { components (a b c); sigma; origin; }` are REQUIRED)."
         },
         "T": {
           "type": "number",
@@ -119,6 +119,16 @@
           ],
           "title": "Which rejection the data are (kind membrane)",
           "description": "intrinsic: R = 1 - c_p/c_wall (the data were corrected for concentration polarisation); observed: R = 1 - c_p/c_bulk. REQUIRED for kind membrane -- there is no default."
+        },
+        "ternaryLLE": {
+          "type": "object",
+          "title": "Weight of the ternary tie-line rows (kind T_bubble+ternaryLLE)",
+          "description": "REQUIRED with `kind T_bubble+ternaryLLE`. `components` names the three components of the tie lines; `sigma` is the ln-activity difference judged equivalent to one standard uncertainty of a measured tie line; `origin` says where the weight came from. The engine will not choose it.",
+          "properties": {
+            "components": { "type": "array", "title": "The three components of the tie lines", "items": { "type": "string" } },
+            "sigma": { "type": "number", "title": "Scale of one ternary tie-line row, ln-activity units" },
+            "origin": { "type": "string", "title": "Where sigma came from" }
+          }
         },
         "excessEnthalpy": {
           "type": "object",

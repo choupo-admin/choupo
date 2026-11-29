@@ -102,7 +102,10 @@ For a missing property / pair, the student may:
    Wilson pair from the student's Txy points, plus tie lines for a partially
    miscible pair with `kind T_bubble+LLE`; an Antoine from measured Psat).
    `kind T_bubble+HE` adds measured heats of mixing (`choupo-thermoml extract-he`)
-   when bubble temperatures alone leave H^E unconstrained.
+   when bubble temperatures alone leave H^E unconstrained, and
+   `kind T_bubble+ternaryLLE` fits one pair of a three-component package to measured
+   ternary tie lines (iso-activity rows from the full package; witness
+   `tutorials/props/curation/curate15_synthetic_ternary_lle`).
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,

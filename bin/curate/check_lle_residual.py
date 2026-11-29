@@ -72,6 +72,7 @@ import check_regressed_pairs as crp  # noqa: E402
 
 PROPS = ROOT / "choupoProps"
 CASE = ROOT / "tutorials" / "props" / "curation" / "curate13_synthetic_lle_butanol_water"
+TCASE = ROOT / "tutorials" / "props" / "curation" / "curate15_synthetic_ternary_lle"
 PREFIX = "equilibrium.liquid.activityModel.binaryParameters.nButanol-water"
 
 
@@ -123,6 +124,103 @@ def only_first_op(case):
     s = p.read_text()
     i = s.index("    {\n        name        fit_mixed_start2")
     p.write_text(s[:i] + ");\n")
+
+
+def nrtl_lna(T, x, tau, alpha):
+    """ln(gamma_i x_i) of a multicomponent NRTL liquid, the equation written out
+    (Renon & Prausnitz 1968): no call into the engine."""
+    import math
+    n = len(x)
+    G = [[math.exp(-alpha[i][j] * tau[i][j]) for j in range(n)] for i in range(n)]
+    out = []
+    for i in range(n):
+        s1 = sum(tau[j][i] * G[j][i] * x[j] for j in range(n)) / sum(G[k][i] * x[k] for k in range(n))
+        s2 = 0.0
+        for j in range(n):
+            Sj = sum(G[k][j] * x[k] for k in range(n))
+            s2 += x[j] * G[i][j] / Sj * (tau[i][j] - sum(x[m] * tau[m][j] * G[m][j] for m in range(n)) / Sj)
+        out.append(s1 + s2 + math.log(x[i]))
+    return out
+
+
+def ternary_arm(tmp, fails):
+    """(e) the ternary tie-line residual (kind T_bubble+ternaryLLE) on the SYNTHETIC
+    ethanol/water/benzene witness: recovery of the generating pair, tie lines
+    re-checked by an independent iso-activity evaluation, and four refusals."""
+    import math
+    # the generating values: the HELD pairs from the case's own records, the fitted pair
+    # from the dataset header (never from the run being judged)
+    def rec(a, b):
+        t = (TCASE / "constant" / "parameters" / "NRTL" / f"{a}-{b}.dat").read_text()
+        v = lambda k: float(re.search(rf"^\s*{k}\s+(-?[0-9.]+);", t, re.M).group(1))
+        return v("b_ij"), v("b_ji"), v("alpha")
+    hdr = (TCASE / "constant" / "experiments" / "ethanol-water-benzene-TERN-synthetic-fit.dat").read_text()
+    m = re.search(r"b_ij = ([0-9.]+) K, b_ji = ([0-9.]+) K", hdr)
+    tb_ij, tb_ji = float(m.group(1)), float(m.group(2))
+    work = tmp / "tern-shipped"
+    case_records.copytree(TCASE, work)
+    rc, out = run(work)
+    if rc != 0:
+        fails.append(f"(e) the ternary witness exited {rc}: {out[-400:]}")
+        return 0
+    for k, want in (("b_ij", tb_ij), ("b_ji", tb_ji)):
+        mm = re.search(rf"ethanol-benzene\.{k} = (-?[0-9.]+)\s+\+/-", out)
+        if not mm or abs(float(mm.group(1)) - want) > 1e-5 * abs(want):
+            fails.append(f"(e) ternary fit: {k} = {mm.group(1) if mm else None}, generating value {want}")
+    d = diagnostics(out).get("fit_ternary", ({}, {}))[0]
+    if d.get("tern_n_ties") != 8 or d.get("tern_max_lna", 1.0) > 1e-5:
+        fails.append(f"(e) ternary fit: tern_n_ties {d.get('tern_n_ties')}, tern_max_lna {d.get('tern_max_lna')} (expected 8 and < 1e-5)")
+    # independent evidence: every tie line of the dataset satisfies iso-activity at the generating pair
+    names = ["ethanol", "water", "benzene"]
+    pr = {("ethanol", "water"): rec("ethanol", "water"), ("benzene", "water"): rec("benzene", "water"),
+          ("ethanol", "benzene"): (tb_ij, tb_ji, 0.30)}
+    def tau_alpha(T):
+        n = 3
+        tau = [[0.0] * n for _ in range(n)]
+        al = [[0.0] * n for _ in range(n)]
+        for (a, b), (bij, bji, alpha) in pr.items():
+            i, j = names.index(a), names.index(b)
+            tau[i][j] = bij / T
+            tau[j][i] = bji / T
+            al[i][j] = al[j][i] = alpha
+        return tau, al
+    d_txt = hdr[hdr.index("\ndata"):]
+    rows = [[float(v) for v in l.split()] for l in d_txt.splitlines() if l.strip() and l.strip()[0].isdigit()]
+    worst = 0.0
+    for r in rows:
+        tau, al = tau_alpha(r[0])
+        a1 = nrtl_lna(r[0], r[1:4], tau, al)
+        a2 = nrtl_lna(r[0], r[4:7], tau, al)
+        worst = max(worst, max(abs(u - v) for u, v in zip(a1, a2)))
+    if worst > 2e-3:
+        fails.append(f"(e) the dataset's tie lines are not iso-active at the generating pair: worst |d ln a| {worst:.2e}")
+    # refusals, on probes built here
+    probes = (
+        ("tern-noSigma", "needs BOTH `sigma <ln-activity>;`",
+         lambda c: edit(c, "system/propsDict", "                sigma       0.05;\n", "")),
+        ("tern-weightingEqual", "needs `weighting uncertainty;`",
+         lambda c: edit(c, "system/propsDict", "weighting   uncertainty;", "weighting   equal;")),
+        ("tern-validationRole", "declared `role validation`",
+         lambda c: edit(c, "system/propsDict", "ethanol-water-benzene-TERN-synthetic-fit.dat\";    role fit;",
+                        "ethanol-water-benzene-TERN-synthetic-fit.dat\";    role validation;")),
+        ("tern-zeroFraction", "ln(gamma x) of zero is undefined",
+         lambda c: edit(c, "constant/experiments/ethanol-water-benzene-TERN-synthetic-fit.dat",
+                        "  0.00060872071  ", "  0.0  ")),
+    )
+    for name, needle, mutate in probes:
+        c = tmp / ("probe-" + name)
+        case_records.copytree(TCASE, c)
+        try:
+            mutate(c)
+        except RuntimeError as e:
+            fails.append(f"(e) {name}: {e}")
+            continue
+        rc, o = run(c)
+        if rc == 0:
+            fails.append(f"(e) {name}: the run EXITED 0 -- it must refuse")
+        elif needle not in o:
+            fails.append(f"(e) {name}: it failed (exit {rc}) but not by the expected name {needle!r}: {o[-300:]}")
+    return len(rows)
 
 
 def main():
@@ -227,6 +325,8 @@ def main():
             if cur.get("verdict") != "notValidated":
                 fails.append(f"(d) verdict {cur.get('verdict')!r}, expected notValidated "
                              "(a missing split is a MISS, never a skip)")
+        # ---- (e) the ternary tie-line residual ---------------------------------
+        n_tern = ternary_arm(tmp, fails)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -243,7 +343,10 @@ def main():
           "by name on probes built here (ideal start, weighting equal, no "
           "sigma, no band, one liquid phase, kind LLE alone); a held-out tie "
           "line the model leaves as ONE liquid is named, counted, and a "
-          "notValidated miss.  NOT checked: any real water + 1-butanol "
+          "notValidated miss.  (e) kind T_bubble+ternaryLLE on the SYNTHETIC "
+          f"ethanol/water/benzene witness recovers the generating ethanol-benzene pair to 1e-5; "
+          f"{n_tern} ternary tie lines re-evaluated by an independent multicomponent NRTL are iso-active "
+          "to 2e-3; four refusals fire by name (no sigma, weighting equal, validation role, a zero mole fraction).  NOT checked: any real water + 1-butanol "
           "measurement, the dilute-branch accuracy below the flash's 1e-4 "
           "floor.")
     return 0
