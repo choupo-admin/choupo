@@ -71,7 +71,8 @@ const WORKSPACE = read("../src/ui/MethodsWorkspace.tsx");
  *  source is the body of the named function, not the whole file (the file
  *  holds both, and the legend's own code). */
 const IN_FILE: Readonly<Record<string, string>> = {
-  mccabe: "McCabeTool",
+  //  empty since McCabe-Thiele moved to methods/McCabeTool.tsx (C535): every
+  //  tool is now a lazily imported file of its own.
 };
 
 function functionBody(src: string, name: string): string {
@@ -87,7 +88,7 @@ function sourceOf(id: string): { file: string; src: string } | null {
     return { file: `MethodsWorkspace.tsx#${IN_FILE[id]}`,
       src: functionBody(WORKSPACE, IN_FILE[id]!) };
   }
-  const arm = new RegExp(`tool === "${id}" \\? <(\\w+)`).exec(WORKSPACE);
+  const arm = new RegExp(`tool === "${id}" \\? \\(?\\s*<(\\w+)`).exec(WORKSPACE);
   if (!arm) return null;
   const comp = arm[1]!;
   const lazy = new RegExp(

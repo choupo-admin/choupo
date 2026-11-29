@@ -377,7 +377,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     read: "yes", cite: "yes, as scholarly practice",
     copyValues: "yes, declaring `licence publicDomain;`",
     redistribute: "yes",
-    rule: "bin/curate/check_source_licence.py:557",
+    rule: "bin/curate/check_source_licence.py:564",
   },
   {
     cls: "open",
@@ -415,7 +415,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     read: "yes, if you have access", cite: "yes",
     copyValues: "no: local only, in your private data/local/",
     redistribute: "no",
-    rule: "bin/curate/check_source_licence.py:409",
+    rule: "bin/curate/check_source_licence.py:416",
   },
 ];
 
@@ -692,8 +692,8 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "docs/design/where-to-find-property-data.md", line: 126, contains: "NonCommercial" },
   { file: "docs/design/where-to-find-property-data.md", line: 127, contains: "PRIMARY" },
   { file: "docs/design/where-to-find-property-data.md", line: 125, contains: "aggregator" },
-  { file: "bin/curate/check_source_licence.py", line: 409, contains: "EXCLUDED_TABLES" },
-  { file: "bin/curate/check_source_licence.py", line: 557, contains: "ACCEPTED_PUBLIC_DOMAIN" },
+  { file: "bin/curate/check_source_licence.py", line: 416, contains: "EXCLUDED_TABLES" },
+  { file: "bin/curate/check_source_licence.py", line: 564, contains: "ACCEPTED_PUBLIC_DOMAIN" },
   { file: EXAMPLE_RECORD, line: 120, contains: "rounded UP to two significant figures" },
 ];
 
