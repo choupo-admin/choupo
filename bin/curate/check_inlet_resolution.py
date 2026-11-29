@@ -574,6 +574,9 @@ WITNESS = "tutorials/steady/flowsheets/inletState01_undeclared_vapour"
 #  published wet feedwater, re-declared as an AUTHORED inlet to a splitter.
 PURE_PIN_SRC = "tutorials/steady/heat/heatExchanger03_pure_water_plateau"
 PURE_PIN_STREAM = "wetFeed"
+#  The readers of the pin inside the one home (k1).
+PURE_PIN_READERS = ("resolveStreamThermalState", "resolvedInletVaporFraction",
+                    "declaredInletEnthalpy")
 #  The override each of the three units carried before C37 (a second home).
 PURE_PIN_UNITS = {
     "heatTransfer/HeatExchanger.cpp": r"\bs\.vf\s*=\s*\*q\b",
@@ -1251,16 +1254,27 @@ def main() -> int:
             fail.append("(j1) IsothermalFlash.cpp's operating resolution does "
                         "not call `flashState::takeSupercriticalAsSinglePhase`")
 
-        # (k1) SOURCE: the pin is read in the one home, and only there.
-        n_pp = len(re.findall(r"\bpinnedPureQuality\s*\(", home))
-        if n_pp != 2:
+        # (k1) SOURCE: the pin is read in the one home, and only there.  The
+        #  readers are named: the two resolvers of C37 and, since the wet-inlet
+        #  slice of 2026-11-29, the enthalpy door `declaredInletEnthalpy`; the
+        #  definition itself lives in the same file and is not a call.
+        pp_calls = [m.start() for m in
+                    re.finditer(r"\bpinnedPureQuality\s*\(", home)
+                    if not re.search(r"optional<scalar>\s*$",
+                                     home[max(0, m.start() - 40):m.start()])]
+        readers = []
+        for pos in pp_calls:
+            fn = re.findall(r"^inline\s[^\n(]*?\b(\w+)\s*\(", home[:pos],
+                            re.M)
+            readers.append(fn[-1] if fn else "?")
+        if sorted(readers) != sorted(PURE_PIN_READERS):
             fail.append(
-                f"(k1) `pinnedPureQuality` is called {n_pp} time(s) in "
-                "StreamEquilibrium.H outside comments; expected exactly 2 -- "
-                "`resolvedInletVaporFraction` and `resolveStreamThermalState` "
-                "must read a pure two-phase inlet's pin before resolving it "
-                "(DEV.md C37 item 1), or every unit but three gets one side "
-                "of the saturation curve")
+                f"(k1) `pinnedPureQuality` is called by {sorted(readers)} in "
+                f"StreamEquilibrium.H outside comments; expected exactly "
+                f"{sorted(PURE_PIN_READERS)} -- every inlet resolver must read "
+                "a pure two-phase inlet's pin before resolving it (DEV.md C37 "
+                "item 1), or every unit but three gets one side of the "
+                "saturation curve")
         for rel, pat in PURE_PIN_UNITS.items():
             src = strip_comments((UNITS / rel).read_text())
             if re.search(pat, src):
