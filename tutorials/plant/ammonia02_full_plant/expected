@@ -232,7 +232,7 @@ equipment waterCooler            basis            A_=_Q/(U*LMTD)_with_U_and_LMTD
 boundary global                 H_feeds_kW       -39777222.178    1e-4
 boundary global                 Q_boundary_kW    -10318.7989487   1e-4
 boundary global                 H_products_kW    -39787539.6196   1e-4
-boundary global                 residual_kW      -1.35735925287   abs:0.6636
+boundary global                 residual_kW      -1.35735925287   abs:0.001
 utility separator              cooling.refrigerationNH3.duty_kW -38092.5413878   1e-4
 utility separator              cooling.refrigerationNH3.T 250              1e-4
 utility separator              cooling.refrigerationNH3.kg_s 27.8060940029    1e-4
@@ -1142,7 +1142,7 @@ equipment recycleComp            values.stage1_head 31604.3032437    1e-4
 equipment recycleComp            values.stage1_n  1.64773890988    1e-4
 equipment recycleComp            values.stage1_power 4339.54737694    1e-4
 equipment recycleComp            values.stage1_ratio 1.15783629371    1e-4
-kpi     books                  balanceError     6.95966402764e-17 1e-4
+kpi     books                  balanceError     6.95966402764e-17 abs:1e-09
 kpi     books                  cashTieError     0                1e-4
 kpi     books                  closingCash      214107478.963    1e-4
 kpi     books                  netProfitTotal   127533235.012    1e-4
@@ -1201,5 +1201,5 @@ kpi     books                  totalLiabilities_y8 0                1e-4
 kpi     books                  totalLiabilities_y9 0                1e-4
 kpi     books                  totalLiabilities_ym1 0                1e-4
 kpi     books                  totalLiabilities_ym2 0                1e-4
-kpi     books                  worstRelativeError 6.95966402764e-17 1e-4
+kpi     books                  worstRelativeError 6.95966402764e-17 abs:1e-09
 kpi     pinch                  candidates_mer_compatible 2                1e-4
