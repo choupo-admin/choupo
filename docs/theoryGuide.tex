@@ -35091,6 +35091,33 @@ situations and in no other:
   \code{stageProfile} the case declares always wins, over the retry too.
 \end{enumerate}
 
+\paragraph{The seed ladder under \code{model fullMESH}, and a stalled full MESH.}\label{sec:column-fullmesh-seed-stall}
+The full MESH is started from the constant-molal-overflow (CMO) Newton, so
+that Newton has to converge or the failed iterate becomes the full MESH's
+seed.  The retry above is therefore given to the CMO phase under
+\code{model fullMESH} as well (announced as \code{fullMESH, CMO seed phase}),
+and the full MESH keeps its own rung from the profile.  The measured defect
+(extractive ethanol/water/glycol, \code{column23}): from the default seed the
+cold stages hold nearly pure glycol, $\sum_i K_i x_i\approx 0.02$ there, the
+summation row $\sum_i y_i-1$ sits at $-0.98$ on stage~2 and the CMO phase stops
+at $\|F\|=2.4$; the rigorous Newton from that iterate crawled from $2.41$ to
+$2.38$ in 57 iterations at about $4\,\mathrm{s}$ each.  From the profile the CMO
+phase converges in 6--7 iterations and the full MESH in 4, quadratically, and
+its reboiler duty equals the reboiler's own envelope on its stage traffic.
+A full MESH can still stall.  The Newton therefore carries a declared window
+(\code{NDOptions::stallWindow}, 5 iterations for the full MESH): if the best
+$\|F\|$ has not fallen below $0.9$ of its value five iterations earlier, the
+solve stops \emph{not converged} and returns the best iterate.  A converging
+Newton leaves such a plateau within a few iterations (the corpus's full-MESH
+cases fall by orders of magnitude in the same window); the stalled runs
+measured sat at a fall of $2$--$10\,\%$ per window.  The unit then prints the
+stage and the kind of equation (component balance, $\sum y-1$, total balance,
+energy balance) holding the largest residual, the remedy (a seed that
+converges, or a specification away from the light key fed), and exits
+\emph{not converged}; the column diagnosis that follows is unchanged.  The
+rule costs ten to fifteen iterations on a failing column instead of the
+iteration limit and a timeout, and it moves no number of a converged run.
+
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
 column pressure:

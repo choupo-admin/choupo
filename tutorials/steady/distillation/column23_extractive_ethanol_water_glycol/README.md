@@ -5,7 +5,7 @@
 0.5 kmol/h make-up) is fed on stage 3, the mixture on stage 28. The glycol
 leaves with the water at the bottom, a 20-stage recovery column takes the
 water off the top, and the glycol (cooled to 360 K) goes back. Ethanol comes
-off the top at **x = 0.9986**, above the azeotrope (0.885 on this NRTL record,
+off the top at **x = 0.9989**, above the azeotrope (0.885 on this NRTL record,
 0.894 measured: Voutsas et al. 2011, Fluid Phase Equil. 308, 135, Table 5, 351.34 K).
 
 ## The lesson
@@ -33,15 +33,20 @@ bubble-T deviation 2.49 K), ethanol/ethylene glycol `warning` (max 1.43 K, rms
 0.38 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
 pair would move the solvent flow the purity needs, not the qualitative lesson.
 
-**Which energy model the column uses.** The extractive column runs `model
-simultaneous`, the constant-molar-overflow (CMO) MESH Newton: the vapour flow is
-the same on every stage, so no stage energy balance is solved. Its reboiler duty
-(2876.7 kW) is the column's overall first law minus the condenser duty, which is
-right overall; but CMO assumes equal molar latent heats, and ethanol, water and
-ethylene glycol differ, so the reboiler's own envelope on the CMO traffic reads
-3903.8 kW, and the run announces the closure as by construction, not verified.
-`model fullMESH`, which removes that difference (as in column24), was tried on
-this column and did NOT converge (the CMO phase stopped at |F| = 2.4 and the full
-MESH did not finish after more than six minutes), so the case keeps
-`simultaneous`: read the duty as the CMO duty and the stage traffic as
-constant-molar-overflow traffic, not as a rigorous profile.
+**Which energy model the columns use.** Both columns run `model fullMESH`, the
+rigorous Naphtali-Sandholm MESH: a stage energy balance is solved, so the
+vapour and liquid traffic are energy-consistent and the reboiler duty
+(2877.40 kW; recovery column 789.79 kW) equals the reboiler's own envelope on
+the solver's stage traffic to 2e-10 kW. The constant-molar-overflow (CMO)
+model, which this case used before, gave 2876.7 kW: right to 0.03 %, because
+its plug is the column's overall first law minus the condenser duty. What CMO
+got wrong is the traffic: ethanol, water and ethylene glycol have different
+molar latent heats, so the reboiler envelope evaluated on CMO's constant
+vapour flow reads 3903.8 kW, which is the envelope on the wrong traffic, not
+the duty. The full MESH reads the stage traffic and the duty from one set of
+equations and the two agree. x_D(ethanol) is 0.9989 (CMO 0.9986). The full
+MESH is seeded by a CMO phase; from the default seed that phase stalls on
+this system (|F| = 2.4), so the run takes the announced thermodynamic-profile
+retry under `fullMESH` too (Theory Guide, `sec:column-thermo-seed`), and the
+CMO phase converges in 6-7 iterations, the full MESH in 4. A full MESH that
+does stall now stops in seconds, naming the stage and the equation kind.

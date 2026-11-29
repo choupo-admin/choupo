@@ -661,11 +661,29 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
     };
 
     int it = 0;
+    scalar stallRef = normF;  int stallMark = 0;
     for (; it < opts.maxIter; ++it)
     {
         if (normF < opts.tolerance)
             return finish({x, Fx, normF, it, true, offBand, jacEvals, {}, mismatch});
         if (normF < bestNorm) { bestX = x; bestF = Fx; bestNorm = normF; }
+        if (opts.stallWindow > 0 && it - stallMark >= opts.stallWindow)
+        {
+            if (bestNorm > opts.stallFactor * stallRef)
+            {
+                if (opts.onIter) opts.onIter({it, x, Fx, normF, 0.0});
+                restoreBest();
+                return finish({x, Fx, normF, it, false, offBand, jacEvals,
+                        announceStop("STALLED: the best |F| fell only from "
+                            + std::to_string(stallRef) + " to "
+                            + std::to_string(bestNorm) + " in "
+                            + std::to_string(it - stallMark)
+                            + " iterations (a converging solve falls below "
+                            + std::to_string(opts.stallFactor)
+                            + " of it in that window)", it, normF), mismatch});
+            }
+            stallRef = bestNorm;  stallMark = it;
+        }
 
         // Build J(x) and solve J · dx = -F
         sVector minusFx(Fx.size());
