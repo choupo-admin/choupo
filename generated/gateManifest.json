@@ -2028,8 +2028,8 @@
     },
     "check_activity_model_derivatives": {
       "exit": 0,
-      "claim": "check_activity_model_derivatives: OK -- UNIQUAC analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 7.7e-08, dT 1.4e-12, Gibbs-Duhem 9.2e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15)",
-      "seconds": 2.0
+      "claim": "check_activity_model_derivatives: OK -- UNIQUAC and Wilson analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 7.7e-08, dT 1.4e-12, Gibbs-Duhem 9.2e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15; wilson binary: dx 9.4e-09, dT 5.2e-13, Gibbs-Duhem 4.1e-16; wilson ternary: dx 9.1e-09, dT 6.0e-13, Gibbs-Duhem 3.9e-16; wilson five-catalogue: dx 1.9e-08, dT 5.4e-13, Gibbs-Duhem 5.3e-16; wilson five-random: dx 3.2e-08, dT 5.5e-13, Gibbs-Duhem 4.4e-16)",
+      "seconds": 1.8
     }
   }
 }

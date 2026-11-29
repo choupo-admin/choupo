@@ -6541,6 +6541,27 @@ fourth-order central difference at 200 random $(T,x)$ on a binary, a ternary and
 two five-component systems (one with random inline pairs including $b_{ij},c_{ij}$)
 and checks Euler, Gibbs--Duhem and symmetry to $10^{-10}$.
 
+\paragraph{Analytic derivatives of $\ln\gamma$: Wilson.}\label{sec:wilsonDerivatives}
+Wilson overrides the interface the same way (\code{Wilson::lnGammaDerivatives}).
+With $S_i=\sum_jx_j\Lambda_{ij}$ and $\Lambda_{ij}=(V_j/V_i)\exp[-A_{ij}/(RT)]$
+($\Lambda=1$ on the diagonal and on ideal-defaulted pairs), the formula
+$\ln\gamma_i=1-\ln S_i-\sum_kx_k\Lambda_{ki}/S_k$ is again not homogeneous of
+degree $0$ ($\ln S_i$ scales with $X$); the degree-$0$ form uses
+$\ln(S_i/X)$ and gives
+\begin{align}
+ M_{im}&=-\frac{\Lambda_{im}}{S_i}-\frac{\Lambda_{mi}}{S_m}
+ +\sum_k\frac{x_k\Lambda_{ki}\Lambda_{km}}{S_k^{2}}+\frac1X,
+ \label{eq:wilson-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=-\frac{S'_i}{S_i}
+ -\sum_kx_k\Bigl(\frac{\Lambda'_{ki}}{S_k}-\frac{\Lambda_{ki}S'_k}{S_k^{2}}\Bigr),
+ \quad\Lambda'_{ij}=\frac{\Lambda_{ij}A_{ij}}{RT^2},\;S'_i=\sum_jx_j\Lambda'_{ij}.
+ \label{eq:wilson-dlng-dT}
+\end{align}
+$A_{ij}$ is constant in $T$ in the implementation, and $\Lambda'=0$ on the
+diagonal and on ideal-defaulted pairs; a sum over $k$ skips $S_k\le0$ as
+\code{Wilson::gamma()} does.  Source: Wilson \cite{Wilson}, differentiated
+here.  The same gate covers it.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry

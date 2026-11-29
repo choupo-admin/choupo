@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the UNIQUAC (and Wilson, once added) ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
+"""Gate: the UNIQUAC and Wilson ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
 
     bin/curate/check_activity_model_derivatives.py
 
@@ -56,7 +56,7 @@ SYSTEMS = [
     ("five-catalogue", ["methanol", "ethanol", "benzene", "isopropanol", "nButanol"]),
     ("five-random", ["--random", "methanol", "ethanol", "benzene", "isopropanol", "nButanol"]),
 ]
-MODELS = ("uniquac",)
+MODELS = ("uniquac", "wilson")
 LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10}
 
 
