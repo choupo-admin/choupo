@@ -29867,6 +29867,54 @@ gas pulse when its feed is switched off by a recipe, and with
 itself.  The derivation, the measurement and the checks are in
 \file{docs/design/chromatography-peaks-and-resolution.md}.
 
+\subsection{Pressure-swing adsorption as a flowsheet unit: the equilibrium shortcut}\label{sec:psa}
+
+\code{psa} (\file{PSA.cpp}) is a \emph{steady} flowsheet unit: one feed in, a high-pressure raffinate (the light product) and a low-pressure tail gas out.  It is the
+cyclic-steady-state, local-equilibrium shortcut: the bed is isothermal at $T$ and reaches equilibrium at each of two pressure levels, and the swing
+$P_{\mathrm{high}}\to P_{\mathrm{low}}$ is what regenerates it.  Symbols: $y_i$ feed mole fraction, $F$ feed flow, $q_i$ loading [mol/kg], $\eta$ the
+utilisation derating, $w$ \code{bedCapacity} [kg adsorbent per mol of feed throughput], $\gamma$ \code{purgeRatio}.
+
+\paragraph{Equations as implemented.}  The loadings are the competitive (extended) Langmuir isotherm of the named adsorbent, \eqref{eq:ext-langmuir} with $b_i(T)$ from
+\eqref{eq:vant-hoff-b}, evaluated at the feed partial pressures $y_iP_{\mathrm{high}}$ and $y_iP_{\mathrm{low}}$ (same composition, same $T$).  The working capacity and the captured flow are
+\begin{equation}
+  \Delta q_i=\max\!\bigl[0,\ \eta\,\bigl(q_i(\{y_jP_{\mathrm{high}}\})-q_i(\{y_jP_{\mathrm{low}}\})\bigr)\bigr],\qquad
+  S_i=\min\!\bigl(\Delta q_i\,w\,F,\ y_iF\bigr),
+  \label{eq:psa-capture}
+\end{equation}
+with $\eta\in(0,1]$ applied once, here (default $0.80$; $\eta=1$ is the thermodynamic ceiling and is printed as such).  A purge $G=\gamma F$ of clean light product is swept into the tail, and the
+raffinate composition $x_{i,R}$ closes implicitly, solved by a fixed-point sweep seeded with the no-purge split (tolerance $10^{-12}$ on $x_R$):
+\begin{equation}
+  n_{i,R}=y_iF-S_i-\gamma F\,x_{i,R},\qquad n_{i,T}=S_i+\gamma F\,x_{i,R},\qquad x_{i,R}=\frac{n_{i,R}}{\sum_k n_{k,R}} .
+  \label{eq:psa-split}
+\end{equation}
+An optional \code{blowdownLoss} $f_{bd}$ moves the fraction $f_{bd}\,n_{LK,R}$ of the light key from the raffinate to the tail.  Both products leave at $T$, the raffinate at $P_{\mathrm{high}}$ and the tail at $P_{\mathrm{low}}$, as vapour; mass closes
+by construction.  The unit refuses $\sum S_i\ge F$ (the bed captures the whole feed), $G\ge F-\sum S_i$, $P_{\mathrm{high}}\le P_{\mathrm{low}}$, and any result-named key (recovery, purity) in the dictionary: hardware goes in, results come out, and hitting a target is an outer-driver job.  It publishes recovery and purity of the light key, $\Delta q_i$, the selectivity $\Delta q_i/\Delta q_{LK}$, the pressure ratio and the productivity.
+
+\paragraph{Validity and what it does not model.}  A species with no isotherm on the adsorbent adsorbs nothing and reports to the raffinate; this is announced aloud, because an inert and an oversight look alike in the purity table.  Not modelled, and announced in the run header: breakthrough and cycle time (they are collapsed into the single throughput knob $w$), mass-transfer kinetics, thermal swing and the bed's temperature excursion, spreading-pressure (IAST-level) heterogeneity (extended Langmuir is consistent only for equal $q_{\max}$, Section~\ref{sec:fixed-bed}), and bed hydraulics.  Without \code{blowdownLoss} the report states that the blowdown and pressurisation loss is unmodelled.  The bed-resolved cyclic model is the fixed bed of this chapter, not this unit.  Source: the unit's own equations and the curated isotherm records of the adsorbent; the school of equilibrium-theory shortcuts is named in the source header, no citation beyond it is claimed.
+
+\subsection{Temperature-swing twin bed: the regeneration duty}\label{sec:tsa-twin-bed}
+
+\code{tsaTwinBed} (\file{TSATwinBed.cpp}) sizes a two-column temperature-swing adsorber on a cycle-averaged equilibrium basis: one column adsorbs at $T_{\mathrm{ads}}$ while the other regenerates at $T_{\mathrm{regen}}>T_{\mathrm{ads}}$, and they swap every $t_{\mathrm{cycle}}$.  Symbols: $m$ \code{mAdsPerColumn}, $c_{p,s}$ the adsorbent's solid heat capacity, $q(T)$ the isotherm of the named adsorbent at the feed partial pressures $y_iP$ (the same at both temperatures).
+
+\paragraph{Equations as implemented.}  The thermal working capacity of every captured species, and the capacity test, are
+\begin{equation}
+  \Delta q_i=q_i(T_{\mathrm{ads}})-q_i(T_{\mathrm{regen}})>0,\qquad
+  y_iF\,t_{\mathrm{cycle}}\ (\text{mol})\ \le\ m\,\Delta q_i .
+  \label{eq:tsa-capacity}
+\end{equation}
+A species that fails the test is not clamped: the unit stops with the loads in mol, because breakthrough is never hidden.  The light key is the one species that leaves unadsorbed; every other species with an isotherm is captured whole.  A purge fraction $\gamma$ of the raw light-key product is sent with the captured species to the regeneration gas:
+\begin{equation}
+  n_i^{\mathrm{prod}}=(1-\gamma)\,n_i^{\mathrm{raw}},\qquad n_i^{\mathrm{regen}}=n_i^{\mathrm{cap}}+\gamma\,n_i^{\mathrm{raw}} .
+\end{equation}
+The regeneration duty, per cycle and as a power, is the sensible heat of the bed plus the heat of adsorption released by what was loaded,
+\begin{equation}
+  Q_{\mathrm{regen}}=\frac{m\,c_{p,s}\,(T_{\mathrm{regen}}-T_{\mathrm{ads}})+\sum_i L_i\,(-\Delta H_{\mathrm{ads},i})}{t_{\mathrm{cycle}}},\qquad L_i=y_iF\,t_{\mathrm{cycle}},
+  \label{eq:tsa-duty}
+\end{equation}
+with $\Delta H_{\mathrm{ads},i}$ from the pair's isotherm record.  The cooling duty is $-Q_{\mathrm{regen}}$, the bed's own cyclic balance; both are published with the temperatures they cross at, so the utility allocation can serve each.  Both product streams leave at $T_{\mathrm{ads}}$ and the feed pressure.
+
+\paragraph{Validity and what it does not model.}  The model is cycle-averaged: no ramps, no linear-driving-force fronts, no pressure drop, no cyclic steady state (named in the run header as other models of this chapter).  The purge gas carries no regeneration heat, so the energy closure over the unit cancels the two duties identically and says nothing about their size; this is published as not verified.  There is no recovery of the bed's sensible heat between columns and no heat-up of the regeneration gas.  A component with no isotherm is treated as non-adsorbing and announced.  The adsorbent must carry a positive $c_{p,s}$ in its record, and a species whose $\Delta q_i\le0$ is refused.  Source: the unit's equations and the curated adsorbent records; no citation is claimed beyond the records'.
+
 % ---------------------------------------------------------------------
 \section{Rotating equipment: compressors, turbines, pumps}\label{ch:rotating}
 
@@ -36799,6 +36847,24 @@ products needing strict batch identity or a small quantity: the labour of loadin
 9th ed., p.~12-39).  \emph{In-sample statement:} the drying time is the engine's for one tray of sucrose in declared air; the cycle
 arithmetic is a definition, not a model.
 
+\subsection{The free-moisture dryer: three limits and a first root}\label{sec:evaporative-dryer}
+
+\code{evaporativeDryer} (\file{EvaporativeDryer.cpp}) dries a \emph{non-sorbing} solid (a crystalline inorganic) whose moisture is free surface water, so no isotherm, no \code{sorption} block and no drying curve enter; the isotherm-bound units of this chapter, \code{solidDryer} and the others, share only the bounds of Section~\ref{sec:drying-three-ceilings}.  Two streams: the wet solid (crystals in the solid vector, free water in the fluid) and the hot gas.  Symbols: $G$ gas flow, $c_{p,g}$ its ideal-gas heat capacity at $T_g$, $n_w$ free water fed, $n_r$ water removed, $\lambda(T)$ the Watson latent heat of the moisture, $T_{wb}$ the gas wet bulb, $C_s=\sum n_{s}c_{p,s}$ the solid's heat capacity flow.
+
+\paragraph{Equations as implemented.}  Solid and exhaust leave at one temperature $T$.  The energy balance on this unit's own hand surface (constant $c_{p,g}$ at the gas inlet temperature, liquid water warmed at its $c_p$ evaluated at the mean film temperature) is
+\begin{equation}
+  G\,c_{p,g}\,(T_g-T)=\bigl(C_s+n_w c_{p,w}\bigr)(T-T_w)+n_r\,\lambda(T),
+  \label{eq:evapdryer-energy}
+\end{equation}
+every solid the feed carries counted in the mass, the moisture ratio and $C_s$.  The floor of the outlet is the gas wet bulb, $T_{wb}$ from the shared psychrometry, and the water the gas can pay for at the floor is the closed form
+\begin{equation}
+  n_{\mathrm{pay}}=\frac{G\,c_{p,g}(T_g-T_{wb})-(C_s+n_wc_{p,w})(T_{wb}-T_w)}{\lambda(T_{wb})}.
+  \label{eq:evapdryer-pay}
+\end{equation}
+The evaporation is $n_r=\min(n_w,n_{\mathrm{pay}})$ unless the exhaust would exceed the cap $a_{w,\max}$ (\code{maxExhaustHumidity}, default $0.95$), where the exhaust water activity is $a_w=y_wP/p^{\mathrm{sat}}(T)$ with $y_w=(y_{w,g}G+n_r)/(G+n_r)$.  Saturation and the outlet temperature are coupled (evaporation cools the gas), so the cap is solved by bisection on $n_r$ inside $[0,n_r^{\max}]$, and the limit announced is the one that binds the answer: \emph{complete} (all water gone), \emph{energy} (the solid leaves at $T_{wb}$ with the water the gas can pay for) or \emph{saturation} (the cap).  The outlet $T$ is the first sign change of \eqref{eq:evapdryer-energy} found by a scan of 400 steps above $T_{wb}$ and below the moisture's critical temperature, refined by bisection to $10^{-9}$\,K; the Watson latent heat vanishes at $T_c$, so the balance has a spurious second root close below it.  Outputs: \code{drySolid} (with $X_{\mathrm{final}}=m_{\mathrm{water,final}}/m_{\mathrm{solid}}$) and \code{humidExhaust}, with the KPIs \code{X\_final}, \code{water\_removed}, \code{exhaust\_humidity}, \code{T\_out} and \code{T\_wetbulb}.
+
+\paragraph{Validity and what it does not model.}  Refused by name: a gas that cannot warm the feed to the wet bulb even evaporating nothing; a cap the gas alone already exceeds (the feasible range is printed); no outlet root below $T_c$; a feed without a solid or without a volatile with a vapour pressure.  Defaults that are used are announced: a missing solid heat capacity is taken as zero sensible heat, a missing liquid heat capacity as $75.4$\,J/(mol\,K).  The unit has no kinetics, so no residence time or drying-time verdict; no falling-rate period (free water only); no particle size or particle temperature.  Its energy balance is its own hand surface, not the formation surface the energy report prices on, because the crystals of its shipped cases carry no formation datum.  Source: the unit's equations and the shared psychrometry; no external citation is claimed.
+
 \subsection{Continuous convective dryers: co-current, counter-current and cross-flow}\label{sec:dryer-flow-arrangements}
 
 \code{convectiveDryer} (\file{ConvectiveDryer.cpp}) dries a sorbing solid on its characteristic
@@ -40789,6 +40855,21 @@ PID on $T_{\mathrm{jacket}}$ with $K_p = 4$, $K_i = 0.04$, $K_d = 0$
 drives $T$ to 350\,K and holds it to within $10^{-4}$\,K at
 $t = 1500$\,s.
 \end{tutoriallink}
+
+% ---------------------------------------------------------------------
+\section{The steady storage tank: inventory without a transformation}\label{sec:storage-tank}
+
+\code{storageTank} (\file{StorageTank.cpp}) is a buffer: it holds material and changes nothing about it.  A steady simulator needs it because the material sitting in the tanks is working capital that somebody buys before the plant makes its first tonne, and no other steady unit carries a holdup.  Symbols: $F$ molar flow, $\overline{M}=\sum_i z_iM_i$ the mean molar mass, $\rho$ the density, $\tau$ the declared \code{residenceTime}, $\phi$ \code{fillFraction}.
+
+\paragraph{Equations as implemented.}  The outlet is the inlet: same $F$, $z$, $T$, $P$ and vapour fraction, so mass and energy close over the unit by construction.  The holdup it reports is
+\begin{equation}
+  \dot m=F\,\overline{M},\qquad \dot V=\frac{\dot m}{\rho},\qquad
+  V_{\mathrm{holdup}}=\dot V\,\tau,\qquad m_{\mathrm{holdup}}=V_{\mathrm{holdup}}\,\rho,\qquad V_{\mathrm{vessel}}=\frac{V_{\mathrm{holdup}}}{\phi},
+  \label{eq:storage-holdup}
+\end{equation}
+and the holdup per component $m_{\mathrm{holdup}}\,z_iM_i/\overline{M}$, so that an inventory can be valued species by species.  $\tau$ is required and has no default (a default would invent working capital nobody chose); $\phi$ defaults to $0.80$ (ullage and low-level heel, a design convention) and the default is announced whenever it is used.  The density comes from the package alone: the liquid density through the one door for liquid properties, the vapour density from the equation-of-state package, in the phase the stream's own vapour fraction names (an unpinned feed is resolved at its own equilibrium first).
+
+\paragraph{Validity and what it does not model.}  A two-phase inlet is refused by name: a buffer holding a boiling mixture has a level, a vapour space and a duty, and none is modelled.  Components with no density at the state (a dissolved supercritical gas has no liquid molar volume) are left out of the density, which is renormalised over the rest; the excluded components are announced and their share is the KPI \code{densityPricedFraction}, while the holdup mass still counts every component.  Not modelled: level dynamics (the dynamic tank of Section~\ref{ch:dyn-tank} does that), heat gain and loss, boil-off, venting, breathing, mixing or stratification, and the vessel's shape and cost, which belong to sizing and costing.  Source: the arithmetic above; no external citation is claimed.
 
 % ---------------------------------------------------------------------
 \section{The liquid tank with a level: integrating and self-regulating
