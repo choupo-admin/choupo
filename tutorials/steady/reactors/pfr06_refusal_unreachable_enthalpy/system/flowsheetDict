@@ -22,7 +22,7 @@
   The esterification is only mildly exothermic in the liquid (dH_rxn about
   -2.7 kJ/mol after the acetic-acid correction,
   docs/design/acetic-acid-latent-heat-closure.md), so the stream warms by only
-  6.6 K (356.6 K out, the hot spot is the outlet).  The Arrhenius feedback is
+  a few kelvin (the hot spot is the outlet).  The Arrhenius feedback is
   present but weak.  T(V) is in the axial profile: plot it.
 
   The original teaching point of this case (positive feedback, a hot spot
@@ -34,8 +34,8 @@
   A non-isothermal reactor needs the heat of reaction, so every reacting species
   must carry `standardThermochemistry` -- a fictitious toy species cannot be used.
 
-  The feed is declared at 15 bar, a leftover of the old design (a 454 K
-  product had to be held liquid); at the corrected ~357 K the outlet is liquid
+  The feed is declared at 15 bar, a leftover of the old design (a much hotter
+  product had to be held liquid); at the corrected outlet temperature the outlet is liquid
   at 1 atm too.
 \*---------------------------------------------------------------------------*/
 
