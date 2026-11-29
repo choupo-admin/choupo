@@ -175,8 +175,8 @@ Liquid `activityModel` choices:
 |---|---|---|
 | `ideal`  | γᵢ = 1 (Raoult).  Trivial baseline. | Air, dilute, hydrocarbons-only. |
 | `NRTL`   | Renon & Prausnitz (1968).  Handles LLE.  Supplies ANALYTIC `d ln gamma/dx` and `d ln gamma/dT` (`ActivityModel::lnGammaDerivatives`, C545; every other model inherits a central finite-difference default, announced once per run as `finite-difference derivatives for <model>`); the simultaneous MESH uses them for its Jacobian (Theory Guide `sec:nrtlDerivatives`, `sec:meshAnalyticJacobian`; gate `check_activity_derivatives`). | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
-| `UNIQUAC`| Abrams & Prausnitz (1975). | Alternative to NRTL where UNIQUAC pairs exist. |
-| `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural). | Mild non-ideality, no expected liquid split. |
+| `UNIQUAC`| Abrams & Prausnitz (1975).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; Theory Guide `sec:uniquacDerivatives`; gate `check_activity_model_derivatives`). | Alternative to NRTL where UNIQUAC pairs exist. |
+| `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; `sec:wilsonDerivatives`; gate `check_activity_model_derivatives`). | Mild non-ideality, no expected liquid split. |
 | `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |
 | `UNIFACDortmund` | **Predictive** — modified UNIFAC (Dortmund; Weidlich & Gmehling 1987, Gmehling, Li & Schiller 1993): the r^(3/4) combinatorial part, temperature-dependent group interactions Psi = exp(−(a + bT + cT²)/T), refitted R_k/Q_k, OH split into `OH_p`/`OH_s`/`OH_t`, ring `c-CH2`/`c-CH`/`c-C`, 45 main groups.  Parameters ONLY as printed in that paper (Tables III–IV); later licensed revisions are not entered. | The same use as `UNIFAC`, where the Dortmund model is the better predictor: alcohol/alkane and alcohol/water mixtures, γ∞, excess enthalpy.  A main-group pair the paper does not print is REFUSED by name. |
 | `cosmoSAC` | **Predictive** — γ from each component's COSMO σ-profile (Lin & Sandler 2002, NIST constants).  Multi-set: `source <setName>;` picks a named profile set. | A binary with no pairs where the components carry `cosmo {}` data. |
@@ -331,7 +331,10 @@ carries `lnPhiDerivatives(T, P, y, liquidRoot, M, dT, dP)` with `M_ik = N d ln
 phi_i/d n_k` (the degree-0 mole-number form, the same as the gamma side) and
 `hasAnalyticPhiDerivatives()`.  SRK and PR with the one-fluid rule (Soave, PR78
 or Mathias-Copeman alpha, kij, volume translation, both roots, the pseudo-root)
-answer analytically; MHV1/MHV2 and every other model inherit a central
+answer analytically; so does SRK with MHV1/MHV2 (C545 S2: `ExcessGibbsRule::mixSecond`,
+equations (C8)-(C9) of the Theory Guide, fed by the activity model's analytic
+`lnGammaDerivatives`; the first-derivative `da/dT` for H^R still takes H^E from
+`excessEnthalpy`, so the T identity there closes to 2e-6, measured 2e-10); every other model inherits a central
 finite-difference default (mole numbers perturbed), announced once per run as
 `finite-difference phi derivatives for <model>`.  Nothing calls it yet: the
 column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;

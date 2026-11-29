@@ -306,4 +306,61 @@ sVector Wilson::gamma(scalar T, const sVector& x) const
     return gam;
 }
 
+void Wilson::lnGammaDerivatives(scalar T, const sVector& x,
+                                sVector& dlng_dn, sVector& dlng_dT) const
+{
+    if (x.size() != n_)
+        throw std::runtime_error("Wilson::lnGammaDerivatives: x.size() != n_components");
+    spanGuard_.check(T, x);
+    const std::size_t n = n_;
+    const scalar RT = constant::R * T;
+
+    //  Lambda_ij and dLambda_ij/dT = Lambda_ij A_ij / (R T^2).  A_ij is constant
+    //  in T; the diagonal and ideal-defaulted pairs are Lambda = 1, derivative 0.
+    std::vector<scalar> L(n*n, 1.0), dL(n*n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (i == j || idealPair_[i*n + j]) continue;
+            L [i*n + j] = (V_[j] / V_[i]) * std::exp(-Amat_[i*n + j] / RT);
+            dL[i*n + j] = L[i*n + j] * Amat_[i*n + j] / (RT * T);
+        }
+
+    scalar X = 0.0;
+    sVector S(n, 0.0), dS(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        X += x[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            S [i] += x[j] * L [i*n + j];
+            dS[i] += x[j] * dL[i*n + j];
+        }
+    }
+
+    // The degree-0 form carries ln(S_i / X): the 1/X term (1 on the simplex).
+    const scalar invX = (X > 0.0) ? 1.0 / X : 0.0;
+    dlng_dn.assign(n*n, 0.0);
+    dlng_dT.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        for (std::size_t m = 0; m < n; ++m)
+        {
+            scalar d = invX;
+            if (S[i] > 0.0) d -= L[i*n + m] / S[i];
+            if (S[m] > 0.0) d -= L[m*n + i] / S[m];
+            for (std::size_t k = 0; k < n; ++k)
+                if (S[k] > 0.0)
+                    d += x[k] * L[k*n + i] * L[k*n + m] / (S[k] * S[k]);
+            dlng_dn[i*n + m] = d;
+        }
+        scalar dT = 0.0;
+        if (S[i] > 0.0) dT -= dS[i] / S[i];
+        for (std::size_t k = 0; k < n; ++k)
+            if (S[k] > 0.0)
+                dT -= x[k] * (dL[k*n + i] / S[k] - L[k*n + i] * dS[k] / (S[k] * S[k]));
+        dlng_dT[i] = dT;
+    }
+}
+
 } // namespace Choupo

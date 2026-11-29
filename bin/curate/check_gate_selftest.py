@@ -455,6 +455,27 @@ SOURCE_SABOTAGES = [
     },
     {
         "gate": "check_phi_derivatives.py",
+        "kind": "source/mhv-q2-dropped",
+        "file": "src/thermo/equationOfState/CubicMixingRule.cpp",
+        "find": "                        ( 2.0 * q2 * beta * dbk + G[i * n_ + k]",
+        "replace": "                        ( 0.0 * q2 * beta * dbk + G[i * n_ + k]",
+        "why": "C545 S2 sabotage `mhvQ2`: the q2 term 2 q2 beta (betabar_k - beta) of the MHV "
+               "composition derivative (C8) dropped.  MHV1 (q2 = 0) cannot see it; MHV2's "
+               "d ln phi/dx is then wrong (measured 4e-2 to 8e-1), and the finite "
+               "difference arm, Gibbs-Duhem and symmetry of the MHV2 rows fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/mhv-gE-slope-dropped",
+        "file": "src/thermo/equationOfState/CubicMixingRule.cpp",
+        "find": "                    + dlngT[i] ) / Dn\n                    - N_i * 2.0 * q2 * beta_T / (Dn * Dn);",
+        "replace": "                    + 0.0 * dlngT[i] ) / Dn\n                    - N_i * 2.0 * q2 * beta_T / (Dn * Dn);",
+        "why": "C545 S2 sabotage: the activity model's d ln gamma_i/dT dropped from the MHV "
+               "betabar_i,T (C9).  The temperature derivative of every MHV state is then "
+               "wrong; the per-component T finite difference and the T identity fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
         "kind": "source/chain-cross-dropped",
         "file": "src/thermo/equationOfState/PCSAFT.cpp",
         "find": "                               + cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])",

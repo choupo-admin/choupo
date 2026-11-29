@@ -6506,6 +6506,62 @@ analytic derivatives with a fourth-order central difference on 200 random
 $(T,x)$ for a binary, a ternary and two five-component systems, and checks the
 Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
 
+\paragraph{Analytic derivatives of $\ln\gamma$: UNIQUAC.}\label{sec:uniquacDerivatives}
+UNIQUAC overrides \code{lnGammaDerivatives} too
+(\code{UNIQUAC::lnGammaDerivatives}).  Write $X=\sum_jx_j$,
+$R=\sum_jr_jx_j$, $Q=\sum_jq_jx_j$, $L=\sum_jl_jx_j$,
+$\theta_j=q_jx_j/Q$, $\tau_{ij}=\exp[-(a_{ij}+b_{ij}T+c_{ij}T^2)/T]$ and
+$D_m=\sum_k\theta_k\tau_{km}$.  The combinatorial term as printed in the code,
+$\ln(\phi_i/x_i)=\ln(r_i/R)$, is \emph{not} homogeneous of degree $0$ in $x$
+(it scales as $-\ln X$); the degree-$0$ form is $\ln(r_iX/R)$, and the
+mole-number form $M_{ik}$ of the interface is its partial, so a term $1/X$
+(equal to $1$ on the simplex) appears in every entry.  Dropping it leaves the
+entries correct against finite differences of the formula as written but breaks
+Gibbs--Duhem by exactly $1$.  With $\mathrm d\theta_j/\mathrm dx_k=(q_k/Q)(\delta_{jk}-\theta_j)$
+and $\mathrm dD_m/\mathrm dx_k=(q_k/Q)(\tau_{km}-D_m)$:
+\begin{align}
+ M_{ik}&=\frac1X-\frac{r_k}{R}+\frac z2\,q_i\Bigl(\frac{r_k}{R}-\frac{q_k}{Q}\Bigr)
+ -\frac{r_i}{R}\Bigl(l_k-\frac{r_kL}{R}\Bigr)\nonumber\\
+ &\quad+\frac{q_iq_k}{Q}\Bigl[1-\frac{\tau_{ki}}{D_i}-\frac{\tau_{ik}}{D_k}
+ +\sum_j\frac{\theta_j\tau_{ij}\tau_{kj}}{D_j^{2}}\Bigr],
+ \label{eq:uniquac-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=q_i\Bigl[-\frac{D'_i}{D_i}
+ -\sum_j\theta_j\Bigl(\frac{\tau'_{ij}}{D_j}-\frac{\tau_{ij}D'_j}{D_j^{2}}\Bigr)\Bigr],
+ \quad\tau'_{ij}=\tau_{ij}\Bigl(\frac{a_{ij}}{T^2}-c_{ij}\Bigr),\;
+ D'_m=\sum_k\theta_k\tau'_{km}.
+ \label{eq:uniquac-dlng-dT}
+\end{align}
+The combinatorial part has no temperature dependence and $b_{ij}$ drops out of
+$\tau'$.  The guards of \code{UNIQUAC::gamma()} are kept: a row is zero where
+$\gamma=1$ is returned ($r_i$, $q_i$, $R$ or $Q\le0$), and a sum over $j$ skips
+$D_j\le0$.  Source: Abrams and Prausnitz \cite{Abrams1975}, differentiated here;
+validity as for the model.  The gate
+\file{check\_activity\_model\_derivatives} compares every entry with a
+fourth-order central difference at 200 random $(T,x)$ on a binary, a ternary and
+two five-component systems (one with random inline pairs including $b_{ij},c_{ij}$)
+and checks Euler, Gibbs--Duhem and symmetry to $10^{-10}$.
+
+\paragraph{Analytic derivatives of $\ln\gamma$: Wilson.}\label{sec:wilsonDerivatives}
+Wilson overrides the interface the same way (\code{Wilson::lnGammaDerivatives}).
+With $S_i=\sum_jx_j\Lambda_{ij}$ and $\Lambda_{ij}=(V_j/V_i)\exp[-A_{ij}/(RT)]$
+($\Lambda=1$ on the diagonal and on ideal-defaulted pairs), the formula
+$\ln\gamma_i=1-\ln S_i-\sum_kx_k\Lambda_{ki}/S_k$ is again not homogeneous of
+degree $0$ ($\ln S_i$ scales with $X$); the degree-$0$ form uses
+$\ln(S_i/X)$ and gives
+\begin{align}
+ M_{im}&=-\frac{\Lambda_{im}}{S_i}-\frac{\Lambda_{mi}}{S_m}
+ +\sum_k\frac{x_k\Lambda_{ki}\Lambda_{km}}{S_k^{2}}+\frac1X,
+ \label{eq:wilson-dlng-dn}\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=-\frac{S'_i}{S_i}
+ -\sum_kx_k\Bigl(\frac{\Lambda'_{ki}}{S_k}-\frac{\Lambda_{ki}S'_k}{S_k^{2}}\Bigr),
+ \quad\Lambda'_{ij}=\frac{\Lambda_{ij}A_{ij}}{RT^2},\;S'_i=\sum_jx_j\Lambda'_{ij}.
+ \label{eq:wilson-dlng-dT}
+\end{align}
+$A_{ij}$ is constant in $T$ in the implementation, and $\Lambda'=0$ on the
+diagonal and on ideal-defaulted pairs; a sum over $k$ skips $S_k\le0$ as
+\code{Wilson::gamma()} does.  Source: Wilson \cite{Wilson}, differentiated
+here.  The same gate covers it.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry
@@ -12109,8 +12165,9 @@ finite-difference default for every model and an analytic override where the
 model supplies one; \code{hasAnalyticPhiDerivatives()} says which a caller gets.
 The cubics (SRK and PR, Soave, PR78 and Mathias--Copeman alpha, the
 one-fluid rule with $k_{ij}$, a volume translation, both roots and the
-pseudo-root) have the override; the excess-Gibbs rules MHV1 and MHV2 keep the
-default until their own slice.
+pseudo-root) have the override, and so do the excess-Gibbs rules MHV1 and MHV2
+(Eq.~\eqref{eq:cpd-mhv}), their activity model supplying $\partial\ln\gamma/\partial n$ and
+$\partial\ln\gamma/\partial T$ analytically.
 
 \paragraph{The convention.}  The interface returns the mole-number form
 \begin{equation}
@@ -12179,6 +12236,28 @@ with $S_i=\sum_j x_j a_{ij}$, $a_{ij}=(1-k_{ij})|s_i||s_j|$ and $a_T=\sum\sum x_
 Only the first $T$-derivative of the signed root $s_i$ enters, so the Soave, PR78 and
 Mathias--Copeman alphas share these lines and the alpha minimum ($s_i=0$) is finite.
 
+\paragraph{The excess-Gibbs rules (MHV1, MHV2).}  Here
+$\bar\beta_i=N_i/D$ with $D=q_1+2q_2\beta$ and
+$N_i=q_1\beta_i+q_2(\beta^2+\beta_i^2)+\ln\gamma_i+\ln(b/b_i)+b_i/b-1$
+(Eq.~\eqref{eq:cmr-derivative}; $q_2=0$ for MHV1).  Differentiating along a mole number
+($n\,\mathrm d\beta/\mathrm dn_k=\bar\beta_k-\beta$) and in $T$ at fixed composition,
+with $G_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ and $\beta_i'=\mathrm d\beta_i/\mathrm dT$,
+\begin{align}
+   \bar\beta_{ik}&=\frac{2q_2\beta(\bar\beta_k-\beta)+G_{ik}+\dfrac{b_k-b}{b}-\dfrac{b_i(b_k-b)}{b^2}}{D}
+      -\frac{2q_2\,N_i\,(\bar\beta_k-\beta)}{D^2},\nonumber\\
+   \beta_T&=\frac{\sum_i x_i\,(q_1+2q_2\beta_i)\beta_i'+\sum_i x_i\,\partial\ln\gamma_i/\partial T}{D},\nonumber\\
+   \bar\beta_{i,T}&=\frac{q_1\beta_i'+2q_2(\beta\beta_T+\beta_i\beta_i')+\partial\ln\gamma_i/\partial T}{D}
+      -\frac{2q_2\,N_i\,\beta_T}{D^2}.
+   \label{eq:cpd-mhv}
+\end{align}
+$G_{ik}$ and $\partial\ln\gamma_i/\partial T$ come from the activity model's own
+\code{lnGammaDerivatives} (analytic for NRTL, UNIQUAC and Wilson); the rule never differences
+anything.  One inconsistency stands: the first-derivative $\mathrm da/\mathrm dT$ that feeds
+$H^R$ still takes the slope of $G^E$ from \code{ActivityModel::excessEnthalpy}, a $0.05$~K central
+difference by default, while Eq.~\eqref{eq:cpd-mhv} uses the analytic slope; the temperature
+identity of Eq.~\eqref{eq:cpd-identities} therefore closes to that difference (limit $2\times10^{-6}$ in the
+gate; measured $2\times10^{-10}$ on methanol--water, the two $H^E$ agreeing to $3.5\times10^{-9}\,\Rgas T$).
+
 \paragraph{The pseudo-root.}  When the requested phase has no root, the engine returns
 $Z=B\,u_s$ with $u_s$ the spinodal volume of that phase, $\beta=h(u)$,
 $h(u)=(u+\epsilon)^2(u+\sigma)^2/[(2u+\epsilon+\sigma)(u-1)^2]$.  The same
@@ -12202,14 +12281,14 @@ is why the gate holds both arms.
 
 \begin{tutoriallink}
 Implementation: \code{CubicEoS::lnPhiDerivatives}, \code{VanDerWaalsOneFluid::mixSecond},
-\code{EquationOfState::lnPhiDerivatives} (the finite-difference default, announced once per
-model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
+\code{ExcessGibbsRule::mixSecond}, \code{EquationOfState::lnPhiDerivatives} (the finite-difference
+default, announced once per model).  Gate: \code{bin/curate/check\_phi\_derivatives.py}.  Source: Michelsen and Mollerup,
 \emph{Thermodynamic Models}, 2nd ed.\ (2007), Ch.~4 (the derivatives of $\ln\varphi_i$ of a cubic
 in $n$, $T$, $P$); the pseudo-root relation is this code's.
 \end{tutoriallink}
 
-\paragraph{Validity.}  SRK and PR with the one-fluid rule; MHV1 and MHV2 use the
-finite-difference default; no temperature-dependent $k_{ij}$ (the engine has none).
+\paragraph{Validity.}  SRK and PR with the one-fluid rule; SRK with MHV1 or MHV2 on an
+activity model (checked on NRTL, UNIQUAC and Wilson pairs of the catalogue); no temperature-dependent $k_{ij}$ (the engine has none).
 
 \subsection{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture}\label{sec:mixture-envelope}
 % Written 2026-11-15 against src/propertyOps/PhaseEnvelope.{H,cpp} (the

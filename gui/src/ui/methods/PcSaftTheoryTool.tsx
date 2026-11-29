@@ -115,7 +115,7 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
       + "the equation of state needs neither.",
     assumes: "Nothing yet — this is a statement about what kind of object "
       + "is being built.",
-    cites: "PCSAFT.cpp:193 (the sum that IS the model)",
+    cites: "PCSAFT.cpp:194 (the sum that IS the model)",
   },
   {
     n: 2,
@@ -140,7 +140,7 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
     assumes: "That the contributions are separable and additive — the same "
       + "plus sign as on the three previous pages, and no better justified "
       + "here either.",
-    cites: "PCSAFT.cpp:193 (the sum), PCSAFT.cpp:65 (σ from Å to m)",
+    cites: "PCSAFT.cpp:194 (the sum), PCSAFT.cpp:66 (σ from Å to m)",
   },
   {
     n: 3,
@@ -164,8 +164,8 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
     assumes: "Chains are freely jointed — the segments have no preferred "
       + "angle, so PC-SAFT cannot distinguish a branched isomer from a "
       + "linear one of the same $m$, $\\sigma$, $\\varepsilon$.",
-    cites: "PCSAFT.cpp:133 (d), PCSAFT.cpp:136-138 (ζ, η), "
-      + "PCSAFT.cpp:142-145 (ã_hs), PCSAFT.cpp:148-156 (ã_hc)",
+    cites: "PCSAFT.cpp:134 (d), PCSAFT.cpp:137-139 (ζ, η), "
+      + "PCSAFT.cpp:143-146 (ã_hs), PCSAFT.cpp:149-157 (ã_hc)",
   },
   {
     n: 4,
@@ -191,8 +191,8 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
       + "transfers to whatever molecule you give it; and the van der Waals "
       + "one-fluid combining rules above, with at most one correction "
       + "$k_{ij}$ per binary.",
-    cites: "PCSAFT.cpp:168 (I₁, I₂), PCSAFT.cpp:170-173 (C₁), "
-      + "PCSAFT.cpp:176-187 (the averages and ã_disp)",
+    cites: "PCSAFT.cpp:169 (I₁, I₂), PCSAFT.cpp:171-174 (C₁), "
+      + "PCSAFT.cpp:177-188 (the averages and ã_disp)",
   },
   {
     n: 5,
@@ -220,8 +220,8 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
     eq2: ["\\tilde a^{\\mathrm{assoc}} = \\sum_i x_i \\left[ \\sum_{A \\in i} \\left( \\ln X^A_i - \\frac{X^A_i}{2} \\right) + \\frac{M_i}{2} \\right]"],
     assumes: "One bond per site (TPT1), no ring formation, and sites within "
       + "a class treated as equivalent.",
-    cites: "PCSAFT.cpp:244 (Δ), PCSAFT.cpp:268 (the damped fixed point), "
-      + "PCSAFT.cpp:285-287 (the closure to ã_assoc), PCSAFT.cpp:189-194 "
+    cites: "PCSAFT.cpp:245 (Δ), PCSAFT.cpp:269 (the damped fixed point), "
+      + "PCSAFT.cpp:286-288 (the closure to ã_assoc), PCSAFT.cpp:190-195 "
       + "(strict add-on: with no associating component the term is never "
       + "evaluated and the arithmetic is byte-identical to the "
       + "pre-association path)",
@@ -257,8 +257,8 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
       + "change of $P(\\rho) - P$ below the closest-packing limit "
       + "$\\eta < 0.74$; a state with no root there is refused as outside "
       + "the model's domain.",
-    cites: "PCSAFT.cpp:298 (∂ã/∂ρ), PCSAFT.cpp:311-347 (the root scan and "
-      + "which root is taken), PCSAFT.cpp:381-473 (ln φ from the "
+    cites: "PCSAFT.cpp:299 (∂ã/∂ρ), PCSAFT.cpp:312-348 (the root scan and "
+      + "which root is taken), PCSAFT.cpp:382-474 (ln φ from the "
       + "mole-number derivative at fixed V)",
   },
 ];

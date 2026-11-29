@@ -159,9 +159,10 @@ public:
     //  has them says so and fills, besides everything `mix` fills with
     //  partials and temperature, Mixed::betabarK, betabarT and betaT.  `y`
     //  MUST be normalised (the one-fluid rule's a and b are not degree 0 in a
-    //  raw y).  The one-fluid rule has them; the excess-Gibbs rules are the
-    //  next slice and answer false, so a cubic on them keeps the
-    //  finite-difference default of EquationOfState::lnPhiDerivatives.
+    //  raw y).  The one-fluid rule and the excess-Gibbs rules (MHV1, MHV2;
+    //  the G^E model's lnGammaDerivatives feed them) have them.  A rule
+    //  that answers false keeps the finite-difference default of
+    //  EquationOfState::lnPhiDerivatives.
     virtual bool hasSecondPartials() const { return false; }
     virtual void mixSecond(scalar /*T*/, const sVector& /*y*/,
                            const Pure& /*pure*/, Mixed& /*out*/) const
