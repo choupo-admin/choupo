@@ -349,13 +349,14 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "distillation",
     title: "Distillation",
-    intro: "From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.",
+    intro: "From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, what to do when an azeotrope blocks the split, and judging whether equilibrium stages are enough.",
     steps: [
       { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: the balance line meets the equilibrium curve." },
       { tool: "mccabe", label: "McCabe", why: "That stage repeated down a column as a staircase." },
       { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
       { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
       { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
+      { tool: "residue-curves", label: "Azeotropes", why: "When an azeotrope blocks the split, and the three ways round it." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
     ],
   },

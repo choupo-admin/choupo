@@ -34,7 +34,7 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Table, Text, Title,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Table, Text,
 } from "@mantine/core";
 
 import { useCaseFilesRun } from "../../case/methodRun.js";
@@ -47,8 +47,8 @@ import {
   singularPoints, type Curve, type RcmField, type SingularPoint, type Vec3,
 } from "../../case/residueCurves.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+
 import { PUBLISHED_AZEOTROPES, RCM_LIMITS, RCM_QUIZ, RCM_STEPS } from "./residueCurvesLesson.js";
 
 // ---- presets -----------------------------------------------------------------------
@@ -240,8 +240,6 @@ export function pairRows(result: RunResult | null, comps: readonly string[]): Pa
 
 // ---- the page ------------------------------------------------------------------------
 
-const step = lessonStepper(RCM_STEPS);
-
 function Status({ busy, err, what }: { busy: boolean; err: string | null; what: string }): JSX.Element | null {
   if (err)
     return (
@@ -335,22 +333,7 @@ export function ResidueCurvesTool(): JSX.Element {
   const nameOf = (k: number | null): string => (k === null ? "unresolved" : spName(sps[k]!, comps));
   const atmospheric = pStr === "1.01325";
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Residue curve maps</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The phase diagram behind azeotropic and extractive distillation of a three-component
-            mixture: the paths a boiling pot follows, the points where they start and end, the
-            boundaries between them, and what that says about the products a simple column can
-            make from a feed. The equilibrium comes from the engine, in your browser; the
-            geometry is drawn by this page over it.
-          </Text>
-        </Box>
-        {step(1)}
-        {step(2)}
-
+  const benchA = (<>
         <Panel title="the mixture, the pressure, and the grid" origin="engine"
           originNote="choupoProps, propertyPoint at every grid composition, run in this browser">
           <Group gap="sm" align="flex-end" wrap="wrap">
@@ -516,7 +499,8 @@ export function ResidueCurvesTool(): JSX.Element {
           </Panel>
         )}
 
-        {step(3)}
+  </>);
+  const benchB = (<>
         {field && (
           <Panel title="singular points" origin={["engine", "page"]}
             originNote="located and classified by this page on the engine's field; the temperatures of refined points are the engine's own bubble points">
@@ -556,7 +540,8 @@ export function ResidueCurvesTool(): JSX.Element {
           </Panel>
         )}
 
-        {step(4)}
+  </>);
+  const benchC = (<>
         {geometry && field && (
           <Panel title="regions" origin="page"
             originNote="every seed of a 12-by-12 interior grid integrated both ways by this page, and labelled by where it starts and ends">
@@ -593,7 +578,8 @@ export function ResidueCurvesTool(): JSX.Element {
           </Panel>
         )}
 
-        {step(5)}
+  </>);
+  const benchD = (<>
         {geometry && (
           <Panel title="your feed and the two limiting splits" origin="page"
             originNote="the lever rule on the engine's map, drawn by this page; no column is solved">
@@ -634,7 +620,8 @@ export function ResidueCurvesTool(): JSX.Element {
           </Panel>
         )}
 
-        {step(6)}
+  </>);
+  const benchE = (<>
         <Panel title="published azeotropes beside the engine's" origin={["engine", "reference"]}
           originNote="the engine's located azeotropes at 1.01325 bar, beside readings of measured points from the cited articles">
           {!atmospheric && (
@@ -700,13 +687,35 @@ export function ResidueCurvesTool(): JSX.Element {
             </Text>
           ) : null}
         </Panel>
+  </>);
 
-        <LessonLimits limits={RCM_LIMITS} />
-        <LessonQuiz title="Check your understanding" questions={RCM_QUIZ} lesson={RCM_STEPS} />
-
-        <LessonReferences tool="residue-curves" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Residue curve maps",
+    lead: `The question. Ethanol and water boil at one composition, so a column that reaches it cannot make purer ethanol, however tall it is.  What does the map of a boiling three-component mixture say about the products a column can reach?  The one idea. A boiling pot traces a path on the triangle; the points where the paths start and end, and the boundaries between them, fix what a simple column can make from a feed.  One number. The same column with no glycol stops at an ethanol mole fraction of 0.8827; with ethylene glycol fed near the top it delivers 0.9986 (step 7).`,
+    question: "Some mixtures cannot be separated by an ordinary column: at one "
+      + "composition the vapour and the liquid are the same, and nothing "
+      + "more is gained from another stage.  An azeotrope like that costs "
+      + "a plant either a purity it cannot reach or a very large "
+      + "reflux, and the cure depends on the mixture, not on the column.  "
+      + "One expects more stages or more reflux to help; past the "
+      + "azeotrope they do not.  So what does a three-component mixture's "
+      + "map say about the products a column can make, and what moves it?  "
+      + "The equilibrium comes from the engine, in your browser; the geometry "
+      + "is drawn by this page over it.",
+    steps: RCM_STEPS, quiz: RCM_QUIZ, limits: RCM_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }, { kind: "step", n: 2 }],
+      try: [{ kind: "bench", node: benchA }],
+      see: [
+        { kind: "step", n: 3 }, { kind: "bench", node: benchB },
+        { kind: "step", n: 4 }, { kind: "bench", node: benchC },
+        { kind: "step", n: 5 }, { kind: "bench", node: benchD },
+      ],
+      why: [
+        { kind: "step", n: 6 }, { kind: "bench", node: benchE },
+        { kind: "step", n: 7 },
+      ],
+    },
+  };
+  return <LessonDocument tool="residue-curves" doc={doc} />;
 }
-
