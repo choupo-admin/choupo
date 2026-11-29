@@ -39,24 +39,28 @@ export const FUG_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The same question as McCabe-Thiele, answered without drawing",
-    body: "McCabe-Thiele answers \"how many stages?\" by drawing: two operating "
-      + "lines, a q-line, and a staircase stepped off between the operating "
-      + "line and the equilibrium curve.  It is exact for the assumptions it "
-      + "makes, and it is a binary construction — two components, one "
-      + "diagram.  The shortcut answers the same question in closed form, and "
-      + "it survives more than two components by reducing the mixture to two "
-      + "of them: the light key, the least volatile species you want mostly in "
-      + "the distillate, and the heavy key, the most volatile one you want "
-      + "mostly in the bottoms (the two keys sit next to each other in "
-      + "volatility).  Everything else is priced by its relative volatility, "
-      + "α: how many times more strongly a species prefers the vapour than the "
-      + "heavy key does (the ratio of their equilibrium ratios K = y/x, "
-      + "evaluated at the feed's bubble point, the temperature at which the "
-      + "feed liquid just starts to boil).  The separation is specified by the "
-      + "two key recoveries.  The answer is a count of theoretical stages "
-      + "(equilibrium stages: each leaves its vapour and liquid in exact "
-      + "equilibrium, so it is not a tray) at a chosen reflux ratio R, the "
-      + "liquid sent back to the top per mole of distillate drawn.",
+    body: "McCabe-Thiele answers \"how many stages?\" by drawing a staircase "
+      + "between two operating lines and the equilibrium curve, and it is a "
+      + "binary construction: two components. The shortcut answers the same "
+      + "question in closed form, and it survives more than two components "
+      + "by reducing the mixture to two of them: the light key, the least "
+      + "volatile species you want mostly in the distillate, and the heavy "
+      + "key, the most volatile one you want mostly in the bottoms (the two "
+      + "keys sit next to each other in volatility). Everything else is "
+      + "priced by its relative volatility, α: how many times more strongly "
+      + "a species prefers the vapour than the heavy key does (the ratio of "
+      + "their equilibrium ratios K = y/x, evaluated at the feed's bubble "
+      + "point, the temperature at which the feed liquid just starts to "
+      + "boil). You specify the separation by the two key recoveries. The "
+      + "answer is a count of theoretical stages (each leaves its vapour "
+      + "and liquid in exact equilibrium, so it is not a tray) at a chosen "
+      + "reflux ratio R, the liquid sent back to the top per mole of "
+      + "distillate drawn. That count has two ends you have already drawn: "
+      + "total reflux is the staircase stepped off against the 45° line, "
+      + "because with no product withdrawn both operating lines collapse "
+      + "onto it; minimum reflux is the pinch, where the operating line "
+      + "touches the equilibrium curve. Fenske and Underwood are those two "
+      + "drawings done as algebra, and Fenske comes first.",
     formula: String.raw`\begin{aligned}
 \alpha_{i,\mathrm{HK}} &= \frac{K_i}{K_\mathrm{HK}} &\qquad& \text{keys: LK (light) and HK (heavy)}\\[6pt]
 &\mathrm{recoveryLK},\ \mathrm{recoveryHK}: \text{ both the fraction of that key's feed}\\
@@ -97,24 +101,22 @@ export const FUG_STEPS: readonly LessonStep[] = [
         + "sharp split is a high light-key recovery and a low heavy-key one.",
         unit: "dimensionless" },
     ],
-    note: "The two ends of the answer are pictures you already know.  Total "
-      + "reflux is the staircase stepped off against the 45° line, because "
-      + "with no product withdrawn both operating lines collapse onto it; "
-      + "minimum reflux is the pinch, where the operating line touches the "
-      + "equilibrium curve and an extra step buys nothing.  Fenske and "
-      + "Underwood are those two drawings done as algebra.",
   },
   {
     n: 2,
     title: "Fenske: the fewest stages the separation can ever take",
     body: "At total reflux nothing leaves the column, so every stage buys a "
-      + "full factor of the relative volatility and the overall separation "
-      + "factor is α raised to the stage count.  Ask for the separation the "
-      + "two key recoveries define, and solve for the count.  That is Fenske, "
-      + "and what it returns is a limit rather than a design: no column can "
-      + "do this separation in fewer stages, and no column can be operated "
-      + "there, because a column at total reflux makes no product.  On the "
-      + "N(R) plot above it is the horizontal asymptote.",
+      + "full factor of the relative volatility: N stages multiply the "
+      + "light-to-heavy ratio by α to the power N. The separation the "
+      + "recoveries define is a number too: the light-to-heavy ratio in the "
+      + "distillate times the heavy-to-light ratio in the bottoms, the "
+      + "separation factor. Set α to the power N equal to it and solve for "
+      + "N. That is Fenske, and what it returns is a limit rather than a "
+      + "design: no column can do this separation in fewer stages, and none "
+      + "can be operated there, because a column at total reflux makes no "
+      + "product. On the N(R) plot above it is the horizontal asymptote. It "
+      + "is the cheapest in stages and the dearest in energy, so the next "
+      + "question is the opposite end: how little reflux can work at all.",
     formula: String.raw`\begin{aligned}
 N_\mathrm{min} &= \frac{\ln\!\left[ \left(\dfrac{x_\mathrm{LK}}{x_\mathrm{HK}}\right)_{\!D} \left(\dfrac{x_\mathrm{HK}}{x_\mathrm{LK}}\right)_{\!B} \right]}{\ln \alpha_\mathrm{LK,HK}}\\[6pt]
 &\quad \text{(the same product grouped by component: } \left(\tfrac{x_D}{x_B}\right)_\mathrm{LK} \left(\tfrac{x_B}{x_D}\right)_\mathrm{HK} )
@@ -154,25 +156,21 @@ N_\mathrm{min} &= \frac{\ln\!\left[ \left(\dfrac{x_\mathrm{LK}}{x_\mathrm{HK}}\r
       { sym: "B", means: "The bottoms stream and its molar flow — the sum "
         + "over all components of what Fenske sends down.", unit: "kmol/s" },
     ],
-    note: "α is constant here — that is an assumption, not a fact.  A real "
-      + "column is colder at the top than at the bottom and its α varies over "
-      + "that span; the formula needs one number.  Textbooks write α_avg and "
-      + "usually mean a geometric mean of the top and bottom values; Choupo "
-      + "freezes one α at the feed bubble point and publishes it in the badge "
-      + "above the plot.  Different choices, same assumption: a single number "
-      + "standing in for something that varies.",
+    note: "α is constant here — that is an assumption, not a fact (Limits "
+      + "says what it costs).",
   },
   {
     n: 3,
     title: "Underwood: the reflux below which no column is tall enough",
-    body: "Lower the reflux and somewhere in the column a pinch appears — a "
-      + "zone where the operating and equilibrium lines touch, where adding "
-      + "stages changes nothing.  The reflux at which that first happens is "
-      + "R_min, and below it the separation is unreachable at any height.  "
-      + "Underwood locates it in two steps: find the root θ of a feed-quality "
-      + "equation, then sum a second series over the distillate to get R_min.  "
-      + "q is the same feed quality as McCabe-Thiele's q-line.  On the plot it "
-      + "is the vertical asymptote.",
+    body: "Lower the reflux and somewhere in the column a pinch appears: a "
+      + "zone where the operating and equilibrium lines touch and adding "
+      + "stages changes nothing. The reflux at which that first happens is "
+      + "R_min, and below it the separation is unreachable at any height. "
+      + "Underwood locates it in two steps: find the root θ of a "
+      + "feed-quality equation, then sum a second series over the "
+      + "distillate to get R_min. q is the same feed quality as "
+      + "McCabe-Thiele's q-line. On the plot R_min is the vertical "
+      + "asymptote.",
     formula: String.raw`\begin{aligned}
 \sum_i \frac{\alpha_i z_i}{\alpha_i - \theta} &= 1 - q \quad \longrightarrow \quad \theta\\[4pt]
 R_\mathrm{min} + 1 &= \sum_i \frac{\alpha_i\, x_{D,i}}{\alpha_i - \theta}
@@ -223,42 +221,32 @@ R_\mathrm{min} + 1 &= \sum_i \frac{\alpha_i\, x_{D,i}}{\alpha_i - \theta}
         + "at minimum reflux.  That is one of the method's approximations.",
         unit: "dimensionless" },
     ],
-    note: "Picking the right root is the fiddly part, and it is the step that "
-      + "quietly goes wrong.  The left-hand sum has a vertical asymptote at "
-      + "every component volatility α_i, so it crosses 1 − q many times and "
-      + "most of those crossings mean nothing.  The one that fixes the minimum "
-      + "reflux is the root trapped between the two key volatilities, "
-      + "θ ∈ (α_HK, α_LK) — which is (1, α_LK) when volatilities are referred "
-      + "to the heavy key.  While no component's α lies strictly between the "
-      + "keys, that branch runs monotonically from −∞ to +∞, so it crosses "
-      + "exactly once and a bisection bracketed by the two key α's cannot "
-      + "jump to a neighbouring branch.  A distributed non-key breaks exactly "
-      + "that condition: its α puts a pole inside the bracket and the root "
-      + "moves to another sub-interval.  Choupo does not implement the "
-      + "one-root-per-adjacent-pair extension that case needs — it refuses, "
-      + "naming the offending components and their α's, rather than returning "
-      + "the bracket midpoint as a plausible R_min with nothing behind it; a "
-      + "rigorous column (“model simultaneous;”) has no such restriction.  "
-      + "A root from any "
-      + "other branch returns a number that is not R_min, and nothing about it "
-      + "looks wrong.  Underwood's derivation also assumes constant molar "
-      + "overflow — equal molar latent heats, so V and L do not change from "
-      + "stage to stage.",
+    note: "Of the many roots of the first equation only the one trapped "
+      + "between the two key volatilities fixes R_min, and a wrong one "
+      + "returns a plausible number that is not R_min. Underwood also "
+      + "assumes equal molar latent heats. Both are written out in Limits.",
   },
   {
     n: 4,
     title: "Gilliland: a correlation fitted to data, not a derivation",
-    body: "Fenske and Underwood give the two ends of the N(R) curve.  "
-      + "Gilliland fills in everything between them, and it is worth being "
-      + "blunt about what it is: an algebraic curve fitted through a scatter "
-      + "of points that were themselves calculated -- stepwise plate-to-plate "
-      + "(Lewis-Matheson) results, not plant measurements (Gilliland 1940) "
-      + "-- later put into a closed form (Molokanov 1971) a "
-      + "computer can evaluate.  Nothing about it is deduced from a material "
-      + "balance or an "
-      + "equilibrium relation.  It is written in two coordinates that put "
-      + "minimum reflux at X = 0 and total reflux at X = 1, so that the two "
-      + "derived limits sit at the ends of the fit by construction.",
+    body: "A real column runs between the two ends, at a reflux above R_min, "
+      + "and needs a stage count there; Fenske and Underwood give only the "
+      + "floors, N_min and R_min. Gilliland fills in the curve between "
+      + "them, and it is a fit, not a derivation: an algebraic curve fitted "
+      + "through a scatter of points that were themselves calculated "
+      + "stepwise, plate to plate, not plant measurements, later put into a "
+      + "closed form a computer can evaluate (sources in Limits). Nothing "
+      + "about it is deduced from a material balance or an equilibrium "
+      + "relation. It is written in two coordinates that put minimum reflux "
+      + "at X = 0 and total reflux at X = 1, so the two derived limits sit "
+      + "at the ends of the fit by construction. That is the answer to the "
+      + "opening question. The two ends of N(R) are as good as their "
+      + "assumptions (constant α and constant molar overflow); everything "
+      + "between them is as good as a correlation, and carries the scatter "
+      + "of the points it was fitted to. So the disagreement with a "
+      + "rigorous column is not the same size everywhere. Near total reflux "
+      + "Gilliland barely acts (X → 1, Y → 0) and what is left is Fenske "
+      + "alone. Step 5 adds what the answer cannot tell you.",
     formula: String.raw`\begin{aligned}
 X &= \frac{R - R_\mathrm{min}}{R + 1} &\qquad Y &= \frac{N - N_\mathrm{min}}{N + 1}\\[4pt]
 Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt{X}} \right] &\qquad& \text{(the usual closed form)}
@@ -287,34 +275,24 @@ Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt
         + "stages, not trays, and not an integer.  Its accuracy is the "
         + "correlation's, not the thermodynamics'.", unit: "stages" },
     ],
-    note: "This is the single most important thing on the page.  The two ends "
-      + "of the N(R) curve are as good as their assumptions — they are what "
-      + "constant α and constant molar overflow imply.  Everything between "
-      + "them is as good as a correlation, and it carries the scatter of the "
-      + "points it was fitted to.  Those are different kinds of statement, and "
-      + "they are why the disagreement with a rigorous column is not the same "
-      + "size everywhere along the curve: near total reflux Gilliland barely "
-      + "acts (X → 1, Y → 0) and what is left is Fenske alone.",
   },
   {
     n: 5,
     title: "What the shortcut buys, and what it cannot tell you",
-    body: "What it buys is a first size, in closed form, before any column "
-      + "exists: N_min, R_min, the stage count at your chosen reflux, the "
-      + "product splits and a feed stage — seconds of arithmetic against a "
-      + "rigorous column that has to be built and then solved.  That is why "
-      + "the shortcut is where the number you type into a rigorous column's "
-      + "stage count comes from.  What it cannot tell you is almost "
-      + "everything else.  There are no composition or temperature profiles "
-      + "in it — it returns a count, not a column, so there is no stage to "
-      + "inspect and no place to see where the separation is actually "
-      + "happening.  The feed stage comes from Kirkbride, which is another "
-      + "empirical fit, not a derivation.  And with α held constant, α can "
-      + "never cross one — an azeotrope is exactly where α passes through one "
-      + "as the composition changes — so no azeotrope is representable at "
-      + "all: point a "
-      + "shortcut column at ethanol/water and it will return a stage count, "
-      + "and that count will be an answer to a system that does not exist.",
+    body: "What the shortcut buys is a first size, in closed form, before any "
+      + "column exists: N_min, R_min, the stage count at your chosen "
+      + "reflux, the product splits and a feed stage: seconds of arithmetic "
+      + "against a rigorous column that has to be built and then solved. "
+      + "That is where the number you type into a rigorous column's stage "
+      + "count comes from. The feed stage comes from Kirkbride, which is "
+      + "another empirical fit, not a derivation. What it cannot tell you "
+      + "is almost everything else. It returns a count, not a column: no "
+      + "composition or temperature profiles, so there is no stage to "
+      + "inspect. And with α held constant, α can never cross one, which is "
+      + "exactly what it does at an azeotrope; so no azeotrope is "
+      + "representable at all: a shortcut column pointed at ethanol/water "
+      + "returns a stage count, and that count is an answer to a system "
+      + "that does not exist.",
     formula: String.raw`\begin{aligned}
 &\text{Kirkbride (feed stage, empirical):}\\[4pt]
 &\frac{N_\mathrm{rect}}{N_\mathrm{strip}} = \left[ \frac{z_\mathrm{HK}}{z_\mathrm{LK}} \left( \frac{x_\mathrm{LK,B}}{x_\mathrm{HK,D}} \right)^{\!2} \frac{B}{D} \right]^{0.206}
@@ -339,14 +317,13 @@ Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt
         unit: "dimensionless" },
     ],
     note: "So use it the way it was meant: the shortcut designs, the rigorous "
-      + "column verifies.  The comparison drawn below is that sentence with "
-      + "numbers attached — the same feed, the same declared thermodynamics, "
-      + "the same reflux, the same distillate rate and the same product "
-      + "specification, put to both columns.  The gap between the two stage "
-      + "counts is not a constant along the reflux axis, and this page does "
-      + "not attribute it to one cause: Gilliland's fit carries scatter, and "
-      + "the frozen α is wrong by a different amount at every reflux.  Those "
-      + "two have not been separated on this separation.",
+      + "column verifies. The comparison drawn below puts the same feed, "
+      + "thermodynamics, reflux, distillate rate and product specification "
+      + "to both columns. The gap between the two stage counts is not "
+      + "constant along the reflux axis, and this page does not attribute "
+      + "it to one cause: Gilliland's fit carries scatter, and the frozen α "
+      + "is wrong by a different amount at every reflux. Those two have not "
+      + "been separated on this separation.",
   },
 ];
 
@@ -360,7 +337,31 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
       + "The hard consequence is not inaccuracy but expressiveness: a constant "
       + "α can never cross one, and an azeotrope is a point where α passes "
       + "through one with composition, so no azeotrope is representable at "
-      + "all.",
+      + "all.  Textbooks write α_avg and usually mean a geometric mean "
+      + "of the top and bottom values; Choupo freezes one α at the feed "
+      + "bubble point and publishes it in the badge above the plot.",
+  },
+  {
+    id: "underwood-root",
+    title: "Underwood's root, and the pole it must not cross.",
+    body: "The left-hand sum of the feed-quality equation has a vertical "
+      + "asymptote at every component volatility α_i, so it crosses 1 − q "
+      + "many times and most crossings mean nothing.  The one that fixes "
+      + "the minimum reflux is the root trapped between the two key "
+      + "volatilities, θ ∈ (α_HK, α_LK), which is (1, α_LK) when "
+      + "volatilities are referred to the heavy key.  While no component's "
+      + "α lies strictly between the keys, that branch runs monotonically "
+      + "from −∞ to +∞, so it crosses exactly once and a bisection "
+      + "bracketed by the two key α's cannot jump to a neighbouring branch.  "
+      + "A distributed non-key breaks that condition: its α puts a pole "
+      + "inside the bracket and the root moves to another sub-interval.  "
+      + "Choupo does not implement the one-root-per-adjacent-pair extension "
+      + "that case needs; it refuses, naming the offending components and "
+      + "their α's, rather than returning the bracket midpoint as a "
+      + "plausible R_min with nothing behind it (a rigorous column, “model "
+      + "simultaneous;”, is not bound by it).  A root from any other "
+      + "branch returns a number that is not R_min, and nothing about it "
+      + "looks wrong.",
   },
   {
     id: "one-near-ideal-witness",
