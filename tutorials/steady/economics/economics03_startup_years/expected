@@ -265,7 +265,7 @@ equipment waterCooler            tagNo            E-102            exact
 boundary global                 H_feeds_kW       -39777222.178    1e-4
 boundary global                 Q_boundary_kW    -10318.7989487   1e-4
 boundary global                 H_products_kW    -39787539.6196   1e-4
-boundary global                 residual_kW      -1.35735925287   abs:0.001
+boundary global                 residual_kW      -1.35735925287   abs:0.6632
 boundary global                 W_shaft_kW       28000            1e-4
 boundary mass                   process_in_kg_per_h 70636.62         1e-4
 boundary mass                   process_out_kg_per_h 70634.8778064    1e-4

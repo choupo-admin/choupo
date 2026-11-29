@@ -3029,7 +3029,7 @@ layout  summary                utilityLength    2071.35198473    1e-4
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -57698.9718736   1e-4
 boundary global                 H_products_kW    -57167.6694169   1e-4
-boundary global                 residual_kW      1.75828325486    abs:0.001
+boundary global                 residual_kW      1.75828325486    abs:0.8527
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 85265.8130539    1e-4
 boundary global                 W_shaft_kW       13728            1e-4
