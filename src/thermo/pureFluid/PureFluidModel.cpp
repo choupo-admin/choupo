@@ -224,6 +224,19 @@ scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K, scalar p_Pa,
         if (!pureFluidPhaseState(m, T_K, pw, false).farAcross)
             return pureFluidStreamPressure(m, T_K, pw, 1.0);
     }
+    //  The mirror: a LIQUID phase with a LESS volatile trace.  Raoult lowers the
+    //  liquid's own vapour pressure to share*psat, so the liquid is stable for
+    //  every P above share*psat, including the window psat(1 - band) > P >
+    //  share*psat where the pure fluid would be a vapour.  There the liquid is
+    //  priced on its saturated side (the router's liquid branch), never on the
+    //  vapour branch (T, P) would hand it.
+    if (vapFrac <= 0.0 && share > 0.0 && share < 1.0)
+    {
+        const PureFluidPhaseState sl = pureFluidPhaseState(m, T_K, p_Pa, true);
+        if (sl.branch == PureFluidPhaseBranch::saturatedLiquid && sl.farAcross
+            && p_Pa > share * m.p_sat(T_K))
+            return pureFluidStreamPressure(m, T_K, m.p_sat(T_K), 0.0);
+    }
     return pureFluidStreamPressure(m, T_K, p_Pa, vapFrac);
 }
 

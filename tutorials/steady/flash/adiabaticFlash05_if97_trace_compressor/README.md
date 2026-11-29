@@ -24,5 +24,5 @@ case's `expected` rows.
 ## What to try
 
 Change `W_shaft` to a larger value and watch the outlet leave the trace
-window; the mirror case (a liquid with a less volatile trace) is not handled
-and is registered as open (Theory Guide, `sec:pure-fluid-trace-vapour`).
+window; the mirror case (a liquid with a less volatile trace) is
+`adiabaticFlash06_if97_heavy_trace` (Theory Guide, `sec:pure-fluid-trace-vapour`).

@@ -1,0 +1,23 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.010001         1e-4
+stream  feed                   T                372.7537         1e-4
+stream  liquid                 F                0.010001         1e-4
+stream  liquid                 T                372.757267023    1e-4
+stream  vapor                  F                0                1e-4
+stream  vapor                  T                372.757267023    1e-4
+kpi     flashAdiab             F_in             0.010001         1e-4
+kpi     flashAdiab             F_liquid         0.010001         1e-4
+kpi     flashAdiab             F_vapor          0                1e-4
+kpi     flashAdiab             H_residual       6.54818823023e-05 1e-4
+kpi     flashAdiab             P                100000           1e-4
+kpi     flashAdiab             T_drop           -0.00356702298649 1e-4
+kpi     flashAdiab             T_feed           372.7537         1e-4
+kpi     flashAdiab             T_out            372.757267023    1e-4
+kpi     flashAdiab             V_over_F         0                1e-4
+boundary global                 H_feeds_kW       75.209727311     1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    75.2097279659    1e-4
+boundary global                 noBoundary       false            exact
