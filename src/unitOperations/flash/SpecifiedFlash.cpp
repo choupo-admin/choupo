@@ -43,6 +43,7 @@ License
 #include <limits>
 #include <sstream>
 #include <stdexcept>
+#include <vector>
 
 namespace Choupo {
 namespace flashState {
@@ -175,10 +176,11 @@ struct Searcher
         : thermo(t), z(zz), spec(sp), verbosity(v) {}
 
     //  ONE trial state.  A package that cannot answer, or a flash that does
-    //  not converge, refuses the SPECIFICATION: there is no honest state to
-    //  search around (adiabaticFlash's high-side rule is a modelling claim
-    //  about the reactive path that a general specification has no grounds
-    //  to make).
+    //  not converge, refuses the trial (no side of the root is assumed, no
+    //  high-side rule).  Newton's search lets that refusal reach the caller;
+    //  only the stall rescue's bisection catches it, to price the bracket's
+    //  other interior points, counts and announces the refused trials, and
+    //  refuses by name if no interior point of the bracket can be priced.
     FlashSolution flashAt(scalar T, scalar P)
     {
         ++flashes;
@@ -563,20 +565,32 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
             o.lower = b.lo; o.upper = b.hi; o.bracket = true;
             o.monotoneIncreasing = true;
             scalar lastDx = std::numeric_limits<scalar>::infinity();
+            //  Newton's own best iterate (smallest |residual|), kept so the
+            //  rescue can never publish something worse than Newton had.
+            scalar nwBestX = NaN, nwBestF = std::numeric_limits<scalar>::infinity();
             o.onIter = [&](const solver::NRTrace& tr)
-            { lastDx = std::fabs(tr.dx); trace(tr.iteration, tr.x, tr.f); };
+            {
+                lastDx = std::fabs(tr.dx); trace(tr.iteration, tr.x, tr.f);
+                if (std::isfinite(tr.f) && std::fabs(tr.f) < nwBestF)
+                { nwBestF = std::fabs(tr.f); nwBestX = tr.x; }
+            };
             const auto r = solver::newton1D(f, df, x0, o);
             T = r.x;
             iterations = r.iterations;
+            if (std::isfinite(r.residual) && std::fabs(r.residual) < nwBestF)
+            { nwBestF = std::fabs(r.residual); nwBestX = r.x; }
             //  A STALL is Newton failing with its steps already negligible
             //  (below 1e-6 K); a budget declared too small to get there
             //  (maxIter 3 ...) is the user's limit and still reports NOT
             //  converged (check_iteration_budgets, check_reactor_limits).
-            //  The second stall signature: a budget of at least 20 iterations
-            //  used in full (steps oscillating, then creeping near 1e-6 K
-            //  with the residual stuck).  A declared budget below 20 is
-            //  never rescued.
-            const bool budgetSpent = r.iterations >= ctl.maxIter
+            //  The second stall signature: the DEFAULT budget (no
+            //  `convergence {}` declared) used in full (steps oscillating,
+            //  then creeping near 1e-6 K with the residual stuck).  A
+            //  DECLARED tolerance or budget is the case's own limit: it is
+            //  never rescued by budget exhaustion and never relaxed by the
+            //  T-floor acceptance below.
+            const bool budgetSpent = !spec.controlsDeclared
+                                  && r.iterations >= ctl.maxIter
                                   && ctl.maxIter >= 20;
             if (!r.converged && (lastDx < 1.0e-6 || budgetSpent))
             {
@@ -588,19 +602,60 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                 //  bisection on the original sign-change bracket, until the
                 //  residual meets the tolerance or the bracket reaches the
                 //  T floor.  At the floor the midpoint is accepted only if
-                //  the residual is explained by the slope.
+                //  the residual is explained by the slope (and only when the
+                //  case did not declare its tolerance).
+                //  A trial the package REFUSES is NEVER assumed to lie on
+                //  either side of the root (measured: water IF97 + methanol,
+                //  the refused band lies BELOW a root near the dew point).
+                //  The bisection then prices the bracket's interior at
+                //  1/4, 3/4, 1/8 ... of its width and continues from the
+                //  first priced point; a bracket with no priceable interior
+                //  point is refused by name, never published across.
                 constexpr scalar widthFloor = 1.0e-9;       // K
+                const scalar callerUnanswerable = specIn.lastUnanswerableT;
+                std::vector<scalar> refusedT;
+                auto listT = [&]
+                {
+                    std::string t;
+                    for (std::size_t q = 0; q < refusedT.size() && q < 8; ++q)
+                        t += (q ? ", " : "") + num(refusedT[q]);
+                    return t;
+                };
+                auto priced = [&](scalar Tq, scalar& out) -> bool
+                {
+                    try { out = f(Tq); return true; }
+                    catch (const std::exception&)
+                    {
+                        rethrowHardRefusal();
+                        refusedT.push_back(Tq);
+                        return false;
+                    }
+                };
+                static const scalar fracs[] =
+                    {0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875};
                 scalar lo = b.lo, hi = b.hi, mid = 0.5 * (lo + hi), fm = NaN;
                 int k = 0;
                 for (; k < 200; ++k)
                 {
-                    mid = 0.5 * (lo + hi);
-                    //  A trial the package REFUSES (IF97 on a liquid that
-                    //  has lost its water, say) lies on the hot side of
-                    //  the root: f is increasing, so it counts as above.
-                    try { fm = f(mid); }
-                    catch (const std::exception&)
-                    { fm = std::numeric_limits<scalar>::infinity(); }
+                    bool ok = false;
+                    for (const scalar fr : fracs)
+                    {
+                        mid = lo + fr * (hi - lo);
+                        if (priced(mid, fm)) { ok = true; break; }
+                    }
+                    if (!ok)
+                    {
+                        if (spec.lastUnanswerableSink)
+                            *spec.lastUnanswerableSink = refusedT.back();
+                        refuse(pair, "the (P,H) search's bracket [" + num(lo)
+                            + ", " + num(hi) + "] K contains a band the package"
+                            " refuses (trials at T = " + listT() + " K, "
+                            + std::to_string(refusedT.size()) + " refused): no"
+                            " interior point of the bracket can be priced, so"
+                            " the root is not published across an unpriced"
+                            " band.  Narrow the window (Tmin/Tmax) or give a"
+                            " seed on the priced side.");
+                    }
                     trace(iterations + k + 1, mid, fm);
                     if (std::fabs(fm) <= ctl.tolerance) break;
                     if (hi - lo <= widthFloor) break;
@@ -608,11 +663,29 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                 }
                 iterations += k + 1;
                 T = mid;
+                std::string tail;
+                //  never publish worse than Newton's own best iterate
+                if (std::fabs(fm) > ctl.tolerance && nwBestF < std::fabs(fm))
+                {
+                    T = mid = nwBestX; fm = nwBestF;
+                    tail += "  Newton's own best iterate was kept (residual "
+                        + num(nwBestF, 4) + ", better than the bisection's).";
+                }
+                if (!refusedT.empty())
+                    tail += "  " + std::to_string(refusedT.size())
+                        + " bisection trial(s) were refused by the package (T = "
+                        + listT() + " K); the search went on from the nearest"
+                          " priced interior point of the bracket.";
+                //  the rescue walked around its refused trials: the
+                //  caller's last-unanswerable record stays what it was
+                if (spec.lastUnanswerableSink)
+                    *spec.lastUnanswerableSink = callerUnanswerable;
                 if (std::fabs(fm) > ctl.tolerance)
                 {
                     const scalar slope = std::fabs(df(mid));
                     const scalar width = hi - lo;
-                    if (std::isfinite(slope) && std::fabs(fm) <= slope * width)
+                    if (!spec.controlsDeclared && std::isfinite(slope)
+                        && std::fabs(fm) <= slope * width)
                     {
                         stallAccepted = std::fabs(fm);
                         stallNote = "specifiedFlash " + std::string(specPairWord(pair))
@@ -624,7 +697,7 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                               " at the T floor " + num(widthFloor, 3) + " K, T = "
                             + num(mid) + " K, residual " + num(std::fabs(fm), 4)
                             + " accepted because it is below slope x width = "
-                            + num(slope * width, 4) + ".";
+                            + num(slope * width, 4) + "." + tail;
                         st.notes.push_back(stallNote);
                     }
                 }
@@ -633,7 +706,7 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                     stallNote = "specifiedFlash " + std::string(specPairWord(pair))
                         + ": Newton in T stalled near a bubble or dew point; the"
                           " search switched to bisection on its bracket and met"
-                          " the tolerance at T = " + num(mid) + " K.";
+                          " the tolerance at T = " + num(mid) + " K." + tail;
                     st.notes.push_back(stallNote);
                 }
             }
