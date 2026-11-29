@@ -234,7 +234,7 @@ scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K, scalar p_Pa,
     {
         const PureFluidPhaseState sl = pureFluidPhaseState(m, T_K, p_Pa, true);
         if (sl.branch == PureFluidPhaseBranch::saturatedLiquid && sl.farAcross
-            && p_Pa > share * m.p_sat(T_K))
+            && p_Pa >= share * m.p_sat(T_K) * (1.0 - pureFluidSaturationBand))
             return pureFluidStreamPressure(m, T_K, m.p_sat(T_K), 0.0);
     }
     return pureFluidStreamPressure(m, T_K, p_Pa, vapFrac);

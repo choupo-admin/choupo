@@ -2653,10 +2653,15 @@ scalar ThermoPackage::density(scalar T, scalar P_Pa, const sVector& z,
             //  asked, never the other root (pureFluid/PureFluidModel.H).
             const PureFluidPhaseState st = pureFluidPhaseState(
                 m, T, P_Pa, ph == DensityPhase::Liquid);
+            //  a trace VAPOUR (partial pressure) or a trace LIQUID (Raoult
+            //  share x*Psat) inside the window is a real phase, not a crossing
             const bool traceVapour = ph == DensityPhase::Vapour && st.farAcross
                 && z[*i] < 1.0
                 && pureFluidPhasePressure(m, T, P_Pa, 1.0, z[*i]) != P_Pa;
-            if (st.farAcross && !traceVapour)
+            const bool traceLiquid = ph == DensityPhase::Liquid && st.farAcross
+                && z[*i] < 1.0
+                && pureFluidPhasePressure(m, T, P_Pa, 0.0, z[*i]) != P_Pa;
+            if (st.farAcross && !traceVapour && !traceLiquid)
                 announceAcross("density", components_[*i].name(), ph, T,
                                P_Pa, m.p_sat(T), false);
             const scalar Mi = components_[*i].MW() / 1000.0;   // kg/mol

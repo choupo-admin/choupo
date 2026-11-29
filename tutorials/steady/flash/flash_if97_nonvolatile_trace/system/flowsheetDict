@@ -1,0 +1,11 @@
+units
+(
+    {
+        name        f1;
+        type        isothermalFlash;
+        model       rachfordRice;
+        in          feed;
+        outputs     ( liquid  vapor );
+        operation   { T 372.762 K;  P 1.0 bar; }
+    }
+);

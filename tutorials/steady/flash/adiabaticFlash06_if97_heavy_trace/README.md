@@ -27,6 +27,7 @@ adiabatically to 1 bar.  Figures are the case's `expected` rows.
 ## What to try
 
 Raise the feed temperature to 372.764 K: the outlet then lies above the
-mixture's bubble point and vaporises a few ppm of the stream inside a 4e-4 K
-band, which the 0.01 J/mol search tolerance cannot resolve (the band is a
-property of the mixture, not of the branch).
+mixture's bubble point and vaporises a few ppm of the stream.  The (P, H)
+search there stalls: this is a bracketed-Newton stagnation in specifiedFlash
+that also hits generic water (its own slice), not a property of the pure-fluid
+branch.

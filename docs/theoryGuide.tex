@@ -3729,7 +3729,11 @@ a vapour pressure $x_ip_{\mathrm{sat}}$ (Raoult, ideal liquid solution) and is a
 liquid for every $P>x_ip_{\mathrm{sat}}$, although the pure fluid would be a
 vapour for $P<p_{\mathrm{sat}}(1-10^{-6})$.  Inside that window the liquid is priced on
 its saturated side, never on the vapour branch (the same
-\code{pureFluidPhasePressure}, same call sites).  Witness:
+\code{pureFluidPhasePressure}, same call sites).  The bound is inclusive with the on-the-line band,
+$P\ge x_ip_{\mathrm{sat}}(1-10^{-6})$, because the equilibrium liquid of a nonvolatile
+trace sits exactly at $P=x_ip_{\mathrm{sat}}$ and round-off must not choose the branch
+(witness \code{flash\_if97\_nonvolatile\_trace}: $Q/(FV)=40670$~J/mol at every
+temperature of the window).  Witness:
 \code{adiabaticFlash06\_if97\_heavy\_trace}.
 
 \paragraph{The phase a pure fluid is asked for.}\label{sec:pure-fluid-density-phase}

@@ -5224,12 +5224,12 @@ The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with wate
 \end{tutscheme}
 \tutwhat{Adiabatic flash of a liquid, IAPWS-IF97 water with 1e-4 ethylene glycol, 1.2 $\to$ 1 bar across the Psat band of pure water}
 \begin{tutnarrative}
-A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1 bar and 372.7569 K. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The unit is an adiabatic flash at the feed's own pressure: nothing happens, and the outlet must be the feed. Held: H\_out = H\_in, T\_out = T\_in, V/F = 0.
+A liquid just across water's own saturation line. The feed is water with 1e-4 ethylene glycol (less volatile than water), declared liquid at 1.2 bar and 372.7537 K, let down adiabatically to 1 bar. The glycol lowers the liquid's vapour pressure to 0.9999 Psat(T) (Raoult), so the liquid is stable down to that pressure, yet Psat\_IF97(T) lies above 1 bar by more than the 1e-6 band and (T, P) alone would price it as the pure vapour. The outlet is the liquid at 372.7573 K, V/F = 0. Held: H\_out = H\_in, T\_out above T\_in by the sensible heat, V/F = 0.
 
 \end{tutnarrative}
 \tutreadme{The mirror of adiabaticFlash04\_if97\_trace\_letdown. Water on the IAPWS-IF97 fundamental equation carries 1e-4 mole fraction of ethylene glycol, a far less volatile species. The feed is a liquid at 372.7537 K and 1.2 bar, let down adiabatically to 1 bar. Figures are the case's expected rows.}
 \tutreadme{1. Water's own saturation temperature at 1 bar is 372.7559 K (IF97). With x = 0.9999 water in an ideal liquid solution the bubble pressure is x Psat(T), so the mixture boils at about dT = x\_EG R T\textasciicircum{}2 / dHvap = 1e-4 $\ast$ 8.314 $\ast$ 372.76\textasciicircum{}2 / 40.66e3 = 2.8e-3 K ABOVE Tsat, i.e. at 372.7587 K. 2. The liquid is therefore a real liquid for 372.7559 < T < 372.7587 K at 1 bar, though there Psat\_IF97(T) lies above 1 bar by more than the 1e-6 saturation band: (T, P) alone is a pure-water vapour state. 3. The feed carries 0.26 J/mol more enthalpy than the same liquid at 1 bar and 372.7537 K; the liquid at 1 bar absorbs it as sensible heat (Cp 76 J/(mol K)): T\_out = 372.7573 K, inside the window, V/F = 0. 4. Before the fix the (P, H) search priced the liquid on the vapour branch there: the residual jumped by +40669 J/mol (the latent heat) at 372.7573 K and the unit "failed to converge". Now the liquid is priced on its saturated side (pureFluidPhasePressure, the share x < 1 compared with x Psat) and T\_out = 372.757267 K, energy residual 6.5e-5 J/mol.}
-\tutreadme{Raise the feed temperature to 372.764 K: the outlet then lies above the mixture's bubble point and vaporises a few ppm of the stream inside a 4e-4 K band, which the 0.01 J/mol search tolerance cannot resolve (the band is a property of the mixture, not of the branch).}
+\tutreadme{Raise the feed temperature to 372.764 K: the outlet then lies above the mixture's bubble point and vaporises a few ppm of the stream. The (P, H) search there stalls: this is a bracketed-Newton stagnation in specifiedFlash that also hits generic water (its own slice), not a property of the pure-fluid branch.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.010001}
 \goldrow{stream}{feed}{T}{372.7537}
@@ -6380,6 +6380,38 @@ The refusal half -- the same feed declared as a SATURATED LIQUID, a state with n
 \goldrow{kpi}{cold}{F\_in}{0.0277777777778}
 \goldrow{kpi}{cold}{K\_N2}{749.519288352}
 \goldmore{25}
+\end{tutgolden}
+
+\clearpage
+\tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (f1) at (0.0,-0.0) {\textbf{f1}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(f1.west)+(-1.05,0.00)$) -- ($(f1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(f1.east)+(0,-0.17)$) -- ($(f1.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(f1.east)+(0,0.17)$) -- ($(f1.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Isothermal flash at 1 bar of IF97 water with 1e-4 sucrose (nonvolatile), 372.762 K: the liquid at x$\ast$Psat, duty = V$\ast$F$\ast$dHvap}
+\tutreadme{Water on the IAPWS-IF97 fundamental equation carries 1e-4 mole fraction of sucrose (role nonvolatile). The feed is a liquid at 372.7537 K and 1.2 bar, flashed isothermally at 1 bar and 372.762 K. Figures are the case's expected rows.}
+\tutreadme{1. The equilibrium liquid of a nonvolatile trace sits exactly at P = x Psat(T) (ideal Raoult), x = 0.9999, so its pressure is on the lower edge of the pure-fluid route's liquid window. 2. Before the fix that edge was a strict inequality: round-off decided the side and 4 of 7 temperatures in 372.7595..372.765 K priced the whole liquid as vapour, at exit 0 and with no latent heat in the duty. 3. The bound is now inclusive with the saturation band, so every point prices the liquid on its saturated side: the duty is the latent heat of the vapour made, Q / (F V) = 40670 J/mol at all seven temperatures (hand: dHvap of water at 372.76 K, 40.66 kJ/mol).}
+\tutreadme{Change T in system/flowsheetDict to any value in 372.7595..372.765 K: V/F moves (0.219 to 0.692) and Q / (F V) stays 40670 J/mol.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.010001}
+\goldrow{stream}{feed}{T}{372.7537}
+\goldrow{stream}{liquid}{F}{0.00459731536843}
+\goldrow{stream}{liquid}{T}{372.762}
+\goldrow{stream}{vapor}{F}{0.00540368463157}
+\goldrow{stream}{vapor}{T}{372.762}
+\goldrow{kpi}{f1}{F\_alpha}{0.00459731536843}
+\goldrow{kpi}{f1}{F\_beta}{0.00540368463157}
+\goldrow{kpi}{f1}{F\_in}{0.010001}
+\goldrow{kpi}{f1}{K\_sucrose}{0}
+\goldrow{kpi}{f1}{K\_water}{1.00021756558}
+\goldrow{kpi}{f1}{P}{100000}
+\goldrow{kpi}{f1}{Q}{219765.317452}
+\goldrow{kpi}{f1}{Q\_kW}{219.765317452}
+\goldmore{12}
 \end{tutgolden}
 
 \clearpage

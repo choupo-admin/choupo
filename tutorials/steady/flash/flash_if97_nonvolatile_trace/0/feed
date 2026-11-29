@@ -1,0 +1,8 @@
+componentMolarFlows
+{
+    water           36 kmol/h;
+    sucrose  0.0036 kmol/h;
+}
+
+T               372.7537 K;
+P               120000 Pa;
