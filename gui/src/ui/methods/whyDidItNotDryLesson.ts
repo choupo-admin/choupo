@@ -40,18 +40,20 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Ten percent of what?",
-    body: "\"The product is at ten percent moisture\" means two different "
-      + "things, and a plant says the first by habit.  On the wet basis the "
-      + "ten percent is water as a share of the whole wet product; on the dry "
-      + "basis, which the calculations of this chapter use, it is water per "
-      + "kilogram of bone-dry solid (the solid with no water in it).  Ten percent wet is about 0.11 on the dry "
-      + "basis.  The two scales agree near zero and part company quickly: a "
-      + "feed at half its mass water is X = 1 on the dry basis, and going "
-      + "from 50 to 10 percent wet removes almost nine tenths of the water, "
-      + "while going from 10 to 5 percent wet, a drop that sounds five times "
-      + "smaller, removes about half of what is left.  The conversion is "
-      + "algebra on the two definitions, not a model, and both numbers "
-      + "belong in every statement of a specification.",
+    body: "\"The product is at ten percent moisture\" can mean two things, and a "
+      + "plant says the first by habit.  On the wet basis, ten percent is "
+      + "water as a share of the whole wet product, w.  On the dry basis, "
+      + "which the calculations of this chapter use, it is X: kilograms of "
+      + "water per kilogram of bone-dry solid (the solid with no water in "
+      + "it).  The dry solid does not change while the product dries, so the "
+      + "water to remove is the dry mass times the drop in X.  Ten percent wet is about X = 0.11.  The two scales agree near zero and part "
+      + "company quickly: a feed at half its mass water is X = 1, "
+      + "and going from 50 to 10 percent wet removes almost nine "
+      + "tenths of the water, while going from 10 to 5 percent wet, a drop "
+      + "that sounds five times smaller, removes about half of what is left. "
+      + "The conversion is algebra on the two definitions, not a model, and "
+      + "both numbers belong in every statement of a specification.  With "
+      + "the scale fixed, we can ask what stops the water from leaving.",
     formula: String.raw`w = \frac{X}{1+X} \qquad X = \frac{w}{1-w}`,
     where: [
       { sym: "w", means: "The moisture on the wet basis: kilograms of water "
@@ -61,49 +63,35 @@ export const WHY_STEPS: readonly LessonStep[] = [
         + "per kilogram of bone-dry solid.  It can exceed 1.",
         unit: "kg water / kg dry solid" },
     ],
-    note: "The dry basis is the one that subtracts: the dry solid does not "
-      + "change while it dries, so the water to remove is the dry mass times "
-      + "the drop in X.  Every dryer on this page reports its X and, beside "
-      + "it, the wet-basis percentage, so the page can show both of the "
-      + "case's own numbers rather than typed ones.",
+    note: "Every dryer on this page reports its X and, beside it, the "
+      + "wet-basis percentage, so the page can show both of the case's own "
+      + "numbers rather than typed ones.",
   },
   {
     n: 2,
     title: "The air must carry the water, and pay for it",
-    body: "A convective dryer moves water from the solid into a stream of "
-      + "hot gas, and three things can stop it.  The first is room: the gas "
-      + "can carry only so much, and the most it holds at its outlet "
-      + "temperature is the saturation humidity of that temperature.  The "
-      + "ratio of the water vapour pressure in the gas to the vapour pressure "
-      + "of water at the same temperature is its water activity, a_w, which "
-      + "is 1 for saturated gas.  The second is heat: evaporating water takes "
-      + "its latent heat from the gas and cools it, and a gas that meets a "
-      + "wet surface settles at the wet-bulb temperature, the temperature a "
-      + "wet surface takes in that gas (the Chart chapter of this family, "
-      + "the psychrometric chart, shows it), and evaporation cannot cool it "
-      + "below that.  The third is the solid's own floor: its sorption "
-      + "isotherm, the moisture the solid holds in balance with air of a "
-      + "given water activity, gives X_eq, the driest it can get in that "
-      + "air.  So the water that can leave is the smallest of three amounts: "
-      + "what the solid holds above X_eq, what the exhaust can carry, and "
-      + "what the gas can pay for in heat.  "
-      + "Are room and heat really two limits?  In an adiabatic dryer all the "
-      + "heat comes from the gas itself, and a gas that gives up heat only "
-      + "to evaporate water moves along its adiabatic-saturation line, "
-      + "which for air and water is, to a good approximation, the line of "
-      + "its wet bulb: it reaches the wet bulb just as it reaches saturation, "
-      + "so for pure evaporation the two bounds are one.  They part because "
-      + "the gas must also warm the solid and the water still in it from the "
-      + "feed temperature (and, in a real dryer, cover the wall loss): that "
-      + "heat evaporates nothing, so the gas can arrive at its wet bulb "
-      + "before it is saturated.  The page's chip calls both cases "
-      + "air-limited, the dryer starved of gas, and tells them apart: "
-      + "exhaust saturated means the gas ran out of room; gas at its wet "
-      + "bulb with the exhaust unsaturated means it ran out of heat.  The "
-      + "remedy is more gas, whose heat and whose room both grow with its "
-      + "flow, or hotter gas for the heat case.  More time, in a unit without "
-      + "a clock, changes nothing, and neither does more gas once the "
-      + "product is on its isotherm.",
+    body: "A convective dryer moves water from the solid into a stream of hot "
+      + "gas, and three things can stop it.  The first is room: the gas can "
+      + "carry only so much, and the most it holds at its outlet temperature "
+      + "is the saturation humidity of that temperature.  The ratio of the "
+      + "water vapour pressure in the gas to the vapour pressure of water at "
+      + "the same temperature is its water activity, a_w, which is 1 for "
+      + "saturated gas.  The second is heat: evaporating water takes its "
+      + "latent heat from the gas and cools it, and a gas that meets a wet "
+      + "surface settles at the wet-bulb temperature, the one a thermometer "
+      + "wrapped in a wet cloth reads in that gas (the Chart chapter draws it).  Evaporation cannot cool the gas below it.  The "
+      + "third is the solid's own floor: its sorption isotherm, the moisture "
+      + "the solid holds in balance with air of a given water activity, "
+      + "gives X_eq, the driest it can get in that air.  So the water that "
+      + "can leave is the smallest of three amounts: what the solid holds "
+      + "above X_eq, what the exhaust can carry, and what the gas can pay "
+      + "for in heat.  Room and heat are two limits because the gas must also warm the solid and its water, which evaporates nothing, so it can reach its wet bulb before it is saturated (the Limits give the reasoning).  The page's chip "
+      + "calls both cases air-limited, the dryer starved of gas, and tells "
+      + "them apart: exhaust saturated means the gas ran out of room; gas at "
+      + "its wet bulb with the exhaust unsaturated means it ran out of heat. "
+      + "The remedy is more gas, which brings both heat and room, or hotter gas for the heat case.  More time, in a unit "
+      + "without a clock, changes nothing, and neither does more gas once "
+      + "the product is on its isotherm.",
     formula: String.raw`m_s\,(X_\mathrm{in} - X_\mathrm{out}) = G\,(Y_\mathrm{out} - Y_\mathrm{in}) \qquad Y_\mathrm{out} \le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\mathrm{wb}`,
     where: [
       { sym: "m_s", means: "The flow of bone-dry solid through the dryer.  "
@@ -128,26 +116,21 @@ export const WHY_STEPS: readonly LessonStep[] = [
     ],
     note: "The page reads which of these bound from the engine's own numbers: "
       + "the exhaust's water activity, and how far the outlet sits above the "
-      + "wet bulb.  The balance on the left is the engine's first law "
-      + "restated; the page solves nothing.  Mind the units: the air knob "
-      + "of the card below is in kmol/h of humid air, and the balance is "
-      + "written for kilograms of dry gas per second.",
+      + "wet bulb.",
   },
   {
     n: 3,
     title: "The clock: a droplet has only so long",
-    body: "A solid dryer and an evaporative dryer in this engine are a "
-      + "balance with no time in it; a spray dryer is different.  A droplet "
+    body: "Room, heat and the floor are limits of a balance, and a balance has "
+      + "no time in it: a solid dryer and an evaporative dryer in this "
+      + "engine are exactly that.  A spray dryer is different.  A droplet "
       + "enters at the top of the chamber and falls at a speed the engine "
-      + "computes from its size, so the time it spends in the dryer is "
-      + "set by the height of the chamber and that speed, and the time it "
-      + "needs is set by its size and the heat transfer around it.  When the "
-      + "second is longer than the first, the powder leaves wetter than its "
-      + "isotherm would allow while the exhaust still has room: the dryer "
-      + "ran out of time, not of air.  The two are told apart by the same "
-      + "numbers as before: the exhaust is not full, the outlet is well above "
-      + "the wet bulb, and the product is above its floor.  The remedy is a "
-      + "taller chamber or a finer spray, not more air.",
+      + "computes from its size, so its time in the dryer is the chamber's height over that speed, and the time it needs "
+      + "is set by its size and the heat transfer around it.  When the "
+      + "needed time is longer than the given one, the powder leaves wetter "
+      + "than its isotherm would allow while the exhaust still has room: the "
+      + "dryer ran out of time, not of air.  The numbers tell it from the air limits: the exhaust is not full and the outlet is well above the wet bulb.  The "
+      + "remedy is a taller chamber or a finer spray, not more air.  That completes the question: the chip on the card below says which ceiling a run hit.  The last step goes further, to how the third moves with the weather.",
     formula: String.raw`t_\mathrm{res} = \frac{H}{v_p} \qquad X_\mathrm{final} \ge X_\mathrm{eq}(a_w)`,
     where: [
       { sym: "t_\\mathrm{res}", means: "The residence time of a particle in the "
@@ -173,17 +156,16 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "The humid day: a floor that time cannot pass",
-    body: "How dry a solid can get in a given air is set by that air's "
-      + "relative humidity, not by how long you wait.  The solid's isotherm "
-      + "gives the moisture it holds in equilibrium with air of a given "
-      + "water activity, and the water activity of the drying air is the "
-      + "partial pressure of its water vapour over the vapour pressure at its "
-      + "temperature.  On a humid day the air's partial pressure is higher, "
-      + "so the floor is higher: a specification below it cannot be met with "
-      + "that air, whatever the batch time.  The tail of a drying curve "
-      + "approaches this floor and never crosses it, which is why the last "
-      + "percent costs so much time and why a humid day can make it "
-      + "unreachable.",
+    body: "The third ceiling is the one time cannot fix, and the weather moves "
+      + "it.  How dry a solid can get in a given air is set by that air's "
+      + "relative humidity, not by how long you wait.  The isotherm of step 2 gives the equilibrium moisture at a given water activity, and the water activity of the drying air is the "
+      + "partial pressure of its water vapour over the vapour pressure at "
+      + "its temperature.  On a humid day the air's partial pressure is "
+      + "higher, so the floor is higher: a specification below it cannot be "
+      + "met with that air, whatever the batch time.  The tail of a drying "
+      + "curve approaches this floor and, in the tray's model, does not "
+      + "cross it, which is why the last percent costs so much time and why "
+      + "a humid day can make it unreachable.",
     formula: String.raw`a_w = \frac{p_v}{p^\mathrm{sat}(T)} \qquad p_v = \frac{P\,Y}{Y + \varepsilon}`,
     where: [
       { sym: "p_v", means: "The partial pressure of water vapour in the air.",
@@ -198,9 +180,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
         + "that of the dry carrier gas.", unit: "-" },
     ],
     note: "The engine evaluates this for the tray: it prints the air's water "
-      + "activity and the floor, X_eq, that the isotherm gives there.  The "
-      + "isotherm of the sample is a declared record, not a prediction, and "
-      + "its fit is trusted only inside the window it was fitted over.",
+      + "activity and the floor, X_eq, that the isotherm gives there.",
   },
 ];
 
@@ -212,7 +192,11 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
       + "tolerances printed beside it.  A real dryer can be limited by "
       + "several things at once, and a number just inside a tolerance would "
       + "read differently with the tolerance moved; the page prints the "
-      + "numbers so that the reader can judge the margin.",
+      + "numbers so that the reader can judge the margin.  The balance of "
+      + "step 2 is the engine's first law restated; the page solves nothing.  "
+      + "Mind the units: the air knob of the card is in kmol/h of humid "
+      + "air, and the balance is written for kilograms of dry gas per "
+      + "second.",
   },
   {
     id: "heat-and-room-one-line",
@@ -225,7 +209,13 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
       + "water: the solid dryer solves its outlet temperature between the "
       + "wet-bulb floor and the inlet temperature (SolidDryer.cpp:268).  The "
       + "chip separates the two by reading a_w and T_out - T_wb; it does not "
-      + "say how much of the heat went to the solid.",
+      + "say how much of the heat went to the solid.  In an adiabatic dryer "
+      + "all the heat comes from the gas itself, and a gas that gives up "
+      + "heat only to evaporate water moves along its adiabatic-saturation "
+      + "line, which for air and water is, to a good approximation, the "
+      + "line of its wet bulb; the two bounds part because the gas must "
+      + "also warm the solid and its water from the feed temperature (and, "
+      + "in a real dryer, cover the wall loss).",
   },
   {
     id: "no-kinetics-in-two-units",
