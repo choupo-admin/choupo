@@ -5845,6 +5845,13 @@ accepts today, and that is a policy call.
 > for a model without them.  Order: NRTL with a gate against FD; then the simultaneous and full MESH, cost measured;
 > then the other models by use.  Measured against C544 step 4 before the column Jacobian is threaded.
 
+> **C546. A PRACTICAL GUIDE TO RIGOROUS (MESH) DISTILLATION (Vitor, 2026-11-29).**  One chapter of the User Guide
+> (not a new PDF), linked from the column's help and the advanced Distillation EduTool chapter, the equations staying in
+> the Theory Guide: model choice, well-posed and near-singular specifications, starting (seed ladder, stageProfile,
+> pseudo-transient), two liquids and the decanter, Murphree, designing an azeotropic column by feasibility (ternary
+> map, organic reflux, warm decanter: the Young lesson), diagnosing a failure from the printed residuals, worked cases.
+> Written after the column bundle lands, so it describes main.
+
 > **C540. THERMOML IMPORT FOR FITTING CASES (Vitor, 2026-11-29, same session).**  Measured VLE/LLE from the NIST/TRC
 > ThermoML Archive (doi 10.18434/mds2-2422) into a fitting case by DOI; licence terms checked first; data stay in the
 > case, never in standards without check_source_licence.
