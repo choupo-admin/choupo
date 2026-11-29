@@ -1,0 +1,24 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_composite          chi2             3.27962537849e-11  1e-4
+diag    fit_composite          chi2_reduced     8.19906344623e-13  1e-4
+diag    fit_composite          cond             26.3449874902      1e-4
+diag    fit_composite          converged        1                  1e-4
+diag    fit_composite          dof              40                 1e-4
+diag    fit_composite          identifiable     1                  1e-4
+diag    fit_composite          iter             5                  1e-4
+diag    fit_composite          maxAbsCorr       0.950735786479     1e-4
+diag    fit_composite          n_blocks         3                  1e-4
+diag    fit_composite          n_data           44                 1e-4
+diag    fit_composite          n_params         4                  1e-4
+diag    fit_composite          params_at_bound  0                  1e-4
+diag    fit_composite          penalised_points 0                  1e-4
+diag    fit_composite          rms              8.63347788671e-07  1e-4
+diag    fit_composite          fit.0.value      300                1e-4
+diag    fit_composite          fit.1.value      250                1e-4
+diag    fit_composite          fit.2.value      -60                1e-4
+diag    fit_composite          fit.3.value      450                1e-4
+diag    fit_composite          block.0.n_rows   10                 1e-4
+diag    fit_composite          block.1.n_rows   10                 1e-4
+diag    fit_composite          block.2.n_rows   24                 1e-4

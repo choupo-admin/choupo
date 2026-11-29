@@ -679,7 +679,14 @@ KNOWN_OPEN_KW = {
     #  liquid root): the PC-SAFT side's liquid enthalpy moved with its own
     #  liquid root, the NRTL side's did not, and the gap between them -- the open
     #  debt -- SHRANK by 1.5 kW (2.8 %).  Said, not hidden: re-pinned, not paid.
-    "tutorials/steady/flash/flash20_ethanol_water_pcsaft": 53.2092,
+    #  53.2092 -> 59.93 on 2026-11-29 (licence remedy: the NRTL ethanol-water
+    #  record transcribed from a databank was REPLACED by a fit to 256 primary
+    #  bubble-T points AND 83 primary excess-enthalpy points; the old record's
+    #  H^E and the new one differ, and only the NRTL side of this two-model
+    #  comparison reads it): the gap between the PC-SAFT and NRTL worlds -- the
+    #  open debt -- GREW by 6.7 kW (12.6 %).  Architect's decision: a licence
+    #  violation outranks a ratchet; said, not hidden: re-pinned, not paid.
+    "tutorials/steady/flash/flash20_ethanol_water_pcsaft": 59.93,
     "tutorials/steady/heat/coolingTower01_merkel": 1.5666,
     "tutorials/steady/userops/userOp01_yield_reactor": 2.1701,
 }

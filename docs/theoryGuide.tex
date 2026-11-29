@@ -11279,6 +11279,87 @@ $\alpha$ $0.19\,\%$ (max $0.55\,\%$) but $P$ $1.38\,\%$; on $\alpha+P$ with equa
 $\alpha$ $0.49\,\%$ (max $1.57\,\%$), $P$ $1.04\,\%$ (max $1.44\,\%$).  The $\alpha$ band is met by both and the
 pressure band ($\le1.0\,\%$ mean) by neither, so no SRK record is promoted; both numbers are IN SAMPLE to the same table.
 
+\paragraph{Heat of mixing as a regression residual.}\label{sec:fit-he-residual}  \code{fitParameters}
+(\code{kind T\_bubble+HE}) adds MEASURED excess enthalpies to a bubble-temperature fit, in the same least-squares problem.
+Bubble temperatures at one pressure constrain $G^E/RT$ over a narrow temperature window, and the NRTL parameters
+$a_{ij},b_{ij}$ then trade off along a direction that leaves the bubble curve unchanged but moves
+$H^E=-RT^2\,\partial(G^E/RT)/\partial T$ freely (ethanol--water, four parameters: $|{\rm corr}|=0.999$, and an
+$H^E(x{=}0.5,298\,\mathrm{K})$ of the wrong sign).  A calorimeter measures exactly that direction.  One datum is one row,
+\begin{equation}
+r_k=\frac{H^E_{\mathrm{model}}(T_k,x_k)-H^E_k}{\sigma_H},\qquad
+H^E_{\mathrm{model}}=-RT^2\,\frac{\partial}{\partial T}\sum_i x_i\ln\gamma_i ,
+\end{equation}
+with $H^E$ in J per mole of mixture from the SAME activity model that gives the bubble points (central difference in $T$ of
+its own $\ln\gamma$), added after the bubble rows $(T_{\mathrm{model}}-T)/U$ in one $\chi^2$.  $\sigma_H$ is
+\emph{declared} (\code{residual \{ excessEnthalpy \{ sigma <J/mol>; origin "..."; \} \}}, no default) and the mode needs
+\code{weighting uncertainty}, so a kelvin and a J/mol are never summed unweighted.  The datasets are
+\code{property binaryHE.excessEnthalpy} with columns \code{T}, \code{x[<first component>]}, \code{H\_E}, written by
+\code{bin/choupo-thermoml extract-he} from the ThermoML excess-molar-enthalpy blocks with the same DOI and sha256
+provenance as the bubble sets; they are fit evidence only (a \code{role validation} H$^E$ set is refused by name).
+The bubble statistics, the parity table and the grade read the bubble rows alone; the report prints the H$^E$ mean and
+maximum in J/mol beside them (\code{he\_aad\_Jmol}, \code{he\_max\_Jmol}).  Validity: a binary liquid, $x\in(0,1)$, the
+model's own $H^E$ (so \code{objective twoStage} is not advised: its minimax stage then chases the largest scaled
+$H^E$ row).  Source: Choupo's own combination of two standard residuals.  Result on ethanol--water (83 rows from two
+laboratories at 298--383\,K, $\sigma_H=20$\,J/mol): the correlation falls from 0.999 to 0.90 and $H^E(0.5,298\,\mathrm{K})$
+goes from $+298$ to $-426$\,J/mol (measured $-391$) at the cost of 0.03\,K in the mean bubble deviation; the four-parameter
+NRTL with $\alpha=0.3$ cannot reproduce the dilute-ethanol peak of $-770$\,J/mol (model $-395$ at $x=0.1$), which is the model form's limit, announced.  A fit
+using only these rows is not offered: a heat of mixing does not locate the boiling point.
+
+\paragraph{Ternary tie lines as a regression residual.}\label{sec:fit-ternary-lle-residual}  \code{fitParameters}
+(\code{kind T\_bubble+ternaryLLE}) fits ONE binary pair of a three-component package to MEASURED ternary tie lines, beside
+that pair's own bubble temperatures, in one least-squares problem.  A binary liquid--liquid fit and a binary vapour--liquid
+fit leave the ternary two-liquid region undetermined when one pair of the three (benzene--ethanol, fitted to VLE only) has
+never been asked where the liquid splits: the other two pairs then predict a region far too small, or a spurious third
+liquid.  A ternary tie line is the missing evidence.  One tie line $(T,\,x^{\mathrm I},\,x^{\mathrm{II}})$ is three rows,
+\begin{equation}
+r_{k,i}=\frac{\ln\!\big(\gamma_i(T,x^{\mathrm I})\,x^{\mathrm I}_i\big)-\ln\!\big(\gamma_i(T,x^{\mathrm{II}})\,x^{\mathrm{II}}_i\big)}{\sigma_a},
+\qquad i=1,2,3,
+\end{equation}
+the iso-activity condition of liquid--liquid equilibrium evaluated at the \emph{measured} compositions, with $\gamma$ from the
+FULL ternary package (all three pairs of the case's activity model; only the parameters named under \code{parameters} move,
+the other pairs are read from their records and held).  No flash is solved inside the fit, so a tie line the model would
+collapse to one liquid still returns a smooth residual (no flat penalty).  Because $\ln(x^{\mathrm I}_i/x^{\mathrm{II}}_i)
+=\ln(\gamma_i^{\mathrm{II}}/\gamma_i^{\mathrm I})$ at equilibrium, this is exactly the distribution-coefficient residual
+$\ln K_i^{\mathrm{meas}}-\ln K_i^{\mathrm{model}}$ at the measured compositions; no second form is offered.  The rows are
+added after the bubble (and H$^E$) rows with $\sigma_a$ \emph{declared}
+(\code{residual \{ ternaryLLE \{ components ( a b c ); sigma <ln a>; origin "..."; \} \}}, no default; the mode needs
+\code{weighting uncertainty}).  The datasets are \code{property ternaryLLE.tieLines} with columns \code{T},
+\code{x\_<c>\_phase1}, \code{x\_<c>\_phase2} for the three components, each carrying the DOI, table, page and sha256 of the
+source PDF; compositions are renormalised to the simplex (a sum outside $1\pm0.02$ is refused), a zero mole fraction is
+refused ($\ln 0$), and a \code{role validation} ternary set is refused by name (fit evidence only).  The report prints
+the mean and maximum $|\Delta\ln a|$ (\code{tern\_aad\_lna}, \code{tern\_max\_lna}).  Validity: the three components named, a
+liquid-phase activity model.  Source: Choupo's own combination of the iso-activity criterion and the bubble residual.
+Witness: the synthetic case \code{tutorials/props/curation/curate15\_synthetic\_ternary\_lle} (tie lines generated by the
+engine from known parameters; recovery to round-off); no laboratory value is involved.
+
+\paragraph{A composite fit: several pairs and several kinds of evidence in one problem.}\label{sec:fit-composite}  The single kinds
+of \code{fitParameters} are mutually exclusive and their bubble rows read ONE pair, so a ternary system whose evidence
+lives on several pairs (benzene--ethanol bubble temperatures, benzene--water and ethanol--water tie lines, ternary tie
+lines of all three) could only be fitted pair by pair, each answer ignoring what the others know.  \code{residual \{ kind
+composite; blocks ( \ldots ); \}} is the least-squares problem over ALL of that evidence.  Each block is one dataset with
+its own pair and its own declared $\sigma$ (with its \code{origin}, never defaulted):
+\code{T\_bubble} ($r=(T_{\mathrm{model}}-T)/\sigma_T$, $\sigma_T$ in K, the pressure from the dataset or the block's
+\code{P}), \code{LLE}, \code{HE} and \code{ternaryLLE}, the last three being the rows of Sections
+\ref{sec:fit-ternary-lle-residual} and of the mixed kinds, evaluated by the same code with the pair that the block names.
+The residual vector is the concatenation of the blocks' rows, each dimensionless,
+\begin{equation}
+\chi^2(\mathbf p)=\sum_{b}\sum_{k\in b}\Big(\frac{y^{\mathrm{model}}_{b,k}(\mathbf p)-y_{b,k}}{\sigma_b}\Big)^2 ,
+\end{equation}
+and $\mathbf p$ is the union of the parameters listed under \code{parameters}: the pairs those paths belong to are free,
+every other pair of the package is read from its record and held.  The search is the Levenberg--Marquardt of the single
+kinds (forward-difference Jacobian, bounds by clamping, the same \code{options}); only \code{objective \{ method
+leastSquares; \}} is built.  Reported: per block the number of rows and the mean and maximum unweighted error in the
+block's own unit (K, mole fraction, J/mol, $\ln a$; \code{block.<b>.aad}, \code{block.<b>.max}), and per pair the
+parameters, their 95\,\% intervals and the correlation matrix ($(\mathbf J^{\mathsf T}\mathbf J)^{-1}$ scaled by the
+reduced $\chi^2$; \code{fit.<i>.*}, \code{corr.<i>.<j>}).  Validity: a \code{residual.kind composite} is a FIT (mode evaluate,
+held-out evidence, the promotable proposal file, published fit-point tables and the minimax stage are not built and are
+refused by name); the held-pair records are read, never moved.  Source: Choupo's own combination of the single residuals.
+Witness: the synthetic case \code{tutorials/props/curation/curate16\_synthetic\_composite\_fit} (two bubble datasets and
+ternary tie lines generated by the engine from known parameters; both free pairs recovered to round-off from a wrong start;
+gate arm (f) of \code{check\_lle\_residual}); no laboratory value is involved.  The catalogue derivation tools
+(\code{pairs\_c283.py}, \code{check\_regressed\_pairs.py}) re-derive ONE pair record from one \code{fit\_nrtl} operation and
+do not re-derive a composite fit.
+
 \paragraph{Validity window and in-sample statement.}  Propene/propane 310.9--344.3\,K, liquid propene fraction
 0.1--0.9, 13--31 bar; ethylene/ethane 263.15 and 293.15\,K, 19--48 atm (293.15\,K is above the critical temperature of
 ethylene, 282.34\,K).  In the comparison cases nothing was fitted to these points: Tc, Pc and $\omega$ are the records' own, so that comparison is

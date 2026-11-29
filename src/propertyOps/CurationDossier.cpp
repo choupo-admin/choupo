@@ -120,6 +120,9 @@ void CurationDossier::writeEvidenceSets(std::ostream& f, const char* role,
             if (Dictionary::fromFile(d.path)->lookupWordOrDefault("property", "")
                 == "binaryLLE.binodal")
                 f << in2 << "property  binaryLLE.binodal;\n";
+            if (Dictionary::fromFile(d.path)->lookupWordOrDefault("property", "")
+                == "ternaryLLE.tieLines")
+                f << in2 << "property  ternaryLLE.tieLines;\n";
         }
         catch (const std::exception&) { /* an unreadable file is refused where it is loaded */ }
         f << indent << "}\n";

@@ -139,6 +139,14 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   if the system is partially miscible, ask for LLE data (tie lines) and fit with
   `kind T_bubble+LLE` (patterns.md section 4; witness
   `tutorials/props/curation/curate13_synthetic_lle_butanol_water`).
+  When the temperature dependence of an NRTL pair matters (heat duties, H^E), the bubble
+  temperatures leave it non-identifiable: add measured heats of mixing with
+  `kind T_bubble+HE` (`bin/choupo-thermoml extract-he`; witness `data/curation/pairs/ethanol-water`).
+  When a ternary two-liquid region matters and one pair was fitted to VLE only, refit that pair to
+  measured ternary tie lines with `kind T_bubble+ternaryLLE` (patterns.md; witness
+  `tutorials/props/curation/curate15_synthetic_ternary_lle`).
+  When two or more pairs of a ternary carry evidence together, fit them jointly with `kind composite`
+  (patterns.md; witness `tutorials/props/curation/curate16_synthetic_composite_fit`).
 
 ## 6. Other fits
 
