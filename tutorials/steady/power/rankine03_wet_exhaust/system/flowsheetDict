@@ -24,7 +24,7 @@
   that produces that work).  W_shaft is the work the hand check below takes
   to the 0.1 bar exhaust (README.md).
 
-  The liquid mass fraction of the exhaust exceeds the 12 % default of
+  The liquid mass fraction of the exhaust exceeds the default of
   `maxExhaustMoisture`, so the turbine announces its erosion advisory
   (the numbers are NOT changed by it).
 \*---------------------------------------------------------------------------*/

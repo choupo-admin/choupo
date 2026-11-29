@@ -21,7 +21,7 @@
   impurities, so the Newton has no direction to follow.  The run stops, exit
   non-zero, and the failure diagnosis (Theory Guide `sec:column-near-singular`)
   says which specification pair does it, why, and what to declare instead:
-  a distillate rate a few percent away from the key feed (D = 45 kmol/h
+  a distillate rate a few percent away from the key feed (it
   converges), or a purity or recovery specification.  `.expect-refusal`
   pins the printed text.
 \*---------------------------------------------------------------------------*/

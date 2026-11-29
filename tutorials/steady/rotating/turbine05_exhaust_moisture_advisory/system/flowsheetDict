@@ -4,7 +4,7 @@
   two-phase, V/F = 0.9839: an exhaust moisture of 1.2 % by mass.  The case
   declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage
   erosion limit of steam turbines), so the run prints an ADVISORY; no number
-  changes.  A wet exhaust below the limit (turbine03, 1.35 % by mole) prints
+  changes.  A wet exhaust below the limit (see turbine03) prints
   none.
 \*---------------------------------------------------------------------------*/
 units

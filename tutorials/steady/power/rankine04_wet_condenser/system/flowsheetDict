@@ -19,8 +19,8 @@
   (flashState::declaredInletEnthalpy -> pinnedPureQuality), never by a
   (T, P) flash that names one side of the plateau.  Its duty is
   Q = m (h_exhaust - h_f) = m x h_fg (README.md).  Until 2026-11-29 the
-  condenser flashed (T, P), took the dew side, and declared -43.11 kW against
-  the 37.66 kW the stream gives up: an energy closure of 87.3 % (= x).
+  condenser flashed (T, P), took the dew side, and declared a larger duty, of the wrong sign, than
+  the 37.66 kW<!--golden: kpi condenser Q_kW *-1--> the stream gives up: an energy closure of 87.3 % (= x).
 \*---------------------------------------------------------------------------*/
 
 units

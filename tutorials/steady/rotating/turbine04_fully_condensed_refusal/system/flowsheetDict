@@ -1,7 +1,7 @@
 /*---------------------------------------------------------------------------*\
   turbine04_fully_condensed_refusal -- REFUSAL WITNESS: turbine03's feed with
   5 kW extracted instead of 4.  The discharge falls below its bubble point
-  (357.87 K, 1.83 bar, all liquid); it used to be priced and published as dry
+  (1.83 bar, all liquid); it used to be priced and published as dry
   vapour at exit 0.  A turbine now refuses a fully condensed discharge by name.
 \*---------------------------------------------------------------------------*/
 units
