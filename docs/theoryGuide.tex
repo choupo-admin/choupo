@@ -35336,6 +35336,92 @@ method has no Newton and no retry.  The profile is a heuristic of this code, not
 published correlation: Fenske's equation and Gilliland's correlation are the
 sources of the \emph{form}, and the factor $1/2$ is a judgement.
 
+\subsection{Pseudo-transient continuation: marching the column to its steady state}\label{sec:column-pseudo-transient}
+
+Newton's method for $F(w)=0$ converges from a start inside its basin and may
+stall outside it (column22: $|F| = 0.053$ after 80 iterations from the default
+ramp).  Pseudo-transient continuation replaces the one big step by a sequence of
+implicit \emph{relaxation} steps.  The unknowns are exactly the simultaneous
+MESH's $w=(x_{j,1..n-1},T_j)_{j}$ and $F$ is exactly its residual.  Each
+component row carries an accumulation term and the bubble-point row ($\sum y=1$)
+does not, because the temperature follows the composition instantly (an index-1
+differential-algebraic system):
+\begin{equation}\label{eq:pt-step}
+  G(w;\,w_{\mathrm{old}},\Delta\tau)\;=\;F(w)\;+\;\frac{1}{\Delta\tau}\,D\,(w-w_{\mathrm{old}})\;=\;0,
+  \qquad D_{kk}=\begin{cases}1&\text{component row}\\0&\text{bubble-point row.}\end{cases}
+\end{equation}
+\emph{The sign damps.}  A balance row is $F=\text{out}-\text{in}-\text{generation}$,
+the accumulation is $H\,\dot x=-F$, and the implicit Euler step of that equation is
+\eqref{eq:pt-step} with a plus sign.  The holdup is taken as the column's total
+feed, the row's own scale ($F$ is divided by the total feed), so $\Delta\tau$ is
+in units of that residence time and one global $\Delta\tau$ is used (no local time
+stepping).  For a linear $F=A(x-x^*)$ one step gives
+$e_{\mathrm{new}}=(I+\Delta\tau A)^{-1}e_{\mathrm{old}}$ exactly; the gate
+\code{check\_pseudo\_transient} holds this identity per component.
+Each step is solved by $n_{\mathrm{inner}}$ (default 3) Newton iterations on $G$,
+with the production box and line search of the column.  A step is
+\emph{accepted} when the steady residual $|F|_2$ falls to $0.9$ of its start,
+and \emph{rejected} otherwise ($\Delta\tau$ halved, same $w$).  After an
+accepted step the step grows by switched evolution relaxation,
+\begin{equation}\label{eq:pt-ser}
+  \Delta\tau_{m+1}=\min\!\Big(\Delta\tau_{\max},\;\Delta\tau_m\;
+  \mathrm{clamp}\big[(|F_{m-1}|/|F_m|)^{p},\,\tfrac12,\,4\big]\Big),
+\end{equation}
+$p=1$ (\code{serExponent}); the first accepted step grows by the maximum.
+
+\paragraph{Step 0: consistent temperatures.}  The march first sets every stage's
+$T_j$ to the bubble point of its seed composition.  Without it the algebraic row
+is violated by hundreds of kelvin and every step is rejected (measured on
+column22: 61 of 61).  It is accepted only if it lowers $|F|$.
+
+\paragraph{Hand-off.}  When $|F|_2\le 0.1$ (\code{handOffTol}; the measured
+basin of today's Newton on column22 is $|F|\approx 0.15$--$0.3$) the march stops
+and today's steady Newton runs from that point to the usual $10^{-9}$ tolerance.
+The published answer is that Newton's: fixed points of $G$ are those of $F$ for
+every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
+
+\paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
+and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
+case declared a \code{stageProfile}, which the retry never overrides), the march
+runs from the default seed and, if it converges, its answer is published; (ii)
+on request, \code{pseudoTransient \{ ... \}} in the column's block of
+\code{system/solverDict} makes it the first attempt.  The block takes nine
+keys, all defaulted and all printed with ``default'' or ``declared'':
+\code{Co0} (first $\Delta\tau$, 1), \code{maxCo} ($10^{6}$), \code{growthMax} (4),
+\code{serExponent} (1), \code{nOuterCorrectors} (3), \code{maxSteps} (500),
+\code{handOffTol} (0.1), \code{acceptRatio} (0.9), \code{maxRejected} (60).
+A column that converges without it (no block) takes today's path unchanged,
+byte for byte.  Every use is announced in the log and as an advisory naming the
+rung, the steps taken, the rejections, the inner iterations, $|F|$ at the start
+and at the hand-off, and the polish.  It is wired to the non-reactive CMO
+\code{simultaneous} MESH; a reactive column and \code{fullMESH} refuse the
+block by name.
+
+\paragraph{Fall-back.}  An aid that was asked for must not turn a converging
+column into a failing one.  Newton starts from the better of the march's final
+iterate and the plain seed; and when the march does not reach the hand-off, or
+the Newton after it does not converge, the column announces ``falling back to
+the seed ladder'' and runs today's ladder from the plain seed, failing only if
+that fails too.  Measured on a 4$\times$-scaled CMO rectifier at fixed $R$ and
+$D$ (59 plain Newton iterations): the march reached $|F|=0.099$ in 32 steps and
+the Newton then stalled, so the fall-back is what converges it; the march gave
+\emph{no benefit} there.  On a designSpec run of the same column (3$\times$)
+rung~2 ran and also failed: the cause was the outer designSpec's absolute
+finite-difference step, not the column's start.
+
+\paragraph{Cost, and what it does not promise.}  Where Newton converges from the
+default seed the march is 2--30 times slower (5--140 ms against 1.5--3 ms on the
+CMO tutorials), which is why it is a rung and an opt-in, never the default.  It
+does \emph{not} select between two stable steady states, and it does not
+guarantee that an unstable one is avoided: once $\Delta\tau$ is large an implicit
+step damps even an unstable mode and the iteration \emph{is} Newton.  An
+odd number of real unstable modes cannot be removed by any positive scaling of the
+time term, so such a state is not approached while $\Delta\tau$ stays small, but
+that is a statement about the path.  The holdup is a scaling, not a start-up
+model; a real start-up needs a dynamic column.  No literature source for the
+method is cited here because none could be verified in the project's literature
+folder.
+
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the
 geometry}\label{ch:ponchon}

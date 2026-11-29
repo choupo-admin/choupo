@@ -60,7 +60,23 @@
       "properties": {
         "lineSearch": { "type": "string", "enum": ["armijo", "none"], "default": "armijo" },
         "maxStepT":   { "type": "number", "exclusiveMinimum": 0, "unit": "K", "description": "Largest stage-temperature change per Newton step." },
-        "maxStepX":   { "type": "number", "exclusiveMinimum": 0, "description": "Largest mole-fraction change per Newton step." }
+        "maxStepX":   { "type": "number", "exclusiveMinimum": 0, "description": "Largest mole-fraction change per Newton step." },
+        "pseudoTransient": {
+          "type": "object",
+          "description": "Pseudo-transient continuation (C538 P1): marches the non-reactive CMO simultaneous MESH to its steady state by implicit relaxation steps, then hands off to the steady Newton at |F| <= handOffTol. Present = the first attempt; absent = a retry rung after the seed ladder fails. Refused on a reactive column and on fullMESH.",
+          "properties": {
+            "Co0":              { "type": "number", "exclusiveMinimum": 0, "default": 1, "description": "First pseudo-time step, in residence times of the total feed." },
+            "maxCo":            { "type": "number", "exclusiveMinimum": 0, "default": 1000000, "description": "Ceiling of the pseudo-time step." },
+            "growthMax":        { "type": "number", "exclusiveMinimum": 1, "default": 4, "description": "Largest growth of the step per accepted step." },
+            "serExponent":      { "type": "number", "exclusiveMinimum": 0, "default": 1, "description": "Exponent of the switched-evolution-relaxation growth law." },
+            "nOuterCorrectors": { "type": "integer", "minimum": 1, "default": 3, "description": "Inner Newton iterations per step." },
+            "maxSteps":         { "type": "integer", "minimum": 1, "default": 500, "description": "Accepted steps allowed." },
+            "handOffTol":       { "type": "number", "exclusiveMinimum": 0, "default": 0.1, "description": "Steady |F|_2 at which the march stops and the Newton finishes." },
+            "acceptRatio":      { "type": "number", "exclusiveMinimum": 0, "default": 0.9, "description": "A step is accepted when its own residual falls below this fraction of the steady residual at its start." },
+            "maxRejected":      { "type": "integer", "minimum": 0, "default": 60, "description": "Rejected steps allowed." }
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": true
     },

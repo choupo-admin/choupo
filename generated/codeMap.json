@@ -1800,6 +1800,12 @@
   "PSA": [
    "src/unitOperations/separation/PSA.H"
   ],
+  "PTOptions": [
+   "src/solver/PseudoTransient.H"
+  ],
+  "PTResult": [
+   "src/solver/PseudoTransient.H"
+  ],
   "PackageTagScope": [
    "src/thermo/RecordLaws.H"
   ],
@@ -10365,6 +10371,11 @@
   "src/solver/ParallelFor.cpp": [
    "src/solver/ParallelFor.H"
   ],
+  "src/solver/PseudoTransient.cpp": [
+   "src/core/Types.H",
+   "src/solver/NewtonND.H",
+   "src/solver/PseudoTransient.H"
+  ],
   "src/solver/SQP.cpp": [
    "src/core/Types.H",
    "src/solver/ActiveSetQP.H",
@@ -13884,6 +13895,7 @@
    "src/solver/Convergence.H",
    "src/solver/NewtonND.H",
    "src/solver/NewtonRaphson.H",
+   "src/solver/PseudoTransient.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/Component.H",
@@ -21460,6 +21472,7 @@
    "src/solver/ODE/RK4.cpp",
    "src/solver/ODE/Rosenbrock23.cpp",
    "src/solver/ODE/Seulex.cpp",
+   "src/solver/PseudoTransient.cpp",
    "src/solver/SQP.cpp",
    "src/solver/SparseLU.cpp",
    "src/solver/StabilityTest.cpp",
@@ -23557,6 +23570,7 @@
    "src/outerDriver/DesignSpec.cpp",
    "src/solver/ActiveSetQP.cpp",
    "src/solver/NewtonND.cpp",
+   "src/solver/PseudoTransient.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
@@ -23904,6 +23918,10 @@
    "src/applications/choupoBatch/main.cpp",
    "src/solver/ParallelFor.cpp",
    "src/unitOperations/batch/BatchReactor.cpp"
+  ],
+  "src/solver/PseudoTransient.H": [
+   "src/solver/PseudoTransient.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/solver/SQP.H": [
    "src/outerDriver/OptimizationDriver.cpp",

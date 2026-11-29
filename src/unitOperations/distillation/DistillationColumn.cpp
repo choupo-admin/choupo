@@ -49,6 +49,7 @@ License
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
+#include "solver/PseudoTransient.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/reaction/ReactionRate.H"
 #include "thermo/reaction/Reaction.H"   // Reaction::forwardOrder -- the ONE home of the forward order
@@ -4269,7 +4270,157 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     return res;
     };   // cmoPhases
-    auto res = cmoPhases(u0);
+
+    //  PSEUDO-TRANSIENT CONTINUATION (C538 P1; src/solver/PseudoTransient.H).
+    //  A convergence aid, ANNOUNCED: (i) a retry rung after today's seed
+    //  ladder fails, (ii) the first attempt when the case declares a
+    //  `pseudoTransient { ... }` block in its solver settings.  No block and a
+    //  ladder that succeeds = today's path, byte for byte (this lambda is not
+    //  called).  The time term is the relaxation method's: holdup = the total
+    //  feed (the rows' own scale, 1/totFeed), so dt is in units of that
+    //  residence time and the weight of every component row is 1; the
+    //  bubble-point row has no time term.  One GLOBAL dt (no local time
+    //  stepping).  Step 0 is a consistent-T initialisation (index-1 DAE).
+    const bool ptAsked = dict->found("pseudoTransient");
+    solver::PTOptions ptOpt;
+    std::string ptTable;
+    if (ptAsked || (!reactive && !fullMeshWord))
+    {
+        solver::PTOptions& o = ptOpt;
+        DictPtr pd = ptAsked ? dict->subDict("pseudoTransient") : DictPtr();
+        static const char* const known[] = {"Co0", "maxCo", "growthMax", "serExponent",
+            "nOuterCorrectors", "maxSteps", "handOffTol", "acceptRatio", "maxRejected"};
+        if (pd)
+            for (const auto& k : pd->keys())
+            {
+                bool ok = false;
+                for (const char* kk : known) ok = ok || k == kk;
+                if (!ok)
+                    throw std::runtime_error("DistillationColumn '" + dict->name()
+                        + "': pseudoTransient { " + k + " } is not a key the column reads"
+                          " (Co0, maxCo, growthMax, serExponent, nOuterCorrectors,"
+                          " maxSteps, handOffTol, acceptRatio, maxRejected)");
+            }
+        std::ostringstream tb;
+        auto rd = [&](const char* k, scalar def, scalar lo) -> scalar
+        {
+            scalar v = def;
+            const bool decl = pd && pd->found(k);
+            if (decl) v = pd->lookupScalar(k);
+            if (!(v > lo))
+                throw std::runtime_error("DistillationColumn '" + dict->name()
+                    + "': pseudoTransient { " + k + " } must be > " + std::to_string(lo)
+                    + ", got " + std::to_string(v));
+            tb << (tb.tellp() > 0 ? ", " : "") << k << " " << v << (decl ? " (declared)" : " (default)");
+            return v;
+        };
+        o.dt0         = rd("Co0", o.dt0, 0.0);
+        o.dtMax       = rd("maxCo", o.dtMax, 0.0);
+        o.growthMax   = rd("growthMax", o.growthMax, 1.0);
+        o.serExponent = rd("serExponent", o.serExponent, 0.0);
+        o.nInner      = static_cast<int>(rd("nOuterCorrectors", o.nInner, 0.0));
+        o.maxSteps    = static_cast<int>(rd("maxSteps", o.maxSteps, 0.0));
+        o.handOffTol  = rd("handOffTol", o.handOffTol, 0.0);
+        o.acceptRatio = rd("acceptRatio", o.acceptRatio, 0.0);
+        o.maxRejected = static_cast<int>(rd("maxRejected", o.maxRejected, -1.0));
+        ptTable = tb.str();
+    }
+    if (ptAsked && (reactive || fullMeshWord))
+        throw std::runtime_error("DistillationColumn '" + dict->name()
+            + "': pseudoTransient is wired for the non-reactive CMO simultaneous MESH"
+              " only (P1); it is refused on a reactive column and on `fullMESH`");
+    //  Runs the march from `uStart`, announces it, then polishes with today's
+    //  Newton (cmoPhases) from the hand-off point.  `rung` names the caller.
+    auto ptSolve = [&](const sVector& uStart, const std::string& rung, bool explicitAsk) -> solver::NDResult
+    {
+        std::vector<scalar> weight(nU, 0.0);
+        for (std::size_t j = 0; j < N; ++j)
+            for (std::size_t i = 0; i + 1 < n; ++i) weight[j*nv + i] = 1.0;
+        auto consistentT = [&](const sVector& w) -> sVector
+        {
+            sVector wc = w;
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                sVector xj; scalar Tj;
+                unpack(w, j, xj, Tj);
+                try
+                {
+                    for (int it = 0; it < 60; ++it)
+                    {
+                        auto sumy = [&](scalar Tt) {
+                            const sVector K = stageKOnTrial(Tt, xj);
+                            scalar s = 0.0;
+                            for (std::size_t i = 0; i < n; ++i) s += K[i]*xj[i];
+                            return s; };
+                        const scalar f0 = std::log(sumy(Tj));
+                        const scalar h = 1.0e-4 * Tj;
+                        const scalar f1 = std::log(sumy(Tj + h));
+                        scalar dT = -f0 / ((f1 - f0) / h);
+                        dT = std::max(-50.0, std::min(50.0, dT));
+                        Tj += dT;
+                        if (std::fabs(dT) < 1.0e-10) break;
+                    }
+                }
+                catch (const std::exception&) { Tj = w[j*nv + (n-1)]; }
+                wc[j*nv + (n-1)] = Tj;
+            }
+            return wc;
+        };
+        solver::NDOptions inner = opts;
+        const solver::PTResult pr = solver::pseudoTransient(residual, uStart, weight, inner, ptOpt, consistentT);
+        if (verbosity >= 1)
+            std::cout << "  [solver] pseudo-transient continuation (" << rung << "): " << ptTable << "\n";
+        if (explicitAsk && !pr.handedOff)
+        {
+            const std::string fb = "column '" + dict->name() + "': pseudo-transient did not reach"
+                " hand-off (|F| " + sciStr(pr.residual) + ", " + pr.stopReason
+                + "); falling back to the seed ladder";
+            std::ostringstream mm;
+            mm << std::scientific << std::setprecision(3);
+            mm << "column '" << dict->name() << "' (" << rung << "): pseudo-transient continuation, "
+               << pr.steps << " step(s), " << pr.rejected << " rejected, " << pr.innerIterations
+               << " inner Newton iterations, |F| " << pr.residual0 << " -> " << pr.residual
+               << " (NO hand-off: " << pr.stopReason << ")";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", mm.str());
+            std::cerr << "  [solver] " << mm.str() << "\n";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", fb);
+            std::cerr << "  [solver] " << fb << "\n";
+            return cmoPhases(uStart);
+        }
+        //  Newton starts from the better of the march's final iterate and the
+        //  plain seed (an aid never starts the finisher worse than no aid).
+        auto nrm = [&](const sVector& u) { scalar a = 0.0; for (scalar v : residual(u)) a += v*v; return std::sqrt(a); };
+        bool startFromSeed = false;
+        try { startFromSeed = !(pr.residual <= nrm(uStart)); } catch (const std::exception&) {}
+        solver::NDResult polish = cmoPhases(startFromSeed ? uStart : pr.x);
+        std::ostringstream m;
+        m << std::scientific << std::setprecision(3);
+        m << "column '" << dict->name() << "' (" << rung << "): pseudo-transient continuation, "
+          << pr.steps << " step(s), " << pr.rejected << " rejected, " << pr.innerIterations
+          << " inner Newton iterations, |F| " << pr.residual0 << " -> " << pr.residual
+          << (pr.handedOff ? " (hand-off to the steady Newton at |F| <= "
+                             + std::to_string(ptOpt.handOffTol) + ")"
+                           : " (NO hand-off: " + pr.stopReason + ")")
+          << "; the steady Newton then " << (polish.converged ? "CONVERGED in " : "stopped NOT converged after ")
+          << polish.iterations << " iteration(s), |F| = " << polish.residual;
+        AdvisoryLog::instance().add("solver", polish.converged ? "info" : "warning",
+                                    "distillationColumn", m.str());
+        std::cerr << "  [solver] " << m.str() << "\n";
+        //  An aid the user asked for must never turn a converging column into a
+        //  failing one: when the march did not carry the column to the answer,
+        //  today's ladder runs from the plain seed (the caller's rung 1 follows
+        //  if that fails too).  Rung 2 itself already follows a failed seed.
+        if (!polish.converged && explicitAsk)
+        {
+            const std::string fb = "column '" + dict->name() + "': pseudo-transient did not reach"
+                " hand-off / convergence (|F| " + sciStr(pr.residual) + "); falling back to the seed ladder";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", fb);
+            std::cerr << "  [solver] " << fb << "\n";
+            polish = cmoPhases(uStart);
+        }
+        return polish;
+    };
+    auto res = ptAsked ? ptSolve(u0, "explicit pseudoTransient block", true) : cmoPhases(u0);
     //  THE DECANTER'S HOMOTOPY (C538 B4b), announced and counted: a first Newton that did not
     //  converge is retried while the reflux composition is blended from the total condensate
     //  (s = 0) to the refluxed layer (s = 1), each rung started from the last.
@@ -4405,6 +4556,36 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     + "); the first attempt's iterate is kept", false);
                 keepFirst();
             }
+        }
+    }
+    //  RETRY RUNG 2 (C538 P1): pseudo-transient continuation, after today's
+    //  ladder (default seed, then -- when it applies -- the thermodynamic
+    //  profile) has failed.  Same equations, same Newton as the finisher; the
+    //  first attempt's iterate is kept when the march fails too.  Not tried
+    //  when the case asked for the march itself (it was the first attempt).
+    if (!res.converged && !fullMeshWord && !reactive && !ptAsked)
+    {
+        const solver::NDOptions optsBefore = opts;
+        if (!evidenceFrozen) freezeFirstAttempt();
+        try
+        {
+            const solver::NDResult r3 = ptSolve(u0, "simultaneous, retry rung 2", false);
+            if (r3.converged)
+            {
+                res = r3;
+                evidenceFrozen = false;
+                retryNote.clear();
+            }
+            else { opts = optsBefore; trialRefused.store(false); }
+        }
+        catch (const std::exception& e)
+        {
+            const std::string m = e.what();
+            std::cerr << "  [solver] column '" << dict->name() << "' (retry rung 2): the"
+                         " pseudo-transient march was refused ("
+                      << m.substr(0, m.find('\n')) << "); the first attempt's iterate is kept\n";
+            opts = optsBefore;
+            trialRefused.store(false);
         }
     }
     announceTrialRefusals();
