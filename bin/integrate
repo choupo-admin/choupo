@@ -353,6 +353,10 @@ def prepare_worktree(repo: Path, wt: Path, slug: str, base_sha: str,
     for k in KEEP:
         args += ["-e", k]
     git(wt, *args)
+    #  The clean above removes the untracked reference files too; a reused
+    #  worktree needs them as much as a fresh one (2026-11-29: the fourth
+    #  integration of landing-1129b failed on exactly these two gates).
+    seed_reference_files(repo, wt)
 
 
 #  The registration lists every general appends to.  A conflict there is two
