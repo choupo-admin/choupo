@@ -33,3 +33,4 @@ source  column                 liquidDensity    idealMixing[anchoredRackett] exa
 source  column                 liquidDiffusivity effective.AndersonBabb[WilkeChang] exact
 source  column                 liquidViscosity  stated.schulz2018_0p10bar_liquidViscosity exact
 source  column                 surfaceTension   BrockBird/Butler exact
+kpi     column                 tpdTested        0                1e-4

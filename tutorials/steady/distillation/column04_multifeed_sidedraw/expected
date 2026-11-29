@@ -48,3 +48,7 @@ kpi     radfracLite            feed_feed_T_dew  387.332462304    1e-4
 kpi     radfracLite            feed_feed_q      1.02757207243    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 3015.44102993    1e-4
+kpi     radfracLite            stagesUnstable   0                1e-4
+kpi     radfracLite            tpdMin           0                1e-4
+kpi     radfracLite            tpdMinStage      3                1e-4
+kpi     radfracLite            tpdTested        1                1e-4

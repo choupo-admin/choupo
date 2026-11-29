@@ -30,3 +30,7 @@ stream  feed                   T                370              1e-4
 kpi     column01               Q_condenser_kW   -1741.33007631   1e-4
 kpi     column01               Q_reboiler_kW    1107.9565577     1e-4
 kpi     column01               Q_reboiler_ownEnvelope_kW 1254.40837448    1e-4
+kpi     column01               stagesUnstable   0                1e-4
+kpi     column01               tpdMin           0                1e-4
+kpi     column01               tpdMinStage      3                1e-4
+kpi     column01               tpdTested        1                1e-4

@@ -37,3 +37,7 @@ utility column16               cooling.coolingWater.eur_h 1.89373347541    1e-4
 kpi     column16               Q_reboiler_ownEnvelope_kW 772.533859571    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 1994.50066109    1e-4
+kpi     column16               stagesUnstable   0                1e-4
+kpi     column16               tpdMin           0                1e-4
+kpi     column16               tpdMinStage      2                1e-4
+kpi     column16               tpdTested        1                1e-4

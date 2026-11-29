@@ -48,3 +48,4 @@ source  column                 liquidDiffusivity effective.AndersonBabb[WilkeCha
 source  column                 liquidViscosity  stated.schulz2018_0p02bar_liquidViscosity exact
 source  column                 surfaceTension   BrockBird/Butler exact
 source  column                 liquidThermalConductivity SatoRiedel/Li    exact
+kpi     column                 tpdTested        0                1e-4

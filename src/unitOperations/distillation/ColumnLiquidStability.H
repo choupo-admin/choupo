@@ -1,0 +1,70 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ColumnLiquidStability -- does a converged column's stage liquid split?
+  (C538 slice A).
+
+  Every column model solves ONE liquid per stage.  A stage whose liquid sits
+  inside a miscibility gap is then published as one liquid at exit 0: its
+  K-values, temperature and duty are those of a liquid that cannot exist.
+  This module runs the EXISTING Michelsen tangent-plane test
+  (solver/StabilityTest.H, the flash's own code and threshold) on every stage
+  liquid of the CONVERGED profile, with trial starts from each pure component,
+  each binary midpoint and the neighbouring stages' liquids.
+
+    tm < -1e-3        the run is NOT converged: refused by name (stage, T, P, x,
+                      the trial composition, tm, the remedy).
+    -1e-3 <= tm < 0   an advisory; the run stands.
+    tm >= 0           stable; nothing changes.
+
+  Published: profile column `tpd` (tm_min per stage) and KPIs tpdMin,
+  tpdMinStage, stagesUnstable, tpdTested.  NOT TESTED, announced once and
+  counted (tpdTested = 0): a package with reactive equilibrium, a package
+  whose liquid has no activity model, a profile without stage compositions.
+  The test is a search by starts, not a proof of stability.
+\*---------------------------------------------------------------------------*/
+
+#pragma once
+
+#include <map>
+#include <string>
+
+#include "core/Types.H"
+#include "result/UnitProfile.H"
+
+namespace Choupo { class ThermoPackage; }
+
+namespace Choupo::columnLiquidStability {
+
+//  Returns 0, or 1 when a stage liquid is unstable beyond the threshold.
+//  Reads T and x_<comp> from `profile`, adds the `tpd` column and the KPIs.
+int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+          UnitProfile& profile, std::map<std::string, scalar>& kpis);
+
+}

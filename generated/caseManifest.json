@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1952,
+  "cases": 1953,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26114,7 +26114,9 @@
      "UNIFAC"
     ]
    },
-   "roles": [],
+   "roles": [
+    "expectedFail"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/distillation/column21_design_curve_ethanol_water": {
@@ -26150,6 +26152,25 @@
    },
    "roles": [],
    "hasGolden": true
+  },
+  "tutorials/steady/distillation/column25_refused_two_liquids": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "expectedFail"
+   ],
+   "hasGolden": false
   },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
@@ -32951,6 +32972,7 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33565,6 +33587,7 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35097,6 +35120,7 @@
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
+    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/vlle01_waterButanol",

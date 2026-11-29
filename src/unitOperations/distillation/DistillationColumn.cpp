@@ -1541,7 +1541,7 @@ bool DistillationColumn::seedFromDeclaredInterior(std::size_t           N,
     return true;
 }
 
-int DistillationColumn::solve(const DictPtr& dict,
+int DistillationColumn::solveModel(const DictPtr& dict,
                               const ThermoPackage& thermo,
                               int verbosity)
 {
@@ -2175,7 +2175,7 @@ int DistillationColumn::solve(const DictPtr& dict,
                       << "; solving the column again on that traffic.\n";
             subcoolPhi_ = phiNew;
             ++subcoolPass_;
-            return solve(dict, thermo, verbosity);
+            return solveModel(dict, thermo, verbosity);
         }
         if (std::abs(phiNew - subcoolPhi_) > 1.0e-7)
             throw std::runtime_error("DistillationColumn '" + dict->name()
@@ -2520,7 +2520,7 @@ int DistillationColumn::solveForRecovery(const DictPtr& dict,
         wOper->insert("distillateRate", D, Dims::molarFlow);
         try
         {
-            const int rc = solve(work, thermo, verbosity >= 4 ? verbosity : 0);
+            const int rc = solveModel(work, thermo, verbosity >= 4 ? verbosity : 0);
             if (rc != 0 || produced_.empty()) return false;
         }
         catch (const std::exception&) { rethrowHardRefusal(); return false; }
@@ -2626,7 +2626,7 @@ int DistillationColumn::solveForRecovery(const DictPtr& dict,
     auto fOper = fin->subDict("operation");
     fOper->erase("distillateRecovery");
     fOper->insert("distillateRate", D1, Dims::molarFlow);
-    const int rc = solve(fin, thermo, verbosity);
+    const int rc = solveModel(fin, thermo, verbosity);
 
     kpis_["recovery_" + comp]        = f1 + target;
     kpis_["recoveryOuterIterations"] = static_cast<scalar>(it);
@@ -6474,6 +6474,31 @@ int DistillationColumn::solvePackedReadingRecord(const DictPtr& dict,
         packingRecord::transferReads(*resolved, *dict);
     }
     return rc;
+}
+
+
+
+// ===========================================================================
+//   THE STAGE LIQUID IS TESTED AFTER THE MODEL CONVERGES (C538 slice A).
+//   Defined here, at the end of the file, so that no line a lesson cites by
+//   file:line moves.  One wrapper for every model: the profile each model
+//   publishes is what is tested (ColumnLiquidStability.H).
+// ===========================================================================
+} // namespace Choupo (reopened below)
+#include "unitOperations/distillation/ColumnLiquidStability.H"
+namespace Choupo {
+
+int DistillationColumn::solve(const DictPtr& dict,
+                              const ThermoPackage& thermo,
+                              int verbosity)
+{
+    const int rc = solveModel(dict, thermo, verbosity);
+    if (rc != 0) return rc;
+    auto operDict = dict->subDict("operation");
+    scalar P = 0.0;
+    if (operDict->found("P")) P = operDict->lookupScalar("P", Dims::pressure);
+    else if (dict->found("feed")) P = dict->subDict("feed")->lookupScalar("P", Dims::pressure);
+    return columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_);
 }
 
 } // namespace Choupo

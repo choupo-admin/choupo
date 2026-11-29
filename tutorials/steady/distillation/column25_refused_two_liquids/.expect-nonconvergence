@@ -1,0 +1,12 @@
+# DELIBERATE REFUSAL, not a bug (C538 slice A).
+#
+# Water + 1-butanol is partially miscible.  The column solves ONE liquid per
+# stage; the converged profile has stage liquids inside the gap, where a
+# second liquid lowers the Gibbs energy (Michelsen tangent-plane distance
+# tm < -1e-3).  The run says which stage, at what T, P and x, the trial liquid
+# and tm, and exits 1 instead of publishing the profile of a liquid that
+# cannot exist.  A column carrying two liquids is C538 slice B.
+#
+# The refusal MESSAGE is asserted by bin/curate/check_column_liquid_stability.py;
+# this marker only stops the tutorial sweep counting the case as a failure.
+liquid is unstable as ONE liquid

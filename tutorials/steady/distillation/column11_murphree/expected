@@ -52,3 +52,7 @@ source  column11               liquidDensity    idealMixing[anchoredRackett] exa
 source  column11               surfaceTension   BrockBird/Butler exact
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 2002.17067872    1e-4
+kpi     column11               stagesUnstable   0                1e-4
+kpi     column11               tpdMin           0                1e-4
+kpi     column11               tpdMinStage      1                1e-4
+kpi     column11               tpdTested        1                1e-4

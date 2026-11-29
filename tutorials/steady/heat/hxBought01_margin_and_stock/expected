@@ -218,3 +218,7 @@ source  ShellTubeHX:_column_'column17'_reboiler_(design) liquidViscosity  Andrad
 source  ShellTubeHX:_column_'column17'_reboiler_(design) surfaceTension   BrockBird/Butler exact
 source  column17               liquidDensity    idealMixing[anchoredRackett] exact
 source  column17               surfaceTension   BrockBird/Butler exact
+kpi     column17               stagesUnstable   0                1e-4
+kpi     column17               tpdMin           0                1e-4
+kpi     column17               tpdMinStage      1                1e-4
+kpi     column17               tpdTested        1                1e-4

@@ -1,6 +1,6 @@
 # Pack: separations (columns, absorbers, strippers, extraction, drums)
 
-budget: 2700 words (~4320 tokens)
+budget: 2800 words (~4480 tokens)
 
 Read after the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) · `distillationColumn` · `absorber` · `stripper` · `extractor` · `isothermalFlash` as drum or decanter.
 
@@ -88,6 +88,7 @@ Refusals you will meet:
 - `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;` (C231; the reactive full MESH carries the extents, the mole change and the heat of reaction on the elements datum). Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; a mixture of the two pairs and a reacting species with no `standardThermochemistry` each refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): the extent of each reactive stage is r(T, x, gamma) x catalyst mass, the law may read `a[<component>]` (gamma x; only the column offers it), no heat term; a value-less trial is an announced infeasible trial, a floor is written in the law. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
 - `distillateRate AND distillateRecovery are BOTH declared` (:1961).
 - `murphreeEfficiency is not implemented for method simultaneous` (:2235).
+- `stage N liquid ... is unstable as ONE liquid ... tm = ..` (C538 A): a stage liquid lies in a miscibility gap (tangent-plane test, tm < -1e-3); one liquid per stage, so exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`; a split condensate goes in a decanter.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
 - unknown `model` word → lists the accepted words (:1261 region). Typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
 

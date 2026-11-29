@@ -55,3 +55,4 @@ source  column                 liquidDiffusivity effective.AndersonBabb[WilkeCha
 source  column                 liquidThermalConductivity SatoRiedel/Li      exact
 source  column                 liquidViscosity  chemsepEq101/GrunbergNissan exact
 source  column                 surfaceTension   BrockBird/Butler   exact
+kpi     column                 tpdTested        0                1e-4

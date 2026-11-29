@@ -1,5 +1,16 @@
 # column20 -- MTBE by reactive distillation with a RATE-LIMITED reaction in the full MESH
 
+> **THIS CASE IS REFUSED, ON PURPOSE (C538 slice A).**  Stages 10-14 of this
+> kinetic MTBE column carry a methanol-rich second liquid: stage 10 at
+> 325.22 K and 7 bar has a Michelsen tangent-plane distance tm = -0.0164
+> (trial liquid methanol 0.706).  Methanol and C4 hydrocarbons are partially
+> miscible, so the single-liquid answer this case used to print was not valid
+> there, and the run now stops at exit 1 naming the stage.  It will run again
+> when C538 slice B computes three-phase stages.  column19 (equilibrium-reactive,
+> same chemistry) tests stable (tm 0) and stays the working MTBE case.  The
+> rate-law text below stays correct; its arithmetic is still checked by
+> `check_kinetic_mesh` with the stage-liquid test switched off.
+
 column19's problem (methanol + isobutene <=> MTBE, Sum nu = -1; 15 stages,
 partial condenser, reactive stages 6-10, 7 bar, `bottomsRate` 240 kmol/h and
 `boilupRatio` 5, UNIFAC liquid, SRK vapour) with the reaction closed by a
