@@ -1059,7 +1059,7 @@ distillationColumn            // the `simultaneous` MESH model
                               // -- declare it once, both at once is refused
     maxStepT    10 K;         // largest stage-temperature change per Newton step
     maxStepX    0.1;          // largest mole-fraction change per Newton step
-    liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; C538 P3a)
+    liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; with a decanter condenser too, C538 P3c)
     pseudoTransient           // march to the steady state, then the Newton (C538 P1)
     {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
         maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional

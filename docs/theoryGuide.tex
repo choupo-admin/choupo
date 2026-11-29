@@ -35425,7 +35425,7 @@ folder.
 \subsection{Two liquids on a stage: the split kernel and \texttt{liquidPhases two}}\label{sec:column-two-liquid-stages}
 A stage whose liquid sits inside a miscibility gap carries two liquids.  Under
 \texttt{liquidPhases two;} (\texttt{model simultaneous} and \texttt{model
-fullMESH}, non-reactive, no decanter) the column solves its one-liquid profile
+fullMESH}, non-reactive; a decanter condenser may be declared, see below) the column solves its one-liquid profile
 first, runs the Michelsen tangent-plane test on every stage (the stage-stability
 check's own search), and puts the stages with $t_m<-10^{-6}$ in the \emph{split
 set}.  The set is fixed during the solve; updating it with hysteresis is a later
@@ -35466,6 +35466,28 @@ invariant: all share $T$ and the vapour composition.  Logic gates: three-phase f
 equality, $0<\beta<1$ on split stages and $0$ elsewhere, every published liquid
 tangent-plane stable, and a stable-everywhere column unchanged by the key.
 Witness: \texttt{column25b\_two\_liquid\_stages}.
+
+\paragraph{With a decanter, and when the Newton fails (C538 P3c).}  \texttt{liquidPhases two;}
+now sits beside \texttt{condenser \{ type decanter; \}}.  The padded stage blocks come first
+and the decanter's unknowns and rows (the reflux ratio, the organic fraction, the two layers,
+Section~\ref{sec:column-decanter}) ride at the tail of the same Newton, unchanged by the padding;
+the top stage's vapour is priced at liquid~I and the refluxed layer enters it, so the condensate's
+two liquids remain the decanter's business and nothing is refused.  When the plain Newton on the
+padded system does not converge it is retried by a pseudo-transient march on that same system
+(announced): the accumulation term acts on the overall stage liquid $x$ only, with the stage
+holdup taken as the total feed, while the bubble-point row, the $n$ split rows ($x^{II}$, $\beta$)
+and the decanter rows are algebraic (no time term), so the two liquids are at equal activity at every
+pseudo-time and the lever rule stays an identity; the steady Newton finishes from the march.  A
+one-liquid Newton that did not converge hands its best iterate to the tangent-plane test; when that
+test flags nothing, the decanter column is restarted from its heterogeneous profile (the three-phase
+vapour as liquid on the rectifying stages, blended to the feed stage).  A split set that leaves a
+stage pinned at $\beta\in\{0,1\}$ or misses an unstable stage is re-tested and re-seeded from the last iterate
+(set update, at most twenty rounds, each announced), and the five largest residual rows of a
+failed solve are named.  Limits, measured: with a whole-organic-layer reflux the stage liquids of a
+butanol or benzene column are one liquid (the gap lies on the aqueous side), so the combination is
+exercised on its acceptance and its unmoved numbers (\texttt{column26}), not on a split stage;
+the ethanol--water--benzene dehydration column does not converge from these starts (its
+residual stalls near $10^{-2}$ of the feed; the stripping section stays on the ethanol--water pinch).
 
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the

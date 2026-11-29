@@ -2752,11 +2752,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
             " `liquidPhases` must be `one` (default) or `two`, got '" + liqWord + "'.");
     const bool twoLiq = (liqWord == "two");
-    if (twoLiq && (decant || specBoil))
+    //  C538 P3c: a decanter COEXISTS with split stages -- its rows ride at the Newton's tail
+    //  (ColumnDecanter.H) and the padded stage blocks sit in front of them.
+    if (twoLiq && specBoil)
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is built"
-            " for the (refluxRatio, distillateRate) columns without a decanter; "
-            + std::string(decant ? "the decanter" : "`bottomsRate` / `boilupRatio`")
-            + " is not combined with split stages yet.");
+            " for the (refluxRatio, distillateRate) columns and for the decanter column;"
+            " `bottomsRate` / `boilupRatio` is not combined with split stages yet.");
     scalar R = 0.0, D = 0.0, Bspec = 0.0, boilup = 0.0;
     if (specBoil)
     {
@@ -4637,6 +4638,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << "; Jacobians built with 3-color finite differences ("
                   << res.jacobianEvals << " residual evaluations total)\n";
 
+    const std::vector<scalar> decL0 = L, decV0 = V;     // the seed traffic (C538 P3c: the split solve restarts from it)
+    const scalar              decR0 = R;
     if (decant)      //  R is the Newton's result: the CMO traffic moves with it
     {
         const scalar dRD = (res.x[iDec] - R) * D;
@@ -4716,16 +4719,36 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     int    splitIters = 0;
     scalar splitIsoMax = 0.0, splitLeverMax = 0.0, splitBetaMin = 0.0, splitBetaMax = 0.0;
     std::vector<scalar> splitTm(N, 0.0);
+    scalar splitFinalResidual = 0.0;
+    const auto conv_or_ok = [](bool ran, bool conv) { return ran && conv; };
     if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
             " combined with a reacting column (the reactive equilibrium rows of a split stage are not built).");
     auto twoLiquidSolve = [&](std::size_t mvB, sVector& wBase, const solver::NDOptions& obase,
                               const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
-                              bool& converged, const std::string& modelName) -> bool
+                              bool& converged, const std::string& modelName,
+                              bool fromUnconverged = false) -> bool
     {
         const auto liq = thermo.phasesOfType("liquid");
         if (liq.empty() || n < 2) return false;
         const Phase& ph = thermo.phase(liq[0]);
+        //  The unknowns beyond the stage blocks (the decanter's R, w and layers; the full MESH's
+        //  extents and D) ride at the TAIL, unchanged by the padding: [N padded blocks | tail].
+        const std::size_t tail = wBase.size() - N * mvB;
+        splitIsoMax = 0.0;  splitLeverMax = 0.0;  splitBetaMin = 0.0;  splitBetaMax = 0.0;   // a second start re-measures
+        std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
+        //  A first Newton that did NOT converge leaves an iterate that may hold a negative or
+        //  non-normalised liquid: the tangent-plane test and the split seeds need a positive one.
+        //  The clamp is a START only, never an answer.
+        if (fromUnconverged)
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                scalar sx = 0.0;
+                for (std::size_t i = 0; i + 1 < n; ++i)
+                { wBase[j*mvB + i] = std::max<scalar>(wBase[j*mvB + i], 1.0e-10); sx += wBase[j*mvB + i]; }
+                if (sx > 1.0 - 1.0e-10)
+                    for (std::size_t i = 0; i + 1 < n; ++i) wBase[j*mvB + i] *= (1.0 - 1.0e-10) / sx;
+            }
         std::vector<sVector> xs(N, sVector(n, 0.0));
         sVector Ts(N, 0.0);
         for (std::size_t j = 0; j < N; ++j)
@@ -4824,7 +4847,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const std::size_t bs = mvB + n;                       // the padded block
         auto unpack2 = [&](const sVector& u2, SplitCtx& c, sVector& rowsAll) -> sVector
         {
-            sVector wb(N * mvB, 0.0);
+            sVector wb(N * mvB + tail, 0.0);
+            for (std::size_t k = 0; k < tail; ++k) wb[N*mvB + k] = u2[N*bs + k];
             c.in = splitIn;  c.xI.assign(N, sVector());  c.xII.assign(N, sVector());  c.beta.assign(N, 0.0);
             rowsAll.assign(N * n, 0.0);
             for (std::size_t j = 0; j < N; ++j)
@@ -4852,7 +4876,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             SplitCtx c;  sVector rowsAll;
             const sVector wb = unpack2(u2, c, rowsAll);
             const sVector g1 = resBase(wb, c);
-            sVector g2(N * bs, 0.0);
+            sVector g2(N * bs + tail, 0.0);
+            for (std::size_t k = 0; k < tail; ++k) g2[N*bs + k] = g1[N*mvB + k];
             for (std::size_t j = 0; j < N; ++j)
             {
                 for (std::size_t k = 0; k < mvB; ++k) g2[j*bs + k] = g1[j*mvB + k];
@@ -4860,7 +4885,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             }
             return g2;
         };
-        sVector u2(N * bs, 0.0);
+        sVector u2(N * bs + tail, 0.0);
+        for (std::size_t k = 0; k < tail; ++k) u2[N*bs + k] = wBase[N*mvB + k];
         for (std::size_t j = 0; j < N; ++j)
         {
             for (std::size_t k = 0; k < mvB; ++k) u2[j*bs + k] = wBase[j*mvB + k];
@@ -4873,12 +4899,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const auto widen = [&](sVector& v, scalar fillVal)
         {
             if (v.empty()) return;
-            sVector w(N * bs, 0.0);
+            sVector w(N * bs + tail, 0.0);
             for (std::size_t j = 0; j < N; ++j)
             {
                 for (std::size_t k = 0; k < mvB; ++k) w[j*bs + k] = v[j*mvB + k];
                 for (std::size_t k = mvB; k < bs; ++k) w[j*bs + k] = fillVal;
             }
+            for (std::size_t k = 0; k < tail; ++k) w[N*bs + k] = v[N*mvB + k];
             v = w;
         };
         widen(ob.lower, 0.0);  widen(ob.upper, 1.0);
@@ -4890,13 +4917,52 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         std::cout << "), each seeded from the liquid-liquid flash and polished by Newton; blocks padded to "
                   << bs << " unknowns (the n equal-activity rows and the lever rule on explicit xII, beta);"
                      " the set is fixed during the solve.\n";
-        const solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
+        solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
         splitIters = r2.iterations;
+        //  PSEUDO-TRANSIENT MARCH ON THE PADDED SPLIT SYSTEM (C538 P3c), announced.  The time term is
+        //  the relaxation method's, on the OVERALL stage liquid x (the balances' own unknown): the
+        //  stage holdup is the total feed (the rows' scale, 1/totFeed), so every component row has
+        //  weight 1.  The bubble-point row, the n split rows (xII, beta) and the decanter's rows are
+        //  ALGEBRAIC (weight 0): the two liquids of a stage are at equal activity at every pseudo-time,
+        //  the lever rule is an identity and the decanter is at its own equilibrium.  Taken only when
+        //  the plain Newton did not converge; the Newton finishes from the march's end.
+        if (!r2.converged)
+        {
+            std::vector<scalar> wt(N * bs + tail, 0.0);
+            for (std::size_t j = 0; j < N; ++j)
+                for (std::size_t i = 0; i + 1 < n; ++i) wt[j*bs + i] = 1.0;
+            const solver::PTResult pr = solver::pseudoTransient(residual2, u2, wt, ob, ptOpt);
+            std::ostringstream pm;
+            pm << std::scientific << std::setprecision(3);
+            pm << "the plain Newton on the padded system stopped NOT converged (|F| " << r2.residual
+               << "); pseudo-transient march on it (" << ptTable << "): " << pr.steps << " step(s), "
+               << pr.rejected << " rejected, " << pr.innerIterations << " inner iterations, |F| "
+               << pr.residual0 << " -> " << pr.residual
+               << (pr.handedOff ? " (hand-off)" : " (NO hand-off: " + pr.stopReason + ")");
+            sVector uStart = u2;
+            try
+            {
+                scalar a0 = 0.0, a1 = 0.0;
+                for (scalar v : residual2(u2)) a0 += v*v;
+                for (scalar v : residual2(pr.x)) a1 += v*v;
+                if (a1 <= a0) uStart = pr.x;
+            }
+            catch (const std::exception&) {}
+            const solver::NDResult r3 = solver::newtonND(residual2, uStart, ob);
+            pm << "; the steady Newton then " << (r3.converged ? "CONVERGED in " : "stopped NOT converged after ")
+               << r3.iterations << " iteration(s), |F| = " << r3.residual;
+            splitIters += pr.innerIterations + r3.iterations;
+            if (r3.converged || r3.residual < r2.residual) r2 = r3;
+            AdvisoryLog::instance().add("solver", r3.converged ? "info" : "warning", "distillationColumn",
+                                        "column '" + dict->name() + "' (" + modelName + ", two liquids): " + pm.str());
+            std::cout << "  [two liquids] " << pm.str() << "\n";
+        }
         SplitCtx cf;  sVector rowsF;
         const sVector wb = unpack2(r2.x, cf, rowsF);
         wBase = wb;
         splitCtx = cf;
         splitRan = true;
+        splitFinalResidual = r2.residual;
         converged = r2.converged;
         for (std::size_t j : flagged)
         {
@@ -4912,6 +4978,34 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             splitLeverMax = std::max(splitLeverMax, lev);
             splitBetaMin = (splitBetaMin == 0.0) ? cf.beta[j] : std::min(splitBetaMin, cf.beta[j]);
             splitBetaMax = std::max(splitBetaMax, cf.beta[j]);
+        }
+        if (!r2.converged)
+        {
+            //  WHERE THE RESIDUAL SITS: the five largest rows of the padded system at the best iterate.
+            try
+            {
+                const sVector gF = residual2(r2.x);
+                std::vector<std::size_t> idx(gF.size());
+                for (std::size_t k = 0; k < idx.size(); ++k) idx[k] = k;
+                std::sort(idx.begin(), idx.end(), [&](std::size_t a, std::size_t b) { return std::fabs(gF[a]) > std::fabs(gF[b]); });
+                std::cout << "  [two liquids] largest residual rows at the best iterate:";
+                for (std::size_t m = 0; m < std::min<std::size_t>(5, idx.size()); ++m)
+                {
+                    const std::size_t k = idx[m];
+                    std::ostringstream w;
+                    if (k >= N * bs) w << "decanter row " << (k - N * bs);
+                    else
+                    {
+                        const std::size_t jj = k / bs, kk = k % bs;
+                        w << "stage " << (jj + 1) << (kk + 1 < n ? " balance of " + thermo.comp(kk).name()
+                                                      : kk == n - 1 ? std::string(" bubble-point row")
+                                                      : kk < mvB ? std::string(" other row") : std::string(" split row"));
+                    }
+                    std::cout << (m ? "; " : " ") << w.str() << " " << std::scientific << std::setprecision(2) << gF[k];
+                }
+                std::cout << std::defaultfloat << "\n";
+            }
+            catch (const std::exception&) {}
         }
         std::cout << "  [two liquids] Newton on the padded system: " << (r2.converged ? "CONVERGED" : "did NOT converge")
                   << " in " << r2.iterations << " iterations, |F| = " << std::scientific << std::setprecision(3)
@@ -5527,20 +5621,107 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       << " in " << resF.iterations << " iters, ||F|| = " << resF.residual
                       << "  (V,L now energy-consistent, not CMO)\n";
     }
-    else if (!res.converged)
+    else if (!res.converged && !twoLiq)
         diagnoseFailure(residual, res, false, false, false);
     else if (twoLiq)
     {
+        //  A one-liquid column whose liquid sits in a miscibility gap on some stage may well be one
+        //  the one-liquid Newton cannot solve (Young's dehydration column): its best iterate is then
+        //  the START of the split system, announced, and the column is judged on the split Newton.
+        const bool oneLiquidOk = res.converged;
         sVector wb = res.x;
         bool conv = true;
-        if (twoLiquidSolve(nv, wb, opts,
-                           [&](const sVector& w, const SplitCtx& c) { return residualWith(w, &c); },
-                           conv, "simultaneous"))
+        //  The decanter shifted the CMO traffic by (R - R0) D above; the residual re-applies the
+        //  shift from the SEED traffic, so the solve starts from the seed and the shift is redone.
+        std::vector<scalar> Lsv = L, Vsv = V;
+        if (decant) { L = decL0;  V = decV0; }
+        if (!oneLiquidOk && verbosity >= 1)
+            std::cout << "  [two liquids] the one-liquid Newton did not converge (|F| = " << std::scientific
+                      << std::setprecision(3) << res.residual << std::defaultfloat << "); its best iterate is"
+                         " the start of the split system (tangent-plane test on it)\n";
+        bool ran = false;
+        const auto resSplit = [&](const sVector& w, const SplitCtx& c) { return residualWith(w, &c); };
+        try
+        {
+            ran = twoLiquidSolve(nv, wb, opts, resSplit, conv, "simultaneous", !oneLiquidOk);
+        }
+        catch (const std::exception& e)
+        {
+            if (oneLiquidOk) throw;                 // the converged column's own refusal stands
+            std::cout << "  [two liquids] the split system could not be built from the unconverged iterate: "
+                      << e.what() << "\n";
+        }
+        //  THE HETEROGENEOUS START (C538 P3c).  When the one-liquid iterate gave no usable split (no
+        //  stage flagged, or the split Newton did not converge), the decanter column is started from
+        //  its own heterogeneous profile: the rectifying stages carry the heterogeneous condensate
+        //  (the three-phase vapour of the decanter seed, a liquid inside the gap at the VLLE T),
+        //  blended linearly to the feed stage's liquid; the tangent-plane test on THAT profile
+        //  puts the top stages in the split set.  Announced; a start only, never an answer.
+        if (!oneLiquidOk && decant && !conv_or_ok(ran, conv) && !decSeed.yCond.empty() && decFeedStage > 0)
+        {
+            sVector wh = u0;
+            for (std::size_t j = 0; j < decFeedStage; ++j)
+            {
+                const scalar t = static_cast<scalar>(j) / static_cast<scalar>(decFeedStage);
+                scalar sx = 0.0;
+                sVector xj(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i)
+                { xj[i] = std::max<scalar>((1.0 - t) * decSeed.yCond[i] + t * xseed[decFeedStage][i], 1.0e-6); sx += xj[i]; }
+                for (std::size_t i = 0; i + 1 < n; ++i) wh[j*nv + i] = xj[i] / sx;
+                wh[j*nv + (n-1)] = (1.0 - t) * ((decSeed.Tvlle > 0.0) ? decSeed.Tvlle : Tseed[0]) + t * Tseed[decFeedStage];
+            }
+            if (verbosity >= 1)
+                std::cout << "  [two liquids] the split system is started from the decanter's heterogeneous profile"
+                             " (heterogeneous condensate on the rectifying stages, blended to the feed stage)\n";
+            sVector wb2 = wh;
+            bool conv2 = true;
+            bool ran2 = false;
+            try { ran2 = twoLiquidSolve(nv, wb2, opts, resSplit, conv2, "simultaneous", false); }
+            catch (const std::exception& e)
+            {
+                std::cout << "  [two liquids] the heterogeneous start could not be built: " << e.what() << "\n";
+            }
+            if (ran2) { wb = wb2; conv = conv2; ran = true; }
+        }
+        //  SET UPDATE BY RE-SEEDING (C538 P3c).  A split set fixed during a solve can be the wrong one
+        //  (a stage pinned at beta ~ 0 or 1 is not split; a stage outside it may be).  When the Newton at
+        //  a fixed set did not converge, the best iterate is re-tested and re-seeded -- the tangent-plane
+        //  test, the liquid-liquid flash seeds and the polish are the same functions -- up to twenty rounds,
+        //  each announced; the set of the last round stands.
+        for (int round = 1; ran && !conv && round <= 20; ++round)
+        {
+            sVector wn = wb;
+            bool cn = true, rn = false;
+            if (verbosity >= 1)
+                std::cout << "  [two liquids] set update, round " << round
+                          << ": the iterate of the last Newton is re-tested and re-seeded\n";
+            try { rn = twoLiquidSolve(nv, wn, opts, resSplit, cn, "simultaneous", true); }
+            catch (const std::exception& e)
+            {
+                std::cout << "  [two liquids] set update stopped: " << e.what() << "\n";
+                break;
+            }
+            if (!rn) break;
+            wb = wn;  conv = cn;
+        }
+        if (ran)
         {
             res.x = wb;
             res.iterations += splitIters;
+            res.residual = splitFinalResidual;
+            res.converged = conv;
+            if (decant)
+            {
+                const scalar dRD2 = (wb[iDec] - decR0) * D;
+                R = wb[iDec];
+                for (std::size_t j = 0; j < N; ++j) { L[j] = decL0[j] + dRD2; V[j] = decV0[j] + dRD2; }
+            }
             for (std::size_t j = 0; j < N; ++j) unpack(res.x, j, x[j], T[j]);
-            if (!conv) res.converged = false;
+        }
+        else
+        {
+            L = Lsv;  V = Vsv;
+            if (!oneLiquidOk) diagnoseFailure(residual, res, false, false, false);
         }
     }
     // ========================================================================

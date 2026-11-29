@@ -32,6 +32,9 @@ mkdtemp; the engine arms run on private copies of shipped cases).
       and KPIs (only the announced line differs).
   (e) `liquidPhases two;` on a model that cannot carry it (Wang-Henke) is refused
       by name.
+  (f) (C538 P3c) `liquidPhases two;` with `condenser { type decanter; }` is
+      accepted (column26: every stage is one liquid), announces the verdict
+      and moves no number, the decanter's R included.
 """
 
 import re
@@ -47,6 +50,7 @@ import gatekit  # noqa: E402
 SCAN_ROOTS = ("src", "test/column_stage_split_check.cpp")
 SOURCES = ["unitOperations/distillation/ColumnStageSplit.cpp", "solver/NewtonND.cpp", "solver/LU.cpp",
            "solver/BlockTridiagonal.cpp"]
+DECANTER = "tutorials/steady/distillation/column26_butanol_water_decanter"
 C25B = "tutorials/steady/distillation/column25b_two_liquid_stages"
 STABLE = ["tutorials/steady/distillation/column02_simultaneous",
           "tutorials/steady/distillation/column03_azeotrope_mesh",
@@ -151,6 +155,27 @@ def main():
                         failures.append(f"(d) {Path(case).name}: the profile moved with `liquidPhases two;` on a stable column")
             except gatekit.GateRefusal as e:
                 failures.append(f"(d) {case}: {e}")
+        #  (f) C538 P3c: a decanter COEXISTS with `liquidPhases two;` (before: refused).  column26's stages
+        #  are all one liquid (the organic layer is refluxed), so the combination is accepted, announces
+        #  that every stage is stable, and moves no number; R stays the decanter's result.
+        try:
+            with gatekit.probe_copy(DECANTER) as c0, gatekit.probe_copy(DECANTER) as c1:
+                with_key(c1, "liquidPhases   two;")
+                rc0, o0 = gatekit.run(solve, c0)
+                rc1, o1 = gatekit.run(solve, c1)
+                if rc0 != 0 or rc1 != 0:
+                    failures.append(f"(f) decanter + liquidPhases two: exit {rc0} without the key, {rc1} with it")
+                else:
+                    k0 = re.findall(r'"(?:T|x_\w+|y_\w+)": \[[^\]]*\]', o0)
+                    k1 = re.findall(r'"(?:T|x_\w+|y_\w+)": \[[^\]]*\]', o1)
+                    if k0 != k1 or not k0:
+                        failures.append("(f) the decanter column's profile moved with `liquidPhases two;`")
+                    if kpi(o0, "decanterRefluxRatio") != kpi(o1, "decanterRefluxRatio"):
+                        failures.append("(f) the decanter's reflux ratio moved with `liquidPhases two;`")
+                    if "every stage liquid is stable as ONE liquid" not in o1:
+                        failures.append("(f) the stable decanter column did not announce the one-liquid verdict")
+        except gatekit.GateRefusal as e:
+            failures.append(f"(f) {DECANTER}: {e}")
         with gatekit.probe_copy(STABLE[0]) as c:
             with_key(c, "liquidPhases   two;", "WangHenke")
             rc, out = gatekit.run(solve, c)

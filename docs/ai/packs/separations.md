@@ -57,7 +57,7 @@ operation
     distillateRate  50 kmol/h; // XOR  distillateRecovery { component benzene; fraction 0.99; }
     P               1.01325 bar;   // optional single-feed (default = feed P); REQUIRED with several feeds
     condenser       { type total; }   // total (default) | partial (condenser IS stage 1, distillate leaves as vapour)
-    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous or fullMESH; column26_butanol_water_decanter); stage liquids that split: operation `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter; column25b)
+    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous or fullMESH; column26_butanol_water_decanter); `liquidPhases two;` may sit beside it (padded split stages + decanter tail in one Newton; a Newton that fails is marched pseudo-transient and its split set re-seeded, announced); stage liquids that split: operation `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter; column25b)
     murphreeEfficiency 0.7;    // optional; WangHenke only; nStages then counts REAL trays
 }
 compositionTol 1e-7;           // unit-level keys, OUTSIDE operation (WangHenke): default 1e-6
