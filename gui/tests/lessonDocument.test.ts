@@ -84,11 +84,15 @@ describe("LessonDocument lead (the ten-minute box)", () => {
   const declaresLead = (f: string): boolean =>
     /^\s+lead[:,]/m.test(readFileSync(join(dir, f), "utf8"));
 
-  it("renders the lead once, titled, before the question text", () => {
+  it("renders the lead once, titled, after the question text and before the first step", () => {
     const html = draw({ ...base, lead: "LEAD-TEXT" });
     expect(html.split("LEAD-TEXT").length - 1).toBe(1);
     expect(html.split("In ten minutes").length - 1).toBe(1);
-    expect(html.indexOf("LEAD-TEXT")).toBeLessThan(html.indexOf("QUESTION-TEXT"));
+    const q = html.indexOf("QUESTION-TEXT");
+    const l = html.indexOf("LEAD-TEXT");
+    const step = html.indexOf("data-lesson-section=\"question\"");
+    expect(q).toBeLessThan(l);
+    expect(l).toBeLessThan(step);
   });
 
   it("renders no empty box for a doc without a lead", () => {

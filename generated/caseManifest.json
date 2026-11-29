@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1981,
+  "cases": 1983,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26173,6 +26173,46 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "mixer",
+    "phaseChanger"
+   ],
+   "unitModels": [
+    "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "mixer",
+    "phaseChanger",
+    "pump",
+    "valve"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column25_near_singular_spec_refusal": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33351,6 +33391,8 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
@@ -33999,6 +34041,8 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
@@ -34316,6 +34360,8 @@
     "tutorials/plant/swro01_campoDalias",
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
@@ -34370,6 +34416,8 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
@@ -34409,6 +34457,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/line01_pumped_drum",
     "tutorials/plant/swro01_campoDalias",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/hydraulics/pump10_supercritical_outlet",
     "tutorials/steady/hydraulics/pumpSystem01_operating_point",
     "tutorials/steady/membranes/membrane21_two_stage_nf_array",
@@ -34579,6 +34628,7 @@
    ],
    "valve": [
     "tutorials/plant/aceticAcid02_plant",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
@@ -35475,6 +35525,8 @@
     "tutorials/steady/absorption/extraction01_waterButanol",
     "tutorials/steady/distillation/column03_azeotrope_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
+    "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
+    "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/dewT01_ethanol_water",
     "tutorials/steady/flash/flash02_ethanol_water",

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- ethanol / water / ethylene glycol, NRTL, ideal vapour.
+  The three pairs resolve from the catalogue by name: ethanol-water (DECHEMA,
+  curated, reviewed), ethanol-ethyleneGlycol and ethyleneGlycol-water
+  (regressed by the curation pipeline to bubble temperatures, autoPromoted,
+  humanReviewed false -- the run says so).  The vapour is ideal at 1 atm
+  (phi 0.95-0.97 for the light pair, see column03).  Used by
+  column23_extractive_ethanol_water_glycol.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components      ( ethanol  water  ethyleneGlycol );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water { }
+                ethanol-ethyleneGlycol { }
+                ethyleneGlycol-water { }
+            }
+        }
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

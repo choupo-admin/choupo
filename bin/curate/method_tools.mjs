@@ -218,6 +218,24 @@ async function main()
         })),
     }));
 
+    //  THE FAMILIES (DEV.md 4c C535, C537): METHOD_FAMILIES carried with each
+    //  chapter's label and deep link, so the landing features the families
+    //  from the artefact and keeps no list of its own.  A family's own link is
+    //  the app's `&family=<id>` contract (registry.ts bootTool), which opens
+    //  its first chapter.
+    const families = (mod.METHOD_FAMILIES ?? []).map((f) => ({
+        id: f.id,
+        title: f.title,
+        intro: f.intro,
+        href: `/app/?workspace=methods&family=${f.id}`,
+        steps: f.steps.map((s) => ({
+            tool: s.tool,
+            label: s.label,
+            why: s.why,
+            href: hrefFor(s.tool),
+        })),
+    }));
+
     const doc = {
         note: "DERIVED by transpiling and importing gui/src/ui/methods/"
             + "registry.ts -- the array this file lists is the array the "
@@ -234,6 +252,7 @@ async function main()
         origins: (mod.ORIGIN_KINDS ?? []).map((k) => ({
             word: k, meaning: mod.ORIGIN_MEANING?.[k] ?? null })),
         paths,
+        families,
         liveTools: tools.length,
         registryTools: all.length,
         tools,

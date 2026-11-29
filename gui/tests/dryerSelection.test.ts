@@ -108,6 +108,10 @@ const stepText = (n: number): string => {
   const s = DRYER_SELECTION_STEPS.find((x) => x.n === n)!;
   return `${s.body} ${s.note ?? ""}`;
 };
+const limitText = (id: string): string => {
+  const l = DRYER_SELECTION_LIMITS.find((x) => x.id === id)!;
+  return `${l.title} ${l.body}`;
+};
 const grouped = (v: number): string => v.toLocaleString("en-US");
 
 describe("(a) every claim carries a source with a page", () => {
@@ -335,8 +339,8 @@ describe("(c) the lesson prints the data's numbers", () => {
     expect(t).not.toMatch(/at 75 degC or more his continuous tree opens the spray-dryer branch/);
     expect(read("gui/src/ui/methods/dryerSelection.ts")).toMatch(/particle size\s+increase required/);
   });
-  it("step 2 corrects Mujumdar's sublimation sentence with both pages and both numbers", () => {
-    const t = stepText(2);
+  it("step 2 and its Limits entry correct Mujumdar's sublimation sentence with both pages and both numbers", () => {
+    const t = stepText(2) + " " + limitText("sublimation");
     expect(t).toMatch(/severalfold lower/);
     expect(t).toContain("2840");
     expect(t).toContain("2257");
@@ -344,7 +348,7 @@ describe("(c) the lesson prints the data's numbers", () => {
     expect(t).toMatch(/wrong by the book's\s+own Chapter 11/);
   });
   it("step 11 prints the numbers of the habitual tables the data holds", () => {
-    const t = stepText(11);
+    const t = stepText(11) + " " + limitText("tables-compared");
     expect(MUJ_T11_COLUMNS.length).toBe(11);
     expect(t).toContain("eleven feed forms");
     expect(t).toContain("0.15 to 1.0 kg/(h m2)");

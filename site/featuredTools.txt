@@ -1,0 +1,7 @@
+#  The three standalone EduTools the landing features under "Learn"
+#  (DEV.md 4c C537): one registry id per line.  bin/buildSite reads the
+#  label, the one-line reason (the registry's own blurb) and the link from
+#  generated/methodTools.json and REFUSES an id that is not a live tool.
+claus-gibbs
+property-trust
+control-valve

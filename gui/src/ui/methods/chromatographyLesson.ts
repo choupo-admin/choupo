@@ -50,7 +50,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "solid holds to what the fluid holds, in the same slice of bed, is "
       + "the retention factor k'; for a dilute solute -- where the isotherm "
       + "(the equilibrium between the two) is a straight line -- k' is "
-      + "constant and the time each solute comes out is a mass balance.",
+      + "constant and the time each solute comes out is a mass balance.  "
+      + "A rectangular injection of length t_inj leaves its centre t_inj/2 "
+      + "later, so the times quoted on this page are those of the peak's "
+      + "centre (its first moment, the mean time).  The centre says when a "
+      + "peak leaves, not how wide it is, and the width decides whether two "
+      + "peaks overlap.",
     derivation: [
       { step: "On a straight isotherm the solid holds K_c moles per kilogram "
           + "for every mole per cubic metre in the fluid beside it.  Per cubic "
@@ -92,18 +97,6 @@ export const CHROM_STEPS: readonly LessonStep[] = [
         + "per cubic metre of PARTICLE over moles per cubic metre of fluid, "
         + "K = ρ_p K_c with ρ_p = ρ_b/(1−ε) the particle density" },
     ],
-    note: "The engine prints this before it runs, as the retention factor "
-      + "R_f = ε + ρ_b q*/c_in and the stoichiometric time t_st = (L/u) R_f "
-      + "of a step; for a straight isotherm R_f = ε(1 + k') and t_st is t_R. "
-      + "A rectangular injection of length t_inj leaves its centre t_inj/2 "
-      + "later, which is why the page adds that half to every first moment "
-      + "(the first moment is the peak's centre of mass, its mean time).  "
-      + "Mind the convention when you read a textbook or a column test: here "
-      + "t_0 is the time of a molecule that cannot enter the pores, so k' is "
-      + "measured against the interparticle void.  Liquid chromatography "
-      + "usually takes t_0 from a small unretained molecule that does enter "
-      + "the pores: the retention time is the same, the dead time is longer "
-      + "and the k' smaller (details under the sources).",
     leadsTo: {
       tool: "breakthrough", toolLabel: "Adsorption breakthrough",
       stepTitle: "A bed has no steady state — it has a life",
@@ -115,7 +108,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Why a peak looks like a Gaussian, and how wide it is",
-    body: "Martin and Synge's picture: cut the column into N equal slices, "
+    body: "Step 1 placed the centre of a peak; to see its width we need a "
+      + "picture of what happens inside the column.  Martin and Synge's picture: cut the column into N equal slices, "
       + "and treat each slice as a well-mixed plate in which the fluid and "
       + "the solid are at equilibrium.  N is the plate number, and the "
       + "column length per plate, H = L/N, is the plate height (HETP).  A "
@@ -127,12 +121,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "variances adding: N plates give a variance N times that of one, "
       + "and a relative spread that falls as one over the square root of N.  "
       + "By peak width this page always means the standard deviation σ_t of "
-      + "the peak in time (the square root of its variance), so N = (t_R/σ_t)²; "
-      + "for a Gaussian this is the same number as the textbook "
-      + "N = 16 (t_R/w_b)² from the base width w_b = 4σ_t, or "
-      + "N = 5.54 (t_R/w_h)² from the width at half height, w_h = 2.355σ_t.  "
+      + "the peak in time (the square root of its variance), so N = (t_R/σ_t)² "
+      + "(the textbook forms from the base or half-height width give the "
+      + "same number for a Gaussian: see the limits).  "
       + "The plate number is not a physical object; it is a way of reporting "
-      + "how wide a peak is for its retention time.",
+      + "how wide a peak is for its retention time.  What makes N large or "
+      + "small for a real column is the subject of the next step.",
     derivation: [
       { step: "One plate holding a fraction 1/N of the column's capacity "
           + "empties exponentially with mean t_R/N; N of them in series give "
@@ -168,7 +162,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Where the width comes from: the van Deemter curve",
-    body: "Three things spread a band, and they add.  Flow round the "
+    body: "A column's plate number is not fixed: it changes with how fast "
+      + "the fluid is pushed, because three things spread a band, and they add.  Flow round the "
       + "particles takes different molecules on different paths (eddy "
       + "dispersion): a length of the order of a particle diameter, the same "
       + "at any velocity.  Molecules diffuse along the column while they wait "
@@ -177,7 +172,9 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "catches up with the fluid beside it (mass-transfer resistance): the "
       + "faster the flow, the further the fluid runs ahead, so this term "
       + "grows with velocity.  A fall and a rise make a minimum: there is a "
-      + "velocity at which a column gives the most plates per metre.",
+      + "velocity at which a column gives the most plates per metre.  (The "
+      + "page's numerical scheme adds a little of its own: see the "
+      + "limits.)  Next, two peaks.",
     derivation: [
       { step: "The engine's bed lumps the first two into one axial dispersion "
           + "coefficient (on its superficial basis, D_ax = ε D_L) and the "
@@ -221,22 +218,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
         + "smallest plate height", unit: "m/s" },
       { sym: "H_\\mathrm{min}", means: "that smallest plate height", unit: "m" },
     ],
-    note: "The case this page hands the engine declares a first-order "
-      + "upwind scheme (`convectionScheme upwind;` -- the engine's default "
-      + "is a second-order van Leer scheme, which adds no such term), and "
-      + "that scheme spreads a band by itself: each cell "
-      + "behaves like one more well-mixed plate, adding a plate height of one "
-      + "cell, Δz.  The page lists that share separately beside the "
-      + "physical ones, so the engine's peaks can be compared with theory "
-      + "honestly; its own integrator uses a second-order scheme whose share "
-      + "is much smaller.  The particle-level terms of the original van "
-      + "Deemter paper (film and intraparticle diffusion) are lumped here "
-      + "into k, as the engine lumps them.",
   },
   {
     n: 4,
     title: "Two solutes: selectivity, resolution, and where to cut",
-    body: "Two peaks are separated when their centres are further apart "
+    body: "A narrow peak is of little use if its neighbour is close.  "
+      + "Two peaks are separated when their centres are further apart "
       + "than their widths.  The distance between centres is set by how "
       + "differently the solid holds the two, the selectivity α (the later "
       + "retention factor over the earlier one); the widths by the plate "
@@ -256,7 +243,11 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "wrong side of a midway cut.  To collect two products you "
       + "cut the outlet in time: what leaves before the cut is the first "
       + "product, what leaves after is the second, and the page integrates "
-      + "both peaks over each fraction for its purity and recovery.",
+      + "both peaks over each fraction for its purity and recovery.  Purity "
+      + "of a fraction is the moles of its product over all the moles in it; "
+      + "recovery is the moles of its product in it over all that was "
+      + "injected.  Steps 1 to 4 answer the first three questions for a "
+      + "small injection; steps 5 and 6 add the load.",
     formula: String.raw`\alpha = \frac{k'_2}{k'_1}, \qquad R_s = \frac{t_{R,2}-t_{R,1}}{2(\sigma_1+\sigma_2)} \;\approx\; \frac{\sqrt{N}}{4}\,\frac{\alpha-1}{\alpha}\,\frac{k'_2}{1+k'_2}`,
     where: [
       { sym: "\\alpha", means: "the selectivity: the ratio of the two "
@@ -270,17 +261,11 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_1", means: "standard deviation of the earlier peak", unit: "s" },
       { sym: "\\sigma_2", means: "standard deviation of the later peak", unit: "s" },
     ],
-    note: "The fundamental form takes the later peak's plate count and "
-      + "width for both peaks; the page shows it beside the exact "
-      + "expression, so the size of that approximation is on the page.  "
-      + "Purity of a fraction is the moles of its product over all the moles "
-      + "in it; recovery is the moles of its product in it over all that was "
-      + "injected.",
   },
   {
     n: 5,
     title: "Loading more: what makes it preparative",
-    body: "An analytical column injects so little that the isotherm is a "
+    body: "So far the injection has been small.  An analytical column injects so little that the isotherm is a "
       + "straight line and every peak is a Gaussian whose shape does not "
       + "depend on how much was injected.  A preparative column is there to "
       + "make product, so it is loaded until the isotherm bends; that is "
@@ -304,7 +289,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "earlier and the bands overlap more; only when the earlier solute "
       + "dominates does it drag the later one forward in a long plateau "
       + "(the tag-along effect).  No closed "
-      + "form gives these shapes, so the page integrates the bed.",
+      + "form gives these shapes, so the page integrates the bed.  The load "
+      + "is measured by b_2 c_inj, the affinity of the later solute times "
+      + "the injected concentration: about 0.01 is analytical, near 1 the "
+      + "isotherm is far from straight.  The same equations describe a "
+      + "liquid column, where a constant velocity is a good assumption; for "
+      + "the gas bed of steps 1 to 4 at this load it is not (see the limits).",
     formula: String.raw`q^*_i = \frac{q_s\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_s}, \qquad \frac{\mathrm{d}q^*_i}{\mathrm{d}c_i} < K_{c,i} \text{ when } c > 0`,
     where: [
       { sym: "q^*_i", means: "loading of solute i at equilibrium with the "
@@ -321,20 +311,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "K_{c,i}", means: "the low-concentration slope of solute i's "
         + "isotherm, the same K_c as step 1", unit: "m³/kg" },
     ],
-    note: "The loading is measured by b_2 c_inj, the affinity of the later "
-      + "solute times the injected concentration: about 0.01 is analytical, "
-      + "near 1 the isotherm is far from straight.  The page's integration "
-      + "uses the same two bed equations as the engine, with the Langmuir "
-      + "q* in place of the straight line, on a second-order finite-volume "
-      + "grid; the panel shows its mass balance and lets you check it on a "
-      + "grid twice as fine.  The same equations describe a liquid column, "
-      + "where holding the velocity constant is a good assumption; for the "
-      + "gas bed of steps 1 to 4 at this load it is not (see the limits).",
   },
   {
     n: 6,
     title: "The trade: how much you purify, and at what purity",
-    body: "Loading more puts more product on the column per injection, but "
+    body: "Overload is the way to make more product per injection, but it "
+      + "has a price.  Loading more puts more product on the column per injection, but "
       + "the bands widen and run into each other, so a purity target "
       + "forces the cuts inwards and more of each product goes to the middle "
       + "fraction that is neither.  The page sweeps the load at the "
@@ -414,6 +396,50 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
       + "detector), column overload of the detector, temperature "
       + "programming, and the simulated moving bed.  The injection is a "
       + "perfect rectangle at the column inlet.",
+  },
+  {
+    id: "plate-forms",
+    title: "Other forms of the plate number.",
+    body: "For a Gaussian, N = (t_R/σ_t)² is the same number as the "
+      + "textbook N = 16 (t_R/w_b)² from the base width w_b = 4σ_t, or "
+      + "N = 5.54 (t_R/w_h)² from the width at half height, "
+      + "w_h = 2.355σ_t.",
+  },
+  {
+    id: "engine-convention",
+    title: "What the engine prints, and the dead-time convention.",
+    body: "The engine prints, before it runs, the retention factor "
+      + "R_f = ε + ρ_b q*/c_in and the stoichiometric time t_st = (L/u) R_f "
+      + "of a step; for a straight isotherm R_f = ε(1 + k') and t_st is "
+      + "t_R.  Mind the convention when you read a textbook or a column "
+      + "test: here t_0 is the time of a molecule that cannot enter the "
+      + "pores, so k' is measured against the interparticle void.  Liquid "
+      + "chromatography usually takes t_0 from a small unretained molecule "
+      + "that does enter the pores: the retention time is the same, the "
+      + "dead time is longer and the k' smaller (details under the "
+      + "sources).",
+  },
+  {
+    id: "numerical-dispersion",
+    title: "The numerical schemes behind the peaks.",
+    body: "The case this page hands the engine declares a first-order "
+      + "upwind scheme (`convectionScheme upwind;` -- the engine's default "
+      + "is a second-order van Leer scheme, which adds no such term), and "
+      + "that scheme spreads a band by itself: each cell behaves like one "
+      + "more well-mixed plate, adding a plate height of one cell, Δz.  The "
+      + "page lists that share separately beside the physical ones, so the "
+      + "engine's peaks can be compared with theory honestly; its own "
+      + "integrator uses a second-order scheme whose share is much smaller.  "
+      + "The particle-level terms of the original van Deemter paper (film "
+      + "and intraparticle diffusion) are lumped into k, as the engine lumps "
+      + "them.  The page's integration of the overloaded column uses the "
+      + "same two bed equations as the engine, with the Langmuir q* in "
+      + "place of the straight line, on a second-order finite-volume grid; "
+      + "the panel shows its mass balance and lets you check it on a grid "
+      + "twice as fine.  The fundamental resolution form takes the later "
+      + "peak's plate count and width for both peaks; the page shows it "
+      + "beside the exact expression, so the size of that approximation "
+      + "is on the page.",
   },
   {
     id: "sources",
