@@ -3057,6 +3057,56 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 " (scanned from " + std::to_string(decSpec.T) + " K up) nor the feed itself is"
                 " two liquids at the decanter temperature.  A decanter needs a condensate inside"
                 " the miscibility gap; use `type total`, or lower the decanter T.");
+        //  A DECLARED INTERIOR SEEDS THE DECANTER TOO (C538 Young).  The reflux ratio and the
+        //  layers are unknowns of the same Newton as the stages; a declared stage profile next
+        //  to a decanter start taken from the heteroazeotrope is an inconsistent seed whenever
+        //  the design's overhead is not the heteroazeotrope (a dehydrating column run above its
+        //  minimum boil-up has a drier overhead and a much larger lever-rule R).  So the declared
+        //  top stage's own vapour is condensed at the decanter T, and when it is two liquids its
+        //  layers and its lever-rule R are the start.  Announced below by `how`; a start only.
+        if (const UnitProfile* dp = declaredInterior("stageProfile"))
+        {
+            try
+            {
+                sVector x1(n, 0.0);
+                scalar  sx = 0.0;
+                bool    have = true;
+                for (std::size_t i = 0; i < n && have; ++i)
+                {
+                    const auto it = dp->columns.find("x_" + thermo.comp(i).name());
+                    have = (it != dp->columns.end()) && !it->second.empty()
+                           && std::isfinite(it->second.front()) && it->second.front() >= 0.0;
+                    if (have) { x1[i] = it->second.front();  sx += x1[i]; }
+                }
+                const auto itT = dp->columns.find("T");
+                have = have && sx > 0.0 && itT != dp->columns.end() && !itT->second.empty()
+                       && std::isfinite(itT->second.front()) && itT->second.front() > 0.0;
+                if (have)
+                {
+                    for (auto& v : x1) v /= sx;
+                    const scalar  T1 = itT->second.front();
+                    const sVector K1 = stageVapourK(thermo, T1, P, x1);
+                    sVector y1(n, 0.0);
+                    scalar  sy = 0.0;
+                    for (std::size_t i = 0; i < n; ++i) { y1[i] = K1[i] * x1[i];  sy += y1[i]; }
+                    if (sy > 0.0 && std::isfinite(sy))
+                    {
+                        for (auto& v : y1) v /= sy;
+                        const columnDecanter::Result lay = columnDecanter::split(thermo, decSpec, P, y1, 1.0, 1.0);
+                        if (lay.split && lay.wOrg > 0.0 && lay.wAq > 0.0)
+                        {
+                            decSeed.layers = lay;
+                            decSeed.yCond  = y1;
+                            decSeed.Tvlle  = T1;
+                            decSeed.R = (decSpec.word == "organic") ? lay.wOrg / lay.wAq : lay.wAq / lay.wOrg;
+                            decSeed.how = "the declared stage profile's top vapour (stage 1 at "
+                                          + std::to_string(T1) + " K) condensed at the decanter T";
+                        }
+                    }
+                }
+            }
+            catch (const std::exception&) { /* the heteroazeotrope's start stands */ }
+        }
         R = decSeed.R;
         if (verbosity >= 1)
             std::cout << "  [decanter] heterogeneous start: " << decSeed.how << "; condensate seed x = ("
