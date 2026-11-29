@@ -257,8 +257,8 @@ export const PCSAFT_STEPS: readonly PcSaftStep[] = [
       + "change of $P(\\rho) - P$ below the closest-packing limit "
       + "$\\eta < 0.74$; a state with no root there is refused as outside "
       + "the model's domain.",
-    cites: "PCSAFT.cpp:298 (∂ã/∂ρ), PCSAFT.cpp:311-346 (the root scan and "
-      + "which root is taken), PCSAFT.cpp:380-437 (ln φ from the "
+    cites: "PCSAFT.cpp:298 (∂ã/∂ρ), PCSAFT.cpp:311-347 (the root scan and "
+      + "which root is taken), PCSAFT.cpp:381-473 (ln φ from the "
       + "mole-number derivative at fixed V)",
   },
 ];

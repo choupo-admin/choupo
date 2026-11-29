@@ -311,8 +311,9 @@ scalar PCSAFT::Z(scalar T_K, scalar P_Pa, const sVector& y) const
 
 // Bracket + Newton on P(rho) = rho k T (1 + rho d ã/d rho) within eta < etaMax.
 scalar PCSAFT::solveDensity(scalar T, scalar P, const sVector& x,
-                            bool liquidRoot) const
+                            bool liquidRoot, bool* pseudo) const
 {
+    if (pseudo) *pseudo = false;
     // eta = (pi/6) rho Sum x_i m_i d_i^3  ->  rho(eta) inverse factor
     std::vector<scalar> d(n_); scalar s = 0.0;
     for (std::size_t i = 0; i < n_; ++i)
@@ -380,6 +381,27 @@ scalar PCSAFT::solveDensity(scalar T, scalar P, const sVector& x,
         throw std::runtime_error("PCSAFT: no physical density root at the"
             " requested (T,P) within eta < 0.74 -- the state is outside the"
             " model domain (not a convergence failure).");
+    //  ONE root on an isotherm that has a loop (C545): a P(eta) decrease on
+    //  the grid marks the vapour spinodal (local max) and the liquid
+    //  spinodal (next local min).  A single root below the max is vapour-like,
+    //  above the min liquid-like; asked for the other kind, the density
+    //  returned is the other branch's and the caller is told.
+    if (pseudo && roots.size() == 1)
+    {
+        int kMax = -1, kMin = -1;
+        for (int k = 1; k <= N; ++k)
+        {
+            if (kMax < 0 && fs[k] < fs[k-1]) kMax = k - 1;
+            else if (kMax >= 0 && kMin < 0 && fs[k] > fs[k-1]) kMin = k - 1;
+        }
+        if (kMax >= 0 && kMin >= 0)
+        {
+            const scalar r = roots[0].first;
+            const bool vapourLike = r < es[kMax];
+            const bool liquidLike = r > es[kMin];
+            *pseudo = liquidRoot ? vapourLike : liquidLike;
+        }
+    }
     // vapour = lowest-eta bracket, liquid = highest-eta bracket
     auto br = liquidRoot ? roots.back() : roots.front();
     scalar lo = br.first, hi = br.second;
@@ -401,6 +423,20 @@ scalar PCSAFT::molarVolume(scalar T_K, scalar P_Pa, const sVector& y) const
 {
     const scalar rho = solveDensity(T_K, P_Pa, y, /*liquidRoot*/false);
     return constant::Na / rho;                            // m^3 / mol
+}
+
+bool PCSAFT::vapourRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const
+{
+    bool p = false;
+    solveDensity(T_K, P_Pa, y, /*liquidRoot*/false, &p);
+    return p;
+}
+
+bool PCSAFT::liquidRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const
+{
+    bool p = false;
+    solveDensity(T_K, P_Pa, y, /*liquidRoot*/true, &p);
+    return p;
 }
 
 scalar PCSAFT::molarVolumeLiquid(scalar T_K, scalar P_Pa, const sVector& y) const

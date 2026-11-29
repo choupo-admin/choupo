@@ -2026,10 +2026,15 @@
       "claim": "check_activity_derivatives: OK -- NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (binary: dx 9.6e-10, dT 2.9e-13, Gibbs-Duhem 4.4e-16; ternary: dx 9.0e-08, dT 1.0e-12, Gibbs-Duhem 7.8e-16; five-catalogue: dx 1.6e-08, dT 4.7e-13, Gibbs-Duhem 5.6e-16; five-random: dx 2.9e-08, dT 7.3e-13, Gibbs-Duhem 7.8e-16)",
       "seconds": 2.1
     },
+    "check_pcsaft_root_label": {
+      "exit": 0,
+      "claim": "check_pcsaft_root_label: OK -- for n-hexane through the case's own package, two density roots leave both pseudo flags false, a liquid-only state flags the vapour label and a vapour-only state the liquid label, and Z() from the density derivative agrees with P v/RT within 1e-7 at three states; mixtures, associating fluids and near-critical loops the 400-point grid cannot resolve are NOT checked",
+      "seconds": 2.8
+    },
     "check_phi_derivatives": {
       "exit": 0,
       "claim": "check_phi_derivatives: OK -- cubic analytic d ln phi/dn, dT, dP (SRK, PR, PR+Mathias-Copeman+translation, both roots, 200 seeded states per model and root) equal 4th-order central FD of the engine's ln phi, Gibbs-Duhem + symmetry + Euler to 1e-10, P identity 1e-10, T identity 1e-8, edge arms n=1 / x_i=0 / x_i=1e-10 (SRK: dx 1.3e-09, dT 5.3e-08, dP 3.3e-10, Gibbs-Duhem 7.4e-15, symmetry 9.0e-15, P identity 2.6e-15, T identity 1.1e-14, default-vs-analytic 1.3e-06; PR: dx 1.8e-09, dT 1.2e-08, dP 3.5e-10, Gibbs-Duhem 1.4e-14, symmetry 7.2e-15, P identity 1.7e-15, T identity 3.5e-15, default-vs-analytic 3.1e-05; PR+MathiasCopeman+translation: dx 2.2e-09, dT 4.2e-10, dP 3.5e-10, Gibbs-Duhem 8.7e-15, symmetry 3.8e-15, P identity 1.9e-15, T identity 4.4e-15, default-vs-analytic 6.5e-06)",
-      "seconds": 1.7
+      "seconds": 1.5
     }
   }
 }

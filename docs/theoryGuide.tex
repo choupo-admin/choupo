@@ -12467,6 +12467,27 @@ identity $\sum x_i\ln\hat\varphi_i = g^{\mathrm{res}}/RT$, and the
 step-convergence plateau of the numeric derivative, and \emph{refuses}
 a parameter set that fails any of the three.
 
+\emph{Root labelling and the accuracy of $\ln Z$.}  At a given $(T,P)$
+the density is bracketed on a packing-fraction grid; the lowest root is
+the vapour, the highest the liquid.  Where the isotherm has a van der
+Waals loop but only \emph{one} root exists (liquid-only above the vapour
+spinodal pressure, vapour-only below the liquid spinodal pressure), that
+root is returned under both labels, and \code{vapourRootIsPseudo} or
+\code{liquidRootIsPseudo} is true for the label whose own root is
+missing --- the same contract as the cubics' pseudo-root; the density
+itself is unchanged.  Measured, n-hexane: 300 K and 10 bar is
+liquid-only (vapour flag true), 495 K and 1 bar vapour-only (liquid flag
+true), 300 K and 0.2 bar has two roots (both flags false).  Because
+$Z = 1 + \rho\,\partial\tilde a/\partial\rho$ is a sum of two
+numbers near $\pm 1$ for a liquid, the central difference leaves an
+\emph{absolute} error of about $10^{-9}$ in $Z$, so the relative error of
+$Z$ (and of every $\ln\hat\varphi_i$, which subtracts $\ln Z$) grows as
+$1/Z$: $3\times10^{-8}$ at $Z=0.053$ (n-hexane liquid, 300 K, 10 bar),
+$6\times10^{-8}$ at $Z=0.015$ (ethanol/water), and $10^{-6}$ near
+$Z = 2\times10^{-3}$ (a liquid at about 1 bar).  Using the pressure
+already passed in place of the density derivative would remove this term;
+it is a named possibility, not done.
+
 Unlike the cubics, PC-SAFT's parameters cannot be derived from
 $\{T_c,P_c,\omega\}$: each component carries its fitted
 $\{m,\sigma,\varepsilon/k\}$ in its own record's \code{pcsaft\{\}}
