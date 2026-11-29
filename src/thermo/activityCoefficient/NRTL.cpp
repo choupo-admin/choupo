@@ -430,4 +430,81 @@ sVector NRTL::gamma(scalar T, const sVector& x) const
     return gam;
 }
 
+//  ---- Analytic derivatives of ln gamma (C545) ------------------------------
+//  With  S_j = sum_k G_kj x_k,  T_j = sum_k tau_kj G_kj x_k,  c_j = T_j / S_j:
+//      ln gamma_i = c_i + sum_j x_j G_ij (tau_ij - c_j) / S_j
+//  dc_j/dx_m = G_mj (tau_mj - c_j) / S_j, so, every x_m independent,
+//      D_im = G_im (tau_im - c_m)/S_m + G_mi (tau_mi - c_i)/S_i
+//             - sum_j x_j G_ij G_mj / S_j^2 [ (tau_ij - c_j) + (tau_mj - c_j) ].
+//  Temperature (tau' = -b/T^2, G' = -alpha tau' G, primes are d/dT):
+//      S_j' = sum_k G'_kj x_k,  T_j' = sum_k (tau' G + tau G')_kj x_k,
+//      c_j' = (T_j' - c_j S_j') / S_j
+//      d ln gamma_i/dT = c_i' + sum_j x_j { (G'_ij/S_j - G_ij S_j'/S_j^2)
+//                                           (tau_ij - c_j)
+//                                         + G_ij (tau'_ij - c_j')/S_j }.
+void NRTL::lnGammaDerivatives(scalar T, const sVector& x,
+                              sVector& dlng_dx, sVector& dlng_dT) const
+{
+    if (x.size() != n_)
+        throw std::runtime_error("NRTL::lnGammaDerivatives: x.size() != n_components");
+    spanGuard_.check(T, x);
+    const std::size_t n = n_;
+    std::vector<scalar> tau(n*n, 0.0), G(n*n, 1.0), dtau(n*n, 0.0), dG(n*n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (i == j) continue;
+            const scalar t = a(i,j) + b(i,j) / T;
+            tau [i*n+j] = t;
+            G   [i*n+j] = std::exp(-alpha(i,j) * t);
+            dtau[i*n+j] = -b(i,j) / (T * T);
+            dG  [i*n+j] = -alpha(i,j) * dtau[i*n+j] * G[i*n+j];
+        }
+    sVector S(n, 0.0), Tj(n, 0.0), c(n, 0.0), dS(n, 0.0), dT(n, 0.0), dc(n, 0.0);
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            const std::size_t kj = k*n + j;
+            S [j] += G[kj] * x[k];
+            Tj[j] += tau[kj] * G[kj] * x[k];
+            dS[j] += dG[kj] * x[k];
+            dT[j] += (dtau[kj] * G[kj] + tau[kj] * dG[kj]) * x[k];
+        }
+        if (S[j] > 0.0)
+        {
+            c [j] = Tj[j] / S[j];
+            dc[j] = (dT[j] - c[j] * dS[j]) / S[j];
+        }
+    }
+    dlng_dx.assign(n*n, 0.0);
+    dlng_dT.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        for (std::size_t m = 0; m < n; ++m)
+        {
+            scalar d = 0.0;
+            if (S[m] > 0.0) d += G[i*n+m] * (tau[i*n+m] - c[m]) / S[m];
+            if (S[i] > 0.0) d += G[m*n+i] * (tau[m*n+i] - c[i]) / S[i];
+            for (std::size_t j = 0; j < n; ++j)
+            {
+                if (S[j] <= 0.0) continue;
+                d -= x[j] * G[i*n+j] * G[m*n+j] / (S[j] * S[j])
+                   * ((tau[i*n+j] - c[j]) + (tau[m*n+j] - c[j]));
+            }
+            dlng_dx[i*n+m] = d;
+        }
+        scalar d = dc[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (S[j] <= 0.0) continue;
+            const std::size_t ij = i*n + j;
+            d += x[j] * ( (dG[ij] / S[j] - G[ij] * dS[j] / (S[j] * S[j]))
+                          * (tau[ij] - c[j])
+                        + G[ij] * (dtau[ij] - dc[j]) / S[j] );
+        }
+        dlng_dT[i] = d;
+    }
+}
+
 } // namespace Choupo

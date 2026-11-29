@@ -104,6 +104,38 @@ public:
         return -8.314462618 * T_K * T_K * d;        // J/mol
     }
 
+    // ---- Derivatives of ln gamma (C545): the model supplies them -----------
+    // A Newton solver (the column MESH, the flash, a stability test) needs
+    // d ln gamma_i / d x_j and d ln gamma_i / dT.  Finite differences taken
+    // OUTSIDE the model re-evaluate the whole package per column; the model
+    // knows its own formula and can differentiate it.
+    //
+    //   dlng_dx[i*n + j] = D_ij = d ln gamma_i / d x_j  at fixed T, where gamma
+    //     is the model's function of the n mole fractions with EVERY x_j
+    //     treated as independent (no sum constraint imposed).  For a model
+    //     whose ln gamma is homogeneous of degree 0 in x (NRTL, Wilson,
+    //     UNIQUAC, UNIFAC: they depend on x through ratios) this is the
+    //     natural extension, and then, exactly,
+    //         sum_j x_j D_ij = 0                     (Euler),
+    //         sum_i x_i D_ij = 0                     (Gibbs-Duhem, n-form),
+    //         x_i D_ij = x_j D_ji                    (G^E is a state function).
+    //     CONVERSIONS.  Along a composition change that keeps sum x = 1 (a
+    //     direction d with sum d = 0) the change is  d ln gamma_i = sum_j D_ij d_j.
+    //     Independent variables x_1..x_{n-1} with x_n = 1 - sum: the constrained
+    //     derivative is D_ij - D_in.  Mole numbers n_j (x = n/N):
+    //         d ln gamma_i / d n_j = ( D_ij - sum_k x_k D_ik ) / N,
+    //     which equals D_ij / N when the Euler identity holds.
+    //   dlng_dT[i] = d ln gamma_i / dT  at fixed x.
+    //
+    // DEFAULT: central finite differences of gamma(T, x) inside the model (a
+    // one-sided step where x_j is at or near zero), announced ONCE per run per
+    // model as "finite-difference derivatives for <model>"; every model keeps
+    // working.  NRTL overrides it analytically.  hasAnalyticDerivatives()
+    // says which one a caller gets.
+    virtual bool hasAnalyticDerivatives() const { return false; }
+    virtual void lnGammaDerivatives(scalar T_K, const sVector& x,
+                                    sVector& dlng_dx, sVector& dlng_dT) const;
+
     // Minimum-parameter-set MANIFEST (validation boundary, NOT the hot path):
     // per-component property keys this model needs.  Default none.  (NRTL/Wilson/
     // UNIFAC requirements are PAIR/GROUP-level, not per-component scalars, so they

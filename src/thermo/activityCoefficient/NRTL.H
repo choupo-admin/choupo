@@ -90,6 +90,12 @@ public:
 
     const std::string& modelName() const override { return name_; }
 
+    //  Analytic d ln gamma / dx and d ln gamma / dT (C545; Theory Guide
+    //  sec:nrtlDerivatives).  Convention in ActivityModel.H.
+    bool hasAnalyticDerivatives() const override { return true; }
+    void lnGammaDerivatives(scalar T_K, const sVector& x,
+                            sVector& dlng_dx, sVector& dlng_dT) const override;
+
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
     //  declared once, beside the formula that gives it its unit (the .cpp).
     //  A fit publishes it for a fitted pair parameter; a key absent here has

@@ -38,7 +38,9 @@ License
 #include "ElectrolyteActivity.H"
 #include "thermo/Component.H"
 
+#include <iostream>
 #include <map>
+#include <set>
 #include <memory>
 #include <stdexcept>
 
@@ -75,6 +77,45 @@ std::string ActivityModel::pairParameterUnit(const std::string& model,
     if (m == pairUnits().end()) return {};
     const auto k = m->second.find(key);
     return k == m->second.end() ? std::string() : k->second;
+}
+
+void ActivityModel::lnGammaDerivatives(scalar T, const sVector& x,
+                                       sVector& dlng_dx, sVector& dlng_dT) const
+{
+    static std::set<std::string> announced;
+    if (announced.insert(modelName()).second)
+        std::cout << "  [thermo] finite-difference derivatives for "
+                  << modelName() << " (no analytic ln gamma derivatives)\n";
+
+    const std::size_t nc = x.size();
+    auto lng = [&](scalar Tv, const sVector& xv)
+    {
+        const sVector g = gamma(Tv, xv);
+        sVector l(nc);
+        for (std::size_t i = 0; i < nc; ++i) l[i] = std::log(g[i]);
+        return l;
+    };
+    dlng_dx.assign(nc * nc, 0.0);
+    dlng_dT.assign(nc, 0.0);
+    sVector xp = x;
+    for (std::size_t j = 0; j < nc; ++j)
+    {
+        const scalar h = 1.0e-6;
+        const bool central = x[j] > 2.0 * h;
+        xp[j] = x[j] + h;
+        const sVector up = lng(T, xp);
+        xp[j] = central ? x[j] - h : x[j];
+        const sVector dn = lng(T, xp);
+        xp[j] = x[j];
+        const scalar den = central ? 2.0 * h : h;
+        for (std::size_t i = 0; i < nc; ++i)
+            dlng_dx[i * nc + j] = (up[i] - dn[i]) / den;
+    }
+    const scalar hT = 1.0e-5 * T;
+    const sVector up = lng(T + hT, x);
+    const sVector dn = lng(T - hT, x);
+    for (std::size_t i = 0; i < nc; ++i)
+        dlng_dT[i] = (up[i] - dn[i]) / (2.0 * hT);
 }
 
 std::unique_ptr<ActivityModel>
