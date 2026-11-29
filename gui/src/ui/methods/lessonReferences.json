@@ -4127,6 +4127,28 @@
           }
         }
       ]
+    },
+    "flash-operating-line": {
+      "references": [
+        {
+          "text": "Rachford, H. H., Jr.; Rice, J. D. (1952). Procedure for Use of Electronic Digital Computers in Calculating Flash Vaporization Hydrocarbon Equilibrium. Petroleum Transactions, AIME 195, 327–328.",
+          "note": "The Rachford-Rice equation the engine solves for the vapour fraction, which the intersection on this page reproduces with a ruler.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Articles/Thermodynamics-PhaseEquilibria/rachford1952-flash-calculation-digital-computers.pdf read: title, authors, Vol. 195, 1952 and pages 327 and 328 (C535 distillation, Flash)",
+            "date": "2026-11-28"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
+          "note": "Chapter 4, Single Equilibrium Stages and Flash Calculations; relative volatility as the ratio of the K-values, eq. (4-10).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)",
+            "date": "2026-11-28"
+          }
+        }
+      ]
     }
   }
 }

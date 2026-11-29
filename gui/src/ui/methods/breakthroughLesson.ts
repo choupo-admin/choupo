@@ -47,6 +47,27 @@ import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** The ten-minute lead: the question, the one idea, one worked number.  Every
+ *  number is the witness's own (batch13: expected file and run header). */
+export const BREAKTHROUGH_LEAD: { question: string; idea: string; number: string } = {
+  question: "A bed of adsorbent is cleaning a gas.  When must you stop the "
+    + "feed, and how much of the bed have you actually used by then?",
+  idea: "The solute does not spread through the bed: it loads the solid in a "
+    + "band — the mass-transfer zone, the stretch of bed where the solid goes "
+    + "from clean to full — that travels down the bed.  A mass balance fixes "
+    + "when an infinitely sharp band (the stoichiometric front) would reach "
+    + "the exit, the stoichiometric time t_st.  The real band has a width, so "
+    + "the outlet starts to rise earlier, at the breakthrough time t_b (the "
+    + "outlet first reaches 5 % of the feed here), and is essentially spent "
+    + "at the exhaustion time (95 % here).  You switch at t_b, and the gap to "
+    + "t_st is bed you paid for and did not load.",
+  number: "On the classroom bed (0.5 m, u = 0.05 m/s, CO2 at 15 % on 13X): "
+    + "the isotherm gives q* = 5 × 9 × 0.15 / (1 + 9 × 0.15) = 2.87 mol/kg, "
+    + "the retention factor is R_f = 304, so t_st = (L/u) R_f = 10 s × 304 = "
+    + "3040 s.  The engine's curve reaches 5 % at t_b = 2934 s, so the unused "
+    + "length is 0.5 m × (1 − 2934/3041) = 1.75 cm, 3.5 % of the bed.",
+};
+
 export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
@@ -78,7 +99,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
         unit: "mol/kg" },
       { sym: "q^*_i", means: "the loading the solid would hold if it were at "
         + "equilibrium with the gas beside it — the star is equilibrium, not "
-        + "an operating value", unit: "mol/kg" },
+        + "an operating value.  The isotherm is the rule giving q* from the "
+        + "gas composition at one temperature (step 5 writes it down)",
+        unit: "mol/kg" },
       { sym: "\\varepsilon",
         means: "the void fraction of the bed — the share of its "
         + "volume that is gas, between the particles.  The engine's own line "
@@ -100,8 +123,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     ],
     note: "Those two lines are what this unit actually solves — no more.  One "
       + "dimension (axial), a declared mesh of finite volumes, advection by "
-      + "the second-order van Leer scheme (the default; a case may declare "
-      + "first-order upwind instead), and a linear driving force for the "
+      + "the second-order van Leer scheme (the default: a limited scheme "
+      + "that adds almost no numerical smearing; a case may declare "
+      + "first-order upwind instead, which smears more), and a linear driving force for the "
       + "uptake: the "
       + "solid chases its own equilibrium loading q* at a rate k, and the "
       + "whole of pore diffusion, film resistance and crystal uptake is "
@@ -126,8 +150,8 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
     where: [
       { sym: "R_f", means: "the retention factor — the engine's own word, "
         + "and its KPI key (`retention_factor_<i>`) — how many times slower "
-        + "the concentration front travels than the gas does, because most of "
-        + "each molecule's time is spent on the solid" },
+        + "the concentration front travels than the superficial gas velocity "
+        + "u, because most of each molecule's time is spent on the solid" },
       { sym: "c_\\mathrm{in}", means: "the feed concentration entering the bed",
         unit: "mol/m³" },
       { sym: "u_\\mathrm{zone}",
@@ -177,9 +201,11 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
   {
     n: 4,
     title: "The consequence a designer acts on: the bed is only partly used",
-    body: "You cannot run to t_st, because the product is off specification "
-      + "the moment the leading edge arrives.  You switch at breakthrough — "
-      + "t_b, some small chosen fraction of the feed value, 5 % here.  At that "
+    body: "You cannot run to t_st: the outlet leaves your purity limit as soon "
+      + "as the zone's leading edge arrives, which is before t_st.  You "
+      + "switch at breakthrough — t_b, the time the outlet first reaches a "
+      + "small chosen fraction of the feed value, 5 % here; the exhaustion "
+      + "time, 95 % here, is when the bed is spent (3166 s on the witness).  At that "
       + "instant everything upstream of the zone is saturated, everything "
       + "downstream is still clean, and the zone itself is somewhere in "
       + "between: the capacity you bought and did not use is set entirely by "
@@ -216,7 +242,8 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
     body: "Two things fight.  The isotherm decides whether the front sharpens "
       + "itself: on a favourable isotherm — concave and saturating, the "
       + "Langmuir shape this case uses — the concentrated part of the wave "
-      + "travels faster than the dilute part, so the front keeps steepening "
+      + "travels faster than the dilute part (its speed is "
+      + "u/(ε + ρ_b dq*/dc), and dq*/dc falls with c), so the front keeps steepening "
       + "until dispersion balances it and, given a long enough bed, settles "
       + "into a constant pattern "
       + "that no longer changes as it travels.  On an unfavourable isotherm "
@@ -224,7 +251,8 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f
       + "the bed.  Against sharpening work the rate processes, whatever the "
       + "isotherm does: a finite LDF coefficient means the solid cannot keep "
       + "up with the gas going past it, and axial dispersion smears the front "
-      + "directly.  Slow uptake or a low Péclet number widens the zone, and "
+      + "directly.  Slow uptake or a low Péclet number (Pe = uL/D_ax, advection over "
+      + "dispersion: 250 on the witness) widens the zone, and "
       + "the wasted length of step 4 grows with it.",
     formula: String.raw`\begin{aligned}
 q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}\\[4pt]
@@ -272,8 +300,8 @@ b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \
       + "regeneration pulls, and it is why a bed is a batch operation run in "
       + "pairs: one loads while the other is purged, heated or depressurised, "
       + "so the breakthrough time bounds the loading step: the bed must be "
-      + "switched by t_b, and the regeneration of its partner must finish "
-      + "within that interval.  It is not the cycle time itself, but it "
+      + "switched by t_b, and in a two-bed cycle the regeneration of its "
+      + "partner must finish within that interval.  It is not the cycle time itself, but it "
       + "sets how often you switch, how much adsorbent you buy and how much "
       + "regeneration duty you pay for.  This tool draws one loading step from a clean bed.",
   },
@@ -428,6 +456,19 @@ export const BREAKTHROUGH_QUIZ: readonly QuizQuestion[] = [
     feedback: "Product is off specification as soon as the leading edge "
       + "arrives, so the bed is switched at t_b, and the unused capacity is "
       + "set by how wide the zone is (step 4).",
+  },
+  {
+    id: "unused-length", steps: [4],
+    q: "On the classroom bed t_st = 3041 s and t_b(5 %) = 2934 s for L = 0.5 m.  What is the length of unused bed?",
+    options: [
+      "About 1.75 cm, 3.5 % of the bed",
+      "About 17.5 cm, 35 % of the bed",
+      "About 0.5 m, the whole bed",
+      "Zero, because the bed saturates at t_st",
+    ],
+    correct: 0,
+    feedback: "LUB = L (1 − t_b/t_st) = 0.5 × (1 − 2934/3041) = 0.0175 m "
+      + "(step 4).",
   },
   {
     id: "sharpening", steps: [5],

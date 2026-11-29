@@ -204,6 +204,31 @@ describe("what the rendered page prints is the recorded run's number", () => {
       expect(text).toContain((r.rigorousR_atNbig! / r.fugRmin!).toFixed(2));
     }
   });
+  it("builds the page as a lesson document: lead, fixed sections, each card after its step", () => {
+    expect(html).toContain("data-lesson-lead");
+    for (const sec of ["question", "try", "see", "why", "check", "limits"])
+      expect(html).toContain(`data-lesson-section="${sec}"`);
+    const at = (t: string): number => html.indexOf(t);
+    expect(at("1 · ")).toBeLessThan(at('data-column-design-card="1"'));
+    expect(at('data-column-design-card="1"')).toBeLessThan(at("2 · "));
+    expect(at("2 · ")).toBeLessThan(at('data-column-design-card="2"'));
+    expect(at('data-column-design-card="2"')).toBeLessThan(at("3 · "));
+    expect(at("3 · ")).toBeLessThan(at('data-column-design-card="3"'));
+    expect(at('data-column-design-card="3"')).toBeLessThan(at("4 · "));
+    expect(at("4 · ")).toBeLessThan(at('data-column-design-card="4"'));
+  });
+  it("the lead's worked number is the lever rule and the shortcut's miss, as recorded", () => {
+    const lead = html.slice(html.indexOf("data-lesson-lead"), html.indexOf("data-lesson-section"))
+      .replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    expect(lead).toContain(`D/F = ${(0.29 / 0.84).toFixed(3)}`);
+    expect(lead).toContain(`factor of ${limitGap("ew")!.rRatio.toFixed(2)}`);
+  });
+  it("prints the cheapest-N reflux against the recorded floor (the textbook 1.05 to 1.5 check)", () => {
+    const pts = designCurve("ew");
+    const price = Number(pts[0]!.reboilerUtility.EUR_per_kWh.toFixed(3));
+    const o = costOptimum("ew", { energyPrice: price, capitalCharge: Number(capitalRecovery(0.10, 15).toFixed(2)) })!;
+    expect(text.replace(/\s+/g, " ")).toContain(`R at the cheapest N is ${(o.R / pts[pts.length - 1]!.R).toFixed(2)} times the recorded floor`);
+  });
   it("names the recorded run and the command that reproduces it", () => {
     expect(text).toContain("Recorded run");
     expect(text).toContain("bin/curate/c501_column_design_table.py");
@@ -224,9 +249,9 @@ describe("the lesson", () => {
     expect([...t.origins].sort()).toEqual(["assumption", "engine", "page", "reference"]);
     expect(t.theory).toBe("ch:column-design");
   });
-  it("has four steps, six limits and a quiz that names its steps", () => {
+  it("has four steps, eight limits and a quiz that names its steps", () => {
     expect(COLUMN_DESIGN_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4]);
-    expect(COLUMN_DESIGN_LIMITS.length).toBe(6);
+    expect(COLUMN_DESIGN_LIMITS.length).toBe(8);
     for (const q of COLUMN_DESIGN_QUIZ) for (const n of q.steps)
       expect(COLUMN_DESIGN_STEPS.some((s) => s.n === n)).toBe(true);
   });
@@ -238,7 +263,12 @@ describe("the lesson", () => {
   it("quotes no number of the recorded run in its prose", () => {
     const prose = [...COLUMN_DESIGN_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
       ...COLUMN_DESIGN_LIMITS.map((l) => l.body)].join("\n")
-      .replace(/[A-Za-z]+\.cpp:[\d-]+/g, "");
+      .replace(/[A-Za-z]+\.cpp:[\d-]+/g, "")
+      // the textbook ranges of the optimum reflux are a CITED rule of thumb (Seader
+      // 2016 section 7.3.7, read in ~/Choupo-Literature; Towler and Sinnott 2008),
+      // not a number of the recorded run
+      .replace(/section 7\.3\.7/g, "")
+      .replace(/\b(1\.05|1\.5|1\.2|1\.25)\b/g, "");
     expect(prose).not.toMatch(/\b\d+\.\d+\b/);
   });
   it("uses no dash made of hyphens in its own prose", () => {

@@ -19,10 +19,13 @@
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 
+import { METHOD_FAMILIES } from "../src/ui/methods/registry.js";
 import { LessonDocument, type LessonDoc } from "../src/ui/methods/lessonDocument.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
 import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
@@ -67,5 +70,48 @@ describe("LessonDocument omits an empty section", () => {
     const html = wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
     expect(h4s(html)).toEqual(["The question", "Why it goes wrong", "Limits and sources"]);
     expect(html).not.toContain("Check yourself");
+  });
+});
+
+describe("LessonDocument lead (the ten-minute box)", () => {
+  const base: LessonDoc = {
+    title: "T", question: "QUESTION-TEXT", steps: WHY_STEPS, quiz: [], limits: [],
+    sections: { question: [{ kind: "step", n: 1 }], try: [], see: [], why: [] },
+  };
+  const draw = (doc: LessonDoc): string =>
+    wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
+  const dir = join(__dirname, "../src/ui/methods");
+  const declaresLead = (f: string): boolean =>
+    /^\s+lead[:,]/m.test(readFileSync(join(dir, f), "utf8"));
+
+  it("renders the lead once, titled, before the question text", () => {
+    const html = draw({ ...base, lead: "LEAD-TEXT" });
+    expect(html.split("LEAD-TEXT").length - 1).toBe(1);
+    expect(html.split("In ten minutes").length - 1).toBe(1);
+    expect(html.indexOf("LEAD-TEXT")).toBeLessThan(html.indexOf("QUESTION-TEXT"));
+  });
+
+  it("renders no empty box for a doc without a lead", () => {
+    const html = draw(base);
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("In ten minutes");
+  });
+
+  it("every chapter that renders through LessonDocument declares a lead", () => {
+    const files = readdirSync(dir).filter((f) => f.endsWith("Tool.tsx"))
+      .filter((f) => /<LessonDocument\b/.test(readFileSync(join(dir, f), "utf8")));
+    expect(files.length).toBeGreaterThanOrEqual(9);
+    for (const f of files) expect(declaresLead(f), `${f} has no lead`).toBe(true);
+  });
+
+  it("every tool of every family sits in a chapter that declares a lead", () => {
+    const ws = readFileSync(join(__dirname, "../src/ui/MethodsWorkspace.tsx"), "utf8");
+    for (const fam of METHOD_FAMILIES) {
+      for (const s of fam.steps) {
+        const m = new RegExp(`tool === "${s.tool}" \\? \\(?\\s*<(\\w+)`).exec(ws);
+        expect(m, `no component found for ${s.tool}`).not.toBeNull();
+        expect(declaresLead(`${m![1]}.tsx`), `${m![1]} has no lead`).toBe(true);
+      }
+    }
   });
 });

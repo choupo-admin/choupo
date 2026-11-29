@@ -17,7 +17,7 @@
 
   A chapter builds a LessonDoc (its hooks and interactive cards stay in its
   own component) and hands it here.  The renderer draws, always in this order:
-  the scroll container, the title and the question, then h4 sections with
+  the scroll container, the title, the optional ten-minute lead box and the question, then h4 sections with
   FIXED titles ("The question", "Try it with the engine", "What you see",
   "Why it goes wrong", "Check yourself", "Limits and sources").  A section
   with nothing in it is omitted; the quiz, the limits and the references are
@@ -26,7 +26,7 @@
 \*---------------------------------------------------------------------------*/
 
 import type { ReactNode } from "react";
-import { Box, Stack, Text, Title } from "@mantine/core";
+import { Box, Paper, Stack, Text, Title } from "@mantine/core";
 
 import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
 import {
@@ -44,6 +44,8 @@ export type Piece =
 export interface LessonDoc {
   title: string;
   question: string;
+  /** The ten-minute lead (the question, the one idea, one worked number); optional. */
+  lead?: ReactNode;
   steps: readonly LessonStep[];
   quiz: readonly QuizQuestion[];
   limits: readonly LessonLimit[];
@@ -74,7 +76,14 @@ export function LessonDocument(
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
         <Box>
           <Title order={3}>{doc.title}</Title>
-          <Text size="sm" c="dimmed" mt={4}>{doc.question}</Text>
+          {doc.lead && (
+            <Paper withBorder p="sm" radius="sm" mt="xs" data-lesson-lead
+              style={{ borderLeft: "4px solid var(--mantine-color-blue-6)" }}>
+              <Text size="xs" fw={700} tt="uppercase" c="blue">In ten minutes</Text>
+              <Box fz="sm" fw={500} mt={4}>{doc.lead}</Box>
+            </Paper>
+          )}
+          <Text size="sm" c="dimmed" mt="xs">{doc.question}</Text>
         </Box>
         {alerts}
         {SECTION_TITLES.map(({ id, title }) => {

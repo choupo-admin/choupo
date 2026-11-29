@@ -453,11 +453,11 @@ export function WhyDidItNotDryTool(): JSX.Element {
 
   const doc: LessonDoc = {
     title: "Why did it not dry?",
-    question: "In ten minutes.  The question: a dryer left the product wet; was it the air, the clock "
+    lead: "The question: a dryer left the product wet; was it the air, the clock "
       + "or the floor?  The one idea: three ceilings, and the numbers say which one you hit.  "
       + "The first number: cutting a feed from 50 to 10 percent moisture on the wet basis "
-      + "removes 88.9 percent of its water (X falls from 1 to 0.111), not 40.  Every number "
-      + "below the lead is an engine run of a bundled case.",
+      + "removes 88.9 percent of its water (X falls from 1 to 0.111), not 40.",
+    question: "Every number below the lead is an engine run of a bundled case.",
     steps: WHY_STEPS, quiz: WHY_QUIZ, limits: WHY_LIMITS,
     sections: {
       question: [{ kind: "step", n: 1 }],

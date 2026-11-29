@@ -410,22 +410,22 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
     body: "A spray dryer's chamber is not sized by the time one droplet needs.  "
       + "The engine gives the droplet a single size and lets it fall for a "
       + "time fixed by the chamber's height and its speed.  The runs below "
-      + "show a tall chamber whose residence is several times the sum of the "
-      + "constant-rate time and the falling-rate constant, and a short one "
+      + "show a tall chamber whose residence is several times the heat-limited "
+      + "time to evaporate all the droplet's water at the constant rate, and a short one "
       + "that leaves the powder above its floor.  Two things move the time "
-      + "the droplet needs: a coarser spray (a slower wheel), whose falling-"
-      + "rate constant grows faster than its size, because the "
+      + "the droplet needs: a coarser spray (a slower wheel), whose drying "
+      + "time grows faster than its size, because the "
       + "transfer coefficients of a small particle go as one over its "
       + "diameter while its mass goes as the diameter cubed: the time "
       + "grows as the diameter squared for a drop in still gas, and with a "
       + "lower power once the particle's own motion raises the Nusselt and "
       + "Sherwood numbers (the card prints the exponent it read from two "
       + "runs), and the heat transfer around it.  The page runs the chamber at four heights and two wheel "
-      + "speeds and lays the engine's three times side by side.  The "
+      + "speeds and lays the engine's three times (residence, constant-rate period, all-water constant-rate time) side by side.  The "
       + "engine's model has one drop size; a real chamber also has to serve "
       + "the coarse tail and the trajectories near the wall, which no "
       + "single-size run shows.",
-    formula: String.raw`t_\mathrm{res} = \frac{H}{v_p} \qquad \text{dried when } t_\mathrm{res} \ge t_{cr} + \tau_d`,
+    formula: String.raw`t_\mathrm{res} = \frac{H}{v_p} \qquad \text{dried only if } t_\mathrm{res} \ge \tau_\mathrm{const}`,
     where: [
       { sym: "t_\\mathrm{res}", means: "The residence time of a droplet in the "
         + "chamber.", unit: "s" },
@@ -434,8 +434,10 @@ n = 1:\quad X(t) - X_\mathrm{eq} &= (X_c - X_\mathrm{eq}) \exp\!\left(-\frac{t -
         + "speed and the terminal speed.", unit: "m/s" },
       { sym: "t_{cr}", means: "The time the droplet spends in its "
         + "constant-rate period, a result of the engine.", unit: "s" },
-      { sym: "\\tau_d", means: "The falling-rate time constant of the "
-        + "droplet, a result of the engine.", unit: "s" },
+      { sym: "\\tau_\\mathrm{const}", means: "tau_dry_constant: the heat-limited "
+        + "time to evaporate ALL of the droplet's water at the constant "
+        + "(wet-bulb) rate; it ignores the falling-rate tail, so it is a floor "
+        + "on the drying time, a result of the engine.", unit: "s" },
     ],
     note: "The right-hand condition is a reading rule for the table, not a "
       + "formula the engine applies: the engine integrates the drying curve "
