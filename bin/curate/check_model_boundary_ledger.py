@@ -126,6 +126,25 @@ BASIS = ROOT / "tutorials" / "steady" / "thermo" / "basis01_two_unit_chain"
 PERUNIT = ROOT / "tutorials" / "steady" / "thermo" / "perUnitThermo01_srk_nrtl"
 
 failures = []
+#  Arms whose fixture the engine now REFUSES by name, for the reason the arm
+#  names: not judged, and said so in the verdict (never a silent pass).
+not_judged = []
+#  2026-11-29 (round 2, turbine slices): the turbine refuses a discharge that
+#  would be fully condensed ("would be fully condensed"), the defect that used
+#  to publish a liquid as dry vapour at exit 0.  A4/A5's cold-vapour fixture
+#  drove exactly that discharge, so their mislabel can no longer come out of a
+#  turbine.  MEASURED on perUnitThermo01 (feed pinned `phase gas;`): 360-410 K
+#  at 6 bar refused as subcooled; 425 K vapour, no imbalance; the only runnable
+#  two-phase point (370.5 K, 1.2 bar) gives 0.03 kW and no alarm even scaled
+#  x100.  No admissible fixture keeps the arms' meaning, so while the refusal
+#  holds they are NAMED NOT JUDGED; if the turbine ever stops refusing, the
+#  arms judge again by themselves.  Restoring a subject (another unit that
+#  publishes a declared-but-wrong outlet state) is its own slice.
+CONDENSED_REFUSAL = "would be fully condensed"
+
+
+def refused_condensed(rc, out):
+    return rc != 0 and CONDENSED_REFUSAL in out
 
 
 def fresh(tmp: Path, tag: str, src: Path) -> Path:
@@ -396,7 +415,10 @@ def main() -> int:
         pu = fresh(tmp, "perunit", PERUNIT)
         make_cold_vapour_feed(pu)
         rc3, out3 = run(pu)
-        if rc3 != 0:
+        if refused_condensed(rc3, out3):
+            not_judged.append("A5 (the turbine refuses the fixture's fully"
+                              " condensed discharge by name)")
+        elif rc3 != 0:
             failures.append("A5: perUnitThermo01 did not run")
         else:
             c3 = closures(out3)
@@ -443,7 +465,9 @@ def main() -> int:
         else:
             fd.write_text(stripped)
             rc4, out4 = run(fab)
-            if rc4 != 0:
+            if refused_condensed(rc4, out4):
+                not_judged.append("A4 (the same refusal)")
+            elif rc4 != 0:
                 failures.append("A4: the declaration-free variant did not run")
             else:
                 r4 = csv_rows(fab).get("flash", {})
@@ -529,7 +553,11 @@ def main() -> int:
           " duty (the ADIABATIC route) is audited rather than left n/a."
           "  NOT claimed: that any step is"
           " physically correct, nor any coverage of the speciation / datum /"
-          " reading refusals, which no corpus case exercises.")
+          " reading refusals, which no corpus case exercises."
+          + ("  NOT JUDGED, their fixture refused by name: %s -- the"
+             " 'not reproduced' and 'no declaration' clauses above are not"
+             " shown by this run." % "; ".join(not_judged)
+             if not_judged else ""))
     return 0
 
 
