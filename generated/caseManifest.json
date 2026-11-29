@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1967,
+  "cases": 1972,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26173,23 +26173,6 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/distillation/column25_near_singular_spec_refusal": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "distillationColumn"
-   ],
-   "unitModels": [
-    "simultaneous"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [],
-   "hasGolden": false
-  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -28693,6 +28676,17 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
+   "application": "choupoSolve",
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/heat/heatlink01_condenser_to_heater": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29891,6 +29885,35 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/rankine03_wet_exhaust": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/rankine04_wet_condenser": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "phaseChanger",
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -30684,6 +30707,48 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine04_fully_condensed_refusal": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
+  "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
     ]
    },
    "roles": [],
@@ -33160,7 +33225,6 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
-    "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33326,6 +33390,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -33399,6 +33464,8 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
+    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
@@ -33455,6 +33522,9 @@
     "tutorials/steady/rotating/pump04_manufacturer_curve",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
+    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -33789,7 +33859,6 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
-    "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -34160,6 +34229,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
+    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
    ],
    "pipe": [
@@ -34355,9 +34425,14 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
+    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
+    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -35271,6 +35346,9 @@
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars",
+    "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
+    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
@@ -36818,7 +36896,6 @@
     "tutorials/steady/distillation/column17_exchanger_design",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
-    "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36932,6 +37009,7 @@
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
+    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -37003,6 +37081,8 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine03_wet_exhaust",
+    "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",

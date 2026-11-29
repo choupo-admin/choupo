@@ -8922,6 +8922,20 @@ Properties are the package's, evaluated at each stream's inlet temperature. The 
 \end{tutgolden}
 
 \clearpage
+\tutentry{heater02\_wet\_inlet\_off\_saturation\_refusal}{tutorials/steady/heat/heater02\_wet\_inlet\_off\_saturation\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (H1) at (0.0,-0.0) {\textbf{H1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(H1.west)+(-1.05,0.00)$) -- ($(H1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {superheatedSteam};
+  \draw[->] ($(H1.east)+(0,0.00)$) -- ($(H1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser}
+\tutreadme{superheatedSteam declares pure water at 400 K, 10 bar, vaporFraction 0.5. At 10 bar water's saturation temperature is 453.04 K, so no pure fluid can be half vapour at 400 K: a pure fluid with 0 < vf < 1 must sit on its saturation line ( within the flash's tolerance). The engine REFUSES the stream by name instead of pricing a plateau state that does not exist (before the refusal a 5 kW cooling duty raised T by 53 K).}
+\tutreadme{A stream PRODUCED by a unit, carrying a stale quality off the line, is not refused: the carried quality is dropped, the stream is resolved at its own (T, P) and the drop is announced.}
+\tutreadme{Expected: exit non-zero, text must sit on its saturation line.}
+
+\clearpage
 \tutentry{heatlink01\_condenser\_to\_heater}{tutorials/steady/heat/heatlink01\_condenser\_to\_heater}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -9931,6 +9945,18 @@ feed (N2, 8 bar, 300 K, 45 kmol/h) $\to$ [P1 pipe] D, L, roughness $\to$ P\_out 
 \goldrow{kpi}{P1}{density}{8.984505285}
 \goldmore{15}
 \end{tutgolden}
+
+\clearpage
+\tutentry{pipe10\_wet\_steam\_refusal}{tutorials/steady/hydraulics/pipe10\_wet\_steam\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (P1) at (0.0,-0.0) {\textbf{P1}\\[-1pt]{\tiny pipe}};
+  \draw[->] ($(P1.west)+(-1.05,0.00)$) -- ($(P1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {wetSteam};
+  \draw[->] ($(P1.east)+(0,0.00)$) -- ($(P1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {downstream};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser}
+\tutreadme{wetSteam is pure water on its saturation line (Tsat of 0.098 bar, 318.5630 K) with vaporFraction 0.8735, the wet exhaust of rankine03\_wet\_exhaust. The pipe models single-phase gas or liquid lines and gas-liquid mixtures flashed at the inlet; on a pure fluid a (T, P) flash returns whichever side of the plateau the last digits of P fall on, and the gas line would then publish vf = 1 from a 0.87 inlet. The pipe REFUSES the stream by name (the quality is read through flashState::pinnedPureQuality, the door the heater and exchanger use).}
 
 \clearpage
 \tutentry{pump10\_supercritical\_outlet}{tutorials/steady/hydraulics/pump10\_supercritical\_outlet}
@@ -12195,6 +12221,95 @@ Contrast: rankine01\_water runs the SAME architecture on the ideal gas, in the g
 \goldrow{utility}{condenser}{cooling.coolingWater.duty\_kW}{-39.0172479639}
 \goldrow{utility}{condenser}{cooling.coolingWater.T}{446.515894355}
 \goldmore{60}
+\end{tutgolden}
+
+\clearpage
+\tutentry{rankine03\_wet\_exhaust}{tutorials/steady/power/rankine03\_wet\_exhaust}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (steamTurbine) at (0.0,-0.0) {\textbf{steamTurbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(steamTurbine.west)+(-1.05,0.00)$) -- ($(steamTurbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {superheatedSteam};
+  \draw[->] ($(steamTurbine.east)+(0,0.00)$) -- ($(steamTurbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wetExhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser}
+\begin{tutnarrative}
+a condensing steam turbine on IAPWS-IF97
+
+[steamTurbine]     wetExhaust 10 MPa, 500 degC inside the dome, at Tsat(P\_out)
+
+The textbook condensing turbine: superheated steam at 10 MPa and 773.15 K expands at eta 0.85 to a vacuum back-pressure and leaves INSIDE the saturation dome (quality about 0.87). On the saturation plateau of a pure fluid (T, P) does not name a state, so the turbine finds its discharge by the one state-inversion door, flashState::specifiedFlash: the isentropic state by (P, S\_in) and the real one by (P, H\_out). The exhaust is published as a two-phase stream at Tsat(P\_out) with its vapour fraction.
+
+The hardware is W\_shaft and eta; P\_out is the RESULT (the back-pressure that produces that work). W\_shaft is the work the hand check below takes to the 0.1 bar exhaust (README.md).
+
+The liquid mass fraction of the exhaust exceeds the 12 \% default of `maxExhaustMoisture`, so the turbine announces its erosion advisory (the numbers are NOT changed by it).
+
+\end{tutnarrative}
+\tutreadme{Superheated steam at 10 MPa and 773.15 K (500 degC) expands in a turbine of isentropic efficiency 0.85 and leaves inside the saturation dome: the wet exhaust of every condensing steam turbine. The working fluid is pure water on IAPWS-IF97.}
+\tutreadme{On the saturation plateau of a pure fluid, (T, P) does not name a state (the temperature is Tsat(P) for every quality), so the turbine finds its discharge by the one state-inversion door, flashState::specifiedFlash: the isentropic discharge by (P\_out, S\_in) and the real one by (P\_out, H\_out). Before, the search for T(S) ran on the (T, P) surface and a wet exhaust failed with an IF97 "temperature below the box" refusal (the trial temperatures fell through the dome).}
+\tutreadme{Hardware: W\_shaft = -19.72 kW, eta = 0.85 on 3.6 kmol/h (64.854 kg/h). P\_out is the result.}
+\tutreadme{$\ast$ back-pressure P\_out = 0.0980 bar, Tsat = 318.55 K $\ast$ exhaust quality x = 0.8735, so the liquid mass fraction is 12.7 \% $\ast$ the moisture advisory fires: 12.7 \% is above the 12 \% default of maxExhaustMoisture (the numbers are not changed by it) $\ast$ the first law closes: the report re-flashes the published stream and finds a residual of 0.0000 kW on the 19.72 kW exchanged}
+\tutreadme{Inlet 10 MPa, 773.15 K: h1 = 3373.7 kJ/kg, s1 = 6.5966 kJ/(kg K). Work per kg: 19.72 kW / 0.018015 kg/s = 1094.6 kJ/kg, so the real exhaust is h2 = 3373.7 - 1094.6 = 2279.1 kJ/kg and the isentropic work is 1094.6 / 0.85 = 1287.8 kJ/kg (h2s = 2085.9 kJ/kg).}
+\tutreadme{At 0.1 bar (Tsat 318.96 K): hf = 191.8, hfg = 2392.1 kJ/kg, so x2 = (2279.1 - 191.8) / 2392.1 = 0.873; the isentropic exhaust has x2s = 0.792 (sf = 0.6492, sfg = 7.5010). The engine's 0.0980 bar and 0.8735 are the same state: Tsat(0.098 bar) = 318.55 K, and at the lower pressure the lever rule on the same h2 gives the same quality to 0.1 \%.}
+\begin{tutgolden}
+\goldrow{stream}{superheatedSteam}{F}{0.001}
+\goldrow{stream}{superheatedSteam}{T}{773.15}
+\goldrow{stream}{wetExhaust}{F}{0.001}
+\goldrow{stream}{wetExhaust}{vf}{0.87348474694}
+\goldrow{stream}{wetExhaust}{T}{318.55466276}
+\goldrow{kpi}{steamTurbine}{F}{0.001}
+\goldrow{kpi}{steamTurbine}{P\_in}{10000000}
+\goldrow{kpi}{steamTurbine}{P\_out}{9795.83480971}
+\goldrow{kpi}{steamTurbine}{T\_in}{773.15}
+\goldrow{kpi}{steamTurbine}{T\_out}{318.55466276}
+\goldrow{kpi}{steamTurbine}{T\_out\_isen}{318.55466276}
+\goldrow{kpi}{steamTurbine}{W\_gen\_kW}{19.72}
+\goldrow{kpi}{steamTurbine}{W\_generated}{19720}
+\goldrow{kpi}{steamTurbine}{W\_shaft}{-19720}
+\goldmore{12}
+\end{tutgolden}
+
+\clearpage
+\tutentry{rankine04\_wet\_condenser}{tutorials/steady/power/rankine04\_wet\_condenser}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (steamTurbine) at (0.0,-0.0) {\textbf{steamTurbine}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (2.9,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->] ($(steamTurbine.west)+(-1.05,0.00)$) -- ($(steamTurbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {superheatedSteam};
+  \draw[->] (steamTurbine) -- (condenser) node[midway, above, font=\tiny] {wetExhaust};
+  \draw[->] ($(condenser.east)+(0,0.00)$) -- ($(condenser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing steam turbine on IF97: wet exhaust through the saturation plateau, then a condenser}
+\begin{tutnarrative}
+the wet exhaust of a steam turbine, condensed
+
+[steamTurbine]     wetExhaust     [condenser]     condensate 10 MPa, 500 degC x = 0.8735 saturated liquid, same P
+
+rankine03\_wet\_exhaust's turbine, followed by a phaseChanger that takes the exhaust to saturated liquid at its own pressure. The exhaust is a PURE fluid INSIDE the dome: (T, P) name one condition for every quality, so the condenser prices its inlet at the vapour fraction the stream CARRIES (flashState::declaredInletEnthalpy $\to$ pinnedPureQuality), never by a (T, P) flash that names one side of the plateau. Its duty is Q = m (h\_exhaust - h\_f) = m x h\_fg (README.md). Until 2026-11-29 the condenser flashed (T, P), took the dew side, and declared -43.11 kW against the 37.66 kW the stream gives up: an energy closure of 87.3 \% (= x).
+
+\end{tutnarrative}
+\tutreadme{rankine03\_wet\_exhaust's condensing turbine (pure water, IAPWS-IF97, 10 MPa / 773.15 K, eta 0.85, 19.72 kW) followed by a condenser: a phaseChanger with outletState saturatedLiquid. The exhaust leaves the turbine inside the saturation dome, quality 0.8735, and the condenser takes it to saturated liquid at the same pressure.}
+\tutreadme{On the saturation plateau of a pure fluid (T, P) does not name a state, so a unit that flashes its inlet at (T, P) gets one side of the plateau and loses the stream's quality. The condenser used to do exactly that: it priced the inlet as dry saturated vapour and declared -43.11 kW against the 37.66 kW the stream gives up, an energy closure of 87.3 \% (equal to the exhaust quality). Now a pure fluid inside the dome is priced at the vapour fraction the stream carries (flashState::declaredInletEnthalpy, through pinnedPureQuality): the same rule for heater, cooler, heat exchanger and phase changer.}
+\tutreadme{$\ast$ condenser duty Q = -37.66 kW, all of it latent (sensible 0) $\ast$ the first law of the condenser closes: dH = declared Q, no residual $\ast$ condensate: saturated liquid at 318.55 K, 0.098 bar}
+\tutreadme{Q = m (h\_exhaust - h\_f) = m x h\_fg. The turbine's exhaust has x = 0.8735 and m = 3.6 kmol/h = 0.018015 kg/s; at Tsat = 318.55 K (45.4 degC) the tables give h\_fg = 2393.5 kJ/kg, so Q = 0.8735 x 0.018015 x 2393.5 = 37.66 kW, the engine's 37.66 kW to 0.03 \%. The old answer, m h\_fg = 0.018015 x 2393.5 = 43.12 kW, is the same condenser fed dry saturated vapour.}
+\tutreadme{Steam-table values are read from the tables, not from the engine.}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{0.001}
+\goldrow{stream}{condensate}{T}{318.55466276}
+\goldrow{stream}{superheatedSteam}{F}{0.001}
+\goldrow{stream}{superheatedSteam}{T}{773.15}
+\goldrow{stream}{wetExhaust}{F}{0.001}
+\goldrow{stream}{wetExhaust}{T}{318.55466276}
+\goldrow{kpi}{condenser}{F}{0.001}
+\goldrow{kpi}{condenser}{P}{9795.83480971}
+\goldrow{kpi}{condenser}{Q}{-37656.5140112}
+\goldrow{kpi}{condenser}{Q\_kW}{-37.6565140112}
+\goldrow{kpi}{condenser}{Q\_latent\_kW}{-37.6565140112}
+\goldrow{kpi}{condenser}{Q\_sensible\_kW}{4.26325641456e-14}
+\goldrow{kpi}{condenser}{T\_in}{318.55466276}
+\goldrow{kpi}{condenser}{T\_out}{318.55466276}
+\goldmore{28}
 \end{tutgolden}
 
 \subsection{reactors}
@@ -14556,6 +14671,97 @@ witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen
 \goldrow{kpi}{turbine}{W\_generated}{8000}
 \goldrow{kpi}{turbine}{W\_shaft}{-8000}
 \goldrow{kpi}{turbine}{W\_shaft\_kW}{-8}
+\goldmore{11}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine03\_wet\_expansion\_gammaphi}{tutorials/steady/rotating/turbine03\_wet\_expansion\_gammaphi}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic turbine on a wet ethanol-water vapour (NRTL gamma-phi): the isentropic discharge ends in the two-phase region}
+\begin{tutnarrative}
+turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge temperature satisfies S(T\_out\_isen, P\_out) = S\_in. An external review found T\_out\_isen taken at a finite-difference neighbour pressure of the outer Newton (313.1225 K against 313.2192 K); the discharge now re-solves at P\_out.
+
+\end{tutnarrative}
+\tutreadme{An adiabatic turbine (eta 1) takes 0.001 kmol/s of an ethanol (0.3) / water (0.7) vapour at 460 K and 8 bar, on a gamma-phi package (NRTL liquid, ideal-gas vapour), and extracts 4 kW. The isentropic discharge is 2.542 bar, 390.70 K and it lies inside the two-phase region: V/F = 0.9865, condensate 2.60e-4 kg/s. The run announces the discharge CONDENSES .... Figures are the case's expected rows.}
+\tutreadme{The discharge state of a rotating machine is priced on its equilibrium phases (outletSplit in src/unitOperations/rotating/IsentropicCore.cpp). Under a non-ideal activity model the cheap dry-vapour screen (a Raoult dew sum) is not applied and the flash is run. This case is the witness of that branch: the feed is a vapour and the isentropic outlet condenses. Assuming a dry outlet here would publish T\_out = 379.18 K, V/F = 1.000, no announcement, a vapour 11.5 K colder, the 4 kW taken with no latent heat released (checked by sabotage on 2026-11-28).}
+\tutreadme{1. The outlet of an expander is a question for the flash, not a vapour by assumption: a wet working fluid (water-rich) leaves the turbine two-phase. 2. The isentropic root S(T, P\_out) = S\_in is taken on the equilibrium surface; dS\_gen is zero to round-off. 3. The window is narrow. At 3 kW the outlet is dry-side (V/F 0.9992, 400.64 K); at 5 kW the outlet would be a subcooled liquid and the turbine refuses it by name (turbine04\_fully\_condensed\_refusal).}
+\tutreadme{Change W\_shaft between -3 and -5 kW and watch V/F fall; set eta below 1 and the real outlet is hotter than the isentropic one, so less liquid forms.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{390.703865603}
+\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{T}{460}
+\goldrow{kpi}{turbine}{F}{0.001}
+\goldrow{kpi}{turbine}{P\_in}{800000}
+\goldrow{kpi}{turbine}{P\_out}{254198.591472}
+\goldrow{kpi}{turbine}{T\_in}{460}
+\goldrow{kpi}{turbine}{T\_out}{390.703865603}
+\goldrow{kpi}{turbine}{T\_out\_isen}{390.703865603}
+\goldrow{kpi}{turbine}{W\_gen\_kW}{4}
+\goldrow{kpi}{turbine}{W\_generated}{4000}
+\goldrow{kpi}{turbine}{W\_shaft}{-4000}
+\goldrow{kpi}{turbine}{W\_shaft\_kW}{-4}
+\goldmore{11}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine04\_fully\_condensed\_refusal}{tutorials/steady/rotating/turbine04\_fully\_condensed\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSAL WITNESS: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge would be fully condensed and the unit refuses by name}
+\begin{tutnarrative}
+REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharge falls below its bubble point (357.87 K, 1.83 bar, all liquid); it used to be priced and published as dry vapour at exit 0. A turbine now refuses a fully condensed discharge by name.
+
+\end{tutnarrative}
+\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 5 kW extracted instead of 4. The discharge would be 357.87 K, 1.83 bar, below its bubble point: all liquid.}
+\tutreadme{It refuses by name: the real discharge would be fully condensed (subcooled liquid at ... K, ... bar): a turbine prices a vapour or a vapour-liquid discharge and does not model a liquid outlet ... Declare a smaller shaft work or a higher outlet pressure. Before 2026-11-28 the dry-discharge screen accepted only 0 < V/F < 1 and the same state was published as dry vapour at exit 0.}
+\tutreadme{The window between "dry" and "two-phase" is narrow for a wet fluid (turbine03: 4 kW gives V/F 0.9865; 5 kW leaves no vapour). A liquid exhaust is outside the expander model; the honest answer is a refusal, not a vapour label. A compressor whose discharge would be liquid is refused the same way (it is a pump).}
+\tutreadme{Set W\_shaft -4.0 kW (turbine03's wet expansion) or raise the outlet pressure by declaring a smaller extraction.}
+
+\clearpage
+\tutentry{turbine05\_exhaust\_moisture\_advisory}{tutorials/steady/rotating/turbine05\_exhaust\_moisture\_advisory}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Adiabatic turbine on a wet ethanol-water vapour (4.2 kW): the two-phase exhaust carries 1.2 \% liquid by mass, above the declared 1 \% moisture limit, and the run prints an erosion advisory}
+\begin{tutnarrative}
+ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The discharge (2.387 bar, 388.74 K) is two-phase, V/F = 0.9839: an exhaust moisture of 1.2 \% by mass. The case declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage erosion limit of steam turbines), so the run prints an ADVISORY; no number changes. A wet exhaust below the limit (turbine03, 1.35 \% by mole) prints none.
+
+\end{tutnarrative}
+\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 4.2 kW extracted. The discharge is 2.387 bar, 388.74 K, V/F = 0.9839: 1.2 \% liquid by mass. The operation block declares maxExhaustMoisture 0.01 (liquid mass fraction; default 0.12).}
+\tutreadme{Besides the the discharge CONDENSES ... line it prints an ADVISORY: exhaust moisture 1.2 \% above the 1.0 \% erosion limit of the last stages: real designs reheat ... or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory. Nothing is refused and no number moves; the golden rows are the discharge state.}
+\tutreadme{Condensation inside an expander is not free: liquid droplets erode the last stages, so steam turbines are held to a limit on exhaust moisture (design practice, about 12 \%). The engine announces the moisture and leaves the remedy (reheat, interstage drain, a smaller expansion) to the student. Only the advisory is new: the mixture's narrow dew-bubble window (4.0 to 4.3 kW) means this binary reaches 1.2 \% at most, hence the lowered declared limit.}
+\tutreadme{Remove maxExhaustMoisture (default 0.12): the advisory disappears. Raise W\_shaft towards 4.3 kW and watch the moisture grow until the refusal of turbine04\_fully\_condensed\_refusal.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{388.737698682}
+\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{T}{460}
+\goldrow{kpi}{turbine}{F}{0.001}
+\goldrow{kpi}{turbine}{P\_in}{800000}
+\goldrow{kpi}{turbine}{P\_out}{238735.111929}
+\goldrow{kpi}{turbine}{T\_in}{460}
+\goldrow{kpi}{turbine}{T\_out}{388.737698682}
+\goldrow{kpi}{turbine}{T\_out\_isen}{388.737698682}
+\goldrow{kpi}{turbine}{W\_gen\_kW}{4.2}
+\goldrow{kpi}{turbine}{W\_generated}{4200}
+\goldrow{kpi}{turbine}{W\_shaft}{-4200}
+\goldrow{kpi}{turbine}{W\_shaft\_kW}{-4.2}
 \goldmore{11}
 \end{tutgolden}
 

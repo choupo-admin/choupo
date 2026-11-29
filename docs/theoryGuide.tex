@@ -29985,7 +29985,78 @@ $T_{\text{isen}}$ therefore satisfies $S(T_{\text{isen}},P_{\text{out}})=S_{\tex
 (witness \code{turbine02\_n2\_isentropic\_state}).  The cheap dry-discharge
 screen (Raoult dew sum below $0.5$) is not applied under $\gamma$--$\phi$
 with a non-ideal activity model, where $\gamma\ll1$ can make a liquid exist
-although the Raoult sum says the outlet is dry.
+although the Raoult sum says the outlet is dry.  The witness of that
+branch is \code{turbine03\_wet\_expansion\_gammaphi}: an ethanol--water vapour
+(NRTL) expands to $390.70$~K, $2.542$~bar with $V/F=0.9865$; assuming a dry
+outlet there publishes $379.18$~K and $V/F=1$ with no condensation announced.
+Below the bubble point the flash returns all liquid ($V/F=0$), which is not a
+split.  The unit does not model a liquid exhaust: if the converged real or
+isentropic discharge is entirely liquid, the run refuses by name (``the
+discharge would be fully condensed'': declare a smaller shaft work or a higher
+outlet pressure; a compressor whose discharge is liquid is a pump) instead of
+pricing it as dry vapour (witness \code{turbine04\_fully\_condensed\_refusal},
+5~kW on the turbine03 feed).
+
+\paragraph{Exhaust moisture advisory.}
+A discharge that is two-phase carries a liquid \emph{mass} fraction
+$y_L=(1-\beta)\,\overline{M}_L/\overline{M}_{\text{feed}}$ (the moisture, $1-$quality
+on a mass basis), with $\beta=V/F$ from the flash above, $\overline{M}_L$ the
+mean molar mass of the liquid phase and $\overline{M}_{\text{feed}}$ that of
+the feed.  Liquid drops erode the last stages of a steam turbine, so designs
+are held to a limit on the exhaust moisture, typically about $12\,\%$ (typical
+design practice, no single citation).  The unit key \code{maxExhaustMoisture}
+(dimensionless, default $0.12$, $0<y_{\max}<1$) sets it; when $y_L>y_{\max}$
+the run prints an \emph{advisory} (``exhaust moisture $X$~\% above the $Y$~\%
+erosion limit of the last stages: real designs reheat or drain'').  It is
+announced only: it refuses nothing and changes no number, and no KPI is added.
+Witness \code{turbine05\_exhaust\_moisture\_advisory} (turbine03's feed at
+4.2~kW, $y_L=1.2$~\%, limit declared $1$~\%); turbine03 itself ($V/F=0.9865$,
+$1.3$~\% by mole) prints none.  A pure-fluid working fluid (IF97 water) is the textbook case:
+see the next paragraph and witness \code{rankine03\_wet\_exhaust}
+($y_L=12.7$~\%, the advisory fires).
+
+\paragraph{A pure-fluid discharge on the saturation plateau.}
+For a pure working fluid a state inside the dome is not named by $(T,P)$: $T=T_{sat}(P)$
+for every quality, so the search of $T$ from $S(T,P)=S_{in}$ has no root on the
+plateau and, driven by Newton, leaves the validity box of the steam tables.
+A turbine on a pure-fluid package therefore resolves both discharge states
+through the one state-inversion door (\code{flashState::specifiedFlash}):
+the isentropic state by $(P_{out},S_{in})$, whose enthalpy gives the outer
+residual $h(P_{out},S_{in})-(h_{in}+w_{real}/\eta)$ in $P_{out}$, and the real
+state by $(P_{out},h_{in}+w_{real})$.  On the plateau the door answers in closed
+form, $T=T_{sat}(P_{out})$ and $x=(h-h_f)/(h_g-h_f)$ (lever rule on the
+saturated legs); the exhaust is published two-phase at $T_{sat}$ with
+$V/F=x$ and its moisture is $1-x$ (a pure fluid: mole and mass fractions
+coincide).  A discharge with no vapour is refused by name, as above.  Other
+fluids and the compressor keep the $(T,P)$ route.  Witness
+\code{rankine03\_wet\_exhaust} (10~MPa, 773.15~K, $\eta=0.85$, 19.72~kW per
+3.6~kmol/h): $P_{out}=0.098$~bar, $x=0.8735$; steam-table hand check at 0.1~bar,
+$x=0.873$ (IAPWS-IF97).
+
+\paragraph{A unit fed a wet pure fluid prices its inlet at the carried quality.}
+The same fact bites on the \emph{inlet} of a unit.  A stream of a pure fluid
+inside the dome (a condensing turbine's exhaust, a valve's flash outlet) carries
+its vapour fraction $x$ as the state: $T=T_{sat}(P)$ for every $x$, so a flash at
+$(T,P)$ returns one side of the plateau, chosen by the last digits of $P$, and
+loses $x$.  \code{phaseChanger}, \code{heater} and \code{heatExchanger} priced
+the inlet that way, and a condenser on the exhaust above booked
+$Q=m\,h_{fg}$ (dry saturated vapour) where the stream gives up
+$Q=m\,(h_{in}-h_f)=m\,x\,h_{fg}$: $-43.11$~kW against $-37.66$~kW, an energy
+closure of $87.3\,\%=x$.  The one home for ``the quality a pure inlet carries'',
+\code{flashState::pinnedPureQuality}, now answers for a pinned stream
+\emph{and} for a produced one (\code{authoredInlet} 0: the producer's answer is
+the state), and \code{flashState::declaredInletEnthalpy} prices it by
+$h=(1-x)h_f+x\,h_g$ on the package's own surface, the rule the energy report
+applies.  An authored, unpinned inlet is still resolved at its own $(T,P,z)$.
+The carried quality is trusted only \emph{on} the saturation line, $|\ln K|$ within
+the flash's tolerance at the stream's own $(T,P)$: a produced stream off it (a
+stale quality) is dropped, announced and resolved at $(T,P)$, and a pinned one off
+it is refused by name, because no pure fluid is half vapour away from $T_{sat}(P)$.
+The refusal says why: a wet pure stream is fixed by \emph{two} variables ($P$ with $x$, or $T$ with $x$), so a stream that declares $T$, $P$ and $x$ is over-specified; the message prints $T_{sat}(P)$ with the package it comes from and the remedy (drop $T$ or drop $P$).  Witness \code{heater03\_wet\_water\_1atm\_overspecified}: $T=373.15$~K at 1~atm is not the boiling point (ITS-90: $373.124$~K, 99.97~$^\circ$C).
+Witness \code{rankine04\_wet\_condenser} (rankine03's turbine and a condenser to
+saturated liquid): $Q=-37.66$~kW, hand check $0.8735\times0.018015\times2393.5$
+$=37.66$~kW (IAPWS-IF97); heater and heat-exchanger duties on the same feed
+close to the stream's own enthalpy.
 
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}
@@ -30866,6 +30937,15 @@ air-water is exactly where they are trusted.  All four are \textbf{adiabatic}
 (the inlet $V/F$ is held along the line --- no flashing/condensing in the pipe).
 The liquid density still comes from the Rackett branch, $\sim$12\,\% low for
 water --- it biases the \emph{absolute} $\Delta P$, not the model structure.
+
+A PURE fluid with $0<V/F<1$ (wet steam) is not a mixture the inlet flash can
+split: its quality is the stream's own declaration, read through the one door
+(\code{flashState::pinnedPureQuality}), and re-flashing $(T,P)$ would return
+whichever side of the plateau the last digits of $P$ fall on.  The pipe
+therefore REFUSES a wet pure-fluid inlet by name (never a gas line with
+$V/F=1$ published from a wet feed); declare \code{phase liquid;} or
+\code{phase vapour;}, or separate the phases first
+(\file{tutorials/steady/hydraulics/pipe10\_wet\_steam\_refusal}).
 
 \begin{tutoriallink}
 \file{tutorials/steady/hydraulics/pipe02\_airwater\_twophase} --- air (N$_2$) +

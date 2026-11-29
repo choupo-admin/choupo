@@ -155,6 +155,28 @@ int Pipe::solve(const DictPtr& dict,
         //  `phase liquid;` IF97 water at 550 K was refused as an all-vapour
         //  feed or for a missing liquid viscosity according to the 1e-9 of P
         //  (review TD-03, 2026-11-13).
+        //  A PURE FLUID'S WET INLET IS REFUSED BY NAME.  A stream that pins
+        //  (or carries, from its producer) 0 < vf < 1 on a sole component IS
+        //  the state; re-flashing (T, P) would return the side the last digits
+        //  of P fall on and class it all vapour -- the gas line would then
+        //  publish vf = 1 from a 0.87 inlet (review, 2026-11-29).  The two-phase
+        //  correlations below need the phase split of a feed whose pressure
+        //  moves along the line; on a pure fluid the plateau moves with P and
+        //  this unit carries no (P, H) outlet quality, so it names the refusal.
+        if (const auto qWet = flashState::pinnedPureQuality(
+                feedDict, T, Pin, z, thermo,
+                "pipe '" + (dict->name().empty() ? type() : dict->name()) + "'"))
+        {
+            std::ostringstream m;
+            m << "pipe '" << (dict->name().empty() ? type() : dict->name())
+              << "': the inlet is wet steam / a wet pure fluid (vf=" << *qWet
+              << "): this pipe models single-phase gas or liquid lines (and"
+                 " gas-liquid mixtures of two or more components, flashed at"
+                 " the inlet).  Declare the inlet `phase liquid;` or"
+                 " `phase vapour;`, or separate the phases first (a flash"
+                 " drum) and pipe each one.";
+            throw std::runtime_error(m.str());
+        }
         const std::optional<scalar> declared =
             flashState::declaredSinglePhase(feedDict);
         std::string scDiscarded;

@@ -1,0 +1,4 @@
+units
+(
+    { name H1; type heater; in superheatedSteam; outputs ( hOut ); operation { Q -5 kW; } }
+);

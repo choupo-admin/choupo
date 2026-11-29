@@ -72,6 +72,14 @@ struct DischargeResult
     scalar vf         = 1.0;   // vapour fraction of the discharge (C493)
     int    outerIters = 0;
     bool   converged  = false;
+    //  A PURE-FLUID working fluid on an EXPANSION is resolved by the one
+    //  state-inversion door (`flashState::specifiedFlash`, pairs PS and PH),
+    //  because (T, P) does not name a state on the saturation plateau.  Then
+    //  `vf` and `s_out` are the door's (the caller must not re-derive them
+    //  from (T_out, P_out)) and `wet` says the exhaust is two-phase.
+    bool   pureFluidState = false;
+    bool   wet            = false;
+    scalar s_out          = 0.0;   // J/(mol K), real discharge (pureFluidState only)
 };
 
 //  ---- THE OUTLET IS PRICED ON THE SURFACE THE ENERGY REPORT USES (C493) -----

@@ -29,9 +29,12 @@ License
 #include "Turbine.H"
 #include "IsentropicCore.H"
 
+#include "core/Advisory.H"
+
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -112,7 +115,8 @@ int Turbine::solve(const DictPtr& dict,
     recordResidual(0.0);
 
     // ---- Diagnostics -----------------------------------------------------
-    const scalar s_out_real = rotating::outletS(thermo, T_out, P_out, y);
+    const scalar s_out_real = disc.pureFluidState
+        ? disc.s_out : rotating::outletS(thermo, T_out, P_out, y);
     const scalar dS_gen     = s_out_real - s_in;
     const scalar ratio      = P_in / P_out;            // expansion ratio
     const scalar W_gen_kW   = -W_shaft / 1000.0;        // positive: generated
@@ -157,11 +161,53 @@ int Turbine::solve(const DictPtr& dict,
     //  C493: the discharge is resolved on its equilibrium state; a dry outlet
     //  keeps vf 1 (bit for bit), a condensing one is announced and published
     //  with its vapour fraction.
-    const auto outPh = rotating::outletPhase(thermo, T_out, P_out, y);
+    auto outPh = rotating::outletPhase(thermo, T_out, P_out, y);
+    if (disc.pureFluidState)
+    {
+        //  pure fluid: the discharge state is the door's, not (T, P)'s
+        outPh = rotating::OutletPhase();
+        outPh.vf        = disc.vf;
+        outPh.condenses = disc.wet;
+        scalar mw = 0.0;
+        for (std::size_t i = 0; i < n; ++i) mw += y[i] * thermo.comp(i).MW();
+        outPh.condMW    = mw;
+    }
     out.vf   = outPh.vf;
     if (outPh.condenses)
         rotating::announceCondensing("turbine",
             dict->name().empty() ? type() : dict->name(), F, T_out, P_out, outPh);
+    //  Exhaust moisture (liquid MASS fraction, 1 - quality).  ANNOUNCED only:
+    //  an advisory above the declared erosion limit, no number changes.
+    if (outPh.condenses)
+    {
+        scalar mwMix = 0.0;
+        for (std::size_t i = 0; i < n; ++i) mwMix += y[i] * thermo.comp(i).MW();
+        const scalar moisture = mwMix > 0.0
+            ? (1.0 - outPh.vf) * outPh.condMW / mwMix : 0.0;
+        const scalar limit = operDict->lookupScalarOrDefault(
+            "maxExhaustMoisture", 0.12);
+        if (limit <= 0.0 || limit >= 1.0)
+            throw std::runtime_error(
+                "Turbine: maxExhaustMoisture must satisfy 0 < limit < 1 "
+                "(a liquid mass fraction; got " + std::to_string(limit) + ")");
+        const std::string who = dict->name().empty() ? type() : dict->name();
+        if (moisture > limit)
+        {
+            std::ostringstream m;
+            m << "exhaust moisture " << std::fixed << std::setprecision(1)
+              << 100.0 * moisture << " % above the " << 100.0 * limit
+              << " % erosion limit of the last stages: real designs reheat"
+                 " (a second heater and turbine section) or drain the"
+                 " liquid between stages; the numbers here are the ideal"
+                 " equilibrium expansion and are NOT changed by this"
+                 " advisory";
+            if (AdvisoryLog::instance().addAnnouncedOnce(
+                    "turbineMoisture:" + who, "model", "warning",
+                    "turbine '" + who + "'", m.str()))
+                std::cout << "  [turbine] '" << who << "': " << m.str()
+                          << ".\n";
+        }
+    }
     produced_.push_back(out);
 
     // ---- KPIs -----------------------------------------------------------

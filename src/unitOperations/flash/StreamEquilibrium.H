@@ -583,6 +583,130 @@ pureSaturationProximity(scalar               T,
     return sp;
 }
 
+//  Tsat(P) of the one present component by bisection on ln K (the message of
+//  a refusal only; NaN when the package gives no bracket).
+inline scalar saturationTemperature(scalar T, scalar P, const sVector& z,
+                                    const ThermoPackage& thermo)
+{
+    const scalar NaN = std::numeric_limits<scalar>::quiet_NaN();
+    std::size_t idx = 0;
+    for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
+        if (z[i] > 0.0) idx = i;
+    auto lnK = [&](scalar Tq) -> scalar
+    {
+        try
+        {
+            const sVector K = thermo.Kvec(Tq, P, z, z);
+            if (idx < K.size() && K[idx] > 0.0 && std::isfinite(K[idx]))
+                return std::log(K[idx]);
+        }
+        catch (const std::exception&) { rethrowHardRefusal(); }
+        return NaN;
+    };
+    scalar lo = 0.5 * T, hi = 2.0 * T;
+    scalar fl = lnK(lo), fh = lnK(hi);
+    if (!std::isfinite(fl) || !std::isfinite(fh) || fl * fh > 0.0) return NaN;
+    for (int it = 0; it < 80; ++it)
+    {
+        const scalar mid = 0.5 * (lo + hi), fm = lnK(mid);
+        if (!std::isfinite(fm)) return NaN;
+        if (fl * fm <= 0.0) { hi = mid; } else { lo = mid; fl = fm; }
+    }
+    return 0.5 * (lo + hi);
+}
+
+//  `%.<n>g` as a string (the refusal text of a wet pure stream).
+inline std::string fmtG(scalar v, int digits)
+{
+    char b[64];
+    std::snprintf(b, sizeof b, "%.*g", digits, v);
+    return b;
+}
+
+//  A stream dict that carries a pure two-phase state: one component, 0 < vf
+//  < 1, and either PINNED (authored) or PRODUCED (`authoredInlet` 0, absent
+//  meaning authored, as `consumerSearchApplies` reads it).  Its quality, or
+//  nothing.
+//
+//  For such a stream (T, P) sit on the saturation curve and do not fix the
+//  split; the quality IS the state (CLAUDE.md §3).  A reader that resolves
+//  the stream by a flash at (T, P, z) gets one side of the curve, chosen by
+//  the last digits of T, and loses it -- so the one home that reads an
+//  inlet's vapour fraction, `resolvedInletVaporFraction` (and
+//  `resolveStreamThermalState` beside it), asks this first, for every unit
+//  (DEV.md C37 item 1); a unit calls it directly only to PRICE its inlet at
+//  the quality.  A produced stream carries its producer's answer, which for
+//  a pure fluid inside the dome IS the state exactly as a pin is (a
+//  condensing turbine's exhaust, a valve's flash outlet).
+//
+//  THE BAND CONDITION: a carried 0 < vf < 1 means something only ON the
+//  saturation line, |ln K| <= the flash's tolerance at the stream's own
+//  (T, P) (`pureSaturationProximity`).  Off it, a PRODUCED stream's quality
+//  is stale (water at 400 K and 10 bar, Tsat 453 K, "half vapour" would be
+//  priced as a plateau state and a cooling duty would raise T by 53 K): the
+//  carried value is dropped, the old (T, P) route resolves the stream, and
+//  the drop is announced.  A PINNED stream off the line is a declaration
+//  that no pure fluid can satisfy: REFUSED by name.  Where no saturation
+//  curve exists to test (the proximity is empty) the carried quality stands.
+inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
+                                               scalar               T,
+                                               scalar               P,
+                                               const sVector&       z,
+                                               const ThermoPackage& thermo,
+                                               const std::string&   locus)
+{
+    if (!streamDict) return std::nullopt;
+    const bool pinned   =
+        streamDict->lookupScalarOrDefault("phasePinned", 0.0) > 0.5;
+    const bool produced =
+        streamDict->lookupScalarOrDefault("authoredInlet", 1.0) < 0.5;
+    if (!pinned && !produced) return std::nullopt;
+    const scalar vf = streamDict->lookupScalarOrDefault("vf", 0.0);
+    if (!(vf > 0.0 && vf < 1.0)) return std::nullopt;
+    if (!soleComponent(z)) return std::nullopt;
+    const auto sp = pureSaturationProximity(T, P, z, thermo);
+    if (!sp || std::fabs(sp->lnK) <= sp->band) return vf;
+    char buf[512];
+    if (pinned)
+    {
+        //  Tsat is not computed far from the curve (see the early return in
+        //  `pureSaturationProximity`), so the message finds it here.
+        const scalar Tsat = saturationTemperature(T, P, z, thermo);
+        std::size_t idx = 0;
+        for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
+            if (z[i] > 0.0) idx = i;
+        const std::string cname  = thermo.comp(idx).name();
+        const std::string method = thermo.pureFluidMethod(idx);
+        const std::string source = method.empty()
+            ? "the case's own K-value model" : method;
+        //  The two-variable rule: a wet pure stream is T-or-P plus vf.
+        std::string msg = "stream " + locus + " is OVER-SPECIFIED: a wet pure "
+            "stream is fixed by TWO variables (P with the vapour fraction, or "
+            "T with the vapour fraction), and it declares T, P and a vapour "
+            "fraction (vaporFraction " + fmtG(vf, 6) + ") at T = "
+            + fmtG(T, 10) + " K, P = " + fmtG(P, 10) + " Pa.  The saturation "
+            "temperature at its P is Tsat(" + fmtG(P / 1.0e5, 6) + " bar) = "
+            + fmtG(Tsat, 7) + " K (" + source + "); the declared T differs by "
+            + fmtG(T - Tsat, 3) + " K (|ln K| = "
+            + fmtG(std::fabs(sp->lnK), 3) + " > " + fmtG(sp->band, 1) + ").";
+        if (cname == "water" && std::fabs(P - 101325.0) < 1.0)
+            msg += "  100 C (373.15 K) is not the boiling point of water at "
+                   "1 atm on ITS-90: it is 99.97 C.";
+        msg += "  Remedy: drop `T` and keep `P` and `vaporFraction` (or drop "
+               "`P` and keep `T` and `vaporFraction`) in the stream's 0/ "
+               "file.";
+        throw std::runtime_error(msg);
+    }
+    std::snprintf(buf, sizeof buf,
+        "stream %s carries vf=%.6g at T=%.10g K, P=%.10g Pa, which is OFF "
+        "the saturation line (|ln K| = %.3e > %.0e): the carried quality is "
+        "not a state of this pure fluid and is dropped; the stream is "
+        "resolved at its own (T, P).",
+        locus.c_str(), vf, T, P, std::fabs(sp->lnK), sp->band);
+    AdvisoryLog::instance().add("model", "warning", locus, buf);
+    return std::nullopt;
+}
+
 //  The refusal itself, or nothing.  `name` and `file` are for the message;
 //  the caller decides WHICH streams are declarations (only an authored,
 //  unpinned inlet is: a unit's outlet or a tear seed is the engine's own
@@ -1029,7 +1153,7 @@ inline StreamThermalState resolveStreamThermalState(const DictPtr&       streamD
     //  curve (T, P) do not fix the split, so the pin is the state and there is
     //  nothing to resolve (the rule `resolvedInletVaporFraction` applies
     //  below, DEV.md C37 item 1).
-    if (const auto q = pinnedPureQuality(streamDict, z))
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus))
     {
         st.vf     = *q;
         st.origin = "declared by the stream (pure, on its saturation curve)";
@@ -1093,11 +1217,11 @@ inline scalar resolvedInletVaporFraction(const DictPtr&       streamDict,
     //  until then only heatExchanger, heater and phaseChanger asked
     //  `pinnedPureQuality` first, and every other unit got one side of the
     //  curve.
-    if (const auto q = pinnedPureQuality(streamDict, z)) return *q;
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus)) return *q;
     //  Only an AUTHORED inlet is resolved: a produced stream keeps its
     //  producer's answer (column12's mixer writes the right vf at a
     //  fictitious T), the rule the flowsheet's own surface pass applies.
-    if (streamDict->lookupScalarOrDefault("authoredInlet", 0.0) < 0.5)
+    if (streamDict->lookupScalarOrDefault("authoredInlet", 1.0) < 0.5)
         return vfCarried;
     //  A DISCARDED split (above every present Tc) leaves an UNPINNED authored
     //  stream the one fluid phase it can be, on the vapour leg -- the same
@@ -1182,6 +1306,11 @@ inline std::optional<scalar> declaredInletEnthalpy(const DictPtr&       streamDi
                                                    const std::string&   locus)
 {
     if (!streamDict) return std::nullopt;
+    //  A pure fluid INSIDE the dome, pinned or produced (a wet turbine
+    //  exhaust): its quality is the state, priced at that quality, never by
+    //  a (T, P) flash that names one side of the plateau.
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus))
+        return thermo.H_stream_formation(T, P, *q, z);
     if (streamDict->lookupScalarOrDefault("phasePinned", 0.0) < 0.5)
         return std::nullopt;
     //  `resolveStreamThermalState` is the one reading of a pinned dict: a
