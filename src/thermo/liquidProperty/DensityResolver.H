@@ -81,6 +81,24 @@ DensityResolution resolveDensity(const ThermoPackage& thermo, const sVector& x);
 //  The method object of a resolution, bound to `thermo`.
 std::shared_ptr<const DensityMethod> build(const DensityResolution& r, const ThermoPackage& thermo);
 
+//  ONE COMPONENT'S OWN LIQUID VOLUME, RESOLVED AND BUILT ONCE (performance
+//  only; the answer is the one resolveDensity + build give).  The liquid
+//  enthalpy's pressure leg asks for it per component, per stage, per
+//  residual, and building the method (resolver lock, factory, strings) on
+//  every call was three quarters of a full-MESH column's run.  The object is
+//  kept PER CALLING THREAD (thread_local: no lock, and no method object is
+//  ever shared between threads), under the package's address AND serial (a
+//  move carries the serial to a new address; a package built where another
+//  died has a new serial) and the run's generation (a new run resolves
+//  again, as resolveDensity does).  A failed resolution is not kept: it
+//  throws as resolveDensity throws.
+struct BoundDensity
+{
+    DensityResolution                    resolution;
+    std::shared_ptr<const DensityMethod> method;
+};
+std::shared_ptr<const BoundDensity> boundPureDensity(const ThermoPackage& thermo, std::size_t i);
+
 //  "{ethanol, NaCl, water}" and "ethanol-NaCl-water": the set's names,
 //  sorted case-insensitively (the solution records' file names).
 std::string setDisplayName(const ThermoPackage& thermo, const std::vector<std::size_t>& set);

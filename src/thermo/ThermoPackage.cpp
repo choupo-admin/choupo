@@ -4203,8 +4203,10 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
 
     sVector e(n(), 0.0);
     e[i] = 1.0;
-    liquidProperty::DensityResolution res;
-    try { res = liquidProperty::resolveDensity(*this, e); }
+    //  Resolved and built ONCE per component and thread (liquidProperty::boundPureDensity):
+    //  the same resolution and the same method as before, no longer rebuilt on every call.
+    std::shared_ptr<const liquidProperty::BoundDensity> bound;
+    try { bound = liquidProperty::boundPureDensity(*this, i); }
     catch (const std::exception& ex)
     {
         //  No liquid volume: no term, for good -- but SAID, never swallowed (a probe that had not
@@ -4213,7 +4215,8 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
         leg.unpricedWhy = std::string("no liquid volume could be resolved: ") + ex.what();
         return leg;
     }
-    const auto method = liquidProperty::build(res, *this);
+    const liquidProperty::DensityResolution& res = bound->resolution;
+    const auto& method = bound->method;
     const scalar M = c.MW() * 1.0e-3;                       // kg/mol
 
     //  A FLUID WITH A REFERENCE EQUATION (or a case's own pure-fluid selection): at
