@@ -3286,6 +3286,7 @@ int Flowsheet::solve(const DictPtr& dict,
         for (const auto& [nm, s] : streams_)
         {
             if (isPinnedInlet(nm, s))
+            {
                 if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                         nm, "0/" + statePathOf(nm), s, thermo))
                 {
@@ -3298,6 +3299,7 @@ int Flowsheet::solve(const DictPtr& dict,
                     contradicted.push_back(*opp);
                     refusedGlobally.insert(nm);
                 }
+            }
             if (!isCandidate(nm, s)) continue;
             if (auto why = flashState::undeterminedSaturationRefusal(
                     nm, "0/" + statePathOf(nm), s.T, s.P, s.z, thermo))
