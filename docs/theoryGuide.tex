@@ -30610,8 +30610,31 @@ split.  The unit does not model a liquid exhaust: if the converged real or
 isentropic discharge is entirely liquid, the run refuses by name (``the
 discharge would be fully condensed'': declare a smaller shaft work or a higher
 outlet pressure; a compressor whose discharge is liquid is a pump) instead of
-pricing it as dry vapour (witness \code{turbine04\_fully\_condensed\_refusal},
-5~kW on the turbine03 feed).
+pricing it as dry vapour.  The second law keeps that guard from firing for an
+expansion of a vapour: a liquid cannot carry the inlet's entropy, and
+$\eta<1$ only leaves a hotter, drier exhaust (witness
+\code{turbine04\_wet\_expansion\_deeper}: 5~kW on the turbine03 feed gives
+$1.849$~bar, $380.95$~K, $V/F=0.9736$).
+
+\paragraph{A mixture expansion goes through the (P,S)/(P,H) door.}
+A turbine on a mixture finds its isentropic state at $(P_\text{out},S_\text{in})$
+and its real state at $(P_\text{out},H_\text{out})$ through the same
+state-inversion door as a pure fluid (\code{flashState::specifiedFlash}, pairs
+PS and PH, tolerances $10^{-10}$~J/(mol\,K) and $10^{-9}$~J/mol, the outer match
+on $P_\text{out}$ to $10^{-9}$~J/mol), not by a Newton iteration on $T$ with
+$S(T,P)=S_\text{in}$.  At fixed $P$ the entropy of a mixture has a kink at its
+dew point: measured slope about $0.15$~J/(mol\,K) per K on the dry side and
+$21$ to $29$ per K in the $0.02$~K sliver of two-phase states just below it
+($V/F$ from $1$ to $0.98$), where the root lies when the discharge lands there.
+A central difference of $\pm0.5$~K straddles the kink and returns about half the
+local slope, so the Newton step overshoots to the mirror point and 2-cycles to
+its iteration limit (\code{turbine06\_mixture\_near\_dew}, 420~K, 6~bar:
+discharge $417.53$~K, $5.526$~bar, $V/F=0.9971$; \code{turbine07\_mixture\_near\_dew\_low\_p},
+369~K, 1.2~bar).  The same defect made the old ``fully condensed'' refusal fire
+at 4.5~kW on the turbine03 feed: it was not physics.  A single-component fluid
+and a compressor (a dry, smooth region) keep the $T(S)$, $T(H)$ searches.  The
+door's limit is $|\dot S_\text{gen}|\approx10^{-8}$~J/(mol\,K) on a two-phase
+isentropic discharge (the temperature is resolved to about $10^{-9}$~K).
 
 \paragraph{Exhaust moisture advisory.}
 A discharge that is two-phase carries a liquid \emph{mass} fraction

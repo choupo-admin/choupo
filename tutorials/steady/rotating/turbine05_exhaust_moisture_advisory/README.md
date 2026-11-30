@@ -25,5 +25,5 @@ means this binary reaches 1.2 % at most, hence the lowered declared limit.
 ## What to try
 
 Remove `maxExhaustMoisture` (default 0.12): the advisory disappears.  Raise
-`W_shaft` towards 4.3 kW and watch the moisture grow until the refusal of
-`turbine04_fully_condensed_refusal`.
+`W_shaft` and watch the moisture grow (`turbine04_wet_expansion_deeper` is the
+same feed at 5 kW, V/F 0.9736).

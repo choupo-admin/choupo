@@ -7909,7 +7909,7 @@ feed      M1 mixer     recycle1 (hot)                              recycle2 (col
 \goldrow{stream}{toFlash}{F}{0.000389123866717}
 \goldrow{stream}{warmCW}{F}{0.0166666666667}
 \goldrow{kpi}{F1}{F\_alpha}{1.79702369432e-05}
-\goldmore{98}
+\goldmore{102}
 \end{tutgolden}
 
 \clearpage
@@ -15193,7 +15193,7 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \end{tutnarrative}
 \tutreadme{An adiabatic turbine (eta 1) takes 0.001 kmol/s of an ethanol (0.3) / water (0.7) vapour at 460 K and 8 bar, on a gamma-phi package (NRTL liquid, ideal-gas vapour), and extracts 4 kW. The isentropic discharge is 2.542 bar, 390.70 K and it lies inside the two-phase region: V/F = 0.9865, condensate 2.60e-4 kg/s. The run announces the discharge CONDENSES .... Figures are the case's expected rows.}
 \tutreadme{The discharge state of a rotating machine is priced on its equilibrium phases (outletSplit in src/unitOperations/rotating/IsentropicCore.cpp). Under a non-ideal activity model the cheap dry-vapour screen (a Raoult dew sum) is not applied and the flash is run. This case is the witness of that branch: the feed is a vapour and the isentropic outlet condenses. Assuming a dry outlet here would publish T\_out = 379.18 K, V/F = 1.000, no announcement, a vapour 11.5 K colder, the 4 kW taken with no latent heat released (checked by sabotage on 2026-11-28).}
-\tutreadme{1. The outlet of an expander is a question for the flash, not a vapour by assumption: a wet working fluid (water-rich) leaves the turbine two-phase. 2. The isentropic root S(T, P\_out) = S\_in is taken on the equilibrium surface; dS\_gen is zero to round-off. 3. The window is narrow. At 3 kW the outlet is dry-side (V/F 0.9992, 400.64 K); at 5 kW the outlet would be a subcooled liquid and the turbine refuses it by name (turbine04\_fully\_condensed\_refusal).}
+\tutreadme{1. The outlet of an expander is a question for the flash, not a vapour by assumption: a wet working fluid (water-rich) leaves the turbine two-phase. 2. The isentropic root S(T, P\_out) = S\_in is taken on the equilibrium surface; dS\_gen is zero to round-off. 3. The outlet stays two-phase as the shaft work grows: at 3 kW it is dry-side (V/F 0.9992, 400.64 K), at 4 kW V/F 0.9865, at 5 kW V/F 0.9736 (380.95 K, 1.849 bar; turbine04\_wet\_expansion\_deeper), at 8 kW V/F 0.9345. An isentropic expansion of a vapour cannot end as a liquid: a liquid cannot carry the inlet's entropy (the second law).}
 \tutreadme{Change W\_shaft between -3 and -5 kW and watch V/F fall; set eta below 1 and the real outlet is hotter than the isentropic one, so less liquid forms.}
 \begin{tutgolden}
 \goldrow{stream}{exhaust}{F}{0.001}
@@ -15214,7 +15214,7 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \end{tutgolden}
 
 \clearpage
-\tutentry{turbine04\_fully\_condensed\_refusal}{tutorials/steady/rotating/turbine04\_fully\_condensed\_refusal}
+\tutentry{turbine04\_wet\_expansion\_deeper}{tutorials/steady/rotating/turbine04\_wet\_expansion\_deeper}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
@@ -15222,15 +15222,32 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
   \draw[->] ($(turbine.east)+(0,0.00)$) -- ($(turbine.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{REFUSAL WITNESS: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge would be fully condensed and the unit refuses by name}
+\tutwhat{Witness: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge stays two-phase (the old fully-condensed refusal here was the T(S) Newton defect)}
 \begin{tutnarrative}
-REFUSAL WITNESS: turbine03's feed with 5 kW extracted instead of 4. The discharge falls below its bubble point (1.83 bar, all liquid); it used to be priced and published as dry vapour at exit 0. A turbine now refuses a fully condensed discharge by name.
+turbine03's feed with 5 kW extracted instead of 4: the discharge stays two-phase, found by the one state-inversion door (P, S) / (P, H). This case used to be a refusal witness; its "fully condensed" liquid was the T(S) Newton's defect, not physics (see the README).
 
 \end{tutnarrative}
-\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 5 kW extracted instead of 4. The discharge would be 357.87 K, 1.83 bar, below its bubble point: all liquid.}
-\tutreadme{It refuses by name: the real discharge would be fully condensed (subcooled liquid at ... K, ... bar): a turbine prices a vapour or a vapour-liquid discharge and does not model a liquid outlet ... Declare a smaller shaft work or a higher outlet pressure. Before 2026-11-28 the dry-discharge screen accepted only 0 < V/F < 1 and the same state was published as dry vapour at exit 0.}
-\tutreadme{The window between "dry" and "two-phase" is narrow for a wet fluid (turbine03: 4 kW gives V/F 0.9865; 5 kW leaves no vapour). A liquid exhaust is outside the expander model; the honest answer is a refusal, not a vapour label. A compressor whose discharge would be liquid is refused the same way (it is a pump).}
-\tutreadme{Set W\_shaft -4.0 kW (turbine03's wet expansion) or raise the outlet pressure by declaring a smaller extraction.}
+\tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 5 kW extracted, eta 1. The discharge is 1.849 bar, 380.95 K, V/F = 0.9736 (5.1e-4 kg/s of condensate), dS\_gen zero to the door's tolerance.}
+\tutreadme{An expansion takes its isentropic state at (P\_out, S\_in) and its real state at (P\_out, H\_out) through the one state-inversion door (flashState::specifiedFlash, pairs PS and PH), the same door a pure-fluid steam turbine uses. Measured on this feed (eta 1): W\_shaft 4.5 kW gives V/F 0.9800 (385.80 K, 2.171 bar), 4.8 kW 0.9762, 5 kW 0.9736, 6 kW 0.9606 (371.39 K, 1.328 bar), 8 kW 0.9345 (352.83 K, 0.658 bar).}
+\tutreadme{This case used to be a refusal witness: the old run said the 5 kW discharge was a subcooled liquid at 357.87 K and 1.83 bar. That state cannot exist: at eta 1 the discharge is isentropic, and a liquid at 358 K cannot carry the entropy of a vapour at 460 K and 8 bar. The old inner Newton on S(T) crossed the dew point, where dS/dT jumps from about 0.15 to about 20 J/(mol K) per K (a kink), converged to nothing and the outer search followed it; the "refusal" was that defect (it also refused at 4.5 kW). By the second law no admissible expansion of a vapour (eta <= 1) ends fully liquid: a lower eta only leaves a hotter, drier exhaust. The refusal for a fully condensed discharge stays in the code as a guard (refuseFullyCondensed); no tutorial reaches it.}
+\tutreadme{Raise W\_shaft and watch V/F fall; set eta below 1 and the real exhaust is hotter than the isentropic one. See turbine06\_mixture\_near\_dew for the other face of the same defect.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{380.953738401}
+\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{T}{460}
+\goldrow{kpi}{turbine}{F}{0.001}
+\goldrow{kpi}{turbine}{P\_in}{800000}
+\goldrow{kpi}{turbine}{P\_out}{184858.638895}
+\goldrow{kpi}{turbine}{T\_in}{460}
+\goldrow{kpi}{turbine}{T\_out}{380.953738401}
+\goldrow{kpi}{turbine}{T\_out\_isen}{380.953738401}
+\goldrow{kpi}{turbine}{W\_gen\_kW}{5}
+\goldrow{kpi}{turbine}{W\_generated}{5000}
+\goldrow{kpi}{turbine}{W\_shaft}{-5000}
+\goldrow{kpi}{turbine}{W\_shaft\_kW}{-5}
+\goldmore{11}
+\end{tutgolden}
 
 \clearpage
 \tutentry{turbine05\_exhaust\_moisture\_advisory}{tutorials/steady/rotating/turbine05\_exhaust\_moisture\_advisory}
@@ -15249,7 +15266,7 @@ ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The disch
 \tutreadme{The feed of turbine03\_wet\_expansion\_gammaphi (ethanol 0.3 / water 0.7 vapour, 460 K, 8 bar, NRTL gamma-phi) with 4.2 kW extracted. The discharge is 2.387 bar, 388.74 K, V/F = 0.9839: 1.2 \% liquid by mass. The operation block declares maxExhaustMoisture 0.01 (liquid mass fraction; default 0.12).}
 \tutreadme{Besides the the discharge CONDENSES ... line it prints an ADVISORY: exhaust moisture 1.2 \% above the 1.0 \% erosion limit of the last stages: real designs reheat ... or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory. Nothing is refused and no number moves; the golden rows are the discharge state.}
 \tutreadme{Condensation inside an expander is not free: liquid droplets erode the last stages, so steam turbines are held to a limit on exhaust moisture (design practice, about 12 \%). The engine announces the moisture and leaves the remedy (reheat, interstage drain, a smaller expansion) to the student. Only the advisory is new: the mixture's narrow dew-bubble window (4.0 to 4.3 kW) means this binary reaches 1.2 \% at most, hence the lowered declared limit.}
-\tutreadme{Remove maxExhaustMoisture (default 0.12): the advisory disappears. Raise W\_shaft towards 4.3 kW and watch the moisture grow until the refusal of turbine04\_fully\_condensed\_refusal.}
+\tutreadme{Remove maxExhaustMoisture (default 0.12): the advisory disappears. Raise W\_shaft and watch the moisture grow (turbine04\_wet\_expansion\_deeper is the same feed at 5 kW, V/F 0.9736).}
 \begin{tutgolden}
 \goldrow{stream}{exhaust}{F}{0.001}
 \goldrow{stream}{exhaust}{T}{388.737698682}
@@ -15266,6 +15283,92 @@ ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The disch
 \goldrow{kpi}{turbine}{W\_shaft}{-4200}
 \goldrow{kpi}{turbine}{W\_shaft\_kW}{-4.2}
 \goldmore{11}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine06\_mixture\_near\_dew}{tutorials/steady/rotating/turbine06\_mixture\_near\_dew}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flash) at (2.9,-0.0) {\textbf{flash}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (turbine) -- (flash) node[midway, above, font=\tiny] {expanded};
+  \draw[->] ($(flash.east)+(0,-0.17)$) -- ($(flash.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flash.east)+(0,0.17)$) -- ($(flash.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Per-unit thermo: turbine SRK (real gas) $\to$ flash NRTL (non-ideal liquid)}
+\begin{tutnarrative}
+Demonstrates PER-UNIT thermo models: the global package (Raoult) is the default, but each unit can select a NAMED VARIANT of the property dictionary (`thermo <name>;`, declared under `variants \{\}` in constant/thermoPhysPropDict) that replaces the model it cares about. Components stay global.
+
+turbine $\to$ equationOfState SRK (real-gas expansion, high P) flash $\to$ activityModel NRTL (non-ideal ethanol/water liquid)
+
+Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flash (NRTL + idealGas) is re-interpreted by a different model -- a small thermodynamic inconsistency at the boundary. Real practice keeps one consistent method per section; mixing is an advanced, deliberate act.
+
+\end{tutnarrative}
+\tutreadme{perUnitThermo01\_srk\_nrtl's ethanol/water vapour (25 + 25 kmol/h, phase gas) at 420 K, 6 bar, 3 kW extracted, eta 0.80, SRK in the turbine. The discharge is 417.53 K, 5.526 bar, V/F = 0.9971: two-phase, a hair below the dew point.}
+\tutreadme{The expansion takes its states through the (P, S) / (P, H) door. The turbine announces that the discharge condenses (V/F 0.9971) and publishes the outlet as a two-phase stream.}
+\tutreadme{Before, this case stopped with inner Newton on T(S) did not converge. At a fixed pressure S(T) of a mixture has a kink at its dew point: the slope is about 0.15 J/(mol K) per K on the dry side and 21 to 29 J/(mol K) per K in the 0.02 K sliver of two-phase states just below it, where the root lies. A central difference of +-0.5 K straddles the kink and returns about half the local slope, so a Newton step overshoots to the mirror point and 2-cycles until its iteration limit. A Newton method needs a derivative that describes the function where the root is; a function with a kink does not have one. The door solves the state itself and never differentiates across the kink.}
+\tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
+\begin{tutgolden}
+\goldrow{stream}{expanded}{F}{0.0138888888889}
+\goldrow{stream}{expanded}{T}{417.528931263}
+\goldrow{stream}{feed}{F}{0.0138888888889}
+\goldrow{stream}{feed}{T}{420}
+\goldrow{stream}{liquid}{F}{0.00946427990105}
+\goldrow{stream}{liquid}{T}{353}
+\goldrow{stream}{vapor}{F}{0.00442460898784}
+\goldrow{stream}{vapor}{T}{353}
+\goldrow{kpi}{flash}{F\_alpha}{0.00946427990105}
+\goldrow{kpi}{flash}{F\_beta}{0.00442460898784}
+\goldrow{kpi}{flash}{F\_in}{0.0138888888889}
+\goldrow{kpi}{flash}{K\_ethanol}{1.45034938624}
+\goldrow{kpi}{flash}{K\_water}{0.650061126047}
+\goldrow{kpi}{flash}{P}{100000}
+\goldmore{37}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine07\_mixture\_near\_dew\_low\_p}{tutorials/steady/rotating/turbine07\_mixture\_near\_dew\_low\_p}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (turbine) at (0.0,-0.0) {\textbf{turbine}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (flash) at (2.9,-0.0) {\textbf{flash}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(turbine.west)+(-1.05,0.00)$) -- ($(turbine.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (turbine) -- (flash) node[midway, above, font=\tiny] {expanded};
+  \draw[->] ($(flash.east)+(0,-0.17)$) -- ($(flash.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(flash.east)+(0,0.17)$) -- ($(flash.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Per-unit thermo: turbine SRK (real gas) $\to$ flash NRTL (non-ideal liquid)}
+\begin{tutnarrative}
+Demonstrates PER-UNIT thermo models: the global package (Raoult) is the default, but each unit can select a NAMED VARIANT of the property dictionary (`thermo <name>;`, declared under `variants \{\}` in constant/thermoPhysPropDict) that replaces the model it cares about. Components stay global.
+
+turbine $\to$ equationOfState SRK (real-gas expansion, high P) flash $\to$ activityModel NRTL (non-ideal ethanol/water liquid)
+
+Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flash (NRTL + idealGas) is re-interpreted by a different model -- a small thermodynamic inconsistency at the boundary. Real practice keeps one consistent method per section; mixing is an advanced, deliberate act.
+
+\end{tutnarrative}
+\tutreadme{perUnitThermo01\_srk\_nrtl's ethanol/water vapour (25 + 25 kmol/h, phase gas) at 369 K, 1.2 bar, 3 kW extracted, eta 0.80, SRK in the turbine. The discharge is 366.44 K, 1.097 bar, V/F = 0.9979: two-phase, a hair below the dew point.}
+\tutreadme{The expansion takes its states through the (P, S) / (P, H) door. The turbine announces that the discharge condenses (V/F 0.9979) and publishes the outlet as a two-phase stream.}
+\tutreadme{Before, this case stopped with inner Newton on T(S) did not converge. At a fixed pressure S(T) of a mixture has a kink at its dew point: the slope is about 0.15 J/(mol K) per K on the dry side and 21 to 29 J/(mol K) per K in the 0.02 K sliver of two-phase states just below it, where the root lies. A central difference of +-0.5 K straddles the kink and returns about half the local slope, so a Newton step overshoots to the mirror point and 2-cycles until its iteration limit. A Newton method needs a derivative that describes the function where the root is; a function with a kink does not have one. The door solves the state itself and never differentiates across the kink.}
+\tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
+\begin{tutgolden}
+\goldrow{stream}{expanded}{F}{0.0138888888889}
+\goldrow{stream}{expanded}{T}{366.44141541}
+\goldrow{stream}{feed}{F}{0.0138888888889}
+\goldrow{stream}{feed}{T}{369}
+\goldrow{stream}{liquid}{F}{0.00946427990105}
+\goldrow{stream}{liquid}{T}{353}
+\goldrow{stream}{vapor}{F}{0.00442460898784}
+\goldrow{stream}{vapor}{T}{353}
+\goldrow{kpi}{flash}{F\_alpha}{0.00946427990105}
+\goldrow{kpi}{flash}{F\_beta}{0.00442460898784}
+\goldrow{kpi}{flash}{F\_in}{0.0138888888889}
+\goldrow{kpi}{flash}{K\_ethanol}{1.45034938624}
+\goldrow{kpi}{flash}{K\_water}{0.650061126047}
+\goldrow{kpi}{flash}{P}{100000}
+\goldmore{37}
 \end{tutgolden}
 
 \subsection{separation}
@@ -16346,8 +16449,8 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{K\_ethanol}{1.45034938624}
 \goldrow{kpi}{flash}{K\_water}{0.650061126047}
 \goldrow{kpi}{flash}{P}{100000}
-\goldrow{kpi}{flash}{Q}{-451005.163167}
-\goldrow{kpi}{flash}{Q\_kW}{-451.005163167}
+\goldrow{kpi}{flash}{Q}{-451004.897718}
+\goldrow{kpi}{flash}{Q\_kW}{-451.004897718}
 \goldrow{kpi}{flash}{T}{353}
 \goldrow{kpi}{flash}{V\_over\_F}{0.318571847124}
 \goldmore{37}

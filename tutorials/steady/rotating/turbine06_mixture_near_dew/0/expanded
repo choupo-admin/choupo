@@ -6,7 +6,15 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-application   choupoSolve;
-description "REFUSAL WITNESS: an adiabatic turbine on a wet ethanol-water vapour asked for 5 kW; the discharge would be fully condensed and the unit refuses by name";
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
+     componentMolarFlows is the OVERALL material (all phases); a phases{} block, when present,
+     is a decomposition that sums back to it exactly. ---*/
 
-verbosity     3;
+componentMolarFlows
+{
+    ethanol    25 kmol/h;
+    water    25 kmol/h;
+}
+
+T               425.7965334 K;
+P               553956.9725 Pa;

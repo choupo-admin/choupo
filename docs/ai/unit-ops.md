@@ -1160,6 +1160,7 @@ A two-phase discharge whose liquid MASS fraction (moisture) exceeds
 `operation { maxExhaustMoisture 0.12; }` (dimensionless, default 0.12, the
 usual last-stage erosion limit) prints an ADVISORY once; it changes no number
 and adds no KPI (witness `turbine05_exhaust_moisture_advisory`).
+A turbine on a MIXTURE finds both discharge states through the same door (PS, PH), never a Newton on T(S): S(T) has a kink at the dew point and the root can sit in its two-phase sliver (witnesses `turbine06_mixture_near_dew`, `turbine07_mixture_near_dew_low_p`, `turbine04_wet_expansion_deeper`); a single component and a compressor keep the T search.
 A turbine on a PURE-FLUID package (IF97 water) finds its discharge by the state-inversion door
 (`flashState::specifiedFlash`, pairs PS then PH), so a wet exhaust inside the dome is exact
 (T = Tsat, vf by the lever rule); witness `rankine03_wet_exhaust` (quality 0.8735).

@@ -313,6 +313,24 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
         pureDoor = thermo.hasPureFluid(dom)
                 && ThermoPackage::isEffectivelyPure(y, dom);
     }
+    //  EVERY EXPANSION (pure or mixture) takes its isentropic and real states
+    //  through the same door.  On a mixture, S(T) at fixed P has a kink at the
+    //  dew point (measured: 21 against 0.15 J/(mol K) per K) and the root can
+    //  sit in the sliver of two-phase states just below it, where a Newton on
+    //  T with a central difference straddling the kink 2-cycles to its limit.
+    //  The door never differentiates across it.  A compressor is dry and
+    //  smooth: it keeps the T(S) and T(H) searches.
+    //  A single-component fluid that is not a pure-fluid package keeps its
+    //  (T, P) search: smooth, no two-phase sliver, and the door would price it
+    //  on another surface.
+    bool singleComponent = false;
+    {
+        std::size_t dom1 = 0;
+        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom1]) dom1 = i;
+        singleComponent = ThermoPackage::isEffectivelyPure(y, dom1);
+    }
+    const bool mixDoor = expansion && !singleComponent;
+    const bool door    = pureDoor || mixDoor;
     auto doorState = [&](flashState::SpecPair pair, scalar P_out, scalar target,
                          scalar seedT)
     {
@@ -321,12 +339,23 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
         spec.P      = P_out;
         spec.target = target;
         spec.seed   = seedT;
+        if (mixDoor)
+        {
+            //  A mixture's isentropic machine must close S_out = S_in to far
+            //  below the report's digits: the door's own tolerance argument,
+            //  tightened (PH in J/mol, PS in J/(mol K)).
+            spec.controls = flashState::FlashSpecification::defaultControls(pair);
+            spec.controls.tolerance = (pair == flashState::SpecPair::PH)
+                                    ? 1.0e-9 : 1.0e-10;
+            spec.controls.maxIter   = 200;
+            spec.controlsDeclared   = true;
+        }
         return flashState::specifiedFlash(thermo, y, spec, 0,
                                           /*wantS=*/true);
     };
 
     auto outerResidual = [&](scalar P_out) {
-        if (pureDoor)
+        if (door)
         {
             const auto st = doorState(flashState::SpecPair::PS, P_out, s_in,
                                       T_isen_warm);
@@ -343,7 +372,10 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     };
 
     solver::NROptions oo;
-    oo.tolerance = 1.0;            // J/mol
+    //  The door answers to ~1e-9, so a mixture expansion is matched to 1e-6
+    //  J/mol: an isentropic machine then reports dS_gen ~ 0, not the 0.2 J/mol
+    //  (4e-4 J/(mol K)) the coarse stop could leave.  A pure fluid keeps 1.
+    oo.tolerance = mixDoor ? 1.0e-9 : 1.0;   // J/mol
     oo.maxIter   = 60;
     oo.bracket   = true;
     if (expansion)
@@ -383,6 +415,25 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     if (!r.converged) return res;     // converged stays false
 
     res.P_out      = r.x;
+    if (mixDoor)
+    {
+        //  A mixture: the states come from the door, the published stream is
+        //  re-priced by the caller on (T, P, y) as before.
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        res.T_out_isen = iso.T;
+        res.T_out      = rl.T;
+        if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out, res.P_out, "real");
+        if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out_isen, res.P_out,
+                                 "isentropic");
+        res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
+        res.converged  = true;
+        return res;
+    }
     if (pureDoor)
     {
         const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,

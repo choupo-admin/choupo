@@ -1,8 +1,9 @@
 /*---------------------------------------------------------------------------*\
-  turbine04_fully_condensed_refusal -- REFUSAL WITNESS: turbine03's feed with
-  5 kW extracted instead of 4.  The discharge falls below its bubble point
-  (1.83 bar, all liquid); it used to be priced and published as dry
-  vapour at exit 0.  A turbine now refuses a fully condensed discharge by name.
+  turbine04_wet_expansion_deeper -- turbine03's feed with 5 kW extracted
+  instead of 4: the discharge stays two-phase, found by the one
+  state-inversion door (P, S) / (P, H).  This case used to be a refusal
+  witness; its "fully condensed" liquid was the T(S) Newton's defect, not
+  physics (see the README).
 \*---------------------------------------------------------------------------*/
 units
 (

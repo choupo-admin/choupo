@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1989,
+  "cases": 1991,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -30991,7 +30991,7 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/rotating/turbine04_fully_condensed_refusal": {
+  "tutorials/steady/rotating/turbine04_wet_expansion_deeper": {
    "application": "choupoSolve",
    "unitTypes": [
     "turbine"
@@ -31003,7 +31003,7 @@
     ]
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory": {
    "application": "choupoSolve",
@@ -31014,6 +31014,38 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine06_mixture_near_dew": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash",
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash",
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "ideal"
     ]
    },
    "roles": [],
@@ -33805,8 +33837,10 @@
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine04_wet_expansion_deeper",
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
+    "tutorials/steady/rotating/turbine06_mixture_near_dew",
+    "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -34453,6 +34487,8 @@
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
     "tutorials/steady/reactors/chlorophenol01_chlorination",
+    "tutorials/steady/rotating/turbine06_mixture_near_dew",
+    "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/thermo/basis01_two_unit_chain",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
@@ -34735,8 +34771,10 @@
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine04_wet_expansion_deeper",
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
+    "tutorials/steady/rotating/turbine06_mixture_near_dew",
+    "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -35658,8 +35696,10 @@
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
-    "tutorials/steady/rotating/turbine04_fully_condensed_refusal",
+    "tutorials/steady/rotating/turbine04_wet_expansion_deeper",
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
+    "tutorials/steady/rotating/turbine06_mixture_near_dew",
+    "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
@@ -37455,6 +37495,8 @@
     "tutorials/steady/rotating/pump04_manufacturer_curve",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
+    "tutorials/steady/rotating/turbine06_mixture_near_dew",
+    "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
