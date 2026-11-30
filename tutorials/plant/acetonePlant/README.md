@@ -1,4 +1,4 @@
-# acetonePlant — a published process, closed, and its error accounted for
+# acetonePlant — a published process: mass closed, first law open and located
 
 Acetone from 2-propanol: the flowsheet of W. L. Luyben, *Design and Control of
 the Acetone Process via Dehydrogenation of 2-Propanol*, Ind. Eng. Chem. Res.
@@ -88,12 +88,14 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    instead of physics.  The golden confirms the spec was met —
    `C1 recovery_acetone 0.96999999255`<!--golden: kpi C1 recovery_acetone--> — in three outer searches.  C2 keeps
    his rate, because its feed is not starved the same way.
-6. **The plant still closes.**  Global mass closure at 100 %, and the
-   plant-boundary first law pinned at `H_feeds_kW` **−5862.46655892**<!--golden: boundary global H_feeds_kW *-1-->,
+6. **Mass closes; the first law is open, and the opening is located in the
+   absorber.**  Global mass closure at 100 %.  The plant-boundary first law
+   is NOT closed: it is pinned at `H_feeds_kW` **−5862.46655892**<!--golden: boundary global H_feeds_kW *-1-->,
    `Q_boundary_kW` **637.155201228**<!--golden: boundary global Q_boundary_kW-->, `H_products_kW` **−5236.4722309**<!--golden: boundary global H_products_kW *-1-->, a
-   residual of **11.1608732067 kW**<!--golden: boundary global residual_kW--> (6.57 kW in the earlier state of this page; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  A disagreement with a paper and a
-   violation of conservation are different things, and this case is careful to
-   be only the first.
+   residual of **11.1608732067 kW**<!--golden: boundary global residual_kW--> (6.57 kW in the earlier state of this page; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  The residual is 0.23 % of a 4800 kW denominator and belongs to the
+   absorber (item 2 above).  A disagreement with a paper and a violation of
+   conservation are different things; this case closes mass and says where
+   its energy residual lives.
 
 ## What to try
 

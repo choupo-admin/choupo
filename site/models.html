@@ -69,9 +69,9 @@
 
 <header class="head"><div class="wrap">
   <p class="eyebrow">Model catalogue</p>
-  <h1>Every model, counted from the release.</h1>
-  <p class="sub">The implemented thermodynamic, phase-equilibrium, unit-operation, solver and databank models in Choupo — with implementation status, engine and source location. Roadmap items are not listed. Generated from the published tree, not written by hand.</p>
-  <p class="meta"><span data-inv="release">Choupo-2608</span> · <span id="totalCount">…</span> catalogued entries</p>
+  <h1>Every model on the development line.</h1>
+  <p class="sub">The implemented thermodynamic, phase-equilibrium, unit-operation, solver and databank models in Choupo — with implementation status, engine and source location. Roadmap items are not listed. Hand-curated from the development line and checked against the tree on every run; entries newer than the latest release say so.</p>
+  <p class="meta">development line, latest release <span data-inv="release">Choupo-2608</span> · <span id="totalCount">…</span> catalogued entries</p>
 </div></header>
 
 <div class="controls"><div class="wrap">
@@ -117,7 +117,7 @@
       + '<td><span class="pill impl">'+esc(status)+'</span></td>'
       + '<td>'+esc(phases)+'</td>'
       + '<td>'+esc(engine)+'</td>'
-      + '<td class="src">'+ghSrc(entry.source)+'</td>'
+      + '<td class="src">'+ghSrc(entry.source)+(entry.since==="dev"?'<br><span class="key">development line</span>':'')+'</td>'
       + '<td class="tut">'+tut+'</td>'
       + '</tr>';
   }

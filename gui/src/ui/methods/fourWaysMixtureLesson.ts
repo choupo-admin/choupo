@@ -115,7 +115,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "Nothing at all, not even Psat; it can produce any azeotrope",
     ],
     correct: 0,
-    feedback: "The ideal rung is the honest floor: it knows each pure component’s vapour pressure and nothing else.  Since an azeotrope is a consequence of non-ideal mixing, a model with γ = 1 cannot make one, and its card quotes it off the bubble curve by 5.35 K on average (step 2).",
+    feedback: "The ideal rung is the honest floor: it knows each pure component’s vapour pressure and nothing else.  Since an azeotrope is a consequence of non-ideal mixing, a model with γ = 1 cannot make one, and its card quotes it off the bubble curve by 5.50 K on average (step 2).",
     origins: ["engine"],
   },
   {
