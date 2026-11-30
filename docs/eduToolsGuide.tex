@@ -3829,6 +3829,86 @@ sets it against the rigorous optimum without defending it.  Liquid profiles are
 recorded for one sweep only.
 \declaredanchor{ch:feed-stage}
 
+\subsection{A network of columns}\label{sec:edu-column-network}
+
+\noindent\textit{\small Tool:} \code{tool=column-network}.  \textit{\small
+Cases it reads:} \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}
+(an extractive column, a recovery column and a solvent recycle) and
+\file{tutorials/steady/distillation/column24\_pressure\_swing\_acetone\_methanol}
+(two columns at two pressures and one recycle); the page reads recorded runs of
+scratch copies of both.
+
+\subsubsection*{The question}
+
+\emph{I hold the product specifications of a plant with several columns and a
+recycle.  How do I fix each column's separation, reflux, number of stages and
+feed stage, and close the recycles?}
+
+The page follows one procedure, from the products inwards, in eight steps and
+eight cards.  \textbf{Card~1, the network balance:} the base runs' streams, the
+lever rule that fixes the pressure-swing recycle, and the identity that leaves
+the extractive plant's solvent inventory free.  \textbf{Card~2, boundaries:}
+the two distillate compositions against the pressure of the high-pressure
+column.  \textbf{Card~3, the shortcut where it holds:} the engine's shortcut
+column on the recovery column's own converged feed, and the multiple of its
+minimum reflux at which the shipped column runs.  \textbf{Card~4, feed stages:}
+three sweeps, the mixture's and the solvent's feed stage of the extractive
+column and the feed stage of the recovery column.  \textbf{Card~5, the variables
+only the network has:} three sliders over recorded runs (solvent circulation,
+extractive reflux, pressure of the high-pressure column).  \textbf{Card~6,
+sequencing:} rules and a reference, with no engine number.  \textbf{Card~7,
+closing the recycle:} the engine's tear histories.  \textbf{Card~8, as
+shipped and as the procedure would have fixed it.}  Links lead to the residue
+curve, shortcut, feed-stage and column-design pages.
+
+\subsubsection*{What the engine says, and what the page computes}
+
+Every column result is a \emph{recorded run}:
+\file{bin/curate/c560\_column\_network\_table.py} moves one dict scalar at a time
+in scratch copies of the two cases, runs \code{choupoSolve}, and writes
+\file{gui/src/case/columnNetworkRecorded.json}; a point that did not converge is
+recorded as failed with the engine's message and listed under its panel.  The
+sliders pick the nearest recorded run: they are visualisers of a record, not a
+live solve.  The page computes the lever rule
+$D_\mathrm{HP}=B_\mathrm{HP}(x_\mathrm{B}-x_\mathrm{LP})/(x_\mathrm{LP}-x_\mathrm{HP})$,
+the sum of the two reboilers, and the percentages, and says so beside each
+figure.  In the extractive plant the circulating solvent is the tear's
+\emph{seed}; the table beside card~5 prints the seed and the converged rate,
+which differ by one constant each time (the make-up and the seed's own water).
+
+\subsubsection*{What to vary, what to watch}
+
+\begin{tryit}
+In card~5(a) drag the solvent circulation: purity rises steeply and then
+flattens while both reboiler duties and the cooler keep rising, and the table
+under it shows that the converged rate exceeds the seed by one constant every time.
+In card~5(b) move the reflux: purity has a maximum, so more reflux gives a worse
+product.  In card~5(c) move the pressure of the high-pressure column and watch
+the recycle the network balance asks for fall as the azeotrope moves; compare
+the products with the shipped recycle kept.  In card~4 read the recovery
+column's feed-stage table: the wrong stage costs the whole plant its purity.
+\end{tryit}
+
+\begin{pitfall}
+\textbf{Reading a converged recycle as a good design.}  A recycle that converges
+in a few iterations has shown that the loop's map is contracting from the seed;
+in the extractive plant the fixed point is the seed itself.  And the procedure's
+column is better than the shipped one, not optimal: one variable moved at a time,
+no annual cost.
+\end{pitfall}
+
+\subsubsection*{What this tool does not carry}
+
+Two plants stand for the general case.  The thermodynamics is a regression used
+outside its data (the glycol pairs are auto-promoted, the acetone and methanol
+record is fitted near atmospheric pressure and used at ten times that with an
+ideal vapour).  The extractive plant runs constant molar overflow.  The
+sequencing card is rules and a reference; the tree holds no study of alternative
+sequences.  The pressure-swing pair is not heat-integrated.  The literature
+optimises stages and feed trays by mixed-integer programming; Choupo enumerates
+an integer variable.
+\declaredanchor{ch:column-network}
+
 \section{Constructions not yet documented here}\label{sec:edu-stubs}
 
 %  No count here.  This sentence used to say "Six live tools", against a

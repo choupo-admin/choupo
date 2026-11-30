@@ -360,6 +360,9 @@ const ColumnDesignTool = lazy(() =>
 const FeedStageTool = lazy(() =>
   import("./methods/FeedStageTool.js")
     .then((m) => ({ default: m.FeedStageTool })));
+const ColumnNetworkTool = lazy(() =>
+  import("./methods/ColumnNetworkTool.js")
+    .then((m) => ({ default: m.ColumnNetworkTool })));
 const AdsorptionIsothermsTool = lazy(() =>
   import("./methods/AdsorptionIsothermsTool.js")
     .then((m) => ({ default: m.AdsorptionIsothermsTool })));
@@ -666,6 +669,7 @@ export function MethodsWorkspace() {
             : tool === "residue-curves" ? <ResidueCurvesTool />
             : tool === "column-design" ? <ColumnDesignTool />
             : tool === "feed-stage" ? <FeedStageTool />
+            : tool === "column-network" ? <ColumnNetworkTool />
             : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
             : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
             : tool === "batch-adsorption" ? <BatchAdsorptionTool />

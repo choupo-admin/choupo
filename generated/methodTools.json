@@ -455,12 +455,18 @@
           "label": "Diagnose",
           "why": "Whether equilibrium stages with one efficiency are enough.",
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+        },
+        {
+          "tool": "column-network",
+          "label": "Network",
+          "why": "Several columns and a recycle: from the products inwards.",
+          "href": "/app/?workspace=methods&tool=column-network"
         }
       ]
     }
   ],
-  "liveTools": 113,
-  "registryTools": 113,
+  "liveTools": 114,
+  "registryTools": 114,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -1113,6 +1119,19 @@
         "reference"
       ],
       "href": "/app/?workspace=methods&tool=feed-stage"
+    },
+    {
+      "id": "column-network",
+      "label": "A network of columns",
+      "blurb": "Several columns and a recycle, designed from the products inwards.",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Designing a plant of columns from the products inwards: the network balance that fixes every column's job and every recycle; what each column can make across azeotropes; the shortcut where it holds and the rigorous curve where it does not; feed stages by sweep; the variables only the network has (the solvent circulation of an extractive plant, the pressure of a pressure-swing pair); and how the recycle is closed, on two shipped plants.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "href": "/app/?workspace=methods&tool=column-network"
     },
     {
       "id": "levenspiel",

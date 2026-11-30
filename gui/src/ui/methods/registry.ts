@@ -86,8 +86,7 @@ export type MethodToolId =
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
-  | "column-design"
-  | "feed-stage"
+  | "column-design" | "column-network" | "feed-stage"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
@@ -359,6 +358,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
       { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
+      { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
     ],
   },
 ];
@@ -1578,6 +1578,25 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
       + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
       + "with the specification, the mixture and the stage count.",
+  },
+  //  C560 (2026-11-30): a PLANT of columns with a recycle, from the products
+  //  inwards.  Two shipped cases (the extractive plant and the pressure-swing
+  //  pair) as RECORDED engine runs; the solvent rate of the extractive plant is
+  //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
+  //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
+  {
+    id: "column-network", blurb: "Several columns and a recycle, designed from the products inwards.",
+    label: "A network of columns",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:column-network",
+    teaches: "Designing a plant of columns from the products inwards: the network "
+      + "balance that fixes every column's job and every recycle; what each column "
+      + "can make across azeotropes; the shortcut where it holds and the rigorous "
+      + "curve where it does not; feed stages by sweep; the variables only the "
+      + "network has (the solvent circulation of an extractive plant, the "
+      + "pressure of a pressure-swing pair); and how the recycle is closed, on two "
+      + "shipped plants.",
   },
   {
     id: "levenspiel", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",

@@ -35668,6 +35668,218 @@ point of a design curve, a \code{designSpec} on a rigorous column; change
 feed} --- the four cards on recorded sweeps of the feed stage.
 \end{tutoriallink}
 
+\section{Designing a network of columns}\label{ch:column-network}
+
+\begin{whatyoulllearn}
+Why the distillate rate of a column in a plant with a recycle is a result of the
+balance written around the whole network and not a choice of the column; how a
+recycle that the iteration cannot move (the solvent circulation of an extractive
+plant) becomes a design specification; where the shortcut of
+Section~\ref{ch:fug} may size a column of the network and where an azeotrope
+voids it; and how the pressure of a pressure-swing pair acts on the recycle and
+on both duties.  Two shipped plants carry every number, as recorded engine runs.
+\end{whatyoulllearn}
+
+\subsection*{The procedure, from the products inwards}
+
+A single column is designed from its own two product specifications
+(Section~\ref{ch:column-design}).  A plant of several columns with a recycle is
+designed from the outside in:
+\begin{enumerate}
+\item the product specifications, and the \emph{network} material balance with
+  every recycle as an unknown (the balance, not any one column, fixes each
+  column's distillate and bottoms rates);
+\item feasibility per column: azeotropes and distillation boundaries decide
+  which split a column can make (Section~\ref{ch:residue-curves});
+\item per column, the shortcut limits (Fenske $N_\mathrm{min}$, Underwood
+  $R_\mathrm{min}$, Section~\ref{ch:fug}); where the mixture is non-ideal the
+  rigorous $R(N)$ curve of Section~\ref{ch:column-design} replaces them;
+\item $R$ as a multiple $f$ of $R_\mathrm{min}$ (capital against energy) and
+  Gilliland's $N$;
+\item the feed stage by minimum duty;
+\item the $N$--$R$ trade by annual cost;
+\item the sequence of splits (heuristics, with Underwood's minimum vapour as the
+  quantitative comparison);
+\item closing the recycles, by tearing and iterating (Wegstein,
+  Section~\ref{ch:wegstein}; Newton on the tears, Section~\ref{ch:newton-tears})
+  or by handing $N$, $N_F$, $R$ and the recycle to an optimiser;
+\item a check on the rigorous flowsheet: purities, closures and one sensitivity
+  per free variable.
+\end{enumerate}
+
+\subsection*{The network balance, and the tear that cannot move}
+
+In the pressure-swing pair of \file{column24\_pressure\_swing\_acetone\_methanol}
+the balance of acetone around the high-pressure column,
+$D_\mathrm{LP}x_\mathrm{LP}=D_\mathrm{HP}x_\mathrm{HP}+B_\mathrm{HP}x_\mathrm{B}$
+with $D_\mathrm{LP}=D_\mathrm{HP}+B_\mathrm{HP}$, gives the recycle
+\begin{equation}\label{eq:column-network-lever}
+D_\mathrm{HP}=B_\mathrm{HP}\,\frac{x_\mathrm{B}-x_\mathrm{LP}}{x_\mathrm{LP}-x_\mathrm{HP}},
+\end{equation}
+a lever rule between the low-pressure distillate, the high-pressure distillate
+and the high-pressure bottoms.  Applied to the compositions the base run prints
+it returns the distillate rate the case declares to the printed figures.
+
+In the extractive plant of \file{column23\_extractive\_ethanol\_water\_glycol}
+the balance of total flow around the solvent loop is
+\begin{equation}\label{eq:column-network-identity}
+S^{+}=S+(F+M)-(D_\mathrm{E}+D_\mathrm{R}),
+\end{equation}
+and with both distillate rates declared and $D_\mathrm{E}+D_\mathrm{R}=F+M$ the
+map is the identity: every solvent inventory $S$ is a steady state.  The loop
+has one degree of freedom that no equation of the flowsheet fixes.  In the
+shipped case that degree of freedom is the value typed in the tear seed
+\file{0/solventRecycle}: in every recorded run the converged solvent exceeds the
+seed's glycol by one constant (the make-up and the seed's own water; table below),
+after a few Wegstein iterations, and the
+run reports convergence for any seed.  The solvent rate is therefore treated as a
+design specification and swept.
+
+\subsection*{Recorded sweeps}
+
+Every table is a recorded engine run of a scratch copy of a shipped case with
+one dict scalar moved (\file{bin/curate/c560\_column\_network\_table.py}); a
+point that did not converge is recorded as failed and is absent from the tables.
+
+\paragraph{Solvent circulation (the tear seed), reflux of the extractive column
+as shipped.}  Purity rises steeply with the solvent and flattens, while the
+extractive reboiler duty, the recovery reboiler and the solvent cooler keep
+rising:
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+seed [kmol/h] & converged [kmol/h] & $x_D$ ethanol & $Q_\mathrm{reb}$ extractive [kW] & $Q_\mathrm{reb}$ recovery [kW] \\
+\midrule
+20.0 & 21.00 & 0.91789 & 2437.7 & 682.5 \\
+40.0 & 41.00 & 0.95449 & 2489.6 & 739.9 \\
+60.0 & 61.00 & 0.97756 & 2573.1 & 765.7 \\
+90.0 & 91.00 & 0.99388 & 2725.0 & 778.4 \\
+119.5 & 120.50 & 0.99865 & 2876.7 & 790.7 \\
+150.0 & 151.00 & 0.99973 & 3032.7 & 805.9 \\
+200.0 & 201.00 & 0.99997 & 3293.5 & 826.8 \\
+300.0 & 301.00 & 0.99992 & 3830.3 & 853.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reflux of the extractive column (solvent as shipped).}  In an
+extractive column more reflux gives a worse product above an optimum, because
+reflux dilutes the solvent on the stages, so $R=fR_\mathrm{min}$ has no meaning
+there:
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$R$ & $x_D$ ethanol & glycol in the distillate & $Q_\mathrm{reb}$ extractive [kW] \\
+\midrule
+0.5 & 0.99864 & $1.4\times10^{-5}$ & 1921.8 \\
+1.0 & 0.99892 & $4.3\times10^{-6}$ & 2400.0 \\
+1.5 & 0.99865 & $2.3\times10^{-6}$ & 2876.7 \\
+2.5 & 0.99746 & $1.2\times10^{-6}$ & 3828.5 \\
+4.0 & 0.99456 & $6.5\times10^{-7}$ & 5253.8 \\
+8.0 & 0.98347 & $2.9\times10^{-7}$ & 9051.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The recovery column redesigned by the procedure.}  The engine's
+\code{shortcutColumn}, run on the recovery column's converged feed with water
+and ethylene glycol as keys, gives the minimum reflux; the shipped column runs at
+a multiple of it that the first table shows.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$R/R_\mathrm{min}$ & $R$ & $N$ (Gilliland) & Kirkbride feed stage \\
+\midrule
+1.05 & 0.435 & 18.6 & 1.21 \\
+1.20 & 0.497 & 14.5 & 0.95 \\
+1.50 & 0.621 & 12.1 & 0.78 \\
+2.00 & 0.828 & 10.0 & 0.65 \\
+3.00 & 1.242 & 8.3 & 0.54 \\
+5.00 & 2.071 & 7.0 & 0.45 \\
+10.00 & 4.141 & 6.1 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The whole plant re-solved with the recovery column at a multiple of the
+shortcut's minimum reflux near $1.2$ and the feed stage swept:
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$R$ & $N$ & feed stage & $Q_\mathrm{reb}$ recovery [kW] & water in the recycled glycol & plant $x_D$ ethanol \\
+\midrule
+2.00 & 20 & 10 & 790.7 & $4.9\times10^{-8}$ & 0.99865 \\
+0.50 & 20 & 10 & 501.6 & $1.0\times10^{-4}$ & 0.99854 \\
+0.50 & 20 & 5 & 501.5 & $2.1\times10^{-6}$ & 0.99865 \\
+0.50 & 20 & 3 & 501.5 & $6.5\times10^{-7}$ & 0.99865 \\
+0.50 & 20 & 15 & 505.7 & $3.6\times10^{-3}$ & 0.99492 \\
+0.50 & 12 & 4 & 502.1 & $5.0\times10^{-4}$ & 0.99812 \\
+0.45 & 20 & 5 & 491.9 & $9.5\times10^{-6}$ & 0.99864 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Pressure of the high-pressure column.}  With the shipped recycle kept
+the pair goes off specification as the pressure falls; with the recycle re-set by
+Eq.~\eqref{eq:column-network-lever} (two substitutions from the previous run's
+printed compositions) both columns' duties fall as the pressure rises, and the
+price is the temperature of the high-pressure reboiler:
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$P_\mathrm{HP}$ [bar] & recycle kept & $D_\mathrm{HP}$ [kmol/h] & $x_\mathrm{HP}$ & products (MeOH / acetone) & $Q_\mathrm{reb}$ LP + HP [kW] & $T_\mathrm{bot,HP}$ [K] \\
+\midrule
+3.0000 & shipped & 34.89 & 0.619 & 0.8599 / 0.8592 & 2871 + 1326 = 4197 & 362.8 \\
+3.0000 & balance & \multicolumn{5}{l}{did not converge (recorded as failed)} \\
+5.0000 & shipped & 34.89 & 0.535 & 0.9178 / 0.9169 & 2872 + 1379 = 4251 & 382.7 \\
+5.0000 & balance & 54.87 & 0.541 & 0.9998 / 0.9988 & 3546 + 2119 = 5665 & 384.6 \\
+5.0000 & balance & 56.36 & 0.540 & 1.0000 / 0.9990 & 3599 + 2175 = 5774 & 384.6 \\
+7.5000 & shipped & 34.89 & 0.463 & 0.9675 / 0.9665 & 2874 + 1427 = 4301 & 401.0 \\
+7.5000 & balance & 41.40 & 0.466 & 1.0000 / 0.9990 & 3095 + 1673 = 4768 & 402.1 \\
+7.5000 & balance & 41.85 & 0.465 & 1.0000 / 0.9990 & 3111 + 1690 = 4801 & 402.1 \\
+10.1325 & shipped & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
+10.1325 & balance & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
+10.1325 & balance & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
+15.0000 & shipped & 34.89 & 0.329 & 1.0000 / 0.9990 & 2898 + 1520 = 4419 & 436.4 \\
+15.0000 & balance & 28.48 & 0.333 & 0.9999 / 0.9989 & 2660 + 1274 = 3934 & 436.4 \\
+15.0000 & balance & 28.73 & 0.333 & 1.0000 / 0.9990 & 2670 + 1284 = 3953 & 436.4 \\
+10.1325 & below the balance & 32.00 & 0.407 & 0.9856 / 0.9847 & 2777 + 1357 = 4134 & 415.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Validity and what is in-sample}
+
+The thermodynamics is a regression used outside its data: both glycol pairs are
+auto-promoted regressions (the water and glycol pair graded severe), and the
+acetone and methanol record is fitted near atmospheric pressure and used at ten
+times that with an ideal-gas vapour; read the shapes of the curves.  The
+extractive plant runs constant molar overflow (its duties are the overall first
+law); the pressure-swing pair runs the full MESH model.  One variable is moved at
+a time and no annual cost is computed: the procedure's design is better than the
+shipped one, not optimal.  No sequencing study of alternative column orders is
+run, and the pressure-swing pair is not heat-integrated.  The optimisation of the
+number of trays and of the feed tray as a mixed-integer nonlinear programme is
+the subject of Viswanathan and Grossmann~\cite{ViswanathanGrossmann1990,
+ViswanathanGrossmann1993a,ViswanathanGrossmann1993b} (cited by title; none of
+the three was read for this section); Choupo's optimiser enumerates an integer
+variable or, under its mesh-adaptive method, treats it natively.  The pressure-swing
+design is Luyben's~\cite{Luyben2008}, scaled to $100$\,kmol/h.
+
+\begin{tutoriallink}
+\file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}
+and \file{tutorials/steady/distillation/column24\_pressure\_swing\_acetone\_methanol}
+--- the two plants.  EduTools $\to$ \emph{A network of columns} --- eight cards on
+the recorded runs, with the sliders of solvent circulation, extractive reflux and
+pressure.
+\end{tutoriallink}
+
+
 % ---------------------------------------------------------------------
 \section{Rigorous distillation by simultaneous MESH
 Newton}\label{ch:mesh}
@@ -40740,6 +40952,26 @@ doi:\code{10.1021/i100020a011}.
 and minimum flows for nonideal multicomponent distillation,'' \emph{Chem.
 Eng. Sci.}\ \textbf{45}(7), 1801--1822 (1990).
 doi:\code{10.1016/0009-2509(90)87057-y}.
+
+\bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
+penalty function and outer-approximation method for MINLP optimization,''
+\emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
+doi:\code{10.1016/0098-1354(90)87085-4}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
+locations and number of trays for distillation columns with multiple feeds,''
+\emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
+doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
+MINLP model for finding the number of trays required for a specified separation
+objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
+doi:\code{10.1016/0098-1354(93)80076-y}.  Cited by title: the text was not read.
+
+\bibitem{Luyben2008} Luyben, W. L., ``Comparison of extractive distillation and
+pressure-swing distillation for acetone-methanol separation,'' \emph{Ind. Eng.
+Chem. Res.}\ \textbf{47}(8), 2696--2707 (2008).
+doi:\code{10.1021/ie701695u}.  The design column24 scales to $100$\,kmol/h.
 
 \bibitem{CurtisPowellReid1974} Curtis, A. R., Powell, M. J. D. \& Reid,
 J. K., \emph{J. Inst. Maths Applics} \textbf{13}, 117, 1974.  The
