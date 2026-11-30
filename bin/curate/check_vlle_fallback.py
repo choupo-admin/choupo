@@ -156,6 +156,22 @@ WHAT THIS CHECKS:
            phases, its two liquids differing in x_A by more than 0.5 -- the
            repair must not switch the multiphase search off.
 
+  (l) A SECOND LIQUID THAT IS 3.6e-5 OF THE FEED IS SOLVED, NOT REFUSED
+      (C553 b), on a fresh run of a COPY of the witness
+      tutorials/steady/flash/vlle09_ll_organic_binodal_witness (water /
+      ethanol / benzene .0054/.02/.9746, phaseSet LL, just inside the organic
+      side of the binodal).  The equal-activity Newton takes one liquid from
+      the mass balance, and that liquid is divided by its own fraction of the
+      feed: with the MINOR liquid eliminated the Jacobian's condition number
+      is 8.5e7, the forward-difference Newton stalls at 2e-11 and the run was
+      refused ("no step reduces the residual"); with the major one eliminated
+      it is 389 and the Newton ends in 2 iterations.  The run must exit 0,
+      both liquid ports must carry flow, the water-rich fraction of the feed
+      must equal 3.592357e-5 (an independent numpy Newton on the same three
+      pairs) within 1e-4 relative, and the flash must say it came by the
+      route from the incipient phase with an equal-activity residual below
+      1e-12.
+
 WHAT THIS DOES NOT CHECK.  Whether the split is RIGHT: the witness's NRTL
 pair is Choupo's own case-local regression and predicts a second liquid its
 own evidence does not show (that is why the witness can reach the fallback at
@@ -218,6 +234,12 @@ SABOTAGES (by hand, 2026-10-05; each restored with `git checkout` and
       liquid ports carrying flow (10.86 and 27.09 kmol/h, x_B 0.909205 and
       0.909119), (k4) and (k5) FAIL as the arms above describe (measured
       on the first C467 commit, 2026-11-21).
+  S12 (arm (l), C553 b) the polish solves for liquid alpha whatever its
+      fraction (`minorIsBeta = false`, the elimination before C553) -> ONLY
+      (l) FAILS: vlle09 exits 2, "no step reduces the residual (equal-activity
+      residual max |ln a_alpha - ln a_beta| 2.112e-11 after 14 Newton
+      iterations)".  Re-run by the self-test (check_gate_selftest,
+      source/minor-liquid-eliminated).
 """
 import json
 import pathlib
@@ -258,6 +280,10 @@ TOL_UNIT_KW = 1.0e-4
 #  (f): a VLLE decanter fed by a HEATER's outlet (C37 item 4).
 WITNESS5 = "tutorials/steady/flash/vlle05_produced_feed"
 PRODUCER5 = "preheater"
+#  (l): the LL flash whose second liquid is 3.6e-5 of the feed (C553 b), and
+#  that fraction from an independent numpy Newton on the same NRTL pairs.
+WITNESS9 = "tutorials/steady/flash/vlle09_ll_organic_binodal_witness"
+MINOR9 = 3.592357e-5
 ONE_HOME = ROOT / "src/unitOperations/flash/StreamEquilibrium.H"
 FLOWSHEET_SRC = ROOT / "src/unitOperations/flowsheet/Flowsheet.cpp"
 
@@ -777,6 +803,45 @@ def main() -> int:
                 fail.append(f"(k3) vlle03's two liquids differ in x_A by only "
                             f"{abs(xa - xb):.3f}: the real gap was merged")
 
+    # (l) C553 b: a second liquid of 3.6e-5 of the feed is solved ------------
+    with tempfile.TemporaryDirectory() as td:
+        case = pathlib.Path(td) / "vlle09"
+        shutil.copytree(ROOT / WITNESS9, case,
+                        ignore=shutil.ignore_patterns("converged", "reports",
+                                                      "log.*", "iterations"))
+        rc, log = run(case)
+        res = result_json(log)
+        if rc != 0 or res is None:
+            why = re.search(r"the route from the incipient phase ended with: "
+                            r"[^(]*\([^)]*\)", log)
+            fail.append(f"(l) the binodal witness vlle09 did not run to a "
+                        f"result (exit {rc}"
+                        + (f"; {why.group(0)}" if why else "") + ")")
+        else:
+            st = res.get("streams", {})
+            f_in = st.get("feed", {}).get("F", 0.0)
+            f_w = st.get("waterRich", {}).get("F", 0.0)
+            f_o = st.get("organicRich", {}).get("F", 0.0)
+            if not (f_in > 0.0 and f_w > FLOW_EPS and f_o > FLOW_EPS):
+                fail.append(f"(l) vlle09 does not publish two liquids "
+                            f"(waterRich {f_w:.6g}, organicRich {f_o:.6g} "
+                            "kmol/s)")
+            else:
+                frac = f_w / f_in
+                if abs(frac / MINOR9 - 1.0) > 1.0e-4:
+                    fail.append(f"(l) vlle09's water-rich fraction is "
+                                f"{frac:.7e}, not {MINOR9:.7e} (independent "
+                                "numpy Newton on the same pairs)")
+            if "Michelsen's route from the incipient phase: split found" not in log:
+                fail.append("(l) vlle09 no longer reaches its split by the "
+                            "route from the incipient phase: the arm is not "
+                            "exercising the Newton it exists for")
+            m = re.search(r"equal-activity Newton: converged .*?stopped, "
+                          r"([0-9.eE+-]+) after (\d+) Newton", log)
+            if not m or float(m.group(1)) > 1.0e-12:
+                fail.append("(l) vlle09's equal-activity Newton did not "
+                            "report a converged residual below 1e-12")
+
     if fail:
         print("check_vlle_fallback: FAILED")
         for f in fail:
@@ -806,6 +871,7 @@ def main() -> int:
           "the VL fallback beyond the ideal-binary fixture, a VLLE port "
           "fed to a second VLLE unit (source only), and the "
           "ternary scan's VL / one-phase classification (still the string).  "
+          "AND (C553 b): a second liquid of 3.6e-5 of the feed is solved by the equal-activity Newton on the MINOR liquid (witness vlle09), not refused.  "
           "AND (C173): a feed with an ABSENT component splits on the present "
           "ones (vlle03 z_C = 0: two liquids, x_A 0.99889), a TRACE one is "
           "decided by the stability tests and solved by the LL branch, "

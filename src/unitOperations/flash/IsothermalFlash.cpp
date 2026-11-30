@@ -899,9 +899,21 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             m << "LL flash: the stability test found this feed UNSTABLE as one"
                  " liquid (tm = " << std::scientific << std::setprecision(3)
               << stab.tmMin << ") and the Gibbs minimisation found no two-liquid"
-                 " state below it -- the split was NOT found, so no answer is"
-                 " published as one";
-            sol.regime    = m.str();
+                 " state below it (its best split is " << (bestG - gFeed)
+              << " in G/RT from the feed, " << totalEvals
+              << " evaluations); the route from the incipient phase ended"
+                 " with: " << (viaTpd.reason.empty() ? std::string("no reason given")
+                                                     : viaTpd.reason)
+              << " (equal-activity residual max |ln a_alpha - ln a_beta| "
+              << viaTpd.residual << " after " << viaTpd.iterations
+              << " Newton iterations) -- the split was NOT found, so no"
+                 " answer is published as one";
+            sol.regime     = m.str();
+            //  The refusal carries the numbers of the solve that failed, so
+            //  a caller that prints `residual ... after ... iterations` does
+            //  not print an unfilled default (C553 b).
+            sol.residual   = viaTpd.residual;
+            sol.iterations = totalEvals + viaTpd.iterations;
             sol.V_over_F  = 0.0;
             sol.x         = in.z;
             sol.y.assign(n, 0.0);
@@ -1083,6 +1095,11 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             if (haveBest)
             {
                 betaFinal = bbeta; xA = bxA; xB = bxB; chk = bchk;
+                //  The hints name the restart's liquids too: a restart seeds
+                //  each trial as either liquid, so the verified split can
+                //  arrive under the other pair of names (C553 b).
+                if (llSplit::labelByHints(iA, iB, betaFinal, xA, xB))
+                    std::swap(chk.tmA, chk.tmB);
                 std::ostringstream ok;
                 ok << std::scientific << std::setprecision(3)
                    << "LL flash: restart verified a split (equal-activity"
@@ -1119,7 +1136,9 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                          " and the restart from the negative-TPD trial found"
                          " no verified split)";
                 m << "; no answer is published as an equilibrium";
-                sol.regime    = m.str();
+                sol.regime     = m.str();
+                sol.residual   = chk.res;
+                sol.iterations = totalEvals;
                 sol.V_over_F  = 0.0;
                 sol.x         = in.z;
                 sol.y.assign(n, 0.0);

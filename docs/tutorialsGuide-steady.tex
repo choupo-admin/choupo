@@ -2393,7 +2393,7 @@ Stages count from the top; the condenser is total, so stage 1 is the top tray an
 
 WHY. column11\_murphree declares the same efficiency on the bubble-point (Wang-Henke) method, which assumes constant molal overflow. A column whose stage flows must follow the latent heats, a decanter, or a stage with two liquids is solved by `simultaneous` / `fullMESH`; before this case those models refused the keyword, so a real tray could not be declared there.
 
-TARGET (this tree's engine, 2026-11-29; nothing measured stands behind it): E\_MV = 1.00 (column06) x\_D(benzene) = 0.9776 E\_MV = 0.70 (this case) x\_D(benzene) = 0.9459 Fourteen real trays do less than fourteen ideal ones. E\_MV is a DECLARED number (a correlation, a chart, plant data); the engine does not invent it.
+TARGET (this tree's engine, 2026-11-29; nothing measured stands behind it): E\_MV = 1.00 (column06) x\_D(benzene): see column06's own golden (x\_D\_LK) E\_MV = 0.70 (this case) x\_D(benzene) = 0.9459 Fourteen real trays do less than fourteen ideal ones. E\_MV is a DECLARED number (a correlation, a chart, plant data); the engine does not invent it.
 
 NUMERICS, said by the run. The vapour of a tray now depends on every stage below it, so the Jacobian is not block-tridiagonal: the Newton takes the dense finite-difference Jacobian.
 
@@ -6935,6 +6935,44 @@ liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the 
 \tutreadme{Its equal-activity Newton converged (residual 6e-16) but to a stationary point that is not an equilibrium: both liquids are TPD-unstable (tm -0.030). Only a stderr warning said so.}
 \tutreadme{After the minimisation the answer is verified: equal activities to 1e-6 in ln a, and the Michelsen tangent-plane test of each published liquid stable. When that fails the flash announces a restart, seeds the Gibbs minimisation and the equal-activity Newton from the negative-TPD trial compositions, and keeps the verified split of lowest Gibbs energy. If none verifies, the run is refused by name.}
 \tutreadme{Here the restart finds the lower two-liquid stationary split (benzene-rich .007 / .030 / .963, fraction 0.4125; water-rich .931 / .064 / .0048, G/RT -0.12236, the same as the independent code below), but its liquids are TPD-unstable too (tm -0.0131, trial .477 / .108 / .415): on this model a third liquid is favoured (three liquids, G/RT -0.12425). phaseSet LL cannot represent that, so the run says "LL flash did not reach equilibrium: ... a third liquid is favoured" and exits 2.}
+
+\clearpage
+\tutentry{vlle09\_ll\_organic\_binodal\_witness}{tutorials/steady/flash/vlle09\_ll\_organic\_binodal\_witness}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .0054/.02/.9746, just inside the organic side of the binodal (aqueous liquid 3.6e-5 of the feed): the witness that the equal-activity Newton solves for the minor liquid. See README.}
+\begin{tutnarrative}
+liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs, with the feed just inside the ORGANIC side of the binodal: the aqueous liquid is 3.6e-5 of the feed. WITNESS of the equal-activity Newton's choice of unknowns: it solves for the MINOR liquid and takes the major one from the balance. With the minor liquid eliminated instead this feed was refused ("no step reduces the residual"). Numbers and the check in the README.
+
+\end{tutnarrative}
+\tutreadme{Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water). The feed lies just inside the organic side of the binodal: almost all of it is the benzene-rich liquid.}
+\tutreadme{The stability test says the feed is unstable as one liquid (tm -4.58e-3). The split lowers G/RT by only 8.2e-8, below what the Nelder-Mead minimisation resolves (its best split is 3.0e-7 above the feed), so the flash takes the route from the incipient phase: K-values from the stability test's trial phase, Rachford-Rice, successive substitution, then the equal-activity Newton (2 iterations, residual 1e-15).}
+\tutreadme{The equal-activity Newton solves for the composition and fraction of ONE liquid and takes the other from the mass balance. The liquid taken from the balance is divided by its own fraction of the feed. When that liquid is the minor one (here 3.6e-5), a change of 1e-9 in the major liquid moves it by 3e-5, the Jacobian is nearly singular and the Newton stalls:}
+\tutreadme{The flash now always solves for the liquid with the smaller fraction (llSplit::polishEqualActivity, src/unitOperations/flash/LiquidLiquidSplit.H). The same answer comes from an independent numpy Newton on the same three pairs: minor fraction 3.592357e-5, the compositions of the table.}
+\tutreadme{The catalogue pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered as one liquid by the stability test's tolerance, which this case does not exercise.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{organicRich}{F}{0.0277767799008}
+\goldrow{stream}{organicRich}{T}{298.15}
+\goldrow{stream}{waterRich}{F}{9.9787693998e-07}
+\goldrow{stream}{waterRich}{T}{298.15}
+\goldrow{kpi}{decanter01}{F\_alpha}{9.9787693998e-07}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0277767799008}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101325}
+\goldrow{kpi}{decanter01}{T}{298.15}
+\goldrow{kpi}{decanter01}{betaFraction}{0.99996407643}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{1138.84735811}
+\goldmore{3}
+\end{tutgolden}
 
 \subsection{flowsheets}
 \grouptheory{flowsheets}

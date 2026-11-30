@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1962,
+  "cases": 1963,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26216,7 +26216,7 @@
     "distillationColumn"
    ],
    "unitModels": [
-    "simultaneous"
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaGamma",
@@ -26269,7 +26269,7 @@
     "distillationColumn"
    ],
    "unitModels": [
-    "simultaneous"
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -27931,6 +27931,20 @@
     "expectedFail"
    ],
    "hasGolden": false
+  },
+  "tutorials/steady/flash/vlle09_ll_organic_binodal_witness": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
   },
   "tutorials/steady/flowsheets/acetone03_luyben_reaction_section": {
    "application": "choupoSolve",
@@ -33237,6 +33251,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -34031,6 +34046,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -35239,6 +35255,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",

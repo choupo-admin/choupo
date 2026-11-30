@@ -26,10 +26,14 @@ Description
     the two liquids:
 
         f_i  = ln(x_alpha_i gamma_alpha_i) - ln(x_beta_i gamma_beta_i) = 0
-        f_n  = sum_i x_alpha_i - 1                                   = 0
+        f_n  = sum_i x_minor_i - 1                                   = 0
 
-    with x_beta from the mass balance, x_beta = (z - (1 - beta) x_alpha) /
-    beta.  Unknowns: x_alpha (one per PRESENT component) and beta.  Newton
+    The unknowns are the composition of the MINOR liquid (the one with the
+    smaller fraction of the feed, one mole fraction per PRESENT component)
+    and that fraction; the major liquid comes from the mass balance,
+    x_major = (z - beta_minor x_minor) / (1 - beta_minor), and the closure
+    is sum_i x_minor_i = 1 (C553 b: eliminating the minor liquid instead
+    divides by its fraction and loses the Jacobian near a binodal).  Newton
     with a forward-difference Jacobian and a step that is halved until the
     two liquids stay positive, beta stays inside (0, 1) and the residual
     falls.  Accepted only when it CONVERGES (max |f| below `tol`), the two
@@ -91,53 +95,59 @@ inline scalar gibbsOfSplit(const Phase& pA, const Phase& pB, scalar T,
     return G;
 }
 
-inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
-                                    const sVector& z,
-                                    const std::vector<std::size_t>& act,
-                                    scalar beta0,
-                                    const sVector& xA0, const sVector& xB0,
-                                    scalar gMinimised,
-                                    scalar tol = 1.0e-12, int maxIter = 60)
+//  THE NEWTON, on the unknowns (x_minor, beta_minor): the liquid named
+//  `pMin` is solved for and the one named `pMaj` comes from the balance,
+//  x_major = (z - beta_minor x_minor) / (1 - beta_minor).  The caller
+//  (polishEqualActivity) decides which of the two liquids is the minor one.
+inline Polished polishMinorUnknown(const Phase& pMaj, const Phase& pMin, scalar T,
+                                   const sVector& z,
+                                   const std::vector<std::size_t>& act,
+                                   scalar betaMin0,
+                                   const sVector& xMaj0, const sVector& xMin0,
+                                   scalar gMinimised,
+                                   scalar tol, int maxIter)
 {
     const std::size_t n  = z.size();
     const std::size_t nA = act.size();
-    const std::size_t m  = nA + 1;            // x_alpha[act...], beta
+    const std::size_t m  = nA + 1;            // x_minor[act...], beta_minor
 
+    //  Returned in the kernel's own frame: xA = the major liquid, xB = the
+    //  minor liquid, beta = the minor liquid's fraction of the feed.
     Polished out;
-    out.beta = beta0; out.xA = xA0; out.xB = xB0;
+    out.beta = betaMin0; out.xA = xMaj0; out.xB = xMin0;
 
-    //  u -> (x_alpha, x_beta, beta), or false when the state is not one.
-    auto unpack = [&](const sVector& u, sVector& xA, sVector& xB,
+    //  u -> (x_major, x_minor, beta_minor), or false when the state is not one.
+    auto unpack = [&](const sVector& u, sVector& xMaj, sVector& xMin,
                       scalar& beta) -> bool
     {
         beta = u[nA];
         if (!(beta > 0.0 && beta < 1.0)) return false;
-        xA.assign(n, 0.0); xB.assign(n, 0.0);
+        xMaj.assign(n, 0.0); xMin.assign(n, 0.0);
         for (std::size_t a = 0; a < nA; ++a)
         {
             const std::size_t i = act[a];
-            xA[i] = u[a];
-            xB[i] = (z[i] - (1.0 - beta) * xA[i]) / beta;
-            if (!(xA[i] > 0.0) || !(xB[i] > 0.0)) return false;
+            xMin[i] = u[a];
+            xMaj[i] = (z[i] - beta * xMin[i]) / (1.0 - beta);
+            if (!(xMaj[i] > 0.0) || !(xMin[i] > 0.0)) return false;
         }
         return true;
     };
     auto residual = [&](const sVector& u, sVector& f) -> bool
     {
-        sVector xA, xB; scalar beta;
-        if (!unpack(u, xA, xB, beta)) return false;
-        const auto gA = pA.activityCoefficients(T, xA);
-        const auto gB = pB.activityCoefficients(T, xB);
+        sVector xMaj, xMin; scalar beta;
+        if (!unpack(u, xMaj, xMin, beta)) return false;
+        const auto gMaj = pMaj.activityCoefficients(T, xMaj);
+        const auto gMin = pMin.activityCoefficients(T, xMin);
         f.assign(m, 0.0);
-        scalar sA = 0.0;
+        scalar sMin = 0.0;
         for (std::size_t a = 0; a < nA; ++a)
         {
             const std::size_t i = act[a];
-            if (!(gA[i] > 0.0) || !(gB[i] > 0.0)) return false;
-            f[a] = std::log(xA[i] * gA[i]) - std::log(xB[i] * gB[i]);
-            sA  += xA[i];
+            if (!(gMaj[i] > 0.0) || !(gMin[i] > 0.0)) return false;
+            f[a]  = std::log(xMaj[i] * gMaj[i]) - std::log(xMin[i] * gMin[i]);
+            sMin += xMin[i];
         }
-        f[nA] = sA - 1.0;
+        f[nA] = sMin - 1.0;
         for (auto v : f) if (!std::isfinite(v)) return false;
         return true;
     };
@@ -148,13 +158,14 @@ inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
     };
 
     sVector u(m, 0.0);
-    for (std::size_t a = 0; a < nA; ++a) u[a] = xA0[act[a]];
-    u[nA] = beta0;
+    for (std::size_t a = 0; a < nA; ++a) u[a] = xMin0[act[a]];
+    u[nA] = betaMin0;
 
     sVector f;
     if (!residual(u, f)) { out.reason = "the starting split is not a state"; return out; }
     scalar r = norm(f);
     out.residual0 = r;
+    out.residual  = r;
 
     int it = 0;
     for (; it < maxIter && r > tol; ++it)
@@ -203,18 +214,18 @@ inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
         return out;
     }
 
-    sVector xA, xB; scalar beta;
-    unpack(u, xA, xB, beta);
+    sVector xMaj, xMin; scalar beta;
+    unpack(u, xMaj, xMin, beta);
 
     //  DISTINCT: the trivial root x_alpha = x_beta = z solves the same
     //  equations and is no split at all.
     scalar gap = 0.0;
-    for (std::size_t i : act) gap = std::max(gap, std::abs(xA[i] - xB[i]));
+    for (std::size_t i : act) gap = std::max(gap, std::abs(xMaj[i] - xMin[i]));
     if (gap < 1.0e-6) { out.reason = "converged onto the trivial root x_alpha = x_beta"; return out; }
 
     //  NOT UPHILL: an equal-activity root that is not the minimum the
     //  Gibbs energy chose is a different stationary point.
-    const scalar g = gibbsOfSplit(pA, pB, T, act, beta, xA, xB);
+    const scalar g = gibbsOfSplit(pMaj, pMin, T, act, beta, xMaj, xMin);
     if (g > gMinimised + 1.0e-9)
     {
         out.reason = "the root it reached lies above the minimised Gibbs energy";
@@ -222,8 +233,37 @@ inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
     }
 
     out.accepted = true;
-    out.beta = beta; out.xA = xA; out.xB = xB;
+    out.beta = beta; out.xA = xMaj; out.xB = xMin;
     return out;
+}
+
+//  THE MINOR LIQUID IS THE UNKNOWN (C553 b).  Whichever liquid the balance
+//  eliminates is divided by its own fraction of the feed, so eliminating a
+//  liquid that is 1e-4 of the feed makes d x_eliminated / d x_unknown ~ 1e4
+//  and the Jacobian nearly singular (measured on ethanol/water/benzene at
+//  the organic binodal, aqueous fraction 1.19e-4: cond(J) 6.5e7, the
+//  forward-difference step cannot resolve it and the Newton stalls at 6e-8;
+//  with the minor liquid as the unknown cond(J) is 74 and it converges in
+//  two iterations).  So the polish always solves for the liquid with the
+//  SMALLER fraction and eliminates the larger one; the answer is returned
+//  under the caller's own alpha / beta names.
+inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
+                                    const sVector& z,
+                                    const std::vector<std::size_t>& act,
+                                    scalar beta0,
+                                    const sVector& xA0, const sVector& xB0,
+                                    scalar gMinimised,
+                                    scalar tol = 1.0e-12, int maxIter = 60)
+{
+    const bool minorIsBeta = (beta0 <= 0.5);
+    if (minorIsBeta)
+        return polishMinorUnknown(pA, pB, T, z, act, beta0, xA0, xB0,
+                                  gMinimised, tol, maxIter);
+    Polished k = polishMinorUnknown(pB, pA, T, z, act, 1.0 - beta0, xB0, xA0,
+                                    gMinimised, tol, maxIter);
+    std::swap(k.xA, k.xB);          // kernel frame (major, minor) -> (alpha, beta)
+    k.beta = 1.0 - k.beta;
+    return k;
 }
 
 //  MICHELSEN'S ROUTE FROM THE STABILITY TEST, for the feed a bounded
