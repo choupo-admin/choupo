@@ -37,6 +37,7 @@ License
 #include "thermo/electrolyte/SpeciationSolver.H"
 
 #include <algorithm>
+#include <map>
 #include <cmath>
 #include <filesystem>
 #include <fstream>

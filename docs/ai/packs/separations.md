@@ -9,13 +9,13 @@ Read after the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) ·
 | You have | Use |
 |---|---|
 | a VL split needing stages, ideal or mildly non-ideal | `shortcutColumn` first (N, R, feed stage), then `distillationColumn` |
-| azeotrope, strongly non-ideal, side draws, several feeds | `distillationColumn` `model simultaneous;` (stable through an azeotrope; constant molar overflow); `fullMESH` to quote a duty (skip FUG: no azeotrope in FUG) |
+| azeotrope, strongly non-ideal, side draws, several feeds | `distillationColumn` `model simultaneous;` (stable through an azeotrope); `fullMESH` to quote a duty (skip FUG: none handles an azeotrope) |
 | one equilibrium split, no stages | `isothermalFlash` (VL drum) |
 | two liquids from one mixture, no stages | `isothermalFlash` `phaseSet LL;` (decanter) |
 | gas washed by a liquid, solute obeys Henry | `absorber`; reverse: `stripper` |
 | solute moved between two immiscible liquids | `extractor` (`gammaGamma` package) |
 
-Absorber and stripper are Kremser/Henry units, NOT rigorous VL: strong liquid-phase chemistry or a volatile solvent is wrong there; use `distillationColumn`.
+Absorber and stripper are Kremser/Henry units, NOT rigorous VL: strong liquid chemistry or a volatile solvent is wrong there: use `distillationColumn`.
 
 ## 2. shortcutColumn  (alias `FUG`)  — design, not rating
 
@@ -31,7 +31,7 @@ operation
     refluxFactor  1.3;         // R/Rmin   -- XOR --   refluxRatio 2.0;   (L/D)
 }
 ```
-Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Non-key distribution follows Fenske. Distillate and bottoms leave as saturated liquids at the feed bubble-point T. It publishes NO duties (no `Q_condenser_kW`); get them from the rigorous column.
+Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Non-key distribution follows Fenske. Both products leave as saturated liquids at the feed bubble-point T. It publishes NO duties; get them from the rigorous column.
 Every alpha is taken at the feed bubble point (constant alpha). Recorded on each run as a declared approximation.
 
 DOF: feed + P fixed; 2 recoveries + 1 reflux = fully specified.
@@ -77,7 +77,7 @@ operation { nStages 15; refluxRatio 3.0; distillateRate 42 kmol/h; P 1.01325 bar
 
 Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes (333 on the example below), can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (the literature's Naphtali-Sandholm method; reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats and small heat of mixing; else `fullMESH`, whose CMO seed climbs the same retry ladder (column30). A CMO run prints a `[model]` line. How-to (specs, seed ladder, two liquids, design, diagnosis): User Guide `sec:column-practice`.
 
-DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both `distillateRate` and `distillateRecovery` → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (use it in recycles).
+DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (for recycles).
 
 Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `V_boilup_kmol_h` (vapour leaving the reboiler stage, read from the solved traffic), `boilupRatio` (= V_boilup/B), `D`, `B`, `T_top`, `T_bottom`, `L_rect`, `V_rect`, `L_strip`, `V_strip`, `x_D_LK`, `x_B_HK` (the KEYS' purities: `lightKey <name>; heavyKey <name>;` in `operation`; a binary without them takes the larger-K component; three or more components without them publish `x_D_<component>`, `x_B_<component>`), `iterations`, plus `profile` (T and x,y per stage). The reboiler duty is the remainder of the column's energy balance (not an independent check) — judge the condenser duty against `(R+1)·D·λ`.
 
