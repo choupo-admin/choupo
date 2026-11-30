@@ -57,7 +57,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
-SCAN_ROOTS = ("src/unitOperations/distillation", "src/solver", "src/thermo/activityCoefficient",
+SCAN_ROOTS = ("src", "src/unitOperations/distillation", "src/solver", "src/thermo/activityCoefficient",
               "bin/curate/_stepMatrixProbe.cpp")
 C29B = "tutorials/steady/distillation/column29b_two_liquid_stages"
 C26 = "tutorials/steady/distillation/column26_butanol_water_decanter"
