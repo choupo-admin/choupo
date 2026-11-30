@@ -467,6 +467,10 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   // "<unit type>.<dict path>:<token>", the path as the case writes it
   // (`model` is the unit-level slot; the rest sit under `operation`).
   "distillationColumn.pseudoTransient":                            { guide: "theory", dest: "sec:column-pseudo-transient" },
+  //  The analytic MESH Jacobian (C545 and its two-liquid/decanter extension):
+  //  `jacobian auto|fd|analytic;` opens the section that derives the chain rule,
+  //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
+  "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that

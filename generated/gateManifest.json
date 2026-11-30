@@ -2040,6 +2040,11 @@
       "exit": 0,
       "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 32 records/768 points 3.3e-12; AmbroseWalton:continued 32 records/203 points 6.3e-13; Antoine 509 records/12216 points 7.0e-12; Antoine:continued 509 records/6108 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 2 records/48 points 1.9e-12; Wagner:continued 2 records/24 points 4.5e-13)",
       "seconds": 17.6
+    },
+    "check_column_analytic_jacobian": {
+      "exit": 0,
+      "claim": "check_column_analytic_jacobian: OK -- analytic MESH Jacobian of the two-liquid and decanter columns against finite differences, worst departure 1.90e-07 (limit 1e-05); (a) column29b: departure 1.9e-07, fd agreement 5.9e-09 over 333 numbers, sabotage 1.6e-03; (b) column26: departure 1.7e-07, fd agreement 0.0e+00 over 234 numbers, sabotage 1.2e-03; (c) split stages under a decanter: departure 1.4e-07, fd agreement 2.5e-09 over 285 numbers, sabotage 3.2e-03",
+      "seconds": 3.8
     }
   }
 }
