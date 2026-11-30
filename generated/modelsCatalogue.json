@@ -569,7 +569,7 @@
           "economics01_esterification_dcf",
           "ammonia02_full_plant"
         ],
-        "since": "dev"
+        "since": "Choupo-2608"
       },
       {
         "key": "economics",

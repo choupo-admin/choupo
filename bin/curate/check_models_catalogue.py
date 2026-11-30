@@ -30,7 +30,11 @@ So this gate recomputes, from the tree, on every run:
      from the release (Choupo-2608)" while five entries (LeeKeslerPloecker,
      NASA9, UNIFACDortmund and their two databanks) had sources added after
      the v2608 tag.  `since` is a release name or "dev"; for a release tag
-     that exists, the source must be present in that tag's tree.
+     that exists, the source must be present in that tag's tree UNDER ITS
+     PRESENT PATH OR UNDER A PATH IT HELD BEFORE A RENAME (git `--follow`):
+     the costing entry was first labelled "dev" because Guthrie.cpp became
+     Turton.cpp after the tag, a mislabel by path that rename detection
+     removes.  (Directories cannot be followed; they must exist at the tag.)
 
 WHAT THIS GATE DOES NOT CHECK, and a reader should not infer:
   * that the catalogue is COMPLETE -- a model registered in `registerBuiltins()`
@@ -78,6 +82,20 @@ RETIRED = (
     "data/standards/phases/solid/",
     "data/standards/propertyPackages/",
 )
+
+
+def _git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+
+
+def _existed_at(tag, path):
+    """True if `path`, or an earlier name of it (rename-aware), is in `tag`."""
+    names = {path}
+    if (ROOT / path).is_file():
+        names |= {n for n in _git("log", "--follow", "--name-only",
+                                  "--format=", "--", path).stdout.split() if n}
+    return any(_git("cat-file", "-e", f"{tag}:{n}").returncode == 0
+               for n in names)
 
 
 def real_cases():
@@ -133,9 +151,7 @@ def main():
                 tag = "v" + since.replace("Choupo-", "")
                 if subprocess.run(["git", "rev-parse", "-q", "--verify", tag],
                                   cwd=ROOT, capture_output=True).returncode == 0:
-                    if subprocess.run(["git", "cat-file", "-e",
-                                       f"{tag}:{src.rstrip('/')}"], cwd=ROOT,
-                                      capture_output=True).returncode != 0:
+                    if not _existed_at(tag, src.rstrip("/")):
                         fails.append(
                             f"{key}: since '{since}' but source '{src}' is not in "
                             f"{tag}'s tree -- it postdates that release, say 'dev'")
