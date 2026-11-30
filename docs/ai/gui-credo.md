@@ -274,7 +274,7 @@ has an agitator, a PFR is a tube) and no tag replaces it.
 **COLOUR IS NOT USED TO CLASSIFY, and the reason is this canvas's own
 grammar.**  A proposal coloured the symbols by family -- reaction red, heat
 amber, separation blue.  Refused: colour here ALREADY means phase (cyan
-liquid, orange vapour, purple two-phase), duty tier and utility class, every
+liquid, orange vapour, purple two-phase, pink two-liquid, lime vapour + two liquids), duty tier and utility class, every
 one of them a RESULT the engine computed.  A fixed equipment colour puts a
 second grammar of colour on one picture, and a blue vessel among blue wires
 stops saying which of the two it means.  Symbols in ink; colour for what is
@@ -341,7 +341,7 @@ it is untouched.
 
 **(d) NO MEANING IN COLOUR ALONE.**  Every fact a colour carries has a
 second channel:
-- **Phase on a wire** is a LETTER on the wire's move-point: L, V, V+L, S,
+- **Phase on a wire** is a LETTER on the wire's move-point: L, V, V+L, L+L, V+L+L, S,
   S+L, or "?" before a run where `0/` declares none
   (`ui/WirePhaseMark.tsx`).  Until this slice only the terminals had one.
 - **Wire kinds** each have a dash pattern of their OWN, differing in SHAPE:
@@ -1136,3 +1136,9 @@ Update this file when:
 
 Do NOT update for routine implementation work; that belongs in the
 component itself and `CLAUDE.md`.
+
+**Two liquids (C555).**  A stream the solver publishes with a second liquid
+(`organicLiquid` in the result payload, `src/result/ResultEmitter.cpp`) is drawn
+L+L (pink) or, with vapour, V+L+L (lime); `classifyPhase` in
+`gui/src/ui/plotting/palette.ts` reads only that published field, never the
+composition.  The legend lists them when a run has such a stream.
