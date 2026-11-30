@@ -27,7 +27,7 @@ below was predicted rather than discovered.  Nothing was tuned to close a gap.
 | water product, x_water | 0.999 | 0.9860<!--golden: kpi C2 x_B_HK--> |
 | reactor inlet, kmol/h | 57.83 | 57.84<!--golden: kpi reactor F_in_kmol_h--> |
 | vaporiser duty, kW | 757.7 | 763.08<!--golden: kpi vaporiser Q_kW--> |
-| separator duty, kW | 899.3 | 967.33<!--golden: kpi separator Q_kW *-1--> |
+| separator duty, kW | 899.3 | 967.28<!--golden: kpi separator Q_kW *-1--> |
 
 That first row is **85 %** of his acetone, and the case's own `CLAUDE.md`
 records the product at 0.9725 mole fraction acetone against his 0.999 spec.
@@ -40,7 +40,7 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    isopropanol/water azeotrope at x 0.590 against 0.673 (`acetone01`), which
    caps C2.  Both ceilings were measured on isolated units before either
    column was built, and the golden shows them arriving: `C2 x_D_LK` is
-   **0.504407565576**<!--golden: kpi C2 x_D_LK-->, and a wetter recycle carries less isopropanol, which
+   **0.504426274246**<!--golden: kpi C2 x_D_LK-->, and a wetter recycle carries less isopropanol, which
    makes less acetone, which is the production figure in the table.  A plant
    whose disagreement you can name unit by unit is worth more than one that
    agrees for reasons nobody checked.
@@ -70,7 +70,7 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    downstream that residue diverges the rigorous MESH in C1, which is why
    there is a `vent` flash in this flowsheet that is not in his Figure 1.  It
    is an explicit unit, not a deletion, so what leaves with the hydrogen is
-   computed: the golden pins `vent V_over_F` at **0.00460083514983**<!--golden: kpi vent V_over_F-->.  This is
+   computed: the golden pins `vent V_over_F` at **0.00460151133565**<!--golden: kpi vent V_over_F-->.  This is
    the clearest thing the plant has to teach.
 4. **The tear seed is a guess, and the plant walks away from it.**  `0/` here
    is authored and committed, one file per stream, and `0/ipaRecycle` is
@@ -90,8 +90,8 @@ records the product at 0.9725 mole fraction acetone against his 0.999 spec.
    his rate, because its feed is not starved the same way.
 6. **The plant still closes.**  Global mass closure at 100 %, and the
    plant-boundary first law pinned at `H_feeds_kW` **−5862.46655892**<!--golden: boundary global H_feeds_kW *-1-->,
-   `Q_boundary_kW` **637.089763638**<!--golden: boundary global Q_boundary_kW-->, `H_products_kW` **−5236.55642561**<!--golden: boundary global H_products_kW *-1-->, a
-   residual of **11.1796303326 kW**<!--golden: boundary global residual_kW--> (6.57 kW in the earlier state of this page; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  A disagreement with a paper and a
+   `Q_boundary_kW` **637.155201228**<!--golden: boundary global Q_boundary_kW-->, `H_products_kW` **−5236.4722309**<!--golden: boundary global H_products_kW *-1-->, a
+   residual of **11.1608732067 kW**<!--golden: boundary global residual_kW--> (6.57 kW in the earlier state of this page; the figure is the run's, and `check_energy_closure` is the gate that holds its size).  A disagreement with a paper and a
    violation of conservation are different things, and this case is careful to
    be only the first.
 

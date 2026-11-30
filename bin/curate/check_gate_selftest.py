@@ -692,6 +692,17 @@ SOURCE_SABOTAGES = [
                "from dPsi/dT.  The identities are blind to it; only the temperature finite "
                "difference of the gate can fail.",
     },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-groupless-dilutes",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '    for (std::size_t i = 0; i < N; ++i) if (hasGroups_[i]) xp[i] = x[i] / sg;',
+        "replace": '    for (std::size_t i = 0; i < N; ++i) xp[i] = x[i];   /* SELFTEST */',
+        "why": "C552: the old dilution restored, the authorised groupless component (r = q = 0, "
+               "l = 1) enters sum x_j r_j and sum x_j l_j again and moves the OTHER components' "
+               "gamma with its mole fraction.  The `inert` witness arm and the Gibbs-Duhem and "
+               "symmetry arms of the unifac groupless system must fail.",
+    },
 ]
 
 

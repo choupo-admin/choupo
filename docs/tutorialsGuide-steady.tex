@@ -7257,8 +7257,8 @@ Plus the one declared approximation, in constant/thermoPhysPropDict: H2 runs out
 \begin{tutgolden}
 \goldrow{stream}{Rin}{F}{0.0160611111111}
 \goldrow{stream}{Rout}{F}{0.0257186111111}
-\goldrow{stream}{flashGas}{F}{0.012272692473}
-\goldrow{stream}{flashLiquid}{F}{0.0134459186381}
+\goldrow{stream}{flashGas}{F}{0.0122743944719}
+\goldrow{stream}{flashLiquid}{F}{0.0134442166392}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{57.82}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{92.587}
 \goldrow{kpi}{reactor}{Q\_kW}{840.263234652}
@@ -7266,8 +7266,8 @@ Plus the one declared approximation, in constant/thermoPhysPropDict: H2 runs out
 \goldrow{kpi}{reactor}{conversion}{0.9}
 \goldrow{kpi}{reactor}{dHrxn\_kJ\_per\_mol}{48.7173210118}
 \goldrow{kpi}{reactor}{extent\_kmol\_h}{34.767}
-\goldrow{kpi}{separator}{F\_alpha}{0.0134459186381}
-\goldrow{kpi}{separator}{F\_beta}{0.012272692473}
+\goldrow{kpi}{separator}{F\_alpha}{0.0134442166392}
+\goldrow{kpi}{separator}{F\_beta}{0.0122743944719}
 \goldrow{kpi}{separator}{F\_in}{0.0257186111111}
 \goldmore{30}
 \end{tutgolden}
@@ -15129,16 +15129,16 @@ Per the credo, P\_out is a RESULT. If the turbine must exhaust at a fixed back-p
 \goldrow{stream}{hotAir}{F}{0.001}
 \goldrow{kpi}{turbine01}{F}{0.001}
 \goldrow{kpi}{turbine01}{P\_in}{1000000}
-\goldrow{kpi}{turbine01}{P\_out}{131729.126973}
+\goldrow{kpi}{turbine01}{P\_out}{131744.515751}
 \goldrow{kpi}{turbine01}{T\_in}{900}
-\goldrow{kpi}{turbine01}{T\_out}{582.935206382}
-\goldrow{kpi}{turbine01}{T\_out\_isen}{524.574044253}
+\goldrow{kpi}{turbine01}{T\_out}{582.935193443}
+\goldrow{kpi}{turbine01}{T\_out\_isen}{524.590989269}
 \goldrow{kpi}{turbine01}{W\_gen\_kW}{10}
 \goldrow{kpi}{turbine01}{W\_generated}{10000}
 \goldrow{kpi}{turbine01}{W\_shaft}{-10000}
-\goldrow{kpi}{turbine01}{dS\_gen}{3.19034017942}
-\goldrow{kpi}{turbine01}{dT}{-317.064793618}
-\goldrow{kpi}{turbine01}{dT\_isen}{-375.425955747}
+\goldrow{kpi}{turbine01}{dS\_gen}{3.18936825374}
+\goldrow{kpi}{turbine01}{dT}{-317.064806557}
+\goldrow{kpi}{turbine01}{dT\_isen}{-375.409010731}
 \goldmore{11}
 \end{tutgolden}
 
@@ -15197,15 +15197,15 @@ turbine02\_n2\_isentropic\_state -- witness: the PUBLISHED isentropic discharge 
 \tutreadme{Change W\_shaft between -3 and -5 kW and watch V/F fall; set eta below 1 and the real outlet is hotter than the isentropic one, so less liquid forms.}
 \begin{tutgolden}
 \goldrow{stream}{exhaust}{F}{0.001}
-\goldrow{stream}{exhaust}{T}{390.703865603}
+\goldrow{stream}{exhaust}{T}{390.703598585}
 \goldrow{stream}{feed}{F}{0.001}
 \goldrow{stream}{feed}{T}{460}
 \goldrow{kpi}{turbine}{F}{0.001}
 \goldrow{kpi}{turbine}{P\_in}{800000}
-\goldrow{kpi}{turbine}{P\_out}{254198.591472}
+\goldrow{kpi}{turbine}{P\_out}{254196.437311}
 \goldrow{kpi}{turbine}{T\_in}{460}
-\goldrow{kpi}{turbine}{T\_out}{390.703865603}
-\goldrow{kpi}{turbine}{T\_out\_isen}{390.703865603}
+\goldrow{kpi}{turbine}{T\_out}{390.703598585}
+\goldrow{kpi}{turbine}{T\_out\_isen}{390.703598585}
 \goldrow{kpi}{turbine}{W\_gen\_kW}{4}
 \goldrow{kpi}{turbine}{W\_generated}{4000}
 \goldrow{kpi}{turbine}{W\_shaft}{-4000}
@@ -15269,15 +15269,15 @@ ADVISORY WITNESS: turbine03's feed with 4.2 kW extracted instead of 4. The disch
 \tutreadme{Remove maxExhaustMoisture (default 0.12): the advisory disappears. Raise W\_shaft and watch the moisture grow (turbine04\_wet\_expansion\_deeper is the same feed at 5 kW, V/F 0.9736).}
 \begin{tutgolden}
 \goldrow{stream}{exhaust}{F}{0.001}
-\goldrow{stream}{exhaust}{T}{388.737698682}
+\goldrow{stream}{exhaust}{T}{388.738355164}
 \goldrow{stream}{feed}{F}{0.001}
 \goldrow{stream}{feed}{T}{460}
 \goldrow{kpi}{turbine}{F}{0.001}
 \goldrow{kpi}{turbine}{P\_in}{800000}
-\goldrow{kpi}{turbine}{P\_out}{238735.111929}
+\goldrow{kpi}{turbine}{P\_out}{238740.143676}
 \goldrow{kpi}{turbine}{T\_in}{460}
-\goldrow{kpi}{turbine}{T\_out}{388.737698682}
-\goldrow{kpi}{turbine}{T\_out\_isen}{388.737698682}
+\goldrow{kpi}{turbine}{T\_out}{388.738355164}
+\goldrow{kpi}{turbine}{T\_out\_isen}{388.738355164}
 \goldrow{kpi}{turbine}{W\_gen\_kW}{4.2}
 \goldrow{kpi}{turbine}{W\_generated}{4200}
 \goldrow{kpi}{turbine}{W\_shaft}{-4200}

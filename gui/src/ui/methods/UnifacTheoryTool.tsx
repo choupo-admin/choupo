@@ -86,7 +86,7 @@ export const UNIFAC_STEPS = [
       + "to this model — which is exactly where it fails when the "
       + "neighbouring group matters (proximity effects), and why UNIFAC "
       + "has main groups and subgroups at all.",
-    cites: "UNIFAC.cpp:308-312 (the mixture's group census)",
+    cites: "UNIFAC.cpp:322-326 (the mixture's group census)",
   },
   {
     n: 3,
@@ -122,7 +122,7 @@ export const UNIFAC_STEPS = [
       + "an existing one down a level, from molecules to their parts.",
     assumes: "Nothing new — this inherits every assumption of UNIQUAC's "
       + "residual term, now applied to groups.",
-    cites: "UNIFAC.cpp:270-296",
+    cites: "UNIFAC.cpp:270-297",
   },
   {
     n: 5,
@@ -140,8 +140,8 @@ export const UNIFAC_STEPS = [
       + "and q assembled from step 1, and γ_i = exp(ln γ_i^C + ln γ_i^R).",
     assumes: "That the two contributions add — the same plus sign, still "
       + "no better justified than on the two previous pages.",
-    cites: "UNIFAC.cpp:331-334 (residual), UNIFAC.cpp:320-328 "
-      + "(combinatorial), UNIFAC.cpp:336",
+    cites: "UNIFAC.cpp:345-348 (residual), UNIFAC.cpp:334-342 "
+      + "(combinatorial), UNIFAC.cpp:350",
   },
 ] as const;
 

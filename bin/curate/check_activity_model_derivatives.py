@@ -30,9 +30,13 @@ set, all from the component records; `--random` does not exist for them; the
 "defaulted to IDEAL" tests do not apply (no pair catalogue), and a run that
 prints `has no a_mn` is refused (a missing group pair would make part of the
 system athermal and the check weaker).  An authorised GROUPLESS component
-(r = q = 0, gamma pinned at 1) breaks Gibbs-Duhem and symmetry of the MODEL
-itself (known engine defect, its own slice): no such system is in this gate,
-and its identities are not asserted anywhere.
+(UNIFAC only; r = q = 0, gamma pinned at 1) is a TRUE INERT DILUENT (C552): the
+other components are priced on the groupless-free composition, so FD,
+Gibbs-Duhem, Euler and symmetry hold on the `groupless` system (acetone,
+water, H2), and the witness arm `inert` asserts that the grouped gammas do not
+move with the groupless mole fraction at fixed grouped composition (< 1e-12)
+and that the groupless gamma is exactly 1.  Before C552 that arm measured
+percent-level dilution and Gibbs-Duhem failed.
 
 WHAT IS CHECKED (test/activity_model_derivatives_check.cpp, built against
 libchoupo in a mkdtemp, run from the repository root so the catalogue pairs
@@ -68,6 +72,7 @@ GROUP_SYSTEMS = [
     ("binary", ["acetone", "nHexane"]),
     ("ternary", ["ethanol", "water", "benzene"]),
     ("five", ["ethanol", "water", "acetone", "benzene", "nHexane"]),
+    ("groupless", ["--groupless", "acetone", "water", "H2"]),
 ]
 SYSTEMS = [
     ("binary", ["methanol", "benzene"]),
@@ -77,7 +82,7 @@ SYSTEMS = [
 ]
 MODELS = ("uniquac", "wilson", "unifac", "unifacDortmund")
 GROUP_MODELS = ("unifac", "unifacDortmund")
-LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10}
+LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10, "inert": 1e-12}
 
 
 def main():
@@ -100,6 +105,8 @@ def main():
                                    ["test/activity_model_derivatives_check.cpp did not compile: " + r.stderr[-800:]], "")
         for model in MODELS:
             for label, args in (GROUP_SYSTEMS if model in GROUP_MODELS else SYSTEMS):
+                if args[0] == "--groupless" and model != "unifac":
+                    continue            # Dortmund refuses a groupless component outright
                 r = subprocess.run([str(exe), model, label, "200", "545", *args], capture_output=True, text=True,
                                    timeout=300, cwd=str(root))
                 m = re.search(r"^RESULT .*$", r.stdout, re.M)
