@@ -36,6 +36,8 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "unitOperations/flash/IsothermalFlash.H"
+#include "solver/StabilityTest.H"
+#include "thermo/phase/Phase.H"
 
 #include <algorithm>
 #include <cmath>
@@ -241,6 +243,134 @@ void ternLnActivity(const ThermoPackage& thermo, const Rows& r, scalar T,
     const sVector g = thermo.activity().gamma(T, x);
     for (int i = 0; i < 3; ++i)
         lnA3[i] = std::log(g[idx[i]] * x3[i]);
+}
+
+TieLineSpec readTieLineSpec(const DictPtr& bd)
+{
+    const std::string who = "fitParameters(composite, tieLine)";
+    if (!bd->found("tieLine"))
+        throw std::runtime_error(who + ": a `kind tieLine;` block needs `tieLine {"
+            " components ( a b c ); distributed <a|b|c>; sigmaX <mole fraction>;"
+            " sigmaLnD <->; sigmaStability <->; origin \"...\"; }`.  Its rows are"
+            " the FLASHED layer compositions, ln D of the distributed component"
+            " and the tangent-plane distance of the flashed liquids; the engine"
+            " chooses none of the three scales.");
+    auto b = bd->subDict("tieLine");
+    TieLineSpec s;
+    if (!b->found("components") || (s.comps = b->lookupWordList("components")).size() != 3
+        || s.comps[0] == s.comps[1] || s.comps[0] == s.comps[2] || s.comps[1] == s.comps[2])
+        throw std::runtime_error(who + ": `tieLine.components` names exactly THREE"
+            " distinct components (the dataset's columns are x_<component>_phase1 /"
+            " x_<component>_phase2).");
+    const std::string d = b->lookupWordOrDefault("distributed", "");
+    const auto it = std::find(s.comps.begin(), s.comps.end(), d);
+    if (it == s.comps.end())
+        throw std::runtime_error(who + ": `tieLine.distributed` = '" + d + "' is not one"
+            " of `components`; it names the component whose partition D ="
+            " x^phase2/x^phase1 the ln D row holds.");
+    s.distributed = static_cast<std::size_t>(it - s.comps.begin());
+    if (!b->found("origin") || b->lookupWord("origin").empty())
+        throw std::runtime_error(who + ": `tieLine` needs a non-empty `origin \"...\";`"
+            " (where the three scales came from).");
+    s.origin = b->lookupWord("origin");
+    for (const char* key : {"sigmaX", "sigmaLnD", "sigmaStability"})
+    {
+        if (!b->found(key))
+            throw std::runtime_error(who + ": `tieLine." + key + "` is REQUIRED (no default).");
+        const scalar v = b->lookupScalar(key);
+        if (!(v > 0.0 && v <= 10.0))
+            throw std::runtime_error(who + ": `tieLine." + key + "` = " + std::to_string(v)
+                + ", in (0, 10].");
+    }
+    s.sigmaX = b->lookupScalar("sigmaX");
+    s.sigmaLnD = b->lookupScalar("sigmaLnD");
+    s.sigmaStability = b->lookupScalar("sigmaStability");
+    return s;
+}
+
+bool tieLineFlash(const ThermoPackage& thermo, const TieLineSpec& spec,
+                  const TernTie& tie, scalar* unw, scalar* xI, scalar* xII,
+                  scalar& tmMin)
+{
+    const std::size_t n = thermo.n();
+    std::size_t idx[3];
+    for (int i = 0; i < 3; ++i) idx[i] = thermo.indexOf(spec.comps[static_cast<std::size_t>(i)]);
+    for (int q = 0; q < 5; ++q) unw[q] = penalty;
+    unw[5] = 0.0;
+    tmMin = 0.0;
+    for (int i = 0; i < 3; ++i) { xI[i] = 0.0; xII[i] = 0.0; }
+
+    FlashOptions opts;
+    opts.phaseSet  = PhaseSet::LL;
+    opts.verbosity = 0;
+    FlashInput in;
+    in.F = 1.0; in.T = tie.T; in.P = 101325.0;
+    in.z = sVector(n, 0.0);
+    for (int i = 0; i < 3; ++i) in.z[idx[i]] = 0.5 * (tie.xI[i] + tie.xII[i]);
+    FlashSolution s;
+    try { s = IsothermalFlash::solveCore(in, thermo, opts); }
+    catch (const std::exception& e)
+    {
+        rethrowHardRefusal();
+        if (std::string(e.what()).find("needs >= 2 liquid phases") != std::string::npos)
+            throw std::runtime_error("fitParameters(composite, tieLine): the case's"
+                " thermophysicalPropertySystem carries ONE liquid phase, and the"
+                " tie-line block asks the liquid-liquid flash, which needs two:"
+                " `liquidPhases ( { name liquid1; } { name liquid2; } );`.");
+        return false;      // no verified answer at these parameters
+    }
+    if (!s.liquidLiquid || s.x.size() != n || s.y.size() != n) return false;
+    scalar a[3], b[3], dmax = 0.0;
+    for (int i = 0; i < 3; ++i)
+    {
+        a[i] = s.x[idx[i]]; b[i] = s.y[idx[i]];
+        dmax = std::max(dmax, std::fabs(a[i] - b[i]));
+    }
+    if (!(dmax > 1.0e-3)) return false;
+    //  the unordered pair, matched to the measured phases
+    scalar dAB = 0.0, dBA = 0.0;
+    for (int i = 0; i < 3; ++i)
+    {
+        dAB += std::fabs(a[i] - tie.xI[i]) + std::fabs(b[i] - tie.xII[i]);
+        dBA += std::fabs(b[i] - tie.xI[i]) + std::fabs(a[i] - tie.xII[i]);
+    }
+    const bool swap = dBA < dAB;
+    for (int i = 0; i < 3; ++i) { xI[i] = swap ? b[i] : a[i]; xII[i] = swap ? a[i] : b[i]; }
+    const std::size_t d = spec.distributed;
+    if (!(xI[d] > 0.0) || !(xII[d] > 0.0) || !(tie.xI[d] > 0.0) || !(tie.xII[d] > 0.0)) return false;
+
+    //  the four composition rows: in each layer, the two components that are
+    //  not its largest measured one
+    int q = 0;
+    for (int layer = 0; layer < 2; ++layer)
+    {
+        const scalar* meas = layer == 0 ? tie.xI : tie.xII;
+        const scalar* mod  = layer == 0 ? xI : xII;
+        int big = 0;
+        for (int i = 1; i < 3; ++i) if (meas[i] > meas[big]) big = i;
+        for (int i = 0; i < 3; ++i)
+            if (i != big) unw[q++] = mod[i] - meas[i];
+    }
+    unw[4] = std::log(xII[d] / xI[d]) - std::log(tie.xII[d] / tie.xI[d]);
+
+    //  the stability row: Michelsen's test of each flashed liquid, with more
+    //  starts than the flash's own check (binary midpoints and the centroid)
+    const auto liqs = thermo.phasesOfType("liquid");
+    const Phase& ph = thermo.phase(liqs.empty() ? 0 : liqs[0]);
+    solver::StabilityStarts starts;
+    starts.binaryMidpoints = true;
+    sVector centroid(n, 0.0);
+    for (int i = 0; i < 3; ++i) centroid[idx[i]] = 1.0 / 3.0;
+    starts.compositions.push_back(centroid);
+    for (int layer = 0; layer < 2; ++layer)
+    {
+        sVector x(n, 0.0);
+        for (int i = 0; i < 3; ++i) x[idx[i]] = layer == 0 ? xI[i] : xII[i];
+        const auto st = solver::michelsenTPD(ph, tie.T, in.P, x, -1.0e-3, 100, 1.0e-6, starts);
+        tmMin = std::min(tmMin, st.tmMin);
+    }
+    unw[5] = std::max<scalar>(0.0, -tmMin);
+    return true;
 }
 
 void refuseHEValidation(const EvidencePartition& part)

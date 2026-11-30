@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  ethanol-water-benzene-tieline: the IN-ENGINE joint fit of the two benzene
+    pairs and six ternary terms to flashed tie lines (kind composite, block
+    tieLine).  See system/propsDict for the whole story.  */
+
+application   choupoProps;
+description   "ethanol/water/benzene: extended NRTL (two benzene pairs and six ternary terms) fitted INSIDE the engine to bubble temperatures, mutual solubilities and the flashed Bancroft tie lines (layer compositions, ln D of ethanol, tangent-plane distance), Varteressian tie lines judged only; a proposal, promoted nowhere";
+verbosity     2;

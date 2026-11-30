@@ -51,8 +51,21 @@ Description
                   excessEnthalpy { sigma 20; origin "..."; } }
                 { kind ternaryLLE; dataset "...";
                   ternaryLLE { components ( a b c ); sigma 0.05; origin "..."; } }
+                { kind tieLine;   dataset "...";  [judgeOnly true;]
+                  tieLine { components ( a b c ); distributed a; sigmaX 0.02;
+                            sigmaLnD 0.08; sigmaStability 0.001; origin "..."; } }
             );
         }
+
+    `tieLine` (C564) reads the same ternary tie-line datasets as `ternaryLLE`
+    and asks the other question: not "are the activities equal AT the
+    measured compositions" but "where do the engine's OWN flashed layers lie,
+    from the measured midpoint" -- six rows per tie line (four layer
+    compositions, ln D of the distributed component, the tangent-plane
+    distance of the flashed liquids; LleResidual.H).  `judgeOnly true;` on a
+    tieLine block keeps its rows OUT of the objective and of the degrees of
+    freedom and reports them with the fitted parameters: evidence the fit
+    never saw, judged in the same run.
 
     Each block contributes its rows with ITS OWN sigma (declared with its
     origin, never defaulted) and its own dataset, whose provenance is read and
@@ -110,8 +123,14 @@ struct Block
     //  LLE / HE / ternaryLLE rows: first = 0, local index
     lle::Rows   rows;
     sVector     w;                    // 1/sigma per row (non-bubble)
+    //  tieLine rows: lle::tieLineRowsPer per tie line of rows.tern
+    lle::TieLineSpec tl;
+    bool        judge = false;        // judgeOnly: reported, never in chi2
     std::size_t nRows() const
-    { return kind == "T_bubble" ? x.size() : rows.size(); }
+    {
+        if (kind == "tieLine") return lle::tieLineRowsPer * rows.tern.size();
+        return kind == "T_bubble" ? x.size() : rows.size();
+    }
 };
 
 [[noreturn]] void refuse(const std::string& m)
@@ -256,14 +275,37 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
                           std::string(WHO) + " " + at);
             B.w.assign(B.rows.size(), 1.0 / B.sigma);
         }
+        else if (B.kind == "tieLine")
+        {
+            B.tl = lle::readTieLineSpec(bd);
+            B.a = B.tl.comps[0]; B.b = B.tl.comps[1];
+            B.sigma = B.tl.sigmaX;
+            B.origin = B.tl.origin;
+            B.rows.first = 0;
+            lle::loadTern(B.rows, fitSets(bd, at + " (tieLine)", lle::propertyTern, verbosity), B.tl.comps,
+                          std::string(WHO) + " " + at);
+            if (bd->found("judgeOnly"))
+            {
+                const std::string j = bd->lookupWord("judgeOnly");
+                if (j != "true" && j != "false") refuse(at + ": `judgeOnly` is true or false.");
+                B.judge = j == "true";
+            }
+        }
         else
             refuse(at + ": `kind " + B.kind + ";` is not a block kind.  The block kinds are"
-                   " T_bubble, LLE, HE and ternaryLLE.");
+                   " T_bubble, LLE, HE, ternaryLLE and tieLine.");
+        if (B.kind != "tieLine" && bd->found("judgeOnly"))
+            refuse(at + ": `judgeOnly` is built for a `kind tieLine;` block only.");
         if (B.nRows() == 0) refuse(at + " (" + B.kind + "): the dataset carries no rows.");
         blocks.push_back(std::move(B));
         ++bi;
     }
     const std::size_t nB = blocks.size();
+    {
+        bool anyFitted = false;
+        for (const auto& B : blocks) anyFitted = anyFitted || !B.judge;
+        if (!anyFitted) refuse("every block is `judgeOnly`: there is nothing to fit.");
+    }
 
     // ---- the package, rebuilt per evaluation ------------------------------
     DictPtr work = fitSource->deepCopy();
@@ -292,7 +334,27 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
             const Block& B = blocks[b];
             const std::size_t i1 = th.indexOf(B.a);
             const std::size_t i2 = (B.kind == "ternaryLLE") ? 1 : th.indexOf(B.b);
-            if (B.kind == "T_bubble")
+            if (B.kind == "tieLine")
+            {
+                //  one flash per tie line serves its six rows; a judged block
+                //  costs nothing during the search (its rows are zero there)
+                if (B.judge && !unw) continue;
+                const scalar sg[lle::tieLineRowsPer] = {B.tl.sigmaX, B.tl.sigmaX, B.tl.sigmaX, B.tl.sigmaX,
+                                                        B.tl.sigmaLnD, B.tl.sigmaStability};
+                for (std::size_t t = 0; t < B.rows.tern.size(); ++t)
+                {
+                    scalar u[lle::tieLineRowsPer], xa[3], xb[3], tm = 0.0;
+                    const bool split = lle::tieLineFlash(th, B.tl, B.rows.tern[t], u, xa, xb, tm);
+                    for (std::size_t q = 0; q < lle::tieLineRowsPer; ++q)
+                    {
+                        const std::size_t k = offset[b] + lle::tieLineRowsPer * t + q;
+                        const bool pen = !split && q < 5;
+                        r[k] = B.judge ? 0.0 : (pen ? lle::penalty : u[q] / sg[q]);
+                        if (unw) (*unw)[k] = u[q];
+                    }
+                }
+            }
+            else if (B.kind == "T_bubble")
             {
                 for (std::size_t k = 0; k < B.x.size(); ++k)
                 {
@@ -332,8 +394,14 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
                   << "  Kind:        composite   (" << nB << " blocks, " << N << " rows, " << P << " free parameters)\n";
         for (std::size_t b = 0; b < nB; ++b)
             std::cout << "    block " << b << "  " << std::left << std::setw(11) << blocks[b].kind
-                      << std::right << " pair " << blocks[b].a << (blocks[b].kind == "ternaryLLE" ? "..." : "-" + blocks[b].b)
-                      << "  " << blocks[b].nRows() << " rows  sigma " << blocks[b].sigma << "  \"" << blocks[b].origin << "\"\n";
+                      << std::right << " pair " << blocks[b].a << (blocks[b].kind == "ternaryLLE" || blocks[b].kind == "tieLine" ? "..." : "-" + blocks[b].b)
+                      << "  " << blocks[b].nRows() << " rows  sigma " << blocks[b].sigma
+                      << (blocks[b].kind == "tieLine"
+                              ? " (x), " + std::to_string(blocks[b].tl.sigmaLnD) + " (ln D of " + blocks[b].tl.comps[blocks[b].tl.distributed]
+                                + "), " + std::to_string(blocks[b].tl.sigmaStability) + " (tangent-plane distance)"
+                                + (blocks[b].judge ? "  JUDGED ONLY (not in the objective)" : "")
+                              : std::string())
+                      << "  \"" << blocks[b].origin << "\"\n";
         for (std::size_t i = 0; i < P; ++i)
             std::cout << "    " << paths[i] << " = " << std::fixed << std::setprecision(4) << val[i]
                       << "  [" << lo[i] << ", " << hi[i] << "]\n";
@@ -439,8 +507,12 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
     std::size_t nGood = 0, nPen = 0;
     scalar chi2F = 0.0;
     std::vector<bool> good(N, true);
+    for (std::size_t b = 0; b < nB; ++b)
+        if (blocks[b].judge)
+            for (std::size_t k = offset[b]; k < offset[b + 1]; ++k) good[k] = false;
     for (std::size_t k = 0; k < N; ++k)
     {
+        if (!good[k]) continue;       // a judged row: in no statistic of the fit
         if (std::fabs(rF[k]) >= 9.99e2) { good[k] = false; ++nPen; continue; }
         chi2F += rF[k] * rF[k]; ++nGood;
     }
@@ -508,10 +580,19 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
         if (B.kind == "T_bubble") { s.unit = "K"; }
         else if (B.kind == "LLE") { s.unit = "mole fraction"; }
         else if (B.kind == "HE") { s.unit = "J/mol"; }
+        else if (B.kind == "tieLine") { s.unit = "mole fraction (the four layer rows of each tie line)"; }
         else s.unit = "ln a";
         scalar sum = 0.0;
         for (std::size_t k = offset[b]; k < offset[b + 1]; ++k)
         {
+            if (B.kind == "tieLine")
+            {
+                //  the block's AAD / max are those of the composition rows; ln D
+                //  and the stability row are reported apart, below
+                if ((k - offset[b]) % lle::tieLineRowsPer >= 4 || std::fabs(uF[k]) >= 9.99e2) continue;
+                sum += std::fabs(uF[k]); s.mx = std::max(s.mx, std::fabs(uF[k])); ++s.n;
+                continue;
+            }
             if (!good[k]) continue;
             sum += std::fabs(uF[k]); s.mx = std::max(s.mx, std::fabs(uF[k])); ++s.n;
         }
@@ -524,6 +605,32 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
         scalar c2 = 0.0;
         for (std::size_t kk = offset[b]; kk < offset[b + 1]; ++kk) if (good[kk]) c2 += rF[kk] * rF[kk];
         diag_[k + ".chi2"] = c2;
+        if (B.kind == "tieLine")
+        {
+            std::size_t nSplit = 0, nUnstable = 0;
+            scalar lnAad = 0.0, lnMax = 0.0, dLo = 0.0, dHi = 0.0, tmWorst = 0.0;
+            for (std::size_t t = 0; t < B.rows.tern.size(); ++t)
+            {
+                const std::size_t k0 = offset[b] + lle::tieLineRowsPer * t;
+                tmWorst = std::max(tmWorst, uF[k0 + 5]);
+                if (uF[k0 + 5] > 1.0e-3) ++nUnstable;
+                if (std::fabs(uF[k0 + 4]) >= 9.99e2) continue;
+                const scalar dev = 100.0 * (std::exp(uF[k0 + 4]) - 1.0);
+                if (nSplit == 0) { dLo = dev; dHi = dev; }
+                dLo = std::min(dLo, dev); dHi = std::max(dHi, dev);
+                lnAad += std::fabs(uF[k0 + 4]); lnMax = std::max(lnMax, std::fabs(uF[k0 + 4]));
+                ++nSplit;
+            }
+            diag_[k + ".judgeOnly"] = B.judge ? 1.0 : 0.0;
+            diag_[k + ".tieLines"] = static_cast<scalar>(B.rows.tern.size());
+            diag_[k + ".tieLines_split"] = static_cast<scalar>(nSplit);
+            diag_[k + ".lnD_aad"] = nSplit ? lnAad / static_cast<scalar>(nSplit) : 0.0;
+            diag_[k + ".lnD_max"] = lnMax;
+            diag_[k + ".D_dev_min_pct"] = dLo;
+            diag_[k + ".D_dev_max_pct"] = dHi;
+            diag_[k + ".tpd_depth_max"] = tmWorst;
+            diag_[k + ".tieLines_unstable"] = static_cast<scalar>(nUnstable);
+        }
     }
 
     if (verbosity >= 1)
@@ -538,6 +645,41 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
             std::cout << "    block " << b << "  " << std::left << std::setw(11) << blocks[b].kind << std::right
                       << " n " << std::setw(3) << bs[b].n << "   AAD " << std::scientific << std::setprecision(3) << bs[b].aad
                       << "  max " << bs[b].mx << "  " << bs[b].unit << "\n";
+        //  the tie-line blocks, tie line by tie line: what the flash gave
+        for (std::size_t b = 0; b < nB; ++b)
+        {
+            const Block& B = blocks[b];
+            if (B.kind != "tieLine") continue;
+            const std::size_t d = B.tl.distributed;
+            const std::string kb = "block." + std::to_string(b);
+            std::cout << "\n  TIE LINES OF BLOCK " << b << (B.judge ? "   (JUDGED ONLY: not in the objective)" : "   (fitted)")
+                      << "   flash of the measured midpoint, phaseSet LL; D = x_" << B.tl.comps[d] << "(phase2)/x_"
+                      << B.tl.comps[d] << "(phase1)\n"
+                      << "     tie   T [K]    D meas    D model   dev [%]   max|dx|   TPD depth\n";
+            for (std::size_t t = 0; t < B.rows.tern.size(); ++t)
+            {
+                const std::size_t k0 = offset[b] + lle::tieLineRowsPer * t;
+                const lle::TernTie& tt = B.rows.tern[t];
+                const scalar Dm = tt.xII[d] / tt.xI[d];
+                std::cout << "    " << std::setw(4) << (t + 1) << "  " << std::fixed << std::setprecision(2) << std::setw(7) << tt.T;
+                if (std::fabs(uF[k0 + 4]) >= 9.99e2)
+                {
+                    std::cout << "  " << std::setprecision(4) << std::setw(8) << Dm << "   ONE LIQUID at the midpoint (penalised)\n";
+                    continue;
+                }
+                scalar mx = 0.0;
+                for (std::size_t q = 0; q < 4; ++q) mx = std::max(mx, std::fabs(uF[k0 + q]));
+                std::cout << "  " << std::setprecision(4) << std::setw(8) << Dm << "  " << std::setw(8) << Dm * std::exp(uF[k0 + 4])
+                          << "  " << std::showpos << std::setprecision(1) << std::setw(7) << 100.0 * (std::exp(uF[k0 + 4]) - 1.0) << std::noshowpos
+                          << "  " << std::setprecision(4) << std::setw(8) << mx
+                          << "  " << std::scientific << std::setprecision(2) << uF[k0 + 5] << std::fixed
+                          << (uF[k0 + 5] > 1.0e-3 ? "  UNSTABLE: a third liquid lies below the tangent plane" : "") << "\n";
+            }
+            std::cout << "    D deviation " << std::showpos << std::setprecision(1) << diag_[kb + ".D_dev_min_pct"] << " .. "
+                      << diag_[kb + ".D_dev_max_pct"] << std::noshowpos << " %   |d ln D| AAD " << std::setprecision(4) << diag_[kb + ".lnD_aad"]
+                      << "  max " << diag_[kb + ".lnD_max"] << "   split " << static_cast<int>(diag_[kb + ".tieLines_split"]) << " of "
+                      << B.rows.tern.size() << "   unstable flashed liquids " << static_cast<int>(diag_[kb + ".tieLines_unstable"]) << "\n";
+        }
         std::cout << "\n  PARAMETERS PER PAIR\n";
         std::vector<std::string> done;
         for (std::size_t i = 0; i < P; ++i)

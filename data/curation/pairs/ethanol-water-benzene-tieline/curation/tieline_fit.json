@@ -1,0 +1,74 @@
+{
+ "what": "PROPOSAL, promoted nowhere: the set the engine's composite fit (block tieLine, system/propsDict of this case) reaches from the outside set of ../ethanol-water-benzene (constant/thermoPhysPropDict).  No record and no case reads this file.",
+ "alpha_ethanol_benzene": 0.65,
+ "alpha_benzene_water": 0.26,
+ "order": "ethanol-benzene a_ij b_ij a_ji b_ji; benzene-water a_ij b_ij a_ji b_ji; dg [J/mol] (i j k): EWB WEB EBW BEW WBE BWE, k modifies tau_ij",
+ "parameters": [
+  0.321333,
+  263.29978,
+  -2.36754,
+  1360.191891,
+  -5.398292,
+  2913.355756,
+  3.163602,
+  972.121019,
+  8539.117974,
+  -8387.787912,
+  -2779.578301,
+  1480.580307,
+  10439.770277,
+  10625.199266
+ ],
+ "fit": {
+  "iterations": 30,
+  "chi2_start": 106.499,
+  "chi2": 96.063,
+  "dof": 97,
+  "identifiable": false,
+  "note": "plain least squares: no ridge on the six terms, no extra weight on the dilute tie line (the outside fit had both)"
+ },
+ "engineCriteria": {
+  "by": "../ethanol-water-benzene/curation/engine_verify.py on a scratch copy of that case carrying this set",
+  "bubble_AAD_K": 0.325,
+  "bubble_max_K": 0.562,
+  "benzene_water_solubility_AAD": 0.002161,
+  "D_dev_fitted_percent_Bancroft": [
+   9.3,
+   -17.9,
+   -4.3,
+   6.1,
+   8.6,
+   8.4,
+   7.3,
+   5.5,
+   1.8,
+   1.0,
+   -1.1,
+   2.4
+  ],
+  "D_dev_notFitted_percent_Varteressian": [
+   37.4,
+   16.9,
+   19.4,
+   30.0,
+   31.5,
+   21.8,
+   23.1,
+   21.1,
+   11.3,
+   5.0,
+   -3.3,
+   -4.1,
+   3.1
+  ],
+  "plait_distance": 0.04,
+  "thirdLiquid": {
+   "grid": "1/40",
+   "temperatures_K": "298.15-345, nine",
+   "liquids_flashed_alone": 3776,
+   "third_liquid": 0,
+   "islands": 0
+  },
+  "verdict": "FAIL of the declared 30 % band on 3 not-fitted lines; the outside set (0 to +30.0 %, plait 0.013) stays the catalogue's ternaryEWB"
+ }
+}
