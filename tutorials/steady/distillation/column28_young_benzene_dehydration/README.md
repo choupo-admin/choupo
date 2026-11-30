@@ -101,7 +101,7 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 | 2 | decanter temperature | subcooled, 298 K (DM p. 372, design 2; Perry Fig. 13-49; MM p. 5413); 305-315 K in a plant (KS p. 1302) | 298.15 K | met |
 | 3 | water-rich layer | measured at 25 C (BH Table IV, rows 11 and 12): 0.411/0.456/0.133 and 0.418/0.372/0.211.  At the azeotrope's own tie line, 64 C, by another model: 0.439/0.498/0.063 (SHR p. 344) | 0.408/0.422/0.170 | met against the measurement (between rows 11 and 12, within 0.01 in ethanol).  NOT SHR's layer: this decanter sits on an upper tie line (as DM's designs 1 and 2, Fig. 8.13), SHR quotes the azeotrope's |
 | 4 | benzene-rich layer | BH rows 11 and 12: 0.293/0.126/0.581 and 0.331/0.166/0.503.  SHR p. 344: 0.184/0.026/0.790 | 0.318/0.122/0.560 | met against the measurement; not SHR's tie line (row 3) |
-| 5 | reflux ratio | 1.1-1.5 times a minimum of 12.23 with the decanter subcooled to 298 K, i.e. 13.5-18 (DM pp. 372-373) | 6.46 | NOT MET: 6.46 is half of DM's 13.5-18.  The engine's decanter returns ONE whole layer only (`src/unitOperations/distillation/ColumnDecanter.cpp:58-65`, `reflux organic\|aqueous`), so the reflux ratio IS the lever ratio of the layers; DM's larger ratios return part of the water-rich layer too (r > phi, p. 369), which this decanter cannot do |
+| 5 | reflux ratio | r = L/D, the whole liquid returned over the entrainer-lean distillate (DM eq. 8.8, p. 369), bounded below by the lever ratio phi of the layers (eqs 8.7 and 8.11, pp. 368-369); 1.1-1.5 times a minimum of 12.23 with the decanter subcooled to 298 K, i.e. 13.5-18 (DM pp. 372-373) | 6.46 = 16.918 kmol/h of benzene-rich layer over 2.62 kmol/h of water-rich layer | SAME DEFINITION, NOT MET: 6.46 is DM's r at its lower bound r = phi (the clean split); DM's 13.5-18 return part of the water-rich layer too.  With V = (r + 1) D (DM eq. 8.12, p. 373) and V/B = 4.26, DM's distillate is 0.22-0.29 of the bottoms; here it is 0.56 (2.62 / 4.695).  The miss is the SIZE OF THE WATER-RICH DRAW, set by the tie line the decanter sits on (row 3), not the definition.  See Limits |
 | 6 | boil-up | reboil ratio V/B = 4.26 (DM p. 373) | 4.18 for the dehydrator in the rigorous run, read from the solved stage traffic (KPIs `V_boilup_kmol_h` = 19.61 and `boilupRatio` = 4.177; B = 4.695 kmol/h).  The constant-molar-overflow relaxation the specifications came from was designed at 4.26 | met within 2 % |
 | 7 | dehydrator bottoms | 99.9 mol % ethanol (DM p. 370); "nearly pure" (SHR p. 346) | 99.936 mol % | met |
 | 8 | fate of the water-rich layer | to an entrainer-recovery column whose distillate returns to the azeotropic column; water 99.5 mol % (SHR p. 346; DM p. 370) | built so; water 99.50 mol % | met |
@@ -112,8 +112,22 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 
 ## Limits, said plainly
 
-* **The reflux ratio 6.46 is half the 13.5-18 of Doherty & Malone** (row 5) because the engine's decanter returns one whole layer only (`ColumnDecanter.cpp:58-65`), and with it the
-  water-rich layer drawn is about twice DM's for the same boil-up.
+* **The reflux ratio 6.46 is half the 13.5-18 of Doherty & Malone** (row 5),
+  on the same definition (L/D, DM eq. 8.8, p. 369).  The decanter can now
+  return part of the water-rich layer (`aqueous { product <flow>; }` with
+  `refluxRatio`), and this was tried on scratch copies of this case with the
+  same 2.62 kmol/h draw: at r = 8 the process converges (same products, same
+  layers, every stage one liquid) but the boil-up ratio rises from 4.18 to
+  5.05 and the dehydrator's reboiler from 221.6 to 268.1 kW; at r = 10 and
+  13.5 the run does NOT converge: the tangent-plane test finds stage 1
+  marginally unstable (tm -2e-4 and -1.6e-3 at 337.8 K) and the two liquids it
+  is split into differ by 1e-4 in mole fraction (0.389/0.054/0.557), i.e. the
+  stage sits at a critical point of the set's surface at the column's top
+  temperature.  The set was fitted to tie lines at 25 C only; where its
+  two-liquid region ends at 338 K has no measurement behind it here.  DM reach
+  13.5-18 at V/B = 4.26 with a distillate about half of this one (row 5),
+  which needs a decanter on a lower, more water-rich tie line than this
+  overhead gives.
 * **The decanter works high on the binodal.**  Its layers lie between the last
   two measured tie lines of Bancroft & Hubard, where the two liquids differ by
   0.09 in ethanol only; a small error in the set there moves the lever ratio a
