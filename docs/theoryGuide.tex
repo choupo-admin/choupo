@@ -25081,6 +25081,47 @@ analytic path does not apply.  The first iteration still builds the dense
 finite-difference Jacobian and prints the largest departure of the analytic
 bands from it.
 
+\paragraph{The equilibrium row's composition term in closed form.}\label{sec:reactive-lnq-closed-form}
+A reactive column with an equilibrium reaction carries, per reactive stage $j$,
+the row
+\[
+  g_j \;=\; \sum_i \nu_i \ln\!\bigl(\gamma_i x_{j,i}\bigr) \;-\; \ln K_a(T_j)
+        \;-\; (1-s)\,\Delta_j ,
+\]
+with $s$ the continuation parameter and $\Delta_j$ the seed's own offset.  Its
+Jacobian stays on finite differences (previous paragraph) with one exception:
+the explicit composition term $\sum_i \nu_i \ln x_{j,i}$ is differentiated in
+closed form.  With the last fraction eliminated, $x_{j,n} = 1 - \sum_{i<n}
+x_{j,i}$,
+\[
+  \frac{\partial}{\partial x_{j,i}} \sum_m \nu_m \ln x_{j,m}
+  \;=\; \frac{\nu_i}{x_{j,i}} \;-\; \frac{\nu_n}{x_{j,n}}, \qquad i < n .
+\]
+The solver differences the row \emph{without} that term, $\sum_i \nu_i \ln
+\gamma_i - \ln K_a(T_j) - (1-s)\Delta_j$, and adds the expression above to
+the entries of the row against the carried fractions of its own stage; every
+other row, $\partial \ln\gamma/\partial x$ and $\mathrm{d}\ln K_a/\mathrm{d}T$
+are finite differences as before.  The reason is a matter of scale, not of
+cost.  Where the limiting reactant is exhausted on a reactive stage
+($x = 10^{-9}$ to $10^{-11}$) the entry $\nu_i/x_{j,i}$ is $10^{8}$ to
+$5\times10^{10}$, and no single step resolves it together with the $O(1)$
+entries of the same column: a one-sided step of $\sqrt{\varepsilon}\times 0.1
+= 1.5\times10^{-9}$ is seventy times a fraction of $2\times10^{-11}$ and returns
+the slope of a secant, wrong by a factor of 2 to 17, while a step small
+enough for the trace entry is below round-off for the others.  With the
+wrong entry the Newton step does not reduce $\lVert F\rVert$ at any length and the
+solve stalls until the $K_a$ continuation halves its step.  The split is exact:
+$\ln(\gamma x) = \ln\gamma + \ln x$, and what remains to be differenced is
+smooth at a trace fraction.  A fraction at or below zero (possible only in
+the unboxed first phase) keeps its clamped logarithm inside the differenced
+part and contributes no closed-form entry.  The term applies to both
+\code{model simultaneous} and \code{model fullMESH}, not to a kinetic
+reaction (no equilibrium row) nor to the two-liquid padded system;
+\code{solverDict \{ jacobian fd; \}} differences this term too, for
+comparison.  Implemented in \code{DistillationColumn.cpp}
+(\code{lnQClosedForm}) through \code{NDOptions::fdResidual} and
+\code{closedFormJacobian} of the Newton solver.
+
 \paragraph{Two liquids on a stage and the decanter, in the analytic Jacobian.}\label{sec:meshAnalyticJacobianTwoLiquids}
 A stage of the split set (\code{liquidPhases two;}) carries, beside $x$ and
 $T$, the explicit unknowns $x^{II}_1,\dots,x^{II}_{n-1}$ and $\beta$; its

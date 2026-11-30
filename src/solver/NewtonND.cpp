@@ -649,9 +649,30 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
     std::atomic<long> fdCalls{0};
     const std::function<sVector(const sVector&)> Fcount = [&](const sVector& w)
         { fdCalls.fetch_add(1, std::memory_order_relaxed); return F(w); };
+    //  A part of the residual in closed form (NDOptions::fdResidual): the
+    //  finite differences are taken on the residual without it, from that
+    //  residual's own value at x (one more call, counted), and the caller
+    //  adds the part's derivative.
+    if (static_cast<bool>(opts.fdResidual) != static_cast<bool>(opts.closedFormJacobian))
+        throw std::invalid_argument("newtonND: NDOptions::fdResidual and"
+            " closedFormJacobian are given together or not at all");
+    if (opts.fdResidual && opts.blockTri.declared()
+        && x.size() == opts.blockTri.nBlocks * opts.blockTri.blockSize)
+        throw std::invalid_argument("newtonND: NDOptions::fdResidual is not taken"
+            " with a declared block-tridiagonal structure (dense Jacobian only)");
+    const std::function<sVector(const sVector&)> FsmoothCount = [&](const sVector& w)
+        { fdCalls.fetch_add(1, std::memory_order_relaxed); return opts.fdResidual(w); };
     auto countedFD = [&]() {
         const long before = fdCalls.load();
-        auto Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);
+        std::vector<sVector> Jd;
+        if (opts.fdResidual)
+        {
+            const sVector Fs = FsmoothCount(x);
+            Jd = fdJacobian(FsmoothCount, x, Fs, rule, opts.parallel);
+            opts.closedFormJacobian(x, Jd);
+        }
+        else
+            Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);
         jacEvals += fdCalls.load() - before;
         return Jd;
     };

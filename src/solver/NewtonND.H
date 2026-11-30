@@ -259,6 +259,21 @@ struct NDOptions
     //  (NDResult::analyticMismatch, announced by the caller: a number, not a
     //  refusal, as with BlockTri::jacobian).  Unset, nothing changes.
     std::function<void(const sVector&, std::vector<sVector>&)> denseJacobian = nullptr;
+    //- A PART OF THE RESIDUAL DIFFERENTIATED IN CLOSED FORM (C545).  Some
+    //  residuals carry one term no finite-difference step resolves: nu ln x
+    //  of a chemical-equilibrium row where x is 1e-10 has the slope nu / x,
+    //  and a step small enough for it is below round-off for the O(1)
+    //  entries of the same column.  The caller then gives BOTH: `fdResidual`,
+    //  the residual WITHOUT that term (smooth, differenced exactly as F
+    //  would be: same rule, same box, same parallelism), and
+    //  `closedFormJacobian`, which ADDS the term's derivative to J.  Every
+    //  dense finite-difference Jacobian of the solve is then
+    //  FD(fdResidual) + closed form; F itself is untouched (the merit, the
+    //  line search and the convergence test read F).  One without the other
+    //  refuses by name; with a declared block structure it refuses too (the
+    //  coloured builder does not take it).  Unset, nothing changes.
+    std::function<sVector(const sVector&)> fdResidual = nullptr;
+    std::function<void(const sVector&, std::vector<sVector>&)> closedFormJacobian = nullptr;
     //- The audit ledger (see JacobianAuditLedger) and the caller's phase
     //  word, part of the ledger's key.  Unset, every solve audits as before.
     JacobianAuditLedger* auditLedger = nullptr;
