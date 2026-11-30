@@ -31,6 +31,7 @@ License
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <functional>
 
 namespace Choupo::solver {
 
