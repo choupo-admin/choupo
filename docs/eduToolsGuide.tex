@@ -3756,6 +3756,79 @@ column (the pinch in the rectifying section and, past an azeotrope, the boundary
 value method) is the next step for the engine.
 \declaredanchor{ch:column-design}
 
+\subsection{Where to feed}\label{sec:edu-feed-stage}
+
+\noindent\textit{\small Tool:} \code{tool=feed-stage}.  \textit{\small
+Case it starts from:} \file{tutorials/steady/distillation/column21\_design\_curve\_ethanol\_water}
+(one point of a design curve; the page reads recorded sweeps of the feed stage).
+
+\subsubsection*{The question}
+
+\emph{My column has a fixed number of stages and must meet two purities.  On
+which stage do I put the feed, and what does the wrong stage cost me in steam?}
+
+The page answers in four cards.  \textbf{Card~1, the U:} with the stage count
+and both key purities fixed, for each feed stage the reflux at which the
+rigorous column meets the specification, and the reboiler duty that follows;
+a stage slider moves a marker along the curve and the chips print the reflux,
+the duty and the percentage above the least duty of the sweep.
+\textbf{Card~2, why:} the engine's liquid composition of every stage, the feed's
+own composition as a line, and for each feed stage the gap between the feed and
+the liquid it meets and the length of the pinched block of stages next to it.
+\textbf{Card~3, Kirkbride:} the engine's shortcut column run at the reflux of the
+rigorous optimum of each sweep, its feed stage carried onto the column, and the
+duty of feeding there against the least.  \textbf{Card~4, the optimum moves:} the
+four sweeps normalised and laid on one plot, the cost of one, two and five stages
+off the optimum, and the placement the column design page uses.  The link at
+step~2 opens the McCabe--Thiele page and the one at step~3 the shortcut page.
+
+\subsubsection*{What the engine says, and what the page computes}
+
+The four sweeps are a \emph{recorded run}.  Each point is a \code{designSpec}
+(two unknowns, the reflux ratio and the distillate rate; two targets, the
+column's own \code{x\_D\_LK} and \code{x\_B\_HK}) around a
+\code{model simultaneous} column, about twenty MESH solves, so the page does not
+repeat it in the browser: \file{bin/curate/c560\_feed\_stage\_table.py} runs
+\code{choupoSolve} once per feed stage and writes the table the page reads
+(\file{gui/src/case/feedStageRecorded.json}); the case above reproduces any row
+by changing \code{nStages} and \code{feedStage}.  The recording also holds the
+engine's liquid profile of every stage of the first sweep and the shortcut
+column's answers at the optimum's reflux.  The page computes the percentage
+above the least duty, the position of the minimum over the recorded stages, the
+pinched block (the run of stages next to the feed over which the liquid
+composition changes by less than a stated tolerance) and Kirkbride's fraction
+carried onto the column's stages; it says so beside each figure.
+
+\subsubsection*{What to vary, what to watch}
+
+\begin{tryit}
+On the first sweep drag the stage slider from the optimum five stages up the
+column: the marker climbs the wall of the U, and in card~2 the liquid profile
+develops a plateau below the feed, a block of stages doing almost nothing; drag
+it five stages down and the plateau appears above the feed.  Read the percentage
+for one stage off and for five.  In card~3 compare the Kirkbride stage with the
+rigorous optimum on the three benzene/toluene sweeps and then on ethanol/water.
+In card~4 look at where the four minima fall.
+\end{tryit}
+
+\begin{pitfall}
+\textbf{Reading the optimum as general.}  The best stage is a fact of one
+column, one specification and one mixture; the fraction $N_F/N$ differs from
+sweep to sweep, and Kirkbride's fraction is a first guess that a non-ideal
+mixture defeats.  And the criterion is the reboiler duty at a fixed stage count,
+not the annual cost.
+\end{pitfall}
+
+\subsubsection*{What this tool does not carry}
+
+Four recorded columns stand for the general case: a saturated-liquid feed, one
+feed and no side draw, constant molar overflow and an ideal-gas vapour, ideal
+stages.  A subcooled or partly vaporised feed, a second feed and a Murphree
+efficiency are not swept.  Kirkbride's equation is an empirical fit and the page
+sets it against the rigorous optimum without defending it.  Liquid profiles are
+recorded for one sweep only.
+\declaredanchor{ch:feed-stage}
+
 \section{Constructions not yet documented here}\label{sec:edu-stubs}
 
 %  No count here.  This sentence used to say "Six live tools", against a
