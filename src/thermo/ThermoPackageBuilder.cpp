@@ -3482,4 +3482,55 @@ static void buildOlssonRoute(ElectrolyteAssembly& a, const std::string& saltName
                   << rec.string() << ").\n";
 }
 
+// ===========================================================================
+//   Two packages that meet share the enthalpy datum (ThermoPackageBuilder.H)
+// ===========================================================================
+//  Placed at the end of the file so no line a lesson cites above it moved.
+scalar ThermoPackageBuilder::requireSharedEnthalpyDatum(
+    const ThermoPackage& a, const ThermoPackage& b, scalar T, scalar P_Pa,
+    const std::string& who, const std::string& nameA, const std::string& nameB,
+    std::string* worst)
+{
+    const std::size_t n = a.n();
+    bool same = b.n() == n;
+    for (std::size_t i = 0; same && i < n; ++i) same = a.comp(i).name() == b.comp(i).name();
+    if (!same)
+        throw std::runtime_error(who + ": " + nameB + " does not list the components of " + nameA
+            + " in the same order; two packages that price one mixture hold the same components.");
+    scalar worstDiff = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        for (scalar vf : {0.0, 1.0})
+        {
+            sVector z(n, 0.0);  z[i] = 1.0;
+            scalar ha = 0.0, hb = 0.0;
+            try
+            {
+                ha = a.H_stream_formation(T, P_Pa, vf, z);
+                hb = b.H_stream_formation(T, P_Pa, vf, z);
+            }
+            catch (const std::exception&)
+            {
+                ha = vf > 0.5 ? a.Hvapour(T, z) : a.Hliquid(T, z);
+                hb = vf > 0.5 ? b.Hvapour(T, z) : b.Hliquid(T, z);
+            }
+            const scalar d = std::abs(ha - hb);
+            if (d > worstDiff)
+            {
+                worstDiff = d;
+                if (worst) *worst = a.comp(i).name() + (vf > 0.5 ? " (vapour)" : " (liquid)");
+            }
+            if (d > 1.0e-6 * std::max<scalar>(std::abs(ha), 1.0e3))
+            {
+                std::ostringstream m;
+                m << who << ": " << nameB << " does not share the enthalpy datum of " << nameA << ": pure "
+                  << a.comp(i).name() << (vf > 0.5 ? " vapour" : " liquid") << " at " << T << " K is "
+                  << ha << " J/mol on the first and " << hb << " J/mol on the second.  Two packages that"
+                     " meet may differ in the mixture's equilibrium (activity model, pairs), never in"
+                     " the pure-component caloric or volumetric models.";
+                throw std::runtime_error(m.str());
+            }
+        }
+    return worstDiff;
+}
+
 } // namespace Choupo

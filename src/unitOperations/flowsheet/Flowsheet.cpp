@@ -5665,11 +5665,25 @@ int Flowsheet::runLint(const std::vector<DictPtr>&     units,
 void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
                                     const ThermoPackage& global)
 {
-    //  An inline unit of the root writes `thermo <name>;` against the case
-    //  system (a folder unit was resolved by flattenNode against its node's).
+    //  A sub-block of a unit's operation that selects a variant (a column's
+    //  decanter: VariantSelection.H, subBlockSelectors) resolves the name against
+    //  its unit's NODE dictionary (the case system, or the sector's own), by the
+    //  same resolve() as the unit itself.
     for (const auto& u : units)
-        if (propertyVariants::selectsByName(u))
-            flowsheetVariants::resolve(u, authoredV2_, u->lookupWordOrDefault("name", "?"));
+        for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
+        {
+            DictPtr sys = authoredV2_;
+            if (u->found("propertyContextBase"))
+            {
+                std::string dir = u->lookupWord("propertyContextBase");
+                const auto sfx = dir.rfind("/constant");
+                if (sfx != std::string::npos && sfx + 9 == dir.size()) dir = dir.substr(0, sfx);
+                sys = flowsheetVariants::nodeSystem(dir, authoredV2_);
+            }
+            const std::string who = "unit '" + u->lookupWordOrDefault("name", "?") + "', `" + bname + " { }`";
+            propertyVariants::refuseInlineFragment(b, who);     // C402, the unit's own refusal
+            flowsheetVariants::resolve(b, sys, u->lookupWordOrDefault("name", "?") + "." + bname);
+        }
 
     //  Which units use each sector dictionary (no world of their own): the
     //  sector's view names them (SA-04).
@@ -5703,6 +5717,23 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
             .push_back("unit '" + u->lookupWordOrDefault("name", "?") + "'");
         selecting.push_back(u);
     }
+    //  A SUB-BLOCK ON ITS OWN VARIANT: counted among the variant's selectors
+    //  here, built below by the same thermoFor.
+    std::vector<std::pair<std::string, DictPtr>> subSelecting;    // "<unit>.<sub-block>", the block
+    for (const auto& u : units)
+        for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
+        {
+            const std::string uname = u->lookupWordOrDefault("name", "?");
+            const DictPtr th = b->subDict("thermo");
+            variantSelectors_[th->lookupWord(propertyVariants::selectedKey())]
+                .push_back("`" + bname + " { }` of unit '" + uname + "'");
+            auto holder = std::make_shared<Dictionary>(uname + "." + bname);
+            holder->insert("name", uname + "." + bname);
+            holder->insert("thermo", EntryValue(th));
+            if (u->found("propertyContextBase"))
+                holder->insert("propertyContextBase", u->entryValue("propertyContextBase"));
+            subSelecting.emplace_back(uname + "." + bname, holder);
+        }
     //  EVERY VARIANT THE RUN USES IS RESOLVED COMPLETE BEFORE ANY CALCULATION
     //  (ruling point 1): each selecting unit's package is built now, by the
     //  one builder, and cached for the solve.
@@ -5729,6 +5760,9 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         else
             printFragmentView(uname, th, authoredV2_, pkg, "constant");
     }
+    for (const auto& [key, holder] : subSelecting)
+        companionPackages::declare(key, thermoFor(key, holder, global),
+            holder->subDict("thermo")->lookupWord(propertyVariants::selectedKey()));
 }
 
 void Flowsheet::printFragmentView(const std::string& uname, const DictPtr& fragment,

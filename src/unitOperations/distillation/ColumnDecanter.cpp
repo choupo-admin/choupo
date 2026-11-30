@@ -37,6 +37,7 @@ License
 
 #include "core/InfeasibleTrial.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/ThermoPackageBuilder.H"   // requireSharedEnthalpyDatum
 #include "thermo/phase/Phase.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 
@@ -145,6 +146,28 @@ Spec read(const DictPtr& cd, const std::string& unit)
         }
     }
     return s;
+}
+
+companionPackages::Entry ownWorld(const DictPtr& cd, const ThermoPackage& column,
+                                  const std::string& unit, scalar T, scalar P_Pa, int verbosity)
+{
+    if (!cd->found("thermo")) return {};
+    const std::string who = "DistillationColumn '" + unit + "': `condenser { type decanter; thermo ...; }`";
+    const companionPackages::Entry e = companionPackages::find(unit + ".condenser");
+    if (!e.package)
+        throw std::runtime_error(who + " names a property variant for the decanter, and no package"
+            " was built for it: the key takes the NAME of a variant declared under `variants { }` of"
+            " constant/thermoPhysPropDict (`thermo <name>;`), in a steady flowsheet run.");
+    std::string worstWhat;
+    const scalar worst = ThermoPackageBuilder::requireSharedEnthalpyDatum(column, *e.package, T, P_Pa, who,
+        "the column's package", "variant '" + e.variant + "'", &worstWhat);
+    if (verbosity >= 1)
+        std::cout << "  [decanter] own property world: variant '" << e.variant << "' decides the liquid-liquid"
+                     " split at " << T << " K; the stages use the column's package.  Enthalpy datum shared"
+                     " (pure liquids and vapours agree to " << std::scientific << std::setprecision(2) << worst
+                  << " J/mol" << (worst > 0.0 ? ", worst " + worstWhat : std::string()) << std::defaultfloat
+                  << "); every enthalpy of the column is priced on the column's one surface.\n";
+    return e;
 }
 
 scalar wholeShare(const Spec& spec, scalar R, scalar wOrg)
@@ -330,8 +353,9 @@ void pack(const Result& r, scalar R, sVector& u, std::size_t off)
 }
 
 Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
-                       const sVector& zOverall)
+                       const sVector& zOverall, const ThermoPackage* stages)
 {
+    const ThermoPackage& hot = stages ? *stages : thermo;
     Seed sd;
     sVector z = zOverall;
     { scalar s = 0.0; for (auto v : z) s += v; if (s > 0.0) for (auto& v : z) v /= s; }
@@ -363,7 +387,7 @@ Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_P
             FlashOptions opts;
             opts.phaseSet  = PhaseSet::VLLE;
             opts.verbosity = 0;
-            const auto sol = IsothermalFlash::solveCore(in, thermo, opts);
+            const auto sol = IsothermalFlash::solveCore(in, T > spec.T ? hot : thermo, opts);
             if (!sol.converged) return -1;
             if (sol.threePhase && !sol.xVapor.empty()) { v = sol.xVapor; return 1; }
             if (sol.liquidLiquid) return 0;
@@ -426,9 +450,13 @@ Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_P
 }
 
 void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
-           const Result& r, scalar C, scalar Lr, scalar D, const sVector& xDist)
+           const Result& r, scalar C, scalar Lr, scalar D, const sVector& xDist,
+           const std::string& variant)
 {
     const std::size_t n = thermo.n();
+    if (!variant.empty())
+        std::cout << "\n  [decanter] property world: variant '" << variant << "' of the property"
+                     " dictionary decides the split; the stages and every enthalpy are the column's.";
     std::cout << "\n  [decanter] T = " << std::fixed << std::setprecision(2) << spec.T
               << " K,  P = " << std::setprecision(4) << P_Pa / 1.0e5 << " bar,  condensate "
               << std::setprecision(4) << C * 3600.0 << " kmol/h\n";

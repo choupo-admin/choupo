@@ -48,6 +48,7 @@ Description
 #include "core/Dictionary.H"
 #include "thermo/PropertyContext.H"
 #include "thermo/PropertyVariants.H"
+#include "thermo/CompanionPackages.H"
 
 #include <filesystem>
 #include <map>
@@ -55,6 +56,8 @@ Description
 #include <stdexcept>
 #include <string>
 #include <system_error>
+#include <utility>
+#include <vector>
 
 namespace Choupo {
 namespace flowsheetVariants {
@@ -135,6 +138,31 @@ inline void resolve(const DictPtr& u, const DictPtr& system, const std::string& 
             " to declare it.");
     u->insert("thermo", EntryValue(propertyVariants::stampedFragment(
         propertyVariants::body(system, name, "unit '" + uname + "'"), name)));
+}
+
+//  A SUB-BLOCK OF A UNIT MAY SELECT A VARIANT TOO: every direct sub-block of
+//  the unit's `operation {}` that carries a `thermo` key, with its name (a
+//  column's `condenser { type decanter; thermo <name>; }` is the first).  The
+//  same word, resolved by the same resolve() against the same node
+//  dictionary and built by the same thermoFor as the unit's own; the unit
+//  finds the package under "<unit>.<sub-block>" (thermo/CompanionPackages.H).
+//  Walked through keys(), so nothing is noted as read.
+inline std::vector<std::pair<std::string, DictPtr>> subBlockSelectors(const DictPtr& u)
+{
+    std::vector<std::pair<std::string, DictPtr>> out;
+    if (!u) return out;
+    DictPtr op;
+    for (const auto& k : u->keys())
+        if (k == "operation" && std::holds_alternative<DictPtr>(u->entryValue(k)))
+            op = std::get<DictPtr>(u->entryValue(k));
+    if (!op) return out;
+    for (const auto& k : op->keys())
+    {
+        if (!std::holds_alternative<DictPtr>(op->entryValue(k))) continue;
+        const DictPtr b = std::get<DictPtr>(op->entryValue(k));
+        for (const auto& kk : b->keys()) if (kk == "thermo") { out.emplace_back(k, b); break; }
+    }
+    return out;
 }
 
 //  THE UNREAD-KEY AUDIT OF EVERY SECTOR DICTIONARY'S `variants {}` the run
