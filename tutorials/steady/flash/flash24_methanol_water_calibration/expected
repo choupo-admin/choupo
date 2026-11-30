@@ -13,7 +13,7 @@ kpi     drum                   F_in             0.0277777777778    1e-4
 kpi     drum                   K_methanol       2.01967933769      1e-4
 kpi     drum                   K_water          0.439856864496     1e-4
 kpi     drum                   P                101325             1e-4
-kpi     drum                   Q                -5.04466394583e-07 1e-4
+kpi     drum                   Q                -5.04466394583e-07 abs:0.1
 kpi     drum                   Q_kW             -5.04466394583e-10 abs:0.0001
 kpi     drum                   T                350                1e-4
 kpi     drum                   V_over_F         0.402278753661     1e-4
