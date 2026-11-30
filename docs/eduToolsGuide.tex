@@ -3909,6 +3909,52 @@ optimises stages and feed trays by mixed-integer programming; Choupo enumerates
 an integer variable.
 \declaredanchor{ch:column-network}
 
+\subsection{What a fitted model knows, and where it stops}\label{sec:edu-fitted-model-limits}
+
+\noindent\textit{\small Tool:} \code{tool=fitted-model-limits}; family Mixtures,
+chapter Limits (\code{family=mixtures} opens the family at its first chapter).
+\textit{\small Cases it reads:} recorded runs of scratch copies of
+\file{tutorials/props/compare/compare\_vle\_etoh\_water},
+\file{tutorials/props/scan/binary04\_tangent\_plane\_water\_nbutanol} and
+\file{tutorials/props/scan/ternary03\_lle\_water\_ethanol\_benzene}.
+
+\subsubsection*{The question}
+
+\emph{I have an activity model whose parameters were fitted to measurements.  For
+which questions may I trust its answer?}
+
+Five steps and four cards.  \textbf{Card~1, the data first:} the engine's
+\code{vleConsistency} operation on the measured ethanol and water set a shipped
+case carries: the area test, its allowance, the verdict and the slope residual of
+the point test; no model enters.  \textbf{Card~2, the ladder:} the three catalogue
+pairs of the worked example, what each was fitted to, the window its record
+declares, and how far the example's temperature lies outside it.
+\textbf{Card~3, a change of kind:} the trace activity coefficients of ethanol in
+water and in benzene from the engine, their ratio, the engine's own
+liquid--liquid scan of the ternary on those pairs, and two measured partitions.
+\textbf{Card~4, the worked example:} a ternary fit with pairs alone and with
+ternary terms, against a fitted and a held-out set of tie lines, with a selector
+that walks the values of the non-randomness factor that were tried.
+
+\subsubsection*{Where the numbers come from}
+
+Cards~1 to~3 are recorded engine runs
+(\file{bin/curate/c551\_fitted\_model\_limits\_table.py}); the percentages and
+ratios are the page's arithmetic.  Card~4 is \emph{not} an engine run: it is a fit
+made outside the engine by the architect, transcribed with its sources into
+\file{gui/src/case/fittedModelLimitsRecorded.json}, and the card says so.  The
+selector runs nothing.
+
+\subsubsection*{What this tool does not carry}
+
+One mixture at one temperature stands for the general ladder.  The point test is
+the constant-temperature form applied to constant-pressure data.  The measured tie
+lines are not reproduced, only the deviations the architect's note gives.  The
+1942 reference is identified by its authors and subject.  The first four chapters
+of the Mixtures family are pages that existed before the family and are not yet on
+its skeleton.
+\declaredanchor{ch:fitted-model-limits}
+
 \section{Constructions not yet documented here}\label{sec:edu-stubs}
 
 %  No count here.  This sentence used to say "Six live tools", against a

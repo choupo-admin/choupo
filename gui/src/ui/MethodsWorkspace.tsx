@@ -357,6 +357,9 @@ const ResidueCurvesTool = lazy(() =>
 const ColumnDesignTool = lazy(() =>
   import("./methods/ColumnDesignTool.js")
     .then((m) => ({ default: m.ColumnDesignTool })));
+const FittedModelLimitsTool = lazy(() =>
+  import("./methods/FittedModelLimitsTool.js")
+    .then((m) => ({ default: m.FittedModelLimitsTool })));
 const FeedStageTool = lazy(() =>
   import("./methods/FeedStageTool.js")
     .then((m) => ({ default: m.FeedStageTool })));
@@ -669,6 +672,7 @@ export function MethodsWorkspace() {
             : tool === "residue-curves" ? <ResidueCurvesTool />
             : tool === "column-design" ? <ColumnDesignTool />
             : tool === "feed-stage" ? <FeedStageTool />
+            : tool === "fitted-model-limits" ? <FittedModelLimitsTool />
             : tool === "column-network" ? <ColumnNetworkTool />
             : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
             : tool === "electrolyte-models" ? <ElectrolyteModelsTool />

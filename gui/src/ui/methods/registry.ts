@@ -87,6 +87,7 @@ export type MethodToolId =
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
   | "column-design" | "column-network" | "feed-stage"
+  | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
@@ -359,6 +360,22 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
       { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+    ],
+  },
+  {
+    //  C551 (2026-11-30): the student's path through an activity model, from
+    //  what kinds exist to where a fitted one may be trusted.  The first four
+    //  chapters are pages that existed; they are not yet on the family skeleton
+    //  (lessonDocument.tsx).  Limits is.
+    id: "mixtures",
+    title: "Mixtures",
+    intro: "From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.",
+    steps: [
+      { tool: "four-ways-mixture", label: "Models", why: "Four ways to price one mixture, by what each knew beforehand." },
+      { tool: "local-composition", label: "Derive", why: "Wilson, NRTL and UNIQUAC as one idea carried three distances." },
+      { tool: "unifac-theory", label: "Predict", why: "A pair nobody measured, from its groups." },
+      { tool: "database-to-parameters", label: "Fit", why: "Measured data become an NRTL pair, graded." },
+      { tool: "fitted-model-limits", label: "Limits", why: "Where a fitted model may be trusted, and where it stops." },
     ],
   },
 ];
@@ -784,6 +801,29 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "would not give), whose binary is then ideal -- announced and "
       + "refused unless the case authorised it.",
     theory: "ch:activity",
+  },
+  //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
+  //  the Mixtures family.  Engine cards are recorded choupoProps runs
+  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
+  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
+  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
+  {
+    id: "fitted-model-limits", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
+    label: "What a fitted model knows, and where it stops",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:fitted-model-limits",
+    teaches: "That a fitted activity model is a summary of its data: the "
+      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
+      + "any fit (the engine's consistency operation on a shipped measured set); "
+      + "the ladder of extrapolation from safest to riskiest, inside the data, "
+      + "in composition, in temperature (the excess enthalpy is the slope), from "
+      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
+      + "not predict a liquid-liquid partition, which is a ratio of two "
+      + "infinite-dilution activity coefficients; and one worked mixture, "
+      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
+      + "against a fitted and a held-out set of tie lines, the plait point, and "
+      + "the spread of the data as the floor.",
   },
   {
     //  READ AFTER `local-composition`, and the page says so in its first

@@ -4150,6 +4150,59 @@
         }
       ]
     },
+      "fitted-model-limits": {
+        "references": [
+          {
+            "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+            "note": "The Gibbs-Duhem equation, the test of vapour-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
+            "verified": {
+              "method": "catalogue",
+              "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+              "date": "2026-11-09"
+            }
+          },
+          {
+            "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE Journal 19(2), 238–244.",
+            "doi": "10.1002/aic.690190206",
+            "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapour, judge the residual of y.",
+            "verified": {
+              "method": "crossref",
+              "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, container, volume, issue, pages and year matched (C551)",
+              "date": "2026-11-30"
+            }
+          },
+          {
+            "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+            "doi": "10.1002/aic.690140124",
+            "note": "NRTL, the model whose pairs and non-randomness factor the page's example fits.",
+            "verified": {
+              "method": "pdf",
+              "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+              "date": "2026-11-09"
+            }
+          },
+          {
+            "text": "Varteressian, K. A.; Fenske, M. R. (1936). Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent [title as Crossref holds it]. Ind. Eng. Chem. 28(8), 928–933.",
+            "doi": "10.1021/ie50320a013",
+            "note": "Measured tie lines and plait point of ethanol / water / benzene (Table I, p. 929, as the architect's note cites it): the HELD-OUT set of the worked example.",
+            "verified": {
+              "method": "crossref",
+              "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ie50320a013, authors, title, container, volume 28, issue 8, pages 928-933 and year 1936 matched (C551); the table itself was read by the architect, not in this slice",
+              "date": "2026-11-30"
+            }
+          },
+          {
+            "text": "Bancroft, W. D.; Hubard, S. S. (1942). A new method for determining dineric distribution. J. Am. Chem. Soc. 64(2), 347–353.",
+            "doi": "10.1021/ja01254a035",
+            "note": "Measured tie lines of ethanol / water / benzene: the FITTED set of the worked example. The architect's note names the authors only; this is the paper of theirs on the subject that Crossref holds.",
+            "verified": {
+              "method": "crossref",
+              "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ja01254a035, authors, title, container, volume 64, issue 2, pages 347-353 and year 1942 matched (C551); the identification with the architect's source is by authors and subject",
+              "date": "2026-11-30"
+            }
+          }
+        ]
+      },
     "feed-stage": {
       "references": [
         {

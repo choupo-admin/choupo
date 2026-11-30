@@ -55,6 +55,16 @@ describe("method families", () => {
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
     expect(familyOf("psychro")?.id).toBe("drying");
+    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "database-to-parameters", "fitted-model-limits"] as const)
+      expect(familyOf(id)?.id).toBe("mixtures");
+  });
+  it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=mixtures" } };
+    try { expect(bootTool()).toBe("four-ways-mixture"); } finally { g.window = saved; }
+    const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
+    expect(ids[ids.length - 1]).toBe("fitted-model-limits");
   });
   it("the family URL opens the first chapter", () => {
     const g = globalThis as { window?: unknown };

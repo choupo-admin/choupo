@@ -271,6 +271,8 @@ import { COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS } from "../src/ui/methods/colum
 import { ColumnDesignTool } from "../src/ui/methods/ColumnDesignTool.js";
 import { FEED_STAGE_QUIZ, FEED_STAGE_STEPS } from "../src/ui/methods/feedStageLesson.js";
 import { FeedStageTool } from "../src/ui/methods/FeedStageTool.js";
+import { FITTED_LIMITS_QUIZ, FITTED_LIMITS_STEPS } from "../src/ui/methods/fittedModelLimitsLesson.js";
+import { FittedModelLimitsTool } from "../src/ui/methods/FittedModelLimitsTool.js";
 import { COLUMN_NETWORK_QUIZ, COLUMN_NETWORK_STEPS } from "../src/ui/methods/columnNetworkLesson.js";
 import { ColumnNetworkTool } from "../src/ui/methods/ColumnNetworkTool.js";
 import { SCREEN_QUIZ, SCREEN_SECTIONS } from "../src/ui/methods/routeScreeningLesson.js";
@@ -688,6 +690,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: COLUMN_DESIGN_QUIZ, quizName: "COLUMN_DESIGN_QUIZ",
     lesson: COLUMN_DESIGN_STEPS, lessonName: "COLUMN_DESIGN_STEPS",
     file: "src/ui/methods/ColumnDesignTool.tsx", tool: ColumnDesignTool,
+  },
+  "fitted-model-limits": {
+    quiz: FITTED_LIMITS_QUIZ, quizName: "FITTED_LIMITS_QUIZ",
+    lesson: FITTED_LIMITS_STEPS, lessonName: "FITTED_LIMITS_STEPS",
+    file: "src/ui/methods/FittedModelLimitsTool.tsx", tool: FittedModelLimitsTool,
   },
   "feed-stage": {
     quiz: FEED_STAGE_QUIZ, quizName: "FEED_STAGE_QUIZ",

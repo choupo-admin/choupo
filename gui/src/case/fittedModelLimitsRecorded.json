@@ -1,0 +1,213 @@
+{
+  "about": "The numbers behind the EduTool 'fitted-model-limits'.  Two blocks with two origins.  `measurement` is a ternary NRTL fit of ethanol / water / benzene made OUTSIDE the engine by the architect (2026-11-30) and transcribed here by hand from the architect's note: it is not a shipped case and not an engine run.  `engine` is written by bin/curate/c551_fitted_model_limits_table.py from choupoProps runs and is never edited by hand.",
+  "measurement": {
+    "origin": "A fit made outside the engine by the architect, 2026-11-30 (note c551_ternary_measurement.md); transcribed by hand.  Not a shipped case, not a live run.",
+    "system": [
+      "ethanol",
+      "water",
+      "benzene"
+    ],
+    "model": "NRTL with ternary correction terms",
+    "held": "ethanol-water at the catalogue record",
+    "free": "four tau coefficients each for ethanol-benzene and benzene-water, plus six ternary terms",
+    "residuals": "ln D of ethanol and the flashed layer compositions on the Bancroft and Hubard tie lines, the benzene-water mutual solubility from 279 to 398 K, and 19 bubble points",
+    "D": "partition of ethanol between the two liquids, as mole fractions: benzene-rich over water-rich",
+    "sources": {
+      "fitted": "Bancroft and Hubard (1942), J. Am. Chem. Soc. 64, 347",
+      "notFitted": "Varteressian and Fenske (1936), Ind. Eng. Chem. 28, 928, Table I p. 929"
+    },
+    "pairsOnly": {
+      "DdevMin_pct": -31,
+      "DdevMax_pct": 153
+    },
+    "withTernary": [
+      {
+        "alphaEB": 0.3,
+        "fitted": [
+          -25,
+          9
+        ],
+        "notFitted": [
+          2,
+          35
+        ],
+        "bubbleAAD_K": 0.17,
+        "bubbleMax_K": 0.28,
+        "thirdLiquid": true
+      },
+      {
+        "alphaEB": 0.47,
+        "fitted": [
+          -24,
+          10
+        ],
+        "notFitted": [
+          -13,
+          37
+        ],
+        "bubbleAAD_K": 0.11,
+        "bubbleMax_K": 0.28,
+        "thirdLiquid": true
+      },
+      {
+        "alphaEB": 0.55,
+        "fitted": [
+          -25,
+          10
+        ],
+        "notFitted": [
+          -15,
+          37
+        ],
+        "bubbleAAD_K": 0.12,
+        "bubbleMax_K": 0.31,
+        "thirdLiquid": true
+      },
+      {
+        "alphaEB": 0.6,
+        "fitted": [
+          -26,
+          15
+        ],
+        "notFitted": [
+          -15,
+          37
+        ],
+        "bubbleAAD_K": 0.19,
+        "bubbleMax_K": 0.41,
+        "thirdLiquid": false
+      },
+      {
+        "alphaEB": 0.65,
+        "fitted": [
+          -24,
+          6
+        ],
+        "notFitted": [
+          -1,
+          30
+        ],
+        "bubbleAAD_K": 0.33,
+        "bubbleMax_K": 0.57,
+        "thirdLiquid": false
+      },
+      {
+        "alphaEB": 0.7,
+        "fitted": [
+          -23,
+          9
+        ],
+        "notFitted": [
+          -2,
+          32
+        ],
+        "bubbleAAD_K": 0.48,
+        "bubbleMax_K": 0.88,
+        "thirdLiquid": false
+      }
+    ],
+    "chosenAlphaEB": 0.65,
+    "thirdLiquidSearched_K": [
+      298,
+      345
+    ],
+    "plaitPoint": {
+      "order": [
+        "ethanol",
+        "water",
+        "benzene"
+      ],
+      "model": [
+        0.411,
+        0.297,
+        0.292
+      ],
+      "measured": [
+        0.393,
+        0.285,
+        0.322
+      ],
+      "measuredSource": "Varteressian and Fenske (1936), Table I p. 929"
+    },
+    "diluteEnd": [
+      {
+        "source": "Varteressian and Fenske (1936)",
+        "xAq": 0.047,
+        "D": 0.215
+      },
+      {
+        "source": "Bancroft and Hubard (1942)",
+        "xAq": 0.038,
+        "D": 0.265
+      }
+    ]
+  },
+  "engine": {
+    "about": "Engine runs (choupoProps) in scratch copies of shipped cases; regenerate with bin/curate/c551_fitted_model_limits_table.py.  Never edit by hand.",
+    "T_K": 298.15,
+    "consistency": {
+      "case": "tutorials/props/compare/compare_vle_etoh_water",
+      "operation": "consistency_etoh_water",
+      "dataset": "constant/experiments/etoh_water_vle_1atm.dat",
+      "datasetSource": "Carey & Lewis, Ind. Eng. Chem. 24 (1932) 882 (the case's own provenance line)",
+      "nPoints": 10,
+      "heringtonD": 9.6253632834,
+      "heringtonJ": 7.40819812126,
+      "heringtonPass": true,
+      "gdMaxResid": 0.0878280139478,
+      "gdMeanResid": 0.0454735026079,
+      "gammaInfEthanol": 4.68506443863,
+      "gammaInfWater": 2.30420701981
+    },
+    "traceGamma": {
+      "x": 0.001,
+      "ethanolInBenzene": 9.23303478007,
+      "ethanolInWater": 4.53566440936
+    },
+    "ternaryPairsOnly": {
+      "scan": "propertyScanTernary mode lle, grid n 60, tieStride 1",
+      "families": {
+        "aqueous-middle": 143,
+        "aqueous-organic": 90,
+        "middle-middle": 1,
+        "middle-organic": 220
+      },
+      "diluteFamily": {
+        "xAqMin": 0.0167975369,
+        "xAqMax": 0.0462552187,
+        "DAtMin": 0.5134273680327501,
+        "DAtMax": 0.48990936454052475
+      },
+      "DAt": [
+        {
+          "xAq": 0.047,
+          "D": null
+        },
+        {
+          "xAq": 0.038,
+          "D": 0.49741227164049095
+        }
+      ]
+    },
+    "windows": {
+      "ethanol-benzene": {
+        "record": "data/standards/parameters/NRTL/benzene-ethanol.dat",
+        "Tmin_K": 341.15,
+        "Tmax_K": 349.95,
+        "alpha": 0.3
+      },
+      "ethanol-water": {
+        "record": "data/standards/parameters/NRTL/ethanol-water.dat",
+        "Tmin_K": 298.0,
+        "Tmax_K": 373.0,
+        "alpha": 0.3
+      },
+      "benzene-water": {
+        "record": "data/standards/parameters/NRTL/benzene-water.dat",
+        "Tmin_K": 279.15,
+        "Tmax_K": 398.15,
+        "alpha": 0.32352424
+      }
+    }
+  }
+}

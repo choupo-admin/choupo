@@ -463,10 +463,48 @@
           "href": "/app/?workspace=methods&tool=column-network"
         }
       ]
+    },
+    {
+      "id": "mixtures",
+      "title": "Mixtures",
+      "intro": "From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.",
+      "href": "/app/?workspace=methods&family=mixtures",
+      "steps": [
+        {
+          "tool": "four-ways-mixture",
+          "label": "Models",
+          "why": "Four ways to price one mixture, by what each knew beforehand.",
+          "href": "/app/?workspace=methods&tool=four-ways-mixture"
+        },
+        {
+          "tool": "local-composition",
+          "label": "Derive",
+          "why": "Wilson, NRTL and UNIQUAC as one idea carried three distances.",
+          "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "unifac-theory",
+          "label": "Predict",
+          "why": "A pair nobody measured, from its groups.",
+          "href": "/app/?workspace=methods&tool=unifac-theory"
+        },
+        {
+          "tool": "database-to-parameters",
+          "label": "Fit",
+          "why": "Measured data become an NRTL pair, graded.",
+          "href": "/app/?workspace=methods&tool=database-to-parameters"
+        },
+        {
+          "tool": "fitted-model-limits",
+          "label": "Limits",
+          "why": "Where a fitted model may be trusted, and where it stops.",
+          "href": "/app/?workspace=methods&tool=fitted-model-limits"
+        }
+      ]
     }
   ],
-  "liveTools": 114,
-  "registryTools": 114,
+  "liveTools": 115,
+  "registryTools": 115,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -644,6 +682,19 @@
         "page"
       ],
       "href": "/app/?workspace=methods&tool=local-composition"
+    },
+    {
+      "id": "fitted-model-limits",
+      "label": "What a fitted model knows, and where it stops",
+      "blurb": "Where a fitted mixture model may be trusted, and where it stops.",
+      "discipline": "Thermodynamics",
+      "teaches": "That a fitted activity model is a summary of its data: the Gibbs-Duhem equation as a test of measured vapour-liquid data before any fit (the engine's consistency operation on a shipped measured set); the ladder of extrapolation from safest to riskiest, inside the data, in composition, in temperature (the excess enthalpy is the slope), from binaries to a ternary; why parameters fitted to vapour-liquid data do not predict a liquid-liquid partition, which is a ratio of two infinite-dilution activity coefficients; and one worked mixture, ethanol, water and benzene, with pairs alone, with ternary terms, against a fitted and a held-out set of tie lines, the plait point, and the spread of the data as the floor.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "href": "/app/?workspace=methods&tool=fitted-model-limits"
     },
     {
       "id": "unifac-theory",
