@@ -6760,6 +6760,58 @@ measured by Young, \emph{J.~Chem.\ Soc., Trans.}\ 81 (1902) 707; its layers ther
 \code{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene} (the bubble curve, five
 tie-line flashes, the maps at 298.15 and 335\,K).  No ethanol-dehydration column is shipped
 with it yet.
+\paragraph{Ethanol + water + benzene at the boil: the set \code{hotVLE}.}\label{sec:pairs-benzene-hot}
+The joint set above is anchored on tie lines at 25\,$^\circ$C, and the three
+\code{binary} sets together put the ternary azeotrope at 1\,atm in a liquid that
+splits only into a spurious organic--organic pair.  The stages of a
+dehydration column boil at 330--355\,K, so the two benzene pairs carry a third
+named set, \code{hotVLE}: binary NRTL, $\tau_{ij}=a_{ij}+b_{ij}/T$, no ternary
+term, ethanol + water held at the catalogue record.  Its evidence is the
+ternary mixture of constant boiling point of Young (\emph{J.\ Chem.\ Soc.,
+Trans.}\ 81 (1902) 707, table on p.~710: 64.85\,$^\circ$C at 760\,mm; 18.5,
+7.4 and 74.1 per cent by weight of alcohol, water and benzene, i.e.\ mole
+fractions 0.228, 0.233, 0.539; Young and Fortey, ibid.\ p.~743, report the
+distillate turbid, separating into two layers), the mutual solubility of
+benzene + water at 333--353\,K (Jou and Mather, 10.1021/je034033g) and the
+bubble temperatures of ethanol + benzene at 101.33\,kPa (Wang et al.,
+10.1016/j.fluid.2015.09.030).  A heteroazeotrope is one temperature and one
+vapour on the three-phase line, and the composite fit of
+Section~\ref{sec:fit-composite} has no such row, so the least squares is run
+outside the engine (\file{fit\_hot\_set.py} of the case
+\file{data/curation/pairs/ethanol-water-benzene-hot}) and the engine is the
+judge (\file{engine\_verify.py} there).  Free: $a_{ij}$, $a_{ji}$, $\alpha$ of
+benzene + water ($b$ held at the set \code{binary}) and $b_{ij}$, $b_{ji}$,
+$\alpha$ of ethanol + benzene.  Eight penalty rows keep the organic end of
+eight probe tie lines off a spinodal at 328\,K (smallest eigenvalue of the
+Hessian of $g^{\mathrm{mix}}/RT$ above 0.04); without them the fit keeps a
+second, organic--organic split up to 332\,K.
+
+The azeotrope is judged by its definition, one engine calculation per claim:
+the proposed composition is two liquids just below the boiling point (aqueous
+0.218/0.763/0.019, organic 0.237/0.126/0.638, amounts 0.14 and 0.86); each
+layer alone has its bubble point at 338.24\,K; the bubble vapour of each is
+0.234/0.215/0.551, the composition itself.  Measured: 338.00\,K and
+0.228/0.233/0.539, so $+0.24$\,K and $+0.006/-0.018/+0.012$.  The water
+content is the residual the fit does not remove: an ideal vapour of 0.233
+water at 338.00\,K needs a water activity of 0.95 beside an ethanol activity
+of 0.40, and the layers of the set have 0.86 and 0.40; which pair is
+responsible was not isolated (ethanol + water was held).  Benzene + water
+alone boils at 342.47\,K with $y_{\mathrm{benzene}}=0.701$ (Young: 69.25\,$^\circ$C,
+8.83 per cent of water, i.e.\ 0.704; not fitted).  Ethanol + benzene bubble
+temperatures: AAD 0.142\,K (max 0.329) against 0.143\,K (max 0.235) for the set
+\code{binary}.  No third liquid and no island on a grid of 1/40 at seven
+temperatures, 330--352\,K (2432 liquids flashed alone).
+
+\emph{Limits.}  No tie line above 25\,$^\circ$C is behind the set: the layer
+compositions at the boil are the model's, not a measurement, and the set is
+not for a decanter (use \code{ternaryEWB}).  The same model holds a
+\emph{metastable} three-phase solution --- vapour with two organic liquids of
+equal activities, both unstable to the aqueous layer --- 0.13\,K below the
+azeotrope, and a three-phase search that does not test its liquids for
+stability returns it (reported by \file{engine\_verify.py} as an engine
+finding).  \code{validity} 330--355\,K; \code{reviewStatus interim}.
+
+
 \subsubsection{Extended NRTL with a ternary term (Connemann, Keil; M\"uller and Marquardt, 1997)}\label{sec:nrtl-ternary}
 
 Some ternary systems --- ethanol/water/cyclohexane is the one Choupo
