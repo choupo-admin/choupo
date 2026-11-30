@@ -1,0 +1,67 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- water + cyclohexane: the two parameter sets of
+  Mueller & Marquardt (1997), Ind. Eng. Chem. Res. 36, 5410, Appendix.
+    vle333  Table 4 (p. 5418): the column's VLE/VLLE set (fitted at 333.1 K)
+    lle298  Table 3 (p. 5418): the decanter's LLE set (fitted at 298.15 K)
+  Convention: tau_ij = a_ij + b_ij/T, b in K; b_ij = (g_ij - g_jj)/R for the
+  order (i, j) of `parameters`; b_ji = (g_ji - g_ii)/R.  Table values are
+  J/mol, transcribed twice (text layer and page image) and compared.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+components  ( water  cyclohexane );
+model       NRTL;
+
+pair { i water; j cyclohexane; }
+
+preferred vle333;
+
+sets
+{
+        vle333
+        {
+            parameters
+            {
+                i           water;
+                j           cyclohexane;
+                a_ij        0;
+                b_ij        4422.053678;     // K = 36767.0 J/mol / R
+                a_ji        0;
+                b_ji        1688.178857;     // K = 14036.3 J/mol / R
+                alpha       0.21159;
+            }
+            fittedTo      vle;
+            provenance
+            {
+                origin        literature;
+                citation      "Mueller, D. and Marquardt, W., Ind. Eng. Chem. Res. 36 (1997) 5410-5418, Appendix, Table 4, p. 5418 (g23 - g33 and g32 - g22, J/mol, as printed; b = value/R)";
+                reviewStatus  interim;
+                notes         "Extended NRTL of the paper (with the ternary terms of the case thermoPhysPropDict), fitted by Keil et al. 1994 to p(x,T) at 333.1 K; this record carries only the binary part.";
+                validity { temperature { min 323.15 K; max 343.15 K; } }
+            }
+        }
+        lle298
+        {
+            parameters
+            {
+                i           water;
+                j           cyclohexane;
+                a_ij        0;
+                b_ij        1709.539227;     // K = 14213.9 J/mol / R
+                a_ji        0;
+                b_ji        243.338637;     // K = 2023.23 J/mol / R
+                alpha       0.21;
+            }
+            fittedTo      lle;
+            provenance
+            {
+                origin        literature;
+                citation      "Mueller, D. and Marquardt, W., Ind. Eng. Chem. Res. 36 (1997) 5410-5418, Appendix, Table 3, p. 5418 (g23 - g33 and g32 - g22, J/mol, as printed; b = value/R)";
+                reviewStatus  interim;
+                notes         "Plain NRTL fitted to the LLE at 298.15 K (Moriyoshi et al. 1991), the paper decanter model; fit restricted to the composition range of the paper.";
+                validity { temperature { min 293.15 K; max 303.15 K; } }
+            }
+        }
+}

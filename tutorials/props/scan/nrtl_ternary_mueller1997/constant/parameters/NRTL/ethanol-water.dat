@@ -1,0 +1,69 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethanol + water: the two parameter sets of
+  Mueller & Marquardt (1997), Ind. Eng. Chem. Res. 36, 5410, Appendix.
+    vle333  Table 4 (p. 5418): the column's VLE/VLLE set (fitted at 333.1 K)
+    lle298  Table 3 (p. 5418): the decanter's LLE set (fitted at 298.15 K)
+  Convention: tau_ij = a_ij + b_ij/T, b in K; b_ij = (g_ij - g_jj)/R for the
+  order (i, j) of `parameters`; b_ji = (g_ji - g_ii)/R.  Table values are
+  J/mol, transcribed twice (text layer and page image) and compared.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+components  ( ethanol  water );
+model       NRTL;
+
+pair { i ethanol; j water; }
+
+variationOf ethanol-water;
+variationReason "the paper carries its own two fits of this pair (Tables 3 and 4), a different regression from the catalogue DECHEMA set";
+preferred vle333;
+
+sets
+{
+        vle333
+        {
+            parameters
+            {
+                i           ethanol;
+                j           water;
+                a_ij        0;
+                b_ij        29.084742;     // K = 241.824 J/mol / R
+                a_ji        0;
+                b_ji        557.451541;     // K = 4634.91 J/mol / R
+                alpha       0.3475;
+            }
+            fittedTo      vle;
+            provenance
+            {
+                origin        literature;
+                citation      "Mueller, D. and Marquardt, W., Ind. Eng. Chem. Res. 36 (1997) 5410-5418, Appendix, Table 4, p. 5418 (g12 - g22 and g21 - g11, J/mol, as printed; b = value/R)";
+                reviewStatus  interim;
+                notes         "Extended NRTL of the paper (with the ternary terms of the case thermoPhysPropDict), fitted by Keil et al. 1994 to p(x,T) at 333.1 K; this record carries only the binary part.";
+                validity { temperature { min 323.15 K; max 343.15 K; } }
+            }
+        }
+        lle298
+        {
+            parameters
+            {
+                i           ethanol;
+                j           water;
+                a_ij        0;
+                b_ij        -1277.160111;     // K = -10618.9 J/mol / R
+                a_ji        0;
+                b_ji        720.184848;     // K = 5987.95 J/mol / R
+                alpha       0.35;
+            }
+            fittedTo      lle;
+            provenance
+            {
+                origin        literature;
+                citation      "Mueller, D. and Marquardt, W., Ind. Eng. Chem. Res. 36 (1997) 5410-5418, Appendix, Table 3, p. 5418 (g12 - g22 and g21 - g11, J/mol, as printed; b = value/R)";
+                reviewStatus  interim;
+                notes         "Plain NRTL fitted to the LLE at 298.15 K (Moriyoshi et al. 1991), the paper decanter model; fit restricted to the composition range of the paper.";
+                validity { temperature { min 293.15 K; max 303.15 K; } }
+            }
+        }
+}

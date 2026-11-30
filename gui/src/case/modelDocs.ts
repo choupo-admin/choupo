@@ -342,7 +342,7 @@ type ModelDest = { guide: "theory" | "props"; dest: string };
 const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   // -- activity coefficient (ActivityModel.cpp) ---------------------------
   ideal:    { guide: "theory", dest: "ch:ideal-mixing" }, // Raoult / ideal solution
-  NRTL:     { guide: "theory", dest: "ch:activity" },     // local-composition, 3 params/pair
+  NRTL:     { guide: "theory", dest: "sec:nrtl" },        // local-composition, 3 params/pair; sec:nrtl-ternary (extended form) is inside it
   Wilson:   { guide: "theory", dest: "ch:activity" },     // no LLE -- single-liquid only
   UNIQUAC:  { guide: "theory", dest: "ch:activity" },     // combinatorial + residual, r/q
   UNIFAC:   { guide: "theory", dest: "ch:activity" },     // PREDICTIVE group contribution

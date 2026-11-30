@@ -1,0 +1,112 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Extended NRTL witness (Mueller & Marquardt 1997, Tables 3 and 4).
+      ec_binary    x_ethanol 0 -> 1 on the ethanol/cyclohexane edge, 333.15 K:
+                   bubble pressure and vapour of the extended model (Table 4).
+      ew_binary    the ethanol/water edge (no cyclohexane: every ternary term
+                   vanishes, only the Table 4 binary pair acts).
+      feed_point   the paper's feed (0.823/0.107/0.070, Table 1) at 333.15 K: bubble
+                   pressure and vapour WITH the ternary term;
+      feed_point_binaryOnly  the same point with `ternaryTerms` dropped through a
+                   `thermo {}` override: the term's effect (the two P_bubble differ);
+      lle          the ternary liquid-liquid map at 298.15 K with Table 3
+                   (plain NRTL, no ternary term), the decanter's model.
+    No number of the paper's model is printed in its text (Fig. 2 is graphical
+    only); the analytic ln gamma is proven by test/nrtl_ternary_check.cpp. */
+operations
+(
+    {
+        name      ec_binary;
+        type      propertyScan1D;
+        vary      { variable x[ethanol];  from 0.0;  to 1.0;  n 21; }
+        state     { T 333.15 K;  P 1 atm;  composition { ethanol 0.5;  water 0.0;  cyclohexane 0.5; } }
+        properties ( P_bubble  y_eqT_ethanol );
+        output    { file ec_binary.csv; }
+    }
+    {
+        name      ew_binary;
+        type      propertyScan1D;
+        vary      { variable x[ethanol];  from 0.0;  to 1.0;  n 21; }
+        state     { T 333.15 K;  P 1 atm;  composition { ethanol 0.5;  water 0.5;  cyclohexane 0.0; } }
+        properties ( P_bubble  y_eqT_ethanol );
+        output    { file ew_binary.csv; }
+    }
+    {
+        name      feed_point;         // the paper's feed, WITH the ternary term
+        type      propertyPoint;
+        state     { T 333.15 K;  P 1 atm;  composition { ethanol 0.823;  water 0.107;  cyclohexane 0.070; } }
+        properties ( P_bubble  y_eqT_ethanol  y_eqT_water  y_eqT_cyclohexane );
+    }
+    {
+        name      feed_point_binaryOnly;   // the same point, ternaryTerms dropped: the term's effect
+        type      propertyPoint;
+        state     { T 333.15 K;  P 1 atm;  composition { ethanol 0.823;  water 0.107;  cyclohexane 0.070; } }
+        properties ( P_bubble  y_eqT_ethanol  y_eqT_water  y_eqT_cyclohexane );
+        thermo
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model NRTL;
+                        binaryParameters { ethanol-water { } ethanol-cyclohexane { } water-cyclohexane { } }
+                    }
+                }
+            }
+        }
+    }
+    {
+        name      lle;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 298.15 K;  P 1 bar; }
+        grid      { n 16; }
+        tieStride 4;
+        output    { file ternary_lle.csv; }
+        thermo
+        {
+            equilibrium
+            {
+                formulation gammaGamma;
+                liquidPhases
+                (
+                    {
+                        name liq1;
+                        activityModel
+                        {
+                            model NRTL;
+                            binaryParameters
+                            {
+                                ethanol-water { set lle298; }
+                                ethanol-cyclohexane { set lle298; }
+                                water-cyclohexane { set lle298; }
+                            }
+                        }
+                    }
+                    {
+                        name liq2;
+                        activityModel
+                        {
+                            model NRTL;
+                            binaryParameters
+                            {
+                                ethanol-water { set lle298; }
+                                ethanol-cyclohexane { set lle298; }
+                                water-cyclohexane { set lle298; }
+                            }
+                        }
+                    }
+                );
+                vapour { fugacityModel idealGas; }
+            }
+        }
+    }
+);

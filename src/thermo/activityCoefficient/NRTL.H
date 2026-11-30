@@ -44,6 +44,21 @@ Description
     The non-randomness parameter α is symmetric (α_ij = α_ji).
     Typical α values: 0.20–0.47.
 
+Optional TERNARY TERM (Connemann et al. 1990; Keil et al. 1994, as printed
+    in Mueller & Marquardt 1997, Ind. Eng. Chem. Res. 36, 5410, Appendix eq 4):
+    the dimensionless interaction parameter of the pair (i,j) gains a
+    composition-dependent part,
+
+        τ'_ij = τ_ij + Σ_k x_k Δg_ijk / (R T)       (k distinct from i, j)
+
+    and G^E/RT is the SAME NRTL sum with τ' (and G' = exp(-α τ')).  ln γ_i is
+    the exact derivative of n·G^E/RT with τ' a function of the mole numbers
+    (Theory Guide, \\ref{sec:nrtl-ternary}); with no `ternaryTerms` declared
+    the code path is the plain NRTL above, bit for bit.  The Δg_ijk (J/mol)
+    are CASE-CARRIED:
+
+        ternaryTerms ( { i ethanol; j water; k cyclohexane; dg 5789.98; } );
+
 Dictionary form:
 
         activityModel
@@ -88,6 +103,12 @@ public:
     std::size_t n() const override { return n_; }
     sVector gamma(scalar T_K, const sVector& x) const override;
 
+    //  The extended form: n G^E / RT as the function the analytic ln gamma
+    //  differentiates (used by the proof against finite differences).
+    //  `nMol` are mole NUMBERS (any scale; x = n / sum n).
+    scalar nGE_RT(scalar T_K, const sVector& nMol) const;
+    bool hasTernaryTerms() const { return !dgMat_.empty(); }
+
     const std::string& modelName() const override { return name_; }
 
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
@@ -108,6 +129,9 @@ private:
     std::vector<scalar> aMat_;   // a_ij
     std::vector<scalar> bMat_;   // b_ij  [K]
     std::vector<scalar> alphaMat_;
+    // Ternary terms Δg_ijk [J/mol], (i*n+j)*n+k; EMPTY = plain NRTL.
+    std::vector<scalar> dgMat_;
+    sVector gammaTernary(scalar T_K, const sVector& x) const;
 
     // The declared temperature span of each pair RECORD, read at gamma().
     PairSpanGuard spanGuard_;
