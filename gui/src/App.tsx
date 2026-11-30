@@ -26,22 +26,21 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-import {
-  MantineProvider,
-  localStorageColorSchemeManager,
-} from "@mantine/core";
+import { MantineProvider } from "@mantine/core";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { Notifications } from "@mantine/notifications";
 
 import { AppShell } from "./ui/AppShell.js";
 import { ErrorBoundary } from "./ui/ErrorBoundary.js";
 import { LiveReload } from "./ui/LiveReload.js";
-import { theme } from "./theme.js";
+import {
+  applyThemeToDocument, buildAppTheme, getThemeState, subscribeTheme, themeColorSchemeManager,
+} from "./theme/themeState.js";
 
-// Persist the student's light/dark/auto choice across reloads.  First-ever
-// load (nothing stored) falls back to `defaultColorScheme` below.
-const colorSchemeManager = localStorageColorSchemeManager({
-  key: "choupo-color-scheme",
-});
+// Mode, palette and custom accent persist in ONE key, `choupo-theme`
+// (theme/themeState.ts); the manager below is its Mantine face.  NEVER
+// forceColorScheme: the student's mode must stay switchable.
+const colorSchemeManager = themeColorSchemeManager();
 
 export function App() {
   // The GUI boots BLANK (no case auto-loaded -- see store.bootCase).  The last
@@ -52,6 +51,10 @@ export function App() {
   // welcoming (not a funeral).  A 3-way toggle in the TopBar (light / dark /
   // system) lets anyone override; the choice persists via colorSchemeManager.
   // "system" = follow the OS/browser `prefers-color-scheme`.
+
+  const ts = useSyncExternalStore(subscribeTheme, getThemeState);
+  const theme = useMemo(() => buildAppTheme(ts), [ts]);
+  useEffect(() => { applyThemeToDocument(ts); }, [ts]);
 
   return (
     <MantineProvider

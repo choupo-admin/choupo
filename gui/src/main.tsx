@@ -34,6 +34,7 @@ import "@mantine/notifications/styles.css";
 //  for a font -- it has to work with no network at all.
 import "katex/dist/katex.min.css";
 // Our own variable overrides -- MUST come after Mantine's so they win.
+import "./theme/tokens.generated.css";
 import "./theme-overrides.css";
 
 import { StrictMode } from "react";
