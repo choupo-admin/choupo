@@ -170,7 +170,7 @@ def main():
           "golden.  Measured the day this landed, 48-stage reactive "
           "stripper: 62.7 s dense -> 28.9 s structured, identical "
           "convergence, Jacobian evaluations down 16x.  NOT covered: "
-          "fullMESH stays dense (bordered structure, not declared), "
+          "a fullMESH WITH a tail (D, extents, decanter, reaction, Murphree) stays dense (bordered), "
           "wall-clock times (machine-dependent), and the inner reactive "
           "solvers (their own gates).")
     return 0

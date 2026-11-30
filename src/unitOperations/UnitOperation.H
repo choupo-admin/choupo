@@ -71,6 +71,7 @@ namespace Choupo {
 // of the 95-unit include fan-out; each .cpp that actually CALLS package
 // methods includes thermo/ThermoPackage.H itself (build hygiene 3/6).
 class ThermoPackage;
+namespace solver { struct JacobianAuditLedger; }   // solver/NewtonND.H
 
 class UnitOperation
 {
@@ -202,6 +203,17 @@ public:
     //  unit may START from it (a convergence aid: announced by the unit, and
     //  a declared interior wins over it); a unit that ignores it is unchanged.
     void setPreviousPassProfile(UnitProfile p) { previousPassProfile_ = std::move(p); }
+
+    //  THE UNIT'S JACOBIAN-AUDIT LEDGER FOR THIS RUN, held by the flowsheet
+    //  for the same reason (a unit is rebuilt on every pass and keeps
+    //  nothing): a Newton that audits a declared structure or an analytic
+    //  Jacobian against a dense finite-difference one does it once per unit
+    //  per run, and reads the verdict on later passes (solver/NewtonND.H,
+    //  JacobianAuditLedger).  Null when the unit runs outside a flowsheet
+    //  pass: the unit then audits every solve, as it always did.
+    void setJacobianAuditLedger(std::shared_ptr<solver::JacobianAuditLedger> l)
+    { jacobianAuditLedger_ = std::move(l); }
+    solver::JacobianAuditLedger* jacobianAuditLedger() const { return jacobianAuditLedger_.get(); }
     const UnitProfile* previousPassProfile() const
     { return previousPassProfile_ ? &*previousPassProfile_ : nullptr; }
 
@@ -296,6 +308,7 @@ private:
     std::vector<scalar>                    residuals_;
     std::map<std::string, UnitProfile>     declaredInterior_;
     std::optional<UnitProfile>             previousPassProfile_;
+    std::shared_ptr<solver::JacobianAuditLedger> jacobianAuditLedger_;
     static std::map<std::string, Factory>& registry();
 };
 

@@ -25014,6 +25014,10 @@ per-stage energy balances of Naphtali-Sandholm \cite{NS}, seeded from
 the converged CMO profile and validated in
 \file{column07\_naphtaliSandholm} against the original 1971 paper's
 Problem~2.
+When the column has no distillate, extent, decanter or Murphree unknown, the
+full-MESH Jacobian is exactly block-tridiagonal; the solver verifies this on
+the first iteration, builds the Jacobian by three-colour finite differences
+and keeps the dense linear solve (the run announces it).
 
 \begin{tutoriallink}
 \file{tutorials/steady/distillation/column01\_benzene\_toluene} --- the ideal case, converges
