@@ -12961,6 +12961,36 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim10\_interior\_point\_membrane}{tutorials/steady/optimisation/optim10\_interior\_point\_membrane}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (vessel) at (0.0,-0.0) {\textbf{vessel}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(vessel.west)+(-1.05,0.00)$) -- ($(vessel.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(vessel.east)+(0,-0.17)$) -- ($(vessel.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate};
+  \draw[->] ($(vessel.east)+(0,0.17)$) -- ($(vessel.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Brackish RO: the optim04 problem solved by the opt-in interior-point method (Choupo-IP, barrier on the bounds, same optimum as SQP)}
+\begin{tutnarrative}
+HOW HARD can we push recovery before the membrane scales?
+
+The flagship CONSTRAINED-OPTIMISATION case. Same brackish-RO vessel and scaling physics as tutorials/steady/membranes/membrane07\_scaling\_si (6 x 8-inch elements, the \textasciitilde{}1500 mg/L groundwater analysis, the bulk-vs-wall saturation-index audit), but now we ASK the engine the design question the audit only diagnosed:
+
+maximise water\_recovery varying feed pressure and the (continuous) module count subject to NO mineral scaling at the membrane wall: maxSI\_gypsum\_wall <= 0 maxSI\_calcite\_wall <= 0 (rigorous Davies saturation index -- smoother than the Stiff-Davis/Langelier chart fit)
+
+Recovery and wall saturation pull AGAINST each other: every extra \% recovery concentrates the retentate and drives the WALL composition (bulk x polarisation) further into supersaturation. The optimum therefore sits ON the scaling limit -- at least one of the two constraints is ACTIVE, with a strictly positive Lagrange multiplier (the shadow price: how much more recovery one unit of scaling head-room would buy). That is exactly what the SQP trace prints.
+
+GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT optimum (||grad L||inf \textasciitilde{} 3e-8, all feasibility 0, complementarity \textasciitilde{}1e-8, calcite-wall constraint ACTIVE with lambda \textasciitilde{} 1.14 > 0). Because this is a certified stationary point -- not a guessed answer -- its KPIs are pinned in `expected`, which ALSO guards against a regression to the singular-QP failure a readiness review caught earlier (a "QP subproblem failed: KKT system singular -- LICQ failure" at iteration 1 that left the design infeasible). The KPIs still inherit the polarisation + Davies model assumptions; the golden locks the answer THIS model gives at the certified optimum, not an independent ground truth. (If the engine ever fails to converge again, the optimum block prints an explicit "NO KKT certificate ... NOT a certified optimum" block -- never the misleading all-zeros certificate it used to forge on the failure path.)
+
+Two design variables, written through \$references so the SQP can drive them and the trace shows their canonical-SI values.
+
+\end{tutnarrative}
+\tutreadme{The problem is that of optim04\_membrane\_recovery\_scaling (maximise brackish-RO water recovery over the feed pressure and the number of modules, subject to the gypsum and calcite wall-scaling limits), solved by the OPT-IN method method interiorPoint;.}
+\tutreadme{1. The bounded, constrained problem goes to Choupo-IP, the primal-dual interior-point optimizer with a filter line search (Wachter \& Biegler, Math. Prog. 106 (2006) 25-57, Algorithm A) that the Gibbs reactor's model interiorPoint uses. 2. Each bound is a logarithmic barrier and each inequality an equality with a bounded slack: no iterate leaves the box, and no active set is guessed. 3. The simulator has no derivatives: the gradient and the constraint Jacobian are the SQP back-end's fixed-step finite differences (fdMode forward or central, fdStep), the same routine; next to a bound the side outside the box is not evaluated. 4. The Hessian is a damped BFGS approximation built from those gradients, at no extra simulation. 5. The run prints the optimizer's own trace, then the iterations, the barrier parameter and the KKT error at exit, the active bounds and the multipliers, and the caveat that the optimum is only as valid as the model at that point.}
+\tutreadme{Theory: Theory Guide, "Interior point for the process optimiser". Options: options \{ maxIter 40; fdStep 1e-3; fdMode central; ipTol 1e-5; \} (ipTol is the tolerance on the scaled KKT error; fdMode auto is refused under this method).}
+\tutreadme{Read it plainly. Both land on the same optimum: the calcite limit active with the same shadow price, the feed pressure at its minimum. The recoveries differ by 3.1e-6 (8e-6 of the value): the interior-point iterate stops a distance of about mu / z inside an active bound (here 3.7 Pa above the 10 bar minimum, at mu = 1.8e-6), where the SQP sits on it. On this small, smooth problem the SQP is five times cheaper: it identifies the two active restrictions in its first QP, while the barrier method follows the central path with a quasi-Newton Hessian (19 of its 27 BFGS updates were damped, and iterations 7 to 19 wander before the model of the curvature settles). The method is for problems with many bounds and inequalities whose active set is not obvious; it is not the cheaper tool here.}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

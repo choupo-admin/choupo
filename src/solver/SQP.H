@@ -246,6 +246,27 @@ SQPResult sqp(const SQPEvaluator& eval,
               std::size_t         nIneq,
               const SQPOptions&   opts);
 
+// A response is USABLE when the model evaluated, every number is finite and
+// it carries exactly nEq / nIneq residuals (C178).
+bool usableResponse(const SQPResponse& r, std::size_t nEq, std::size_t nIneq);
+
+// THE fixed-step finite differences of f and of every constraint, from ONE
+// perturbation per variable (forward: n evaluations beside `base`; central:
+// 2n), step h_j = fdStep max(|x_j|, typX_j).  One home: sqp() calls it when
+// adaptiveFd is off, and the process optimiser's interior-point back-end
+// (outerDriver, `method interiorPoint`) calls it for its gradient and
+// Jacobian.  A derivative is never built from a failed evaluation: the other
+// side is taken, announced in `fdNote` and counted in `oneSided`; both sides
+// failing returns false with `fdFailure` naming the variable and the step.
+// With a box (lo, hi; optional) a side outside it is not evaluated at all and
+// counts as a side that cannot be taken.
+bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPResponse& base,
+                         std::size_t nEq, std::size_t nIneq,
+                         scalar fdStep, bool central, const sVector& typX,
+                         sVector& gradF, std::vector<sVector>& Jh, std::vector<sVector>& Jg,
+                         int& oneSided, std::string& fdNote, std::string& fdFailure,
+                         const sVector* lo = nullptr, const sVector* hi = nullptr);
+
 // Glass-box self-checks: solve the Hock-Schittkowski problems HS35, HS21,
 // HS71 (analytic objectives/constraints, gradients via FD-of-analytic) and
 // assert convergence to the published optima within 1e-4.  Returns the

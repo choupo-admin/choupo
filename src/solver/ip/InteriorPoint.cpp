@@ -751,7 +751,7 @@ IPResult InteriorPoint::solve(const NLPProblem& user, const IPOptions& options)
             << eq.numSlacks() << " inequalities -> slacks), " << nb << " finite bounds, "
             << fx.numFixed() << " fixed variables removed\n"
             << "  Hessian of the Lagrangian: "
-            << (user.hasExactHessian() ? "analytic" : "finite differences of the analytic gradient (2n gradient evaluations)") << "\n"
+            << user.hessianKind() << "\n"
             << "  linear algebra: denseLDLT (Bunch-Kaufman), pivots below " << DenseLDLT::kZeroFraction
             << " of their column's scale are zero; solves refined, backward error limit " << kBackwardErrorLimit << "\n"
             << "  barrier update: monotone; globalization: filter; no second-order correction (slice A3)\n"

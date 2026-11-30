@@ -94,6 +94,8 @@ Description
 
 namespace Choupo {
 
+namespace solver { struct SQPResponse; }
+
 class OptimizationDriver : public OuterDriver
 {
 public:
@@ -183,7 +185,7 @@ private:
     // feasibility map parses the same block, so the two can never drift.
     using Constraint = ConstraintSpec;
 
-    enum class Method { NelderMead, Sqp, Mads, Bayesian };
+    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint };
 
     std::vector<Var>        vars_;
     std::vector<Constraint> constraints_;
@@ -208,6 +210,9 @@ private:
     scalar                  madsTau_     = 0.5;
     bool                    fdCentral_   = false;
     bool                    fdAuto_      = false;   // fdMode auto (C496)
+
+    // Interior-point options (method interiorPoint; solver/ip/InteriorPoint.H)
+    scalar                  ipTol_       = 1.0e-5;  // tolerance on the KKT error E_0
 
     std::string             reportFile_ = "optimization_history.csv";
 
@@ -247,6 +252,18 @@ private:
     int runSqp();
     int runMads();
     int runBayesian();   // method bayesian (src/solver/BayesOpt.H, C499)
+    int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
+
+    //  One simulator pass -> objective and constraints (SQP sign convention),
+    //  shared by runSqp and runInteriorPoint.
+    solver::SQPResponse evaluateResponses(const sVector& xs, const sVector& s,
+                                          const std::vector<std::size_t>& eqIdx,
+                                          const std::vector<std::size_t>& ineqIdx,
+                                          bool needPost, std::string& lastCause);
+    //  Rerun the simulator at xUser (and the post chain), check its closure,
+    //  publish it as the final result.
+    void replayAtOptimum(const std::vector<scalar>& xUser, bool needPost,
+                         const std::string& method);
 };
 
 } // namespace Choupo

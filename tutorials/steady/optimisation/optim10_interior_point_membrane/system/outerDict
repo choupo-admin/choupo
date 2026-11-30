@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The problem of optim04_membrane_recovery_scaling (maximise brackish-RO water
+  recovery up to the wall-scaling limit) solved by the OPT-IN interior-point
+  method: `method interiorPoint;` hands the bounded, constrained problem to
+  Choupo-IP (primal-dual interior point with a filter line search; Wachter &
+  Biegler, Math. Prog. 106 (2006) 25-57, Algorithm A), the solver the Gibbs
+  reactor's `model interiorPoint` uses.
+
+  Variables, bounds, start, objective, constraints and the finite-difference
+  settings are those of optim04, so the two runs compare method against method.
+  The gradients are the SQP back-end's central differences; the Hessian is a
+  damped BFGS built from them.  The run prints the iterations, the barrier
+  parameter and the KKT error at exit, the active bounds, the multipliers, and
+  the caveat that the optimum is only as valid as the model at that point.
+  Target: the optimum optim04 reaches (README.md has both, measured).
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  interiorPoint;
+
+variables
+(
+    {
+        path     streams.feed.P;      // channel target (forum #53): the feed INLET pressure
+        min      10.0 bar;
+        max      30.0 bar;
+        initial  14.0 bar;
+    }
+    {
+        path     variables.nMods;
+        min      3.0;
+        max      9.0;
+    }
+);
+
+objective
+{
+    kind     kpi;
+    path     vessel.water_recovery;
+    sense    maximise;
+}
+
+constraints
+(
+    {
+        kpi      vessel.maxSI_gypsum_wall;
+        atMost   0.0;
+    }
+    {
+        kpi      vessel.maxSI_calcite_wall;
+        atMost   0.0;
+    }
+);
+
+options
+{
+    maxIter   40;
+    fdStep    1e-3;
+    fdMode    central;
+}
+
+report
+{
+    file        optimization_history.csv;
+}
