@@ -31,7 +31,7 @@ License
 
   The first thing a student sees.  The bare "No flowsheet" void read as
   intimidating; this replaces it with a calm, inviting on-ramp: the mark + a
-  one-line "what is this", big clickable actions (Create a case with your AI / Open a case .zip / Browse tutorials /
+  one-line "what is this", big clickable actions (Create a case with AI / Open a case .zip / Browse tutorials /
   Open case folder / Open case .zip / Reopen last), and a few "start here"
   tutorial cards that open with one click.  It does NOT add editing -- it is
   navigation, the door into the runner/visualiser.
@@ -57,7 +57,7 @@ License
   ONE GAP, STATED RATHER THAN PAPERED OVER.  A case has an address only when
   it is a bundled TUTORIAL (`?case=<id>`, read by store.bootCase).  A case on
   the student's own disk is `local:<dir>` and there is no boot path for it, so
-  "Create with Assistant" and "Open case" still land in THIS tab, and so does
+  "Create a case with AI" (route 2) and "Open case" still land in THIS tab, and so does
   "Reopen recent" when the recent case is a local one.  Giving those a tab
   needs a `?localCase=<dir>` boot — an async fetch through the bridge, with an
   honest refusal when the bridge is down — which is a store change and is NOT
@@ -66,7 +66,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useState } from "react";
-import { Box, Button, Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
+import { Box, Button, Group, Modal, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import {
   IconArrowRight,
   IconBook2,
@@ -119,6 +119,7 @@ export function WelcomeScreen() {
   // need the local bridge; a hosted browser session gets tutorials, Explore
   // and ZIP -- never a primary action that dead-ends in a terminal order.
   const [hasBridge, setHasBridge] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   useEffect(() => { void bridgeUp().then(setHasBridge); }, []);
 
   return (
@@ -176,9 +177,9 @@ export function WelcomeScreen() {
               their own assistant.  It opens the prompt pop-out of Help -- the
               same generated text as the landing -- so no new panel. */}
           <Button leftSection={<IconRobot size={16} />} color="accent"
-            title="Copy the prompt that teaches your own AI assistant how to prepare a Choupo case"
-            onClick={() => popOutPrompts()}>
-            Create a case with your AI
+            title="Prepare a Choupo case with an AI assistant"
+            onClick={() => setAiOpen(true)}>
+            Create a case with AI
           </Button>
           <Button leftSection={<IconFileZip size={16} />} variant="default"
             title="Open a case packed as one .zip file (a folder compressed by Windows or macOS works)"
@@ -189,12 +190,6 @@ export function WelcomeScreen() {
             onClick={() => fire("choupo:welcome:open-tutorial")}>
             Browse tutorials
           </Button>
-          {hasBridge && (
-            <Button leftSection={<IconFilePlus size={16} />} color="accent" variant="light"
-              onClick={() => fire("choupo:welcome:new-case")}>
-              Create with Assistant
-            </Button>
-          )}
           {/* THE MODES, each its own tab.  Rendered from MODE_TABS rather than
               written out here: the labels and the addresses have ONE home
               (workspaces.ts), and this screen is now the only place in the app
@@ -226,6 +221,24 @@ export function WelcomeScreen() {
             </Button>
           )}
         </Group>
+
+        <Modal opened={aiOpen} onClose={() => setAiOpen(false)} title="Create a case with AI" centered size="sm">
+          <Stack gap="sm">
+            <Button leftSection={<IconRobot size={16} />} color="accent" variant="light"
+              onClick={() => { setAiOpen(false); popOutPrompts(); }}>
+              Use your own AI assistant
+            </Button>
+            <Text size="xs" c="dimmed">Copy the prompt that teaches your assistant how to prepare a Choupo case.</Text>
+            {hasBridge ? (
+              <Button leftSection={<IconFilePlus size={16} />} color="accent"
+                onClick={() => { setAiOpen(false); fire("choupo:welcome:new-case"); }}>
+                Use the assistant in this app
+              </Button>
+            ) : (
+              <Text size="xs" c="dimmed">The assistant in this app needs Choupo running locally.</Text>
+            )}
+          </Stack>
+        </Modal>
 
         {/* Start-here cards */}
         <Stack gap={8} style={{ width: "100%" }}>
