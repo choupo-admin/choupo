@@ -30,7 +30,7 @@
   models refused the keyword, so a real tray could not be declared there.
 
   TARGET (this tree's engine, 2026-11-29; nothing measured stands behind it):
-      E_MV = 1.00 (column06)   x_D(benzene) = 0.9776
+      E_MV = 1.00 (column06)   x_D(benzene): see column06's own golden (x_D_LK)
       E_MV = 0.70 (this case)  x_D(benzene) = 0.9459
   Fourteen real trays do less than fourteen ideal ones.  E_MV is a DECLARED
   number (a correlation, a chart, plant data); the engine does not invent it.
