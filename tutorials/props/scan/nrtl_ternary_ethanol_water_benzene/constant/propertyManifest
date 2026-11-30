@@ -27,8 +27,8 @@ propertyManifest
         "parameters/Henry/"  "relevant:078220408f9e4f5635ac648c86c88914a0f20b7d0b809723d548dee47bc017de";
         "parameters/Henry/benzene-water.dat"  "05e43d5e3c5519eb87d76a87f911fe82c098010afdf0dfed0d70fe7283e92846";
         "parameters/Henry/ethanol-water.dat"  "8d6c542980e2dd37de73fd7fcc8d4e3b6538ccdaf208ec21180ba6dcbc7cf8d8";
-        "parameters/NRTL/benzene-ethanol.dat"  "5bf96877574de1d022013c541f8eb889acb089b4220b65bff7d5468746eddc71";
-        "parameters/NRTL/benzene-water.dat"  "6296aa41c6749601315b16a6ca9dc8e6711ecec8334dcfb8e3048c66a8bdc01c";
+        "parameters/NRTL/benzene-ethanol.dat"  "474226abfdc6280d8184f02897896196a2742af3e292b2180367369e55d54808";
+        "parameters/NRTL/benzene-water.dat"  "165e17b68c2331e58c1f320bb269775889ff09144b513f347764d328c7fac6e2";
         "parameters/NRTL/ethanol-water.dat"  "2fdbed17b503b8536583a6af7ea9d0fc87dad3944ec735fd696ea169de48f4c5";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

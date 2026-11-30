@@ -123,6 +123,15 @@ For a missing property / pair, the student may:
    fit of this system (`data/curation/pairs/ethanol-water-benzene-tieline`, tracked files only: benzene-water and the six
    terms free, ethanol-benzene held, from the outside set) converges and holds
    no third liquid, but leaves three not-fitted lines beyond the 30 % band: the outside set stays the catalogue's.
+   A composite fit has NO azeotrope row either.  The set for the BOILING stages of the same system (named set
+   `hotVLE` of benzene-water and benzene-ethanol, binary NRTL, valid 330-355 K) was fitted outside the engine to
+   Young's 1902 ternary heteroazeotrope, hot benzene + water solubility and ethanol + benzene bubble temperatures
+   (`data/curation/pairs/ethanol-water-benzene-hot/curation/fit_hot_set.py <case> <bubble extract> --write`, with a
+   spinodal-margin penalty against a spurious organic-organic split) and VERIFIED by the engine
+   (`.../curation/engine_verify.py <case> <choupoProps> [--bubble <extract>]`).  A heteroazeotrope is judged by its
+   definition, never by the three-phase search alone: two liquids just below it, each layer's own bubble point and
+   bubble vapour equal to the composition; the search can return a metastable triple a little below the true
+   three-phase temperature (Theory Guide sec:pairs-benzene-hot).
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,

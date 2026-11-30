@@ -179,6 +179,10 @@ one fit, never one without the others).  Fitted outside the engine to flashed ti
 verified by the engine: ethanol distribution within 30 % on 25 tie lines of two articles, bubble T AAD 0.33 K, no third
 liquid 298-345 K.  Valid 298-350 K; the two-liquid region above 25 C is an extrapolation.  The records' preferred set
 (`binary`) is unchanged: a case that names no set reads what it always read.
+BOILING STAGES of the same system (1 atm, 330-355 K): `binaryParameters { ethanol-water { } benzene-water { set hotVLE; }
+ethanol-benzene { set hotVLE; } }`, NO ternaryTerms.  Heterogeneous azeotrope 0.234/0.215/0.551 at 338.24 K (measured, Young 1902:
+0.228/0.233/0.539 at 338.00 K); no third liquid 330-352 K; not for a 25 C decanter (no hot tie line behind it).  Theory Guide
+`sec:pairs-benzene-hot`; case `data/curation/pairs/ethanol-water-benzene-hot`.
 
 Every declared file is loaded and verified at assembly — a
 declared-but-missing file REFUSES loudly, naming the entry to add.
