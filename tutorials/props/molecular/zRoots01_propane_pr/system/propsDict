@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  zRoots01_propane_pr --- THE TWO LABELLED ROOTS OF ONE CUBIC.
+
+  `Z` (and its explicit name `Z_vapour`) is the vapour-label root of the
+  equation of state; `Z_liquid` is the liquid-label root of the SAME cubic at
+  the same T, P and composition.  Propane, Peng-Robinson, 320 K:
+
+    12 bar  -- two real roots (Psat(320 K) is about 16 bar, so 12 bar is a
+               superheated vapour and the liquid root is metastable): both
+               labels carry a genuine root.
+    30 bar  -- above the saturation pressure the only real root is the
+               liquid's: the vapour label has no root of its own, the EoS
+               returns its PSEUDO-root (the vapour spinodal volume, Z 0.5529)
+               and announces it, once.  Z_vapour there is an extrapolation.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        p12bar;
+        type        propertyPoint;
+        state       { T 320 K;  P 12 bar;  composition { propane 1.0; } }
+        properties  ( Z_vapour  Z_liquid );
+    }
+    {
+        name        p30bar_one_real_root;
+        type        propertyPoint;
+        state       { T 320 K;  P 30 bar;  composition { propane 1.0; } }
+        properties  ( Z_vapour  Z_liquid );
+    }
+);
