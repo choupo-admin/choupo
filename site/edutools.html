@@ -16,33 +16,18 @@
      the same artefact.  check_method_tools.py fails the suite if the two
      disagree in either direction.  The style block is the landing's, so the
      two pages cannot drift apart in look.  -->
+<!--choupo-theme-->
 <style>
+  /*  C579: --ink --paper --night --teal-* --coral --blue come from theme.css.  */
   :root {
-    --ink: #17201d;
     --muted: #5d6b66;
-    --paper: #f4f5f1;
     --white: #ffffff;
-    --night: #101614;
     --night-soft: #1b2421;
     --line: #cfd7d2;
     --line-dark: #5a6a64;
-    --teal: #008f83;
-    /*  ONE TOKEN CANNOT SERVE TWO BACKGROUNDS (2026-09-12).  `--teal` was used
-        as a FOREGROUND on the paper/white sections AND as a foreground on the
-        near-black `.dark` ones, and no single value passes both: #008f83 reads
-        3.65:1 on --paper and 3.99:1 on white (below the 4.5:1 body minimum)
-        while any value dark enough to fix that collapses on --night.  So the
-        two roles are now two tokens -- `--teal-ink` for text on a LIGHT
-        surface (7.28:1 on --paper, 7.97:1 on white) and `--teal-bright` for
-        text on a DARK one (8.61:1 on --night) -- and `--teal` keeps only its
-        BACKGROUND and BORDER roles, where its own contrast is not the
-        question.  #0c5b52 is not a new colour: site/releases.html already
-        ships exactly this value as its own `--teal`. */
-    --teal-ink: #0c5b52;
-    --teal-bright: #16c7b5;
+    --teal: var(--teal-ink);
     --yellow: #e2b84d;
-    --coral: #df725d;
-    --blue: #397da1;
+    --coral-bright: color-mix(in srgb, var(--coral) 55%, white);
   }
 
   * { box-sizing: border-box; }
@@ -190,7 +175,7 @@
   .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
   .capability { min-height: 250px; padding: 30px; background: var(--night-soft); }
   .capability .number { display: inline-block; margin-bottom: 42px; color: var(--yellow); font-weight: 850; }
-  .capability:nth-child(2) .number { color: var(--coral); }
+  .capability:nth-child(2) .number { color: var(--coral-bright); }
   .capability:nth-child(3) .number { color: var(--teal-bright); }
   .capability:nth-child(4) .number { color: #7fc3e5; }
   .capability p { margin: 10px 0 0; color: #b8c5c0; }

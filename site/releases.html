@@ -6,14 +6,12 @@
 <meta name="description" content="Choupo releases: the current stable release, the Choupo-dev development line, how to cite the exact version, and the release history.">
 <title>Releases | Choupo</title>
 <link rel="icon" href="logo2-mark.png">
+<!--choupo-theme-->
 <style>
-  :root { --night:#101614; --paper:#f4f6f5; --white:#ffffff; --teal:#0c5b52;
-    --teal-bright:#39d3bd; --line:#dde4e1; --muted:#5b6a65;
-    /*  Declared because `code` below needs it.  An UNDEFINED var() is not an
-        error, it is an inherit -- which is exactly the bug being fixed. */
-    --ink:#182420; }
+  /*  C579: --night --paper --ink --teal-bright --teal-ink come from theme.css; the page-local --teal is retired into --teal-ink.  */
+  :root { --white:#ffffff; --teal:var(--teal-ink); --line:#dde4e1; --muted:#5b6a65; }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 "Inter",system-ui,sans-serif; color:#182420; background:var(--paper); }
+  body { margin:0; font:16px/1.6 "Inter",system-ui,sans-serif; color:var(--ink); background:var(--paper); }
   .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
   .nav { position:sticky; top:0; z-index:20; color:#fff; background:rgba(16,22,20,.96); backdrop-filter:blur(6px); }
   .nav-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:20px; }

@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="/theme.css">
+<script>
+/* C579 S4: no-flash theme.  Same key and shape as the app ({v:1,palette,mode}), so a choice carries between site and app. */
+(function () {
+  var d = document.documentElement, s = {};
+  try { s = JSON.parse(localStorage.getItem("choupo-theme")) || {}; } catch (e) {}
+  var m = s.mode || "light";
+  if (m === "system") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-palette", s.palette || "original-choupo");
+  d.setAttribute("data-mode", m);
+  document.addEventListener("DOMContentLoaded", function () {
+    var P = [["original-choupo", "Original Choupo"], ["dark-olive", "Dark Olive"], ["graphite-copper", "Graphite Copper"],
+             ["prussian-blue", "Prussian Blue"], ["burgundy", "Burgundy"], ["forest-green", "Forest Green"]];
+    var M = [["light", "Light"], ["dark", "Dark"], ["system", "System"]];
+    var box = document.createElement("div"); box.className = "theme-sel"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Appearance");
+    function save(k, v) {
+      s[k] = v; s.v = 1;
+      try { localStorage.setItem("choupo-theme", JSON.stringify(s)); } catch (e) {}
+      var mm = s.mode || "light";
+      if (mm === "system") mm = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-palette", s.palette || "original-choupo"); d.setAttribute("data-mode", mm); mark();
+    }
+    function mark() {
+      [].forEach.call(box.querySelectorAll("button"), function (b) {
+        var on = b.dataset.k === "palette" ? b.dataset.v === (s.palette || "original-choupo") : b.dataset.v === (s.mode || "light");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function btn(k, v, label, sw) {
+      var b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.dataset.v = v;
+      b.setAttribute("aria-label", label); b.title = label;
+      if (sw) { b.className = "sw"; b.setAttribute("data-palette", v); } else b.textContent = label;
+      b.addEventListener("click", function () { save(k, v); });
+      box.appendChild(b);
+    }
+    P.forEach(function (p) { btn("palette", p[0], p[1], true); });
+    M.forEach(function (x) { btn("mode", x[0], x[1], false); });
+    mark();
+    var host = document.querySelector(".nav-links") || document.body;
+    host.appendChild(box);
+  });
+})();
+</script>
+<style>
+  .theme-sel { display: inline-flex; align-items: center; gap: 4px; }
+  .theme-sel button { font: inherit; font-size: 12px; line-height: 1; cursor: pointer; color: #c1cdc8; background: transparent;
+    border: 1px solid #5a6a64; border-radius: 6px; padding: 5px 7px; }
+  .theme-sel button[aria-pressed="true"] { color: #fff; border-color: var(--teal-bright); }
+  .theme-sel button.sw { width: 18px; height: 18px; padding: 0; border-radius: 50%; background: var(--teal-bright); }
+  .theme-sel button:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
+  @media (max-width: 760px) { .theme-sel { flex-wrap: wrap; } }
+  /* Dark mode: the pages are built on --paper/--white/--line/--muted; derive the dark surfaces from the palette's own tokens. */
+  [data-mode="dark"] { --paper: var(--night); --white: color-mix(in srgb, var(--night) 90%, white);
+    --line: color-mix(in srgb, var(--ink) 22%, var(--night)); --muted: color-mix(in srgb, var(--ink) 70%, var(--night));
+    --teal-ink: var(--teal-bright); color-scheme: dark; }
+</style>

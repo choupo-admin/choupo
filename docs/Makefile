@@ -65,7 +65,7 @@ theoryGuide.pdf: theoryGuide-unitAcceptanceTable.tex
 # rebuild all four PDFs, or they keep claiming the previous release.
 $(PDFS) tutorialsGuide.pdf: version.tex
 
-%.pdf: %.tex preamble.tex version.tex cc-by-sa-4.0.txt
+%.pdf: %.tex preamble.tex colors.generated.tex version.tex cc-by-sa-4.0.txt
 	@echo "  pdflatex (pass 1)  $<"
 	@$(LATEX) $(LATEXFLAGS) $< > $*.build.log 2>&1 || \
 	    (echo "  FAIL --- see $*.build.log"; tail -40 $*.build.log; exit 1)
