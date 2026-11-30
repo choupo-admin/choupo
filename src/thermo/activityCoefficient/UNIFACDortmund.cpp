@@ -238,6 +238,11 @@ std::vector<double> UNIFACDortmund::lnGammaGroups(const std::vector<double>& X,
     std::vector<double> theta(G, 0.0);
     for (std::size_t m = 0; m < G; ++m) theta[m] = (qsum > 0.0) ? Qk_[m] * X[m] / qsum : 0.0;
 
+    //  den_m = sum_n theta_n Psi_nm does not depend on k: once, not once per k (O(G^2), not O(G^3)).
+    std::vector<double> den(G, 0.0);
+    for (std::size_t m = 0; m < G; ++m)
+        for (std::size_t nn = 0; nn < G; ++nn) den[m] += theta[nn] * Psi(nn, m);
+
     std::vector<double> ln(G, 0.0);
     for (std::size_t k = 0; k < G; ++k)
     {
@@ -245,11 +250,7 @@ std::vector<double> UNIFACDortmund::lnGammaGroups(const std::vector<double>& X,
         for (std::size_t m = 0; m < G; ++m) s1 += theta[m] * Psi(m, k);
         double s2 = 0.0;
         for (std::size_t m = 0; m < G; ++m)
-        {
-            double den = 0.0;
-            for (std::size_t nn = 0; nn < G; ++nn) den += theta[nn] * Psi(nn, m);
-            if (den > 0.0) s2 += theta[m] * Psi(k, m) / den;
-        }
+            if (den[m] > 0.0) s2 += theta[m] * Psi(k, m) / den[m];
         ln[k] = (s1 > 0.0) ? Qk_[k] * (1.0 - std::log(s1) - s2) : 0.0;
     }
     return ln;
