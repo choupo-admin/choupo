@@ -1028,6 +1028,7 @@ instruction the author believes is in force):
 | `tearStreams ( a b );` | which streams the recycle iteration cuts | detected |
 | `recycleSolver` | `Newton`, `Wegstein`, `DominantEigenvalue` or `directSubstitution` | `Newton` |
 | `recycleTol` | convergence of the tear loop | `1e-5` |
+| `optimisationRecycleTol` | tear tolerance used inside an optimisation run when tighter than `recycleTol` | `1e-10` |
 | `recycleMaxIter` | maximum passes of the tear loop | `100` |
 | `recycleWegsteinQmin`, `recycleWegsteinQmax` | clamp of Wegstein's q; every cut is counted and printed (verbosity 2 per iteration, verbosity 1 "q clamped to [qMin, qMax] in N of M updates on tear X") | `-1`, `0` |
 | `recycleRelaxation w;` | fixed relaxation factor, `0 < w <= 1`; ONLY with `directSubstitution` | `1` |

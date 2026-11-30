@@ -17067,6 +17067,18 @@ gap near $10^{-10}$ on a clean function and is below the noise of a
 response that carries a loose convergence tolerance (the four shipped
 flowsheets measured about $10^{-13}$ and do not have that problem;
 \code{docs/audits/2026-11-24-optimizer-bench-results.md} \S1).
+A recycle tear is the largest such noise: a flowsheet stopped at
+\code{recycleTol} $10^{-5}$ differs from its converged answer by that much
+at every point, and the difference changes from point to point.  On
+\code{process05\_isomerization\_recycle} the relative error of the
+gradient was $2.4\times10^{-2}$ at $10^{-5}$ and $1.2\times10^{-4}$ at
+$10^{-10}$, at the same wall time (three tear iterations instead of two).
+Inside every optimisation run (any \code{method}) the tear tolerance is
+therefore $10^{-10}$, or \code{optimisationRecycleTol} from
+\code{system/solverDict}, when that is tighter than the case's own
+\code{recycleTol}; the run announces it once.  A sweep or a plain solve
+keeps the case's value.
+
 \code{fdMode auto;} (\code{solver::SQPOptions::adaptiveFd}) chooses the step per
 variable from measurements, following Shi, Xuan, Oztoprak \& Nocedal
 \cite{ShiXuanOztoprakNocedal2021}.  It is OPTIONAL: the shipped default

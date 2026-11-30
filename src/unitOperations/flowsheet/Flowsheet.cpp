@@ -2366,7 +2366,7 @@ int Flowsheet::solve(const DictPtr& dict,
     if (solverDict_)
     {
         static const std::set<std::string> recycleKeys = {
-            "tearStreams", "recycleSolver", "recycleTol", "recycleMaxIter",
+            "tearStreams", "recycleSolver", "recycleTol", "optimisationRecycleTol", "recycleMaxIter",
             "recycleWegsteinQmin", "recycleWegsteinQmax",
             "recycleDELambdaMax", "recycleDEMinCosine", "recycleDELambdaTol",
             "recycleDEDamping", "recycleRelaxation", "recycleMaxStep",
