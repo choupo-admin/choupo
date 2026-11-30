@@ -279,7 +279,17 @@
   .edutool h3 { margin: 0 0 8px; font-size: 17px; }
   .edutool p { margin: 0; color: var(--muted); font-size: 14px; }
   .edutool p.edutool-blurb { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; }
-  .edutool p.edutool-teaches { margin-top: 8px; color: var(--muted); opacity: .8; font-size: 12px; line-height: 1.45; }
+  .edutool-level { display: inline-block; margin: 0 0 8px; padding: 1px 7px; border: 1px solid var(--line);
+    border-radius: 3px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; }
+  .edutool-level[data-level="intro"] { color: var(--teal-ink); border-color: var(--teal); }
+  .edutool-level[data-level="advanced"] { color: var(--white); background: var(--ink); border-color: var(--ink); }
+  .edutool-levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .edutool-levels[hidden] { display: none; }
+  .edutool-levels button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 3px;
+    background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .edutool-levels button:hover, .edutool-levels button:focus-visible { background: #eef8f5; }
+  .edutool-levels button[aria-pressed="true"] { background: var(--teal-ink); border-color: var(--teal-ink); color: var(--white); }
   .edutool-go { display: inline-block; margin-top: 14px; color: var(--teal-ink); font-size: 13px; font-weight: 800; }
   .edutool-origin { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
   .edutool-origin b { color: var(--ink); font-weight: 700; }
@@ -394,6 +404,9 @@
            the shelves are simply the full list, every one open. -->
       <div class="edutool-filter" id="edutoolsFilterBox" hidden>
         <input type="search" id="edutoolsFilter" placeholder="Filter the tools: McCabe, psychro, Gibbs&hellip;" aria-label="Filter the EduTools by name or topic" autocomplete="off">
+        <!-- The level buttons are drawn by the script from the artefact's
+             `levels` (the registry's own words); none is written here. -->
+        <div class="edutool-levels" id="edutoolsLevels" role="group" aria-label="Filter the EduTools by level" hidden></div>
         <p class="edutool-filter-note" id="edutoolsFilterNote" role="status" aria-live="polite"></p>
       </div>
       <div class="edutool-grid" id="edutoolsGrid">
@@ -432,40 +445,67 @@
     }
     //  THE TEXT FILTER (DEV.md 4c C221).  It works on whatever cards are in
     //  the grid -- the static ones buildSite wrote or the ones drawn below --
-    //  by their data-q (label, blurb and teaches, lower-cased), every typed
+    //  by their data-q (label, blurb and teaches, lower-cased; teaches is
+    //  searched, not printed), every typed
     //  word having to occur.  A shelf with no match hides; while a filter is
     //  on, a matching shelf is forced open and the reader's own fold is put
     //  back when the box is emptied.  Without JavaScript none of this exists
     //  and the page is the full list.
+    //
+    //  THE LEVEL FILTER (C548) is the same pass: a card also has to carry the
+    //  chosen data-level ("" is All).  The buttons and their words arrive
+    //  with the artefact (`levels`, the registry's METHOD_LEVELS).
     var box = document.getElementById("edutoolsFilterBox");
     var input = document.getElementById("edutoolsFilter");
     var note = document.getElementById("edutoolsFilterNote");
+    var levelBox = document.getElementById("edutoolsLevels");
+    var level = "";
     var folded = null;
     function applyFilter() {
       if (!input) return;
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var on = words.length > 0 || level !== "";
       var boxes = host.querySelectorAll(".edutool-box");
-      if (words.length && !folded) {
+      if (on && !folded) {
         folded = [];
         Array.prototype.forEach.call(boxes, function (b) { folded.push(b.open); });
       }
       var shown = 0, cards = host.querySelectorAll(".edutool");
       Array.prototype.forEach.call(cards, function (c) {
         var q = c.getAttribute("data-q") || "";
-        var ok = words.every(function (w) { return q.indexOf(w) >= 0; });
+        var ok = words.every(function (w) { return q.indexOf(w) >= 0; })
+          && (level === "" || c.getAttribute("data-level") === level);
         c.hidden = !ok;
         if (ok) shown++;
       });
       Array.prototype.forEach.call(boxes, function (b, i) {
         var any = b.querySelector(".edutool:not([hidden])");
         b.hidden = !any;
-        if (words.length) b.open = true;
+        if (on) b.open = true;
         else if (folded) b.open = folded[i];
       });
-      if (!words.length) folded = null;
-      if (note) note.textContent = words.length
+      if (!on) folded = null;
+      if (note) note.textContent = on
         ? (shown ? shown + " of " + cards.length + " tools match."
                  : "No tool matches. Try a method, a model or a quantity.") : "";
+    }
+    function drawLevels(levels) {
+      if (!levelBox || !levels.length) return;
+      var all = [{ id: "", label: "All" }].concat(levels);
+      levelBox.innerHTML = all.map(function (l) {
+        return '<button type="button" data-level="' + esc(l.id) + '" aria-pressed="'
+          + (l.id === level ? "true" : "false") + '">' + esc(l.label) + '</button>';
+      }).join("");
+      levelBox.hidden = false;
+      levelBox.onclick = function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+        if (!b) return;
+        level = b.getAttribute("data-level") || "";
+        Array.prototype.forEach.call(levelBox.querySelectorAll("button"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        applyFilter();
+      };
     }
     if (box && input) {
       box.hidden = false;
@@ -488,6 +528,27 @@
           return '<p class="edutool-origin">numbers from: <b>'
             + t.origins.map(esc).join('</b> &middot; <b>') + '</b></p>';
         };
+        //  THE LEVEL (C548): the registry's `level`, printed with the word
+        //  the artefact carries for it; within a shelf the cards run
+        //  introductory, core, advanced, the registry's order kept inside
+        //  each.  An artefact older than the field draws no label and keeps
+        //  the registry's order.
+        var levels = (doc && doc.levels) || [];
+        var rank = function (t) {
+          for (var i = 0; i < levels.length; i++) if (levels[i].id === t.level) return i;
+          return levels.length;
+        };
+        var byLevel = function (items) {
+          return items.map(function (t, i) { return { t: t, i: i }; })
+            .sort(function (a, b) { return rank(a.t) - rank(b.t) || a.i - b.i; })
+            .map(function (x) { return x.t; });
+        };
+        var levelLabel = function (t) {
+          var r = rank(t);
+          return r < levels.length
+            ? '<span class="edutool-level" data-level="' + esc(t.level) + '">'
+              + esc(levels[r].label) + '</span>' : "";
+        };
         var card = function (t) {
           //  A NEW TAB, not the shared `choupo-app` one every other link on
           //  this page reuses.  A tool is not a place you navigate the app TO:
@@ -498,10 +559,13 @@
           //  used -- consulted while the case stays where it was.
           return '<a class="edutool" href="' + esc(t.href)
             + '" data-q="' + esc([t.label, t.blurb, t.teaches].join(" ").toLowerCase())
+            + '" data-level="' + esc(t.level || "")
             + '" target="_blank" rel="noopener">'
+            + levelLabel(t)
             + '<h3>' + esc(t.label) + '</h3>'
+            //  The one-line blurb alone (C548): the long `teaches` text is
+            //  on the tool's own page and stays searchable through data-q.
             + '<p class="edutool-blurb">' + esc(t.blurb) + '</p>'
-            + '<p class="edutool-teaches">' + esc(t.teaches) + '</p>'
             + originLine(t)
             + '<span class="edutool-go">Open in Choupo &rarr;</span></a>';
         };
@@ -513,8 +577,8 @@
         //  hide a tool.
         var discs = (doc && doc.disciplines) || [];
         var shelved = discs.map(function (d) {
-          return { d: d, items: tools.filter(function (t) {
-            return t.discipline === d; }) };
+          return { d: d, items: byLevel(tools.filter(function (t) {
+            return t.discipline === d; })) };
         }).filter(function (g) { return g.items.length > 0; });
         var offShelf = tools.filter(function (t) {
           return discs.indexOf(t.discipline) < 0; });
@@ -526,8 +590,9 @@
               + '</div></details>';
           }).join("");
         } else {
-          host.innerHTML = '<div class="edutool-cards">' + tools.map(card).join("") + '</div>';
+          host.innerHTML = '<div class="edutool-cards">' + byLevel(tools).map(card).join("") + '</div>';
         }
+        drawLevels(levels);
         applyFilter();
         var count = document.getElementById("edutoolsCount");
         if (count) count.textContent = tools.length;

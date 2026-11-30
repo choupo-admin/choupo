@@ -101,6 +101,12 @@ describe("the home", () => {
       const n = out.split(`data-method-home-tool="${t.id}"`).length - 1;
       expect(n, t.id).toBe(fam ? 0 : 1);
     }
+    // Each tool card carries the registry's level (C548).
+    for (const t of live) {
+      if (familyOf(t.id)) continue;
+      const card = out.slice(out.indexOf(`data-method-home-tool="${t.id}"`));
+      expect(card.slice(0, card.indexOf("</button>")), t.id).toContain(`data-method-home-level="${t.level}"`);
+    }
     // One Drying tile with its four chapter links (C535 S6).
     expect(out.split('data-method-home-family="drying"').length - 1).toBe(1);
     for (const st of familyById("drying")!.steps) {

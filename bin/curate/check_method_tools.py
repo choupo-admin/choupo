@@ -115,6 +115,7 @@ ARTEFACT = ROOT / "generated" / "methodTools.json"
 LANDING = ROOT / "site" / "index.html"
 CATALOGUE = ROOT / "site" / "edutools.html"
 FEATURED = ROOT / "site" / "featuredTools.txt"
+TEACH = ROOT / "site" / "teachTools.txt"
 BUILDSITE = ROOT / "bin" / "buildSite"
 
 CONTRACT = "/app/?workspace=methods&tool={id}"
@@ -187,7 +188,7 @@ def main():
                      "tool the app has.")
 
     for tid in sorted(set(pub_tools) & set(live_tools)):
-        for field in ("label", "blurb", "teaches", "origins", "href"):
+        for field in ("label", "blurb", "level", "teaches", "origins", "href"):
             if pub_tools[tid].get(field) != live_tools[tid].get(field):
                 fails.append(
                     f"'{tid}': published {field} {pub_tools[tid].get(field)!r} "
@@ -213,6 +214,24 @@ def main():
         if b.strip().lower() == str(tool.get("label", "")).strip().lower():
             fails.append(f"'{tid}': blurb equals its label -- it must say what "
                          "the tool lets a student do or see")
+        #  The catalogue card prints the blurb alone (C548): one line.
+        if len(b) > 90:
+            fails.append(f"'{tid}': blurb has {len(b)} characters (> 90): {b!r}")
+
+    #  THE LEVEL (C548): every tool says what it assumes of its reader, in one
+    #  of the registry's METHOD_LEVELS, and the artefact carries those levels
+    #  with the word each card prints.
+    level_ids = [l.get("id") for l in (live.get("levels") or [])]
+    if not level_ids:
+        fails.append("the registry derives no `levels` -- the catalogue has no "
+                     "words for its level labels and filter")
+    if (published.get("levels") or []) != (live.get("levels") or []):
+        fails.append(f"{ARTEFACT.relative_to(ROOT)}: `levels` is not what the "
+                     "registry derives")
+    for tid, tool in sorted(live_tools.items()):
+        if tool.get("level") not in level_ids:
+            fails.append(f"'{tid}': level {tool.get('level')!r} is not one of "
+                         f"{level_ids}")
 
     #  THE PATHS (DEV.md 4c C221).  METHOD_PATHS is the one home; the artefact
     #  must carry exactly what the registry derives, and each path must be a
@@ -374,6 +393,33 @@ def main():
     else:
         fails.append("site/featuredTools.txt is missing -- the landing's Learn "
                      "section has no featured tools to draw")
+    #  The landing's "Teach with Choupo" cards (C548): each slot's tool is named
+    #  in ONE file, each must be live, and the page's markers and the file's
+    #  slots must be the same set -- bin/buildSite refuses otherwise, and a
+    #  refused build is found here first.
+    if TEACH.exists():
+        slots = {}
+        for l in TEACH.read_text().splitlines():
+            if not l.strip() or l.lstrip().startswith("#"):
+                continue
+            parts = l.split()
+            if len(parts) != 2 or parts[0] in slots:
+                fails.append(f"site/teachTools.txt: malformed or repeated line {l.strip()!r}")
+                continue
+            slots[parts[0]] = parts[1]
+            if parts[1] not in live_tools:
+                fails.append(f"site/teachTools.txt names '{parts[1]}', which is not "
+                             "a live tool in the registry -- bin/buildSite would "
+                             "refuse to build the landing")
+        marked = re.findall(r"<!--TEACH:([a-z-]+)-->",
+                            LANDING.read_text() if LANDING.exists() else "")
+        if sorted(marked) != sorted(slots):
+            fails.append(f"site/index.html carries the TEACH markers {sorted(marked)} "
+                         f"and site/teachTools.txt the slots {sorted(slots)} -- a "
+                         "course card would have no activity, or a pick no card")
+    else:
+        fails.append("site/teachTools.txt is missing -- the landing's Teach "
+                     "section has no tool to link")
     if not (live.get("families") or []):
         fails.append("the registry publishes no METHOD_FAMILIES -- the landing's "
                      "Learn section would be empty")
