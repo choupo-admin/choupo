@@ -511,6 +511,27 @@ SOURCE_SABOTAGES = [
                "associating package.",
     },
     {
+        "gate": "check_column_analytic_jacobian.py",
+        "kind": "source/step-weight-dropped-bands",
+        "file": "src/solver/PseudoTransient.cpp",
+        "find": "B.b[k / nv][1][k % nv][k % nv] += timeWeight[k] * invDtNow;",
+        "replace": "B.b[k / nv][1][k % nv][k % nv] += 0.0 * timeWeight[k] * invDtNow;",
+        "why": "C545 step-matrix sabotage: the time weights W/dt left off the diagonal of the "
+               "analytic BANDS inside the pseudo-transient step, so the step factorises F' "
+               "instead of F' + W/dt.  The steady-Newton arms (a)-(c) audit F' only and are "
+               "BLIND to it (the rung merely converges more slowly); arm (e), the recovered "
+               "step matrix against a finite difference of G, must fail by name.",
+    },
+    {
+        "gate": "check_column_analytic_jacobian.py",
+        "kind": "source/step-weight-dropped-dense",
+        "file": "src/solver/PseudoTransient.cpp",
+        "find": "if (timeWeight[k] > 0.0) J[k][k] += timeWeight[k] * invDtNow;",
+        "replace": "if (timeWeight[k] > 0.0) J[k][k] += 0.0 * timeWeight[k] * invDtNow;",
+        "why": "The same defect on the dense path of the step (a caller with an analytic dense "
+               "Jacobian): W/dt dropped from the diagonal.  Arm (e) probes both paths.",
+    },
+    {
         "gate": "check_vlle_fallback.py",
         "kind": "source/minor-liquid-eliminated",
         "file": "src/unitOperations/flash/LiquidLiquidSplit.H",

@@ -33,20 +33,36 @@ WHAT IS CHECKED (private copies of shipped cases; nothing is written in the tree
       term (d E_j / d T_j times 1.02) in the engine's assembler; the printed
       departure of each of the three columns must then EXCEED the 1e-5 limit --
       a measurement that cannot see a wrong term would pass (a)-(c) vacuously.
+  (e) THE STEP MATRIX (C545, pseudo-transient rungs): the matrix the pseudo-transient step
+      factorises is G' = F' + W/dt (the caller's analytic bands with the time weights added on
+      the diagonal at the step's own dt, src/solver/PseudoTransient.cpp), which arms (a)-(c)
+      never see: they audit F' on the steady Newton, and the rung's G' was audited by nobody.
+      bin/curate/_stepMatrixProbe.cpp (built against libchoupo) recovers the matrix the first
+      step uses, on BOTH Jacobian paths (block bands and dense), from a linear F with mixed
+      dynamic and algebraic rows (one inner Newton iteration returns the exact inverse's
+      columns), and compares it with a central finite difference of G; the worst entry,
+      relative to its row's largest, must be below 1e-5 (measured 1e-13).  Its sabotage
+      (planted in check_gate_selftest.py: the W/dt term dropped from the diagonal) must FAIL by
+      name: the step is then rejected or its matrix is off by W/dt.
 """
 
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
-SCAN_ROOTS = ("src/unitOperations/distillation", "src/solver", "src/thermo/activityCoefficient")
+SCAN_ROOTS = ("src/unitOperations/distillation", "src/solver", "src/thermo/activityCoefficient",
+              "bin/curate/_stepMatrixProbe.cpp")
 C29B = "tutorials/steady/distillation/column29b_two_liquid_stages"
 C26 = "tutorials/steady/distillation/column26_butanol_water_decanter"
 LIMIT = 1.0e-5
+STEP_LIMIT = 1.0e-5
 AGREE = 1.0e-6
 NUM = r"([-+]?\d+\.?\d*(?:[eE][-+]?\d+)?)"
 SKIP = re.compile(r"[iI]ter|[eE]val|esidual|[cC]losure|imbalance|IsoActivity|Lever|tpd|tm|^column\d+$")   # ^column<n>$: the unit's residual history
@@ -92,6 +108,45 @@ def numbers(out):
 
 def departures(out):
     return [float(v) for v in re.findall(r"first iteration = %s" % NUM, out)]
+
+
+def step_matrix_arm(failures):
+    """(e) The pseudo-transient step's matrix F' + W/dt against a finite difference of G."""
+    cxx = shutil.which("g++") or shutil.which("clang++")
+    libs = sorted((gatekit.repo / "build").glob("*/libchoupo.so"))
+    if not cxx or not libs:
+        failures.append("(e) step matrix: no compiler or no libchoupo.so (make all)")
+        return "step matrix not run"
+    lib = libs[0]
+    work = Path(tempfile.mkdtemp(prefix="stepmatrix_"))
+    worst, parts = 0.0, []
+    try:
+        exe = work / "stepmatrix"
+        r = subprocess.run([cxx, "-std=c++17", "-O1", "-pthread", "-I", str(gatekit.repo / "src"), "-I", str(gatekit.repo),
+                            str(gatekit.repo / "bin/curate/_stepMatrixProbe.cpp"), "-L", str(lib.parent), "-lchoupo",
+                            "-Wl,-rpath," + str(lib.parent), "-o", str(exe)],
+                           capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            failures.append("(e) step matrix: _stepMatrixProbe.cpp did not compile: " + r.stderr[-600:])
+            return "step matrix not run"
+        for path in ("blockTri", "dense"):
+            r = subprocess.run([str(exe), path], capture_output=True, text=True, timeout=300)
+            m = re.search(r"^RESULT %s n=(\d+) worstRel=(\S+) steps=(\d+) rejected=(\d+)" % path, r.stdout, re.M)
+            if not m:
+                failures.append(f"(e) step matrix ({path}): the probe printed no result: {(r.stdout + r.stderr)[-300:]}")
+                continue
+            rel = float(m.group(2))
+            if int(m.group(3)) != 1 or int(m.group(4)) != 0:
+                failures.append(f"(e) step matrix ({path}): the first pseudo-transient step was not accepted as asked "
+                                f"(accepted {m.group(3)}, rejected {m.group(4)}): its matrix is not the Jacobian of G")
+            elif not rel < STEP_LIMIT:
+                failures.append(f"(e) step matrix ({path}): the matrix the step factorises departs from a finite "
+                                f"difference of G = F + W (u - u_old)/dt by {rel:.2e} (limit {STEP_LIMIT:.0e})")
+            worst = max(worst, rel) if rel == rel else worst
+            parts.append(f"{path} {rel:.1e}")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    return f"pseudo-transient step matrix F' + W/dt against a finite difference of G, worst entry {worst:.1e} (limit {STEP_LIMIT:.0e}; {', '.join(parts)})"
 
 
 def main():
@@ -161,9 +216,10 @@ def main():
                             f"{max(deps) if deps else float('nan'):.2e} against the limit {LIMIT:.0e})")
             continue
         notes.append(f"{label}: departure {worst:.1e}, fd agreement {diff:.1e} over {compared} numbers, sabotage {max(deps):.1e}")
+    step_note = step_matrix_arm(failures)
     return gatekit.verdict("check_column_analytic_jacobian", failures,
                            f"analytic MESH Jacobian of the two-liquid and decanter columns against finite differences, "
-                           f"worst departure {worst_all:.2e} (limit {LIMIT:.0e}); " + "; ".join(notes))
+                           f"worst departure {worst_all:.2e} (limit {LIMIT:.0e}); " + "; ".join(notes) + "; " + step_note)
 
 
 if __name__ == "__main__":
