@@ -190,10 +190,10 @@ describe("every number the prose prints is recomputed by another route", () => {
 
 describe("every file:line the lesson cites lands on what it claims", () => {
   const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-    "NewtonND.cpp:740": ["src/solver/NewtonND.cpp", 740, undefined, "minusFx[i] = -Fx[i]"],
-    "NewtonND.cpp:887": ["src/solver/NewtonND.cpp", 887, undefined, "dx = gaussSolve(J, minusFx)"],
+    "NewtonND.cpp:758": ["src/solver/NewtonND.cpp", 758, undefined, "minusFx[i] = -Fx[i]"],
+    "NewtonND.cpp:905": ["src/solver/NewtonND.cpp", 905, undefined, "dx = gaussSolve(J, minusFx)"],
     "NewtonND.cpp:461": ["src/solver/NewtonND.cpp", 461, undefined, "luFactor(A, piv);"],
-    "NewtonND.cpp:843": ["src/solver/NewtonND.cpp", 843, undefined, "dx = blockThomasSolve(colored.bands, minusFx)"],
+    "NewtonND.cpp:861": ["src/solver/NewtonND.cpp", 861, undefined, "dx = blockThomasSolve(colored.bands, minusFx)"],
     "Rosenbrock23.cpp:838": ["src/solver/ODE/Rosenbrock23.cpp", 838, undefined, "luFactor(W, piv)"],
     "Rosenbrock23.cpp:988": ["src/solver/ODE/Rosenbrock23.cpp", 988, undefined, "luSolve(W, piv, r)"],
     "LU.cpp:110-111": ["src/solver/LU.cpp", 110, 111, /const scalar factor = A\[i\]\[k\] \/ A\[k\]\[k\];\s*A\[i\]\[k\] = factor;/],

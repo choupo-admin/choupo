@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2017,
+  "cases": 2018,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 38
@@ -26410,7 +26410,7 @@
     "phaseChanger"
    ],
    "unitModels": [
-    "simultaneous"
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -28212,6 +28212,20 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/flash24_methanol_water_calibration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
     ]
    },
    "roles": [],
@@ -34048,6 +34062,7 @@
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
+    "tutorials/steady/flash/flash24_methanol_water_calibration",
     "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -34890,6 +34905,7 @@
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
+    "tutorials/steady/flash/flash24_methanol_water_calibration",
     "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -36136,6 +36152,7 @@
     "tutorials/steady/flash/flash13_acetic_ethanol_vacuum_flash",
     "tutorials/steady/flash/flash20_ethanol_water_pcsaft",
     "tutorials/steady/flash/flash21_freeze_concentration",
+    "tutorials/steady/flash/flash24_methanol_water_calibration",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",

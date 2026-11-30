@@ -84,7 +84,9 @@ Description
 #include "postProcessing/layout/NozzleSchedule.H"
 #include "io/InternalStateIO.H"
 #include "postProcessing/PostProcessor.H"
+#include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
+#include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
@@ -844,7 +846,10 @@ try
     //  held to the run when the views are resolved, after the post chain.  A
     //  case that declares none builds nothing and writes nothing.
     std::unique_ptr<views::Reader> viewReader;
-    if (postDict && (postDict->found("views") || postDict->found("references")))
+    std::vector<views::calibration::Request> calibrationRequests;   // C541
+    std::vector<views::ternary::Request> ternaryRequests;           // C542
+    if (postDict && (postDict->found("views") || postDict->found("references")
+                     || postDict->found("calibration") || postDict->found("ternary")))
     {
         if (fs::exists("system/outerDict"))
             throw std::runtime_error("system/postDict declares `views`, and the case"
@@ -852,6 +857,21 @@ try
                 " driver makes many.  Declare the views in a case without an outerDict.");
         viewReader = std::make_unique<views::Reader>(postDict, std::vector<std::string>{},
                                                      "postDict", true);
+        //  C541: the `calibration` request expands into ordinary views, parsed
+        //  here with the rest (a missing dataset costs no run).
+        if (postDict->found("calibration"))
+        {
+            calibrationRequests = views::calibration::parse(postDict);
+            viewReader->addViews(views::calibration::expandedViews(calibrationRequests),
+                                 "postDict calibration");
+        }
+        //  C542: the `ternary` request expands into ordinary views the same way.
+        if (postDict->found("ternary"))
+        {
+            ternaryRequests = views::ternary::parse(postDict);
+            viewReader->addViews(views::ternary::expandedViews(ternaryRequests),
+                                 "postDict ternary");
+        }
         views::clearStale();
     }
 
@@ -1666,8 +1686,12 @@ try
         //  (units and streams), after the post chain so that anything it wrote
         //  is on disk, and carried on the result as its `postProcessing` block.
         if (viewReader)
-            result.postProcessingBlock =
-                viewReader->evaluate(views::publicationsOfRun(result), verbosity);
+        {
+            auto runPubs = views::publicationsOfRun(result);
+            views::calibration::publish(calibrationRequests, result, runPubs, verbosity);
+            views::ternary::publish(ternaryRequests, result, runPubs, verbosity);
+            result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
+        }
 
         //  solverDict AND outerDict GET THE SAME AUDIT, and the corpus was
         //  MEASURED before the wiring shipped -- the method the DictAudit

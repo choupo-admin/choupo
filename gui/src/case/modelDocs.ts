@@ -617,3 +617,25 @@ export function propsModelTheoryLink(model: string, slot?: { opType: string; key
   if (!m) return null;
   return guideUrl(guideOf(m), m.dest);
 }
+
+// The postDict REQUESTS that expand into views (C541, C542): the key opens
+// the Theory Guide section that states what the figure is and how to read it.
+// A real \label of docs/theoryGuide.tex (guideAnchorsExist holds it).
+const POSTDICT_KEY_DEST: Record<string, string> = {
+  calibration: "sec:calibration-evidence",   // measured T-x-y beside the case's own model
+  ternary: "sec:ternary-case-view",          // residue curves, singular points, column paths, lever lines
+};
+
+// The Theory link of a postDict key, or null for a key with no section of its own.
+export function postDictKeyTheoryLink(key: string): string | null {
+  const dest = POSTDICT_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
+// Which postDict request a published view came from, or null: a ternary
+// view's op is `ternary:<name>`; a calibration view is named `calibration_...`.
+export function postDictKeyOfView(item: { op: string; name: string }): string | null {
+  if (item.op.startsWith("ternary:")) return "ternary";
+  if (item.name.startsWith("calibration_")) return "calibration";
+  return null;
+}

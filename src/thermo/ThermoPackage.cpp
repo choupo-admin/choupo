@@ -192,6 +192,9 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
             " constant/thermoPhysPropDict:\n"
             "    equilibrium { aqueous { activityModel { model davies; } } }\n"
             "(independent of `formulation`).  No default is applied.");
+    //  built once, by one thread (a parallel Jacobian shares this const package;
+    //  the package's ONE lock, legLock_)
+    std::lock_guard<std::recursive_mutex> speciatorLock(legLock_);
     if (!speciator_)
     {
         //  C570 S6a: ONE Pitzer surface.  `Pitzer` is the key of the
@@ -814,9 +817,13 @@ bool ThermoPackage::isHenrySolute(std::size_t i) const
 //  never disagree about whether a substance dimerises).
 std::size_t ThermoPackage::associatingComponent() const
 {
-    if (!associationResolved_)
+    //  Read by every thread of a parallel Jacobian: the latch is a CacheFlag
+    //  (no lock on a hit), the one resolution runs under legLock_ and sets the
+    //  latch LAST, so a reader that sees it sees the index and the record.
+    if (associationResolved_.get()) return associationIndex_;
+    std::lock_guard<std::recursive_mutex> associationLock(legLock_);
+    if (!associationResolved_.get())
     {
-        associationResolved_ = true;
         associationIndex_    = n();
         for (std::size_t i = 0; i < n(); ++i)
         {
@@ -835,6 +842,7 @@ std::size_t ThermoPackage::associatingComponent() const
                 associationDim_   = *d;
             }
         }
+        associationResolved_.set();
     }
     return associationIndex_;
 }
@@ -2011,6 +2019,9 @@ ThermoPackage::solventLiquidAboveWindowHS(std::size_t i, scalar T) const
     if (!(Tcap > 0.0) || !(T > Tcap)) return std::nullopt;
     if (c.Tc() > 0.0 && T >= c.Tc()) return std::nullopt;   // no liquid: polynomial, as before
 
+    //  the memo is shared by the threads of a parallel Jacobian: legLock_
+    //  (recursive: resolveDensity may come back into this package)
+    std::unique_lock<std::recursive_mutex> refLock(legLock_);
     auto it = solventRefModel_.find(i);
     if (it == solventRefModel_.end())
     {
@@ -2031,6 +2042,7 @@ ThermoPackage::solventLiquidAboveWindowHS(std::size_t i, scalar T) const
         it = solventRefModel_.emplace(i, pm).first;
     }
     const PureFluidModel* pm = it->second;
+    refLock.unlock();
     if (!pm) return std::nullopt;
 
     scalar dh = 0.0, ds = 0.0;

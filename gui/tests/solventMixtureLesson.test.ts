@@ -267,8 +267,8 @@ describe("solvent-mixture: the lesson text", () => {
     };
     const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
     const CLAIMS: Record<string, string | RegExp> = {
-      "Component.cpp:279": 'if (!h->found("Tref"))',
-      "Component.cpp:295": 'if (h->found("R0"))',
+      "Component.cpp:281": 'if (!h->found("Tref"))',
+      "Component.cpp:297": 'if (h->found("R0"))',
       "HansenMixture.cpp:124": "return std::sqrt(4.0 * a * a + b * b + c * c);",
       "HansenMixture.cpp:291": "the Hansen parameters are held constant at their reference",
       "HansenMixture.cpp:358": 'if (checkModel == "ideal")',

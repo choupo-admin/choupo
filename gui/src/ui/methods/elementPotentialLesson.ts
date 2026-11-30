@@ -305,7 +305,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "nitrogen), every column of the 4 × 4 Jacobian is dominated by the "
       + "same two directions, and the Gauss elimination meets a zero pivot "
       + "at iteration 0 — the Newton stops without taking a step "
-      + "(NewtonND.cpp:887–897).  The engine does not give up and does not "
+      + "(NewtonND.cpp:905–897).  The engine does not give up and does not "
       + "stay silent: it re-seeds (GibbsMethod.cpp:230–289) from a primal "
       + "Newton on ln n_i started from equal amounts of every species (the "
       + "reduced equations of Gordon & McBride, NASA RP-1311, "

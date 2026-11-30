@@ -76,6 +76,7 @@ Description
 #include <map>
 #include <memory>
 #include <mutex>
+#include "core/CacheGuard.H"
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -1236,7 +1237,7 @@ private:
     mutable std::map<std::size_t, std::pair<scalar, scalar>> pressureRef_;   // i -> (Tref, Pref)
     mutable std::map<std::size_t, std::string> pressureLegExpensive_;   // "": cheap; else the volume method
     mutable std::recursive_mutex legLock_;
-    mutable bool        associationResolved_ = false;
+    mutable CacheFlag   associationResolved_;          // set LAST, under legLock_ (CacheGuard.H)
     mutable std::size_t associationIndex_    = 0;      // n() when none
     mutable vapourAssociation::Dimerisation associationDim_;
 

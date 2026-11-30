@@ -1229,3 +1229,65 @@ isoButane; } key top_wt; } }`).  Views are parsed before the solve; unit and
 stream names are held to the run after it (a refusal lists what exists).
 An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`.  Witness: `tutorials/steady/distillation/
 column14_klemola_c4_splitter` (the measured plant, drawn against the run).
+
+### The measurements a pair stands on (`calibration`, choupoSolve, C541)
+
+A third top-level key of `system/postDict`, beside `views`: draw the measured
+T-x-y (or x-y) points of the pair the case prices with, beside the model, with
+the deviations.  It expands into ordinary views over tables published on the
+named unit (nothing new to draw; not under an `outerDict`).
+
+```
+calibration
+(
+    { name methanolWater;  unitOp drum;  pair ( methanol water );  kind txy;   // txy | xy
+      data ( "constant/experiments/methanol-water-bubble-je200341c.dat" ); }   // IN the case
+);
+```
+
+The model is never written: it is the case's own package, asked at EACH
+MEASURED POINT's own x and pressure (the dataset's `P` column, else its
+`pressure`), never at a unit's pressure.  The dataset is the props grammar
+(`columns` `x[<first of pair>]`, `T_bubble`, `y_eq_<first>`; `provenance {
+citation ...; }` required).  The run prints the record that priced the pair,
+the citation, AAD and max |dT|, |dy|, and whether the record's own `evidence`
+lists the dataset as `fit` (in-sample), `validation` (held out) or not at all.
+A deviation never fails the run; a missing file, a pair outside the case, no
+citation, an unknown key are refused by name.  v1: the case-level package
+(a unit's own variant is not read).  Witness
+`tutorials/steady/flash/flash24_methanol_water_calibration`; Theory Guide
+`sec:calibration-evidence`.
+
+### The ternary map of a process case (`ternary`, choupoSolve, C542)
+
+A top-level key of `system/postDict`, beside `views` and `calibration`: draw the
+triangle of three components with the residue curves of the package the case
+prices with, the singular points, each named column's liquid stage profile as
+a path and its lever line (distillate, total feed, bottoms).  It expands into
+ordinary views under `postProcessing/ternary_<name>/` (not under an `outerDict`).
+
+```
+ternary
+(
+    { name ethanolWaterGlycol;
+      components ( ethanol water ethyleneGlycol );     // exactly three: top, left, right
+      units ( extractiveColumn recoveryColumn );       // distillationColumn units
+      residueCurves on;                                // on | off
+      // pressure 1.01325 bar;  grid 24;  seeds 10;    // optional; P defaults to the first unit's
+    }
+);
+```
+
+The model is never written.  Refused by name: a binary case, more than three
+components (no projection rule in v1), a unit that is not a distillationColumn,
+`boundaries` and `decanter` (not built), an unknown key.  The run prints the
+singular points (T, type) and the lever residual.  Witness
+`tutorials/steady/distillation/column23_extractive_ethanol_water_glycol`;
+Theory Guide `sec:ternary-case-view`.
+
+Threads: the grid nodes and the residue-curve seeds are evaluated in parallel when
+their probed serial cost exceeds 20 ms (not a dictionary key: the environment
+variable `CHOUPO_THREADS` caps the thread count, default allowed CPUs - 2, and
+`CHOUPO_PARALLEL_MIN_MS` changes the 20 ms threshold, 0 forces the pool).  The
+published files and printed numbers are byte-identical at any thread count; the
+run prints cost per slot and threads used on stderr.

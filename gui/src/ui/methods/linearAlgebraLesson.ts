@@ -112,10 +112,10 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "finding where the rulers cross IS solving a linear system. Every "
       + "unit and every recycle in Choupo that is solved by Newton does it: "
       + "the step is the solution of J dx = -F, where F is how far each "
-      + "equation is from holding (src/solver/NewtonND.cpp:740 builds the "
+      + "equation is from holding (src/solver/NewtonND.cpp:758 builds the "
       + "right-hand side -F), J says how each equation changes when each "
       + "unknown moves, and dx is the move. The engine hands both to a "
-      + "dense solver (src/solver/NewtonND.cpp:887), which is the thing the "
+      + "dense solver (src/solver/NewtonND.cpp:905), which is the thing the "
       + "rest of this page opens up. Drag the point in the first figure: "
       + "when it sits where the two curves have the same slope, the rulers "
       + "are parallel and there is no crossing, which is what a singular "
@@ -310,7 +310,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + " times fewer. The Newton step of a column takes this road when "
       + "the case declares the structure, and the solver checks the "
       + "declaration is true before trusting it "
-      + "(src/solver/NewtonND.cpp:843).",
+      + "(src/solver/NewtonND.cpp:861).",
     derivation: [
       { step: "Dense elimination touches every entry below every pivot: "
           + "the work is the cube of the number of unknowns.",

@@ -5310,6 +5310,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The state the first attempt left (reaction switch, continuation, box,
     //  fraction refusals): restored whenever its iterate is the one kept.
     struct CmoState { bool rxn; scalar mcat, hs; bool refuse; solver::NDOptions o; };
+    //  The rung is named for what it re-solves: under `model fullMESH` it is the
+    //  CMO phase that SEEDS the rigorous Newton (C536 extractive diagnosis).
+    const std::string cmoRung = fullMeshWord ? "fullMESH, CMO seed phase" : "simultaneous";
     if (!res.converged && !(fullMeshWord && reactive) && retryWithThermoSeed)
     {
         const CmoState first{ rxnActive, mCatScale, homotopyS, refuseFractions, opts };
@@ -5323,7 +5326,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (!thermodynamicSeed(Tr, xr, whyNot))
         {
             retryNote = "the thermodynamic profile could not be built (" + whyNot + ")";
-            announceRetry("simultaneous", kFirstRun, "the profile could not be built: " + whyNot, false);
+            announceRetry(cmoRung, kFirstRun, "the profile could not be built: " + whyNot, false);
         }
         else
         {
@@ -5334,7 +5337,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 const solver::NDResult r2 = cmoPhases(packSeed(Tr, xr));
                 if (r2.converged)
                 {
-                    announceRetry("simultaneous", kFirstRun, "CONVERGED in " + std::to_string(r2.iterations)
+                    announceRetry(cmoRung, kFirstRun, "CONVERGED in " + std::to_string(r2.iterations)
                         + " Newton iterations (the default seed stopped at |F| = "
                         + sciStr(res.residual) + ")", true);
                     res = r2;
@@ -5345,7 +5348,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     retryNote = "the retry from the thermodynamic profile stopped at |F| = "
                         + sciStr(r2.residual) + " after " + std::to_string(r2.iterations)
                         + " iterations";
-                    announceRetry("simultaneous", kFirstRun, "it did NOT converge either (|F| = "
+                    announceRetry(cmoRung, kFirstRun, "it did NOT converge either (|F| = "
                         + sciStr(r2.residual) + " against the first attempt's "
                         + sciStr(res.residual) + "); the FIRST attempt's iterate is kept"
                           " whichever ended lower, because the diagnosis is about it", false);
@@ -5359,7 +5362,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 //  refusal exit -- it is announced and the first result stands.
                 const std::string m = e.what();
                 retryNote = "the retry from the thermodynamic profile was refused: " + m.substr(0, m.find('\n'));
-                announceRetry("simultaneous", kFirstRun, "the profile could not be priced (" + m.substr(0, m.find('\n'))
+                announceRetry(cmoRung, kFirstRun, "the profile could not be priced (" + m.substr(0, m.find('\n'))
                     + "); the first attempt's iterate is kept", false);
                 keepFirst();
             }
@@ -6250,6 +6253,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         solver::NDOptions optsF;
         optsF.tolerance = 1.0e-9; optsF.maxIter = 60; optsF.parallel = true;
         if (reactive) optsF.maxIter = 80;
+        //  C536: a stalled full MESH fails fast and by name (NDOptions::stallWindow).
+        optsF.stallWindow = 5;  optsF.stallFactor = 0.9;
         //  THE FULL MESH DECLARES ITS BOX AND TAKES THE ARMIJO CONTRACT
         //  (DEV.md 4c C245 slice 1, the proof caller of NDOptions'
         //  globalisation contract).  Without it the Newton took the whole
@@ -6583,6 +6588,38 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             lnQAudit(residualF, residualFSmooth, lnQJacobianF, resF.x, iXi, mv, "full MESH");
         if (cmoSeedFailed) { res.converged = resF.converged; res.residual = resF.residual; }
         else if (!resF.converged) res.converged = false;
+        //  A STALLED full MESH (NDOptions::stallWindow) fails by NAME: the stage
+        //  and the kind of equation holding the largest residual at the best
+        //  iterate, and the remedy.  Announced; it moves no number.
+        if (!resF.converged && resF.stopReason.find("STALLED") != std::string::npos)
+        {
+            try
+            {
+                const sVector Fb = residualF(resF.x);
+                std::size_t k = 0;
+                for (std::size_t i = 0; i < Fb.size(); ++i)
+                    if (std::abs(Fb[i]) > std::abs(Fb[k])) k = i;
+                std::string where;
+                if (k >= N * mv) where = "the specification row (the distillate or reaction unknown)";
+                else
+                {
+                    const std::size_t js = k / mv, r = k % mv;
+                    where = "stage " + std::to_string(js + 1) + " (1 = top), "
+                          + (r + 1 < n ? "the material balance of component " + std::to_string(r)
+                             : r == n - 1 ? "the summation Sum(y) - 1"
+                             : r == n ? "the total material balance" : "the energy balance");
+                }
+                const std::string msg = "column '" + dict->name() + "' (fullMESH): STALLED, stopped early instead of"
+                    " running to the iteration limit (" + resF.stopReason.substr(0, resF.stopReason.find('\n'))
+                    + ").  The largest residual (" + sciStr(std::abs(Fb[k])) + ") is on " + where
+                    + ".  Remedy: give the CMO phase a seed that converges (`seed thermodynamic;` or a declared"
+                      " profile), or relax the specification (a distillate rate near the light key fed, or a very"
+                      " high reflux, leaves the rows nearly dependent).";
+                AdvisoryLog::instance().add("solver", "warning", "distillationColumn", msg);
+                std::cerr << "  [solver] " << msg << "\n";
+            }
+            catch (const std::exception&) {}
+        }
         if (!resF.converged)
             diagnoseFailure(residualF, resF, true, specBoil, cmoSeedFailed);
         if (resF.stalledSteps > 0 && verbosity >= 2)
