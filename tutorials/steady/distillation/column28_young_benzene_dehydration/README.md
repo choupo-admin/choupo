@@ -79,6 +79,12 @@ Effect of the two changes together (same spirit, same 40 stages):
 | reboiler duty | 141.5 kW | 275.3 kW in all |
 | decanter layers | 0.525/0.333/0.142 and 0.335/0.046/0.619, extrapolated | 0.408/0.422/0.170 and 0.318/0.122/0.560, between two measured tie lines |
 
+The decanter's cooling alone, without the recovery column, is worth 83.7 % of
+the ethanol dry (73.3 % at 335 K): one column, decanter at 298.15 K, bottoms
+0.99900 ethanol, reflux 6.45, benzene make-up 0.32 kmol/h.  This is a
+constant-molar-overflow DESIGN figure of the scratch tool, not an engine run.
+The recovery column brings it to 99.91 % and the make-up to 0.003 kmol/h.
+
 ## Against the textbooks, row by row
 
 Sources: **SHR** Seader, Henley & Roper, *Separation Process Principles*, 4th
@@ -95,18 +101,18 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 | 2 | decanter temperature | subcooled, 298 K (DM p. 372, design 2; Perry Fig. 13-49; MM p. 5413); 305-315 K in a plant (KS p. 1302) | 298.15 K | met |
 | 3 | water-rich layer | measured at 25 C (BH Table IV, rows 11 and 12): 0.411/0.456/0.133 and 0.418/0.372/0.211.  At the azeotrope's own tie line, 64 C, by another model: 0.439/0.498/0.063 (SHR p. 344) | 0.408/0.422/0.170 | met against the measurement (between rows 11 and 12, within 0.01 in ethanol).  NOT SHR's layer: this decanter sits on an upper tie line (as DM's designs 1 and 2, Fig. 8.13), SHR quotes the azeotrope's |
 | 4 | benzene-rich layer | BH rows 11 and 12: 0.293/0.126/0.581 and 0.331/0.166/0.503.  SHR p. 344: 0.184/0.026/0.790 | 0.318/0.122/0.560 | met against the measurement; not SHR's tie line (row 3) |
-| 5 | reflux ratio | 1.1-1.5 times a minimum of 12.23 with the decanter subcooled to 298 K, i.e. 13.5-18 (DM pp. 372-373) | 6.46 | NOT MET, by a factor of two.  The engine returns one whole layer, so the reflux ratio IS the lever ratio of the layers; DM's larger ratios return part of the water-rich layer too (r > phi, p. 369) |
-| 6 | boil-up | reboil ratio V/B = 4.26 (DM p. 373) | designed at 4.26 (the constant-molar-overflow relaxation the specifications come from); the rigorous run's own ratio was not read | by design |
+| 5 | reflux ratio | 1.1-1.5 times a minimum of 12.23 with the decanter subcooled to 298 K, i.e. 13.5-18 (DM pp. 372-373) | 6.46 | NOT MET: 6.46 is half of DM's 13.5-18.  The engine's decanter returns ONE whole layer only (`src/unitOperations/distillation/ColumnDecanter.cpp:58-65`, `reflux organic\|aqueous`), so the reflux ratio IS the lever ratio of the layers; DM's larger ratios return part of the water-rich layer too (r > phi, p. 369), which this decanter cannot do |
+| 6 | boil-up | reboil ratio V/B = 4.26 (DM p. 373) | about 4.4 for the dehydrator in the rigorous run (V = 221.6 kW / 38.6 kJ/mol, the latent heat of ethanol at 351.4 K, = 20.7 kmol/h; B = 4.695 kmol/h; V is not printed by the run, so this is a derived figure).  The constant-molar-overflow relaxation the specifications came from was designed at 4.26 | met within 3 % |
 | 7 | dehydrator bottoms | 99.9 mol % ethanol (DM p. 370); "nearly pure" (SHR p. 346) | 99.936 mol % | met |
 | 8 | fate of the water-rich layer | to an entrainer-recovery column whose distillate returns to the azeotropic column; water 99.5 mol % (SHR p. 346; DM p. 370) | built so; water 99.50 mol % | met |
-| 9 | ethanol dry per pass | not printed; from the layer of row 3, 0.9-1.0 mol of ethanol leaves per mol of water in the layer | 0.97 mol/mol; 81.4 % per pass | consistent |
+| 9 | ethanol dry per pass | not printed; derived from the layer of row 3 (SHR's 0.88 or BH's 0.49 mol of ethanol per mol of water, with this spirit): 85-92 % once through | 0.97 mol/mol in the layer; 81.4 % per pass | BELOW the derived 85-92 %: this layer is richer in ethanol than the derived ones (row 3), so more ethanol goes to the recovery column and round the recycle; the whole process still recovers 99.91 % (row 10) |
 | 10 | ethanol recovery, process | two outlets only: 99.9 % with the water at 99.5 mol % (DM p. 370, derived); Perry Fig. 13-49: 83.0 kmol/h of bottoms from 85.6 of ethanol fed, 97 % | 99.91 % | met |
 | 11 | steady states | several for the same specifications (SHR p. 347; Perry Ex. 13-10) | the interiors are declared | see Limits |
 | 12 | two liquids on the trays | avoided (SHR p. 344) | none | met |
 
 ## Limits, said plainly
 
-* **The reflux ratio is half the textbook's** (row 5), and with it the
+* **The reflux ratio 6.46 is half the 13.5-18 of Doherty & Malone** (row 5) because the engine's decanter returns one whole layer only (`ColumnDecanter.cpp:58-65`), and with it the
   water-rich layer drawn is about twice DM's for the same boil-up.
 * **The decanter works high on the binodal.**  Its layers lie between the last
   two measured tie lines of Bancroft & Hubard, where the two liquids differ by
