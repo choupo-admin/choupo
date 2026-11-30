@@ -955,6 +955,12 @@ over design variables.  Three methods:
   probability of feasibility) for an expensive simulation; options `budget`, `seed`, `eiTol`,
   `nInit`; no equality constraints and no multipliers; witness `optim08_bayesian_membrane`.
 
+* `method interiorPoint;` — **interior point** (Choupo-IP, primal-dual with a filter line
+  search) for a smooth problem with bounds, equalities and inequalities; gradients by the
+  SQP's finite differences (`fdMode forward` or `central`, not `auto`), damped BFGS Hessian;
+  options `maxIter`, `fdStep`, `fdMode`, `ipTol` (KKT-error tolerance, default 1e-5); prints
+  active bounds and multipliers; witness `optim10_interior_point_membrane`.
+
 `sqp`, `mads` and `bayesian` accept a `constraints (...)` list (asking Nelder-Mead for
 constraints is a loud error — add a penalty term or switch method):
 

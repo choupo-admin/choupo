@@ -632,6 +632,23 @@ export function postDictKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The METHOD an outerDict's optimisation block names (`method sqp;`,
+// `method interiorPoint;`, ...): the Theory Guide section that derives it.
+// Real \labels of docs/theoryGuide.tex.
+const OUTER_METHOD_DEST: Record<string, string> = {
+  nelderMead: "ch:nelder-mead",
+  sqp: "ch:sqp",
+  mads: "ch:mads",
+  bayesian: "ch:bayesopt",
+  interiorPoint: "sec:outer-interior-point",   // Choupo-IP on the process problem, FD gradients, damped BFGS
+};
+
+// The Theory link of an optimisation method, or null for an unknown word.
+export function outerMethodTheoryLink(method: string): string | null {
+  const dest = OUTER_METHOD_DEST[method];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // Which postDict request a published view came from, or null: a ternary
 // view's op is `ternary:<name>`; a calibration view is named `calibration_...`.
 export function postDictKeyOfView(item: { op: string; name: string }): string | null {

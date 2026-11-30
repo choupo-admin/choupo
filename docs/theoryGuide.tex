@@ -19022,6 +19022,98 @@ $\mu$, each inertia correction and each restoration), then the certificate
 fifteen problems are the test set; nothing is fitted to them.
 
 % ---------------------------------------------------------------------
+\section{Interior point for the process optimiser}\label{sec:outer-interior-point}
+
+The optimisation driver (§\ref{ch:sqp}) can hand its problem to the
+interior-point optimizer of §\ref{sec:ip-barrier}--§\ref{sec:ip-termination}
+instead of the SQP: \code{method interiorPoint;} in \code{system/outerDict},
+opt-in.  The problem is the driver's own,
+\begin{equation}
+  \min_{\xv}\; f(\xv)
+  \quad\text{s.t.}\quad \mathbf{h}(\xv)=\mathbf{0},\;\;
+  \mathbf{g}(\xv)\le\mathbf{0},\qquad \mathbf{lo}\le\xv\le\mathbf{hi},
+  \label{eq:outer-ip-nlp}
+\end{equation}
+with one simulator pass per point giving $f$, $\mathbf{h}$ and $\mathbf{g}$
+(a \code{maximise} objective is negated; an \code{equals} row is divided by
+its \code{tol}; the variables are scaled, $x_s = x/s$, with $s$ printed, as
+under the SQP).  Each inequality becomes an equality with a bounded slack and
+every bound a logarithmic barrier term (§\ref{sec:ip-barrier}); no iterate
+leaves the box.
+
+\paragraph{How the gradients are formed.}  The simulator has no analytic
+derivatives.  $\nabla f$ and the Jacobian of $(\mathbf{h},\mathbf{g})$ are the
+fixed-step finite differences of the SQP back-end, the \emph{same routine}
+(\code{solver::fdResponseGradients}): one perturbation per variable serves
+every response, forward ($n$ simulations beside the base point) or central
+($2n$) by \code{fdMode}, step $h_j=\code{fdStep}\cdot\max(|x_j|,1)$ in the
+scaled variable.  A derivative is never built from a failed simulation (the
+other side is taken and announced), and next to a bound the side outside the
+box is not evaluated, so the difference is one-sided there, announced.  Every
+simulation passes the closure guard: a run whose own mass or element balance
+is outside the conservation band is a failed evaluation, never a number.
+\code{fdMode auto} (§\ref{sec:sqp-adaptive-fd}) is refused under this method:
+its noise and curvature estimates live inside the SQP loop.
+
+\paragraph{The Hessian.}  Algorithm A asks for the Hessian of the Lagrangian
+$W=\sigma\nabla^2 f+\sum_j\lambda_j\nabla^2 c_j$.  Differencing the gradient,
+the optimizer's default, would difference a finite difference at $2n(n+1)$
+simulations per iteration.  The driver supplies instead a damped BFGS
+approximation $B$ (Powell 1978; Nocedal \& Wright 2006, Procedure 18.2).
+With $\mathbf{s}=\xv_{k+1}-\xv_k$ and $\mathbf{y}$ the change of
+$\sigma\nabla f+\sum_j\lambda_j\nabla c_j$ between the two iterates at the
+current multipliers,
+\begin{equation}
+  \theta=\begin{cases}1 & \mathbf{s}^{\!\top}\mathbf{y}\ge 0.2\,\mathbf{s}^{\!\top}B\mathbf{s}\\[2pt]
+  \dfrac{0.8\,\mathbf{s}^{\!\top}B\mathbf{s}}{\mathbf{s}^{\!\top}B\mathbf{s}-\mathbf{s}^{\!\top}\mathbf{y}} & \text{otherwise,}\end{cases}
+  \qquad \mathbf{r}=\theta\mathbf{y}+(1-\theta)B\mathbf{s},
+  \qquad B\leftarrow B-\frac{B\mathbf{s}\mathbf{s}^{\!\top}B}{\mathbf{s}^{\!\top}B\mathbf{s}}
+  +\frac{\mathbf{r}\mathbf{r}^{\!\top}}{\mathbf{s}^{\!\top}\mathbf{r}},
+  \label{eq:outer-ip-bfgs}
+\end{equation}
+so $B$ stays positive definite.  $B$ starts as the identity and is scaled once
+by $\mathbf{y}^{\!\top}\mathbf{y}/\mathbf{s}^{\!\top}\mathbf{y}$ before its
+first update.  It costs no simulation: it uses the gradients the step already
+needed.  In the restoration phase (§\ref{sec:ip-restoration}, objective weight
+$\sigma=0$) the driver returns $W=0$: the curvature of the constraints is
+neglected there and the inertia correction (§\ref{sec:ip-inertia})
+regularises the step.  Consequences, stated: convergence is superlinear at
+best, not quadratic, and the multipliers are those of a quasi-Newton model.
+
+\paragraph{Tolerance.}  The optimizer stops at a scaled KKT error
+$E_0\le\code{ipTol}$ (default $10^{-5}$, the SQP's stationarity tolerance):
+finite-difference gradients cannot support the $10^{-8}$ of an analytic
+problem.  \code{maxIter} bounds the iterations.
+
+\paragraph{What is announced.}  The method and its source; the difference
+scheme and step; the optimizer's own header and trace (one line per iteration:
+$\mu$, the barrier objective, the infeasibility, the dual infeasibility, each
+inertia correction and restoration); then the status with the optimizer's
+named stop, the iterations, the simulator runs and gradient passes, the failed
+evaluations by cause, the barrier parameter and the KKT error at exit, the
+BFGS updates (damped, skipped), the optimum, the \emph{active bounds} with
+their shadow prices in the user's units, and the multipliers of the
+constraints (an inactive row keeps a residue of order $\mu/\text{slack}$,
+said as such).  A run that did not converge says so and exits 1.  Last, the
+caveat: \emph{the optimum is only as valid as the model at that point}.  The
+optimiser moves the case to a state its author did not run; the replay at the
+optimum is that state's own run, where every validity window the case's
+models declare is checked and reported when one is left.
+
+\paragraph{When to choose it.}  Smooth responses with many bounds or
+inequalities that may be active: the barrier does not guess an active set.
+The SQP stays the default gradient method (it carries the noise-aware
+differences and the five-line KKT certificate).  Witness:
+\code{tutorials/steady/optimisation/optim10\_interior\_point\_membrane}, the
+problem of \code{optim04}; both methods reach the same optimum
+(recovery $0.3974483$ in 28 iterations and 125 simulations against
+$0.3974514$ in 2 iterations and 25 simulations for the SQP; the calcite
+limit active with multiplier $1.1808$ in both; the interior-point iterate
+stops about $\mu/z$ inside the active lower bound of the feed pressure).  On
+a two-variable problem whose active set the first QP finds, the SQP is the
+cheaper method, and the case says so.
+
+% ---------------------------------------------------------------------
 \section{Derivative-free constrained optimisation: MADS}\label{ch:mads}
 
 The SQP of §\ref{ch:sqp} needs responses that are smooth in $\xv$, and

@@ -312,6 +312,36 @@ feasibility; the budget counts SIMULATIONS.  Same `variables`, `objective` and `
   `docs/audits/2026-11-24-c499-results.md`.
 * Witness: `tutorials/steady/optimisation/optim08_bayesian_membrane`.
 
+### `method interiorPoint;` — the interior-point optimizer on the process problem (opt-in)
+
+```
+type    optimization;
+method  interiorPoint;
+options { maxIter 40; fdStep 1e-3; fdMode central; ipTol 1e-5; }
+```
+
+* Same `variables`, `objective` and `constraints` blocks as `method sqp;` (`atMost`, `atLeast`,
+  `equals`).  The problem is handed to Choupo-IP (Wachter & Biegler 2006, Algorithm A): bounds
+  are a logarithmic barrier, inequalities get slacks, no iterate leaves the box.
+* Gradients and the constraint Jacobian: the SQP back-end's fixed-step finite differences (one
+  routine, `solver::fdResponseGradients`); `fdMode forward` (default) or `central`; `fdMode auto`
+  is REFUSED.  Next to a bound the outside side is not simulated (one-sided, announced).  Every
+  evaluation passes the closure guard; a failed simulation is never a number.
+* Hessian: damped BFGS of the Lagrangian from those gradients (no extra simulation); zero in the
+  restoration phase.  Convergence is superlinear at best.
+* `ipTol` (default 1e-5): tolerance on the optimizer's scaled KKT error.
+* Prints: the optimizer's header and per-iteration trace, then status with the named stop,
+  iterations, simulator runs, barrier parameter and KKT error at exit, BFGS updates, the optimum,
+  ACTIVE BOUNDS with shadow prices, constraint multipliers (an inactive row keeps a residue of
+  order mu/slack), and the caveat "the optimum is only as valid as the model at that point" (the
+  replay at the optimum reports any validity window left).  Not converged: exit 1.
+* MEASURED on optim04's problem: recovery 0.3974483 in 28 iterations and 125 simulations, against
+  0.3974514 in 2 iterations and 25 simulations for `sqp`; same active constraint and multiplier
+  (1.1808).  The iterate stops about mu/z inside an active bound.  Use it for many bounds and
+  inequalities with an unknown active set, not for a small problem `sqp` solves in two steps.
+* Theory Guide `sec:outer-interior-point`.  Witness:
+  `tutorials/steady/optimisation/optim10_interior_point_membrane`.
+
 ## 4. Parameter estimation
 
 **Canonical: `fitParameters` under choupoProps** — a `propsDict` operation,

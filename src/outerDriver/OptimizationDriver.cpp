@@ -224,8 +224,9 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
     else if (method == "sqp")        method_ = Method::Sqp;
     else if (method == "mads")       method_ = Method::Mads;
     else if (method == "bayesian")   method_ = Method::Bayesian;
+    else if (method == "interiorPoint") method_ = Method::InteriorPoint;
     else throw std::runtime_error("OptimizationDriver: method must be"
-        " 'nelderMead', 'sqp', 'mads' or 'bayesian' (got '" + method + "')");
+        " 'nelderMead', 'sqp', 'mads', 'bayesian' or 'interiorPoint' (got '" + method + "')");
 
     // -----------------------------------------------------------------
     //  variables  ( {path; min; max; initial;}... );
@@ -309,6 +310,7 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
             else throw std::runtime_error("OptimizationDriver: options.fdMode"
                 " must be 'forward', 'central' or 'auto' (got '" + m + "')");
         }
+        if (op->found("ipTol")) ipTol_ = op->lookupScalar("ipTol");
     }
 
     // -----------------------------------------------------------------
@@ -324,6 +326,14 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
         throw std::runtime_error("OptimizationDriver: `constraints` require"
             " method 'sqp', 'mads' or 'bayesian' (Nelder-Mead is unconstrained; add a"
             " penalty term or switch to sqp / mads)");
+
+    //  The noise-aware differences (fdMode auto) keep their state inside the
+    //  SQP loop (noise levels, curvature bounds, the certificate); the
+    //  interior-point back-end takes the fixed-step differences only.
+    if (method_ == Method::InteriorPoint && fdAuto_)
+        throw std::runtime_error("OptimizationDriver: `fdMode auto` is available"
+            " under method 'sqp' only; method 'interiorPoint' takes `fdMode"
+            " forward` or `fdMode central`");
 
     // -----------------------------------------------------------------
     //  report { file; }
@@ -429,6 +439,7 @@ int OptimizationDriver::run()
     for (const auto& v : vars_)
         if (v.isInt) return runIntegerEnumeration();
     resolveStarts();
+    if (method_ == Method::InteriorPoint) return runInteriorPoint();
     return (method_ == Method::Sqp) ? runSqp() : runNelderMead();
 }
 
@@ -971,6 +982,109 @@ int OptimizationDriver::runMads()
 // ===========================================================================
 //  SQP back-end (constrained optimisation; hand-rolled line-search SQP).
 // ===========================================================================
+// ---------------------------------------------------------------------------
+//  ONE simulator pass -> objective + all constraints in the SQP sign
+//  convention (h == 0 tol-scaled, g <= 0), with the inner chatter silenced
+//  and the closure guard on the run.  Takes SCALED x (x = xs * s).  Shared by
+//  the two gradient-based back-ends (sqp, interiorPoint): one evaluator, one
+//  set of refusals.
+// ---------------------------------------------------------------------------
+solver::SQPResponse OptimizationDriver::evaluateResponses(
+    const sVector& xs, const sVector& s,
+    const std::vector<std::size_t>& eqIdx,
+    const std::vector<std::size_t>& ineqIdx,
+    bool needPost, std::string& lastCause)
+{
+    const std::size_t n = vars_.size();
+    const std::size_t nEq = eqIdx.size(), nIneq = ineqIdx.size();
+    std::ostringstream sink;
+    ++ledger_.total;
+    solver::SQPResponse out;
+    out.h.assign(nEq, 0.0);
+    out.g.assign(nIneq, 0.0);
+
+    auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
+    StreamOverrides ov;
+    std::vector<scalar> xUser(n);
+    for (const auto& [fp, fv] : fixedVars_)
+        if (fp.rfind("streams.", 0) == 0)
+             ov.set(StreamOverrides::fromDictPath(fp), fv);
+        else clone->setScalarAtPath(fp, fv);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        xUser[i] = xs[i] * s[i];
+        if (vars_[i].path.rfind("streams.", 0) == 0)
+            ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser[i]);
+        else
+            clone->setScalarAtPath(vars_[i].path, xUser[i]);
+    }
+
+    //  `ok = false` on EVERY failure -- the simulator threw, the
+    //  flowsheet did not converge, a response is not finite -- and the
+    //  SQP treats it as C178 built (one-sided difference, line-search
+    //  rejection, a named stop).  Counted by cause, said with the point.
+    auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
+    auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
+    Fail kind = Fail::None;
+    std::string cause;
+    try
+    {
+        auto result = simulator_(clone, ov);
+        cause = simulationFailure(result);
+        if (!cause.empty()) kind = Fail::NotConverged;
+        else if (closureViolated(result, cause)) kind = Fail::Closure;
+        else
+        {
+            if (needPost)
+            {
+                auto chain = PostProcessor::buildChain(postDict_);
+                for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
+            }
+            scalar f = extractObjective(result, objKind_, objPath_);
+            // SQP always MINIMISES; flip for a maximise objective.
+            out.f = (objSense_ == Sense::Maximise) ? -f : f;
+
+            for (std::size_t e = 0; e < nEq; ++e)
+            {
+                const auto& c = constraints_[eqIdx[e]];
+                const scalar resp = extractResponse(result, c.path, "constraint");
+                out.h[e] = (resp - c.rhs) / c.tol;     // tol-scaled equality
+            }
+            for (std::size_t q = 0; q < nIneq; ++q)
+            {
+                const auto& c = constraints_[ineqIdx[q]];
+                const scalar resp = extractResponse(result, c.path, "constraint");
+                out.g[q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
+                                                            : (c.rhs - resp);
+            }
+            out.ok = std::isfinite(out.f);
+            for (scalar v : out.h) out.ok = out.ok && std::isfinite(v);
+            for (scalar v : out.g) out.ok = out.ok && std::isfinite(v);
+            if (!out.ok)
+            {
+                kind  = Fail::NonFinite;
+                cause = "the objective '" + objPath_ + "' or a constraint"
+                        " response is not finite";
+            }
+        }
+    }
+    catch (const std::exception& e)
+    {
+        kind  = Fail::Threw;
+        cause = std::string("the simulator threw: ") + e.what();
+    }
+    std::cout.rdbuf(coutBuf);
+    std::cerr.rdbuf(cerrBuf);
+    sink.str(""); sink.clear();
+    if (kind != Fail::None)
+    {
+        out.ok = false;
+        lastCause = cause;
+        noteFailedEvaluation(kind, cause, xUser);
+    }
+    return out;
+}
+
 int OptimizationDriver::runSqp()
 {
     // -----------------------------------------------------------------
@@ -1096,97 +1210,10 @@ int OptimizationDriver::runSqp()
     //  The response evaluator: ONE simulator pass -> objective + all
     //  constraints, with the inner chatter silenced.  Takes SCALED x.
     // ----------------------------------------------------------------------
-    std::ostringstream sink;
     std::string lastCause;     // of the most recent failed evaluation
 
     auto evaluateAll = [&](const sVector& xs) -> solver::SQPResponse
-    {
-        ++ledger_.total;
-        solver::SQPResponse out;
-        out.h.assign(nEq, 0.0);
-        out.g.assign(nIneq, 0.0);
-
-        auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
-        StreamOverrides ov;
-        std::vector<scalar> xUser(n);
-        for (const auto& [fp, fv] : fixedVars_)
-            if (fp.rfind("streams.", 0) == 0)
-                 ov.set(StreamOverrides::fromDictPath(fp), fv);
-            else clone->setScalarAtPath(fp, fv);
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            xUser[i] = xs[i] * s[i];
-            if (vars_[i].path.rfind("streams.", 0) == 0)
-                ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser[i]);
-            else
-                clone->setScalarAtPath(vars_[i].path, xUser[i]);
-        }
-
-        //  `ok = false` on EVERY failure -- the simulator threw, the
-        //  flowsheet did not converge, a response is not finite -- and the
-        //  SQP treats it as C178 built (one-sided difference, line-search
-        //  rejection, a named stop).  Counted by cause, said with the point.
-        auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
-        auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
-        Fail kind = Fail::None;
-        std::string cause;
-        try
-        {
-            auto result = simulator_(clone, ov);
-            cause = simulationFailure(result);
-            if (!cause.empty()) kind = Fail::NotConverged;
-            else if (closureViolated(result, cause)) kind = Fail::Closure;
-            else
-            {
-                if (needPost)
-                {
-                    auto chain = PostProcessor::buildChain(postDict_);
-                    for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
-                }
-                scalar f = extractObjective(result, objKind_, objPath_);
-                // SQP always MINIMISES; flip for a maximise objective.
-                out.f = (objSense_ == Sense::Maximise) ? -f : f;
-
-                for (std::size_t e = 0; e < nEq; ++e)
-                {
-                    const auto& c = constraints_[eqIdx[e]];
-                    const scalar resp = extractResponse(result, c.path, "constraint");
-                    out.h[e] = (resp - c.rhs) / c.tol;     // tol-scaled equality
-                }
-                for (std::size_t q = 0; q < nIneq; ++q)
-                {
-                    const auto& c = constraints_[ineqIdx[q]];
-                    const scalar resp = extractResponse(result, c.path, "constraint");
-                    out.g[q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
-                                                                : (c.rhs - resp);
-                }
-                out.ok = std::isfinite(out.f);
-                for (scalar v : out.h) out.ok = out.ok && std::isfinite(v);
-                for (scalar v : out.g) out.ok = out.ok && std::isfinite(v);
-                if (!out.ok)
-                {
-                    kind  = Fail::NonFinite;
-                    cause = "the objective '" + objPath_ + "' or a constraint"
-                            " response is not finite";
-                }
-            }
-        }
-        catch (const std::exception& e)
-        {
-            kind  = Fail::Threw;
-            cause = std::string("the simulator threw: ") + e.what();
-        }
-        std::cout.rdbuf(coutBuf);
-        std::cerr.rdbuf(cerrBuf);
-        sink.str(""); sink.clear();
-        if (kind != Fail::None)
-        {
-            out.ok = false;
-            lastCause = cause;
-            noteFailedEvaluation(kind, cause, xUser);
-        }
-        return out;
-    };
+    { return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause); };
 
     // The constraint VALUE in user terms (for the trace; un-flips equality
     // scaling so the student sees the physical residual).

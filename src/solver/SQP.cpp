@@ -174,6 +174,95 @@ bool smallSolve(std::vector<sVector> M, sVector r, sVector& x)
 
 } // anonymous namespace
 
+bool usableResponse(const SQPResponse& r, std::size_t nEq, std::size_t nIneq)
+{
+    if (!r.ok || !std::isfinite(r.f)) return false;
+    if (r.h.size() != nEq || r.g.size() != nIneq) return false;
+    for (scalar v : r.h) if (!std::isfinite(v)) return false;
+    for (scalar v : r.g) if (!std::isfinite(v)) return false;
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+//  The fixed-step finite differences (forward or central), with the C178
+//  fallbacks: declared in SQP.H, used by sqp() below and by the process
+//  optimiser's interior-point back-end.  Without a box (lo, hi null) the
+//  evaluations and their order are those sqp() always made.
+// ---------------------------------------------------------------------------
+bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPResponse& base,
+                         std::size_t nEq, std::size_t nIneq,
+                         scalar fdStep, bool central, const sVector& typX,
+                         sVector& gradF, std::vector<sVector>& Jh, std::vector<sVector>& Jg,
+                         int& oneSided, std::string& fdNote, std::string& fdFailure,
+                         const sVector* lo, const sVector* hi)
+{
+    const std::size_t n = x.size();
+    gradF.assign(n, 0.0);
+    Jh.assign(nEq,   sVector(n, 0.0));
+    Jg.assign(nIneq, sVector(n, 0.0));
+    fdNote.clear();
+
+    auto diff = [&](std::size_t j, const SQPResponse& a,
+                    const SQPResponse& b, scalar width)
+    {
+        gradF[j] = (a.f - b.f) / width;
+        for (std::size_t i = 0; i < nEq;   ++i)
+            Jh[i][j] = (a.h[i] - b.h[i]) / width;
+        for (std::size_t i = 0; i < nIneq; ++i)
+            Jg[i][j] = (a.g[i] - b.g[i]) / width;
+    };
+    auto announce = [&](std::size_t j, const char* side, bool outside)
+    {
+        ++oneSided;
+        if (!fdNote.empty()) fdNote += "; ";
+        fdNote += "FD x[" + std::to_string(j) + "]: " + side
+                + (outside ? " difference (the other side is outside the box)"
+                           : " difference (the other side's evaluation failed)");
+    };
+    auto refuse = [&](std::size_t j, scalar h)
+    {
+        fdFailure = "no finite difference exists for variable x["
+            + std::to_string(j) + "] at x = " + std::to_string(x[j])
+            + ": the model failed at BOTH x + h and x - h (h = "
+            + std::to_string(h) + ")";
+        return false;
+    };
+    //  With a box, a side outside it is never evaluated: it counts as a side
+    //  that cannot be taken, and the difference is one-sided, announced.
+    auto inside = [&](std::size_t j, scalar v)
+    { return !lo || !hi || (v >= (*lo)[j] && v <= (*hi)[j]); };
+
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        const scalar h = fdStep * std::max(std::abs(x[j]), typX[j]);
+        const bool inp = inside(j, x[j] + h), inm = inside(j, x[j] - h);
+        sVector xp = x; xp[j] = x[j] + h;
+        const SQPResponse rp = inp ? E(xp) : SQPResponse();
+        const bool okp = inp && usableResponse(rp, nEq, nIneq);
+
+        if (central)
+        {
+            sVector xm = x; xm[j] = x[j] - h;
+            const SQPResponse rm = inm ? E(xm) : SQPResponse();
+            const bool okm = inm && usableResponse(rm, nEq, nIneq);
+            if (okp && okm)  diff(j, rp,   rm,   2.0 * h);
+            else if (okp)  { diff(j, rp,   base, h); announce(j, "forward",  !inm); }
+            else if (okm)  { diff(j, base, rm,   h); announce(j, "backward", !inp); }
+            else           return refuse(j, h);
+        }
+        else if (okp)
+            diff(j, rp, base, h);
+        else
+        {
+            sVector xm = x; xm[j] = x[j] - h;
+            const SQPResponse rm = inm ? E(xm) : SQPResponse();
+            if (inm && usableResponse(rm, nEq, nIneq)) { diff(j, base, rm, h); announce(j, "backward", !inp); }
+            else            return refuse(j, h);
+        }
+    }
+    return true;
+}
+
 SQPResult sqp(const SQPEvaluator& eval,
               const sVector&      x0,
               const sVector&      lo,
@@ -203,13 +292,7 @@ SQPResult sqp(const SQPEvaluator& eval,
     //  returns whatever they held when the simulator threw), and a response
     //  whose h/g are not sized would be read out of bounds (C178).
     auto usable = [&](const SQPResponse& r) -> bool
-    {
-        if (!r.ok || !std::isfinite(r.f)) return false;
-        if (r.h.size() != nEq || r.g.size() != nIneq) return false;
-        for (scalar v : r.h) if (!std::isfinite(v)) return false;
-        for (scalar v : r.g) if (!std::isfinite(v)) return false;
-        return true;
-    };
+    { return usableResponse(r, nEq, nIneq); };
 
     // ----------------------------------------------------------------------
     //  C496 -- ADAPTIVE DIFFERENCES (opts.adaptiveFd; off by default).
@@ -665,39 +748,13 @@ SQPResult sqp(const SQPEvaluator& eval,
             return refuse(j, h1);
         };
 
+        //  The fixed-step differences have ONE home, shared with the
+        //  interior-point back-end of the process optimiser (SQP.H).
+        if (!opts.adaptiveFd)
+            return fdResponseGradients(E, x, base, nEq, nIneq, opts.fdStep, opts.central,
+                                       typX, gradF, Jh, Jg, R.fdOneSided, fdNote, fdFailure);
         for (std::size_t j = 0; j < n; ++j)
-        {
-            if (opts.adaptiveFd)
-            {
-                if (!adaptiveColumn(j)) return false;
-                continue;
-            }
-            const scalar h = opts.fdStep * std::max(std::abs(x[j]), typX[j]);
-            const bool cen = opts.central;
-            sVector xp = x; xp[j] = x[j] + h;
-            const SQPResponse rp = E(xp);
-            const bool okp = usable(rp);
-
-            if (cen)
-            {
-                sVector xm = x; xm[j] = x[j] - h;
-                const SQPResponse rm = E(xm);
-                const bool okm = usable(rm);
-                if (okp && okm)  diff(j, rp,   rm,   2.0 * h);
-                else if (okp)  { diff(j, rp,   base, h); announce(j, "forward");  }
-                else if (okm)  { diff(j, base, rm,   h); announce(j, "backward"); }
-                else           return refuse(j, h);
-            }
-            else if (okp)
-                diff(j, rp, base, h);
-            else
-            {
-                sVector xm = x; xm[j] = x[j] - h;
-                const SQPResponse rm = E(xm);
-                if (usable(rm)) { diff(j, base, rm, h); announce(j, "backward"); }
-                else            return refuse(j, h);
-            }
-        }
+            if (!adaptiveColumn(j)) return false;
         return true;
     };
 
