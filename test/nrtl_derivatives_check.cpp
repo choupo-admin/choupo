@@ -22,6 +22,9 @@
 #include "core/Dictionary.H"
 #include "thermo/Database.H"
 #include "thermo/activityCoefficient/NRTL.H"
+#include "thermo/activityCoefficient/UNIQUAC.H"
+
+#include <memory>
 
 #include <algorithm>
 #include <cmath>
@@ -40,8 +43,27 @@ int main(int argc, char** argv)
     std::uniform_real_distribution<double> U(0.0, 1.0);
     std::vector<std::string> names;
     std::ostringstream text;
-    text << "model NRTL;\n";
-    if (std::string(argv[4]) == "--random")
+    //  `--uniquac n`: UNIQUAC with RANDOM r, q and the full a + b T + c T^2 pair form
+    //  (the analytic derivatives of the model the two-liquid columns run on).
+    const bool uniquac = std::string(argv[4]) == "--uniquac";
+    text << (uniquac ? "model UNIQUAC;\n" : "model NRTL;\n");
+    if (uniquac)
+    {
+        const int n = std::atoi(argv[5]);
+        for (int i = 0; i < n; ++i) names.push_back("c" + std::to_string(i));
+        text << "rq\n{\n";
+        for (int i = 0; i < n; ++i)
+            text << "c" << i << " { r " << (0.9 + 4.0 * U(rng)) << "; q " << (1.0 + 3.0 * U(rng)) << "; }\n";
+        text << "}\npairs\n(\n";
+        for (int i = 0; i < n; ++i)
+            for (int j = i + 1; j < n; ++j)
+                text << "{ i c" << i << "; j c" << j << "; a_ij " << (U(rng) * 900 - 300)
+                     << "; a_ji " << (U(rng) * 900 - 300) << "; b_ij " << (U(rng) * 2 - 1)
+                     << "; b_ji " << (U(rng) * 2 - 1) << "; c_ij " << (U(rng) * 2e-3 - 1e-3)
+                     << "; c_ji " << (U(rng) * 2e-3 - 1e-3) << "; }\n";
+        text << ");\n";
+    }
+    else if (std::string(argv[4]) == "--random")
     {
         const int n = std::atoi(argv[5]);
         for (int i = 0; i < n; ++i) names.push_back("c" + std::to_string(i));
@@ -59,7 +81,11 @@ int main(int argc, char** argv)
     const std::size_t n = names.size();
     Database db("data");                  // sets the catalogue root the pair lookup reads
     auto dict = Dictionary::fromString(text.str());
-    NRTL model(dict, names);
+    std::unique_ptr<ActivityModel> modelPtr;
+    if (uniquac) modelPtr = std::make_unique<UNIQUAC>(dict, names);
+    else         modelPtr = std::make_unique<NRTL>(dict, names);
+    ActivityModel& model = *modelPtr;
+    if (!model.hasAnalyticDerivatives()) { std::cerr << "the model has no analytic derivatives\n"; return 2; }
 
     auto lng = [&](double T, const sVector& x)
     {

@@ -42,14 +42,6 @@ License
 
 namespace Choupo::columnDecanter {
 
-namespace {
-std::size_t waterIndex(const ThermoPackage& thermo)
-{
-    for (std::size_t i = 0; i < thermo.n(); ++i)
-        if (thermo.comp(i).name() == "water") return i;
-    return static_cast<std::size_t>(-1);
-}
-}
 
 Spec read(const DictPtr& cd, const std::string& unit)
 {
@@ -98,10 +90,10 @@ Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
             " (`formulation gammaGamma; liquidPhases ( {name waterRich;} {name organicRich;} );`"
             " with a vapour block); this package declares "
             + std::to_string(thermo.phasesOfType("liquid").size()) + ".");
-    const std::size_t iW = waterIndex(thermo);
-    if (iW == static_cast<std::size_t>(-1))
+    const std::size_t iW = thermo.findAqueousSolvent();
+    if (iW >= thermo.n())
         throw std::runtime_error("`reflux organic|aqueous` names the aqueous liquid as the one"
-            " richer in the component `water`, and this package has none.");
+            " richer in the aqueous solvent `" + thermo.aqueousSolventName() + "`, and this package has none.");
 
     FlashInput in;
     in.F = 1.0; in.T = spec.T; in.P = P_Pa; in.z = z;

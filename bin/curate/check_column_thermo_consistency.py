@@ -249,19 +249,31 @@ def lsq2(rows):
 
     Returns u, w, the 2-norm of the residual, and the smallest singular value
     of the 2-column matrix -- the conditioning that says how well the
-    published state DETERMINES (u, w)."""
-    saa = sum(a * a for a, b, c in rows)
-    sab = sum(a * b for a, b, c in rows)
-    sbb = sum(b * b for a, b, c in rows)
-    sac = sum(a * c for a, b, c in rows)
-    sbc = sum(b * c for a, b, c in rows)
-    det = saa * sbb - sab * sab
-    u = (sac * sbb - sab * sbc) / det
-    w = (saa * sbc - sab * sac) / det
+    published state DETERMINES (u, w).
+
+    Solved by a QR factorisation (Gram-Schmidt on the two columns), NOT by
+    the normal equations: on a near-pure stage the columns are collinear to
+    1e-6 (column24's bottom trays) and the normal equations square that, so
+    their determinant lost ~1e-16/sigma_min^2 = 1e-6 of the feed to rounding
+    and the verdict moved between runs whose published profiles agree to
+    1e-12 (a2-recon 2.5e-07 on one binary, 1.6e-06 on the next; the stable
+    residual is 7e-13 on both)."""
+    r11 = math.sqrt(sum(a * a for a, b, c in rows))
+    q1 = [a / r11 for a, b, c in rows]
+    r12 = sum(q * b for q, (a, b, c) in zip(q1, rows))
+    t = [b - r12 * q for q, (a, b, c) in zip(q1, rows)]
+    r22 = math.sqrt(sum(v * v for v in t))
+    q2 = [v / r22 for v in t] if r22 > 0 else [0.0] * len(t)
+    c1 = sum(q * c for q, (a, b, c) in zip(q1, rows))
+    c2 = sum(q * c for q, (a, b, c) in zip(q2, rows))
+    w = c2 / r22 if r22 > 0 else 0.0
+    u = (c1 - r12 * w) / r11
+    #  the residual from the explicit difference, not the cancelling sum
     rho = math.sqrt(sum((a * u + b * w - c) ** 2 for a, b, c in rows))
-    tr = saa + sbb
-    lmin = 0.5 * (tr - math.sqrt(max(tr * tr - 4.0 * det, 0.0)))
-    return u, w, rho, math.sqrt(max(lmin, 1e-300))
+    #  singular values of R = [[r11, r12], [0, r22]]: s_min = |det| / s_max
+    f2 = r11 * r11 + r12 * r12 + r22 * r22
+    smax = math.sqrt(0.5 * (f2 + math.sqrt(max(f2 * f2 - 4.0 * (r11 * r22) ** 2, 0.0))))
+    return u, w, rho, max(r11 * r22 / smax, 1e-150)
 
 
 def norm(v):
@@ -308,6 +320,43 @@ def check_column(case, name, block, d, info, log=""):
     murphree = re.search(r"\bmurphreeEfficiency\s+([0-9.eE+-]+)\s*;", block)
     murphree = murphree is not None and float(murphree.group(1)) != 1.0
     xD = y[0]
+    #  TWO LIQUIDS ON A STAGE (C538 P3): a column with `liquidPhases two;`
+    #  publishes beta (the lever fraction of liquid II, 0 where the stage is
+    #  one liquid) and the two liquids xI_*, xII_*.  The published `x` is the
+    #  OVERALL liquid, which is not a phase: the vapour is in equilibrium with
+    #  each LIQUID (y = K(xI) xI = K(xII) xII), and the stage's liquid enthalpy
+    #  is the lever blend (1 - beta) h(xI) + beta h(xII), not h(x overall).
+    #  Both are read from the published columns, and the lever rule itself is
+    #  held (x = (1 - beta) xI + beta xII) so a published beta that disagrees
+    #  with the published layers fails.
+    beta = cols.get("beta")
+    if beta is not None:
+        xI = [[cols["xI_" + c][j] for c in comps] for j in range(N)]
+        xII = [[cols["xII_" + c][j] for c in comps] for j in range(N)]
+        split = [beta[j] > 0.0 for j in range(N)]
+    else:
+        xI = xII = None
+        split = [False] * N
+    #  A DECANTER CONDENSER (C538 B4): the condensate (the top vapour's
+    #  liquid, composition y_1) is split at the decanter T into two layers the
+    #  engine PUBLISHES (`decanterXorg_*`, `decanterXaq_*`, `decanterT_K`).
+    #  The layer named by `reflux` returns as the reflux; the OTHER layer is
+    #  the distillate stream.  So the distillate's composition is that layer's,
+    #  not y_1, and the reflux enthalpy is priced on the returned layer.  On a
+    #  total or partial condenser both stay y_1 (the old reading).
+    xDist, xRefl = xD, xD
+    decant = bool(re.search(r"condenser\s*\{[^}]*\btype\s+decanter\s*;",
+                            block, re.S))
+    if decant:
+        rw = re.search(r"condenser\s*\{[^}]*\breflux\s+(\w+)\s*;", block, re.S)
+        rw = rw.group(1) if rw else "organic"
+        lay = {"organic": [k.get("decanterXorg_" + c, 0.0) for c in comps],
+               "aqueous": [k.get("decanterXaq_" + c, 0.0) for c in comps]}
+        if rw not in lay or "decanterT_K" not in k:
+            return [("a", False, "%s: a decanter column that publishes no"
+                     " layers (or names reflux `%s`)" % (name, rw))]
+        xRefl = lay[rw]
+        xDist = lay["aqueous" if rw == "organic" else "organic"]
 
     # The published distillate and bottoms, found by WHAT THEY ARE (their
     # flow and composition), never by a name a sectored plant qualifies.
@@ -324,7 +373,7 @@ def check_column(case, name, block, d, info, log=""):
                 best = (dev, sn, s)
         return best[2] if best else None
 
-    dist = find_stream(D, xD)
+    dist = find_stream(D, xDist)
     bott = find_stream(B, x[N - 1])
     if dist is None or bott is None:
         out.append(("a", False, "%s: the distillate or the bottoms was not"
@@ -337,7 +386,14 @@ def check_column(case, name, block, d, info, log=""):
     pr = Probe(case, comps)
     iHL = [pr.add("HL", T[j], P, x[j]) for j in range(N)]
     iHV = [pr.add("HV", T[j], P, y[j]) for j in range(N)]
-    iHLD = pr.add("HL", TD, P, xD)
+    iHLD = pr.add("HL", TD, P, xRefl)
+    #  The two liquids of a split stage: enthalpy of each, K of each at the
+    #  published y (the vapour is in equilibrium with BOTH).
+    iHLs = {j: (pr.add("HL", T[j], P, xI[j]), pr.add("HL", T[j], P, xII[j]))
+            for j in range(N) if split[j]}
+    iKs = {j: (pr.add("K", T[j], P, xI[j], y[j]),
+               pr.add("K", T[j], P, xII[j], y[j]))
+           for j in range(N) if split[j]}
     #  The distillate PRICED AS THE STREAM IT IS (2026-11-03).  The result
     #  JSON does not say whether a stream is pinned, so the gate reads it off
     #  the physics: a distillate the column pinned liquid sits AT its bubble
@@ -366,14 +422,19 @@ def check_column(case, name, block, d, info, log=""):
                     % (name, gap[4:160], "ANNOUNCES" if announced
                        else "does NOT announce")))
     hL = [res[i] for i in iHL]
+    for j, (a, b) in iHLs.items():
+        if not isinstance(res[a], str) and not isinstance(res[b], str):
+            hL[j] = (1.0 - beta[j]) * res[a] + beta[j] * res[b]
     hV = [res[i] for i in iHV]
     hLD = res[iHLD]
     sat = Probe(case, comps)
-    sat.add("SAT", TD, P, xD)
+    sat.add("SAT", TD, P, xDist)
     sat = sat.run()[0]
     pinnedD = (not isinstance(sat, str)) and abs(sat[0] - TD) < 1e-4
+    if decant:
+        pinnedD = True      # the engine pins the decanter's layer liquid (phasePinned)
     pr2 = Probe(case, comps)
-    pr2.add("HS", TD, P, xD, [1.0 if pinnedD else 0.0, dist.get("vf", 0.0)])
+    pr2.add("HS", TD, P, xDist, [1.0 if pinnedD else 0.0, dist.get("vf", 0.0)])
     hDS = pr2.run()[0]
     kW = 1.0   # J/mol x kmol/s
 
@@ -391,12 +452,23 @@ def check_column(case, name, block, d, info, log=""):
     else:
         worst, wj = 0.0, 0
         for j in range(N):
-            K = res[iK[j]]
-            for i in range(n):
-                if x[j][i] > 0.0 and y[j][i] > 0.0 and K[i] > 0.0:
-                    dv = abs(math.log(y[j][i] / (x[j][i] * K[i])))
-                    if dv > worst:
-                        worst, wj = dv, j + 1
+            #  a split stage: equality with EACH liquid (y = K(xI) xI =
+            #  K(xII) xII); one liquid: with the stage's x.
+            pairs = [(x[j], res[iK[j]])] if not split[j] else \
+                [(xI[j], res[iKs[j][0]]), (xII[j], res[iKs[j][1]])]
+            for xl, K in pairs:
+                for i in range(n):
+                    if xl[i] > 0.0 and y[j][i] > 0.0 and K[i] > 0.0:
+                        dv = abs(math.log(y[j][i] / (xl[i] * K[i])))
+                        if dv > worst:
+                            worst, wj = dv, j + 1
+        #  the lever rule x = (1 - beta) xI + beta xII, on the published columns
+        lev = max((abs(x[j][i] - ((1.0 - beta[j]) * xI[j][i] + beta[j] * xII[j][i]))
+                   for j in range(N) if split[j] for i in range(n)), default=0.0)
+        if lev > 1.0e-6:
+            out.append(("b-lever", False, "%s: a published beta disagrees with"
+                        " the published layers: max |x - ((1-beta) xI + beta"
+                        " xII)| = %.3e" % (name, lev)))
         out.append(("b", worst <= F_TOL,
                     "%s: max |ln(y/(x K(T,P,x,y)))| = %.3e (stage %d)"
                     % (name, worst, wj)))
@@ -463,7 +535,7 @@ def check_column(case, name, block, d, info, log=""):
     for j in range(1, N):
         rows = []
         for i in range(n):
-            rhs = D * xD[i]
+            rhs = D * xDist[i]
             for (st, ph, F) in draws:
                 if st <= j:
                     rhs += F * (y[st - 1][i] if ph else x[st - 1][i])

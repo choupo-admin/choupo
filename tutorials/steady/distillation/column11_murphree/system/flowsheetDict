@@ -51,8 +51,9 @@
   NOTE: the efficiency is folded into an effective K, with the vapour from the
   tray below lagged one outer pass -- the linear solve keeps its tridiagonal
   shape.  At convergence the lag vanishes and the Murphree relation holds exactly.
-  The MESH `simultaneous` method REFUSES the keyword rather than quietly returning
-  ideal stages: there the relation would have to enter the residual and Jacobian.
+  The `simultaneous` and `fullMESH` models carry the same relation inside their
+  rows (the vapour eliminated from the reboiler upwards; see
+  column27_murphree_fullMESH) and give this column's answer to eight figures.
 \*---------------------------------------------------------------------------*/
 
 units

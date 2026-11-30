@@ -1038,6 +1038,9 @@ public:
     // Gibbs condensed-phase term that holds the package asks HERE, never
     // `comp(i).vp()` -- that would read the record past a declared method.
     scalar Psat(std::size_t i, scalar T_K) const;
+    //  d ln Psat_i / dT [1/K], analytic, of the same surface (C545 step 3;
+    //  `saturationPressureLnSlope`).
+    scalar dlnPsatdT(std::size_t i, scalar T_K) const;
     // True when component i has a saturation curve to ask: a declared
     // pure-fluid method or a record vapour-pressure correlation.
     bool   hasSaturationCurve(std::size_t i) const;

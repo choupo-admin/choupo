@@ -867,7 +867,7 @@ WHAT IS NOT LUYBEN'S, and why each choice is the honest one:
 
 UNIQUAC vs UNIFAC. He runs UNIQUAC; Choupo ships no fitted pair for any of these binaries and inventing one would convert unsourced into falsely sourced. Predictive UNIFAC is what is available, and acetone04 measured what it costs on the binary that decides this column.
 
-The rigorous MESH (`model simultaneous`). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
+The whole-column Newton (`model simultaneous`, constant molar overflow). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
 
 Isopropanol's liquid heat capacity is Rowlinson-Bondi off the same Joback fragmentation as the rest of its record. Its measured accuracy on hydrogen-bonding molecules is 30-70 \%, stated in the record itself. It is 5 mol \% of the feed and it moves the DUTIES, not the split.
 
@@ -1128,7 +1128,7 @@ Expected (identical to column01): T\_top $\approx$ 354.2 K, T\_bottom $\approx$ 
 \end{tutscheme}
 \tutwhat{Azeotropic distillation (ethanol/water, NRTL) by the rigorous simultaneous MESH method}
 \begin{tutnarrative}
-Ethanol/water (NRTL) distillation by the rigorous SIMULTANEOUS (MESH Newton) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
+Ethanol/water (NRTL) distillation by the SIMULTANEOUS (whole-column Newton, constant molar overflow) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
 
 Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, a SATURATED LIQUID -- said once, by the stream: `phase liquid;` at the feed's own bubble point under this case's NRTL, 354.42 K (the engine's bubbleT on this stream gives 354.4248 K; rounded DOWN so the feed's own equilibrium agrees with the pin). Until 2026-10-05 the stream said T = 363 K and the column said `feedQuality 1.0`: at 363 K this feed is a VAPOUR (V/F = 1 by the engine's own flash), so the case said two different things. The column priced a liquid, the energy report priced the vapour, and the plant boundary carried a 1149.69 kW residual -- the latent heat of the feed -- that this header used to describe as closing. The column now reads a feed by what it MEANS (DEV.md D1), so the contradiction refused, and the case was corrected to declare the saturated liquid it was designed around. A vapour feed at 363 K is NOT a drop-in alternative: with q = 0 this specification (R = 2.5, D = 25 kmol/h) leaves the stripping section without vapour, which the MESH reports as a non-positive flow. Column: 16 stages, feed at 8, R = 2.5, D = 25 kmol/h, method simultaneous.
 
@@ -1478,7 +1478,7 @@ E\_MV 0.50 0.70 0.90 0.99 0.999 1.000 x\_D 0.8802 0.9179 0.9421 0.9502 0.9509 0.
 
 Nothing is switched on at E\_MV = 1; the effective K collapses to K and the case reproduces column09 to the last bit.
 
-NOTE: the efficiency is folded into an effective K, with the vapour from the tray below lagged one outer pass -- the linear solve keeps its tridiagonal shape. At convergence the lag vanishes and the Murphree relation holds exactly. The MESH `simultaneous` method REFUSES the keyword rather than quietly returning ideal stages: there the relation would have to enter the residual and Jacobian.
+NOTE: the efficiency is folded into an effective K, with the vapour from the tray below lagged one outer pass -- the linear solve keeps its tridiagonal shape. At convergence the lag vanishes and the Murphree relation holds exactly. The `simultaneous` and `fullMESH` models carry the same relation inside their rows (the vapour eliminated from the reboiler upwards; see column27\_murphree\_fullMESH) and give this column's answer to eight figures.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -1749,7 +1749,7 @@ TWO CAVEATS THE RUN ANNOUNCES FOR ITSELF, repeated here so they are read before 
 
 10. METHOD -- Wang-Henke, and it is not a preference
 
-`model simultaneous` REFUSES a murphreeEfficiency other than 1: there the Murphree relation would have to enter the residual and the Jacobian, and it does not. The efficiency is implemented on the Wang-Henke path only, folded into an effective K with the vapour from the tray below lagged one outer pass, so this case is Wang-Henke because that is where the measured input is honoured. It costs iterations: the corpus's other columns converge in tens of outer passes, this one in several hundred, because 74 trays of a close-boiling pair is a long cascade. maxOuterIter is raised accordingly.
+On the Wang-Henke path the efficiency is folded into an effective K with the vapour from the tray below lagged one outer pass. (`model simultaneous` carries the same relation inside its rows since C538, but its Newton does not converge this 75-stage column from the default start, with or without the efficiency: measured 2026-11-29, exit 2 at E = 1 too.) So this case is Wang-Henke. It costs iterations: the corpus's other columns converge in tens of outer passes, this one in several hundred, because 74 trays of a close-boiling pair is a long cascade. maxOuterIter is raised accordingly.
 
 11. E\_MV = 1.191 IS A MEASURED INPUT, AND IT IS ABOVE 1
 
@@ -2351,7 +2351,98 @@ Pedagogical point: A SPECIFICATION CAN BE NEAR-SINGULAR, AND THE RUN NAMES IT. W
 \end{tutnarrative}
 
 \clearpage
-\tutentry{column25\_refused\_two\_liquids}{tutorials/steady/distillation/column25\_refused\_two\_liquids}
+\tutentry{column26\_butanol\_water\_decanter}{tutorials/steady/distillation/column26\_butanol\_water\_decanter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column26) at (0.0,-0.0) {\textbf{column26}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column26.west)+(-1.05,0.00)$) -- ($(column26.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column26.east)+(0,-0.17)$) -- ($(column26.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column26.east)+(0,0.17)$) -- ($(column26.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water + 1-butanol column with an overhead decanter on the heteroazeotrope (C538 B4)}
+\begin{tutnarrative}
+wet 1-butanol dried in ONE column whose overhead is the water + 1-butanol HETEROAZEOTROPE, split in a decanter (C538 B4). The classic arrangement: the butanol-rich layer is refluxed, the water-rich layer leaves; dry butanol is the bottoms.
+
+`condenser \{ type decanter; T 313.15 K; reflux organic; \}` cools the condensate to 313.15 K at the column-top pressure and splits it with the flash's own liquid-liquid kernel (one home). See README.md.
+
+\end{tutnarrative}
+\tutreadme{Wet 1-butanol (30 kmol/h water + 70 kmol/h 1-butanol, 100 kmol/h, 370 K, 1 atm) in a 10-stage column, model fullMESH;, feed on stage 5, distillate 28 kmol/h (no reflux ratio: the decanter fixes it). UNIQUAC liquid, ideal-gas vapour, the liquid-liquid fit of the water + 1-butanol pair (constant/parameters/UNIQUAC/, Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, Table 2).}
+\tutreadme{Water + 1-butanol is a heteroazeotrope: the overhead vapour condenses into two liquids. A total condenser that returns it as ONE liquid is refused (the condensate is tested like a stage liquid, see column29\_refused\_two\_liquids). The remedy is the decanter:}
+\tutreadme{The condensate (the vapour leaving stage 1) is cooled to 313.15 K at the column-top pressure and split by the same liquid-liquid kernel the flash uses (phaseSet LL: tangent-plane decision, Gibbs minimisation, equal-activity Newton polish). The butanol-rich layer is the reflux, the water-rich layer leaves as the distillate; the bottoms are dry butanol.}
+\tutreadme{The run prints the decanter block: both liquids, the fraction of the condensate that is each, which liquid refluxes, the distillate, and the liquid-liquid closure max .}
+\tutreadme{The whole butanol-rich layer returns as reflux and the whole water-rich layer is the distillate, so the decanter fixes the reflux and the column has one specification fewer: distillateRate alone. refluxRatio together with a decanter is refused by name. R is a result, R = w\_organic / w\_aqueous of the condensate's lever rule; R and the two layers are unknowns of the column's own Newton (iso-activity, lever and whole-layer-reflux rows, started on the heterogeneous branch). Here R = 1.28622858, the organic layer is 56.3 \% of the 64.01 kmol/h condensate, and the distillate is the aqueous layer itself (water 0.982562): one liquid at the binodal. The engine tests every published liquid, the distillate included, with the tangent-plane test and refuses a column that would print two liquids as one. reflux ( fOrg fAq ) (a share of each layer) is refused: it leaves a two-liquid distillate, which this column does not publish.}
+\tutreadme{The case ships model fullMESH;, the rigorous answer: the stage enthalpies are the model's own, so the reboiler duty closes the reboiler's envelope on the solver's stage traffic (900.334 kW against 900.334 kW). Under model simultaneous; (constant molar overflow seed of the same equations) the case also converges, but at R = 1.44657062 and a reboiler of 964.59 kW against an envelope of 898.15 kW (7 \% apart: the constant-overflow energy balance is not the stage enthalpy balance); the gate runs both. A condensate that is one liquid at the decanter temperature has nothing to decant and is refused by name. The condenser duty includes the subcooling to the decanter temperature, and the reflux enters the top tray at that temperature.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.02}
+\goldrow{stream}{bottoms}{T}{388.78909905}
+\goldrow{stream}{distillate}{F}{0.00777777777778}
+\goldrow{stream}{distillate}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column26}{B}{0.02}
+\goldrow{kpi}{column26}{D}{0.00777777777778}
+\goldrow{kpi}{column26}{Q\_condenser\_kW}{-869.314889634}
+\goldrow{kpi}{column26}{Q\_reboiler\_kW}{900.333701162}
+\goldrow{kpi}{column26}{Q\_reboiler\_ownEnvelope\_kW}{900.33370126}
+\goldrow{kpi}{column26}{R}{1.28622857737}
+\goldrow{kpi}{column26}{T\_bottom}{388.78909905}
+\goldrow{kpi}{column26}{T\_top}{370.787850816}
+\goldmore{38}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column27\_murphree\_fullMESH}{tutorials/steady/distillation/column27\_murphree\_fullMESH}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column27) at (0.0,-0.0) {\textbf{column27}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column27.west)+(-1.05,0.00)$) -- ($(column27.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column27.east)+(0,-0.17)$) -- ($(column27.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column27.east)+(0,0.17)$) -- ($(column27.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Murphree vapour efficiency 0.70 inside the full-MESH rows: 14 real trays and a reboiler (benzene/toluene; compare column06 and column11)}
+\begin{tutnarrative}
+WHAT IT IS. The benzene/toluene column of column06\_fullMESH with ONE line added: `murphreeEfficiency 0.70;`. Fourteen REAL trays and a reboiler, solved by the full MESH (component, total-mass and ENERGY balance on every stage, V\_j and L\_j unknowns), with the Murphree vapour efficiency inside the rows:
+
+y\_15 = K\_15 x\_15 (reboiler: equilibrium) y\_j = y\_\{j+1\} + E\_MV ( K\_j x\_j - y\_\{j+1\} ) (trays j = 14 ... 1)
+
+Stages count from the top; the condenser is total, so stage 1 is the top tray and the condenser above it is not a stage. Every balance reads this y\_j; the summation row keeps each tray's liquid at its bubble point.
+
+WHY. column11\_murphree declares the same efficiency on the bubble-point (Wang-Henke) method, which assumes constant molal overflow. A column whose stage flows must follow the latent heats, a decanter, or a stage with two liquids is solved by `simultaneous` / `fullMESH`; before this case those models refused the keyword, so a real tray could not be declared there.
+
+TARGET (this tree's engine, 2026-11-29; nothing measured stands behind it): E\_MV = 1.00 (column06) x\_D(benzene): see column06's own golden (x\_D\_LK) E\_MV = 0.70 (this case) x\_D(benzene) = 0.9459 Fourteen real trays do less than fourteen ideal ones. E\_MV is a DECLARED number (a correlation, a chart, plant data); the engine does not invent it.
+
+NUMERICS, said by the run. The vapour of a tray now depends on every stage below it, so the Jacobian is not block-tridiagonal: the Newton takes the dense finite-difference Jacobian.
+
+DATA. The case's own constant/ (the same public records as column06). Theory Guide: "Murphree efficiency in the MESH rows".
+
+\end{tutnarrative}
+\tutreadme{The benzene/toluene column of column06\_fullMESH with one line added: murphreeEfficiency 0.70;. nStages 15 now counts 14 real trays and the reboiler.}
+\tutreadme{Neither MESH Newton carries the vapour as an unknown; it is eliminated. With an efficiency the elimination is a recursion from the reboiler upwards (stages count from the top; total condenser, so stage 1 is the top tray):}
+\tutreadme{Every component and enthalpy balance reads this y\_j. The summation row sum\_i y\_j,i = 1 still puts each tray's liquid at its bubble point. Under a partial condenser stage 1 would be the condenser and stay at equilibrium too.}
+\tutreadme{$\ast$ x\_D(benzene): 0.9459 here against 0.9776 on ideal stages (column06). $\ast$ The run line [column] Murphree vapour efficiency E\_MV = 0.7 in the MESH rows: it names the trays, the equilibrium devices and the Jacobian used (dense finite differences: a tray's vapour depends on every stage below it). $\ast$ column11\_murphree: the same efficiency on the bubble-point method.}
+\tutreadme{One declared number for every tray and component. The efficiency computed from tray geometry (efficiency \{ model ...; \}) is on the bubble-point and total-reflux paths. Nothing measured stands behind this case: it is the witness of the equations, held by check\_murphree\_mesh against the bubble-point method at the same efficiency.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.286281678}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.353186624}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column27}{B}{0.0138888888889}
+\goldrow{kpi}{column27}{D}{0.0138888888889}
+\goldrow{kpi}{column27}{Q\_condenser\_kW}{-1313.78064614}
+\goldrow{kpi}{column27}{Q\_reboiler\_kW}{1328.81067558}
+\goldrow{kpi}{column27}{Q\_reboiler\_ownEnvelope\_kW}{1328.81067558}
+\goldrow{kpi}{column27}{R}{2}
+\goldrow{kpi}{column27}{T\_bottom}{381.286281678}
+\goldrow{kpi}{column27}{T\_top}{355.311091084}
+\goldmore{27}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column29\_refused\_two\_liquids}{tutorials/steady/distillation/column29\_refused\_two\_liquids}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
@@ -2372,44 +2463,83 @@ water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the u
 \tutreadme{The sweep skips a refusal marker, so bin/curate/check\_column\_liquid\_stability.py runs this case and asserts the message (stage, T, x, trial liquid, tm below -1e-3, the remedy), and cross-checks the refused stage against the liquid-liquid flash: two codes, one verdict.}
 
 \clearpage
-\tutentry{column26\_butanol\_water\_decanter}{tutorials/steady/distillation/column26\_butanol\_water\_decanter}
+\tutentry{column29b\_two\_liquid\_stages}{tutorials/steady/distillation/column29b\_two\_liquid\_stages}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column26) at (0.0,-0.0) {\textbf{column26}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column26.west)+(-1.05,0.00)$) -- ($(column26.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column26.east)+(0,-0.17)$) -- ($(column26.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column26.east)+(0,0.17)$) -- ($(column26.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Water + 1-butanol column with an overhead decanter on the heteroazeotrope (C538 B4)}
+\tutwhat{Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)}
 \begin{tutnarrative}
-wet 1-butanol dried in ONE column whose overhead is the water + 1-butanol HETEROAZEOTROPE, split in a decanter (C538 B4). The classic arrangement: the butanol-rich layer is refluxed, the water-rich layer leaves; dry butanol is the bottoms.
-
-`condenser \{ type decanter; T 313.15 K; reflux organic; \}` cools the condensate to 313.15 K at the column-top pressure and splits it with the flash's own liquid-liquid kernel (one home). See README.md.
+column29\_refused\_two\_liquids -- water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the upper stages the liquid sits inside the miscibility gap of the pair; the column solves one liquid per stage, so the run says which stage splits, at what T, x and tm, and stops at exit 1. Marker: .expect-nonconvergence; the message is asserted by bin/curate/check\_column\_liquid\_stability.py.
 
 \end{tutnarrative}
-\tutreadme{Wet 1-butanol (30 kmol/h water + 70 kmol/h 1-butanol, 100 kmol/h, 370 K, 1 atm) in a 10-stage column, model simultaneous;, feed on stage 5, distillate 28 kmol/h (no reflux ratio: the decanter fixes it). UNIQUAC liquid, ideal-gas vapour, the liquid-liquid fit of the water + 1-butanol pair (constant/parameters/UNIQUAC/, Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, Table 2).}
-\tutreadme{Water + 1-butanol is a heteroazeotrope: the overhead vapour condenses into two liquids. A total condenser that returns it as ONE liquid is refused (the condensate is tested like a stage liquid, see column25\_refused\_two\_liquids). The remedy is the decanter:}
-\tutreadme{The condensate (the vapour leaving stage 1) is cooled to 313.15 K at the column-top pressure and split by the same liquid-liquid kernel the flash uses (phaseSet LL: tangent-plane decision, Gibbs minimisation, equal-activity Newton polish). The butanol-rich layer is the reflux, the water-rich layer leaves as the distillate; the bottoms are dry butanol.}
-\tutreadme{The run prints the decanter block: both liquids, the fraction of the condensate that is each, which liquid refluxes, the distillate, and the liquid-liquid closure max .}
-\tutreadme{The whole butanol-rich layer returns as reflux and the whole water-rich layer is the distillate, so the decanter fixes the reflux and the column has one specification fewer: distillateRate alone. refluxRatio together with a decanter is refused by name. R is a result, R = w\_organic / w\_aqueous of the condensate's lever rule; the condensate is the column's own top vapour, so R is found by an outer iteration of the column (silent passes of the same equations, the last at the converged R; announced). Here R = 1.44657062 in 15 passes, the organic layer is 59.1 \% of the 68.50 kmol/h condensate, and the distillate is the aqueous layer itself (water 0.982562): one liquid at the binodal. The engine tests every published liquid, the distillate included, with the tangent-plane test and refuses a column that would print two liquids as one. reflux ( fOrg fAq ) (a share of each layer) is refused: it leaves a two-liquid distillate, which this column does not publish.}
-\tutreadme{Under model fullMESH; the same case also converges from the default seed (R = 1.28622858: its energy-consistent top vapour is richer in water); the gate runs both. A condensate that is one liquid at the decanter temperature has nothing to decant and is refused by name. The condenser duty includes the subcooling to the decanter temperature, and the reflux enters the top tray at that temperature.}
+\tutreadme{Water + 1-butanol (50/50, 100 kmol/h feed at 340 K, 1 atm) in a 15-stage column: feed on stage 8, R = 3, distillate 50 kmol/h, condenser \{ type partial; \}, liquidPhases two;, model fullMESH;, UNIQUAC liquid with an ideal-gas vapour. It is the converging twin of column29\_refused\_two\_liquids (same column, one liquid per stage, refused by name).}
+\tutreadme{The one-liquid profile seeds a tangent-plane test that puts 12 stages in the split set; each carries explicit liquid-II and lever-fraction unknowns and the equal-activity rows, converged by the Newton on the padded system (iso-activity 3e-10, lever rule 0, beta 0.51 to 0.92). Every split stage sits on the heteroazeotrope (367.75 K, vapour 0.811 water). A total condenser would leave a two-liquid condensate and stays refused.}
+\tutreadme{The case ships model fullMESH;, the rigorous answer: the reboiler duty (2493.47 kW) closes the reboiler's envelope on the solver's stage traffic (2493.47 kW). Under model simultaneous; (constant molar overflow seed of the same equations) the column also converges, but its reboiler is 2493.47 kW against an envelope of 2621.60 kW (5 \% apart); the gate runs both.}
+\tutreadme{The UNIQUAC pair is the case's own record in constant/parameters/UNIQUAC/: Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, doi 10.1016/j.fluid.2009.06.013, Table 2, p. 73.}
+\tutreadme{bin/curate/check\_column\_two\_liquid.py (both models, private copies) and bin/curate/check\_column\_analytic\_jacobian.py (the simultaneous assembler's Jacobian against finite differences, on a private copy pinned to simultaneous).}
 \begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.02}
-\goldrow{stream}{bottoms}{T}{388.789099052}
-\goldrow{stream}{distillate}{F}{0.00777777777778}
-\goldrow{stream}{distillate}{T}{313.15}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{380.170960133}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{367.746968905}
 \goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{370}
-\goldrow{kpi}{column26}{B}{0.02}
-\goldrow{kpi}{column26}{D}{0.00777777777778}
-\goldrow{kpi}{column26}{Q\_condenser\_kW}{-933.571825149}
-\goldrow{kpi}{column26}{Q\_reboiler\_kW}{964.590636672}
-\goldrow{kpi}{column26}{Q\_reboiler\_ownEnvelope\_kW}{898.148396245}
-\goldrow{kpi}{column26}{R}{1.44657061911}
-\goldrow{kpi}{column26}{T\_bottom}{388.789099052}
-\goldrow{kpi}{column26}{T\_top}{371.284813751}
-\goldmore{38}
+\goldrow{stream}{feed}{T}{340}
+\goldrow{kpi}{column25}{B}{0.0138888888889}
+\goldrow{kpi}{column25}{D}{0.0138888888889}
+\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1776.70667147}
+\goldrow{kpi}{column25}{Q\_reboiler\_kW}{2493.47226268}
+\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{2493.47226268}
+\goldrow{kpi}{column25}{R}{3}
+\goldrow{kpi}{column25}{T\_bottom}{380.170960133}
+\goldrow{kpi}{column25}{T\_top}{367.746968905}
+\goldmore{33}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column30\_fullmesh\_seed\_ladder}{tutorials/steady/distillation/column30\_fullmesh\_seed\_ladder}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column30) at (0.0,-0.0) {\textbf{column30}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column30.west)+(-1.05,0.00)$) -- ($(column30.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column30.east)+(0,-0.17)$) -- ($(column30.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column30.east)+(0,0.17)$) -- ($(column30.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A full-MESH column whose CMO seed phase climbs the retry ladder (toluene / n-hexadecane, D = 51)}
+\begin{tutnarrative}
+The column22 toluene / n-hexadecane split (20 stages, feed on 10, R = 3, 1 atm, 300 K liquid feed) with the distillate raised from 50 to 51 of the 100 kmol/h fed, solved by `model fullMESH;`. Past D = 50 (the feed's hexadecane share) the column changes branch: the rectifying section turns from pure toluene at 384 K into mostly hexadecane and hot.
+
+Pedagogical point: THE FULL MESH IS ONLY AS GOOD AS ITS SEED, AND ITS SEED IS THE CMO PHASE'S ANSWER. Under `model fullMESH;` the constant-molal overflow (CMO) column is solved first and the full MESH starts from it. Before C557 that CMO phase had no retry ladder: it stopped at its first attempt (80 iterations, |F| = 0.057, the D < 50 shape, far off on stages 2-17) and the full MESH started from that unconverged iterate, where Levenberg-Marquardt stalled (|F| = 0.16). The CMO phase now runs the SAME announced ladder as a `simultaneous` column (default seed, thermodynamic profile, pseudo-transient rungs 2 and 3), then hands its converged profile to the full MESH, which converges in 5 iterations. Read the `[solver]` lines: they name each rung.
+
+Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4769.1 kW, verified against the reboiler's own envelope on the solver's stage traffic (the gap is printed in the energy report). The full MESH's own flows follow the real latent heats, so the CMO duty (column22) is no longer the number to read.
+
+\end{tutnarrative}
+\tutreadme{column22 (toluene / n-hexadecane, 20 stages) with D = 51 kmol/h on model fullMESH.}
+\tutreadme{Before (C557 diagnosis). The CMO phase that seeds a full MESH had no retry ladder: three !fullMeshWord guards switched off the thermodynamic retry and the pseudo-transient rungs 2-3, and an explicit pseudoTransient \{\} was refused. The CMO stopped at its first attempt (80 iterations, = 5.7e-2, the D < 50 shape: 160 K off on stages 2-17) and the full MESH started from that unconverged iterate; Levenberg-Marquardt ended at = 0.163, NOT converged.}
+\tutreadme{After. The CMO phase runs the same announced ladder as a simultaneous column (default seed fails, thermodynamic retry fails, rung 2 fails, rung 3 converges in 517 steps) and seeds the full MESH, which converges in 5 iterations ( 4.7e-14). Reactive full-MESH columns are unchanged.}
+\tutreadme{Numbers. T\_top 438.74 K, Q\_reboiler 4769.146 kW; the reboiler's own envelope on the solver's stage traffic gives 4769.146 kW (gap -5.8e-7 kW).}
+\tutreadme{Held by bin/curate/check\_column\_diagnosis.py arm (f6) and the case's golden. Theory Guide sec:column-thermo-seed (seed ladder under fullMESH).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0136111111111}
+\goldrow{stream}{bottoms}{T}{559.653342123}
+\goldrow{stream}{distillate}{F}{0.0141666666667}
+\goldrow{stream}{distillate}{T}{384.470066375}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{300}
+\goldrow{kpi}{column30}{B}{0.0136111111111}
+\goldrow{kpi}{column30}{D}{0.0141666666667}
+\goldrow{kpi}{column30}{Q\_condenser\_kW}{-2456.85090749}
+\goldrow{kpi}{column30}{Q\_reboiler\_kW}{4769.14639473}
+\goldrow{kpi}{column30}{Q\_reboiler\_ownEnvelope\_kW}{4769.14639532}
+\goldrow{kpi}{column30}{R}{3}
+\goldrow{kpi}{column30}{T\_bottom}{559.653342123}
+\goldrow{kpi}{column30}{T\_top}{438.742214712}
+\goldmore{27}
 \end{tutgolden}
 
 \clearpage
@@ -7222,6 +7352,44 @@ liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the 
 \tutreadme{Its equal-activity Newton converged (residual 6e-16) but to a stationary point that is not an equilibrium: both liquids are TPD-unstable (tm -0.030). Only a stderr warning said so.}
 \tutreadme{After the minimisation the answer is verified: equal activities to 1e-6 in ln a, and the Michelsen tangent-plane test of each published liquid stable. When that fails the flash announces a restart, seeds the Gibbs minimisation and the equal-activity Newton from the negative-TPD trial compositions, and keeps the verified split of lowest Gibbs energy. If none verifies, the run is refused by name.}
 \tutreadme{Here the restart finds the lower two-liquid stationary split (benzene-rich .007 / .030 / .963, fraction 0.4125; water-rich .931 / .064 / .0048, G/RT -0.12236, the same as the independent code below), but its liquids are TPD-unstable too (tm -0.0131, trial .477 / .108 / .415): on this model a third liquid is favoured (three liquids, G/RT -0.12425). phaseSet LL cannot represent that, so the run says "LL flash did not reach equilibrium: ... a third liquid is favoured" and exits 2.}
+
+\clearpage
+\tutentry{vlle09\_ll\_organic\_binodal\_witness}{tutorials/steady/flash/vlle09\_ll\_organic\_binodal\_witness}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .0054/.02/.9746, just inside the organic side of the binodal (aqueous liquid 3.6e-5 of the feed): the witness that the equal-activity Newton solves for the minor liquid. See README.}
+\begin{tutnarrative}
+liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs, with the feed just inside the ORGANIC side of the binodal: the aqueous liquid is 3.6e-5 of the feed. WITNESS of the equal-activity Newton's choice of unknowns: it solves for the MINOR liquid and takes the major one from the balance. With the minor liquid eliminated instead this feed was refused ("no step reduces the residual"). Numbers and the check in the README.
+
+\end{tutnarrative}
+\tutreadme{Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water). The feed lies just inside the organic side of the binodal: almost all of it is the benzene-rich liquid.}
+\tutreadme{The stability test says the feed is unstable as one liquid (tm -4.58e-3). The split lowers G/RT by only 8.2e-8, below what the Nelder-Mead minimisation resolves (its best split is 3.0e-7 above the feed), so the flash takes the route from the incipient phase: K-values from the stability test's trial phase, Rachford-Rice, successive substitution, then the equal-activity Newton (2 iterations, residual 1e-15).}
+\tutreadme{The equal-activity Newton solves for the composition and fraction of ONE liquid and takes the other from the mass balance. The liquid taken from the balance is divided by its own fraction of the feed. When that liquid is the minor one (here 3.6e-5), a change of 1e-9 in the major liquid moves it by 3e-5, the Jacobian is nearly singular and the Newton stalls:}
+\tutreadme{The flash now always solves for the liquid with the smaller fraction (llSplit::polishEqualActivity, src/unitOperations/flash/LiquidLiquidSplit.H). The same answer comes from an independent numpy Newton on the same three pairs: minor fraction 3.592357e-5, the compositions of the table.}
+\tutreadme{The catalogue pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered as one liquid by the stability test's tolerance, which this case does not exercise.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{organicRich}{F}{0.0277767799008}
+\goldrow{stream}{organicRich}{T}{298.15}
+\goldrow{stream}{waterRich}{F}{9.9787693998e-07}
+\goldrow{stream}{waterRich}{T}{298.15}
+\goldrow{kpi}{decanter01}{F\_alpha}{9.9787693998e-07}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0277767799008}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101325}
+\goldrow{kpi}{decanter01}{T}{298.15}
+\goldrow{kpi}{decanter01}{betaFraction}{0.99996407643}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{1138.84735811}
+\goldmore{3}
+\end{tutgolden}
 
 \subsection{flowsheets}
 \grouptheory{flowsheets}

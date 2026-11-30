@@ -14,7 +14,7 @@ units
     {
         name        column26;
         type        distillationColumn;
-        model       simultaneous;
+        model       fullMESH;
         in          feed;
         outputs     ( distillate  bottoms );
 

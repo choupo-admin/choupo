@@ -766,8 +766,35 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
         }
         else
         {
-            auto J = fdJacobian(F, x, Fx, rule, opts.parallel);
-            jacEvals += 2 * long(x.size());
+            std::vector<sVector> J;
+            if (opts.denseJacobian)
+            {
+                //  the caller's ANALYTIC dense Jacobian; the first iteration
+                //  measures it against the dense finite differences
+                J.assign(x.size(), sVector(x.size(), 0.0));
+                opts.denseJacobian(x, J);
+                if (it == 0)
+                {
+                    const auto Jd = fdJacobian(F, x, Fx, rule, opts.parallel);
+                    jacEvals += 2 * long(x.size());
+                    scalar mis = 0.0;
+                    for (std::size_t i = 0; i < x.size(); ++i)
+                    {
+                        scalar rowMax = 0.0;
+                        for (std::size_t j = 0; j < x.size(); ++j)
+                            rowMax = std::max(rowMax, std::abs(Jd[i][j]));
+                        if (!(rowMax > 0.0)) continue;
+                        for (std::size_t j = 0; j < x.size(); ++j)
+                            mis = std::max(mis, std::abs(J[i][j] - Jd[i][j]) / rowMax);
+                    }
+                    mismatch = mis;
+                }
+            }
+            else
+            {
+                J = fdJacobian(F, x, Fx, rule, opts.parallel);
+                jacEvals += 2 * long(x.size());
+            }
             try { dx = gaussSolve(J, minusFx); }
             catch (const std::exception& e)
             {
@@ -777,7 +804,7 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                 return finish({x, Fx, normF, it, false, offBand, jacEvals,
                         announceStop(std::string("the dense linear solve of"
                             " the Newton step failed (") + e.what() + ")",
-                            it, normF)});
+                            it, normF), mismatch});
             }
             if (armijo) Jkeep = std::move(J);
         }

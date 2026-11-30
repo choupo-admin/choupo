@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the NRTL model's ANALYTIC d ln gamma / dx and d ln gamma / dT are right.
+"""Gate: the NRTL and UNIQUAC models' ANALYTIC d ln gamma / dx and d ln gamma / dT are right.
 
     bin/curate/check_activity_derivatives.py
 
@@ -20,7 +20,9 @@ mkdtemp, run from the repository root so the catalogue pairs resolve):
     (ethanol-water), a ternary (ethanol-benzene-water), a five-component
     catalogue system (methanol, ethanol, acetone, benzene, water; 7 of its 10 pairs are catalogue records,
     the other 3 are announced ideal defaults) and a
-    five-component system with RANDOM inline pair parameters (fully non-ideal) --
+    five-component system with RANDOM inline pair parameters (fully non-ideal), and UNIQUAC
+    (the model of the two-liquid and decanter columns, whose analytic MESH Jacobian reads these
+    derivatives) with RANDOM r, q and the full a + b T + c T^2 pair form, two and five components --
     analytic M_ik = N d ln gamma_i/d n_k (mole-number form: valid for every model, homogeneous in x
     or not) against a 4th-order central difference of ln gamma perturbing the mole numbers, every entry,
     relative error (entry-wise, floor 1e-2) < 1e-6;
@@ -45,6 +47,8 @@ SYSTEMS = [
     ("ternary", ["ethanol", "benzene", "water"]),
     ("five-catalogue", ["methanol", "ethanol", "acetone", "benzene", "water"]),
     ("five-random", ["--random", "5"]),
+    ("uniquac-binary-random", ["--uniquac", "2"]),
+    ("uniquac-five-random", ["--uniquac", "5"]),
 ]
 LIMITS = {"dx_rel": 1e-6, "dT_rel": 1e-6, "default_vs_analytic": 1e-4, "euler": 1e-10, "gibbsDuhem": 1e-10, "symmetry": 1e-10}
 
@@ -88,7 +92,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_derivatives", failures,
-                           "NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
+                           "NRTL and UNIQUAC analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
                            "Gibbs-Duhem + Euler to 1e-10 (" + "; ".join(lines) + ")")
 
 

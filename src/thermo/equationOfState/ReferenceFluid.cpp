@@ -288,9 +288,12 @@ scalar ReferenceFluid::density(scalar T, scalar p, std::string* branch) const
     if (T < Tc_ && T >= Ttriple_)
     {
         // on a subcritical isotherm the stable branch is the one the
-        // saturation pressure names (equal-g is the definition of psat)
-        const Saturation sat = saturation(T);
-        const bool liquid = p >= sat.psat;
+        // saturation pressure names (equal-g is the definition of psat).
+        // The side is read off the two branch roots' g where that decides
+        // it, and off the converged psat only within 1e-9 R T of the line
+        // (sideOfSaturation): the same branch, without the Maxwell solve.
+        const int side = sideOfSaturation(T, p);
+        const bool liquid = side != 0 ? side > 0 : p >= saturation(T).psat;
         if (branch) *branch = liquid ? "liquid" : "vapour";
         return densityOnBranch(T, p, liquid);
     }
@@ -358,46 +361,114 @@ scalar ReferenceFluid::branchRoot(scalar T, scalar p, bool liquid,
 // ===========================================================================
 //  The spinodals of a subcritical isotherm: the first maximum of p on the
 //  vapour side (dV) and the last minimum before the liquid branch (dL).
+//
+//  THE FULL SCAN (`scanSpinodals` over the whole grid) reads dp/ddelta on a
+//  fixed grid in delta over (0, 4]: the loop of a subcritical isotherm of
+//  every fluid lies between the gas and ~3x the critical density.  dV = the
+//  FIRST maximum (the vapour branch rises from delta = 0 to it).  dL = the
+//  LAST minimum: the liquid branch rises from it to the top of the scan.
+//  Between the two a multiparameter equation is free to oscillate wildly
+//  (IAPWS-95 at 275 K swings through +-1e25 Pa there: terms with tau^50 are
+//  fitted to the stable region and say nothing about the unstable one), so
+//  nothing between them is read.  The grid: log-spaced from delta = 1e-10 to
+//  0.05 (a cold isotherm's vapour spinodal sits at a tiny density), linear
+//  from 0.05 to 4.
+//
+//  THE BOUNDED SCAN (C545, 2026-11-29).  The full scan is 1201 evaluations
+//  of dp/ddelta per new temperature, and a column's hydraulics asks a new
+//  temperature per tray per pass.  When the cache already holds an isotherm
+//  below T and one above it, no more than `spinodalNeighbourSpan` apart, the
+//  scan at T reads only the grid cells between those two neighbours'
+//  crossings, two cells wider on each side.  The cells are THE SAME grid
+//  nodes and the bisection starts from the same two nodes, so the answer is
+//  the full scan's to the last bit whenever the full scan's crossing lies in
+//  that window.  Three guards send an isotherm to the full scan instead:
+//    * the two neighbours' crossings are more than `spinodalNeighbourReach`
+//      cells apart on either side.  A multiparameter equation can GROW a new
+//      maximum or minimum outside the old loop, and the scan's first
+//      maximum / last minimum then JUMPS: nitrogen (Span 2000) from
+//      delta_V = 0.924 to 0.482 between 115.75 and 116 K, and from
+//      delta_L = 1.200 to 1.449 between 120.25 and 120.5 K.  A jump shows
+//      as two neighbours far apart, and so does the fast motion of the last
+//      kelvins below T_c;
+//    * the slope is not positive at the bottom of the vapour window or at
+//      the top of the liquid one;
+//    * a window holds no crossing.
+//  What the guards cannot see is an extremum born AND gone again between two
+//  isotherms less than the span apart, outside the window; that is the
+//  stated assumption, measured on every shipped equation (Theory Guide,
+//  sec:helmholtz-eos-roots).
+//  A SWEEP IN ONE DIRECTION (a column's trays, top to bottom) never finds a
+//  neighbour ahead of it.  So when T has a neighbour within the span on ONE
+//  side only, the full scan this isotherm was going to cost is spent on the
+//  isotherm one span beyond that neighbour instead -- an anchor -- and T,
+//  now between the two, takes the bounded scan: the same one full scan, and
+//  every later temperature of the sweep inside that kelvin is bounded.  A
+//  temperature with no neighbour within the span on either side (a case
+//  that asks a handful of isotherms) is scanned in full, as before.  The
+//  ROUTE therefore depends on what was asked earlier; the VALUE, being the
+//  full scan's on every route, does not.
 // ===========================================================================
-void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
+namespace
 {
-    // a pure function of T: cached (a flowsheet asks the same isotherm many times)
-    const auto hit = spinCache_.find(T);
-    if (hit != spinCache_.end()) { dV = hit->second.first; dL = hit->second.second; return; }
-    // A scan in delta over (0, 4]: the loop of a subcritical isotherm of
-    // every fluid lies between the gas and ~3x the critical density.
-    // dV = the FIRST maximum (the vapour branch rises from delta = 0 to it).
-    // dL = the LAST minimum: the liquid branch rises from it to the top of
-    // the scan.  Between the two a multiparameter equation is free to
-    // oscillate wildly (IAPWS-95 at 275 K swings through +-1e25 Pa there:
-    // terms with tau^50 are fitted to the stable region and say nothing
-    // about the unstable one), so nothing between them is read.
-    // The grid: log-spaced from delta = 1e-10 to 0.05 (a cold isotherm's
-    // vapour spinodal sits at a tiny density), linear from 0.05 to 4.
-    std::vector<scalar> grid;
-    for (int i = 0; i < 200; ++i)
-        grid.push_back(1.0e-10 * std::pow(0.05 / 1.0e-10, scalar(i) / 200));
-    for (int i = 0; i <= 1000; ++i)
-        grid.push_back(0.05 + (4.0 - 0.05) * scalar(i) / 1000);
-    auto slope = [&](scalar d) { return dpdDelta(T, d); };
-    std::vector<std::pair<scalar, scalar>> downs, ups;   // bracketing nodes
-    scalar prevS = slope(grid[0]);
-    for (std::size_t i = 1; i < grid.size(); ++i)
+constexpr scalar spinodalNeighbourSpan = 1.0;   // K, between the two neighbours
+constexpr int    spinodalWindowMargin = 2;      // grid cells, each side
+constexpr int    spinodalNeighbourReach = 8;    // grid cells between neighbours
+
+const std::vector<scalar>& spinodalGrid()
+{
+    static const std::vector<scalar> grid = []
     {
-        const scalar s = slope(grid[i]);
-        if (prevS > 0.0 && s <= 0.0) downs.emplace_back(grid[i - 1], grid[i]);
-        if (prevS <= 0.0 && s > 0.0) ups.emplace_back(grid[i - 1], grid[i]);
-        prevS = s;
+        std::vector<scalar> g;
+        for (int i = 0; i < 200; ++i)
+            g.push_back(1.0e-10 * std::pow(0.05 / 1.0e-10, scalar(i) / 200));
+        for (int i = 0; i <= 1000; ++i)
+            g.push_back(0.05 + (4.0 - 0.05) * scalar(i) / 1000);
+        return g;
+    }();
+    return grid;
+}
+} // namespace
+
+//  One scan of dp/ddelta over the grid nodes [vLo, vHi] for the first
+//  maximum and [lLo, lHi] for the last minimum (the full scan passes the
+//  whole grid for both, in one pass).  false: no loop resolved there.
+bool ReferenceFluid::scanSpinodals(scalar T, int vLo, int vHi, int lLo, int lHi,
+                                   Spinodal& out) const
+{
+    const std::vector<scalar>& grid = spinodalGrid();
+    auto slope = [&](scalar d) { return dpdDelta(T, d); };
+    int iDown = -1, iUp = -1;       // the UPPER node of the bracketing cell
+    const bool onePass = vLo == lLo && vHi == lHi;
+    {
+        scalar prevS = slope(grid[vLo]);
+        // a bounded window must begin on the rising vapour branch
+        if (vLo > 0 && !(prevS > 0.0)) return false;
+        for (int i = vLo + 1; i <= vHi; ++i)
+        {
+            const scalar s = slope(grid[i]);
+            if (prevS > 0.0 && s <= 0.0 && iDown < 0)
+            {
+                iDown = i;
+                if (!onePass) break;
+            }
+            if (onePass && prevS <= 0.0 && s > 0.0) iUp = i;
+            prevS = s;
+        }
     }
-    const bool haveDown = !downs.empty();
-    std::pair<scalar, scalar> upBracket { -1.0, -1.0 };
-    if (haveDown && !ups.empty() && ups.back().first > downs.front().first)
-        upBracket = ups.back();
-    if (!haveDown || upBracket.first < 0.0)
-        throw std::runtime_error("reference equation " + equation_
-            + ": no van der Waals loop resolved on the isotherm T = " + g9(T)
-            + " K (T_c = " + g9(Tc_) + " K) -- too close to the critical "
-              "point for the spinodal scan");
+    if (!onePass)
+    {
+        scalar prevS = slope(grid[lLo]);
+        for (int i = lLo + 1; i <= lHi; ++i)
+        {
+            const scalar s = slope(grid[i]);
+            if (prevS <= 0.0 && s > 0.0) iUp = i;
+            prevS = s;
+        }
+        // a bounded window must end on the rising liquid branch
+        if (!(prevS > 0.0)) return false;
+    }
+    if (iDown < 0 || iUp < 0 || !(grid[iUp - 1] > grid[iDown - 1])) return false;
     // refine each crossing of dp/ddelta = 0 by bisection
     auto refine = [&](scalar a, scalar b)
     {
@@ -409,14 +480,143 @@ void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
         }
         return 0.5 * (a + b);
     };
-    dV = refine(downs.front().first, downs.front().second);
-    dL = refine(upBracket.first, upBracket.second);
+    out.dV = refine(grid[iDown - 1], grid[iDown]);
+    out.dL = refine(grid[iUp - 1], grid[iUp]);
     // the vapour branch ends a hair BELOW the maximum, the liquid one starts
     // a hair ABOVE the minimum (both monotone strictly inside)
-    dV *= (1.0 - 1.0e-12);
-    dL *= (1.0 + 1.0e-12);
-    if (spinCache_.size() > 4096) spinCache_.clear();
-    spinCache_.emplace(T, std::make_pair(dV, dL));
+    out.dV *= (1.0 - 1.0e-12);
+    out.dL *= (1.0 + 1.0e-12);
+    out.iDown = iDown;
+    out.iUp = iUp;
+    return true;
+}
+
+//  The spinodals at T with their grid cells; cached (a pure function of T).
+//  `fullScan` forces the whole-grid scan and bypasses the cache (the audit);
+//  `bounded` (out, optional) says the bounded scan answered.
+bool ReferenceFluid::spinodalCells(scalar T, Spinodal& out, bool fullScan,
+                                   bool* bounded) const
+{
+    if (bounded) *bounded = false;
+    const int top = int(spinodalGrid().size()) - 1;
+    if (fullScan) return scanSpinodals(T, 0, top, 0, top, out);
+
+    //  the cached isotherms next to T: (found, temperature, cells)
+    Spinodal a, b;
+    scalar Ta = 0.0, Tb = 0.0;
+    bool haveA = false, haveB = false;
+    auto neighbours = [&]() -> bool         // true: T itself is cached
+    {
+        std::shared_lock<std::shared_mutex> lk(cacheMutex_);
+        const auto above = spinCache_.lower_bound(T);
+        if (above != spinCache_.end() && above->first == T)
+        {
+            out = above->second;
+            return true;
+        }
+        haveB = above != spinCache_.end();
+        if (haveB) { Tb = above->first; b = above->second; }
+        haveA = above != spinCache_.begin();
+        if (haveA) { const auto below = std::prev(above); Ta = below->first; a = below->second; }
+        return false;
+    };
+    auto keep = [&](scalar Tk, const Spinodal& s)
+    {
+        std::unique_lock<std::shared_mutex> lk(cacheMutex_);
+        if (spinCache_.size() > 4096) spinCache_.clear();
+        spinCache_.emplace(Tk, s);
+    };
+    if (neighbours()) return true;
+
+    const bool nearA = haveA && T - Ta <= spinodalNeighbourSpan;
+    const bool nearB = haveB && Tb - T <= spinodalNeighbourSpan;
+    bool bracketed = haveA && haveB && Tb - Ta <= spinodalNeighbourSpan;
+    if (!bracketed && nearA != nearB)
+    {
+        //  a neighbour on one side only: the anchor one span beyond it
+        const scalar Tk = nearA ? Ta + spinodalNeighbourSpan : Tb - spinodalNeighbourSpan;
+        Spinodal k;
+        if (Tk > 0.0 && Tk < Tc_ && Tk != T && scanSpinodals(Tk, 0, top, 0, top, k))
+        {
+            keep(Tk, k);
+            if (nearA) { Tb = Tk; b = k; } else { Ta = Tk; a = k; }
+            bracketed = true;
+        }
+    }
+    bool ok = false;
+    if (bracketed
+        && std::abs(a.iDown - b.iDown) <= spinodalNeighbourReach
+        && std::abs(a.iUp - b.iUp) <= spinodalNeighbourReach)
+    {
+        const int m = spinodalWindowMargin;
+        ok = scanSpinodals(T,
+                std::max(0, std::min(a.iDown, b.iDown) - 1 - m),
+                std::min(top, std::max(a.iDown, b.iDown) + m),
+                std::max(0, std::min(a.iUp, b.iUp) - 1 - m),
+                std::min(top, std::max(a.iUp, b.iUp) + m), out);
+        if (ok && bounded) *bounded = true;
+    }
+    if (!ok) ok = scanSpinodals(T, 0, top, 0, top, out);
+    if (ok) keep(T, out);
+    return ok;
+}
+
+void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
+{
+    Spinodal s;
+    if (!spinodalCells(T, s, false))
+        throw std::runtime_error("reference equation " + equation_
+            + ": no van der Waals loop resolved on the isotherm T = " + g9(T)
+            + " K (T_c = " + g9(Tc_) + " K) -- too close to the critical "
+              "point for the spinodal scan");
+    dV = s.dV; dL = s.dL;
+}
+
+bool ReferenceFluid::spinodalDensities(scalar T, scalar& dV, scalar& dL,
+                                       bool fullScan, bool* bounded) const
+{
+    Spinodal s;
+    if (!spinodalCells(T, s, fullScan, bounded)) return false;
+    dV = s.dV; dL = s.dL;
+    return true;
+}
+
+// ===========================================================================
+//  Which side of the saturation line (T, p) is on, WITHOUT the Maxwell
+//  solve (C545): +1 the liquid is the stable phase (p > psat), -1 the
+//  vapour (p < psat), 0 undecided -- within 1e-9 R T of equal g (or, when
+//  the saturation at T is already solved, within 1e-9 of psat), where only
+//  the caller's own comparison with the converged psat may answer.  Above the vapour spinodal pressure only
+//  the liquid exists; below the liquid one only the vapour; between them
+//  g_L - g_V falls monotonically with p (Gibbs-Duhem: 1/rho_L - 1/rho_V < 0)
+//  and is zero at psat, so its sign at p IS the side.  The saturation's own
+//  convergence is 1e-15 R T: a decided answer here cannot differ from the
+//  comparison with the converged psat.
+// ===========================================================================
+int ReferenceFluid::sideOfSaturation(scalar T, scalar p) const
+{
+    if (!(T >= Ttriple_ && T < Tc_)) return 0;
+    {
+        std::shared_lock<std::shared_mutex> lk(cacheMutex_);
+        const auto hit = satCache_.find(T);
+        if (hit != satCache_.end())
+        {
+            const scalar ps = hit->second.psat;
+            if (!(std::fabs(p - ps) > 1.0e-9 * ps)) return 0;
+            return p > ps ? 1 : -1;
+        }
+    }
+    scalar dV = 0.0, dL = 0.0;
+    spinodals(T, dV, dL);
+    const scalar pTop = pressure(T, dV), pBot = pressure(T, dL);
+    if (!(pTop > pBot)) return 0;
+    if (p > pTop) return 1;
+    if (p < pBot || !(p > 0.0)) return -1;
+    const scalar gL = at(T, branchRoot(T, p, true,  dV, dL)).g;
+    const scalar gV = at(T, branchRoot(T, p, false, dV, dL)).g;
+    const scalar dg = gL - gV;
+    if (!(std::fabs(dg) > 1.0e-9 * R_ * T)) return 0;
+    return dg < 0.0 ? 1 : -1;
 }
 
 // ===========================================================================
@@ -424,8 +624,11 @@ void ReferenceFluid::spinodals(scalar T, scalar& dV, scalar& dL) const
 // ===========================================================================
 Saturation ReferenceFluid::saturation(scalar T) const
 {
-    const auto hit = satCache_.find(T);
-    if (hit != satCache_.end()) return hit->second;
+    {
+        std::shared_lock<std::shared_mutex> lk(cacheMutex_);
+        const auto hit = satCache_.find(T);
+        if (hit != satCache_.end()) return hit->second;
+    }
 
     if (T == Tc_)
     {
@@ -473,6 +676,7 @@ Saturation ReferenceFluid::saturation(scalar T) const
         {
             out.psat = p; out.rhoL = rL; out.rhoV = rV;
             out.liquid = L; out.vapour = V;
+            std::unique_lock<std::shared_mutex> lk(cacheMutex_);
             if (satCache_.size() > 4096) satCache_.clear();
             satCache_.emplace(T, out);
             return out;

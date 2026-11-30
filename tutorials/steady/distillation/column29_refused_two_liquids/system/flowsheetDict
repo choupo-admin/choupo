@@ -1,0 +1,31 @@
+/*---------------------------------------------------------------------------*\
+  column29_refused_two_liquids -- water + 1-butanol on a 15-stage column,
+  REFUSED BY NAME (C538 slice A).  On the upper stages the liquid sits inside
+  the miscibility gap of the pair; the column solves one liquid per stage, so
+  the run says which stage splits, at what T, x and tm, and stops at exit 1.
+  Marker: .expect-nonconvergence; the message is asserted by
+  bin/curate/check_column_liquid_stability.py.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column25;
+        type        distillationColumn;
+        model       simultaneous;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    3.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

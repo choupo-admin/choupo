@@ -7,7 +7,7 @@ THE DEFECT IT NAMES (rule 4e-4): a column published ONE liquid on a stage
 whose liquid the package's own liquid-liquid test splits -- K-values,
 temperatures and duties of a liquid that cannot exist, at exit 0.
 
-`column25_refused_two_liquids` (water + 1-butanol) is marked
+`column29_refused_two_liquids` (water + 1-butanol) is marked
 `.expect-nonconvergence`, which makes `bin/runTests` SKIP it, so this gate
 RUNS it and asserts the refusal:
 
@@ -38,7 +38,7 @@ import gatekit  # noqa: E402  (the ONE probe-copy home, C421)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOLVE = ROOT / "choupoSolve"
-REFUSED = ROOT / "tutorials/steady/distillation/column25_refused_two_liquids"
+REFUSED = ROOT / "tutorials/steady/distillation/column29_refused_two_liquids"
 STABLE = ROOT / "tutorials/steady/distillation/column01_benzene_toluene"
 bad = []
 
@@ -161,11 +161,11 @@ def variant(edit):
         return gatekit.run(SOLVE, dst, timeout=600)
 
 
-rcf, outf = variant(lambda t: t.replace("model       simultaneous;", "model       fullMESH;"))
+rcf, outf = variant(lambda t: t.replace("model       fullMESH;", "model       simultaneous;"))
 if rcf != 0:
-    bad.append(f"{DEC.name} under fullMESH: exited {rcf} -- the decanter must solve under both models")
+    bad.append(f"{DEC.name} under simultaneous: exited {rcf} -- the decanter must solve under both models")
 else:
-    decanter_checks(DEC.name + " (fullMESH)", outf)
+    decanter_checks(DEC.name + " (simultaneous)", outf)
 rcr, outr = variant(lambda t: t.replace("distillateRate", "refluxRatio 1.5;\n            distillateRate"))
 if rcr == 0 or "RESULT" not in outr:
     bad.append("column26 with refluxRatio: a whole-layer decanter fixes the reflux, so refluxRatio must be refused by name")

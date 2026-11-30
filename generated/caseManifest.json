@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1991,
+  "cases": 1995,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26248,7 +26248,42 @@
    "roles": [],
    "hasGolden": false
   },
-  "tutorials/steady/distillation/column25_refused_two_liquids": {
+  "tutorials/steady/distillation/column26_butanol_water_decanter": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column27_murphree_fullMESH": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column29_refused_two_liquids": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
@@ -26267,19 +26302,35 @@
    ],
    "hasGolden": false
   },
-  "tutorials/steady/distillation/column26_butanol_water_decanter": {
+  "tutorials/steady/distillation/column29b_two_liquid_stages": {
    "application": "choupoSolve",
    "unitTypes": [
-    "decanter",
     "distillationColumn"
    ],
    "unitModels": [
-    "simultaneous"
+    "fullMESH"
    ],
    "thermo": {
-    "formulation": "gammaGamma",
+    "formulation": "gammaPhi",
     "activityModels": [
      "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column30_fullmesh_seed_ladder": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
     ]
    },
    "roles": [],
@@ -28079,6 +28130,20 @@
     "expectedFail"
    ],
    "hasGolden": false
+  },
+  "tutorials/steady/flash/vlle09_ll_organic_binodal_witness": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
   },
   "tutorials/steady/flowsheets/acetone03_luyben_reaction_section": {
    "application": "choupoSolve",
@@ -33526,8 +33591,11 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
-    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column29_refused_two_liquids",
+    "tutorials/steady/distillation/column29b_two_liquid_stages",
+    "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33644,6 +33712,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -34186,8 +34255,11 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
-    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column29_refused_two_liquids",
+    "tutorials/steady/distillation/column29b_two_liquid_stages",
+    "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -34467,6 +34539,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -35691,6 +35764,7 @@
     "tutorials/steady/flash/vlle06_benzene_water_ll_298",
     "tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope",
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
@@ -35761,8 +35835,9 @@
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
-    "tutorials/steady/distillation/column25_refused_two_liquids",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column29_refused_two_liquids",
+    "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/vlle01_waterButanol",
@@ -37250,6 +37325,8 @@
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
+    "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

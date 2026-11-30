@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column27_murphree_fullMESH -- the figure the case's own question needs.
+
+  The lesson: with a Murphree efficiency below 1 the vapour leaving a tray is NOT the
+  equilibrium vapour of its liquid; it sits between the vapour that rose into the tray
+  and that equilibrium.  The plot: benzene in the liquid on each stage and in the vapour
+  leaving it, and the stage temperature.
+
+  This declares how the run is DRAWN, over what the run already publishes; it computes
+  nothing and changes no number.  Grammar: docs/design/a-post-processing-dictionary.md.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    composition_by_stage;
+        type    profile;
+        title   "Full MESH at E_MV = 0.70: benzene by stage";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "benzene mole fraction"; unit "-"; scale linear; }
+        note    "Stage 1 is the top tray; stage 15 is the reboiler; the marker is the feed stage (8). Read it: the vapour leaving a tray is the published y_j of the Murphree rows, 70 % of the way from the vapour that rose into the tray to the equilibrium vapour of its liquid; the staircase is shorter than column06, the same column on ideal stages.";
+        series
+        (
+            { name x_benzene; label "liquid on the stage"; unitOp column27; table profile; x stage; y x_benzene; style linesMarkers; }
+            { name y_benzene; label "vapour leaving the stage"; unitOp column27; table profile; x stage; y y_benzene; style linesMarkers; }
+            { name x_benzene_8; label "feed stage (8)"; unitOp column27; table profile; select { stage 8; } x stage; y x_benzene; style markers; }
+        );
+    }
+    {
+        name    temperature_by_stage;
+        type    profile;
+        title   "Full MESH at E_MV = 0.70: temperature by stage";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "stage temperature"; unit "K"; scale linear; }
+        note    "Stage 1 is the top; the last stage is the reboiler; the marker is the feed stage (8). Read it: the temperature rises from the benzene boiling point at the top to the toluene-rich bottom, steepest where the composition changes fastest.";
+        series
+        (
+            { name T; label "stage temperature"; unitOp column27; table profile; x stage; y T; style linesMarkers; }
+            { name T_8; label "feed stage (8)"; unitOp column27; table profile; select { stage 8; } x stage; y T; style markers; }
+        );
+    }
+);

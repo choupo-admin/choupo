@@ -201,6 +201,16 @@ struct NDOptions
     // state).  The recycle / flowsheet Newton mutates unit state -> leave false.
     bool      parallel         = false;
     BlockTri  blockTri;        // declared structure; see above
+    //- AN ANALYTIC DENSE JACOBIAN, for a system the block-tridiagonal path
+    //  does not take (unknowns beyond the blocks: a column whose decanter's
+    //  rows and unknowns ride at the tail).  When set and the dense path is
+    //  the one in force, J[row][col] is the caller's, assembled with no
+    //  residual evaluation; the FIRST iteration still builds the dense
+    //  finite-difference Jacobian and measures the caller's against it, each
+    //  entry relative to the largest |J| of its row
+    //  (NDResult::analyticMismatch, announced by the caller: a number, not a
+    //  refusal, as with BlockTri::jacobian).  Unset, nothing changes.
+    std::function<void(const sVector&, std::vector<sVector>&)> denseJacobian = nullptr;
     std::function<void(const NDTrace&)> onIter;
 
     //  ---- The globalisation contract (C245).  Every field below is EMPTY

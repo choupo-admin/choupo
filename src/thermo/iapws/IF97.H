@@ -132,6 +132,9 @@ enum class Root { Auto, Liquid, Vapour };
 // --- Region 4: the saturation line (explicit quadratic, release eq. 30/31) -
 // psat(T) [Pa], valid 273.15 K <= T <= 647.096 K.  Throws outside.
 double psat(double T);
+// d ln psat / dT [1/K]: the closed derivative of the same region-4 equation
+// (chain rule through theta(T) and the quadratic root).  Same window.
+double dlnpsat_dT(double T);
 // Tsat(p) [K], valid 611.213 Pa <= p <= 22.064 MPa.  Throws outside.
 double Tsat(double p);
 

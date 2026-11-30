@@ -54,6 +54,36 @@ std::string fmtX(const sVector& v, const ThermoPackage& th)
 }
 }
 
+std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_bar,
+                                                    const std::vector<scalar>& T,
+                                                    const std::vector<sVector>& x)
+{
+    const std::size_t N = x.size();
+    constexpr scalar tmTol = -1.0e-3;
+    std::vector<solver::StabilityResult> res(N);
+    for (std::size_t j = 0; j < N; ++j)
+    {
+        solver::StabilityStarts st;
+        st.binaryMidpoints = true;
+        if (j > 0)     st.compositions.push_back(x[j - 1]);
+        if (j + 1 < N) st.compositions.push_back(x[j + 1]);
+        res[j] = solver::michelsenTPD(ph, T[j], P_bar, x[j], tmTol, 100, 1.0e-6, st);
+    }
+    //  A stage that is unstable gives its trial composition to the stages
+    //  whose own starts missed it (the gap may open far from every vertex).
+    for (std::size_t j = 0; j < N; ++j)
+        if (res[j].unstable && !res[j].trialY.empty())
+            for (std::size_t k = 0; k < N; ++k)
+            {
+                if (k == j || res[k].unstable) continue;
+                solver::StabilityStarts st;
+                st.compositions.push_back(res[j].trialY);
+                const auto r = solver::michelsenTPD(ph, T[k], P_bar, x[k], tmTol, 100, 1.0e-6, st);
+                if (r.tmMin < res[k].tmMin) res[k] = r;
+            }
+    return res;
+}
+
 int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
           UnitProfile& profile, std::map<std::string, scalar>& kpis)
 {
@@ -109,39 +139,43 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
 
     constexpr scalar tmTol = -1.0e-3;
     std::vector<scalar> tpd(N, 0.0);
-    std::vector<solver::StabilityResult> res(N);
+    std::vector<solver::StabilityResult> res;
     try
     {
-        for (std::size_t j = 0; j < N; ++j)
+        //  A column that carried two liquids on a stage (`liquidPhases two;`) publishes beta, xI_<c>
+        //  and xII_<c>: the liquids that EXIST there are the two, so the overall x of such a stage
+        //  is not tested (it is the mixture of a split) and each published liquid is.
+        const auto itB = profile.columns.find("beta");
+        std::vector<sVector> xt = x;
+        if (itB != profile.columns.end() && itB->second.size() == N)
+            for (std::size_t j = 0; j < N; ++j)
+                if (itB->second[j] > 0.0) xt[j] = sVector();     // replaced below
+        std::vector<std::size_t> splitStages;
+        for (std::size_t j = 0; j < N; ++j) if (xt[j].empty()) { xt[j] = x[j]; splitStages.push_back(j); }
+        res = stageStability(ph, P_bar, itT->second, xt);
+        for (std::size_t j : splitStages)
         {
-            solver::StabilityStarts st;
-            st.binaryMidpoints = true;
-            if (j > 0)     st.compositions.push_back(x[j - 1]);
-            if (j + 1 < N) st.compositions.push_back(x[j + 1]);
-            res[j] = solver::michelsenTPD(ph, itT->second[j], P_bar, x[j], tmTol,
-                                          100, 1.0e-6, st);
-            tpd[j] = res[j].tmMin;
+            solver::StabilityResult worst;
+            bool first = true;
+            for (const char* pre : {"xI_", "xII_"})
+            {
+                sVector xl(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i)
+                    xl[i] = profile.columns.at(std::string(pre) + thermo.comp(i).name())[j];
+                solver::StabilityStarts st;
+                st.binaryMidpoints = true;
+                const auto r = solver::michelsenTPD(ph, itT->second[j], P_bar, xl, tmTol, 100, 1.0e-6, st);
+                if (first || r.tmMin < worst.tmMin) { worst = r; first = false; }
+            }
+            res[j] = worst;
         }
+        for (std::size_t j = 0; j < N; ++j) tpd[j] = res[j].tmMin;
     }
     catch (const std::exception& e)
     {
         return notTested(std::string("the liquid phase cannot be priced by an activity model (")
                          + e.what() + ")");
     }
-
-    //  A stage that is unstable gives its trial composition to the stages
-    //  whose own starts missed it (the gap may open far from every vertex).
-    for (std::size_t j = 0; j < N; ++j)
-        if (res[j].unstable && !res[j].trialY.empty())
-            for (std::size_t k = 0; k < N; ++k)
-            {
-                if (k == j || res[k].unstable) continue;
-                solver::StabilityStarts st;
-                st.compositions.push_back(res[j].trialY);
-                const auto r = solver::michelsenTPD(ph, itT->second[k], P_bar, x[k], tmTol,
-                                                    100, 1.0e-6, st);
-                if (r.tmMin < tpd[k]) { tpd[k] = r.tmMin; res[k] = r; }
-            }
 
     //  The trivial solution Y = z returns tm = 0 to roundoff (|tm| ~ 1e-16, either sign, set by the order of the starts):
     //  that is "stable", not an edge; it is published as 0 so that neither the
@@ -185,7 +219,8 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     for (std::size_t j = 0; j < N; ++j)
         if (tpd[j] < tmTol) m << " " << (j + 1);
     m << ") are those of a liquid that cannot exist.  A column carrying two liquids on a stage is"
-         " not built yet (C538 slice B).  (An overhead condensate that splits is the decanter's:"
+         " built for `model simultaneous` / `fullMESH` under `liquidPhases two;` (C538 slice B), and the"
+         " one-liquid column is refused until that is declared.  (An overhead condensate that splits is the decanter's:"
          " `condenser { type decanter; T <K>; reflux organic; }`.)";
     std::cerr << m.str() << "\n";
     AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());

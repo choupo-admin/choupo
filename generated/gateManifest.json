@@ -393,8 +393,8 @@
     },
     "check_degenerate_limits": {
       "exit": 0,
-      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 28 MESH columns in 24 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 20 WANG-HENKE columns in 20 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.  With `components` REVERSED, column01_benzene_toluene (20 KPIs, worst 0.0e+00), acetone06_luyben_column_C1 (21 KPIs, worst 4.4e-11) publish every KPI they share to 1e-07 (A9, C504: x_D_LK / x_B_HK are the keys', never a position's); and membrane07_scaling_si (145 KPIs, worst 0.0e+00), ed09_wine_multiionic (115 KPIs, worst 0.0e+00), phasechange01_partial_condenser (11 KPIs, worst 0.0e+00), vlle03_audit_artificial (17 KPIs, worst 5.7e-07) give the same KPIs with `components` reversed (A10).  NOT RUN, refused by design (.expect-refusal or .expect-nonconvergence, held by bin/runTests) (3): tutorials/steady/distillation/column20_mtbe_kinetic_mesh | tutorials/steady/distillation/column25_near_singular_spec_refusal | tutorials/steady/distillation/column25_refused_two_liquids.",
-      "seconds": 88.9
+      "claim": "check_degenerate_limits: OK -- a ONE-STAGE absorber (semi-lean solvent, NH3 in both feeds: 12 kmol/h, K 0.977054) and a ONE-STAGE stripper (5 kmol/h, K 0.977054) each reproduce the flash of their combined feeds to 1e-09 of the solute, both probes provably on the one-stage isothermal branch; a kinetic reactive column whose product adsorbs with K 0 reproduces the same column with no reverse rate EXACTLY at 1 g, every KPI and stream (Reaction: \u03a3\u03be = 2.488e-03 kmol/h,  conversion of aceticAcid = 8.1 %  (adsorption (LHHW) kinetics, 9 reactive stages)); a kinetic reactant with no `order` and an adsorbing product with no K both refuse by name; the kinetic column converges at 1 g and 10 g (conversion 0.08078 -> 0.4985), announces its balance scaling and closes every component balance to 1e-09 of the feed; all 28 MESH columns in 24 corpus cases (simultaneous and full-MESH, derived from the flowsheets) close every component balance to 1e-09 of their own feed, worst 1.1e-11 (stripper02_sour_water_h2s/tower, CO2); all 20 WANG-HENKE columns in 20 corpus cases publish the residuals their stop was taken on and close every component balance over their ports to 1e-09 of their own feed (worst 1e-09, column15_klemola_ideal_trays/splitter (nButane)) and every stage balance of their published profile likewise (worst 3.51e-10, column11_murphree/column11, benzene on stage 7); and column06_fullMESH (fullMESH), column05_reactive_methylacetate (simultaneous), column02_simultaneous (simultaneous, seeded with a converged interior at reflux x1.2), re-run with every flow x1e-08 (and the full-MESH x10000), reproduce their full-size compositions, temperatures and conversion to 1e-06.  NOT checked: N >= 2 (the goldens pin those), that a kinetic profile is RIGHT (nothing measured is reproduced), that a Wang-Henke stop is REACHED within maxOuterIter on a case the corpus does not ship, or a Newton trial crossing a zero activity.  With `components` REVERSED, column01_benzene_toluene (16 KPIs, worst 0.0e+00), acetone06_luyben_column_C1 (17 KPIs, worst 7.4e-12) publish every KPI they share to 1e-07 (A9, C504: x_D_LK / x_B_HK are the keys', never a position's); and membrane07_scaling_si (145 KPIs, worst 0.0e+00), ed09_wine_multiionic (115 KPIs, worst 0.0e+00), phasechange01_partial_condenser (11 KPIs, worst 0.0e+00), vlle03_audit_artificial (17 KPIs, worst 5.7e-07) give the same KPIs with `components` reversed (A10).",
+      "seconds": 69.8
     },
     "check_density_pilot": {
       "exit": 0,
@@ -853,8 +853,8 @@
     },
     "check_header_numbers": {
       "exit": 0,
-      "claim": "check_header_numbers: OK -- 32 marked header number(s) agree with their golden rows; suspect header numbers 1565 in 302 case(s) held at the pinned debt (may only shrink)",
-      "seconds": 4.4
+      "claim": "check_header_numbers: OK -- 27 marked header number(s) agree with their golden rows; suspect header numbers 1569 in 303 case(s) held at the pinned debt (may only shrink)",
+      "seconds": 3.5
     },
     "check_heavy_water": {
       "exit": 0,
@@ -1109,7 +1109,7 @@
     "check_model_boundary_ledger": {
       "exit": 0,
       "claim": "check_model_boundary_ledger: OK -- the raw imbalance, the declared model-boundary step and the remaining residual are three distinct fields in both the CSV and the result JSON and they agree; the entry names both worlds by their declared models plus the rule, sign, units and magnitude; the verdict is taken on the REMAINING residual under the declared normalized criteria (an unmeetable tolerance refuses the same step and the alarm returns); an imbalance with no declared override is credited nothing and still alarms; and a step that does not reproduce its imbalance is printed but not credited; and a unit declaring a world but NO duty (the ADIABATIC route) is audited rather than left n/a.  NOT claimed: that any step is physically correct, nor any coverage of the speciation / datum / reading refusals, which no corpus case exercises.",
-      "seconds": 1.3
+      "seconds": 0.2
     },
     "check_model_default_registered": {
       "exit": 0,
@@ -1783,8 +1783,8 @@
     },
     "check_theory_citations": {
       "exit": 0,
-      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 80 of 112 chapters that carry numbered equations carry a citation (32 pinned as owing one, ratcheting down); 256 \\cite keys all resolve, 256 \\bibitem entries all cited (0 orphans pinned); 29 of 29 engine-cited surnames the guide names reach the bibliography; 12 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 886 numbered equation environments individually, and the other seven guides.",
-      "seconds": 3.4
+      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 80 of 111 chapters that carry numbered equations carry a citation (31 pinned as owing one, ratcheting down); 256 \\cite keys all resolve, 256 \\bibitem entries all cited (0 orphans pinned); 29 of 29 engine-cited surnames the guide names reach the bibliography; 12 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 855 numbered equation environments individually, and the other seven guides.",
+      "seconds": 3.5
     },
     "check_thermal_bed": {
       "exit": 0,
@@ -2021,35 +2021,55 @@
       "claim": "check_pseudo_transient: OK -- 8 kernel arms PASS (implicit-Euler factor, algebraic row, fixed point); one step |F| 3.852e-01 -> 2.815e-01; large-Co profile equals Newton's to 1.0e-09; column22 via rung 2: 70 steps, 4 rejected, same answer to 1.0e-09 K; a march that cannot hand off falls back to the ladder and converges",
       "seconds": 2.7
     },
+    "check_column_two_liquid": {
+      "exit": 0,
+      "claim": "check_column_two_liquid: OK -- 14 kernel arms PASS; (b) simultaneous: 12 split stages, iso 3.4e-10, beta 0.513..0.918; (c) fullMESH: 12 split stages, iso 1.1e-14, beta 0.513..0.921; stable columns unmoved",
+      "seconds": 10.2
+    },
+    "check_murphree_mesh": {
+      "exit": 0,
+      "claim": "check_murphree_mesh: OK -- Wang-Henke vs simultaneous on 3 columns: max |dx| 2.0e-09 at E = 1, 1.7e-09 at E = 0.7; simultaneous x_D at E 0.3/0.5/0.7/0.9/1: 0.8391/0.9100/0.9506/0.9738/0.9813; fullMESH x_D at E 0.3/0.5/0.7/0.9/1: 0.8367/0.9059/0.9459/0.9697/0.9776; witness x_D 0.9459, own-envelope reboiler duty equal to 0.0e+00; two-liquid column converges at E = 0.7 with its convention printed",
+      "seconds": 4.1
+    },
     "check_activity_derivatives": {
       "exit": 0,
       "claim": "check_activity_derivatives: OK -- NRTL analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (binary: dx 9.6e-10, dT 2.9e-13, Gibbs-Duhem 4.4e-16; ternary: dx 9.0e-08, dT 1.0e-12, Gibbs-Duhem 7.8e-16; five-catalogue: dx 1.6e-08, dT 4.7e-13, Gibbs-Duhem 5.6e-16; five-random: dx 2.9e-08, dT 7.3e-13, Gibbs-Duhem 7.8e-16)",
       "seconds": 2.1
     },
+    "check_psat_derivatives": {
+      "exit": 0,
+      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 32 records/768 points 3.3e-12; AmbroseWalton:continued 32 records/203 points 6.3e-13; Antoine 509 records/12216 points 7.0e-12; Antoine:continued 509 records/6108 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 2 records/48 points 1.9e-12; Wagner:continued 2 records/24 points 4.5e-13)",
+      "seconds": 17.6
+    },
+    "check_column_analytic_jacobian": {
+      "exit": 0,
+      "claim": "check_column_analytic_jacobian: OK -- analytic MESH Jacobian of the two-liquid and decanter columns against finite differences, worst departure 1.90e-07 (limit 1e-05); (a) column29b: departure 1.9e-07, fd agreement 5.9e-09 over 333 numbers, sabotage 1.6e-03; (b) column26: departure 1.7e-07, fd agreement 0.0e+00 over 234 numbers, sabotage 1.2e-03; (c) split stages under a decanter: departure 1.4e-07, fd agreement 2.5e-09 over 285 numbers, sabotage 3.2e-03",
+      "seconds": 3.8
+    },
     "check_activity_model_derivatives": {
       "exit": 0,
-      "claim": "check_activity_model_derivatives: OK -- UNIQUAC and Wilson analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 7.7e-08, dT 1.4e-12, Gibbs-Duhem 9.2e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15; wilson binary: dx 9.4e-09, dT 5.2e-13, Gibbs-Duhem 4.1e-16; wilson ternary: dx 9.1e-09, dT 6.0e-13, Gibbs-Duhem 3.9e-16; wilson five-catalogue: dx 1.9e-08, dT 5.4e-13, Gibbs-Duhem 5.3e-16; wilson five-random: dx 3.2e-08, dT 5.5e-13, Gibbs-Duhem 4.4e-16)",
-      "seconds": 1.8
-    },
-    "check_phi_derivatives": {
-      "exit": 0,
-      "claim": "check_phi_derivatives: OK -- cubic analytic d ln phi/dn, dT, dP (SRK, PR, PR+Mathias-Copeman+translation, both roots, 200 seeded states per model and root) equal 4th-order central FD of the engine's ln phi, Gibbs-Duhem + symmetry + Euler to 1e-10, P identity 1e-10, T identity 1e-8, edge arms n=1 / x_i=0 / x_i=1e-10 (SRK: dx 1.3e-09, dT 5.3e-08, dP 3.3e-10, Gibbs-Duhem 7.4e-15, symmetry 9.0e-15, P identity 2.6e-15, T identity 1.1e-14, default-vs-analytic 1.3e-06; PR: dx 1.8e-09, dT 1.2e-08, dP 3.5e-10, Gibbs-Duhem 1.4e-14, symmetry 7.2e-15, P identity 1.7e-15, T identity 3.5e-15, default-vs-analytic 3.1e-05; PR+MathiasCopeman+translation: dx 2.2e-09, dT 4.2e-10, dP 3.5e-10, Gibbs-Duhem 8.7e-15, symmetry 3.8e-15, P identity 1.9e-15, T identity 4.4e-15, default-vs-analytic 6.5e-06; PC-SAFT: dx 1.4e-07, dT 6.3e-09, dP 5.0e-09, Gibbs-Duhem 1.5e-14, symmetry 2.8e-14, P identity 9.2e-10, T identity 1.9e-09, default-vs-analytic 1.4e-02)",
-      "seconds": 9.3
+      "claim": "check_activity_model_derivatives: OK -- UNIQUAC, Wilson, UNIFAC, UNIFAC-Dortmund analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 7.7e-08, dT 1.4e-12, Gibbs-Duhem 9.2e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15; wilson binary: dx 9.4e-09, dT 5.2e-13, Gibbs-Duhem 4.1e-16; wilson ternary: dx 9.1e-09, dT 6.0e-13, Gibbs-Duhem 3.9e-16; wilson five-catalogue: dx 1.9e-08, dT 5.4e-13, Gibbs-Duhem 5.3e-16; wilson five-random: dx 3.2e-08, dT 5.5e-13, Gibbs-Duhem 4.4e-16; unifac binary: dx 5.8e-10, dT 9.3e-13, Gibbs-Duhem 6.4e-15; unifac ternary: dx 1.1e-08, dT 9.4e-13, Gibbs-Duhem 4.6e-15; unifac five: dx 2.2e-08, dT 1.2e-12, Gibbs-Duhem 5.8e-15; unifac groupless: dx 7.3e-07, dT 1.0e-12, Gibbs-Duhem 3.1e-15; unifacDortmund binary: dx 4.3e-10, dT 9.6e-13, Gibbs-Duhem 1.4e-15; unifacDortmund ternary: dx 9.1e-09, dT 2.0e-12, Gibbs-Duhem 1.3e-15; unifacDortmund five: dx 2.0e-08, dT 1.7e-12, Gibbs-Duhem 1.3e-15)",
+      "seconds": 2.2
     },
     "check_pcsaft_root_label": {
       "exit": 0,
       "claim": "check_pcsaft_root_label: OK -- for n-hexane through the case's own package, two density roots leave both pseudo flags false, a liquid-only state flags the vapour label and a vapour-only state the liquid label, and Z() from the density derivative agrees with P v/RT within 1e-7 at three states; mixtures, associating fluids and near-critical loops the 400-point grid cannot resolve are NOT checked",
-      "seconds": 3.3
+      "seconds": 2.7
+    },
+    "check_phi_derivatives": {
+      "exit": 0,
+      "claim": "check_phi_derivatives: OK -- cubic analytic d ln phi/dn, dT, dP (SRK, PR, PR+Mathias-Copeman+translation, both roots, 200 seeded states per model and root) equal 4th-order central FD of the engine's ln phi, Gibbs-Duhem + symmetry + Euler to 1e-10, P identity 1e-10, T identity 1e-8, edge arms n=1 / x_i=0 / x_i=1e-10 (SRK: dx 1.3e-09, dT 5.3e-08, dP 3.3e-10, Gibbs-Duhem 7.4e-15, symmetry 9.0e-15, P identity 2.6e-15, T identity 1.1e-14, default-vs-analytic 1.3e-06; PR: dx 1.8e-09, dT 1.2e-08, dP 3.5e-10, Gibbs-Duhem 1.4e-14, symmetry 7.2e-15, P identity 1.7e-15, T identity 3.5e-15, default-vs-analytic 3.1e-05; PR+MathiasCopeman+translation: dx 2.2e-09, dT 4.2e-10, dP 3.5e-10, Gibbs-Duhem 8.7e-15, symmetry 3.8e-15, P identity 1.9e-15, T identity 4.4e-15, default-vs-analytic 6.5e-06; PC-SAFT: dx 1.4e-07, dT 6.3e-09, dP 5.0e-09, Gibbs-Duhem 1.5e-14, symmetry 2.8e-14, P identity 9.2e-10, T identity 1.9e-09, default-vs-analytic 1.4e-02 (liquid states, reported: 9.1e-01); PC-SAFT+association: dx 4.8e-07, dT 3.4e-08, dP 3.0e-08, Gibbs-Duhem 3.7e-15, symmetry 1.6e-14, P identity 9.5e-10, T identity 1.4e-09, default-vs-analytic 1.1e-02 (liquid states, reported: 7.7e-01); SRK-MHV1-NRTL: dx 8.7e-09, dT 5.5e-10, dP 5.3e-10, Gibbs-Duhem 1.6e-15, symmetry 1.7e-15, P identity 1.4e-15, T identity 2.0e-10, default-vs-analytic 3.6e-07; SRK-MHV2-NRTL: dx 7.4e-09, dT 5.5e-10, dP 5.2e-10, Gibbs-Duhem 1.8e-15, symmetry 1.8e-15, P identity 1.4e-15, T identity 1.9e-10, default-vs-analytic 3.8e-07; SRK-MHV1-UNIQUAC: dx 1.1e-07, dT 8.5e-09, dP 3.5e-10, Gibbs-Duhem 3.6e-15, symmetry 2.6e-15, P identity 1.8e-15, T identity 1.8e-10, default-vs-analytic 3.0e-05; SRK-MHV2-Wilson: dx 1.7e-07, dT 8.5e-08, dP 3.2e-10, Gibbs-Duhem 5.0e-16, symmetry 5.6e-16, P identity 1.2e-15, T identity 1.3e-10, default-vs-analytic 9.5e-05) [MHV standing inconsistency, H^E FD vs analytic: SRK-MHV1-NRTL maxAbsOverRT=3.483e-09 maxRel=2.526e-08; SRK-MHV2-NRTL maxAbsOverRT=3.483e-09 maxRel=2.526e-08]",
+      "seconds": 87.8
     },
     "check_state_inversion_door": {
       "exit": 0,
       "claim": "check_state_inversion_door: OK -- 9 unit file(s) still run their own T-from-H search (pin 9); none new, none stale.",
-      "seconds": 0.6
+      "seconds": 0.4
     },
     "check_unmanaged_line_citations": {
       "exit": 0,
       "claim": "check_unmanaged_line_citations: OK 10 unmanaged line citation(s) in 6 file(s), each at its pin (ratchet: may only fall); no `arr[N - 1]` / `.slice(N - 1` read of a src/ file and no `File.cpp:N, A-B` list is unpinned.  NOT checked: a line number built in code.",
-      "seconds": 0.7
+      "seconds": 0.5
     }
   }
 }
