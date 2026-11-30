@@ -81,8 +81,9 @@ public:
         if (!(c.Pc > 0.0) || !(c.P > 0.0) || !(c.molarMass > 0.0))
             throw std::runtime_error(
                 "Cooper nucleate boiling needs the pool pressure, the fluid's"
-                " critical pressure and its molar mass (P, Pc, M > 0); the"
-                " caller did not supply them.");
+                " critical pressure and its molar mass (P, Pc, M > 0), which a"
+                " phaseChanger does not supply; use `model Rohsenow;` (with Csf"
+                " and a citation) in a phaseChanger boiling{} block.");
         if (!(c.roughness > 0.0))
             throw std::runtime_error(
                 "Cooper: the surface roughness R_p must be > 0 micrometres.");

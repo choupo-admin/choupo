@@ -193,6 +193,9 @@ const std::map<std::string, UnitSpec>& table()
         // ----- density → kg/m³ ------------------------------------------
         { "kg/m3",   UnitSpec{ 1.0,         Dims::density } },
         { "g/cm3",   UnitSpec{ 1.0e3,       Dims::density } },
+        //   Mass flux per volume (vapour loading of a kettle shell):
+        //   kg/(s m3) = M L^-3 T^-1.
+        { "kg/s/m3", UnitSpec{ 1.0,         Dimensions{ 1, -3, -1, 0, 0 } } },
         { "g/mL",    UnitSpec{ 1.0e3,       Dims::density } },
         //   Mass concentration of a solute (water-analysis lab sheets) is
         //   dimensionally a density.  `ppm` here is the w/v water-analysis

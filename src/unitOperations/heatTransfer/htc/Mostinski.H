@@ -118,8 +118,9 @@ public:
         if (!(c.Pc > 0.0) || !(c.P > 0.0))
             throw std::runtime_error(
                 "Mostinski nucleate boiling needs the pool pressure and the"
-                " fluid's critical pressure (P and Pc > 0); the caller did not"
-                " supply them.");
+                " fluid's critical pressure (P and Pc > 0), which a"
+                " phaseChanger does not supply; use `model Rohsenow;` (with Csf"
+                " and a citation) in a phaseChanger boiling{} block.");
         const scalar Pr = c.P / c.Pc;
         if (!(Pr < 1.0))
             throw std::runtime_error(
