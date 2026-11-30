@@ -837,9 +837,8 @@ declaredPhaseBeyondBandRefusal(const std::string&   name,
 //               a saturated or metastable reading.
 //    opposite   the equilibrium is entirely the OTHER single phase.
 //
-//  S1 ANNOUNCES both non-matching verdicts and refuses nothing: the
-//  declaration is kept, no number moves.  `opposite` is flipped to a refusal
-//  in S2, after the cases that carry one are repaired.
+//  S2: `opposite` is REFUSED (`judgeDeclaredPhase`), `announced` stays an
+//  advisory row; in the second case the declaration is kept, no number moves.
 struct DeclaredPhaseVerdict
 {
     enum class Kind { match, announced, opposite };
@@ -871,7 +870,23 @@ declaredPhaseVerdict(const std::string&   name,
     if (sole)
     {
         const auto sp = pureSaturationProximity(s.T, s.P, s.z, thermo);
-        if (!sp || std::fabs(sp->lnK) <= sp->band) return out;  // pin decides
+        if (!sp)
+        {
+            //  NAMED LIMIT (C559 S2): where the package yields no K for a
+            //  pure fluid below its critical T (electrolyteGammaPhi), the
+            //  declared phase cannot be judged -- say so, once.
+            if (!thermo.isHenrySolute(*sole)
+                && !aboveEveryCriticalT(s.T, s.z, thermo))
+                AdvisoryLog::instance().add("model", "info",
+                    "stream '" + name + "'",
+                    "the declared phase of stream '" + name + "' (" + file
+                    + ") is NOT JUDGED: the package of the consuming unit "
+                      "yields no saturation line for this pure fluid, so a "
+                      "declared phase cannot be checked against its (T, P) "
+                      "here (a named limit, C559).");
+            return out;
+        }
+        if (std::fabs(sp->lnK) <= sp->band) return out;         // pin decides
         const bool vapourAtTP = sp->lnK > 0.0;
         if (vapourAtTP == !declaredLiquid) return out;           // match
         eqVf = vapourAtTP ? 1.0 : 0.0;
@@ -893,6 +908,18 @@ declaredPhaseVerdict(const std::string&   name,
         const auto  fs = equilibriumAt(s.T, s.P, s.z, false, s.vf, thermo,
                                        "stream '" + name + "'", "model",
                                        &defer, nullptr, &discarded);
+        if (!fs && !defer.empty())
+        {
+            //  NAMED LIMIT (C559 S2): the package will not resolve this
+            //  stream's own equilibrium (electrolyteGammaPhi on a mixed-basis
+            //  state), so the declared phase cannot be judged here.  Say so.
+            AdvisoryLog::instance().add("model", "info",
+                "stream '" + name + "'",
+                "the declared phase of stream '" + name + "' (" + file
+                + ") is NOT JUDGED: the package cannot resolve this stream's "
+                  "own equilibrium at its (T, P, z) -- " + defer);
+            return out;
+        }
         if (!fs || discarded || fs->threePhase || fs->liquidLiquid) return out;
         eqVf = fs->V_over_F;
         if (eqVf <= 1.0e-9)
@@ -907,37 +934,60 @@ declaredPhaseVerdict(const std::string&   name,
         }
         else out.kind = Kind::announced;
     }
-    char buf[1400];
-    std::snprintf(buf, sizeof buf,
-        "DECLARED PHASE %s -- stream '%s' (%s) declares the %s phase "
-        "(`%s`), but the unpinned equilibrium of its own package at "
-        "T = %.10g K, P = %.10g Pa says vapour fraction %.6g (%s)%s.  The "
-        "declaration is KEPT (a constrained, metastable single phase, R-E2) "
-        "and the units price the state it names; delete the phase word to "
-        "let T and P decide, or move T or P to the declared side.",
-        out.kind == Kind::opposite ? "CONTRADICTED BY ITS (T, P)"
-                                   : "IS METASTABLE AT ITS (T, P)",
-        name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
-        declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
-        out.kind == Kind::opposite
-            ? (eqVf >= 0.5 ? "entirely vapour" : "entirely liquid")
-            : "two-phase", tsatNote.c_str());
+    char buf[1500];
+    const char* eqWord = out.kind == Kind::opposite
+        ? (eqVf >= 0.5 ? "entirely vapour" : "entirely liquid") : "two-phase";
+    if (out.kind == Kind::opposite)
+        std::snprintf(buf, sizeof buf,
+            "stream '%s' (%s) declares the %s phase (`%s`), but the unpinned "
+            "equilibrium of its own package at T = %.10g K, P = %.10g Pa says "
+            "vapour fraction %.6g (%s)%s.  A declared single phase is a "
+            "constrained, metastable reading (R-E2) only where the package "
+            "also admits it; here the declaration is the OTHER single phase, "
+            "so every unit would price a state the package says does not "
+            "exist.  Say one state: delete the phase word and let T and P "
+            "decide, or move T or P to the declared side.",
+            name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
+            declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
+            eqWord, tsatNote.c_str());
+    else
+        std::snprintf(buf, sizeof buf,
+            "DECLARED PHASE IS METASTABLE AT ITS (T, P) -- stream '%s' (%s) "
+            "declares the %s phase (`%s`), but the unpinned equilibrium of "
+            "its own package at T = %.10g K, P = %.10g Pa says vapour "
+            "fraction %.6g (%s).  The declaration is KEPT (a constrained, "
+            "metastable single phase, R-E2) and the units price the state it "
+            "names; delete the phase word to let T and P decide, or move T or "
+            "P to the declared side.",
+            name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
+            declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
+            eqWord);
     out.message = buf;
     return out;
 }
 
-//  The ONE announcement of a non-matching verdict: once per stream and
-//  sentence on `AdvisoryLog` (the end-of-run caveat block).
-inline void announceDeclaredPhase(const std::string&   name,
-                                  const std::string&   file,
-                                  const ProcessStream& s,
-                                  const ThermoPackage& thermo,
-                                  const std::string&   suffix = "")
+//  The ONE judgement of a declared phase (C559 S2): `opposite` is a REFUSAL
+//  (the returned sentence, collected by the caller's stamp walk and thrown
+//  with the others); `announced` is an advisory row once per stream and
+//  sentence on `AdvisoryLog`, and nothing is returned.
+//
+//  NAMED LIMIT: under `electrolyteGammaPhi` the unpinned flash cannot be
+//  asked for a mixed-basis state, so the verdict is `match` there (the
+//  package cannot judge a declared phase); the first such stream says so once.
+inline std::optional<std::string>
+judgeDeclaredPhase(const std::string&   name,
+                   const std::string&   file,
+                   const ProcessStream& s,
+                   const ThermoPackage& thermo,
+                   const std::string&   suffix = "")
 {
     const auto v = declaredPhaseVerdict(name, file, s, thermo);
-    if (v.kind == DeclaredPhaseVerdict::Kind::match) return;
+    if (v.kind == DeclaredPhaseVerdict::Kind::match) return std::nullopt;
+    if (v.kind == DeclaredPhaseVerdict::Kind::opposite)
+        return v.message + suffix;
     AdvisoryLog::instance().add("model", "warning", "stream '" + name + "'",
                                 v.message + suffix);
+    return std::nullopt;
 }
 
 //  ---- A COMPUTED INLET ITS CONSUMER'S OWN WORLD PLACES ACROSS THE LINE ----
@@ -1035,8 +1085,9 @@ inline std::string contradictedStreamsMessage(
     std::string msg = (who.empty() ? std::string() : who + ": ")
         + "DECLARED PHASE CONTRADICTED BY T AND P -- "
         + std::to_string(contradicted.size())
-        + " authored pure stream(s) declare a phase their own (T, P) place on "
-          "the other side of the saturation line:";
+        + " authored stream(s) declare a phase their own (T, P) place on "
+          "the other side of the saturation line (a pure stream) or whose "
+          "package says is entirely the other single phase (a mixture):";
     for (const auto& c : contradicted) msg += "\n  * " + c;
     return msg;
 }

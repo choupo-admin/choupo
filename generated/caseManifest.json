@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1995,
+  "cases": 1999,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 36
+  "anchored": 37
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24823,6 +24823,17 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/molecular/zRoots01_propane_pr": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/powder/compaction01_mcc": {
    "application": "choupoProps",
    "ops": [
@@ -24970,6 +24981,18 @@
     "activityModels": [
      "ideal"
     ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/scan/psatWindow01_propane_outside_trange": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
    },
    "roles": [],
    "hasGolden": true
@@ -26334,6 +26357,29 @@
     ]
    },
    "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "isothermalFlash",
+    "mixer",
+    "phaseChanger",
+    "splitter"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
@@ -30258,6 +30304,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "conversionReactor"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/reactors/acetone02_luyben_reactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33463,6 +33523,7 @@
     "tutorials/props/molecular/solubility01_hildebrand_ladder",
     "tutorials/props/molecular/srk01_h2n2_density",
     "tutorials/props/molecular/volumeTranslation01_nhexane_peneloux",
+    "tutorials/props/molecular/zRoots01_propane_pr",
     "tutorials/props/powder/compaction01_mcc",
     "tutorials/props/powder/compaction02_dcpd_brittle",
     "tutorials/props/reactor/thiele01_sphere_first_order",
@@ -33474,6 +33535,7 @@
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/props/scan/hxy01_ethanol_water_1atm",
     "tutorials/props/scan/phase01_water_full",
+    "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/scan/scan2d01_co2_compressibility",
     "tutorials/props/scan/ternary01_audit_vlle",
@@ -33596,6 +33658,7 @@
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33850,6 +33913,7 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -34151,6 +34215,7 @@
    "conversionReactor": [
     "tutorials/plant/acetonePlant",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
@@ -34260,6 +34325,7 @@
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -34496,6 +34562,7 @@
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/steady/absorption/absorption01_CO2_water",
     "tutorials/steady/absorption/extraction01_waterButanol",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
@@ -34584,6 +34651,7 @@
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
@@ -34640,6 +34708,7 @@
     "tutorials/plant/acetonePlant",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
@@ -34771,6 +34840,7 @@
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/drying/convDryer01_sugar_curve",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
@@ -35752,6 +35822,7 @@
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/dewT01_ethanol_water",
     "tutorials/steady/flash/flash02_ethanol_water",
@@ -37523,6 +37594,7 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
     "tutorials/steady/reactors/chlorophenol01_chlorination",
@@ -38745,8 +38817,10 @@
     "tutorials/props/molecular/pcsaft03_association_pure",
     "tutorials/props/molecular/srk01_h2n2_density",
     "tutorials/props/molecular/volumeTranslation01_nhexane_peneloux",
+    "tutorials/props/molecular/zRoots01_propane_pr",
     "tutorials/props/safety/relief01_ammonia_loop_gas",
     "tutorials/props/safety/relief02_acetone_fire_case",
+    "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
@@ -39648,6 +39722,7 @@
     "tutorials/props/molecular/envelope04_water_benzene_two_liquids",
     "tutorials/props/molecular/flash01_operating_line",
     "tutorials/props/molecular/volumeTranslation01_nhexane_peneloux",
+    "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/heavyWater01_isotope_effect",

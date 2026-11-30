@@ -3896,10 +3896,19 @@ without a pure-fluid formulation) gets the same question from the same stamp,
 asked of the unpinned equilibrium of the consuming world at the stream's own
 $(T,P,z)$: the declaration \emph{matches} (silent), the equilibrium is
 two-phase (the declaration is a saturated or metastable reading, R-E2), or the
-equilibrium is entirely the \emph{opposite} single phase.  Both non-matching
-verdicts are announced once per stream, naming the declared phase, the
-equilibrium's vapour fraction, $T$ and $P$ (and, for a pure stream, the
-package's $T_{\mathrm{sat}}(P)$); the declaration is kept and no number moves.
+equilibrium is entirely the \emph{opposite} single phase.  The opposite verdict
+is \emph{refused} by name (stream, file, $T$, $P$, the equilibrium's vapour
+fraction and, for a pure stream, the package's $T_{\mathrm{sat}}(P)$, with the
+two remedies: delete the phase word, or move $T$ or $P$ to the declared side);
+the two-phase verdict is announced once per stream, the declaration is kept and
+no number moves.  The same verdict is asked of an outlet a producer publishes
+with a pinned phase (a fourth arm of the admissibility guard every unit's
+outlets pass), but there it is only \emph{announced}, once per stream: six
+shipped steam cases publish a chest condensate pinned liquid at the steam's own
+$T$, on the saturation line to within a fraction of a millikelvin, and a
+refusal would reject them for rounding at the line; where the package cannot resolve a stream's own equilibrium
+(\code{electrolyteGammaPhi} on a mixed-basis state) the declared phase cannot be
+judged, and the run says so once.
 
 The energy report prices every stream through the package's stream
 functions (\code{H\_stream\_formation}, \code{S\_stream\_formation},

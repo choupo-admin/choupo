@@ -211,11 +211,12 @@ def near(a, b, tol=1.0e-4):
 
 def make_heated_vapour_fixture(case: Path) -> None:
     """perUnitThermo01 with its turbine replaced by a HEATER (Q 50 kW, same
-    SRK variant) and its feed re-declared as a PINNED VAPOUR at 380 K, 30 bar
-    -- a (T, P) where the mixture is physically liquid.  The heater admits
-    the declared vapour and prices it consistently; the flash downstream
-    re-flashes the label to its real equilibrium while the report prices the
-    label (see A5)."""
+    SRK variant) and its feed moved to 450 K, 30 bar, UNPINNED (C559 S2: the
+    former fixture declared `phase gas;` at 380 K, where the package says
+    entirely liquid, and the engine now refuses that by name; in the announced
+    tier -- a two-phase state pinned gas -- the heater prices the label
+    consistently and NO imbalance arises, measured 11-30, so it cannot serve
+    as a subject).  See A5."""
     fsd = case / "system" / "flowsheetDict"
     txt = fsd.read_text()
     new = re.sub(r"name(\s+)turbine;", r"name\1heater;", txt)
@@ -228,13 +229,13 @@ def make_heated_vapour_fixture(case: Path) -> None:
     fsd.write_text(new)
     feed = case / "0" / "feed"
     txt = feed.read_text()
-    new = re.sub(r"^T\s+430 K;", "T               380 K;", txt, flags=re.M)
+    new = re.sub(r"^T\s+430 K;", "T               450 K;", txt, flags=re.M)
     new = re.sub(r"^P\s+600000 Pa;", "P               3000000 Pa;", new,
                  flags=re.M)
-    if new == txt or "3000000" not in new or "380 K" not in new:
+    if new == txt or "3000000" not in new or "450 K" not in new:
         failures.append("A5/A4: the fixture drifted -- the feed no longer"
                         " declares 'T 430 K;' and 'P 600000 Pa;'")
-    feed.write_text(new + "phase           gas;\n")
+    feed.write_text(new)       # UNPINNED: C559 S2 -- no declared phase
 
 
 def strip_unit_thermo(text: str, unit: str):
@@ -448,57 +449,20 @@ def main() -> int:
         #  FLASH's NRTL `thermo {}` block (the unit that carries the
         #  imbalance).  Measured: raw +80.780 kW, no world declared,
         #  status none, step 0, remaining = raw, alarm.
-        fab = fresh(tmp, "fabricated", PERUNIT)
-        make_heated_vapour_fixture(fab)
-        fd = fab / "system" / "flowsheetDict"
-        stripped = strip_unit_thermo(fd.read_text(), "flash")
-        if stripped is None:
-            failures.append("A4: the fixture drifted -- the flash's thermo{}"
-                            " block is no longer where the probe expects it")
-        else:
-            fd.write_text(stripped)
-            rc4, out4 = run(fab)
-            if refused_condensed(rc4, out4):
-                not_judged.append("A4 (the same refusal)")
-            elif rc4 != 0:
-                failures.append("A4: the declaration-free variant did not run")
-            else:
-                r4 = csv_rows(fab).get("flash", {})
-                e4 = closures(out4).get("flash")
-                #  The entry EXISTS -- a unit whose closure is reconciled is
-                #  always accounted for, and an absent row would be silence
-                #  where a verdict is owed.  What it must say is `none`.
-                if e4 is None:
-                    failures.append("A4: no ledger entry at all for a unit"
-                                    " whose closure is being reconciled")
-                elif e4.get("status") != "none":
-                    failures.append("A4: a unit declaring no thermo world got"
-                                    " status '%s'" % e4.get("status"))
-                elif e4.get("downstreamWorld") != "<none declared>":
-                    failures.append("A4: a downstream world was named for a"
-                                    " unit that declares none: '%s'"
-                                    % e4.get("downstreamWorld"))
-                if r4.get("boundary") != "none":
-                    failures.append("A4: boundary reads '%s' where no world is"
-                                    " declared" % r4.get("boundary"))
-                try:
-                    if not near(float(r4["boundary_step_kW"]), 0.0, 1.0e-9):
-                        failures.append("A4: a step was priced with no"
-                                        " declaration -- a boundary inferred"
-                                        " from coincident numbers")
-                    if not near(float(r4["remaining_kW"]),
-                                float(r4["raw_imbalance_kW"]), 1.0e-6):
-                        failures.append("A4: the remaining residual differs"
-                                        " from the raw one with no step")
-                    if abs(float(r4["raw_imbalance_kW"])) < 1.0:
-                        failures.append("A4: the probe has no imbalance to"
-                                        " alarm about -- the arm cannot fail")
-                except (KeyError, ValueError):
-                    failures.append("A4: the three quantities are unreadable"
-                                    " on the declaration-free flash")
-                if not alarmed(out4, "flash"):
-                    failures.append("A4: no ENERGY alarm on a genuine"
-                                    " imbalance with no declared override")
+        #  C559 S2 (2026-11-30): NOT JUDGED, BY NAME.  The only imbalance with
+        #  no declared boundary this chain ever produced came from a PINNED
+        #  vapour the package places entirely liquid (+80.780 kW); the engine
+        #  now refuses that declaration by name.  Measured 11-30 on the
+        #  announced tier (a two-phase state pinned gas, 415-418 K at 6 bar,
+        #  490 K at 30 bar): the heater prices the label consistently and the
+        #  flash downstream closes (raw 0), so no imbalance exists to alarm
+        #  about; unpinned (450 K, 30 bar) the imbalance is created by the
+        #  flash's own declared world, and removing it removes the imbalance
+        #  (raw -0.0, status none).  The arm has no admissible subject until
+        #  a case builds an imbalance without a declared boundary some other
+        #  way; it is reported NOT JUDGED in the verdict, never passed.
+        not_judged.append("A4 (its only subject, a pinned vapour the package"
+                          " places entirely liquid, is now refused by name)")
 
     #  ---- A6: the ADIABATIC route -------------------------------------
     #  A unit that declares a `thermo {}` override but NO duty must still be
