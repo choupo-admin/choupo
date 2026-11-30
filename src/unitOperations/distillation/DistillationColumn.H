@@ -128,7 +128,7 @@ public:
     std::map<std::string, std::string> kpiUnits() const override
     {
         return { {"Q_reboiler_kW", "kW"}, {"Q_condenser_kW", "kW"},
-                 {"Q_reboiler_ownEnvelope_kW", "kW"} };
+                 {"Q_reboiler_ownEnvelope_kW", "kW"}, {"Q_refluxHeater_kW", "kW"} };
     }
 
     std::vector<ClosureVariable> closureVariables() const override { return closures_; }

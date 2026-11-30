@@ -322,6 +322,10 @@ struct CondenserTop
     scalar  Lr    = 0.0;        // decanter: the reflux flow
     sVector xR;                 // decanter: the reflux composition
     sVector xDist;              // decanter: the distillate composition
+    //  decanter-split: the reflux is two liquids side by side, priced layer by layer
+    bool    decParts = false;
+    scalar  aW = 1.0;           // share of the reflux that is the whole layer
+    sVector xW, xS;             // the whole layer, the other layer
     //  total, when the distillate is NOT a declared liquid (its bubble point
     //  was not solved): the distillate's enthalpy [kW] priced on the state
     //  the stream CARRIES, so the condenser condenses only the reflux it
@@ -470,6 +474,10 @@ scalar condenserDuty(const ColumnEnthalpy& h, CondenserType condenser,
         return -( t.Vin * h.hV(t.y2, t.T2)
                 - t.L1  * h.hL(t.x1, t.T1)
                 - t.D   * h.hV(t.yD, t.T1));
+    if (t.decanter && t.decParts)     //  the two liquids of the reflux priced each as itself
+        return -( t.Vtop * h.hV(t.yD, t.T1)
+                - t.Lr * (t.aW * h.hL(t.xW, t.Tcond) + (1.0 - t.aW) * h.hL(t.xS, t.Tcond))
+                - t.D  * h.hL(t.xDist, t.Tcond));
     if (t.decanter)       //  the liquids leave at the decanter T: reflux and distillate
         return -( t.Vtop * h.hV(t.yD, t.T1)
                 - t.Lr * h.hL(t.xR, t.Tcond)
@@ -2850,8 +2858,38 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             throw std::runtime_error("DistillationColumn '" + dict->name()
                 + "': `bottomsRate` and `boilupRatio` must be positive.");
     }
+    else if (decant && decSpec.mode == columnDecanter::Spec::SplitMode::product)
+    {
+        //  decanter-split: the layer's product IS the distillate; the returned share of the
+        //  layer is free, and `refluxRatio` closes it (it replaces the lever row).
+        const std::string o = decSpec.other();
+        if (!hasR)
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { " + o
+                + " { product; } }` fixes the " + o + " layer's product and leaves the share of that"
+                " layer returned to the column free: declare `refluxRatio` (reflux / distillate) to"
+                " close it, or declare the share instead, `" + o + " { reflux <fraction>; }`.");
+        D = decSpec.product;
+        if (hasD)
+        {
+            const scalar Dd = operDict->lookupScalar("distillateRate", Dims::molarFlow);
+            if (std::abs(Dd - D) > 1.0e-9 * std::max(D, Dd))
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': `distillateRate` ("
+                    + std::to_string(Dd * 3600.0) + " kmol/h) and `condenser { " + o + " { product; } }` ("
+                    + std::to_string(D * 3600.0) + " kmol/h) are the SAME stream and disagree.  Keep one.");
+        }
+        R = operDict->lookupScalar("refluxRatio");
+        if (!(R > 0.0))
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` must be positive.");
+        decSpec.Rspec = R;
+    }
     else if (decant)
     {
+        if (hasR && decSpec.mode == columnDecanter::Spec::SplitMode::fraction)
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` with"
+                " `condenser { " + decSpec.other() + " { reflux " + std::to_string(decSpec.phi) + "; } }`:"
+                " the declared share fixes the reflux, so R is a RESULT.  Remove `refluxRatio`, or"
+                " declare the layer's product instead of its share (`" + decSpec.other()
+                + " { product <flow>; }`), which takes `refluxRatio`.");
         if (hasR)
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` with"
                 " `condenser { type decanter; reflux " + decSpec.word + "; }`: the decanter returns the"
@@ -3160,6 +3198,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                             decSeed.yCond  = y1;
                             decSeed.Tvlle  = T1;
                             decSeed.R = (decSpec.word == "organic") ? lay.wOrg / lay.wAq : lay.wAq / lay.wOrg;
+                            if (decSpec.mixedReflux()) decSeed.R = columnDecanter::refluxRatioOf(decSpec, lay.wOrg);
                             decSeed.how = "the declared stage profile's top vapour (stage 1 at "
                                           + std::to_string(T1) + " K) condensed at the decanter T";
                         }
@@ -4420,6 +4459,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                   analyticWhyNot = "the activity model '" + thermo.activity().modelName()
                                                  + "' has no analytic derivatives";
         else if (!(N > 1))        analyticWhyNot = "a single stage";
+        else if (decant && decSpec.mixedReflux())
+                                  analyticWhyNot = "a decanter whose reflux is drawn from both layers"
+                                                   " (its reflux-ratio row and reflux composition are"
+                                                   " not in the analytic Jacobian)";
         else if ((decant || twoLiq)
                  && !(liquidRowsActivity && liquidRowsActivity->hasAnalyticDerivatives()))
                                   analyticWhyNot = "the liquid phase of the equal-activity rows (two liquids on a"
@@ -6068,7 +6111,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     sVector yD = ys[0];
                     { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
                       if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
-                    if (decant)       //  the reflux leaves the decanter at ITS temperature
+                    if (decant && decSpec.byParts())   //  decanter-split: two liquids, each at its return T
+                    {
+                        const sVector& xWl = (decSpec.word == "organic") ? dtF.xOrg : dtF.xAq;
+                        const sVector& xSl = (decSpec.word == "organic") ? dtF.xAq  : dtF.xOrg;
+                        g[j*mv + n+1] = energyScale * (
+                              RtF*D*(dtF.aW * hL(xWl, decSpec.returnTWhole)
+                                     + (1.0 - dtF.aW) * hL(xSl, decSpec.returnTSplit))
+                            + Vs[1]*hVs(1) - Ls[0]*hLs(0) - Vs[0]*hVs(0));
+                    }
+                    else if (decant)       //  the reflux leaves the decanter at ITS temperature
                     {
                         g[j*mv + n+1] = energyScale * (
                               RtF*D*hL(dtF.xReflux, decSpec.T) + Vs[1]*hVs(1)
@@ -6881,6 +6933,24 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     if (decant)
     {
         decRes = decanterReflux(xD, decC, R * D);
+        if (!decRes.split && decSpec.mode == columnDecanter::Spec::SplitMode::product)
+        {
+            //  A SPEC THAT CANNOT BE MET IS REFUSED BY NAME: below the lever ratio of the layers the
+            //  product is larger than the layer, and the decanter rows have no two-liquid solution.
+            const std::string o = decSpec.other();
+            const scalar wWs = (decSpec.word == "organic") ? decSeed.layers.wOrg : decSeed.layers.wAq;
+            std::ostringstream m;
+            m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
+              << D * 3600.0 << " kmol/h; }` with `refluxRatio " << decSpec.Rspec << "` cannot be met: the solve ended"
+                 " with a condensate that is ONE liquid, which is what a product LARGER than the " << o
+              << " layer leaves.  The reflux ratio must be at least the lever ratio of the two layers ("
+              << wWs / (1.0 - wWs) << " at the heteroazeotrope's start; there the whole " << o
+              << " layer is the product); raise `refluxRatio` above it or lower the product.";
+            std::cerr << m.str() << "\n";
+            AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+            decanterOneLiquid_ = true;
+            return 1;
+        }
         if (!decRes.split)
         {
             const std::string msg = "DistillationColumn '" + dict->name() + "': decanter: the condensate is"
@@ -6890,6 +6960,22 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             std::cerr << msg << "\n";
             AdvisoryLog::instance().add("model", "error", "distillationColumn", msg);
             decanterOneLiquid_ = true;
+            return 1;
+        }
+        if (decSpec.mode == columnDecanter::Spec::SplitMode::product && decRes.aW > 1.0 + 1.0e-9)
+        {
+            //  A SPEC THAT CANNOT BE MET IS REFUSED BY NAME: the product exceeds the layer.
+            const std::string o = decSpec.other();
+            const scalar wS = (decSpec.word == "organic") ? decRes.wAq : decRes.wOrg;
+            std::ostringstream m;
+            m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
+              << D * 3600.0 << " kmol/h; }` is LARGER than the " << o << " layer the condensate makes ("
+              << wS * decC * 3600.0 << " kmol/h at refluxRatio " << R << "): the layer cannot supply it."
+                 "  The reflux ratio must be at least the lever ratio of the layers, "
+              << (1.0 - wS) / wS << " (there the whole " << o << " layer is the product); raise"
+                 " `refluxRatio` above it or lower the product.";
+            std::cerr << m.str() << "\n";
+            AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
             return 1;
         }
         decanterR_ = R;
@@ -7055,6 +7141,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             top.decanter = true;  top.Lr = R * D;
             top.xR = decRes.xReflux;  top.xDist = xDist;
+            if (decSpec.byParts())
+            {
+                top.decParts = true;  top.aW = decRes.aW;
+                top.xW = (decSpec.word == "organic") ? decRes.xOrg : decRes.xAq;
+                top.xS = (decSpec.word == "organic") ? decRes.xAq  : decRes.xOrg;
+            }
         }
         if (partialCond)
         {
@@ -7103,8 +7195,23 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 Hin += H(r.F, r.T, 1.0 - r.q, r.z);
         }
         const scalar dH = Hout - Hin;
+        //  decanter-split: the heat that warms a return from the decanter T to its `returnT`
+        //  is a NAMED duty, apart from the condenser's.
+        scalar Q_refluxHeater = 0.0;
+        if (decant && decSpec.hasReturnT)
+        {
+            Q_refluxHeater = top.Lr * (
+                  top.aW * (hs.hL(top.xW, decSpec.returnTWhole) - hs.hL(top.xW, decSpec.T))
+                + (1.0 - top.aW) * (hs.hL(top.xS, decSpec.returnTSplit) - hs.hL(top.xS, decSpec.T)));
+            kpis_["Q_refluxHeater_kW"] = Q_refluxHeater;
+            if (verbosity >= 1)
+                std::cout << "  [decanter] return heater: " << std::setprecision(6) << Q_refluxHeater
+                          << " kW warms the return from " << decSpec.T << " K (" << decSpec.word << " layer to "
+                          << decSpec.returnTWhole << " K, " << decSpec.other() << " recycle to "
+                          << decSpec.returnTSplit << " K); a duty of its own, `Q_refluxHeater_kW`.\n";
+        }
         kpis_["Q_condenser_kW"] = Q_cond;
-        kpis_["Q_reboiler_kW"]  = dH - Q_cond;
+        kpis_["Q_reboiler_kW"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
         //  BOIL-UP, READ FROM THE SOLVED STAGE TRAFFIC: V leaving stage N and
         //  its ratio to the bottoms stream.
         kpis_["V_boilup_kmol_h"] = V[N-1] * 3600.0;
@@ -7159,7 +7266,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       + std::abs(hLN) + std::abs(hFr);
             }
             closures_.clear();
-            closures_.push_back(reboilerClosure(dH - Q_cond, Q_own, fullMesh,
+            closures_.push_back(reboilerClosure(decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater
+                                                                              : dH - Q_cond, Q_own, fullMesh,
                                                 terms,
                                                 "a column of fewer than two stages"));
             if (Q_own) kpis_["Q_reboiler_ownEnvelope_kW"] = *Q_own;
@@ -8539,7 +8647,16 @@ int DistillationColumn::solve(const DictPtr& dict,
             //  column's own Newton (ColumnDecanter.H), so there is ONE solve, no outer loop.
             decanterOneLiquid_ = false;
             rc = solveModel(dict, thermo, verbosity);
-            if (rc == 0 && verbosity >= 1)
+            const columnDecanter::Spec sp0 = columnDecanter::read(od0->subDict("condenser"), dict->name());
+            if (rc == 0 && verbosity >= 1 && sp0.mixedReflux())
+                std::cout << "  [decanter] the reflux ratio R = " << std::setprecision(10) << decanterR_
+                          << (sp0.mode == columnDecanter::Spec::SplitMode::product
+                              ? " is DECLARED (`refluxRatio`); the share of the " + sp0.other()
+                                + " layer returned is the RESULT of the decanter rows inside the column's Newton.\n"
+                              : " is a RESULT of the decanter rows inside the column's Newton (iso-activity of"
+                                " the layers, lever rule, the declared share of the " + sp0.other()
+                                + " layer returned).\n");
+            else if (rc == 0 && verbosity >= 1)
                 std::cout << "  [decanter] the reflux ratio R = " << std::setprecision(10) << decanterR_
                           << " is a RESULT of the decanter rows inside the column's Newton"
                              " (iso-activity of the layers, lever rule, whole-layer reflux).\n";

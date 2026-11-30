@@ -1,0 +1,38 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- water + 1-butanol, gamma-phi, UNIQUAC with the
+  pair's own LLE-fit record (Winkelman 2009, the vlle01 record, kept in this
+  case's constant/parameters).  The pair is partially miscible: this is the
+  system the stage-liquid stability test (C538 slice A) must refuse on a
+  one-liquid column.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  nButanol );
+
+equilibrium
+{
+    formulation gammaGamma;         // two named liquids (the decanter's) + vapour
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters {
+                nButanol-water { }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name waterRich; }
+        { name butanolRich; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

@@ -1,0 +1,46 @@
+/*---------------------------------------------------------------------------*\
+  column31_butanol_water_decanter_split -- column26's column (wet 1-butanol
+  dried over the water + 1-butanol heteroazeotrope) with the decanter run the
+  way a plant runs it: the butanol-rich layer returns WHOLE, the water-rich
+  layer is SPLIT -- 30 % of it goes back to the column, heated to 353.15 K on
+  the way, and the rest is the distillate.
+
+  The declared share replaces ONE row of the decanter, the reflux-ratio row
+  R (1 - w) = w of the whole-layer policy; R stays a result (1.4261 against
+  column26's 1.2862).  The heat of the return heater is the named duty
+  `Q_refluxHeater_kW`.  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column31;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        10;
+            feedStage      5;
+            
+            distillateRate 28 kmol/h;
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       313.15 K;
+                reflux  organic;     // the whole butanol layer returns
+                aqueous              // the water layer is SPLIT (decanter-split)
+                {
+                    reflux   0.30;       // 30 % of it goes back to the column, the rest is the distillate
+                    returnT  353.15 K;   // the recycle is heated to 80 C on its way back
+                }
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

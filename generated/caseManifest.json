@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1973,
+  "cases": 1974,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26439,6 +26439,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column31_butanol_water_decanter_split": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33314,6 +33332,7 @@
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
+    "tutorials/steady/distillation/column31_butanol_water_decanter_split",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33901,7 +33920,8 @@
    ],
    "decanter": [
     "tutorials/steady/distillation/column26_butanol_water_decanter",
-    "tutorials/steady/distillation/column28_young_benzene_dehydration"
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
+    "tutorials/steady/distillation/column31_butanol_water_decanter_split"
    ],
    "dewT": [
     "tutorials/steady/flash/dewT01_ethanol_water"
@@ -33944,6 +33964,7 @@
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
+    "tutorials/steady/distillation/column31_butanol_water_decanter_split",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35505,6 +35526,7 @@
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
+    "tutorials/steady/distillation/column31_butanol_water_decanter_split",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/vlle01_waterButanol",

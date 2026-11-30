@@ -35833,6 +35833,45 @@ liquids and their fractions, which liquid refluxes, the surplus of it that leave
 distillate, and the closure $\max_i|\ln(\gamma x)^{\mathrm{I}}_i-\ln(\gamma x)^{\mathrm{II}}_i|$
 (KPI \texttt{decanterLLclosure}).
 
+\paragraph{The other layer split: a share returned, or its product fixed.}\label{sec:column-decanter-split-policy}
+Plants seldom send a whole layer away: the entrainer-rich layer is refluxed in full, part of
+the other layer is returned too, and that recycle is often warmed.  A block named after the
+layer that is \emph{not} refluxed whole declares it:
+\begin{verbatim}
+condenser { type decanter; T 313.15 K; reflux organic;
+            aqueous { reflux 0.30;  returnT 353.15 K; } }   // or: aqueous { product 28 kmol/h; }
+\end{verbatim}
+Write $w_w$ for the fraction of the condensate $C=(R+1)D$ that is the whole layer and
+$w_s=1-w_w$ for the split layer.  Each form replaces exactly one row of the $2n$ decanter rows,
+the reflux-ratio row, and nothing else:
+\begin{align}
+  \text{default (whole other layer leaves):}\quad & R\,w_s-w_w=0, \nonumber\\
+  \texttt{reflux }f:\quad & R\,(1-f)\,w_s-(w_w+f\,w_s)=0, \label{eq:column-decanter-policy}\\
+  \texttt{product}:\quad & R-R_{\mathrm{declared}}=0. \nonumber
+\end{align}
+With \texttt{product} the layer's product is the column's distillate $D$; the returned share,
+$f=1-D/(C\,w_s)$, becomes a result, and the degree of freedom it opens is closed by
+\texttt{refluxRatio}, which the default refuses.  The reflux is two liquids returned side by
+side: with $a_w$ the share of the reflux that is the whole layer ($a_w=w_w/(w_w+f\,w_s)$, or
+$w_w(R+1)/R$ under \texttt{product}),
+\begin{equation}
+  x^{R}_i=a_w\,x^{w}_i+(1-a_w)\,x^{s}_i,\qquad
+  H^{R}=R\,D\,\bigl[a_w\,h^L(x^{w},T_w)+(1-a_w)\,h^L(x^{s},T_s)\bigr],
+  \label{eq:column-decanter-policy-reflux}
+\end{equation}
+each layer priced as itself at its own return temperature ($T_w$, $T_s$; the decanter
+temperature unless \texttt{returnT} is declared), never as one liquid of the mixed composition,
+which lies inside the gap.  The heat that warms the returns from $T_d$ is a duty of its own,
+\texttt{Q\_refluxHeater\_kW}, beside the condenser's and the reboiler's.  A product larger
+than the layer ($a_w>1$, that is $R<w_w/w_s$, the lever ratio) cannot be supplied and is refused
+by name; so are \texttt{product} without \texttt{refluxRatio}, a share of 1, and a
+\texttt{returnT} below $T_d$.  The policy's row is not in the analytic Jacobian
+(\S\ref{sec:meshAnalyticJacobianTwoLiquids}): the run announces coloured finite differences.
+Validity: one equilibrium split at $T_d$; the product is a molar flow.  Witness:
+\texttt{column31\_butanol\_water\_decanter\_split} (30\,\% of the water layer returned at
+353.15\,K: $R$ 1.4261 against 1.2862, the reboiler duty of the overall balance equal to the one
+read on the reboiler's own envelope).
+
 \begin{pitfall}
 The distillate is the other layer itself, one liquid at the binodal; the engine
 tangent-plane tests every published liquid, the distillate included, and refuses a column that
