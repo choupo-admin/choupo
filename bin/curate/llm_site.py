@@ -190,12 +190,11 @@ def models_md():
         cat = json.load(f)
     line, _ = versions()
     out = ["# Choupo model catalogue", "",
-           ("%s This catalogue describes the stable release `%s`, NOT the "
-            "development line `%s` that %s/app and the other assistant "
-            "documents describe: a model added since that release may be "
-            "missing here.  For the development line, read %s/llm/reference/"
+           ("%s This catalogue describes the development line (`%s`), as do %s/app "
+            "and the other assistant documents; entries marked `since: dev` "
+            "postdate the latest release `%s`.  For the development line, read %s/llm/reference/"
             "thermo.md and %s/llm/reference/unit-ops.md."
-            % (VERSION_MARK, cat.get("release", "?"), line, SITE, SITE, SITE)),
+            % (VERSION_MARK, line, SITE, cat.get("release", "?"), SITE, SITE)),
            "", "Generated from `generated/modelsCatalogue.json` (the same data "
            "the interactive page %s/models/ draws).  Note of the catalogue: "
            "%s" % (SITE, one_line(cat.get("note", ""))), ""]
