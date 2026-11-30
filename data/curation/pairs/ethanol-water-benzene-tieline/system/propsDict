@@ -16,12 +16,24 @@
   and its result is a PROPOSAL (curation/tieline_fit.json), promoted nowhere.
   No record and no other case reads it.
 
-  THE EVIDENCE is that of the sibling case ../ethanol-water-benzene, read
-  from where it lives (one home for each dataset):
-    bubble T of ethanol + benzene      its constant/archiveExtracts (fetched)
+  THE EVIDENCE is TRACKED files of the sibling case ../ethanol-water-benzene,
+  read from where they live (one home for each dataset):
     benzene + water mutual solubility  its constant/experiments
     Bancroft & Hubard 1942, 12 tie lines at 25 C      FITTED   (block tieLine)
     Varteressian & Fenske 1936, 13 tie lines at 25 C  JUDGED ONLY (never fitted)
+  Nothing here reads a fetched archive extract: the case runs from a clean
+  clone.
+
+  WHAT IS FREE.  The four coefficients of benzene-water and the six ternary
+  terms.  ETHANOL-BENZENE IS HELD at the outside set's values
+  (constant/thermoPhysPropDict): its evidence is the bubble temperatures of
+  the binary, which the sibling case fetches and fits; a ternary term
+  vanishes on a binary, so the bubble temperatures of ethanol + benzene are
+  those of the sibling's set, unchanged by this fit (AAD 0.33 K there).
+  Freeing that pair here, with no bubble row to hold it, would let the tie
+  lines trade its vapour-liquid behaviour away unseen.  Ethanol-water is HELD
+  at the catalogue record; alpha of ethanol-benzene 0.65 and of benzene-water
+  0.26 are HELD, chosen by hand in the sibling.
 
   WHY A SECOND CASE.  The sibling's parameters were fitted OUTSIDE the engine
   (bin/curate/fit_ternary_tielines.py) because the engine's ternary rows were
@@ -31,10 +43,7 @@
   `tieLine` block holds what that script held: the layers the engine's own
   liquid-liquid flash gives from each measured midpoint, ln D of ethanol, and
   the tangent-plane distance of the flashed liquids (Theory Guide
-  sec:fit-tieline-residual).  The search starts from the outside set
-  (constant/thermoPhysPropDict, a copy of the sibling's; alpha of ethanol-
-  benzene 0.65 and of benzene-water 0.26 are HELD, chosen by hand there).
-  Ethanol-water is HELD at the catalogue record.
+  sec:fit-tieline-residual).  The search starts from the outside set.
 
   WHAT THE OUTSIDE FIT HAD AND THIS ONE HAS NOT: a ridge on the six terms and
   a triple weight on the most dilute tie line.  Neither is a setting of the
@@ -49,10 +58,6 @@ operations
 
         parameters
         (
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0.32076605;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 259.59686074;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial -2.36962163;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 1363.92639263;  min -30000;  max 30000; }
             { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;  initial -5.25546149;  min -30000;  max 30000; }
             { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;  initial 2946.98252608;  min -30000;  max 30000; }
             { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;  initial 3.09164282;  min -30000;  max 30000; }
@@ -71,13 +76,6 @@ operations
             kind    composite;
             blocks
             (
-                {
-                    kind     T_bubble;
-                    pair     ( ethanol benzene );
-                    dataset  "../ethanol-water-benzene/constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";
-                    sigma    0.2;
-                    origin   "declared by this case: 0.2 K, twice the typical expanded uncertainty the article reports per point (0.09-0.25 K)";
-                }
                 {
                     kind     LLE;
                     pair     ( benzene water );

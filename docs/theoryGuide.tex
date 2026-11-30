@@ -11525,14 +11525,16 @@ forward-difference Jacobian sees that as noise.  Source: Choupo's own residual, 
 test (Michelsen, \emph{Fluid Phase Equilibria} 9 (1982) 1--19).  Witness: \code{tutorials/props/curation/curate17\_synthetic\_tieline\_fit}
 (engine-generated tie lines, four fitted and four judged; both free pairs recovered to round-off; no laboratory value).
 On the real system (\code{data/curation/pairs/ethanol-water-benzene-tieline}, started from the outside set of
-\S\ref{sec:pairs-benzene-joint}, $\alpha$ of ethanol--benzene 0.65 held) the search converges in 30 iterations
-($\chi^2$ 106.5 to 96.1; fourteen parameters, not individually identifiable) to a set the engine judges as: ethanol $D$
-$-17.9$ to $+9.3$\,\% on the twelve fitted lines of Bancroft and Hubard, $-4.1$ to $+37.4$\,\% on the thirteen lines of
-Varteressian and Fenske that were not fitted (three of them beyond the declared band of 30\,\%; the two sources differ by
-20--25\,\% in $D$ at the dilute end), bubble temperature AAD 0.325\,K, maximum 0.562\,K, plait point 0.040 from the
-measured one, and no third liquid among 3776 liquids of a map of step 1/40 at nine temperatures, 298.15--345\,K.  By the
-criteria declared before the fit the outside set (0 to $+30.0$\,\% on the not-fitted lines, plait 0.013) remains the
-better one, and the engine's set is a proposal, promoted nowhere.
+\S\ref{sec:pairs-benzene-joint}; free: the four coefficients of benzene--water and the six ternary terms; ethanol--benzene
+held at the outside set, because its bubble evidence is a fetched archive extract that this case, which runs from tracked
+files only, does not read, and a ternary term vanishes on a binary) the search converges in 33 iterations ($\chi^2$ 41.9
+to 31.9; ten parameters, not individually identifiable) to a set the engine judges as: ethanol $D$ $-18.3$ to $+8.8$\,\%
+on the twelve fitted lines of Bancroft and Hubard, $-4.0$ to $+36.5$\,\% on the thirteen lines of Varteressian and Fenske
+that were not fitted (three of them beyond the declared band of 30\,\%; the two sources differ by 20--25\,\% in $D$ at the
+dilute end), bubble temperature AAD 0.327\,K, maximum 0.566\,K (the held pair's), plait point 0.043 from the measured
+one, and no third liquid among 3795 liquids of a map of step 1/40 at nine temperatures, 298.15--345\,K.  By the criteria
+declared before the fit the outside set (0 to $+30.0$\,\% on the not-fitted lines, plait 0.013) remains the better one,
+and the engine's set is a proposal, promoted nowhere.
 
 \paragraph{Validity window and in-sample statement.}  Propene/propane 310.9--344.3\,K, liquid propene fraction
 0.1--0.9, 13--31 bar; ethylene/ethane 263.15 and 293.15\,K, 19--48 atm (293.15\,K is above the critical temperature of

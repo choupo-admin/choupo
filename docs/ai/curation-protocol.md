@@ -120,7 +120,8 @@ For a missing property / pair, the student may:
    Since C564 the composite fit has a block `kind tieLine` whose rows ARE the flashed layers, ln D and the
    tangent-plane distance of the flashed liquids, and `judgeOnly true;` for evidence that is judged, not fitted
    (witness `tutorials/props/curation/curate17_synthetic_tieline_fit`; Theory Guide sec:fit-tieline-residual).  The in-engine
-   fit of this system (`data/curation/pairs/ethanol-water-benzene-tieline`, from the outside set) converges and holds
+   fit of this system (`data/curation/pairs/ethanol-water-benzene-tieline`, tracked files only: benzene-water and the six
+   terms free, ethanol-benzene held, from the outside set) converges and holds
    no third liquid, but leaves three not-fitted lines beyond the 30 % band: the outside set stays the catalogue's.
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
