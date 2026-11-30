@@ -208,18 +208,43 @@ def emit_css(t, P):
     return s
 
 
+def site_dark(t, pal):
+    """The dark-band surfaces of one palette, derived from its own night and dark ink (C579 S4b)."""
+    night, ink = pal["dark"]["bg"], pal["dark"]["text"]
+    cd = t["site"]["coral"]["dark"]
+    w = 0.55  # coral as TEXT on the dark band: 4.5:1 on night, raised toward white until it holds
+    coral = mix(cd, "#ffffff", w)
+    while contrast(coral, night) < 4.5 and w < 1.0:
+        w += 0.05
+        coral = mix(cd, "#ffffff", w)
+    return {"white": mix(night, "#ffffff", 0.10), "line": mix(night, ink, 0.22),
+            "muted": mix(night, ink, 0.70), "coralBright": coral}
+
+
+def site_theme_color(pal, m):
+    """Browser chrome colour: the dark band in dark mode, the palette's light accent ink in light mode."""
+    return pal["dark"]["bg"] if m == "dark" else pal["light"]["accent"]
+
+
 def emit_site(t, P):
     d = next(p for p in P if p["id"] == t["defaultPalette"])
     s = "/* %s\n   Maps the site's existing variables (--night --paper --ink --teal-bright --teal-ink --coral --blue);\n" % HDR
-    s += "   releases.html's --teal is retired into this file.  Not linked by a page until S4. */\n"
+    s += "   releases.html's --teal is retired into this file.  --theme-color is read by the no-flash script (site/themeHead.html). */\n"
     s += ":root {\n  --night: %s; --paper: %s; --ink: %s;\n  --teal-bright: %s; --teal-ink: %s;\n  --coral: %s; --blue: %s;\n}\n" % (
         d["dark"]["bg"], d["light"]["bg"], d["light"]["text"], d["dark"]["accent"], d["light"]["accent"],
         t["site"]["coral"]["light"], t["site"]["blue"]["light"])
     for p in P:
-        s += '[data-palette="%s"] {\n  --night: %s; --paper: %s;\n  --teal-bright: %s; --teal-ink: %s;\n}\n' % (
-            p["id"], p["dark"]["bg"], p["light"]["bg"], p["dark"]["accent"], p["light"]["accent"])
+        s += '[data-palette="%s"] {\n  --night: %s; --paper: %s;\n  --teal-bright: %s; --teal-ink: %s;\n  --band-ink: %s; --band-line: %s;\n}\n' % (
+            p["id"], p["dark"]["bg"], p["light"]["bg"], p["dark"]["accent"], p["light"]["accent"],
+            p["dark"]["text"], mix(p["dark"]["bg"], p["dark"]["text"], 0.45))
         for m in MODES:
-            s += '[data-palette="%s"][data-mode="%s"] {\n  --ink: %s;\n}\n' % (p["id"], m, p[m]["text"])
+            s += '[data-palette="%s"][data-mode="%s"] {\n  --ink: %s;\n  --theme-color: %s;\n' % (
+                p["id"], m, p[m]["text"], site_theme_color(p, m))
+            if m == "dark":
+                d2 = site_dark(t, p)
+                s += "  --paper: %s; --white: %s; --line: %s; --muted: %s;\n  --teal-ink: %s; --coral-bright: %s; color-scheme: dark;\n" % (
+                    p["dark"]["bg"], d2["white"], d2["line"], d2["muted"], p["dark"]["accent"], d2["coralBright"])
+            s += "}\n"
     for m in MODES:
         s += '[data-mode="%s"] {\n  --coral: %s; --blue: %s;\n}\n' % (m, t["site"]["coral"][m], t["site"]["blue"][m])
     return s

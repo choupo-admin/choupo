@@ -32,6 +32,14 @@ def pairs():
             yield tag, "accent/panel", s["accent"], s["panel"], 4.5
             yield tag, "accentInk/accent", s["accentInk"], s["accent"], 4.5
             yield tag, "border/bg", s["border"], s["bg"], 1.5
+            if m == "dark":
+                d2 = g.site_dark(t, p)
+                yield tag, "site.coralBright/night", d2["coralBright"], s["bg"], 4.5
+                yield tag, "site.bandInk/night", s["text"], s["bg"], 4.5
+                yield tag, "site.bandLine/night", g.mix(s["bg"], s["text"], 0.45), s["bg"], 3.0
+                yield tag, "site.muted/night", d2["muted"], s["bg"], 4.5
+                yield tag, "site.muted/surface", d2["muted"], d2["white"], 4.5
+                yield tag, "site.ink/surface", s["text"], d2["white"], 4.5
             for k, v in t["semantic"][m].items():
                 yield tag, "semantic.%s/bg" % k, v, s["bg"], 4.5
                 yield tag, "semantic.%s/panel" % k, v, s["panel"], 4.5
