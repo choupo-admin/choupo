@@ -1503,6 +1503,18 @@ refused.  Witness: `column14_klemola_c4_splitter` (a measured plant: reboiler
 8.09 MW on saturated reflux, 9.77 MW with the plant's 18.5 C, 10.24 MW
 measured).
 
+**A decanter that returns BOTH liquids** (the organic layer whole and part of
+the aqueous one) is not `condenser { type decanter; }`, which sends the whole
+second layer out as distillate.  Write the reflux loop as units: the column
+with `condenser { type partial; }` and a small `refluxRatio`, a `phaseChanger`
+(condenser and sub-cooler), an `isothermalFlash` with `phaseSet LL` (the
+decanter, on its own property variant when the paper fits one), a `splitter`,
+a `mixer`, a `phaseChanger` (reflux temperature), the returned liquid a
+declared tear fed on stage 2 (a feed on stage 1 is refused).  Witness:
+`column31_heteroazeo_muller_marquardt` (a measured ethanol / water /
+cyclohexane column; the state with one liquid in the decanter is solved, the
+state with two liquids on the top trays is refused by name).
+
 **The condenser type** (`operation { condenser { type total|partial; } }`,
 the same block that names its utility; default `total`, announced).  Both
 types solve the same material equations; they differ in what stage 1 IS.

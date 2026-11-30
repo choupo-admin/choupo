@@ -2543,6 +2543,67 @@ Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4
 \end{tutgolden}
 
 \clearpage
+\tutentry{column31\_heteroazeo\_muller\_marquardt}{tutorials/steady/distillation/column31\_heteroazeo\_muller\_marquardt}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column31) at (107.3,-0.0) {\textbf{column31}\\[-1pt]{\tiny distillationColumn}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condensateCooler) at (110.2,-0.0) {\textbf{condensateCooler}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter) at (113.1,-0.0) {\textbf{decanter}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (aqueousSplit) at (116.0,-0.0) {\textbf{aqueousSplit}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxMixer) at (118.9,-0.0) {\textbf{refluxMixer}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxHeater) at (121.8,-0.0) {\textbf{refluxHeater}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->] ($(column31.west)+(-1.05,0.00)$) -- ($(column31.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->, dashed] (refluxHeater.south) .. controls +(0,-1.0) and +(0,-1.0) .. (column31.south) node[midway, below, font=\tiny] {recycle};
+  \draw[->] (column31) -- (condensateCooler) node[midway, above, font=\tiny] {overhead};
+  \draw[->] (condensateCooler) -- (decanter) node[midway, above, font=\tiny] {condensate};
+  \draw[->] (decanter) -- (aqueousSplit) node[midway, above, font=\tiny] {aqueousLayer};
+  \draw[->] (decanter) -- (refluxMixer) node[midway, above, font=\tiny] {organicLayer};
+  \draw[->] (aqueousSplit) -- (refluxMixer) node[midway, above, font=\tiny] {aqueousReturn};
+  \draw[->] (refluxMixer) -- (refluxHeater) node[midway, above, font=\tiny] {refluxCold};
+  \draw[->] ($(column31.east)+(0,0.00)$) -- ($(column31.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \draw[->] ($(aqueousSplit.east)+(0,0.00)$) -- ($(aqueousSplit.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {distillate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Mueller-Marquardt measured 8-tray ethanol/water/cyclohexane column with decanter: the low-purity steady state (SS2), bottoms anchored on the measurement}
+\begin{tutnarrative}
+WHAT IT IS. The laboratory column of Mueller \& Marquardt, "Experimental Verification of Multiple Steady States in Heterogeneous Azeotropic Distillation", Ind. Eng. Chem. Res. 36 (1997) 5410-5418: ethanol / water / cyclohexane, 8 bubble-cap trays (3 rectifying, 5 stripping), a total condenser, the condensate cooled into a decanter at 293.15 K, the organic layer refluxed whole, the aqueous layer partly drawn as distillate (78 mL/h) and the rest returned, the return heated to 323.15 K, an electrical reboiler of 285 W. ONE specification, TWO measured steady states: SS1 (high purity: the condensate splits, bottoms 95.8 \% ethanol) and SS2 (low purity: the condensate is one liquid, bottoms 89.1 \% ethanol).
+
+WHICH STATE THIS CASE IS. SS2. The engine solves SS2 and REFUSES SS1 by name (README, "SS1"): on SS1 the liquid on trays 1 to 3 lies inside the miscibility gap of this model, and the column's two-liquid stage solve does not carry it. The refusal is the finding; nothing was tuned to avoid it.
+
+THE TOPOLOGY, and why the engine's own decanter is not used. `condenser \{ type decanter; \}` returns ONE layer whole and sends the WHOLE other layer out as distillate (src/unitOperations/distillation/ ColumnDecanter.cpp:65-76: a share of each liquid, `reflux ( fOrg fAq );`, "is not built"). This column returns the organic layer AND most of the aqueous one (about nine tenths of the boil-up comes back), so the reflux loop is written out as units:
+
+column31 --overhead-$\to$ condensateCooler -$\to$ decanter (LL, 293.15 K) --aqueousLayer-$\to$ aqueousSplit -$\to$ distillate (the product) -$\to$ aqueousReturn organicLayer + aqueousReturn -$\to$ refluxMixer -$\to$ refluxHeater --recycle (323.15 K)-$\to$ column31, tray 1 (the tear)
+
+THE STAGE COUNT (10) AND ITS ONE DEVICE. The simultaneous MESH refuses a feed on stage 1 (DistillationColumn.cpp:108-119), and a total condenser whose condensate is two liquids is refused too (ColumnLiquidStability.cpp: 252). So stage 1 is declared a PARTIAL condenser that condenses 1 \% of the overhead (refluxRatio 0.01) and passes the rest on as vapour: a stage that does almost nothing (its vapour differs from tray 1's by under 0.002 in mole fraction, run), there only so the returned liquid can enter on stage 2. Stages 2-9 are the paper's trays 1-8; stage 10 is the reboiler, an equilibrium stage as in the paper. The real condenser is condensateCooler.
+
+DECLARED CHOICES (the paper does not state them): feed tray the paper's drawing puts the feed between trays 3 and 4: onto tray 4 = stage 5. Feed phase: liquid at 333.15 K (Table 1), below its bubble point. pressure 101.3 kPa on every stage. The paper measured a tray pressure drop and does not print it. efficiency murphreeEfficiency 0.70 on the trays (the paper says "6 theoretical stages" = 0.75 on p. 5413 and 70 \% in Figs 14-15 and the Conclusions; not reconciled there). On SS2 the choice moves no printed digit of the products (0.75: bottoms ethanol 0.8905 against 0.8904). boil-up the paper specifies Q\_reboiler = 285 W; this column takes (refluxRatio, distillateRate), so the overhead rate 6.815e-3 mol/s is the value at which the run's reboiler duty is 285 W (276.0 W at 6.6e-3 and 292.7 W at 7.0e-3, scratch runs). The duty is a RESULT here, pinned in the golden. distillate 78 mL/h (Table 1) of the measured SS2 decanter liquid (0.644 / 0.086 / 0.270) at the catalogue's liquid molar volumes at 298.15 K, ideal mixing: 0.316e-3 mol/s. The splitter takes fractions, so the fraction is 0.316e-3 / 6.815e-3 = 0.04637 of the one liquid. reflux T 323.15 K (Table 1), set by refluxHeater. decanter 293.15 K, the experiment's (the authors simulate at 298.15 K, the temperature of their Table 3 fit). thermo column: Table 4, BINARY part only (the engine has no ternary NRTL term); decanter: Table 3. See constant/thermoPhysPropDict.
+
+\end{tutnarrative}
+\tutreadme{A measured heterogeneous azeotropic column: ethanol / water / cyclohexane, 8 trays, decanter, one specification with two steady states. This case is the low-purity state (SS2); the engine refuses the high-purity one (SS1) by name.}
+\tutreadme{Source: D. M?ller, W. Marquardt, "Experimental Verification of Multiple Steady States in Heterogeneous Azeotropic Distillation", $\ast$Ind. Eng. Chem. Res.$\ast$ 36 (1997) 5410-5418, doi [10.1021/ie970283c](https://doi.org/10.1021/ie970283c) (DOI checked on Crossref, 2026-11-30). Table 1 (specification), Table 2 (measured profiles), Tables 3 and 4 (NRTL parameters).}
+\tutreadme{A 50 mm glass column with 8 bubble-cap trays (3 rectifying, 5 stripping), an adiabatic jacket and an electrical reboiler of 285 W. The overhead is condensed totally and cooled into a decanter at 293.15 K. The organic layer is refluxed whole; the aqueous layer is partly drawn as distillate (78 mL/h) and the rest returned; the return is heated to 323.15 K. Feed: 217 mL/h (1.049e-3 mol/s) at 333.15 K, 0.823 / 0.107 / 0.070 ethanol / water / cyclohexane; top pressure 101.3 kPa.}
+\tutreadme{With this one specification the authors measured two steady states:}
+\tutreadme{Six units: the column, the condenser and sub-cooler (condensateCooler), the decanter (a liquid-liquid flash at 293.15 K), the split of the aqueous layer, the mixer of what returns, and the reflux heater. The returned liquid is a declared tear (Wegstein, system/solverDict).}
+\tutreadme{The engine's own condenser \{ type decanter; \} is not used: it returns one layer whole and sends the whole other layer out as distillate (src/unitOperations/distillation/ColumnDecanter.cpp:65-76). This column returns the organic layer and most of the aqueous one, so the loop is written out as units.}
+\begin{tutgolden}
+\goldrow{stream}{aqueousLayer}{F}{6.815e-06}
+\goldrow{stream}{aqueousLayer}{T}{293.15}
+\goldrow{stream}{aqueousReturn}{F}{6.49898845e-06}
+\goldrow{stream}{aqueousReturn}{T}{293.15}
+\goldrow{stream}{bottoms}{F}{7.3298845e-07}
+\goldrow{stream}{bottoms}{T}{351.173976584}
+\goldrow{stream}{condensate}{F}{6.815e-06}
+\goldrow{stream}{condensate}{T}{293.15}
+\goldrow{stream}{distillate}{F}{3.1601155e-07}
+\goldrow{stream}{distillate}{T}{293.15}
+\goldrow{stream}{feed}{F}{1.049e-06}
+\goldrow{stream}{feed}{T}{333.15}
+\goldrow{stream}{organicLayer}{F}{0}
+\goldrow{stream}{organicLayer}{T}{293.15}
+\goldmore{95}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
