@@ -4870,7 +4870,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool ptAsked = dict->found("pseudoTransient");
     solver::PTOptions ptOpt;
     std::string ptTable;
-    if (ptAsked || (!reactive && !fullMeshWord))
+    if (ptAsked || !reactive)
     {
         solver::PTOptions& o = ptOpt;
         DictPtr pd = ptAsked ? dict->subDict("pseudoTransient") : DictPtr();
@@ -4911,10 +4911,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         o.maxRejected = static_cast<int>(rd("maxRejected", o.maxRejected, -1.0));
         ptTable = tb.str();
     }
-    if (ptAsked && (reactive || fullMeshWord))
+    if (ptAsked && reactive)
         throw std::runtime_error("DistillationColumn '" + dict->name()
             + "': pseudoTransient is wired for the non-reactive CMO simultaneous MESH"
-              " only (P1); it is refused on a reactive column and on `fullMESH`");
+              " only (P1); it is refused on a reactive column");
     //  Runs the march from `uStart`, announces it, then polishes with today's
     //  Newton (cmoPhases) from the hand-off point.  `rung` names the caller.
     auto ptSolve = [&](const sVector& uStart, const std::string& rung, bool explicitAsk) -> solver::NDResult
@@ -5134,7 +5134,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The state the first attempt left (reaction switch, continuation, box,
     //  fraction refusals): restored whenever its iterate is the one kept.
     struct CmoState { bool rxn; scalar mcat, hs; bool refuse; solver::NDOptions o; };
-    if (!res.converged && !fullMeshWord && retryWithThermoSeed)
+    if (!res.converged && !(fullMeshWord && reactive) && retryWithThermoSeed)
     {
         const CmoState first{ rxnActive, mCatScale, homotopyS, refuseFractions, opts };
         auto keepFirst = [&]() {
@@ -5194,7 +5194,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  profile) has failed.  Same equations, same Newton as the finisher; the
     //  first attempt's iterate is kept when the march fails too.  Not tried
     //  when the case asked for the march itself (it was the first attempt).
-    if (!res.converged && !fullMeshWord && !reactive && !ptAsked)
+    if (!res.converged && !reactive && !ptAsked)
     {
         const solver::NDOptions optsBefore = opts;
         if (!evidenceFrozen) freezeFirstAttempt();
@@ -5736,6 +5736,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     // bottomsRate/boilupRatio); see the row comments in residualF.
     const std::string fmModel = dict->lookupWordOrDefault(
         "model", operDict->lookupWordOrDefault("method", "WangHenke"));
+    //  The banner's own numbers under `fullMESH`: the full MESH's iterations and
+    //  residual (res.iterations stays the CMO seed's, which the KPI publishes).
+    bool bannerFull = false;  int bannerIters = 0;  scalar bannerResid = 0.0;
     if (fullMeshWord)
     {
         const std::size_t mv = n + 2;              // x_{0..n-2}, T, V, L per stage
@@ -6313,6 +6316,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         else if (specBoil) { D = resF.x[iD]; Bf = Bspec; }
         if (specBoil) R = L[0] / D;
         if (decant) R = resF.x[iDecF];
+        bannerFull = true;  bannerIters = resF.iterations;  bannerResid = resF.residual;
         if (cmoSeedFailed) { res.converged = resF.converged; res.residual = resF.residual; }
         else if (!resF.converged) res.converged = false;
         if (!resF.converged)
@@ -6596,10 +6600,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
     if (verbosity >= 2)
     {
-        std::cout << "\n=============  DistillationColumn (simultaneous MESH)  ============\n"
+        std::cout << (bannerFull ? "\n=============  DistillationColumn (full MESH)  ============\n"
+                                    : "\n=============  DistillationColumn (simultaneous MESH)  ============\n")
                   << "  Converged:   " << (res.converged ? "yes" : "NO")
-                  << "   Newton iters: " << res.iterations
-                  << "   ||F|| = " << std::scientific << std::setprecision(3) << res.residual << "\n\n"
+                  << "   Newton iters: " << (bannerFull ? bannerIters : res.iterations)
+                  << "   ||F|| = " << std::scientific << std::setprecision(3) << (bannerFull ? bannerResid : res.residual) << "\n\n"
                   << "  Stage-by-stage profile  (T, x_i, y_i):\n"
                   << "    stage      T [K]   ";
         for (std::size_t i = 0; i < n; ++i)

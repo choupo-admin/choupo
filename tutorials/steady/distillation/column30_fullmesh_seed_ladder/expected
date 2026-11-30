@@ -1,0 +1,44 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  bottoms                F                0.0136111111111    1e-4
+stream  bottoms                T                559.653342123      1e-4
+stream  distillate             F                0.0141666666667    1e-4
+stream  distillate             T                384.470066375      1e-4
+stream  feed                   F                0.0277777777778    1e-4
+stream  feed                   T                300                1e-4
+kpi     column30               B                0.0136111111111    1e-4
+kpi     column30               D                0.0141666666667    1e-4
+kpi     column30               Q_condenser_kW   -2456.85090749     1e-4
+kpi     column30               Q_reboiler_kW    4769.14639473      1e-4
+kpi     column30               Q_reboiler_ownEnvelope_kW 4769.14639532      1e-4
+kpi     column30               R                3                  1e-4
+kpi     column30               T_bottom         559.653342123      1e-4
+kpi     column30               T_top            438.742214712      1e-4
+kpi     column30               feedStage        10                 1e-4
+kpi     column30               feed_feed_T_bubble 409.962772409      1e-4
+kpi     column30               feed_feed_T_dew  530.980551597      1e-4
+kpi     column30               feed_feed_q      1.42326995278      1e-4
+kpi     column30               nFeeds           1                  1e-4
+kpi     column30               nSideDraws       0                  1e-4
+kpi     column30               nStages          20                 1e-4
+kpi     column30               retryHistoryStartsAt 80                 1e-4
+kpi     column30               stagesUnstable   0                  1e-4
+kpi     column30               tpdMin           0                  1e-4
+kpi     column30               tpdMinStage      1                  1e-4
+kpi     column30               tpdTested        1                  1e-4
+kpi     column30               x_B_HK           1                  1e-4
+kpi     column30               x_D_LK           0.980392156863     1e-4
+boundary global               H_feeds_kW       -6040.15109402     1e-4
+boundary global               Q_boundary_kW    2312.29548724      1e-4
+boundary global               H_products_kW    -3727.85560678     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 7225.99730223      1e-4
+utility column30               heating.dowthermA.duty_kW 4769.14639473      1e-4
+utility column30               heating.dowthermA.T 559.653342123      1e-4
+utility column30               heating.dowthermA.kg_s 24.332379565       1e-4
+utility column30               heating.dowthermA.eur_h 171.68927021       1e-4
+utility column30               cooling.coolingWater.duty_kW -2456.85090749     1e-4
+utility column30               cooling.coolingWater.T 438.742214712      1e-4
+utility column30               cooling.coolingWater.kg_s 58.7763374998      1e-4
+utility column30               cooling.coolingWater.eur_h 3.53786530679      1e-4

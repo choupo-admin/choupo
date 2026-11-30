@@ -246,9 +246,11 @@ def arm_retry(tmp):
     edit(c, "system/flowsheetDict", [(r"(?m)^(\s*)model(\s+)simultaneous;", r"\1model\2fullMESH;"),
                                      (r"nStages\s+20;", "nStages 30;"), (r"feedStage\s+10;", "feedStage 15;")])
     rc, out = run(c)
-    if rc != 0 or "(fullMESH): the full MESH seeded from the constant-molal-overflow profile " + RETRY not in out \
-            or "CONVERGED in" not in out:
-        fails.append(f"(f) the full-MESH rung did not rescue column22 as fullMESH (exit {rc}):\n{out[-700:]}")
+    #  Since C557 the CMO seed phase climbs the same ladder, so the column converges BEFORE the
+    #  full MESH starts; the full-MESH rung is the fallback when that profile is still not enough.
+    if rc != 0 or "the MESH from the default seed " + RETRY not in out or "CONVERGED in" not in out \
+            or not re.search(r"Converged:\s+yes\s+Newton iters:\s+\d+", out):
+        fails.append(f"(f) fullMESH column22 (30 stages) was not rescued by the announced retry (exit {rc}):\n{out[-700:]}")
     # (f3) `seed thermodynamic;` starts from the profile and never retries
     c = copy_case(case, tmp / "f3")
     edit(c, "system/flowsheetDict", [(r"operation\s*\{", "operation\n        {\n            seed thermodynamic;")])
@@ -268,6 +270,17 @@ def arm_retry(tmp):
             or "CONVERGED in" not in out or not re.search(r"Converged:\s+yes", out):
         fails.append(f"(f) the 40-stage wide-boiling column was not rescued from a profile that "
                      f"spans its two boiling points (exit {rc}, {mt.groups() if mt else None}):\n{out[-500:]}")
+    # (f6) C557: the CMO phase of a fullMESH column runs the SAME ladder, so the full MESH
+    #      starts from a converged CMO profile.  THE REAL DEFECT IT WOULD HAVE CAUGHT
+    #      (2026-11-30): column22 at D = 51 on fullMESH stopped at |F| = 0.16 because the
+    #      CMO seed phase had no ladder and stopped at its first attempt (160 K off).
+    c = copy_case("tutorials/steady/distillation/column30_fullmesh_seed_ladder", tmp / "f6")
+    rc, out = run(c)
+    mi = re.search(r"Converged:\s+yes\s+Newton iters:\s+(\d+)", out)
+    if rc != 0 or not mi or "retry rung 3" not in out or "full MESH" not in out \
+            or "simultaneous MESH  ====" in out:
+        fails.append(f"(f) fullMESH column22 at D = 51 was not rescued by the CMO seed ladder "
+                     f"(exit {rc}, banner iters {mi.group(1) if mi else None}):\n{out[-600:]}")
     # (f4) an unknown seed word is refused by name
     c = copy_case(case, tmp / "f4")
     edit(c, "system/flowsheetDict", [(r"operation\s*\{", "operation\n        {\n            seed fancy;")])
@@ -296,8 +309,11 @@ def arm_source():
     if not re.search(r"if\s*\(\s*!\s*converged\s*\)\s*\{\s*columnDiagnosis::Layout", dc):
         fails.append("(e) the Wang-Henke diagnosis is not behind `if (!converged)`")
     # (f) the retries are behind a not-converged test, and a declared interior wins
-    if not re.search(r"if\s*\(\s*!\s*res\.converged\s*&&\s*!\s*fullMeshWord\s*&&\s*retryWithThermoSeed\s*\)", dc):
-        fails.append("(f) the simultaneous retry is not behind `!res.converged && !fullMeshWord && retryWithThermoSeed`")
+    if not re.search(r"if\s*\(\s*!\s*res\.converged\s*&&\s*!\s*\(\s*fullMeshWord\s*&&\s*reactive\s*\)\s*&&\s*retryWithThermoSeed\s*\)", dc):
+        fails.append("(f) the CMO-phase retry is not behind `!res.converged && !(fullMeshWord && reactive) && retryWithThermoSeed`")
+    # (f6) C557: no rung of the CMO ladder is switched off by the word `fullMESH` alone
+    if re.search(r"!\s*res\.converged\s*&&\s*!\s*fullMeshWord\b", dc):
+        fails.append("(f) a CMO-phase rung is switched off by `fullMeshWord` again (C557): the full MESH would start from an unconverged iterate")
     if not re.search(r"if\s*\(\s*!\s*resF\.converged\s*&&\s*retryWithThermoSeed\s*\)", dc):
         fails.append("(f) the full-MESH retry is not behind `!resF.converged && retryWithThermoSeed`")
     if not re.search(r"retryWithThermoSeed\s*=\s*!\s*seedThermoAsked\s*&&\s*!\s*seedDeclared\s*;", dc):

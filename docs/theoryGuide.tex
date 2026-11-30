@@ -35525,8 +35525,16 @@ situations and in no other:
   constant-molal-overflow Newton (both phases of a reactive column); for
   \code{model fullMESH} it retries the full MESH from the profile's
   $T_j,x_{ji}$ together with the constant-molal flows $V_j,L_j$.  The verdict
-  is that model's own residual: a retry never replaces the model.  When it
-  too fails, the \emph{first} attempt's iterate is kept \emph{whichever of the
+  is that model's own residual: a retry never replaces the model.  Under
+  \code{fullMESH} the constant-molal-overflow phase that \emph{seeds} the full
+  MESH climbs the same announced ladder as a \code{simultaneous} column
+  (default seed, this profile, pseudo-transient rungs 2 and 3, see
+  \S\ref{sec:column-pseudo-transient}), so that the full MESH starts from a
+  converged profile and never from an unconverged iterate on the wrong branch
+  (column30: toluene/hexadecane at $D=51$, where the unconverged seed is 160~K
+  off on stages 2--17 and the full MESH stalls at $|F|=0.16$; with the ladder
+  it converges in 5 iterations).  A reactive \code{fullMESH} column keeps its own
+  phases.  When it too fails, the \emph{first} attempt's iterate is kept \emph{whichever of the
   two ended lower}, because the diagnosis is about the run the default seed
   produced; the diagnosis reads only that run's evidence (its refused trials and
   advisories, not the retry's), restores the state that run left, and says a
@@ -35701,8 +35709,8 @@ A column that converges without it (no block) takes today's path unchanged,
 byte for byte.  Every use is announced in the log and as an advisory naming the
 rung, the steps taken, the rejections, the inner iterations, $|F|$ at the start
 and at the hand-off, and the polish.  It is wired to the non-reactive CMO
-\code{simultaneous} MESH; a reactive column and \code{fullMESH} refuse the
-block by name.
+MESH, whether it is the answer (\code{simultaneous}) or the seed of a
+\code{fullMESH} column; a reactive column refuses the block by name.
 
 \paragraph{Fall-back.}  An aid that was asked for must not turn a converging
 column into a failing one.  Newton starts from the better of the march's final
