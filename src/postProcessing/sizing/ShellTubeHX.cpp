@@ -42,6 +42,7 @@ License
 #include "thermo/SaturationCurves.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 
+#include <functional>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

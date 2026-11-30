@@ -213,6 +213,10 @@ KEYREAD_EXEMPT = [
 #  the reason; it is NOT pinned debt, and a new class in one of these files still
 #  fails.  (file, class) -> reason.
 DECLARED_EXCEPTIONS = {
+    ("src/unitOperations/heatTransfer/htc/Thermosiphon.H", "literal"):
+        "C565: verifyChen() and verifyLoop() reproduce Serth & Lestina Examples 9.7 and 10.4 from the BOOK's own"
+        " fluid properties (the bench is the textbook's inputs, not a package's, as bellDelaware::readFluid); the"
+        " unit's chen() and loop() take every liquid property from their caller, which asks the door",
     ("src/propertyOps/PropertyEvaluator.cpp", "direct"):
         "the props bench's evaluator IS the property layer: it asks the package for each property the case names"
         " at the scan state, to print what the package answers (a unit would ask the door)",
