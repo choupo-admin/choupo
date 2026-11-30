@@ -22,8 +22,8 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
         "components/cyclohexane.dat"  "0d27d3c3ffb2a76c0aff41e092f81b326608a008c813dad6cd5844bc8b138747";
-        "components/ethanol.dat"  "93a2192d059b854c64f06948adbb5e0d13ef7e11c86e5d111d3d18e28f0fcc1c";
-        "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+        "components/ethanol.dat"  "c07395a3bcf146e378670008235fc8fc3f4543a2ac93dad8846e6a0a4205fbc7";
+        "components/water.dat"  "c62fce60086a83e30e9b8d274b4b3cea396aefa918a85aeea112720a44d84103";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:4148ef9b0b8f225106c88420650f74101e5becf74918ccf0f3b747fae4a61311";
         "parameters/Henry/cyclohexane-water.dat"  "478a2df9ac239fc4db8a29d6a395ed067cca25aeb351f6ce40dfbe45c68b4700";

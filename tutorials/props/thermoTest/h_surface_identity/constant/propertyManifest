@@ -22,9 +22,9 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
         "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
-        "components/ethanol.dat"  "93a2192d059b854c64f06948adbb5e0d13ef7e11c86e5d111d3d18e28f0fcc1c";
+        "components/ethanol.dat"  "c07395a3bcf146e378670008235fc8fc3f4543a2ac93dad8846e6a0a4205fbc7";
         "components/toluene.dat"  "235f87f78a1922f0cdec411061f6197c8b9ada98bedf38e10b284901e5f65b15";
-        "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+        "components/water.dat"  "c62fce60086a83e30e9b8d274b4b3cea396aefa918a85aeea112720a44d84103";
         "parameters/Henry/"  "relevant:f6a05c6778a98d49f7a1032ec1c3477ef9a969a84b89c8e7eee476495ea539d0";
         "parameters/Henry/benzene-water.dat"  "05e43d5e3c5519eb87d76a87f911fe82c098010afdf0dfed0d70fe7283e92846";
         "parameters/Henry/ethanol-water.dat"  "8d6c542980e2dd37de73fd7fcc8d4e3b6538ccdaf208ec21180ba6dcbc7cf8d8";

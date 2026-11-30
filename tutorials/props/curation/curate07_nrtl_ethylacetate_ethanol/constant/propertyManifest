@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/ethanol.dat"  "93a2192d059b854c64f06948adbb5e0d13ef7e11c86e5d111d3d18e28f0fcc1c";
+        "components/ethanol.dat"  "c07395a3bcf146e378670008235fc8fc3f4543a2ac93dad8846e6a0a4205fbc7";
         "components/ethylAcetate.dat"  "5aee61c12ef833fc38e5e570d33a526a6dfb99d4d1009fd85ba9b404d376bd2d";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/NRTL/ethanol-ethylAcetate.dat"  "0bb441685265fd0cf68826bf6aa08bf65afb57150a518def5625e81e21244832";
