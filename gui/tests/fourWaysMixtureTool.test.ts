@@ -90,9 +90,9 @@ describe("the static quotes match their goldens", () => {
     expect(flash20).toMatch(/flashPCSAFT\s+K_ethanol\s+11\.4711/);
     expect(flash20).toMatch(/flashNRTL\s+V_over_F\s+0\.4910/);
     expect(flash20).toMatch(/flashPCSAFT\s+V_over_F\s+0\.6489/);
-    expect(prose(SRC)).toContain("K_ethanol = 3.82");
+    expect(prose(SRC)).toContain("K_ethanol = 3.33");
     expect(prose(SRC)).toContain("K_ethanol = 11.47");
-    expect(prose(SRC)).toContain("V/F = 0.491");
+    expect(prose(SRC)).toContain("V/F = 0.446");
     expect(prose(SRC)).toContain("V/F = 0.649");
   });
 

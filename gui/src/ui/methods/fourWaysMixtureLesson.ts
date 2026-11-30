@@ -178,7 +178,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "Averages the two K-values",
     ],
     correct: 1,
-    feedback: "The twin flash is shown side by side, never hidden, with V/F = 0.491 against 0.649.  Where PC-SAFT earns its keep is high pressure, density and mixtures nobody has measured, not this well-measured binary (step 2).",
+    feedback: "The twin flash is shown side by side, never hidden, with V/F = 0.446 against 0.649.  Where PC-SAFT earns its keep is high pressure, density and mixtures nobody has measured, not this well-measured binary (step 2).",
     origins: ["engine"],
   },
 ];

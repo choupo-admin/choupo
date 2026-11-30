@@ -485,12 +485,26 @@ Cand readCand(const fs::path& f, const std::string& model, const std::string& re
         c.verdict = pstr(v, "verdict");
         if (v->found("heldOut"))
         {
-            auto h = v->subDict("heldOut");
-            if (h->found("points")) c.heldN = num(h->lookupScalar("points"));
-            if (h->found("aad_pct")) c.aad = num(h->lookupScalar("aad_pct"));
+            //  `heldOut none;` (a word) says nothing was held out; only a block carries counts.
+            try
+            {
+                auto h = v->subDict("heldOut");
+                if (h->found("points")) c.heldN = num(h->lookupScalar("points"));
+                if (h->found("aad_pct")) c.aad = num(h->lookupScalar("aad_pct"));
+            }
+            catch (const std::exception&) {}
         }
-        if (v->found("acceptance") && v->subDict("acceptance")->found("maxAAD"))
-            c.maxAAD = num(v->subDict("acceptance")->lookupScalarIn("maxAAD", Dims::dimensionless, "percent"));   // bare = per cent (C454 family 17)
+        if (v->found("acceptance"))
+        {
+            //  `acceptance none;` (a word) says no band was declared; only a block carries maxAAD.
+            try
+            {
+                auto a = v->subDict("acceptance");
+                if (a->found("maxAAD"))
+                    c.maxAAD = num(a->lookupScalarIn("maxAAD", Dims::dimensionless, "percent"));   // bare = per cent (C454 family 17)
+            }
+            catch (const std::exception&) {}
+        }
         c.hasValidation = !c.verdict.empty();
     }
     return c;

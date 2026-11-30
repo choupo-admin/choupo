@@ -21,7 +21,7 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-29";
+    importedAt         "2026-11-30";
     importerVersion    "3";
     records
     {
@@ -55,10 +55,10 @@ propertyManifest
         "parameters/NRTL/ethanol-water.dat"
         {
             type          imported;
-            sha256        "596506069762c9985808211d46d59c01f75952603aae3c1c96442581634f5006";
-            computationalSha256 "cafe955422d5c393d4b9af5693760c22dbb2f33da4d35fe2f5bdac4812fc2f1c";
+            sha256        "d2d8a8539bd7c811d3bb6b80257f1c8384a2e097787f79170efd5e90fcee0669";
+            computationalSha256 "2fdbed17b503b8536583a6af7ea9d0fc87dad3944ec735fd696ea169de48f4c5";
             origin        "data/standards/parameters/NRTL/ethanol-water.dat";
-            originSha256  "f55752daafb19e3d74e55076d9a49610739a16c1beff7924c65ed2e3fede5877";
+            originSha256  "9e1c8980ecba084de80d75ef45dea566c50cb1fa251861f34532f44feb34c0e1";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"

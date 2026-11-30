@@ -48,6 +48,15 @@ spec.loader.exec_module(crp)
 
 I, J = "ethanol", "water"
 LINE = f"[unreviewed] pair {I}-{J}"
+#  The INLINE announcement's own words (announceInlinePair).  The same `[unreviewed] pair`
+#  prefix also carries the catalogue record's `reviewStatus interim|autoPromoted` sentence
+#  (PairAudit.H): the curated ethanol-water record is machine-promoted since its refit to
+#  primary data, so (c) must tell "typed in the case" from "the record's own status".
+INLINE_WORDS = "values and source typed in the case"
+
+
+def inline_lines(out):
+    return [ln for ln in out.splitlines() if ln.startswith(LINE) and INLINE_WORDS in ln]
 
 
 def main():
@@ -68,7 +77,7 @@ def main():
         if rc != 0:
             fails.append(f"(a) inline probe exited {rc}: {out[-300:]}")
         else:
-            n = sum(1 for ln in out.splitlines() if ln.startswith(LINE))
+            n = len(inline_lines(out))
             if n != 1:
                 fails.append(f"(a/b) {n} `{LINE}` line(s) for one inline pair "
                              "asked at two temperatures; the ruling is exactly ONE")
@@ -82,7 +91,7 @@ def main():
         if rc2 != 0:
             fails.append(f"(c) catalogue probe exited {rc2}: {out2[-300:]}")
         else:
-            if "[unreviewed] pair" in out2 and LINE in out2:
+            if inline_lines(out2):
                 fails.append("(c) a pair resolved from the curated catalogue "
                              "was announced as inline -- silence must keep "
                              "meaning 'nothing was assumed'")
@@ -94,7 +103,7 @@ def main():
                 fails.append(f"(d) inline vs catalogue gammas differ: {v1} {v2}")
     print("check_inline_pair_announced: " + ("FAIL" if fails else
           "OK inline ethanol-water NRTL announced once per run (stderr + result "
-          "JSON), catalogue pair silent, gammas identical; arms (a)-(d); "
+          "JSON), catalogue pair announces no inline claim (its own record status is a different sentence), gammas identical; arms (a)-(d); "
           "NOT checked: correctness of typed numbers, Wilson/UNIQUAC inline "
           "(same code path, not exercised)"))
     for f in fails:
