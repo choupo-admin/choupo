@@ -37704,9 +37704,10 @@ lowers the Gibbs energy of the stage.
 \begin{itemize}
 \item $\mathrm{tm}_{\min} < -10^{-3}$: the run is \emph{not converged} (exit 1).
   The message names the stage, $T$, $P$, $\mathbf{x}$, the trial liquid and
-  $\mathrm{tm}$, and the remedy: a column carrying two liquids on a stage is not
-  built yet, and a condensate that splits belongs in the overhead decanter
-  (section~\ref{sec:column-decanter}).
+  $\mathrm{tm}$, and the remedy: a column carrying two liquids on a stage is
+  solved under \texttt{liquidPhases two;}
+  (section~\ref{sec:column-two-liquid-stages}), and a condensate that splits
+  belongs in the overhead decanter (section~\ref{sec:column-decanter}).
 \item $-10^{-3} \le \mathrm{tm}_{\min} < 0$: a printed advisory (a stage at the
   edge of a gap); the run stands.
 \item otherwise the stage is stable and nothing changes.  Values within
