@@ -1,9 +1,14 @@
-/*--- Choupo stream state.  TEAR SEED: the recovery column's distillate, at the converged loop (the run overwrites it in converged/). ---*/
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
+     componentMolarFlows is the OVERALL material (all phases); a phases{} block, when present,
+     is a decomposition that sums back to it exactly. ---*/
+
 componentMolarFlows
 {
-    ethanol  1.065229935 kmol/h;
-    water    0.3106086029 kmol/h;
-    benzene  0.4462614619 kmol/h;
+    ethanol    0.796584816 kmol/h;
+    water    0.2417151546 kmol/h;
+    benzene    0.3147000294 kmol/h;
 }
-T               338.34 K;
+
+T               340.4669132 K;
 P               101325 Pa;
+phase           liquid;

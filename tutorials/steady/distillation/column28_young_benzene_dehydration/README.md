@@ -44,8 +44,8 @@ sealed: every record it reads is under `constant/`.
 
 | unit | what it is | specifications |
 |---|---|---|
-| `column28` | dehydrator, 40 stages, 1.01325 bar; spirit 5.49 kmol/h (ethanol 0.8554) and the recycle on stage 8, benzene make-up on stage 2; decanter at 298.15 K, the whole benzene-rich layer refluxed | water-rich layer 2.62 kmol/h; make-up 0.003 kmol/h |
-| `recovery` | entrainer-recovery column, 9 stages, feed (the water-rich layer) on stage 4, total condenser | distillate 1.8221 kmol/h (= 2.62 - 0.7979, the feed's water at 99.5 mol %); reflux ratio 1.5 |
+| `column28` | dehydrator, 40 stages, 1.01325 bar; the ethanol-water azeotrope (Doherty & Malone's feed, Fig. 8.13: 5.3123 kmol/h, ethanol 0.884) and the recycle on stage 8, benzene make-up on stage 2; decanter at 298.15 K, the whole benzene-rich layer refluxed | water-rich layer 1.97 kmol/h (a FREE specification, see Limits); make-up 0.003 kmol/h |
+| `recovery` | entrainer-recovery column, 9 stages, feed (the water-rich layer) on stage 4, total condenser | distillate 1.353 kmol/h, chosen so the water leaves above 99.5 mol % and the ethanol above 99.9 mol % (also a sensitive lever); reflux ratio 1.5 |
 
 One tear, the stream `recycle` (Wegstein).  The dehydrator's reflux ratio, the
 boil-up and every duty are results.
@@ -63,40 +63,55 @@ The changes against the first version of this case (one column, decanter at
 
 ## What the model says (this run)
 
+Feed on Doherty & Malone's basis (the binary azeotrope, ethanol 0.884).
+
 | quantity | value |
 |---|---|
-| dry ethanol, 4.6951 kmol/h, 351.40 K | ethanol 0.99936, benzene 6.4e-4, water 5e-8 |
-| water, 0.7979 kmol/h, 371.79 K | water 0.9950, ethanol 0.0050, no benzene |
-| ethanol recovered dry, whole process | 99.91 % of the feed's ethanol (4.6921 of 4.6961 kmol/h) |
-| ethanol leaving the dehydrator dry, per pass | 81.5 % of what enters it (4.6921 of 5.7594 kmol/h) |
-| top vapour (339.16 K) | 0.322 / 0.140 / 0.538 |
-| benzene-rich layer at 298.15 K, 0.929 of the condensate | 0.315 / 0.119 / 0.566 |
-| water-rich layer, 2.62 kmol/h | 0.407 / 0.425 / 0.168 |
-| recycle, 1.8221 kmol/h | 0.584 / 0.175 / 0.241 |
-| reflux ratio of the dehydrator (result) | 13.15 |
-| boil-up ratio V/B of the dehydrator (result) | 7.95 |
-| reboilers | 421.6 kW (dehydrator) + 53.7 kW (recovery) |
+| dry ethanol, 4.6983 kmol/h, 351.40 K | ethanol 0.99933, benzene 6.4e-4, water 3e-5 |
+| water, 0.617 kmol/h, 372.70 K | water 0.9985, ethanol 0.0015, no benzene |
+| ethanol recovered dry, whole process | 99.98 % of the feed's ethanol (4.6952 of 4.6961 kmol/h) |
+| ethanol leaving the dehydrator dry, per pass | 85.5 % of what enters it (4.6952 of 5.4927 kmol/h) |
+| top vapour (339.12 K) | 0.316 / 0.143 / 0.540 |
+| benzene-rich layer at 298.15 K, 0.8995 of the condensate | 0.307 / 0.111 / 0.583 |
+| water-rich layer, 1.97 kmol/h | 0.405 / 0.435 / 0.160 |
+| recycle, 1.353 kmol/h | 0.589 / 0.179 / 0.233 |
+| reflux ratio of the dehydrator, organic layer over water-rich draw (result) | 8.95 |
+| boil-up ratio V/B of the dehydrator (result) | 4.18 (V = 19.66 kmol/h) |
+| reboilers | 222.1 kW (dehydrator) + 40.0 kW (recovery) |
 | stage liquids that split | none, in either column (tangent-plane test on the stages' own set) |
 
-What the hot set moved, same specifications, same 40 + 9 stages:
+Mass and element balances close (global closure 100.000 %), the energy
+residual of the plant boundary is zero to the printed digits, and the run
+restarts from its own state.
 
-| | one set everywhere (`ternaryEWB`, previous version) | two zones (this case) |
+The previous version fed rectified spirit (ethanol 0.8554) and drew 2.62
+kmol/h of water-rich layer: V/B 7.95, reboilers 475.3 kW.  Nothing in the
+chemistry changed; the specification did (next section).
+
+## The boil-up is hypersensitive to the water-rich draw
+
+The draw of the water-rich layer is NOT fixed by the water balance: the
+recycle returns part of that water, so the draw is a free specification, and
+the dehydrator's boil-up ratio V/B follows it steeply.  Same case, same
+stages, same feed and make-up, only the draw changed (the recovery
+distillate moved with it, = draw - the feed's water at 99.5 mol %):
+
+| feed | water-rich draw, kmol/h | V/B of the dehydrator |
 |---|---|---|
-| top vapour | 337.86 K, 0.330/0.162/0.508 | 339.16 K, 0.322/0.140/0.538 |
-| benzene-rich share of the condensate | 0.866 | 0.929 |
-| reflux ratio (result) | 6.46 | 13.15 |
-| boil-up ratio V/B | 4.18 | 7.95 |
-| reboilers, in all | 275.3 kW | 475.3 kW |
-| water-rich layer | 0.408/0.422/0.170 | 0.407/0.425/0.168 |
-| benzene-rich layer | 0.318/0.122/0.560 | 0.315/0.119/0.566 |
-| products, recovery | 0.99936 ethanol, 99.91 % | the same |
+| rectified spirit (0.8554) | 2.62 | 7.95 |
+| rectified spirit (0.8554) | 2.44 | 4.23 |
+| azeotrope (0.884) | 2.0336 | 6.17 |
+| azeotrope (0.884) | 1.97 | 4.33 (recovery distillate 1.3507) |
+| azeotrope (0.884), the shipped case | 1.97 | 4.18 (recovery distillate 1.353) |
 
-The products and the layers hardly move: the decanter reads the same set as
-before.  The reflux doubles because the hot set's overhead carries less water
-(0.140 against 0.162): the water-rich layer is then 0.071 of the condensate
-instead of 0.134, and drawing the same 2.62 kmol/h of it takes twice the
-overhead.  The first version (one column, 335 K) recovered 73.3 % of the
-ethanol with 0.3408 kmol/h of benzene make-up.
+A change of the draw by 7 % moves V/B by a factor 1.9; the recovery column's
+distillate, by 0.2 %, moves it by 4 % again (4.33 to 4.18) and the water in
+the ethanol from 2e-5 to 9e-4 at 1.358 kmol/h.  This is the sensitivity of a
+heteroazeotropic loop, and DM state it (p. 373): the reflux ratio and the
+distillate move against each other from one decanter tie line to another.
+The shipped values are the ones that reproduce DM's operating reboil ratio
+(4.26 for their designs 1 and 2, footnote 4, p. 373) within 2 %.
+
 
 ## Against the textbooks, row by row
 
@@ -110,51 +125,47 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 
 | # | quantity | expected (source) | this case | verdict |
 |---|---|---|---|---|
-| 1 | overhead vapour | "approaching" the ternary azeotrope (SHR p. 344): measured 338.0 K, 0.228/0.233/0.539 (Young); the stage set's own azeotrope 338.24 K, 0.234/0.215/0.551 | 339.16 K, 0.322/0.140/0.538 | benzene met; 0.9 K above the set's azeotrope and drier than it by 0.075 in water, richer by 0.09 in ethanol: the overhead sits on an upper tie line, not the azeotrope's (rows 3 and 5) |
+| 1 | overhead vapour | "approaching" the ternary azeotrope (SHR p. 344): measured 338.0 K, 0.228/0.233/0.539 (Young); the stage set's own azeotrope 338.24 K, 0.234/0.215/0.551 | 339.12 K, 0.316/0.143/0.540 | benzene met; 0.9 K above the set's azeotrope and drier than it by 0.07 in water, richer by 0.08 in ethanol: the overhead sits on an upper tie line, not the azeotrope's (rows 3 and 5) |
 | 2 | decanter temperature | subcooled, 298 K (DM p. 372, design 2; Perry Fig. 13-49; MM p. 5413); 305-315 K in a plant (KS p. 1302) | 298.15 K | met |
-| 3 | water-rich layer | measured at 25 C (BH Table IV, rows 11 and 12): 0.411/0.456/0.133 and 0.418/0.372/0.211.  At the azeotrope's own tie line, 64 C, by another model: 0.439/0.498/0.063 (SHR p. 344) | 0.407/0.425/0.168 | met against the measurement (between rows 11 and 12 in water and benzene, within 0.01 in ethanol).  NOT SHR's layer: this decanter sits on an upper tie line (as DM's designs 1 and 2, Fig. 8.13), SHR quotes the azeotrope's |
-| 4 | benzene-rich layer | BH rows 11 and 12: 0.293/0.126/0.581 and 0.331/0.166/0.503.  SHR p. 344: 0.184/0.026/0.790 | 0.315/0.119/0.566 | met against the measurement in ethanol and benzene; water 0.007 below row 11; not SHR's tie line (row 3) |
-| 5 | reflux ratio | r = L/D, the whole liquid returned over the entrainer-lean distillate (DM eq. 8.8, p. 369), bounded below by the lever ratio phi of the layers (eqs 8.7 and 8.11, pp. 368-369); 1.1-1.5 times a minimum of 12.23 with the decanter subcooled to 298 K, i.e. 13.5-18 (DM pp. 372-373) | 13.15 = 34.466 kmol/h of benzene-rich layer over 2.62 kmol/h of water-rich layer | within 3 % of the lower end of DM's range, at r = phi (the clean split).  It was 6.46 with one set everywhere.  NOT the same design: DM's distillate is 0.22-0.29 of the bottoms, here it is 0.56 (row 6) |
-| 6 | boil-up | reboil ratio V/B = 4.26 (DM p. 373) | 7.95 for the dehydrator, read from the solved stage traffic (KPIs `V_boilup_kmol_h` = 37.32 and `boilupRatio` = 7.948; B = 4.695 kmol/h) | NOT MET, 1.9 times DM's.  With V = (r + 1) D (DM eq. 8.12, p. 373) the same r on a distillate twice DM's gives twice the boil-up.  The size of the water-rich draw is set by the tie line the decanter sits on (row 3).  See Limits |
-| 7 | dehydrator bottoms | 99.9 mol % ethanol (DM p. 370); "nearly pure" (SHR p. 346) | 99.936 mol % | met |
-| 8 | fate of the water-rich layer | to an entrainer-recovery column whose distillate returns to the azeotropic column; water 99.5 mol % (SHR p. 346; DM p. 370) | built so; water 99.50 mol % | met |
-| 9 | ethanol dry per pass | not printed; derived from the layer of row 3 (SHR's 0.88 or BH's 0.49 mol of ethanol per mol of water, with this spirit): 85-92 % once through | 0.96 mol/mol in the layer; 81.5 % per pass | BELOW the derived 85-92 %: this layer is richer in ethanol than the derived ones (row 3), so more ethanol goes to the recovery column and round the recycle; the whole process still recovers 99.91 % (row 10) |
-| 10 | ethanol recovery, process | two outlets only: 99.9 % with the water at 99.5 mol % (DM p. 370, derived); Perry Fig. 13-49: 83.0 kmol/h of bottoms from 85.6 of ethanol fed, 97 % | 99.91 % | met |
+| 3 | water-rich layer | measured at 25 C (BH Table IV, rows 11 and 12): 0.411/0.456/0.133 and 0.418/0.372/0.211.  At the azeotrope's own tie line, 64 C, by another model: 0.439/0.498/0.063 (SHR p. 344) | 0.405/0.435/0.160 | met against the measurement (between rows 11 and 12 in water and benzene, within 0.01 in ethanol).  NOT SHR's layer: this decanter sits on an upper tie line (as DM's designs 1 and 2, Fig. 8.13), SHR quotes the azeotrope's |
+| 4 | benzene-rich layer | BH rows 11 and 12: 0.293/0.126/0.581 and 0.331/0.166/0.503.  SHR p. 344: 0.184/0.026/0.790 | 0.307/0.111/0.583 | met against the measurement in ethanol and benzene; water 0.015 below row 11; not SHR's tie line (row 3) |
+| 5 | reflux ratio | DM's r includes the water-rich reflux (eq. 8.10, p. 369): r = phi + lambda_lean (1 + phi), bounded below by the lever ratio phi of the layers (eqs 8.7, 8.11); rmin = 8.78, 12.23 and 17.31 for designs 1, 2, 3 (p. 372), optimum 1.1-1.5 rmin | 8.95 = the lever ratio phi of the layers (0.8995 / 0.1005), the whole benzene-rich layer refluxed and no water-rich reflux (lambda_lean = 0) | the case runs at its own phi, the clean split, below DM's design-1 optimum (9.7-13.2) because it does not add water-rich reflux; the reflux is a result.  The lever ratio, not r, is the comparable number (it depends on the tie line only) |
+| 6 | boil-up | reboil ratio s = V/B = 4.26 for designs 1 and 2, 4.94 for design 3 (DM p. 373, footnote 4) | 4.18 (KPIs `V_boilup_kmol_h` = 19.66, `boilupRatio` = 4.184; B = 4.698 kmol/h) | met within 1.8 %.  DM print no distillate D: the draw 1.97 kmol/h and the recovery distillate are this case's own specifications, chosen so that V/B lands on DM's (the table above shows how sharply it depends on them).  V = (r + 1) D holds: 9.95 x 1.97 = 19.6 |
+| 7 | dehydrator bottoms | 99.9 mol % ethanol (DM p. 370); "nearly pure" (SHR p. 346) | 99.933 mol % | met |
+| 8 | fate of the water-rich layer | to an entrainer-recovery column whose distillate returns to the azeotropic column; water 99.5 mol % (SHR p. 346; DM p. 370) | built so; water 99.85 mol % | met |
+| 9 | ethanol dry per pass | not printed; derived from the layer of row 3 (SHR's 0.88 or BH's 0.49 mol of ethanol per mol of water, with this spirit): 85-92 % once through | 0.93 mol/mol in the layer; 85.5 % per pass | within the derived 85-92 %; the whole process recovers 99.98 % (row 10) |
+| 10 | ethanol recovery, process | two outlets only: 99.9 % with the water at 99.5 mol % (DM p. 370, derived); Perry Fig. 13-49: 83.0 kmol/h of bottoms from 85.6 of ethanol fed, 97 % | 99.98 % | met |
 | 11 | steady states | several for the same specifications (SHR p. 347; Perry Ex. 13-10) | the interiors are declared | see Limits |
-| 12 | two liquids on the trays | avoided (SHR p. 344) | none | met at this draw; not at half of it (Limits) |
+| 12 | two liquids on the trays | avoided (SHR p. 344) | none | met at this draw; not at the draws that halve the boil-up of the old feed (Limits) |
 
 ## Limits, said plainly
 
-* **The boil-up is 1.9 times that of Doherty & Malone, and the draw that
-  would halve it puts two liquids on the top trays** (rows 5, 6, 12).  The
-  water balance fixes the draw: the feed's 0.794 kmol/h of water leaves in a
-  layer that is 0.425 water, so 2.62 kmol/h of it; DM's distillate, about half
-  of that, needs a layer near 0.65 water, which is the tie line of the
-  azeotrope itself (Bancroft & Hubard row 8: 0.317/0.649/0.034).  Tried on
-  scratch copies of this case, decanter split by `aqueous { product <flow>; }`
-  with `refluxRatio`:
-  - draw 2.62 kmol/h, r = 8 and 10: REFUSED by name, r is below the lever
-    ratio of the layers (13.15) and the water-rich layer cannot supply the
-    draw.
-  - draw 2.62 kmol/h, r = 13.5, 15 and 18: converged, same products and
-    layers, every stage one liquid; boil-up ratio 8.14, 8.99 and 10.69,
-    dehydrator reboiler 432.0, 477.0 and 567.2 kW.  More reflux than the clean
-    split buys nothing here.  (r = 13.5 and 15 were started from this case's
-    converged interior; from the declared one the feasibility message above
-    fires on an iterate.)
-  - draw 1.31 kmol/h (recovery distillate 0.5121 kmol/h), r = 10, 13.5 and
-    18: NOT converged.  The top of the column goes to the stage set's
-    heteroazeotrope (338.24 K) and its liquids split: stage 1 at r = 10;
-    stages 1-3 at r = 13.5, after which stage 4 is found unstable (tm -0.041)
-    and the run is refused; stages 1-5 at r = 18, where the second pass of
-    the recycle stops at |F| = 1.3e-2.  The set of split stages is fixed
-    during a solve; a set that follows the solve is architecture item C566.
-  - draw 1.31 kmol/h at r = 8 or with the whole benzene-rich layer refluxed,
-    and draws of 1.6-2.4 kmol/h with the whole layer refluxed: the first pass
-    of the recycle converges, the second does not (no cause named by the
-    diagnosis).
-  The shipped case is therefore the clean split at the draw the upper tie
-  line allows: every stage one liquid, at the price of the boil-up.
+* **The draw and the recovery distillate are free specifications, and V/B
+  is hypersensitive to them** (table above).  DM print no distillate, so
+  the earlier statement that "DM's distillate is 0.22-0.29 of the bottoms"
+  was this case's own derivation, not a published number; and the earlier
+  claim that the water balance fixes the draw at 2.62 kmol/h was wrong: the
+  feed's water (0.794 kmol/h, 0.616 with the azeotrope feed) is the net,
+  and 0.794 / 0.425 = 1.87 kmol/h would be the draw with no recycled water;
+  the rest of the layer is water that the recycle brings back.  The shipped
+  numbers are those at which the loop reproduces DM's reboil ratio, not a
+  design optimum.
+* **Start far from the solution and the loop fails.**  Moving the draw or
+  the recovery distillate by a few per cent from another converged state, in
+  one step, did not converge (the top stages' liquids split, or the second
+  pass of the recycle stalls); the case declares the converged interior and
+  recycle of THIS specification (`0/internalStates/`, `0/recycle`).  The set
+  of split stages is fixed during a solve; a set that follows the solve is
+  architecture item C566.  Tried earlier on scratch copies of the old spec:
+  draw 2.62 kmol/h with r = 8 and 10 REFUSED by name (r below the lever
+  ratio, 13.15 at that draw); r = 13.5, 15 and 18 converged to the same
+  products with V/B 8.14, 8.99 and 10.69 (more reflux than the clean split
+  buys nothing); draw 1.31 kmol/h not converged at any r tried.  A larger
+  reflux on the recovery column does not lower the ethanol in its water
+  (0.5 % at 2.5): only its distillate does, at the price of water in the
+  dry ethanol (1.358 kmol/h: water 9e-4, ethanol 99.85 %).
+
+
 * **The decanter works high on the binodal.**  Its layers lie between the last
   two measured tie lines of Bancroft & Hubard, where the two liquids differ by
   0.09 in ethanol only; a small error in the set there moves the lever ratio a
@@ -167,13 +178,13 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 * **The make-up fixes the benzene in the ethanol.**  Benzene leaves the
   process only with the ethanol, so 0.003 kmol/h of make-up IS 0.064 mol % in
   the product; a smaller make-up gives a purer product and a stiffer problem.
-* **The recovery column is sized to leak.**  Nine stages give water at 99.5
+* **The recovery column is sized to leak.**  Nine stages with the distillate above give water at 99.85
   mol %; fourteen or more give water with under 0.06 % ethanol, and the loop
   then dries until the recovery column's distillate nears its distillation
   boundary.
-* **Steam.**  475.3 kW for 4.6951 kmol/h of ethanol (2.74 hl/h at 0.7893 kg/L)
-  is about 284 kg of steam per hectolitre (latent heat 2200 kJ/kg), from a
-  spirit already at 0.8554.  It is NOT comparable with the 300-350 kg/hl of
+* **Steam.**  262.1 kW for 4.6983 kmol/h of ethanol (2.74 hl/h at 0.7893 kg/L)
+  is about 157 kg of steam per hectolitre (latent heat 2200 kJ/kg), from a
+  spirit already at 0.884.  It is NOT comparable with the 300-350 kg/hl of
   the patents, which count the whole apparatus from a 5-7 % mash.
 * The vapour is an ideal gas; the benzene Cp and vapour-pressure records are
   used 1-3 K beyond their declared ranges at the bottom (announced in the log).

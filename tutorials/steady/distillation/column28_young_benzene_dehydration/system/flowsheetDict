@@ -12,7 +12,7 @@
   the textbooks: a dehydrating column with a cooled decanter and an
   entrainer-recovery column whose distillate returns to the dehydrator.
 
-  column28  (40 stages)  rectified spirit (ethanol 4.6961 kmol/h of 5.49) on stage 8, the
+  column28  (40 stages)  the ethanol-water azeotrope (ethanol 4.6961 kmol/h of 5.3123) on stage 8, the
             recycle on stage 8, a trace benzene make-up on stage 2.  The
             overhead is condensed and settled at 298.15 K (25 C, the
             temperature of the measured tie lines); the whole benzene-rich
@@ -28,11 +28,13 @@
   the tie lines measured at 25 C).  One set where each has its data, as
   Mueller & Marquardt do (Ind. Eng. Chem. Res. 36 (1997) 5410, Tables 3, 4).
 
-  SPECIFICATIONS: the water-rich layer's rate (2.62 kmol/h), the make-up
-  (0/benzeneMakeup, = the benzene the ethanol carries away), the recovery
-  column's distillate (1.8221 kmol/h = 2.62 - 0.7979, the feed's water at
-  99.5 mol %) and reflux ratio.  The dehydrator's reflux ratio, the boil-up
-  and every duty are RESULTS.
+  SPECIFICATIONS (Doherty & Malone's basis: the binary azeotrope as feed): the
+  water-rich layer's rate (1.97 kmol/h, a FREE specification: the boil-up is
+  hypersensitive to it, README.md), the make-up (0/benzeneMakeup, = the benzene
+  the ethanol carries away), the recovery column's distillate (1.353 kmol/h,
+  chosen so the recovered water is >= 99.5 mol % and the ethanol >= 99.9 mol %;
+  also hypersensitive) and reflux ratio.  The dehydrator's reflux ratio, the
+  boil-up and every duty are RESULTS.
 
   THE START IS DECLARED (0/internalStates/) ON PURPOSE: the dehydrator has
   more than one steady state for the same specifications (README.md).
@@ -56,7 +58,7 @@ units
                 { stream benzeneMakeup;  stage 2; }
                 { stream recycle;        stage 8; }
             );
-            distillateRate 2.62 kmol/h;
+            distillateRate 1.97 kmol/h;
             P              1.01325 bar;
             liquidPhases   two;
             condenser
@@ -83,7 +85,7 @@ units
             nStages        9;
             feedStage      4;
             refluxRatio    1.5;
-            distillateRate 1.8221 kmol/h;
+            distillateRate 1.353 kmol/h;
             P              1.01325 bar;
             liquidPhases   two;
         }
