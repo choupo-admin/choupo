@@ -22923,6 +22923,58 @@ the small negative threshold absorbing round-off so that a marginally
 negative $\mathrm{tm}$ at the trivial point is not mistaken for a true
 split.
 
+\subsubsection*{The marginal band near a critical point}
+\label{sec:tpd-marginal}
+
+The threshold of \eqref{eq:tpd-decision} is far above round-off, and that
+matters near a plait or consolute point.  $\mathrm{tm}$ is exactly zero at the
+trivial point $\yv=\zv$ and a negative value at any other composition is a
+proof of instability, however small; and at a critical point the well closes
+quadratically, $\mathrm{tm}_{\min}\propto-(\Delta x)^2$ to leading order in the
+difference $\Delta x$ between the two layers.  A threshold of $-10^{-3}$
+therefore reads ``one liquid'' over the whole region where the layers differ
+by less than about $0.2$ in mole fraction (ethanol/water/benzene at
+$298.15$~K: the layers still differ by $0.199$ where
+$\mathrm{tm}_{\min}=-9.8\times10^{-4}$).  The test therefore returns three
+verdicts, not two:
+\begin{equation}
+  \begin{array}{ll}
+  \mathrm{tm}_{\min} < -10^{-3} & \text{unstable} \\[2pt]
+  -10^{-3} \le \mathrm{tm}_{\min} < -10^{-8}
+     \ \text{and}\ \max_i|y_i-z_i| > 10^{-3} & \text{marginal} \\[2pt]
+  \text{otherwise} & \text{stable}
+  \end{array}
+  \label{eq:tpd-marginal}
+\end{equation}
+(\code{StabilityResult::marginal}, \code{solver::tmMarginalFloor},
+\code{solver::tmMarginalDistinct} in \code{src/solver/StabilityTest.H}).
+$\mathrm{tm}$ is dimensionless, a Gibbs energy per mole of trial phase over
+$RT$, so the floor $10^{-8}$ is already relative to the problem's scale; it
+sits four orders above the arithmetic of \eqref{eq:tpd-tm}, and the distance
+condition keeps the trivial point from counting as a phase.
+
+A marginal verdict is never the answer by itself: the split \emph{decides}.
+The liquid--liquid flash (\code{phaseSet LL}, and the three-phase flash through
+it) runs the same chain as for an unstable feed --- Gibbs minimisation, the
+route from the incipient phase, the equal-activity Newton, the tangent-plane
+verification of both layers --- and publishes two liquids only when that chain
+ends in a verified split below the feed's Gibbs energy; the regime line then
+carries the feed's $\mathrm{tm}$ and says that the split was confirmed by
+solving it.  When the chain confirms nothing, the feed is published as one
+liquid with a \code{WARNING} naming it marginal, its $\mathrm{tm}$ and the
+band --- never silently, and never as a refusal, since a split below the
+solver's resolution is one liquid to within that resolution.  The operations
+that only \emph{report} the test announce the band in their own output:
+\code{propertyScanBinary} prints \code{MARGINAL} for the feed, and
+\code{hansenMixture} marks the point and warns that \code{homogeneous} is not
+established there.  The column's stage-liquid check keeps its own policy
+(below $-10^{-3}$ it refuses, in $[-10^{-3},0)$ it warns).  Validity: the
+band is a statement about the model's surface, not about the mixture; within
+about $0.03$ in $\Delta x$ of the model's plait point the well is shallower
+than the floor and the answer is one liquid.  Source: Michelsen, \emph{Fluid
+Phase Equilibria} 9 (1982) 1--19, for the test; the band is Choupo's own
+decision rule.
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
@@ -22953,7 +23005,8 @@ Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
    {keep most-negative $\mathrm{tm}_{\min}$\\[1pt]
     $\mathrm{tm}_{\min}<\mathrm{tm}_{\mathrm{tol}}$?\\[2pt]
     {\scriptsize yes $\to$ \textbf{unstable}, hand $\yv$ to Gibbs split}\\
-    {\scriptsize no\phantom{xx} $\to$ single phase, short-circuit}};
+    {\scriptsize no\phantom{xx} $\to$ single phase, short-circuit}\\
+    {\scriptsize marginal \eqref{eq:tpd-marginal} $\to$ the split decides}};
 \draw[flow] (p1) -- (i1);
 \draw[flow] (p2) -- (i2);
 \draw[flow] (pk) -- (ik);

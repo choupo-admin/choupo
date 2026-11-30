@@ -83,7 +83,24 @@ struct StabilityResult
     sVector   trialY;                 // converged composition of incipient phase
     int       iterations = 0;
     int       probeIndex = -1;        // which pure-component probe gave tmMin
+    //  MARGINAL (C553 a): the test did not cross tmTol, yet a trial phase
+    //  DISTINCT from the feed has tm below the arithmetic floor.  tm is
+    //  exactly 0 at Y = z and a negative value at any other Y is a proof of
+    //  instability, so this is a real, weak instability (the neighbourhood
+    //  of a plait or consolute point, where tm goes to zero quadratically
+    //  with the distance between the layers).  `unstable` stays false: the
+    //  caller must either CONFIRM the split by solving it or ANNOUNCE the
+    //  verdict as marginal; it is never published silently as one liquid.
+    bool      marginal   = false;
 };
+
+//  The marginal band's inner edge.  tm is dimensionless (a Gibbs energy per
+//  mole of trial phase over RT), so the floor is already relative to the
+//  problem's scale: 1e-8 is four orders above the roundoff of evalTm (1e-12)
+//  and of any activity model's own iteration, and a trial closer to the feed
+//  than 1e-3 in every mole fraction is the trivial point, not a phase.
+constexpr scalar tmMarginalFloor    = 1.0e-8;
+constexpr scalar tmMarginalDistinct = 1.0e-3;
 
 //  EXTRA TRIAL STARTS (C538 slice A).  The default is the flash's own set
 //  (one start per pure component plus one perturbed feed), unchanged byte for
@@ -103,7 +120,8 @@ struct StabilityStarts
 //   T      — temperature [K]
 //   P      — pressure [bar]  (unused for liquid γ models but kept uniform)
 //   z      — feed composition (Σz = 1)
-//   tmTol  — threshold for declaring instability (typical: -1e-3 to 0)
+//   tmTol  — threshold for declaring instability (typical: -1e-3 to 0);
+//            between tmTol and -tmMarginalFloor the result is `marginal`
 StabilityResult michelsenTPD(const Phase&    phase,
     scalar          T,
     scalar          P,

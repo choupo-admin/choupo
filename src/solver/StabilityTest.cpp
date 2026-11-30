@@ -239,6 +239,15 @@ StabilityResult michelsenTPD(const Phase&   phase,
 
     // Discriminate: tm < tmTol  ⇒  feed is unstable, split exists.
     best.unstable = (best.tmMin < tmTol);
+    //  The band between tmTol and the arithmetic floor (C553 a): a weak but
+    //  real instability, flagged for the caller to confirm or announce.
+    if (!best.unstable && best.tmMin < -tmMarginalFloor && best.trialY.size() == n)
+    {
+        scalar d = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+            d = std::max(d, std::abs(best.trialY[i] - z[i]));
+        best.marginal = d > tmMarginalDistinct;
+    }
     return best;
 }
 

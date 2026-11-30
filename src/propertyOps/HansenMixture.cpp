@@ -108,6 +108,7 @@ struct Point
     std::string phase;           // pure | homogeneous | twoPhase | notVerified
     scalar tm = 0;               // TPD tm_min, where the test ran
     bool   hasTm = false;
+    bool   marginal = false;     // tm in [-1e-3, -1e-8) at a distinct trial (announced)
 };
 
 constexpr scalar MPA = 1.0e3;    // 1 MPa^0.5 = 1000 Pa^0.5
@@ -418,6 +419,11 @@ int HansenMixture::run(const DictPtr& dict,
             const auto st = solver::michelsenTPD(thermo.phase(liqIdx), T, P, z);
             p.tm = st.tmMin; p.hasTm = true;
             p.phase = st.unstable ? "twoPhase" : "homogeneous";
+            //  A MARGINAL verdict (C553 a; a weak instability inside the
+            //  band, near a consolute point) keeps the class `homogeneous`
+            //  (the files' vocabulary is unchanged) and is ANNOUNCED on the
+            //  point's row and in a warning, never passed silently.
+            p.marginal = st.marginal;
         }
         //  THE REFUSAL: a two-phase pair is not represented as one solvent.
         if (p.phase != "twoPhase")
@@ -502,7 +508,19 @@ int HansenMixture::run(const DictPtr& dict,
         std::cout << "  " << p.phase;
         if (p.hasTm) std::cout << "  (tm " << std::scientific << std::setprecision(2)
                                << p.tm << std::defaultfloat << ")";
+        if (p.marginal) std::cout << "  MARGINAL";
         std::cout << "\n";
+    }
+    {
+        std::size_t nMarg = 0;
+        for (const auto& p : pts) if (p.marginal) ++nMarg;
+        if (nMarg > 0)
+            std::cout << "  WARNING: " << nMarg << " point(s) marked MARGINAL: the"
+                         " tangent-plane test found a weakly favourable second"
+                         " liquid (tm in [-1e-3, -1e-8)), which is the"
+                         " neighbourhood of a consolute point; `homogeneous`"
+                         " there is not established -- run an LL flash of the"
+                         " blend to decide.\n";
     }
 
     // ---- the minimum ----------------------------------------------------------
