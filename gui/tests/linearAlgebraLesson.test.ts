@@ -191,7 +191,7 @@ describe("every number the prose prints is recomputed by another route", () => {
 describe("every file:line the lesson cites lands on what it claims", () => {
   const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
     "NewtonND.cpp:672": ["src/solver/NewtonND.cpp", 672, undefined, "minusFx[i] = -Fx[i]"],
-    "NewtonND.cpp:771": ["src/solver/NewtonND.cpp", 771, undefined, "dx = gaussSolve(J, minusFx)"],
+    "NewtonND.cpp:798": ["src/solver/NewtonND.cpp", 798, undefined, "dx = gaussSolve(J, minusFx)"],
     "NewtonND.cpp:461": ["src/solver/NewtonND.cpp", 461, undefined, "luFactor(A, piv);"],
     "NewtonND.cpp:756": ["src/solver/NewtonND.cpp", 756, undefined, "dx = blockThomasSolve(colored.bands, minusFx)"],
     "Rosenbrock23.cpp:838": ["src/solver/ODE/Rosenbrock23.cpp", 838, undefined, "luFactor(W, piv)"],
