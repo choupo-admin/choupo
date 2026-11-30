@@ -67,7 +67,9 @@ export const SEMANTIC = {
     "success": "#69db7c",
     "info": "#4dabf7",
     "experimental": "#da77f2",
-    "model": "#74a7f0"
+    "model": "#74a7f0",
+    "heat": "#ff8f4d",
+    "work": "#f0b429"
   },
   "light": {
     "error": "#c92a2a",
@@ -75,7 +77,9 @@ export const SEMANTIC = {
     "success": "#237032",
     "info": "#1864ab",
     "experimental": "#862e9c",
-    "model": "#1c5fb0"
+    "model": "#1c5fb0",
+    "heat": "#b3410a",
+    "work": "#8a5a00"
   }
 } as const;
 
@@ -85,7 +89,9 @@ export const SEMANTIC_GLYPH = {
   "success": "✓",
   "info": "i",
   "experimental": "β",
-  "model": "M"
+  "model": "M",
+  "heat": "Q",
+  "work": "W"
 } as const;
 
 export const PLOT_CATEGORICAL = {

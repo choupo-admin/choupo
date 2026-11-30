@@ -138,6 +138,8 @@
   --choupo-info: #4dabf7;
   --choupo-experimental: #da77f2;
   --choupo-model: #74a7f0;
+  --choupo-heat: #ff8f4d;
+  --choupo-work: #f0b429;
   --choupo-phase-empty: #868e96;
   --choupo-phase-liquid: #26c6da;
   --choupo-phase-vapour: #fa8c16;
@@ -176,6 +178,8 @@
   --choupo-info: #1864ab;
   --choupo-experimental: #862e9c;
   --choupo-model: #1c5fb0;
+  --choupo-heat: #b3410a;
+  --choupo-work: #8a5a00;
   --choupo-phase-empty: #555a60;
   --choupo-phase-liquid: #0c8599;
   --choupo-phase-vapour: #d9480f;

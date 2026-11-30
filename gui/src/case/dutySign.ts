@@ -59,14 +59,15 @@ import { scalarToSI } from "../dict/scalarSI.js";
 import type { StreamSpec, UnitSpec } from "./types.js";
 import { COOLING_DUTY_TYPES } from "./dutyTypes.js";
 
+import { ink, phaseInk } from "../theme/inks";
 export type DutyTier = "heating" | "cooling" | "unknown";
 
 /** The stroke of a single-duty stub and its wire: heat orange, cold cyan,
  *  and a neutral grey while the sign is not known. */
 export const DUTY_TIER_COLOUR: { [t in DutyTier]: string } = {
-  heating: "#e8590c",
-  cooling: "#22b8cf",
-  unknown: "#868e96",
+  get heating() { return ink("heat"); },
+  get cooling() { return phaseInk("liquid"); },
+  get unknown() { return phaseInk("empty"); },
 };
 
 export interface DutySignContext {

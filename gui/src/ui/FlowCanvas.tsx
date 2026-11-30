@@ -125,6 +125,7 @@ import { notifications } from "@mantine/notifications";
 const HKEY = "\u0000";
 import type { StreamResult } from "../adapters/SolverAdapter.js";
 
+import { PHASE_SCHEMES } from "../theme/tokens.generated";
 // Phase classification derived from AUTHORITATIVE solver outputs ---
 // vf (vapour fraction) and F_solid_mass --- never from heuristics over
 // T or composition.  The C++ engine writes both into the JSON; the
@@ -147,7 +148,7 @@ interface PhaseStyle {
  *  a phase hue.  The old fallback was the accent cyan, which read as LIQUID
  *  on every wire drawn before a run (C168 slice 1's finding, closed in
  *  slice 2).  Grey holds 4.2:1 on the light canvas and 5.3:1 on the dark. */
-const NEUTRAL_WIRE: Record<UiScheme, string> = { light: "#6c757d", dark: "#868e96" };
+const NEUTRAL_WIRE: Record<UiScheme, string> = { light: PHASE_SCHEMES.default.light.empty, dark: PHASE_SCHEMES.default.dark.empty };
 
 const NODE_TYPES = {
   decanterNode: DecanterNode,

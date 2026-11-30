@@ -64,6 +64,7 @@ import { DUTY_TIER_COLOUR, preRunDutyTier, type DutyTier } from "./dutySign.js";
 import { decanterOf, decanterNodeId } from "./decanterView.js";
 import { COLUMN_TYPES, HEAT_DUTY_TYPES, POWER_DRAW_TYPES, POWER_DRAWING_FEEDER_TYPES, PHASE_SPLIT_TYPES, DYNAMIC_HOLDUP_TYPES } from "./dutyTypes.js";
 
+import { ink, phaseInk } from "../theme/inks";
 export interface FlowsheetGraph {
   nodes: Node[];
   edges: Edge[];
@@ -798,11 +799,11 @@ function buildGraph(
           type: "smoothstep",
           animated: false,
           style: {
-            stroke: isHeat ? "#e8590c" : "#fab005",   // heat = orange, work = amber
+            stroke: isHeat ? ink("heat") : ink("work"),   // heat = orange, work = amber
             strokeWidth: 1.6,
             strokeDasharray: DASH("energy"),
           },
-          labelStyle: { fill: isHeat ? "#e8590c" : "#fab005", fontWeight: 600 },
+          labelStyle: { fill: isHeat ? ink("heat") : ink("work"), fontWeight: 600 },
           data: { kind: "energy", energyKind: ein.kind },
         });
       }
@@ -872,7 +873,7 @@ function buildGraph(
         type: "smoothstep",
         animated: false,
         style: {
-          stroke: heating ? "#e8590c" : "#22b8cf",   // heat = orange, cooling = cyan
+          stroke: heating ? ink("heat") : phaseInk("liquid"),   // heat = orange, cooling = cyan
           strokeWidth: 1.6,
           strokeDasharray: DASH("duty"),
         },
@@ -934,7 +935,7 @@ function buildGraph(
       type: "smoothstep",
       animated: false,
       style: {
-        stroke: heating ? "#e8590c" : "#22b8cf",
+        stroke: heating ? ink("heat") : phaseInk("liquid"),
         strokeWidth: 1.6,
         strokeDasharray: DASH("duty"),
       },

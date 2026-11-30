@@ -80,7 +80,7 @@ export function PsychroPlot({ csv, yMax = 0 }: { csv: string; yMax?: number }) {
   const parsedPts = [...groups.values()].reduce((s, g) => s + g.x.length, 0);
   if (parsedPts === 0) {
     return (
-      <div style={{ padding: 16, fontFamily: "monospace", fontSize: 12, color: "#ffb74d", whiteSpace: "pre-wrap" }}>
+      <div style={{ padding: 16, fontFamily: "monospace", fontSize: 12, color: "var(--choupo-warning)", whiteSpace: "pre-wrap" }}>
         {`Psychrometric chart — no plottable points.\ncsv length: ${csv.length} chars, ${dataRows} data row(s).\n--- first 400 chars of what the engine returned: ---\n${csv.slice(0, 400)}`}
       </div>
     );

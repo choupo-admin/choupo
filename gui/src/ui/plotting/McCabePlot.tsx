@@ -206,7 +206,7 @@ export function McCabePlot(
         <Text size="xs" c="dimmed" w={120}>approach to pinch</Text>
         <Box style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(128,128,128,0.18)", overflow: "hidden" }}>
           <Box style={{ width: `${(approach * 100).toFixed(0)}%`, height: "100%",
-            background: approach > 0.85 ? "#ff5252" : approach > 0.6 ? "#ffb74d" : PLOT_COLORS.accent,
+            background: approach > 0.85 ? "var(--choupo-error)" : approach > 0.6 ? "var(--choupo-warning)" : PLOT_COLORS.accent,
             transition: "width 80ms linear" }} />
         </Box>
       </Group>

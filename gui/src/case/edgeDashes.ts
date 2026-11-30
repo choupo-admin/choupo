@@ -7,6 +7,8 @@
 |        |     O ptimization  |                                               |
 \*---------------------------------------------------------------------------*/
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+import { ink } from "../theme/inks";
+/* SPDX-License-Identifier: GPL-3.0-or-later */
 /**
  * edgeDashes -- what a DASHED wire on the flowsheet means, in ONE home.
  *
@@ -132,7 +134,7 @@ export const DASH_KINDS: readonly DashSpec[] = [
     opacity: 1,
     //  Its own pattern (dots) since C168 slice 2; the colour adds the sign:
     //  orange when the duty heats, blue when it cools (toGraph.ts).
-    colour: "#e8590c",
+    get colour() { return ink("heat"); },
     label: "duty",
     meaning:
       "a utility DUTY served to a unit (dotted) -- orange heating, blue cooling",
