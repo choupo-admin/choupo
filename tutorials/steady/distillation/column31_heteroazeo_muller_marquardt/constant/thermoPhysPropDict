@@ -20,10 +20,13 @@
       tau'_ij = (g_ij - g_jj + sum_k x_k Dg_ijk) / (R T),
   Dg123 5789.98, Dg213 -9645.53, Dg132 2573.26, Dg312 -6122.53,
   Dg231 17804.3, Dg321 151.907 J/mol (1 ethanol, 2 water, 3 cyclohexane).
-  Choupo's NRTL has NO ternary term (src/thermo/activityCoefficient/NRTL.cpp:
-  148-152, the pair reader takes a_ij, b_ij, a_ji, b_ji, alpha and nothing
-  else), so those six numbers are NOT used: the column runs on the binary part
-  alone.  That is a different model from the paper's; the README says what it
+  This case does NOT declare them: it was recorded before the engine's NRTL
+  read a ternary term, so the column runs on the binary part alone.  The term
+  exists now (`ternaryTerms`, the one NRTL home; its witness is
+  tutorials/props/scan/nrtl_ternary_mueller1997, which carries these same
+  two tables of the paper, read twice, and whose pair values equal this
+  case's digit for digit).  Declaring it here moves this case's answer and
+  is a re-record with its own reason; not done at the integration.  That is a different model from the paper's; the README says what it
   costs.
 
   THE VARIANT decanterLLE (the decanter only): the paper's Table 3, the
@@ -36,8 +39,8 @@
   Vapour: ideal gas at 101.3 kPa (the paper does not state its vapour model).
   Vapour pressures, heat capacities and liquid volumes: the catalogue records
   of the three components (the paper states none of its sources).
-  The pair values are typed from the paper into the case's records and are
-  NOT reviewed by Choupo.
+  The pair values are typed from the paper into the case's records; the
+  second, independent reading is the witness case named above (same values).
 \*---------------------------------------------------------------------------*/
 
 recordType    thermophysicalPropertySystem;

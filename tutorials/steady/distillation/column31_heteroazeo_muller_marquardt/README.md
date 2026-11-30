@@ -57,7 +57,7 @@ The paper does not state these; each is a choice of this case.
 | decanter temperature | 293.15 K | the experiment's (the authors simulate at 298.15 K) |
 | vapour | ideal gas | not stated in the paper |
 | vapour pressures, heat capacities, liquid volumes | catalogue records | the paper names none of its sources |
-| column activity model | Table 4, binary part only | Choupo's NRTL has no ternary term (below) |
+| column activity model | Table 4, binary part only | the ternary term is not declared in this case (below) |
 | decanter activity model | Table 3 | the paper's decanter set; an LLE fit, unusable on the column |
 
 One device, declared in `system/flowsheetDict`: the simultaneous column
@@ -114,8 +114,10 @@ states is reproduced, the other is refused with its reason.
 ## What it does not claim
 
 - The column's activity model is not the paper's. Table 4 is an "extended
-  NRTL" with six composition-dependent ternary terms; Choupo's NRTL reads
-  binary parameters only, so those terms are left out. The size of that
+  NRTL" with six composition-dependent ternary terms; this case was recorded
+  before the engine's NRTL read them (`ternaryTerms`, witness
+  `tutorials/props/scan/nrtl_ternary_mueller1997`, same tables, same values)
+  and does not declare them. The size of that
   difference on this column is not measured here.
 - The organic reflux and the aqueous return enter tray 1 together as one
   stream at 323.15 K, as in the experiment; in SS2 they are one liquid.

@@ -6,12 +6,14 @@
 
     column    Table 4 (p. 5418), the BINARY part of the "extended NRTL" of
               Keil et al. (1994) fitted to VLLE at 333.1 K.  The paper's model
-              also carries six ternary terms Dg_ijk that Choupo's NRTL has no
-              place for; this set is therefore NOT the paper's full model.
+              also carries six ternary terms Dg_ijk that this case does not
+              declare (see constant/thermoPhysPropDict); this set is therefore
+              NOT the paper's full model.
     decanter  Table 3 (p. 5417), the original NRTL fitted to the liquid-liquid
               equilibrium at 298.15 K; the paper's decanter set.
 
-  Not reviewed by Choupo against a second reading of the paper.
+  Second reading: tutorials/props/scan/nrtl_ternary_mueller1997 carries the
+  same two tables, read independently; the values agree digit for digit.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;

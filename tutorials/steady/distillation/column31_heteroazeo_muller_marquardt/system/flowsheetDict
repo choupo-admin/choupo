@@ -26,6 +26,12 @@
   not carry it.  The refusal is the finding; nothing was tuned to avoid it.
 
   THE TOPOLOGY, and why the engine's own decanter is not used.
+  (As recorded.  The column's decanter has since gained a return policy --
+  the other layer split by a share, with a return temperature, witness
+  column26b_butanol_water_decanter_split -- and its own property variant,
+  witness column26c_butanol_water_decanter_thermo.  This external train is
+  kept as it was recorded; rebuilding the case on the column's decanter is a
+  re-record with its own reason, not done at the integration.)
   `condenser { type decanter; }` returns ONE layer whole and sends the WHOLE
   other layer out as distillate (src/unitOperations/distillation/
   ColumnDecanter.cpp:65-76: a share of each liquid, `reflux ( fOrg fAq );`,
@@ -74,8 +80,8 @@
     reflux T       323.15 K (Table 1), set by refluxHeater.
     decanter       293.15 K, the experiment's (the authors simulate at
                    298.15 K, the temperature of their Table 3 fit).
-    thermo         column: Table 4, BINARY part only (the engine has no
-                   ternary NRTL term); decanter: Table 3.  See
+    thermo         column: Table 4, BINARY part only (the ternary term is
+                   not declared here); decanter: Table 3.  See
                    constant/thermoPhysPropDict.
 \*---------------------------------------------------------------------------*/
 // stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
