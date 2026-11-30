@@ -112,10 +112,10 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "finding where the rulers cross IS solving a linear system. Every "
       + "unit and every recycle in Choupo that is solved by Newton does it: "
       + "the step is the solution of J dx = -F, where F is how far each "
-      + "equation is from holding (src/solver/NewtonND.cpp:672 builds the "
+      + "equation is from holding (src/solver/NewtonND.cpp:740 builds the "
       + "right-hand side -F), J says how each equation changes when each "
       + "unknown moves, and dx is the move. The engine hands both to a "
-      + "dense solver (src/solver/NewtonND.cpp:798), which is the thing the "
+      + "dense solver (src/solver/NewtonND.cpp:887), which is the thing the "
       + "rest of this page opens up. Drag the point in the first figure: "
       + "when it sits where the two curves have the same slope, the rulers "
       + "are parallel and there is no crossing, which is what a singular "
@@ -310,7 +310,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + " times fewer. The Newton step of a column takes this road when "
       + "the case declares the structure, and the solver checks the "
       + "declaration is true before trusting it "
-      + "(src/solver/NewtonND.cpp:756).",
+      + "(src/solver/NewtonND.cpp:843).",
     derivation: [
       { step: "Dense elimination touches every entry below every pivot: "
           + "the work is the cube of the number of unknowns.",
@@ -362,9 +362,9 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "trusted if its table is a bowl. Choupo's QP solver states that "
       + "requirement (src/solver/ActiveSetQP.H:39) and its SQP driver "
       + "guarantees it by construction instead of testing it: it starts "
-      + "from the identity (src/solver/SQP.cpp:797) and updates with a "
+      + "from the identity (src/solver/SQP.cpp:809) and updates with a "
       + "damped BFGS rule that cannot lose the property, skipping the "
-      + "update rather than break it (src/solver/SQP.cpp:1594). Where that "
+      + "update rather than break it (src/solver/SQP.cpp:1621). Where that "
       + "inner problem is solved is the active-set page.",
     derivation: [
       { step: "A quadratic landscape of one table and one linear term.",

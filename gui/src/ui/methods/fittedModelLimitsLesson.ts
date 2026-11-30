@@ -60,7 +60,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "components, and they are chosen so that the model reproduces a set of "
       + "measurements: bubble temperatures, vapour compositions, the two liquids "
       + "of a split. In the engine the pair enters as tau = a + b / T "
-      + "(NRTL.cpp:114), so a binary carries four numbers and a non-randomness "
+      + "(NRTL.cpp:115), so a binary carries four numbers and a non-randomness "
       + "factor. Once fitted, the model answers any question put to it, at any "
       + "composition and any temperature, with the same confidence in its "
       + "printout. The confidence the answer deserves is another matter, and it "

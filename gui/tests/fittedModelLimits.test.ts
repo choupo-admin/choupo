@@ -179,7 +179,7 @@ describe("fitted-model-limits: the lesson and the page", () => {
     const cited = new Set<string>();
     for (const m of text.matchAll(/\b([A-Za-z]+\.(?:cpp|H)):(\d+(?:-\d+)?)/g)) cited.add(`${m[1]}:${m[2]}`);
     const CLAIMS: Record<string, string | RegExp> = {
-      "NRTL.cpp:114": "tau_ij = a_ij + b_ij / T",
+      "NRTL.cpp:115": "tau_ij = a_ij + b_ij / T",
       "VleConsistency.cpp:134-135": /g1 = y1 \* P_Pa \/ \(x1 \* Ps1\);\s*const scalar g2 = y2 \* P_Pa \/ \(x2 \* Ps2\);/,
       "VleConsistency.cpp:177": "resid = pts[k].x1 * dlnG1 + (1.0 - pts[k].x1) * dlnG2;",
       "VleConsistency.cpp:154": "100.0 * std::abs(A) / sumAbs",

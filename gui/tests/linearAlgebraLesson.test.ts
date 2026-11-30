@@ -190,10 +190,10 @@ describe("every number the prose prints is recomputed by another route", () => {
 
 describe("every file:line the lesson cites lands on what it claims", () => {
   const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-    "NewtonND.cpp:672": ["src/solver/NewtonND.cpp", 672, undefined, "minusFx[i] = -Fx[i]"],
-    "NewtonND.cpp:798": ["src/solver/NewtonND.cpp", 798, undefined, "dx = gaussSolve(J, minusFx)"],
+    "NewtonND.cpp:740": ["src/solver/NewtonND.cpp", 740, undefined, "minusFx[i] = -Fx[i]"],
+    "NewtonND.cpp:887": ["src/solver/NewtonND.cpp", 887, undefined, "dx = gaussSolve(J, minusFx)"],
     "NewtonND.cpp:461": ["src/solver/NewtonND.cpp", 461, undefined, "luFactor(A, piv);"],
-    "NewtonND.cpp:756": ["src/solver/NewtonND.cpp", 756, undefined, "dx = blockThomasSolve(colored.bands, minusFx)"],
+    "NewtonND.cpp:843": ["src/solver/NewtonND.cpp", 843, undefined, "dx = blockThomasSolve(colored.bands, minusFx)"],
     "Rosenbrock23.cpp:838": ["src/solver/ODE/Rosenbrock23.cpp", 838, undefined, "luFactor(W, piv)"],
     "Rosenbrock23.cpp:988": ["src/solver/ODE/Rosenbrock23.cpp", 988, undefined, "luSolve(W, piv, r)"],
     "LU.cpp:110-111": ["src/solver/LU.cpp", 110, 111, /const scalar factor = A\[i\]\[k\] \/ A\[k\]\[k\];\s*A\[i\]\[k\] = factor;/],
@@ -203,8 +203,8 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "BlockTridiagonal.H:46": ["src/solver/BlockTridiagonal.H", 46, undefined, "factors it in O(N nv^3) where dense Gauss is O((N nv)^3)"],
     "BlockTridiagonal.H:49-51": ["src/solver/BlockTridiagonal.H", 49, 51, /Partial pivoting is applied INSIDE each pivot block[\s\S]*no pivoting ACROSS blocks/],
     "ActiveSetQP.H:39": ["src/solver/ActiveSetQP.H", 39, undefined, "with B symmetric positive definite"],
-    "SQP.cpp:797": ["src/solver/SQP.cpp", 797, undefined, "B[i][i] = 1.0;   // B0 = I"],
-    "SQP.cpp:1594": ["src/solver/SQP.cpp", 1594, undefined, "BFGS skipped"],
+    "SQP.cpp:809": ["src/solver/SQP.cpp", 809, undefined, "B[i][i] = 1.0;   // B0 = I"],
+    "SQP.cpp:1621": ["src/solver/SQP.cpp", 1621, undefined, "BFGS skipped"],
     "StabilityTest.H:39-43": ["src/solver/StabilityTest.H", 39, 43, /Is there another composition y at which the chemical potential[\s\S]*lies strictly below the tangent plane[\s\S]*If yes \(TPD < 0\)/],
     "StabilityTest.cpp:65-69": ["src/solver/StabilityTest.cpp", 65, 69, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
   };

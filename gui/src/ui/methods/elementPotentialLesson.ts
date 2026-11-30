@@ -156,10 +156,10 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "The Newton, iteration by iteration",
     body: "The engine solves F(x) = 0 with its general Newton (solver/"
-      + "NewtonND.cpp): a finite-difference Jacobian (NewtonND.cpp:795), one "
-      + "Gauss elimination for the step (:798), then a line search that "
-      + "halves the step until |F| falls (:825; the default branch, "
-      + ":953–964).  It stops when "
+      + "NewtonND.cpp): a finite-difference Jacobian (NewtonND.cpp:675), one "
+      + "Gauss elimination for the step (:887), then a line search that "
+      + "halves the step until |F| falls (:914; the default branch, "
+      + ":1042–1053).  It stops when "
       + "|F| < 10⁻⁸ of the feed's total moles (a relative residual), within 80 iterations (GibbsMethod.cpp:131–132).  "
       + "It starts from a least-squares fit of the potentials that pretends "
       + "the feed is already the answer (GibbsMethod.cpp:102–126).  On the "
@@ -305,7 +305,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "nitrogen), every column of the 4 × 4 Jacobian is dominated by the "
       + "same two directions, and the Gauss elimination meets a zero pivot "
       + "at iteration 0 — the Newton stops without taking a step "
-      + "(NewtonND.cpp:798–808).  The engine does not give up and does not "
+      + "(NewtonND.cpp:887–897).  The engine does not give up and does not "
       + "stay silent: it re-seeds (GibbsMethod.cpp:230–289) from a primal "
       + "Newton on ln n_i started from equal amounts of every species (the "
       + "reduced equations of Gordon & McBride, NASA RP-1311, "

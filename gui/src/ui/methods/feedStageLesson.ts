@@ -64,11 +64,11 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
       + "named unknowns until named results hit their targets, solves two equations "
       + "in two unknowns with a Newton iteration on the whole column, once per feed "
       + "stage (DesignSpec.cpp:375). The purities it matches are the column's own "
-      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:717-718), so every "
+      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:725-726), so every "
       + "point is on specification and the points differ in one thing only, where "
       + "the feed enters. The reboiler duty follows from the reflux: it is the "
       + "column's overall first law closed on the reboiler "
-      + "(DistillationColumn.cpp:6887). The page draws that duty against the feed "
+      + "(DistillationColumn.cpp:7225). The page draws that duty against the feed "
       + "stage, and the shape is a U with a flat floor: a stage or two off the best "
       + "costs very little steam, while a feed near either end of the column "
       + "costs several times as much, because the column then has almost no "
@@ -255,7 +255,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
     title: "Constant molar overflow, ideal vapour.",
     body: "The simultaneous column the recorded points come from solves the material "
       + "and equilibrium rows with constant molar overflow and an ideal-gas vapour, "
-      + "and closes the first law on the reboiler (DistillationColumn.cpp:6887). "
+      + "and closes the first law on the reboiler (DistillationColumn.cpp:7225). "
       + "Its duties are those of that approximation; the run prints the "
       + "reboiler duty of its own envelope beside it, and the two differ.",
   },

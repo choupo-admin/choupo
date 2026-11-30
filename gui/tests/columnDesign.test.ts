@@ -287,8 +287,8 @@ describe("the lesson", () => {
     };
     const CLAIMS: Record<string, string | RegExp> = {
       "DesignSpec.cpp:375": "solver::newtonND(residual, x0, opts)",
-      "DistillationColumn.cpp:717-718": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
-      "DistillationColumn.cpp:6887": "kpis_[\"Q_reboiler_kW\"]  = dH - Q_cond;",
+      "DistillationColumn.cpp:725-726": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
+      "DistillationColumn.cpp:7225": "kpis_[\"Q_reboiler_kW\"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;",
       "ShortcutColumn.cpp:136": "alpha[i] = K[i] / Khk;",
       "ShortcutColumn.cpp:306": "Gilliland (Molokanov)",
     };

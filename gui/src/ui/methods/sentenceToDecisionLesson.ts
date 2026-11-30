@@ -89,7 +89,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       { sym: "U_k", means: "the point's own stated expanded uncertainty", unit: "K" },
     ],
     note: "The equation the engine evaluates: src/thermo/activityCoefficient/"
-      + "NRTL.cpp:114. The weighting by each point's own uncertainty is the "
+      + "NRTL.cpp:115. The weighting by each point's own uncertainty is the "
       + "case's `weighting uncertainty;` (system/propsDict:114).",
   },
   {
@@ -268,7 +268,7 @@ export const SD_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 81, contains: "name        fit_nrtl;" },
   { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 114, contains: "weighting   uncertainty;" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 428, contains: "Canonical, order-independent fingerprint" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 114, contains: "tau_ij = a_ij + b_ij / T" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 386, contains: "the ONE independence" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 590, contains: "ANNOUNCED, never adjudicated" },
   { file: "src/propertyOps/FitParameters.cpp", line: 1548, contains: "std::fabs(rV[k]) / tVal[k]" },

@@ -66,7 +66,7 @@ const html = (page: number): string => renderToStaticMarkup(createElement(Mantin
 //  there (bin/curate/repoint_lesson_citations.py keeps these current when the
 //  engine file moves; the test below reads every one back).
 const CLAIMS: { [key: string]: string } = {
-  "src/thermo/activityCoefficient/NRTL.cpp:114": "tau_ij = a_ij + b_ij / T",
+  "src/thermo/activityCoefficient/NRTL.cpp:115": "tau_ij = a_ij + b_ij / T",
   "src/propertyOps/EvidencePartition.cpp:386": "the ONE independence",
   "src/propertyOps/EvidencePartition.cpp:428": "Canonical, order-independent fingerprint",
   "src/propertyOps/EvidencePartition.cpp:466": "agreement with measured data",
