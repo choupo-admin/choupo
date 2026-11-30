@@ -50,6 +50,8 @@ License
   the shipped default and the one-click resting state.
 \*---------------------------------------------------------------------------*/
 
+import { PHASE_SCHEMES, LIGHT_INK } from "../../theme/tokens.generated";
+
 export type PhaseKind =
   | "empty"
   | "liquid"
@@ -83,66 +85,16 @@ export type ColorMode = "phase" | "temperature" | "pressure" | "field";
  *  `empty` is the one dark-scheme change: #555a60 was 2.5:1 on the dark
  *  canvas. */
 export type UiScheme = "light" | "dark";
-const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> = {
-  default: {
-    dark: {
-      empty: "#868e96",
-      liquid: "#26c6da", // project cyan (matches accent-5)
-      vapour: "#fa8c16", // warm orange
-      twoPhase: "#b06ec1", // muted purple (liquid + vapour together)
-      twoLiquid: "#e64980", // pink-magenta (two liquids, L1 + L2), 5.0:1 on dark
-      threePhase: "#82c91e", // lime (vapour + two liquids), 8.4:1 on dark
-      slurry: "#a07050", // warm brown (liquid + solid)
-      solid: "#c89060", // tan
-    },
-    light: {
-      empty: "#555a60",
-      liquid: "#0c8599", // cyan, 3.9:1 on gray-1
-      vapour: "#d9480f", // orange, 3.9:1
-      twoPhase: "#9c36b5", // purple, 5.2:1
-      twoLiquid: "#c2255c", // crimson-pink, 5.6:1
-      threePhase: "#4c8a00", // olive-lime, 4.0:1
-      slurry: "#8a5a35", // brown, 5.3:1
-      solid: "#8f7a00", // ochre, 3.8:1
-    },
-  },
-  "cvd-safe": {
-    dark: {
-      empty: "#868e96",
-      liquid: "#56b4e9", // sky blue
-      vapour: "#e69f00", // orange
-      twoPhase: "#cc79a7", // reddish purple
-      twoLiquid: "#009e73", // Okabe-Ito bluish green (two liquids)
-      threePhase: "#ffffff", // white (vapour + two liquids); glyph carries it
-      slurry: "#8c6d31", // brown
-      solid: "#f0e442", // yellow
-    },
-    light: {
-      empty: "#555a60",
-      liquid: "#0072b2", // Okabe-Ito blue, 4.7:1 on gray-1
-      vapour: "#d55e00", // Okabe-Ito vermillion, 3.5:1
-      twoPhase: "#a64d79", // reddish purple, 4.8:1
-      twoLiquid: "#007a5a", // Okabe-Ito green darkened, 5.0:1
-      threePhase: "#333a40", // near-black (vapour + two liquids); glyph carries it
-      slurry: "#8c6d31", // brown, 4.3:1
-      solid: "#7a6a00", // dark yellow, 4.9:1
-    },
-  },
-};
+//  The values live in gui/src/theme/tokens.json (C579) and reach here through
+//  the generated module; they moved verbatim, byte for byte.
+const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> = PHASE_SCHEMES;
 
 /** The FIXED wire inks of the canvas -- a heat or work link, a duty, a
  *  recipe transfer, an undecided sign -- written once (toGraph.ts,
  *  edgeDashes.ts, dutySign.ts) in their dark-canvas hue, mapped here to the
  *  light-canvas ink that holds 3:1 (same hue, darker).  A colour with no
  *  entry is drawn as given. */
-const LIGHT_INK: Record<string, string> = {
-  "#e8590c": "#c2410c", // heat / heating duty (orange)      4.5:1 on gray-1
-  "#22b8cf": "#1971c2", // cooling duty (cyan -> blue)         4.5:1
-  "#fab005": "#a85d00", // shaft work (amber)                  4.5:1
-  "#9775fa": "#7048e8", // electrical power (violet)           5.0:1
-  "#20c997": "#087f5b", // recipe transfer (teal)              4.5:1
-  "#868e96": "#6c757d", // a sign the run has not decided      4.2:1
-};
+//  LIGHT_INK (fixed wire ink -> its light-canvas twin) is tokens.json's `lightInk`.
 
 /** The ink a fixed canvas colour is drawn in under the UI scheme. */
 export function inkFor(colour: string, ui: UiScheme): string {

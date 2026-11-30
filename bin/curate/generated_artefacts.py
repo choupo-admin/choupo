@@ -97,6 +97,15 @@ ENTRIES = [
        [PY, "bin/curate/release_inventory.py", "--check"], "pre",
        note="its --check ALSO refuses a corpus count hand-carried in prose; "
             "regeneration cannot fix that half"),
+    _e("themeOutputs",
+       ["gui/src/theme/mantine.generated.ts", "gui/src/theme/tokens.generated.ts",
+        "gui/src/theme/tokens.generated.css", "site/theme.css",
+        "docs/colors.generated.tex"],
+       [PY, "bin/curate/gen_theme.py"],
+       [PY, "bin/curate/gen_theme.py", "--check"], "pre",
+       note="C579: one generator from gui/src/theme/tokens.json; also patches "
+            "theme_color in gui/public/manifest.webmanifest and gui/index.html "
+            "in place (hand-written files, so not listed)"),
     _e("designGuideIndex", ["generated/designGuideIndex.json"],
        [PY, "bin/curate/design_guide_index.py"],
        [PY, "bin/curate/design_guide_index.py", "--check"], "pre"),
