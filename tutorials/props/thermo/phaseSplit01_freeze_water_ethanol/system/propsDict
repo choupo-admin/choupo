@@ -19,9 +19,9 @@
 
   WHAT A STUDENT WATCHES.  Above the liquor's freezing point the feed is one
   liquid and the declared ice stays subsaturated: the water activity gamma_w
-  x_w (0.917) sits BELOW the saturation value exp(-dG_fus/RT) the crystal
-  would need (1 at the triple point, falling as T falls).  Between -8 and
-  -9 C the two cross, ice APPEARS (announced, between the two grid values it
+  x_w (0.909) sits BELOW the saturation value exp(-dG_fus/RT) the crystal
+  would need (1 at the triple point, falling as T falls).  Between -9 and
+  -10 C the two cross, ice APPEARS (announced, between the two grid values it
   lies between), and from there down the liquor concentrates exactly along
   the freezing-point-depression identity
 
