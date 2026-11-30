@@ -36,6 +36,8 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "unitOperations/flash/IsothermalFlash.H"
+#include "solver/StabilityTest.H"
+#include "thermo/phase/Phase.H"
 
 #include <algorithm>
 #include <cmath>
@@ -55,6 +57,7 @@ namespace {
 const char* const WHO = "fitParameters(T_bubble+LLE)";
 const char* const propertyVLE = "binaryVLE.T_bubble";
 const char* const WHO_HE = "fitParameters(T_bubble+HE)";
+const char* const WHO_TERN = "fitParameters(T_bubble+ternaryLLE)";
 
 std::string propertyOf(const EvidenceDataset& ds)
 {
@@ -68,8 +71,9 @@ Cache s_cache;
 
 }  // namespace
 
-bool isMixed(const std::string& kind) { return kind == kindMixed || kind == kindHE; }
+bool isMixed(const std::string& kind) { return kind == kindMixed || kind == kindHE || kind == kindTern; }
 bool isHE(const std::string& kind) { return kind == kindHE; }
+bool isTern(const std::string& kind) { return kind == kindTern; }
 
 bool inRows(const Rows& r, std::size_t k) { return r.active() && r.isRow(k); }
 
@@ -80,14 +84,15 @@ std::vector<EvidenceDataset> vleSets(const std::vector<EvidenceDataset>& all, bo
     for (const auto& ds : all)
     {
         const std::string p = propertyOf(ds);
-        if (p == propertyLLE || p == propertyHE) continue;
+        if (p == propertyLLE || p == propertyHE || p == propertyTern) continue;
         if (p != propertyVLE)
             throw std::runtime_error(std::string(WHO) + ": dataset '" + ds.path
                 + "' declares `property " + p + ";`.  Under `kind "
                 + kindMixed + ";` every dataset is either `" + propertyVLE
                 + "` (the bubble-temperature rows) or `" + propertyLLE
                 + "` (the tie lines) or `" + propertyHE + "` (the excess enthalpies, kind "
-                + kindHE + "); any other kind of evidence is not read"
+                + kindHE + ") or `" + propertyTern + "` (the ternary tie lines, kind "
+                + kindTern + "); any other kind of evidence is not read"
                   " here and is refused rather than skipped.");
         out.push_back(ds);
     }
@@ -108,6 +113,264 @@ std::vector<EvidenceDataset> heSets(const std::vector<EvidenceDataset>& all)
     for (const auto& ds : all)
         if (propertyOf(ds) == propertyHE) out.push_back(ds);
     return out;
+}
+
+std::vector<EvidenceDataset> ternSets(const std::vector<EvidenceDataset>& all)
+{
+    std::vector<EvidenceDataset> out;
+    for (const auto& ds : all)
+        if (propertyOf(ds) == propertyTern) out.push_back(ds);
+    return out;
+}
+
+void refuseTernValidation(const EvidencePartition& part)
+{
+    if (!ternSets(part.validation()).empty())
+        throw std::runtime_error(std::string(WHO_TERN) + ": a ternary tie-line"
+            " dataset is declared `role validation`.  The ternary rows are FIT"
+            " evidence (they constrain the ternary behaviour the binary data"
+            " cannot); a held-out ternary verdict is not built, and the engine"
+            " will not skip the dataset silently.  Declare `role fit;`.");
+}
+
+std::vector<std::string> readTernComponents(const DictPtr& resDict)
+{
+    if (!resDict->found("ternaryLLE"))
+        throw std::runtime_error(std::string(WHO_TERN) + ": `residual { ternaryLLE"
+            " { components ( a b c ); sigma <ln a>; origin \"...\"; } }` is"
+            " REQUIRED.  The ternary rows are the iso-activity residuals"
+            " ln(gamma_i x_i)^I - ln(gamma_i x_i)^II over sigma, dimensionless,"
+            " added to the bubble-temperature rows (dT/U) in one chi2; sigma is"
+            " the ln-activity difference the author judges equivalent to one"
+            " standard uncertainty of a measured tie line, and the engine will"
+            " not choose it.");
+    auto b = resDict->subDict("ternaryLLE");
+    std::vector<std::string> c;
+    for (const auto& w : b->lookupWordList("components")) c.push_back(w);
+    if (c.size() != 3)
+        throw std::runtime_error(std::string(WHO_TERN) + ": `ternaryLLE.components`"
+            " names THREE components (the system of the tie lines); got "
+            + std::to_string(c.size()) + ".");
+    return c;
+}
+
+scalar readSigmaTern(const DictPtr& resDict)
+{
+    auto b = resDict->subDict("ternaryLLE");
+    if (!b->found("sigma") || !b->found("origin") || b->lookupWord("origin").empty())
+        throw std::runtime_error(std::string(WHO_TERN) + ": `residual.ternaryLLE`"
+            " needs BOTH `sigma <ln-activity>;` and a non-empty `origin \"...\";`"
+            " (where the weight came from: the measurement's stated"
+            " uncertainty propagated to ln a, or a stated engineering choice).");
+    const scalar s = b->lookupScalar("sigma");
+    if (!(s > 0.0 && s <= 10.0))
+        throw std::runtime_error(std::string(WHO_TERN) + ": `ternaryLLE.sigma` = "
+            + std::to_string(s) + " -- a ln-activity difference, in (0, 10].");
+    return s;
+}
+
+void loadTern(Rows& r, const std::vector<EvidenceDataset>& sets,
+              const std::vector<std::string>& comps, const std::string& label)
+{
+    (void)label;
+    if (sets.empty()) return;
+    r.ternNames = comps;
+    for (const auto& ds : sets)
+    {
+        const auto tab = EvidencePartition::loadTable(ds, WHO_TERN);
+        const int cT = tab.column("T");
+        if (cT < 0)
+            throw std::runtime_error(std::string(WHO_TERN) + " dataset '" + ds.path
+                + "': needs a column `T` (K).");
+        int c1[3], c2[3];
+        for (int i = 0; i < 3; ++i)
+        {
+            c1[i] = tab.column("x_" + comps[i] + "_phase1");
+            c2[i] = tab.column("x_" + comps[i] + "_phase2");
+            if (c1[i] < 0 || c2[i] < 0)
+                throw std::runtime_error(std::string(WHO_TERN) + " dataset '" + ds.path
+                    + "': needs the columns x_" + comps[i] + "_phase1 and x_"
+                    + comps[i] + "_phase2 (mole fraction of " + comps[i]
+                    + " in each liquid).");
+        }
+        for (const auto& row : tab.rows)
+        {
+            TernTie t;
+            t.T = row[static_cast<std::size_t>(cT)];
+            scalar s1 = 0.0, s2 = 0.0;
+            for (int i = 0; i < 3; ++i)
+            {
+                t.xI[i]  = row[static_cast<std::size_t>(c1[i])];
+                t.xII[i] = row[static_cast<std::size_t>(c2[i])];
+                if (!(t.xI[i] > 0.0) || !(t.xII[i] > 0.0))
+                    throw std::runtime_error(std::string(WHO_TERN) + " dataset '" + ds.path
+                        + "': a tie line at T = " + std::to_string(t.T) + " K has a"
+                        " mole fraction of " + std::to_string(std::min(t.xI[i], t.xII[i]))
+                        + " (" + comps[i] + ").  ln(gamma x) of zero is undefined and"
+                        " the engine will not floor it: drop the tie line.");
+                s1 += t.xI[i]; s2 += t.xII[i];
+            }
+            if (std::fabs(s1 - 1.0) > 0.02 || std::fabs(s2 - 1.0) > 0.02)
+                throw std::runtime_error(std::string(WHO_TERN) + " dataset '" + ds.path
+                    + "': a tie line at T = " + std::to_string(t.T) + " K has"
+                    " mole fractions summing to " + std::to_string(s1) + " and "
+                    + std::to_string(s2) + " (tolerance 0.02): a transcription"
+                    " error or mass fractions; correct the data.");
+            //  the measured compositions are renormalised to the simplex: the
+            //  activity model is evaluated on mole fractions that sum to 1
+            for (int i = 0; i < 3; ++i) { t.xI[i] /= s1; t.xII[i] /= s2; }
+            scalar d = 0.0;
+            for (int i = 0; i < 3; ++i) d = std::max(d, std::fabs(t.xI[i] - t.xII[i]));
+            if (!(d > 1.0e-3))
+                throw std::runtime_error(std::string(WHO_TERN) + " dataset '" + ds.path
+                    + "': a tie line at T = " + std::to_string(t.T) + " K has the"
+                    " same composition in both liquids -- one liquid, not a tie line.");
+            r.tern.push_back(t);
+        }
+    }
+}
+
+void ternLnActivity(const ThermoPackage& thermo, const Rows& r, scalar T,
+                    const scalar* x3, scalar* lnA3)
+{
+    sVector x(thermo.n(), 0.0);
+    std::size_t idx[3];
+    for (int i = 0; i < 3; ++i)
+    {
+        idx[i] = thermo.indexOf(r.ternNames[static_cast<std::size_t>(i)]);
+        x[idx[i]] = x3[i];
+    }
+    const sVector g = thermo.activity().gamma(T, x);
+    for (int i = 0; i < 3; ++i)
+        lnA3[i] = std::log(g[idx[i]] * x3[i]);
+}
+
+TieLineSpec readTieLineSpec(const DictPtr& bd)
+{
+    const std::string who = "fitParameters(composite, tieLine)";
+    if (!bd->found("tieLine"))
+        throw std::runtime_error(who + ": a `kind tieLine;` block needs `tieLine {"
+            " components ( a b c ); distributed <a|b|c>; sigmaX <mole fraction>;"
+            " sigmaLnD <->; sigmaStability <->; origin \"...\"; }`.  Its rows are"
+            " the FLASHED layer compositions, ln D of the distributed component"
+            " and the tangent-plane distance of the flashed liquids; the engine"
+            " chooses none of the three scales.");
+    auto b = bd->subDict("tieLine");
+    TieLineSpec s;
+    if (!b->found("components") || (s.comps = b->lookupWordList("components")).size() != 3
+        || s.comps[0] == s.comps[1] || s.comps[0] == s.comps[2] || s.comps[1] == s.comps[2])
+        throw std::runtime_error(who + ": `tieLine.components` names exactly THREE"
+            " distinct components (the dataset's columns are x_<component>_phase1 /"
+            " x_<component>_phase2).");
+    const std::string d = b->lookupWordOrDefault("distributed", "");
+    const auto it = std::find(s.comps.begin(), s.comps.end(), d);
+    if (it == s.comps.end())
+        throw std::runtime_error(who + ": `tieLine.distributed` = '" + d + "' is not one"
+            " of `components`; it names the component whose partition D ="
+            " x^phase2/x^phase1 the ln D row holds.");
+    s.distributed = static_cast<std::size_t>(it - s.comps.begin());
+    if (!b->found("origin") || b->lookupWord("origin").empty())
+        throw std::runtime_error(who + ": `tieLine` needs a non-empty `origin \"...\";`"
+            " (where the three scales came from).");
+    s.origin = b->lookupWord("origin");
+    for (const char* key : {"sigmaX", "sigmaLnD", "sigmaStability"})
+    {
+        if (!b->found(key))
+            throw std::runtime_error(who + ": `tieLine." + key + "` is REQUIRED (no default).");
+        const scalar v = b->lookupScalar(key);
+        if (!(v > 0.0 && v <= 10.0))
+            throw std::runtime_error(who + ": `tieLine." + key + "` = " + std::to_string(v)
+                + ", in (0, 10].");
+    }
+    s.sigmaX = b->lookupScalar("sigmaX");
+    s.sigmaLnD = b->lookupScalar("sigmaLnD");
+    s.sigmaStability = b->lookupScalar("sigmaStability");
+    return s;
+}
+
+bool tieLineFlash(const ThermoPackage& thermo, const TieLineSpec& spec,
+                  const TernTie& tie, scalar* unw, scalar* xI, scalar* xII,
+                  scalar& tmMin)
+{
+    const std::size_t n = thermo.n();
+    std::size_t idx[3];
+    for (int i = 0; i < 3; ++i) idx[i] = thermo.indexOf(spec.comps[static_cast<std::size_t>(i)]);
+    for (int q = 0; q < 5; ++q) unw[q] = penalty;
+    unw[5] = 0.0;
+    tmMin = 0.0;
+    for (int i = 0; i < 3; ++i) { xI[i] = 0.0; xII[i] = 0.0; }
+
+    FlashOptions opts;
+    opts.phaseSet  = PhaseSet::LL;
+    opts.verbosity = 0;
+    FlashInput in;
+    in.F = 1.0; in.T = tie.T; in.P = 101325.0;
+    in.z = sVector(n, 0.0);
+    for (int i = 0; i < 3; ++i) in.z[idx[i]] = 0.5 * (tie.xI[i] + tie.xII[i]);
+    FlashSolution s;
+    try { s = IsothermalFlash::solveCore(in, thermo, opts); }
+    catch (const std::exception& e)
+    {
+        rethrowHardRefusal();
+        if (std::string(e.what()).find("needs >= 2 liquid phases") != std::string::npos)
+            throw std::runtime_error("fitParameters(composite, tieLine): the case's"
+                " thermophysicalPropertySystem carries ONE liquid phase, and the"
+                " tie-line block asks the liquid-liquid flash, which needs two:"
+                " `liquidPhases ( { name liquid1; } { name liquid2; } );`.");
+        return false;      // no verified answer at these parameters
+    }
+    if (!s.liquidLiquid || s.x.size() != n || s.y.size() != n) return false;
+    scalar a[3], b[3], dmax = 0.0;
+    for (int i = 0; i < 3; ++i)
+    {
+        a[i] = s.x[idx[i]]; b[i] = s.y[idx[i]];
+        dmax = std::max(dmax, std::fabs(a[i] - b[i]));
+    }
+    if (!(dmax > 1.0e-3)) return false;
+    //  the unordered pair, matched to the measured phases
+    scalar dAB = 0.0, dBA = 0.0;
+    for (int i = 0; i < 3; ++i)
+    {
+        dAB += std::fabs(a[i] - tie.xI[i]) + std::fabs(b[i] - tie.xII[i]);
+        dBA += std::fabs(b[i] - tie.xI[i]) + std::fabs(a[i] - tie.xII[i]);
+    }
+    const bool swap = dBA < dAB;
+    for (int i = 0; i < 3; ++i) { xI[i] = swap ? b[i] : a[i]; xII[i] = swap ? a[i] : b[i]; }
+    const std::size_t d = spec.distributed;
+    if (!(xI[d] > 0.0) || !(xII[d] > 0.0) || !(tie.xI[d] > 0.0) || !(tie.xII[d] > 0.0)) return false;
+
+    //  the four composition rows: in each layer, the two components that are
+    //  not its largest measured one
+    int q = 0;
+    for (int layer = 0; layer < 2; ++layer)
+    {
+        const scalar* meas = layer == 0 ? tie.xI : tie.xII;
+        const scalar* mod  = layer == 0 ? xI : xII;
+        int big = 0;
+        for (int i = 1; i < 3; ++i) if (meas[i] > meas[big]) big = i;
+        for (int i = 0; i < 3; ++i)
+            if (i != big) unw[q++] = mod[i] - meas[i];
+    }
+    unw[4] = std::log(xII[d] / xI[d]) - std::log(tie.xII[d] / tie.xI[d]);
+
+    //  the stability row: Michelsen's test of each flashed liquid, with more
+    //  starts than the flash's own check (binary midpoints and the centroid)
+    const auto liqs = thermo.phasesOfType("liquid");
+    const Phase& ph = thermo.phase(liqs.empty() ? 0 : liqs[0]);
+    solver::StabilityStarts starts;
+    starts.binaryMidpoints = true;
+    sVector centroid(n, 0.0);
+    for (int i = 0; i < 3; ++i) centroid[idx[i]] = 1.0 / 3.0;
+    starts.compositions.push_back(centroid);
+    for (int layer = 0; layer < 2; ++layer)
+    {
+        sVector x(n, 0.0);
+        for (int i = 0; i < 3; ++i) x[idx[i]] = layer == 0 ? xI[i] : xII[i];
+        const auto st = solver::michelsenTPD(ph, tie.T, in.P, x, -1.0e-3, 100, 1.0e-6, starts);
+        tmMin = std::min(tmMin, st.tmMin);
+    }
+    unw[5] = std::max<scalar>(0.0, -tmMin);
+    return true;
 }
 
 void refuseHEValidation(const EvidencePartition& part)
@@ -279,6 +542,13 @@ void append(const Rows& r, sVector& xExp, sVector& tExp, sVector& pExp)
         tExp.push_back(h.T);
         pExp.push_back(101325.0);       // unused: H^E is a liquid property at T, x
     }
+    for (const auto& t : r.tern)
+        for (int i = 0; i < 3; ++i)
+        {
+            xExp.push_back(t.xI[0]);    // placeholder (the first named component): the row reads the tie line itself
+            tExp.push_back(t.T);
+            pExp.push_back(101325.0);   // unused: liquid-phase activity at T, x
+        }
 }
 
 sVector head(const sVector& v, const Rows& r)
@@ -296,6 +566,7 @@ sVector withRows(sVector w, const Rows& r)
             + " bubble rows (internal).");
     w.insert(w.end(), 2 * r.ties.size(), 1.0 / r.sigma);
     w.insert(w.end(), r.he.size(), 1.0 / r.sigmaHE);
+    w.insert(w.end(), 3 * r.tern.size(), 1.0 / r.sigmaTern);
     return w;
 }
 
@@ -355,6 +626,25 @@ scalar row(const ThermoPackage& thermo, const Rows& r, std::size_t k,
            std::size_t i1, std::size_t i2, const sVector* weights)
 {
     const std::size_t j = k - r.first;
+    if (j >= 2 * r.ties.size() + r.he.size())
+    {
+        //  a ternary row: the iso-activity residual of component i of tie t,
+        //  ln(gamma_i x_i)^I - ln(gamma_i x_i)^II, from the full package.
+        const std::size_t q = j - 2 * r.ties.size() - r.he.size();
+        const TernTie& tt = r.tern[q / 3];
+        const std::size_t i = q % 3;
+        scalar a1[3], a2[3];
+        try
+        {
+            ternLnActivity(thermo, r, tt.T, tt.xI, a1);
+            ternLnActivity(thermo, r, tt.T, tt.xII, a2);
+        }
+        catch (const std::exception&) { return penalty; }
+        const scalar d = a1[i] - a2[i];
+        if (!std::isfinite(d)) return penalty;
+        if (!weights) return d;
+        return d * (*weights)[k];
+    }
     if (j >= 2 * r.ties.size())
     {
         //  an H^E row: the model's own excess enthalpy at (T, x), J/mol of
@@ -459,7 +749,27 @@ Stats statsOf(const Rows& r, const sVector& u)
         s.heMaxRel = std::max(s.heMaxRel, rel);
     }
     s.heAad = s.heN ? hs / static_cast<scalar>(s.heN) : 0.0;
+    //  the ternary rows (unweighted: ln-activity differences), per tie line
+    scalar ts = 0.0;
+    for (std::size_t q = 0; q < r.tern.size(); ++q)
+        for (std::size_t i = 0; i < 3; ++i)
+        {
+            const scalar d = std::fabs(u[r.ternFirst() + 3 * q + i]);
+            if (d >= 9.99e2 && d == penalty) continue;
+            ++s.ternN;
+            ts += d;
+            s.ternMax = std::max(s.ternMax, d);
+        }
+    s.ternAad = s.ternN ? ts / static_cast<scalar>(s.ternN) : 0.0;
     return s;
+}
+
+void printTern(std::ostream& os, const Stats& s, const std::string& label)
+{
+    if (s.ternN == 0) return;
+    os << "    " << label << "  (" << s.ternN / 3 << " tie lines, " << s.ternN
+       << " rows)   mean |d ln a| " << std::fixed << std::setprecision(4)
+       << s.ternAad << "   max " << s.ternMax << "\n";
 }
 
 void printHE(std::ostream& os, const Stats& s, const std::string& label)
@@ -540,6 +850,12 @@ void publish(std::map<std::string, scalar>& diag, const Rows& fit,
         diag["he_aad_Jmol"] = s.heAad;
         diag["he_max_Jmol"] = s.heMax;
     }
+    if (!fit.tern.empty())
+    {
+        diag["tern_n_ties"]     = static_cast<scalar>(s.ternN / 3);
+        diag["tern_aad_lna"]    = s.ternAad;
+        diag["tern_max_lna"]    = s.ternMax;
+    }
     if (fit.ties.empty()) return;
     diag["lle_n_ties"]            = static_cast<scalar>(s.ties);
     diag["lle_penalised_ties"]    = static_cast<scalar>(s.penalisedTies);
@@ -606,6 +922,31 @@ PublishedTable fitPointsTable(const ThermoPackage& thermo, const Rows& r,
         const scalar nan = std::nan("");
         tab.rows.push_back({ static_cast<scalar>(++k), t.T, t.xLo,
                              b.split ? b.xLo : nan, t.xHi, b.split ? b.xHi : nan });
+    }
+    return tab;
+}
+
+PublishedTable fitPointsTableTern(const ThermoPackage& thermo, const Rows& r)
+{
+    PublishedTable tab;
+    tab.name = "fitPointsTernary";
+    tab.description = "one row per measured ternary tie line and component (index in"
+                      " the declared components): ln(gamma x) in liquid I and II at the"
+                      " measured compositions, from the fitted package; equal at"
+                      " equilibrium";
+    tab.columns.push_back({ "tie", "-" });
+    tab.columns.push_back({ "T_K", "K" });
+    tab.columns.push_back({ "component", "-" });
+    tab.columns.push_back({ "lnA_I", "-" });
+    tab.columns.push_back({ "lnA_II", "-" });
+    for (std::size_t q = 0; q < r.tern.size(); ++q)
+    {
+        scalar a1[3], a2[3];
+        ternLnActivity(thermo, r, r.tern[q].T, r.tern[q].xI, a1);
+        ternLnActivity(thermo, r, r.tern[q].T, r.tern[q].xII, a2);
+        for (int i = 0; i < 3; ++i)
+            tab.rows.push_back({ static_cast<scalar>(q + 1), r.tern[q].T,
+                                 static_cast<scalar>(i + 1), a1[i], a2[i] });
     }
     return tab;
 }

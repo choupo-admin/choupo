@@ -1,0 +1,122 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ethanol-water-benzene-tieline -- the IN-ENGINE joint fit of the two benzene
+  pairs and the six ternary terms of the extended NRTL to FLASHED tie lines
+  (fitParameters, kind composite, block kind tieLine; DEV.md 4c C564).
+
+  WHAT THIS IS.  A curation trace, not a tutorial: it reads measured evidence
+  and its result is a PROPOSAL (curation/tieline_fit.json), promoted nowhere.
+  No record and no other case reads it.
+
+  THE EVIDENCE is TRACKED files of the sibling case ../ethanol-water-benzene,
+  read from where they live (one home for each dataset):
+    benzene + water mutual solubility  its constant/experiments
+    Bancroft & Hubard 1942, 12 tie lines at 25 C      FITTED   (block tieLine)
+    Varteressian & Fenske 1936, 13 tie lines at 25 C  JUDGED ONLY (never fitted)
+  Nothing here reads a fetched archive extract: the case runs from a clean
+  clone.
+
+  WHAT IS FREE.  The four coefficients of benzene-water and the six ternary
+  terms.  ETHANOL-BENZENE IS HELD at the outside set's values
+  (constant/thermoPhysPropDict): its evidence is the bubble temperatures of
+  the binary, which the sibling case fetches and fits; a ternary term
+  vanishes on a binary, so the bubble temperatures of ethanol + benzene are
+  those of the sibling's set, unchanged by this fit (AAD 0.33 K there).
+  Freeing that pair here, with no bubble row to hold it, would let the tie
+  lines trade its vapour-liquid behaviour away unseen.  Ethanol-water is HELD
+  at the catalogue record; alpha of ethanol-benzene 0.65 and of benzene-water
+  0.26 are HELD, chosen by hand in the sibling.
+
+  WHY A SECOND CASE.  The sibling's parameters were fitted OUTSIDE the engine
+  (bin/curate/fit_ternary_tielines.py) because the engine's ternary rows were
+  iso-activity residuals at the measured compositions, an objective that, with
+  the six terms free, ran to a set whose flashed layers were far from the
+  data and whose two-liquid region held an unstable third liquid.  The
+  `tieLine` block holds what that script held: the layers the engine's own
+  liquid-liquid flash gives from each measured midpoint, ln D of ethanol, and
+  the tangent-plane distance of the flashed liquids (Theory Guide
+  sec:fit-tieline-residual).  The search starts from the outside set.
+
+  WHAT THE OUTSIDE FIT HAD AND THIS ONE HAS NOT: a ridge on the six terms and
+  a triple weight on the most dilute tie line.  Neither is a setting of the
+  composite fit; the report says what the engine's plain least squares gives.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_tieline;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;  initial -5.25546149;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;  initial 2946.98252608;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;  initial 3.09164282;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji;  initial 990.22113060;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[0].dg;  initial 8533.54934545;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[1].dg;  initial -8386.18287893;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[2].dg;  initial -2845.37289289;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[3].dg;  initial 560.12311795;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[4].dg;  initial 10030.66134685;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[5].dg;  initial 9167.13256310;  min -30000;  max 30000; }
+        );
+
+        objective { method leastSquares; }
+        residual
+        {
+            kind    composite;
+            blocks
+            (
+                {
+                    kind     LLE;
+                    pair     ( benzene water );
+                    dataset  "../ethanol-water-benzene/constant/experiments/benzene-water-lle-je034033g.dat";
+                    liquidLiquid
+                    {
+                        sigmaRelative  0.10;
+                        origin  "declared by this case: 10 % of each measured mutual solubility, the weight the outside fit of the sibling case gave these rows (bin/curate/fit_ternary_tielines.py)";
+                    }
+                }
+                {
+                    kind     tieLine;
+                    dataset  "../ethanol-water-benzene/constant/experiments/ethanol-water-benzene-tielines-bancroft1942.dat";
+                    tieLine
+                    {
+                        components      ( ethanol water benzene );
+                        distributed     ethanol;
+                        sigmaX          0.02;
+                        sigmaLnD        0.08;
+                        sigmaStability  0.001;
+                        origin          "declared by this case: 0.02 in a layer mole fraction and 8 % in the partition of ethanol, the scales of the outside fit of the sibling case (the table prints 0.1 weight per cent; the two public sources differ by 20-25 % in D at the dilute end); 0.001 in the tangent-plane distance, the threshold of the engine's stability test";
+                    }
+                }
+                {
+                    kind       tieLine;
+                    judgeOnly  true;
+                    dataset    "../ethanol-water-benzene/constant/experiments/ethanol-water-benzene-tielines-varteressian1936.dat";
+                    tieLine
+                    {
+                        components      ( ethanol water benzene );
+                        distributed     ethanol;
+                        sigmaX          0.02;
+                        sigmaLnD        0.08;
+                        sigmaStability  0.001;
+                        origin          "the scales of the fitted block (they weigh nothing here: a judged block is reported, never minimised)";
+                    }
+                }
+            );
+        }
+
+        options { maxIter 60;  tolerance 1.0e-4;  fdStep 1.0e-5;  lambda0 1.0e-3; }
+        output  { fit_log fit_tieline_history.csv; }
+    }
+);

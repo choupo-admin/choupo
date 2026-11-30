@@ -268,6 +268,10 @@ SQPResult sqp(const SQPEvaluator& eval,
     };
     sVector epsR(nR, 0.0);
     bool noiseKnown = false;                              // all responses' noise measured
+    //  C561 (b): every response's noise sat at the rounding floor (1e-14 |f|): the
+    //  error bar of a gradient is then rounding divided by a step, and a tolerance
+    //  tighter than that cannot be met by ANY finite difference
+    bool noiseAtFloor = false;
     std::vector<sVector> Lj(n, sVector(nR, kNaN)), Mj(n, sVector(nR, kNaN));
     sVector hFwd(n, 1.0e-6), hCen(n, 0.0);
     std::vector<char> cenWanted(n, 0), fixedJ(n, 1);
@@ -361,6 +365,14 @@ SQPResult sqp(const SQPEvaluator& eval,
                 }
             }
         noiseKnown = unknownWhy.empty();
+        noiseAtFloor = false;
+        if (noiseKnown)
+        {
+            noiseAtFloor = true;
+            for (std::size_t r = 0; r < nR; ++r)
+                if (!(eps[r] <= 1.0e-14 * std::max(1.0, std::abs(f0[r])) * (1.0 + 1.0e-12)))
+                    noiseAtFloor = false;
+        }
         if (!noiseKnown)
         {
             for (std::size_t j = 0; j < n; ++j)
@@ -827,6 +839,7 @@ SQPResult sqp(const SQPEvaluator& eval,
     //  gradFresh: the gradients in hand were taken with noise, curvature and
     //  steps estimated AT THIS POINT.  A certificate needs it (F2).
     bool gradFresh = false;
+    bool roundingFloorUsed = false;   // C561 (b): a stationarity tolerance raised to the rounding bar
     bool gradSavedFresh = false;
     std::vector<bool> lastIneqActive;
     scalar lastStatBar = kNaN, lastStatTol = 0.0, lastStatRes = kNaN, lastStatResTol = 0.0, lastComplTol = 0.0;
@@ -1192,6 +1205,19 @@ SQPResult sqp(const SQPEvaluator& eval,
                         S = std::max(S, std::abs(QP.lambdaIneq[mUser + r]));
                 tolJ[j] = opts.tolStat * S;
             }
+        //  C561 (b): when every response's noise is the rounding floor (eps |f|, measured
+        //  by the estimator, not assumed), a tolerance below the gradient's rounding bar
+        //  asks for what no finite difference gives (optim02: bar 8.2e-5 against 1e-5 on
+        //  an 8.8e5 objective, 4e-16 relative noise).  The tolerance of a component is
+        //  then the rounding bar (3 sd) if that is larger, ANNOUNCED in the certificate.
+        roundingFloorUsed = false;
+        if (scaledTol && noiseAtFloor)
+            for (std::size_t j = 0; j < n; ++j)
+                if (std::isfinite(eLsig[j]) && 3.0 * eLsig[j] > tolJ[j])
+                {
+                    tolJ[j] = 3.0 * eLsig[j];
+                    roundingFloorUsed = true;
+                }
         //  the component that binds the verdict: the largest |gL_j| / tol_j
         std::size_t jWorst = 0;
         for (std::size_t j = 1; j < n; ++j)
@@ -1378,6 +1404,7 @@ SQPResult sqp(const SQPEvaluator& eval,
             }
             R.converged = certified;
             R.certified = certified;
+            R.roundingFloorUsed = roundingFloorUsed;
             R.reason = certified ? "KKT conditions satisfied"
                      : !whyNot.empty() ? whyNot
                      : !relaxNote.empty()

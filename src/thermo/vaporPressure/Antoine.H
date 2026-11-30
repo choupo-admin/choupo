@@ -60,6 +60,9 @@ protected:
     //  finite, far from the pole's singular slope, and below any use.
     scalar safeLowerT() const override { return -C_ + B_ / 60.0; }
 
+    //  d ln Psat / dT = ln(10) B / (T + C)^2, exact (C545 step 3).
+    scalar computeDlnPsatDT(scalar T_K) const override;
+
 private:
     scalar A_, B_, C_;
     scalar Tmin_, Tmax_;

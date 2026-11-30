@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column30_fullmesh_seed_ladder
+  =============================
+
+  The column22 toluene / n-hexadecane split (20 stages, feed on 10, R = 3,
+  1 atm, 300 K liquid feed) with the distillate raised from 50 to 51 of the
+  100 kmol/h fed, solved by `model fullMESH;`.  Past D = 50 (the feed's
+  hexadecane share) the column changes branch: the rectifying section turns
+  from pure toluene at 384 K into mostly hexadecane and hot.
+
+  Pedagogical point: THE FULL MESH IS ONLY AS GOOD AS ITS SEED, AND ITS SEED
+  IS THE CMO PHASE'S ANSWER.  Under `model fullMESH;` the constant-molal
+  overflow (CMO) column is solved first and the full MESH starts from it.
+  Before C557 that CMO phase had no retry ladder: it stopped at its first
+  attempt (80 iterations, |F| = 0.057, the D < 50 shape, far off on stages
+  2-17) and the full MESH started from that unconverged iterate, where
+  Levenberg-Marquardt stalled (|F| = 0.16).  The CMO phase now runs the SAME
+  announced ladder as a `simultaneous` column (default seed, thermodynamic
+  profile, pseudo-transient rungs 2 and 3), then hands its converged profile
+  to the full MESH, which converges in 5 iterations.  Read the `[solver]`
+  lines: they name each rung.
+
+  Expected: x_D(toluene) 0.9804, T_top 438.7 K, T_bottom 559.7 K,
+  Q_reboiler 4769.1 kW, verified against the reboiler's own envelope on the
+  solver's stage traffic (the gap is printed in the energy report).  The
+  full MESH's own flows follow the real latent heats, so the CMO duty
+  (column22) is no longer the number to read.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column30;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        20;
+            feedStage      10;
+            refluxRatio    3.0;
+            distillateRate 51.0 kmol/h;
+            // feedQuality deleted (C169): the CMO q is the stream's, from its
+            // enthalpy -- a declared 1.0 contradicted this subcooled feed.
+            P              1.01325 bar;
+        }
+    }
+);

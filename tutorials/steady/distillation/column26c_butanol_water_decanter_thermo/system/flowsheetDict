@@ -1,0 +1,43 @@
+/*---------------------------------------------------------------------------*\
+  column26c_butanol_water_decanter_thermo -- column26's column (wet 1-butanol
+  dried over the water + 1-butanol heteroazeotrope) with the DECANTER ON ITS
+  OWN PROPERTY VARIANT: `condenser { type decanter; thermo tieLines; }`.
+
+  Two parameter sets, one per zone.  The stages keep the case's system, the
+  UNIQUAC pair fitted to the 1 atm bubble points; the decanter at 313.15 K
+  reads the variant `tieLines` of constant/thermoPhysPropDict, the NRTL pair
+  regressed on measured liquid-liquid tie lines (whose own header says it is
+  NOT for the homogeneous butanol-rich VLE at 1 atm).  The variant decides
+  the liquid-liquid split only; every enthalpy of the column stays on the
+  column's one surface.  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column26c;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        10;
+            feedStage      5;
+            
+            distillateRate 28 kmol/h;
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       313.15 K;
+                reflux  organic;     // the whole butanol layer returns; R is a result
+                thermo  tieLines;    // the decanter's own variant: NRTL fitted to tie lines
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

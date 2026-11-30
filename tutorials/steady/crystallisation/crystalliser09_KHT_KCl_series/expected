@@ -90,3 +90,7 @@ kpi     recovery               feed_finalLiquor_T_bubble 353.62485587     1e-4
 kpi     recovery               feed_finalLiquor_T_dew 359.938032882    1e-4
 kpi     recovery               feed_finalLiquor_q 1.17183513653    1e-4
 source  cryst2                 liquidDensity    idealMixing[anchoredRackett] exact
+kpi     recovery               stagesUnstable   0                1e-4
+kpi     recovery               tpdMin           0                1e-4
+kpi     recovery               tpdMinStage      1                1e-4
+kpi     recovery               tpdTested        1                1e-4

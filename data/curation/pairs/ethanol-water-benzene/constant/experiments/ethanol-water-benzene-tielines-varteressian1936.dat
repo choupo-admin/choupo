@@ -1,0 +1,57 @@
+/*--------------------------------------------------------------------------*\
+  MEASURED TERNARY TIE LINES, ethanol + water + benzene, 25 C (298.15 K).
+
+  Varteressian, K. A.; Fenske, M. R. Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent operation. Ind. Eng. Chem. 28 (1936) 928-933. doi:10.1021/ie50320a013
+  Table I, p. 929, 25.0 C (benzene and alcohol printed for each layer).
+  13 tie lines.  PRINTED in weight per cent; converted to mole fractions by
+  curation/make_tielines.py with the catalogue's molar masses (ethanol 46.069,
+  water 18.015, benzene 78.114 kg/kmol).  Water is NOT printed: taken by difference to 100.
+  phase1 = the water-rich liquid, phase2 = the benzene-rich liquid.
+  READ by one reader from the page image and from the file's text layer, which agree
+  (2026-11-30); not yet read back by a curator.
+  The same table gives the critical (plait) composition: 37.4 % alcohol, 52.0 % benzene, 10.6 % water by weight = 0.3930 / 0.2848 / 0.3222 in mole fraction (ethanol / water / benzene).
+
+  REDISTRIBUTION.  Measured values reported in the article cited; facts, cited
+  to their primary source.  The printed weight-per-cent rows are in the
+  curator script, so the conversion can be redone.
+\*--------------------------------------------------------------------------*/
+
+property     ternaryLLE.tieLines;
+system       ( ethanol water benzene );
+
+provenance
+{
+    source       measured;
+    reviewStatus transcribedOnceNotReviewed;
+    citation     "Varteressian, K. A.; Fenske, M. R. Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent operation. Ind. Eng. Chem. 28 (1936) 928-933. doi:10.1021/ie50320a013";
+    sha256       "eed443637104cd37a00d31ec54183776c68ddeffc283e49488fa7682cd3f4755";   // of the data rows below as written
+    note         "Table I p. 929, weight per cent, water by difference; converted to mole fraction";
+}
+
+columns
+(
+    { name T;                    unit K;  }
+    { name x_ethanol_phase1;     unit -;  }
+    { name x_water_phase1;       unit -;  }
+    { name x_benzene_phase1;     unit -;  }
+    { name x_ethanol_phase2;     unit -;  }
+    { name x_water_phase2;       unit -;  }
+    { name x_benzene_phase2;     unit -;  }
+);
+
+data
+(
+      298.15  0.047053145  0.95262475  0.00032210235  0.010114438  0.0021554356  0.98773013
+      298.15  0.099585717  0.89966678  0.00074750192  0.030817575  0.0063898772  0.96279255
+      298.15  0.14959063  0.84889616  0.0015132186  0.057560166  0.0084112106  0.93402862
+      298.15  0.18213309  0.81482346  0.0030434518  0.072484528  0.01249629  0.91501918
+      298.15  0.18488667  0.81181816  0.0032951624  0.07327448  0.012492116  0.9142334
+      298.15  0.23980951  0.74929863  0.010891855  0.11710186  0.024280512  0.85861763
+      298.15  0.2453121  0.74254948  0.012138416  0.11917397  0.026237494  0.85458853
+      298.15  0.26258027  0.72122512  0.016194612  0.131996  0.031957188  0.83604681
+      298.15  0.3539408  0.59127433  0.054784866  0.20337299  0.065713723  0.73091329
+      298.15  0.38836879  0.52181324  0.089817969  0.24524855  0.091648575  0.66310288
+      298.15  0.4150214  0.41568239  0.16929621  0.31617778  0.15190904  0.53191318
+      298.15  0.41564752  0.40309809  0.18125439  0.32468603  0.16381277  0.51150119
+      298.15  0.41261221  0.36091125  0.22647654  0.34888463  0.20097066  0.45014471
+);

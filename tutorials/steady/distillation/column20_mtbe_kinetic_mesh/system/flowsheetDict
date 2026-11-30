@@ -13,8 +13,10 @@
   THE PROBLEM is column19's, unchanged: 15 equilibrium stages, stage 1 the
   PARTIAL condenser, stage 15 the reboiler, P = 7 bar, reactive stages 6 to
   10, both feeds on stage 10, bottoms rate 240 kmol/h and boil-up ratio 5,
-  UNIFAC liquid, SRK vapour, the same isobutene overlay.  What changes is
-  the reaction: where column19 closes an equilibrium quotient on each
+  SRK vapour, the same isobutene overlay.  The liquid is modified UNIFAC
+  (Dortmund) where column19's is the original UNIFAC, which invents a
+  liquid-liquid gap on this column's stages 10-14 (constant/thermoPhysPropDict
+  has the numbers).  What changes besides is the reaction: where column19 closes an equilibrium quotient on each
   reactive stage, here the extent of a stage is COMPUTED from a rate law and
   the catalyst it holds,  xi_j = r(T_j, a_j) m_cat,j,  with no extent unknown
   and still NO heat-of-reaction term (the energy rows price on the elements
@@ -32,16 +34,16 @@
   the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is the
   better thermodynamics, and the difference is 5.8 %).  The capacity of
   Amberlyst 15, 4.9 meq/g, is the paper's (p. 1606).
-  THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE UNIFAC.  The law and the
+  THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE MODIFIED UNIFAC (DORTMUND).  The law and the
   activities were fitted together, so the pairing here is an approximation
   that is stated, not repaired.
 
   THE CATALYST MASS (catalystMass) IS ILLUSTRATIVE: it is not any real
   column's loading.  It is spread equally over the five reactive stages, and
-  the conversion that follows (about 9 % of the methanol) is a property of
+  the conversion that follows (about 7 % of the methanol) is a property of
   that choice AND of the law: the reactive stages run methanol-LEAN
   (x_MeOH 0.05-0.18, below the 0.3 the law was measured down to), where 1/a_MeOH
-  is large but a_MeOH itself is small.  MEASURED while building the case: the
+  is large but a_MeOH itself is small.  MEASURED while building the case (with the original UNIFAC liquid, not retaken): the
   continuation in the catalyst mass converges up to about 270 kg and stops at
   about 300 kg (s = 1 not reached), so this case does not claim a higher
   conversion than the engine reached.
@@ -96,7 +98,7 @@ units
             {
                 model        expression;
                 catalystMass 220 kg;        // ILLUSTRATIVE, total, equal on the 5 stages
-                source       "Rehfinger & Hoffmann, Chem. Eng. Sci. 45 (1990) 1605-1617, Eq. 12 (rate), Eq. 15 (k), Eq. 6 (K_a), Table 4 (k90, E, Ka298); capacity 4.9 meq/g p. 1606; activities there UNIQUAC, here UNIFAC";
+                source       "Rehfinger & Hoffmann, Chem. Eng. Sci. 45 (1990) 1605-1617, Eq. 12 (rate), Eq. 15 (k), Eq. 6 (K_a), Table 4 (k90, E, Ka298); capacity 4.9 meq/g p. 1606; activities there UNIQUAC, here modified UNIFAC (Dortmund)";
                 basis        catalystMass;
                 rateOf       extent;
 

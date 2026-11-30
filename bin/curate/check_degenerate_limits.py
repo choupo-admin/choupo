@@ -684,6 +684,8 @@ def column_cases(models):
         if "distillationColumn" not in fs.read_text():
             continue
         cols = [c for c in column_units(fs) if c[1] in models]
+        if gatekit.is_refusal_witness(fs.parent.parent):    # a refusal has no closure to read
+            continue
         if cols:
             out.append((fs.parent.parent, cols))
     return out

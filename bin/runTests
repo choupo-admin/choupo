@@ -8803,6 +8803,100 @@ PYEOF
     fi
     rm -f /tmp/brgate.$$
 
+    # Column liquid-stability gate (C538 slice A): a stage liquid inside a
+    # miscibility gap is refused by name (stage, T, x, tm); an ideal liquid
+    # solves and publishes tpdMin.  column23 is `.expect-nonconvergence`, so
+    # the sweep skips it; without this gate its refusal could rot.
+    if gate_exec "$ROOT/bin/curate/check_column_liquid_stability.py" > /tmp/clsgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-liquid-stability-gate" "$(head -1 /tmp/clsgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_liquid_stability.py)\n" "column-liquid-stability-gate"
+        cat /tmp/clsgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/clsgate.$$
+
+    # Column pseudo-transient gate (C538 P1): the time term damps (one relaxation
+    # step reduces the error by the implicit-Euler factor: the sign error found in
+    # review would amplify it), no block + a ladder that succeeds is today's path,
+    # a very large Co publishes Newton's profile, and rung 2 rescues a column whose
+    # declared start Newton cannot solve.
+    if gate_exec "$ROOT/bin/curate/check_pseudo_transient.py" > /tmp/ptgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pseudo-transient-gate" "$(head -1 /tmp/ptgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pseudo_transient.py)\n" "pseudo-transient-gate"
+        cat /tmp/ptgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ptgate.$$
+
+    # Two liquids on a stage (C538 P3a): the split kernel against a hand integration, column29b under both
+    # models (iso-activity, lever, beta, TPD-stable, named energy closure), a stable column unmoved by the key.
+    if gate_exec "$ROOT/bin/curate/check_column_two_liquid.py" > /tmp/tlgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "two-liquid-stage-gate" "$(head -1 /tmp/tlgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_two_liquid.py)\n" "two-liquid-stage-gate"
+        cat /tmp/tlgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/tlgate.$$
+
+    # The analytic MESH Jacobian of the two-liquid and decanter columns against finite differences
+    # (column29b, column26, split stages under a decanter); a planted wrong term must be seen.
+    if gate_exec "$ROOT/bin/curate/check_column_analytic_jacobian.py" > /tmp/cajgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-analytic-jacobian-gate" "$(head -1 /tmp/cajgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_analytic_jacobian.py)\n" "column-analytic-jacobian-gate"
+        cat /tmp/cajgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cajgate.$$
+
+    # Murphree efficiency in the MESH rows (C538): simultaneous equals Wang-Henke at E = 0.7 as closely as at
+    # E = 1 (total and partial condenser), E = 1 written out is the ideal stage, purity rises with E, the
+    # witness's published vapour is the vapour of its energy rows, a two-liquid column prints its convention.
+    if gate_exec "$ROOT/bin/curate/check_murphree_mesh.py" > /tmp/mmgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "murphree-mesh-gate" "$(head -1 /tmp/mmgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_murphree_mesh.py)\n" "murphree-mesh-gate"
+        cat /tmp/mmgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mmgate.$$
+    # Activity-model derivative gate (C545): the analytic NRTL d ln gamma/dx and
+    # d ln gamma/dT equal a fourth-order finite difference at random states and
+    # satisfy Euler and Gibbs-Duhem; a wrong derivative would silently degrade
+    # the column MESH's Newton (it converges slower, never fails loudly).
+    if gate_exec "$ROOT/bin/curate/check_activity_derivatives.py" > /tmp/adgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-derivatives-gate" "$(head -1 /tmp/adgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_derivatives.py)\n" "activity-derivatives-gate"
+        cat /tmp/adgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/adgate.$$
+
+    # Vapour-pressure slope gate (C545 step 3): the analytic d ln Psat/dT of
+    # every record's vapour-pressure law, of the IF97 region-4 equation and of
+    # each Helmholtz reference equation equals a sixth-order finite difference
+    # of the value; a wrong slope would silently degrade the column MESH's
+    # chain-rule Jacobian (slower Newton, never a loud failure).
+    if gate_exec "$ROOT/bin/curate/check_psat_derivatives.py" > /tmp/psgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "psat-derivatives-gate" "$(head -1 /tmp/psgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_psat_derivatives.py)\n" "psat-derivatives-gate"
+        cat /tmp/psgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/psgate.$$
+
     # Second-liquid gate: the reactive three-phase answer really carries two
     # liquids, and the activity equality that ties them holds at the answer.
     # No golden-master KPI can see this -- the two liquids leave as ONE

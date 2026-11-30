@@ -1,0 +1,39 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethanol(1) + water(2)  -- SYNTHETIC, case-own.
+
+  A fixture, not a pair of the catalogue: the numbers below are the values the
+  ethanol/water/benzene tie lines of this case were GENERATED with
+  (system/propsDict).  This pair is HELD, never fitted.  Redistributed with
+  this case ONLY; it must not be read as the real ethanol + water pair.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethanol; j water; }
+
+components  ( ethanol  water );
+model       NRTL;
+
+parameters
+{
+    i           ethanol;
+    j           water;
+    a_ij        0.00000000;
+    b_ij        -60.00000000;             // K
+    a_ji        0.00000000;
+    b_ji        450.00000000;             // K
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        synthetic;
+    method        "chosen by the case author as a fixture; no measurement behind it";
+    reviewStatus  interim;
+    reviewReason  "synthetic fixture for the ternary tie-line witness; not a measured pair";
+    reuse         "this case only";
+}
+
+variationOf ethanol-water;
+variationReason "a SYNTHETIC fixture pair (the generating values of the ternary tie lines), not the catalogue's measured pair; case-own";

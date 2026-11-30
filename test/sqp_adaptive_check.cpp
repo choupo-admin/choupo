@@ -528,6 +528,24 @@ void defineArms()
             return "converged without a certified bar (statBar " + num(r.R.statBar) + ", tol " + num(r.R.statTolUsed) + ")";
         return std::string();
     });
+    //  C561 (b): ROUNDING IS THE FLOOR.  A closed-form response of size 1e9 (rounding
+    //  1e-7 absolute, inside the estimator's 1e-14|f| floor) with its minimum at 0.3: the
+    //  gradient's bar is rounding over a step, ~1e-3 here, against an absolute 1e-5 no
+    //  finite difference can meet.  Before C561 (b) this ended "STATIONARY, NOT CERTIFIED"
+    //  (the optim02 pattern: bar 8.2e-5 on an 8.8e5 objective); after, certified with the
+    //  tolerance raised to the bar and announced (roundingFloorUsed).
+    add("c561b_rounding_floor_certifies", []() -> std::string {
+        Prob p;
+        p.f = [](const sVector& x) { return 1.0e9 + 1.0e3 * (x[0] - 0.3) * (x[0] - 0.3); };
+        p.lo = {0.0}; p.hi = {1.0}; p.x0 = {0.9};
+        Run r = run(p, baseOpts());
+        gInfo += std::string(" certified=") + (r.R.certified ? "1" : "0")
+               + " floorUsed=" + (r.R.roundingFloorUsed ? "1" : "0");
+        if (!r.R.certified) return "NOT certified (statBar " + num(r.R.statBar) + " > tol " + num(r.R.statTolUsed) + "): " + r.R.reason;
+        if (!r.R.roundingFloorUsed) return "certified but the rounding floor was not what did it";
+        if (std::abs(r.R.x[0] - 0.3) > 1.0e-3) return "certified at x = " + num(r.R.x[0]) + ", optimum 0.3";
+        return std::string();
+    });
     add("inv_b_noisy_not_certified", []() -> std::string {
         Prob p;
         p.f = [](const sVector& x) { return (x[0] - 0.3) * (x[0] - 0.3) + 2.0 * (x[1] - 0.7) * (x[1] - 0.7); };

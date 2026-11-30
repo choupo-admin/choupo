@@ -729,6 +729,24 @@ A unit inside a sector declares the variant in the SECTOR's own
 operation in `propsDict` keeps its own inline `thermo { }`, the props bench's
 grammar.
 
+**A part of a unit on its own variant.**  One sub-block reads the same word
+today, the overhead decanter of a distillation column:
+
+```
+condenser { type decanter; T 313.15 K; reflux organic; thermo tieLines; }
+```
+
+The variant (declared under `variants { }` like any other; an inline block is
+refused) decides the decanter's liquid-liquid split ONLY: its seed, its
+equal-activity rows, its closure, the stability test of the distillate.  The
+stages and EVERY enthalpy stay on the column's package, so no stream is priced
+on the variant and there is no model boundary and no `H` step (the resolved
+view says "used INSIDE a unit only").  The variant must list the column's
+components in the same order.  `thermo` in a `condenser` that is not
+`type decanter`, or in a sub-block of any unit that reads no package for it,
+is refused by name before any package is built.  Witness:
+`column26c_butanol_water_decanter_thermo`.
+
 A stream crossing from a unit with model X into one with model Y is
 **re-interpreted at the boundary**: (T,P,z) are held and each unit recomputes
 its own enthalpy, so `H` STEPS at the boundary — visibly, in the printed
@@ -1028,6 +1046,7 @@ instruction the author believes is in force):
 | `tearStreams ( a b );` | which streams the recycle iteration cuts | detected |
 | `recycleSolver` | `Newton`, `Wegstein`, `DominantEigenvalue` or `directSubstitution` | `Newton` |
 | `recycleTol` | convergence of the tear loop | `1e-5` |
+| `optimisationRecycleTol` | tear tolerance used inside an optimisation run when tighter than `recycleTol` | `1e-10` |
 | `recycleMaxIter` | maximum passes of the tear loop | `100` |
 | `recycleWegsteinQmin`, `recycleWegsteinQmax` | clamp of Wegstein's q; every cut is counted and printed (verbosity 2 per iteration, verbosity 1 "q clamped to [qMin, qMax] in N of M updates on tear X") | `-1`, `0` |
 | `recycleRelaxation w;` | fixed relaxation factor, `0 < w <= 1`; ONLY with `directSubstitution` | `1` |
@@ -1059,6 +1078,30 @@ distillationColumn            // the `simultaneous` MESH model
                               // -- declare it once, both at once is refused
     maxStepT    10 K;         // largest stage-temperature change per Newton step
     maxStepX    0.1;          // largest mole-fraction change per Newton step
+    murphreeEfficiency 0.7;   // operation key, every column model (C538): in the MESH rows y_j = y_{j+1} + E (K_j x_j - y_{j+1}) on the trays; reboiler and partial condenser at equilibrium; dense FD Jacobian, announced
+    liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; with a decanter condenser too, C538 P3c)
+    condenser                 // operation block: total (default) | partial | decanter
+    {
+        type    decanter;     // the condensate is cooled to T and split into two liquids
+        T       313.15 K;
+        reflux  organic;      // organic | aqueous: the layer that returns WHOLE; specify distillateRate only, R is a result
+        aqueous               // OPTIONAL block named after the OTHER layer: its return policy
+        {
+            reflux   0.30;    // none (default) | a fraction below 1: the share returned; replaces the reflux-ratio row
+            // product 28 kmol/h;   // INSTEAD of `reflux`: the layer's product (= the distillate); then `refluxRatio` is REQUIRED
+            returnT  353.15 K;      // optional, >= T: the recycle is heated; its duty is the KPI Q_refluxHeater_kW
+        }
+        // organic { returnT 320 K; }   // the whole layer's block takes returnT only
+    }
+    jacobian    auto;         // auto (default) | fd | analytic: the MESH Jacobian (C545);
+                              // auto = chain rule on the activity model's analytic
+                              // d ln gamma where the package allows (NRTL, non-reactive,
+                              // gamma-phi, no decanter), else coloured finite differences;
+                              // fd forces the differences; analytic refuses where it cannot apply
+    pseudoTransient           // march to the steady state, then the Newton (C538 P1)
+    {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
+        maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional
+    }                         // absent: today's path, plus retry rung 2 when the ladder fails, then rung 3 (the same march to handOffTol x 1e-4, >= 3000 steps)
 }
 cstr                          // the multi-reaction CSTR
 {

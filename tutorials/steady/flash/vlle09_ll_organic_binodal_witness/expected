@@ -1,0 +1,20 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.0277777777778    1e-4
+stream  feed                   T                298.15             1e-4
+stream  organicRich            F                0.0277767799008    1e-4
+stream  organicRich            T                298.15             1e-4
+stream  waterRich              F                9.9787693998e-07   1e-4
+stream  waterRich              T                298.15             1e-4
+kpi     decanter01             F_alpha          9.9787693998e-07   1e-4
+kpi     decanter01             F_beta           0.0277767799008    1e-4
+kpi     decanter01             F_in             0.0277777777778    1e-4
+kpi     decanter01             P                101325             1e-4
+kpi     decanter01             T                298.15             1e-4
+kpi     decanter01             betaFraction     0.99996407643      1e-4
+kpi     decanter01             phaseSet         1                  1e-4
+boundary global               H_feeds_kW       1138.84735811      1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    1138.84735811      1e-4
+boundary global               noBoundary       false              exact

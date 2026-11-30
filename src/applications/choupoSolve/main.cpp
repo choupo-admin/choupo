@@ -1429,6 +1429,39 @@ try
         // PARAMETERS between passes are a separate feature (they will
         // deepCopy the manifest and rebuild per evaluation, same semantics).
         //  `driver` was constructed above the run header (see there).
+        //  C561 slice a: THE OPTIMISER'S FINITE-DIFFERENCE GRADIENT IS THE
+        //  RECYCLE TEAR'S NOISE unless the tear is tight (process05: relative
+        //  gradient error 2.4e-2 at the shipped recycleTol 1e-5, 1.2e-4 at
+        //  1e-10, same wall time).  Inside an optimisation run every pass
+        //  uses `optimisationRecycleTol` (solverDict; default 1e-10) when
+        //  that is tighter than the case's own value, and the run SAYS so.
+        //  A sweep or a plain solve is untouched.
+        if (driver->type() == "optimization")
+        {
+            const scalar caseTol =
+                (solverDict && solverDict->found("recycleTol"))
+                ? solverDict->lookupScalar("recycleTol")
+                : flowsheetDict->lookupScalarOrDefault("recycleTol", 1.0e-5);
+            const scalar optTol =
+                (solverDict && solverDict->found("optimisationRecycleTol"))
+                ? solverDict->lookupScalar("optimisationRecycleTol") : 1.0e-10;
+            if (optTol < caseTol)
+            {
+                if (!solverDict)
+                    solverDict = Dictionary::fromString("recycleTol 1e-10;",
+                                                        "<optimisation>");
+                if (solverDict->found("recycleTol"))
+                    solverDict->setScalarAtPath("recycleTol", optTol);
+                else
+                    solverDict->insert("recycleTol", optTol, Dimensions{});
+                std::cout << "optimisation: recycle tear tolerance " << optTol
+                          << " (case " << caseTol << ") so the finite-difference"
+                             " gradient is not the tear's noise; applies only"
+                             " where the flowsheet has a recycle"
+                             " (`optimisationRecycleTol` in system/solverDict"
+                             " sets it)\n";
+            }
+        }
         driver->setSimulator     (simulate);
         driver->setFlowsheetDict (flowsheetDict);
         driver->setPostDict      (postDict);   // may be null; drivers that don't need it ignore

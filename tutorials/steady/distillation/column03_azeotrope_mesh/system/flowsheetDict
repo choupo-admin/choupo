@@ -10,8 +10,8 @@
   column03_azeotrope_mesh
   =======================
 
-  Ethanol/water (NRTL) distillation by the rigorous SIMULTANEOUS (MESH
-  Newton) method.  This is the payoff of the v0.48 solver: ethanol/water
+  Ethanol/water (NRTL) distillation by the SIMULTANEOUS (whole-column
+  Newton, constant molar overflow) method.  This is the payoff of the v0.48 solver: ethanol/water
   forms an azeotrope at x_eth ~ 0.894 (1 atm), and the sequential
   bubble-point (Wang-Henke) is unstable here -- on this very case it does
   NOT converge (200 outer iters).  The MESH Newton converges in ~5

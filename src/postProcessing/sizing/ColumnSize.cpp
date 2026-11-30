@@ -423,6 +423,26 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
         items.push_back(std::move(hx));
     }
 
+    //  ---- THE DECANTER (C574; the vessel itself is backlog C571) -------
+    //  A column whose condenser is a decanter has no reflux drum: the
+    //  condensate settles as two layers.  A settler is sized on the
+    //  dispersed drops' settling velocity and each layer's residence time,
+    //  which this sizer does not carry yet -- said by name, never sized as a
+    //  drum (a single-liquid hold-up volume would be a wrong vessel).
+    if (have("decanterT_K"))
+    {
+        itemNotBuilt(unitName, "decanter vessel",
+            "this column's condenser is a DECANTER (two liquid layers settled"
+            " at its declared temperature), and a liquid-liquid settler is not"
+            " sizeable yet (backlog C571: the dispersed phase's settling"
+            " velocity and each layer's residence time)."
+            + std::string(designRules->found("refluxDrum")
+                ? "  The `refluxDrum {}` block was NOT read: a reflux drum's"
+                  " single-liquid hold-up is not a settler."
+                : "  The condenser above is the cooling duty only."));
+        return items;
+    }
+
     //  ---- THE REFLUX DRUM ----------------------------------------------
     if (designRules->found("refluxDrum"))
     {

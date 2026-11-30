@@ -96,6 +96,14 @@ public:
 
     const std::string& modelName() const override { return name_; }
 
+    //  ANALYTIC d ln gamma (mole-number form M_ik = N d ln gamma_i / d n_k, and
+    //  d ln gamma_i / dT), from the formula above written in mole numbers
+    //  (S_r = sum r n, S_q = sum q n, A_i = sum_j q_j n_j tau_ji); the column's
+    //  analytic MESH Jacobian reads it (ActivityModel.H states the contract).
+    bool hasAnalyticDerivatives() const override { return true; }
+    void lnGammaDerivatives(scalar T_K, const sVector& x,
+                            sVector& dlng_dn, sVector& dlng_dT) const override;
+
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
     //  declared once, beside the formula that gives it its unit (the .cpp).
     //  A fit publishes it for a fitted pair parameter; a key absent here has

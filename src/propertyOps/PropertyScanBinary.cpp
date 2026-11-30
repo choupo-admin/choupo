@@ -270,10 +270,14 @@ int PropertyScanBinary::run(const DictPtr& dict,
         statTab.rows.push_back({ zS, st.unstable ? 1.0 : 0.0, st.tmMin, yEng });
         std::cout << "[tangentPlane] feed x1 = " << zS << " at " << T << " K, " << P_bar
                   << " bar: Michelsen test says " << (st.unstable ? "UNSTABLE (a phase is missing)"
+                                                    : st.marginal ? "MARGINAL (a weak instability inside the band"
+                                                                    " [-1e-3, -1e-8): near a consolute point; the"
+                                                                    " LL flash decides by solving the split)"
                                                                    : "STABLE (one liquid)")
                   << ", tm_min = " << st.tmMin << " at y1 = " << yEng << "\n";
         diag_["tpdFeed1"]     = zS;
         diag_["tpdUnstable"]  = st.unstable ? 1.0 : 0.0;
+        if (st.marginal) diag_["tpdMarginal"] = 1.0;
         diag_["tpdTmMin"]     = st.tmMin;
         diag_["tpdTrialY1"]   = yEng;
         diag_["tpdGridMin"]   = tmGridMin;

@@ -44,3 +44,7 @@ kpi     mtbeColumn             feed_methanolFeed_T_dew 396.276764563    1e-4
 kpi     mtbeColumn             feed_methanolFeed_q 1.17403180936    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 15364.424576     1e-4
+kpi     mtbeColumn             stagesUnstable   0                1e-4
+kpi     mtbeColumn             tpdMin           0                1e-4
+kpi     mtbeColumn             tpdMinStage      1                1e-4
+kpi     mtbeColumn             tpdTested        1                1e-4

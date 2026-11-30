@@ -16,6 +16,10 @@
   itself, dropped here because it no longer agrees with this dHf.  The column's
   energy rows use enthalpies only and this case writes its K_a(T) itself, so
   neither enters the answer; `equilibrium { fromRecords true; }` would use s_298.
+
+  ALSO ADDED (2026-11-30): the modified UNIFAC (Dortmund) decomposition in
+  `groups` (2 CH3 + CH2=C, the same as the original UNIFAC's), which the
+  catalogue record does not carry yet; why: thermoPhysPropDict.
 \*---------------------------------------------------------------------------*/
 name        isoButene;
 variationOf isoButene;
@@ -78,7 +82,7 @@ standardThermochemistry
     s_298     303.05;      // J/(mol*K) third-law [DERIVED: (dHf-dGf)/T + CODATA element S]
 }
 
-groups { unifac ( { group CH3; count 2; } { group CH2=C; count 1; } ); joback ( { group CH3; count 2; } { group eCH2; count 1; } { group eC; count 1; } ); }
+groups { unifac ( { group CH3; count 2; } { group CH2=C; count 1; } ); unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } ); joback ( { group CH3; count 2; } { group eCH2; count 1; } { group eC; count 1; } ); }
 
 provenance
 {

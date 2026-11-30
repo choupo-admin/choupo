@@ -389,7 +389,7 @@ def evidence_entries(text):
     """Every `{ ... }` evidence entry of the record's provenance: (role,
     dataset, property)."""
     prov = block(text, "provenance") or ""
-    m = re.search(r"evidence\s*\((.*?)\n    \);", prov, re.S)
+    m = re.search(r"evidence\s*\((.*?)\n\s*\);", prov, re.S)   # any indentation: a set's provenance is nested (PairSets.H)
     out = []
     for b in re.finditer(r"\{([^{}]*)\}", m.group(1) if m else ""):
         d = b.group(1)
@@ -650,6 +650,20 @@ def check_dataset(path, fails, tag):
     for k in ("doi", "sha256", "archiveFile", "citation"):
         if not word(prov, k):
             fails.append(f"{tag}: {path.name} declares no provenance `{k}`")
+    #  A TERNARY tie-line dataset (`T_bubble+ternaryLLE`) names THREE compounds:
+    #  its identity block is held to three CAS numbers and three InChIKeys, and
+    #  its rows are weighted by the operation's declared ternaryLLE sigma.
+    if re.search(r"^\s*property\s+ternaryLLE\.tieLines\s*;", t, re.M):
+        tid = block(prov, "identity") or ""
+        if len(re.findall(r"inchiKey\s+\"[A-Z]{14}-[A-Z]{10}-[A-Z]\"", tid)) != 3 \
+                or len(re.findall(r"cas\s+\"\d+-\d\d-\d\"", tid)) != 3:
+            fails.append(f"{tag}: {path.name} does not carry the CAS and InChIKey of "
+                         "ALL THREE compounds under provenance.identity")
+        for k in ("table", "page"):
+            if not word(prov, k):
+                fails.append(f"{tag}: {path.name} declares no provenance `{k}` "
+                             "(a ternary tie-line table is read from a page)")
+        return
     ident = block(prov, "identity")
     if not ident or len(re.findall(r"inchiKey\s+\"[A-Z]{14}-[A-Z]{10}-[A-Z]\"", ident)) != 2 \
             or len(re.findall(r"cas\s+\"\d+-\d\d-\d\"", ident)) != 2:
@@ -1546,7 +1560,7 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
     #  kind T_bubble+HE: the run's n_data counts the H^E rows too; the curation
     #  block counts the bubble points the grade rests on (src/propertyOps/LleResidual.H).
     if nk is not None:
-        nk = nk - int(dg.get("he_n") or 0)
+        nk = nk - int(dg.get("he_n") or 0) - 3 * int(dg.get("tern_n_ties") or 0)
     rmx, rnk = num(cur, "maxAbsError"), num(cur, "pointsKept")
     lim, olim = num(cur, "acceptance"), num(cur, "outlierLimit")
     if mx is None or nk is None:

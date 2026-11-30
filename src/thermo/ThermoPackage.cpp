@@ -163,6 +163,15 @@ scalar ThermoPackage::Psat(std::size_t i, scalar T_K) const
                               T_K);
 }
 
+scalar ThermoPackage::dlnPsatdT(std::size_t i, scalar T_K) const
+{
+    const auto it = pureFluid_.find(i);
+    return saturationPressureLnSlope(components_.at(i),
+                                     it == pureFluid_.end() ? nullptr
+                                                            : it->second.get(),
+                                     T_K);
+}
+
 bool ThermoPackage::hasSaturationCurve(std::size_t i) const
 {
     return pureFluid_.count(i) > 0 || components_.at(i).hasVaporPressure();
@@ -403,7 +412,8 @@ void ThermoPackage::assembleTwoPhase(const std::vector<std::string>& namesIn,
 
 void ThermoPackage::assembleNamedPhases(const std::vector<std::string>& namesIn,
                                         const std::vector<DictPtr>& phaseConfigs,
-                                        const Database& db)
+                                        const Database& db,
+                                        const DictPtr& transportDict)
 {
     // v2-NATIVE named-phase assembly (gammaGamma LLE/VLLE): the invariants of
     // the flat `phases (...)` reader path, built from config dicts directly.
@@ -447,6 +457,7 @@ void ThermoPackage::assembleNamedPhases(const std::vector<std::string>& namesIn,
 
     auditFindings_ = collectAuditFindings(components_, activity_.get(), eos_.get());
     auditPackage(components_, activity_.get(), eos_.get());
+    if (transportDict) readTransportBlock(transportDict);   // C574: same reader as assembleTwoPhase
     pureFluid_.clear();
 }
 
@@ -4108,55 +4119,115 @@ ThermoPackage::liquidPressureLeg(std::size_t i, scalar T, scalar P) const
 {
     //  A component whose volume is a REFERENCE equation (or a case's pure-fluid
     //  selection) costs a saturation solve per new T: grid and interpolate.
-    const auto known = pressureLegExpensive_.find(i);
-    if (known != pressureLegExpensive_.end() && known->second == "\x01never")
-        return LiquidPressureLeg();                  // no saturation line or no liquid volume, for good
-    if (known != pressureLegExpensive_.end() && known->second.empty())
-        return liquidPressureLegExact(i, T, P);
-    if (known == pressureLegExpensive_.end())
+    //  The three lazily filled maps are shared by the threads of a parallel
+    //  Jacobian: every access is under legLock_ (C556).  A node's value depends
+    //  on its key alone, so the answer does not depend on which thread filled it.
+    std::string expensive;                           // the volume method; empty: cheap
     {
-        const LiquidPressureLeg first = liquidPressureLegExact(i, T, P);
-        if (!first.priced) return first;                       // undecided: ask again
-        const bool exp = first.source.find("referenceEquation") != std::string::npos
-                      || first.source.find("pureFluid") != std::string::npos;
-        pressureLegExpensive_[i] = exp ? first.source : std::string();
-        return first;
-    }
-    constexpr scalar hGrid = 4.0;                    // K (interpolation error measured: 4e-5 J/mol)
-    const long k = static_cast<long>(std::floor(T / hGrid));
-    auto& col = pressureLegGrid_[{ i, P }];
-    if (col.size() > 4000) col.clear();
-    scalar hv[4], sv[4];
-    for (int q = 0; q < 4; ++q)
-    {
-        const long n = k - 1 + q;
-        auto it = col.find(n);
-        if (it == col.end())
+        std::lock_guard<std::recursive_mutex> lock(legLock_);
+        const auto known = pressureLegExpensive_.find(i);
+        if (known != pressureLegExpensive_.end() && known->second == "\x01never")
+            return LiquidPressureLeg();              // no saturation line or no liquid volume, for good
+        if (known == pressureLegExpensive_.end())
         {
-            PressureLegNode node;
-            const LiquidPressureLeg e = liquidPressureLegExact(i, n * hGrid, P);
-            node.ok = e.priced && !e.clamped;
-            node.h = e.h; node.s = e.s;
-            it = col.emplace(n, node).first;
+            const LiquidPressureLeg first = liquidPressureLegExact(i, T, P);
+            if (!first.priced) return first;                       // undecided: ask again
+            const bool exp = first.source.find("referenceEquation") != std::string::npos
+                          || first.source.find("pureFluid") != std::string::npos;
+            pressureLegExpensive_[i] = exp ? first.source : std::string();
+            return first;
         }
-        if (!it->second.ok) return liquidPressureLegExact(i, T, P);   // kink or window edge: exact
-        hv[q] = it->second.h; sv[q] = it->second.s;
+        expensive = known->second;
     }
+    if (expensive.empty()) return liquidPressureLegExact(i, T, P);
+
+    //  THE GRID AND ITS ACCURACY CONTRACT.  At fixed P the leg is two smooth
+    //  functions of T joined at the bubble point T_b (psat_i(T_b) = P):
+    //      below T_b   f(T; P) = h_liq(T, P)       - h_liq(T, P_ref)   (the liquid branch at P)
+    //      above T_b   g(T)    = h_liq(T, psat(T)) - h_liq(T, P_ref)   (held at psat: no P in it)
+    //  Each is tabulated every hGrid = 4 K and read by 4-point Lagrange
+    //  interpolation on the nodes k-1 .. k+2 around T (error <= (3/128) h^4 max|d4/dT4|,
+    //  i.e. 6 max|d4/dT4| at h = 4 K).  f is tabulated per (component, P); its
+    //  nodes above T_b are the METASTABLE liquid at P (the branch the leg already
+    //  uses at P_ref), so a stencil next to the bubble point never straddles the
+    //  kink.  g is tabulated once per component, for every P.  A node that could
+    //  not be priced on its branch sends the query to the exact leg.
+    //  CONTRACT, for the two branches this grid added (g, and f read through
+    //  metastable nodes), up to 0.77 Tc:  |grid - exact| <= 5e-4 J/mol in h and
+    //  1e-6 J/(mol K) in s.  MEASURED 2026-11-30, water on IAPWS-95, every
+    //  0.37 K from 275 K to 0.77 Tc (498 K) at 0.5, 1.01325, 10 and 20 bar:
+    //  g 1.5e-4 J/mol and 2.7e-7 J/(mol K); f next to the bubble point 1.9e-5
+    //  and 3.2e-8.  (f away from the bubble point is the grid as it was, its
+    //  numbers unmoved: 2.6e-4 J/mol at 20 bar on the same scan.)  Above
+    //  0.77 Tc the exact leg's own low-pressure tail stops being smooth in T
+    //  and no interpolation of the held leg is offered.
+    constexpr scalar hGrid = 4.0;                    // K
+    scalar ps = 0.0;
+    try { ps = Psat(i, T); }
+    catch (const std::exception&) { return liquidPressureLegExact(i, T, P); }
+    if (!(ps > 0.0) || !std::isfinite(ps)) return liquidPressureLegExact(i, T, P);
+    const bool clamped = !(P > ps);                  // the same test the exact leg makes
+    constexpr scalar saturationKey = -1.0;           // the column of g(T): no pressure is negative
+    const long k = static_cast<long>(std::floor(T / hGrid));
+    //  The ceiling of the two branches this grid added (g, and f's metastable
+    //  nodes): 0.77 Tc, the range the contract was measured on.  Above it a
+    //  held leg is the exact one, as it always was.
+    const scalar Tc = components_[i].Tc();
+    const scalar Tceiling = (Tc > 0.0) ? 0.77 * Tc : 0.0;
+    if (clamped && !((k + 2) * hGrid <= Tceiling)) return liquidPressureLegExact(i, T, P);
+    scalar hv[4], sv[4];
+    bool onGrid = true;
+    LiquidPressureLeg leg;
+    {
+        std::lock_guard<std::recursive_mutex> lock(legLock_);
+        auto& col = pressureLegGrid_[{ i, clamped ? saturationKey : P }];
+        if (col.size() > 4000) col.clear();
+        for (int q = 0; q < 4 && onGrid; ++q)
+        {
+            const long n = k - 1 + q;
+            auto it = col.find(n);
+            if (it == col.end())
+            {
+                PressureLegNode node;
+                const LiquidPressureLeg e = clamped ? liquidPressureLegAt(i, n * hGrid, 0.0, false)
+                                                    : liquidPressureLegAt(i, n * hGrid, P, n * hGrid <= Tceiling);
+                node.ok = e.priced && (e.clamped == clamped);
+                node.h = e.h; node.s = e.s;
+                it = col.emplace(n, node).first;
+            }
+            onGrid = it->second.ok;                  // false: window edge, or no liquid root there
+            hv[q] = it->second.h; sv[q] = it->second.s;
+        }
+        const auto refIt = pressureRef_.find(i);
+        if (refIt != pressureRef_.end()) { leg.Tref = refIt->second.first; leg.Pref = refIt->second.second; }
+    }
+    if (!onGrid) return liquidPressureLegExact(i, T, P);
     const scalar t = T / hGrid - static_cast<scalar>(k);
     const scalar w[4] = { -t * (t - 1.0) * (t - 2.0) / 6.0,
                           (t + 1.0) * (t - 1.0) * (t - 2.0) / 2.0,
                           -(t + 1.0) * t * (t - 2.0) / 2.0,
                           (t + 1.0) * t * (t - 1.0) / 6.0 };
-    LiquidPressureLeg leg;
     leg.priced = true;
     for (int q = 0; q < 4; ++q) { leg.h += w[q] * hv[q]; leg.s += w[q] * sv[q]; }
-    leg.source = known->second;
+    leg.source = expensive;
     leg.corrStates = false;
+    leg.clamped = clamped;
     return leg;
 }
 
 ThermoPackage::LiquidPressureLeg
 ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
+{
+    return liquidPressureLegAt(i, T, P, false);
+}
+
+//  `metastable`: below psat(T) do NOT hold the leg at psat(T) but follow the
+//  equation's own liquid root down to P (a grid node of f(T; P) above the
+//  bubble point).  Honoured only by a reference equation or a pure-fluid
+//  selection that has that root; otherwise the leg is the held one, flagged
+//  `clamped` as ever.
+ThermoPackage::LiquidPressureLeg
+ThermoPackage::liquidPressureLegAt(std::size_t i, scalar T, scalar P, bool metastable) const
 {
     //  THE REFERENCE PRESSURE IS ONE PRESSURE (the architect's ruling, 2026-11-18, on
     //  the Maxwell identity dH = T dS at fixed P): the base liquid surface is a
@@ -4169,7 +4240,12 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
     //  the leg is held at P = psat(T) (the liquid does not exist further down).
     LiquidPressureLeg leg;
     if (i >= n()) return leg;
-    if (!hasSaturationCurve(i) || isHenrySolute(i)) { pressureLegExpensive_[i] = "\x01never"; return leg; }
+    auto never = [&]()
+    {
+        std::lock_guard<std::recursive_mutex> lock(legLock_);
+        pressureLegExpensive_[i] = "\x01never";
+    };
+    if (!hasSaturationCurve(i) || isHenrySolute(i)) { never(); return leg; }
     const Component& c = components_[i];
     if (c.Tc() > 0.0 && T >= c.Tc()) return leg;           // no saturation line at T
     scalar ps = 0.0;
@@ -4177,34 +4253,42 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
     catch (const std::exception& ex) { leg.unpricedWhy = std::string("the saturation pressure could not be evaluated: ") + ex.what(); return leg; }
     if (!(ps > 0.0) || !std::isfinite(ps)) return leg;
 
-    auto refIt = pressureRef_.find(i);
-    if (refIt == pressureRef_.end())
+    std::pair<scalar, scalar> ref;
     {
-        const scalar Tr = (c.Tc() > 0.0) ? std::min<scalar>(298.15, 0.9 * c.Tc()) : 298.15;
-        scalar Pr = 0.0;
-        try { Pr = Psat(i, Tr); } catch (const std::exception&) { Pr = 0.0; }
-        if (!(Pr > 0.0) || !std::isfinite(Pr)) { pressureLegExpensive_[i] = "\x01never"; return leg; }
-        refIt = pressureRef_.emplace(i, std::make_pair(Tr, Pr)).first;
+        std::lock_guard<std::recursive_mutex> lock(legLock_);
+        auto refIt = pressureRef_.find(i);
+        if (refIt == pressureRef_.end())
+        {
+            const scalar Tr = (c.Tc() > 0.0) ? std::min<scalar>(298.15, 0.9 * c.Tc()) : 298.15;
+            scalar Pr = 0.0;
+            try { Pr = Psat(i, Tr); } catch (const std::exception&) { Pr = 0.0; }
+            if (!(Pr > 0.0) || !std::isfinite(Pr)) { pressureLegExpensive_[i] = "\x01never"; return leg; }
+            refIt = pressureRef_.emplace(i, std::make_pair(Tr, Pr)).first;
+        }
+        ref = refIt->second;
     }
-    const scalar Pref = refIt->second.second;
-    leg.Tref = refIt->second.first; leg.Pref = Pref;
-    const bool clamped = !(P > ps);
-    const scalar Peff = clamped ? ps : P;
+    const scalar Pref = ref.second;
+    leg.Tref = ref.first; leg.Pref = Pref;
+    bool clamped = !(P > ps);
+    scalar Peff = clamped ? ps : P;
     leg.clamped = clamped;
 
     sVector e(n(), 0.0);
     e[i] = 1.0;
-    liquidProperty::DensityResolution res;
-    try { res = liquidProperty::resolveDensity(*this, e); }
+    //  Resolved and built ONCE per component and thread (liquidProperty::boundPureDensity):
+    //  the same resolution and the same method as before, no longer rebuilt on every call.
+    std::shared_ptr<const liquidProperty::BoundDensity> bound;
+    try { bound = liquidProperty::boundPureDensity(*this, i); }
     catch (const std::exception& ex)
     {
         //  No liquid volume: no term, for good -- but SAID, never swallowed (a probe that had not
         //  registered the density methods landed here silently and hid 43 findings, C390).
-        pressureLegExpensive_[i] = "\x01never";
+        never();
         leg.unpricedWhy = std::string("no liquid volume could be resolved: ") + ex.what();
         return leg;
     }
-    const auto method = liquidProperty::build(res, *this);
+    const liquidProperty::DensityResolution& res = bound->resolution;
+    const auto& method = bound->method;
     const scalar M = c.MW() * 1.0e-3;                       // kg/mol
 
     //  A FLUID WITH A REFERENCE EQUATION (or a case's own pure-fluid selection): at
@@ -4220,26 +4304,59 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
         { pm = it->second.get(); srcName = "pureFluid." + pm->type(); }
         else if (res.method == "referenceEquation" && !res.record.empty())
         { pm = &liquidProperty::referenceFluidModel(res.record, c.MW()); srcName = "referenceEquation." + res.record; }
+        //  The liquid root below psat(T), where a grid node asks for it and the
+        //  model has one; with no such root the node is the held leg.
+        if (pm && metastable && clamped)
+        {
+            bool root = false;
+            try { root = std::isfinite(pm->h_molarLiquid(T, P)) && std::isfinite(pm->s_molarLiquid(T, P)); }
+            catch (const std::exception&) { root = false; }
+            if (root) { clamped = false; Peff = P; leg.clamped = false; }
+        }
         if (pm)
         {
             try
             {
-                const scalar psr  = pm->p_sat(T);
-                const scalar pLow = std::max(ps, psr * (1.0 + 1.0e-9));
-                const scalar dPp = 1.0e3;
-                const scalar hSlope = (pm->h_molarLiquid(T, pLow + dPp) - pm->h_molarLiquid(T, pLow)) / dPp;
-                const scalar sSlope = (pm->s_molarLiquid(T, pLow + dPp) - pm->s_molarLiquid(T, pLow)) / dPp;
+                //  The model's own saturation pressure (a Maxwell solve on a
+                //  reference equation, the dearest call of this leg) serves only
+                //  the tail: it is asked when a liquid root is missing, never
+                //  before.  Where the root exists the answer is the same number,
+                //  bit for bit, as when the tail was prepared on every call.
+                //  Outside the model's saturation window it is asked at once, as
+                //  it always was (it refuses there and the volume route answers).
+                bool   haveTail = false;
+                scalar pLow = 0.0, hSlope = 0.0, sSlope = 0.0;
+                auto tail = [&]()
+                {
+                    if (haveTail) return;
+                    const scalar psr = pm->p_sat(T);
+                    pLow = std::max(ps, psr * (1.0 + 1.0e-9));
+                    const scalar dPp = 1.0e3;
+                    hSlope = (pm->h_molarLiquid(T, pLow + dPp) - pm->h_molarLiquid(T, pLow)) / dPp;
+                    sSlope = (pm->s_molarLiquid(T, pLow + dPp) - pm->s_molarLiquid(T, pLow)) / dPp;
+                    haveTail = true;
+                };
+                const std::pair<scalar, scalar> window = pm->saturationWindow();
+                if (!(T >= window.first && T < window.second)) tail();
                 auto H = [&](scalar x) -> scalar
                 {
-                    if (x >= pLow) return pm->h_molarLiquid(T, x);
                     try { return pm->h_molarLiquid(T, x); }
-                    catch (const std::exception&) { return pm->h_molarLiquid(T, pLow) + hSlope * (x - pLow); }
+                    catch (const std::exception&)
+                    {
+                        tail();
+                        if (x >= pLow) throw;
+                        return pm->h_molarLiquid(T, pLow) + hSlope * (x - pLow);
+                    }
                 };
                 auto Sx = [&](scalar x) -> scalar
                 {
-                    if (x >= pLow) return pm->s_molarLiquid(T, x);
                     try { return pm->s_molarLiquid(T, x); }
-                    catch (const std::exception&) { return pm->s_molarLiquid(T, pLow) + sSlope * (x - pLow); }
+                    catch (const std::exception&)
+                    {
+                        tail();
+                        if (x >= pLow) throw;
+                        return pm->s_molarLiquid(T, pLow) + sSlope * (x - pLow);
+                    }
                 };
                 const scalar h = H(Peff) - H(Pref);
                 const scalar s = Sx(Peff) - Sx(Pref);
@@ -4253,6 +4370,8 @@ ThermoPackage::liquidPressureLegExact(std::size_t i, scalar T, scalar P) const
             }
             catch (const std::exception&) { /* fall through to the volume route */ }
         }
+        //  The volume route below has no metastable branch: back to the held leg.
+        if (!clamped && !(P > ps)) { clamped = true; Peff = ps; leg.clamped = true; }
     }
 
     bool pressureApplied = false;

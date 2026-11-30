@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column28_young_benzene_dehydration -- post-processing: the equipment of both
+  columns (shell with a rectifying and a stripping section, condensers,
+  reboilers; the recovery column's reflux drum).
+
+  The tray hydraulics (sieve, Fair flooding, Francis weir, downcomer backup)
+  come from the `hydraulics {}` blocks of system/flowsheetDict.  The exchanger
+  areas are A = Q/(U LMTD) with U and LMTD DECLARED as first estimates (the
+  column09 route); they are author-set, not a design.
+
+  The dehydrator's condenser is a DECANTER (cooled to 25 C, two liquid
+  layers).  The decanter vessel itself is not sizeable yet (backlog C571); the
+  condenser below is sized as the cooling duty only, with no reflux drum.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column28;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing     0.50;
+                pressureDesign  2.0;
+                corrosionAllow  0.003;
+                jointEfficiency 1.0;
+                trayMaterial    carbonSteel;
+                condenser { U 500.0; LMTD 15.0; pressureDesign 2.0; }
+                reboiler  { U 800.0; LMTD 20.0; pressureDesign 2.0; }
+            }
+        }
+        {
+            unitName    recovery;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing     0.50;
+                pressureDesign  2.0;
+                corrosionAllow  0.003;
+                jointEfficiency 1.0;
+                trayMaterial    carbonSteel;
+                condenser { U 500.0; LMTD 30.0; pressureDesign 2.0; }
+                reboiler  { U 800.0; LMTD 20.0; pressureDesign 2.0; }
+                refluxDrum
+                {
+                    residenceTime   300.0;
+                    pressureDesign  2.0;
+                    L_over_D        3.0;
+                    corrosionAllow  0.003;
+                    jointEfficiency 1.0;
+                }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;
+    cepci2001   397;
+    usdToEur    0.92;
+}

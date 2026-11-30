@@ -138,6 +138,17 @@ public:
         return continuedPsat(T_K);                   // ln P linear in 1/T
     }
 
+    //  d ln Psat / dT [1/K] of the SAME surface `Psat_Pa` returns (C545 step
+    //  3): inside [T_lo, T_hi] the model's own closed derivative
+    //  (`computeDlnPsatDT`: Antoine, Ambrose-Walton, Wagner each carry one),
+    //  outside it the derivative of the continuation, -s_e / T^2, which is
+    //  exact because ln Psat is linear in 1/T there.  A model with no closed
+    //  derivative is differenced locally (central, fourth order, relative
+    //  step 1e-4) and says so once (`[psatSlopeFD]`): no silent crutch.
+    //  The validity notes are `Psat_Pa`'s: a slope is asked where a value
+    //  was asked.  Gate: bin/curate/check_psat_derivatives.py.
+    scalar dlnPsat_dT(scalar T_K) const;
+
     //  [T_lo, T_hi]: where `Psat_Pa` is the model's own formula (see the
     //  class description).  hi = +infinity when no upper bound exists.
     std::pair<scalar, scalar> continuationWindow() const
@@ -225,6 +236,7 @@ protected:
     mutable std::function<void(const VaporPressureModel&)> onFirstUse_;
     mutable bool announcedOutside_ = false;   // an excursion at an ANSWER was announced
     mutable bool announcedTrial_   = false;   // ... or at a trial state of a search (PO-02)
+    mutable bool announcedFdSlope_ = false;   // the local-difference slope was announced
 
     //  The continuation, built lazily on the first call (the owner and Tc are
     //  stamped AFTER construction, so the constructor cannot build it).

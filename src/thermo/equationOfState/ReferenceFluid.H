@@ -83,6 +83,7 @@ SourceFiles
 
 #include <map>
 #include <memory>
+#include <shared_mutex>
 #include <string>
 #include <utility>
 #include <vector>
@@ -172,6 +173,16 @@ public:
     // A named branch (refused by name when that branch has no root at (T,p)).
     scalar  densityOnBranch(scalar T, scalar p, bool liquid) const;
     Saturation saturation(scalar T) const;
+    // The side of the saturation line (T, p) is on, without the Maxwell
+    // solve: +1 liquid stable, -1 vapour stable, 0 undecided (within
+    // 1e-9 R T of equal g, or no saturation line at T): ask saturation(T).
+    int     sideOfSaturation(scalar T, scalar p) const;
+    // The spinodal reduced densities at T (< T_c).  `fullScan` bypasses the
+    // neighbour-bounded scan and the cache (the audit of one against the
+    // other); `bounded` (out, optional) says the bounded scan answered.
+    // Returns false when no van der Waals loop is resolved at T.
+    bool    spinodalDensities(scalar T, scalar& dV, scalar& dL, bool fullScan,
+                              bool* bounded = nullptr) const;
     // Second and third virial coefficients [m3/kg], [m6/kg2] at T.
     scalar  B(scalar T) const;
     scalar  C(scalar T) const;
@@ -194,6 +205,10 @@ private:
     scalar dpdDelta(scalar T, scalar delta) const;
     // Root of p(T, delta) = p on a MONOTONE branch [dlo, dhi].
     scalar rootOn(scalar T, scalar p, scalar dlo, scalar dhi) const;
+    struct Spinodal { scalar dV = 0.0, dL = 0.0; int iDown = -1, iUp = -1; };
+    bool scanSpinodals(scalar T, int vLo, int vHi, int lLo, int lHi, Spinodal& out) const;
+    bool spinodalCells(scalar T, Spinodal& out, bool fullScan,
+                       bool* bounded = nullptr) const;
     void spinodals(scalar T, scalar& dV, scalar& dL) const;
     scalar branchRoot(scalar T, scalar p, bool liquid, scalar dV, scalar dL) const;
 
@@ -204,7 +219,9 @@ private:
     ReducedHelmholtz alpha_;
     DictPtr checks_;
     mutable std::map<scalar, Saturation> satCache_;
-    mutable std::map<scalar, std::pair<scalar, scalar>> spinCache_;
+    mutable std::map<scalar, Spinodal> spinCache_;
+    // one guard for the two caches: readers shared, a miss's insert exclusive
+    mutable std::shared_mutex cacheMutex_;
 };
 
 } // namespace helmholtz

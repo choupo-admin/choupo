@@ -228,7 +228,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\lambda", means: "the damping. Zero is Gauss-Newton; large is "
         + "a short step down the gradient. It is declared in the operation's "
-        + "dict as `lambda0` (read at FitParameters.cpp:677) and then moved "
+        + "dict as `lambda0` (read at FitParameters.cpp:680) and then moved "
         + "by the engine every iteration" },
       { sym: "I", means: "the identity matrix — Levenberg's unscaled damping, "
         + "shown for contrast and not what Choupo does" },
@@ -263,14 +263,14 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "two factors is deliberate: it relaxes gently and tightens hard.",
     derivation: [
       { step: "Accepted step — the objective fell. Loosen the damping by a "
-          + "factor a little under one (FitParameters.cpp:1043).",
+          + "factor a little under one (FitParameters.cpp:1046).",
         eq: String.raw`\lambda \leftarrow 0.7\,\lambda` },
       { step: "Rejected step — the objective did not fall. The parameters do "
           + "not move at all; only the damping does, and it moves further "
-          + "(FitParameters.cpp:1050).",
+          + "(FitParameters.cpp:1053).",
         eq: String.raw`\lambda \leftarrow 2.5\,\lambda` },
       { step: "Singular normal matrix — the solve itself failed. Damp by a "
-          + "whole order of magnitude and retry (FitParameters.cpp:1020).",
+          + "whole order of magnitude and retry (FitParameters.cpp:1023).",
         eq: String.raw`\lambda \leftarrow 10\,\lambda` },
       { step: "And a ceiling, because a lambda that keeps climbing is a "
           + "message. Past it the engine stops and says the initial guess is "
@@ -286,15 +286,15 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     note: "Two more things happen to a step before it is judged. It is "
       + "clamped to the bounds each parameter declares in the dict "
-      + "(FitParameters.cpp:1025), and the run publishes `params_at_bound` so "
+      + "(FitParameters.cpp:1028), and the run publishes `params_at_bound` so "
       + "that a parameter pressed against a limit you invented is visible "
       + "rather than silent. And convergence is declared on the relative fall "
       + "in the objective, against the `tolerance` the dict declares "
-      + "(FitParameters.cpp:1045) — or, when a step is rejected and every "
+      + "(FitParameters.cpp:1048) — or, when a step is rejected and every "
       + "component of it is already below a thousandth of the "
       + "finite-difference step the Jacobian was built with, the search is "
       + "declared converged at that floor rather than inflating lambda to a "
-      + "false 'diverged' (FitParameters.cpp:1049). Never on the size of the "
+      + "false 'diverged' (FitParameters.cpp:1052). Never on the size of the "
       + "residual itself.",
   },
   {
@@ -317,13 +317,13 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "on screen to say so.",
     derivation: [
       { step: "The forward difference Choupo takes, one parameter at a time "
-          + "(FitParameters.cpp:1013).",
+          + "(FitParameters.cpp:1016).",
         eq: String.raw`J_{ij} \approx \frac{r_i(p + h\,e_j) - r_i(p)}{h}` },
       { step: "The step is relative where the parameter is large and absolute "
           + "where it is small, so one declared setting serves a coefficient "
           + "searched over plus or minus 15 (a dimensionless a_ij, if freed) "
           + "and one searched over plus or minus 3000 (the b_ij of this "
-          + "page's case) alike (FitParameters.cpp:1007).",
+          + "page's case) alike (FitParameters.cpp:1010).",
         eq: String.raw`h = \mathrm{fdStep} \cdot \max\left( \lvert p_j \rvert, 1 \right)` },
       { step: "And the price of the shortcut: a forward difference carries a "
           + "truncation error that falls with h and a round-off error that "
@@ -478,7 +478,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     note: "One home for the rule: src/propertyOps/CurationDossier.cpp:61-74, "
       + "one short function you can read end to end. The verdict is taken once in the "
-      + "run (FitParameters.cpp:1582) and travels to every sink from there "
+      + "run (FitParameters.cpp:1585) and travels to every sink from there "
       + "through src/propertyOps/PropertyOperation.H:118, the channel that "
       + "carries the curation axis as words — "
       + "it used to be recomputed at three call sites, one of them inside a "
@@ -542,7 +542,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     note: "Choupo calls a fit identifiable only when the normal matrix "
       + "inverted, there are degrees of freedom left, the condition number is "
       + "below 1e8, and no pair is correlated past 0.999 "
-      + "(FitParameters.cpp:1246). The naive test — did it invert? — passes "
+      + "(FitParameters.cpp:1249). The naive test — did it invert? — passes "
       + "on exactly this case, which is why it is not the test.",
   },
   {

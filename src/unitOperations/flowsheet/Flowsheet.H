@@ -376,6 +376,25 @@ private:
     void printContextView(const std::string& constantDir, const DictPtr& resolved,
                           const ThermoPackage& pkg);
     std::map<std::string, std::vector<std::string>> variantSelectors_;
+public:
+    //  A PART OF A UNIT ON ITS OWN VARIANT (`<sub-block> { thermo <name>; }`):
+    //  the package selectNamedVariants built for it (owned by unitThermo_),
+    //  handed to the unit instance of every pass by runUnit
+    //  (UnitOperation::setCompanion).  Per Flowsheet object: no global.
+    struct CompanionWorld
+    {
+        std::string          block;
+        const ThermoPackage* package = nullptr;
+        std::string          variant;
+    };
+private:
+    std::map<std::string, std::vector<CompanionWorld>> companions_;      // unit -> its sub-blocks' worlds
+    std::set<std::string>                              unitSelectedVariants_; // variants a UNIT's streams are priced on
+    const std::vector<CompanionWorld>* companionsOf(const std::string& unit) const
+    {
+        auto it = companions_.find(unit);
+        return it == companions_.end() ? nullptr : &it->second;
+    }
     std::map<std::string, std::vector<std::string>> contextSelectors_;   // sector dir -> its units (SA-04)
 
     // Installs the case's declared convergence contract (system/solverDict
@@ -463,6 +482,9 @@ private:
     std::vector<scalar>                                    globalMassResiduals_;
     std::vector<scalar>                                    globalEnergyResiduals_;
     std::map<std::string, UnitProfile>                     unitProfiles_;
+    //  One Jacobian-audit ledger per unit, alive for one solve of the
+    //  flowsheet (UnitOperation::setJacobianAuditLedger).
+    std::map<std::string, std::shared_ptr<solver::JacobianAuditLedger>> unitJacobianAudits_;
     //  Closure variables per unit (DEV.md 4c C174), qualified name -> records.
     std::map<std::string, std::vector<ClosureVariable>>    unitClosures_;
 

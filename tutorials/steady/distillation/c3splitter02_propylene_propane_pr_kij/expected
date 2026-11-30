@@ -86,3 +86,11 @@ utility meshM                  cooling.coolingWater.duty_kW -4013.7595896      1
 utility meshM                  cooling.coolingWater.T 314.414871477      1e-4
 utility meshM                  cooling.coolingWater.kg_s 96.0229566889      1e-4
 utility meshM                  cooling.coolingWater.eur_h 5.77981380902      1e-4
+kpi     mesh                   stagesUnstable   0                1e-4
+kpi     mesh                   tpdMin           0                1e-4
+kpi     mesh                   tpdMinStage      1                1e-4
+kpi     mesh                   tpdTested        1                1e-4
+kpi     meshM                  stagesUnstable   0                1e-4
+kpi     meshM                  tpdMin           0                1e-4
+kpi     meshM                  tpdMinStage      1                1e-4
+kpi     meshM                  tpdTested        1                1e-4

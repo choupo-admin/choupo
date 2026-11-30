@@ -139,6 +139,23 @@ std::vector<std::string> UnitOperation::availableTypes()
 //  nothing -- and saying nothing here is right, because the two callers judge
 //  an unknown type differently (the flowsheet has already refused it; the
 //  writer is describing a file for a unit that ran).
+std::string UnitOperation::companionRefusal(const std::string& type, const std::string& unit,
+                                            const std::string& block)
+{
+    return "unit '" + unit + "' (type " + type + "): `" + block + " { ...; thermo <variant>; }` selects a"
+           " property variant for a part of the unit, and a " + type + " reads no package of its own for `"
+         + block + "`.  Only a distillation column's `condenser { type decanter; }` does today; a unit's"
+           " own variant is written at the unit's level (`thermo <variant>;` beside `operation { }`).";
+}
+
+void UnitOperation::setCompanion(const std::string& block, const ThermoPackage& package,
+                                 const std::string& variant, const std::string& unit)
+{
+    if (!acceptsCompanion(block))
+        throw std::runtime_error(companionRefusal(type(), unit, block));
+    companions_[block] = Companion{ &package, variant };
+}
+
 std::vector<std::string> UnitOperation::interiorKindsRead(const std::string& type)
 {
     try

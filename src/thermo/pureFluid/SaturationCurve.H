@@ -81,4 +81,14 @@ class PureFluidModel;
 scalar saturationPressure(const Component& c, const PureFluidModel* pf,
                           scalar T_K);
 
+//  d ln Psat / dT [1/K] of the SAME surface `saturationPressure` returns, by
+//  the same branches (C545 step 3): the method's own slope inside its
+//  window; outside it the record's slope (the join multiplies the record's
+//  curve by a constant, which a logarithmic slope does not see); the
+//  record's slope when no method is declared.  Refuses where
+//  `saturationPressure` refuses.  No announcement of its own: a slope is
+//  asked where a value was asked.
+scalar saturationPressureLnSlope(const Component& c, const PureFluidModel* pf,
+                                 scalar T_K);
+
 } // namespace Choupo

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ethanol + water + benzene AT THE BOIL (1 atm, 330-355 K): the named set
+  `hotVLE` of the catalogue records benzene-water and benzene-ethanol, written
+  inline (a curation case carries the numbers it judges).  WRITTEN BY
+  curation/engine_verify.py --write-dict from curation/hot_fit.json; do not edit
+  by hand.  Binary NRTL, tau_ij = a_ij + b_ij / T (b in K); no ternary term.
+  ethanol-water is the catalogue record, held.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( ethanol  water  benzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water   { }      // HELD: the catalogue record
+                benzene-water   { i benzene; j water;   a_ij -4.99870987; b_ij 2998.99064462; a_ji 1.71177256; b_ji 1556.88047758; alpha 0.30139719; }
+                ethanol-benzene { i ethanol; j benzene; a_ij 0.00000000; b_ij 291.12183743; a_ji 0.00000000; b_ji 501.87826179; alpha 0.51948423; }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

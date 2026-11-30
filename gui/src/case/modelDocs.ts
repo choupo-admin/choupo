@@ -338,11 +338,16 @@ export function propsOpHelpLink(opType: string): string {
 // SAME commit that moves the chapter -- never leave a dangling nameddest.
 //
 // Keep the model tokens in sync with the registerBuiltins() of each base.
-type ModelDest = { guide: "theory" | "props"; dest: string };
+type ModelDest = { guide: "theory" | "props" | "user"; dest: string };
+// The guide a ModelDest opens.  "user" (C546) is for a word whose question is
+// HOW TO USE it, not how it is derived: the User Guide section it opens names
+// the Theory Guide sections that derive the equations.
+const guideOf = (m: ModelDest): string =>
+  m.guide === "props" ? "propsGuide" : m.guide === "user" ? "userGuide" : "theoryGuide";
 const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   // -- activity coefficient (ActivityModel.cpp) ---------------------------
   ideal:    { guide: "theory", dest: "ch:ideal-mixing" }, // Raoult / ideal solution
-  NRTL:     { guide: "theory", dest: "ch:activity" },     // local-composition, 3 params/pair
+  NRTL:     { guide: "theory", dest: "sec:nrtl" },        // local-composition, 3 params/pair; sec:nrtl-ternary (extended form) is inside it
   Wilson:   { guide: "theory", dest: "ch:activity" },     // no LLE -- single-liquid only
   UNIQUAC:  { guide: "theory", dest: "ch:activity" },     // combinatorial + residual, r/q
   UNIFAC:   { guide: "theory", dest: "ch:activity" },     // PREDICTIVE group contribution
@@ -461,8 +466,23 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   // opens the section that derives that choice.  Keyed
   // "<unit type>.<dict path>:<token>", the path as the case writes it
   // (`model` is the unit-level slot; the rest sit under `operation`).
+  "distillationColumn.pseudoTransient":                            { guide: "theory", dest: "sec:column-pseudo-transient" },
+  //  The analytic MESH Jacobian (C545 and its two-liquid/decanter extension):
+  //  `jacobian auto|fd|analytic;` opens the section that derives the chain rule,
+  //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
+  "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
+  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  //  The column's START (C546): `seed thermodynamic;` opens the section that
+  //  derives the profile; `seed default;` has no derivation of its own, and what
+  //  its reader needs is the seed ladder of the User Guide's practice chapter.
+  "distillationColumn.operation.seed:thermodynamic":               { guide: "theory", dest: "sec:column-thermo-seed" },
+  "distillationColumn.operation.seed:default":                     { guide: "user",   dest: "sec:column-practice-converge" },
+  "column.operation.seed:thermodynamic":                           { guide: "theory", dest: "sec:column-thermo-seed" },
+  "column.operation.seed:default":                                 { guide: "user",   dest: "sec:column-practice-converge" },
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },
   "distillationColumn.model:rateBased":                            { guide: "theory", dest: "sec:rateBasedSegment" },
+  "distillationColumn.operation.condenser.type:decanter":          { guide: "theory", dest: "sec:column-decanter" },
   "distillationColumn.operation.efficiency.model:AIChE":           { guide: "theory", dest: "sec:eff-aiche" },
   "distillationColumn.operation.efficiency.model:ChanFair":        { guide: "theory", dest: "sec:eff-chanfair" },
   "distillationColumn.operation.efficiency.model:SyedaChuang":     { guide: "theory", dest: "sec:eff-syeda" },
@@ -553,7 +573,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
 // The unit's block link (theoryLink) is unchanged by this.
 export function unitSlotTheoryLink(type: string, path: string, token: string): string {
   const m = SLOT_MODEL_DEST[`${type}.${path}:${token}`];
-  return m ? guideUrl(m.guide === "props" ? "propsGuide" : "theoryGuide", m.dest) : theoryLink(type);
+  return m ? guideUrl(guideOf(m), m.dest) : theoryLink(type);
 }
 
 
@@ -563,7 +583,7 @@ export function unitSlotTheoryLink(type: string, path: string, token: string): s
 // unit's own theory link).
 export function unitModelTheoryLink(type: string, key: string, word: string): string | null {
   const m = SLOT_MODEL_DEST[`${type}.${key}:${word}`];
-  return m ? guideUrl(m.guide === "props" ? "propsGuide" : "theoryGuide", m.dest) : null;
+  return m ? guideUrl(guideOf(m), m.dest) : null;
 }
 
 // A link that opens the theory at the section deriving a given property MODEL
@@ -578,5 +598,5 @@ export function propsModelTheoryLink(model: string, slot?: { opType: string; key
   const s = slot?.key ? SLOT_MODEL_DEST[`${slot.opType}.${slot.key}:${model}`] : undefined;
   const m = s ?? PROPS_MODEL_DEST[model];
   if (!m) return null;
-  return guideUrl(m.guide === "props" ? "propsGuide" : "theoryGuide", m.dest);
+  return guideUrl(guideOf(m), m.dest);
 }

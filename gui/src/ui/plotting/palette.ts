@@ -53,6 +53,8 @@ License
 export type PhaseKind =
   | "empty"
   | "liquid"
+  | "liquid2"
+  | "twoLiquid"
   | "vapour"
   | "twoPhase"
   | "slurry"
@@ -86,6 +88,8 @@ const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> 
     dark: {
       empty: "#868e96",
       liquid: "#26c6da", // project cyan (matches accent-5)
+      liquid2: "#69db7c", // a SECOND liquid (organic / second liquid phase)
+      twoLiquid: "#748ffc", // two liquids together
       vapour: "#fa8c16", // warm orange
       twoPhase: "#b06ec1", // muted purple (liquid + vapour together)
       slurry: "#a07050", // warm brown (liquid + solid)
@@ -94,6 +98,8 @@ const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> 
     light: {
       empty: "#555a60",
       liquid: "#0c8599", // cyan, 3.9:1 on gray-1
+      liquid2: "#2b8a3e", // a SECOND liquid (organic / second liquid phase)
+      twoLiquid: "#3b5bdb", // two liquids together
       vapour: "#d9480f", // orange, 3.9:1
       twoPhase: "#9c36b5", // purple, 5.2:1
       slurry: "#8a5a35", // brown, 5.3:1
@@ -104,6 +110,8 @@ const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> 
     dark: {
       empty: "#868e96",
       liquid: "#56b4e9", // sky blue
+      liquid2: "#009e73", // a SECOND liquid (organic / second liquid phase)
+      twoLiquid: "#9a8cf0", // two liquids together
       vapour: "#e69f00", // orange
       twoPhase: "#cc79a7", // reddish purple
       slurry: "#8c6d31", // brown
@@ -112,6 +120,8 @@ const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> 
     light: {
       empty: "#555a60",
       liquid: "#0072b2", // Okabe-Ito blue, 4.7:1 on gray-1
+      liquid2: "#007a5a", // a SECOND liquid (organic / second liquid phase)
+      twoLiquid: "#4a3fb5", // two liquids together
       vapour: "#d55e00", // Okabe-Ito vermillion, 3.5:1
       twoPhase: "#a64d79", // reddish purple, 4.8:1
       slurry: "#8c6d31", // brown, 4.3:1
@@ -143,6 +153,8 @@ export function inkFor(colour: string, ui: UiScheme): string {
 export const PHASE_LABEL: Record<PhaseKind, string> = {
   empty: "empty",
   liquid: "liquid",
+  liquid2: "second liquid",
+  twoLiquid: "two liquids",
   vapour: "vapour",
   twoPhase: "two-phase",
   //  "solid + liquid" (C264): the engine publishes a stream's phases as
@@ -158,6 +170,8 @@ export const PHASE_LABEL: Record<PhaseKind, string> = {
 export const PHASE_GLYPH: Record<PhaseKind, string> = {
   empty: "·",
   liquid: "L",
+  liquid2: "L2",
+  twoLiquid: "L+L",
   vapour: "V",
   twoPhase: "V+L",
   slurry: "S+L",
@@ -167,6 +181,8 @@ export const PHASE_GLYPH: Record<PhaseKind, string> = {
 export const PHASE_ORDER: PhaseKind[] = [
   "empty",
   "liquid",
+  "liquid2",
+  "twoLiquid",
   "vapour",
   "twoPhase",
   "slurry",
@@ -193,6 +209,9 @@ export interface PhaseInput {
   F_mass?: number;
   F_solid_mass?: number;
   vf?: number;
+  /** The SECOND (organic) liquid per component, as the engine publishes it on the
+   *  stream (StreamResult.organicLiquid, kmol/s).  Absent on every one-liquid stream. */
+  organicLiquid?: { [component: string]: number };
 }
 
 export function classifyPhase(s: PhaseInput): PhaseKind {
@@ -203,6 +222,14 @@ export function classifyPhase(s: PhaseInput): PhaseKind {
   if (fs > 0 && fluidEmpty) return "solid";
   if (fs > 0) return "slurry";
   const vf = s.vf;
+  //  TWO LIQUIDS, only from what the engine published for THIS stream: an
+  //  `organicLiquid` block on a stream with no vapour.  All of the fluid in it
+  //  = the second liquid alone; part of it = both liquids.  No block = unchanged.
+  if (s.organicLiquid && (vf === undefined || vf <= 0.001)) {
+    const org = Object.values(s.organicLiquid).reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+    const fluid = s.F ?? 0;
+    if (org > 0 && fluid > 0) return org >= 0.999 * fluid ? "liquid2" : "twoLiquid";
+  }
   if (vf === undefined) return "liquid";
   if (vf >= 0.999) return "vapour";
   if (vf <= 0.001) return "liquid";

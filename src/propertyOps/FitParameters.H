@@ -216,6 +216,13 @@ private:
     // operating point per dataset row, the transport law evaluated per row
     // exactly as the units evaluate it; FitParametersMembrane.cpp.
     int runMembraneFit(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
+    //  residual.kind == composite: a JOINT fit over blocks of several kinds and
+    //  pairs (FitComposite.cpp).
+    int runCompositeFit(const DictPtr& dict, const DictPtr& fitSource,
+                        const std::vector<std::string>& paths, const sVector& value0,
+                        const sVector& lo, const sVector& hi, bool evalMode,
+                        bool replay, int verbosity);
     std::vector<std::string> memQuantities_;   // the measured quantity of fitPoints' `quantity`
     std::vector<std::string> memSets_;         // the dataset of fitPoints' `set`
     std::vector<bool>        memSetHeldOut_;   // per set: held out of the fit (C172)

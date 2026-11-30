@@ -104,7 +104,12 @@ def strip_comments(text):
 
 
 def run(case: Path, timeout=900):
-    env = dict(os.environ, CHOUPO_HOME=str(ROOT))
+    #  This gate checks the rate law's arithmetic, not stability, and its fixtures
+    #  (column19's problem with other laws and catalyst masses) are not held to the
+    #  stage-liquid test, so it reads the profiles with that test switched off
+    #  (announced in the run).  column20 itself is held stable, test ON, by
+    #  check_column_liquid_stability.
+    env = dict(os.environ, CHOUPO_HOME=str(ROOT), CHOUPO_COLUMN_STABILITY="off")
     try:
         p = subprocess.run([str(ROOT / "choupoSolve"), "."], cwd=str(case), env=env,
                            capture_output=True, text=True, timeout=timeout)

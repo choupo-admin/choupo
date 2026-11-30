@@ -85,3 +85,11 @@ BORDERED tridiagonal, and declaring it clean would be the exact lie the
 audit exists to catch.  The recycle/tear Newton stays dense (few unknowns).
 The next EO step that would deserve the name — DesignSpecs solved jointly
 with the tears — is NAMED for September and is Vítor's call, not begun.
+
+**Amendment, 2026-11-30, measured.**  The tail-free fullMESH (no D unknown,
+extents, decanter, reaction or Murphree) is exactly block-tridiagonal (max
+|J| outside the bands = 0 on column06, 07, 08, 24, c3splitter01/02, 29b,
+23); its Jacobian is now built by coloured finite differences, verified on
+the first iteration; the linear solve stays dense (block-Thomas pivots only
+inside a block and would change round-off).  The statement above about the
+BORDERED structure holds for the columns that carry such a tail.

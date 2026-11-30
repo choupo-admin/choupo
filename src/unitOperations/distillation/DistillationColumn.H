@@ -94,6 +94,8 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
 #include "PackingRecord.H"
+#include "TrayHydraulics.H"
+#include "ColumnDecanter.H"
 
 #include <map>
 #include <string>
@@ -128,7 +130,7 @@ public:
     std::map<std::string, std::string> kpiUnits() const override
     {
         return { {"Q_reboiler_kW", "kW"}, {"Q_condenser_kW", "kW"},
-                 {"Q_reboiler_ownEnvelope_kW", "kW"} };
+                 {"Q_reboiler_ownEnvelope_kW", "kW"}, {"Q_refluxHeater_kW", "kW"} };
     }
 
     std::vector<ClosureVariable> closureVariables() const override { return closures_; }
@@ -151,7 +153,19 @@ public:
     std::vector<std::string> readsInteriorKinds() const override
     { return { "stageProfile" }; }
 
+    //  The overhead decanter may split on its own property variant
+    //  (`condenser { type decanter; thermo <variant>; }`, ColumnDecanter.H).
+    bool acceptsCompanion(const std::string& block) const override { return block == "condenser"; }
+
 private:
+    //  The overhead decanter's specification (ColumnDecanter.H), with the package of its
+    //  own variant when the case declared one: the one reading for every site.
+    columnDecanter::Spec readDecanter(const DictPtr& operDict, const std::string& unit,
+                                      const ThermoPackage& thermo) const;
+
+    //  The model dispatch; `solve` wraps it with the stage-liquid stability test (C538 A).
+    int solveModel(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
     //  Seed T and x from the case's DECLARED interior, if it declared one.
     //
     //  Returns true when the declaration was used.  A declaration that does
@@ -253,7 +267,8 @@ private:
                         const std::vector<scalar>&  V,
                         const std::vector<scalar>&  L,
                         std::size_t                 feedStage,
-                        int                         verbosity);
+                        int                         verbosity,
+                        const TrayHydraulics::TwoLiquids* split = nullptr);
 
     inline static const std::string type_ = "distillationColumn";
     //  NO WARM START LIVES HERE, and the attempt is recorded rather than
@@ -272,11 +287,20 @@ private:
     //  -- the case's dicts or the flowsheet -- and not on the unit.  Worth
     //  knowing before writing the next one: the member compiles, runs, and
     //  silently does nothing.
+    //
+    //  The warm start that DOES exist (C545) follows that rule: the flowsheet
+    //  holds each unit's converged profile of the previous recycle pass and
+    //  hands it over before solve (UnitOperation::previousPassProfile); the
+    //  simultaneous MESH starts from it, announced (solveSimultaneous).
     std::vector<ProcessStream>     produced_;
     std::map<std::string, scalar>  kpis_;
     //  Subcooled reflux (`refluxTemperature`): internal/external reflux - 1,
     //  carried between the passes of `solve` that settle it.
     scalar                         subcoolPhi_  = 0.0;
+    //  Decanter (C538 B4): R is a RESULT; the outer iteration in `solve` carries it.
+    scalar                         decanterR_    = 1.0;
+    scalar                         decanterRnew_ = 0.0;
+    bool                           decanterOneLiquid_ = false;
     int                            subcoolPass_ = 0;
     UnitProfile                    profile_;
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):

@@ -1,0 +1,14 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  The extended NRTL (ternary term) of Mueller & Marquardt 1997, ethanol /
+    water / cyclohexane -- the activity model of the two-liquid-phase column
+    family.  See system/propsDict. */
+application   choupoProps;
+description   "Extended NRTL (ternary term), ethanol/water/cyclohexane: VLE at 333.15 K (Table 4) and LLE at 298.15 K (Table 3)";
+verbosity     2;

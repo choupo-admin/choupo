@@ -166,6 +166,24 @@ would need the same `sets` / `preferred` reader at ITS loader (the one place it
 reads `parameters`).  The contract is held by a probe in `bin/curate/check_record_form.py` (arm
 `pair-sets`) on a temporary copy of a catalogue record; no shipped tutorial carries a made-up set.
 
+EXTENDED NRTL (ternary term).  `activityModel { model NRTL; ... ternaryTerms ( { i ethanol; j water; k cyclohexane; dg 5789.98; } ... ); }`
+(`dg` in J/mol, case-carried, never in the catalogue) makes tau'_ij = tau_ij + sum_k x_k dg_ijk/(RT) inside the
+same NRTL G^E/RT sum (Muller & Marquardt 1997 Appendix eq. 4); ln gamma is the exact derivative of n G^E/RT.  Absent =
+plain NRTL, byte-identical.  Witness `tutorials/props/scan/nrtl_ternary_mueller1997` (also the shipped case that carries two named
+pair sets, `vle333` and `lle298`); Theory Guide `sec:nrtl-ternary`.
+
+ETHANOL + WATER + BENZENE (public extended-NRTL set).  `binaryParameters { ethanol-water { } benzene-water { set ternaryEWB; }
+ethanol-benzene { set ternaryEWB; } }` plus the six `ternaryTerms` printed in the Theory Guide `sec:pairs-benzene-joint`
+(copy the block from `tutorials/props/scan/nrtl_ternary_ethanol_water_benzene/constant/thermoPhysPropDict`; the three parts are
+one fit, never one without the others).  Fitted outside the engine to flashed tie lines at 25 C (Bancroft & Hubard 1942),
+verified by the engine: ethanol distribution within 30 % on 25 tie lines of two articles, bubble T AAD 0.33 K, no third
+liquid 298-345 K.  Valid 298-350 K; the two-liquid region above 25 C is an extrapolation.  The records' preferred set
+(`binary`) is unchanged: a case that names no set reads what it always read.
+BOILING STAGES of the same system (1 atm, 330-355 K): `binaryParameters { ethanol-water { } benzene-water { set hotVLE; }
+ethanol-benzene { set hotVLE; } }`, NO ternaryTerms.  Heterogeneous azeotrope 0.234/0.215/0.551 at 338.24 K (measured, Young 1902:
+0.228/0.233/0.539 at 338.00 K); no third liquid 330-352 K; not for a 25 C decanter (no hot tie line behind it).  Theory Guide
+`sec:pairs-benzene-hot`; case `data/curation/pairs/ethanol-water-benzene-hot`.
+
 Every declared file is loaded and verified at assembly — a
 declared-but-missing file REFUSES loudly, naming the entry to add.
 
@@ -174,7 +192,7 @@ Liquid `activityModel` choices:
 | `model` | What it is | When to use |
 |---|---|---|
 | `ideal`  | γᵢ = 1 (Raoult).  Trivial baseline. | Air, dilute, hydrocarbons-only. |
-| `NRTL`   | Renon & Prausnitz (1968).  Handles LLE. | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
+| `NRTL`   | Renon & Prausnitz (1968).  Handles LLE.  Supplies ANALYTIC `d ln gamma/dx` and `d ln gamma/dT` (`ActivityModel::lnGammaDerivatives`, C545; every other model inherits a central finite-difference default, announced once per run as `finite-difference derivatives for <model>`); the simultaneous MESH uses them for its Jacobian (Theory Guide `sec:nrtlDerivatives`, `sec:meshAnalyticJacobian`; gate `check_activity_derivatives`).  The temperature part of that Jacobian is the ANALYTIC `d ln Psat/dT` of each record's own vapour-pressure form (Antoine, Wagner, Ambrose-Walton, the 1/T continuation, IF97 region 4, the Clapeyron slope of a Helmholtz equation: `ThermoPackage::dlnPsatdT`, Theory Guide `sec:psatDerivatives`, gate `check_psat_derivatives`) when the vapour is ideal; a real vapour keeps a forward difference of the temperature factor, announced. | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
 | `UNIQUAC`| Abrams & Prausnitz (1975). | Alternative to NRTL where UNIQUAC pairs exist. |
 | `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural). | Mild non-ideality, no expected liquid split. |
 | `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |
@@ -838,6 +856,17 @@ Pick by need:
 
 When a unit op needs a transport property the system doesn't supply, the
 solver throws a clear error naming the missing slot.
+
+**Which formulations read `transport {}`:** `gammaPhi`, `diluteSolution` and
+`gammaGamma` (C574).  `phiPhi` and `electrolyteGammaPhi` refuse the block by
+name ("not wired natively").  On `gammaGamma` a consumer prices EACH liquid
+layer at its own composition: the sieve-tray rating of a `fullMESH` column
+with `liquidPhases two` reads, on a stage that holds two liquids, the layers'
+total mass over total volume as the density and the LOWER of the two surface
+tensions (a convention on the safe side, not a measured two-liquid tray), and
+the run names those stages.  `pureFluids {}` stays `gammaPhi` only.  Theory
+Guide `sec:transport-gammagamma`; witness
+`steady/distillation/column28_young_benzene_dehydration`.
 
 ### The ions' D0 temperature rule is a declared choice (C435 (4))
 

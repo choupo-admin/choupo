@@ -75,6 +75,13 @@ def binary(name):
                       "A check that cannot run must not pass.")
 
 
+def is_refusal_witness(case):
+    """True for a case that SHIPS `.expect-nonconvergence`: a deliberate refusal, never a run to read.
+    A gate that reads a converged answer skips it; the refusal itself is held by the gate that
+    names it (C538: check_column_liquid_stability)."""
+    return (Path(case) / ".expect-nonconvergence").exists()
+
+
 def base_case(base):
     p = Path(base)
     p = p if p.is_absolute() else repo / p

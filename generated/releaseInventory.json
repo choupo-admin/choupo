@@ -5,7 +5,7 @@
   "catalogue": {
     "components": 656,
     "aqueousSpecies": 250,
-    "nrtlPairs": 793,
+    "nrtlPairs": 794,
     "wilsonPairs": 790,
     "uniquacPairs": 374,
     "henryPairs": 486,
@@ -40,6 +40,6 @@
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2590
+    "mixtureParameterRecords": 2591
   }
 }

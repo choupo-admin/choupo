@@ -493,3 +493,17 @@ the case DECLARED log (a `views` axis with `scale log;`) gets no button.  Only t
 `type` (and a declared window, converted to decades) changes; no trace is altered.  Not
 covered: figures with a heatmap, contour or ternary trace on the axis, category axes, and
 the hand-drawn SVG figures (the electrolyte-models tool).
+
+## 10. The decanter of a column: a docked child node (C572)
+
+`condenser { type decanter; }` is declared inside the column, and the canvas draws it
+as its own node above the column top (`ui/DecanterNode.tsx`, id `duty:<unit>:decanter`, the
+stub id family of `case/stubDocking.ts`, so it follows the column when dragged).  Wires
+(`case/toGraph.ts`): overhead vapour column -> decanter (phase vapour), the returned layer
+decanter -> column (liquid), the drawn layer decanter -> its destination (liquid 2), and the
+cold-utility stub docks on the decanter.  `case/decanterView.ts` reads only KPIs the column
+publishes (`decanterT_K`, `decanterCondensate/Reflux/Draw_kmol_h`, `decanterXorg_/Xaq_/Xreflux_/
+Xdraw_/Y1_<component>`; DistillationColumn.cpp); an unpublished key is never filled in.
+Selecting the node shows `ui/DecanterDetails.tsx`.  The column profile plot gets the decanter
+as stage 0 (`withDecanterStage`, liquid 2 dashed); the phase model gained `liquid2` and
+`twoLiquid` (`ui/plotting/palette.ts`), read only from a stream's published `organicLiquid`.

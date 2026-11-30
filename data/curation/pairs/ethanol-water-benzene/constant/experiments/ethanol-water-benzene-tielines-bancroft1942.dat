@@ -1,0 +1,56 @@
+/*--------------------------------------------------------------------------*\
+  MEASURED TERNARY TIE LINES, ethanol + water + benzene, 25 C (298.15 K).
+
+  Bancroft, W. D.; Hubard, S. S. A new method for determining dineric distribution. J. Am. Chem. Soc. 64 (1942) 347-353. doi:10.1021/ja01254a035
+  Table IV, p. 352 (all three components printed for both layers, to 0.1 per cent).
+  12 tie lines.  PRINTED in weight per cent; converted to mole fractions by
+  curation/make_tielines.py with the catalogue's molar masses (ethanol 46.069,
+  water 18.015, benzene 78.114 kg/kmol).  Each liquid is normalised to its own printed sum.
+  phase1 = the water-rich liquid, phase2 = the benzene-rich liquid.
+  READ from the page images by two independent readers (2026-11-29), whose
+  transcriptions agreed digit for digit; not yet read back by a curator.
+  The table prints one decimal: 0.1 wt % of water in the benzene layer of row 1 is one significant figure.
+
+  REDISTRIBUTION.  Measured values reported in the article cited; facts, cited
+  to their primary source.  The printed weight-per-cent rows are in the
+  curator script, so the conversion can be redone.
+\*--------------------------------------------------------------------------*/
+
+property     ternaryLLE.tieLines;
+system       ( ethanol water benzene );
+
+provenance
+{
+    source       measured;
+    reviewStatus transcribedTwiceNotReviewed;
+    citation     "Bancroft, W. D.; Hubard, S. S. A new method for determining dineric distribution. J. Am. Chem. Soc. 64 (1942) 347-353. doi:10.1021/ja01254a035";
+    sha256       "e5affc6cbe2c4a879df4d6e81710a8cdf8b5835448f97a124f3952cc750f1c52";   // of the data rows below as written
+    note         "Table IV p. 352, weight per cent to 0.1; converted to mole fraction";
+}
+
+columns
+(
+    { name T;                    unit K;  }
+    { name x_ethanol_phase1;     unit -;  }
+    { name x_water_phase1;       unit -;  }
+    { name x_benzene_phase1;     unit -;  }
+    { name x_ethanol_phase2;     unit -;  }
+    { name x_water_phase2;       unit -;  }
+    { name x_benzene_phase2;     unit -;  }
+);
+
+data
+(
+      298.15  0.038173401  0.96133718  0.00048942137  0.010097693  0.0043037341  0.98559857
+      298.15  0.079684461  0.91979626  0.00051928403  0.033227785  0.0084972015  0.95827501
+      298.15  0.12976751  0.86884099  0.0013915  0.05859641  0.020811962  0.92059163
+      298.15  0.18134092  0.81477547  0.0038836138  0.091206638  0.024551462  0.8842419
+      298.15  0.23540429  0.75458679  0.010008927  0.1293796  0.035876061  0.83474434
+      298.15  0.24069797  0.7482321  0.011069927  0.13339098  0.03966455  0.82694447
+      298.15  0.27891984  0.70280266  0.0182775  0.16089167  0.050459803  0.78864853
+      298.15  0.31725073  0.64903354  0.033715729  0.18942659  0.064336052  0.74623736
+      298.15  0.35509935  0.59094558  0.053955071  0.22443459  0.077260765  0.69830465
+      298.15  0.39382703  0.51032429  0.095848685  0.26215289  0.10232307  0.63552404
+      298.15  0.41062251  0.45627938  0.13309811  0.29340499  0.12561788  0.58097713
+      298.15  0.41771093  0.37175053  0.21053855  0.33092414  0.16605824  0.50301761
+);

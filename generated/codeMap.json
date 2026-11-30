@@ -1496,6 +1496,9 @@
   "LiquidMixingContext": [
    "src/thermo/transport/LiquidMixingContext.H"
   ],
+  "LiquidModel": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
   "LiquidPhase": [
    "src/thermo/phase/LiquidPhase.H"
   ],
@@ -1818,6 +1821,12 @@
   "PSA": [
    "src/unitOperations/separation/PSA.H"
   ],
+  "PTOptions": [
+   "src/solver/PseudoTransient.H"
+  ],
+  "PTResult": [
+   "src/solver/PseudoTransient.H"
+  ],
   "PackageTagScope": [
    "src/thermo/RecordLaws.H"
   ],
@@ -1951,6 +1960,7 @@
    "src/unitOperations/membrane/massTransfer/Polarisation.H"
   ],
   "Polished": [
+   "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/flash/LiquidLiquidSplit.H"
   ],
   "PolyBreakdown": [
@@ -2286,6 +2296,7 @@
    "src/postProcessing/sizing/DrumSize.H",
    "src/thermo/LiquidPropertyDoor.H",
    "src/thermo/electrolyte/AqueousVolumetric.H",
+   "src/unitOperations/distillation/ColumnDecanter.H",
    "src/unitOperations/distillation/PackingBS.H",
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/TrayEfficiency.H",
@@ -2406,6 +2417,9 @@
   ],
   "SedimentingCentrifuge": [
    "src/unitOperations/solids/SedimentingCentrifuge.H"
+  ],
+  "Seed": [
+   "src/unitOperations/distillation/ColumnDecanter.H"
   ],
   "SegmentLayout": [
    "src/unitOperations/distillation/RateBasedSegment.H"
@@ -2544,6 +2558,7 @@
   ],
   "Spec": [
    "src/propertyOps/FitObjective.H",
+   "src/unitOperations/distillation/ColumnDecanter.H",
    "src/unitOperations/heatTransfer/htc/BellDelaware.H"
   ],
   "Speciate": [
@@ -2579,6 +2594,9 @@
   "SpiralWoundModule": [
    "src/unitOperations/membrane/SpiralWoundModule.H"
   ],
+  "Split": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
   "SplitPassage": [
    "src/unitOperations/membrane/AqueousSplit.H"
   ],
@@ -2603,6 +2621,9 @@
   "StabilityResult": [
    "src/solver/StabilityTest.H"
   ],
+  "StabilityStarts": [
+   "src/solver/StabilityTest.H"
+  ],
   "Stage": [
    "src/unitOperations/distillation/TrayHydraulics.H"
   ],
@@ -2625,6 +2646,12 @@
   ],
   "SteamTables": [
    "src/propertyOps/SteamTables.H"
+  ],
+  "StepIn": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
+  ],
+  "StepOut": [
+   "src/unitOperations/distillation/ColumnStageSplit.H"
   ],
   "StepSignal": [
    "src/control/signal/Signals.H"
@@ -2772,6 +2799,9 @@
   ],
   "TrayHydraulics": [
    "src/unitOperations/distillation/TrayHydraulics.H"
+  ],
+  "Trial": [
+   "src/unitOperations/distillation/ColumnDecanter.H"
   ],
   "TubeBundle": [
    "src/unitOperations/heatTransfer/htc/ShellTubeDesign.H"
@@ -7824,6 +7854,47 @@
    "src/propertyOps/PropertyOperation.H",
    "src/unitOperations/separation/ExtractionShortcut.H"
   ],
+  "src/propertyOps/FitComposite.cpp": [
+   "src/core/Advisory.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PublishedTable.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/core/Units.H",
+   "src/propertyOps/EvidencePartition.H",
+   "src/propertyOps/FitAlgebra.H",
+   "src/propertyOps/FitObjective.H",
+   "src/propertyOps/FitParameters.H",
+   "src/propertyOps/LleResidual.H",
+   "src/propertyOps/PropertyOperation.H",
+   "src/result/ClosureVariable.H",
+   "src/result/UnitProfile.H",
+   "src/solver/Convergence.H",
+   "src/solver/NewtonRaphson.H",
+   "src/streams/Carried.H",
+   "src/streams/ProcessStream.H",
+   "src/thermo/ChemistrySystem.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PackageAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/ThermoPackage.H",
+   "src/thermo/ThermoPackageBuilder.H",
+   "src/thermo/VapourAssociation.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/WilkeReduction.H",
+   "src/unitOperations/UnitAcceptance.H",
+   "src/unitOperations/UnitOperation.H",
+   "src/unitOperations/saturation/BubblePoint.H"
+  ],
   "src/propertyOps/FitObjective.cpp": [
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
@@ -10382,6 +10453,11 @@
   ],
   "src/solver/ParallelFor.cpp": [
    "src/solver/ParallelFor.H"
+  ],
+  "src/solver/PseudoTransient.cpp": [
+   "src/core/Types.H",
+   "src/solver/NewtonND.H",
+   "src/solver/PseudoTransient.H"
   ],
   "src/solver/SQP.cpp": [
    "src/core/Types.H",
@@ -13816,9 +13892,77 @@
    "src/unitOperations/crystallisation/CrystallisationSaturation.H",
    "src/unitOperations/crystallisation/Crystalliser.H"
   ],
+  "src/unitOperations/distillation/ColumnDecanter.cpp": [
+   "src/core/Advisory.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/InfeasibleTrial.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/result/ClosureVariable.H",
+   "src/result/UnitProfile.H",
+   "src/solver/Convergence.H",
+   "src/solver/NewtonRaphson.H",
+   "src/streams/Carried.H",
+   "src/streams/ProcessStream.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PackageAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/ThermoPackage.H",
+   "src/thermo/VapourAssociation.H",
+   "src/thermo/phase/Phase.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/WilkeReduction.H",
+   "src/unitOperations/UnitAcceptance.H",
+   "src/unitOperations/UnitOperation.H",
+   "src/unitOperations/distillation/ColumnDecanter.H",
+   "src/unitOperations/flash/IsothermalFlash.H"
+  ],
   "src/unitOperations/distillation/ColumnDiagnosis.cpp": [
    "src/core/Types.H",
    "src/unitOperations/distillation/ColumnDiagnosis.H"
+  ],
+  "src/unitOperations/distillation/ColumnLiquidStability.cpp": [
+   "src/core/Advisory.H",
+   "src/core/Constants.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/Types.H",
+   "src/result/UnitProfile.H",
+   "src/solver/Convergence.H",
+   "src/solver/NewtonRaphson.H",
+   "src/solver/StabilityTest.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/PackageAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/ThermoPackage.H",
+   "src/thermo/VapourAssociation.H",
+   "src/thermo/phase/Phase.H",
+   "src/thermo/transport/FlowCurve.H",
+   "src/thermo/transport/LiquidTransportDeclarations.H",
+   "src/thermo/transport/WilkeReduction.H",
+   "src/unitOperations/distillation/ColumnLiquidStability.H"
+  ],
+  "src/unitOperations/distillation/ColumnStageSplit.cpp": [
+   "src/core/InfeasibleTrial.H",
+   "src/core/Types.H",
+   "src/solver/NewtonND.H",
+   "src/unitOperations/distillation/ColumnStageSplit.H"
   ],
   "src/unitOperations/distillation/DistillationColumn.cpp": [
    "src/core/Advisory.H",
@@ -13837,9 +13981,12 @@
    "src/core/Types.H",
    "src/result/ClosureVariable.H",
    "src/result/UnitProfile.H",
+   "src/solver/BlockTridiagonal.H",
    "src/solver/Convergence.H",
    "src/solver/NewtonND.H",
    "src/solver/NewtonRaphson.H",
+   "src/solver/PseudoTransient.H",
+   "src/solver/StabilityTest.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/Component.H",
@@ -13858,6 +14005,7 @@
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/equationOfState/EquationOfState.H",
+   "src/thermo/phase/Phase.H",
    "src/thermo/pureFluid/PureFluidModel.H",
    "src/thermo/reaction/KineticsLibrary.H",
    "src/thermo/reaction/Reaction.H",
@@ -13869,7 +14017,10 @@
    "src/unitOperations/UnitAcceptance.H",
    "src/unitOperations/UnitOperation.H",
    "src/unitOperations/UnitTypedProperties.H",
+   "src/unitOperations/distillation/ColumnDecanter.H",
    "src/unitOperations/distillation/ColumnDiagnosis.H",
+   "src/unitOperations/distillation/ColumnLiquidStability.H",
+   "src/unitOperations/distillation/ColumnStageSplit.H",
    "src/unitOperations/distillation/ColumnTypedProperties.H",
    "src/unitOperations/distillation/DistillationColumn.H",
    "src/unitOperations/distillation/PackingDelft.H",
@@ -17629,6 +17780,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -17783,6 +17935,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -18157,6 +18311,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -18289,6 +18444,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingDelft.cpp",
    "src/unitOperations/distillation/PackingRBF.cpp",
@@ -18516,6 +18673,7 @@
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
    "src/propertyOps/ExtractionShortcutOp.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -18737,6 +18895,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -18962,6 +19122,7 @@
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
    "src/propertyOps/ExtractionShortcutOp.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -19183,6 +19344,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -19502,6 +19665,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -19679,6 +19843,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -19812,6 +19978,8 @@
    "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/batch/BatchUnitOperation.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -19947,6 +20115,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -20129,6 +20298,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -20527,6 +20698,7 @@
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
    "src/propertyOps/ExtractionShortcutOp.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -20657,6 +20829,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -20796,6 +20969,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -21323,6 +21498,7 @@
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
    "src/propertyOps/ExtractionShortcutOp.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -21410,6 +21586,7 @@
    "src/solver/ODE/RK4.cpp",
    "src/solver/ODE/Rosenbrock23.cpp",
    "src/solver/ODE/Seulex.cpp",
+   "src/solver/PseudoTransient.cpp",
    "src/solver/SQP.cpp",
    "src/solver/SparseLU.cpp",
    "src/solver/StabilityTest.cpp",
@@ -21577,7 +21754,10 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/ColumnDiagnosis.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingBS.cpp",
    "src/unitOperations/distillation/PackingDelft.cpp",
@@ -21717,6 +21897,7 @@
    "src/propertyOps/DataReconciliation.cpp",
    "src/propertyOps/EstimateComponent.cpp",
    "src/propertyOps/EvidencePartition.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/HeatCapacityFit.cpp",
    "src/propertyOps/Kinetics1D.cpp",
@@ -22292,6 +22473,7 @@
    "src/propertyOps/ElectrolyteFit.cpp",
    "src/propertyOps/EstimateComponent.cpp",
    "src/propertyOps/EvidencePartition.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -22326,6 +22508,7 @@
   "src/propertyOps/FitAlgebra.H": [
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp"
   ],
@@ -22335,12 +22518,14 @@
   ],
   "src/propertyOps/FitObjective.H": [
    "src/propertyOps/ElectrolyteFit.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/VaporPressureFit.cpp"
   ],
   "src/propertyOps/FitParameters.H": [
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/PropertyOperation.cpp"
@@ -22397,6 +22582,7 @@
    "src/propertyOps/PropertyOperation.cpp"
   ],
   "src/propertyOps/LleResidual.H": [
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitObjective.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
@@ -22472,6 +22658,7 @@
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
    "src/propertyOps/ExtractionShortcutOp.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -22780,6 +22967,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Views.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -22825,6 +23013,7 @@
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/batch/FixedBedAdsorber.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -23079,6 +23268,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Views.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -23124,6 +23314,8 @@
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/batch/FixedBedAdsorber.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -23208,6 +23400,7 @@
    "src/solver/ODE/Jacobian.cpp",
    "src/solver/ODE/Rosenbrock23.cpp",
    "src/solver/ODE/Seulex.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/membrane/transport/PoreNernstPlanck.cpp"
   ],
   "src/solver/Convergence.H": [
@@ -23281,6 +23474,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -23386,6 +23580,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -23500,9 +23696,11 @@
    "src/outerDriver/DesignSpec.cpp",
    "src/solver/ActiveSetQP.cpp",
    "src/solver/NewtonND.cpp",
+   "src/solver/PseudoTransient.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
    "src/thermo/electrolyte/SpeciationSolver.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
@@ -23587,6 +23785,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -23693,6 +23892,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -23846,6 +24047,10 @@
    "src/solver/ParallelFor.cpp",
    "src/unitOperations/batch/BatchReactor.cpp"
   ],
+  "src/solver/PseudoTransient.H": [
+   "src/solver/PseudoTransient.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
   "src/solver/SQP.H": [
    "src/outerDriver/OptimizationDriver.cpp",
    "src/solver/SQP.cpp"
@@ -23859,6 +24064,8 @@
    "src/propertyOps/HansenMixture.cpp",
    "src/propertyOps/PropertyScanBinary.cpp",
    "src/solver/StabilityTest.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp"
   ],
   "src/solver/Wegstein.H": [
@@ -23989,6 +24196,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Views.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -24038,6 +24246,7 @@
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/batch/FixedBedAdsorber.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -24179,6 +24388,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Views.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -24228,6 +24438,7 @@
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/batch/FixedBedAdsorber.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -24385,6 +24596,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/PropertyOperation.cpp",
    "src/propertyOps/Speciate.cpp",
@@ -24472,6 +24684,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -24648,6 +24861,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -24818,6 +25033,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -24961,6 +25177,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -25257,6 +25475,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -25362,6 +25581,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -25576,6 +25797,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -25715,6 +25937,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -26003,6 +26227,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -26186,6 +26411,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -26356,6 +26583,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -26495,6 +26723,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/PackingRecord.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -26840,6 +27070,7 @@
    "src/propertyOps/Exchange.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -26962,6 +27193,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -27127,6 +27360,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -27231,6 +27465,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -27325,6 +27561,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/PropertyOperation.cpp",
    "src/propertyOps/Speciate.cpp",
@@ -27411,6 +27648,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -27518,6 +27756,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -28439,6 +28679,9 @@
    "src/thermo/phase/Phase.cpp",
    "src/thermo/phase/SolidPhase.cpp",
    "src/thermo/phase/VaporPhase.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp"
   ],
   "src/thermo/phase/SaturatedVapour.H": [
@@ -28777,6 +29020,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -28882,6 +29126,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -29098,6 +29344,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -29202,6 +29449,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -29508,6 +29757,7 @@
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/Exergy.cpp",
    "src/propertyOps/ExplainProperty.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitParametersMembrane.cpp",
    "src/propertyOps/FitWeighting.cpp",
@@ -29612,6 +29862,8 @@
    "src/unitOperations/crystallisation/CrystallisationHeat.cpp",
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -29799,6 +30051,7 @@
    "src/postProcessing/sizing/ReliefValveSize.cpp",
    "src/postProcessing/sizing/ShellTubeHX.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -29831,6 +30084,7 @@
    "src/unitOperations/batch/BatchUnitOperation.cpp",
    "src/unitOperations/batch/FixedBedAdsorber.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -29902,6 +30156,7 @@
    "src/postProcessing/sizing/ReliefValveSize.cpp",
    "src/postProcessing/sizing/ShellTubeHX.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/FlashSpec.cpp",
@@ -29926,6 +30181,7 @@
    "src/unitOperations/batch/BatchCrystalliser.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/RateBasedSegment.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -30081,8 +30337,20 @@
    "src/unitOperations/batch/BatchCrystalliser.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp"
   ],
+  "src/unitOperations/distillation/ColumnDecanter.H": [
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
   "src/unitOperations/distillation/ColumnDiagnosis.H": [
    "src/unitOperations/distillation/ColumnDiagnosis.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
+  "src/unitOperations/distillation/ColumnLiquidStability.H": [
+   "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
+  "src/unitOperations/distillation/ColumnStageSplit.H": [
+   "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnTypedProperties.H": [
@@ -30232,6 +30500,7 @@
    "src/reporting/UtilityAllocationReport.cpp",
    "src/unitOperations/UnitAcceptance.cpp",
    "src/unitOperations/UnitOperation.cpp",
+   "src/unitOperations/distillation/ColumnDecanter.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp",
    "src/unitOperations/flash/AdiabaticFlash.cpp",
@@ -30843,6 +31112,7 @@
    "src/postProcessing/sizing/GasStoreSize.cpp",
    "src/postProcessing/sizing/ReliefValveSize.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
+   "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
    "src/propertyOps/FitWeighting.cpp",
    "src/propertyOps/PhaseEnvelope.cpp",

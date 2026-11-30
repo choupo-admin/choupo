@@ -1,0 +1,9 @@
+/*--- Choupo stream state.  Product guess (the run overwrites it in converged/): the recovery column's bottoms. ---*/
+componentMolarFlows
+{
+    ethanol  0.004 kmol/h;
+    water    0.794 kmol/h;
+    benzene  0.0 kmol/h;
+}
+T               371.8 K;
+P               101325 Pa;

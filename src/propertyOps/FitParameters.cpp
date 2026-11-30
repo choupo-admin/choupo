@@ -408,10 +408,10 @@ int FitParameters::run(const DictPtr& dict,
 
     // -- residual block ----------------------------------------------------
     auto resDict = dict->subDict("residual");
-    const std::string kind = resDict->lookupWord("kind");
-    if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE)
+    const std::string kind = resDict->lookupWord("kind"); if (kind == "composite") { std::vector<std::string> cPath; sVector cV, cLo, cHi; for (const auto& ps : params) { cPath.push_back(ps.path); cV.push_back(ps.value); cLo.push_back(ps.lo); cHi.push_back(ps.hi); } return runCompositeFit(dict, fitSource, cPath, cV, cLo, cHi, evalMode, replay, verbosity); }
+    if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE && kind != lle::kindTern)
         throw std::runtime_error("fitParameters: kind must be T_bubble,"
-                                 " P_bubble, T_bubble+LLE or T_bubble+HE  (got '" + kind + "')");
+                                 " P_bubble, T_bubble+LLE, T_bubble+HE or T_bubble+ternaryLLE  (got '" + kind + "')");
     //  THE TWO BUBBLE-POINT KINDS ARE ONE ENGINE WITH THE ROLES SWAPPED
     //  (P_bubble since 2026-10-21, DEV.md 4c C123).  A binary bubble point is
     //  (x, P, T); the experimenter fixes one coordinate and measures the
@@ -555,7 +555,10 @@ int FitParameters::run(const DictPtr& dict,
             pExp.push_back(pt.z);
             if (pt.hasZ()) ++nWithP;
         }
-        if (xExp.empty())
+        //  A tie-line-only fit (a nearly immiscible pair has no usable bubble
+        //  series): the mixed kind with no bubble rows is allowed when the fit
+        //  carries tie lines; the tie-line rows are appended below.
+        if (xExp.empty() && !(lleMode && !lle::lleSets(part.fit()).empty()))
             throw std::runtime_error("fitParameters: the fit evidence loaded "
                 "ZERO points -- check the declared column names (x1 and T) "
                 "and units in the datasets carrying `role fit`.");
@@ -662,7 +665,7 @@ int FitParameters::run(const DictPtr& dict,
            << " .. " << (pHi/1.0e5) << " bar";
         return os.str();
     };
-    lle::Rows lleFit, lleVal; if (lleMode && lle::isHE(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+HE): needs the `evidence ( )` form (excess-enthalpy datasets are routed by their `property`)."); lle::refuseHEValidation(*partPtr); lleFit.first = xExp.size(); lleFit.sigmaHE = lle::readSigmaHE(resDict); lle::loadHE(lleFit, lle::heSets(partPtr->fit()), comp1Name, "fitParameters(T_bubble+HE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+HE): no `role fit` dataset carries `property binaryHE.excessEnthalpy;` -- without heats of mixing this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+LLE): needs the `evidence ( )` form (tie-line datasets are routed by their `property`)."); const scalar sg = lle::readSigma(resDict, objSpec.binodalRelative); lleFit = lle::load(lle::lleSets(partPtr->fit()), comp1Name, sg, xExp.size(), "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+LLE): no `role fit` dataset carries `property binaryLLE.binodal;` -- without tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lleVal = lle::load(lle::lleSets(partPtr->validation()), comp1Name, sg, 0, "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); lle::requireBands(*partPtr, !lle::vleSets(partPtr->validation(), true).empty(), lleVal.active()); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); }
+    lle::Rows lleFit, lleVal; if (lleMode && lle::isTern(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+ternaryLLE): needs the `evidence ( )` form (ternary tie-line datasets are routed by their `property`)."); lle::refuseTernValidation(*partPtr); lleFit.first = xExp.size(); const auto ternComps = lle::readTernComponents(resDict); lleFit.sigmaTern = lle::readSigmaTern(resDict); lle::loadTern(lleFit, lle::ternSets(partPtr->fit()), ternComps, "fitParameters(T_bubble+ternaryLLE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+ternaryLLE): no `role fit` dataset carries `property ternaryLLE.tieLines;` -- without ternary tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode && lle::isHE(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+HE): needs the `evidence ( )` form (excess-enthalpy datasets are routed by their `property`)."); lle::refuseHEValidation(*partPtr); lleFit.first = xExp.size(); lleFit.sigmaHE = lle::readSigmaHE(resDict); lle::loadHE(lleFit, lle::heSets(partPtr->fit()), comp1Name, "fitParameters(T_bubble+HE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+HE): no `role fit` dataset carries `property binaryHE.excessEnthalpy;` -- without heats of mixing this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+LLE): needs the `evidence ( )` form (tie-line datasets are routed by their `property`)."); const scalar sg = lle::readSigma(resDict, objSpec.binodalRelative); lleFit = lle::load(lle::lleSets(partPtr->fit()), comp1Name, sg, xExp.size(), "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+LLE): no `role fit` dataset carries `property binaryLLE.binodal;` -- without tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lleVal = lle::load(lle::lleSets(partPtr->validation()), comp1Name, sg, 0, "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); lle::requireBands(*partPtr, !lle::vleSets(partPtr->validation(), true).empty(), lleVal.active()); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); }
     // -- options -----------------------------------------------------------
     int    maxIter = objSpec.runsLeastSquares() ? 40 : 0;
     scalar tol     = 1.0e-4;
@@ -1085,7 +1088,7 @@ int FitParameters::run(const DictPtr& dict,
     //  a slice that moves them breaks a lesson for no gain to the engine.
     tables_.clear();
     tables_.push_back(bubbleFitPoints(thermo, fitalpha::cut(lle::head(xExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(pExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(tExp, lleFit), fitalpha::fitRows), iF1, iF2,
-                                      kindP, parityPath)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2));
+                                      kindP, parityPath)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2)); if (!lleFit.tern.empty()) tables_.push_back(lle::fitPointsTableTern(thermo, lleFit));
     //  The parameters' PATHS, so the default parameter table names
     //  fit.<i>.value by what it varied (diagnosticLabel); recorded here,
     //  beside the points, so the two descriptions of one fit are taken in

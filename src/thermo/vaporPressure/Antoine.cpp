@@ -63,4 +63,11 @@ scalar Antoine::computePsat(scalar T) const
     return Psat_bar * units::bar_to_Pa;
 }
 
+//  log10 P = A - B/(T + C)  =>  d ln P/dT = ln(10) B / (T + C)^2  (C545 step 3).
+scalar Antoine::computeDlnPsatDT(scalar T) const
+{
+    const scalar d = T + C_;
+    return 2.302585092994046 * B_ / (d * d);
+}
+
 } // namespace Choupo

@@ -2132,6 +2132,63 @@ whenever you can.
 \end{intuition}
 
 % ---------------------------------------------------------------------
+\subsection{The slope $\mathrm d\ln\Psat/\mathrm dT$ of each form}\label{sec:psatDerivatives}
+A Newton method on a column stage needs $\partial K_i/\partial T$, and for an
+ideal vapour $\partial\ln K_i/\partial T=\partial\ln\gamma_i/\partial T
++\mathrm d\ln\Psat_i/\mathrm dT$ (\S\ref{sec:meshAnalyticJacobian}).  Each
+vapour-pressure form carries its own closed derivative, in the same home
+that evaluates the value (\code{VaporPressureModel::dlnPsat\_dT},
+\code{PureFluidModel::dlnp\_sat\_dT}, joined by
+\code{saturationPressureLnSlope} exactly as \code{saturationPressure} joins
+the values, \file{src/thermo/pureFluid/SaturationCurve.cpp}):
+\begin{itemize}
+\item \textbf{Antoine}, $\log_{10}P=A-B/(T+C)$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}=\frac{B\ln 10}{(T+C)^2}$.
+\item \textbf{Wagner}, $\ln(P/P_r)=(T_r/T)\,S$, $S=\sum_i a_i\tau^{e_i}$,
+      $\tau=1-T/T_r$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{T_r S}{T^2}-\frac1T\sum_i a_i e_i\tau^{e_i-1}$.
+\item \textbf{Ambrose--Walton}, $\ln P_r=G(\tau)/T_r$,
+      $G=g_0+\omega g_1+\omega^2 g_2$:
+      $\displaystyle\frac{\mathrm d\ln P}{\mathrm dT}
+      =-\frac{G'(\tau)\,T_r+G}{T_c\,T_r^2}$.
+\item \textbf{The continuation} outside $[T_{lo},T_{hi}]$, where
+      $\ln\Psat=\ln P_e+s_e(1/T-1/T_e)$:
+      $\mathrm d\ln\Psat/\mathrm dT=-s_e/T^2$, exact.
+\item \textbf{IF97 region 4} (the saturation line of water).  With
+      $\vartheta=T+n_9/(T-n_{10})$, the three quadratics
+      $A(\vartheta)$, $B(\vartheta)$, $C(\vartheta)$ of the release,
+      $S=\sqrt{B^2-4AC}$ and $p=\bigl[2C/(S-B)\bigr]^4$,
+      \begin{equation}
+      \frac{\mathrm d\ln p}{\mathrm dT}
+      =4\Bigl[\frac{C'}{C}-\frac{S'-B'}{S-B}\Bigr]
+       \Bigl[1-\frac{n_9}{(T-n_{10})^2}\Bigr],\qquad
+      S'=\frac{BB'-2(A'C+AC')}{S},
+      \label{eq:if97-dlnpsat}
+      \end{equation}
+      the primes being derivatives in $\vartheta$.  The Helmholtz route
+      (a Maxwell construction) is \emph{not} used for this slope.
+\item \textbf{A Helmholtz reference equation} (IAPWS-95 and the others in
+      \file{data/standards/parameters/Helmholtz/}): the Clapeyron slope of the
+      equation's own Maxwell solution,
+      $\mathrm dp^{\mathrm{sat}}/\mathrm dT=(s''-s')/(v''-v')$, exact on the
+      converged solution.
+\end{itemize}
+Outside a pure-fluid method's saturation window the value is the record's
+correlation times a constant (the join), so the logarithmic slope there is
+the record's own.  A form with no closed derivative at a temperature (a
+fractional power of $\tau$ exactly at the reducing temperature, or a future
+model that declares none) is differenced locally, fourth order, relative
+step $10^{-4}$, and says so once (\code{[psatSlopeFD]}).
+\emph{Validity:} each slope is the derivative of the value the engine
+returns, including where that value is an announced extrapolation; it claims
+nothing about the physics there.  \emph{Gate:}
+\file{bin/curate/check\_psat\_derivatives.py} compares every record's slope
+with a sixth-order central difference of its value over the record's
+declared range and on both continuations, and the pure-fluid kernels over
+their saturation windows (relative $<10^{-8}$), and fails when a form
+present in the catalogue was not exercised.
+
 \section{Sublimation: the solid-vapour curve and the triple point}\label{ch:sublimation}
 
 \begin{whatyoulllearn}
@@ -2875,6 +2932,50 @@ a pipe and a property operation select the variant \code{vogelLaw}, a second
 operation prices the same liquid on the system.
 
 % ---------------------------------------------------------------------
+\subsection{Transport on two liquids (\code{gammaGamma})}\label{sec:transport-gammagamma}
+
+The \code{transport} block is read on formulation \code{gammaGamma} exactly
+as on \code{gammaPhi}: the same phase-structured grammar, the same mapping
+(\file{src/thermo/ThermoPackageBuilder.cpp}, \code{v2TransportDict}), the
+same reader in the package (\code{ThermoPackage::assembleNamedPhases} calls
+the \code{readTransportBlock} that \code{assembleTwoPhase} calls), and the
+same door for every liquid value a unit takes
+(\code{liquidProperty::evaluate}), which prints each property's source in
+the run.  A \code{gammaGamma} system without a \code{transport} block is
+assembled as before, to the bit.
+
+What is particular to two liquids is the \emph{composition} a property is
+asked at.  A mixing rule is a function of one composition, and the overall
+composition of a stage that holds two liquids lies inside the miscibility
+gap: no liquid has it.  The consumer therefore prices \emph{each layer at
+its own composition} $x^{\mathrm{I}}$, $x^{\mathrm{II}}$ and combines the
+two by a rule it states.  The sieve-tray rating
+(\file{src/unitOperations/distillation/TrayHydraulics.cpp}) is the first
+consumer.  With $\beta$ the mole fraction of the stage liquid that is
+liquid~II and $M^{k}=\sum_i x^{k}_i M_i$,
+\begin{equation}
+\rho_L \;=\; \frac{(1-\beta)\,M^{\mathrm{I}} + \beta\,M^{\mathrm{II}}}
+                  {(1-\beta)\,M^{\mathrm{I}}/\rho^{\mathrm{I}}
+                   + \beta\,M^{\mathrm{II}}/\rho^{\mathrm{II}}},
+\qquad
+\sigma \;=\; \min\!\left(\sigma^{\mathrm{I}},\,\sigma^{\mathrm{II}}\right).
+\label{eq:transport-gammagamma-tray}
+\end{equation}
+The density is the layers' total mass over their total volume (volumes
+additive \emph{between} the layers; within a layer the package's own mixing
+rule applies).  The surface tension is a \emph{convention on the safe side},
+not a measured two-liquid tray: in Fair's correlation the capacity scales as
+$(\sigma/0.020)^{0.2}$, so the lower value gives the lower flooding
+velocity.  The run names the stages priced this way.
+
+\emph{Validity.}  The split stages are those of the rigorous column
+(\code{model fullMESH}, \code{liquidPhases two}); a stage with one liquid is
+priced at its composition, as it always was.  The two-layer rule assumes
+both layers travel with the tray liquid in the proportion $\beta$ the
+equilibrium gives; no correlation here describes how two immiscible liquids
+share a weir or a downcomer, and none is anchored on a measured tray.
+Witness: \code{column28\_young\_benzene\_dehydration}.
+
 \section{Several named laws in a record, chosen once per constituent}\label{sec:record-laws}
 
 A component record holds the laws of its pure-component properties: the
@@ -6456,6 +6557,56 @@ $\ln\gamma_i^\infty$ collapses to a closed expression in the pair
 parameters --- the quantity most sensitive to a fit.
 \end{intuition}
 
+\paragraph{Analytic derivatives of $\ln\gamma$.}\label{sec:nrtlDerivatives}
+A Newton solver (the column MESH, a flash, a stability test) needs
+$\partial\ln\gamma_i/\partial x_j$ and $\partial\ln\gamma_i/\partial T$.
+Finite differences taken outside the model re-evaluate the whole thermodynamic
+package per Jacobian column; the model knows its formula and differentiates
+it.  Write $S_j=\sum_k G_{kj}x_k$, $D_j=\sum_k\tau_{kj}G_{kj}x_k$ and
+$c_j=D_j/S_j$, so that
+$\ln\gamma_i=c_i+\sum_j x_jG_{ij}(\tau_{ij}-c_j)/S_j$.  With \emph{every}
+$x_m$ independent (no sum constraint) one has
+$\partial c_j/\partial x_m=G_{mj}(\tau_{mj}-c_j)/S_j$ and
+\begin{equation}
+ D_{im}\equiv\frac{\partial\ln\gamma_i}{\partial x_m}
+ =\frac{G_{im}(\tau_{im}-c_m)}{S_m}+\frac{G_{mi}(\tau_{mi}-c_i)}{S_i}
+ -\sum_j\frac{x_jG_{ij}G_{mj}}{S_j^{2}}\bigl[(\tau_{ij}-c_j)+(\tau_{mj}-c_j)\bigr].
+ \label{eq:nrtl-dlng-dx}
+\end{equation}
+The interface returns the \emph{mole-number} form
+$M_{ik}=N\,\partial\ln\gamma_i/\partial n_k$ (which depends on $x$ only),
+because it is the form every model satisfies exactly:
+$\sum_ix_iM_{ik}=0$ (Gibbs--Duhem), $M_{ik}=M_{ki}$ ($G^E$ is a state
+function) and $\sum_kx_kM_{ik}=0$ (Euler).  The plain partials of a
+formula as written (for UNIQUAC and Wilson, which are not homogeneous of
+degree $0$ in $x$) would break Gibbs--Duhem by a constant although correct.
+NRTL's $\ln\gamma$ \emph{is} homogeneous of degree $0$, so $M=D$ of
+\eqref{eq:nrtl-dlng-dx} (the row mean $\sum_kx_kD_{ik}$, zero by Euler, is
+subtracted anyway).  Conversions: along a direction $d$ with $\sum d=0$,
+$\mathrm d\ln\gamma_i=\sum_kM_{ik}d_k$; with $x_n=1-\sum_{k<n}x_k$ the
+constrained derivative is $M_{ik}-M_{in}$; at fixed other mole numbers
+$\partial\ln\gamma_i/\partial n_k=M_{ik}/N$.  For the temperature, with
+$\tau'_{ij}=-b_{ij}/T^2$ and $G'_{ij}=-\alpha_{ij}\tau'_{ij}G_{ij}$,
+\begin{align}
+ S'_j&=\sum_kG'_{kj}x_k,\quad
+ D'_j=\sum_k(\tau'_{kj}G_{kj}+\tau_{kj}G'_{kj})x_k,\quad
+ c'_j=\frac{D'_j-c_jS'_j}{S_j},\nonumber\\
+ \frac{\partial\ln\gamma_i}{\partial T}&=c'_i+\sum_jx_j\Bigl[
+ \Bigl(\frac{G'_{ij}}{S_j}-\frac{G_{ij}S'_j}{S_j^2}\Bigr)(\tau_{ij}-c_j)
+ +\frac{G_{ij}(\tau'_{ij}-c'_j)}{S_j}\Bigr].
+ \label{eq:nrtl-dlng-dT}
+\end{align}
+The interface is \code{ActivityModel::lnGammaDerivatives} (convention in
+\file{ActivityModel.H}).  NRTL overrides it with
+\eqref{eq:nrtl-dlng-dx}--\eqref{eq:nrtl-dlng-dT}; every other model inherits
+the \emph{finite-difference fallback} --- central differences of the model's
+own $\gamma(T,x)$ perturbing the mole numbers, one-sided where $x_j\approx0$ --- announced once per run as
+``finite-difference derivatives for $\langle$model$\rangle$'', so no model
+stops working.  The gate \file{check\_activity\_derivatives} compares the
+analytic derivatives with a fourth-order central difference on 200 random
+$(T,x)$ for a binary, a ternary and two five-component systems, and checks the
+Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
+
 \paragraph{Pairs and the ideal-default rule.}
 Binary parameter sets are tabulated in the DECHEMA Vapor--Liquid
 Equilibrium Data Collection or regressed from data; the tutorials carry
@@ -6548,6 +6699,210 @@ nothing new.  The set's own \code{validity} is the span the guard of
 Section~\ref{sec:pair-span} checks, and the record's \code{validation} belongs
 to the preferred set only.  The numbers of different sets are never mixed: a set is used whole.
 The contract is held by a probe in the gate \code{check\_record\_form} (arm \code{pair-sets}), which turns a temporary copy of a catalogue record into two sets and checks the selection, the printing and the refusal; no shipped tutorial carries a made-up set.
+
+\paragraph{A pair fitted to tie lines alone: benzene + water.}\label{sec:pair-benzene-water}
+A nearly immiscible pair has no usable bubble-temperature series, so the
+fit's evidence is the binodal.  \code{fitParameters} with
+\code{kind T\_bubble+LLE} and no bubble row adjusts $(a_{ij}, b_{ij}, a_{ji},
+b_{ji}, \alpha)$ of $\tau_{ij}=a_{ij}+b_{ij}/T$ so that the liquid--liquid
+flash (equal activities, Gibbs minimisation) reproduces the measured
+$(T, x_1^{\mathrm{I}}, x_1^{\mathrm{II}})$.  The scale of the residual decides
+what is fitted: rows relative on $x_{\mathrm{benzene}}$ weigh the dilute side
+(benzene in water, $4\times10^{-4}$) but see water in benzene only through
+$1-x_{\mathrm{water}}$, and the first fit put $1.1\times10^{-4}$ of water in
+benzene against $3.2\times10^{-3}$ measured; absolute rows of $\sigma=5\times10^{-5}$
+weigh the minority component of each liquid alike and are what the shipped
+record uses.  Fit: Jou and Mather (10.1021/je034033g), 279--398\,K; held out:
+Neely et al.\ (10.1021/je700449z), 299--400\,K, mean $|\Delta x|=0.0019$
+against a band of $0.01$ declared before the fit.  At 298.15\,K the flash gives
+$x_{\mathrm{benzene}}=3.8\times10^{-4}$ in the water-rich and
+$x_{\mathrm{water}}=3.0\times10^{-3}$ in the benzene-rich liquid (measured
+$4.1\times10^{-4}$, $3.2\times10^{-3}$).  The record is
+\code{reviewStatus interim}.  The ternary heteroazeotrope with ethanol is a
+\emph{prediction} from three independently fitted pairs: no benzene + water
+VLLE measurement was available, and the model's three-phase point
+(about 339.6--340\,K, vapour about 0.61 benzene) is not yet compared with a
+primary measurement (cases \code{vlle06\_benzene\_water\_ll\_298},
+\code{vlle07\_ethanol\_benzene\_water\_azeotrope}).
+
+\paragraph{Ethanol + water + benzene: the two benzene pairs and six ternary terms, fitted to public tie lines.}\label{sec:pairs-benzene-joint}
+The public parameter set for ethanol + water + benzene is the extended NRTL of
+\S\ref{sec:nrtl-ternary}: ethanol + water at the catalogue record, the named set
+\code{ternaryEWB} of the two benzene pair records, and six ternary terms that a case carries
+in its \code{ternaryTerms} block.  The three parts are one fit and are used together.
+\emph{Evidence}, all primary and read at its source: the ternary tie lines at 25\,$^\circ$C of
+Bancroft and Hubard, \emph{J.~Am.\ Chem.\ Soc.}\ 64 (1942) 347, Table~IV (12 lines, weight per
+cent to 0.1, converted with $M=46.069$, $18.015$, $78.114$\,kg/kmol); the mutual solubility of
+benzene + water (Jou and Mather, 10.1021/je034033g, 279--398\,K); bubble temperatures of
+ethanol + benzene at 101.33\,kPa (Wang et al., 10.1016/j.fluid.2015.09.030, 19 points).  Not
+fitted, kept as judges: the 13 tie lines and the plait point of Varteressian and Fenske,
+\emph{Ind.\ Eng.\ Chem.}\ 28 (1936) 928, Table~I (water by difference), and the tie lines of
+Chang and Moulton, \emph{Ind.\ Eng.\ Chem.}\ 45 (1953) 2350, Table~VI.
+\emph{How it was fitted.}  Three NRTL pairs alone, fitted in the engine
+(\code{kind composite}, \S\ref{sec:fit-composite}) to the same evidence, leave the ethanol
+distribution (organic over aqueous mole fraction) 31\,\% high on the most dilute line and 21
+to 72\,\% low on the others, against a band of 30\,\% declared before the fit.  The engine's
+ternary tie-line residual is an iso-activity condition at the measured compositions; with
+the six ternary terms free that objective runs to a set with a spurious third liquid.  The
+set was therefore fitted \emph{outside} the engine, by the curation script
+\code{bin/curate/fit\_ternary\_tielines.py}: a least squares whose tie-line residual is the
+\emph{flashed} layer composition and $\ln D$ of ethanol, with the solubility and bubble
+points, the four $\tau$ coefficients of each benzene pair and the six $\Delta g_{ijk}$ free,
+$\alpha$ fixed (benzene + water 0.26).  The $\alpha$ of ethanol + benzene was scanned by hand
+at 0.60, 0.65 and 0.70; 0.65 is the only one of the three that keeps every ethanol
+distribution of both articles inside the band, and it has the plait point nearest the
+measured one; its price is the bubble curve (AAD 0.33\,K against 0.19\,K at 0.60).  The script
+is a proposal: the numbers below are the \emph{engine's}, from the curation case
+\code{data/curation/pairs/ethanol-water-benzene} (\code{maxIter 0} evaluation, the engine's
+liquid--liquid flashes, \code{curation/engine\_verify.py}).
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+bubble $T$, ethanol + benzene, 19 points & AAD 0.33\,K, maximum 0.57\,K \\
+benzene + water mutual solubility & AAD $2.2\times10^{-4}$, maximum $1.9\times10^{-3}$ (mole fraction) \\
+ethanol $D$, Bancroft and Hubard (12 lines, fitted) & $-23.7$ to $+6.5$\,\% \\
+ethanol $D$, Varteressian and Fenske (13 lines, not fitted) & $0.0$ to $+30.0$\,\% (the most dilute line: $+29.99$) \\
+layer compositions, largest $|\Delta x|$ & 0.032 (fitted), 0.042 (not fitted) \\
+shortest tie line the flash finds, midpoint & 0.396 / 0.295 / 0.309; measured plait 0.393 / 0.285 / 0.322 \\
+third liquid, two-liquid island & none: 6669 map nodes and 3785 liquids, see below \\
+\hline
+\end{tabular}
+\end{center}
+The two articles disagree with each other by 20--25\,\% in the ethanol distribution of the
+dilute lines, so a band of 30\,\% on both is at the limit of the data, and the set passes it
+on the most dilute line of Varteressian and Fenske with no margin.  \emph{The third-liquid
+test}: the engine maps the two-liquid region on a composition grid of $1/40$ at nine
+temperatures from 298.15 to 345\,K (741 nodes each); every distinct liquid those flashes
+produce is then flashed alone at its own temperature, and a liquid that splits into
+anything but its own tie line is a third liquid.  All 3785 liquids stay one liquid, and no
+two-liquid node is disconnected from the benzene + water gap.  One node of the 6669 is
+refused by the flash: it lies on the organic branch of the binodal itself (aqueous fraction
+$1.2\times10^{-4}$), and the same feed moved by $10^{-4}$ flashes to the neighbouring tie
+line.  The outside script repeats the test with sixteen trial compositions per phase on a
+grid of $1/20$ and finds none either.
+\emph{The parameters} ($\tau_{ij}=a_{ij}+b_{ij}/T+\sum_k x_k\,\Delta g_{ijk}/RT$, $b$ in K,
+$\Delta g$ in J/mol): ethanol($i$) + benzene($j$): $a_{ij}=0.32076605$, $b_{ij}=259.59686074$,
+$a_{ji}=-2.36962163$, $b_{ji}=1363.92639263$, $\alpha=0.65$; benzene($i$) + water($j$):
+$a_{ij}=-5.25546149$, $b_{ij}=2946.98252608$, $a_{ji}=3.09164282$, $b_{ji}=990.22113060$,
+$\alpha=0.26$; ternary terms ($i\,j\,k$: $\tau_{ij}$ linear in $x_k$): ethanol water benzene
+$8533.54934545$; water ethanol benzene $-8386.18287893$; ethanol benzene water
+$-2845.37289289$; benzene ethanol water $560.12311795$; water benzene ethanol
+$10030.66134685$; benzene water ethanol $9167.13256310$.
+\emph{Validity and limits.}  298--350\,K at about 1\,atm.  Tie lines were fitted and judged
+at 25\,$^\circ$C only: the width of the two-liquid region at a decanter temperature is the
+model's extrapolation, and the model's region \emph{widens} from 298 to 335\,K with no
+measurement to hold it.  On a binary edge the ternary terms vanish and the set
+\code{ternaryEWB} of a pair is the worse of the record's two sets (ethanol + benzene bubble
+AAD 0.33\,K against 0.14\,K for the set \code{binary}), so it is never the record's preferred
+set.  The engine's liquid--liquid flash returns one liquid for feeds whose layers would
+differ by less than about 0.2 in mole fraction, so the plait point is not resolved by a
+flash (the outside tracker puts the model's plait near 0.41 / 0.30 / 0.29).  The set's
+ternary heteroazeotrope at 1\,atm, a prediction, is 337.6\,K with a vapour of
+0.265 / 0.198 / 0.537 (ethanol / water / benzene), against 338.0\,K and 0.228 / 0.233 / 0.539
+measured by Young, \emph{J.~Chem.\ Soc., Trans.}\ 81 (1902) 707; its layers there are
+0.175 / 0.030 / 0.794 (organic) and 0.325 / 0.637 / 0.038 (aqueous).  Witness:
+\code{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene} (the bubble curve, five
+tie-line flashes, the maps at 298.15 and 335\,K).  No ethanol-dehydration column is shipped
+with it yet.
+\paragraph{Ethanol + water + benzene at the boil: the set \code{hotVLE}.}\label{sec:pairs-benzene-hot}
+The joint set above is anchored on tie lines at 25\,$^\circ$C, and the three
+\code{binary} sets together put the ternary azeotrope at 1\,atm in a liquid that
+splits only into a spurious organic--organic pair.  The stages of a
+dehydration column boil at 330--355\,K, so the two benzene pairs carry a third
+named set, \code{hotVLE}: binary NRTL, $\tau_{ij}=a_{ij}+b_{ij}/T$, no ternary
+term, ethanol + water held at the catalogue record.  Its evidence is the
+ternary mixture of constant boiling point of Young (\emph{J.\ Chem.\ Soc.,
+Trans.}\ 81 (1902) 707, table on p.~710: 64.85\,$^\circ$C at 760\,mm; 18.5,
+7.4 and 74.1 per cent by weight of alcohol, water and benzene, i.e.\ mole
+fractions 0.228, 0.233, 0.539; Young and Fortey, ibid.\ p.~743, report the
+distillate turbid, separating into two layers), the mutual solubility of
+benzene + water at 333--353\,K (Jou and Mather, 10.1021/je034033g) and the
+bubble temperatures of ethanol + benzene at 101.33\,kPa (Wang et al.,
+10.1016/j.fluid.2015.09.030).  A heteroazeotrope is one temperature and one
+vapour on the three-phase line, and the composite fit of
+Section~\ref{sec:fit-composite} has no such row, so the least squares is run
+outside the engine (\file{fit\_hot\_set.py} of the case
+\file{data/curation/pairs/ethanol-water-benzene-hot}) and the engine is the
+judge (\file{engine\_verify.py} there).  Free: $a_{ij}$, $a_{ji}$, $\alpha$ of
+benzene + water ($b$ held at the set \code{binary}) and $b_{ij}$, $b_{ji}$,
+$\alpha$ of ethanol + benzene.  Eight penalty rows keep the organic end of
+eight probe tie lines off a spinodal at 328\,K (smallest eigenvalue of the
+Hessian of $g^{\mathrm{mix}}/RT$ above 0.04); without them the fit keeps a
+second, organic--organic split up to 332\,K.
+
+The azeotrope is judged by its definition, one engine calculation per claim:
+the proposed composition is two liquids just below the boiling point (aqueous
+0.218/0.763/0.019, organic 0.237/0.126/0.638, amounts 0.14 and 0.86); each
+layer alone has its bubble point at 338.24\,K; the bubble vapour of each is
+0.234/0.215/0.551, the composition itself.  Measured: 338.00\,K and
+0.228/0.233/0.539, so $+0.24$\,K and $+0.006/-0.018/+0.012$.  The water
+content is the residual the fit does not remove: an ideal vapour of 0.233
+water at 338.00\,K needs a water activity of 0.95 beside an ethanol activity
+of 0.40, and the layers of the set have 0.86 and 0.40; which pair is
+responsible was not isolated (ethanol + water was held).  Benzene + water
+alone boils at 342.47\,K with $y_{\mathrm{benzene}}=0.701$ (Young: 69.25\,$^\circ$C,
+8.83 per cent of water, i.e.\ 0.704; not fitted).  Ethanol + benzene bubble
+temperatures: AAD 0.142\,K (max 0.329) against 0.143\,K (max 0.235) for the set
+\code{binary}.  No third liquid and no island on a grid of 1/40 at seven
+temperatures, 330--352\,K (2432 liquids flashed alone).
+
+\emph{Limits.}  No tie line above 25\,$^\circ$C is behind the set: the layer
+compositions at the boil are the model's, not a measurement, and the set is
+not for a decanter (use \code{ternaryEWB}).  The same model holds a
+\emph{metastable} three-phase solution --- vapour with two organic liquids of
+equal activities, both unstable to the aqueous layer --- 0.13\,K below the
+azeotrope, and a three-phase search that does not test its liquids for
+stability returns it (reported by \file{engine\_verify.py} as an engine
+finding).  \code{validity} 330--355\,K; \code{reviewStatus interim}.
+
+
+\subsubsection{Extended NRTL with a ternary term (Connemann, Keil; M\"uller and Marquardt, 1997)}\label{sec:nrtl-ternary}
+
+Some ternary systems --- ethanol/water/cyclohexane is the one Choupo
+carries --- are represented poorly by binary parameters alone.  The
+extended form of Connemann et al.\ (1990) and Keil et al.\ (1994), as
+printed in the appendix of M\"uller and Marquardt \cite{MullerMarquardt1997}
+(eq.\ 4, p.\ 5418), lets each interaction parameter depend on composition:
+\begin{equation}\label{eq:nrtl-ternary-tau}
+   \tau'_{ij} \;=\; \frac{g_{ij}-g_{jj} + \sum_{k\ne i,j} x_k\,\Delta g_{ijk}}{RT},
+   \qquad G'_{ij}=\exp(-\alpha_{ij}\tau'_{ij}),
+\end{equation}
+with $\Gex/RT$ the \emph{same} NRTL sum \eqref{eq:nrtl-GE} written with
+$\tau'$ and $G'$.  In Choupo's binary form $\tau_{ij}=a_{ij}+b_{ij}/T$,
+so the paper's $(g_{ij}-g_{jj})/R$ is $b_{ij}$ with $a_{ij}=0$.
+
+\paragraph{Activity coefficients.}  Because $\tau'$ depends on the mole
+numbers $n_m$, $\ln\gamma_l$ is \emph{not} the plain NRTL expression with
+$\tau'$ inserted; it is the exact derivative of $n\Gex/RT$.  With
+$S_i=\sum_j\tau'_{ji}G'_{ji}n_j$, $D_i=\sum_k G'_{ki}n_k$ and
+$n\Gex/RT=\sum_i n_iS_i/D_i$ (evaluated at $N=\sum n=1$, $x=n$):
+\begin{align}
+ \ln\gamma_l &= \frac{S_l}{D_l}+\sum_i x_i\,\frac{S_i'D_i-S_iD_i'}{D_i^2},\\
+ \frac{\partial\tau'_{ji}}{\partial n_l} &= \frac{\Delta g_{jil}-\sum_m x_m\Delta g_{jim}}{RT},\\
+ S_i' &= \tau'_{li}G'_{li}+\sum_j x_jG'_{ji}\bigl(1-\alpha_{ji}\tau'_{ji}\bigr)\frac{\partial\tau'_{ji}}{\partial n_l},\\
+ D_i' &= G'_{li}-\sum_k x_k\,\alpha_{ki}G'_{ki}\,\frac{\partial\tau'_{ki}}{\partial n_l}.
+\end{align}
+With every $\Delta g_{ijk}=0$ these reduce term by term to the plain
+NRTL $\ln\gamma$; in the code the plain path is taken whenever no
+\texttt{ternaryTerms} entry is declared, so every existing case is
+byte-identical.
+
+\paragraph{Declaration.}  The $\Delta g_{ijk}$ (J/mol) are carried by the
+case, never by the catalogue, as \texttt{ternaryTerms ( \{ i ethanol; j water;
+k cyclohexane; dg 5789.98; \} )} inside the \texttt{activityModel} block, one
+entry per ordered $(i,j;k)$.  Six entries cover a ternary; an unlisted triple
+is zero.
+
+\paragraph{Validity and proof.}  The parameters hold only for the system and
+temperature they were fitted to (Table~4 of the paper: $p(x,T)$ at 333.1~K);
+elsewhere the form interpolates, it does not predict.  Implemented in
+\file{src/thermo/activityCoefficient/NRTL.cpp} (\texttt{gammaTernary});
+\file{test/nrtl\_ternary\_check.cpp} holds the analytic $\ln\gamma$ to the
+finite difference of $n\Gex/RT$ and to the Gibbs--Duhem identity.  The witness
+case \file{tutorials/props/scan/nrtl\_ternary\_mueller1997} carries the paper's
+Tables~3 and~4 as two named sets of each pair record (\texttt{vle333},
+\texttt{lle298}); Table~3 is plain NRTL (no ternary term).  The paper prints no
+number of its own model (Fig.~2 is graphical), so nothing printed is reproduced.
 
 \subsection{Wilson (1964)}\label{sec:wilson}
 
@@ -11280,6 +11635,110 @@ goes from $+298$ to $-426$\,J/mol (measured $-391$) at the cost of 0.03\,K in th
 NRTL with $\alpha=0.3$ cannot reproduce the dilute-ethanol peak of $-770$\,J/mol (model $-395$ at $x=0.1$), which is the model form's limit, announced.  A fit
 using only these rows is not offered: a heat of mixing does not locate the boiling point.
 
+\paragraph{Ternary tie lines as a regression residual.}\label{sec:fit-ternary-lle-residual}  \code{fitParameters}
+(\code{kind T\_bubble+ternaryLLE}) fits ONE binary pair of a three-component package to MEASURED ternary tie lines, beside
+that pair's own bubble temperatures, in one least-squares problem.  A binary liquid--liquid fit and a binary vapour--liquid
+fit leave the ternary two-liquid region undetermined when one pair of the three (benzene--ethanol, fitted to VLE only) has
+never been asked where the liquid splits: the other two pairs then predict a region far too small, or a spurious third
+liquid.  A ternary tie line is the missing evidence.  One tie line $(T,\,x^{\mathrm I},\,x^{\mathrm{II}})$ is three rows,
+\begin{equation}
+r_{k,i}=\frac{\ln\!\big(\gamma_i(T,x^{\mathrm I})\,x^{\mathrm I}_i\big)-\ln\!\big(\gamma_i(T,x^{\mathrm{II}})\,x^{\mathrm{II}}_i\big)}{\sigma_a},
+\qquad i=1,2,3,
+\end{equation}
+the iso-activity condition of liquid--liquid equilibrium evaluated at the \emph{measured} compositions, with $\gamma$ from the
+FULL ternary package (all three pairs of the case's activity model; only the parameters named under \code{parameters} move,
+the other pairs are read from their records and held).  No flash is solved inside the fit, so a tie line the model would
+collapse to one liquid still returns a smooth residual (no flat penalty).  Because $\ln(x^{\mathrm I}_i/x^{\mathrm{II}}_i)
+=\ln(\gamma_i^{\mathrm{II}}/\gamma_i^{\mathrm I})$ at equilibrium, this is exactly the distribution-coefficient residual
+$\ln K_i^{\mathrm{meas}}-\ln K_i^{\mathrm{model}}$ at the measured compositions; no second form is offered.  The rows are
+added after the bubble (and H$^E$) rows with $\sigma_a$ \emph{declared}
+(\code{residual \{ ternaryLLE \{ components ( a b c ); sigma <ln a>; origin "..."; \} \}}, no default; the mode needs
+\code{weighting uncertainty}).  The datasets are \code{property ternaryLLE.tieLines} with columns \code{T},
+\code{x\_<c>\_phase1}, \code{x\_<c>\_phase2} for the three components, each carrying the DOI, table, page and sha256 of the
+source PDF; compositions are renormalised to the simplex (a sum outside $1\pm0.02$ is refused), a zero mole fraction is
+refused ($\ln 0$), and a \code{role validation} ternary set is refused by name (fit evidence only).  The report prints
+the mean and maximum $|\Delta\ln a|$ (\code{tern\_aad\_lna}, \code{tern\_max\_lna}).  Validity: the three components named, a
+liquid-phase activity model.  Source: Choupo's own combination of the iso-activity criterion and the bubble residual.
+Witness: the synthetic case \code{tutorials/props/curation/curate15\_synthetic\_ternary\_lle} (tie lines generated by the
+engine from known parameters; recovery to round-off); no laboratory value is involved.
+
+\paragraph{A composite fit: several pairs and several kinds of evidence in one problem.}\label{sec:fit-composite}  The single kinds
+of \code{fitParameters} are mutually exclusive and their bubble rows read ONE pair, so a ternary system whose evidence
+lives on several pairs (benzene--ethanol bubble temperatures, benzene--water and ethanol--water tie lines, ternary tie
+lines of all three) could only be fitted pair by pair, each answer ignoring what the others know.  \code{residual \{ kind
+composite; blocks ( \ldots ); \}} is the least-squares problem over ALL of that evidence.  Each block is one dataset with
+its own pair and its own declared $\sigma$ (with its \code{origin}, never defaulted):
+\code{T\_bubble} ($r=(T_{\mathrm{model}}-T)/\sigma_T$, $\sigma_T$ in K, the pressure from the dataset or the block's
+\code{P}), \code{LLE}, \code{HE} and \code{ternaryLLE}, the last three being the rows of Sections
+\ref{sec:fit-ternary-lle-residual} and of the mixed kinds, evaluated by the same code with the pair that the block names.
+A fifth kind, \code{tieLine}, holds the engine's own flashed tie lines (\S\ref{sec:fit-tieline-residual}).
+The residual vector is the concatenation of the blocks' rows, each dimensionless,
+\begin{equation}
+\chi^2(\mathbf p)=\sum_{b}\sum_{k\in b}\Big(\frac{y^{\mathrm{model}}_{b,k}(\mathbf p)-y_{b,k}}{\sigma_b}\Big)^2 ,
+\end{equation}
+and $\mathbf p$ is the union of the parameters listed under \code{parameters}: the pairs those paths belong to are free,
+every other pair of the package is read from its record and held.  The search is the Levenberg--Marquardt of the single
+kinds (forward-difference Jacobian, bounds by clamping, the same \code{options}); only \code{objective \{ method
+leastSquares; \}} is built.  Reported: per block the number of rows and the mean and maximum unweighted error in the
+block's own unit (K, mole fraction, J/mol, $\ln a$; \code{block.<b>.aad}, \code{block.<b>.max}), and per pair the
+parameters, their 95\,\% intervals and the correlation matrix ($(\mathbf J^{\mathsf T}\mathbf J)^{-1}$ scaled by the
+reduced $\chi^2$; \code{fit.<i>.*}, \code{corr.<i>.<j>}).  Validity: a \code{residual.kind composite} is a FIT (mode evaluate,
+held-out evidence, the promotable proposal file, published fit-point tables and the minimax stage are not built and are
+refused by name); the held-pair records are read, never moved.  Source: Choupo's own combination of the single residuals.
+Witness: the synthetic case \code{tutorials/props/curation/curate16\_synthetic\_composite\_fit} (two bubble datasets and
+ternary tie lines generated by the engine from known parameters; both free pairs recovered to round-off from a wrong start;
+gate arm (f) of \code{check\_lle\_residual}); no laboratory value is involved.  The catalogue derivation tools
+(\code{pairs\_c283.py}, \code{check\_regressed\_pairs.py}) re-derive ONE pair record from one \code{fit\_nrtl} operation and
+do not re-derive a composite fit.
+
+\paragraph{The flashed tie line as a regression residual.}\label{sec:fit-tieline-residual}  The \code{ternaryLLE} rows of
+\S\ref{sec:fit-ternary-lle-residual} are evaluated AT the measured compositions: they vanish when the model's tie line passes
+through the data, but they do not say where the model's OWN tie line lies when it does not, nor whether the two liquids it
+finds are stable.  With the six ternary terms of the extended NRTL (\S\ref{sec:nrtl-ternary}) free, that objective ran on
+ethanol + water + benzene to a set (one term at $-25.6$\,kJ/mol) whose flashed layers missed the measured partition of
+ethanol by $-83$ to $+148$\,\% and whose two-liquid region held unstable liquids.  A block \code{kind tieLine;} of a
+composite fit (\S\ref{sec:fit-composite}) asks the question the user of the parameters asks.  For each measured tie line
+(the datasets of \code{ternaryLLE}: \code{property ternaryLLE.tieLines}) the engine's own liquid--liquid flash (the
+isothermal flash with \code{phaseSet LL}: Gibbs minimisation, equal-activity Newton, tangent-plane verification) is run at
+the measured $T$ on the MIDPOINT of the two measured layers, $z=\tfrac12(x^{\mathrm I}+x^{\mathrm{II}})$, and the two
+flashed liquids, an unordered pair, are matched to the measured phases by the smaller $\sum_i|\Delta x_i|$.  Six rows per
+tie line:
+\begin{equation}
+r_{1..4}=\frac{x_{i}^{\ell,\mathrm{flash}}-x_{i}^{\ell}}{\sigma_x},\qquad
+r_5=\frac{\ln D^{\mathrm{flash}}-\ln D}{\sigma_{\ln D}},\quad D=\frac{x_d^{\mathrm{II}}}{x_d^{\mathrm I}},\qquad
+r_6=\frac{\max(0,\,-tm_{\min})}{\sigma_{\mathrm{stab}}} ,
+\end{equation}
+where the four composition rows are, in each layer $\ell$, the two components that are not that layer's largest measured
+one (the third error is minus their sum, not a datum of its own), $d$ is the declared \code{distributed} component, and
+$tm_{\min}$ is the smaller of Michelsen's tangent-plane distances (\code{solver::michelsenTPD}) of the two FLASHED
+liquids, started from every pure component, the perturbed feed, the three binary midpoints and the centroid: $r_6$ is zero
+when both liquids are stable and grows with the depth of the well when a third liquid lies below their tangent plane.
+A midpoint the model does not split gives the five data rows the penalty ($10^{3}$, counted as penalised, in no statistic)
+and $r_6=0$.  The three scales are declared with their origin, never defaulted: \code{tieLine \{ components ( a b c );
+distributed a; sigmaX <mole fraction>; sigmaLnD <->; sigmaStability <->; origin "..."; \}}.  \code{judgeOnly true;} on a
+\code{tieLine} block keeps its rows out of the objective and of the degrees of freedom and reports them with the fitted
+parameters: evidence the fit never saw, judged in the same run.  Reported per block: the mean and maximum $|\Delta x|$ of
+the composition rows (\code{block.<b>.aad}, \code{.max}), $|\Delta\ln D|$ (\code{.lnD\_aad}, \code{.lnD\_max}), the range
+of the deviation of $D$ in per cent (\code{.D\_dev\_min\_pct}, \code{.D\_dev\_max\_pct}), the deepest tangent-plane well
+(\code{.tpd\_depth\_max}), the tie lines whose flashed liquids are unstable (\code{.tieLines\_unstable}), and a table tie
+line by tie line.  Validity: the stability row tests the FLASHED liquids of the measured midpoints only, from a finite set
+of starts; it does not prove that no third liquid exists elsewhere in the triangle, which a map of the fitted package
+does (the third-liquid test of \S\ref{sec:pairs-benzene-joint}).  The rows are not smooth where a flash changes basin; the
+forward-difference Jacobian sees that as noise.  Source: Choupo's own residual, from the engine's flash and Michelsen's
+test (Michelsen, \emph{Fluid Phase Equilibria} 9 (1982) 1--19).  Witness: \code{tutorials/props/curation/curate17\_synthetic\_tieline\_fit}
+(engine-generated tie lines, four fitted and four judged; both free pairs recovered to round-off; no laboratory value).
+On the real system (\code{data/curation/pairs/ethanol-water-benzene-tieline}, started from the outside set of
+\S\ref{sec:pairs-benzene-joint}; free: the four coefficients of benzene--water and the six ternary terms; ethanol--benzene
+held at the outside set, because its bubble evidence is a fetched archive extract that this case, which runs from tracked
+files only, does not read, and a ternary term vanishes on a binary) the search converges in 33 iterations ($\chi^2$ 41.9
+to 31.9; ten parameters, not individually identifiable) to a set the engine judges as: ethanol $D$ $-18.3$ to $+8.8$\,\%
+on the twelve fitted lines of Bancroft and Hubard, $-4.0$ to $+36.5$\,\% on the thirteen lines of Varteressian and Fenske
+that were not fitted (three of them beyond the declared band of 30\,\%; the two sources differ by 20--25\,\% in $D$ at the
+dilute end), bubble temperature AAD 0.327\,K, maximum 0.566\,K (the held pair's), plait point 0.043 from the measured
+one, and no third liquid among 3795 liquids of a map of step 1/40 at nine temperatures, 298.15--345\,K.  By the criteria
+declared before the fit the outside set (0 to $+30.0$\,\% on the not-fitted lines, plait 0.013) remains the better one,
+and the engine's set is a proposal, promoted nowhere.
+
 \paragraph{Validity window and in-sample statement.}  Propene/propane 310.9--344.3\,K, liquid propene fraction
 0.1--0.9, 13--31 bar; ethylene/ethane 263.15 and 293.15\,K, 19--48 atm (293.15\,K is above the critical temperature of
 ethylene, 282.34\,K).  In the comparison cases nothing was fitted to these points: Tc, Pc and $\omega$ are the records' own, so that comparison is
@@ -12763,6 +13222,39 @@ taken}.  Each branch root is a safeguarded Newton inside its bracket.  A
 branch root that is mechanically stable but not thermally
 ($c_v \le 0$; nitrogen at 120\,K has such a stretch) is refused by name.
 
+The scan is 1201 evaluations of $(\partial p/\partial\delta)_T$ on a fixed
+grid (200 nodes log-spaced from $\delta = 10^{-10}$ to 0.05, 1001 linear to
+4), and a column's hydraulics asks a new temperature for every tray in every
+pass.  When the kernel has already solved an isotherm below $T$ and one
+above it, no more than 1\,K apart, the scan at $T$ reads only the grid
+cells between those two neighbours' crossings, two cells wider on each side,
+and bisects from the same two grid nodes the full scan would have reached:
+the answer is the full scan's, bit for bit, whenever its crossing lies in
+that window.  Three guards send an isotherm to the full scan instead: the
+neighbours' crossings lie more than eight cells apart on either side; the
+slope is not positive at the bottom of the vapour window or at the top of
+the liquid one; a window holds no crossing.  The first guard is there
+because a multiparameter equation can grow a new extremum \emph{outside}
+the old loop, and the first maximum or the last minimum then jumps ---
+nitrogen's $\delta_V$ from 0.924 to 0.482 between 115.75 and 116\,K, its
+$\delta_L$ from 1.200 to 1.449 between 120.25 and 120.5\,K.  What the
+guards cannot see is an extremum born and gone again between two isotherms
+less than 1\,K apart, outside the window: that is the assumption, and it is
+measured, not proven (2026-11-29: the five shipped equations, triple point
+to critical temperature, 32\,000 isotherms each asked in seven orders ---
+sweeps up and down at three spacings and one random order --- 155\,300 of
+the 160\,000 answered by the bounded scan and not one different from the
+full scan in any bit).
+
+A sweep in one direction --- a column's trays, top to bottom --- never finds
+a neighbour ahead of it.  So when $T$ has a neighbour within 1\,K on one
+side only, the full scan this isotherm was going to cost is spent on the
+isotherm 1\,K beyond that neighbour instead, and $T$, now between the two,
+takes the bounded scan: the same one full scan, and every later temperature
+of the sweep inside that kelvin is bounded.  A temperature with no neighbour
+within 1\,K on either side is scanned in full, as before.  The route depends
+on what a run asked earlier; the value does not.
+
 The \textbf{saturation} pressure at $T$ is the Maxwell criterion, equal $p$
 and equal $g$ in the two phases, solved by Newton on $p$ with the
 Gibbs--Duhem slope
@@ -12774,7 +13266,20 @@ safeguarded inside the window $\left(p(\delta_L), p(\delta_V)\right)$ the
 spinodals give.  No ancillary equation is used, not even as a seed.  At
 $(T, p)$ off the saturation curve the stable branch is the one $p_\sigma(T)$
 names (the liquid when $p \ge p_\sigma$); above $T_c$ the isotherm is scanned
-and the lowest $g$ among mechanically stable roots is taken.  The props
+and the lowest $g$ among mechanically stable roots is taken.
+
+Naming the branch does not need $p_\sigma$ itself.  Above $p(\delta_V)$ only
+the liquid root exists and below $p(\delta_L)$ only the vapour one; between
+them $g_L - g_V$ falls monotonically with $p$
+(Eq.~\ref{eq:helmholtz-maxwell}, the slope is negative) and vanishes at
+$p_\sigma$, so its \emph{sign} at $p$ is the side of the line $p$ is on.
+The kernel reads that sign from the two branch roots at $p$ and takes it
+when $|g_L - g_V| > 10^{-9}RT$; closer to the line than that --- the Maxwell
+solve converges to $10^{-15}RT$, so the two can never disagree outside it
+--- the converged $p_\sigma$ answers as before.  A liquid density asked
+well inside the liquid (water on a distillation tray below its own boiling
+point) thus costs two branch roots and no saturation solve; a state on the
+line, or a constituent priced at its saturated liquid, still solves it.  The props
 operation lists every root it found, with its branch.
 
 \subsection{The check-value contract}\label{sec:helmholtz-eos-checks}
@@ -16707,6 +17212,18 @@ gap near $10^{-10}$ on a clean function and is below the noise of a
 response that carries a loose convergence tolerance (the four shipped
 flowsheets measured about $10^{-13}$ and do not have that problem;
 \code{docs/audits/2026-11-24-optimizer-bench-results.md} \S1).
+A recycle tear is the largest such noise: a flowsheet stopped at
+\code{recycleTol} $10^{-5}$ differs from its converged answer by that much
+at every point, and the difference changes from point to point.  On
+\code{process05\_isomerization\_recycle} the relative error of the
+gradient was $2.4\times10^{-2}$ at $10^{-5}$ and $1.2\times10^{-4}$ at
+$10^{-10}$, at the same wall time (three tear iterations instead of two).
+Inside every optimisation run (any \code{method}) the tear tolerance is
+therefore $10^{-10}$, or \code{optimisationRecycleTol} from
+\code{system/solverDict}, when that is tighter than the case's own
+\code{recycleTol}; the run announces it once.  A sweep or a plain solve
+keeps the case's value.
+
 \code{fdMode auto;} (\code{solver::SQPOptions::adaptiveFd}) chooses the step per
 variable from measurements, following Shi, Xuan, Oztoprak \& Nocedal
 \cite{ShiXuanOztoprakNocedal2021}.  It is OPTIONAL: the shipped default
@@ -16836,6 +17353,19 @@ the step is small, on a gradient that is only as good as its estimate.
   the component stays in the test and in the bar.  The verdict is
   \code{CONVERGED} only if the residuals are met, every bar is finite and not
   above its tolerance, \emph{and} the two checks below pass.
+  \emph{Rounding as the floor} (C561): when the measured noise of every
+  response is the rounding floor ($10^{-14}\,|f|$, the estimator's own
+  floor, not an assumption), the bar is rounding divided by a step, and a
+  tolerance below $3\sigma_j$ cannot be met by any finite difference (an
+  objective of $8.8\times10^{5}$ with noise $4\times10^{-16}$ relative gave a
+  bar of $8\times10^{-5}$ against an absolute $10^{-5}$).  The tolerance of
+  such a component is then $3\sigma_j$, and the run prints that it was used.
+  The bars measure rounding and stencil truncation only; the \emph{stopping
+  error of the units' own solvers} is a bias outside them (on
+  \texttt{optim09} the flash tolerance moves the shadow price of the size cap
+  by $180$ EUR/m$^3$ against a printed bar of $0.13$): it is reduced only by
+  tightening the declared tolerance, and the legend printed under the
+  multipliers says so.
 \item No multiplier may be NOT RESOLVED (bar not below its value, or none)
   while it is large enough to move a tolerance ($|\lambda|\max(1,
   \|\nabla c\|_\infty)>1$): a tolerance scaled by a number the same output
@@ -22506,6 +23036,58 @@ the small negative threshold absorbing round-off so that a marginally
 negative $\mathrm{tm}$ at the trivial point is not mistaken for a true
 split.
 
+\subsubsection*{The marginal band near a critical point}
+\label{sec:tpd-marginal}
+
+The threshold of \eqref{eq:tpd-decision} is far above round-off, and that
+matters near a plait or consolute point.  $\mathrm{tm}$ is exactly zero at the
+trivial point $\yv=\zv$ and a negative value at any other composition is a
+proof of instability, however small; and at a critical point the well closes
+quadratically, $\mathrm{tm}_{\min}\propto-(\Delta x)^2$ to leading order in the
+difference $\Delta x$ between the two layers.  A threshold of $-10^{-3}$
+therefore reads ``one liquid'' over the whole region where the layers differ
+by less than about $0.2$ in mole fraction (ethanol/water/benzene at
+$298.15$~K: the layers still differ by $0.199$ where
+$\mathrm{tm}_{\min}=-9.8\times10^{-4}$).  The test therefore returns three
+verdicts, not two:
+\begin{equation}
+  \begin{array}{ll}
+  \mathrm{tm}_{\min} < -10^{-3} & \text{unstable} \\[2pt]
+  -10^{-3} \le \mathrm{tm}_{\min} < -10^{-8}
+     \ \text{and}\ \max_i|y_i-z_i| > 10^{-3} & \text{marginal} \\[2pt]
+  \text{otherwise} & \text{stable}
+  \end{array}
+  \label{eq:tpd-marginal}
+\end{equation}
+(\code{StabilityResult::marginal}, \code{solver::tmMarginalFloor},
+\code{solver::tmMarginalDistinct} in \code{src/solver/StabilityTest.H}).
+$\mathrm{tm}$ is dimensionless, a Gibbs energy per mole of trial phase over
+$RT$, so the floor $10^{-8}$ is already relative to the problem's scale; it
+sits four orders above the arithmetic of \eqref{eq:tpd-tm}, and the distance
+condition keeps the trivial point from counting as a phase.
+
+A marginal verdict is never the answer by itself: the split \emph{decides}.
+The liquid--liquid flash (\code{phaseSet LL}, and the three-phase flash through
+it) runs the same chain as for an unstable feed --- Gibbs minimisation, the
+route from the incipient phase, the equal-activity Newton, the tangent-plane
+verification of both layers --- and publishes two liquids only when that chain
+ends in a verified split below the feed's Gibbs energy; the regime line then
+carries the feed's $\mathrm{tm}$ and says that the split was confirmed by
+solving it.  When the chain confirms nothing, the feed is published as one
+liquid with a \code{WARNING} naming it marginal, its $\mathrm{tm}$ and the
+band --- never silently, and never as a refusal, since a split below the
+solver's resolution is one liquid to within that resolution.  The operations
+that only \emph{report} the test announce the band in their own output:
+\code{propertyScanBinary} prints \code{MARGINAL} for the feed, and
+\code{hansenMixture} marks the point and warns that \code{homogeneous} is not
+established there.  The column's stage-liquid check keeps its own policy
+(below $-10^{-3}$ it refuses, in $[-10^{-3},0)$ it warns).  Validity: the
+band is a statement about the model's surface, not about the mixture; within
+about $0.03$ in $\Delta x$ of the model's plait point the well is shallower
+than the floor and the answer is one liquid.  Source: Michelsen, \emph{Fluid
+Phase Equilibria} 9 (1982) 1--19, for the test; the band is Choupo's own
+decision rule.
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
@@ -22536,7 +23118,8 @@ Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
    {keep most-negative $\mathrm{tm}_{\min}$\\[1pt]
     $\mathrm{tm}_{\min}<\mathrm{tm}_{\mathrm{tol}}$?\\[2pt]
     {\scriptsize yes $\to$ \textbf{unstable}, hand $\yv$ to Gibbs split}\\
-    {\scriptsize no\phantom{xx} $\to$ single phase, short-circuit}};
+    {\scriptsize no\phantom{xx} $\to$ single phase, short-circuit}\\
+    {\scriptsize marginal \eqref{eq:tpd-marginal} $\to$ the split decides}};
 \draw[flow] (p1) -- (i1);
 \draw[flow] (p2) -- (i2);
 \draw[flow] (pk) -- (ik);
@@ -22837,6 +23420,61 @@ the literature tie-line at 25\,\textdegree C.  The 2n+1 Newton
 that the same case ran  returned $\beta = -0.5$ (clamped to
 zero on output) and the regime "two-phase liquid" with both phases
 indistinguishable --- the classic K = 1 trap.
+
+\subsection*{The answer is verified, never trusted (C538 slice C)}\label{sec:ll-verified}
+
+A multi-start simplex can stop in a \emph{local} minimum of the split.  For
+water / ethanol / benzene at 298.15\,K, feed $0.55/0.05/0.40$, six starts
+stopped at a split whose liquids differ in benzene activity by
+$\ln a = 0.4$, and an earlier flash published it at exit~0 with a warning
+only.  The flash now checks the answer it is about to publish:
+\begin{enumerate}
+\item the \emph{equal-activity residual}
+  $\max_i\,\lvert \ln(x_i\gamma_i)_\alpha - \ln(x_i\gamma_i)_\beta\rvert
+  \le 10^{-6}$ after the equal-activity Newton;
+\item the Michelsen tangent-plane test (Section~\ref{sec:tangent-plane}) of
+  \emph{each} published liquid, $tm \ge$ the test's tolerance (the same
+  \code{solver::michelsenTPD}, one home).
+\end{enumerate}
+If either fails the flash prints a \code{NOTE} naming the residual and the
+$tm$ values and \emph{restarts from the negative-TPD trial composition}
+(Michelsen's stability-then-split sequence: the incipient phase of the
+unstable liquid is the seed of the new phase), by the box-free route and by
+the simplex, each polished by the equal-activity Newton; the verified split of
+lowest Gibbs energy is published.  If nothing verifies the run is
+\emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
+residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
+not touched, so every earlier case is unchanged to the byte.  Witness
+\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
+restart finds the lower two-liquid stationary split, but its liquids are
+TPD-unstable, because the model's equilibrium for that feed has \emph{three}
+liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
+says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+
+\paragraph{Which liquid the Newton solves for.}\label{sec:ll-minor-unknown}
+The equal-activity Newton has as unknowns the composition and the feed
+fraction of \emph{one} liquid; the other comes from the mass balance.  It
+always solves for the \emph{minor} liquid (fraction $\beta_m \le 1/2$) and
+eliminates the major one,
+\begin{equation}
+  x_{M,i} \;=\; \frac{z_i - \beta_m\,x_{m,i}}{1-\beta_m},
+  \qquad
+  f_i = \ln(x_i\gamma_i)_M - \ln(x_i\gamma_i)_m = 0,
+  \qquad
+  \sum_i x_{m,i} - 1 = 0 .
+\end{equation}
+Eliminating the minor liquid instead divides by $\beta_m$:
+$\partial x_{m,i}/\partial x_{M,i} = -(1-\beta_m)/\beta_m$, so near a binodal
+the Jacobian is nearly singular and a finite-difference Newton stalls.
+Witness \code{vlle09\_ll\_organic\_binodal\_witness} (water / ethanol /
+benzene $0.0054/0.02/0.9746$, the three catalogue NRTL pairs,
+$\beta_m = 3.59\times10^{-5}$): condition number $8.5\times10^{7}$ and a
+refusal with the minor liquid eliminated, $389$ and two iterations to
+$10^{-15}$ with the major one eliminated (the same numbers from an independent
+numpy Newton).  Validity: the choice changes the conditioning, not the
+equations; both forms have the same roots.  Source:
+\code{llSplit::polishEqualActivity},
+\code{src/unitOperations/flash/LiquidLiquidSplit.H}.
 
 \subsection*{Beyond two liquids: VLLE (delivered)}
 
@@ -24442,7 +25080,7 @@ accident.
 
 \begin{whatyoulllearn}
 The simulator's column model: stage-by-stage equilibrium, CMO
-(constant molar overflow), bubble-point inner loop, $K$-value outer
+(constant molar overflow, no stage energy balance; the rigorous MESH is \code{fullMESH}), bubble-point inner loop, $K$-value outer
 loop. Robust on ideal systems; struggles near azeotropes.
 \end{whatyoulllearn}
 
@@ -24634,6 +25272,133 @@ balances, normalised by the feed they telescope to.
 The simulator's implementation is in
 \file{src/unitOperations/distillation/DistillationColumn.cpp}.
 
+\paragraph{The analytic MESH Jacobian.}\label{sec:meshAnalyticJacobian}
+In the constant-molar-overflow simultaneous MESH the only thermodynamic
+quantity in the residual is the stage K-value, $y_{ji}=K_{ji}(T_j,x_j)x_{ji}$.
+Where the package is gamma--phi with a composition-independent vapour and
+every component volatile, $K_{ji}=\gamma_{ji}(T_j,x_j)\,R_{ji}(T_j,P)$, so
+with the carried unknowns $u_m=x_m$ ($m<n$) and $x_n=1-\sum x_m$
+\begin{equation}
+ \frac{\partial y_i}{\partial x_m}=K_i\,(\delta_{im}-\delta_{in})
+ +y_i\,(M_{im}-M_{in}),\qquad
+ \frac{\partial y_i}{\partial T}=y_i\Bigl(\frac{\partial\ln\gamma_i}{\partial T}
+ +\frac{\mathrm d\ln R_i}{\mathrm dT}\Bigr),
+ \label{eq:mesh-dy}
+\end{equation}
+with $M$ and $\partial\ln\gamma/\partial T$ from the activity model
+(\S\ref{sec:nrtlDerivatives}).  With an ideal vapour and no saturated-vapour
+or Poynting factor, $R_i=\Psat_i(T)/P$ and $\mathrm d\ln R_i/\mathrm dT$ is
+the closed derivative of the record's own vapour-pressure form
+(\S\ref{sec:psatDerivatives}); with a real vapour, where $\phi$ and the
+reference factor also move with $T$, it is a forward difference of the
+temperature factor alone (no activity model inside), and the run says which.
+The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
+the constant-molar-overflow flows as coefficients, so the three block bands of
+the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+columns with a Murphree efficiency below one, Henry solutes, associating or
+equation-of-state vapours and models without analytic derivatives keep the
+coloured finite differences, announced.  NRTL and UNIQUAC differentiate
+themselves; the full MESH (\code{model fullMESH}) has no analytic Jacobian and
+differences every row, a split stage's enthalpy row included.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
+everywhere (for comparison), \code{jacobian analytic;} refuses where the
+analytic path does not apply.  The first iteration still builds the dense
+finite-difference Jacobian and prints the largest departure of the analytic
+bands from it.
+
+\paragraph{The equilibrium row's composition term in closed form.}\label{sec:reactive-lnq-closed-form}
+A reactive column with an equilibrium reaction carries, per reactive stage $j$,
+the row
+\[
+  g_j \;=\; \sum_i \nu_i \ln\!\bigl(\gamma_i x_{j,i}\bigr) \;-\; \ln K_a(T_j)
+        \;-\; (1-s)\,\Delta_j ,
+\]
+with $s$ the continuation parameter and $\Delta_j$ the seed's own offset.  Its
+Jacobian stays on finite differences (previous paragraph) with one exception:
+the explicit composition term $\sum_i \nu_i \ln x_{j,i}$ is differentiated in
+closed form.  With the last fraction eliminated, $x_{j,n} = 1 - \sum_{i<n}
+x_{j,i}$,
+\[
+  \frac{\partial}{\partial x_{j,i}} \sum_m \nu_m \ln x_{j,m}
+  \;=\; \frac{\nu_i}{x_{j,i}} \;-\; \frac{\nu_n}{x_{j,n}}, \qquad i < n .
+\]
+The solver differences the row \emph{without} that term, $\sum_i \nu_i \ln
+\gamma_i - \ln K_a(T_j) - (1-s)\Delta_j$, and adds the expression above to
+the entries of the row against the carried fractions of its own stage; every
+other row, $\partial \ln\gamma/\partial x$ and $\mathrm{d}\ln K_a/\mathrm{d}T$
+are finite differences as before.  The reason is a matter of scale, not of
+cost.  Where the limiting reactant is exhausted on a reactive stage
+($x = 10^{-9}$ to $10^{-11}$) the entry $\nu_i/x_{j,i}$ is $10^{8}$ to
+$5\times10^{10}$, and no single step resolves it together with the $O(1)$
+entries of the same column: a one-sided step of $\sqrt{\varepsilon}\times 0.1
+= 1.5\times10^{-9}$ is seventy times a fraction of $2\times10^{-11}$ and returns
+the slope of a secant, wrong by a factor of 2 to 17, while a step small
+enough for the trace entry is below round-off for the others.  With the
+wrong entry the Newton step does not reduce $\lVert F\rVert$ at any length and the
+solve stalls until the $K_a$ continuation halves its step.  The split is exact:
+$\ln(\gamma x) = \ln\gamma + \ln x$, and what remains to be differenced is
+smooth at a trace fraction.  A fraction at or below zero (possible only in
+the unboxed first phase) keeps its clamped logarithm inside the differenced
+part and contributes no closed-form entry.  The term applies to both
+\code{model simultaneous} and \code{model fullMESH}, not to a kinetic
+reaction (no equilibrium row) nor to the two-liquid padded system;
+\code{solverDict \{ jacobian fd; \}} differences this term too, for
+comparison.  Implemented in \code{DistillationColumn.cpp}
+(\code{lnQClosedForm}) through \code{NDOptions::fdResidual} and
+\code{closedFormJacobian} of the Newton solver.
+
+\paragraph{Two liquids on a stage and the decanter, in the analytic Jacobian.}\label{sec:meshAnalyticJacobianTwoLiquids}
+A stage of the split set (\code{liquidPhases two;}) carries, beside $x$ and
+$T$, the explicit unknowns $x^{II}_1,\dots,x^{II}_{n-1}$ and $\beta$; its
+vapour is in equilibrium with liquid~I, which is the lever identity
+$x^{I}=(x-\beta x^{II})/(1-\beta)$.  Every unknown of the block therefore
+moves $x^{I}$ along a direction $d$ on the simplex ($\sum_k d_k=0$):
+\begin{equation}
+ d^{(x_m)}=\frac{e_m-e_n}{1-\beta},\qquad
+ d^{(x^{II}_m)}=-\frac{\beta\,(e_m-e_n)}{1-\beta},\qquad
+ d^{(\beta)}=\frac{x^{I}-x^{II}}{1-\beta},
+ \label{eq:mesh-split-directions}
+\end{equation}
+and, with $M=N\,\partial\ln\gamma/\partial n$ evaluated at $x^{I}$,
+\begin{equation}
+ \mathrm dy_i=K_i\,d_i+y_i\sum_k M_{ik}d_k ,
+ \label{eq:mesh-split-dy}
+\end{equation}
+which replaces the first of \eqref{eq:mesh-dy}; the temperature derivative is
+unchanged.  The $n$ equal-activity rows
+$\ln(\gamma^{I}_ix^{I}_i)-\ln(\gamma^{II}_ix^{II}_i)$ have the derivative
+$d_i/x^{I}_i+\sum_kM^{I}_{ik}d_k$ along the direction of liquid~I, minus the
+same expression of liquid~II along its own direction ($e_m-e_n$ for
+$x^{II}_m$), and
+$\partial\ln\gamma^{I}_i/\partial T-\partial\ln\gamma^{II}_i/\partial T$
+in $T$.  A padded stage outside the set carries the identity rows
+($x^{II}_i-x_i$, $\beta$), whose derivatives are $\pm1$.
+
+The decanter's unknowns $(R,w,x_{\mathrm{org}},x_{\mathrm{aq}})$ ride at the
+tail.  $R$ shifts every stage's liquid and vapour traffic by $(R-R_0)D$, so
+its column has an entry in every component row (the balance's own
+compositions times $D$); the reflux composition enters stage~1's rows; the
+lever rows $y_{1,i}-w\,x_{\mathrm{org},i}-(1-w)\,x_{\mathrm{aq},i}$ read
+stage~1's block through $\partial y_1$; the layers' equal-activity rows are
+differentiated at the decanter temperature as above.  The tail couples to
+every stage, so this Jacobian is assembled dense and solved dense; a padded
+column without a decanter hands its three bands to the block solver.  The
+continuation weight of the decanter's homotopy and its frozen rows are
+differentiated as written, and under the pseudo-transient march the time
+weights are added on the diagonal of the analytic Jacobian.  The first
+iteration measures the assembled matrix against the dense finite-difference
+one and the run prints the largest departure (measured: $1.9\times10^{-7}$ on
+\file{column29b}, $1.7\times10^{-7}$ on \file{column26}, $1.4\times10^{-7}$
+on a column with seven split stages under a decanter;
+\code{check\_column\_analytic\_jacobian} holds them below $10^{-5}$ and
+shows that one planted wrong term is seen).  What it buys is the Newton's own
+work, a small part of such a run, which the seeds, the liquid--liquid flashes
+and the stability tests dominate: counted in instructions over the whole run,
+\file{column29b} goes from 3.355 to 3.288 thousand million and
+\file{column26} from 5.450 to 5.430, with the same Newton iterations ($9+3$
+and $6$) and the same answer (largest difference in a published number
+$6\times10^{-12}$).
+
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]
 \centering
@@ -24751,6 +25516,13 @@ from 0.884 to 0.095).  Which components are the keys is decided in this order.
 Both solver paths (Wang--Henke and the simultaneous MESH) use this one rule
 (\texttt{publishKeyKpis}, \texttt{DistillationColumn.cpp}).
 
+\paragraph{The boil-up.}  Beside the reboiler duty the column publishes the
+vapour leaving the reboiler stage, \texttt{V\_boilup\_kmol\_h}
+($V_N$, read from the solved stage traffic and not derived from the duty and
+a latent heat), and the boil-up ratio \texttt{boilupRatio} $=V_N/B$, on the
+Wang--Henke and the simultaneous and full-MESH paths.  Under the constant-molal
+models $V_N$ is the stripping-section vapour $V'$.
+
 \subsection{When this method struggles}
 
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
@@ -24773,6 +25545,10 @@ per-stage energy balances of Naphtali-Sandholm \cite{NS}, seeded from
 the converged CMO profile and validated in
 \file{column07\_naphtaliSandholm} against the original 1971 paper's
 Problem~2.
+When the column has no distillate, extent, decanter or Murphree unknown, the
+full-MESH Jacobian is exactly block-tridiagonal; the solver verifies this on
+the first iteration, builds the Jacobian by three-colour finite differences
+and keeps the dense linear solve (the run announces it).
 
 \begin{tutoriallink}
 \file{tutorials/steady/distillation/column01\_benzene\_toluene} --- the ideal case, converges
@@ -34884,6 +35660,12 @@ whole curve, its cost optimum and the shortcut beside it.
 \section{Rigorous distillation by simultaneous MESH
 Newton}\label{ch:mesh}
 
+\noindent\emph{How to use these columns} (choosing the model, well-posed
+specifications, the seed ladder, two liquids and the decanter, real trays,
+designing an azeotropic column, reading a failure, seven worked cases) is
+the User Guide's section \emph{Rigorous (MESH) distillation in practice}
+(\theorydest{sec:column-practice}); this chapter derives the equations.
+
 \begin{whatyoulllearn}
 The \emph{ladder} of column models --- bubble-point Wang--Henke, the
 constant-molal-overflow simultaneous Newton, and the full energy-balance
@@ -35382,6 +36164,244 @@ letter it prints there is the \emph{right} one is a judgement the owner of that
 plant makes.  A column that converges prints nothing of this.
 \end{pitfall}
 
+\subsection{When a stage liquid would split: the tangent-plane test on every stage}\label{sec:column-liquid-stability}
+
+Every column model of this chapter solves vapour and \emph{one} liquid on each
+stage.  A stage whose liquid lies inside a miscibility gap is then published as
+one liquid: its K-values, its temperature and the duties that follow are those
+of a liquid that cannot exist, and nothing in the converged balances shows it.
+After the model converges, the column therefore tests the liquid of every stage
+of the published profile with the Michelsen tangent-plane distance of the
+liquid--liquid flash (the same code, \texttt{solver::michelsenTPD}, and the same
+threshold):
+\begin{equation}
+  \mathrm{tm}(\mathbf{y}) = 1 + \sum_i Y_i\left(\ln Y_i + \ln\gamma_i(\mathbf{y}) - \ln x_i - \ln\gamma_i(\mathbf{x}) - 1\right),
+  \qquad \mathbf{y} = \mathbf{Y}\Big/\textstyle\sum Y_i ,
+  \label{eq:column-tpd}
+\end{equation}
+minimised over trial liquids $\mathbf{y}$ by successive substitution from
+several starts: each pure component, each binary mid-point
+($x_i = x_j = 1/2$), the neighbouring stages' liquids, and the trial liquid of any
+stage already found unstable.  The result is
+$\mathrm{tm}_{\min} < 0$ when a second liquid of composition $\mathbf{y}$
+lowers the Gibbs energy of the stage.
+
+\begin{itemize}
+\item $\mathrm{tm}_{\min} < -10^{-3}$: the run is \emph{not converged} (exit 1).
+  The message names the stage, $T$, $P$, $\mathbf{x}$, the trial liquid and
+  $\mathrm{tm}$, and the remedy: a column carrying two liquids on a stage is not
+  built yet, and a condensate that splits belongs in the overhead decanter
+  (section~\ref{sec:column-decanter}).
+\item $-10^{-3} \le \mathrm{tm}_{\min} < 0$: a printed advisory (a stage at the
+  edge of a gap); the run stands.
+\item otherwise the stage is stable and nothing changes.  Values within
+  $10^{-10}$ of zero are roundoff of the trivial solution and are published as $0$.
+\end{itemize}
+The profile gains a column \texttt{tpd} ($\mathrm{tm}_{\min}$ per stage) and the
+KPIs \texttt{tpdMin}, \texttt{tpdMinStage}, \texttt{stagesUnstable} and
+\texttt{tpdTested}.  The test is announced as \emph{not tested}, once per
+column and counted (\texttt{tpdTested} $=0$), where it cannot be run: a package
+with reactive equilibrium, a package whose liquid has no activity model, and the
+packed and rate-based models, whose profile carries no stage compositions.
+
+\begin{pitfall}
+The test is a search by starts, not a proof of stability: a column that passes
+has had no $\mathrm{tm} < 0$ found, not none proved absent.  It judges the
+\emph{activity model} of the package: a model fitted to vapour--liquid data
+alone may predict a gap that does not exist, and one that misses a real gap
+passes.  Witness of a real gap: \texttt{column29\_refused\_two\_liquids}
+(water + 1-butanol).  Witness of an invented one:
+\texttt{column20\_mtbe\_kinetic\_mesh} on the original UNIFAC was refused on
+stages 10--14 (stage~10, 325.22~K, 7~bar, $\mathrm{tm} = -0.0164$, trial liquid
+0.706 methanol), yet the measured methanol + $n$-pentane gap is already
+closing at 283~K (pentane in the methanol-rich liquid 25.81 to 31.25~mol\,\%
+from 278 to 283~K, the table's last row; Kiser et al., 1961), and the original
+UNIFAC keeps it open to 365~K.  No methanol + C$_4$ liquid--liquid measurement
+was found; that a C$_4$ liquid at 325~K is one liquid is inferred from the
+pentane data, not read.  The case now declares
+modified UNIFAC (Dortmund), under which every stage tests stable.  When the
+test refuses a column, compare the model's binary gaps with measured
+solubilities before declaring two liquids.
+Tangent-plane stability per stage follows Michelsen (1982) and its use in
+column calculations (Cairns and Furzer, 1990; Higler et al., 2004).
+\end{pitfall}
+
+\subsection{The overhead decanter: a condensate that splits into two liquids}\label{sec:column-decanter}
+
+A heteroazeotropic overhead (water with 1-butanol, with a higher alcohol or an
+ester) condenses into two liquids.  A total condenser that returns it as one
+liquid is refused by the tangent-plane test of
+section~\ref{sec:column-liquid-stability} applied to the condensate; the remedy
+that is built is the decanter,
+\begin{verbatim}
+condenser { type decanter; T 313.15 K; reflux organic; }   // or aqueous; specify distillateRate only
+\end{verbatim}
+for \texttt{model simultaneous;} and \texttt{model fullMESH;} with
+\texttt{distillateRate} as the only rate specification.  The package declares two
+named liquid phases and a vapour (\texttt{formulation gammaGamma}).
+
+\paragraph{Equations as implemented.}  The condensate is the vapour leaving
+stage~1, of normalised composition $\mathbf{y}_1$ and flow $C=(R+1)D$.  It is
+cooled to the decanter temperature $T_d$ at the column-top pressure and split by
+the liquid--liquid flash's own kernel (Michelsen decision, Gibbs minimisation,
+equal-activity Newton polish; one home, not a copy):
+\begin{equation}
+  \ln\!\left(\gamma_i^{\mathrm{I}}x_i^{\mathrm{I}}\right)=\ln\!\left(\gamma_i^{\mathrm{II}}x_i^{\mathrm{II}}\right),\qquad
+  \mathbf{y}_1=(1-\beta)\,\mathbf{x}^{\mathrm{I}}+\beta\,\mathbf{x}^{\mathrm{II}} .
+  \label{eq:column-decanter-split}
+\end{equation}
+The aqueous liquid is the one richer in the component named \texttt{water}.  The
+\emph{whole} chosen layer is the reflux and the \emph{whole} other layer the
+distillate, so the decanter fixes the reflux: $L_r=C\,w_{\mathrm{ch}}$, $D=C\,w_{\mathrm{oth}}$,
+\begin{equation}
+  R=\frac{L_r}{D}=\frac{w_{\mathrm{ch}}}{w_{\mathrm{oth}}},\qquad \mathbf{x}_R=\mathbf{x}^{\mathrm{ch}},\qquad \mathbf{x}_D=\mathbf{x}^{\mathrm{oth}} ,
+\end{equation}
+$R$ is a result (a \texttt{refluxRatio} beside a decanter is refused).  Since C538~B4b it is found \emph{inside} the column's Newton, not by an outer
+loop: the decanter adds $2n$ unknowns to the stage unknowns, $[\,R,\;w,\;x^{\mathrm{org}}_{1..n-1},\;
+x^{\mathrm{aq}}_{1..n-1}\,]$ ($w$ the organic mole fraction of the condensate), and $2n$ rows:
+the $n$ iso-activity rows of equation~\eqref{eq:column-decanter-split}
+($\ln\gamma_i^{\mathrm{org}}x_i^{\mathrm{org}}-\ln\gamma_i^{\mathrm{aq}}x_i^{\mathrm{aq}}=0$, the same liquid-phase
+\texttt{activityCoefficients} the flash's equal-activity polish uses), $n-1$ lever rows
+$y_{1,i}-w\,x^{\mathrm{org}}_i-(1-w)\,x^{\mathrm{aq}}_i=0$, and the reflux row
+$R\,(1-w)-w=0$ (organic reflux) or $R\,w-(1-w)=0$ (aqueous).  With $R$ an unknown the constant-molal
+traffic moves with it ($L_j$, $V_j$ shift by $(R-R_{\mathrm{seed}})D$), and the top-tray row below uses the
+refluxed layer.  A condensate that is one liquid has only the trivial solution
+$\mathbf{x}^{\mathrm{org}}=\mathbf{x}^{\mathrm{aq}}$ of these rows, so the Newton is started on the heterogeneous branch:
+the heteroazeotropic vapour from a three-phase (or edge-of-the-two-liquid-region) flash scan
+of a few overall compositions, split at $T_d$ for the layers and $R_{\mathrm{seed}}=w/(1-w)$, and the
+rectifying stages seeded benzene-rich (the refluxed layer blends linearly to the feed stage).  If the first Newton does not converge, an
+announced, counted continuation weight $s$ blends every decanter row toward a held decanter
+(layers and $R$ frozen, $s=0$ the plain total-condenser column) and the reflux composition from the
+condensate to the layer; the printed run says how many rungs and iterations it took.  Under the
+full MESH the same $2n$ unknowns ride at the tail of its unknown vector, started from the
+converged constant-molal solution.
+The top-tray balance becomes
+$L_1x_{1,i}+(R{+}1)D\,y_{1,i}-R D\,x_{R,i}-V_2y_{2,i}=0$ (the old row plus
+$RD\,(y_{1,i}-x_{R,i})$, zero when $\mathbf{x}_R=\mathbf{y}_1$), and under the full MESH
+the tray-1 energy row takes the reflux enthalpy $h^L(\mathbf{x}_R,T_d)$.  The condenser
+duty is $-(V_{\mathrm{top}}h^V(\mathbf{y}_1)-L_rh^L(\mathbf{x}_R,T_d)-Dh^L(\mathbf{x}_D,T_d))$, so it
+includes the subcooling to $T_d$.  A condensate that is one liquid at $T_d$ behaves as a
+total condenser (announced).  The run prints the decanter block: $T_d$, $P$, both
+liquids and their fractions, which liquid refluxes, the surplus of it that leaves with the
+distillate, and the closure $\max_i|\ln(\gamma x)^{\mathrm{I}}_i-\ln(\gamma x)^{\mathrm{II}}_i|$
+(KPI \texttt{decanterLLclosure}).
+
+\paragraph{The other layer split: a share returned, or its product fixed.}\label{sec:column-decanter-split-policy}
+Plants seldom send a whole layer away: the entrainer-rich layer is refluxed in full, part of
+the other layer is returned too, and that recycle is often warmed.  A block named after the
+layer that is \emph{not} refluxed whole declares it:
+\begin{verbatim}
+condenser { type decanter; T 313.15 K; reflux organic;
+            aqueous { reflux 0.30;  returnT 353.15 K; } }   // or: aqueous { product 28 kmol/h; }
+\end{verbatim}
+Write $w_w$ for the fraction of the condensate $C=(R+1)D$ that is the whole layer and
+$w_s=1-w_w$ for the split layer.  Each form replaces exactly one row of the $2n$ decanter rows,
+the reflux-ratio row, and nothing else:
+\begin{align}
+  \text{default (whole other layer leaves):}\quad & R\,w_s-w_w=0, \nonumber\\
+  \texttt{reflux }f:\quad & R\,(1-f)\,w_s-(w_w+f\,w_s)=0, \label{eq:column-decanter-policy}\\
+  \texttt{product}:\quad & R-R_{\mathrm{declared}}=0. \nonumber
+\end{align}
+With \texttt{product} the layer's product is the column's distillate $D$; the returned share,
+$f=1-D/(C\,w_s)$, becomes a result, and the degree of freedom it opens is closed by
+\texttt{refluxRatio}, which the default refuses.  The reflux is two liquids returned side by
+side: with $a_w$ the share of the reflux that is the whole layer ($a_w=w_w/(w_w+f\,w_s)$, or
+$w_w(R+1)/R$ under \texttt{product}),
+\begin{equation}
+  x^{R}_i=a_w\,x^{w}_i+(1-a_w)\,x^{s}_i,\qquad
+  H^{R}=R\,D\,\bigl[a_w\,h^L(x^{w},T_w)+(1-a_w)\,h^L(x^{s},T_s)\bigr],
+  \label{eq:column-decanter-policy-reflux}
+\end{equation}
+each layer priced as itself at its own return temperature ($T_w$, $T_s$; the decanter
+temperature unless \texttt{returnT} is declared), never as one liquid of the mixed composition,
+which lies inside the gap.  The heat that warms the returns from $T_d$ is a duty of its own,
+\texttt{Q\_refluxHeater\_kW}, beside the condenser's and the reboiler's.  A product larger
+than the layer ($a_w>1$, that is $R<w_w/w_s$, the lever ratio) cannot be supplied and is refused
+by name; so are \texttt{product} without \texttt{refluxRatio}, a share of 1, and a
+\texttt{returnT} below $T_d$.  The policy's row is not in the analytic Jacobian
+(\S\ref{sec:meshAnalyticJacobianTwoLiquids}): the run announces coloured finite differences.
+Validity: one equilibrium split at $T_d$; the product is a molar flow.  Witness:
+\texttt{column26b\_butanol\_water\_decanter\_split} (30\,\% of the water layer returned at
+353.15\,K: $R$ 1.4261 against 1.2862, the reboiler duty of the overall balance equal to the one
+read on the reboiler's own envelope).
+
+\paragraph{The decanter on its own property variant.}\label{sec:column-decanter-thermo}
+A pair fitted to bubble points serves the hot stages; a pair regressed on tie lines serves the
+decanter at $T_d$; one set seldom serves both.  The decanter may therefore name a variant of the
+case's property dictionary, \texttt{condenser \{ type decanter; ...; thermo <variant>; \}}, with
+the grammar a unit uses for its own (\texttt{variants \{ \}} of \texttt{thermoPhysPropDict}).
+The variant decides the liquid--liquid split and nothing else.  With superscript $d$ for the
+variant's activity model, the equal-activity rows of the decanter (and its seed, its printed
+closure, and the tangent-plane test of the distillate) become
+\begin{equation}
+  \ln\bigl(\gamma^{d}_i(x^{w},T_d)\,x^{w}_i\bigr)-\ln\bigl(\gamma^{d}_i(x^{s},T_d)\,x^{s}_i\bigr)=0,
+  \label{eq:column-decanter-thermo}
+\end{equation}
+while the lever rows, the reflux-ratio row, every stage's $K_i$ and \emph{every} enthalpy,
+$h^L(x^{w},T_w)$ and $h^L(x^{s},T_s)$ of Eq.~\eqref{eq:column-decanter-policy-reflux} and the
+distillate's included, stay on the column's own package.  The analytic Jacobian takes
+$\partial\ln\gamma^{d}/\partial x$ from the variant's model for those rows.  Because no stream
+is priced on the variant, there is no model boundary and no enthalpy step: the condenser duty
+and the reboiler's envelope close on one surface.  This is held by construction, not by comparing
+the two packages: the variant's package reaches the column through one door
+(\texttt{UnitOperation::setCompanion}) and is kept behind a handle that only the decanter's
+split opens.  The variant must list the column's components in the same order (refused by name
+otherwise); a \texttt{thermo} key in a condenser that is not a decanter, or in a sub-block of a
+unit that reads none, is refused by name.  Validity and limit: the distillate is one liquid in
+the variant's world and is published on the column's surface; the column's own model is not
+asked whether it would split it again, and the run says so.  Witness:
+\texttt{column26c\_butanol\_water\_decanter\_thermo} (stages on a UNIQUAC pair, decanter on an
+NRTL pair regressed on tie lines: $R$ 1.2823 against 1.2862, distillate water 0.98227 against
+0.98256, reboiler 899.28\,kW on the overall balance and on its own envelope).  Source: the
+engine's own construction; no published target.  The same two zones on a ternary:
+\texttt{column28\_young\_benzene\_dehydration} runs its stages on the set \code{hotVLE}
+(Section~\ref{sec:pairs-benzene-hot}) and its decanter at 298.15\,K on the variant that holds
+the 25\,$^\circ$C tie-line set \code{ternaryEWB} with its ternary terms
+(Section~\ref{sec:pairs-benzene-joint}); the practice of two parameter sets, one fitted to
+liquid--liquid data at 298.15\,K and one to $p(x,T)$ data at 333.1\,K, is that of
+M\"uller and Marquardt, \emph{Ind.\ Eng.\ Chem.\ Res.}\ 36 (1997) 5410, Tables 3 and 4.
+
+\begin{pitfall}
+The distillate is the other layer itself, one liquid at the binodal; the engine
+tangent-plane tests every published liquid, the distillate included, and refuses a column that
+would publish two liquids as one.  A share of each layer refluxed
+(\texttt{reflux ( fOrg fAq )}) would leave a two-liquid distillate and is refused.  A condensate
+that is one liquid at $T_d$ is refused (nothing to decant).  A split of the \emph{stage}
+liquids, a decanter on a partial condenser, and Wang--Henke or rate-based columns are not
+built.  Measured (C538~B4b, then C538 Young): Young's ethanol dehydration with benzene was first tried
+at specifications that no column can meet (see the design paragraph below) and did not converge from
+any start; designed by the balances below and run on a privately fitted pair set it converges, from a
+declared profile in a few Newton iterations and from the default start through retry rung~3
+(\S\ref{sec:column-pseudo-transient}), every stage one liquid by the tangent-plane test.  No
+ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and the public extended-NRTL set of ethanol + water + benzene (\S\ref{sec:pairs-benzene-joint}) has not yet been run in a column.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
+checks only: the closure above, the lever rule recomputed from the published full-precision
+KPIs, mass, element and energy balances.
+\end{pitfall}
+
+\paragraph{Designing a dehydrating column with a whole-layer reflux (C538 Young).}
+With the whole organic layer refluxed the distillate \emph{is} the aqueous layer, and three balances
+fix the specifications before any Newton runs.  (i)~$D$ carries essentially all the feed water,
+$D\,x^{\mathrm{aq}}_{w}\approx F z_w$: a larger \texttt{distillateRate} only sends more alcohol out with
+the water, a smaller one leaves water in the product.  (ii)~The lever rule gives the organic fraction of
+the condensate, $w=1-D/V_{\mathrm{top}}$, so $R=w/(1-w)$ follows from the boil-up; the overhead is the
+heteroazeotrope only at the smallest vapour rate, and above it the overhead is drier, close to the
+organic branch of the binodal at $T_d$, and $R$ is large and sensitive.  (iii)~The entrainer make-up
+equals its losses, $D\,x^{\mathrm{aq}}_{e}+B\,x_{B,e}$: more than the aqueous layer carries leaves in the
+product, less empties the column of entrainer and the stripping section falls back onto the binary
+azeotrope (the make-up is an inventory control, not a free feed).  Water leaves the alcohol only on
+stages where the entrainer lifts its volatility above the stripping section's $L/V$, so such a column
+needs a boil-up well above the minimum (an organic reflux of several times the feed), an entrainer
+front that reaches the lower stages, and the feed a few stages below the top; at the minimum vapour
+rate the same feed has no solution with a dry product, whatever the solver.  The pair set must also be
+examined \emph{at the decanter temperature}: parameters fitted to tie lines at one temperature can carry
+a spurious three-liquid region at another, where a two-liquid decanter has no unique answer and the
+Newton's decanter rows jump between two splits; decanting warm, a few kelvin under the head
+temperature, as the historical plants did, avoids it.  A declared \texttt{stageProfile} seeds the
+decanter as well: the declared top stage's own vapour is condensed at $T_d$ and, when it is two
+liquids, its layers and its lever-rule $R$ start the decanter's unknowns (announced), so the profile
+and the reflux ratio it implies enter the Newton together.
+
 \subsection{A starting profile from the package's own equilibrium, and the retry that uses it}\label{sec:column-thermo-seed}
 
 The stage Newton of the previous subsections needs a starting profile, and
@@ -35402,8 +36422,16 @@ situations and in no other:
   constant-molal-overflow Newton (both phases of a reactive column); for
   \code{model fullMESH} it retries the full MESH from the profile's
   $T_j,x_{ji}$ together with the constant-molal flows $V_j,L_j$.  The verdict
-  is that model's own residual: a retry never replaces the model.  When it
-  too fails, the \emph{first} attempt's iterate is kept \emph{whichever of the
+  is that model's own residual: a retry never replaces the model.  Under
+  \code{fullMESH} the constant-molal-overflow phase that \emph{seeds} the full
+  MESH climbs the same announced ladder as a \code{simultaneous} column
+  (default seed, this profile, pseudo-transient rungs 2 and 3, see
+  \S\ref{sec:column-pseudo-transient}), so that the full MESH starts from a
+  converged profile and never from an unconverged iterate on the wrong branch
+  (column30: toluene/hexadecane at $D=51$, where the unconverged seed is 160~K
+  off on stages 2--17 and the full MESH stalls at $|F|=0.16$; with the ladder
+  it converges in 5 iterations).  A reactive \code{fullMESH} column keeps its own
+  phases.  When it too fails, the \emph{first} attempt's iterate is kept \emph{whichever of the
   two ended lower}, because the diagnosis is about the run the default seed
   produced; the diagnosis reads only that run's evidence (its refused trials and
   advisories, not the retry's), restores the state that run left, and says a
@@ -35420,6 +36448,37 @@ situations and in no other:
   \code{operation} block starts the first attempt from the profile.  A
   \code{stageProfile} the case declares always wins, over the retry too.
 \end{enumerate}
+
+\paragraph{Inside a recycle: the warm start from the previous pass.}\label{par:column-recycle-warm-start}
+A flowsheet with a tear solves each column once per recycle pass, and between
+two passes the column's feed moves a little.  Starting every pass from the
+crude seed repeats, on every pass, whatever the first pass needed: on a column
+whose default seed fails and is rescued by the retry above, the failed Newton
+(with its Levenberg--Marquardt steps) and the retry are paid again each time.
+From the second pass on, the column therefore starts from \emph{its own
+converged profile of the previous pass} ($T_j$, $x_{ji}$ of every stage), which
+the flowsheet holds and hands to the unit; the unit itself keeps nothing
+between passes.  The rules:
+\begin{itemize}
+\item It is a \emph{start}, never an answer: the same equations are solved to
+  the same tolerance, and the verdict is the model's own residual.
+\item If the Newton from the warm start does not converge within 40
+  iterations (a start that is near needs a handful), that is announced
+  and the pass is solved again exactly as it always was: the default seed
+  first, then every rung of the ladder above, each with its own announcement.
+\item A \code{stageProfile} the case declares wins over the warm start, on
+  every pass.  Reactive columns and columns with a decanter are not
+  warm-started (their extra unknowns are not in the stage profile).  A
+  flowsheet without a tear solves each column once and is unaffected.
+\item It is announced once per column per run, in the log
+  (``\code{[seed] warm start from the previous recycle pass}'') and as an
+  advisory naming the unit.
+\end{itemize}
+What moves in the output is the \emph{path}, not the answer: the iteration
+count and the convergence history of the published pass are those of a Newton
+started near its solution, and \code{retryHistoryStartsAt} is absent when the
+published pass needed no retry.  The first pass has no previous profile and
+runs the ladder as before.
 
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
@@ -35481,6 +36540,168 @@ because a key that was asked for is never silently ignored.  The Wang--Henke
 method has no Newton and no retry.  The profile is a heuristic of this code, not a
 published correlation: Fenske's equation and Gilliland's correlation are the
 sources of the \emph{form}, and the factor $1/2$ is a judgement.
+
+\subsection{Pseudo-transient continuation: marching the column to its steady state}\label{sec:column-pseudo-transient}
+
+Newton's method for $F(w)=0$ converges from a start inside its basin and may
+stall outside it (column22: $|F| = 0.053$ after 80 iterations from the default
+ramp).  Pseudo-transient continuation replaces the one big step by a sequence of
+implicit \emph{relaxation} steps.  The unknowns are exactly the simultaneous
+MESH's $w=(x_{j,1..n-1},T_j)_{j}$ and $F$ is exactly its residual.  Each
+component row carries an accumulation term and the bubble-point row ($\sum y=1$)
+does not, because the temperature follows the composition instantly (an index-1
+differential-algebraic system):
+\begin{equation}\label{eq:pt-step}
+  G(w;\,w_{\mathrm{old}},\Delta\tau)\;=\;F(w)\;+\;\frac{1}{\Delta\tau}\,D\,(w-w_{\mathrm{old}})\;=\;0,
+  \qquad D_{kk}=\begin{cases}1&\text{component row}\\0&\text{bubble-point row.}\end{cases}
+\end{equation}
+\emph{The sign damps.}  A balance row is $F=\text{out}-\text{in}-\text{generation}$,
+the accumulation is $H\,\dot x=-F$, and the implicit Euler step of that equation is
+\eqref{eq:pt-step} with a plus sign.  The holdup is taken as the column's total
+feed, the row's own scale ($F$ is divided by the total feed), so $\Delta\tau$ is
+in units of that residence time and one global $\Delta\tau$ is used (no local time
+stepping).  For a linear $F=A(x-x^*)$ one step gives
+$e_{\mathrm{new}}=(I+\Delta\tau A)^{-1}e_{\mathrm{old}}$ exactly; the gate
+\code{check\_pseudo\_transient} holds this identity per component.
+Each step is solved by $n_{\mathrm{inner}}$ (default 3) Newton iterations on $G$,
+with the production box and line search of the column.  A step is
+\emph{accepted} when the steady residual $|F|_2$ falls to $0.9$ of its start,
+and \emph{rejected} otherwise ($\Delta\tau$ halved, same $w$).  After an
+accepted step the step grows by switched evolution relaxation,
+\begin{equation}\label{eq:pt-ser}
+  \Delta\tau_{m+1}=\min\!\Big(\Delta\tau_{\max},\;\Delta\tau_m\;
+  \mathrm{clamp}\big[(|F_{m-1}|/|F_m|)^{p},\,\tfrac12,\,4\big]\Big),
+\end{equation}
+$p=1$ (\code{serExponent}); the first accepted step grows by the maximum.
+
+\paragraph{Step 0: consistent temperatures.}  The march first sets every stage's
+$T_j$ to the bubble point of its seed composition.  Without it the algebraic row
+is violated by hundreds of kelvin and every step is rejected (measured on
+column22: 61 of 61).  It is accepted only if it lowers $|F|$.
+
+\paragraph{Hand-off.}  When $|F|_2\le 0.1$ (\code{handOffTol}; the measured
+basin of today's Newton on column22 is $|F|\approx 0.15$--$0.3$) the march stops
+and today's steady Newton runs from that point to the usual $10^{-9}$ tolerance.
+The published answer is that Newton's: fixed points of $G$ are those of $F$ for
+every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
+
+\paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
+and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
+case declared a \code{stageProfile}, which the retry never overrides), the march
+runs from the default seed and, if it converges, its answer is published; when
+the steady Newton stalls from that hand-off, \emph{retry rung 3} repeats the same
+march to a hand-off $10^{4}$ times tighter (\code{handOffTol}$\times10^{-4}$, at
+least 3000 steps) before the Newton runs again, announced by name: a column whose
+composition front must still travel many stages (the entrainer front of a
+heteroazeotropic dehydration, whose inventory settles slowly) is inside the default
+hand-off long before it is near its answer, and a Newton started there stalls on
+the front; (ii)
+on request, \code{pseudoTransient \{ ... \}} in the column's block of
+\code{system/solverDict} makes it the first attempt.  The block takes nine
+keys, all defaulted and all printed with ``default'' or ``declared'':
+\code{Co0} (first $\Delta\tau$, 1), \code{maxCo} ($10^{6}$), \code{growthMax} (4),
+\code{serExponent} (1), \code{nOuterCorrectors} (3), \code{maxSteps} (500),
+\code{handOffTol} (0.1), \code{acceptRatio} (0.9), \code{maxRejected} (60).
+A column that converges without it (no block) takes today's path unchanged,
+byte for byte.  Every use is announced in the log and as an advisory naming the
+rung, the steps taken, the rejections, the inner iterations, $|F|$ at the start
+and at the hand-off, and the polish.  It is wired to the non-reactive CMO
+MESH, whether it is the answer (\code{simultaneous}) or the seed of a
+\code{fullMESH} column; a reactive column refuses the block by name.
+
+\paragraph{Fall-back.}  An aid that was asked for must not turn a converging
+column into a failing one.  Newton starts from the better of the march's final
+iterate and the plain seed; and when the march does not reach the hand-off, or
+the Newton after it does not converge, the column announces ``falling back to
+the seed ladder'' and runs today's ladder from the plain seed, failing only if
+that fails too.  Measured on a 4$\times$-scaled CMO rectifier at fixed $R$ and
+$D$ (59 plain Newton iterations): the march reached $|F|=0.099$ in 32 steps and
+the Newton then stalled, so the fall-back is what converges it; the march gave
+\emph{no benefit} there.  On a designSpec run of the same column (3$\times$)
+rung~2 ran and also failed: the cause was the outer designSpec's absolute
+finite-difference step, not the column's start.
+
+\paragraph{Cost, and what it does not promise.}  Where Newton converges from the
+default seed the march is 2--30 times slower (5--140 ms against 1.5--3 ms on the
+CMO tutorials), which is why it is a rung and an opt-in, never the default.  It
+does \emph{not} select between two stable steady states, and it does not
+guarantee that an unstable one is avoided: once $\Delta\tau$ is large an implicit
+step damps even an unstable mode and the iteration \emph{is} Newton.  An
+odd number of real unstable modes cannot be removed by any positive scaling of the
+time term, so such a state is not approached while $\Delta\tau$ stays small, but
+that is a statement about the path.  The holdup is a scaling, not a start-up
+model; a real start-up needs a dynamic column.  No literature source for the
+method is cited here because none could be verified in the project's literature
+folder.
+
+\subsection{Two liquids on a stage: the split kernel and \texttt{liquidPhases two}}\label{sec:column-two-liquid-stages}
+A stage whose liquid sits inside a miscibility gap carries two liquids.  Under
+\texttt{liquidPhases two;} (\texttt{model simultaneous} and \texttt{model
+fullMESH}, non-reactive; a decanter condenser may be declared, see below) the column solves its one-liquid profile
+first, runs the Michelsen tangent-plane test on every stage (the stage-stability
+check's own search), and puts the stages with $t_m<-10^{-6}$ in the \emph{split
+set}.  The set is fixed during the solve; updating it with hysteresis is a later
+slice.  Every stage block is padded to the same size so the block-tridiagonal
+structure stays uniform.
+
+\paragraph{Equations as implemented.}  A split stage carries, beside its overall
+liquid $x$ and $T$, the explicit unknowns $x^{II}_0\ldots x^{II}_{n-2}$ and the lever fraction
+$\beta$ of liquid~II ($n$ unknowns), with liquid~I given by the lever rule,
+$x^{I}=(x-\beta x^{II})/(1-\beta)$, so that $x=(1-\beta)x^{I}+\beta x^{II}$ holds identically.
+The $n$ rows are the equal-activity law
+\begin{equation}
+  \ln\!\left(\gamma_i^{I}x_i^{I}\right)-\ln\!\left(\gamma_i^{II}x_i^{II}\right)=0,\qquad i=1\ldots n .
+\end{equation}
+Liquid~I is the one richer in the first-listed component.  A stage outside the set
+carries the identity rows $x^{II}_i-x_i=0$ and $\beta=0$.  The vapour of a split
+stage is $y_i=K_i(x^{I})x^{I}_i$ (equal activities make it the vapour of liquid~II
+too); every balance keeps the stage's overall liquid.  The seed of a split is the
+liquid-liquid flash's own answer when the package names two liquids, otherwise the
+tangent-plane test's trial composition and its mirror image through $x$; a Newton
+polish of the $n$ rows at fixed $(x,T)$ precedes the column Newton, which converges
+in a few iterations from it.  The same kernel offers an implicit stage step whose
+holdup and time step come from the caller (a steady solve passes fictitious
+holdups, a dynamic column physical ones).
+
+\paragraph{Energy.}  The liquid enthalpy of a split stage is
+$h_L=(1-\beta)h(x^{I})+\beta h(x^{II})$; the heat of demixing is inside it.  Under
+the full MESH the stage energy rows use this price and a named closure,
+\texttt{stageEnergyTwoLiquid\_kW}, re-reads those rows from the published profile.  Under the
+constant-molal-overflow model there is no stage energy row; the demixing heat is
+published as \texttt{demixingHeat\_kW}.
+
+\paragraph{Validity and limits.}  The reboiler and the stage above it may not split
+(the reboiler envelope is priced for one liquid); a split top stage under a total
+condenser leaves a two-liquid condensate, which stays refused (use a partial condenser
+or the decanter).  A heteroazeotropic column puts every split stage on the three-phase
+invariant: all share $T$ and the vapour composition.  Logic gates: three-phase fugacity
+equality, $0<\beta<1$ on split stages and $0$ elsewhere, every published liquid
+tangent-plane stable, and a stable-everywhere column unchanged by the key.
+Witness: \texttt{column29b\_two\_liquid\_stages}.
+
+\paragraph{With a decanter, and when the Newton fails (C538 P3c).}  \texttt{liquidPhases two;}
+now sits beside \texttt{condenser \{ type decanter; \}}.  The padded stage blocks come first
+and the decanter's unknowns and rows (the reflux ratio, the organic fraction, the two layers,
+Section~\ref{sec:column-decanter}) ride at the tail of the same Newton, unchanged by the padding;
+the top stage's vapour is priced at liquid~I and the refluxed layer enters it, so the condensate's
+two liquids remain the decanter's business and nothing is refused.  When the plain Newton on the
+padded system does not converge it is retried by a pseudo-transient march on that same system
+(announced): the accumulation term acts on the overall stage liquid $x$ only, with the stage
+holdup taken as the total feed, while the bubble-point row, the $n$ split rows ($x^{II}$, $\beta$)
+and the decanter rows are algebraic (no time term), so the two liquids are at equal activity at every
+pseudo-time and the lever rule stays an identity; the steady Newton finishes from the march.  A
+one-liquid Newton that did not converge hands its best iterate to the tangent-plane test; when that
+test flags nothing, the decanter column is restarted from its heterogeneous profile (the three-phase
+vapour as liquid on the rectifying stages, blended to the feed stage).  A split set that leaves a
+stage pinned at $\beta\in\{0,1\}$ or misses an unstable stage is re-tested and re-seeded from the last iterate
+(set update, at most twenty rounds, each announced; a re-seeded split that cannot be polished stops
+the updates, is named, and leaves the set and the liquids of the last Newton that ran as the published state), and the five largest residual rows of a
+failed solve are named.  Limits, measured: with a whole-organic-layer reflux the stage liquids of a
+butanol or benzene column are one liquid (the gap lies on the aqueous side), so the combination is
+exercised on its acceptance and its unmoved numbers (\texttt{column26}), not on a split stage;
+the ethanol--water--benzene dehydration column did not converge at its first specifications,
+which were infeasible by balance (Section~\ref{sec:column-decanter}, design paragraph); designed by those
+balances it converges with every stage one liquid, so it does not exercise a split stage either.
 
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram: putting energy inside the
@@ -35776,10 +36997,71 @@ with $y_{j+1}$ taken from the \emph{previous} outer pass.  Every equation in the
 tridiagonal sweep is untouched: $y_j = K^{\mathrm{eff}}_j x_j$ as before.  The lag
 vanishes at convergence, where $y^{\mathrm{old}} = y$, so the converged profile
 satisfies Eq.~\eqref{eq:murphree} exactly.  The outer loop pays for the coupling,
-and it is visible in the iteration count.  The simultaneous MESH method has no
-outer pass to lag against --- there the relation would have to enter the residual
-and the Jacobian --- so it \emph{refuses} the keyword rather than quietly handing
-back ideal stages.
+and it is visible in the iteration count.
+
+\subsubsection{Murphree efficiency in the MESH rows}\label{sec:murphree-mesh}
+
+The simultaneous methods (\code{model simultaneous;} and \code{model fullMESH;})
+have no outer pass to lag against, so there the relation enters the residual
+itself.  Neither Newton carries the vapour composition as an unknown: on
+equilibrium stages it is eliminated, $y_j = K_j x_j$.  With a declared
+\code{murphreeEfficiency} the elimination becomes a recursion from the reboiler
+upwards.  Stages count from the top ($j = 1$ is the top tray under a total
+condenser or a decanter, the condenser itself under a partial one; $j = N$ is
+the reboiler):
+
+\begin{equation}
+y_N = K_N x_N, \qquad
+y_j \;=\; y_{j+1} \;+\; E_{MV}\,\bigl(K_j x_j - y_{j+1}\bigr),
+\quad j = N-1, \dots, j_{\mathrm{top}},
+\label{eq:murphree-mesh}
+\end{equation}
+
+with $j_{\mathrm{top}} = 1$ under a total condenser or a decanter and
+$j_{\mathrm{top}} = 2$ under a partial condenser, whose stage~1 stays
+$y_1 = K_1 x_1$.  The reboiler and a partial condenser are equilibrium devices,
+not trays, exactly as on the bubble-point path.  Every component balance and,
+under the full MESH, every enthalpy balance then reads this $y_j$; the
+summation row stays $\sum_i y_{j,i} = 1$.  Because the vapour from below
+already sums to one, that row still gives $\sum_i K_{j,i} x_{j,i} = 1$ for
+$E_{MV} \ne 0$: \emph{the liquid leaving a real tray is at its bubble point};
+it is the vapour that is not at its dew point.
+
+\paragraph{The Jacobian.}  $y_j$ now depends on every stage below $j$, with a
+weight $(1 - E_{MV})^{k}$ on the stage $k$ trays down.  The block-tridiagonal
+structure of the equilibrium-stage rows is therefore false, and it is \emph{not
+declared}: the Newton takes the dense finite-difference Jacobian ($N n_v$
+residual evaluations per iteration instead of about $3 n_v$), and the run says
+so.  At $E_{MV} = 1$ none of this code runs and every existing case keeps its
+bytes.
+
+\paragraph{A stage with two liquids.}  On a stage of the split set
+(\code{liquidPhases two;}) the equilibrium vapour is the vapour in equilibrium
+with \emph{both} liquids: equal activities give
+$y^{*}_{j,i} = K^{I}_{j,i} x^{I}_{j,i} = K^{II}_{j,i} x^{II}_{j,i}$, so
+Eq.~\eqref{eq:murphree-mesh} with $y^{*}_j$ in place of $K_j x_j$ does not
+depend on which liquid is named.  The stage's overall (lever-rule) liquid has
+no $K$ of its own and is not used in the definition; it enters the balances
+only.  This is a modelling choice --- no measurement in the project's
+literature separates the efficiencies of the two liquids on a tray --- and the
+run prints it whenever it applies.
+
+\paragraph{What is published.}  The profile, the distillate, the vapour
+draws, the duties and the hydraulics read an effective
+$K^{\mathrm{eff}}_{j,i} = y_{j,i}/x_{j,i}$ of the converged rows, the same
+fold as Eq.~\eqref{eq:keff}; the light and heavy keys are chosen on the
+equilibrium $K$.
+
+\paragraph{Limits.}  One number for every tray and every component (a
+component-wise efficiency is not declared; in a multicomponent mixture the
+Murphree efficiencies of the components differ and may leave $[0,1]$).  The
+efficiency \emph{computed} from the tray geometry
+(Section~\ref{sec:tray-efficiency}) is on the bubble-point and total-reflux
+paths only.  A feed's vapour is not part of $y_{j+1}$: the definition is on the
+vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
+simultaneous column agrees with the bubble-point column as closely as the two
+agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
+\file{column27\_murphree\_fullMESH} is the witness under the full MESH.
 
 \subsection{Entrainment flooding: Souders--Brown and Fair}
 
@@ -38235,6 +39517,9 @@ Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
 
+\bibitem{MullerMarquardt1997} M\"uller, D., \& Marquardt, W., ``Experimental Verification of
+  Multiple Steady States in Heterogeneous Azeotropic Distillation,'' \emph{Ind.\ Eng.\ Chem.\ Res.}
+  \textbf{36}, 5410--5418 (1997), Appendix, Tables~3--4.
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.

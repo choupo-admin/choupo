@@ -1,0 +1,9 @@
+/*--- Choupo stream state.  The ethanol-water azeotrope (Doherty & Malone basis): 5.3123 kmol/h, ethanol 0.884 / water 0.116 (mole), near its bubble point. ---*/
+componentMolarFlows
+{
+    ethanol  4.6961 kmol/h;
+    water    0.6162 kmol/h;
+    benzene  0 kmol/h;
+}
+T               351.0 K;
+P               101325 Pa;

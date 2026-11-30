@@ -95,3 +95,7 @@ kpi     splitter               R_internal       13.9405247696    1e-4
 kpi     splitter               refluxSubcooling_K 26.4022648746    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 19915.0422274    1e-4
+kpi     splitter               stagesUnstable   0                1e-4
+kpi     splitter               tpdMin           0                1e-4
+kpi     splitter               tpdMinStage      1                1e-4
+kpi     splitter               tpdTested        1                1e-4

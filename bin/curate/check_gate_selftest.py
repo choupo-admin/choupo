@@ -433,6 +433,19 @@ SABOTAGES += [
 
 SOURCE_SABOTAGES = [
     {
+        "gate": "check_vlle_fallback.py",
+        "kind": "source/minor-liquid-eliminated",
+        "file": "src/unitOperations/flash/LiquidLiquidSplit.H",
+        "find": "const bool minorIsBeta = (beta0 <= 0.5);",
+        "replace": "const bool minorIsBeta = false;",
+        "why": "C553 b: the equal-activity Newton solving for liquid alpha whatever "
+               "its fraction, the other liquid taken from the balance -- the "
+               "elimination before the fix.  When the eliminated liquid is 3.6e-5 "
+               "of the feed the Jacobian's condition number is 8.5e7 and the "
+               "Newton stalls at 2e-11; arm (l) runs the binodal witness vlle09 "
+               "and must report the refusal.",
+    },
+    {
         "gate": "check_density_pilot.py",
         "kind": "source/unit-keeps-its-own-number",
         "file": "src/unitOperations/rotating/Pump.cpp",

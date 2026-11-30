@@ -1,0 +1,239 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- benzene(i) + water(j)
+
+  REGRESSED BY CHOUPO to MEASURED LIQUID-LIQUID TIE LINES (mutual
+  solubility), by the curation pipeline's `T_bubble+LLE` kind run with NO bubble
+  rows (DEV.md 4c C16, C226 A1, C280).  The articles named under `evidence` are
+  the SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
+  NO MEASURED POINT IS IN THIS RECORD: the case data/curation/pairs/benzene-water
+  holds the tie lines it was fitted to (constant/experiments/, transcribed by
+  curation/make_tielines.py from the two article files, sha256 below).
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  FIVE parameters, alpha fitted (0.324).  The four tau numbers are one ridge
+  (max|corr| 0.99) and are used WHOLE.  Objective: least squares on the tie
+  lines with ABSOLUTE rows of sigma 5e-5 in mole fraction, i.e. on the scale of
+  the minority component of each liquid.  A first fit with relative rows on
+  x_benzene (default) looked excellent (benzene in water within 5 %) and put
+  1.1e-4 of water in benzene against the measured 3.2e-3 at 298 K, 30 times
+  low: found by the witness flash, REFIT, and said so in the case.  A second
+  start of the final fit lands in a poor valley (chi2 1.1e6 against 229) and is
+  not used; the record is the first start.
+  FIT: Jou & Mather, 10.1021/je034033g, 279-398 K (10 tie lines).  HELD OUT:
+  Neely, Wagner, Robinson & Gasem, 10.1021/je700449z, 299-400 K (5 tie lines):
+  mean |dx| 0.0019 against the 0.01 band declared before the fit (verdict
+  validated).  Held out, per liquid: benzene in water mean 10 % (max 19 %); the
+  benzene-rich liquid mean |dx| 0.0037 in x_benzene (max 0.010 at 400 K, where
+  water is 0.038).  The first PARTITION used every temperature (fit to 453 K,
+  held out to 491 K) and MISSED the band (0.0120, notValidated, driven by the
+  462 and 491 K tie lines); it was redeclared to the pair's use span (<= 400 K),
+  the band untouched, both said in the case.
+
+  FRAME: ideal-gas vapour; the binodal reads only the liquid.  VALIDITY:
+  279-398 K, saturation pressure of the mixture; the `pressure 0 Pa` printed in
+  `validity` is the fitter's placeholder for a fit with no bubble row, NOT a
+  claim.  reviewStatus interim: transcribed, not read back against the
+  articles; promotion to `reviewed` is Vitor's.
+
+  WHAT IT IS NOT FOR: the heteroazeotrope / VLLE at 1 atm is a PREDICTION from
+  LLE-fitted pairs (no benzene-water VLLE data in the archive cache); the
+  model's 339.6-340 K and a vapour of 0.61 benzene in the ternary with ethanol
+  (tutorials/steady/flash/vlle07_ethanol_benzene_water_azeotrope) stand
+  UNCOMPARED until a primary measurement is read.
+  PHASE STABILITY: the pair splits the liquid across its span, as the tie lines
+  require (check_regressed_pairs arm (f), tie-line form).
+  REPRODUCE: run data/curation/pairs/benzene-water -- its fit_binodal operation
+  writes benzene-water.proposal.dat, which check_regressed_pairs holds equal to
+  this record.
+
+  NAMED SETS (contract K3, src/thermo/PairSets.H).  `binary` (preferred) is
+  the record described above, unchanged.  `ternaryEWB` is this pair's part of
+  the JOINT ethanol + water + benzene set of the extended NRTL (Theory Guide
+  sec:pairs-benzene-joint): it is meant to be read WITH the other benzene
+  pair's `ternaryEWB` set, the catalogue's ethanol-water pair and the six
+  ternary terms a case carries in its activityModel (`ternaryTerms`, printed
+  in the Theory Guide and in tutorials/props/scan/nrtl_ternary_ethanol_water_benzene).
+  On the binary alone it is the worse of the two sets: mutual solubility AAD
+  2.2e-4 in mole fraction against 1.4e-4.
+  THIRD NAMED SET `hotVLE` (Theory Guide sec:pairs-benzene-hot): this pair's
+  part of the BOILING-STAGE set of ethanol + water + benzene at 1 atm,
+  330-355 K -- binary NRTL, no ternary term, read WITH the other benzene
+  pair's `hotVLE` and the catalogue's ethanol-water pair.  Fitted outside the
+  engine (data/curation/pairs/ethanol-water-benzene-hot/curation/fit_hot_set.py)
+  to Young's ternary heteroazeotrope (J. Chem. Soc. Trans. 81 (1902) p. 710),
+  the mutual solubility of benzene + water at 333-353 K and the bubble
+  temperatures of ethanol + benzene; the engine's verdict (engine_verify.py of
+  that case): heterogeneous azeotrope 0.234 / 0.215 / 0.551 at 338.24 K against
+  0.228 / 0.233 / 0.539 at 338.00 K measured; benzene + water heteroazeotrope
+  342.47 K, y_benzene 0.701 (Young: 342.40 K, 0.704); no third liquid on a 1/40
+  grid at seven temperatures 330-352 K.  On the binary: benzene in water
+  within 2 %, water in benzene within 6 % of Jou & Mather at 333-353 K.
+  NOT for a decanter at 25 C (no tie line is behind it: use `ternaryEWB`).
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i benzene; j water; }
+
+components  ( benzene  water );
+model       NRTL;
+
+preferred binary;
+
+sets
+{
+    binary
+    {
+        parameters
+        {
+            i           benzene;
+            j           water;
+            a_ij        -4.81337487;
+            b_ij        2998.99064462;
+            a_ji        1.73792402;
+            b_ji        1556.88047758;
+            alpha       0.32352424;
+        }
+
+        provenance
+        {
+            origin        fitted;
+            method        "fitParameters(T_bubble+LLE), Levenberg-Marquardt";
+            methodVersion "choupoProps Choupo-dev";
+            fittedInCase  "data/curation/pairs/benzene-water";
+            reviewStatus  interim;
+            reviewReason  "regressed by Choupo from archive-transcribed measurements; not yet read back against the articles; the 1-atm heteroazeotrope was NOT fitted (no bubble series of the pair in the archive) and is a prediction; reviewed by no curator";
+            reuse         "Choupo's own regression, redistributed with the catalogue; the measured points belong to the cited articles and are not reproduced in this record";
+            fitDate       "2026-11-29";
+
+            evidence
+            (
+                {
+                    role      fit;
+                    dataset   "constant/experiments/benzene-water-lle-je034033g.dat";
+                    doi       "10.1021/je034033g";
+                    sha256    "0d4f82c54dcac2e97b22423bdef7cd680e8f0aae5af703fd60bb3ad3e926a0e4";
+                    provenance measured;
+                    archiveFile "je034033g.xml";
+                    system    "benzene + water";
+                    property  binaryLLE.binodal;
+                }
+                {
+                    role      validation;
+                    dataset   "constant/experiments/benzene-water-lle-je700449z.dat";
+                    doi       "10.1021/je700449z";
+                    sha256    "11a631b413e56070a459722fa276ac27b28b81ef640019786c95c0a8b1f00dfd";
+                    provenance measured;
+                    archiveFile "je700449z.xml";
+                    system    "benzene + water";
+                    property  binaryLLE.binodal;
+                }
+            );
+            fingerprint "1f5471ec9276b649";   // of the declaration, frozen before the fit
+
+            //  IN-SAMPLE: the model reproducing the very points it was
+            //  fitted to.  It is NOT a validation; see the block below.
+            weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+            chi2          229.41186870;
+            rms_K         0.00000000;
+            nDataPoints   20;
+            identifiable  true;
+            maxAbsCorr    0.99044166;
+
+            validity
+            {
+                temperature { min 279.15 K; max 398.15 K; }
+                pressure    { min 0 Pa; max 0 Pa; }
+                note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+            }
+        }
+    }
+
+    ternaryEWB
+    {
+        parameters
+        {
+            i           benzene;
+            j           water;
+            a_ij        -5.25546149;
+            b_ij        2946.98252608;
+            a_ji        3.09164282;
+            b_ji        990.22113060;
+            alpha       0.26000000;
+        }
+        fittedTo      vlle;
+        provenance
+        {
+            origin        fitted;
+            method        "least squares OUTSIDE the engine on flashed tie-line compositions and ln D of ethanol, jointly with the other benzene pair and six ternary terms (extended NRTL), ethanol-water held at the catalogue record: bin/curate/fit_ternary_tielines.py; verified by the engine, data/curation/pairs/ethanol-water-benzene/curation/engine_verify.py";
+            curationCase  "data/curation/pairs/ethanol-water-benzene";
+            citation      "Fitted to: Bancroft, W. D.; Hubard, S. S., J. Am. Chem. Soc. 64 (1942) 347-353, Table IV p. 352 (12 tie lines, 25 C); Jou, F.-Y.; Mather, A. E., doi:10.1021/je034033g (benzene + water mutual solubility, 279-398 K); Wang, X. et al., doi:10.1016/j.fluid.2015.09.030 (ethanol + benzene bubble temperatures, 101.33 kPa).  Judged, not fitted: Varteressian, K. A.; Fenske, M. R., Ind. Eng. Chem. 28 (1936) 928-933, Table I p. 929 (13 tie lines and the plait point, 25 C)";
+            reviewStatus  interim;
+            reuse         "Choupo's own regression; the measured points belong to the cited articles";
+            fitDate       "2026-11-30";
+            notes         "USE ONLY TOGETHER with benzene-ethanol `set ternaryEWB` and the six ternaryTerms of ethanol + water + benzene; alpha 0.26 fixed; mutual solubility of the binary AAD 2.2e-4, max 1.9e-3 in mole fraction (engine), against 1.4e-4 for the set `binary`";
+            validity { temperature { min 298.15 K; max 350 K; } }
+        }
+    }
+
+    hotVLE
+    {
+        parameters
+        {
+            i           benzene;
+            j           water;
+            a_ij        -4.99870987;
+            b_ij        2998.99064462;
+            a_ji        1.71177256;
+            b_ji        1556.88047758;
+            alpha       0.30139719;
+        }
+        fittedTo      vlle;
+        provenance
+        {
+            origin        fitted;
+            method        "least squares OUTSIDE the engine (binary NRTL, ethanol-water held at the catalogue record) on the ternary heteroazeotrope, the hot mutual solubility of benzene + water and the bubble temperatures of ethanol + benzene, jointly with the other benzene pair, with a spinodal-margin penalty at 328 K: data/curation/pairs/ethanol-water-benzene-hot/curation/fit_hot_set.py; verified by the engine, data/curation/pairs/ethanol-water-benzene-hot/curation/engine_verify.py";
+            curationCase  "data/curation/pairs/ethanol-water-benzene-hot";
+            citation      "Fitted to: Young, S., J. Chem. Soc., Trans. 81 (1902) 707-717, table on p. 710 (ethanol + water + benzene mixture of constant boiling point: 64.85 C at 760 mm, 18.5 / 7.4 / 74.1 weight per cent of alcohol / water / benzene); Jou, F.-Y.; Mather, A. E., doi:10.1021/je034033g (benzene + water mutual solubility at 333.15, 343.15, 353.15 K); Wang, X. et al., doi:10.1016/j.fluid.2015.09.030 (ethanol + benzene bubble temperatures, 101.33 kPa, 19 points).  Judged, not fitted: Young 1902 p. 710 (water + benzene, 69.25 C, 8.83 weight per cent of water); Young, S.; Fortey, E. C., J. Chem. Soc., Trans. 81 (1902) 739-752, p. 743 (the ternary distillate is turbid and separates into two layers)";
+            reviewStatus  interim;
+            reuse         "Choupo's own regression; the measured points belong to the cited articles";
+            fitDate       "2026-11-30";
+            notes         "USE ONLY TOGETHER with benzene-ethanol `set hotVLE` and the catalogue's ethanol-water pair, for a BOILING liquid at 1 atm; b_ij and b_ji are those of the set `binary` (held); mutual solubility at 333-353 K within 2 % (benzene in water) and 6 % (water in benzene) of Jou & Mather (engine)";
+            validity { temperature { min 330 K; max 355 K; } }
+        }
+    }
+}
+
+
+validation
+{
+    verdict     validated;
+
+    heldOut     none;   // no bubble temperature was held out; the held-out tie lines are under `gap`
+
+    acceptance
+    {
+        maxAAD      1.000000;   // per cent
+        origin      "0.01 in mole fraction, the band the water + 1-butanol pair was held to, declared before the first run; the sum is dominated by the benzene-rich liquid (x_benzene 0.75-0.998), the dilute side is judged relative in the header";
+        maxLLE      0.010000;   // mole fraction, the binodal band
+    }
+
+    //  LIQUID-LIQUID EVIDENCE (DEV.md 4c C226): this pair was regressed
+    //  to measured binodal compositions as well as bubble temperatures,
+    //  and DECLARES that it splits the liquid.  The band was declared
+    //  before the fit; bin/curate/check_regressed_pairs.py (arm f) holds
+    //  the equation to the measured tie lines of the evidence.
+    liquidLiquid true;
+    gap
+    {
+        ties         10;
+        T            { min 279.15 K; max 398.15 K; }
+        band_dx      0.010000;   // mole fraction, mean |dx|, declared before the fit
+        sigma_dx     0.000050;   // the weight of the tie-line rows
+        aad_dx       0.001905;   // HELD-OUT tie lines
+        heldOutTies  5;
+        basis        heldOut;
+    }
+}

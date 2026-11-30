@@ -215,6 +215,13 @@ report  { file optimization_history.csv; }
   unconstrained: give it a penalty term in the objective, or switch to sqp
   or mads).
 
+### Optimisation and the recycle tear (C561)
+
+Every `type optimization` run (any method) solves with `recycleTol` 1e-10, or
+`optimisationRecycleTol` from system/solverDict, when that is tighter than the case's `recycleTol`; announced once
+(`optimisation: recycle tear tolerance ...`). Reason: process05's FD gradient error 2.4e-2 at 1e-5, 1.2e-4 at 1e-10.
+Sweeps and plain solves are unchanged.
+
 ### `method sqp;` — `options { fdMode forward|central|auto; }` (C496)
 
 `fdMode forward` (default, step `fdStep`, n+1 runs per iteration) and `central` are as before.
@@ -246,6 +253,10 @@ the same problem without it and converges).  `fdStep` is ignored.
     RESOLVED` when the bar exceeds the value, `error bar unavailable` when it cannot be
     defended, `inactive: exactly 0` for an inactive row.  It omits the displacement of the
     optimum, correlations between responses and the active-set uncertainty.
+  - Rounding is the floor of the certificate (C561): if every response's measured noise is the rounding floor,
+    a stationarity tolerance below the gradient's 3-sd rounding bar is raised to that bar, and the run prints it.
+    The multiplier bars do NOT include the stopping error of the units' solvers (a bias: optim09's size-cap
+    shadow price is off by 180 EUR/m3 against a bar of 0.13); the printed legend says so.
   - It also relaxes the Armijo test by the merit's noise (our simplified form, not the paper's
     eq. 2.19), restarts once (B = I, central) after a failed line search, reuses the BFGS
     gradients, and runs the QP in robust mode (a robust QP that fails is solved again by the

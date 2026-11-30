@@ -875,8 +875,9 @@ def evidence_files(case):
     op = t[t.index("fit_nrtl;"):t.index("fit_nrtl_start2;")]
     #  the H^E datasets of kind T_bubble+HE (`-HE-` in the extract's name) are
     #  rows AFTER the bubble rows, not bubble points: parity, outliers and the
-    #  grade's evidence counts read the bubble sets only
-    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op) if "-HE-" not in Path(m).name]
+    #  grade's evidence counts read the bubble sets only.  The same holds for the
+    #  ternary tie-line datasets of kind T_bubble+ternaryLLE (`-TERN-`).
+    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op) if "-HE-" not in Path(m).name and "-TERN-" not in Path(m).name]
 
 
 def outliers_of(case, rows, files):

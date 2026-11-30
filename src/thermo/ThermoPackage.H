@@ -75,6 +75,7 @@ Description
 #include <atomic>       // the package serial (C378 pilot)
 #include <map>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -158,7 +159,8 @@ public:
     // activity_/eos_ pointers come from the first liquid/vapour; audits run.
     void assembleNamedPhases(const std::vector<std::string>& names,
                              const std::vector<DictPtr>& phaseConfigs,
-                             const Database& db);
+                             const Database& db,
+                             const DictPtr& transportDict = nullptr);
 
     // The dissolution wiring (Henry solvent + solutes): validates every
     // declared
@@ -470,6 +472,9 @@ public:
     LiquidPressureLeg liquidPressureLeg(std::size_t i, scalar T_K, scalar P_Pa) const;
     //  The same, with no interpolation: the leg at exactly (T, P).
     LiquidPressureLeg liquidPressureLegExact(std::size_t i, scalar T_K, scalar P_Pa) const;
+    //  The exact leg; `metastable` follows the liquid root below psat(T) instead of
+    //  holding the leg at psat(T) (the grid's nodes above the bubble point).
+    LiquidPressureLeg liquidPressureLegAt(std::size_t i, scalar T_K, scalar P_Pa, bool metastable) const;
     //  sum_i x_i leg_i: the liquid leg's correction [J/mol] and [J/mol/K].
     scalar liquidPressureEnthalpy(scalar T_K, scalar P_Pa, const sVector& x) const;
     scalar liquidPressureEntropy(scalar T_K, scalar P_Pa, const sVector& x) const;
@@ -1037,6 +1042,9 @@ public:
     // Gibbs condensed-phase term that holds the package asks HERE, never
     // `comp(i).vp()` -- that would read the record past a declared method.
     scalar Psat(std::size_t i, scalar T_K) const;
+    //  d ln Psat_i / dT [1/K], analytic, of the same surface (C545 step 3;
+    //  `saturationPressureLnSlope`).
+    scalar dlnPsatdT(std::size_t i, scalar T_K) const;
     // True when component i has a saturation curve to ask: a declared
     // pure-fluid method or a record vapour-pressure correlation.
     bool   hasSaturationCurve(std::size_t i) const;
@@ -1212,16 +1220,21 @@ private:
     mutable bool stageIncipientAnnounced_  = false;
     //  The associating component, resolved on first use (see above).
     //  C390: the pressure leg of a component priced on a REFERENCE equation
-    //  costs a saturation solve per new T, so it is computed on a 1 K grid
-    //  per (component, P) and interpolated (4-point Lagrange, error of the
-    //  order h^4 f'''' -- far below a golden's tolerance), exactly where all four
-    //  nodes are clean liquid legs; near the bubble point, or where a node
-    //  has no term, the exact leg is taken.
+    //  costs a saturation solve per new T, so it is computed on a 4 K grid and
+    //  interpolated (4-point Lagrange, error <= (3/128) h^4 max|d4/dT4|): one
+    //  column per (component, P) for the liquid at P, its nodes above the bubble
+    //  point on the metastable liquid root, and ONE column per component (key
+    //  P = -1) for the leg held at psat(T).  The contract and its measurement:
+    //  ThermoPackage::liquidPressureLeg.  The three maps are filled lazily and
+    //  shared by the threads of a parallel Jacobian: every access holds
+    //  legLock_ (C556).  The lock is not moved with the package (a package is
+    //  moved only while it is assembled, before any thread reads it).
     struct PressureLegNode { bool ok = false; scalar h = 0.0, s = 0.0; };
     mutable std::map<std::pair<std::size_t, scalar>, std::map<long, PressureLegNode>> pressureLegGrid_;
     mutable std::map<std::size_t, const PureFluidModel*> solventRefModel_;   // C377; nullptr = none
     mutable std::map<std::size_t, std::pair<scalar, scalar>> pressureRef_;   // i -> (Tref, Pref)
     mutable std::map<std::size_t, std::string> pressureLegExpensive_;   // "": cheap; else the volume method
+    mutable std::recursive_mutex legLock_;
     mutable bool        associationResolved_ = false;
     mutable std::size_t associationIndex_    = 0;      // n() when none
     mutable vapourAssociation::Dimerisation associationDim_;

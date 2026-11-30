@@ -1,0 +1,31 @@
+/*---------------------------------------------------------------------------*\
+  vlle09_ll_organic_binodal_witness -- liquid-liquid flash of water + ethanol +
+  benzene at 298.15 K, one decanter, the three catalogue NRTL pairs, with the
+  feed just inside the ORGANIC side of the binodal: the aqueous liquid is
+  3.6e-5 of the feed.  WITNESS of the equal-activity Newton's choice of
+  unknowns: it solves for the MINOR liquid and takes the major one from the
+  balance.  With the minor liquid eliminated instead this feed was refused
+  ("no step reduces the residual").  Numbers and the check in the README.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( waterRich  organicRich );
+
+        operation
+        {
+            T          298.15 K;
+            P          1.01325 bar;
+            phaseSet   LL;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);
