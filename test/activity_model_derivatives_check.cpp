@@ -27,6 +27,7 @@
 //     sum_i x_i M_ik = 0 and the symmetry M_ik = M_ki.
 
 #include "core/Dictionary.H"
+#include "thermo/ApproximationAuthorisation.H"
 #include "thermo/Database.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "thermo/activityCoefficient/UNIFAC.H"
@@ -67,7 +68,10 @@ int main(int argc, char** argv)
 
     int first = 5;
     const bool random = std::string(argv[5]) == "--random";
-    if (random) first = 6;
+    //  `--groupless`: every named component without a `unifac` decomposition is AUTHORISED
+    //  (approximations { componentOutsideActivityModel }), as a case does for H2 (C552).
+    const bool grouplessSystem = std::string(argv[5]) == "--groupless";
+    if (random || grouplessSystem) first = 6;
     std::vector<std::string> names;
     for (int a = first; a < argc; ++a) names.push_back(argv[a]);
     const std::size_t n = names.size();
@@ -87,6 +91,18 @@ int main(int argc, char** argv)
     std::vector<Component> comps;
     for (const auto& nm : names) comps.push_back(db.loadComponent(nm));
 
+    std::vector<std::size_t> groupless;
+    if (grouplessSystem)
+    {
+        std::string block;
+        for (std::size_t i = 0; i < n; ++i)
+            if (!comps[i].hasGroups("unifac")) { groupless.push_back(i); block += names[i] + " "; }
+        if (groupless.empty() || kind != "unifac")
+        { std::cerr << "--groupless needs unifac and a component without groups\n"; return 2; }
+        ApproximationAuthorisation::instance().readFrom(Dictionary::fromString(
+            "approximations { componentOutsideActivityModel { components ( " + block
+            + "); reason \"gate: a permanent gas outside the group table\"; } }"));
+    }
     std::ostringstream text;
     text << "model " << (kind == "uniquac" ? "UNIQUAC" : kind == "wilson" ? "Wilson"
                           : kind == "unifac" ? "UNIFAC" : "UNIFACDortmund") << ";\n";
@@ -196,9 +212,37 @@ int main(int argc, char** argv)
             worstGD = std::max(worstGD, std::fabs(e));
         }
     }
+    //  Witness arm (C552): the grouped components' gamma is INDEPENDENT of the groupless mole
+    //  fraction at fixed grouped composition x', and a groupless component is exactly 1.
+    double worstInert = 0.0;
+    if (!groupless.empty())
+    {
+        std::vector<char> isGl(n, 0);
+        for (auto i : groupless) isGl[i] = 1;
+        for (int s = 0; s < 20; ++s)
+        {
+            sVector xg(n, 0.0);
+            double sg = 0;
+            for (std::size_t i = 0; i < n; ++i) if (!isGl[i]) { xg[i] = 0.05 + U(rng); sg += xg[i]; }
+            for (auto& v : xg) v /= sg;                                  // x' on the simplex
+            const double T = 280.0 + 120.0 * U(rng);
+            const sVector g0 = model->gamma(T, xg);
+            for (double f : { 1.0e-3, 0.01, 0.1, 0.3, 0.6, 0.9 })
+            {
+                sVector xf = xg;
+                for (auto& v : xf) v *= (1.0 - f);
+                const double each = f / static_cast<double>(groupless.size());
+                for (auto i : groupless) xf[i] = each;
+                const sVector g = model->gamma(T, xf);
+                for (std::size_t i = 0; i < n; ++i)
+                    worstInert = std::max(worstInert, isGl[i] ? std::fabs(g[i] - 1.0)
+                                                              : std::fabs(g[i] - g0[i]) / g0[i]);
+            }
+        }
+    }
     std::printf("RESULT %s %s n=%zu samples=%d dx_rel=%.2e dT_rel=%.2e default_vs_analytic=%.2e "
-                "euler=%.2e gibbsDuhem=%.2e symmetry=%.2e maxD=%.3f\n",
+                "euler=%.2e gibbsDuhem=%.2e symmetry=%.2e inert=%.2e maxD=%.3f\n",
                 kind.c_str(), label.c_str(), n, nSamples, worstX, worstT, worstDef, worstEuler,
-                worstGD, worstSym, maxD);
+                worstGD, worstSym, worstInert, maxD);
     return 0;
 }

@@ -86,7 +86,7 @@ export const UNIFAC_STEPS = [
       + "to this model — which is exactly where it fails when the "
       + "neighbouring group matters (proximity effects), and why UNIFAC "
       + "has main groups and subgroups at all.",
-    cites: "UNIFAC.cpp:308-312 (the mixture's group census)",
+    cites: "UNIFAC.cpp:321-325 (the mixture's group census)",
   },
   {
     n: 3,
@@ -140,8 +140,8 @@ export const UNIFAC_STEPS = [
       + "and q assembled from step 1, and γ_i = exp(ln γ_i^C + ln γ_i^R).",
     assumes: "That the two contributions add — the same plus sign, still "
       + "no better justified than on the two previous pages.",
-    cites: "UNIFAC.cpp:331-334 (residual), UNIFAC.cpp:320-328 "
-      + "(combinatorial), UNIFAC.cpp:336",
+    cites: "UNIFAC.cpp:344-347 (residual), UNIFAC.cpp:333-341 "
+      + "(combinatorial), UNIFAC.cpp:349",
   },
 ] as const;
 

@@ -197,7 +197,11 @@ the same molecule change structure per case); a pedagogical alternative
 decomposition goes in a case-local component overlay
 (`constant/components/<name>.dat`).  A UNIFAC system whose participating
 component lacks a decomposition is an ERROR with the remedy — never a silent
-γ = 1.
+γ = 1.  A component the case AUTHORISES
+(`approximations { componentOutsideActivityModel }`, e.g. H2) is an INERT DILUENT
+(C552): γ = 1 for itself, and the other components' γ and derivatives are those
+of the groupless-free composition (x restricted to grouped components,
+renormalised), independent of its mole fraction.
 
 `UNIFACDortmund` reads a DIFFERENT decomposition key.  The Dortmund subgroups are
 not the original's (the alcohol OH is `OH_p`, `OH_s` or `OH_t`; a ring CH2 is

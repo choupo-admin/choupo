@@ -6634,15 +6634,30 @@ $l_k$.  The guards of \code{UNIFAC::gamma()} are kept: all zero when no
 component has a surface ($S_r$ or $S_q\le0$), the combinatorial row skipped for
 $r_i$ or $q_i\le0$, and no division by $a_{ip}$ where $e_{ip}=0$.
 
-\emph{Caveat, a known defect of the model as implemented, not of the
-derivative.}  A component authorised to carry no groups has $r=q=0$,
-$l=1$ and $\gamma$ pinned at $1$ in \code{UNIFAC::gamma()}, yet it enters
-$S_l$ and, through $x$, the others' combinatorial part.  Its row of
-\eqref{eq:unifac-dlng-dn} is zero, its \emph{column} is not, and the derivative
-matches the finite difference of the model as implemented; but such a model
-violates Gibbs--Duhem and symmetry (they hold for every system whose
-components all have groups).  The gate
-\file{check\_activity\_model\_derivatives} therefore contains no such system.
+\emph{The inert-diluent rule for a groupless component.}  A component
+authorised to carry no groups has $r=q=0$ but $l=1$; it has no surface, so it
+takes no part in the activity model.  Letting it into $S_r$, $S_l$ and the group
+census would dilute the others' $\sum_jr_jx_j$ and add $x_g$ to $S_l$, moving
+their activities with its mole fraction while its own $\gamma$ stayed at $1$
+(percent-level at $x_g=0.01$, tens of percent at $0.3$, and Gibbs--Duhem and
+symmetry failed).  \code{UNIFAC::gamma()} therefore prices the grouped
+components on the groupless-free composition $x'_i=x_i/\sum_{j\in\mathrm{grouped}}x_j$
+(combinatorial and residual alike) and keeps $\gamma_g=1$ for the groupless one:
+$\gamma_i(x)=\gamma_i(x')$, independent of $x_g$ at fixed $x'$.  Differentiating
+at fixed other mole numbers, with $N'/N=\sum_{j\in\mathrm{grouped}}x_j$,
+\begin{equation}
+ M_{ik}=\frac{N}{N'}\,M'_{ik}\ \ (i,k\ \mathrm{grouped}),\qquad
+ M_{ik}=0\ \ \text{if $i$ or $k$ is groupless},\qquad
+ \frac{\partial\ln\gamma_i}{\partial T}=\frac{\partial\ln\gamma_i}{\partial T}\Big|_{x'},
+ \label{eq:unifac-inert-diluent}
+\end{equation}
+with $M'$ from \eqref{eq:unifac-dlng-dn} on $x'$.  $M'$ is symmetric and
+annihilates $x'$, so $M$ is symmetric and satisfies Euler and Gibbs--Duhem
+exactly.  When no component has a surface ($N'=0$) every $\gamma$ is $1$ and
+the matrix is zero.  The gate \file{check\_activity\_model\_derivatives} carries
+a system with an authorised groupless component (acetone, water, H$_2$), asserts
+the finite difference, Euler, Gibbs--Duhem and symmetry on it, and a witness arm
+that the grouped $\gamma$ do not move with $x_g$ to $10^{-12}$.
 Source: Fredenslund, Jones and Prausnitz \cite{Fredenslund1975},
 differentiated here; validity as for the model.  The gate compares every entry
 with a fourth-order central difference at 200 random $(T,x)$ on
@@ -23667,8 +23682,9 @@ from molecular \emph{groups} (CH$_2$, OH, ACH, H$_2$O, \dots) with no
 system-specific fit, so a real ternary shows a real liquid--liquid gap with
 zero curated pair data --- the practical key that makes the solubility map
 usable for arbitrary mixtures whose groups are tabulated. A component without a
-group decomposition simply falls back to $\gamma=1$ (ideal) for itself; the
-model never invents data.
+group decomposition (refused unless the case authorises it) is an inert diluent:
+$\gamma=1$ for itself and the others are priced without it
+(Section~\ref{sec:unifacDerivatives}); the model never invents data.
 
 \subsection{The tie-triangle and the Hunter--Nash construction}
 \label{sec:hunter-nash}

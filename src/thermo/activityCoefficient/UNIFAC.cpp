@@ -300,14 +300,27 @@ sVector UNIFAC::gamma(scalar T, const sVector& x) const
     const std::size_t N = names_.size(), G = subgroupList_.size();
     sVector g(N, 1.0);
 
+    //  AN AUTHORISED GROUPLESS COMPONENT IS A TRUE INERT DILUENT (C552).  It has
+    //  r = q = 0 but l = 1, so letting it into the sums below diluted
+    //  sum x_j r_j and added x_g to sum x_j l_j: the OTHER components' activities
+    //  moved with its mole fraction while its own gamma stayed 1, and the model
+    //  broke Gibbs-Duhem.  The grouped components are therefore priced on the
+    //  groupless-free composition x' = x restricted to grouped components and
+    //  renormalised (combinatorial and residual alike); the groupless one keeps 1.
+    sVector xp(N, 0.0);
+    double sg = 0.0;
+    for (std::size_t i = 0; i < N; ++i) if (hasGroups_[i]) sg += x[i];
+    if (!(sg > 0.0)) return g;                  // nothing with a surface: all 1
+    for (std::size_t i = 0; i < N; ++i) if (hasGroups_[i]) xp[i] = x[i] / sg;
+
     double sumrx = 0.0, sumqx = 0.0, sumlx = 0.0;
     for (std::size_t i = 0; i < N; ++i)
-    { sumrx += r_[i] * x[i]; sumqx += q_[i] * x[i]; sumlx += x[i] * l_[i]; }
+    { sumrx += r_[i] * xp[i]; sumqx += q_[i] * xp[i]; sumlx += xp[i] * l_[i]; }
 
     // mixture group mole fractions
     std::vector<double> Xmix(G, 0.0); double gtot = 0.0;
     for (std::size_t i = 0; i < N; ++i)
-        for (std::size_t k = 0; k < G; ++k) Xmix[k] += nu_[i][k] * x[i];
+        for (std::size_t k = 0; k < G; ++k) Xmix[k] += nu_[i][k] * xp[i];
     for (std::size_t k = 0; k < G; ++k) gtot += Xmix[k];
     for (std::size_t k = 0; k < G; ++k) if (gtot > 0.0) Xmix[k] /= gtot;
     const std::vector<double> psi = psiMatrix(T);
@@ -363,12 +376,24 @@ void UNIFAC::lnGammaDerivatives(scalar T, const sVector& x,
     dlng_dn.assign(N * N, 0.0);
     dlng_dT.assign(N, 0.0);
 
+    //  Inert-diluent rule (C552, sec:unifacDerivatives): gamma() prices the grouped
+    //  components on x' = grouped x renormalised, so the mole-number derivative is
+    //  M_ik = (N/N') M'_ik for grouped i, k (M' on x'), zero in the rows and columns of
+    //  a groupless component, and d ln gamma/dT is the one at x'.
+    double Nall = 0.0, Ngr = 0.0;
+    for (std::size_t i = 0; i < N; ++i)
+    { Nall += x[i]; if (hasGroups_[i]) Ngr += x[i]; }
+    if (!(Ngr > 0.0)) return;
+    const double scaleN = Nall / Ngr;           // N / N'
+    sVector xs(N, 0.0);
+    for (std::size_t i = 0; i < N; ++i) if (hasGroups_[i]) xs[i] = x[i] / Ngr;
+
     double S_r = 0.0, S_q = 0.0, S_l = 0.0;
     for (std::size_t i = 0; i < N; ++i)
     {
-        S_r += r_[i] * x[i];
-        S_q += q_[i] * x[i];
-        S_l += x[i] * l_[i];
+        S_r += r_[i] * xs[i];
+        S_q += q_[i] * xs[i];
+        S_l += xs[i] * l_[i];
     }
     // gamma() gives 1 to every component when none with a surface is present.
     if (!(S_r > 0.0) || !(S_q > 0.0)) return;
@@ -395,9 +420,9 @@ void UNIFAC::lnGammaDerivatives(scalar T, const sVector& x,
     for (std::size_t j = 0; j < N; ++j)
         for (std::size_t n = 0; n < G; ++n)
         {
-            theta[n] += x[j] * e [j * G + n] / S_q;
-            E    [n] += x[j] * a [j * G + n] / S_q;
-            Ep   [n] += x[j] * ap[j * G + n] / S_q;
+            theta[n] += xs[j] * e [j * G + n] / S_q;
+            E    [n] += xs[j] * a [j * G + n] / S_q;
+            Ep   [n] += xs[j] * ap[j * G + n] / S_q;
         }
 
     for (std::size_t i = 0; i < N; ++i)
@@ -408,6 +433,7 @@ void UNIFAC::lnGammaDerivatives(scalar T, const sVector& x,
         // Residual part, composition (R1): degree 0 in x, no homogeneity term.
         for (std::size_t k = 0; k < N; ++k)
         {
+            if (!hasGroups_[k]) continue;       // groupless column: zero
             double acc = 0.0;
             acc += q_[i] * q_[k];
             for (std::size_t n = 0; n < G; ++n)
@@ -438,12 +464,14 @@ void UNIFAC::lnGammaDerivatives(scalar T, const sVector& x,
         if (r_[i] > 0.0 && q_[i] > 0.0)
             for (std::size_t k = 0; k < N; ++k)
             {
+                if (!hasGroups_[k]) continue;
                 const double V_k = r_[k] / S_r, F_k = q_[k] / S_q;
                 // (C1): the leading 1 is the homogeneity term of ln(r_i / S_r).
                 dlng_dn[i * N + k] += 1.0 - V_k + (Z / 2.0) * q_[i] * (V_k - F_k)
                                     - (r_[i] / S_r) * (l_[k] - V_k * S_l);
             }
     }
+    for (auto& v : dlng_dn) v *= scaleN;       // M = (N/N') M'
 }
 
 
