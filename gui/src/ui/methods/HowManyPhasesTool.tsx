@@ -31,14 +31,13 @@
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Group, Loader, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import { DryChart, type ChartGuide, type ChartSeries } from "./DryChart.js";
 import { PHASES_LIMITS, PHASES_QUIZ, PHASES_STEPS } from "./howManyPhasesLesson.js";
 import { KnobSlider } from "./knobPanel.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import {
   commonTangent, gOverRT, isoActivityPairs, lever, nodeOf, phasesFromViews,
@@ -116,7 +115,6 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
   /** The feed the slider starts at (a recorded-run render starts it elsewhere). */
   initialFeed?: number;
 }): JSX.Element {
-  const step = lessonStepper(PHASES_STEPS);
   const [z, setZ] = useState<number>(initialFeed);
 
   const k = d ? nodeOf(d, z) : 0;
@@ -185,30 +183,22 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
   ] : [];
   const log = quotedLines(rawLog);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>How many phases? Gibbs energy and the tangent plane</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Equal fugacities in two liquids are necessary for equilibrium, not sufficient: the
-            trivial pair, a split that is only a local minimum and a split into the wrong number of
-            phases meet them too.  Equilibrium is the global minimum of the Gibbs energy, and
-            Michelsen&apos;s tangent-plane test decides whether a phase is absent.  The system is
-            water and 1-butanol at {CASE_T_K} K and 1 bar; every curve is the engine&apos;s own run,
-            in your browser.
-          </Text>
-          {busy && <Group gap={6} mt={4}><Loader size="xs" /><Text size="xs" c="dimmed">running the engine</Text></Group>}
-          {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
-          {!busy && !err && ran && !d && (
-            <Text size="xs" c="red" data-no-tables="">
-              The run finished but the tables of the case (lleMap, activity, tpd) are not in its
-              outputs: the page has nothing to draw.
-            </Text>
-          )}
-        </Box>
+  const lead = (
+    <>
+      The question: two liquids with equal fugacities satisfy the equations, but is that the
+      equilibrium, and how many phases does this mixture really make? The one idea: equilibrium is
+      the global minimum of the Gibbs energy, and a phase is absent only when no tangent plane of
+      the curve at the feed lies above it anywhere (Michelsen&apos;s test). The first number:{" "}
+      {d && view?.ct
+        ? <>for water and 1-butanol at {CASE_T_K} K the common tangent touches the engine&apos;s
+          Gibbs curve at x1 = {g4(view.ct.xa)} and x1 = {g4(view.ct.xb)}, the two liquids its flash
+          found, and the curve is not convex between them.</>
+        : <>it is read from the engine&apos;s own run of water and 1-butanol, which appears here
+          when the run finishes.</>}
+    </>
+  );
 
-        {step(1)}
+  const gmixCard = (
         <Box px="sm" py={8} style={BOX} data-card="gmix">
           <Title order={5}>The Gibbs energy of mixing has two humps</Title>
           <OriginMark of={["engine"]} note="the gmix table of the engine's propertyScanBinary run" />
@@ -225,8 +215,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
             </Text>
           )}
         </Box>
+  );
 
-        {step(2)}
+  const tangentCard = (
         <Box px="sm" py={8} style={BOX} data-card="tangent">
           <Title order={5}>The common tangent: move the feed</Title>
           <OriginMark of={["engine", "page"]}
@@ -264,8 +255,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
             </Text>
           )}
         </Box>
+  );
 
-        {step(3)}
+  const isoactivityCard = (
         <Box px="sm" py={8} style={BOX} data-card="isoactivity">
           <Title order={5}>Three solutions of equal activities</Title>
           <OriginMark of={["engine", "page"]}
@@ -326,8 +318,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
             </>
           )}
         </Box>
+  );
 
-        {step(4)}
+  const tpdCard = (
         <Box px="sm" py={8} style={BOX} data-card="tpd">
           <Title order={5}>The tangent-plane distance, drawn</Title>
           <OriginMark of={["engine", "page"]}
@@ -376,8 +369,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
             </Text>
           )}
         </Box>
+  );
 
-        {step(5)}
+  const engineCard = (
         <Box px="sm" py={8} style={BOX} data-card="engine">
           <Title order={5}>One flash, run by the engine</Title>
           <OriginMark of="engine" note="the log of the engine's run of the case, quoted line by line" />
@@ -393,11 +387,40 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
             </Text>
           )}
         </Box>
-
-        <LessonQuiz title="Check your understanding" questions={PHASES_QUIZ} lesson={PHASES_STEPS} />
-        <LessonLimits limits={PHASES_LIMITS} title="What this does not show" />
-        <LessonReferences tool="how-many-phases" />
-      </Stack>
-    </Box>
   );
+
+  const alerts = (
+    <>
+          {busy && <Group gap={6} mt={4}><Loader size="xs" /><Text size="xs" c="dimmed">running the engine</Text></Group>}
+          {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
+          {!busy && !err && ran && !d && (
+            <Text size="xs" c="red" data-no-tables="">
+              The run finished but the tables of the case (lleMap, activity, tpd) are not in its
+              outputs: the page has nothing to draw.
+            </Text>
+          )}
+    </>
+  );
+
+  const doc: LessonDoc = {
+    title: "How many phases? Gibbs energy and the tangent plane",
+    lead,
+    question: "Equal fugacities in two liquids are necessary for equilibrium, not sufficient: the "
+      + "trivial pair, a split that is only a local minimum and a split into the wrong number of "
+      + "phases meet them too.  Equilibrium is the global minimum of the Gibbs energy, and "
+      + "Michelsen's tangent-plane test decides whether a phase is absent.  The system is "
+      + `water and 1-butanol at ${CASE_T_K} K and 1 bar; every curve is the engine's own run, `
+      + "in your browser.",
+    steps: PHASES_STEPS, quiz: PHASES_QUIZ, limits: PHASES_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }, { kind: "bench", node: gmixCard }],
+      try: [{ kind: "step", n: 2 }, { kind: "bench", node: tangentCard }],
+      see: [
+        { kind: "step", n: 3 }, { kind: "bench", node: isoactivityCard },
+        { kind: "step", n: 4 }, { kind: "bench", node: tpdCard },
+      ],
+      why: [{ kind: "step", n: 5 }, { kind: "bench", node: engineCard }],
+    },
+  };
+  return <LessonDocument tool="how-many-phases" doc={doc} alerts={alerts} />;
 }

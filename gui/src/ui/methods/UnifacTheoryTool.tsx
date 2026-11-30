@@ -46,8 +46,9 @@ License
   ZERO PHYSICS IN TYPESCRIPT: nothing is computed here.
 \*---------------------------------------------------------------------------*/
 
-import { Alert, Box, Code, Stack, Text, Title } from "@mantine/core";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
+import { Alert, Box, Code, Text, Title } from "@mantine/core";
+import type { QuizQuestion } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -213,30 +214,15 @@ export const UNIFAC_QUIZ: readonly QuizQuestion[] = [
   },
 ];
 
-export function UnifacTheoryTool(): JSX.Element {
-  return (
-    //  THE SCROLL CONTAINER, and it is not decoration.  A tool renders
-    //  into a FLEX parent, so without `flex: 1` + `minHeight: 0` +
-    //  `overflowY: auto` the content overflows and everything below the
-    //  fold is unreachable -- the page looks finished and is unusable.
-    //  `minHeight: 0` is the load-bearing half: a flex child refuses to
-    //  shrink below its content without it, so the inner scroll never
-    //  engages.  Reported by the owner on the COSMO-SAC page, 2026-08-31.
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap={14}>
-      <Box>
-        <Title order={3}>UNIFAC, derived</Title>
-        <Text size="sm" mt={4}>
-          How to price a pair nobody has ever measured.  Read this after{" "}
-          <em>Local composition</em>: UNIFAC is not a new theory but{" "}
-          <strong>UNIQUAC's residual term evaluated one level down</strong>,
-          on groups instead of molecules — and saying so is more useful than
-          deriving the lattice a third time.
-        </Text>
-      </Box>
+/** Step 1's own example: the groups of ethanol, as the page states them
+ *  ("two CH_x groups and one OH"). */
+const ETHANOL_CENSUS = [
+  { group: "CH_x", count: 2 },
+  { group: "OH", count: 1 },
+] as const;
 
-      {UNIFAC_STEPS.map((s) => (
-        <Box key={s.n}>
+const stepNode = (s: (typeof UNIFAC_STEPS)[number]): JSX.Element => (
+    <Box key={s.n} data-step={s.n}>
           <Title order={5}>{s.n} · {s.title}</Title>
           <Text size="sm" mt={4}>{s.body}</Text>
           {"eq" in s && s.eq && (
@@ -255,8 +241,22 @@ export function UnifacTheoryTool(): JSX.Element {
             <Code style={{ fontSize: 11 }}>{s.cites}</Code>
           </Text>
         </Box>
-      ))}
+);
 
+export function UnifacTheoryTool(): JSX.Element {
+  const census = ETHANOL_CENSUS.reduce((n, g) => n + g.count, 0);
+  const lead = (
+    <>
+      The question: how do I price a pair nobody has ever measured? The one idea: treat the liquid
+      as a mixture of groups, so interaction numbers are needed only between a few dozen group
+      types, never between millions of molecule pairs. The first number: ethanol is{" "}
+      {census} groups ({ETHANOL_CENSUS.map((g) => `${g.count} ${g.group}`).join(", ")}), so its
+      size r and surface q are the sums of those {census} groups&apos; tabulated R_k and Q_k, and
+      any other molecule built from the same groups is priced by the same table.
+    </>
+  );
+
+  const alertNode = (
       <Alert variant="light" color="orange"
         title="Two models drop an unfitted interaction, and it is not the same failure">
         <Text size="sm">
@@ -292,7 +292,9 @@ export function UnifacTheoryTool(): JSX.Element {
           UNIFAC.cpp:225-253</Code>
         </Text>
       </Alert>
+  );
 
+  const tailNode = (
       <Box>
         <Title order={5}>What it costs, and where it breaks</Title>
         <Text size="sm" mt={4}>
@@ -307,9 +309,22 @@ export function UnifacTheoryTool(): JSX.Element {
           decomposition cannot see.
         </Text>
       </Box>
-
-      <LessonQuiz title="Check your understanding" questions={UNIFAC_QUIZ} lesson={UNIFAC_STEPS} />
-    </Stack>
-    </Box>
   );
+
+  const doc: LessonDoc = {
+    title: "UNIFAC, derived",
+    lead,
+    question: "How to price a pair nobody has ever measured.  Read this after Local composition: "
+      + "UNIFAC is not a new theory but UNIQUAC's residual term evaluated one level down, on "
+      + "groups instead of molecules — and saying so is more useful than deriving the lattice "
+      + "a third time.",
+    steps: UNIFAC_STEPS, quiz: UNIFAC_QUIZ, limits: [],
+    sections: {
+      question: UNIFAC_STEPS.slice(0, 2).map((s) => ({ kind: "bench" as const, node: stepNode(s) })),
+      try: [],
+      see: UNIFAC_STEPS.slice(2).map((s) => ({ kind: "bench" as const, node: stepNode(s) })),
+      why: [{ kind: "bench", node: alertNode }, { kind: "bench", node: tailNode }],
+    },
+  };
+  return <LessonDocument tool="unifac-theory" doc={doc} />;
 }
