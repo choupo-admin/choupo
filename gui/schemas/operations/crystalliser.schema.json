@@ -24,6 +24,12 @@
       "title": "Crystallising solute",
       "description": "Which component crystallises, when the mixture holds more than one candidate. Naming it removes the ambiguity rather than letting the engine pick."
     },
+    "saturation": {
+      "type": "string",
+      "enum": ["singleSalt", "speciated"],
+      "title": "Saturation route",
+      "description": "`singleSalt` (default): the saturation of the one salt the package's electrolyte model represents, or the solute's own solubility curve. `speciated` (equilibrium model only): the product salt is saturated against ALL the ions of the liquor through the multi-ion Pitzer activity, on its phase's equilibrium constant; every other solid the case admits has its saturation index published, and a positive one refuses the run."
+    },
     "solidsRecovery": {
       "type": "number",
       "minimum": 0,

@@ -453,6 +453,12 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
 // token.  The three DSPM-DE activity words all land on the partition
 // equation, whose activity ratio is what each of them chooses.
 const SLOT_MODEL_DEST: Record<string, ModelDest> = {
+  //  THE CRYSTALLISER'S SPECIATED SATURATION (C570 S6b): the block opens
+  //  ch:crystalliser; `saturation speciated;` opens the subsection that
+  //  derives it (one product salt against all the ions, the other solids'
+  //  saturation indices), and `singleSalt` the single-salt Ksp it replaces.
+  "crystalliser.operation.saturation:speciated":                   { guide: "theory", dest: "sec:cryst-speciated" },
+  "crystalliser.operation.saturation:singleSalt":                  { guide: "theory", dest: "ch:cryst-ksp" },
   "poreTransport.transportParameters.activity:ideal":              { guide: "theory", dest: "eq:dspmde-partition" },
   "poreTransport.transportParameters.activity:wallDavies":         { guide: "theory", dest: "eq:dspmde-partition" },
   "poreTransport.transportParameters.activity:bulkOverPoreDavies": { guide: "theory", dest: "eq:dspmde-partition" },

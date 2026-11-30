@@ -191,6 +191,7 @@ Crystalliser, in one of three model depths selected by the unit's `model` slot: 
 operatingTemperature* n [K] >0
 volume n [m3] >0
 solute s
+saturation s {singleSalt|speciated}
 solidsRecovery n >=0 <=1
 cakeMoisture n >=0 <=1
 bins i >=2

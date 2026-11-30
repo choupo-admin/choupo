@@ -365,6 +365,14 @@ batch plan, sizing, clean utilities, costing and economics on top
   filtration, no centrifuge drive power or sizing); a pharmaceutical filter
   dryer or a basket centrifuge is not modelled, so use `unit:splitter` for
   those and say it is a balance.
+* Computes, steady `unit:crystalliser` with `operation { saturation
+  speciated; }`: ONE product salt crystallised from a liquor of several
+  salts (common ion and the multi-ion Pitzer mixing terms), the saturation
+  index of every other admitted solid published, a second solid past its
+  saturation refused by name (`docs/ai/unit-ops.md`, Theory Guide
+  `sec:cryst-speciated`).  Missing there: two salts crystallising in one
+  unit, a population balance on this route, a mixed solvent, a hydrate
+  product.
 * Missing: coupling a `choupoBatch` recipe to the batch plan of a
   `choupoSolve` plant.
 * Witnesses: `tutorials/batch/reactor/batch01_first_order`,
