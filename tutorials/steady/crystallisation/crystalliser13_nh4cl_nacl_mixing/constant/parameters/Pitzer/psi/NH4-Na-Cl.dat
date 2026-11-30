@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer ternary mixing parameter psi(Na,NH4,Cl) --- the two cations with the
+  common anion Cl.  CASE-LOCAL: the catalogue has no record for this triplet.
+  Fitted, with theta(Na,NH4), by the curation case
+  data/curation/mixing/NH4-Na-Cl on 11 measured saturation rows of Farelo,
+  Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 1, p. 1471.
+  Standard error 0.0037; correlation with theta -0.9997 (see theta/NH4-Na.dat).
+  Valid 293.0-303.3 K and ONLY beside the K(T) of constant/components/.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind psi;
+a NH4;
+b Na;
+c Cl;
+value 0.015499241382;
+source "fitted in data/curation/mixing/NH4-Na-Cl (C570 S3) on Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470-1477, Table 1, p. 1471; +0.0155 +/- 0.0037";
+
+provenance
+{
+    origin        fitted;
+    source        "data/curation/mixing/NH4-Na-Cl (its `expected`: param_psi, se_psi)";
+    method        "electrolyteMixingFit: weighted linear least squares on ln IAP - ln K(T) of the saturating solid, 11 rows, 293.2-300.2 K, ionic strength up to 8.5 mol/kg";
+    fitBasis      inSample;
+    validity
+    {
+        temperature { min 293.0 K; max 303.3 K; }
+        note        "grade clean in-sample (max 0.57 % of the solubility), severe held out (max 2.90 %, the invariant point); caps singleLaboratory, pairTFlat, caseLocalKT";
+    }
+}

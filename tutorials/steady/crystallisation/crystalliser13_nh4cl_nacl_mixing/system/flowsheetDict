@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  crystalliser13_nh4cl_nacl_mixing  --  measured data -> fitted parameter ->
+  continuous crystalliser -> crystals (README.md has the whole chain)
+
+      liquor ──┐
+               │
+            [cryst] ──┬──► crystals      (solid NH4Cl)
+               │      │
+      salt ────┘      └──► motherLiquor  (water + NaCl + residual NH4Cl)
+
+  SALTING-OUT at 299.4 K.  `liquor` is ammonium chloride in water at the
+  measured pure-salt saturation of 297.8 K (7.3294 mol/kg; Farelo 2005,
+  Table 2), on 1000 kg/h of water.  `salt` is solid sodium chloride, 2.566 mol
+  per kg of that water.  The NaCl dissolves; the chloride it brings lowers the
+  solubility of NH4Cl (common ion) and the crystals that leave are NH4Cl.
+
+  `saturation speciated;` prices the saturation of NH4Cl against ALL the ions
+  of the liquor on PitzerHMW and prints three numbers: (i) pure NH4Cl in water,
+  (ii) this liquor with theta = psi = 0, (iii) this liquor with the case's
+  fitted theta(Na,NH4) and psi(Na,NH4,Cl).  The MEASURED saturation at this
+  temperature and NaCl level is 5.5967 mol/kg (Farelo 2005, Table 1, p. 1471,
+  the row 299.4 K of the series m_NaCl = 2.5660): a row the fit never saw.
+
+  VALIDITY.  theta, psi and the two K(T) of constant/ hold together and only
+  inside 293.0-303.3 K.  The cooling process of the source paper (332 K to
+  299 K) is OUTSIDE that window and is not what this case computes.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        cryst;
+        type        crystalliser;
+        inputs      ( liquor  salt );
+        outputs     ( crystals  motherLiquor );
+
+        operation
+        {
+            operatingTemperature 299.4 K;
+            solute               NH4Cl;
+            saturation           speciated;
+            cakeMoisture         0.10;   // kg mother liquor clinging per kg dry crystals
+            solidsRecovery       1.0;    // every crystal to the cake
+        }
+    }
+);

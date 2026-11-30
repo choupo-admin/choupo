@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  chemistryDict -- the case's ACTIVE-CHEMISTRY SELECTION: which solid phases
+  the chemistry network admits.  Both salts of the system are admitted, so the
+  unit can check that halite stays dissolved in the liquor that leaves
+  (SI_halite < 0).  `singleSaltPhase` names the solid whose single-salt home
+  (pure NH4Cl in water) prices saturation (i) and the heat.
+\*---------------------------------------------------------------------------*/
+recordType    chemistrySystem;
+schemaVersion 1;
+
+equilibria
+{
+    solidPhases ( halite salammoniac );
+    singleSaltPhase salammoniac;
+}

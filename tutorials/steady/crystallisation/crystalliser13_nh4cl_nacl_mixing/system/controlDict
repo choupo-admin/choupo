@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Measured solubilities -> fitted theta, psi -> crystals: NH4Cl salted out of its own saturated liquor by solid NaCl at 299.4 K; the run prints the single-salt, the mixing-zero and the fitted saturation beside a measured row the fit never saw";
+verbosity     3;
+
+citations
+(
+    "Farelo, F.; Fernandes, C.; Avelino, A. J. Chem. Eng. Data 50 (2005) 1470-1477, DOI 10.1021/je050111j (Table 1, p. 1471: the measured saturation rows; Table 2: NH4Cl alone in water)."
+    "Wagman, D.D.; Evans, W.H.; Parker, V.B.; Schumm, R.H.; Halow, I.; Bailey, S.M.; Churney, K.L.; Nuttall, R.L. The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982), Table 18:N, p. 2-68 (NH4Cl, cr and ai)."
+);
+
+reports
+{
+    streamTable  {}
+    massBalance  {}
+}

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Case-local PARTIAL overlay of the standard NH4Cl record (C570 slice S7).
+  `overlayOf NH4Cl;` declares a DELTA; everything not written here is
+  data/standards/components/NH4Cl.dat.  Two things are added or replaced:
+
+  (1) sal-ammoniac's K(T), the product's solubility product.  The mixing
+      parameters of this case (constant/parameters/Pitzer/) were regressed in
+      data/curation/mixing/NH4-Na-Cl BESIDE this K(T) and hold only beside
+      it: the same two numbers, copied from that case.  It is the van't Hoff
+      line through ln IAP of the engine (PitzerHMW, catalogue pair NH4-Cl) at
+      the three pure-NH4Cl saturation rows inside 293-303.3 K; its slope
+      absorbs the pair's missing temperature form AT THE BINARY LIMIT, which
+      is why the case stays inside that window.  (Standard: 1.2364, 14 800.)
+
+  (2) the single-salt home `calorimetric {}`, which the standard record does
+      not carry.  `solubility` is what saturation (i), "pure NH4Cl in water",
+      is priced from; `dissolutionEnthalpy` is what the heat of
+      crystallisation is priced from.  Without (2) the unit prints (i) as
+      "not available" and prices the duty with a heat of crystallisation of
+      ZERO.
+\*---------------------------------------------------------------------------*/
+overlayOf NH4Cl;
+variationReason "sal-ammoniac K(T) is the case-local van't Hoff line the mixing parameters of this case were fitted beside (data/curation/mixing/NH4-Na-Cl); the single-salt solubility anchor and the dissolution enthalpy (NBS tables) are added because the standard record carries neither";
+solidPhases
+{
+    salammoniac
+    {
+        equilibrium
+        {
+            logK25 1.23586;
+            dH     12247;       // J/mol
+            source "CASE-LOCAL K(T) (C570 S3, copied by S7): van't Hoff line through ln IAP(PitzerHMW) at the pure-NH4Cl saturation rows 293.4, 297.8, 303.2 K of Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 2, p. 1471, m_KCl = 0; valid 293-303.3 K";
+        }
+
+        calorimetric
+        {
+            solubility
+            {
+                value 7.356;
+                unit  mol/kgWater;
+                T     298.15;
+                source "linear interpolation to 298.15 K between the measured rows 297.8 K (7.3294 mol/kg) and 303.2 K (7.7347 mol/kg) of Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 2, p. 1471, m_KCl = 0";
+            }
+            dissolutionEnthalpy
+            {
+                value 14770;
+                unit  J/mol;
+                basis "NH4Cl(cr) -> NH4+(aq) + Cl-(aq), infinite dilution, 298.15 K";
+                source "Wagman et al., The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982), Table 18:N, p. 2-68: DfH(NH4Cl, ai) - DfH(NH4Cl, cr) = -299.66 - (-314.43) kJ/mol.  The same page prints -299.533 in 8.0 H2O (6.94 mol/kg): the integral heat of solution near saturation is 14.90 kJ/mol, 0.9 % above the value used";
+            }
+        }
+    }
+}
