@@ -867,7 +867,7 @@ WHAT IS NOT LUYBEN'S, and why each choice is the honest one:
 
 UNIQUAC vs UNIFAC. He runs UNIQUAC; Choupo ships no fitted pair for any of these binaries and inventing one would convert unsourced into falsely sourced. Predictive UNIFAC is what is available, and acetone04 measured what it costs on the binary that decides this column.
 
-The rigorous MESH (`model simultaneous`). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
+The whole-column Newton (`model simultaneous`, constant molar overflow). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
 
 Isopropanol's liquid heat capacity is Rowlinson-Bondi off the same Joback fragmentation as the rest of its record. Its measured accuracy on hydrogen-bonding molecules is 30-70 \%, stated in the record itself. It is 5 mol \% of the feed and it moves the DUTIES, not the split.
 
@@ -1128,7 +1128,7 @@ Expected (identical to column01): T\_top $\approx$ 354.2 K, T\_bottom $\approx$ 
 \end{tutscheme}
 \tutwhat{Azeotropic distillation (ethanol/water, NRTL) by the rigorous simultaneous MESH method}
 \begin{tutnarrative}
-Ethanol/water (NRTL) distillation by the rigorous SIMULTANEOUS (MESH Newton) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
+Ethanol/water (NRTL) distillation by the SIMULTANEOUS (whole-column Newton, constant molar overflow) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
 
 Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, a SATURATED LIQUID -- said once, by the stream: `phase liquid;` at the feed's own bubble point under this case's NRTL, 354.42 K (the engine's bubbleT on this stream gives 354.4248 K; rounded DOWN so the feed's own equilibrium agrees with the pin). Until 2026-10-05 the stream said T = 363 K and the column said `feedQuality 1.0`: at 363 K this feed is a VAPOUR (V/F = 1 by the engine's own flash), so the case said two different things. The column priced a liquid, the energy report priced the vapour, and the plant boundary carried a 1149.69 kW residual -- the latent heat of the feed -- that this header used to describe as closing. The column now reads a feed by what it MEANS (DEV.md D1), so the contradiction refused, and the case was corrected to declare the saturated liquid it was designed around. A vapour feed at 363 K is NOT a drop-in alternative: with q = 0 this specification (R = 2.5, D = 25 kmol/h) leaves the stripping section without vapour, which the MESH reports as a non-positive flow. Column: 16 stages, feed at 8, R = 2.5, D = 25 kmol/h, method simultaneous.
 
