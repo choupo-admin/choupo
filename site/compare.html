@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Where Choupo fits among process simulators: what it is built for, what it does not try to be, and when a breadth-first simulator is the better tool.">
+<title>Where Choupo fits | Choupo</title>
+<link rel="icon" href="/logo2-mark.png">
+<!--  WHERE CHOUPO FITS (DEV.md 4c C537).  The comparison with other simulators
+     left the landing and lives here.  It compares KINDS of tool and names no
+     product (CLAUDE.md section 5; check_doctrine holds the ban).  Every
+     statement about Choupo is one the repository states of itself (CLAUDE.md
+     section 1 and section 6, docs/ai/gui-credo.md, the landing's own
+     validation section); the column about breadth-first simulators describes
+     the kind, in general terms, and claims nothing of any one program.  No
+     count is written on this page: the counts have one home, the landing and
+     /releases/, both filled from generated artefacts.  -->
+<style>
+  :root { --night:#101614; --paper:#f4f6f5; --white:#ffffff; --teal:#0c5b52;
+    --teal-bright:#39d3bd; --line:#dde4e1; --muted:#5b6a65;
+    /*  Declared because `code` below needs it.  An UNDEFINED var() is not an
+        error, it is an inherit -- which is exactly the bug being fixed. */
+    --ink:#182420; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 "Inter",system-ui,sans-serif; color:#182420; background:var(--paper); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  .nav { position:sticky; top:0; z-index:20; color:#fff; background:rgba(16,22,20,.96); backdrop-filter:blur(6px); }
+  .nav-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:.06em; text-decoration:none; }
+  .brand img { height:30px; }
+  .nav-links { display:flex; gap:20px; align-items:center; }
+  /*  `:not(.button)` -- `.nav-links a` (0,2,0) outranks `.button` (0,1,0), so
+      the header CTA was painted the nav LINK grey instead of its own label
+      colour.  Same defect as site/index.html, where it measured 1.30:1. */
+  .nav-links a:not(.button) { color:#c1cdc8; font-size:14px; font-weight:650; text-decoration:none; }
+  .nav-links a:not(.button):hover { color:#fff; }
+  header.head { color:#fff; background:var(--night); padding:56px 0 40px; }
+  .eyebrow { margin:0 0 10px; color:var(--teal-bright); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+  h1 { margin:0; font-size:44px; line-height:1.05; }
+  .sub { max-width:760px; margin:14px 0 0; color:#c1cdc8; font-size:17px; }
+  main { padding:8px 0 80px; }
+  .rel { padding:38px 0 8px; }
+  .rel h2 { margin:0 0 4px; font-size:26px; }
+  .rel .when { color:var(--muted); font-size:14px; margin:0 0 12px; }
+  .card { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:26px 28px; }
+  .card p { margin:10px 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .button { display:inline-block; border-radius:8px; padding:10px 18px; font-weight:700; font-size:14px;
+    text-decoration:none; background:var(--teal); color:#fff; }
+  .button.light { background:#eef2f0; color:var(--teal); border:1px solid var(--line); }
+  pre.cite { white-space:pre-wrap; padding:16px 18px; border-radius:10px; background:var(--paper);
+    border:1px solid var(--line); font-size:14.5px; }
+  ul.history { list-style:none; margin:14px 0 0; padding:0; }
+  ul.history li { padding:12px 0; border-bottom:1px solid var(--line); }
+  /*  A CHIP THAT SETS A BACKGROUND MUST SET ITS FOREGROUND.  `code` painted a
+      near-white chip and INHERITED whatever text colour surrounded it -- so
+      every <code> inside the dark `header.head` (.sub is #c1cdc8) rendered
+      pale grey on near-white: 1.45:1, measured.  In the light cards the same
+      rule happened to inherit the body colour and looked fine, which is why
+      it survived.
+      Declaring the colour fixes the dark header (14.17:1) and leaves the cards
+      where they already were. */
+  code { font:13px/1.4 "JetBrains Mono",Consolas,monospace; color:var(--ink); background:#eef2f0; border-radius:4px; padding:1px 5px; }
+  /*  `.text-link` HAD NO RULE ON THIS PAGE.  It is styled in site/index.html
+      only, so the release link in the dark header fell back to the browser's
+      default unvisited blue (#0000EE) on --night: 1.95:1, the worst pair on
+      the page and invisible in practice.  A class that exists in the markup
+      and nowhere in the stylesheet is not a style, it is a default. */
+  .text-link { color:var(--teal-bright); font-weight:800; }
+  .head .text-link { color:var(--teal-bright); }
+  footer { padding:30px 0; color:#aab9b3; background:#0b0f0e; font-size:13px; }
+  footer a { color:#d8e1dd; }
+  @media (max-width:760px){ h1{font-size:34px;} .card{padding:20px;} }
+  table.fit { width:100%; border-collapse:collapse; font-size:15px; }
+  table.fit th, table.fit td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
+  table.fit thead th { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  table.fit tbody th { width:22%; color:var(--muted); font-weight:650; }
+  .fit-wrap { overflow-x:auto; }
+  .card .text-link, main .text-link { color:var(--teal); }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+  <a class="brand" href="/"><img src="/logo2-mark.png" alt=""><span>CHOUPO</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/edutools/">EduTools</a>
+    <a href="/models/">Models</a>
+    <a class="button" href="/app/" target="choupo-app" rel="noopener" style="padding:8px 14px">Open Choupo</a>
+  </div>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="eyebrow">Where Choupo fits</p>
+  <h1>A glass box, not a bigger black box.</h1>
+  <p class="sub">Choupo does not compete on breadth. It is built for the
+  moments when you need to see how an answer was reached: learning a method,
+  teaching it, or doing research where the model itself is the question.
+  This page says what that choice buys and what it costs.</p>
+</div></header>
+
+<main>
+  <section class="rel wrap" id="kinds">
+    <h2>Two kinds of process simulator</h2>
+    <p class="when">A comparison of kinds, in general terms. No product is named and none is judged.</p>
+    <div class="card fit-wrap">
+      <table class="fit">
+        <thead><tr><th></th><th>Choupo</th><th>A breadth-first simulator</th></tr></thead>
+        <tbody>
+          <tr><th>Built for</th><td>Understanding: every equation, iteration and K-value is visible in the source and in the output of a run.</td><td>Coverage: as many components, models and unit operations as an engineering office may need.</td></tr>
+          <tr><th>A solve</th><td>Prints its iterations, the model and record it selected, each balance and any convergence aid it used.</td><td>Usually reports the converged result and a status; the path to it is mostly internal.</td></tr>
+          <tr><th>Property data</th><td>A small curated catalogue. Each record is measured, regressed or a labelled estimate, and cites its source. Many pairs are missing, and a missing pair is said to be missing.</td><td>Large databanks, often licensed, that cover most systems of industrial interest.</td></tr>
+          <tr><th>A case</th><td>A folder of plain-text dictionaries you can read, compare and keep under version control. The interface runs and shows a case; it does not hide it.</td><td>Commonly a project file edited through the graphical interface.</td></tr>
+          <tr><th>Customising a model</th><td>The engine is open C++ with explicit registration: a new model is a class you can read beside the ones shipped.</td><td>Through the extension mechanisms the vendor or project provides.</td></tr>
+          <tr><th>Running it</th><td>In a browser tab, with nothing installed and no account, or built from source with a C++ compiler and make.</td><td>Typically an installed desktop application, licensed or free depending on the program.</td></tr>
+          <tr><th>Validation</th><td>Conservation gated on every case; a small, named set of outside anchors; most cases are compared with nothing outside Choupo, and the site says so.</td><td>Depends on the program; mature ones carry long industrial use.</td></tr>
+          <tr><th>Engineering use</th><td>Educational and research software. Not certified for process design or safety work.</td><td>The established ones are the tools industry designs with.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rel wrap" id="choose">
+    <h2>When Choupo is the right tool</h2>
+    <div class="card">
+      <p><strong>You are learning or teaching a method</strong> and want the construction, the engine's answer and the difference between them on one screen: <a class="text-link" href="/edutools/">the EduTools</a>.</p>
+      <p><strong>You want to know why a simulation gave its answer</strong>: which model, which parameters, from which source, and whether the balances closed.</p>
+      <p><strong>Your research lives where general simulators are thin</strong>: membranes, electrolytes, adsorption, solids and batch processing, where you need to change the model and not only its inputs.</p>
+      <p><strong>You work with an AI assistant</strong> and want it to prepare a case that a transparent engine then computes, so that no number comes from the assistant's memory.</p>
+    </div>
+  </section>
+
+  <section class="rel wrap" id="other">
+    <h2>When another tool is the better choice</h2>
+    <div class="card">
+      <p><strong>You need a component or a pair Choupo does not have</strong> and you have no measured data to fit. A labelled estimate is all Choupo will offer.</p>
+      <p><strong>You are doing design that others will build from.</strong> Choupo is not certified process-design or safety software, and every result needs independent validation.</p>
+      <p><strong>You need breadth</strong>: a unit operation, a property method or an industry-specific package outside the catalogue. See <a class="text-link" href="/models/">what is implemented, with its status</a>.</p>
+      <p>Many readers will use both: Choupo to understand a calculation, and a breadth-first simulator to carry it at scale.</p>
+      <div class="actions"><a class="button" href="/">Back to the home page</a><a class="button light" href="/#validation">What Choupo is held to</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Choupo is free and open source, distributed under the
+  <a href="https://github.com/choupo-admin/choupo/blob/main/LICENSE" target="_blank" rel="noopener">GNU General Public Licence v3 or later</a>.
+  CHOUPO&reg; is a registered trademark of TalentGround Lda. (INPI PT 769805 MNA, classes 9 and 42).
+  This site is operated by TalentGround Lda. Choupo is an educational tool, provided without warranty of any kind (GPL-3.0-or-later, sections 15 and 16): verify any result independently before relying on it for design, safety or commercial decisions.
+  Privacy: a case you open or run is computed in your browser and never leaves your machine. This site sets no cookies and runs no visitor analytics; it is served by GitHub Pages, whose servers log requests as any web host does.
+</div></footer>
+</body>
+</html>

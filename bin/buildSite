@@ -183,6 +183,10 @@ cp "$src/models.html" "$dist/models/index.html" 2>/dev/null || true
 # so the landing features a few tools and the whole list stays indexable).
 mkdir -p "$dist/edutools"
 cp "$src/edutools.html" "$dist/edutools/index.html"
+# Where Choupo fits, at /compare/ (C537: the comparison by KIND of tool,
+# naming no product, on its own page and off the landing).
+mkdir -p "$dist/compare"
+cp "$src/compare.html" "$dist/compare/index.html"
 # The releases page at /releases/ (same clean-route pattern).
 mkdir -p "$dist/releases"
 cp "$src/releases.html" "$dist/releases/index.html" 2>/dev/null || true
@@ -365,9 +369,9 @@ if hook in src:
     print("edutools: %d tools written into the static catalogue page" % len(tools))
 PY
 #  WHAT THE LANDING FEATURES UNDER "LEARN" (DEV.md 4c C537): the registry's
-#  FAMILIES and three standalone tools, written between the LEARN markers from
+#  FAMILIES and six standalone tools, written between the LEARN markers from
 #  the same artefact.  The landing's source names no tool (check_method_tools
-#  holds that); which three tools are featured is site/featuredTools.txt, and
+#  holds that); which six tools are featured is site/featuredTools.txt, and
 #  their label, their one line and their link are the registry's own.  A
 #  missing marker pair, artefact, family list or a featured id that is not a
 #  live tool FAILS the build: a landing with an empty Learn section is the
@@ -505,7 +509,7 @@ site_url="https://www.choupo.org"
 {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    for p in "/" "/app/" "/edutools/" "/models/" "/releases/" "/releases.html" "/guide.html"; do
+    for p in "/" "/app/" "/edutools/" "/compare/" "/models/" "/releases/" "/releases.html" "/guide.html"; do
         [ -e "$dist${p%/}/index.html" ] || [ -e "$dist$p" ] || continue
         echo "  <url><loc>${site_url}${p}</loc></url>"
     done
