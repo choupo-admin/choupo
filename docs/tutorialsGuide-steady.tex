@@ -808,6 +808,54 @@ Basis: 100 kmol/h saturated brine (x\_water 0.900, x\_NaCl 0.100; \textasciitild
 \end{tutgolden}
 
 \clearpage
+\tutentry{crystalliser13\_nh4cl\_nacl\_mixing}{tutorials/steady/crystallisation/crystalliser13\_nh4cl\_nacl\_mixing}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (cryst) at (0.0,-0.0) {\textbf{cryst}\\[-1pt]{\tiny crystalliser}};
+  \draw[->] ($(cryst.west)+(-1.05,-0.17)$) -- ($(cryst.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {liquor};
+  \draw[->] ($(cryst.west)+(-1.05,0.17)$) -- ($(cryst.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {salt};
+  \draw[->] ($(cryst.east)+(0,-0.17)$) -- ($(cryst.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {crystals};
+  \draw[->] ($(cryst.east)+(0,0.17)$) -- ($(cryst.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {motherLiquor};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Measured solubilities $\to$ fitted theta, psi $\to$ crystals: NH4Cl salted out of its own saturated liquor by solid NaCl at 299.4 K; the run prints the single-salt, the mixing-zero and the fitted saturation beside a measured row the fit never saw}
+\begin{tutnarrative}
+measured data $\to$ fitted parameter $\to$ continuous crystalliser $\to$ crystals (README.md has the whole chain)
+
+[cryst]        crystals (solid NH4Cl)     salt            motherLiquor (water + NaCl + residual NH4Cl)
+
+SALTING-OUT at 299.4 K. `liquor` is ammonium chloride in water at the measured pure-salt saturation of 297.8 K (7.3294 mol/kg; Farelo 2005, Table 2), on 1000 kg/h of water. `salt` is solid sodium chloride, 2.566 mol per kg of that water. The NaCl dissolves; the chloride it brings lowers the solubility of NH4Cl (common ion) and the crystals that leave are NH4Cl.
+
+`saturation speciated;` prices the saturation of NH4Cl against ALL the ions of the liquor on PitzerHMW and prints three numbers: (i) pure NH4Cl in water, (ii) this liquor with theta = psi = 0, (iii) this liquor with the case's fitted theta(Na,NH4) and psi(Na,NH4,Cl). The MEASURED saturation at this temperature and NaCl level is 5.5967 mol/kg (Farelo 2005, Table 1, p. 1471, the row 299.4 K of the series m\_NaCl = 2.5660): a row the fit never saw.
+
+VALIDITY. theta, psi and the two K(T) of constant/ hold together and only inside 293.0-303.3 K. The cooling process of the source paper (332 K to 299 K) is OUTSIDE that window and is not what this case computes.
+
+\end{tutnarrative}
+\tutreadme{A continuous crystalliser at 299.4 K receives ammonium chloride liquor and solid sodium chloride. The NaCl dissolves, the chloride it brings lowers the solubility of NH4Cl, and NH4Cl crystals leave. How many crystals depends on one number, the saturation molality of NH4Cl in the mixed liquor, and the run prints that number three ways beside a measurement the model never saw.}
+\tutreadme{$\ast$ liquor: NH4Cl in water at 7.3294 mol/kg, the measured saturation of the pure salt at 297.8 K (Farelo 2005, Table 2), fed at 299.4 K. $\ast$ salt: solid NaCl, 2.566 mol per kg of that water (150 kg/h). $\ast$ cryst: 299.4 K; the cake keeps 0.10 kg of mother liquor per kg of dry crystals (declared).}
+\tutreadme{The level 2.566 mol/kg and the temperature 299.4 K are those of a measured row of Table 1 that the fit held out.}
+\tutreadme{Saturation molality of NH4Cl at 299.4 K, mol per kg of water, and the crop it implies from this feed (kg/h of NH4Cl per 1000 kg/h of water):}
+\tutreadme{(i) - (ii) is the common-ion effect: a model that knows only the single salt predicts no crystals at all. (ii) - (iii) is what the two mixing parameters are worth: without them the crop is a fifth too large. The fitted saturation is 0.27 \% below the measured row. That row was never handed to the fitter; the feed concentration is a measured row of the pure salt, which the K(T) of step 4 was drawn through.}
+\tutreadme{SI\_halite = -0.52 in the liquor that leaves: the NaCl stays dissolved, the crystals are NH4Cl only (plus what the clinging liquor carries).}
+\begin{tutgolden}
+\goldrow{stream}{crystals}{F}{0.000599630585147}
+\goldrow{stream}{crystals}{T}{299.4}
+\goldrow{stream}{liquor}{F}{0.0174549444444}
+\goldrow{stream}{liquor}{T}{299.4}
+\goldrow{stream}{motherLiquor}{F}{0.0175680916371}
+\goldrow{stream}{motherLiquor}{T}{299.4}
+\goldrow{stream}{salt}{F}{0.000712777777778}
+\goldrow{stream}{salt}{T}{299.4}
+\goldrow{kpi}{cryst}{Q\_kW}{-7.17087592894}
+\goldrow{kpi}{cryst}{Q\_removed}{7170.87592894}
+\goldrow{kpi}{cryst}{SI\_halite}{-0.515516333001}
+\goldrow{kpi}{cryst}{T\_op}{299.4}
+\goldrow{kpi}{cryst}{c\_sat}{0.298569661044}
+\goldrow{kpi}{cryst}{cakeLiquidFlow}{0.000114127814061}
+\goldmore{20}
+\end{tutgolden}
+
+\clearpage
 \tutentry{overlay02\_nacl\_calorimetric}{tutorials/steady/crystallisation/overlay02\_nacl\_calorimetric}
 \tutwhat{NaCl crystalliser: saturation from the PITZER ion activity (Ksp = (gamma\_pm$\ast$m\_sat)\textasciicircum{}2). Feed is a SUPERSATURATED brine (post-evaporation, \textasciitilde{}7.6 mol/kg); the unit drops it to saturation (6.144 mol/kg) and crystallises the excess.}
 \begin{tutnarrative}

@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Case-local PARTIAL overlay of the standard NaCl record (C570 slice S7).
+  `overlayOf NaCl;` declares a DELTA: only halite's K(T) (logK25, dH and their
+  source) is replaced; everything else is data/standards/components/NaCl.dat.
+
+  WHY IT IS HERE.  The mixing parameters of this case (constant/parameters/
+  Pitzer/) were regressed in data/curation/mixing/NH4-Na-Cl BESIDE this K(T)
+  and hold only beside it: the same two numbers, copied from that case's
+  constant/components/NaCl.dat.  K(T) is the least-squares van't Hoff line
+  through ln IAP of the engine (PitzerHMW, catalogue pair Na-Cl) at the three
+  pure-NaCl saturation rows inside 293-303.3 K.  The standard record is
+  untouched (1.57, 3841 J/mol).  Here halite is only CHECKED (SI_halite of the
+  liquor that leaves); it is not the product.
+\*---------------------------------------------------------------------------*/
+overlayOf NaCl;
+variationReason "halite K(T) is the case-local van't Hoff line the mixing parameters theta(Na,NH4) and psi(Na,NH4,Cl) of this case were fitted beside (data/curation/mixing/NH4-Na-Cl); they hold only together";
+solidPhases
+{
+    halite
+    {
+        equilibrium
+        {
+            logK25 1.58502;
+            dH     3264;        // J/mol
+            source "CASE-LOCAL K(T) (C570 S3, copied by S7): van't Hoff line through ln IAP(PitzerHMW) at the pure-NaCl saturation rows 293.1, 297.6, 302.0 K of Farelo, von Brachel & Offermann, Can. J. Chem. Eng. 71 (1993) 141, Table 1, p. 142; valid 293-303.3 K";
+        }
+    }
+}
