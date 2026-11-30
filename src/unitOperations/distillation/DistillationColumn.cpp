@@ -5394,6 +5394,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     std::vector<scalar> splitTm(N, 0.0);
     scalar splitFinalResidual = 0.0;
     scalar splitJacMismatch = 0.0;      // worst analytic-against-FD departure of the padded system's Jacobians
+    //  C562: twoLiquidSolve rewrites `splitIn` before it can throw (a split that does not polish), while
+    //  `splitCtx` and the iterate stay those of the last COMMITTED Newton.  After a throw the set is put
+    //  back to the committed one, so the published liquids (K, beta, xI/xII, enthalpies) all read one
+    //  consistent state -- before, a stage in the new set with no liquid I in the old context reached
+    //  NRTL::gamma with an empty composition.
+    const auto restoreCommittedSplitSet = [&]()
+    {
+        if (splitRan) splitIn = splitCtx.in;
+        else std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
+    };
     const auto conv_or_ok = [](bool ran, bool conv) { return ran && conv; };
     if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
@@ -6486,6 +6496,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             try { ran2 = twoLiquidSolve(nv, wb2, opts, resSplit, conv2, "simultaneous", false); }
             catch (const std::exception& e)
             {
+                restoreCommittedSplitSet();
                 std::cout << "  [two liquids] the heterogeneous start could not be built: " << e.what() << "\n";
             }
             if (ran2) { wb = wb2; conv = conv2; ran = true; }
@@ -6505,7 +6516,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             try { rn = twoLiquidSolve(nv, wn, opts, resSplit, cn, "simultaneous", true); }
             catch (const std::exception& e)
             {
-                std::cout << "  [two liquids] set update stopped: " << e.what() << "\n";
+                restoreCommittedSplitSet();
+                std::cout << "  [two liquids] set update stopped: " << e.what()
+                          << "  The split set of the last Newton that ran stands.\n";
                 break;
             }
             if (!rn) break;

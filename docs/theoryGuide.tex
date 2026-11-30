@@ -36034,7 +36034,8 @@ one-liquid Newton that did not converge hands its best iterate to the tangent-pl
 test flags nothing, the decanter column is restarted from its heterogeneous profile (the three-phase
 vapour as liquid on the rectifying stages, blended to the feed stage).  A split set that leaves a
 stage pinned at $\beta\in\{0,1\}$ or misses an unstable stage is re-tested and re-seeded from the last iterate
-(set update, at most twenty rounds, each announced), and the five largest residual rows of a
+(set update, at most twenty rounds, each announced; a re-seeded split that cannot be polished stops
+the updates, is named, and leaves the set and the liquids of the last Newton that ran as the published state), and the five largest residual rows of a
 failed solve are named.  Limits, measured: with a whole-organic-layer reflux the stage liquids of a
 butanol or benzene column are one liquid (the gap lies on the aqueous side), so the combination is
 exercised on its acceptance and its unmoved numbers (\texttt{column26}), not on a split stage;
