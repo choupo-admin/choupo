@@ -280,10 +280,18 @@ def arm_source():
     dc = strip_comments((SRC / "DistillationColumn.cpp").read_text())
     calls = [m.start() for m in re.finditer(r"\bdiagnoseFailure\s*\(", dc)]
     guarded = len(re.findall(
-        r"(?:if\s*\(\s*!\s*resF\.converged\s*\)|else\s+if\s*\(\s*!\s*res\.converged\s*\))\s*diagnoseFailure\s*\(", dc))
+        r"(?:if\s*\(\s*!\s*resF\.converged\s*\)|else\s+if\s*\(\s*!\s*res\.converged(?:\s*&&\s*!\s*twoLiq)?\s*\))\s*diagnoseFailure\s*\(", dc))
+    # C538 P3c: the one-liquid branch is now `else if (!res.converged && !twoLiq)` (still a
+    # not-converged test, matched above), and the two-liquid branch, when its set-update march did not run, diagnoses the
+    # one-liquid Newton that failed first.  `oneLiquidOk` is `res.converged` taken before the
+    # march, so `if (!oneLiquidOk)` IS a not-converged test; the call is still never reached
+    # by a converged column (the gate's intent is unchanged: three calls, each guarded).
+    if "const bool oneLiquidOk = res.converged;" in dc:
+        guarded += len(re.findall(r"if\s*\(\s*!\s*oneLiquidOk\s*\)\s*diagnoseFailure\s*\(", dc))
     # the definition is `auto diagnoseFailure = [&](...`, not a call
-    if guarded != 2:
-        fails.append(f"(e) diagnoseFailure must be called exactly twice, each behind a "
+    want = 3 if "const bool oneLiquidOk = res.converged;" in dc else 2
+    if guarded != want or len(calls) != want:
+        fails.append(f"(e) diagnoseFailure must be called exactly {want} times, each behind a "
                      f"not-converged test (found {guarded} guarded of {len(calls)} mentions)")
     if not re.search(r"if\s*\(\s*!\s*converged\s*\)\s*\{\s*columnDiagnosis::Layout", dc):
         fails.append("(e) the Wang-Henke diagnosis is not behind `if (!converged)`")

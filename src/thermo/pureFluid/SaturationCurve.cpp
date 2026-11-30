@@ -101,6 +101,27 @@ void announceJoin(const Component& c, const PureFluidModel& pf, scalar T_K,
 
 } // anonymous namespace
 
+//  The slope of the surface `saturationPressure` returns below, branch for branch (C545 step 3).
+scalar saturationPressureLnSlope(const Component& c, const PureFluidModel* pf,
+                                 scalar T_K)
+{
+    if (pf)
+    {
+        const auto w = pf->saturationWindow();
+        if (T_K >= w.first && T_K <= w.second)
+            return pf->dlnp_sat_dT(T_K);
+        //  Outside the window the value is scale x record(T) with a CONSTANT
+        //  scale (the join), so the logarithmic slope is the record's own.
+        //  Where the record declares no correlation, the value refuses: ask
+        //  it, so the refusal is the one the value gives.
+        if (!c.hasVaporPressure()) (void) saturationPressure(c, pf, T_K);
+        return c.vp().dlnPsat_dT(T_K);
+    }
+    if (c.hasNoLiquidModel() || !c.hasVaporPressure())
+        (void) saturationPressure(c, pf, T_K);     // refuses by name
+    return c.vp().dlnPsat_dT(T_K);
+}
+
 scalar saturationPressure(const Component& c, const PureFluidModel* pf,
                           scalar T_K)
 {
@@ -159,27 +180,6 @@ scalar saturationPressure(const Component& c, const PureFluidModel* pf,
         throw std::runtime_error(m.str());
     }
     return c.vp().Psat_Pa(T_K);
-}
-
-//  The slope of the surface above, branch for branch (C545 step 3).
-scalar saturationPressureLnSlope(const Component& c, const PureFluidModel* pf,
-                                 scalar T_K)
-{
-    if (pf)
-    {
-        const auto w = pf->saturationWindow();
-        if (T_K >= w.first && T_K <= w.second)
-            return pf->dlnp_sat_dT(T_K);
-        //  Outside the window the value is scale x record(T) with a CONSTANT
-        //  scale (the join), so the logarithmic slope is the record's own.
-        //  Where the record declares no correlation, the value refuses: ask
-        //  it, so the refusal is the one the value gives.
-        if (!c.hasVaporPressure()) (void) saturationPressure(c, pf, T_K);
-        return c.vp().dlnPsat_dT(T_K);
-    }
-    if (c.hasNoLiquidModel() || !c.hasVaporPressure())
-        (void) saturationPressure(c, pf, T_K);     // refuses by name
-    return c.vp().dlnPsat_dT(T_K);
 }
 
 } // namespace Choupo
