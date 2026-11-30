@@ -293,7 +293,19 @@ int ElectrolyteMixingFit::run(const DictPtr& dict, const ThermoPackage& /*thermo
             " like ion.");
 
     // ---- what is free ---------------------------------------------------------
+    //  `hold { theta v; psi v; }` INSTEAD OF `free`: no fit.  The terms are held at the
+    //  stated values (the catalogue's, for a check) and every row's residual and
+    //  solubility error is printed per field.  C570 S5.
+    const bool holdMode = dict->found("hold") && !dict->found("free");
+    scalar holdTheta = 0.0, holdPsi = 0.0;
+    if (holdMode)
+    {
+        auto hd = dict->subDict("hold");
+        holdTheta = hd->lookupScalar("theta");
+        holdPsi   = hd->lookupScalar("psi");
+    }
     std::vector<int> cols;                     // 0 theta, 1 psi
+    if (!holdMode)
     for (const auto& w : dict->lookupWordList("free"))
     {
         if (w != "theta" && w != "psi")
@@ -303,10 +315,10 @@ int ElectrolyteMixingFit::run(const DictPtr& dict, const ThermoPackage& /*thermo
         if (std::find(cols.begin(), cols.end(), c) == cols.end()) cols.push_back(c);
     }
     std::sort(cols.begin(), cols.end());
-    if (cols.empty())
+    if (cols.empty() && !holdMode)
         throw std::runtime_error(op + ": `free ( )` is empty -- nothing to fit.");
     const std::size_t P = cols.size();
-    const bool freeTheta = cols.front() == 0, freePsi = cols.back() == 1;
+    const bool freeTheta = !cols.empty() && cols.front() == 0, freePsi = !cols.empty() && cols.back() == 1;
     static const char* termName[] = { "theta", "psi" };
 
     const bool planted = dict->found("planted");
@@ -563,7 +575,55 @@ int ElectrolyteMixingFit::run(const DictPtr& dict, const ThermoPackage& /*thermo
       }
     };
     Trial best; best.setTheta = freeTheta; best.setPsi = freePsi;
+    if (holdMode)
+    {
+        best.setTheta = best.setPsi = true;
+        best.theta = holdTheta; best.psi = holdPsi;
+    }
     linearise(best, true);
+    if (holdMode)
+    {
+        Trial none; none.setTheta = none.setPsi = true;
+        std::ostringstream os;
+        os << "  electrolyteMixingFit (hold) theta(" << like[0] << "," << like[1] << ") = "
+           << holdTheta << ", psi(" << like[0] << "," << like[1] << "," << common << ") = "
+           << holdPsi << " HELD; nothing is fitted.\n"
+           << "  r(zero): both terms zero;  r(held): at the held values.  err% = (m_sat model"
+              " - measured) / measured, the saturation re-solved at the held values.\n"
+           << std::fixed << "        T/K";
+        for (const auto& sl : salts) os << std::setw(10) << ("m_" + sl.name);
+        os << "  solid       r(zero)    r(held)   m_sat   err%\n";
+        std::vector<scalar> sumAbs(salts.size(), 0.0), maxAbs(salts.size(), 0.0), sumSgn(salts.size(), 0.0);
+        std::vector<int> cnt(salts.size(), 0);
+        for (auto& r : rows)
+        {
+            if (r.held.empty() == false) continue;
+            r.rZero = evaluate(r.T, r.m, r.sat, none, nullptr, nullptr);
+            r.rFit = r.r0;
+            r.mModel = saturate(r.T, r.m, r.sat, best);
+            r.pct = 100.0 * (r.mModel - r.m[r.sat]) / r.m[r.sat];
+            os << std::setprecision(2) << std::setw(11) << r.T << std::setprecision(4);
+            for (scalar v : r.m) os << std::setw(10) << v;
+            os << "  " << std::left << std::setw(9) << salts[r.sat].name << std::right
+               << std::setw(10) << r.rZero << std::setw(10) << r.rFit
+               << std::setw(8) << r.mModel << std::setprecision(2) << std::setw(7) << r.pct << "\n";
+            sumAbs[r.sat] += std::fabs(r.pct); sumSgn[r.sat] += r.pct; ++cnt[r.sat];
+            maxAbs[r.sat] = std::max(maxAbs[r.sat], std::fabs(r.pct));
+        }
+        os << std::setprecision(3);
+        for (std::size_t k = 0; k < salts.size(); ++k)
+        {
+            const scalar n = cnt[k] ? scalar(cnt[k]) : 1.0;
+            os << "  " << salts[k].name << "-saturated rows (" << cnt[k] << "): AAD " << sumAbs[k] / n
+               << " %, max " << maxAbs[k] << " %, mean signed " << sumSgn[k] / n << " %\n";
+            diag_["held_AAD_pct_" + salts[k].name] = sumAbs[k] / n;
+            diag_["held_max_pct_" + salts[k].name] = maxAbs[k];
+            diag_["held_mean_pct_" + salts[k].name] = sumSgn[k] / n;
+            diag_["held_n_" + salts[k].name] = scalar(cnt[k]);
+        }
+        std::cout << os.str();
+        return 0;
+    }
 
     std::vector<const Row*> fitSet, heldSet, binarySet;
     std::vector<std::vector<const Row*>> fieldSet(salts.size());
@@ -881,8 +941,10 @@ int ElectrolyteMixingFit::run(const DictPtr& dict, const ThermoPackage& /*thermo
             f << " )\";\n";
             f << "    fittedInCase \"" << inCase << "\";\n";
             f << "    reviewStatus autoPromoted;\n";
+            // C300: a cap lowers an in-sample clean to warning (a cap beside clean is refused by FitGrade.H)
+            const int gWritten = (gIn == 0 && !caps.empty()) ? 1 : gIn;
             if (gIn >= 0)
-                f << "    fitGrade " << fitGrade::gradeWord(gIn) << ";\n"
+                f << "    fitGrade " << fitGrade::gradeWord(gWritten) << ";\n"
                      "    fitGradeBasis inSample;\n";
             if (!caps.empty())
             {

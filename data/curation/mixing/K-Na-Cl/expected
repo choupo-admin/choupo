@@ -1,0 +1,47 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    held_binary            held_AAD_pct_KCl 11.5973943882      1e-4
+diag    held_binary            held_AAD_pct_NaCl 2.06515669323      1e-4
+diag    held_binary            held_max_pct_KCl 20.7501545833      1e-4
+diag    held_binary            held_max_pct_NaCl 7.12067335824      1e-4
+diag    held_binary            held_mean_pct_KCl -11.2015383286     1e-4
+diag    held_binary            held_mean_pct_NaCl 1.47517392731      1e-4
+diag    held_binary            held_n_KCl       15                 1e-4
+diag    held_binary            held_n_NaCl      19                 1e-4
+diag    held_298               held_AAD_pct_KCl 1.11026177631      1e-4
+diag    held_298               held_AAD_pct_NaCl 1.21797311667      1e-4
+diag    held_298               held_max_pct_KCl 2.83877678336      1e-4
+diag    held_298               held_max_pct_NaCl 1.43137091629      1e-4
+diag    held_298               held_mean_pct_KCl -1.11026177631     1e-4
+diag    held_298               held_mean_pct_NaCl -1.21797311667     1e-4
+diag    held_298               held_n_KCl       8                  1e-4
+diag    held_298               held_n_NaCl      9                  1e-4
+diag    held_allT              held_AAD_pct_KCl 8.79026112898      1e-4
+diag    held_allT              held_AAD_pct_NaCl 1.53525154472      1e-4
+diag    held_allT              held_max_pct_KCl 18.6952648521      1e-4
+diag    held_allT              held_max_pct_NaCl 4.98347962186      1e-4
+diag    held_allT              held_mean_pct_KCl -8.79026112898     1e-4
+diag    held_allT              held_mean_pct_NaCl 0.633671096161     1e-4
+diag    held_allT              held_n_KCl       35                 1e-4
+diag    held_allT              held_n_NaCl      33                 1e-4
+diag    fit_298                closedForm_max_dev 1.25269198348e-08  1e-4
+diag    fit_298                condition        287.391668311      1e-4
+diag    fit_298                correlation      -0.993064986892    1e-4
+diag    fit_298                fields_agree     0                  1e-4
+diag    fit_298                grade_inSample   3                  1e-4
+diag    fit_298                inSample_AAD_pct 0.590211384549     1e-4
+diag    fit_298                inSample_max_pct 1.8033369309       1e-4
+diag    fit_298                ionicStrength_max 7.20473001486      1e-4
+diag    fit_298                linearity_max_dev 9.95364311807e-11  1e-4
+diag    fit_298                nBinary          0                  1e-4
+diag    fit_298                nFit             17                 1e-4
+diag    fit_298                nHeldOut         0                  1e-4
+diag    fit_298                param_psi        -0.00665514916143  1e-4
+diag    fit_298                param_theta      0.00624836118176   1e-4
+diag    fit_298                rms_weighted     0.00707451026587   1e-4
+diag    fit_298                se_psi           0.00201163538165   1e-4
+diag    fit_298                se_theta         0.0099808496218    1e-4
+diag    fit_298                second_step      5.21159128549e-12  1e-4
+diag    fit_298                temperature_max_K 303.3              1e-4
+diag    fit_298                temperature_min_K 293.7              1e-4

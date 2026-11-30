@@ -41,6 +41,28 @@ under data/curation/electrolytes/*/constant/parameters/:
   (f) THE EVIDENCE CARRIES ITS IDENTITY.  Every case's dataset declares a
       source, a DOI and a location (table and page).
 
+A THIRD FAMILY, the Pitzer MIXING terms (DEV.md 4c C570 S4): every proposal
+`data/curation/mixing/<system>/*.proposal.dat` that `electrolyteMixingFit`
+writes, and every record under data/standards/parameters/Pitzer/{theta,psi}/
+that names `fittedInCase`, is held to the case that regressed it:
+
+  (m1) REPRODUCTION.  The case is copied to a scratch directory (proposals
+       removed) and run; the file it writes for the same term must equal the
+       committed one: `value` to 1e-8 relative, every other number (validity,
+       fit block, row counts) to 1e-6 relative, every word exactly.
+  (m2) THE GRADE RULES AND THE CAPS.  fitGradeBasis inSample; a grade of
+       clean, warning or severe; a cap word from the known set
+       (singleTemperature singleLaboratory pairTFlat caseLocalKT) and a cap
+       only beside a grade that is not clean (FitGrade.H: a cap lowers an
+       in-sample clean to warning); `fittedInCase` is the case the file sits
+       in; origin regressed, reviewStatus autoPromoted.
+  (m3) a record under data/standards whose case grades it severe fails.
+
+THE DEFECT IT CATCHES: a theta or psi edited after the fit (or a dataset row
+or K(T) of the case changed) leaves a record that claims a regression nobody
+can reproduce -- the C311 defect in a family that, before C570, had no
+provenance at all.
+
 Exit 0 and one `regressed-electrolytes: OK` line, or exit 1 naming each
 failure.  It does NOT check that the transcription equals the printed page
 (that was done by hand, with the checks each dataset header states); it
@@ -217,6 +239,88 @@ def check_record(model, f, catalogue):
     return stem
 
 
+MIXING = curation_roots.CURATION / "mixing"
+MIX_CAPS = {"singleTemperature", "singleLaboratory", "pairTFlat", "caseLocalKT"}
+NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+
+
+def mix_compare(who, committed, fresh):
+    """(m1): the two texts equal, numbers to tolerance, everything else exactly."""
+    ct, ft = committed.splitlines(), fresh.splitlines()
+    if len(ct) != len(ft):
+        fails.append(f"{who}: {len(ct)} lines, its case writes {len(ft)}"); return
+    for n, (a, b) in enumerate(zip(ct, ft), 1):
+        if a.startswith("//") and b.startswith("//"):
+            continue
+        na, nb = NUM.findall(a), NUM.findall(b)
+        if NUM.sub("#", a) != NUM.sub("#", b) or len(na) != len(nb):
+            fails.append(f"{who}:{n}: `{a.strip()}` vs its case's `{b.strip()}`"); continue
+        tol = 1e-8 if re.match(r"\s*value\s", a) else 1e-6
+        for x, y in zip(na, nb):
+            x, y = float(x), float(y)
+            if abs(x - y) > tol * max(1.0, abs(y)):
+                fails.append(f"{who}:{n}: {x} vs its case's {y} (`{a.strip()[:40]}`)")
+
+
+def mix_check(f, catalogue):
+    who = f.relative_to(ROOT)
+    txt = f.read_text()
+    prov = block(txt, "provenance") or ""
+    pv = scalars(prov)
+    kind = re.search(r"^kind\s+(theta|psi)\s*;", txt, re.M)
+    m = re.search(r'fittedInCase\s+"([^"]+)"', txt)
+    if not kind or not m:
+        fails.append(f"{who}: no kind / no fittedInCase"); return False
+    rel = m.group(1)
+    if not catalogue and rel != str(f.parent.relative_to(ROOT)):
+        fails.append(f"{who}: fittedInCase '{rel}' is not the case it sits in")
+    # (m2)
+    for pat, what in ((r"origin\s+regressed\s*;", "origin regressed"),
+                      (r"reviewStatus\s+autoPromoted\s*;", "reviewStatus autoPromoted"),
+                      (r"fitGradeBasis\s+inSample\s*;", "fitGradeBasis inSample")):
+        if not re.search(pat, prov):
+            fails.append(f"{who}: missing {what}")
+    grade = pv.get("fitGrade")
+    if grade not in ("clean", "warning", "severe"):
+        fails.append(f"{who}: fitGrade '{grade}' is none of clean, warning, severe")
+    cap = re.search(r"fitGradeCap\s*\(([^)]*)\)\s*;", prov)
+    words = cap.group(1).split() if cap else []
+    for w in words:
+        if w not in MIX_CAPS:
+            fails.append(f"{who}: fitGradeCap names '{w}', not one of {sorted(MIX_CAPS)}")
+    if words and grade == "clean":
+        fails.append(f"{who}: a cap beside `fitGrade clean` -- a cap lowers an in-sample clean to warning")
+    if catalogue and grade != "clean" and grade != "warning":
+        fails.append(f"{who}: in the catalogue with grade {grade} -- severe stays in its case (C300 rule 3)")
+    # (m1)
+    if rel in _RUNS:
+        dst, p = _RUNS[rel]
+    else:
+        dst, p = run_case(rel)
+    if p.returncode != 0:
+        fails.append(f"{who}: its case {rel} exited {p.returncode}: "
+                     + (p.stderr.strip().splitlines() or ["?"])[-1]); return False
+    fresh = list(dst.glob(f"{kind.group(1)}.*.proposal.dat"))
+    a = re.search(r"^a\s+(\w+)\s*;", txt, re.M); b = re.search(r"^b\s+(\w+)\s*;", txt, re.M)
+    name = f"{kind.group(1)}.{a.group(1)}-{b.group(1)}" if kind.group(1) == "theta" else \
+        f"psi.{a.group(1)}-{b.group(1)}-{re.search(r'^c\s+(\w+)', txt, re.M).group(1)}"
+    pf = dst / f"{name}.proposal.dat"
+    if not pf.is_file():
+        fails.append(f"{who}: its case wrote no {pf.name} (wrote: {[x.name for x in fresh]})"); return False
+    if catalogue:
+        # the record is the proposal promoted: the value and the grade words are compared
+        ft = pf.read_text()
+        v1 = re.search(r"^value\s+(\S+);", txt, re.M); v2 = re.search(r"^value\s+(\S+);", ft, re.M)
+        if not v1 or not v2 or abs(float(v1.group(1)) - float(v2.group(1))) > 1e-8 * max(1.0, abs(float(v2.group(1)))):
+            fails.append(f"{who}: value {v1 and v1.group(1)}, its case regresses {v2 and v2.group(1)}")
+        pv2 = scalars(block(ft, "provenance"))
+        if pv2.get("fitGrade") != grade:
+            fails.append(f"{who}: fitGrade {grade}, its case gives {pv2.get('fitGrade')}")
+    else:
+        mix_compare(str(who), txt, pf.read_text())
+    return True
+
+
 def probe(model, stem):
     """(e) a promoted record must be voiced when the engine reads it."""
     c, a = stem.split("-")
@@ -280,6 +384,16 @@ def main():
                 fails.append(msg)
     if ncases == 0:
         fails.append("no case under data/curation/electrolytes -- collapsed scan")
+    # (m)
+    nmix = 0
+    for f in sorted(MIXING.glob("*/*.proposal.dat")):
+        nmix += 1; mix_check(f, False)
+    for sub in ("theta", "psi"):
+        for f in sorted((STD / "Pitzer" / sub).glob("*.dat")):
+            if "fittedInCase" in f.read_text():
+                nmix += 1; mix_check(f, True)
+    if nmix == 0 and MIXING.is_dir():
+        fails.append("no mixing proposal under data/curation/mixing -- collapsed scan")
     for f in fails:
         print("FAIL " + f)
     if fails:
@@ -289,7 +403,8 @@ def main():
           f" ({ncat} in the catalogue: {len(seen['pitzer'])} Pitzer,"
           f" {len(seen['eNRTL'])} eNRTL) reproduced by their {ncases} cases;"
           " grades follow the C311 rule and the C300 cap; the engine voices a"
-          " promoted record; the transcription itself is NOT checked here")
+          f" promoted record; {nmix} mixing proposal/record(s) reproduced by their"
+          " cases; the transcription itself is NOT checked here")
     return 0
 
 

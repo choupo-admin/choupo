@@ -1,0 +1,7 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  K-NH4-Cl -- curation case, case-local (DEV.md 4c C570 slice S5).
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description "K-NH4-Cl: theta(K,NH4) and psi(K,NH4,Cl) on Farelo 2005 Table 2, case-local, invariants held out (C570 S5)";
+verbosity     2;

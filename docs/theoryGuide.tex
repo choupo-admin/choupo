@@ -9239,6 +9239,22 @@ $\theta+6.5\,\psi\approx-0.026$ is determined, so the two values are a pair
 for near-saturated brines in that window, and they hold only beside the
 case's $K(T)$.  The case's \file{README.md} carries the diagnosis table.
 
+\emph{Two checks, no record.}  With \code{hold \{ theta v; psi v; \}} in place
+of \code{free}, \code{electrolyteMixingFit} fits nothing and prints each row's
+residual and re-solved solubility at the held values.
+\file{data/curation/mixing/K-Na-Cl} holds the catalogue's
+$\theta_{\mathrm{K,Na}}=-0.012$ and $\psi_{\mathrm{K,Na,Cl}}=-0.0015$ against
+Farelo, von Brachel and Offermann (Can.\ J.\ Chem.\ Eng.\ 71 (1993) 141,
+Tables~3--4): 1.2~\% (NaCl field) and 1.1~\% (KCl field) AAD at 293--303.3~K,
+and a case-local fit beside it is \code{refused} because the two fields
+disagree; above 303~K the flat K--Cl pair record, not the mixing terms, limits
+the result, so no slope is fitted.  \file{data/curation/mixing/K-NH4-Cl}
+fits $\theta_{\mathrm{K,NH_4}}$ and $\psi_{\mathrm{K,NH_4,Cl}}$ on Farelo,
+Fernandes and Avelino (2005), Table~2, and is case-local: the paper does not
+mention solid solutions, which KCl and NH$_4$Cl are reported to form
+elsewhere and which would hide a solid activity in the two terms; held out, the
+invariant points miss by up to 6.7~\%.
+
 \paragraph{Neutral solutes.}  A neutral species ($z=0$, e.g.\ dissolved
 $\text{CO}_2$) is excluded from every charged sum and from $I$; it
 interacts only through the salting-out terms

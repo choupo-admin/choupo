@@ -1,0 +1,47 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + KCl + H2O -- the two pure-salt binaries, in mol/kg
+  DERIVED from the transcription NaCl-KCl-water-Farelo1993-T1.dat (C570 S5): the published g of salt per kg
+  of water converted to mol per kg of water, m = (g/kg) / MW, with MW(NaCl) = 58.44
+  and MW(KCl) = 74.551 g/mol (the catalogue's, data/standards/components/).  No other
+  change: temperatures, solids and row order are the transcription's.
+  source       F. Farelo, G. von Brachel, H. Offermann, Can. J. Chem. Eng. 71 (1993)
+               141-146, Table 1, p. 142.  Visual polythermal method (Potter & Clynne).
+  doi          unrecorded in the transcription this file derives from
+  reviewStatus transcribed (the conversion is arithmetic, re-run by anyone from the source file)
+\*--------------------------------------------------------------------------*/
+
+    T_K     m_NaCl_molkg     m_KCl_molkg  solid
+  293.1          6.13433         0.00000  NaCl
+  297.6          6.13604         0.00000  NaCl
+  302.0          6.16051         0.00000  NaCl
+  304.3          6.17796         0.00000  NaCl
+  307.8          6.18943         0.00000  NaCl
+  311.5          6.20722         0.00000  NaCl
+  313.9          6.21680         0.00000  NaCl
+  318.1          6.24572         0.00000  NaCl
+  321.5          6.26403         0.00000  NaCl
+  323.4          6.28012         0.00000  NaCl
+  327.8          6.30903         0.00000  NaCl
+  333.7          6.35729         0.00000  NaCl
+  338.1          6.38005         0.00000  NaCl
+  339.2          6.38672         0.00000  NaCl
+  344.4          6.42334         0.00000  NaCl
+  349.9          6.47091         0.00000  NaCl
+  353.3          6.49863         0.00000  NaCl
+  358.0          6.53850         0.00000  NaCl
+  362.1          6.57153         0.00000  NaCl
+  293.5          0.00000         4.58988  KCl
+  298.1          0.00000         4.77512  KCl
+  303.8          0.00000         5.00302  KCl
+  308.0          0.00000         5.16505  KCl
+  314.3          0.00000         5.41723  KCl
+  319.1          0.00000         5.59845  KCl
+  323.5          0.00000         5.76786  KCl
+  327.9          0.00000         5.94197  KCl
+  332.5          0.00000         6.11702  KCl
+  337.4          0.00000         6.28979  KCl
+  341.9          0.00000         6.45236  KCl
+  346.5          0.00000         6.62728  KCl
+  352.7          0.00000         6.83934  KCl
+  358.3          0.00000         7.02687  KCl
+  362.9          0.00000         7.17603  KCl

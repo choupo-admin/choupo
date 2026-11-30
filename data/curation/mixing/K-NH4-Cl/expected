@@ -1,0 +1,34 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    held_zero              held_AAD_pct_KCl 1.71768051318      1e-4
+diag    held_zero              held_AAD_pct_NH4Cl 1.4410881091       1e-4
+diag    held_zero              held_max_pct_KCl 5.9896192918       1e-4
+diag    held_zero              held_max_pct_NH4Cl 4.42944630924      1e-4
+diag    held_zero              held_mean_pct_KCl 1.09319454196      1e-4
+diag    held_zero              held_mean_pct_NH4Cl 1.25838783547      1e-4
+diag    held_zero              held_n_KCl       6                  1e-4
+diag    held_zero              held_n_NH4Cl     9                  1e-4
+diag    fit_298                closedForm_max_dev 9.39048098936e-06  1e-4
+diag    fit_298                condition        161.960160004      1e-4
+diag    fit_298                correlation      -0.987727061633    1e-4
+diag    fit_298                fields_agree     1                  1e-4
+diag    fit_298                grade_heldOut    3                  1e-4
+diag    fit_298                grade_inSample   2                  1e-4
+diag    fit_298                heldOut_AAD_pct  2.8378500512       1e-4
+diag    fit_298                heldOut_max_pct  6.69433267446      1e-4
+diag    fit_298                inSample_AAD_pct 0.870671332977     1e-4
+diag    fit_298                inSample_max_pct 2.26376594519      1e-4
+diag    fit_298                ionicStrength_max 8.33523866541      1e-4
+diag    fit_298                linearity_max_dev 3.2297460744e-08   1e-4
+diag    fit_298                nBinary          3                  1e-4
+diag    fit_298                nFit             12                 1e-4
+diag    fit_298                nHeldOut         4                  1e-4
+diag    fit_298                param_psi        0.00408112507892   1e-4
+diag    fit_298                param_theta      -0.013993716705    1e-4
+diag    fit_298                rms_weighted     0.0115512203541    1e-4
+diag    fit_298                se_psi           0.00174682462053   1e-4
+diag    fit_298                se_theta         0.00938138259881   1e-4
+diag    fit_298                second_step      5.42649386704e-09  1e-4
+diag    fit_298                temperature_max_K 302.5              1e-4
+diag    fit_298                temperature_min_K 296.5              1e-4
