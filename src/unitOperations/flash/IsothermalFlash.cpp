@@ -613,10 +613,44 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << thermo.phase(phaseAlpha).name() << "':\n"
                       << "  tm_min   = " << std::scientific << std::setprecision(4)
                       << stab.tmMin
-                      << "       unstable = " << (stab.unstable ? "YES" : "no")
+                      << "       unstable = "
+                      << (stab.unstable ? "YES" : stab.marginal
+                          ? "MARGINAL (a split is attempted; it decides)" : "no")
                       << "\n\n";
         }
-        if (!stab.unstable)
+        //  THE MARGINAL BAND (C553 a).  Between the decision threshold and
+        //  the arithmetic floor the test has found a distinct trial phase
+        //  with tm < 0: near a plait point that is the whole region where the
+        //  layers differ by less than about 0.2 in mole fraction.  The split
+        //  is then ATTEMPTED by the same chain as for an unstable feed, and
+        //  it decides: two liquids only when a verified split below the
+        //  feed's Gibbs energy is found; otherwise ONE liquid, announced as
+        //  marginal with its tm (never silent, never a refusal: a weak
+        //  instability whose split is below the solver's resolution is
+        //  one liquid to within that resolution).
+        const bool marginalFeed = stab.marginal;
+        auto marginalOneLiquid = [&](const std::string& why) -> FlashSolution&
+        {
+            std::ostringstream m;
+            m << "single liquid (MARGINAL: the stability test found a weakly"
+                 " favourable second liquid, tm = " << std::scientific
+              << std::setprecision(3) << stab.tmMin << ", inside the band ["
+              << -1.0e-3 << ", " << -solver::tmMarginalFloor << "), and the"
+                 " split attempt did not confirm it: " << why
+              << "; the feed is published as one liquid, near a critical"
+                 " point of the liquid-liquid region)";
+            sol.regime    = m.str();
+            sol.V_over_F  = 0.0;
+            sol.x         = in.z;
+            sol.y.assign(n, 0.0);
+            sol.K.assign(n, 1.0);
+            sol.converged = true;
+            std::cerr << "WARNING: LL flash: " << m.str() << ".\n";
+            AdvisoryLog::instance().add("solver", "warning",
+                "isothermalFlash LL", m.str());
+            return sol;
+        };
+        if (!stab.unstable && !marginalFeed)
         {
             sol.regime    = "single liquid (no LL split detected by TPD)";
             sol.V_over_F  = 0.0;
@@ -895,6 +929,12 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         }
         if (!(bestG < gFeed - 1.0e-10) && !viaTpd.accepted)
         {
+            if (marginalFeed)
+                return marginalOneLiquid("the Gibbs minimisation found no"
+                    " two-liquid state below the feed and the route from the"
+                    " incipient phase ended with: "
+                    + (viaTpd.reason.empty() ? std::string("no reason given")
+                                             : viaTpd.reason));
             std::ostringstream m;
             m << "LL flash: the stability test found this feed UNSTABLE as one"
                  " liquid (tm = " << std::scientific << std::setprecision(3)
@@ -1107,6 +1147,11 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                    << chk.tmB << ", G/RT " << bestGr << ")";
                 std::cerr << "NOTE: " << ok.str() << ".\n";
             }
+            else if (marginalFeed)
+            {
+                return marginalOneLiquid("the split found failed its"
+                    " verification and the restart found no verified split");
+            }
             else
             {
                 std::ostringstream m;
@@ -1154,6 +1199,14 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             : viaTpd.accepted
             ? "two-phase liquid (LL via the stability test's incipient phase)"
             : "two-phase liquid (LL via Gibbs minimisation)";
+        if (marginalFeed)
+        {
+            std::ostringstream m;
+            m << std::scientific << std::setprecision(3)
+              << "; feed tm = " << stab.tmMin << " is in the marginal band,"
+                 " the split was confirmed by solving it";
+            sol.regime += m.str();
+        }
         sol.liquidLiquid = true;
         sol.V_over_F   = betaFinal;
         sol.x          = xA;
@@ -1599,6 +1652,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         }
 
         bool   tpdUnstable = false, vapourForms = false;
+        bool   tpdMarginal = false;
         scalar tmMinFeed = 0.0, sumK = 0.0;
         if (!(bestG < gFeed - 1.0e-10))
         {
@@ -1627,7 +1681,11 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             for (std::size_t i : act)
                 sumK += in.z[i] * gZ[i] * std::exp(-lnPoverPsat[i] - lpInc[i]);
             vapourForms = sumK > 1.0 + 1.0e-8 || gasOnlyHeld;
-            tpdUnstable = stab.unstable;
+            //  A MARGINAL feed (C553 a) is sent to the LL branch like an
+            //  unstable one: that branch confirms the split or announces
+            //  one liquid as marginal.
+            tpdUnstable = stab.unstable || stab.marginal;
+            tpdMarginal = stab.marginal;
             tmMinFeed   = stab.tmMin;
             if (!tpdUnstable && !vapourForms)
             {
@@ -1663,6 +1721,11 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 sub.verbosity = 0;
                 FlashSolution s2 = solveCore(in, thermo, sub);
                 bool holds = s2.converged;
+                //  The LL branch did not confirm a MARGINAL feed's split and
+                //  published one liquid, announced (C553 a); with no vapour
+                //  favourable that is this flash's answer too.
+                if (holds && tpdMarginal && !vapourForms && !s2.liquidLiquid)
+                    return s2;
                 if (holds && tpdUnstable)
                 {
                     //  a vapour over the split?  At equal activities the test
