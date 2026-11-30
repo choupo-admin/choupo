@@ -101,6 +101,8 @@ For a missing property / pair, the student may:
 2. **Fit experimental data** — `fitParameters` (e.g. an NRTL, UNIQUAC or
    Wilson pair from the student's Txy points, plus tie lines for a partially
    miscible pair with `kind T_bubble+LLE`; an Antoine from measured Psat).
+   `kind T_bubble+HE` adds measured heats of mixing (`choupo-thermoml extract-he`)
+   when bubble temperatures alone leave H^E unconstrained.
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,

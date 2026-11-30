@@ -57,7 +57,7 @@
         "kind": {
           "type": "string",
           "title": "Residual kind",
-          "description": "T_bubble (isobaric VLE: the bubble temperature at a fixed P, residual in K), P_bubble (isothermal VLE: the bubble PRESSURE at a fixed T, residual RELATIVE -- for a cubic's kij against high-pressure solubilities; since 2026-10-21, DEV.md 4c C123), isotherm (adsorption). T_bubble+LLE (bubble temperatures AND measured binodal compositions of a partially miscible binary in ONE fit: tie-line datasets `property binaryLLE.binodal;`, `weighting uncertainty` and `liquidLiquid { sigma; origin; }` required, the case's package must declare two liquid phases; since 2026-11-05, DEV.md 4c C226). membrane (a membrane record's transport parameters against measured rejections / fluxes, one operating point per dataset row; since 2026-10-25, DEV.md 4c C149/C152)."
+          "description": "T_bubble (isobaric VLE: the bubble temperature at a fixed P, residual in K), P_bubble (isothermal VLE: the bubble PRESSURE at a fixed T, residual RELATIVE -- for a cubic's kij against high-pressure solubilities; since 2026-10-21, DEV.md 4c C123), isotherm (adsorption). T_bubble+LLE (bubble temperatures AND measured binodal compositions of a partially miscible binary in ONE fit: tie-line datasets `property binaryLLE.binodal;`, `weighting uncertainty` and `liquidLiquid { sigma; origin; }` required, the case's package must declare two liquid phases; since 2026-11-05, DEV.md 4c C226). membrane (a membrane record's transport parameters against measured rejections / fluxes, one operating point per dataset row; since 2026-10-25, DEV.md 4c C149/C152). T_bubble+HE (bubble temperatures AND measured excess enthalpies H^E in J/mol of a binary liquid in ONE fit; bubble T alone leaves the NRTL a_ij/b_ij non-identifiable along the direction that sets H^E; datasets `property binaryHE.excessEnthalpy` from `choupo-thermoml extract-he`; `weighting uncertainty` and `residual.excessEnthalpy { sigma; origin; }` are REQUIRED)."
         },
         "T": {
           "type": "number",
@@ -119,6 +119,21 @@
           ],
           "title": "Which rejection the data are (kind membrane)",
           "description": "intrinsic: R = 1 - c_p/c_wall (the data were corrected for concentration polarisation); observed: R = 1 - c_p/c_bulk. REQUIRED for kind membrane -- there is no default."
+        },
+        "excessEnthalpy": {
+          "type": "object",
+          "title": "Weight of the heat-of-mixing rows (kind T_bubble+HE)",
+          "description": "REQUIRED with `kind T_bubble+HE`. `sigma` is the J/mol judged equivalent to one standard uncertainty of a calorimetric excess enthalpy; each row is (H^E_model - H^E)/sigma, added to the bubble rows (dT/U) in one chi2. `origin` says where the weight came from; the engine will not choose it.",
+          "properties": {
+            "sigma": {
+              "type": "number",
+              "title": "Scale of one heat-of-mixing measurement, J/mol"
+            },
+            "origin": {
+              "type": "string",
+              "title": "Where sigma came from"
+            }
+          }
         },
         "liquidLiquid": {
           "type": "object",

@@ -77,12 +77,10 @@ SPECIES_WITHOUT_CITATION = {
 #  SRK/N2-CH4.dat LEFT 2026-11-21 (DEV.md 4c C335, third pass): kij refitted by Choupo
 #  to the 149.82 K isotherm of Stryjek, Chappelear & Kobayashi 1974 Table III alone,
 #  validity span that one temperature (case n2ch4_kij_fit_stryjek1974_149K).
+#  NRTL/ethanol-water.dat LEFT 2026-11-29 (DEV.md 4c C335): refitted by Choupo's curation
+#  pipeline to 16 laboratories' ThermoML-located bubble temperatures (a_ij, a_ji, b_ij,
+#  b_ji free); no value of the earlier compilation record survives.
 SOURCE_LICENCE = {
-    "data/standards/parameters/NRTL/ethanol-water.dat":
-        "'Curated from DECHEMA by V. Geraldes' over the VLE-IG bank -- direct "
-        "transcription, the form the protocol names.  The bulk of the pair "
-        "catalogue already moved to data/local/ in the legal scrub; this one "
-        "survived and should follow.  What would discharge it: a published NRTL parameter set for ethanol+water in the engine's tau = a + b/T form covering 298-373 K (Voutsas 2011 Table 8 is quadratic in T and Kamihama 2012 Table 8 is 1 atm only, both in ~/Choupo-Literature), or a refit of the pair with its consumers re-recorded.  MEASURED 2026-11-21 (C335): bin/choupo-curate pair ethanol water fits 16 laboratories / 256 points (b_ij -38.5 K, b_ji 580.2 K, mean |dT| 0.48 K, max 2.53 K, grade severe); promoting it moves 15 of the 18 cases that pin the record and GROWS flash20_ethanol_water_pcsaft's pinned first-law residual from 53.21 to 61.47 kW, which check_energy_closure refuses (the ratchet only falls), so it did not land; it needs a decision on that pin, or a better-graded form (a_ij, a_ji free) than the pipeline's fixed one.",
 }
 
 #  NC_COMPILATION -- values whose ORIGIN is a NonCommercially-licensed

@@ -22,16 +22,16 @@ V/F).
 
 | T [K] | ice (mol/mol feed) | liquor | x_ethanol in the liquor | γ_w·x_w | exp(−ΔG_fus/RT) |
 |---|---|---|---|---|---|
-| 273.15 | 0 | 1.000 | 0.100 | 0.9169 | 0.9999 |
-| 265.15 | 0 | 1.000 | 0.100 | 0.9162 | 0.9232 |
-| 264.15 | 0.0320 | 0.968 | 0.1033 | 0.913721 | 0.913721 |
-| 258.15 | 0.4760 | 0.524 | 0.1908 | 0.857434 | 0.857434 |
-| 253.15 | 0.6321 | 0.368 | 0.2718 | 0.811317 | 0.811317 |
+| 273.15 | 0 | 1.000 | 0.100 | 0.9095 | 0.9999 |
+| 264.15 | 0 | 1.000 | 0.100 | 0.9081 | 0.9137 |
+| 263.15 | 0.0421 | 0.958 | 0.1044 | 0.904271 | 0.904271 |
+| 258.15 | 0.3758 | 0.624 | 0.1602 | 0.857434 | 0.857434 |
+| 253.15 | 0.5378 | 0.462 | 0.2164 | 0.811317 | 0.811317 |
 
 Above the liquor's freezing point the feed is one liquid and the declared
-crystal stays subsaturated: the water activity γ_w·x_w (0.917) lies BELOW
+crystal stays subsaturated: the water activity γ_w·x_w (0.909) lies BELOW
 the saturation value exp(−ΔG_fus/RT) the crystal would need (1 at the triple
-point, falling as T falls).  Between 265.15 and 264.15 K the two cross and
+point, falling as T falls).  Between 264.15 and 263.15 K the two cross and
 **ice APPEARS** — announced by the run between the two grid values it lies
 between, recorded as an `appeared` event in the result block, pinned as
 `diag first_ice`.  From there down the liquor concentrates exactly along the
@@ -41,8 +41,8 @@ freezing-point-depression identity
 
 with every quantity from `water.dat`'s own data — published at every point
 as `a_water` beside `aEq_water`, equal to 1e-10 wherever ice is present, and
-recomputed independently by the gate from the record.  By −20 °C 63 % of the
-feed is ice and the liquor is 27 mol% ethanol.
+recomputed independently by the gate from the record.  By −20 °C 54 % of the
+feed is ice and the liquor is 22 mol% ethanol.
 
 **What is published.**  `freeze.csv` (T first, then `solved`, `nPhases`, the
 amount of each phase — `L1`, `ice` — their compositions, the flash's own

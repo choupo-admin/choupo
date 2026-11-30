@@ -661,7 +661,12 @@ def check_dataset(path, fails, tag):
     #  holds them to the record.  The per-point arm below is for bubble sets.
     if re.search(r"^\s*property\s+binaryLLE\.binodal\s*;", t, re.M):
         return
-    u = block(block(t, "uncertainty") or "", "T_bubble") or block(block(t, "uncertainty") or "", "P_bubble") or ""
+    #  An EXCESS-ENTHALPY dataset (`T_bubble+HE`, extract-he) carries its stated
+    #  uncertainty under `uncertainty { HE { values ( ... ); } }`, one per row.
+    heSet = bool(re.search(r"^\s*property\s+binaryHE\.excessEnthalpy\s*;", t, re.M))
+    u = block(block(t, "uncertainty") or "", "HE") if heSet else \
+        block(block(t, "uncertainty") or "", "T_bubble") or block(block(t, "uncertainty") or "", "P_bubble") or ""
+    u = u or ""
     m = re.search(r"values\s*\(([^)]*)\)", u)
     d = t[t.index("\ndata"):] if "\ndata" in t else ""
     rows = [l for l in d.splitlines()[2:] if l.strip() and l.strip()[0].isdigit()]
@@ -1538,6 +1543,10 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
     op = next((o for o in js.get("operationResults", []) if o.get("name") == "fit_nrtl"), {})
     dg = op.get("diagnostics", {})
     mx, nk = dg.get("bubble_max_fit"), dg.get("n_data")
+    #  kind T_bubble+HE: the run's n_data counts the H^E rows too; the curation
+    #  block counts the bubble points the grade rests on (src/propertyOps/LleResidual.H).
+    if nk is not None:
+        nk = nk - int(dg.get("he_n") or 0)
     rmx, rnk = num(cur, "maxAbsError"), num(cur, "pointsKept")
     lim, olim = num(cur, "acceptance"), num(cur, "outlierLimit")
     if mx is None or nk is None:
