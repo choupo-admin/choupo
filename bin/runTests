@@ -8808,6 +8808,18 @@ PYEOF
     fi
     rm -f /tmp/tlgate.$$
 
+    # The analytic MESH Jacobian of the two-liquid and decanter columns against finite differences
+    # (column29b, column26, split stages under a decanter); a planted wrong term must be seen.
+    if gate_exec "$ROOT/bin/curate/check_column_analytic_jacobian.py" > /tmp/cajgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-analytic-jacobian-gate" "$(head -1 /tmp/cajgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_analytic_jacobian.py)\n" "column-analytic-jacobian-gate"
+        cat /tmp/cajgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cajgate.$$
+
     # Murphree efficiency in the MESH rows (C538): simultaneous equals Wang-Henke at E = 0.7 as closely as at
     # E = 1 (total and partial condenser), E = 1 written out is the ideal stage, purity rises with E, the
     # witness's published vapour is the vapour of its energy rows, a two-liquid column prints its convention.

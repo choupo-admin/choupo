@@ -54,6 +54,7 @@ License
 #include "unitOperations/distillation/ColumnStageSplit.H"
 #include "unitOperations/distillation/ColumnLiquidStability.H"
 #include "thermo/phase/Phase.H"
+#include "thermo/phase/LiquidPhase.H"
 #include "solver/StabilityTest.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 #include "thermo/SaturationCurves.H"
@@ -4281,10 +4282,18 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     long analyticPackageEvals = 0;
     std::mutex analyticCountLock;
     std::string analyticWhyNot;
+    //  The activity model of the EQUAL-ACTIVITY rows (two liquids on a stage, the decanter's
+    //  layers): the first liquid phase's own, the one `activityCoefficients` of those rows reads.
+    const ActivityModel* liquidRowsActivity = nullptr;
+    {
+        const auto liqIdx = thermo.phasesOfType("liquid");
+        if (!liqIdx.empty())
+            if (const auto* lp = dynamic_cast<const LiquidPhase*>(&thermo.phase(liqIdx[0])))
+                liquidRowsActivity = &lp->activity();
+    }
     {
         if (murphreeMesh)         analyticWhyNot = "a Murphree efficiency below 1 (stages coupled)";
         else if (reactive)        analyticWhyNot = "a reactive column";
-        else if (decant)          analyticWhyNot = "a decanter column";
         else if (!gammaTimesTemperatureFactorK(thermo))
                                   analyticWhyNot = "the package's K is not gamma x R(T)";
         else if (vapourFugacityDependsOnY(thermo))
@@ -4293,11 +4302,25 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                   analyticWhyNot = "the activity model '" + thermo.activity().modelName()
                                                  + "' has no analytic derivatives";
         else if (!(N > 1))        analyticWhyNot = "a single stage";
+        else if ((decant || twoLiq)
+                 && !(liquidRowsActivity && liquidRowsActivity->hasAnalyticDerivatives()))
+                                  analyticWhyNot = "the liquid phase of the equal-activity rows (two liquids on a"
+                                                   " stage, the decanter) has no analytic ln gamma derivatives";
     }
     if (jacWord == "analytic" && !analyticWhyNot.empty())
         throw std::runtime_error("DistillationColumn(simultaneous): solverDict `jacobian"
             " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
     const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
+    //  A GATE'S SABOTAGE, never a setting: CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1 plants ONE wrong
+    //  derivative term (d E_j / d T_j times 1.02) in the analytic Jacobian of a two-liquid or
+    //  decanter column, said aloud, so check_column_analytic_jacobian can show that the
+    //  analytic-against-finite-difference measurement sees a wrong term.
+    const bool analyticSabotage = [] {
+        const char* e = std::getenv("CHOUPO_COLUMN_JACOBIAN_SABOTAGE");
+        return e && std::string(e) == "1"; }();
+    if (analyticSabotage && analyticJac && (decant || twoLiq))
+        std::cout << "  [solver] SABOTAGED analytic Jacobian (CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1: a gate's"
+                     " planted wrong term; this run is not a result)\n";
     //  R_i = Psat_i(T)/P exactly when the vapour is ideal and no saturated-
     //  vapour / Poynting factor is priced: then d ln R_i/dT is the vapour-
     //  pressure correlation's own closed derivative (C545 step 3;
@@ -4387,8 +4410,275 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             }
         }
     };
-    if (analyticJac && !murphreeMesh)
+    if (analyticJac && !murphreeMesh && !decant)
         opts.blockTri.jacobian = analyticBands;
+    //  THE ANALYTIC JACOBIAN OF THE HARD COLUMNS (two liquids on a stage, the decanter inside
+    //  the Newton), by the same chain rule on the same derivatives.  One assembler for the CMO
+    //  MESH in its general layout: N stage blocks of `bs` unknowns [x_0..x_{n-2}, T] or, padded
+    //  for `liquidPhases two;`, [x_0..x_{n-2}, T, xII_0..xII_{n-2}, beta], then the decanter's
+    //  tail [R, w, x_org, x_aq].  `in` names the split set (nullptr: blocks not padded).
+    //    * A split stage's vapour is y_i = gamma_i(T, xI) R_i(T) xI_i with the lever identity
+    //      xI = (x - beta xII)/(1 - beta): every unknown of the block moves xI along a direction d
+    //      on the simplex (x_m: (e_m - e_n)/(1-beta); xII_m: -beta (e_m - e_n)/(1-beta); beta:
+    //      (xI - xII)/(1-beta)), and d y_i = K_i d_i + y_i sum_k M_ik d_k (M = N d ln gamma / d n).
+    //    * The equal-activity rows ln(gamma x)^I_i - ln(gamma x)^II_i: d_i/xI_i + sum_k M^I_ik d_k
+    //      minus the same of liquid II along its own direction, and d ln gamma^I/dT - d ln gamma^II/dT.
+    //    * The decanter: R shifts every L_j and V_j by (R - R_seed) D (a column of the tail in every
+    //      component row), the reflux composition enters stage 1's rows, the lever rows read y_1
+    //      (stage 1's block), the layers' equal-activity rows are at the decanter's own T; the
+    //      continuation weight s and the frozen rows are differentiated as written.
+    //  The matrix is dense (the tail couples to every stage); a padded column with no tail hands
+    //  its three bands to the block solver.  The first iteration's finite-difference Jacobian
+    //  measures it (NDResult::analyticMismatch), announced.
+    const auto cmoDenseJacobian = [&](const sVector& u, std::size_t bs, const std::vector<char>* in,
+                                      std::vector<sVector>& J)
+    {
+        const std::size_t off = N * bs;
+        const std::size_t tot = off + nDec;
+        J.assign(tot, sVector(tot, 0.0));
+        const ActivityModel& am = thermo.activity();
+        std::vector<sVector> xs(N), ys(N);
+        std::vector<std::vector<sVector>> dY(N);          // [j][i][c]: d y_i / d (unknown c of block j)
+        sVector Kone(n, 1.0);
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            sVector& x = xs[j];
+            x.assign(n, 0.0);
+            scalar sx = 0.0;
+            for (std::size_t i = 0; i + 1 < n; ++i) { x[i] = u[j*bs + i]; sx += x[i]; }
+            x[n-1] = 1.0 - sx;
+            const scalar Tj = u[j*bs + (n-1)];
+            requireFractions(x);
+            const bool sp = in && (*in)[j];
+            sVector xe = x, xII;
+            scalar beta = 0.0;
+            if (sp)
+            {
+                xII.assign(n, 0.0);
+                scalar s2 = 0.0;
+                for (std::size_t i = 0; i + 1 < n; ++i) { xII[i] = u[j*bs + nv + i]; s2 += xII[i]; }
+                xII[n-1] = 1.0 - s2;
+                beta = u[j*bs + nv + n - 1];
+                if (!(beta > 0.0 && beta < 1.0))
+                    throw InfeasibleTrial("stage split: beta outside (0, 1) (infeasible trial)");
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    xe[i] = (x[i] - beta * xII[i]) / (1.0 - beta);
+                    if (!(xe[i] > 0.0) || !(xII[i] > 0.0))
+                        throw InfeasibleTrial("stage split: a liquid has a component <= 0 (infeasible trial)");
+                }
+            }
+            const sVector gam = thermo.gammaForK(Tj, xe);
+            const sVector Rr  = thermo.KvecAtGamma(Tj, P, xe, xe, Kone);
+            const scalar hT = 0.01;                        // K (see analyticBands)
+            sVector Rp;
+            if (!psatOnlyR) Rp = thermo.KvecAtGamma(Tj + hT, P, xe, xe, Kone);
+            sVector Dg, dlg;
+            am.lnGammaDerivatives(Tj, xe, Dg, dlg);
+            ys[j].assign(n, 0.0);
+            dY[j].assign(n, sVector(bs, 0.0));
+            sVector Kj(n, 0.0);
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                if (!(gam[i] > 0.0) || !(Rr[i] > 0.0))
+                    throw InfeasibleTrial("DistillationColumn(simultaneous): analytic"
+                        " Jacobian: a trial with gamma or R <= 0 (infeasible trial)");
+                Kj[i] = gam[i] * Rr[i];
+                ys[j][i] = Kj[i] * xe[i];
+                const scalar dlnRdT = psatOnlyR
+                    ? thermo.dlnPsatdT(i, Tj)
+                    : (std::log(Rp[i]) - std::log(Rr[i])) / hT;
+                dY[j][i][n-1] = ys[j][i] * (dlg[i] + dlnRdT);
+            }
+            //  d y along a direction d of the equilibrium liquid (sum d = 0), into block column c
+            const auto addY = [&](std::size_t c, const sVector& d)
+            {
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    scalar sm = 0.0;
+                    for (std::size_t k = 0; k < n; ++k) sm += Dg[i*n + k] * d[k];
+                    dY[j][i][c] = Kj[i] * d[i] + ys[j][i] * sm;
+                }
+            };
+            sVector d(n, 0.0);
+            const scalar fx = sp ? 1.0 / (1.0 - beta) : 1.0;
+            for (std::size_t m = 0; m + 1 < n; ++m)
+            {
+                std::fill(d.begin(), d.end(), 0.0);
+                d[m] = fx;  d[n-1] = -fx;
+                addY(m, d);
+            }
+            if (sp)
+            {
+                const ActivityModel& lm = *liquidRowsActivity;
+                sVector DI, dlgI, DII, dlgII;
+                lm.lnGammaDerivatives(Tj, xe,  DI,  dlgI);
+                lm.lnGammaDerivatives(Tj, xII, DII, dlgII);
+                const std::size_t r0 = j*bs + nv;          // the n equal-activity rows
+                const auto addI = [&](std::size_t c, const sVector& dd)
+                {
+                    for (std::size_t i = 0; i < n; ++i)
+                    {
+                        scalar sm = 0.0;
+                        for (std::size_t k = 0; k < n; ++k) sm += DI[i*n + k] * dd[k];
+                        J[r0 + i][j*bs + c] += dd[i] / xe[i] + sm;
+                    }
+                };
+                const auto subII = [&](std::size_t c, const sVector& dd)
+                {
+                    for (std::size_t i = 0; i < n; ++i)
+                    {
+                        scalar sm = 0.0;
+                        for (std::size_t k = 0; k < n; ++k) sm += DII[i*n + k] * dd[k];
+                        J[r0 + i][j*bs + c] -= dd[i] / xII[i] + sm;
+                    }
+                };
+                for (std::size_t m = 0; m + 1 < n; ++m)
+                {
+                    std::fill(d.begin(), d.end(), 0.0);
+                    d[m] = fx;  d[n-1] = -fx;
+                    addI(m, d);                            // x_m moves liquid I
+                    d[m] = -beta * fx;  d[n-1] = beta * fx;
+                    addY(nv + m, d);                       // xII_m moves liquid I (lever) ...
+                    addI(nv + m, d);
+                    d[m] = 1.0;  d[n-1] = -1.0;
+                    subII(nv + m, d);                      // ... and liquid II itself
+                }
+                for (std::size_t i = 0; i < n; ++i) d[i] = (xe[i] - xII[i]) * fx;
+                addY(nv + n - 1, d);                       // beta
+                addI(nv + n - 1, d);
+                for (std::size_t i = 0; i < n; ++i) J[r0 + i][j*bs + (n-1)] = dlgI[i] - dlgII[i];
+            }
+            else if (in)                                   // padded, not split: the identity rows
+            {
+                const std::size_t r0 = j*bs + nv;
+                for (std::size_t i = 0; i + 1 < n; ++i)
+                { J[r0 + i][j*bs + nv + i] = 1.0;  J[r0 + i][j*bs + i] = -1.0; }
+                J[r0 + n - 1][j*bs + nv + n - 1] = 1.0;
+            }
+            std::lock_guard<std::mutex> g(analyticCountLock);
+            analyticPackageEvals += sp ? 3 : 1;
+        }
+        //  the decanter's trial (as columnDecanter::unpack reads it) and the shifted traffic
+        std::vector<scalar> Lc = L, Vc = V;
+        scalar Rt = R, wO = 0.0, sy0 = 0.0;
+        sVector xO, xA, yy, xRefl;
+        const scalar sH = decHomS;
+        const bool organic = decSpec.word == "organic";
+        if (decant)
+        {
+            Rt = u[off];  wO = u[off + 1];
+            xO.assign(n, 0.0);  xA.assign(n, 0.0);
+            scalar so = 0.0, sa = 0.0;
+            for (std::size_t i = 0; i + 1 < n; ++i)
+            {
+                xO[i] = u[off + 2 + i];            so += xO[i];
+                xA[i] = u[off + 2 + (n - 1) + i];  sa += xA[i];
+            }
+            xO[n-1] = 1.0 - so;  xA[n-1] = 1.0 - sa;
+            if (!(Rt > 0.0))
+                throw InfeasibleTrial("DistillationColumn(simultaneous): decanter trial with R <= 0");
+            const scalar dRD = (Rt - Rseed) * D;
+            for (auto& v : Lc) v += dRD;
+            for (auto& v : Vc) v += dRD;
+            yy = ys[0];
+            for (auto v : yy) sy0 += v;
+            for (auto& v : yy) v /= sy0;
+            const sVector& lay = organic ? xO : xA;
+            xRefl.assign(n, 0.0);
+            for (std::size_t i = 0; i < n; ++i) xRefl[i] = (1.0 - sH) * yy[i] + sH * lay[i];
+        }
+        for (std::size_t j = 0; j < N; ++j)
+        {
+            scalar a, b, c = 0.0, dd = 0.0;
+            if (j == 0)          { a = Lc[0];            b = D + (decant ? Rt * D : 0.0); dd = Vc[1]; }
+            else if (j == N - 1) { a = Bf + Udraw[j];    b = Vc[j] + Wdraw[j];            c = Lc[j-1]; }
+            else                 { a = Lc[j] + Udraw[j]; b = Vc[j] + Wdraw[j];            c = Lc[j-1]; dd = Vc[j+1]; }
+            for (std::size_t i = 0; i + 1 < n; ++i)
+            {
+                sVector& row = J[j*bs + i];
+                row[j*bs + i] += a * balanceScale;
+                for (std::size_t cc = 0; cc < bs; ++cc) row[j*bs + cc] += b * dY[j][i][cc] * balanceScale;
+                if (j > 0) row[(j-1)*bs + i] += -c * balanceScale;
+                if (j + 1 < N)
+                    for (std::size_t cc = 0; cc < bs; ++cc)
+                        row[(j+1)*bs + cc] += -dd * dY[j+1][i][cc] * balanceScale;
+                if (!decant) continue;
+                //  R: the traffic shift of every stage, and stage 1's reflux term
+                scalar dR;
+                if (j == 0)          dR = D * (xs[0][i] - ys[1][i]) + D * (ys[0][i] - xRefl[i]);
+                else if (j == N - 1) dR = D * (ys[j][i] - xs[j-1][i]);
+                else                 dR = D * (xs[j][i] + ys[j][i] - xs[j-1][i] - ys[j+1][i]);
+                row[off] += dR * balanceScale;
+                if (j == 0)
+                {
+                    //  the reflux composition: (1 - s) the normalised condensate + s the layer
+                    if (sH < 1.0)
+                        for (std::size_t cc = 0; cc < bs; ++cc)
+                        {
+                            scalar sAll = 0.0;
+                            for (std::size_t k = 0; k < n; ++k) sAll += dY[0][k][cc];
+                            row[cc] += -Rt * D * (1.0 - sH) * (dY[0][i][cc] - yy[i] * sAll) / sy0 * balanceScale;
+                        }
+                    row[off + 2 + (organic ? 0 : n - 1) + i] += -Rt * D * sH * balanceScale;
+                }
+            }
+            sVector& er = J[j*bs + (n-1)];                 // E_j = sum y - 1
+            for (std::size_t cc = 0; cc < bs; ++cc)
+            {
+                scalar sm = 0.0;
+                for (std::size_t i = 0; i < n; ++i) sm += dY[j][i][cc];
+                er[j*bs + cc] = sm;
+            }
+        }
+        if (decant)
+        {
+            const ActivityModel& lm = *liquidRowsActivity;
+            sVector DO, DA, tO, tA;
+            lm.lnGammaDerivatives(decSpec.T, xO, DO, tO);
+            lm.lnGammaDerivatives(decSpec.T, xA, DA, tA);
+            const bool blend = sH < 1.0;                   // columnDecanter::rows: frozen rows blended in
+            const scalar sc = blend ? sH : 1.0;
+            const std::size_t cO = off + 2, cA = off + 2 + (n - 1);
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                if (!(xO[i] > 0.0) || !(xA[i] > 0.0))
+                    throw InfeasibleTrial("decanter: a layer trial has a component <= 0 (infeasible trial)");
+                for (std::size_t m = 0; m + 1 < n; ++m)
+                {
+                    const scalar e = (i == m ? 1.0 : 0.0) - (i == n - 1 ? 1.0 : 0.0);
+                    J[off + i][cO + m] +=  sc * (e / xO[i] + DO[i*n + m] - DO[i*n + (n-1)]);
+                    J[off + i][cA + m] += -sc * (e / xA[i] + DA[i*n + m] - DA[i*n + (n-1)]);
+                }
+            }
+            for (std::size_t i = 0; i + 1 < n; ++i)
+            {
+                sVector& row = J[off + n + i];             // y_1,i - w x_org,i - (1 - w) x_aq,i
+                for (std::size_t cc = 0; cc < bs; ++cc) row[cc] += sc * dY[0][i][cc];
+                row[off + 1] += sc * (xA[i] - xO[i]);
+                row[cO + i]  += -sc * wO;
+                row[cA + i]  += -sc * (1.0 - wO);
+            }
+            J[off + 2*n - 1][off]     += sc * (organic ? (1.0 - wO) : wO);
+            J[off + 2*n - 1][off + 1] += sc * (organic ? -(Rt + 1.0) : (Rt + 1.0));
+            if (blend)
+            {
+                for (std::size_t i = 0; i + 1 < n; ++i)
+                {
+                    J[off + i][cO + i]     += 1.0 - sH;
+                    J[off + n + i][cA + i] += 1.0 - sH;
+                }
+                J[off + n - 1][off + 1]   += 1.0 - sH;
+                J[off + 2*n - 1][off]     += 1.0 - sH;
+            }
+        }
+        //  A SABOTAGE THE GATE PLANTS (check_column_analytic_jacobian): one wrong derivative term.
+        if (analyticSabotage)
+            for (std::size_t j = 0; j < N; ++j) J[j*bs + (n-1)][j*bs + (n-1)] *= 1.02;
+    };
+    if (analyticJac && decant)
+        opts.denseJacobian = [&](const sVector& u, std::vector<sVector>& J)
+        { cmoDenseJacobian(u, nv, nullptr, J); };
     if (verbosity >= 3)
         opts.onIter = [this](const solver::NDTrace& tr) {
             recordResidual(tr.normF);
@@ -4982,6 +5272,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                      " evaluations in all)\n";
     else if (verbosity >= 2 && jacWord == "auto" && !analyticWhyNot.empty())
         std::cout << "  [solver] MESH Jacobian by coloured finite differences (" << analyticWhyNot << ")\n";
+    if (verbosity >= 2 && analyticJac && decant)
+        std::cout << "  [solver] the decanter's rows and unknowns are inside the analytic Jacobian (R shifts"
+                     " every stage's traffic, the reflux composition, the layers' equal-activity and lever"
+                     " rows: a dense matrix, the tail couples to every stage); " << res.jacobianEvals
+                  << " residual evaluations in the last Newton (its first iteration's finite-difference"
+                     " audit)\n";
     if (verbosity >= 2 && std::isfinite(res.offBandMax))
         std::cout << "  [solver] block-tridiagonal structure VERIFIED on the"
                      " first iteration: max |J| outside the bands = "
@@ -5074,6 +5370,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     scalar splitIsoMax = 0.0, splitLeverMax = 0.0, splitBetaMin = 0.0, splitBetaMax = 0.0;
     std::vector<scalar> splitTm(N, 0.0);
     scalar splitFinalResidual = 0.0;
+    scalar splitJacMismatch = 0.0;      // worst analytic-against-FD departure of the padded system's Jacobians
     const auto conv_or_ok = [](bool ran, bool conv) { return ran && conv; };
     if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
@@ -5250,6 +5547,32 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         solver::NDOptions ob = obase;
         if (obase.blockTri.declared()) ob.blockTri = { N, bs };
+        //  THE PADDED SYSTEM'S JACOBIAN: analytic on the CMO MESH (`simultaneous`) where the
+        //  package allows it (cmoDenseJacobian: the split stages' vapour, the equal-activity rows,
+        //  the identity rows, the decanter's tail); the full MESH's rows stay on finite differences.
+        ob.denseJacobian = nullptr;
+        const bool splitAnalytic = analyticJac && modelName == "simultaneous" && mvB == nv;
+        if (splitAnalytic)
+        {
+            if (tail == 0 && ob.blockTri.declared())
+                ob.blockTri.jacobian = [&, bs](const sVector& uu, solver::BlockBands& B)
+                {
+                    std::vector<sVector> Jd;
+                    cmoDenseJacobian(uu, bs, &splitIn, Jd);
+                    for (std::size_t j = 0; j < N; ++j)
+                        for (std::size_t wch = 0; wch < 3; ++wch)
+                        {
+                            if ((wch == 0 && j == 0) || (wch == 2 && j + 1 == N)) continue;
+                            const std::size_t jc = j + wch - 1;
+                            for (std::size_t rr = 0; rr < bs; ++rr)
+                                for (std::size_t cc = 0; cc < bs; ++cc)
+                                    B.b[j][wch][rr][cc] = Jd[j*bs + rr][jc*bs + cc];
+                        }
+                };
+            else
+                ob.denseJacobian = [&, bs](const sVector& uu, std::vector<sVector>& Jd)
+                { cmoDenseJacobian(uu, bs, &splitIn, Jd); };
+        }
         const auto widen = [&](sVector& v, scalar fillVal)
         {
             if (v.empty()) return;
@@ -5273,6 +5596,22 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                      " the set is fixed during the solve.\n";
         solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
         splitIters = r2.iterations;
+        if (splitAnalytic && std::isfinite(r2.analyticMismatch))
+        {
+            splitJacMismatch = std::max(splitJacMismatch, r2.analyticMismatch);
+            std::cout << "  [two liquids] ANALYTIC Jacobian of the padded system (chain rule on the activity"
+                         " model's d ln gamma/dn and d ln gamma/dT: the split stages' vapour through the lever"
+                         " identity, the equal-activity rows, the identity rows"
+                      << (tail ? ", the decanter's tail" : "") << "): largest departure from the dense"
+                         " finite-difference Jacobian on the first iteration = " << std::scientific
+                      << std::setprecision(2) << r2.analyticMismatch << std::defaultfloat
+                      << " (relative to the row's largest entry)\n";
+        }
+        else if (!splitAnalytic && verbosity >= 2)
+            std::cout << "  [two liquids] Jacobian of the padded system by finite differences ("
+                      << (jacWord == "fd" ? std::string("`jacobian fd;`")
+                          : !analyticWhyNot.empty() ? analyticWhyNot
+                          : std::string("the full MESH's rows have no analytic Jacobian")) << ")\n";
         //  PSEUDO-TRANSIENT MARCH ON THE PADDED SPLIT SYSTEM (C538 P3c), announced.  The time term is
         //  the relaxation method's, on the OVERALL stage liquid x (the balances' own unknown): the
         //  stage holdup is the total feed (the rows' scale, 1/totFeed), so every component row has

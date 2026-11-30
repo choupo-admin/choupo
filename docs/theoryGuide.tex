@@ -24813,13 +24813,66 @@ The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
 the constant-molar-overflow flows as coefficients, so the three block bands of
 the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
 the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
-decanter columns, Henry solutes, associating or equation-of-state vapours and
-models without analytic derivatives keep the coloured finite differences,
-announced.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
+columns with a Murphree efficiency below one, Henry solutes, associating or
+equation-of-state vapours and models without analytic derivatives keep the
+coloured finite differences, announced.  NRTL and UNIQUAC differentiate
+themselves; the full MESH (\code{model fullMESH}) has no analytic Jacobian and
+differences every row, a split stage's enthalpy row included.  \code{solverDict \{ jacobian fd; \}} forces the finite differences
 everywhere (for comparison), \code{jacobian analytic;} refuses where the
 analytic path does not apply.  The first iteration still builds the dense
 finite-difference Jacobian and prints the largest departure of the analytic
 bands from it.
+
+\paragraph{Two liquids on a stage and the decanter, in the analytic Jacobian.}\label{sec:meshAnalyticJacobianTwoLiquids}
+A stage of the split set (\code{liquidPhases two;}) carries, beside $x$ and
+$T$, the explicit unknowns $x^{II}_1,\dots,x^{II}_{n-1}$ and $\beta$; its
+vapour is in equilibrium with liquid~I, which is the lever identity
+$x^{I}=(x-\beta x^{II})/(1-\beta)$.  Every unknown of the block therefore
+moves $x^{I}$ along a direction $d$ on the simplex ($\sum_k d_k=0$):
+\begin{equation}
+ d^{(x_m)}=\frac{e_m-e_n}{1-\beta},\qquad
+ d^{(x^{II}_m)}=-\frac{\beta\,(e_m-e_n)}{1-\beta},\qquad
+ d^{(\beta)}=\frac{x^{I}-x^{II}}{1-\beta},
+ \label{eq:mesh-split-directions}
+\end{equation}
+and, with $M=N\,\partial\ln\gamma/\partial n$ evaluated at $x^{I}$,
+\begin{equation}
+ \mathrm dy_i=K_i\,d_i+y_i\sum_k M_{ik}d_k ,
+ \label{eq:mesh-split-dy}
+\end{equation}
+which replaces the first of \eqref{eq:mesh-dy}; the temperature derivative is
+unchanged.  The $n$ equal-activity rows
+$\ln(\gamma^{I}_ix^{I}_i)-\ln(\gamma^{II}_ix^{II}_i)$ have the derivative
+$d_i/x^{I}_i+\sum_kM^{I}_{ik}d_k$ along the direction of liquid~I, minus the
+same expression of liquid~II along its own direction ($e_m-e_n$ for
+$x^{II}_m$), and
+$\partial\ln\gamma^{I}_i/\partial T-\partial\ln\gamma^{II}_i/\partial T$
+in $T$.  A padded stage outside the set carries the identity rows
+($x^{II}_i-x_i$, $\beta$), whose derivatives are $\pm1$.
+
+The decanter's unknowns $(R,w,x_{\mathrm{org}},x_{\mathrm{aq}})$ ride at the
+tail.  $R$ shifts every stage's liquid and vapour traffic by $(R-R_0)D$, so
+its column has an entry in every component row (the balance's own
+compositions times $D$); the reflux composition enters stage~1's rows; the
+lever rows $y_{1,i}-w\,x_{\mathrm{org},i}-(1-w)\,x_{\mathrm{aq},i}$ read
+stage~1's block through $\partial y_1$; the layers' equal-activity rows are
+differentiated at the decanter temperature as above.  The tail couples to
+every stage, so this Jacobian is assembled dense and solved dense; a padded
+column without a decanter hands its three bands to the block solver.  The
+continuation weight of the decanter's homotopy and its frozen rows are
+differentiated as written, and under the pseudo-transient march the time
+weights are added on the diagonal of the analytic Jacobian.  The first
+iteration measures the assembled matrix against the dense finite-difference
+one and the run prints the largest departure (measured: $1.9\times10^{-7}$ on
+\file{column29b}, $1.7\times10^{-7}$ on \file{column26}, $1.4\times10^{-7}$
+on a column with seven split stages under a decanter;
+\code{check\_column\_analytic\_jacobian} holds them below $10^{-5}$ and
+shows that one planted wrong term is seen).  What it buys is the Newton's own
+work, a small part of such a run: on \file{column29b} the instructions spent
+inside the Newton fall from 65.5 to 45.7 million with the same iterations
+($9+3$) and the same answer (largest difference $6\times10^{-12}$), of 3.3
+thousand million for the whole run, which the seeds, the liquid--liquid
+flashes and the stability tests dominate.
 
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]

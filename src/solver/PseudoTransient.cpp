@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "solver/PseudoTransient.H"
+#include "solver/BlockTridiagonal.H"
 
 #include <algorithm>
 #include <cmath>
@@ -74,6 +75,24 @@ PTResult pseudoTransient(
     oi.maxIter   = pt.nInner;
     oi.tolerance = 1.0e-12;
     oi.onIter    = nullptr;
+    //  An ANALYTIC Jacobian of F is not the Jacobian of the step's G = F + W (u - u_old)/dt:
+    //  the time weights are added on its diagonal, at the step's own dt.
+    scalar invDtNow = 0.0;
+    if (inner.blockTri.jacobian)
+        oi.blockTri.jacobian = [&](const sVector& u, BlockBands& B)
+        {
+            inner.blockTri.jacobian(u, B);
+            const std::size_t nv = oi.blockTri.blockSize;
+            for (std::size_t k = 0; k < u.size(); ++k)
+                if (timeWeight[k] > 0.0) B.b[k / nv][1][k % nv][k % nv] += timeWeight[k] * invDtNow;
+        };
+    if (inner.denseJacobian)
+        oi.denseJacobian = [&](const sVector& u, std::vector<sVector>& J)
+        {
+            inner.denseJacobian(u, J);
+            for (std::size_t k = 0; k < u.size(); ++k)
+                if (timeWeight[k] > 0.0) J[k][k] += timeWeight[k] * invDtNow;
+        };
 
     while (Fn > pt.handOffTol)
     {
@@ -81,6 +100,7 @@ PTResult pseudoTransient(
         if (r.rejected > pt.maxRejected) { r.stopReason = "too many rejected steps"; break; }
         const sVector wold = w;
         const scalar invDt = 1.0 / dt;
+        invDtNow = invDt;
         auto G = [&](const sVector& u) -> sVector
         {
             sVector g = F(u);
