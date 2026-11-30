@@ -1,0 +1,35 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + NH4Cl + H2O -- invariant (double-saturation) points
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, C. Fernandes, A. Avelino, J. Chem. Eng. Data 50 (2005)
+               1470-1477, DOI 10.1021/je050111j, Table 3, p. 1472.
+               Visual polythermal method (Potter & Clynne) for the fields,
+               isothermal method for the invariant points.
+  system       NaCl + NH4Cl + H2O
+  units        T in K; every composition in mol per kg of water (molality), as
+               published; the file keeps the published unit.
+  uncertainty  stated by the paper: T +-0.1 K (thermometers +-0.03 K); saturation
+               molality better than +-0.0007 mol/kg (invariant mixtures excluded);
+               invariant compositions +-0.006 (NaCl) and +-0.02 (KCl) mol/kg
+               (stated for Table 7; none is stated for Table 3 itself).
+  columns      see the header line below; `solid` is the crystallisation field
+               (the saturating solid phase, anhydrous); `level` is the fixed
+               co-salt molality of the series (the polythermal section).
+  transcription read twice (text extract and page image), 0 unresolved
+               disagreements; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; the article
+               is the source (publisher notice: ACS sharing guidelines).  Only the
+               numbers are reproduced; no table layout or text.
+  rows         3
+  blank rows   Table 3 prints NO values for the NaCl + NH4Cl system at 303.2 K and 323.0 K
+               (the cells are empty in the PDF itself, verified on the page image); the
+               KCl + NH4Cl system has all five temperatures.  Not interpolated here.
+  precision    published to 2 decimals (NH4Cl) and 1 decimal (NaCl, 4.3/4.1/3.9).
+  held out     ALL rows: the invariant points are the held-out evidence (design C570).
+\*--------------------------------------------------------------------------*/
+
+    T_K  m_NH4Cl_molkg   m_NaCl_molkg          solid
+  298.2           4.35            4.3     NH4Cl+NaCl
+  313.1           5.41            4.1     NH4Cl+NaCl
+  332.9           7.09            3.9     NH4Cl+NaCl

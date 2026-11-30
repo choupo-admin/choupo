@@ -1,0 +1,55 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + KCl + H2O -- solubility of NaCl in ternary solutions at fixed KCl content (the NaCl crystallisation field)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, G. von Brachel, H. Offermann, Can. J. Chem. Eng. 71 (1993)
+               141-146, Table 3, p. 143.  Visual polythermal method (Potter & Clynne).
+  units        T in K; solubility in kg salt per kg water (x1e3, i.e. g/kg water), as
+               published; the co-salt content likewise in g/kg water.
+  uncertainty  stated by the paper: T +-0.13 K; reproducibility +-0.0006 kg/kg water
+               (i.e. +-0.6 in the published x1e3 unit).  Solids: anhydrous NaCl, KCl,
+               zero solid solubility assumed.  No invariant point is tabulated.
+  transcription read twice (OCR text and page image at 170 dpi); every disagreement
+               settled on the image; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; only the
+               numbers are reproduced.  The paper's own model deviation column
+               (Delta) is NOT carried: it is the authors' fit residual, not a measurement.
+  rows         33
+  held out     (design C570: K-Na-Cl is a case-only check; the NaCl-field versus KCl-field
+               discriminator uses these rows.)
+\*--------------------------------------------------------------------------*/
+
+    T_K   KCl_gkgw S_NaCl_gkgw  solid
+  293.7         50     338.41   NaCl
+  298.4         50     339.59   NaCl
+  303.1         50     340.90   NaCl
+  308.4         50     342.49   NaCl
+  314.3         50     344.41   NaCl
+  319.6         50     346.20   NaCl
+  324.1         50     347.82   NaCl
+  327.9         50     349.30   NaCl
+  333.7         50     351.57   NaCl
+  338.2         50     353.36   NaCl
+  343.4         50     355.48   NaCl
+  294.3        100     319.94   NaCl
+  298.2        100     320.89   NaCl
+  303.3        100     322.27   NaCl
+  309.2        100     324.08   NaCl
+  314.0        100     325.62   NaCl
+  318.5        100     327.06   NaCl
+  323.3        100     328.85   NaCl
+  328.1        100     330.57   NaCl
+  333.3        100     332.60   NaCl
+  339.4        100     335.13   NaCl
+  343.2        100     336.71   NaCl
+  294.8        150     301.28   NaCl
+  298.3        150     302.17   NaCl
+  303.1        150     303.46   NaCl
+  308.0        150     305.08   NaCl
+  313.2        150     306.72   NaCl
+  318.7        150     308.45   NaCl
+  324.2        150     310.52   NaCl
+  330.8        150     313.01   NaCl
+  333.4        150     314.00   NaCl
+  339.1        150     316.33   NaCl
+  343.6        150     318.22   NaCl

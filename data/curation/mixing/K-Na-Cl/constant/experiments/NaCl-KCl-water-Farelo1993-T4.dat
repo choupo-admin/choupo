@@ -1,0 +1,58 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + KCl + H2O -- solubility of KCl in ternary solutions at fixed NaCl content (the KCl crystallisation field)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, G. von Brachel, H. Offermann, Can. J. Chem. Eng. 71 (1993)
+               141-146, Table 4, p. 143.  Visual polythermal method (Potter & Clynne).
+  units        T in K; solubility in kg salt per kg water (x1e3, i.e. g/kg water), as
+               published; the co-salt content likewise in g/kg water.
+  uncertainty  stated by the paper: T +-0.13 K; reproducibility +-0.0006 kg/kg water
+               (i.e. +-0.6 in the published x1e3 unit).  Solids: anhydrous NaCl, KCl,
+               zero solid solubility assumed.  No invariant point is tabulated.
+  transcription read twice (OCR text and page image at 170 dpi); every disagreement
+               settled on the image; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; only the
+               numbers are reproduced.  The paper's own model deviation column
+               (Delta) is NOT carried: it is the authors' fit residual, not a measurement.
+  rows         35
+  note         read from the page image: 9 rows at 50, 12 at 100, 14 at 150 g/kg (35 in all).
+  held out     (design C570: K-Na-Cl is a case-only check; the NaCl-field versus KCl-field
+               discriminator uses these rows.)
+\*--------------------------------------------------------------------------*/
+
+    T_K  NaCl_gkgw S_KCl_gkgw  solid
+  298.0         50     316.68    KCl
+  299.2         50     319.33    KCl
+  307.8         50     343.94    KCl
+  311.9         50     356.28    KCl
+  318.0         50     373.09    KCl
+  321.8         50     383.98    KCl
+  328.5         50     402.73    KCl
+  336.4         50     424.23    KCl
+  340.7         50     435.99    KCl
+  298.2        100     279.76    KCl
+  298.9        100     281.27    KCl
+  303.1        100     292.64    KCl
+  305.8        100     300.10    KCl
+  307.8        100     304.32    KCl
+  313.6        100     320.59    KCl
+  317.7        100     332.81    KCl
+  323.3        100     347.42    KCl
+  324.5        100     351.09    KCl
+  332.0        100     372.05    KCl
+  332.9        100     373.25    KCl
+  338.6        100     389.36    KCl
+  298.1        150     244.58    KCl
+  301.3        150     252.07    KCl
+  303.2        150     256.35    KCl
+  303.5        150     256.83    KCl
+  308.2        150     269.90    KCl
+  311.1        150     278.02    KCl
+  313.2        150     282.93    KCl
+  317.5        150     294.38    KCl
+  318.3        150     295.90    KCl
+  319.4        150     299.29    KCl
+  324.4        150     312.97    KCl
+  333.0        150     336.74    KCl
+  337.7        150     348.67    KCl
+  342.4        150     361.19    KCl

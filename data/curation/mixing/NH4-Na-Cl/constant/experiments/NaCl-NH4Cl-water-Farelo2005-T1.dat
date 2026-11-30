@@ -1,0 +1,110 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + NH4Cl + H2O -- saturation fields (solubility of each salt at a fixed level of the other)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, C. Fernandes, A. Avelino, J. Chem. Eng. Data 50 (2005)
+               1470-1477, DOI 10.1021/je050111j, Table 1, p. 1471.
+               Visual polythermal method (Potter & Clynne) for the fields,
+               isothermal method for the invariant points.
+  system       NaCl + NH4Cl + H2O
+  units        T in K; every composition in mol per kg of water (molality), as
+               published; the file keeps the published unit.
+  uncertainty  stated by the paper: T +-0.1 K (thermometers +-0.03 K); saturation
+               molality better than +-0.0007 mol/kg (invariant mixtures excluded);
+               invariant compositions +-0.006 (NaCl) and +-0.02 (KCl) mol/kg
+               (stated for Table 7; none is stated for Table 3 itself).
+  columns      see the header line below; `solid` is the crystallisation field
+               (the saturating solid phase, anhydrous); `level` is the fixed
+               co-salt molality of the series (the polythermal section).
+  transcription read twice (text extract and page image), 0 unresolved
+               disagreements; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; the article
+               is the source (publisher notice: ACS sharing guidelines).  Only the
+               numbers are reproduced; no table layout or text.
+  rows         80
+  held out     (design C570, hold-out declared by the consuming operation, NOT a column:)
+               the series at m_NaCl = 2.5660 mol/kg (NH4Cl field, 8 rows, 299.4-332.4 K),
+               a temperature band, and the invariant points of Table 3.
+\*--------------------------------------------------------------------------*/
+
+    T_K   m_NaCl_molkg  m_NH4Cl_molkg   solid level_salt level_molkg
+  297.5         5.7499         0.9346    NaCl      NH4Cl      0.9346
+  302.0         5.7766         0.9346    NaCl      NH4Cl      0.9346
+  309.1         5.8248         0.9346    NaCl      NH4Cl      0.9346
+  315.0         5.8505         0.9346    NaCl      NH4Cl      0.9346
+  322.9         5.9642         0.9346    NaCl      NH4Cl      0.9346
+  329.3         6.0024         0.9346    NaCl      NH4Cl      0.9346
+  332.3         6.0243         0.9346    NaCl      NH4Cl      0.9346
+  295.5         5.3490         1.8697    NaCl      NH4Cl      1.8697
+  300.2         5.3728         1.8697    NaCl      NH4Cl      1.8697
+  304.7         5.4015         1.8697    NaCl      NH4Cl      1.8697
+  311.7         5.4306         1.8697    NaCl      NH4Cl      1.8697
+  314.4         5.5124         1.8697    NaCl      NH4Cl      1.8697
+  321.7         5.5507         1.8697    NaCl      NH4Cl      1.8697
+  326.8         5.5831         1.8697    NaCl      NH4Cl      1.8697
+  333.1         5.6322         1.8697    NaCl      NH4Cl      1.8697
+  291.5         4.9531         2.8038    NaCl      NH4Cl      2.8038
+  298.7         4.9825         2.8038    NaCl      NH4Cl      2.8038
+  305.6         5.0238         2.8038    NaCl      NH4Cl      2.8038
+  312.2         5.0684         2.8038    NaCl      NH4Cl      2.8038
+  317.9         5.1690         2.8038    NaCl      NH4Cl      2.8038
+  322.2         5.2103         2.8038    NaCl      NH4Cl      2.8038
+  328.1         5.2570         2.8038    NaCl      NH4Cl      2.8038
+  332.3         5.3073         2.8038    NaCl      NH4Cl      2.8038
+  297.4         4.6257         3.7390    NaCl      NH4Cl      3.7390
+  304.3         4.6669         3.7390    NaCl      NH4Cl      3.7390
+  310.8         4.7092         3.7390    NaCl      NH4Cl      3.7390
+  317.2         4.7660         3.7390    NaCl      NH4Cl      3.7390
+  325.3         4.8825         3.7390    NaCl      NH4Cl      3.7390
+  333.6         4.9805         3.7390    NaCl      NH4Cl      3.7390
+  310.4         4.3868         4.6749    NaCl      NH4Cl      4.6749
+  315.6         4.4265         4.6749    NaCl      NH4Cl      4.6749
+  324.0         4.5487         4.6749    NaCl      NH4Cl      4.6749
+  334.1         4.6323         4.6749    NaCl      NH4Cl      4.6749
+  315.8         4.1521         5.6068    NaCl      NH4Cl      5.6068
+  321.4         4.2051         5.6068    NaCl      NH4Cl      5.6068
+  327.1         4.3085         5.6068    NaCl      NH4Cl      5.6068
+  332.7         4.3254         5.6068    NaCl      NH4Cl      5.6068
+  326.2         3.9579         6.5423    NaCl      NH4Cl      6.5423
+  331.4         4.0275         6.5423    NaCl      NH4Cl      6.5423
+  335.6         4.0678         6.5423    NaCl      NH4Cl      6.5423
+  296.9         0.4277         6.8847   NH4Cl       NaCl      0.4277
+  302.4         0.4277         7.3404   NH4Cl       NaCl      0.4277
+  308.3         0.4277         7.7469   NH4Cl       NaCl      0.4277
+  312.9         0.4277         8.1279   NH4Cl       NaCl      0.4277
+  318.1         0.4277         8.5773   NH4Cl       NaCl      0.4277
+  324.3         0.4277         9.0787   NH4Cl       NaCl      0.4277
+  332.4         0.4277         9.7972   NH4Cl       NaCl      0.4277
+  293.2         0.8556         6.3285   NH4Cl       NaCl      0.8556
+  297.6         0.8556         6.6476   NH4Cl       NaCl      0.8556
+  304.2         0.8556         7.1458   NH4Cl       NaCl      0.8556
+  309.0         0.8556         7.5412   NH4Cl       NaCl      0.8556
+  316.4         0.8556         8.1292   NH4Cl       NaCl      0.8556
+  323.1         0.8556         8.6814   NH4Cl       NaCl      0.8556
+  329.6         0.8556         9.1823   NH4Cl       NaCl      0.8556
+  332.7         0.8556         9.4567   NH4Cl       NaCl      0.8556
+  297.5         1.7109         6.0686   NH4Cl       NaCl      1.7109
+  302.6         1.7109         6.4279   NH4Cl       NaCl      1.7109
+  307.3         1.7109         6.7955   NH4Cl       NaCl      1.7109
+  312.6         1.7109         7.1862   NH4Cl       NaCl      1.7109
+  322.8         1.7109         8.0166   NH4Cl       NaCl      1.7109
+  327.8         1.7109         8.3862   NH4Cl       NaCl      1.7109
+  331.7         1.7109         8.7414   NH4Cl       NaCl      1.7109
+  299.4         2.5660         5.5967   NH4Cl       NaCl      2.5660
+  302.9         2.5660         5.8736   NH4Cl       NaCl      2.5660
+  308.7         2.5660         6.2632   NH4Cl       NaCl      2.5660
+  313.0         2.5660         6.6076   NH4Cl       NaCl      2.5660
+  316.4         2.5660         6.8809   NH4Cl       NaCl      2.5660
+  323.3         2.5660         7.4113   NH4Cl       NaCl      2.5660
+  328.7         2.5660         7.8215   NH4Cl       NaCl      2.5660
+  332.4         2.5660         8.1333   NH4Cl       NaCl      2.5660
+  299.6         3.4224         5.0694   NH4Cl       NaCl      3.4224
+  306.9         3.4224         5.5586   NH4Cl       NaCl      3.4224
+  314.4         3.4224         6.1071   NH4Cl       NaCl      3.4224
+  327.0         3.4224         7.0671   NH4Cl       NaCl      3.4224
+  334.3         3.4224         7.6268   NH4Cl       NaCl      3.4224
+  297.6         3.8154         4.7001   NH4Cl       NaCl      3.8154
+  303.9         3.8154         5.1011   NH4Cl       NaCl      3.8154
+  311.3         3.8154         5.6177   NH4Cl       NaCl      3.8154
+  317.8         3.8154         6.1004   NH4Cl       NaCl      3.8154
+  331.5         3.8154         7.1196   NH4Cl       NaCl      3.8154
