@@ -42,11 +42,15 @@
     s_298   (gas)       ; CODATA Key Values: 188.835 +/- 0.010 J/(mol K);
                           this record's 188.834 is inside that uncertainty.
     The LIQUID datum is NOT stored here (one formation datum per component;
-    check_record_form).  The engine DERIVES it through the Watson latent
-    heat at 298.15 K, which gives -286.40 kJ/mol against the CODATA Key
-    Value for H2O(l), -285.830 +/- 0.040 kJ/mol: the derivation, not the
-    datum, is what is 0.57 kJ/mol off (Watson with this record's Tc/Tb/HvapTb
-    overstates the 298.15 K latent heat by 1.33 % against SR1-86).
+    check_record_form).  The engine DERIVES it through the latent heat at
+    298.15 K, which since C536 (2026-11-30) is HvapTb carried from Tb by
+    Kirchhoff on this record's own Cp_ig and liquid Cp (43.777 kJ/mol): the
+    liquid datum comes out -285.60 kJ/mol against the CODATA Key Value for
+    H2O(l), -285.830 +/- 0.040 kJ/mol, 0.23 kJ/mol off (the constant liquid
+    Cp 75.5 and the ideal-gas vapour at Tb are what remains).  Until C536
+    the bridge was Watson's (44.57 kJ/mol, 1.33 % above SR1-86 at 298.15 K):
+    -286.40, 0.57 off, and a latent heat priced at Tb of 41.46 kJ/mol
+    against the HvapTb below.
 \*---------------------------------------------------------------------------*/
 
 name        water;
@@ -111,7 +115,10 @@ liquidHeatCapacity
 {
     model         polynomial;
     coefficients  (75.5);
-    Trange        (273  373);
+    //  C536 (2026-11-30): the upper end was typed 373 for the 100 degC this
+    //  constant is quoted to; it is this record's own Tb, 373.15 K, so that
+    //  the 298.15 K -> Tb path of the liquid bridge lies inside the window.
+    Trange        (273  373.15);
 }
 
 // Ebulioscopic / cryoscopic constants for water (v0.28+):

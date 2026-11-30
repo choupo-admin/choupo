@@ -85,6 +85,8 @@ public:
     scalar H (scalar T, scalar Tref) const override;
     scalar S (scalar T, scalar Tref) const override;
     const std::string& modelName() const override { return name_; }
+    bool windowCovers(scalar Tlo, scalar Thi) const override
+    { return !rangeUnknown_ && Tmax_ > Tmin_ && Tmin_ <= Tlo && Tmax_ >= Thi; }
 
 private:
     void noteRange(scalar T) const;

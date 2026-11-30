@@ -1468,11 +1468,57 @@ $P^{\mathrm{sat}}(T)$ validity ceiling          & $T_c$ as the upper bound on An
 \end{tabularx}
 \end{center}
 
+\paragraph{The liquid bridge at the datum temperature.}
+\label{par:datumBridge298}
+The liquid rung of a component hangs from its ideal-gas formation datum
+by one number, the latent heat at $298.15\,\mathrm{K}$ (the
+\emph{bridge}): $h^{\mathrm{L}}(298.15) = \Delta h_f^{\mathrm{ig}} -
+\Delta h^{\mathrm{vap}}(298.15)$.  The record stores the latent heat
+where it is measured, at the normal boiling point (\code{HvapTb}), so the
+bridge is derived.  It is \code{HvapTb} carried to the datum temperature
+by Kirchhoff on the record's \emph{own} heat capacities,
+\begin{equation}
+  \Delta h^{\mathrm{vap}}(298.15) = \Delta h^{\mathrm{vap}}_{T_b}
+  - \int_{298.15}^{T_b}\bigl(c_p^{\mathrm{ig}} - c_p^{\mathrm{L}}\bigr)\,dT ,
+  \label{eq:datumBridgeKirchhoff}
+\end{equation}
+because the package prices the liquid at $T_b$ by integrating exactly that
+$c_p^{\mathrm{L}}$ from the $298\,\mathrm{K}$ rung and the vapour by
+integrating that $c_p^{\mathrm{ig}}$: with this bridge the latent heat the
+package prices at $T_b$ is \code{HvapTb} by construction.  A bridge from
+Watson's rule, $\Delta h^{\mathrm{vap}}(T) = \Delta h^{\mathrm{vap}}_{T_b}
+\,[(T_c - T)/(T_c - T_b)]^{0.38}$, is undone by the heat-capacity path:
+it priced water's latent heat at $T_b$ as $41.46\,\mathrm{kJ/mol}$ against
+the record's $40.66$, and ethanol's as $40.68$ against $38.56$ (measured
+2026-11-30, C536).
+
+\emph{Validity (the window rule).}  Eq.~\eqref{eq:datumBridgeKirchhoff}
+integrates both laws over $[298.15\,\mathrm{K}, T_b]$, so it is applied
+only where both are claims there: $T_b \ge 298.15\,\mathrm{K}$, and the
+liquid and the ideal-gas heat-capacity law each \emph{declare} a validity
+window that contains $[298.15\,\mathrm{K}, T_b]$.  Otherwise
+--- a gas whose $T_b$ lies below the datum, a liquid $c_p$ fitted only
+above $380\,\mathrm{K}$, a record with no liquid $c_p$ --- the integral
+would run through an extrapolated heat capacity, and the bridge falls
+back to Watson, announced once per component with the reason
+(\code{[thermo] <name>: 298.15 K liquid bridge by Watson \ldots}); for
+those records the latent heat priced at $T_b$ is not exactly
+\code{HvapTb}.  Both branches have one home,
+\code{Component::datumBridge298}.  What the bridge does not include: the
+vapour of Eq.~\eqref{eq:datumBridgeKirchhoff} is the ideal gas, and
+\code{HvapTb} is measured to the real vapour at $1\,\mathrm{atm}$; the
+difference (the vapour's residual enthalpy at $T_b$, a few tenths of a
+kJ/mol for an alcohol) is carried into the derived liquid datum.  With the
+records of 2026-11-30 the derived liquid formation enthalpies are
+$-285.60\,\mathrm{kJ/mol}$ for water (CODATA $-285.830 \pm 0.040$) and
+$-276.43$ for ethanol (about $-277.25$ from a measured
+$42.3\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$).
+
 \paragraph{Which vapour the latent heat speaks.}
 A record's \code{HvapTb} is the calorimetric heat, to the \emph{real}
 vapour.  The formation datum the liquid rung hangs from is the
 ideal-gas \emph{monomer}.  For a non-associating fluid the two vapours
-coincide and Watson alone bridges the liquid to the datum.  For a
+coincide and the bridge above applies as written.  For a
 carboxylic acid they do not: 82~\% of the acetic-acid molecules in its
 saturated vapour at $298\,\mathrm{K}$ are hydrogen-bonded dimers, and
 at $T_b$ each mole vaporised still forms 0.36~mol of dimer.  The latent heat
@@ -1512,7 +1558,8 @@ esterification heat about $-2.7\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
 (measured calorimetry: about $-3$ to $-4$; with the calorimetric heat alone
 it would read $-26$, the heat of making dimers).  A record with no liquid
 heat capacity keeps Watson on the monomer and says so.  A component with
-no curated association keeps the plain Watson bridge.
+no curated association takes the bridge of
+Eq.~\eqref{eq:datumBridgeKirchhoff} under its window rule.
 
 The same record makes the \emph{vapour} associated, wherever the vapour
 model is an ideal gas: the chemical theory of vapour imperfection treats

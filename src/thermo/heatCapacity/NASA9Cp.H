@@ -82,6 +82,8 @@ public:
     scalar H (scalar T, scalar Tref) const override;
     scalar S (scalar T, scalar Tref) const override;
     const std::string& modelName() const override { return name_; }
+    bool windowCovers(scalar Tlo, scalar Thi) const override
+    { return Thigh_ > Tlow_ && Tlow_ <= Tlo && Thigh_ >= Thi; }
 
 private:
     const scalar* coeffsFor(scalar T) const;

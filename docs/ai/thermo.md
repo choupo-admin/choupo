@@ -826,6 +826,27 @@ pure-fluid component":
   The bridge between the datums is not built; it is the declared way to lift
   the refusal.
 
+### The 298.15 K liquid bridge (C536)
+
+The liquid's enthalpy hangs from the ideal-gas formation datum by the latent
+heat at 298.15 K, DERIVED from the record's `HvapTb` (never stored):
+
+- **Kirchhoff** on the record's own laws, `HvapTb - INT_298.15^Tb (Cp_ig -
+  Cp_liq) dT`, when `Tb >= 298.15 K` AND the `liquidHeatCapacity` law AND the
+  `idealGasHeatCapacity` law each declare a window (`Trange`, `Tlow`/`Thigh`)
+  that covers `[298.15 K, Tb]`.  The latent heat priced at Tb is
+  then `HvapTb` exactly.
+- **Watson** (exponent 0.38) otherwise: `Tb` below the datum, a window that
+  does not reach, `Trange unknown;`, a table or estimated law, no law at all.
+  Announced once per component: `[thermo] <name>: 298.15 K liquid bridge by
+  Watson ... : <reason>`.  The latent heat priced at Tb is then NOT exactly
+  `HvapTb` (census: `docs/reviews/2026-11-30-c536-reach.md`).
+
+To move a record from Watson to Kirchhoff, curate a liquid Cp law whose
+window covers `[298.15 K, Tb]`; do not widen a `Trange` the source does not
+support.  One home: `Component::datumBridge298` (`src/thermo/Component.cpp`);
+Theory Guide `par:datumBridge298`.
+
 ## transport  (optional; for unit ops that need μ / k / D / σ)
 
 Which unit takes which liquid property from where -- the property kernel or

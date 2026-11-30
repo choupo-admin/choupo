@@ -775,8 +775,14 @@ public:
     //  xi the dimers per mole vaporised in the saturated vapour.  `pRefPa` is
     //  the pressure the liquid is in equilibrium with AS MONOMER (pM, not
     //  Psat) -- the Gibbs term of the entropy leg.  A component with no
-    //  declared association returns Hvap_latent(298.15) and Psat unchanged
-    //  (byte-identical).  Announced once per run when the derivation is used.
+    //  declared association returns Psat and (C536) HvapTb carried to
+    //  298.15 K by KIRCHHOFF on the record's own Cp_ig and liquid Cp, so the
+    //  latent heat the package prices at Tb is HvapTb by construction --
+    //  applied only when Tb >= 298.15 K and both laws DECLARE a window that
+    //  covers [298.15 K, Tb] (HeatCapacityModel::windowCovers);
+    //  otherwise Hvap_latent(298.15) (Watson), announced once per component
+    //  with the reason.  The associated derivation is announced once per run.
+    //  Theory Guide, par:datumBridge298.
     struct DatumBridge298 { scalar H = 0.0; scalar pRefPa = 0.0; bool associated = false; };
     const DatumBridge298& datumBridge298() const;
 

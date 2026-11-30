@@ -72,6 +72,15 @@ public:
     //  window to the reference equation).  Default: no window known.
     virtual scalar windowTmax() const { return 0.0; }
 
+    //  Does the law's DECLARED validity window contain [Tlo, Thi]?  (C536:
+    //  the 298.15 K liquid bridge is carried from Tb by Kirchhoff only over
+    //  heat capacities whose windows cover the whole path, so that the
+    //  bridge never integrates an extrapolated law; a law that declares no
+    //  window answers false.)  Asks the window only: evaluates nothing,
+    //  announces nothing.
+    virtual bool windowCovers(scalar /*Tlo*/, scalar /*Thi*/) const
+    { return false; }
+
     using Factory = std::function<std::unique_ptr<HeatCapacityModel>(const DictPtr&)>;
     static void registerModel(const std::string& name, Factory f);
     static std::unique_ptr<HeatCapacityModel> New(const DictPtr& dict);

@@ -341,8 +341,8 @@ SABOTAGES += [
         "gate": "check_validity_windows.py",
         "kind": "detection",
         "file": "data/standards/components/water.dat",
-        "find": "Trange        (273  373);",
-        "replace": "Trange        (373  273);",
+        "find": "Trange        (273  373.15);",
+        "replace": "Trange        (373.15  273);",
         "why": "AP3: an impossible interval (hi <= lo) must be refused -- "
                "extrapolation needs a real domain to extrapolate from.  "
                "water.dat is the most-read record in the tree.",

@@ -1482,23 +1482,53 @@ scalar Component::Hvap_latent(scalar T) const
 const Component::DatumBridge298& Component::datumBridge298() const
 {
     if (bridgeResolved_) return bridge_;
-    //  C536 (PROPOSAL, 2026-11-30; goldens NOT re-recorded).  The record's
-    //  HvapTb is measured AT Tb.  The package prices the liquid at Tb by
-    //  integrating the record's liquid Cp from the 298.15 K rung and the
-    //  vapour by integrating its ideal-gas Cp, so the latent heat it prices
-    //  at Tb is  bridge + INT_298^Tb (Cp_ig - Cp_liq) dT.  With the bridge
-    //  taken from Watson that is NOT HvapTb: water 41.46 kJ/mol against the
-    //  record's 40.66, ethanol 40.68 against 38.56 (Watson's 0.38 slope and
-    //  the record's Cp's are two different arithmetics).  The bridge is
-    //  therefore HvapTb carried to 298.15 K by Kirchhoff on the record's OWN
-    //  heat capacities -- the rule the associated branch below has used
-    //  since C201 -- and the latent heat priced at Tb is HvapTb by
-    //  construction.  A record without both Cp laws keeps Watson.
-    if (hasCpLiquid() && hasCpIdealGas() && Tb_ > 0.0 && Hvap_Tb_ > 0.0)
+    //  C536 (2026-11-30).  The record's HvapTb is measured AT Tb.  The
+    //  package prices the liquid at Tb by integrating the record's liquid Cp
+    //  from the 298.15 K rung and the vapour by integrating its ideal-gas Cp,
+    //  so the latent heat it prices at Tb is
+    //      bridge + INT_298^Tb (Cp_ig - Cp_liq) dT.
+    //  With the bridge taken from Watson that is NOT HvapTb: water 41.46
+    //  kJ/mol against the record's 40.66 (Watson's 0.38 slope and the record's
+    //  Cp's are two different arithmetics).  The bridge is therefore HvapTb
+    //  carried to 298.15 K by KIRCHHOFF on the record's OWN heat capacities --
+    //  the rule the associated branch below has used since C201 -- and the
+    //  latent heat priced at Tb is HvapTb by construction.
+    //
+    //  THE WINDOW CONDITION.  Kirchhoff integrates both laws over
+    //  [298.15 K, Tb], so it is applied only where both are CLAIMS there:
+    //  Tb >= 298.15 K, and the liquid and the ideal-gas Cp law each declare a
+    //  validity window that contains [298.15, Tb] -- exactly: a path that
+    //  left a window by a fraction of a kelvin would make the bridge itself
+    //  raise the law's extrapolation announcement in every run.  Otherwise
+    //  the integral would run through an extrapolated heat capacity -- a
+    //  liquid Cp fitted above 380 K carried down to 298 K, or the liquid law
+    //  of a gas whose Tb is below the datum -- and Watson is kept, ANNOUNCED
+    //  once per component with the reason, on the advisory path the
+    //  associated branch uses.
+    std::string keepWatson;   // the reason; empty = Kirchhoff
+    if (Tb_ > 0.0 && Hvap_Tb_ > 0.0)
+    {
+        if (!hasCpLiquid() || !hasCpIdealGas())
+            keepWatson = "the record carries no liquid or no ideal-gas heat"
+                         " capacity law to integrate";
+        else if (Tb_ < 298.15)
+            keepWatson = "Tb = " + std::to_string(Tb_) + " K is below the"
+                         " 298.15 K datum, so the path from Tb would run"
+                         " through a liquid above its normal boiling point";
+        else if (!cpLiquid().windowCovers(298.15, Tb_))
+            keepWatson = "the liquid heat-capacity law declares no validity"
+                         " window that covers [298.15 K, Tb = "
+                         + std::to_string(Tb_) + " K]";
+        else if (!cpIdealGas().windowCovers(298.15, Tb_))
+            keepWatson = "the ideal-gas heat-capacity law declares no validity"
+                         " window that covers [298.15 K, Tb = "
+                         + std::to_string(Tb_) + " K]";
+    }
+    if (Tb_ > 0.0 && Hvap_Tb_ > 0.0 && keepWatson.empty())
         bridge_.H = Hvap_Tb_ - (cpIdealGas().H(Tb_, 298.15)
                                 - cpLiquid().H(Tb_, 298.15));
     else
-        bridge_.H = Hvap_latent(298.15);
+        bridge_.H = Hvap_latent(298.15);   // a record with no HvapTb: Watson's own path, unchanged
     bridge_.pRefPa = vp_ ? vp().Psat_Pa(298.15) : 0.0;
     bridge_.associated = false;
     if (vp_ && bridge_.pRefPa > 0.0 && !formula_.empty())
@@ -1565,6 +1595,16 @@ const Component::DatumBridge298& Component::datumBridge298() const
                     "datumBridge " + name_, msg))
                 std::cerr << "[thermo] " << name_ << ": " << msg << "\n";
         }
+    }
+    if (!bridge_.associated && !keepWatson.empty())
+    {
+        const std::string msg = "298.15 K liquid bridge by Watson (exponent"
+            " 0.38) from HvapTb, not by Kirchhoff on the record's own heat"
+            " capacities: " + keepWatson + "; the latent heat priced at Tb"
+            " will not equal the record's HvapTb exactly";
+        if (AdvisoryLog::instance().add("thermo", "info",
+                "datumBridge " + name_, msg))
+            std::cerr << "[thermo] " << name_ << ": " << msg << "\n";
     }
     bridgeResolved_ = true;
     return bridge_;
@@ -1858,6 +1898,8 @@ public:
     scalar S(scalar T, scalar Tref) const override { used(); return inner_->S(T, Tref); }
     const std::string& modelName() const override { return inner_->modelName(); }
     scalar windowTmax() const override { return inner_->windowTmax(); }
+    bool windowCovers(scalar Tlo, scalar Thi) const override
+    { return inner_->windowCovers(Tlo, Thi); }
 private:
     void used() const { if (firstUse_) { const auto f = std::move(firstUse_); firstUse_ = nullptr; f(*inner_); } }
     std::unique_ptr<HeatCapacityModel> inner_;

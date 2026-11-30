@@ -55,6 +55,11 @@ public:
     const std::string& modelName() const override { return name_; }
     scalar windowTmax() const override
     { return (!rangeUnknown_ && Tmax_ > Tmin_) ? Tmax_ : 0.0; }
+    bool windowCovers(scalar Tlo, scalar Thi) const override
+    {
+        return !rangeUnknown_ && Tmax_ > Tmin_
+            && Tmin_ <= Tlo && Tmax_ >= Thi;
+    }
 
 private:
     //  I4 ("a number outside its fitted range is ANNOUNCED, never silently
