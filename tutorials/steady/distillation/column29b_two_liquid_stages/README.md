@@ -1,4 +1,4 @@
-# column25_refused_two_liquids -- a column that refuses to print a liquid that cannot exist
+# column29_refused_two_liquids -- a column that refuses to print a liquid that cannot exist
 
 Water + 1-butanol (50/50, 100 kmol/h feed at 340 K, 1 atm) in a 15-stage
 column: feed on stage 8, R = 3, distillate 50 kmol/h, `model simultaneous;`,

@@ -12,7 +12,7 @@ Equilibria* 284 (2009) 71-79, Table 2).
 Water + 1-butanol is a **heteroazeotrope**: the overhead vapour condenses
 into two liquids.  A total condenser that returns it as ONE liquid is
 refused (the condensate is tested like a stage liquid, see
-`column25_refused_two_liquids`).  The remedy is the decanter:
+`column29_refused_two_liquids`).  The remedy is the decanter:
 
     condenser { type decanter; T 313.15 K; reflux organic; }
 

@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------*\
-  column25_refused_two_liquids -- water + 1-butanol on a 15-stage column,
+  column29_refused_two_liquids -- water + 1-butanol on a 15-stage column,
   REFUSED BY NAME (C538 slice A).  On the upper stages the liquid sits inside
   the miscibility gap of the pair; the column solves one liquid per stage, so
   the run says which stage splits, at what T, x and tm, and stops at exit 1.
