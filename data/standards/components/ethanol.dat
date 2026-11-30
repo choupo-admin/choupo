@@ -51,8 +51,14 @@ idealGasHeatCapacity
 liquidHeatCapacity
 {
     model         polynomial;
-    coefficients  (112.3);
-    Trange        (280  351);
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2, Fiock, Ginnings & Holton 1931
+    // (provenance.liquidHeatCapacity).  Measured 313.15-383.15 K; below it
+    // the authors' own extrapolation (their Table 10 runs from 0 degC).
+    // C536: replaces the constant 112.3, which priced the 298.15 K -> Tb
+    // liquid leg 0.7 kJ/mol short (the law gives 112.62 at 298.15 K and
+    // 138.44 at Tb).
+    coefficients  (174.3000648  -0.7934856132  0.001967470879);
+    Trange        (273.15  383.15);
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -161,6 +167,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "the paper's printed equation for the specific heat of saturated liquid ethyl alcohol, C = 2.2648 + 0.06106 (theta/10) + 0.004270 (theta/10)^2 Int. J/(g degC), theta in degC (below Table 8, p. 893; obtained there by differentiating the power series fitted to the measured heat-content changes of Table 7, 40-110 degC), converted to the record's polynomial in T/K: theta = T - 273.15, x MW 46.069 g/mol, x 1.000165 J per international joule; the paper states (p. 894) that C at saturation and Cp at 1 atm differ by less than 1 part in 500 below the normal boiling point";
+        source        "Fiock, E. F.; Ginnings, D. C.; Holton, W. B. Calorimetric determinations of thermal properties of methyl alcohol, ethyl alcohol, and benzene. Bureau of Standards Journal of Research 6 (1931) 881-900 (Research Paper 312), equation below Table 8, p. 893";
+        uncertainty   { status unquantified; reason "the paper gives no uncertainty for the derived specific heat; its Table 7 reproduces the measured heat-content changes within 0.06 Int. J/g on values up to 208.6 (0.03 %); between 273.15 and 313.15 K the law is the authors' extrapolation (their Table 10), not their measurement"; }
+        transcribedBy "hand, from the page image of p. 893 (nvlpubs.nist.gov/nistpubs/jres/6/jresv6n5p881_A2b.pdf, sha256 956ed7a4eb6ade0573a8941ab3bf5c41dfaaa9c9c86914b2c5f7501d72a89675, read 2026-11-30); the equation reproduces the eight ethyl-alcohol rows of Table 8 (2.577 at 40 degC ... 3.453 at 110 degC) to the last printed digit";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the page image and re-read once against Table 8; not yet read back by a human";
+        notes         "cross-check, information only and not an origin: the law gives 112.62 J/(mol K) at 298.15 K, inside its extrapolated part, against 112.30 (Vesely, Zabransky et al. 1979), 112.33 (Fortier, Benson et al. 1976) and 111.81 (Pedersen, Kay et al. 1975), each as listed on the condensed-phase page of the NIST WebBook for CAS 64-17-5 read 2026-11-30, the papers themselves NOT read; and 118.76 at 313.15 K against the 118.72 the same page lists for this paper";
+    }
     hansen
     {
         origin        literature;

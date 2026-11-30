@@ -101,7 +101,7 @@ PROPS = ROOT / "build" / "linux64Gcc" / "choupoProps"
 #  control -- it was an unexamined one, and the day the integral learned to
 #  speak, the gate's own negative told the truth about it.
 #
-#  bubbleT01_ethanol_water replaces it: ethanol (280 351), water (273 369),
+#  bubbleT01_ethanol_water replaces it: ethanol (273.15 383.15), water (273 369),
 #  bubble temperatures around 350 K, and the whole integration path from the
 #  298.15 K datum stays inside both windows.  Its silence is checked to be a
 #  property of the TEMPERATURE by the narrowed-window arm below.
@@ -110,7 +110,7 @@ SILENT = "tutorials/steady/flash/bubbleT01_ethanol_water"
 #  it replaces.  Kept beside the case so a record edit that changes the
 #  spelling breaks the arm loudly instead of quietly making it a no-op.
 SILENT_RECORD = "constant/components/ethanol.dat"
-SILENT_WINDOW = "Trange        (280  351);"
+SILENT_WINDOW = "Trange        (273.15  383.15);"   # C536: the Fiock 1931 law
 #  THE LOUD WITNESS MOVED 2026-10-03.  It was solidDryer01_sugar, whose old
 #  energy balance evaluated a POINT Cp at the hot air's 375 K (sucrose's
 #  window is (280 330)).  The D-ET2 slice (docs/design/three-units-and-the-
