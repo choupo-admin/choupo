@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  K-Na-Cl -- a CHECK of the catalogue's Pitzer mixing terms theta(K,Na) = -0.012
+  and psi(K,Na,Cl) = -0.0015 (Harvie, Moller & Weare 1984 via PHREEQC pitzer.dat;
+  data/standards/parameters/Pitzer/{theta/K-Na,psi/K-Na-Cl}.dat) against the
+  NaCl and KCl crystallisation fields of Farelo, von Brachel & Offermann,
+  Can. J. Chem. Eng. 71 (1993) 141, Tables 3 and 4 (p. 143).  DEV.md 4c C570 S5.
+
+  NOTHING IS PROMOTED and NO TEMPERATURE SLOPE IS FITTED (review defect 2): the
+  K-Cl pair's 25 C enthalpy slots, used to 343 K, leave about 0.11 in ln IAP at
+  its own saturation, against a mixing signal of 0.012-0.015.  So the check is
+  restricted to 293-303.3 K, and the catalogue values are first HELD (hold {}),
+  then, beside them, theta and psi are fitted case-locally on the same rows to
+  say what these data alone would give and whether the two fields agree.
+
+  K(T) of halite and sylvite, and every pair record, are the catalogue's, held.
+
+  held_binary    the two pure-salt saturations (blind to theta, psi): what K(T)
+                 and the pair records leave, over the whole 293-362 K range.
+  held_298       the catalogue theta, psi HELD on the ternary rows, 293-303.3 K.
+  held_allT      the same on every row, 293-344 K: the temperature drift the
+                 pair records' flat forms leave (not a verdict on theta, psi).
+  fit_298        case-local theta, psi on the 293-303.3 K ternary rows, the two
+                 fields alone beside the joint fit (the discriminator).  A
+                 DIAGNOSTIC: no proposal is written.
+\*-----------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name     held_binary;
+        type     electrolyteMixingFit;
+        ions     { like ( K Na );  common Cl; }
+        salts    ( { name NaCl; solid halite; }
+                   { name KCl;  solid sylvite; } );
+        dataset  "constant/experiments/NaCl-KCl-water-Farelo1993-T1-molkg.dat";
+        hold     { theta -0.012;  psi -0.0015; }
+    }
+    {
+        name     held_298;
+        type     electrolyteMixingFit;
+        ions     { like ( K Na );  common Cl; }
+        salts    ( { name NaCl; solid halite; }
+                   { name KCl;  solid sylvite; } );
+        dataset  "constant/experiments/NaCl-KCl-water-Farelo1993-T34-molkg.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        hold     { theta -0.012;  psi -0.0015; }
+    }
+    {
+        name     held_allT;
+        type     electrolyteMixingFit;
+        ions     { like ( K Na );  common Cl; }
+        salts    ( { name NaCl; solid halite; }
+                   { name KCl;  solid sylvite; } );
+        dataset  "constant/experiments/NaCl-KCl-water-Farelo1993-T34-molkg.dat";
+        hold     { theta -0.012;  psi -0.0015; }
+    }
+    {
+        name     fit_298;
+        type     electrolyteMixingFit;
+        ions     { like ( K Na );  common Cl; }
+        salts    ( { name NaCl; solid halite; }
+                   { name KCl;  solid sylvite; } );
+        dataset  "constant/experiments/NaCl-KCl-water-Farelo1993-T34-molkg.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        free     ( theta psi );
+        grade    { limits_pct ( 1 2 5 );  maxCondition 1e4; }
+    }
+);

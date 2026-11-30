@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  K-NH4-Cl -- CASE-LOCAL theta(K,NH4) and psi(K,NH4,Cl) on the KCl and NH4Cl
+  crystallisation fields of Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50
+  (2005) 1470, Table 2 (p. 1471), the five invariant points of Table 3 (p. 1472)
+  held out.  DEV.md 4c C570 slice S5.  NO RECORD, NO PROPOSAL: nothing is written
+  and nothing is promoted; the catalogue has no theta(K,NH4) or psi(K,NH4,Cl)
+  (zero is used where a record is absent).
+
+  WHY NOT A RECORD.  The paper does not mention solid solutions.  KCl and NH4Cl
+  are known to form mixed crystals (NH4+ and K+ are close in size: the
+  literature on the KCl-NH4Cl-H2O system, not this paper), and the engine's
+  solids here are PURE: a non-pure solid would hide its solid activity in theta
+  and psi.  A fit is therefore a diagnostic of this model on these rows, and
+  the invariant points held out are the evidence.
+
+  K(T) of sylvite and sal-ammoniac, and the pairs K-Cl and NH4-Cl, are the
+  catalogue's, held (sal-ammoniac's logK25 was calibrated to this laboratory's
+  7.35 mol/kg at 25 C).  Window 293.0-303.3 K because the NH4-Cl pair has no
+  temperature form.
+
+  held_zero      theta = psi = 0 (no record): what the single-salt surfaces
+                 give on every row, binary rows included.
+  fit_298        theta, psi free on the 293.0-303.3 K ternary rows; the invariant
+                 points of Table 3 never handed to the fitter.
+\*-----------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name     held_zero;
+        type     electrolyteMixingFit;
+        ions     { like ( K NH4 );  common Cl; }
+        salts    ( { name KCl;   solid sylvite; }
+                   { name NH4Cl; solid salammoniac; } );
+        dataset  "constant/experiments/KCl-NH4Cl-water-Farelo2005-T2.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        hold     { theta 0.0;  psi 0.0; }
+    }
+    {
+        name     fit_298;
+        type     electrolyteMixingFit;
+        ions     { like ( K NH4 );  common Cl; }
+        salts    ( { name KCl;   solid sylvite; }
+                   { name NH4Cl; solid salammoniac; } );
+        dataset  "constant/experiments/KCl-NH4Cl-water-Farelo2005-T2.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        free     ( theta psi );
+        heldOut  ( { dataset "constant/experiments/KCl-NH4Cl-water-Farelo2005-T3.dat"; } );
+        grade    { limits_pct ( 1 2 5 );  maxCondition 1e4; }
+    }
+);
