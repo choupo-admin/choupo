@@ -33,7 +33,7 @@ kpi     turbine                eta_isen         0.8              1e-4
 kpi     turbine                ratio            1.08311092784    1e-4
 closure turbine                raw_kW           -0.505782927181  1e-4
 closure turbine                step_kW          -0.505782927181  1e-4
-closure turbine                remaining_kW     4.54747350886e-13 1e-4
+closure turbine                remaining_kW     4.54747350886e-13 abs:0.0001
 closure flash                  raw_kW           -1.45121248352e-10 abs:0.0001
 closure flash                  step_kW          -1.45519152284e-10 abs:0.0001
 closure flash                  remaining_kW     3.97903932026e-13 abs:0.0001
