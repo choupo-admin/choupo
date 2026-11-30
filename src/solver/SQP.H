@@ -177,6 +177,9 @@ struct SQPResult
     scalar  complTolUsed = 0.0;
     bool    certified    = false;
     bool    stationaryUncertified = false;
+    //  C561 (b): the stationarity tolerance of some component was raised to the rounding
+    //  bar of the gradient (every response's noise at eps |f|); the driver announces it
+    bool    roundingFloorUsed = false;
 };
 
 struct SQPOptions
