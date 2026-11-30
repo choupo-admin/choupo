@@ -1610,7 +1610,7 @@ The complete catalogue of steady-state unit operations --- what each
 \code{type}            & \textbf{What it does}    & \textbf{Key spec} \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Columns and staged separations (\S\ref{sec:columns})}} \\
-\code{distillationColumn} \textit{(alias \code{column})} & Rigorous MESH; models \code{WangHenke} / \code{simultaneous}; multi-feed, side draws, Murphree, hydraulics, reactive & \code{nStages}, \code{feedStage}, \code{refluxRatio} or \code{distillateRate}, \code{P} \\
+\code{distillationColumn} \textit{(alias \code{column})} & Column; models \code{WangHenke} / \code{simultaneous} (constant molal overflow) / \code{fullMESH} (rigorous MESH); multi-feed, side draws, Murphree, hydraulics, reactive & \code{nStages}, \code{feedStage}, \code{refluxRatio} or \code{distillateRate}, \code{P} \\
 \code{shortcutColumn} \textit{(alias \code{FUG})} & Fenske--Underwood--Gilliland design & keys, recoveries, \code{refluxFactor}, \code{P} \\
 \code{absorber} / \code{stripper} & Counter-current staged gas--liquid contact (Henry) & \code{stages} \\
 \code{extractor} \textit{(alias \code{extract})} & Counter-current staged LL extraction (Gibbs-split stages) & \code{stages} \\
@@ -3133,8 +3133,9 @@ list; it never falls back to another method.
   balances, equilibrium, $\sum y = 1$; \emph{no} stage energy balance.
   Several feeds, side draws, reactive stages, a decanter, two-liquid stages,
   the pseudo-transient march. &
-  Non-ideal mixtures and azeotropes; the first model to try on anything
-  that is not ideal. \\
+  Azeotropes and strongly non-ideal mixtures where only the stability
+  matters; the duty is a remainder of the overall balance (constant
+  molal overflow), not a rigorous one. \\
 \code{fullMESH} &
   The same Newton with the total and the \emph{energy} balance of every
   stage; the stage flows $V_j$, $L_j$ are unknowns and follow the latent
@@ -5719,7 +5720,8 @@ NaN/inf for exactly this reason.
 \subsection*{Wang--Henke column oscillates or crosses an azeotrope}
 
 The bubble-point method is not stable on strongly non-ideal systems.
-Select \code{model simultaneous;} on the column --- the whole-block
+Select \code{model simultaneous;} on the column (still constant molal
+overflow; \code{model fullMESH;} when stage energy balances matter) --- the whole-block
 Newton converges quadratically and refuses to invent a
 ``past-the-azeotrope'' answer (\S\ref{sec:columns}).
 

@@ -41,7 +41,7 @@
       falsely sourced.  Predictive UNIFAC is what is available, and acetone04
       measured what it costs on the binary that decides this column.
 
-    * The rigorous MESH (`model simultaneous`).  Wang-Henke is the corpus
+    * The whole-column Newton (`model simultaneous`, constant molar overflow).  Wang-Henke is the corpus
       default and is documented as unstable through an azeotrope, which is
       precisely the feature under test here.  Choosing the method that CAN
       resolve the feature is not tuning; choosing the one that cannot would

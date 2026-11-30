@@ -79,6 +79,15 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "unitOperations/distillation/ColumnDecanter.H"
 
+namespace {
+//  C554 slice 1: the one announced line of a constant-molar-overflow column.
+std::string cmoModelLine(const std::string& unit)
+{
+    return "  [model] " + unit + ": constant molar overflow -- no stage energy balance;"
+           " the rigorous MESH (stage energy balances) is model fullMESH.\n";
+}
+}
+
 namespace Choupo {
 
 namespace {
@@ -1834,6 +1843,8 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     //  declared one replaces T and x wholesale and refuses a declaration that
     //  does not describe this column.
     seedFromDeclaredInterior(N, thermo, T, x, verbosity, "WangHenke");
+    if (verbosity >= 1)
+        std::cout << cmoModelLine(dict->name());
 
     if (verbosity >= 2)
     {
@@ -4060,6 +4071,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 + whyNot + ".  Delete the key (the default seed) or declare a"
                 " stageProfile.");
     }
+    //  Announced once per column; under `fullMESH` this CMO solve is only the seed.
+    if (verbosity >= 1 && !fullMeshWord)
+        std::cout << cmoModelLine(dict->name());
     const bool seedDeclared = seedFromDeclaredInterior(N, thermo, Tseed, xseed, verbosity,
         "simultaneous", seedThermoAsked
             ? "thermodynamic profile (feed bubble point, relative volatilities, Fenske-like split; `seed thermodynamic;`)"
