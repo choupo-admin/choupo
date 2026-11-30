@@ -50,20 +50,6 @@ public:
         return sVector(n_, 1.0);
     }
 
-    //  gamma = 1 at every T and x, so every derivative is EXACTLY zero.  Reporting them as
-    //  analytic (not the base class's central differences of a constant) is what lets the
-    //  column's analytic MESH Jacobian accept an ideal package: the Raoult K = Psat/P has its
-    //  whole T-dependence in d ln Psat/dT, which the column adds itself.  The shapes are the
-    //  contract of ActivityModel::lnGammaDerivatives: dlng_dn is n*n (row-major M_ik), dlng_dT
-    //  is n.
-    bool hasAnalyticDerivatives() const override { return true; }
-    void lnGammaDerivatives(scalar /*T_K*/, const sVector& /*x*/,
-                            sVector& dlng_dn, sVector& dlng_dT) const override
-    {
-        dlng_dn.assign(n_ * n_, 0.0);
-        dlng_dT.assign(n_, 0.0);
-    }
-
     const std::string& modelName() const override { return name_; }
 
 private:
