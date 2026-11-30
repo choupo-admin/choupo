@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1971,
+  "cases": 1973,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -16973,6 +16973,22 @@
    ],
    "hasGolden": false
   },
+  "data/curation/pairs/ethanol-water-benzene-tieline": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
   "data/curation/pairs/ethylAcetate-ethylLactate": {
    "application": "choupoProps",
    "ops": [
@@ -23511,6 +23527,20 @@
    "hasGolden": true
   },
   "tutorials/props/curation/curate16_synthetic_composite_fit": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/curation/curate17_synthetic_tieline_fit": {
    "application": "choupoProps",
    "ops": [
     "fitParameters"
@@ -32771,6 +32801,7 @@
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -33043,6 +33074,7 @@
     "tutorials/props/curation/curate14_nrtl_butanol_water",
     "tutorials/props/curation/curate15_synthetic_ternary_lle",
     "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
@@ -35123,6 +35155,7 @@
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -35372,6 +35405,7 @@
     "tutorials/props/curation/curate14_nrtl_butanol_water",
     "tutorials/props/curation/curate15_synthetic_ternary_lle",
     "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
     "tutorials/props/molecular/eval_nrtl_catalogue",
     "tutorials/props/molecular/eval_nrtl_pinned",
@@ -37985,6 +38019,7 @@
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -38235,6 +38270,7 @@
     "tutorials/props/curation/curate14_nrtl_butanol_water",
     "tutorials/props/curation/curate15_synthetic_ternary_lle",
     "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/labban2017_dspmde_validation",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",

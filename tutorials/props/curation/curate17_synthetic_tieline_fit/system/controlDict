@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  curate17_synthetic_tieline_fit: a SYNTHETIC end-to-end check of the
+    flashed tie-line block of a composite fit (kind composite, block tieLine).
+    See system/propsDict for the whole story.  */
+
+application   choupoProps;
+description   "SYNTHETIC ethanol/water/benzene: two NRTL pairs recovered in one composite fit whose ternary rows are the engine's own flashed tie lines (layer compositions, ln D of ethanol, tangent-plane distance); four tie lines fitted, four judged only";
+verbosity     2;

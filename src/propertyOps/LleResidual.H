@@ -204,6 +204,53 @@ void   refuseTernValidation(const EvidencePartition& part);
 void   ternLnActivity(const ThermoPackage& thermo, const Rows& r, scalar T,
                       const scalar* x3, scalar* lnA3);
 
+//  THE FLASHED TIE LINE (block kind `tieLine` of a composite fit; DEV.md 4c
+//  C564).  The iso-activity rows above are evaluated AT the measured
+//  compositions: they are zero when the model's tie line passes through the
+//  data and say nothing about where the model's OWN tie line lies when it
+//  does not; with ternary terms free that objective ran to a set whose
+//  flashed layers were far from the data and whose two-liquid region held an
+//  unstable third liquid.  This block asks the question the user of the
+//  parameters asks: the engine's own liquid-liquid flash
+//  (IsothermalFlash::solveCore, phaseSet LL) of the tie line's MIDPOINT, at
+//  the measured T, and its rows are, per tie line (tieLineRowsPer of them):
+//      4  x_i^model - x_i^measured   in each layer for the two components
+//                                    that are NOT that layer's largest
+//                                    measured one (the third is minus their
+//                                    sum, not a datum of its own), / sigmaX
+//      1  ln D_model - ln D_measured  D = x_d^phase2 / x_d^phase1 of the
+//                                    `distributed` component,     / sigmaLnD
+//      1  max(0, -tm_min)             Michelsen's tangent-plane distance of
+//                                    the two FLASHED liquids, with the binary
+//                                    midpoints and the centroid as extra
+//                                    starts: zero when both are stable, the
+//                                    depth of the deeper well when a third
+//                                    liquid lies below their tangent plane,
+//                                                                / sigmaStability
+//  The flashed liquids are an unordered pair: they are matched to the
+//  measured phases by the smaller total |dx|.  A midpoint the model does not
+//  split gives the five data rows the penalty (never a made-up number) and
+//  the stability row zero.  Declared, never defaulted:
+//      tieLine { components ( a b c ); distributed a; sigmaX <mole fraction>;
+//                sigmaLnD <->; sigmaStability <->; origin "..."; }
+constexpr std::size_t tieLineRowsPer = 6;
+struct TieLineSpec
+{
+    std::vector<std::string> comps;      // the three components, dataset order
+    std::size_t distributed = 0;         // index into comps
+    scalar sigmaX = 1.0, sigmaLnD = 1.0, sigmaStability = 1.0;
+    std::string origin;
+};
+TieLineSpec readTieLineSpec(const DictPtr& blockDict);
+//  One tie line through the engine.  `unw` (6): the physical rows (dx, dx,
+//  dx, dx, d ln D, max(0, -tm_min)); `xI`, `xII` (3 each): the flashed
+//  layers matched to phase 1 / phase 2; `tmMin`: the smaller tangent-plane
+//  distance of the two.  Returns false when the midpoint does not split
+//  (the five data rows of `unw` are then the penalty).
+bool tieLineFlash(const ThermoPackage& thermo, const TieLineSpec& spec,
+                  const TernTie& tie, scalar* unw, scalar* xI, scalar* xII,
+                  scalar& tmMin);
+
 //  The declared sigma (REQUIRED, with its origin) and the mode's refusals.
 //  `relative` (C280, objective.scale.binodal): the weight is `sigmaRelative`, a
 //  dimensionless relative uncertainty, declared with its `origin` like `sigma`.

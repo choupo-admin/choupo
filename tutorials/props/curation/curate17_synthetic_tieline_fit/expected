@@ -1,0 +1,27 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_tieline            chi2             2.92228639924e-11  1e-4
+diag    fit_tieline            chi2_reduced     7.3057159981e-13   1e-4
+diag    fit_tieline            cond             66.1689791061      1e-4
+diag    fit_tieline            converged        1                  1e-4
+diag    fit_tieline            dof              40                 1e-4
+diag    fit_tieline            identifiable     1                  1e-4
+diag    fit_tieline            iter             7                  1e-4
+diag    fit_tieline            maxAbsCorr       0.976812330528     1e-4
+diag    fit_tieline            n_blocks         4                  1e-4
+diag    fit_tieline            n_data           68                 1e-4
+diag    fit_tieline            n_params         4                  1e-4
+diag    fit_tieline            params_at_bound  0                  1e-4
+diag    fit_tieline            penalised_points 0                  1e-4
+diag    fit_tieline            rms              8.14957667507e-07  1e-4
+diag    fit_tieline            fit.0.value      300                1e-4
+diag    fit_tieline            fit.1.value      250                1e-4
+diag    fit_tieline            fit.2.value      -60                1e-4
+diag    fit_tieline            fit.3.value      450                1e-4
+diag    fit_tieline            block.2.n_rows   24                 1e-4
+diag    fit_tieline            block.2.tieLines_split 4            1e-4
+diag    fit_tieline            block.2.tieLines_unstable 0         1e-4
+diag    fit_tieline            block.3.judgeOnly 1                 1e-4
+diag    fit_tieline            block.3.tieLines_split 4            1e-4
+diag    fit_tieline            block.3.tieLines_unstable 0         1e-4

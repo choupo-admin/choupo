@@ -1,0 +1,75 @@
+{
+ "what": "PROPOSAL, promoted nowhere: the set the engine's composite fit (block tieLine, system/propsDict of this case) reaches from the outside set of ../ethanol-water-benzene (constant/thermoPhysPropDict).  No record and no case reads this file.",
+ "alpha_ethanol_benzene": 0.65,
+ "alpha_benzene_water": 0.26,
+ "order": "ethanol-benzene a_ij b_ij a_ji b_ji; benzene-water a_ij b_ij a_ji b_ji; dg [J/mol] (i j k): EWB WEB EBW BEW WBE BWE, k modifies tau_ij",
+ "parameters": [
+  0.32076605,
+  259.59686074,
+  -2.36962163,
+  1363.92639263,
+  -5.395661,
+  2913.54892,
+  3.151166,
+  976.235727,
+  8557.241611,
+  -8391.223505,
+  -2756.955639,
+  1412.341817,
+  10118.424828,
+  10718.664322
+ ],
+ "fit": {
+  "iterations": 33,
+  "chi2_start": 41.884,
+  "chi2": 31.879,
+  "dof": 82,
+  "identifiable": false,
+  "note": "plain least squares: no ridge on the six terms, no extra weight on the dilute tie line (the outside fit had both)"
+ },
+ "engineCriteria": {
+  "by": "../ethanol-water-benzene/curation/engine_verify.py on a scratch copy of that case carrying this set (that script reads the sibling's fetched bubble extract; this case does not)",
+  "bubble_AAD_K": 0.327,
+  "bubble_max_K": 0.566,
+  "benzene_water_solubility_AAD": 0.002127,
+  "D_dev_fitted_percent_Bancroft": [
+   8.5,
+   -18.3,
+   -4.4,
+   6.3,
+   8.8,
+   8.6,
+   7.5,
+   5.7,
+   2.0,
+   1.2,
+   -0.9,
+   2.4
+  ],
+  "D_dev_notFitted_percent_Varteressian": [
+   36.5,
+   16.5,
+   19.4,
+   30.2,
+   31.7,
+   22.0,
+   23.3,
+   21.3,
+   11.5,
+   5.2,
+   -3.1,
+   -4.0,
+   3.3
+  ],
+  "plait_distance": 0.043,
+  "thirdLiquid": {
+   "grid": "1/40",
+   "temperatures_K": "298.15-345, nine",
+   "liquids_flashed_alone": 3795,
+   "third_liquid": 0,
+   "islands": 0
+  },
+  "verdict": "FAIL of the declared 30 % band on 3 not-fitted lines; the outside set (0 to +30.0 %, plait 0.013) stays the catalogue's ternaryEWB"
+ },
+ "free": "benzene-water a_ij b_ij a_ji b_ji and the six dg; ethanol-benzene HELD at the outside set (its bubble evidence is the sibling's fetched extract, which this case does not read)"
+}

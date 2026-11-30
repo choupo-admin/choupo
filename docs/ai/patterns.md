@@ -206,6 +206,19 @@ Block kinds: `T_bubble` (sigma in K; `P` when the dataset has no pressure), `LLE
 squares only.  The run prints per-block rows/AAD/max and per-pair parameters with the correlation matrix.
 Witness `tutorials/props/curation/curate16_synthetic_composite_fit`.
 
+**Ternary tie lines held by the engine's own flash — block `kind tieLine` (composite only).**  The `ternaryLLE`
+rows are iso-activity at the measured compositions and do not say where the model's own tie line lies; with
+ternary terms free they diverge.  A `tieLine` block flashes each measured midpoint (phaseSet LL) and holds six
+rows per tie line: four layer compositions, ln D of the `distributed` component, and the tangent-plane distance
+of the flashed liquids (zero when stable):
+`{ kind tieLine; dataset "..."; tieLine { components ( A B C ); distributed A; sigmaX 0.02; sigmaLnD 0.08;
+sigmaStability 0.001; origin "..."; } }` (all three scales REQUIRED, same `ternaryLLE.tieLines` datasets, case needs
+two `liquidPhases`).  `judgeOnly true;` on a tieLine block reports its rows with the fitted parameters and keeps
+them out of the objective (not-fitted evidence in the same run).  The stability row tests the flashed liquids
+only: map the fitted package for a third liquid before using it.  Theory Guide sec:fit-tieline-residual.
+Witness `tutorials/props/curation/curate17_synthetic_tieline_fit`; real system
+`data/curation/pairs/ethanol-water-benzene-tieline` (a proposal, promoted nowhere).
+
 **A partially miscible pair — `kind T_bubble+LLE` (since 2026-11-05).**
 Bubble temperatures alone leave the miscibility gap free (a pair can be
 `validated` and still split the liquid wherever it likes); measured binodal
