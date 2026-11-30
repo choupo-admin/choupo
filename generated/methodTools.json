@@ -821,6 +821,7 @@
       "id": "fitted-model-limits",
       "label": "What a fitted model knows, and where it stops",
       "blurb": "Where a fitted mixture model may be trusted, and where it stops.",
+      "level": "core",
       "discipline": "Thermodynamics",
       "teaches": "That a fitted activity model is a summary of its data: the Gibbs-Duhem equation as a test of measured vapour-liquid data before any fit (the engine's consistency operation on a shipped measured set); the ladder of extrapolation from safest to riskiest, inside the data, in composition, in temperature (the excess enthalpy is the slope), from binaries to a ternary; why parameters fitted to vapour-liquid data do not predict a liquid-liquid partition, which is a ratio of two infinite-dilution activity coefficients; and one worked mixture, ethanol, water and benzene, with pairs alone, with ternary terms, against a fitted and a held-out set of tie lines, the plait point, and the spread of the data as the floor.",
       "origins": [
@@ -1246,6 +1247,7 @@
       "id": "feed-stage",
       "label": "Where to feed (feed stage)",
       "blurb": "Where the feed goes, and what the wrong stage costs in steam.",
+      "level": "core",
       "discipline": "Separations & phase equilibria",
       "teaches": "The feed stage of a column with a fixed number of stages and a fixed specification: the U of reboiler duty against the feed stage, with its flat floor and steep walls; why a misplaced feed costs steam (the feed is mixed into a liquid of another composition and leaves a pinched block of stages); Kirkbride's estimate set against the rigorous optimum, right on a nearly ideal mixture and far off on a non-ideal one; and how the optimum moves with the specification, the mixture and the stage count.",
       "origins": [
@@ -1259,6 +1261,7 @@
       "id": "column-network",
       "label": "A network of columns",
       "blurb": "Several columns and a recycle, designed from the products inwards.",
+      "level": "advanced",
       "discipline": "Separations & phase equilibria",
       "teaches": "Designing a plant of columns from the products inwards: the network balance that fixes every column's job and every recycle; what each column can make across azeotropes; the shortcut where it holds and the rigorous curve where it does not; feed stages by sweep; the variables only the network has (the solvent circulation of an extractive plant, the pressure of a pressure-swing pair); and how the recycle is closed, on two shipped plants.",
       "origins": [
@@ -2125,6 +2128,7 @@
       "id": "two-roots",
       "label": "Why does a fluid have two roots? The loop, the spinodals, equal areas",
       "blurb": "See why a cubic gives two roots, and which the engine takes.",
+      "level": "core",
       "discipline": "Separations & phase equilibria",
       "teaches": "Why a cubic equation of state returns three volumes at one temperature and pressure and what each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two spinodals where the slope of the isotherm changes sign and the unstable stretch between them, Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the metastable superheated liquid and subcooled vapour between saturation and spinodal, and the engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
       "origins": [
