@@ -24868,11 +24868,12 @@ one and the run prints the largest departure (measured: $1.9\times10^{-7}$ on
 on a column with seven split stages under a decanter;
 \code{check\_column\_analytic\_jacobian} holds them below $10^{-5}$ and
 shows that one planted wrong term is seen).  What it buys is the Newton's own
-work, a small part of such a run: on \file{column29b} the instructions spent
-inside the Newton fall from 65.5 to 45.7 million with the same iterations
-($9+3$) and the same answer (largest difference $6\times10^{-12}$), of 3.3
-thousand million for the whole run, which the seeds, the liquid--liquid
-flashes and the stability tests dominate.
+work, a small part of such a run, which the seeds, the liquid--liquid flashes
+and the stability tests dominate: counted in instructions over the whole run,
+\file{column29b} goes from 3.355 to 3.288 thousand million and
+\file{column26} from 5.450 to 5.430, with the same Newton iterations ($9+3$
+and $6$) and the same answer (largest difference in a published number
+$6\times10^{-12}$).
 
 % --- Figure: Wang-Henke vs simultaneous MESH -------------------------
 \begin{figure}[h]
