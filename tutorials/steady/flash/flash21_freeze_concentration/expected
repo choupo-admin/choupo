@@ -26,6 +26,6 @@ utility freezer01              cooling.refrigerationNH3.duty_kW -150.679195579  
 utility freezer01              cooling.refrigerationNH3.T 258.15           1e-4
 utility freezer01              cooling.refrigerationNH3.kg_s 0.109990032797   1e-4
 utility freezer01              cooling.refrigerationNH3.eur_h 8.59233044871    1e-4
-boundary global                 residual_kW      0.020673286961   abs:0.001802
+boundary global                 residual_kW      0.020673286961   abs:0.001507
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 150.679195579    1e-4

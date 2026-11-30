@@ -200,7 +200,7 @@ layout  summary                pipeLength       49.4567221793    1e-4
 boundary global                 H_feeds_kW       -196526.549545   1e-4
 boundary global                 Q_boundary_kW    17786.1607483    1e-4
 boundary global                 H_products_kW    -178740.388797   1e-4
-boundary global                 residual_kW      -3.11323674396e-07 abs:0.2051
+boundary global                 residual_kW      -3.11323674396e-07 abs:0.1779
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 17786.1607483    1e-4
 boundary global                 W_shaft_kW       16.9396170247    1e-4

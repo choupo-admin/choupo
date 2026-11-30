@@ -48,7 +48,7 @@ stream  vapor                  T                353              1e-4
 boundary global                 H_feeds_kW       -3210.25594415   1e-4
 boundary global                 Q_boundary_kW    -508.193139012   1e-4
 boundary global                 H_products_kW    -3718.95460064   1e-4
-boundary global                 residual_kW      0.505517478046   abs:0.00454
+boundary global                 residual_kW      0.505517478046   abs:0.005082
 boundary global                 W_shaft_kW       -3               1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 508.193139012    1e-4
