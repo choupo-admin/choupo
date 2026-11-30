@@ -1482,7 +1482,23 @@ scalar Component::Hvap_latent(scalar T) const
 const Component::DatumBridge298& Component::datumBridge298() const
 {
     if (bridgeResolved_) return bridge_;
-    bridge_.H = Hvap_latent(298.15);
+    //  C536 (PROPOSAL, 2026-11-30; goldens NOT re-recorded).  The record's
+    //  HvapTb is measured AT Tb.  The package prices the liquid at Tb by
+    //  integrating the record's liquid Cp from the 298.15 K rung and the
+    //  vapour by integrating its ideal-gas Cp, so the latent heat it prices
+    //  at Tb is  bridge + INT_298^Tb (Cp_ig - Cp_liq) dT.  With the bridge
+    //  taken from Watson that is NOT HvapTb: water 41.46 kJ/mol against the
+    //  record's 40.66, ethanol 40.68 against 38.56 (Watson's 0.38 slope and
+    //  the record's Cp's are two different arithmetics).  The bridge is
+    //  therefore HvapTb carried to 298.15 K by Kirchhoff on the record's OWN
+    //  heat capacities -- the rule the associated branch below has used
+    //  since C201 -- and the latent heat priced at Tb is HvapTb by
+    //  construction.  A record without both Cp laws keeps Watson.
+    if (hasCpLiquid() && hasCpIdealGas() && Tb_ > 0.0 && Hvap_Tb_ > 0.0)
+        bridge_.H = Hvap_Tb_ - (cpIdealGas().H(Tb_, 298.15)
+                                - cpLiquid().H(Tb_, 298.15));
+    else
+        bridge_.H = Hvap_latent(298.15);
     bridge_.pRefPa = vp_ ? vp().Psat_Pa(298.15) : 0.0;
     bridge_.associated = false;
     if (vp_ && bridge_.pRefPa > 0.0 && !formula_.empty())

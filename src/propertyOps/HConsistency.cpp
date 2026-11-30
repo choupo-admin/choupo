@@ -86,7 +86,7 @@ int HConsistency::run(const DictPtr& dict, const ThermoPackage& thermo,
         // 3. the 298.15 K vaporisation anchor: the phase legs must differ
         //    at the datum by EXACTLY the anchor the formation paths use.
         const scalar dH298   = leg(i, 298.15, "gas") - leg(i, 298.15, "liquid");
-        const scalar anchor  = c.Hvap_latent(298.15);
+        const scalar anchor  = c.datumBridge298().H;   // the ONE home of the bridge (C536)
         const scalar e3      = rel(dH298, anchor);
 
         // 4. Kirchhoff on the STATE Hvap: d(h_g - h_liq)/dT == Cp_g - Cp_liq.
