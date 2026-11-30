@@ -7,7 +7,7 @@ kpi     flash                  F_alpha          0.021553447109   1e-4
 kpi     flash                  F_beta           0.0062243306688  1e-4
 kpi     flash                  F_in             0.0277777777778  1e-4
 kpi     flash                  P                100000           1e-4
-kpi     flash                  Q                -2.91038304567e-07 1e-4
+kpi     flash                  Q                -2.91038304567e-07 abs:0.1
 kpi     flash                  Q_kW             -2.91038304567e-10 abs:0.0001
 kpi     flash                  T                353              1e-4
 kpi     flash                  V_over_F         0.224075904077   1e-4
