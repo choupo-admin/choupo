@@ -99,6 +99,10 @@ class ThermoPackage;
 namespace lle {
 
 constexpr const char* kindMixed   = "T_bubble+LLE";
+constexpr const char* kindHE      = "T_bubble+HE";
+constexpr const char* propertyHE  = "binaryHE.excessEnthalpy";
+constexpr const char* kindTern    = "T_bubble+ternaryLLE";
+constexpr const char* propertyTern = "ternaryLLE.tieLines";
 constexpr const char* propertyLLE = "binaryLLE.binodal";
 constexpr scalar      penalty     = 1.0e3;      // the bubble-T rows' sentinel
 
@@ -109,14 +113,36 @@ struct Tie { scalar T = 0.0; scalar xLo = 0.0; scalar xHi = 0.0; };
 //  The LLE rows of one fit (or held-out) set.  They sit AFTER `first` bubble
 //  rows in the residual vector: row first+2t is the lean branch of tie t,
 //  first+2t+1 the rich one.
+//  One measured EXCESS ENTHALPY (heat of mixing) of the liquid: T [K], the
+//  mole fraction of the FIRST named component, H^E [J/mol of mixture].
+struct HeRow { scalar T = 0.0; scalar x = 0.0; scalar hE = 0.0; };
+
+//  One measured TERNARY tie line (kind T_bubble+ternaryLLE): T [K] and the
+//  mole fractions of the three named components in each liquid, in the
+//  order of Rows::ternNames.  Three rows per tie line, the iso-activity
+//  residuals  ln(gamma_i^I x_i^I) - ln(gamma_i^II x_i^II),  i = 1..3,
+//  from the FULL package (every pair of it; only the fitted pair's parameters
+//  move), dimensionless, over the declared sigma (in ln-activity units).
+struct TernTie { scalar T = 0.0; scalar xI[3] = {0, 0, 0}; scalar xII[3] = {0, 0, 0}; };
+
 struct Rows
 {
     std::size_t      first = 0;
     scalar           sigma = 1.0;       // the divisor of a weighted row: sigma (absolute) or sigmaRelative
     bool             relative = false;  // C280: a weighted row is (model - meas)/meas, over `sigma`
     std::vector<Tie> ties;
-    std::size_t size() const { return 2 * ties.size(); }
-    bool active() const { return !ties.empty(); }
+    //  H^E rows (kind T_bubble+HE) sit AFTER the tie-line rows; each is
+    //  (H^E_model - H^E)/sigmaHE, sigmaHE in J/mol, declared with its origin.
+    std::vector<HeRow> he;
+    scalar           sigmaHE = 1.0;
+    //  Ternary tie-line rows sit AFTER the H^E rows, three per tie line.
+    std::vector<TernTie>     tern;
+    std::vector<std::string> ternNames;   // the three components, as the dataset names them
+    scalar           sigmaTern = 1.0;     // ln-activity units, declared with its origin
+    std::size_t size() const { return 2 * ties.size() + he.size() + 3 * tern.size(); }
+    std::size_t ternFirst() const { return first + 2 * ties.size() + he.size(); }
+    bool active() const { return !ties.empty() || !he.empty() || !tern.empty(); }
+    std::size_t heFirst() const { return first + 2 * ties.size(); }
     bool isRow(std::size_t k) const { return k >= first && k < first + size(); }
 };
 
@@ -138,7 +164,9 @@ inline std::string fmt8(scalar v)
     return buf;
 }
 
-bool isMixed(const std::string& kind);
+bool isMixed(const std::string& kind);   // T_bubble+LLE or T_bubble+HE: evidence routed by `property`
+bool isHE(const std::string& kind);
+bool isTern(const std::string& kind);
 bool inRows(const Rows& r, std::size_t k);
 
 //  Evidence routing: a dataset is liquid-liquid when its header says
@@ -146,6 +174,35 @@ bool inRows(const Rows& r, std::size_t k);
 //  other property that is not binaryVLE.T_bubble is REFUSED by name.
 std::vector<EvidenceDataset> vleSets(const std::vector<EvidenceDataset>& all, bool mixed);
 std::vector<EvidenceDataset> lleSets(const std::vector<EvidenceDataset>& all);
+
+//  The excess-enthalpy datasets (`property binaryHE.excessEnthalpy;`), the
+//  declared sigma of their rows (`residual { excessEnthalpy { sigma <J/mol>;
+//  origin "..."; } }`, REQUIRED, no default) and the rows themselves
+//  (columns T, x[<comp1>], H_E).  Datasets are FIT evidence only: a
+//  validation-role H^E dataset is refused by name.
+std::vector<EvidenceDataset> heSets(const std::vector<EvidenceDataset>& all);
+scalar readSigmaHE(const DictPtr& resDict);
+void   loadHE(Rows& r, const std::vector<EvidenceDataset>& sets,
+              const std::string& comp1, const std::string& label);
+void   refuseHEValidation(const EvidencePartition& part);
+
+//  The ternary tie-line datasets (`property ternaryLLE.tieLines;`; columns T
+//  and x_<comp>_phase1 / x_<comp>_phase2 for each of the three components of
+//  `residual.ternaryLLE.components`), the declared sigma
+//  (`residual { ternaryLLE { components ( a b c ); sigma <ln a>; origin
+//  "..."; } }`, REQUIRED, no default) and the loader.  FIT evidence only: a
+//  validation-role ternary dataset is refused by name.  A zero mole fraction
+//  is refused (ln 0): drop the tie line or the trace component.
+std::vector<EvidenceDataset> ternSets(const std::vector<EvidenceDataset>& all);
+scalar readSigmaTern(const DictPtr& resDict);
+std::vector<std::string> readTernComponents(const DictPtr& resDict);
+void   loadTern(Rows& r, const std::vector<EvidenceDataset>& sets,
+                const std::vector<std::string>& comps, const std::string& label);
+void   refuseTernValidation(const EvidencePartition& part);
+//  The three ln-activities ln(gamma_i x_i) of one liquid of a tie line, from the
+//  FULL package (components found by name in the BUILT package).
+void   ternLnActivity(const ThermoPackage& thermo, const Rows& r, scalar T,
+                      const scalar* x3, scalar* lnA3);
 
 //  The declared sigma (REQUIRED, with its origin) and the mode's refusals.
 //  `relative` (C280, objective.scale.binodal): the weight is `sigmaRelative`, a
@@ -197,6 +254,10 @@ struct Branch
 };
 struct Stats
 {
+    std::size_t ternN = 0;          // ternary tie lines
+    scalar      ternAad = 0.0, ternMax = 0.0;   // |ln a^I - ln a^II| (unweighted)
+    std::size_t heN = 0;            // H^E rows (J/mol)
+    scalar      heAad = 0.0, heMax = 0.0, heMaxRel = 0.0;
     std::size_t ties = 0;
     std::size_t penalisedTies = 0;
     scalar      aad = 0.0;          // mean |dx| over the rows that split
@@ -205,6 +266,17 @@ struct Stats
 };
 //  From UNWEIGHTED residuals r[first .. first+2t).
 Stats statsOf(const Rows& r, const sVector& unweighted);
+
+//  The H^E line of a Stats (nothing when it has no H^E rows).
+void printHE(std::ostream& os, const Stats& s, const std::string& label);
+
+//  The ternary line of a Stats (nothing when it has no ternary tie lines).
+void printTern(std::ostream& os, const Stats& s, const std::string& label);
+
+//  The PUBLISHED table of the ternary tie lines: one row per tie line and
+//  component, the two ln-activities the model gives at the measured
+//  compositions (equal at equilibrium).
+PublishedTable fitPointsTableTern(const ThermoPackage& thermo, const Rows& r);
 
 //  The per-liquid table of a Stats (fit or held-out), one block of lines.
 void printBranches(std::ostream& os, const Stats& s, const std::string& label);
@@ -234,6 +306,11 @@ void requireBands(const EvidencePartition& part, bool bubbleHeldOut, bool lleHel
 //  Columns: tie, T_K, x_lo_meas, x_lo_model, x_hi_meas, x_hi_model.
 PublishedTable fitPointsTable(const ThermoPackage& thermo, const Rows& r,
                               std::size_t i1, std::size_t i2);
+
+//  The PUBLISHED table of the H^E rows: columns T_K, x, HE_measured_Jmol,
+//  HE_model_Jmol.
+PublishedTable fitPointsTableHE(const ThermoPackage& thermo, const Rows& r,
+                                std::size_t i1, std::size_t i2);
 
 //  The text the promotable record carries for a pair fitted with LLE
 //  evidence (empty when `r` is not active): `liquidLiquid true;` and the

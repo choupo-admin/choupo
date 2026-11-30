@@ -4589,7 +4589,7 @@ A FITTED model (NRTL here) has binary parameters regressed to measurements of TH
 
 THE PREDICTIVE MODEL: COSMO-SAC variant LVPP-HFTZVP-2018 -- the 2002 equations (Lin \& Sandler, Ind. Eng. Chem. Res. 41 (2002) 899) with the constants Ferrarini, Flores, Muniz \& Soares fitted to the LVPP sigma-profile database's GAMESS HF/TZVP profiles (AIChE J. 64 (2018) 3443). The paper leaves two choices open; the reading the engine uses was SELECTED on Lin \& Sandler's Table 2 and every run announces that (record: docs/design/cosmo-sac-lvpp-hftzvp-2018.md). The profiles are LVPP's (MIT); which file stands for water and for ethanol is stated in each component's record (the archive holds water twice and ethanol as three conformers).
 
-THE FITTED MODEL: the ethanol-water NRTL pair in constant/parameters/NRTL (Gmehling \& Onken, DECHEMA Vol. I Part 1), the pair the sibling case eval\_nrtl\_catalogue scores on these same points (aad 2.04 K).
+THE FITTED MODEL: the ethanol-water NRTL pair in constant/parameters/NRTL (Choupo's own regression to 16 laboratories' ThermoML-located bubble temperatures, see the record's header; graded severe), the pair the sibling case eval\_nrtl\_catalogue scores on these same points (aad 2.04 K).
 
 THE MEASUREMENTS: eleven 1-atm bubble temperatures, the pedagogical subset of the DECHEMA ethanol-water isobar already used by fitNRTL01 and eval\_nrtl\_catalogue.
 

@@ -222,6 +222,10 @@ std::string describe(const Spec& s, const std::string& kind)
     else
     {
         os << "  Scale:       T_bubble " << s.tBubble << "  (kelvin)";
+        if (kind == "T_bubble+ternaryLLE")
+            os << ",  ternary tie lines (ln(gamma x)^I - ln(gamma x)^II, over sigma)";
+        if (kind == "T_bubble+HE")
+            os << ",  H^E (H^E_model - H^E, J/mol, over sigma)";
         if (kind == "T_bubble+LLE")
             os << ",  binodal " << s.binodal
                << (s.binodalRelative ? "  ((x_model - x)/x, over sigmaRelative)"
@@ -397,7 +401,9 @@ void printReport(std::ostream& os, const Spec& s, const std::string& unit,
         for (const auto& d : heldBubble)
             os << "      held-out bubble set " << d.name << "  (" << d.n << " points)  mean "
                << d.mean << "  max " << d.max << (P ? "" : " K") << "\n";
-    if (fitLle) lle::printBranches(os, *fitLle, "tie-line compositions, fit set:");
+    if (fitLle) lle::printHE(os, *fitLle, "excess enthalpy H^E, fit set:");
+    if (fitLle) lle::printTern(os, *fitLle, "ternary tie lines, fit set:");
+    if (fitLle && fitLle->ties > 0) lle::printBranches(os, *fitLle, "tie-line compositions, fit set:");
     if (heldLle && heldLle->ties > 0) lle::printBranches(os, *heldLle, "tie-line compositions, held out:");
     if (get("minimax_evaluations") > 0)
         os << "    stage 2 (minimax): the largest scaled residual went from "

@@ -166,6 +166,20 @@ would need the same `sets` / `preferred` reader at ITS loader (the one place it
 reads `parameters`).  The contract is held by a probe in `bin/curate/check_record_form.py` (arm
 `pair-sets`) on a temporary copy of a catalogue record; no shipped tutorial carries a made-up set.
 
+EXTENDED NRTL (ternary term).  `activityModel { model NRTL; ... ternaryTerms ( { i ethanol; j water; k cyclohexane; dg 5789.98; } ... ); }`
+(`dg` in J/mol, case-carried, never in the catalogue) makes tau'_ij = tau_ij + sum_k x_k dg_ijk/(RT) inside the
+same NRTL G^E/RT sum (Muller & Marquardt 1997 Appendix eq. 4); ln gamma is the exact derivative of n G^E/RT.  Absent =
+plain NRTL, byte-identical.  Witness `tutorials/props/scan/nrtl_ternary_mueller1997` (also the shipped case that carries two named
+pair sets, `vle333` and `lle298`); Theory Guide `sec:nrtl-ternary`.
+
+ETHANOL + WATER + BENZENE (public extended-NRTL set).  `binaryParameters { ethanol-water { } benzene-water { set ternaryEWB; }
+ethanol-benzene { set ternaryEWB; } }` plus the six `ternaryTerms` printed in the Theory Guide `sec:pairs-benzene-joint`
+(copy the block from `tutorials/props/scan/nrtl_ternary_ethanol_water_benzene/constant/thermoPhysPropDict`; the three parts are
+one fit, never one without the others).  Fitted outside the engine to flashed tie lines at 25 C (Bancroft & Hubard 1942),
+verified by the engine: ethanol distribution within 30 % on 25 tie lines of two articles, bubble T AAD 0.33 K, no third
+liquid 298-345 K.  Valid 298-350 K; the two-liquid region above 25 C is an extrapolation.  The records' preferred set
+(`binary`) is unchanged: a case that names no set reads what it always read.
+
 Every declared file is loaded and verified at assembly — a
 declared-but-missing file REFUSES loudly, naming the entry to add.
 

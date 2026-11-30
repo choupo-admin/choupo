@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  curate15_synthetic_ternary_lle -- the thermophysical system.
+
+  THREE PAIRS, ONE ACTIVITY MODEL, TWO LIQUIDS.  Ethanol-water and
+  benzene-water are the HELD pairs: their numbers are the values the tie
+  lines were generated with and the fit never moves them.  Ethanol-benzene
+  is the pair being recovered: the inline values below (b_ij 450, b_ji 100)
+  are the FIT'S STARTING POINT, not a result; the generating pair
+  (b_ij 300 K, b_ji 250 K) is written in the datasets' headers.  All three
+  are inline, so the case is self-contained and SYNTHETIC: they are
+  fixtures chosen to make a ternary two-liquid region, not the real pairs.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( ethanol  water  benzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water   { }      // the case's own synthetic record, constant/parameters/NRTL/
+                benzene-water   { }      // idem
+                ethanol-benzene { i ethanol; j benzene; a_ij 0; b_ij 450;  a_ji 0; b_ji 100;  alpha 0.30; }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

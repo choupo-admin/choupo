@@ -1,0 +1,54 @@
+/*--------------------------------------------------------------------------*\
+  MEASURED TERNARY TIE LINES, ethanol + water + benzene, 25 C (298.15 K).
+
+  Chang, Y.-C.; Moulton, R. W. Quaternary liquid systems with two immiscible liquid pairs. Ind. Eng. Chem. 45 (1953) 2350-2361. doi:10.1021/ie50526a054
+  Table VI, p. 2353 (ethyl alcohol and benzene printed for each phase).
+  10 tie lines.  PRINTED in weight per cent; converted to mole fractions by
+  curation/make_tielines.py with the catalogue's molar masses (ethanol 46.069,
+  water 18.015, benzene 78.114 kg/kmol).  Water is NOT printed: taken by difference to 100.
+  phase1 = the water-rich liquid, phase2 = the benzene-rich liquid.
+  READ from the page images by two independent readers (2026-11-29), whose
+  transcriptions agreed digit for digit; not yet read back by a curator.
+  Water in the benzene-rich liquid is a difference of two printed numbers (0.14 wt % in row 1): coarse.
+
+  REDISTRIBUTION.  Measured values reported in the article cited; facts, cited
+  to their primary source.  The printed weight-per-cent rows are in the
+  curator script, so the conversion can be redone.
+\*--------------------------------------------------------------------------*/
+
+property     ternaryLLE.tieLines;
+system       ( ethanol water benzene );
+
+provenance
+{
+    source       measured;
+    reviewStatus transcribedTwiceNotReviewed;
+    citation     "Chang, Y.-C.; Moulton, R. W. Quaternary liquid systems with two immiscible liquid pairs. Ind. Eng. Chem. 45 (1953) 2350-2361. doi:10.1021/ie50526a054";
+    sha256       "cd7417f6069969b4ecdbd23cc12288a85f60f77bf3181af63b6e1ec6d9b2d5e9";   // of the data rows below as written
+    note         "Table VI p. 2353, weight per cent, water by difference; converted to mole fraction";
+}
+
+columns
+(
+    { name T;                    unit K;  }
+    { name x_ethanol_phase1;     unit -;  }
+    { name x_water_phase1;       unit -;  }
+    { name x_benzene_phase1;     unit -;  }
+    { name x_ethanol_phase2;     unit -;  }
+    { name x_water_phase2;       unit -;  }
+    { name x_benzene_phase2;     unit -;  }
+);
+
+data
+(
+      298.15  0.067563132  0.93195187  0.00048499849  0.030992196  0.0059654329  0.96304237
+      298.15  0.14447778  0.85367666  0.0018455606  0.062903053  0.013787942  0.923309
+      298.15  0.20009673  0.79466178  0.0052414961  0.099441309  0.019246316  0.88131238
+      298.15  0.24237074  0.74827305  0.009356209  0.12383704  0.033630079  0.84253288
+      298.15  0.30969262  0.65744941  0.032857969  0.16709577  0.046226846  0.78667738
+      298.15  0.36208297  0.57578985  0.06212718  0.21405754  0.067865709  0.71807675
+      298.15  0.39643325  0.5008146  0.10275215  0.25418349  0.094235783  0.65158072
+      298.15  0.41394888  0.44377457  0.14227655  0.2957381  0.1254812  0.5787807
+      298.15  0.41756016  0.42187745  0.16056239  0.30807591  0.1339778  0.55794629
+      298.15  0.4186112  0.33751959  0.24386921  0.36005974  0.21310426  0.426836
+);

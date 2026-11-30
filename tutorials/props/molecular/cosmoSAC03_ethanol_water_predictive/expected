@@ -4,7 +4,7 @@
 diag    cosmo_score            aad              0.960700879438   1e-4
 diag    cosmo_score            chi2             14.1889067834    1e-4
 diag    cosmo_score            max_abs_resid    1.83276334564    1e-4
-diag    cosmo_score            max_resid_x1     0.05              1e-4
+diag    cosmo_score            max_resid_x1     0.05             1e-4
 diag    cosmo_score            mode_evaluate    1                1e-4
 diag    cosmo_score            n_data           11               1e-4
 diag    cosmo_score            n_feasible       11               1e-4

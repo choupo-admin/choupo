@@ -1,0 +1,570 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ethanol-water-benzene -- THE ENGINE VERIFIES the extended-NRTL set of
+  constant/thermoPhysPropDict (two benzene pairs + six ternary terms;
+  ethanol-water held at the catalogue record).  WRITTEN BY
+  curation/engine_verify.py --write-dict; do not edit by hand.
+
+  The set is the proposal of an OUTSIDE least squares on flashed tie-line
+  compositions (bin/curate/fit_ternary_tielines.py, result in
+  curation/ternary_fit.json): the engine's composite fit prices ternary tie
+  lines by iso-activity at the measured compositions, and with the ternary
+  terms free that objective runs to an unstable set.  So nothing is fitted
+  here: `maxIter 0` EVALUATES the set against the evidence, and the flashes
+  below are the engine's own.
+
+    fit_composite  maxIter 0: bubble T of ethanol + benzene (Wang et al. 2016,
+                   doi:10.1016/j.fluid.2015.09.030, 19 points, 101.33 kPa),
+                   benzene + water mutual solubility (Jou & Mather,
+                   doi:10.1021/je034033g), and the iso-activity residual of the
+                   Bancroft & Hubard tie lines (information).
+    b01..b12       Bancroft & Hubard 1942, Table IV (FITTED by the script): a
+                   liquid-liquid flash at the midpoint of the measured layers.
+    v01..v13       Varteressian & Fenske 1936, Table I (NOT fitted): the same.
+    p01..          feeds stepping from the last tie line towards the plait point.
+    map298..map345 the two-liquid map on a grid of 1/40 at nine temperatures.
+
+  curation/engine_verify.py runs this dictionary, then flashes alone every
+  distinct liquid the maps found (the third-liquid test) and prints the
+  criteria table.  The numbers it printed are in the README of the witness
+  case and in the Theory Guide, sec:pairs-benzene-joint.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_composite;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0.32076605;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 259.59686074;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial -2.36962163;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 1363.92639263;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;  initial -5.25546149;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;  initial 2946.98252608;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;  initial 3.09164282;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji;  initial 990.22113060;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[0].dg;  initial 8533.54934545;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[1].dg;  initial -8386.18287893;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[2].dg;  initial -2845.37289289;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[3].dg;  initial 560.12311795;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[4].dg;  initial 10030.66134685;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.ternaryTerms[5].dg;  initial 9167.13256310;  min -30000;  max 30000; }
+        );
+
+        objective { method leastSquares; }
+        residual
+        {
+            kind    composite;
+            blocks
+            (
+                {
+                    kind     T_bubble;
+                    pair     ( ethanol benzene );
+                    dataset  "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";
+                    sigma    0.2;
+                    origin   "declared by this case: 0.2 K, twice the typical expanded uncertainty the article reports per point (0.09-0.25 K)";
+                }
+                {
+                    kind     LLE;
+                    pair     ( benzene water );
+                    dataset  "constant/experiments/benzene-water-lle-je034033g.dat";
+                    scale    absolute;
+                    liquidLiquid
+                    {
+                        sigma   5.0e-5;
+                        origin  "5e-5 in mole fraction, the scale of the minority component of each liquid: the weight the binary-only fit of this pair declared (data/curation/pairs/benzene-water)";
+                    }
+                }
+                {
+                    kind     ternaryLLE;
+                    dataset  "constant/experiments/ethanol-water-benzene-tielines-bancroft1942.dat";
+                    ternaryLLE
+                    {
+                        components  ( ethanol water benzene );
+                        sigma       0.10;
+                        origin      "declared by this case: 0.10 in ln(gamma x), about 10 % in an activity -- the table prints 0.1 weight per cent, which is 2 to 20 % of the minor component of a layer";
+                    }
+                }
+            );
+        }
+
+        options { maxIter 0;  tolerance 1.0e-8;  fdStep 1.0e-5;  lambda0 1.0e-3; }
+        output  { fit_log fit_composite_history.csv; }
+    }
+    {
+        name  b01;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.02413555; water 0.48282046; benzene 0.49304400; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b01.csv; }
+    }
+    {
+        name  b02;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.05645612; water 0.46414673; benzene 0.47939715; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b02.csv; }
+    }
+    {
+        name  b03;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.09418196; water 0.44482648; benzene 0.46099156; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b03.csv; }
+    }
+    {
+        name  b04;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.13627378; water 0.41966347; benzene 0.44406276; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b04.csv; }
+    }
+    {
+        name  b05;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.18239194; water 0.39523143; benzene 0.42237663; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b05.csv; }
+    }
+    {
+        name  b06;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.18704447; water 0.39394832; benzene 0.41900720; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b06.csv; }
+    }
+    {
+        name  b07;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.21990575; water 0.37663123; benzene 0.40346301; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b07.csv; }
+    }
+    {
+        name  b08;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.25333866; water 0.35668480; benzene 0.38997654; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b08.csv; }
+    }
+    {
+        name  b09;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.28976697; water 0.33410317; benzene 0.37612986; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b09.csv; }
+    }
+    {
+        name  b10;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.32798996; water 0.30632368; benzene 0.36568636; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b10.csv; }
+    }
+    {
+        name  b11;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.35201375; water 0.29094863; benzene 0.35703762; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b11.csv; }
+    }
+    {
+        name  b12;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.37431753; water 0.26890439; benzene 0.35677808; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b12.csv; }
+    }
+    {
+        name  v01;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.02858379; water 0.47739009; benzene 0.49402612; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v01.csv; }
+    }
+    {
+        name  v02;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.06520165; water 0.45302833; benzene 0.48177003; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v02.csv; }
+    }
+    {
+        name  v03;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.10357540; water 0.42865369; benzene 0.46777092; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v03.csv; }
+    }
+    {
+        name  v04;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.12730881; water 0.41365988; benzene 0.45903132; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v04.csv; }
+    }
+    {
+        name  v05;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.12908058; water 0.41215514; benzene 0.45876428; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v05.csv; }
+    }
+    {
+        name  v06;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.17845569; water 0.38678957; benzene 0.43475474; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v06.csv; }
+    }
+    {
+        name  v07;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.18224303; water 0.38439349; benzene 0.43336347; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v07.csv; }
+    }
+    {
+        name  v08;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.19728814; water 0.37659115; benzene 0.42612071; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v08.csv; }
+    }
+    {
+        name  v09;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.27865690; water 0.32849403; benzene 0.39284908; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v09.csv; }
+    }
+    {
+        name  v10;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.31680867; water 0.30673091; benzene 0.37646042; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v10.csv; }
+    }
+    {
+        name  v11;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.36559959; water 0.28379572; benzene 0.35060470; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v11.csv; }
+    }
+    {
+        name  v12;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.37016678; water 0.28345543; benzene 0.34637779; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v12.csv; }
+    }
+    {
+        name  v13;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38074842; water 0.28094095; benzene 0.33831062; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v13.csv; }
+    }
+    {
+        name  p01;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.37629257; water 0.27603604; benzene 0.34767139; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p01.csv; }
+    }
+    {
+        name  p02;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38114810; water 0.28021322; benzene 0.33863869; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p02.csv; }
+    }
+    {
+        name  p03;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38297414; water 0.28200316; benzene 0.33502270; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p03.csv; }
+    }
+    {
+        name  p04;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38464151; water 0.28369196; benzene 0.33166653; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p04.csv; }
+    }
+    {
+        name  p05;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38627111; water 0.28536400; benzene 0.32836489; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p05.csv; }
+    }
+    {
+        name  p06;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38788186; water 0.28701297; benzene 0.32510517; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p06.csv; }
+    }
+    {
+        name  p07;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.38948796; water 0.28863228; benzene 0.32187976; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p07.csv; }
+    }
+    {
+        name  p08;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39110140; water 0.29021626; benzene 0.31868234; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p08.csv; }
+    }
+    {
+        name  p09;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39273258; water 0.29175965; benzene 0.31550777; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p09.csv; }
+    }
+    {
+        name  p10;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39439061; water 0.29325738; benzene 0.31235201; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p10.csv; }
+    }
+    {
+        name  p11;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39608361; water 0.29470443; benzene 0.30921196; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p11.csv; }
+    }
+    {
+        name  p12;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39781882; water 0.29609572; benzene 0.30608546; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p12.csv; }
+    }
+    {
+        name  p13;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.39960273; water 0.29742611; benzene 0.30297117; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p13.csv; }
+    }
+    {
+        name  p14;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.40144112; water 0.29869038; benzene 0.29986850; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p14.csv; }
+    }
+    {
+        name  p15;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.40333909; water 0.29988333; benzene 0.29677758; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p15.csv; }
+    }
+    {
+        name  p16;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.40530102; water 0.30099979; benzene 0.29369919; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p16.csv; }
+    }
+    {
+        name  p17;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.40733055; water 0.30203472; benzene 0.29063472; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p17.csv; }
+    }
+    {
+        name  p18;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.40943057; water 0.30298333; benzene 0.28758610; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p18.csv; }
+    }
+    {
+        name  p19;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.41052962; water 0.30347979; benzene 0.28599059; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p19.csv; }
+    }
+    {
+        name  p20;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.41162867; water 0.30397624; benzene 0.28439509; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p20.csv; }
+    }
+    {
+        name  p21;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.41272772; water 0.30447269; benzene 0.28279959; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p21.csv; }
+    }
+    {
+        name  p22;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.41382676; water 0.30496915; benzene 0.28120409; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p22.csv; }
+    }
+    {
+        name  p23;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.41492581; water 0.30546560; benzene 0.27960858; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file p23.csv; }
+    }
+    {
+        name      map298;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 298.15 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map298.csv; }
+    }
+    {
+        name      map304;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 304.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map304.csv; }
+    }
+    {
+        name      map310;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 310.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map310.csv; }
+    }
+    {
+        name      map316;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 316.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map316.csv; }
+    }
+    {
+        name      map322;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 322.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map322.csv; }
+    }
+    {
+        name      map328;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 328.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map328.csv; }
+    }
+    {
+        name      map334;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 334.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map334.csv; }
+    }
+    {
+        name      map340;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 340.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map340.csv; }
+    }
+    {
+        name      map345;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 345.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map345.csv; }
+    }
+);
