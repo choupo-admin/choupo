@@ -291,6 +291,10 @@ DOMAINS = [
      "a press's dead time (discharge and cleaning) is positive and has no upper physical bound; the engine refuses a "
      "negative `cleaningTime` (CakeFilter.cpp, the batchPress argument check); the box runs from 5 to 90 min, the page's own choice around the case's "
      "authored 20 min (C511)", False),
+    (M + "TwoRootsTool.tsx", "pressure", 0.0, None,
+     "the line of constant pressure the page's algebra cuts the isotherm with; positive (the page does not "
+     "offer the negative pressures of a liquid under tension); the box runs from 1 to 60 bar, the range of "
+     "the recorded engine scans (bin/curate/c547_two_roots_table.py) (C547)", False),
     (M + "HowManyPhasesTool.tsx", "feed", 0.0, 1.0,
      "a mole fraction lies in [0, 1]; the box runs from 0.02 to 0.98, the engine's interior nodes of "
      "the grid (the page's own choice: the ends x = 0 and 1 are not sampled because ln x diverges)", False),

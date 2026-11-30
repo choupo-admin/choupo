@@ -4072,6 +4072,34 @@ Michelsen (1982, Parts I and II; the paper was not read for this page and is cit
 Winkelman, Kraai and Heeres (2009) for the UNIQUAC set.  Theory: Section~\ref{sec:tangent-plane}.
 \declaredanchor{sec:tangent-plane}
 
+\subsection*{Why does a fluid have two roots? The loop, the spinodals, equal areas \quad(\code{tool=two-roots})}\label{sec:edu-two-roots}
+The first chapter of the \emph{Phase equilibrium} family (\code{family=phase-equilibrium}: \emph{Roots}, then
+\emph{Stability}, the page above).  At one temperature and pressure a cubic equation of state can return a liquid volume
+and a vapour volume: which is the fluid, what are the others, and which does the engine take?  Five steps and five cards
+on propane with Peng--Robinson, on the family skeleton (question, try it, what you see, why it goes wrong, check
+yourself, limits and sources) with a ten-minute lead.  Two origins, marked on every card.  The \emph{page} computes the
+whole loop live, in closed form, from the engine's constants (\file{gui/src/case/twoRoots.ts}: the isotherm, the roots
+of the cubic, the spinodals from $\beta = h(u)$, $\ln\varphi$ on each root, the two areas).  The \emph{engine} part is a
+recorded \code{choupoProps} run (\file{bin/curate/c547\_two\_roots\_table.py}: a \code{propertyScan1D} in pressure per
+isotherm, 280 to 380~K, 1 to 60~bar, \code{formulation phiPhi}, \code{model PengRobinson}): the compressibility factor
+under the vapour label, the cubic's own saturation pressure (\code{P\_bubble}), the record's vapour-pressure
+correlation and the pseudo-root advisories, verbatim.  A selector chooses the recorded isotherm and one slider moves
+the line of constant pressure.  \emph{Card 1} draws the isotherm with the roots at the slider's pressure and the
+engine's recorded points on it.  \emph{Card 2} shades the unstable stretch between the spinodals and tabulates them for
+every isotherm (at 320~K the loop runs from $-29.20$ to 23.52~bar; the 380~K isotherm is monotone).  \emph{Card 3}
+plots $\ln\varphi$ on the two roots against pressure, prints the two areas the line cuts off the loop at the slider's
+pressure (equal, 397.2~J/mol, at 320~K and 16.04~bar) and sets the page's equal-fugacity pressure beside the engine's
+\code{P\_bubble} (equal to $10^{-6}$) and the record's Antoine correlation with its fitted window.  \emph{Card 4} names
+each root at the slider's pressure: stable, superheated liquid, subcooled vapour or unstable.  \emph{Card 5} plots the
+engine's recorded $Z$ under the vapour label against the page's statement of the root picker for both labels: the
+engine stays on the metastable vapour between saturation and the vapour spinodal and follows the pseudo-root beyond
+it, and its advisory is quoted.  Limits stated on the page: one pure fluid on one cubic; the loop is the model's and
+no measured vapour pressure is on the page; limits of metastability and not lifetimes; the recorded engine scan is the
+vapour label only (the liquid branch is the page's algebra, checked through the saturation pressure).  References
+(Crossref, none read for the page, each cited as an origin): Peng and Robinson (1976), Maxwell (1875), Poling, Grens
+and Prausnitz (1981), Mathias, Boston and Watanasiri (1984).  Theory: Section~\ref{sec:cubic-two-roots}.
+\declaredanchor{sec:cubic-two-roots}
+
 \subsection*{Drying curve, batch tray \quad(\code{tool=drying})}
 The two classical drying plots side by side on one run --- moisture
 against time, and rate against moisture --- with the critical moisture

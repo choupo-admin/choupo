@@ -501,10 +501,30 @@
           "href": "/app/?workspace=methods&tool=fitted-model-limits"
         }
       ]
+    },
+    {
+      "id": "phase-equilibrium",
+      "title": "Phase equilibrium",
+      "intro": "From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.",
+      "href": "/app/?workspace=methods&family=phase-equilibrium",
+      "steps": [
+        {
+          "tool": "two-roots",
+          "label": "Roots",
+          "why": "One fluid: the loop of a cubic, its spinodals, its vapour pressure, and the root the engine takes.",
+          "href": "/app/?workspace=methods&tool=two-roots"
+        },
+        {
+          "tool": "how-many-phases",
+          "label": "Stability",
+          "why": "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer.",
+          "href": "/app/?workspace=methods&tool=how-many-phases"
+        }
+      ]
     }
   ],
-  "liveTools": 115,
-  "registryTools": 115,
+  "liveTools": 116,
+  "registryTools": 116,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -1974,6 +1994,18 @@
         "page"
       ],
       "href": "/app/?workspace=methods&tool=how-many-phases"
+    },
+    {
+      "id": "two-roots",
+      "label": "Why does a fluid have two roots? The loop, the spinodals, equal areas",
+      "blurb": "See why a cubic gives two roots, and which the engine takes.",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Why a cubic equation of state returns three volumes at one temperature and pressure and what each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two spinodals where the slope of the isotherm changes sign and the unstable stretch between them, Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the metastable superheated liquid and subcooled vapour between saturation and spinodal, and the engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "href": "/app/?workspace=methods&tool=two-roots"
     }
   ]
 }

@@ -465,6 +465,9 @@ const GasLineTool = lazy(() =>
 const HowManyPhasesTool = lazy(() =>
   import("./methods/HowManyPhasesTool.js")
     .then((m) => ({ default: m.HowManyPhasesTool })));
+const TwoRootsTool = lazy(() =>
+  import("./methods/TwoRootsTool.js")
+    .then((m) => ({ default: m.TwoRootsTool })));
 const LubScaleupTool = lazy(() =>
   import("./methods/LubScaleupTool.js")
     .then((m) => ({ default: m.LubScaleupTool })));
@@ -707,6 +710,7 @@ export function MethodsWorkspace() {
             : tool === "filter-press-cycle" ? <FilterPressTool />
             : tool === "gas-line" ? <GasLineTool />
             : tool === "how-many-phases" ? <HowManyPhasesTool />
+            : tool === "two-roots" ? <TwoRootsTool />
             : tool === "lub-scaleup" ? <LubScaleupTool />
             : tool === "batch-membrane" ? <BatchMembraneTool />
             : tool === "least-squares" ? <LeastSquaresTool />
