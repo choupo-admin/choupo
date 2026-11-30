@@ -1378,11 +1378,21 @@ int OptimizationDriver::runSqp()
                                q >= R.ineqActive.size() || R.ineqActive[q], R.converged)
                   << (R.lambdaIneq[q] > 1.0e-8 ? "   <- ACTIVE" : "") << "\n";
     if (fdAuto_)
+    {
         std::cout << "  (error bars, printed on a certified run only: 2 sd of the gradient noise, first order, mapped through"
-                     " the QP's own B-weighted multiplier map; they OMIT the DISPLACEMENT OF x*"
-                     " (the optimum itself moves with the noise), correlations between responses, the bias of truncation"
-                     " (added as if random) and the uncertainty of the active set; a rule of"
+                     " the QP's own B-weighted multiplier map; they are ROUNDING-AND-STENCIL bars: they OMIT the"
+                     " DISPLACEMENT OF x*"
+                     " (the optimum itself moves with the noise), correlations between responses, the stopping error of"
+                     " the units' own solvers (a bias that no finite difference removes: their declared tolerances,"
+                     " flash `tolerance`, column `compositionTol`, tear `recycleTol`; measured on optim09 at 180 EUR/m3"
+                     " against a bar of 0.13, C561) and the uncertainty of the active set; a rule of"
                      " our own, not a published one)\n";
+        if (R.roundingFloorUsed)
+            std::cout << "  (certificate: every response's noise is at the rounding floor, eps |f|; a stationarity"
+                         " tolerance below the gradient's own rounding bar (3 sd) cannot be met by any finite"
+                         " difference, so for such a component the tolerance is that bar -- rounding is the"
+                         " floor of the certificate, C561)\n";
+    }
 
     // ----------------------------------------------------------------------
     //  A KKT *certificate* is only valid when the SQP actually converged.

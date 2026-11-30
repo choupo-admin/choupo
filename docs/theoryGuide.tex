@@ -17208,6 +17208,19 @@ the step is small, on a gradient that is only as good as its estimate.
   the component stays in the test and in the bar.  The verdict is
   \code{CONVERGED} only if the residuals are met, every bar is finite and not
   above its tolerance, \emph{and} the two checks below pass.
+  \emph{Rounding as the floor} (C561): when the measured noise of every
+  response is the rounding floor ($10^{-14}\,|f|$, the estimator's own
+  floor, not an assumption), the bar is rounding divided by a step, and a
+  tolerance below $3\sigma_j$ cannot be met by any finite difference (an
+  objective of $8.8\times10^{5}$ with noise $4\times10^{-16}$ relative gave a
+  bar of $8\times10^{-5}$ against an absolute $10^{-5}$).  The tolerance of
+  such a component is then $3\sigma_j$, and the run prints that it was used.
+  The bars measure rounding and stencil truncation only; the \emph{stopping
+  error of the units' own solvers} is a bias outside them (on
+  \texttt{optim09} the flash tolerance moves the shadow price of the size cap
+  by $180$ EUR/m$^3$ against a printed bar of $0.13$): it is reduced only by
+  tightening the declared tolerance, and the legend printed under the
+  multipliers says so.
 \item No multiplier may be NOT RESOLVED (bar not below its value, or none)
   while it is large enough to move a tolerance ($|\lambda|\max(1,
   \|\nabla c\|_\infty)>1$): a tolerance scaled by a number the same output
