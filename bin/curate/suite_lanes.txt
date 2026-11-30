@@ -263,6 +263,7 @@ PRE  | ISO      | bin/curate/check_gibbs_duhem.py                    | C167 slic
 PRE  | ISO    | bin/curate/check_gibbs_solid_phase.py              | ISO (private slot tree; measured: writes tutorials/steady/gibbs/gibbs02_steam_reforming/converged (+23 more))
 PRE  | ISO      | bin/curate/check_ion_gibbs_duhem.py                | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/linux64Gcc/ionGdProbe
 PRE  | PAR    | bin/curate/check_pitzer_mixing_override.py         | C570 S1: the probe is built and the case copied under unique /tmp names (tempfile, gatekit.probe_copy); reads build/linux64Gcc/libchoupo.so, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_electrolyte_mixing_fit.py         | C570 S2: a private copy of a props case (gatekit.probe_copy) run three times with choupoProps; writes nothing in the tree
 PRE  | ISO    | bin/curate/check_psat_range.py                     | ISO (private slot tree; measured: writes tutorials/steady/flash/flash01_benzene_toluene/converged (+37 more))
 PRE  | PAR    | bin/curate/check_logk_crosscheck.py                | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_decision_index.py                 | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool

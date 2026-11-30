@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*126 of 126 registered operations carry a schema and are documented below.*
+*127 of 127 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -508,6 +508,25 @@ Regresses the parameters of ONE fully dissociated salt in water against its mean
 | `grade` |   | object | — | `{ limits_pct ( c w s ); }` -- upper limits, in per cent, of clean, warning and severe for the in-sample maximum relative error of gamma_… |
 | `proposal` |   | object | — |  |
 | `objective` |   | object | — | Only `method leastSquares;` is built for this op. |
+
+## `electrolyteMixingFit`  (electrolyteMixingFit operation)
+
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite ion against measured solubilities in the ternary salt + salt + water system. Per measured saturation point the residual is ln IAP - ln K(T) of the saturating solid, with the ions speciated by the engine's own solver on PitzerHMW and the trial values applied through PitzerHMW::ScopedMixingOverride; the residual is linear in theta and psi, so the search is one weighted linear least-squares step (weight 1 / (d residual / d ln m_sat): the objective is the relative solubility error). Held fixed and announced: both single-salt pair records, and logK25 and K(T) of each solid exactly as the records have them. Reports each row's re-solved saturation molality against the measurement, grades the in-sample maximum relative solubility error, grades held-out rows (a column value, a temperature band, a whole dataset) by the same limits, prints standard errors, correlation, condition number and the fit repeated on each solid's field alone, and writes one case-local proposal record per fitted term. `planted { theta; psi; }` is the fitter's self-test (DEV.md 4c C570).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `ions` | ✓ | object | — | `{ like ( M N ); common X; }` -- the two like-sign ions whose mixing terms are fitted and the opposite ion they share; charges come from … |
+| `salts` | ✓ | array[object] | — | `( { name NaCl; solid halite; } { name NH4Cl; solid salammoniac; } )` -- per salt, the name the dataset uses (column `m_<name>_molkg`, an… |
+| `dataset` | ✓ | string | — | A plain table: comment header, one line of column names, one row per measured saturation point. Columns read: `T_K`, one `m_<salt>_molkg`… |
+| `window` |   | object | — | `{ Tmin; Tmax; }` -- rows outside it are neither fitted nor graded. |
+| `free` | ✓ | array[string] | — | `( theta psi )`, `( theta )` or `( psi )`; a term not listed keeps its record value. |
+| `heldOut` |   | array[object] | — | A list of rules; a row matching one is never handed to the fitter: `{ column <name>; equals <value>; }` (one co-salt level), `{ Tmin; Tma… |
+| `grade` |   | object | — | `{ limits_pct ( c w s ); maxCondition <n>; }` -- upper limits, in per cent, of clean, warning and severe for the in-sample maximum relati… |
+| `source` |   | string | — | The citation written into the proposal's `source`; required when a proposal is written. |
+| `fittedInCase` |   | string | — | Defaults to the case directory's name. |
+| `gradeCaps` |   | array[string] | — | Words copied into the proposal's `fitGradeCap ( ... )`, e.g. `( singleLaboratory )`: what the case declares about its evidence. |
+| `proposal` |   | object | — | `{ theta "<file>"; psi "<file>"; }` -- one case-local record per fitted term (recordType electrolyteMixingParameter, with validity and pr… |
+| `planted` |   | object | — | `{ theta <v>; psi <v>; }` -- every measured saturation molality is REPLACED by the engine's own under these values and the fit must retur… |
 
 ## `elementalComposition`  (elementalComposition operation)
 

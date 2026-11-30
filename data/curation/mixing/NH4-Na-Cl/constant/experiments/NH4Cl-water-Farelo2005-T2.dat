@@ -1,0 +1,33 @@
+/*--------------------------------------------------------------------------*\
+  NH4Cl + H2O -- the BINARY end-point of this laboratory (pure NH4Cl saturated in water)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, C. Fernandes, A. Avelino, J. Chem. Eng. Data 50 (2005)
+               1470-1477, DOI 10.1021/je050111j, Table 2, p. 1471: the series
+               printed as "m_KCl = 0 mol/kg" of the KCl + NH4Cl + H2O table, i.e.
+               ammonium chloride alone in water.  Visual polythermal method.
+  system       NH4Cl + H2O
+  units        T in K; mol per kg of water (molality), as published.
+  uncertainty  stated by the paper: T +-0.1 K; saturation molality better than
+               +-0.0007 mol/kg.
+  same rows    the ten rows are those of
+               data/curation/mixing/K-NH4-Cl/constant/experiments/KCl-NH4Cl-water-Farelo2005-T2.dat
+               with m_KCl = 0 (transcribed there, C570 S0); repeated here under the
+               column names this case's operation reads (m_NaCl = 0: no co-salt),
+               because a case carries its own evidence.
+  use          the end-point at which the case's K(T) of sal-ammoniac is judged and
+               re-anchored (README, "The diagnosis"); blind to theta and psi.
+  rows         10
+\*--------------------------------------------------------------------------*/
+
+    T_K   m_NaCl_molkg  m_NH4Cl_molkg   solid
+  293.4         0.0000         6.9892   NH4Cl
+  297.8         0.0000         7.3294   NH4Cl
+  303.2         0.0000         7.7347   NH4Cl
+  307.6         0.0000         8.0965   NH4Cl
+  313.3         0.0000         8.5132   NH4Cl
+  318.8         0.0000         8.9720   NH4Cl
+  323.7         0.0000         9.4391   NH4Cl
+  329.1         0.0000         9.8405   NH4Cl
+  333.4         0.0000        10.2266   NH4Cl
+  340.2         0.0000        10.7710   NH4Cl

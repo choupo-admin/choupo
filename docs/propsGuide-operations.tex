@@ -719,6 +719,29 @@ Regresses the parameters of ONE fully dissociated salt in water against its mean
 \file{tutorials/props/electrolyte/electrolyteFit01\_nacl}
 \end{tutoriallink}
 
+\paragraph{\code{electrolyteMixingFit}}\label{op:electrolyteMixingFit}
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite ion against measured solubilities in the ternary salt + salt + water system. Per measured saturation point the residual is ln IAP - ln K(T) of the saturating solid, with the ions speciated by the engine's own solver on PitzerHMW and the trial values applied through PitzerHMW::ScopedMixingOverride; the residual is linear in theta and psi, so the search is one weighted linear least-squares step (weight 1 / (d residual / d ln m\_sat): the objective is the relative solubility error). Held fixed and announced: both single-salt pair records, and logK25 and K(T) of each solid exactly as the records have them. Reports each row's re-solved saturation molality against the measurement, grades the in-sample maximum relative solubility error, grades held-out rows (a column value, a temperature band, a whole dataset) by the same limits, prints standard errors, correlation, condition number and the fit repeated on each solid's field alone, and writes one case-local proposal record per fitted term. \code{planted \{ theta; psi; \}} is the fitter's self-test (DEV.md 4c C570).
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{dataset}\textbf{*} & Dataset \\
+\code{fittedInCase} & Case named in the proposal's provenance \\
+\code{free}\textbf{*} & Free terms \\
+\code{grade} & Grade \\
+\code{gradeCaps} & Grade caps \\
+\code{heldOut} & Held-out rows \\
+\code{ions}\textbf{*} & Ions \\
+\code{planted} & Planted-parameter self-test \\
+\code{proposal} & Proposal files \\
+\code{salts}\textbf{*} & Salts \\
+\code{source} & Source of the measurements \\
+\code{window} & Temperature window \\
+\hline
+\end{tabular}
+
+
+\emph{No tutorial case declares this operation yet.}
+
 \paragraph{\code{enthalpyConcentration}}\label{op:enthalpyConcentration}
 The saturated-liquid and saturated-vapour enthalpy loci of a BINARY at ONE pressure — the data an enthalpy-concentration (Ponchon-Savarit) construction is drawn on; the construction itself belongs to a drawing tool. Every row is one equilibrium: it carries BOTH ends of a tie line (the liquid x1 with h\_liquid, the vapour y1 with H\_vapour) at the ONE temperature they share, so a consumer never pairs rows by index and never interpolates one end of a tie. \code{role bubble} rows put x1 on the uniform grid, \code{role dew} rows put y1 on it; both are solved through the SAME bubble-point kernel, a dew node being the inversion y\_eq(x) = y1. The op REFUSES up front unless the thermophysical system has EXACTLY 2 components, and unless every component can be priced on the project's one enthalpy datum (the elements at 298.15 K): it names any component with no route to that datum, any component with no idealGasHeatCapacity\{\} block (no saturated-vapour leg), and any component whose standardThermochemistry.referenceState is off the ideal-gas rung — no private Cp integral is ever substituted. A node that cannot be solved (bubble Newton not converged, a non-monotonic y\_eq(x1) that has no single-valued dew inversion, a y1 outside the converged bubble image, an enthalpy kernel refusal) is PUBLISHED as a refusal row with its status, never dropped. Diagnostics headline lambda = H\_vapour $-$ h\_liquid over the locus, the spread of which measures what constant molar overflow costs.
 
