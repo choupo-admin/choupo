@@ -1,4 +1,4 @@
-# column31_butanol_water_decanter_split -- a decanter whose water layer is split
+# column26b_butanol_water_decanter_split -- a decanter whose water layer is split
 
 The column of `column26_butanol_water_decanter` (30 kmol/h water + 70 kmol/h
 1-butanol at 370 K, 1 atm; 10 stages, `model fullMESH;`, feed on stage 5,

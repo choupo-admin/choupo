@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------*\
-  column31_butanol_water_decanter_split -- column26's column (wet 1-butanol
+  column26b_butanol_water_decanter_split -- column26's column (wet 1-butanol
   dried over the water + 1-butanol heteroazeotrope) with the decanter run the
   way a plant runs it: the butanol-rich layer returns WHOLE, the water-rich
   layer is SPLIT -- 30 % of it goes back to the column, heated to 353.15 K on
@@ -14,7 +14,7 @@
 units
 (
     {
-        name        column31;
+        name        column26b;
         type        distillationColumn;
         model       fullMESH;
         in          feed;
