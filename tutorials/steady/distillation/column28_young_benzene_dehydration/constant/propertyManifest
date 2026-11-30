@@ -64,19 +64,19 @@ propertyManifest
         "parameters/NRTL/benzene-ethanol.dat"
         {
             type          imported;
-            sha256        "4202d5f505b3d987136d65026671b0ec35a90b2073a02c4555cf1a01b627143f";
-            computationalSha256 "5bf96877574de1d022013c541f8eb889acb089b4220b65bff7d5468746eddc71";
+            sha256        "de686852bb194f9116461a962383ee3a93a916ce9b6de34c5b6051dbb89acbd7";
+            computationalSha256 "474226abfdc6280d8184f02897896196a2742af3e292b2180367369e55d54808";
             origin        "data/standards/parameters/NRTL/benzene-ethanol.dat";
-            originSha256  "c6d44f6db13b3ed0fc5c82af76169d4aa2419a7239327e4bf53c95cfb165ba44";
+            originSha256  "02491af8e985e748936fb165708c3a9eced587867d0b33e34e6c95c845232d9a";
             release       Choupo-2608;
         }
         "parameters/NRTL/benzene-water.dat"
         {
             type          imported;
-            sha256        "cac850c7f7e31f4cb860c91e81f7f3cc2e7bb3d2619cb7e9814b061523c6dee0";
-            computationalSha256 "6296aa41c6749601315b16a6ca9dc8e6711ecec8334dcfb8e3048c66a8bdc01c";
+            sha256        "0ed636b581853bd0921106bf335c3010662e0e2e1e7bd41806de2a271a544df5";
+            computationalSha256 "165e17b68c2331e58c1f320bb269775889ff09144b513f347764d328c7fac6e2";
             origin        "data/standards/parameters/NRTL/benzene-water.dat";
-            originSha256  "e96aba4a8f687a7d9da288fb1b88fca3654db7639538c3b6a13eafc45a8bb45d";
+            originSha256  "5b7410358b98caf5d0059cfa50a13f38d950411511f2c6eb583ce933c54b6bc4";
             release       Choupo-2608;
         }
         "parameters/NRTL/ethanol-water.dat"

@@ -15,11 +15,18 @@
   column28  (40 stages)  rectified spirit (ethanol 4.6961 kmol/h of 5.49) on stage 8, the
             recycle on stage 8, a trace benzene make-up on stage 2.  The
             overhead is condensed and settled at 298.15 K (25 C, the
-            temperature of the measured tie lines the public set was fitted
-            to); the whole benzene-rich layer is the reflux, the whole
-            water-rich layer goes to the recovery column.  Bottoms: dry ethanol.
+            temperature of the measured tie lines); the whole benzene-rich
+            layer is the reflux, the whole water-rich layer goes to the
+            recovery column.  Bottoms: dry ethanol.
   recovery  (9 stages)   strips the water-rich layer: water (99.5 mol %) at
             the bottom, everything else overhead and back to column28.
+
+  TWO THERMODYNAMIC ZONES (constant/thermoPhysPropDict): the stages read the
+  hot set (binary NRTL, benzene pairs `hotVLE`, fitted at 330-355 K to the
+  ternary heteroazeotrope); the decanter reads the variant `decanter25C`
+  (`condenser { thermo decanter25C; }`: extended NRTL `ternaryEWB`, fitted to
+  the tie lines measured at 25 C).  One set where each has its data, as
+  Mueller & Marquardt do (Ind. Eng. Chem. Res. 36 (1997) 5410, Tables 3, 4).
 
   SPECIFICATIONS: the water-rich layer's rate (2.62 kmol/h), the make-up
   (0/benzeneMakeup, = the benzene the ethanol carries away), the recovery
@@ -57,6 +64,7 @@ units
                 type    decanter;
                 T       298.15 K;
                 reflux  organic;     // the whole benzene-rich layer returns; R is a result
+                thermo  decanter25C; // the decanter's own set: fitted to the 25 C tie lines
             }
         }
 

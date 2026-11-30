@@ -36005,7 +36005,13 @@ asked whether it would split it again, and the run says so.  Witness:
 \texttt{column26c\_butanol\_water\_decanter\_thermo} (stages on a UNIQUAC pair, decanter on an
 NRTL pair regressed on tie lines: $R$ 1.2823 against 1.2862, distillate water 0.98227 against
 0.98256, reboiler 899.28\,kW on the overall balance and on its own envelope).  Source: the
-engine's own construction; no published target.
+engine's own construction; no published target.  The same two zones on a ternary:
+\texttt{column28\_young\_benzene\_dehydration} runs its stages on the set \code{hotVLE}
+(Section~\ref{sec:pairs-benzene-hot}) and its decanter at 298.15\,K on the variant that holds
+the 25\,$^\circ$C tie-line set \code{ternaryEWB} with its ternary terms
+(Section~\ref{sec:pairs-benzene-joint}); the practice of two parameter sets, one fitted to
+liquid--liquid data at 298.15\,K and one to $p(x,T)$ data at 333.1\,K, is that of
+M\"uller and Marquardt, \emph{Ind.\ Eng.\ Chem.\ Res.}\ 36 (1997) 5410, Tables 3 and 4.
 
 \begin{pitfall}
 The distillate is the other layer itself, one liquid at the binodal; the engine

@@ -2099,43 +2099,43 @@ THE EQUILIBRIUM CONSTANT is the case's own record, written (constant K\_a(T) fro
 \begin{tutnarrative}
 column19's problem with a RATE-LIMITED reaction: methanol + isobutene $\rightleftharpoons$ MTBE on an acid ion-exchange resin.
 
-THE PROBLEM is column19's, unchanged: 15 equilibrium stages, stage 1 the PARTIAL condenser, stage 15 the reboiler, P = 7 bar, reactive stages 6 to 10, both feeds on stage 10, bottoms rate 240 kmol/h and boil-up ratio 5, UNIFAC liquid, SRK vapour, the same isobutene overlay. What changes is the reaction: where column19 closes an equilibrium quotient on each reactive stage, here the extent of a stage is COMPUTED from a rate law and the catalyst it holds, xi\_j = r(T\_j, a\_j) m\_cat,j, with no extent unknown and still NO heat-of-reaction term (the energy rows price on the elements datum, which already holds it).
+THE PROBLEM is column19's, unchanged: 15 equilibrium stages, stage 1 the PARTIAL condenser, stage 15 the reboiler, P = 7 bar, reactive stages 6 to 10, both feeds on stage 10, bottoms rate 240 kmol/h and boil-up ratio 5, SRK vapour, the same isobutene overlay. The liquid is modified UNIFAC (Dortmund) where column19's is the original UNIFAC, which invents a liquid-liquid gap on this column's stages 10-14 (constant/thermoPhysPropDict has the numbers). What changes besides is the reaction: where column19 closes an equilibrium quotient on each reactive stage, here the extent of a stage is COMPUTED from a rate law and the catalyst it holds, xi\_j = r(T\_j, a\_j) m\_cat,j, with no extent unknown and still NO heat-of-reaction term (the energy rows price on the elements datum, which already holds it).
 
 THE LAW is Rehfinger \& Hoffmann, Chem. Eng. Sci. 45 (1990) 1605-1617, doi 10.1016/0009-2509(90)80013-5, Amberlyst 15 (their Eq. 12):
 
 r = k ( a\_IB / a\_MeOH - a\_MTBE / (K\_a a\_MeOH\textasciicircum{}2) )
 
-in liquid-phase ACTIVITIES, r per acid equivalent. k(T) is their Eq. 15 (k(90 C) = 243.8 mmol/(s eq), E = 92.4 kJ/mol, Table 4), K\_a(T) their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4, the value the three-parameter fit returned, so that k and K\_a are the PAIR the paper fitted; Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is the better thermodynamics, and the difference is 5.8 \%). The capacity of Amberlyst 15, 4.9 meq/g, is the paper's (p. 1606). THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE UNIFAC. The law and the activities were fitted together, so the pairing here is an approximation that is stated, not repaired.
+in liquid-phase ACTIVITIES, r per acid equivalent. k(T) is their Eq. 15 (k(90 C) = 243.8 mmol/(s eq), E = 92.4 kJ/mol, Table 4), K\_a(T) their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4, the value the three-parameter fit returned, so that k and K\_a are the PAIR the paper fitted; Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is the better thermodynamics, and the difference is 5.8 \%). The capacity of Amberlyst 15, 4.9 meq/g, is the paper's (p. 1606). THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE MODIFIED UNIFAC (DORTMUND). The law and the activities were fitted together, so the pairing here is an approximation that is stated, not repaired.
 
-THE CATALYST MASS (catalystMass) IS ILLUSTRATIVE: it is not any real column's loading. It is spread equally over the five reactive stages, and the conversion that follows (about 9 \% of the methanol) is a property of that choice AND of the law: the reactive stages run methanol-LEAN (x\_MeOH 0.05-0.18, below the 0.3 the law was measured down to), where 1/a\_MeOH is large but a\_MeOH itself is small. MEASURED while building the case: the continuation in the catalyst mass converges up to about 270 kg and stops at about 300 kg (s = 1 not reached), so this case does not claim a higher conversion than the engine reached.
+THE CATALYST MASS (catalystMass) IS ILLUSTRATIVE: it is not any real column's loading. It is spread equally over the five reactive stages, and the conversion that follows (about 7 \% of the methanol) is a property of that choice AND of the law: the reactive stages run methanol-LEAN (x\_MeOH 0.05-0.18, below the 0.3 the law was measured down to), where 1/a\_MeOH is large but a\_MeOH itself is small. MEASURED while building the case (with the original UNIFAC liquid, not retaken): the continuation in the catalyst mass converges up to about 270 kg and stops at about 300 kg (s = 1 not reached), so this case does not claim a higher conversion than the engine reached.
 
 WHAT THE LAW DOES NOT CARRY: the effectiveness factor (internal diffusion in the resin) -- the paper itself says the measured rates exceed the law's below x\_MeOH = 0.3, "caused by internal mass transfer". The law diverges as a\_MeOH $\to$ 0 (1/a\_MeOH, and 1/a\_MeOH\textasciicircum{}2 on the reverse leg); no floor is hidden in the engine and none is written here: a trial that drives a\_MeOH to zero is an INFEASIBLE trial (announced) and the Newton shortens its step. The run publishes a\_MeOH on every reactive stage (the `a\_methanol` profile column) so it can be read against the range the law was measured over; `validity` announces a stage below x\_MeOH = 0.3.
 
 Nothing here was read off, or fitted to, any simulator's result.
 
 \end{tutnarrative}
-\tutreadme{THIS CASE IS REFUSED, ON PURPOSE (C538 slice A). Stages 10-14 of this kinetic MTBE column carry a methanol-rich second liquid: stage 10 at 325.22 K and 7 bar has a Michelsen tangent-plane distance tm = -0.0164 (trial liquid methanol 0.706). Methanol and C4 hydrocarbons are partially miscible, so the single-liquid answer this case used to print was not valid there, and the run now stops at exit 1 naming the stage. It will run again when C538 slice B computes three-phase stages. column19 (equilibrium-reactive, same chemistry) tests stable (tm 0) and stays the working MTBE case. The rate-law text below stays correct; its arithmetic is still checked by check\_kinetic\_mesh with the stage-liquid test switched off.}
-\tutreadme{column19's problem (methanol + isobutene $\rightleftharpoons$ MTBE, Sum nu = -1; 15 stages, partial condenser, reactive stages 6-10, 7 bar, bottomsRate 240 kmol/h and boilupRatio 5, UNIFAC liquid, SRK vapour) with the reaction closed by a rate law instead of an equilibrium quotient. On each reactive stage the extent is $\ast$computed$\ast$, xi\_j = r(T\_j, a\_j) m\_cat,j, from the law and the catalyst the stage holds; there is no extent unknown, and still no heat-of-reaction term in the stage energy rows (they price on the elements datum, which already holds it).}
+\tutreadme{The liquid is modified UNIFAC (Dortmund), not column19's original UNIFAC, and the reason is a finding. With the original UNIFAC this column converged and was then refused: the stage test (Michelsen tangent-plane distance) found stage 10 at 325.22 K and 7 bar unstable as one liquid, tm = -0.0164, trial liquid 0.706 methanol, stages 10-14. That gap is the model's, not the mixture's. The original UNIFAC splits methanol + n-pentane at every temperature tried up to 365 K, and methanol + n-butane, isobutane, isobutene and 1-butene at 325 K. Measured, the methanol + n-pentane gap is already closing at 10 C (Kiser, Johnson \& Shetlar, J. Chem. Eng. Data 6 (1961) 338: pentane in the methanol-rich liquid 25.81 mol \% at 5 C and 31.25 at 10 C, the table's last row; the original UNIFAC gives 13.5 at 10 C and the Dortmund model 25.1). No methanol + C4 liquid-liquid measurement was found: that the C4 liquid at 325 K is one liquid is INFERRED from the pentane data, not read. With the Dortmund model every stage tests stable (tm = 0) and the column runs: conversion 6.9 \%, reboiler 7876 kW, condenser -5101 kW (the original UNIFAC, its stage test switched off, gave 7.0 \%, 7651 kW and -4893 kW). The numbers and what is not claimed are in constant/thermoPhysPropDict. The lesson: a stability test judges the activity model, and a group-contribution model fitted to vapour-liquid data can invent a second liquid.}
+\tutreadme{column19's problem (methanol + isobutene $\rightleftharpoons$ MTBE, Sum nu = -1; 15 stages, partial condenser, reactive stages 6-10, 7 bar, bottomsRate 240 kmol/h and boilupRatio 5, SRK vapour; the liquid model differs, see above) with the reaction closed by a rate law instead of an equilibrium quotient. On each reactive stage the extent is $\ast$computed$\ast$, xi\_j = r(T\_j, a\_j) m\_cat,j, from the law and the catalyst the stage holds; there is no extent unknown, and still no heat-of-reaction term in the stage energy rows (they price on the elements datum, which already holds it).}
 \tutreadme{Rehfinger \& Hoffmann, $\ast$Chem. Eng. Sci.$\ast$ 45 (1990) 1605-1617, doi 10.1016/0009-2509(90)80013-5, Amberlyst 15:}
 \tutreadme{in liquid-phase activities, r per acid equivalent; k(90 C) = 243.8 mmol/(s eq) and E = 92.4 kJ/mol (Eq. 15, Table 4); K\_a(T) from their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4: the value the fit returned together with k and E, so the three are the pair the paper fitted -- Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is 5.8 \% lower); acid capacity 4.9 meq/g (p. 1606). The law is written in the case with named definitions and a[<component>] = gamma\_i x\_i, the package's activity at the stage.}
-\tutreadme{$\ast$ The catalyst mass (220 kg) is illustrative, not any column's loading. $\ast$ The paper's activities are UNIQUAC; this case's are UNIFAC. The law and its activities were fitted together; the pairing here is an approximation. $\ast$ The reactive stages run methanol-lean (x\_MeOH 0.05-0.18), below the 0.3 the paper says its model under-predicts at ("measured rates are greater ... internal mass transfer"). The law has no effectiveness factor, so the rate here is a lower bound there. The run announces the excursion. $\ast$ The law diverges as a\_MeOH $\to$ 0; the engine hides no floor. A trial that reaches it is an announced infeasible trial. $\ast$ The conversion (about 9 \% of the methanol) is a property of the illustrative mass and of the methanol-lean stages. The mass continuation converges up to about 270 kg and stops near 300 kg (measured), so no higher conversion is claimed. $\ast$ Nothing here is validated against a measured MTBE column.}
+\tutreadme{$\ast$ The catalyst mass (220 kg) is illustrative, not any column's loading. $\ast$ The paper's activities are UNIQUAC; this case's are modified UNIFAC (Dortmund). The law and its activities were fitted together; the pairing here is an approximation. $\ast$ The reactive stages run methanol-lean (x\_MeOH 0.05-0.18), below the 0.3 the paper says its model under-predicts at ("measured rates are greater ... internal mass transfer"). The law has no effectiveness factor, so the rate here is a lower bound there. The run announces the excursion. $\ast$ The law diverges as a\_MeOH $\to$ 0; the engine hides no floor. A trial that reaches it is an announced infeasible trial. $\ast$ The conversion (about 7 \% of the methanol) is a property of the illustrative mass and of the methanol-lean stages. The mass continuation converges up to about 270 kg and stops near 300 kg (measured), so no higher conversion is claimed. $\ast$ Nothing here is validated against a measured MTBE column.}
 \tutreadme{Gate: bin/curate/check\_kinetic\_mesh.py (the proof is a limit: a mass-action twin on column19's own K\_a converges on column19's equilibrium as the mass grows). Design record: docs/design/a-rate-law-in-the-full-mesh.md.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0666666666667}
-\goldrow{stream}{bottoms}{T}{344.33676792}
+\goldrow{stream}{bottoms}{T}{347.149844007}
 \goldrow{stream}{c4Feed}{F}{0.156444444444}
 \goldrow{stream}{c4Feed}{T}{323.15}
-\goldrow{stream}{distillate}{F}{0.151749640787}
-\goldrow{stream}{distillate}{T}{324.017920766}
+\goldrow{stream}{distillate}{F}{0.151833315355}
+\goldrow{stream}{distillate}{T}{323.423436561}
 \goldrow{stream}{methanolFeed}{F}{0.0666666666667}
 \goldrow{stream}{methanolFeed}{T}{323.15}
 \goldrow{kpi}{mtbeColumn}{B}{0.0666666666667}
-\goldrow{kpi}{mtbeColumn}{D}{0.151749640787}
-\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-4892.59142312}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7650.97142322}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7650.97142322}
-\goldrow{kpi}{mtbeColumn}{R}{1.75623043453}
-\goldmore{21}
+\goldrow{kpi}{mtbeColumn}{D}{0.151833315355}
+\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-5100.91818294}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7875.98626178}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7875.98626178}
+\goldrow{kpi}{mtbeColumn}{R}{1.82359142066}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -2374,6 +2374,88 @@ wet 1-butanol dried in ONE column whose overhead is the water + 1-butanol HETERO
 \end{tutgolden}
 
 \clearpage
+\tutentry{column26b\_butanol\_water\_decanter\_split}{tutorials/steady/distillation/column26b\_butanol\_water\_decanter\_split}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column26b) at (0.0,-0.0) {\textbf{column26b}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column26b.west)+(-1.05,0.00)$) -- ($(column26b.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column26b.east)+(0,-0.17)$) -- ($(column26b.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column26b.east)+(0,0.17)$) -- ($(column26b.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water + 1-butanol column whose decanter returns the organic layer whole and 30 \% of the aqueous layer, heated}
+\begin{tutnarrative}
+column26's column (wet 1-butanol dried over the water + 1-butanol heteroazeotrope) with the decanter run the way a plant runs it: the butanol-rich layer returns WHOLE, the water-rich layer is SPLIT -- 30 \% of it goes back to the column, heated to 353.15 K on the way, and the rest is the distillate.
+
+The declared share replaces ONE row of the decanter, the reflux-ratio row R (1 - w) = w of the whole-layer policy; R stays a result (1.4261 against column26's 1.2862). The heat of the return heater is the named duty `Q\_refluxHeater\_kW`. See README.md.
+
+\end{tutnarrative}
+\tutreadme{The column of column26\_butanol\_water\_decanter (30 kmol/h water + 70 kmol/h 1-butanol at 370 K, 1 atm; 10 stages, model fullMESH;, feed on stage 5, distillate 28 kmol/h; UNIQUAC liquid with the liquid-liquid fit of Winkelman, Kraai and Heeres, $\ast$Fluid Phase Equilibria$\ast$ 284 (2009) 71-79, Table 2; ideal-gas vapour), with ONE difference: the decanter's return policy.}
+\tutreadme{condenser \{ type decanter; T 313.15 K; reflux organic; // the butanol layer returns whole aqueous // the water layer is split \{ reflux 0.30; // 30 \% of it returns, the rest is the distillate returnT 353.15 K; // the recycle is heated before it enters \} \}}
+\tutreadme{Plants with a heteroazeotropic overhead seldom send a whole layer away: the entrainer-rich layer is refluxed in full and part of the other layer is returned too, often warmed, so that the reflux is larger than the lever rule of the two layers alone gives. The block named after the OTHER layer declares that policy:}
+\tutreadme{$\ast$ reflux <fraction>; -- the share of that layer returned (none or no block: the whole layer leaves, column26's behaviour, number for number); $\ast$ product <flow>; -- instead of the share, the layer's product as a molar flow. It IS the column's distillate; the share returned becomes a result and the degree of freedom is closed by refluxRatio; $\ast$ returnT <T>; -- optional: the recycle is heated to this temperature.}
+\tutreadme{Each form replaces exactly ONE row of the decanter's rows in the column's Newton, the reflux-ratio row:}
+\tutreadme{(w\_w, w\_s: the fractions of the condensate that are the whole layer and the split layer.) The reflux is two liquids returned side by side: its composition is their flow-weighted sum and its enthalpy is priced layer by layer, each at its own return temperature.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.02}
+\goldrow{stream}{bottoms}{T}{388.789099052}
+\goldrow{stream}{distillate}{F}{0.00777777777778}
+\goldrow{stream}{distillate}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8421.21767529}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{31.0188115244}
+\goldrow{boundary}{global}{H\_products\_kW}{-8390.19886377}
+\goldrow{boundary}{global}{noBoundary}{false}
+\goldrow{boundary}{global}{residual\_denom\_kW}{1842.46107446}
+\goldrow{kpi}{column26b}{B}{0.02}
+\goldrow{kpi}{column26b}{D}{0.00777777777778}
+\goldrow{kpi}{column26b}{Q\_condenser\_kW}{-905.72113147}
+\goldmore{42}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column26c\_butanol\_water\_decanter\_thermo}{tutorials/steady/distillation/column26c\_butanol\_water\_decanter\_thermo}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column26c) at (0.0,-0.0) {\textbf{column26c}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column26c.west)+(-1.05,0.00)$) -- ($(column26c.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column26c.east)+(0,-0.17)$) -- ($(column26c.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column26c.east)+(0,0.17)$) -- ($(column26c.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water + 1-butanol column with an overhead decanter on the heteroazeotrope (C538 B4)}
+\begin{tutnarrative}
+column26's column (wet 1-butanol dried over the water + 1-butanol heteroazeotrope) with the DECANTER ON ITS OWN PROPERTY VARIANT: `condenser \{ type decanter; thermo tieLines; \}`.
+
+Two parameter sets, one per zone. The stages keep the case's system, the UNIQUAC pair fitted to the 1 atm bubble points; the decanter at 313.15 K reads the variant `tieLines` of constant/thermoPhysPropDict, the NRTL pair regressed on measured liquid-liquid tie lines (whose own header says it is NOT for the homogeneous butanol-rich VLE at 1 atm). The variant decides the liquid-liquid split only; every enthalpy of the column stays on the column's one surface. See README.md.
+
+\end{tutnarrative}
+\tutreadme{column26's column (30 kmol/h water + 70 kmol/h 1-butanol, 370 K, 1 atm, 10 stages, model fullMESH;, feed on stage 5, distillate 28 kmol/h, decanter at 313.15 K with the organic layer refluxed whole) with ONE line added:}
+\tutreadme{condenser \{ type decanter; T 313.15 K; reflux organic; thermo tieLines; \}}
+\tutreadme{One parameter set rarely serves both zones of a heteroazeotropic column. A pair fitted to bubble points is the right one for the hot stages and often places the binodal badly at the decanter temperature; a pair regressed on measured tie lines is the right one for the decanter and is not meant for the vapour-liquid equilibrium of the stages. thermo <variant>; inside the condenser \{ type decanter; \} block names a variant of constant/thermoPhysPropDict (declared under variants \{ \}, the grammar a unit uses for its own) for the liquid-liquid split and nothing else:}
+\tutreadme{$\ast$ the stages keep the case's system: UNIQUAC, the pair's record in constant/parameters/UNIQUAC/; $\ast$ the decanter reads the variant tieLines: NRTL, the pair's record in constant/parameters/NRTL/ (regressed on liquid-liquid tie lines; its own header says it is not for the homogeneous butanol-rich VLE at 1 atm); $\ast$ every enthalpy stays on the column's package: the layers', the reflux's, the distillate's, the condenser duty. The variant's package is never asked for an enthalpy (the engine keeps it behind a handle only the decanter's split can open), so no stream crosses a model boundary and the energy report carries no step.}
+\tutreadme{The run says it three times, each once: the resolved view of the variant ("used INSIDE a unit only ... no stream is priced on this world"), the decanter block ("variant 'tieLines' ... decides the split; the stages and every enthalpy are the column's"), and the product line ("the distillate was judged ONE stable liquid on variant 'tieLines' ... and leaves priced on the column's own surface").}
+\tutreadme{The two pairs happen to place this binodal close together at 313.15 K, so the column moves little; the case is the witness of the grammar and of the one-surface energy balance, not a claim that either set is the better one.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.02}
+\goldrow{stream}{bottoms}{T}{388.781834437}
+\goldrow{stream}{distillate}{F}{0.00777777777778}
+\goldrow{stream}{distillate}{T}{313.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column26c}{B}{0.02}
+\goldrow{kpi}{column26c}{D}{0.00777777777778}
+\goldrow{kpi}{column26c}{Q\_condenser\_kW}{-868.307500303}
+\goldrow{kpi}{column26c}{Q\_reboiler\_kW}{899.283411467}
+\goldrow{kpi}{column26c}{Q\_reboiler\_ownEnvelope\_kW}{899.283411567}
+\goldrow{kpi}{column26c}{R}{1.28233505211}
+\goldrow{kpi}{column26c}{T\_bottom}{388.781834437}
+\goldrow{kpi}{column26c}{T\_top}{370.864803299}
+\goldmore{40}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column27\_murphree\_fullMESH}{tutorials/steady/distillation/column27\_murphree\_fullMESH}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2437,11 +2519,13 @@ DATA. The case's own constant/ (the same public records as column06). Theory Gui
   \draw[->] ($(recovery.east)+(0,0.00)$) -- ($(recovery.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {water};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Sydney Young's benzene dehydration of ethanol as the two-column process: cooled decanter (25 C), entrainer-recovery column, recycle; rigorous MESH, public ternary set}
+\tutwhat{Sydney Young's benzene dehydration of ethanol as the two-column process: cooled decanter (25 C), entrainer-recovery column, recycle; rigorous MESH; two thermodynamic zones, the hot VLE set on the stages and the 25 C tie-line set in the decanter}
 \begin{tutnarrative}
 absolute ethanol by Sydney Young's benzene method (J. Chem. Soc. 81 (1902) 707), as the continuous PROCESS of the textbooks: a dehydrating column with a cooled decanter and an entrainer-recovery column whose distillate returns to the dehydrator.
 
-column28 (40 stages) rectified spirit (ethanol 0.8554) on stage 8, the recycle on stage 8, a trace benzene make-up on stage 2. The overhead is condensed and settled at 298.15 K (25 C, the temperature of the measured tie lines the public set was fitted to); the whole benzene-rich layer is the reflux, the whole water-rich layer goes to the recovery column. Bottoms: dry ethanol. recovery (9 stages) strips the water-rich layer: water (99.5 mol \%) at the bottom, everything else overhead and back to column28.
+column28 (40 stages) rectified spirit (ethanol 4.6961 kmol/h of 5.49) on stage 8, the recycle on stage 8, a trace benzene make-up on stage 2. The overhead is condensed and settled at 298.15 K (25 C, the temperature of the measured tie lines); the whole benzene-rich layer is the reflux, the whole water-rich layer goes to the recovery column. Bottoms: dry ethanol. recovery (9 stages) strips the water-rich layer: water (99.5 mol \%) at the bottom, everything else overhead and back to column28.
+
+TWO THERMODYNAMIC ZONES (constant/thermoPhysPropDict): the stages read the hot set (binary NRTL, benzene pairs `hotVLE`, fitted at 330-355 K to the ternary heteroazeotrope); the decanter reads the variant `decanter25C` (`condenser \{ thermo decanter25C; \}`: extended NRTL `ternaryEWB`, fitted to the tie lines measured at 25 C). One set where each has its data, as Mueller \& Marquardt do (Ind. Eng. Chem. Res. 36 (1997) 5410, Tables 3, 4).
 
 SPECIFICATIONS: the water-rich layer's rate (2.62 kmol/h), the make-up (0/benzeneMakeup, = the benzene the ethanol carries away), the recovery column's distillate (1.8221 kmol/h = 2.62 - 0.7979, the feed's water at 99.5 mol \%) and reflux ratio. The dehydrator's reflux ratio, the boil-up and every duty are RESULTS.
 
@@ -2450,10 +2534,10 @@ THE START IS DECLARED (0/internalStates/) ON PURPOSE: the dehydrator has more th
 \end{tutnarrative}
 \tutreadme{Absolute ethanol by Sydney Young's benzene method, as the continuous process the textbooks describe: a dehydrating column with a cooled decanter and an entrainer-recovery column whose distillate returns to the dehydrator. On the rigorous MESH (model fullMESH) and on PUBLIC records only.}
 \tutreadme{$\ast$ Young 1902. S. Young, $\ast$J. Chem. Soc., Trans.$\ast$ 81 (1902) 707: benzene added to strong spirit distils first as a ternary mixture of constant boiling point, 64.85 C (338.0 K), ethanol 0.228 / water 0.233 / benzene 0.539 in mole fraction (18.5 / 7.4 / 74.1 \% by weight, p. 711), which settles in two layers; the water leaves with it and anhydrous alcohol stays in the still. Young worked in BATCH; he measured the azeotrope and its layers, not a column. $\ast$ The continuous plants (1920-1940). The patents of the period make it continuous: a dehydrating column with a decanter on its overhead, the benzene-rich layer refluxed, the water-rich layer sent to a small recovery column (US 1,670,053, Steffens; CH 134603 A; US 1,940,699, Ricard \& Guinot; US 2,194,851, Guinot, who decants WARM, at the still-head temperature).}
-\tutreadme{$\ast$ ethanol-water: the catalogue NRTL record. $\ast$ benzene-water and ethanol-benzene: the named set ternaryEWB of the two catalogue pair records, with the six ternary terms carried in constant/thermoPhysPropDict (extended NRTL; Theory Guide sec:pairs-benzene-joint, sec:nrtl-ternary). The set is Choupo's own regression on the tie lines of Bancroft \& Hubard (1942, 25 C), the benzene + water solubility of Jou \& Mather and the ethanol + benzene bubble temperatures of Wang et al.; its witness is tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene. $\ast$ The case is sealed: every record it reads is under constant/.}
+\tutreadme{No single NRTL set in the catalogue describes both the boiling trays of this column (338-351 K) and the tie lines of a decanter at 25 C, so the case uses one set where each has its data (constant/thermoPhysPropDict):}
+\tutreadme{The variant decides the liquid-liquid split of the decanter ONLY; every enthalpy stays on the column's one surface (Theory Guide sec:column-decanter-thermo). The practice is that of Mueller \& Marquardt ($\ast$Ind. Eng. Chem. Res.$\ast$ 36 (1997) 5410), who model their ethanol / water / cyclohexane column with two sets: Table 3, NRTL fitted to liquid-liquid data at 298.15 K, and Table 4, extended NRTL fitted to p(x,T) data at 333.1 K.}
+\tutreadme{Every set is Choupo's own regression on public measurements, and the case is sealed: every record it reads is under constant/.}
 \tutreadme{One tear, the stream recycle (Wegstein). The dehydrator's reflux ratio, the boil-up and every duty are results.}
-\tutreadme{The two changes against the first version of this case (one column, decanter at 335 K), each taken from the sources below:}
-\tutreadme{1. The decanter is cooled to 25 C. The public set's tie lines were fitted at 25 C only; at 335 K the layers were an extrapolation next to the model's plait point. A subcooled decanter is the textbook practice (table, row 2). 2. The water-rich layer is no longer a product. It goes to the recovery column and what is not water returns, so the process has two outlets only: ethanol and water.}
 \begin{tutgolden}
 \goldrow{stream}{benzeneMakeup}{F}{8.33333333333e-07}
 \goldrow{stream}{benzeneMakeup}{T}{298.15}
@@ -2461,15 +2545,15 @@ THE START IS DECLARED (0/internalStates/) ON PURPOSE: the dehydrator has more th
 \goldrow{stream}{feed}{T}{351}
 \goldrow{kpi}{column28}{B}{0.00130419444444}
 \goldrow{kpi}{column28}{D}{0.000727777777778}
-\goldrow{kpi}{column28}{Q\_condenser\_kW}{-224.664676228}
-\goldrow{kpi}{column28}{Q\_reboiler\_kW}{221.569783746}
-\goldrow{kpi}{column28}{Q\_reboiler\_ownEnvelope\_kW}{221.569783746}
-\goldrow{kpi}{column28}{R}{6.45731911682}
-\goldrow{kpi}{column28}{T\_bottom}{351.391755677}
-\goldrow{kpi}{column28}{T\_top}{337.862569288}
-\goldrow{kpi}{column28}{decanterLLclosure}{5.93969318174e-15}
-\goldrow{kpi}{column28}{decanterLeverResidual}{2.77555756156e-17}
-\goldmore{90}
+\goldrow{kpi}{column28}{Q\_condenser\_kW}{-424.820378548}
+\goldrow{kpi}{column28}{Q\_reboiler\_kW}{421.617247387}
+\goldrow{kpi}{column28}{Q\_reboiler\_ownEnvelope\_kW}{421.617247386}
+\goldrow{kpi}{column28}{R}{13.1548142943}
+\goldrow{kpi}{column28}{T\_bottom}{351.400190269}
+\goldrow{kpi}{column28}{T\_top}{339.16309008}
+\goldrow{kpi}{column28}{decanterLLclosure}{2.27595720048e-15}
+\goldrow{kpi}{column28}{decanterLeverResidual}{3.29597460436e-17}
+\goldmore{94}
 \end{tutgolden}
 
 \clearpage
