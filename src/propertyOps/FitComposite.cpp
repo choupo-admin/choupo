@@ -93,6 +93,7 @@ Description
 #include "core/Units.H"
 #include "thermo/Database.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/RecordResolver.H"
 #include "thermo/ThermoPackageBuilder.H"
 #include "unitOperations/saturation/BubblePoint.H"
 
@@ -423,7 +424,9 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
     std::ofstream logCsv;
     if (dict->found("output") && dict->subDict("output")->found("fit_log"))
     {
-        logCsv.open(dict->subDict("output")->lookupWord("fit_log"));
+        const std::string logFile = dict->subDict("output")->lookupWord("fit_log");
+        records::refuseStandardsWrite("fitComposite", "fit_log", logFile);
+        logCsv.open(logFile);
         logCsv << "iter,chi2,lambda";
         for (const auto& p : paths) logCsv << "," << p;
         logCsv << "\n";
@@ -478,7 +481,7 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
         const scalar chiT = chi2Of(rT);
         if (chiT < chi2)
         {
-            const scalar rel = std::abs(chi2 - chiT) / std::max(chi2, 1.0e-30);
+            const scalar rel = (chi2 - chiT) / chi2;   // chiT < chi2, so chi2 > 0: no floor needed
             val = trial; chi2 = chiT; r_curr = rT; thermo = std::move(thT);
             lambda *= 0.7;
             logIter(iter);
