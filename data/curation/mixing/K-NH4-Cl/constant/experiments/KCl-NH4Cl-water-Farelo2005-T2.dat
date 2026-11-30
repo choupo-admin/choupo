@@ -1,0 +1,101 @@
+/*--------------------------------------------------------------------------*\
+  KCl + NH4Cl + H2O -- saturation fields (solubility of each salt at a fixed level of the other)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, C. Fernandes, A. Avelino, J. Chem. Eng. Data 50 (2005)
+               1470-1477, DOI 10.1021/je050111j, Table 2, p. 1471.
+               Visual polythermal method (Potter & Clynne) for the fields,
+               isothermal method for the invariant points.
+  system       KCl + NH4Cl + H2O
+  units        T in K; every composition in mol per kg of water (molality), as
+               published; the file keeps the published unit.
+  uncertainty  stated by the paper: T +-0.1 K (thermometers +-0.03 K); saturation
+               molality better than +-0.0007 mol/kg (invariant mixtures excluded);
+               invariant compositions +-0.006 (NaCl) and +-0.02 (KCl) mol/kg
+               (stated for Table 7; none is stated for Table 3 itself).
+  columns      see the header line below; `solid` is the crystallisation field
+               (the saturating solid phase, anhydrous); `level` is the fixed
+               co-salt molality of the series (the polythermal section).
+  transcription read twice (text extract and page image), 0 unresolved
+               disagreements; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; the article
+               is the source (publisher notice: ACS sharing guidelines).  Only the
+               numbers are reproduced; no table layout or text.
+  rows         69  (10 of them are the pure-NH4Cl binary, level_molkg 0, 293.4-340.2 K)
+  note         the series m_NH4Cl = 2.8058 and m_KCl = 1.0075 continue across a column break
+               of the printed table; each is one monotone series.
+  held out     (design C570: case-only check; the five invariant points of Table 3 are
+               the held-out evidence.)  Note: the paper is silent on mixed crystals of
+               KCl and NH4Cl; the solid column assumes the pure salts.
+\*--------------------------------------------------------------------------*/
+
+    T_K    m_KCl_molkg  m_NH4Cl_molkg   solid level_salt level_molkg
+  296.8         4.3190         0.9348     KCl      NH4Cl      0.9348
+  300.6         4.3804         0.9348     KCl      NH4Cl      0.9348
+  304.7         4.5432         0.9348     KCl      NH4Cl      0.9348
+  310.4         4.7676         0.9348     KCl      NH4Cl      0.9348
+  318.2         5.0708         0.9348     KCl      NH4Cl      0.9348
+  324.5         5.3188         0.9348     KCl      NH4Cl      0.9348
+  326.0         5.3763         0.9348     KCl      NH4Cl      0.9348
+  328.6         5.4689         0.9348     KCl      NH4Cl      0.9348
+  298.5         3.8419         1.8704     KCl      NH4Cl      1.8704
+  304.4         4.0586         1.8704     KCl      NH4Cl      1.8704
+  317.3         4.5711         1.8704     KCl      NH4Cl      1.8704
+  328.2         4.9869         1.8704     KCl      NH4Cl      1.8704
+  335.1         5.2466         1.8704     KCl      NH4Cl      1.8704
+  297.4         3.4264         2.8058     KCl      NH4Cl      2.8058
+  300.6         3.5405         2.8058     KCl      NH4Cl      2.8058
+  305.7         3.6975         2.8058     KCl      NH4Cl      2.8058
+  311.4         3.9010         2.8058     KCl      NH4Cl      2.8058
+  317.8         4.1483         2.8058     KCl      NH4Cl      2.8058
+  326.6         4.4936         2.8058     KCl      NH4Cl      2.8058
+  333.5         4.7589         2.8058     KCl      NH4Cl      2.8058
+  298.4         2.6741         4.6749     KCl      NH4Cl      4.6749
+  303.4         2.8415         4.6749     KCl      NH4Cl      4.6749
+  311.1         3.0975         4.6749     KCl      NH4Cl      4.6749
+  313.6         3.2290         4.6749     KCl      NH4Cl      4.6749
+  325.4         3.6304         4.6749     KCl      NH4Cl      4.6749
+  334.0         3.9291         4.6749     KCl      NH4Cl      4.6749
+  304.6         2.3228         6.0744     KCl      NH4Cl      6.0744
+  310.2         2.5174         6.0744     KCl      NH4Cl      6.0744
+  314.1         2.6793         6.0744     KCl      NH4Cl      6.0744
+  320.0         2.8573         6.0744     KCl      NH4Cl      6.0744
+  324.5         3.0849         6.0744     KCl      NH4Cl      6.0744
+  328.2         3.1766         6.0744     KCl      NH4Cl      6.0744
+  334.9         3.4402         6.0744     KCl      NH4Cl      6.0744
+  293.4         0.0000         6.9892   NH4Cl        KCl      0.0000
+  297.8         0.0000         7.3294   NH4Cl        KCl      0.0000
+  303.2         0.0000         7.7347   NH4Cl        KCl      0.0000
+  307.6         0.0000         8.0965   NH4Cl        KCl      0.0000
+  313.3         0.0000         8.5132   NH4Cl        KCl      0.0000
+  318.8         0.0000         8.9720   NH4Cl        KCl      0.0000
+  323.7         0.0000         9.4391   NH4Cl        KCl      0.0000
+  329.1         0.0000         9.8405   NH4Cl        KCl      0.0000
+  333.4         0.0000        10.2266   NH4Cl        KCl      0.0000
+  340.2         0.0000        10.7710   NH4Cl        KCl      0.0000
+  296.5         0.5365         6.8582   NH4Cl        KCl      0.5365
+  301.9         0.5365         7.2840   NH4Cl        KCl      0.5365
+  307.0         0.5365         7.6556   NH4Cl        KCl      0.5365
+  317.8         0.5365         8.5390   NH4Cl        KCl      0.5365
+  322.6         0.5365         8.9346   NH4Cl        KCl      0.5365
+  323.9         0.5365         9.0537   NH4Cl        KCl      0.5365
+  331.9         0.5365         9.7370   NH4Cl        KCl      0.5365
+  297.7         1.0075         6.5678   NH4Cl        KCl      1.0075
+  302.5         1.0075         7.0475   NH4Cl        KCl      1.0075
+  309.8         1.0075         7.6012   NH4Cl        KCl      1.0075
+  320.0         1.0075         8.4156   NH4Cl        KCl      1.0075
+  325.0         1.0075         8.8645   NH4Cl        KCl      1.0075
+  332.2         1.0075         9.4698   NH4Cl        KCl      1.0075
+  298.8         1.3427         6.5895   NH4Cl        KCl      1.3427
+  303.4         1.3427         6.9349   NH4Cl        KCl      1.3427
+  310.9         1.3427         7.4937   NH4Cl        KCl      1.3427
+  315.4         1.3427         7.7777   NH4Cl        KCl      1.3427
+  320.7         1.3427         8.2842   NH4Cl        KCl      1.3427
+  328.4         1.3427         8.9215   NH4Cl        KCl      1.3427
+  332.3         1.3427         9.2733   NH4Cl        KCl      1.3427
+  301.7         2.1440         6.1913   NH4Cl        KCl      2.1440
+  306.6         2.1440         6.5592   NH4Cl        KCl      2.1440
+  314.9         2.1440         7.2697   NH4Cl        KCl      2.1440
+  318.0         2.1440         7.4995   NH4Cl        KCl      2.1440
+  324.2         2.1440         8.0202   NH4Cl        KCl      2.1440
+  331.5         2.1440         8.7580   NH4Cl        KCl      2.1440
