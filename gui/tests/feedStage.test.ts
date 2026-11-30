@@ -66,7 +66,8 @@ describe("the recorded run is one run of the shipped case's procedure", () => {
   it("holds the four sweeps and the engine commit that wrote them", () => {
     expect(SWEEP_IDS).toEqual(["A", "B", "C", "D"]);
     for (const id of SWEEP_IDS) expect(feedCurve(id).length, id).toBeGreaterThanOrEqual(sweepRecord(id).N - 4);
-    expect(typeof RECORD.engine).toBe("string");
+    expect(typeof RECORD.engine.treeCommit).toBe("string");
+    expect(RECORD.engine.version).toBe("Choupo-dev");
   });
   for (const id of SWEEP_IDS) {
     const rec = sweepRecord(id);

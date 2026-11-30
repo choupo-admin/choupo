@@ -63,7 +63,8 @@ export interface SweepRecord {
 }
 
 export interface FeedRecorded {
-  engine: string | null;
+  /** The version the binary printed and the git commit of the tree the recorder ran in. */
+  engine: { version: string | null; treeCommit: string | null };
   sweeps: Record<SweepId, SweepRecord>;
 }
 

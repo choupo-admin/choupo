@@ -38,7 +38,7 @@ import csv
 import importlib.util
 import json
 import os
-import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -124,7 +124,17 @@ def kirkbride(entry, tmp):
     return {"atNF": best["NF"], "atR": best["R"], "refluxFactor": rf,
             "R_min": k["R_min"], "N_gilliland": k["N_theoretical"],
             "feed_stage": k.get("feed_stage"), "alpha": k["alpha_LK_HK"],
-            "engine": res.get("citation", {}).get("commit")}
+            "engine": res.get("citation", {}).get("engineVersion")}
+
+
+def tree_commit():
+    """The git commit of the tree this script ran in (the binary is built from the same tree;
+    it prints `Choupo-dev` and records no commit of its own)."""
+    try:
+        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short=10", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def main():
@@ -146,7 +156,7 @@ def main():
             print("sweep", key, SWEEPS[key]["label"], flush=True)
             entry = run_sweep(key, tmp)
             entry["kirkbride"] = kirkbride(entry, tmp)
-            rec["engine"] = entry["kirkbride"].pop("engine")
+            rec["engine"] = {"version": entry["kirkbride"].pop("engine"), "treeCommit": tree_commit()}
             rec["sweeps"][key] = entry
     with open(OUT, "w") as fh:
         json.dump(rec, fh, indent=1)
