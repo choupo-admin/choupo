@@ -445,6 +445,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "feed-stage",
+          "label": "Feed",
+          "why": "Which stage the feed goes on, and what the wrong stage costs in steam.",
+          "href": "/app/?workspace=methods&tool=feed-stage"
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "label": "Diagnose",
           "why": "Whether equilibrium stages with one efficiency are enough.",
@@ -453,8 +459,8 @@
       ]
     }
   ],
-  "liveTools": 112,
-  "registryTools": 112,
+  "liveTools": 113,
+  "registryTools": 113,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -1094,6 +1100,19 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=column-design"
+    },
+    {
+      "id": "feed-stage",
+      "label": "Where to feed (feed stage)",
+      "blurb": "Where the feed goes, and what the wrong stage costs in steam.",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "The feed stage of a column with a fixed number of stages and a fixed specification: the U of reboiler duty against the feed stage, with its flat floor and steep walls; why a misplaced feed costs steam (the feed is mixed into a liquid of another composition and leaves a pinched block of stages); Kirkbride's estimate set against the rigorous optimum, right on a nearly ideal mixture and far off on a non-ideal one; and how the optimum moves with the specification, the mixture and the stage count.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "href": "/app/?workspace=methods&tool=feed-stage"
     },
     {
       "id": "levenspiel",

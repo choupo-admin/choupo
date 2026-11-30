@@ -87,6 +87,7 @@ export type MethodToolId =
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
   | "column-design"
+  | "feed-stage"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
@@ -356,6 +357,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
       { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
       { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
+      { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
     ],
   },
@@ -1555,6 +1557,27 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "asymptotes; the cost optimum of stages against energy and how the "
       + "price of heat moves it; and the shortcut set beside the rigorous "
       + "result, agreeing on the ideal mixture and parting near the azeotrope.",
+  },
+  //  "Where to feed" (C560, slice A): the feed stage of a column with N stages
+  //  and a fixed specification.  Four cards: the U of reboiler duty against
+  //  feed stage (a RECORDED engine sweep, a designSpec per stage), why a
+  //  misplaced feed costs steam (the engine's stage profile), Kirkbride's
+  //  estimate against the rigorous optimum, and how the optimum moves.
+  //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
+  //  bin/curate/c560_feed_stage_table.py.
+  {
+    id: "feed-stage", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
+    label: "Where to feed (feed stage)",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:feed-stage",
+    teaches: "The feed stage of a column with a fixed number of stages and a fixed "
+      + "specification: the U of reboiler duty against the feed stage, with its flat "
+      + "floor and steep walls; why a misplaced feed costs steam (the feed is mixed "
+      + "into a liquid of another composition and leaves a pinched block of stages); "
+      + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
+      + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
+      + "with the specification, the mixture and the stage count.",
   },
   {
     id: "levenspiel", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
