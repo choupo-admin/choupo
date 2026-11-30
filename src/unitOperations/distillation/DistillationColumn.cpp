@@ -7455,7 +7455,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         std::vector<scalar> Vs = V, Ls = L;
         Vs[N-1] = 0.0;                     // the reboiler is not a tray
-        hydraulicsPass(operDict, dict->name(), thermo, P, T, x, yAll, Vs, Ls, NF, verbosity);
+        //  C574: the split stages hand their two liquids to the rating pass.
+        TrayHydraulics::TwoLiquids two;
+        const bool haveSplit = splitCtx.in.size() == N;
+        if (haveSplit)
+        {
+            two.in = splitCtx.in;  two.xI = splitCtx.xI;  two.xII = splitCtx.xII;
+            two.beta = splitCtx.beta;
+        }
+        hydraulicsPass(operDict, dict->name(), thermo, P, T, x, yAll, Vs, Ls, NF, verbosity,
+                       haveSplit ? &two : nullptr);
     }
 
     return res.converged ? 0 : 1;
@@ -7471,14 +7480,23 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
                                         const std::vector<scalar>&  V,
                                         const std::vector<scalar>&  L,
                                         std::size_t                 feedStage,
-                                        int                         verbosity)
+                                        int                         verbosity,
+                                        const TrayHydraulics::TwoLiquids* split)
 {
     if (!operDict->found("hydraulics")) return;
 
     const auto geo = TrayHydraulics::readGeometry(operDict->subDict("hydraulics"));
     const auto res =
-        TrayHydraulics::evaluate(thermo, P, T, x, y, V, L, geo, feedStage);
+        TrayHydraulics::evaluate(thermo, P, T, x, y, V, L, geo, feedStage, split);
     if (res.stages.empty()) return;
+    //  C574: say which trays were priced as two liquid layers (never silent).
+    if (res.twoLiquidTrays > 0 && verbosity >= 1)
+        std::cout << "  [hydraulics] " << unitName << ": " << res.twoLiquidTrays
+                  << " tray(s) hold two liquids (stages " << res.twoLiquidFirst
+                  << " to " << res.twoLiquidLast << "); each layer's density and"
+                     " surface tension is priced at its own composition -- the tray"
+                     " reads the layers' total mass over total volume and the LOWER"
+                     " surface tension (Theory Guide sec:transport-gammagamma).\n";
 
     TrayHydraulics::report(res, geo, verbosity);
 

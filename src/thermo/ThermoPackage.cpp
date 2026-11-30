@@ -412,7 +412,8 @@ void ThermoPackage::assembleTwoPhase(const std::vector<std::string>& namesIn,
 
 void ThermoPackage::assembleNamedPhases(const std::vector<std::string>& namesIn,
                                         const std::vector<DictPtr>& phaseConfigs,
-                                        const Database& db)
+                                        const Database& db,
+                                        const DictPtr& transportDict)
 {
     // v2-NATIVE named-phase assembly (gammaGamma LLE/VLLE): the invariants of
     // the flat `phases (...)` reader path, built from config dicts directly.
@@ -456,6 +457,7 @@ void ThermoPackage::assembleNamedPhases(const std::vector<std::string>& namesIn,
 
     auditFindings_ = collectAuditFindings(components_, activity_.get(), eos_.get());
     auditPackage(components_, activity_.get(), eos_.get());
+    if (transportDict) readTransportBlock(transportDict);   // C574: same reader as assembleTwoPhase
     pureFluid_.clear();
 }
 

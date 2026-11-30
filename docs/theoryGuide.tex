@@ -2932,6 +2932,50 @@ a pipe and a property operation select the variant \code{vogelLaw}, a second
 operation prices the same liquid on the system.
 
 % ---------------------------------------------------------------------
+\subsection{Transport on two liquids (\code{gammaGamma})}\label{sec:transport-gammagamma}
+
+The \code{transport} block is read on formulation \code{gammaGamma} exactly
+as on \code{gammaPhi}: the same phase-structured grammar, the same mapping
+(\file{src/thermo/ThermoPackageBuilder.cpp}, \code{v2TransportDict}), the
+same reader in the package (\code{ThermoPackage::assembleNamedPhases} calls
+the \code{readTransportBlock} that \code{assembleTwoPhase} calls), and the
+same door for every liquid value a unit takes
+(\code{liquidProperty::evaluate}), which prints each property's source in
+the run.  A \code{gammaGamma} system without a \code{transport} block is
+assembled as before, to the bit.
+
+What is particular to two liquids is the \emph{composition} a property is
+asked at.  A mixing rule is a function of one composition, and the overall
+composition of a stage that holds two liquids lies inside the miscibility
+gap: no liquid has it.  The consumer therefore prices \emph{each layer at
+its own composition} $x^{\mathrm{I}}$, $x^{\mathrm{II}}$ and combines the
+two by a rule it states.  The sieve-tray rating
+(\file{src/unitOperations/distillation/TrayHydraulics.cpp}) is the first
+consumer.  With $\beta$ the mole fraction of the stage liquid that is
+liquid~II and $M^{k}=\sum_i x^{k}_i M_i$,
+\begin{equation}
+\rho_L \;=\; \frac{(1-\beta)\,M^{\mathrm{I}} + \beta\,M^{\mathrm{II}}}
+                  {(1-\beta)\,M^{\mathrm{I}}/\rho^{\mathrm{I}}
+                   + \beta\,M^{\mathrm{II}}/\rho^{\mathrm{II}}},
+\qquad
+\sigma \;=\; \min\!\left(\sigma^{\mathrm{I}},\,\sigma^{\mathrm{II}}\right).
+\label{eq:transport-gammagamma-tray}
+\end{equation}
+The density is the layers' total mass over their total volume (volumes
+additive \emph{between} the layers; within a layer the package's own mixing
+rule applies).  The surface tension is a \emph{convention on the safe side},
+not a measured two-liquid tray: in Fair's correlation the capacity scales as
+$(\sigma/0.020)^{0.2}$, so the lower value gives the lower flooding
+velocity.  The run names the stages priced this way.
+
+\emph{Validity.}  The split stages are those of the rigorous column
+(\code{model fullMESH}, \code{liquidPhases two}); a stage with one liquid is
+priced at its composition, as it always was.  The two-layer rule assumes
+both layers travel with the tray liquid in the proportion $\beta$ the
+equilibrium gives; no correlation here describes how two immiscible liquids
+share a weir or a downcomer, and none is anchored on a measured tray.
+Witness: \code{column28\_young\_benzene\_dehydration}.
+
 \section{Several named laws in a record, chosen once per constituent}\label{sec:record-laws}
 
 A component record holds the laws of its pure-component properties: the

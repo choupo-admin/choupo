@@ -38,6 +38,14 @@
 
   THE START IS DECLARED (0/internalStates/) ON PURPOSE: the dehydrator has
   more than one steady state for the same specifications (README.md).
+
+  DESIGN (system/postDict, the `hydraulics {}` blocks below): both columns are
+  rated as sieve-tray towers, section by section (diameter, areas, flooding,
+  downcomer backup, weir crest, weeping, pressure drop), with condensers,
+  reboilers and the recovery column's reflux drum; the decanter vessel is not
+  sizeable yet and the run says so.  The surface tension the rating needs is
+  the `transport {}` block of constant/thermoPhysPropDict, read on
+  `formulation gammaGamma` (README.md, "Design").
 \*---------------------------------------------------------------------------*/
 
 units
@@ -68,6 +76,22 @@ units
                 reflux  organic;     // the whole benzene-rich layer returns; R is a result
                 thermo  decanter25C; // the decanter's own set: fitted to the 25 C tie lines
             }
+
+            //  Sieve trays, rated after the solve (the column17 geometry; the
+            //  diameter of each section is a RESULT at 80 % of flooding).
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50;     // m
+                weirHeight             0.050;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                orificeCoefficient     0.84;     // C_o -- read off the Liebson chart
+                floodFraction          0.80;     // design target
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+            }
         }
 
         compositionTol   1e-7;
@@ -88,6 +112,22 @@ units
             distillateRate 1.353 kmol/h;
             P              1.01325 bar;
             liquidPhases   two;
+
+            //  Sieve trays, rated after the solve (the column17 geometry; the
+            //  diameter of each section is a RESULT at 80 % of flooding).
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50;     // m
+                weirHeight             0.050;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                orificeCoefficient     0.84;     // C_o -- read off the Liebson chart
+                floodFraction          0.80;     // design target
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+            }
         }
     }
 );

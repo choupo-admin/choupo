@@ -857,6 +857,17 @@ Pick by need:
 When a unit op needs a transport property the system doesn't supply, the
 solver throws a clear error naming the missing slot.
 
+**Which formulations read `transport {}`:** `gammaPhi`, `diluteSolution` and
+`gammaGamma` (C574).  `phiPhi` and `electrolyteGammaPhi` refuse the block by
+name ("not wired natively").  On `gammaGamma` a consumer prices EACH liquid
+layer at its own composition: the sieve-tray rating of a `fullMESH` column
+with `liquidPhases two` reads, on a stage that holds two liquids, the layers'
+total mass over total volume as the density and the LOWER of the two surface
+tensions (a convention on the safe side, not a measured two-liquid tray), and
+the run names those stages.  `pureFluids {}` stays `gammaPhi` only.  Theory
+Guide `sec:transport-gammagamma`; witness
+`steady/distillation/column28_young_benzene_dehydration`.
+
 ### The ions' D0 temperature rule is a declared choice (C435 (4))
 
 An ion's infinite-dilution D0 (species record, 25 C) is taken to the run's T by Stokes-Einstein,

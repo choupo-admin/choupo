@@ -83,6 +83,21 @@ equilibrium
     }
 }
 
+//  THE TRAY RATING'S SURFACE TENSION (system/flowsheetDict `hydraulics {}`):
+//  Brock & Bird's corresponding-states estimate per component, mixed by mole
+//  fraction.  On a stage that holds two liquids each layer is priced at its
+//  own composition and the tray reads the lower value (Theory Guide
+//  sec:transport-gammagamma).  An estimate: the Brock-Bird form is built for
+//  non-polar liquids and is not checked here against measured ethanol or
+//  water surface tensions.
+transport
+{
+    interface
+    {
+        surfaceTension { model BrockBird; }
+    }
+}
+
 //  THE DECANTER'S OWN SET (system/flowsheetDict: `condenser { thermo decanter25C; }`).
 variants
 {

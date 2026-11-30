@@ -147,6 +147,70 @@ pp. 13-34 to 13-36; **BH** Bancroft & Hubard, *J. Am. Chem. Soc.* **64** (1942)
 | 11 | steady states | several for the same specifications (SHR p. 347; Perry Ex. 13-10) | the interiors are declared | see Limits |
 | 12 | two liquids on the trays | avoided (SHR p. 344) | none | met at this draw; not at the draws that halve the boil-up of the old feed (Limits) |
 
+## Design
+
+A first equipment design of both columns, written by the run
+(`system/postDict`, the `hydraulics {}` blocks of `system/flowsheetDict`;
+sheets under `design/`).  Sieve trays with the geometry of `column17`
+(spacing 0.50 m, weir 50 mm, 5 mm holes at 10 % of the active area, one
+downcomer of 12 % of the tower, weir 0.77 D); the diameter of each section is
+a RESULT, the smallest at which no tray passes 80 % of its flooding velocity.
+Nothing below was tuned.
+
+| | dehydrator, rectifying | dehydrator, stripping | recovery, rectifying | recovery, stripping | correlation and source |
+|---|---|---|---|---|---|
+| trays (stages) | 7 (1-7) | 32 (8-39) | 3 (1-3) | 5 (4-8) | a stage with vapour traffic; the reboiler is not a tray |
+| required diameter, m | 0.420 | 0.426 | 0.151 | 0.145 | u = 0.80 u_flood on the net area; u_flood = C_SB (sigma/20)^0.2 sqrt((rho_L - rho_V)/rho_V), Souders & Brown (1934) with Fair's capacity parameter (1961) in the fit of Lygeros & Magoulas (1986) |
+| tower built at, m | 0.426 | 0.426 | 0.151 | 0.151 | straight at the wider section (the two differ by 1.3 % and 4.0 %) |
+| tower area, m2 | 0.1423 | 0.1423 | 0.0178 | 0.0178 | pi D^2 / 4 |
+| downcomer area (each), m2 | 0.0171 | 0.0171 | 0.0021 | 0.0021 | 12 % of the tower (declared) |
+| net / active / hole area, m2 | 0.1252 / 0.1082 / 0.0108 | same | 0.0157 / 0.0135 / 0.0014 | same | tower less one / two downcomers; holes 10 % of active (declared) |
+| worst tray, % of flood | 78.0 | 80.0 (stage 29) | 80.0 (stage 1) | 73.8 | as the diameter row |
+| downcomer backup, mm (limit 275) | 184.1 | 188.6 | 186.0 | 176.4 | h_b = (h_w + h_ow) + h_t + h_dc, limit 0.5 (spacing + weir); Sinnott, Chemical Engineering Design |
+| weir crest, mm | 9.0 - 9.2 | 9.0 - 10.7 | 2.8 - 3.0 | 2.5 - 4.3 | Francis, h_ow = 750 (L_w / (rho_L l_w))^(2/3), as Sinnott prints it |
+| hole velocity over weep point (lowest) | 1.66 | 1.50 | 1.92 | 1.45 | u_h,min = (K2 - 0.90 (25.4 - d_h)) / sqrt(rho_V), K2 = 30.7 declared from the weep chart (Sinnott); none weeps |
+| pressure drop per tray, Pa | 887 - 981 | 782 - 980 | 913 - 987 | 836 - 920 | h_t = h_d + h_w + h_ow + h_r, h_d = 51 (u_h / C_o)^2 rho_V / rho_L, C_o = 0.84 declared (Liebson, Kelley & Bullington 1957), h_r = 12.5e3 / rho_L (Sinnott) |
+
+Column pressure drop: 37.2 kPa (dehydrator), 7.3 kPa (recovery).  The stage
+equations stay at the declared 1.01325 bar: the rating is a pass after the
+solve, and a 37 kPa drop over 39 trays is not small beside 1 atm (by hand,
+Clausius-Clapeyron on ethanol: the bottom would boil about 8 K hotter); the column is not re-solved on it.
+
+| item | size | basis and source |
+|---|---|---|
+| dehydrator shell | D 0.426 m, H 21.7 m, 3.09 m3, wall 3.3 mm, 753 kg | (nTrays - 1) x spacing + 1.2 m disengagement + 1.5 m sump (engine defaults, announced); ASME thin wall at 2 bar |
+| dehydrator condenser (cooling to 25 C) | 29.9 m2 | A = Q / (U LMTD), Q = 224.5 kW the column's own; U = 500 W/m2/K and LMTD = 15 K DECLARED, a first estimate |
+| dehydrator reboiler | 13.9 m2 | Q = 222.1 kW; U = 800, LMTD = 20 K declared |
+| decanter vessel | NOT SIZED | the run says so by name: a liquid-liquid settler is not sizeable yet (backlog C571) |
+| recovery shell | D 0.151 m, H 6.2 m, 0.110 m3, wall 3.1 mm, 72 kg | as the dehydrator's |
+| recovery condenser | 2.48 m2 | Q = 37.2 kW; U = 500, LMTD = 30 K declared |
+| recovery reboiler | 2.50 m2 | Q = 40.0 kW; U = 800, LMTD = 20 K declared |
+| recovery reflux drum | 0.0177 m3 (D 0.196 m, H 0.587 m) | condensate 5.88e-5 m3/s x 300 s declared residence time, L/D = 3 |
+
+What a designer would say of these numbers, as they came out:
+
+* **Both towers are too narrow for trays.**  0.43 m and 0.15 m: a usual
+  heuristic keeps trays for towers above about 0.6 m (the engine does not
+  check it); at this throughput (5.3 kmol/h of
+  feed) the columns would be packed.  The table is the tray rating of the
+  flowsheet as specified, not a recommendation to build it.
+* **The recovery column's weir crest is 2.5-4.3 mm**, under the 6-10 mm usually
+  asked for an even flow over the weir (a heuristic the engine does not
+  check).
+* **Three recovery trays have F_LV below 0.03**, where the fit of Fair's
+  chart bends the wrong way; the run says so, and those flood numbers are to
+  be read off the chart.
+* **Surface tension** is Brock & Bird per component with the Butler mixing
+  rule on the case's own NRTL (the default); the Brock-Bird form is for
+  non-polar liquids and is not checked here against measured ethanol or
+  water values.  It enters as (sigma/20)^0.2.
+* **No tray liquid splits in this solution**, so every tray is priced at its
+  one liquid's composition.  Where a stage does hold two liquids, each layer
+  is priced at its own composition (Theory Guide `sec:transport-gammagamma`);
+  that path is not exercised by this case.
+* The costs the run prints for the recovery column's items are EXTRAPOLATED
+  below the correlations' ranges (the run flags each).
+
 ## Limits, said plainly
 
 * **The draw and the recovery distillate are free specifications, and V/B

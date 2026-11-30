@@ -2232,12 +2232,15 @@ bool ThermoPackageBuilder::v2NativeFormulation(const DictPtr& v2)
         if (v2->found("phases")) return false;
         return eq->subDict("liquid")->found("activityModel");
     }
-    // diluteSolution carries the transport wiring (C48, 2026-10-07) but no
-    // pureFluids; the other formulations carry neither yet -- a system
-    // declaring them lands on the dispatch's named refusal.
+    // diluteSolution carries the transport wiring (C48, 2026-10-07) and
+    // gammaGamma since C574 (each named liquid priced at its own
+    // composition by the caller, through liquidProperty::evaluate); neither
+    // carries pureFluids, and the other formulations carry neither yet -- a
+    // system declaring them lands on the dispatch's named refusal.
     if (v2->found("pureFluids"))
         return false;
-    if (v2->found("transport") && form != "diluteSolution")
+    if (v2->found("transport") && form != "diluteSolution"
+        && form != "gammaGamma")
         return false;
     if (form == "phiPhi") return true;
     if (form == "gammaGamma") return true;   // both pair forms wired natively
@@ -2761,9 +2764,15 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                 std::cout << "[v2 native] equilibrium gammaGamma, UNIFORM "
                              "phases list: " << phaseNames
                           << " -- ONE Gibbs surface per phase (C3 grammar).\n";
+            //  Transport rides the same mapping as gammaPhi's (C574).
+            DictPtr transportDictU = v2TransportDict(v2);
+            if (transportDictU && thermoAnnounce())
+                std::cout << "[v2 native] gammaGamma: per-property transport"
+                             " (T13); each liquid phase is priced at its own"
+                             " composition.\n";
             ThermoPackage out;
             out.assembleNamedPhases(v2->lookupWordList("components"),
-                                    phaseConfigs, db);
+                                    phaseConfigs, db, transportDictU);
             return out;
         }
         for (const auto& ph : eq->lookupDictList("liquidPhases"))
@@ -2812,9 +2821,16 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                       << " -- ONE Gibbs surface per phase, split by direct"
                          " minimisation.  Assembled NATIVELY from the v2"
                          " grammar (no translated intermediate).\n";
+        //  Transport rides the same mapping as gammaPhi's (C574); absent,
+        //  the call is the one this branch always made.
+        DictPtr transportDict = v2TransportDict(v2);
+        if (transportDict && thermoAnnounce())
+            std::cout << "[v2 native] gammaGamma: per-property transport"
+                         " (T13); each liquid phase is priced at its own"
+                         " composition.\n";
         ThermoPackage out;
         out.assembleNamedPhases(v2->lookupWordList("components"),
-                                phaseConfigs, db);
+                                phaseConfigs, db, transportDict);
         return out;
     }
 

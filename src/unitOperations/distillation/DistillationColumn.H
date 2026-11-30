@@ -94,6 +94,7 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
 #include "PackingRecord.H"
+#include "TrayHydraulics.H"
 #include "ColumnDecanter.H"
 
 #include <map>
@@ -266,7 +267,8 @@ private:
                         const std::vector<scalar>&  V,
                         const std::vector<scalar>&  L,
                         std::size_t                 feedStage,
-                        int                         verbosity);
+                        int                         verbosity,
+                        const TrayHydraulics::TwoLiquids* split = nullptr);
 
     inline static const std::string type_ = "distillationColumn";
     //  NO WARM START LIVES HERE, and the attempt is recorded rather than

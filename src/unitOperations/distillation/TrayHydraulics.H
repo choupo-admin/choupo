@@ -236,6 +236,9 @@ public:
         //  components that have a liquid surface at the tray's T).
         std::string surfaceTensionDropped;
         scalar      surfaceTensionDroppedMax = 0.0;
+        //  C574: trays whose liquid was priced as two layers, each at its own
+        //  composition (first and last stage number, 1-based; 0 = none).
+        std::size_t twoLiquidTrays = 0, twoLiquidFirst = 0, twoLiquidLast = 0;
     };
 
     //  A liquid density as the hydraulics ask for it (see the header): the
@@ -280,6 +283,28 @@ public:
     //  diameters are then left at zero rather than guessed from where the
     //  traffic happens to step, which would be reading a declaration out of a
     //  profile.
+    //  THE TWO LIQUIDS OF A SPLIT STAGE (C574).  A stage that holds two
+    //  liquids (fullMESH / simultaneous, `liquidPhases two`) has no single
+    //  liquid whose properties the package could price at the OVERALL
+    //  composition: that composition lies inside the miscibility gap.  Each
+    //  liquid is priced at ITS OWN composition, through the same door, and
+    //  the tray reads
+    //      rho_L  = total mass / total volume of the two layers
+    //               (volumes additive between the layers),
+    //      sigma  = the LOWER of the two surface tensions (the liquid that
+    //               foams first sets the Fair capacity: sigma enters as
+    //               (sigma/0.020)^0.2, so the lower value is the lower
+    //               flooding velocity -- a convention on the safe side,
+    //               not a measured two-liquid tray).
+    //  `in[j]` false (or the pointer null): the stage is priced at x[j], as
+    //  it always was.
+    struct TwoLiquids
+    {
+        std::vector<char>    in;
+        std::vector<sVector> xI, xII;
+        std::vector<scalar>  beta;     // mole fraction of the liquid that is liquid II
+    };
+
     static Result evaluate(const ThermoPackage&         thermo,
                            scalar                       P,
                            const std::vector<scalar>&   T,
@@ -288,7 +313,8 @@ public:
                            const std::vector<scalar>&   V,
                            const std::vector<scalar>&   L,
                            const Geometry&              geo,
-                           std::size_t                  feedStage);
+                           std::size_t                  feedStage,
+                           const TwoLiquids*            split = nullptr);
 
     static void report(const Result& r, const Geometry& geo, int verbosity);
 };

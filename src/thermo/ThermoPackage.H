@@ -159,7 +159,8 @@ public:
     // activity_/eos_ pointers come from the first liquid/vapour; audits run.
     void assembleNamedPhases(const std::vector<std::string>& names,
                              const std::vector<DictPtr>& phaseConfigs,
-                             const Database& db);
+                             const Database& db,
+                             const DictPtr& transportDict = nullptr);
 
     // The dissolution wiring (Henry solvent + solutes): validates every
     // declared
