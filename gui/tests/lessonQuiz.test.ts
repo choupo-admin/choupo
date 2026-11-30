@@ -269,6 +269,8 @@ import { RCM_QUIZ, RCM_STEPS } from "../src/ui/methods/residueCurvesLesson.js";
 import { ResidueCurvesTool } from "../src/ui/methods/ResidueCurvesTool.js";
 import { COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS } from "../src/ui/methods/columnDesignLesson.js";
 import { ColumnDesignTool } from "../src/ui/methods/ColumnDesignTool.js";
+import { FEED_STAGE_QUIZ, FEED_STAGE_STEPS } from "../src/ui/methods/feedStageLesson.js";
+import { FeedStageTool } from "../src/ui/methods/FeedStageTool.js";
 import { SCREEN_QUIZ, SCREEN_SECTIONS } from "../src/ui/methods/routeScreeningLesson.js";
 import { RouteScreeningTool } from "../src/ui/methods/RouteScreeningTool.js";
 import { RULES_OF_THUMB_QUIZ, RULES_OF_THUMB_STEPS } from "../src/ui/methods/rulesOfThumbQuiz.js";
@@ -684,6 +686,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: COLUMN_DESIGN_QUIZ, quizName: "COLUMN_DESIGN_QUIZ",
     lesson: COLUMN_DESIGN_STEPS, lessonName: "COLUMN_DESIGN_STEPS",
     file: "src/ui/methods/ColumnDesignTool.tsx", tool: ColumnDesignTool,
+  },
+  "feed-stage": {
+    quiz: FEED_STAGE_QUIZ, quizName: "FEED_STAGE_QUIZ",
+    lesson: FEED_STAGE_STEPS, lessonName: "FEED_STAGE_STEPS",
+    file: "src/ui/methods/FeedStageTool.tsx", tool: FeedStageTool,
   },
   "route-screening": {
     quiz: SCREEN_QUIZ, quizName: "SCREEN_QUIZ", lesson: SCREEN_SECTIONS, lessonName: "SCREEN_SECTIONS",

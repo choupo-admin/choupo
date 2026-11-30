@@ -480,6 +480,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
+  "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that
   //  derives the profile; `seed default;` has no derivation of its own, and what

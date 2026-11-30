@@ -4149,6 +4149,19 @@
           }
         }
       ]
+    },
+    "feed-stage": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Section 9.1 'Fenske-Underwood-Gilliland (FUG) Method': the shortcut chain whose last step, Kirkbride's feed-stage estimate, this page sets against the rigorous optimum.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }
