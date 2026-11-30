@@ -1183,6 +1183,9 @@
   "HeldPhase": [
    "src/core/ResultRecords.H"
   ],
+  "HelmholtzDensity": [
+   "src/thermo/equationOfState/PCSAFT.H"
+  ],
   "HelmholtzPureFluid": [
    "src/thermo/equationOfState/ReferencePureFluid.H"
   ],
@@ -11701,6 +11704,7 @@
    "src/core/Identifiers.H",
    "src/core/Origin.H",
    "src/core/Types.H",
+   "src/solver/LU.H",
    "src/thermo/Component.H",
    "src/thermo/RecordLaws.H",
    "src/thermo/equationOfState/EquationOfState.H",
@@ -23563,7 +23567,8 @@
    "src/propertyOps/DataReconciliation.cpp",
    "src/solver/BlockTridiagonal.cpp",
    "src/solver/LU.cpp",
-   "src/solver/NewtonND.cpp"
+   "src/solver/NewtonND.cpp",
+   "src/thermo/equationOfState/PCSAFT.cpp"
   ],
   "src/solver/MADS.H": [
    "src/outerDriver/OptimizationDriver.cpp",
