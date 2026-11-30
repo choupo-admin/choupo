@@ -72,6 +72,7 @@ import { IconAlertTriangle, IconExternalLink, IconInfoCircle, IconX } from "@tab
 
 import { popOutFileHtml } from "./filePopOut.js";
 import { findRunStream, popOutSingleStream } from "./streamPopOut.js";
+import { DecanterDetails } from "./DecanterDetails.js";
 import { HeatExchangerDatasheet } from "./HeatExchangerDatasheet.js";
 import { CompressorDatasheet } from "./CompressorDatasheet.js";
 import { findKernDesign } from "../case/hxDatasheet.js";
@@ -210,9 +211,15 @@ function ProcessPanel() {
   const propsDict = useStore((s) => s.caseFiles.propsDict);
   const caseFiles = useStore((s) => s.caseFiles);
   const runKpis = useStore((s) => s.runResult?.kpis);
+  const prefs = useStore((s) => s.displayPrefs);
 
   const content = useMemo(() => {
     if (!selectedId) return null;
+    if (selectedId.startsWith("duty:") && selectedId.endsWith(":decanter") && flowsheet) {
+      const name = selectedId.slice(5, -":decanter".length);
+      const u = ((flowsheet["units"] ?? []) as JsonDict[]).find((x) => x["name"] === name) as UnitSpec | undefined;
+      if (u) return <DecanterDetails unit={u} kpis={runKpis?.[name]} tUnit={prefs.temperature} />;
+    }
     if (selectedId.startsWith("unit:") && flowsheet) {
       const name = selectedId.slice(5);
       const units = (flowsheet["units"] ?? []) as JsonDict[];
@@ -301,7 +308,7 @@ function ProcessPanel() {
                             files={files} />;
     }
     return null;
-  }, [selectedId, flowsheet, propsDict, caseFiles, runKpis]);
+  }, [selectedId, flowsheet, propsDict, caseFiles, runKpis, prefs]);
 
   const isProps = !!propsDict;
   return (

@@ -61,6 +61,7 @@ import { dashSpec } from "./edgeDashes.js";
  *  that agreed only until the table moved (C168 slice 2 moved it). */
 const DASH = (k: "energy" | "duty" | "recipe"): string => dashSpec(k).dash!;
 import { DUTY_TIER_COLOUR, preRunDutyTier, type DutyTier } from "./dutySign.js";
+import { decanterOf, decanterNodeId } from "./decanterView.js";
 import { COLUMN_TYPES, HEAT_DUTY_TYPES, POWER_DRAW_TYPES, POWER_DRAWING_FEEDER_TYPES, PHASE_SPLIT_TYPES, DYNAMIC_HOLDUP_TYPES } from "./dutyTypes.js";
 
 export interface FlowsheetGraph {
@@ -137,6 +138,7 @@ const UNIT_LINE_H = 21;          // one `k = v` parameter line (xs mono + gap)
 const TERMINAL_W = 230;          // a feed/product terminal with its state line
 const TERMINAL_H = 64;
 const STUB_H = 42;               // a docked utility / power stub
+const DECANTER_H = 62;            // the decanter box docked above a column top
 const STUB_GAP = 44;             // air between a box and its stub
 
 /** Port fraction along a side -- the same rule UnitNode's defaultFrac uses. */
@@ -184,12 +186,13 @@ export function terminalSize(name: string): { width: number; height: number } {
 
 /** The estimated rendered size of a docked utility / power stub. */
 export function stubSize(port: string): { width: number; height: number } {
+  if (port === "decanter") return { width: 150, height: DECANTER_H };
   return { width: port === "power" ? 150 : 96, height: STUB_H };
 }
 
 /** A utility stub docked to a unit, and on which side of the box it sits. */
 export interface StubPlan {
-  port: "reboiler" | "condenser" | "Q" | "jacket" | "power";
+  port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter";
   side: "above" | "below";
   width: number;
 }
@@ -225,6 +228,8 @@ function stubPlanFor(
       plan.push({ port: "reboiler", side: "below", width: stubSize("reboiler").width });
     if (!heatLinked.has(`${u.name}:condenser`))
       plan.push({ port: "condenser", side: "above", width: stubSize("condenser").width });
+    if (decanterOf(u))
+      plan.push({ port: "decanter", side: "above", width: stubSize("decanter").width });
   }
   if (HEAT_DUTY_TYPES.has(u.type))
     plan.push({ port: "Q", side: dutyQSide(dutyTier), width: stubSize("Q").width });
@@ -250,7 +255,8 @@ export function dutyQSide(tier: DutyTier): "above" | "below" {
 
 /** The room a unit's stubs need on one side of its box. */
 function stubClearance(plan: StubPlan[], side: "above" | "below"): number {
-  return plan.some((s) => s.side === side) ? STUB_GAP + STUB_H : 0;
+  const hs = plan.filter((s) => s.side === side).map((s) => stubSize(s.port).height);
+  return hs.length > 0 ? STUB_GAP + Math.max(...hs) : 0;
 }
 
 export function flowsheetToGraph(
@@ -480,7 +486,7 @@ function buildGraph(
     const x = p.x + size.width / 2 - plan.width / 2 + (k - (n - 1) / 2) * (plan.width + 16);
     return plan.side === "below"
       ? { x: Math.round(x), y: p.y + size.height + STUB_GAP }
-      : { x: Math.round(x), y: p.y - STUB_GAP - STUB_H };
+      : { x: Math.round(x), y: p.y - STUB_GAP - stubSize(plan.port).height };
   };
   const stubAt = (u: UnitSpec, port: StubPlan["port"]) => {
     const plan = (stubsOf.get(u.name) ?? []).find((s) => s.port === port);
@@ -587,6 +593,20 @@ function buildGraph(
       });
   }
 
+  //  A column's DECANTER (`condenser { type decanter; }`) is drawn as its own child
+  //  box above the column top; the cold-utility stub docks on it (below), the
+  //  overhead vapour goes up into it and the returned layer comes back (edges).
+  for (const u of view.units) {
+    const dec = decanterOf(u);
+    if (!dec) continue;
+    nodes.push({
+      id: decanterNodeId(u.name),
+      type: "decanterNode",
+      data: { ownerUnit: u.name, reflux: dec.reflux, label: "decanter" },
+      position: stubAt(u, "decanter"),
+    });
+  }
+
   // A heater / cooler / heat-exchanger carries ONE intrinsic heat duty (kpi
   // "Q").  Dock a single utility stub to it -- below if heating, above if
   // cooling -- mirroring the column's reboiler/condenser.  Value + allocated
@@ -669,6 +689,12 @@ function buildGraph(
   // so React Flow lands each edge on its dedicated dot, instead of
   // bunching everything onto a single connector.
   const edges: Edge[] = [];
+  //  The DRAWN layer of a decanter column is its first output (the distillate):
+  //  the wire leaves the decanter's aqueous port, not the column.
+  const drawSource = (unitName: string | undefined, stream: string): string | undefined => {
+    const du = unitName ? unitsByName.get(unitName) : undefined;
+    return du && decanterOf(du) && du.outputs[0] === stream ? decanterNodeId(du.name) : undefined;
+  };
   const wrapRouteOf = (eid: string) => {
     if (!layout.wrapEdges.has(eid)) return undefined;
     const legs = layout.routeOutset.get(eid);
@@ -698,13 +724,14 @@ function buildGraph(
       };
       edges.push({
         id: eid,
-        source,
+        source: drawSource(sourceUnit, s) ?? source,
         target: `unit:${u.name}`,
         // On the upstream side: if it's a unit, route from that
         // unit's output handle for stream `s`.  If it's a feed
         // terminal, the terminal has no handle ids -- React Flow
         // attaches to its default.
-...(sourceUnit ? { sourceHandle: s } : {}),
+...(sourceUnit ? { sourceHandle: drawSource(sourceUnit, s) ? "aq" : s } : {}),
+        ...(drawSource(sourceUnit, s) ? { data: { layerPhase: "liquid2" } } : {}),
         targetHandle: s,
         label: s,
         // Tear edges route via the custom TearEdge component, which
@@ -732,9 +759,10 @@ function buildGraph(
         const wrapRoute = wrapRouteOf(eid);
         edges.push({
           id: eid,
-          source: `unit:${u.name}`,
+          source: drawSource(u.name, o) ?? `unit:${u.name}`,
           target: `stream:${o}`,
-          sourceHandle: o,
+          sourceHandle: drawSource(u.name, o) ? "aq" : o,
+          ...(drawSource(u.name, o) ? { data: { layerPhase: "liquid2" } } : {}),
           label: o,
           type: wrapRoute ? "tear" : "smoothstep",
           animated: false,
@@ -837,11 +865,12 @@ function buildGraph(
     if (!COLUMN_TYPES.has(u.type)) continue;
     for (const port of ["reboiler", "condenser"] as const) {
       const heating = port === "reboiler";
+      const onDecanter = port === "condenser" && !!decanterOf(u);
       edges.push({
         id: `e:duty:${u.name}:${port}`,
         source: stubNodeId(u.name, port),
-        target: `unit:${u.name}`,
-        targetHandle: port,
+        target: onDecanter ? decanterNodeId(u.name) : `unit:${u.name}`,
+        targetHandle: onDecanter ? "duty" : port,
         type: "smoothstep",
         animated: false,
         style: {
@@ -852,6 +881,21 @@ function buildGraph(
         data: { kind: "duty", tier: heating ? "heating" : "cooling" },
       });
     }
+  }
+
+  //  The decanter's two inner wires, each in the phase it carries: the overhead
+  //  VAPOUR up from the column top, the returned liquid layer back down to it.
+  for (const u of view.units) {
+    const dec = decanterOf(u);
+    if (!dec) continue;
+    const id = decanterNodeId(u.name);
+    edges.push({ id: `e:decanter:${u.name}:vapour`, source: `unit:${u.name}`, sourceHandle: "decVap",
+                 target: id, targetHandle: "vap", label: "overhead vapour", type: "smoothstep",
+                 animated: false, data: { kind: "decanter", phase: "vapour" } });
+    edges.push({ id: `e:decanter:${u.name}:reflux`, source: id, sourceHandle: "org",
+                 target: `unit:${u.name}`, targetHandle: "decReflux",
+                 label: `${dec.reflux ?? "reflux"} layer (reflux)`, type: "smoothstep",
+                 animated: false, data: { kind: "decanter", phase: "liquid" } });
   }
 
   // Duty stub -> heater/cooler: the same dashed UTILITY edge for the single-Q
@@ -947,7 +991,7 @@ function buildGraph(
   for (const n of lNodes) sizes.set(n.id, { width: n.width, height: n.height });
   for (const n of nodes)
     if (!sizes.has(n.id)) {
-      const port = (n.data as { dutyPort?: string }).dutyPort;
+      const port = n.type === "decanterNode" ? "decanter" : (n.data as { dutyPort?: string }).dutyPort;
       sizes.set(n.id, port !== undefined ? stubSize(port) : terminalSize(n.id));
     }
 

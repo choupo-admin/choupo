@@ -86,6 +86,7 @@ import { arrowMarker, CanvasBackground, CanvasKeyHint, CANVAS_BG, SelectionCard,
 import { FLOWSHEET_FIT_ANIMATED, FLOWSHEET_MIN_ZOOM, flowsheetFitFor } from "./flowsheetViewport.js";
 import { selectionLeafLabel } from "./panelFold.js";
 import { PropertyPanel } from "./PropertyPanel.js";
+import { DecanterNode } from "./DecanterNode.js";
 import { StreamTerminal } from "./StreamTerminal.js";
 import { RunSummaryStrip } from "./RunSummaryStrip.js";
 import { TearEdge } from "./TearEdge.js";
@@ -149,6 +150,7 @@ interface PhaseStyle {
 const NEUTRAL_WIRE: Record<UiScheme, string> = { light: "#6c757d", dark: "#868e96" };
 
 const NODE_TYPES = {
+  decanterNode: DecanterNode,
   unitNode: UnitNode,
   streamTerminal: StreamTerminal,
 };
@@ -1231,6 +1233,13 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           && returnWireDrawn(e);
         const isDuty   = (e.data as { kind?: string } | undefined)?.kind === "duty";
         const isRecipe = (e.data as { kind?: string } | undefined)?.kind === "recipe";
+        //  The decanter's own wires (overhead vapour up, returned layer down): they carry
+        //  no stream name, so toGraph says which PHASE each is and the colour is that phase's.
+        const decPhase = (e.data as { kind?: string; phase?: PhaseKind } | undefined)?.kind === "decanter"
+          ? (e.data as { phase?: PhaseKind }).phase : undefined;
+        //  The decanter's DRAWN layer: the column published it as liquid 2 (decanterXaq_*),
+        //  so its wire is a second liquid whatever the stream's own flash says.
+        const layerPhase = (e.data as { layerPhase?: PhaseKind } | undefined)?.layerPhase;
         //  ONE evaluation of what this wire IS: it paints the stroke below
         //  AND travels on `data` so the legend decodes the same answer.
         //  Deriving the legend by reading dasharrays back off the edges would
@@ -1267,7 +1276,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  A fixed ink (heat, work, duty, recipe) in the scheme's own shade
         //  (palette.ts `inkFor`); a wire with nothing to say is NEUTRAL --
         //  never the accent cyan, which reads as liquid (C168 slice 2).
-        const color = stubRun
+        const color = decPhase || layerPhase
+          ? phaseColorFor((decPhase ?? layerPhase)!, colorScheme, uiScheme)
+          : stubRun
           ? inkFor(DUTY_TIER_COLOUR[stubRun.tier], uiScheme)
           : (isEnergy || isDuty || isRecipe)
           ? inkFor((e.style as { stroke?: string } | undefined)?.stroke ?? NEUTRAL_WIRE.dark, uiScheme)
@@ -1277,9 +1288,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  no phase before a run; nothing on a wire with no phase to say,
         //  nor while the wires are coloured by a field (the colour then
         //  means the field, and the legend says so).
-        const material0 = !isEnergy && !isDuty && !isRecipe;
+        const material0 = !isEnergy && !isDuty && !isRecipe && !decPhase;
         const wirePhase: PhaseKind | undefined = material0
-          ? (ps && !ps.undeclared ? ps.phase : ovPhase?.phase) : undefined;
+          ? (layerPhase ?? (ps && !ps.undeclared ? ps.phase : ovPhase?.phase)) : undefined;
         const wireGlyph = !material0 || colourField ? undefined
           : ps?.undeclared ? "?"
           : wirePhase && wirePhase !== "empty" ? PHASE_GLYPH[wirePhase] : undefined;

@@ -61,6 +61,15 @@ The changes against the first version of this case (one column, decanter at
 3. **The stages read the hot set.**  Until this version the 25 C tie-line set
    priced the boiling trays too, an extrapolation of 40-50 K.
 
+## What the flowsheet shows
+
+In the GUI the dehydrator carries its decanter as a box above the column top: the overhead
+vapour goes up into it, the benzene-rich (organic) layer comes back down as reflux, the
+water-rich layer leaves as `aqueousLayer`, and the cold utility cools the decanter.  Selecting it lists
+T, the condensate, reflux and draw flows and each layer's composition, all as the column
+published them (`decanter*` KPIs).  The column's profile plot starts at the decanter (stage 0),
+with both liquids per component, the aqueous one dashed.
+
 ## What the model says (this run)
 
 Feed on Doherty & Malone's basis (the binary azeotrope, ethanol 0.884).

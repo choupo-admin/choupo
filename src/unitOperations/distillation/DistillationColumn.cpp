@@ -7234,6 +7234,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             kpis_["decanterLLclosure"]  = columnDecanter::closure(thermo, decSpec, decRes);
             kpis_["decanterOrganicFraction"] = decRes.wOrg;
             kpis_["decanterRefluxRatio"]     = R;
+            //  the decanter's flows, as the column solved them (kmol/h): condensate (R+1) D,
+            //  the returned layer R D, the drawn layer D; the GUI draws these, never derives them.
+            kpis_["decanterCondensate_kmol_h"] = decC * 3600.0;
+            kpis_["decanterReflux_kmol_h"]     = R * D * 3600.0;
+            kpis_["decanterDraw_kmol_h"]       = D * 3600.0;
             scalar lev = 0.0;
             for (std::size_t i = 0; i < n; ++i)
             {
@@ -7241,6 +7246,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 kpis_["decanterY1_" + c]  = xD[i];
                 kpis_["decanterXorg_" + c] = decRes.xOrg[i];
                 kpis_["decanterXaq_" + c]  = decRes.xAq[i];
+                kpis_["decanterXreflux_" + c] = decRes.xReflux[i];   // the returned liquid
+                kpis_["decanterXdraw_" + c]   = (decC * xD[i] - R * D * decRes.xReflux[i]) / D;   // the drawn liquid
                 lev = std::max(lev, std::abs(xD[i] - decRes.wOrg*decRes.xOrg[i] - decRes.wAq*decRes.xAq[i]));
             }
             kpis_["decanterLeverResidual"] = lev;
