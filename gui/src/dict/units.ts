@@ -190,6 +190,8 @@ const TABLE: Record<string, UnitSpec> = {
   "kg/m3": { factor: 1.0, affine: false },
   "g/cm3": { factor: 1.0e3, affine: false },
   "kg/s/m3": { factor: 1.0, affine: false },
+  "kg/s/m2": { factor: 1.0, affine: false },
+  "K/Pa": { factor: 1.0, affine: false },
   "g/mL": { factor: 1.0e3, affine: false },
   "mg/L": { factor: 1.0e-3, affine: false },
   "g/L": { factor: 1.0, affine: false },

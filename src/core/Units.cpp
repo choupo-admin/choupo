@@ -196,6 +196,10 @@ const std::map<std::string, UnitSpec>& table()
         //   Mass flux per volume (vapour loading of a kettle shell):
         //   kg/(s m3) = M L^-3 T^-1.
         { "kg/s/m3", UnitSpec{ 1.0,         Dimensions{ 1, -3, -1, 0, 0 } } },
+        //   Mass flux (a thermosiphon's tubes): kg/(s m2) = M L^-2 T^-1; and
+        //   the slope of a saturation line, K/Pa = M^-1 L T^2 Theta.
+        { "kg/s/m2", UnitSpec{ 1.0,         Dimensions{ 1, -2, -1, 0, 0 } } },
+        { "K/Pa",    UnitSpec{ 1.0,         Dimensions{ -1, 1, 2, 1, 0 } } },
         { "g/mL",    UnitSpec{ 1.0e3,       Dims::density } },
         //   Mass concentration of a solute (water-analysis lab sheets) is
         //   dimensionally a density.  `ppm` here is the w/v water-analysis

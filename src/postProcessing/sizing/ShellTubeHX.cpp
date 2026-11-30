@@ -2493,7 +2493,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 d.set("returnLineID",       pcf->Dex,   "m");
                 d.set("returnLineLength",   pcf->Lex,   "m");
                 d.set("mu_v",               pcf->mu_v,  "Pa.s");
-                d.set("dTdP_sat",           pcf->dTdPsat * 1.0e3, "K/kPa");
+                d.set("dTdP_sat",           pcf->dTdPsat, "K/Pa");
                 d.set("circulationRate",    lp.mi,      "kg/s");
                 d.set("exitVapourFraction", lp.xe,      "-");
                 d.set("G_tube",             lp.Gt,      "kg/s/m2");
