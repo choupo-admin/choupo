@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column25_kettle_reboiler_boiling  --  column17_exchanger_design's column,
+  column32_kettle_reboiler_boiling  --  column17_exchanger_design's column,
   unchanged, with its REBOILER's boiling side designed WITHOUT surface data.
 
   The flowsheet below is column17's (which is column09's) to the last key.

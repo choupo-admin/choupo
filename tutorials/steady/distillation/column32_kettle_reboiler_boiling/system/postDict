@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column25_kettle_reboiler_boiling -- post-processing chain:
+  column32_kettle_reboiler_boiling -- post-processing chain:
   column17_exchanger_design's five items, the REBOILER's boiling side on a
   reduced-pressure correlation with the bundle, the mixture and the vapour
   space accounted for.  Everything but the reboiler's `boiling {}` block is

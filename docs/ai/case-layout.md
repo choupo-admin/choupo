@@ -865,7 +865,7 @@ Zuber's times Palen's bundle factor `phi_b`, and the sheet sizes the kettle's
 shell for vapour disengagement (`vapourLoading` against
 `vapourLoadingAllowable`, `kettleShellID`, `u_vapour_surface`).  The three
 correlations differ by up to a factor of ten in `h_nb`; all are indicative.
-Runnable case: `tutorials/steady/distillation/column25_kettle_reboiler_boiling`.
+Runnable case: `tutorials/steady/distillation/column32_kettle_reboiler_boiling`.
 
 **A VERTICAL THERMOSIPHON REBOILER (C565 slice 2).**  The same `reboiler {
 design {} }` with `processSide tube;` and `tubePasses 1;` boils the bottoms
@@ -898,7 +898,7 @@ above the mist-flow limit, a flux at or above the critical heat flux, an
 all-liquid Reynolds number under 3000.  The package must declare `transport {
 vapour { viscosity { model ...; } } }`.  A one-zone hand method with constant
 properties; indicative.
-Runnable case: `tutorials/steady/distillation/column25b_thermosiphon_reboiler`.
+Runnable case: `tutorials/steady/distillation/column32b_thermosiphon_reboiler`.
 
 **A DESIGN MARGIN AND A STOCK LIST (C503, 2026-11-25; opt-in).**  Inside the same
 `design {}`: `margin { area 0.10; reason "..."; }` (the duty times 1 + area, the

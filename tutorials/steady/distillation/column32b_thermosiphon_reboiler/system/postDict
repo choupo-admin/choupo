@@ -7,8 +7,8 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column25b_thermosiphon_reboiler -- post-processing chain:
-  column25_kettle_reboiler_boiling's column and its five items, the REBOILER
+  column32b_thermosiphon_reboiler -- post-processing chain:
+  column32_kettle_reboiler_boiling's column and its five items, the REBOILER
   now a VERTICAL THERMOSIPHON: the bottoms boil INSIDE the tubes, circulated
   round the loop sump -> inlet line -> tubes -> return line by the density
   difference alone.  Everything but the reboiler's `design {}` block is

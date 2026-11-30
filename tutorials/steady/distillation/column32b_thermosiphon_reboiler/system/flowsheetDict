@@ -7,12 +7,12 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  column25b_thermosiphon_reboiler  --  column25_kettle_reboiler_boiling's
+  column32b_thermosiphon_reboiler  --  column32_kettle_reboiler_boiling's
   column, unchanged, with its REBOILER designed as a VERTICAL THERMOSIPHON.
 
   The flowsheet below is column17's (which is column09's) to the last key.
   What changes is the reboiler's `design {}` block in system/postDict.  Read
-  column25_kettle_reboiler_boiling first; this case is the same duty in the
+  column32_kettle_reboiler_boiling first; this case is the same duty in the
   other common reboiler.
 
   A kettle boils a POOL around a bundle.  A vertical thermosiphon boils the
