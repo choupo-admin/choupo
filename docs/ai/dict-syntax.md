@@ -1062,6 +1062,19 @@ distillationColumn            // the `simultaneous` MESH model
     maxStepX    0.1;          // largest mole-fraction change per Newton step
     murphreeEfficiency 0.7;   // operation key, every column model (C538): in the MESH rows y_j = y_{j+1} + E (K_j x_j - y_{j+1}) on the trays; reboiler and partial condenser at equilibrium; dense FD Jacobian, announced
     liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; with a decanter condenser too, C538 P3c)
+    condenser                 // operation block: total (default) | partial | decanter
+    {
+        type    decanter;     // the condensate is cooled to T and split into two liquids
+        T       313.15 K;
+        reflux  organic;      // organic | aqueous: the layer that returns WHOLE; specify distillateRate only, R is a result
+        aqueous               // OPTIONAL block named after the OTHER layer: its return policy
+        {
+            reflux   0.30;    // none (default) | a fraction below 1: the share returned; replaces the reflux-ratio row
+            // product 28 kmol/h;   // INSTEAD of `reflux`: the layer's product (= the distillate); then `refluxRatio` is REQUIRED
+            returnT  353.15 K;      // optional, >= T: the recycle is heated; its duty is the KPI Q_refluxHeater_kW
+        }
+        // organic { returnT 320 K; }   // the whole layer's block takes returnT only
+    }
     jacobian    auto;         // auto (default) | fd | analytic: the MESH Jacobian (C545);
                               // auto = chain rule on the activity model's analytic
                               // d ln gamma where the package allows (NRTL, non-reactive,

@@ -73,7 +73,98 @@ Spec read(const DictPtr& cd, const std::string& unit)
             " layer refluxed leaves a distillate that is two liquids, and this column publishes one"
             " liquid per product.  Write `reflux organic;` or `reflux aqueous;` (the whole layer"
             " returns, the whole other layer is the distillate).");
+
+    //  THE OTHER LAYER'S RETURN POLICY (decanter-split): a block named after a layer.
+    s.returnTWhole = s.T;  s.returnTSplit = s.T;
+    const auto returnT = [&](const DictPtr& b, const std::string& layer) -> scalar
+    {
+        const scalar Tr = b->lookupScalar("returnT", Dims::temperature);
+        if (!(Tr >= s.T))
+            throw std::runtime_error(who + ": `" + layer + " { returnT; }` (" + std::to_string(Tr)
+                + " K) is below the decanter temperature (" + std::to_string(s.T) + " K): the return"
+                " is HEATED on its way back, never cooled below the decanter.");
+        s.hasReturnT = true;
+        return Tr;
+    };
+    if (cd->found(s.word))
+    {
+        const DictPtr b = cd->subDict(s.word);
+        if (b->found("reflux") || b->found("product"))
+            throw std::runtime_error(who + ": `reflux " + s.word + ";` already says the " + s.word
+                + " layer returns WHOLE; its block takes `returnT` only.  The share or the product is"
+                " declared for the other layer: `" + s.other() + " { reflux <fraction>; }` or `"
+                + s.other() + " { product <flow>; }`.");
+        if (b->found("returnT")) s.returnTWhole = returnT(b, s.word);
+    }
+    if (cd->found(s.other()))
+    {
+        const std::string o = s.other();
+        const DictPtr b = cd->subDict(o);
+        const bool hasF = b->found("reflux"), hasP = b->found("product");
+        if (hasF && hasP)
+            throw std::runtime_error(who + ": `" + o + " { reflux; product; }` declares the same"
+                " degree of freedom twice.  Write the share returned OR the layer's product.");
+        if (hasF)
+        {
+            std::string w2;
+            bool word2 = true;
+            try { w2 = b->lookupWord("reflux"); } catch (const std::exception&) { word2 = false; }
+            bool number = false;
+            scalar f = 0.0;
+            if (word2 && w2 != "none" && w2 != "all")
+            {
+                try { std::size_t pos = 0; f = std::stod(w2, &pos); number = (pos == w2.size()); }
+                catch (const std::exception&) { number = false; }
+                if (!number)
+                    throw std::runtime_error(who + ": `" + o + " { reflux " + w2 + "; }` is not known."
+                        "  Accepted: none, or a fraction between 0 and 1.");
+            }
+            else if (!word2) { f = b->lookupScalar("reflux"); number = true; }
+            if ((word2 && w2 == "all") || (number && f >= 1.0))
+                throw std::runtime_error(who + ": `" + o + " { reflux all; }` with `reflux " + s.word
+                    + ";` returns BOTH layers whole: a total-reflux column with no distillate, which"
+                    " `distillateRate` contradicts.  Declare a fraction below 1.");
+            if (number && f < 0.0)
+                throw std::runtime_error(who + ": `" + o + " { reflux; }` must be a fraction between 0 and 1.");
+            if (number && f > 0.0) { s.mode = Spec::SplitMode::fraction;  s.phi = f; }
+        }
+        if (hasP)
+        {
+            s.product = b->lookupScalar("product", Dims::molarFlow);
+            if (!(s.product > 0.0))
+                throw std::runtime_error(who + ": `" + o + " { product; }` must be a positive molar flow.");
+            s.mode = Spec::SplitMode::product;
+        }
+        if (b->found("returnT"))
+        {
+            if (!s.mixedReflux())
+                throw std::runtime_error(who + ": `" + o + " { returnT; }` heats a recycle that does not"
+                    " exist: none of the " + o + " layer returns.  Declare `reflux <fraction>;` or"
+                    " `product <flow>;` in the same block, or remove `returnT`.");
+            s.returnTSplit = returnT(b, o);
+        }
+    }
     return s;
+}
+
+scalar wholeShare(const Spec& spec, scalar R, scalar wOrg)
+{
+    const scalar wW = (spec.word == "organic") ? wOrg : 1.0 - wOrg;
+    if (spec.mode == Spec::SplitMode::fraction)
+        return wW / (wW + spec.phi * (1.0 - wW));
+    if (spec.mode == Spec::SplitMode::product)
+        return wW * (R + 1.0) / R;             // condensate (R+1) D, reflux R D
+    return 1.0;
+}
+
+scalar refluxRatioOf(const Spec& spec, scalar wOrg)
+{
+    const scalar wW = (spec.word == "organic") ? wOrg : 1.0 - wOrg;
+    if (spec.mode == Spec::SplitMode::fraction)
+        return (wW + spec.phi * (1.0 - wW)) / ((1.0 - spec.phi) * (1.0 - wW));
+    if (spec.mode == Spec::SplitMode::product)
+        return spec.Rspec;
+    return wW / (1.0 - wW);
 }
 
 Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
@@ -126,7 +217,15 @@ Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
     //  decanter fixes the reflux, so R is a RESULT (R = w_chosen / w_other, found by the
     //  column's outer iteration), never a specification.
     r.xReflux = (spec.word == "organic") ? r.xOrg : r.xAq;
-    (void)C; (void)Lr;
+    if (spec.mixedReflux() && C > Lr && Lr > 0.0)
+    {
+        //  decanter-split: the reflux is the whole layer plus the returned share of the other.
+        const sVector& xW = (spec.word == "organic") ? r.xOrg : r.xAq;
+        const sVector& xS = (spec.word == "organic") ? r.xAq  : r.xOrg;
+        r.aW = wholeShare(spec, Lr / (C - Lr), r.wOrg);
+        for (std::size_t i = 0; i < z.size(); ++i)
+            r.xReflux[i] = r.aW * xW[i] + (1.0 - r.aW) * xS[i];
+    }
     return r;
 }
 
@@ -164,6 +263,14 @@ Trial unpack(const Spec& spec, std::size_t n, const sVector& u, std::size_t off,
     if (sy > 0.0) for (auto& v : yy) v /= sy;
     const sVector& lay = (spec.word == "organic") ? t.xOrg : t.xAq;
     t.xReflux.assign(n, 0.0);
+    if (spec.mixedReflux())
+    {
+        const sVector& oth = (spec.word == "organic") ? t.xAq : t.xOrg;
+        t.aW = wholeShare(spec, t.R, t.w);
+        for (std::size_t i = 0; i < n; ++i)
+            t.xReflux[i] = (1.0 - s) * yy[i] + s * (t.aW * lay[i] + (1.0 - t.aW) * oth[i]);
+        return t;
+    }
     for (std::size_t i = 0; i < n; ++i) t.xReflux[i] = (1.0 - s) * yy[i] + s * lay[i];
     return t;
 }
@@ -186,8 +293,15 @@ sVector rows(const ThermoPackage& thermo, const Spec& spec, const Trial& t, cons
     }
     for (std::size_t i = 0; i + 1 < n; ++i)
         g[n + i] = y1[i] - t.w * t.xOrg[i] - (1.0 - t.w) * t.xAq[i];
-    const scalar lever = (spec.word == "organic") ? t.R * (1.0 - t.w) - t.w
-                                                  : t.R * t.w - (1.0 - t.w);
+    scalar lever = (spec.word == "organic") ? t.R * (1.0 - t.w) - t.w
+                                            : t.R * t.w - (1.0 - t.w);
+    if (spec.mode == Spec::SplitMode::fraction)
+    {
+        const scalar wW = (spec.word == "organic") ? t.w : 1.0 - t.w;
+        lever = t.R * (1.0 - spec.phi) * (1.0 - wW) - (wW + spec.phi * (1.0 - wW));
+    }
+    else if (spec.mode == Spec::SplitMode::product)
+        lever = t.R - spec.Rspec;
     g[2 * n - 1] = lever;
     if (frozen && s < 1.0)
     {
@@ -307,6 +421,7 @@ Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_P
     if (sd.ok)
         sd.R = (spec.word == "organic") ? sd.layers.wOrg / sd.layers.wAq
                                         : sd.layers.wAq / sd.layers.wOrg;
+    if (sd.ok && spec.mixedReflux()) sd.R = refluxRatioOf(spec, sd.layers.wOrg);
     return sd;
 }
 
@@ -334,6 +449,35 @@ void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
     };
     line("organic", r.xOrg, r.wOrg);
     line("aqueous", r.xAq, r.wAq);
+    if (spec.byParts())
+    {
+        //  decanter-split: what each layer did, in flows.
+        const std::string o = spec.other();
+        const scalar wW  = (spec.word == "organic") ? r.wOrg : r.wAq;
+        const scalar LW  = wW * C, LS = (1.0 - wW) * C;
+        const scalar ret = std::max<scalar>(LS - D, 0.0);
+        std::cout << "    " << spec.word << " layer  " << std::setprecision(4) << LW * 3600.0
+                  << " kmol/h, ALL returned to the column at " << std::setprecision(2)
+                  << spec.returnTWhole << " K\n"
+                  << "    " << o << " layer  " << std::setprecision(4) << LS * 3600.0 << " kmol/h: "
+                  << D * 3600.0 << " kmol/h leaves as the distillate, " << ret * 3600.0
+                  << " kmol/h (" << std::setprecision(6) << (LS > 0.0 ? ret / LS : 0.0)
+                  << " of the layer) returns";
+        if (ret > 0.0) std::cout << " at " << std::setprecision(2) << spec.returnTSplit << " K";
+        std::cout << "\n";
+        if (spec.mode == Spec::SplitMode::fraction)
+            std::cout << "    policy   `" << o << " { reflux " << std::setprecision(6) << spec.phi
+                      << "; }`: the returned share is DECLARED; it replaces the row R (1 - w) = w,"
+                         " and R is a result\n";
+        else if (spec.mode == Spec::SplitMode::product)
+            std::cout << "    policy   `" << o << " { product; }` + `refluxRatio`: the product and R are"
+                         " DECLARED; the returned share of the layer is a result\n";
+        std::cout << "    reflux   " << std::setprecision(4) << Lr * 3600.0 << " kmol/h in all ("
+                  << std::setprecision(6) << r.aW << " of it the " << spec.word << " layer);  reflux ratio R = "
+                  << std::setprecision(8) << Lr / D << "  (reflux / distillate; the lever ratio of the"
+                     " layers alone is " << wW / (1.0 - wW) << ")\n";
+    }
+    else
     std::cout << "    reflux   the whole " << spec.word << " layer, " << std::setprecision(4)
               << Lr * 3600.0 << " kmol/h returned; the whole other layer is the distillate, "
               << D * 3600.0 << " kmol/h\n"

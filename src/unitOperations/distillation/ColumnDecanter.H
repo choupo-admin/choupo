@@ -46,8 +46,35 @@ License
   `distillateRate`.  A condensate that is ONE liquid at the decanter
   temperature has nothing to decant: the run is refused by name.
 
-  What is not built: a split of the STAGE liquids (slice B2), a decanter on a
-  partial condenser, a decanter in Wang-Henke or rate-based columns.
+  THE OTHER LAYER'S RETURN POLICY (decanter-split).  A block named after the
+  layer that is NOT refluxed whole declares what the plant does with it:
+
+      reflux   organic;                  // the layer that returns whole (as above)
+      aqueous
+      {
+          reflux   0.60;                 // share of this layer returned (none = 0, the default)
+          // or:  product 2.62 kmol/h;   // this layer's product as a molar flow
+          returnT  333.15 K;             // optional: its recycle is heated to this T
+      }
+      organic { returnT 320 K; }         // optional: the whole layer's return temperature
+
+  Each form replaces exactly ONE row of the decanter, the reflux-ratio row:
+      default      R (1 - w) - w = 0                         (whole other layer leaves)
+      reflux f     R (1 - f) w_s - (w_w + f w_s) = 0         (w_w, w_s: the two layer fractions)
+      product      R - R_declared = 0                        (the column's `refluxRatio`)
+  With `product` the layer's product IS the column's distillate, the returned
+  share of the layer becomes a result, and the degree of freedom it opens is
+  closed by `refluxRatio` (which the default refuses).  A product larger than
+  the layer (R below the lever ratio w_w / w_s) is refused by name.  The
+  reflux is then two liquids returned side by side: its composition is the
+  flow-weighted sum of the layers and its enthalpy is priced layer by layer,
+  each at its own return temperature; the heat that warms a return is the
+  named duty `Q_refluxHeater_kW`.
+
+  What is not built: a product drawn from BOTH layers (the distillate would be
+  two liquids), a volumetric product flow, a split of the STAGE liquids
+  (slice B2), a decanter on a partial condenser, a decanter in Wang-Henke or
+  rate-based columns.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -68,7 +95,28 @@ struct Spec
     std::string word;                // "organic" | "aqueous" | "mix"
     scalar      fOrg     = 0.0;      // fraction of the reflux drawn from the organic liquid
     scalar      fAq      = 0.0;      // ... and from the aqueous liquid
+    //  The OTHER layer's return policy (decanter-split).  `none` is the default and
+    //  takes the original code path, number for number.
+    enum class SplitMode { none, fraction, product };
+    SplitMode   mode     = SplitMode::none;
+    scalar      phi      = 0.0;      // fraction: share of the other layer returned, 0 < phi < 1
+    scalar      product  = 0.0;      // product: the other layer's product [kmol/s]
+    scalar      Rspec    = 0.0;      // product: the declared reflux ratio (set by the column)
+    bool        hasReturnT   = false;
+    scalar      returnTWhole = 0.0;  // [K] return temperature of the whole layer (default T)
+    scalar      returnTSplit = 0.0;  // [K] return temperature of the other layer's recycle (default T)
+    std::string other() const { return word == "organic" ? "aqueous" : "organic"; }
+    bool        mixedReflux() const { return mode != SplitMode::none; }
+    bool        byParts() const { return mixedReflux() || hasReturnT; }
 };
+
+//  The share of the reflux that is the WHOLE layer (1 in the default), from the organic
+//  fraction w of the condensate and the reflux ratio R.
+scalar wholeShare(const Spec& spec, scalar R, scalar wOrg);
+
+//  The reflux ratio the policy implies for a condensate of organic fraction wOrg (the seed
+//  of R; in `product` mode the declared ratio).
+scalar refluxRatioOf(const Spec& spec, scalar wOrg);
 
 struct Result
 {
@@ -78,6 +126,7 @@ struct Result
     sVector xOrg, xAq;               // liquid compositions (one liquid: both = z)
     sVector xAlpha, xBeta;           // the same two, in the kernel's order (phase 1, phase 2)
     sVector xReflux;                 // composition of the reflux
+    scalar  aW       = 1.0;          // share of the reflux that is the whole layer
     bool    feasible = true;         // the declared liquid can supply the reflux flow
     std::string why;
 };
@@ -119,6 +168,7 @@ struct Trial
     scalar  R = 0.0;
     scalar  w = 0.0;                 // organic fraction of the condensate
     sVector xOrg, xAq, xReflux;
+    scalar  aW = 1.0;                // share of the reflux that is the whole layer (1 by default)
 };
 
 //  Reads the tail starting at `off` of `u`; builds xReflux from the layer and y1 (blend s).
