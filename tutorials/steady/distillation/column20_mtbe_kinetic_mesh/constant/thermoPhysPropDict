@@ -25,13 +25,13 @@
   model splits methanol + n-butane, + isobutane, + isobutene and + 1-butene at
   325 K (methanol-rich liquid x_MeOH 0.74, 0.74, 0.64, 0.62) and methanol +
   n-pentane at every temperature tried up to 365 K.  MEASURED: methanol +
-  n-pentane is two liquids only below about 288 K (Kiser, Johnson & Shetlar,
+  n-pentane is still two liquids at 10 C but closing fast (Kiser, Johnson & Shetlar,
   J. Chem. Eng. Data 6 (1961) 338: pentane in the methanol-rich liquid 25.81
   mol % at 5 C and 31.25 mol % at 10 C, the last temperature with two liquids;
   read in Sorensen & Arlt, DECHEMA Chemistry Data Series Vol. V Part 1 (1979)
-  p. 87), where the original UNIFAC gives 13.5 mol % at 10 C; the gap of a
-  shorter alkane closes lower still, so a C4 liquid with methanol at 325 K is
-  ONE liquid.  The gap is the model's artefact, not the mixture's.  Modified
+  p. 87), where the original UNIFAC gives 13.5 mol % at 10 C.  No methanol +
+  C4 LLE measurement was found; that the C4 liquid at 325 K is ONE liquid is
+  INFERRED from the pentane data, not read.  The gap is the model's artefact, not the mixture's.  Modified
   UNIFAC (Dortmund; Gmehling, Li & Schiller, Ind. Eng. Chem. Res. 32 (1993)
   178, temperature-dependent parameters fitted also to h^E and gamma-infinity)
   gives 25.1 mol % at 10 C, one liquid for methanol + n-pentane at 325 K, and

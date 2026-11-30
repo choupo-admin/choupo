@@ -7,11 +7,12 @@ stage 10 at 325.22 K and 7 bar unstable as one liquid, tm = -0.0164, trial
 liquid 0.706 methanol, stages 10-14.  That gap is the model's, not the
 mixture's.  The original UNIFAC splits methanol + n-pentane at every
 temperature tried up to 365 K, and methanol + n-butane, isobutane, isobutene
-and 1-butene at 325 K; measured, methanol + n-pentane is two liquids only
-below about 288 K (Kiser, Johnson & Shetlar, J. Chem. Eng. Data 6 (1961) 338:
-31.25 mol % pentane in the methanol-rich liquid at 10 C, where the original
-UNIFAC gives 13.5 and the Dortmund model 25.1), and a C4 gap closes lower
-still.  With the Dortmund model every stage tests stable (tm = 0) and the
+and 1-butene at 325 K.  Measured, the methanol + n-pentane gap is already
+closing at 10 C (Kiser, Johnson & Shetlar, J. Chem. Eng. Data 6 (1961) 338:
+pentane in the methanol-rich liquid 25.81 mol % at 5 C and 31.25 at 10 C, the
+table's last row; the original UNIFAC gives 13.5 at 10 C and the Dortmund
+model 25.1).  No methanol + C4 liquid-liquid measurement was found: that the
+C4 liquid at 325 K is one liquid is INFERRED from the pentane data, not read.  With the Dortmund model every stage tests stable (tm = 0) and the
 column runs: conversion 6.9 %, reboiler 7876 kW, condenser -5101 kW (the
 original UNIFAC, its stage test switched off, gave 7.0 %, 7651 kW and
 -4893 kW).  The numbers and what is not claimed are in
