@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1999,
+  "cases": 2000,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 37
@@ -30322,6 +30322,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "conversionReactor"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/reactors/acetone02_luyben_reactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33918,6 +33932,7 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -34219,6 +34234,7 @@
    "conversionReactor": [
     "tutorials/plant/acetonePlant",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
@@ -37599,6 +37615,7 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
+    "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammoniaRoutes01_screening",
     "tutorials/steady/reactors/chlorophenol01_chlorination",
