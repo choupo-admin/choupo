@@ -572,6 +572,9 @@
   "CoolingTower": [
    "src/unitOperations/heatTransfer/CoolingTower.H"
   ],
+  "Cooper": [
+   "src/unitOperations/heatTransfer/htc/Cooper.H"
+  ],
   "CorrelationVerify": [
    "src/thermo/transport/CorrelationVerify.H"
   ],
@@ -1645,6 +1648,9 @@
   ],
   "MonotoneBarrierUpdate": [
    "src/solver/ip/BarrierUpdate.H"
+  ],
+  "Mostinski": [
+   "src/unitOperations/heatTransfer/htc/Mostinski.H"
   ],
   "MultiStreamHX": [
    "src/unitOperations/heatTransfer/MultiStreamHX.H"
@@ -4015,6 +4021,14 @@
    {
     "key": "Rohsenow",
     "type": "Rohsenow"
+   },
+   {
+    "key": "Mostinski",
+    "type": "Mostinski"
+   },
+   {
+    "key": "Cooper",
+    "type": "Cooper"
    }
   ],
   "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp": [
@@ -15118,6 +15132,8 @@
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
    "src/core/Types.H",
+   "src/unitOperations/heatTransfer/htc/Cooper.H",
+   "src/unitOperations/heatTransfer/htc/Mostinski.H",
    "src/unitOperations/heatTransfer/htc/NusseltFilm.H",
    "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.H",
    "src/unitOperations/heatTransfer/htc/Rohsenow.H",
@@ -30421,6 +30437,9 @@
    "src/unitOperations/heatTransfer/HeatExchanger.cpp",
    "src/unitOperations/heatTransfer/htc/BellDelaware.cpp"
   ],
+  "src/unitOperations/heatTransfer/htc/Cooper.H": [
+   "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.cpp"
+  ],
   "src/unitOperations/heatTransfer/htc/DittusBoelter.H": [
    "src/unitOperations/heatTransfer/htc/HeatTransferCorrelation.cpp"
   ],
@@ -30441,6 +30460,9 @@
   ],
   "src/unitOperations/heatTransfer/htc/Kern.H": [
    "src/unitOperations/heatTransfer/htc/HeatTransferCorrelation.cpp"
+  ],
+  "src/unitOperations/heatTransfer/htc/Mostinski.H": [
+   "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.cpp"
   ],
   "src/unitOperations/heatTransfer/htc/NusseltFilm.H": [
    "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.cpp"

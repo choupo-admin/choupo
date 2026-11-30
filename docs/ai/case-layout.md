@@ -842,6 +842,31 @@ does not lower it).  The package must declare liquid `viscosity` and
 `transport {}`, or the item refuses by name.  Worked case:
 `tutorials/steady/distillation/column17_exchanger_design`.
 
+**The reboiler's boiling side without surface data (C565).**  `boiling {}`
+also accepts two reduced-pressure nucleate correlations that need no `Csf`:
+
+```
+boiling { model Mostinski;  pressureFactor Palen;      // or: pressureFactor Mostinski;
+          bundleCorrection Palen;  naturalConvection 250 W/m2/K;   // or: bundleCorrection none;
+          mixtureCorrection Palen;                     // a mixture pool only: Palen | ThomeShakir | none
+          frothAllowance 0.1 m; }                      // optional, default 0
+boiling { model Cooper;  roughness 1.0;                // R_p in micrometres, optional (default 1)
+          bundleCorrection Palen;  naturalConvection 250 W/m2/K;
+          mixtureCorrection ThomeShakir; }
+```
+
+`h_b = h_nb F_c F_b + h_nc` on the pseudo-critical pressure and mean molar
+mass of the pool.  `pressureFactor` (Mostinski), `bundleCorrection` and, for a
+pool of more than one component, `mixtureCorrection` are NOT defaulted;
+`mixtureCorrection Palen;` is refused with Cooper (it is calibrated on
+Mostinski); the boiling range is computed from the package (dew minus bubble
+point) unless `boilingRange <K>;` declares it.  The critical heat flux is
+Zuber's times Palen's bundle factor `phi_b`, and the sheet sizes the kettle's
+shell for vapour disengagement (`vapourLoading` against
+`vapourLoadingAllowable`, `kettleShellID`, `u_vapour_surface`).  The three
+correlations differ by up to a factor of ten in `h_nb`; all are indicative.
+Runnable case: `tutorials/steady/distillation/column25_kettle_reboiler_boiling`.
+
 **A DESIGN MARGIN AND A STOCK LIST (C503, 2026-11-25; opt-in).**  Inside the same
 `design {}`: `margin { area 0.10; reason "..."; }` (the duty times 1 + area, the
 reason REQUIRED and naming the uncertainty) and `stock { source "..."; reason

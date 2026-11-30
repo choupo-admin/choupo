@@ -2332,6 +2332,47 @@ WHAT IT DOES NOT CLAIM. The vapour is IDEAL at 10 bar, where the real one is not
 \end{tutgolden}
 
 \clearpage
+\tutentry{column25\_kettle\_reboiler\_boiling}{tutorials/steady/distillation/column25\_kettle\_reboiler\_boiling}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A kettle reboiler's boiling side without surface data: Mostinski, Palen's bundle and mixture factors, the bundle critical heat flux and the vapour space}
+\begin{tutnarrative}
+column17\_exchanger\_design's column, unchanged, with its REBOILER's boiling side designed WITHOUT surface data.
+
+The flowsheet below is column17's (which is column09's) to the last key. What changes is the reboiler's `boiling \{\}` block in system/postDict. Read column17\_exchanger\_design first; this case is the next question.
+
+column17 prices the kettle's boiling film with Rohsenow, which needs the surface-fluid constant C\_sf -- laboratory data for ONE surface finish, there borrowed from another fluid on another metal. This case uses a REDUCED-PRESSURE correlation instead (Mostinski): the fluid enters through its critical pressure alone. That correlation is for ONE plain tube and a PURE fluid, and a kettle is neither, so three more things are declared and printed:
+
+the BUNDLE: Palen's convection factor F\_b and a natural-convection term, h\_b = h\_nb F\_c F\_b + h\_nc; the MIXTURE: the pool is toluene with a little benzene, and a mixture boils worse than its components -- Palen's factor F\_c on the pool's boiling range (dew point minus bubble point, computed); the CEILING of a bundle, lower than a single tube's: Zuber's critical heat flux times Palen's bundle factor phi\_b;
+
+and the kettle's SHELL is sized for the vapour to leave the liquid without carrying drops (the allowable vapour loading). Open design/column25/reboiler after a run: every one of those intermediates is a row. Theory Guide, "The kettle reboiler's boiling side".
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column25}{B}{0.0138888888889}
+\goldrow{kpi}{column25}{D}{0.0138888888889}
+\goldrow{kpi}{column25}{L\_rect}{0.0277777777778}
+\goldrow{kpi}{column25}{L\_strip}{0.0361877251337}
+\goldrow{kpi}{column25}{Q\_condensate\_m3\_s}{0.00403798363642}
+\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
+\goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
+\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
+\goldmore{215}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

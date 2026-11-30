@@ -33586,6 +33586,141 @@ condenser of \file{column17\_exchanger\_design} with a 10\,\% margin: calculated
 \emph{From the calculated to the bought} runs it live.
 
 % ---------------------------------------------------------------------
+\subsection{The kettle reboiler's boiling side: reduced-pressure correlations, the bundle and the vapour space}\label{sec:kettle-boiling}
+
+A column's reboiler is designed as a \emph{kettle}: the bottoms boil as a
+pool on the outside of a tube bundle (\code{processSide shell;}).  The
+boiling film is the designer's choice in
+\code{design \{ boiling \{ model ...; \} \}}.  \code{Rohsenow} needs the
+surface--fluid constant $C_{sf}$, laboratory data for one surface finish.
+\code{Mostinski} and \code{Cooper} need none: the fluid enters through its
+reduced pressure $P_r = P/P_c$ alone (and, for Cooper, its molar mass).  Both
+give the nucleate coefficient of \emph{one plain tube} as a power of the flux,
+$h_{nb} = a\,q^{\,n}$, in SI units ($h$ in W\,m$^{-2}$\,K$^{-1}$, $q$ in
+W\,m$^{-2}$).
+
+\paragraph{Mostinski.}  With $P_c$ in kPa\cite{Mostinski1963,SerthLestina2014},
+\begin{equation}\label{eq:mostinski}
+   h_{nb} = 0.00417\,P_c^{0.69}\,q^{0.7}\,F_P ,
+\end{equation}
+and the pressure function is one of two, \emph{declared} with
+\code{pressureFactor}:
+\begin{align}
+   \text{\code{Mostinski}:}\quad F_P &= 1.8\,P_r^{0.17} + 4\,P_r^{1.2} + 10\,P_r^{10},
+   \label{eq:mostinski-fp}\\
+   \text{\code{Palen}:}\quad F_P &= 2.1\,P_r^{0.27}
+       + \Bigl[\,9 + \bigl(1-P_r^{2}\bigr)^{-1}\Bigr] P_r^{2}.
+   \label{eq:palen-fp}
+\end{align}
+Palen's form\cite{Palen1988} is the lower of the two and is the one he
+recommends for design.
+
+\paragraph{Cooper.}  With $M$ in kg\,kmol$^{-1}$ and the surface roughness
+$R_p$ in micrometres\cite{Cooper1984,SerthLestina2014},
+\begin{equation}\label{eq:cooper}
+   h_{nb} = 55\,q^{0.67}\,P_r^{\,0.12-0.2\log_{10}R_p}\,
+            \bigl(-\log_{10}P_r\bigr)^{-0.55} M^{-0.5}.
+\end{equation}
+\code{roughness} defaults to $R_p = 1\,\mu$m, at which the exponent of $P_r$
+is 0.12 --- the form printed by Serth \& Lestina (their eq.~9.6b), who drop
+the roughness term.
+
+\paragraph{A mixture.}  The critical pressure of a mixture pool is the
+mole-fraction average $P_{pc}=\sum_i x_i P_{c,i}$ and $M$ the mean molar
+mass.  A mixture boils worse than its components: the volatile component is
+depleted at the wall.  A pool of more than one component must therefore
+declare \code{mixtureCorrection}, a factor $F_c\le 1$ on $h_{nb}$ written on
+the pool's \emph{boiling range} $BR = T_{\mathrm{dew}}-T_{\mathrm{bubble}}$ (K;
+computed from the case's package at the pool pressure, or declared as
+\code{boilingRange}):
+\begin{align}
+  \text{\code{Palen}:}\quad F_c &= \bigl[\,1 + 0.023\,q^{0.15}\,BR^{0.75}\bigr]^{-1},
+  \label{eq:palen-fm}\\
+  \text{\code{ThomeShakir}:}\quad F_c &= \Bigl\{1 + \frac{BR\,h_{nb}}{q}
+     \Bigl[1-\exp\Bigl(\frac{-q}{\rho_L\,h_{fg}\,\beta}\Bigr)\Bigr]\Bigr\}^{-1},
+     \qquad \beta = 3\times10^{-4}\ \mathrm{m\,s^{-1}}.
+  \label{eq:thome-shakir}
+\end{align}
+Palen's factor\cite{Palen1988} is calibrated on Mostinski's correlation and is
+refused with any other; with it, and $P_r > 0.2$, the pressure function is
+replaced by $F_P = 1.8\,P_r^{0.17}$, as Palen prescribes.  Thome \& Shakir's
+\cite{ThomeShakir1987} may be used with either correlation.
+\code{mixtureCorrection none;} is accepted and announced as not on the safe
+side.
+
+\paragraph{The bundle.}  Vapour rising through a bundle drives a circulation
+that a single tube does not have.  With \code{bundleCorrection Palen;} the
+kettle's mean coefficient is\cite{Palen1988}
+\begin{equation}\label{eq:palen-bundle}
+   h_b = h_{nb}\,F_c\,F_b + h_{nc},\qquad
+   F_b = 1 + 0.1\left[\frac{0.785\,D_b}{C_1\,(P_T/D_o)^2\,D_o} - 1\right]^{0.75},
+\end{equation}
+$D_b$ the bundle diameter, $P_T$ the pitch, $D_o$ the tube outside diameter,
+$C_1 = 1$ for a square and 0.866 for a triangular layout, and $h_{nc}$ the
+liquid's natural-convection coefficient, \emph{declared}
+(\code{naturalConvection}; Palen's rough values are 250 for hydrocarbons and
+1000 W\,m$^{-2}$\,K$^{-1}$ for water).  \code{bundleCorrection none;} sets
+$F_b = 1$, $h_{nc}=0$.
+
+Since $F_c$ depends on $q$, the flux at a wall superheat $\Delta T_e$ is the
+root of $q = \Delta T_e\,[\,a\,q^{n}F_c(q)\,F_b + h_{nc}]$, which is unique
+($n<1$ and $F_c$ falls with $q$); and $\Delta T_e$ itself is, as for every
+phase-change film of this route, the one value at which the film's flux
+equals what the remaining resistances carry.
+
+\paragraph{The ceiling.}  The design flux is held under the critical heat
+flux.  Zuber's flat-plate value\cite{Zuber1959},
+$q_{c} = 0.149\,h_{fg}\,\rho_V^{1/2}[\sigma g(\rho_L-\rho_V)]^{1/4}$, is
+taken for one tube, and with \code{bundleCorrection Palen;} it is derated by
+the bundle factor\cite{Palen1988}
+\begin{equation}\label{eq:palen-chf}
+   q_{c,\mathrm{bundle}} = q_{c}\,\phi_b,\qquad
+   \phi_b = \min\bigl(1,\ 3.1\,\psi_b\bigr),\qquad
+   \psi_b = \frac{\pi D_b L}{A} = \frac{D_b}{N\,D_o},
+\end{equation}
+because the vapour of the inner tubes must escape through the outer ones.  A
+design at or above the ceiling is refused; below $\phi_b = 0.1$ with more
+than half the ceiling in use, vapour release lanes are advised.
+
+\paragraph{The vapour space.}  The kettle's shell is larger than its bundle:
+the vapour must leave the liquid surface slowly enough for entrained drops to
+settle.  The allowable \emph{vapour loading} --- mass flow of vapour per unit
+volume of vapour space --- is\cite{PalenSmall1964,SerthLestina2014}
+\begin{equation}\label{eq:vapour-loading}
+   VL = 80.5\,\rho_V\left[\frac{\sigma}{\rho_L-\rho_V}\right]^{1/2}
+   \quad[\mathrm{kg\,s^{-1}\,m^{-3}}],
+\end{equation}
+all quantities in SI (the source's $2290\,\rho_V[\sigma/(\rho_L-\rho_V)]^{1/2}$
+lb\,h$^{-1}$\,ft$^{-3}$, with lb\,ft$^{-3}$ and dyn\,cm$^{-1}$).  The
+\emph{dome segment} --- the circular segment of the shell above the liquid
+--- must have an area $S_A \ge \dot m_V/(L\,VL)$.  The liquid surface is taken
+at the top of the bundle (bundle diameter plus its clearance) plus the
+declared \code{frothAllowance}; the shell diameter is the smallest that gives
+that segment, and never less than the rule of thumb that the top tube lies at
+least $0.4\,D$ below the top of the shell.  The sheet prints the allowable
+and the actual loading, the dome segment, the kettle diameter and the vapour
+velocity leaving the liquid surface, $\dot m_V/(\rho_V\,w\,L)$ with $w$ the
+width of the surface.
+
+\paragraph{Validity, and what was read.}  All three coefficients are
+\emph{indicative}: in the worked example the two anchors below come from, the
+correlations of this section span a factor of ten for the same fluid and
+superheat (Mostinski with Palen's $F_P$ 1396, Mostinski 2421, Cooper 23\,214
+W\,m$^{-2}$\,K$^{-1}$).  That is the state of the art of pool-boiling
+prediction without surface data, not a defect of one of them; the reliable
+figure is the distance from the ceiling.  The engine reproduces Serth \&
+Lestina's Example~9.1: 2423 (printed 2421), 1397 (1396) and 23\,234 (23\,214,
+which rounds $1/0.33$ to 3.03), and the vapour loading of their Example~10.2,
+2365 lb\,h$^{-1}$\,ft$^{-3}$.  Equations~\eqref{eq:mostinski}--\eqref{eq:vapour-loading}
+are as printed in Serth \& Lestina\cite{SerthLestina2014} (secs.~9.2, 9.3 and
+10.3.5), which was read; the primaries
+\cite{Mostinski1963,Cooper1984,Palen1988,ThomeShakir1987,PalenSmall1964}
+were not, and the roughness exponent of Eq.~\eqref{eq:cooper} is Cooper's as
+commonly cited.  Not modelled: boiling inside tubes (a thermosiphon), the
+circulation rate of the bundle, film boiling, and the cost of the enlarged
+shell (the sheet costs the bundle's).  Witness:
+\file{column25\_kettle\_reboiler\_boiling}.
+
 \section{The water cooling tower: Merkel's enthalpy driving force}\label{ch:coolingTower}
 
 \begin{whatyoulllearn}
@@ -38495,6 +38630,38 @@ the validity windows of \code{DittusBoelter} (eq.~8.60) and
 \code{Gnielinski} (eq.~8.62); Ch.~10 the film-condensation and
 nucleate-boiling worked examples that are the \code{verify()} anchors of
 \code{NusseltFilm}, \code{Rohsenow} and \code{ZuberCHF}.
+
+\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
+Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
+Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
+and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
+are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
+is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
+
+\bibitem{Mostinski1963} Mostinski, I. L., ``Application of the rule of
+corresponding states for calculation of heat transfer and critical heat
+flux'', \emph{Teploenergetika} \textbf{4} (1963) 66.  Not read; used as
+printed in \cite{SerthLestina2014}.
+
+\bibitem{Cooper1984} Cooper, M. G., ``Saturation nucleate pool boiling: a
+simple correlation'', \emph{IChemE Symp.\ Ser.} \textbf{86}(2) (1984)
+785--793.  Not read; used as printed in \cite{SerthLestina2014}.
+
+\bibitem{Palen1988} Palen, J. W., ``Shell-and-tube reboilers'', in
+\emph{Heat Exchanger Design Handbook}, vol.~3, Hemisphere, 1988.  The design
+pressure function, the mixture factor, the bundle convection factor and the
+bundle critical heat flux.  Not read; used as printed in
+\cite{SerthLestina2014}.
+
+\bibitem{ThomeShakir1987} Thome, J. R. \& Shakir, S., ``A new correlation
+for nucleate pool boiling of aqueous mixtures'', \emph{AIChE Symp.\ Ser.}
+\textbf{83}(257) (1987) 46--51.  Not read; used as printed in
+\cite{SerthLestina2014}.
+
+\bibitem{PalenSmall1964} Palen, J. W. \& Small, W. M., ``A new way to design
+kettle and internal reboilers'', \emph{Hydrocarbon Processing}
+\textbf{43}(11) (1964) 199--208.  The allowable vapour loading.  Not read;
+used as printed in \cite{SerthLestina2014}.
 
 \bibitem{RuddPowers1973} Rudd, D. F., \& Powers, G. J.,
 \emph{Process Synthesis}, Prentice-Hall, 1973.  The book that

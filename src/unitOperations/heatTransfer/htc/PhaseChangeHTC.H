@@ -106,6 +106,14 @@ struct PhaseChangeContext
     // Boiling parameters -- PRESENT but UNUSED in v1 (so v2 is additive):
     scalar C_sf  = -1.0;       // Rohsenow surface-fluid constant (<0 = unset)
     scalar n_exp =  0.0;       // Rohsenow Prandtl exponent
+    // Reduced-pressure correlations (Mostinski, Cooper; C565) -- unused by
+    // every other model:
+    scalar P         = 0.0;    // pool pressure                    [Pa]
+    scalar Pc        = 0.0;    // (pseudo-)critical pressure       [Pa]
+    scalar molarMass = 0.0;    // (mean) molar mass                [kg/kmol]
+    scalar roughness = 1.0;    // Cooper's R_p                     [um]
+    bool   wideBoilingFP = false;  // Mostinski: F_P = 1.8 P_r^0.17 above
+                                   //  P_r 0.2 (with Palen's mixture factor)
 };
 
 // The glass-box result of one phase-change correlation evaluation.
@@ -126,6 +134,13 @@ struct PhaseChangeResult
     scalar      q_flux  = 0.0;     // nucleate boiling heat flux   [W/m^2]
     scalar      q_CHF   = 0.0;     // Zuber critical heat flux      [W/m^2]
     scalar      margin  = 0.0;     // q_flux / q_CHF  (<1 = SAFE, >=1 = BURNOUT)
+
+    // ---- reduced-pressure correlations (C565): h_nb = a_q q^n_q ----------
+    // 0 for a model that is not of that form (Rohsenow, NusseltFilm).
+    scalar      a_q     = 0.0;     // prefactor, SI (h in W/m2/K, q in W/m2)
+    scalar      n_q     = 0.0;     // exponent of the flux
+    scalar      P_r     = 0.0;     // reduced pressure used
+    scalar      F_P     = 0.0;     // the pressure function used
 };
 
 class PhaseChangeHTC

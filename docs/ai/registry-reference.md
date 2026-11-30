@@ -49,7 +49,7 @@ OsmoticModel <unitOperations/membrane/osmotic/OsmoticModel>: vanHoff Pitzer
 OuterDriver <outerDriver/OuterDriver>: sweep gridSweep fitBinaryPair(retired) paretoSweep optimization designSpec
 PartitionCurve <unitOperations/solids/classifierModel/PartitionCurves>: whiten rosinRammler tabulated
 Phase <thermo/phase/Phase>: vapor liquid solid
-PhaseChangeHTC <unitOperations/heatTransfer/htc/PhaseChangeHTC>: NusseltFilm ZuberCHF Rohsenow
+PhaseChangeHTC <unitOperations/heatTransfer/htc/PhaseChangeHTC>: NusseltFilm ZuberCHF Rohsenow Mostinski Cooper
 PostProcessor <postProcessing/PostProcessor>: sizing costing economics batchPlan cleanUtilities pinchPass
 PressureDropModel <unitOperations/membrane/pressureDrop/PressureDropModel>: SchockMiquel
 PureFluidModel <thermo/pureFluid/PureFluidModel>: IF97 Helmholtz
