@@ -1109,7 +1109,7 @@
     "check_model_boundary_ledger": {
       "exit": 0,
       "claim": "check_model_boundary_ledger: OK -- the raw imbalance, the declared model-boundary step and the remaining residual are three distinct fields in both the CSV and the result JSON and they agree; the entry names both worlds by their declared models plus the rule, sign, units and magnitude; the verdict is taken on the REMAINING residual under the declared normalized criteria (an unmeetable tolerance refuses the same step and the alarm returns); an imbalance with no declared override is credited nothing and still alarms; and a step that does not reproduce its imbalance is printed but not credited; and a unit declaring a world but NO duty (the ADIABATIC route) is audited rather than left n/a.  NOT claimed: that any step is physically correct, nor any coverage of the speciation / datum / reading refusals, which no corpus case exercises.",
-      "seconds": 0.2
+      "seconds": 1.3
     },
     "check_model_default_registered": {
       "exit": 0,
