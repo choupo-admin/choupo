@@ -440,7 +440,19 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
         //  shorter list.  (Scoped to this adapter: `formulation gammaPhi`
         //  reads the whole list through aq.solidPhases and is unaffected --
         //  the four two-solid scaling tutorials all take that path.)
-        if (salts.size() > 1)
+        //  C570 S6b: THE ONE EXCEPTION, declared.  A crystalliser run with
+        //  `operation { saturation speciated; }` saturates one product salt
+        //  against all the ions through the package's speciator (HMW) and
+        //  checks every other admitted solid, so its case must admit several
+        //  phases.  The order of the list still decides nothing: the case
+        //  names the adapter's phase (`singleSaltPhase <phase>;`, same
+        //  dictionary), and the single-salt saturation of such a package is
+        //  refused in crystSaturation -- only the speciated route may read
+        //  it.  `Pitzer` only: the speciator of an eNRTL (or Olsson) package
+        //  cannot serve the route (ThermoPackage::speciator()).
+        const bool namedAdapterPhase = salts.size() > 1 && !isENRTL
+            && !isOlsson && !chem->singleSaltPhase.empty();
+        if (salts.size() > 1 && !namedAdapterPhase)
         {
             std::string all;
             for (const auto& s : salts) all += (all.empty() ? "" : ", ") + s;
@@ -450,9 +462,12 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                 " exactly ONE.  Honouring the first and ignoring the rest"
                 " would let the ORDER of the list decide the answer -- so it"
                 " refuses.  Remedy: declare one solid phase here, or move to"
-                " the multi-salt op (eNRTL) which represents them together.");
+                " the multi-salt op (eNRTL) which represents them together."
+                "  (A `Pitzer` package feeding a crystalliser with `saturation"
+                " speciated;` names the adapter's phase instead:"
+                " `singleSaltPhase <phase>;` beside the list.)");
         }
-        phaseName = salts.front();
+        phaseName = namedAdapterPhase ? chem->singleSaltPhase : salts.front();
     }
 
     // (b1) THE ACTIVE SALT IS DECLARED, NEVER POSITIONAL (2026-09-27).

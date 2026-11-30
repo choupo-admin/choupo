@@ -9530,6 +9530,30 @@ $J(0.1)\approx0.00353$, $J(1)\approx0.1158$, $J(10)\approx2.040$ (the
 $\sim10^{-3}$ deviation there is the published accuracy of the
 approximation \eqref{eq:Jfunc} itself, not an error).
 
+\paragraph{One Pitzer surface for a package that declares
+\code{Pitzer}.}\label{par:pitzer-package-speciator}
+A package whose aqueous model is written \code{model Pitzer;} prices its
+phase equilibrium with the single-salt kernel of \S\ref{ch:electrolytes}.
+When a unit asks that package for its aqueous speciation
+(\code{ThermoPackage::speciator}: the scaling audit of a membrane module,
+the ion exchanger, an acid--base split, a speciated saturation), the
+speciation kernel is built on \code{pitzerHMW}, because the collapse above
+makes the two the same equation for one salt and only the multi-ion form
+can price a liquor that holds two salts.  The declared word stays
+\code{Pitzer} in the case and in the run's announcements; the mapping is
+made in that one function.  Until this mapping such a request was refused
+(``unknown aqueous activity model \code{Pitzer}''), so no earlier result is
+changed by it.  What it adds is the mixing terms: for a liquor with
+$\text{Na}^+\,3$, $\text{K}^+\,2$, $\text{Cl}^-\,5$\,mol/kg at
+$298.15$\,K the package's speciator returns $\gamma_{\text{Na}}=0.8201$,
+$\gamma_{\text{K}}=0.5404$, $a_w=0.8217$, against $0.8734$, $0.5939$ and
+$0.8183$ when $\theta_{\text{K,Na}}$ and $\psi_{\text{K,Na,Cl}}$ are
+set to zero.  \emph{Limits.}  The two surfaces coexist in one run: the
+phase equilibrium and the enthalpy stay on the single-salt kernel, the
+speciation on the multi-ion one, and they agree exactly only for a single
+salt.  A package that declares \code{eNRTL} has no multi-ion speciation
+kernel and the same request is still refused by name.
+
 \begin{example}[Why $E_\theta$ is not optional in seawater]
 Standard seawater is roughly $\text{Na}^+\,0.49$, $\text{Mg}^{2+}\,0.055$,
 $\text{Cl}^-\,0.57$, $\text{SO}_4^{2-}\,0.029$\,mol/kg, giving
@@ -26255,6 +26279,91 @@ With $c_{\text{sat}}$ in hand --- by either route --- the supersaturation
 $S=c/c_{\text{sat}}$ is defined and everything below proceeds identically.
 The kinetics see only $S$; the crystalliser does not care whether it came
 from a sugar solubility polynomial or from an eNRTL ion-activity product.
+
+\subsection{One salt out of a liquor of several: the speciated
+saturation}\label{sec:cryst-speciated}
+
+Equation~\eqref{eq:msat-solve} saturates one salt in water.  A liquor that
+also carries another salt --- ammonium chloride crystallised from a sodium
+chloride brine --- changes the answer twice: the second salt brings a
+\emph{common ion} (its chloride enters the ion-activity product), and it
+changes every activity coefficient.  The opt-in
+\begin{verbatim}
+operation { operatingTemperature 299.4 K;  solute NH4Cl;  saturation speciated; }
+\end{verbatim}
+asks for the saturation of the product salt against \emph{all} the ions of
+the liquor.  The default, \code{saturation singleSalt;}, is the route of
+the previous subsection and is untouched.
+
+\paragraph{The equation.}  The feed's apparent components are carried to
+ion totals per kilogram of water through each component's declared
+\code{dissociatesTo}.  With the multi-ion Pitzer activity of
+Chapter~\ref{ch:pitzer-hmw}, the product phase $p$ with dissolution
+stoichiometry $\nu_{p,i}$ is in equilibrium when its saturation index
+vanishes,
+\begin{equation}
+   \mathrm{SI}_p \;=\; \log_{10}\frac{\prod_i (\gamma_i\,m_i)^{\nu_{p,i}}}
+                                     {K_p(T_{\text{op}})} \;=\; 0 ,
+   \label{eq:cryst-speciated-si}
+\end{equation}
+and the unit solves for the amount $\xi$ of solid, per kilogram of water,
+that brings the liquor there: $m_i = m_i^{\text{feed}} - \nu_{p,i}\,\xi$.
+The saturation molality of the product in this liquor is
+$m_{\text{sat}} = m^{\text{feed}} - \xi$ and the crop is $\xi$.  When the
+feed is undersaturated the product is oversupplied until the phase forms,
+so that $m_{\text{sat}}$ is a property of the liquor and not of how much
+salt the feed holds; the crop is then zero.
+
+\paragraph{One home for $K$.}  Under \code{speciated} the law is the
+product phase's \code{solidPhases.<phase>.equilibrium} ($\log_{10}K$ at
+25~\textdegree C and its temperature form) with the multi-ion activity.
+Under \code{singleSalt} it is \code{calorimetric.solubility} with
+\code{dissolutionEnthalpy} and the single-salt activity
+(Eq.~\ref{eq:ksp-vanthoff}).  These are two homes for one law and they need
+not agree.  The unit uses one, prints which, and prints three saturations
+of the product at $T_{\text{op}}$:
+\begin{enumerate}
+\item[(i)] the single-salt home, pure salt in water (when the record
+      carries it);
+\item[(ii)] this liquor with every $\theta$ and $\psi$ of
+      Eqs.~\eqref{eq:hmw-cation}--\eqref{eq:hmw-anion} held at zero --- a
+      diagnostic pass, announced;
+\item[(iii)] this liquor with the records' $\theta$ and $\psi$ --- the one
+      the crop is computed from.
+\end{enumerate}
+The difference (i)$-$(ii) is the common-ion effect (with the pair terms);
+(ii)$-$(iii) is what the mixing parameters are worth.  They are two
+separate numbers and the run never adds them into one.  A product whose
+record also carries a molecular \code{solubility} curve is refused: one
+saturation law per unit.
+
+\paragraph{The other solids.}  The unit has one product.  Every other solid
+phase the case admits (\code{constant/chemistryDict}) is evaluated in the
+liquor that leaves and its index is published as the KPI
+\code{SI\_<phase>}.  A positive index means the liquor is past the
+two-salt boundary and would have to shed a second solid the unit does not
+make: the run is \emph{refused}, naming the phase and its index.  A
+negative one is printed as the margin to that boundary.
+
+\paragraph{What the case declares.}  The single-salt description of the
+package still prices the liquor's enthalpy and the heat of crystallisation
+(announced in the run), so the case names which admitted phase it stands
+on: \code{equilibria \{ solidPhases ( halite salammoniac );
+singleSaltPhase salammoniac; \}}.  The order of the list decides nothing.
+
+\paragraph{Validity and refusals.}  Equilibrium only: under
+\code{model MSMPR} or the discretised balance the route is refused, because
+the liquor a population balance holds is supersaturated and richer in the
+common ion than the equilibrium liquor, so $c_{\text{sat}}$ from
+Eq.~\eqref{eq:cryst-speciated-si} would bias its driving force.  Water
+only: an antisolvent in the feed is refused ($K_p$ and the ion activities
+are those of water).  \code{Pitzer} only: a package whose ionic model has
+no multi-ion form here is refused.  Anhydrous product only: a hydrate is
+refused, since the unit's crystal carries no water.  The mixing parameters
+are valid over the temperature and ionic-strength window their records
+declare (\ref{par:hmw-mixing-evidence}); outside it the run says so.
+Source of the assembly: Harvie, Moller and Weare, \emph{Geochim.\
+Cosmochim.\ Acta} 48 (1984) 723.
 
 \subsection{The population balance: a balance over size}
 

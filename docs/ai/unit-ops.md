@@ -3187,6 +3187,34 @@ antisolvent) and potassium bitartrate (solubility curve, cooling) at once — se
 Omit `solute` and the unit auto-picks (the electrolyte salt, else the lone
 `solubility {}` component).
 
+**One salt out of a liquor of several** — `operation { solute NH4Cl;
+saturation speciated; }` (default `singleSalt`, the route above; steady
+`model equilibrium` only; Theory Guide `sec:cryst-speciated`).  The product
+salt is saturated against ALL the ions of the liquor through the package's
+speciator (a `model Pitzer;` package: multi-ion Pitzer/HMW with the theta and
+psi records), on the Ksp of its phase's `solidPhases.<phase>.equilibrium`.
+The case admits every solid that could form and names the one the single-salt
+adapter stands on (it still prices the liquor's enthalpy and the heat of
+crystallisation, announced):
+```
+// constant/chemistryDict
+equilibria { solidPhases ( halite salammoniac );  singleSaltPhase salammoniac; }
+```
+The run prints the Ksp home and three saturations of the product at T_op:
+(i) the single-salt home, pure salt in water (if the record has one);
+(ii) this liquor with theta = psi = 0 (diagnostic); (iii) this liquor with
+the records' theta and psi (used).  (i)-(ii) is the common-ion effect,
+(ii)-(iii) what the mixing parameters are worth.  KPIs: `m_sat`,
+`m_sat_noMixing`, `m_sat_singleSalt` (when available), `m_feed`,
+`logK_product`, `ionicStrength`, and `SI_<phase>` for every other admitted
+solid in the liquor that leaves.  REFUSED by name: `SI_<phase> > 0` for a
+non-product solid (the unit has one product); `model MSMPR` / population
+balance; an antisolvent in the feed; an ionic model other than Pitzer; a
+hydrate product; a product that also carries a `solubility {}` curve; a
+dissolved component with no `dissociatesTo`.  `singleSaltPhase` beside a
+one-phase list is refused, and so is the single-salt saturation (steady or
+batch) on a package that admits several phases.
+
 **One OR two products** — the equilibrium model adapts to the declared
 `outputs`:
 - `outputs (magma);` → one **magma** slurry (crystals in the solid phase

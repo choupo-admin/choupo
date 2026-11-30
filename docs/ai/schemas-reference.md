@@ -340,6 +340,7 @@ Crystalliser, in one of three model depths selected by the unit's `model` slot: 
 | `operatingTemperature` | ✓ | number | K | Vessel temperature. With the solubility curve it fixes the supersaturation and therefore the yield. |
 | `volume` |   | number | m3 | Required by the `msmpr` and population-balance models (it sets the residence time); not read by the `equilibrium` model. |
 | `solute` |   | string | — | Which component crystallises, when the mixture holds more than one candidate. Naming it removes the ambiguity rather than letting the eng… |
+| `saturation` |   | string | — | `singleSalt` (default): the saturation of the one salt the package's electrolyte model represents, or the solute's own solubility curve. … |
 | `solidsRecovery` |   | number | - | Fraction of the formed crystals that leaves in the cake; the remainder returns with the mother liquor. Defaults to 1.0 (a perfect separat… |
 | `cakeMoisture` |   | number | - | Mass fraction of mother liquor retained in the cake; defaults to 0.10. It carries dissolved solute with it, so it changes the recovered p… |
 | `bins` |   | integer | - | Population-balance model only: number of size classes; defaults to 64. |

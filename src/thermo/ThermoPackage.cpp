@@ -194,8 +194,21 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
             "(independent of `formulation`).  No default is applied.");
     if (!speciator_)
     {
+        //  C570 S6a: ONE Pitzer surface.  `Pitzer` is the key of the
+        //  single-salt phase-equilibrium adapter; the speciation kernel's
+        //  factory knows the same equation, for any number of ions, as
+        //  `pitzerHMW` (it reduces to the single-salt form for one salt to
+        //  floating point: PitzerHMW::verify).  Measured before this line: a
+        //  `Pitzer` package asked for its speciator refused with "unknown
+        //  aqueous activity model 'Pitzer'", so no run could reach here and
+        //  none moves.  Any other key goes to the factory as declared (an
+        //  `eNRTL` package still refuses there, by name: its multi-ion
+        //  speciation is not built).
+        const std::string kernelModel =
+            aqueous_.activityModel == "Pitzer" ? std::string("pitzerHMW")
+                                               : aqueous_.activityModel;
         speciator_ = std::make_unique<electrolyte::SpeciationSolver>(
-            aqueous_.activityModel);
+            kernelModel);
         //  D-R1: a declared `networkScope restricted` travels with the case's
         //  speciation{} block; the parse (and its four refusals) lives in the
         //  solver -- one home, both callers.
