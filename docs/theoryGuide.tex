@@ -23003,6 +23003,31 @@ TPD-unstable, because the model's equilibrium for that feed has \emph{three}
 liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
 says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
 
+\paragraph{Which liquid the Newton solves for.}\label{sec:ll-minor-unknown}
+The equal-activity Newton has as unknowns the composition and the feed
+fraction of \emph{one} liquid; the other comes from the mass balance.  It
+always solves for the \emph{minor} liquid (fraction $\beta_m \le 1/2$) and
+eliminates the major one,
+\begin{equation}
+  x_{M,i} \;=\; \frac{z_i - \beta_m\,x_{m,i}}{1-\beta_m},
+  \qquad
+  f_i = \ln(x_i\gamma_i)_M - \ln(x_i\gamma_i)_m = 0,
+  \qquad
+  \sum_i x_{m,i} - 1 = 0 .
+\end{equation}
+Eliminating the minor liquid instead divides by $\beta_m$:
+$\partial x_{m,i}/\partial x_{M,i} = -(1-\beta_m)/\beta_m$, so near a binodal
+the Jacobian is nearly singular and a finite-difference Newton stalls.
+Witness \code{vlle09\_ll\_organic\_binodal\_witness} (water / ethanol /
+benzene $0.0054/0.02/0.9746$, the three catalogue NRTL pairs,
+$\beta_m = 3.59\times10^{-5}$): condition number $8.5\times10^{7}$ and a
+refusal with the minor liquid eliminated, $389$ and two iterations to
+$10^{-15}$ with the major one eliminated (the same numbers from an independent
+numpy Newton).  Validity: the choice changes the conditioning, not the
+equations; both forms have the same roots.  Source:
+\code{llSplit::polishEqualActivity},
+\code{src/unitOperations/flash/LiquidLiquidSplit.H}.
+
 \subsection*{Beyond two liquids: VLLE (delivered)}
 
 \begin{figure}[ht]
