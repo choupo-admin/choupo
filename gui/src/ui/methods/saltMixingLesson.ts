@@ -277,6 +277,21 @@ export const SALT_DESIGN_QUESTION = {
 // ---- Verify: what the page assumes ------------------------------------------
 
 export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
+  { id: "nh4na-one-lab", title: "NaCl + NH4Cl: one laboratory, one method, case-local K(T)",
+    body: "The NaCl + NH4Cl parameters rest on one laboratory's visual polythermal "
+      + "rows between 293 and 303 K.  They hold only with the case's own K(T) of "
+      + "halite and sal-ammoniac, drawn from that laboratory's pure-salt rows; "
+      + "with the catalogue's K(T) the two fields disagree and the fit is "
+      + "rejected.  The catalogue's NH4-Cl pair carries a single 25 C value, so "
+      + "nothing here is promoted to the standards records.  K-NH4, Li, Al and "
+      + "ethanol systems are not fitted, and the invariant point (held out) is "
+      + "the weakest prediction." },
+  { id: "nh4na-no-crystalliser", title: "The crystalliser's three saturations are not on this page",
+    body: "The page shows the saturation residual r = ln IAP - ln K at mixing zero "
+      + "and at the fit, row by row.  The unit-level consequence, a crystalliser "
+      + "priced three ways (single salt, mixing zero, fitted), needs the "
+      + "speciated saturation of the crystalliser, which is a later slice; no yield "
+      + "is quoted here." },
   { id: "in-sample", title: "A mixing parameter fitted at one temperature is in-sample there",
     body: "θ and ψ fitted to the rows within ±1.5 K of one temperature "
       + "describe THOSE rows; their error at that temperature is an "
