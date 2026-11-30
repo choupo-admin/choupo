@@ -25225,6 +25225,13 @@ from 0.884 to 0.095).  Which components are the keys is decided in this order.
 Both solver paths (Wang--Henke and the simultaneous MESH) use this one rule
 (\texttt{publishKeyKpis}, \texttt{DistillationColumn.cpp}).
 
+\paragraph{The boil-up.}  Beside the reboiler duty the column publishes the
+vapour leaving the reboiler stage, \texttt{V\_boilup\_kmol\_h}
+($V_N$, read from the solved stage traffic and not derived from the duty and
+a latent heat), and the boil-up ratio \texttt{boilupRatio} $=V_N/B$, on the
+Wang--Henke and the simultaneous and full-MESH paths.  Under the constant-molal
+models $V_N$ is the stripping-section vapour $V'$.
+
 \subsection{When this method struggles}
 
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
