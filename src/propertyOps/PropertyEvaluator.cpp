@@ -274,7 +274,23 @@ scalar evaluateProperty(const std::string& propKey,
     if (propKey == "Cp_ig")    return thermo.Cp_ig(T, xLiquid);
     if (propKey == "H_ig")     return thermo.H_ig(T, xLiquid);
     if (propKey == "S_ig")     return thermo.S_ig(T, P_Pa, xLiquid);
-    if (propKey == "Z")        return thermo.eos().Z(T, P_Pa, xLiquid);
+    //  `Z` and `Z_vapour` are the VAPOUR-label root of the equation of state
+    //  (one number, two names: the explicit one says which root).
+    //  `Z_liquid` is the LIQUID-label root of the same EoS at the same T, P
+    //  and composition, P v_L / (R T) -- the formula propertyPoint prints for
+    //  its labelled liquid root.  Where a phase has no real root of its kind
+    //  the EoS returns its pseudo-root under the label and announces it
+    //  itself (CubicEoS::announcePseudo, once per pass): nothing is added here.
+    if (propKey == "Z" || propKey == "Z_vapour")
+        return thermo.eos().Z(T, P_Pa, xLiquid);
+    if (propKey == "Z_liquid")
+    {
+        if (!thermo.eos().hasLiquidRoot())
+            throw std::runtime_error("property 'Z_liquid': the equation of state '"
+                + thermo.eos().modelName() + "' does not resolve a distinct liquid root");
+        return P_Pa * thermo.eos().molarVolumeLiquid(T, P_Pa, xLiquid)
+               / (constant::R * T);
+    }
     //  `molarVolume` is the schema's other documented spelling of the same
     //  quantity, and until 2026-08-12 the catalogue knew only `v_molar` --
     //  which nobody noticed, because propertyPoint never read its declared
@@ -517,7 +533,7 @@ std::string propertyUnit(const std::string& k)
     if (k == "H_ig" || k == "H_R" || k == "H_real")       return "J/mol";
     if (k == "S_ig" || k == "S_R" || k == "S_real" || k == "Cp_ig")
                                                           return "J/(mol*K)";
-    if (k == "Z" || k == "gamma" || k == "liquid_stable") return "-";
+    if (k == "Z" || k == "Z_vapour" || k == "Z_liquid" || k == "gamma" || k == "liquid_stable") return "-";
     if (k.compare(0, 6, "Gamma_") == 0)                   return "-";
     if (k == "v_molar" || k == "molarVolume")             return "m3/mol";
     if (k == "viscosity" || k == "viscosity_gas" || k == "mu"

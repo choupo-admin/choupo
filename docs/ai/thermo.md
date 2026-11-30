@@ -1246,6 +1246,10 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   state at (T, P), refused where the formulation places the state in the
   liquid; ask `viscosity_liquid` / `thermal_conductivity_liquid` there.
   Until the review they returned the saturated LIQUID's values.
+- `Z` = `Z_vapour` is the vapour-label root of the EoS; `Z_liquid` is the
+  liquid-label root of the same EoS at the same (T, P, x) (P v_L / RT).  A
+  phase with no real root of its kind is priced on the EoS's pseudo-root and
+  announced by the EoS itself.  Witness `tutorials/props/molecular/zRoots01_propane_pr`.
 
 ## The three-tier model-parameter rule
 
