@@ -269,6 +269,8 @@ import { RCM_QUIZ, RCM_STEPS } from "../src/ui/methods/residueCurvesLesson.js";
 import { ResidueCurvesTool } from "../src/ui/methods/ResidueCurvesTool.js";
 import { COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS } from "../src/ui/methods/columnDesignLesson.js";
 import { ColumnDesignTool } from "../src/ui/methods/ColumnDesignTool.js";
+import { COLUMN_NETWORK_QUIZ, COLUMN_NETWORK_STEPS } from "../src/ui/methods/columnNetworkLesson.js";
+import { ColumnNetworkTool } from "../src/ui/methods/ColumnNetworkTool.js";
 import { SCREEN_QUIZ, SCREEN_SECTIONS } from "../src/ui/methods/routeScreeningLesson.js";
 import { RouteScreeningTool } from "../src/ui/methods/RouteScreeningTool.js";
 import { RULES_OF_THUMB_QUIZ, RULES_OF_THUMB_STEPS } from "../src/ui/methods/rulesOfThumbQuiz.js";
@@ -684,6 +686,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: COLUMN_DESIGN_QUIZ, quizName: "COLUMN_DESIGN_QUIZ",
     lesson: COLUMN_DESIGN_STEPS, lessonName: "COLUMN_DESIGN_STEPS",
     file: "src/ui/methods/ColumnDesignTool.tsx", tool: ColumnDesignTool,
+  },
+  "column-network": {
+    quiz: COLUMN_NETWORK_QUIZ, quizName: "COLUMN_NETWORK_QUIZ",
+    lesson: COLUMN_NETWORK_STEPS, lessonName: "COLUMN_NETWORK_STEPS",
+    file: "src/ui/methods/ColumnNetworkTool.tsx", tool: ColumnNetworkTool,
   },
   "route-screening": {
     quiz: SCREEN_QUIZ, quizName: "SCREEN_QUIZ", lesson: SCREEN_SECTIONS, lessonName: "SCREEN_SECTIONS",

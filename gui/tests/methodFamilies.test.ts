@@ -52,7 +52,7 @@ describe("method families", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
     for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
       expect(familyOf(id)?.id).toBe("adsorption");
-    for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "equilibrium-or-rate-based"] as const)
+    for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
     expect(familyOf("psychro")?.id).toBe("drying");
   });

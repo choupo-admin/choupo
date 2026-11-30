@@ -4149,6 +4149,129 @@
           }
         }
       ]
+    },
+    "column-network": {
+      "references": [
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1990). A combined penalty function and outer-approximation method for MINLP optimization. Computers & Chemical Engineering 14(7), 769–782.",
+          "doi": "10.1016/0098-1354(90)87085-4",
+          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimisation of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0098-1354(90)87085-4: authors, title, container, volume 14, issue 7, pages 769-782 and year 1990 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
+          "doi": "10.1021/ie00023a069",
+          "note": "Optimal feed tray and number of trays posed as a mixed-integer programme. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). An alternate MINLP model for finding the number of trays required for a specified separation objective. Computers & Chemical Engineering 17(9), 949–955.",
+          "doi": "10.1016/0098-1354(93)80076-y",
+          "note": "The number of trays for a specified separation as a mixed-integer model. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0098-1354(93)80076-y: title, container, volume 17, issue 9, pages 949-955 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Luyben, W. L. (2008). Comparison of Extractive Distillation and Pressure-Swing Distillation for Acetone-Methanol Separation. Industrial & Engineering Chemistry Research 47(8), 2696–2707.",
+          "doi": "10.1021/ie701695u",
+          "note": "The pressure-swing design (1 and 10 atm, 52 and 62 stages, the recycle) that column24 scales to 100 kmol/h; the case's README gives the pages it was read at.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie701695u: authors, title, container, volume 47, issue 8, pages 2696-2707 and year 2008 matched (column-network EduTool, C560); the case README cites the figure and table pages",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Fenske, M. R. (1932). Fractionation of Straight-Run Pennsylvania Gasoline. Ind. Eng. Chem. 24(5), 482–485.",
+          "doi": "10.1021/ie50269a003",
+          "note": "Minimum stages at total reflux.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50269a003: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Underwood, A. J. V. (1949). Fractional Distillation of Multicomponent Mixtures. Ind. Eng. Chem. 41(12), 2844–2847.",
+          "doi": "10.1021/ie50480a044",
+          "note": "The theta equations for minimum reflux.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50480a044: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Gilliland, E. R. (1940). Multicomponent Rectification: Estimation of the Number of Theoretical Plates as a Function of the Reflux Ratio. Ind. Eng. Chem. 32(9), 1220–1223.",
+          "doi": "10.1021/ie50369a035",
+          "note": "The stages-against-reflux correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50369a035: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Molokanov, Yu. K.; Korablina, T. P.; Mazurina, N. I.; Nikiforov, G. A. (1971). An approximate method of calculating the basic parameters of a multicomponent fractionation. Chemistry and Technology of Fuels and Oils 7(2), 129–133.",
+          "doi": "10.1007/bf00718702",
+          "note": "The closed form of Gilliland's correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf00718702: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Section 9.1 'Fenske-Underwood-Gilliland (FUG) Method'.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Levy, S. G.; Van Dongen, D. B.; Doherty, M. F. (1985). Design and synthesis of homogeneous azeotropic distillations. 2. Minimum reflux calculations for nonideal and azeotropic columns. Industrial & Engineering Chemistry Fundamentals 24(4), 463–474.",
+          "doi": "10.1021/i100020a011",
+          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: the calculation the page names as the engine's next step.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i100020a011: authors (Levy, Van Dongen, Doherty), title, container, volume 24, pages 463-474 and year 1985 matched (column-design EduTool)",
+            "date": "2026-11-25"
+          }
+        },
+        {
+          "text": "Julka, V.; Doherty, M. F. (1990). Geometric behavior and minimum flows for nonideal multicomponent distillation. Chemical Engineering Science 45(7), 1801–1822.",
+          "doi": "10.1016/0009-2509(90)87057-y",
+          "note": "The geometric theory of minimum flows for non-ideal mixtures: why the minimum reflux of an azeotropic column is set by a pinch and not by the feed's volatility.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(90)87057-y: authors (Julka, Doherty), title, container, volume 45, pages 1801-1822 and year 1990 matched (column-design EduTool)",
+            "date": "2026-11-25"
+          }
+        },
+        {
+          "text": "Doherty, M. F.; Perkins, J. D. (1978). On the dynamics of distillation processes—I. Chemical Engineering Science 33(3), 281–301.",
+          "doi": "10.1016/0009-2509(78)80086-4",
+          "note": "The residue curve equation dx/dξ = x − y*, and the classification of its singular points.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(78)80086-4: authors, title, container, volume, pages and year matched (residue-curves EduTool)",
+            "date": "2026-11-12"
+          }
+        }
+      ]
     }
   }
 }

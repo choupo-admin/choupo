@@ -274,6 +274,15 @@ DOMAINS = [
     (M + "ColumnDesignTool.tsx", "capitalCharge", 0.0, 1.0,
      "the yearly charge on installed cost, a capital-recovery factor: above 1/yr the equipment would pay "
      "back in under a year; the page offers 0.05 to 0.4", False),
+    (M + "ColumnNetworkTool.tsx", "solventSeed", 0.0, None,
+     "a solvent circulation is a positive flow and has no upper bound by physics; the page offers 1 to 300 kmol/h, "
+     "the range of the recorded runs, and picks the nearest recorded run (C560)", False),
+    (M + "ColumnNetworkTool.tsx", "reflux1", 0.0, None,
+     "a reflux ratio is positive and has no upper bound by physics (total reflux is the limit); the page offers "
+     "0.5 to 8, the range of the recorded runs, and picks the nearest recorded run (C560)", False),
+    (M + "ColumnNetworkTool.tsx", "pressureHP", 0.0, None,
+     "a column pressure is positive; the page offers 3 to 15 bar, the range of the recorded runs, and picks the "
+     "nearest recorded run; the vapour is ideal there, which the page's limits say (C560)", False),
     (M + "FilterPressTool.tsx", "cleaning", 0.0, None,
      "a press's dead time (discharge and cleaning) is positive and has no upper physical bound; the engine refuses a "
      "negative `cleaningTime` (CakeFilter.cpp, the batchPress argument check); the box runs from 5 to 90 min, the page's own choice around the case's "
