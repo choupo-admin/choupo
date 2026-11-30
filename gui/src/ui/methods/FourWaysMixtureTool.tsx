@@ -93,7 +93,7 @@ export const MODEL_LADDER = [
     line: "γ_i = 1",
     cite: "src/thermo/activityCoefficient/ · the ideal baseline",
     note: "The honest floor.  On ethanol/water it misses the bubble curve "
-      + "by 5.35 K on average and cannot make an azeotrope at all — an "
+      + "by 5.50 K on average and cannot make an azeotrope at all — an "
       + "azeotrope IS non-ideality.  Every other rung is paid for by what "
       + "it fixes here.",
   },
