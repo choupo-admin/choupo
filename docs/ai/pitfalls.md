@@ -168,6 +168,12 @@ use the resolved one in the first law).
   do not fix the split and `vaporFraction q;` stays its pin (a wet steam line,
   a partially condensed pure vapour).  That is where the old sentence "T,P
   alone do not fix the split" was true; for a mixture it never was.
+- **Any other declared phase its own equilibrium contradicts is ANNOUNCED**
+  (C559 S1, never refused yet): a mixture, or a pure stream off a
+  `pureFluids` formulation, declaring `phase gas;` / `phase liquid;` while the
+  unpinned equilibrium of the consuming world at `(T, P, z)` is two-phase or
+  entirely the other phase raises one `DECLARED PHASE ...` warning (declared
+  phase, vapour fraction, `T`, `P`); the declaration is kept (R-E2).
 - **A pure-fluid stream whose declared phase its own `(T, P)` contradict is
   REFUSED.**  On a `pureFluids { ... }` formulation, a pure stream declaring
   `phase liquid;` (or `vaporFraction 0;`) with `P < p_sat(T) (1 - 1e-6)`, or

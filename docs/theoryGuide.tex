@@ -3891,6 +3891,16 @@ distance: a saturated state does not cross a model boundary unchanged.  A
 pump whose own losses would heat its liquid past $T_{\mathrm{sat}}(P_{\mathrm{out}})$
 refuses too, rather than publish an outlet its discharge search did not find.
 
+Every \emph{other} declared phase (a mixture, or a pure stream on a package
+without a pure-fluid formulation) gets the same question from the same stamp,
+asked of the unpinned equilibrium of the consuming world at the stream's own
+$(T,P,z)$: the declaration \emph{matches} (silent), the equilibrium is
+two-phase (the declaration is a saturated or metastable reading, R-E2), or the
+equilibrium is entirely the \emph{opposite} single phase.  Both non-matching
+verdicts are announced once per stream, naming the declared phase, the
+equilibrium's vapour fraction, $T$ and $P$ (and, for a pure stream, the
+package's $T_{\mathrm{sat}}(P)$); the declaration is kept and no number moves.
+
 The energy report prices every stream through the package's stream
 functions (\code{H\_stream\_formation}, \code{S\_stream\_formation},
 \code{H\_blendPerNaturalPhase}), which take the stream's carried vapour

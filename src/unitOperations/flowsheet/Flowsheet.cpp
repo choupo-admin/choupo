@@ -3243,6 +3243,9 @@ int Flowsheet::solve(const DictPtr& dict,
                     contradicted.push_back(*why);
                     refusedGlobally.insert(nm);
                 }
+                else
+                    flashState::announceDeclaredPhase(
+                        nm, "0/" + statePathOf(nm), s, thermo);
             if (!isCandidate(nm, s)) continue;
             if (auto why = flashState::undeterminedSaturationRefusal(
                     nm, "0/" + statePathOf(nm), s.T, s.P, s.z, thermo))
@@ -3280,6 +3283,9 @@ int Flowsheet::solve(const DictPtr& dict,
                     if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                             in, "0/" + statePathOf(in), s, world))
                         contradicted.push_back(*why + own);
+                    else
+                        flashState::announceDeclaredPhase(
+                            in, "0/" + statePathOf(in), s, world, own);
                 }
                 else if (auto why = flashState::undeterminedSaturationRefusal(
                         in, "0/" + statePathOf(in), s.T, s.P, s.z, world))
