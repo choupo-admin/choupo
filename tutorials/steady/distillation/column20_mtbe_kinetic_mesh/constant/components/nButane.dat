@@ -1,0 +1,20 @@
+/*---------------------------------------------------------------------------*\
+  nButane -- CASE OVERLAY of the standard record: ONE key added, the modified
+  UNIFAC (Dortmund) decomposition, which the catalogue record does not carry
+  yet.  Subgroups and their names are those of Gmehling, Li & Schiller, Ind.
+  Eng. Chem. Res. 32 (1993) 178-193, Table III (data/standards/parameters/
+  UNIFACDortmund/groups.dat); for a hydrocarbon the decomposition is the same
+  as the original UNIFAC's.  The `unifac` and `joback` lines repeat the
+  catalogue's, because an overlay replaces the `groups` key whole.  Every
+  other key is the catalogue's.  Why this case needs it: thermoPhysPropDict.
+\*---------------------------------------------------------------------------*/
+name        nButane;
+overlayOf   nButane;
+variationReason "adds the modified UNIFAC (Dortmund) group decomposition, which the catalogue record does not carry yet; every other key is the catalogue's";
+
+groups
+{
+    unifac         ( { group CH3; count 2; } { group CH2; count 2; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } );
+    joback         ( { group CH3; count 2; } { group CH2; count 2; } );
+}

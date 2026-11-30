@@ -35634,9 +35634,15 @@ The test is a search by starts, not a proof of stability: a column that passes
 has had no $\mathrm{tm} < 0$ found, not none proved absent.  It judges the
 \emph{activity model} of the package: a model fitted to vapour--liquid data
 alone may predict a gap that does not exist, and one that misses a real gap
-passes.  Witnesses: \texttt{column29\_refused\_two\_liquids} (water + 1-butanol)
-and \texttt{column20\_mtbe\_kinetic\_mesh}, whose stages 10--14 carry a
-methanol-rich second liquid (stage~10, 325.22~K, 7~bar, $\mathrm{tm} = -0.0164$).
+passes.  Witness of a real gap: \texttt{column29\_refused\_two\_liquids}
+(water + 1-butanol).  Witness of an invented one:
+\texttt{column20\_mtbe\_kinetic\_mesh} on the original UNIFAC was refused on
+stages 10--14 (stage~10, 325.22~K, 7~bar, $\mathrm{tm} = -0.0164$, trial liquid
+0.706 methanol), yet measured methanol + $n$-pentane is one liquid above about
+288~K (Kiser et al., 1961) and a C$_4$ gap closes lower; the case now declares
+modified UNIFAC (Dortmund), under which every stage tests stable.  When the
+test refuses a column, compare the model's binary gaps with measured
+solubilities before declaring two liquids.
 Tangent-plane stability per stage follows Michelsen (1982) and its use in
 column calculations (Cairns and Furzer, 1990; Higler et al., 2004).
 \end{pitfall}
