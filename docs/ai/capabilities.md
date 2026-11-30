@@ -283,6 +283,10 @@ batch plan, sizing, clean utilities, costing and economics on top
   table, equipment tags, utilities legend and title block as a printable
   sheet.  The engine's own table: `key:streamTable` in the `reports` block of
   `system/controlDict` writes `reports/streams/streamTable.csv`.
+* Phase colour of a wire (flowsheet canvas, legend, Streams workspace): liquid,
+  vapour, V+L, and since C555 L+L (two liquids, pink) and V+L+L (lime), read
+  from the solver's published second liquid, never inferred in the GUI.
+  Witness: `tutorials/steady/flash/vlle04_two_liquids_decanter`.
 * Missing: piping and instrumentation diagrams (P&ID).
 * Witness: any case; `tutorials/batch/plant/apalutamide01_tablets`.
 
