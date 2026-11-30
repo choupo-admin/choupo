@@ -246,8 +246,7 @@ KNOWN_UNCITED = {
     "ch:sublimation",
     "ch:three-pillars",
     "sec:column-control",
-    #  2026-11-29 (round 2, unit-theory-docs): holdup = flow x residence time,
-    #  arithmetic; the section says "no external citation is claimed".
+    "sec:property-variants",
     "sec:storage-tank",
     "title:heat-exchanger-sizing-shell-and-tube",
     "title:notation-units-and-basis",

@@ -7979,6 +7979,9 @@ group).  A main-group pair absent from Table~IV makes the whole mixture refuse.
 
 \section{What a fitted model knows, and where it stops}\label{ch:fitted-model-limits}
 
+(The Gibbs--Duhem appraisal of measured vapour--liquid data is that of
+\cite{VanNess1973}.)
+
 \begin{whatyoulllearn}
 That the parameters of an activity model are a summary of the measurements they
 were fitted to; how the Gibbs--Duhem equation tests measured vapour--liquid data
@@ -19027,7 +19030,8 @@ fifteen problems are the test set; nothing is fitted to them.
 The optimisation driver (§\ref{ch:sqp}) can hand its problem to the
 interior-point optimizer of §\ref{sec:ip-barrier}--§\ref{sec:ip-termination}
 instead of the SQP: \code{method interiorPoint;} in \code{system/outerDict},
-opt-in.  The problem is the driver's own,
+opt-in (the method is the primal--dual interior-point filter line search of
+\cite{WaechterBiegler2006}, with the KKT framework of \cite{NocedalWright}).  The problem is the driver's own,
 \begin{equation}
   \min_{\xv}\; f(\xv)
   \quad\text{s.t.}\quad \mathbf{h}(\xv)=\mathbf{0},\;\;
@@ -36923,6 +36927,9 @@ whole curve, its cost optimum and the shortcut beside it.
 
 \section{Where to feed: the feed stage of a column of fixed height}\label{ch:feed-stage}
 
+(The empirical estimate compared here is Kirkbride's \cite{Kirkbride1944}; the
+rigorous stage-by-stage balances are the textbook ones \cite{SeaderHR2016}.)
+
 \begin{whatyoulllearn}
 Why the reboiler duty of a column with a fixed number of stages and a fixed
 specification is a U-shaped function of the feed stage, with a flat floor and
@@ -41486,6 +41493,17 @@ method taught in the linear-algebra chapter.
 for Function Minimization'', \emph{The Computer Journal}, 7(4),
 308--313 (1965). The original direct-search simplex algorithm
 implemented in \code{solver::nelderMead} and used by the \code{OptimizationDriver}.
+
+\bibitem{Kirkbride1944} Kirkbride, C. G., ``Process design procedure for
+multicomponent fractionators'', \emph{Petroleum Refiner} \textbf{23}(9), 87--102
+(1944).  The empirical feed-stage ratio that Section~\ref{ch:feed-stage} compares
+with the rigorous optimum.
+
+\bibitem{VanNess1973} Van Ness, H. C., Byer, S. M., \& Gibbs, R. E.,
+``Vapor--liquid equilibrium: Part I.  An appraisal of data reduction methods'',
+\emph{AIChE Journal} \textbf{19}(2), 238--244 (1973).  The Gibbs--Duhem
+consistency appraisal of measured vapour--liquid data used in
+Section~\ref{ch:fitted-model-limits}.
 
 \bibitem{NocedalWright} Nocedal, J., \& Wright, S. J., \emph{Numerical
 Optimization}, 2nd ed., Springer, 2006. Primary reference for Choupo's
