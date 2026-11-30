@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column28_young_benzene_dehydration -- absolute ethanol by Sydney Young's
+  benzene method (J. Chem. Soc. 81 (1902) 707), as ONE continuous column.
+
+  Rectified spirit (ethanol 0.8554 mole fraction, the water side of the
+  ethanol-water azeotrope) enters stage 8 of 40; benzene circulates: the
+  overhead is condensed and settled WARM (335 K), the whole benzene-rich
+  layer is refluxed, the whole water-rich layer is the distillate; a small
+  benzene make-up on stage 2 replaces what the water-rich layer carries away.
+  Dry ethanol is the bottoms.
+
+  SPECIFICATIONS: the distillate rate (the water-rich layer) and the make-up
+  (0/benzeneMakeup).  The reflux ratio, the boil-up and both duties are
+  RESULTS.  The two numbers come from a design relaxation at a boil-up of
+  14 kmol/h and a benzene inventory of 15.3 stage-holdups (README.md).
+
+  `model fullMESH` : stage energy balances; `liquidPhases two` : every stage
+  liquid is tested for a second liquid (none splits here: the two liquids
+  exist only in the decanter).
+
+  THE START IS DECLARED (0/internalStates/column28) ON PURPOSE: these
+  specifications have TWO steady states.  From the declared interior the
+  column carries benzene down to stage ~33 and the bottoms is 0.9990 ethanol
+  with no water; from the engine's default seed the same equations converge
+  to a column whose benzene ends near stage 14 and whose bottoms keeps
+  0.18 % water (README.md, "Two steady states").
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column28;
+        type        distillationColumn;
+        model       fullMESH;
+        inputs      ( feed  benzeneMakeup );
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        40;
+            feeds
+            (
+                { stream feed;           stage 8; }
+                { stream benzeneMakeup;  stage 2; }
+            );
+            distillateRate 2.382889 kmol/h;
+            P              1.01325 bar;
+            liquidPhases   two;
+            condenser
+            {
+                type    decanter;
+                T       335.00 K;
+                reflux  organic;     // the whole benzene-rich layer returns; R is a result
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

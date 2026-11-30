@@ -205,7 +205,7 @@ def ideal_max(case, kind):
         j = t.index("name        fit_nrtl;")
         op = t[j:]
         inits = re.findall(r"initial\s+([-0-9.eE+]+);", op)
-        if len(inits) != 2 or any(float(v) != 0.0 for v in inits):
+        if len(inits) not in (2, 4) or any(float(v) != 0.0 for v in inits):   # 4: a_ij, a_ji, b_ij, b_ji free (ethanol-water, C335)
             refuse(f"{cc.label(case)}: the fit_nrtl op does not start at zero parameters "
                    f"({inits}) -- the ideal mixture cannot be read from it")
         t = t.replace("method twoStage;", "method leastSquares;")
@@ -873,7 +873,11 @@ def point_map(case, studies_files, discards):
 def evidence_files(case):
     t = crp.strip_comments((case / "system" / "propsDict").read_text())
     op = t[t.index("fit_nrtl;"):t.index("fit_nrtl_start2;")]
-    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op)]
+    #  the H^E datasets of kind T_bubble+HE (`-HE-` in the extract's name) are
+    #  rows AFTER the bubble rows, not bubble points: parity, outliers and the
+    #  grade's evidence counts read the bubble sets only.  The same holds for the
+    #  ternary tie-line datasets of kind T_bubble+ternaryLLE (`-TERN-`).
+    return [Path(m).name for m in re.findall(r'dataset\s+"([^"]+)"', op) if "-HE-" not in Path(m).name and "-TERN-" not in Path(m).name]
 
 
 def outliers_of(case, rows, files):

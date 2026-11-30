@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      ethanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_ternary;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij  299.9999923;   // +/- 0.0000034 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji  250.0000068;   // +/- 0.0000035 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b4b2c6d784d3dedb";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/ethanol-benzene-bubble-synthetic-fit.dat";
+            sha256    "4055c2e9f9a43edaaadd743fa6f5e7905ac2ba813470a898713b3ba69c886a17";
+            provenance synthetic;   // GENERATED, not measured -- any verdict here is about the machinery
+            system    "ethanol + benzene";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/experiments/ethanol-water-benzene-TERN-synthetic-fit.dat";
+            sha256    "904c5d3c32cddb0d266d4f96190ff15a33522bc318f303c741bf0c932206fd13";
+            provenance synthetic;   // GENERATED, not measured -- any verdict here is about the machinery
+            system    "ethanol + water + benzene";
+            property  ternaryLLE.tieLines;
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

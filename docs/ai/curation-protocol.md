@@ -101,6 +101,22 @@ For a missing property / pair, the student may:
 2. **Fit experimental data** — `fitParameters` (e.g. an NRTL, UNIQUAC or
    Wilson pair from the student's Txy points, plus tie lines for a partially
    miscible pair with `kind T_bubble+LLE`; an Antoine from measured Psat).
+   `kind T_bubble+HE` adds measured heats of mixing (`choupo-thermoml extract-he`)
+   when bubble temperatures alone leave H^E unconstrained, and
+   `kind T_bubble+ternaryLLE` fits one pair of a three-component package to measured
+   ternary tie lines (iso-activity rows from the full package; witness
+   `tutorials/props/curation/curate15_synthetic_ternary_lle`).  When evidence lives on SEVERAL pairs at once (a bubble set on two
+   binaries plus ternary tie lines), `kind composite` with `blocks ( ... )` fits the union of the named free
+   pairs in one problem (witness `tutorials/props/curation/curate16_synthetic_composite_fit`; the
+   catalogue tools `pairs_c283.py` / `check_regressed_pairs.py` re-derive ONE pair record and do not
+   re-derive a composite).  A composite fit has NO stability row: scan the fitted package for a second
+   two-liquid solution before using it.  Its `ternaryLLE` rows are iso-activity at the measured compositions:
+   with ternary terms free that objective runs to an unstable set, so the extended-NRTL set of ethanol + water +
+   benzene was fitted OUTSIDE the engine on flashed tie lines (`bin/curate/fit_ternary_tielines.py <case> --alpha
+   0.60 0.65 0.70 --write`) and VERIFIED by the engine (`data/curation/pairs/ethanol-water-benzene`:
+   `data/curation/pairs/ethanol-water-benzene/curation/engine_verify.py <case> <choupoProps>` prints the criteria table: bubble T, ethanol distribution on
+   fitted and not-fitted tie lines, plait, third-liquid test on a 1/40 grid at nine temperatures; Theory Guide
+   sec:pairs-benzene-joint).
    Visible RMS/AAD.
 3. **Estimate by group contribution** — `estimateComponent` (Joback the default;
    another method if the student prefers and it exists). Honest, reproducible,
