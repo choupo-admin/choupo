@@ -3856,7 +3856,81 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         std::vector<sVector>          xII;
         std::vector<scalar>           beta;
     };
-    auto residualWith = [&](const sVector& u, const SplitCtx* sctx) -> sVector {
+    //  THE EXPLICIT COMPOSITION TERM OF THE EQUILIBRIUM ROW, IN CLOSED FORM
+    //  (C545; Theory Guide sec:reactive-lnq-closed-form).  The row reads
+    //  sum_i nu_i ln(gamma_i x_i) - ln K_a; its explicit part sum_i nu_i ln x_i
+    //  has d/dx_i = nu_i / x_i - nu_n / x_n (x_n = 1 - sum of the carried
+    //  fractions), which is 1e8 .. 5e10 where a reactant is exhausted to
+    //  x = 1e-9 .. 1e-11 and which no finite-difference step resolves there:
+    //  a step small enough for the trace entry is below round-off for the
+    //  O(1) entries of the same column (measured 2026-11-30: solver -3.8e7
+    //  against -4.3e8 on column19, -2.9e9 against -4.8e10 on column05, and a
+    //  Newton that stalls for 80 iterations).  So the Newton differences the
+    //  residual WITHOUT that part (`lnXClosed`: the rest -- ln gamma, ln K_a(T),
+    //  every other row -- is smooth and stays finite-difference) and this adds
+    //  the part's derivative exactly.  A fraction at or below zero keeps its
+    //  clamped logarithm in the differenced residual and adds nothing here,
+    //  as the finite difference of a clamp gave.
+    auto lnQClosedForm = [&](const sVector& xj, std::size_t row, std::size_t col0,
+                             std::vector<sVector>& J)
+    {
+        const scalar last = (nu[n-1] != 0.0 && xj[n-1] > 0.0) ? nu[n-1] / xj[n-1] : 0.0;
+        for (std::size_t i = 0; i + 1 < n; ++i)
+            J[row][col0 + i] += ((nu[i] != 0.0 && xj[i] > 0.0) ? nu[i] / xj[i] : 0.0) - last;
+    };
+    //  THE CLOSED FORM MEASURED (CHOUPO_COLUMN_LNQ_AUDIT=1, a developer's check,
+    //  silent otherwise): at a converged profile, every entry of each
+    //  equilibrium row against the carried fractions of its own stage, built
+    //  as the Newton builds it (central difference of the residual without
+    //  ln x, plus nu_i/x_i - nu_n/x_n), against a central difference of the
+    //  WHOLE residual with a step on the fraction's own scale (1e-4 of x_i, or
+    //  of the eliminated x_n when that reacts and is the smaller: truncation
+    //  (h/x)^2/3 = 3e-9, round-off 1e-11 of the entry).
+    auto lnQAudit = [&](const std::function<sVector(const sVector&)>& full,
+                        const std::function<sVector(const sVector&)>& smooth,
+                        const std::function<void(const sVector&, std::vector<sVector>&)>& closed,
+                        const sVector& u, std::size_t row0, std::size_t stride,
+                        const char* tag)
+    {
+        if (!std::getenv("CHOUPO_COLUMN_LNQ_AUDIT")) return;
+        std::vector<sVector> Jc(u.size(), sVector(u.size(), 0.0));
+        closed(u, Jc);
+        scalar worst = 0.0, worstOwn = 0.0, xMin = 1.0;  long entries = 0;
+        for (std::size_t k = 0; k < nRx; ++k)
+        {
+            const std::size_t r = row0 + k;
+            sVector ref(n, 0.0), mix(n, 0.0);
+            scalar rowMax = 0.0;
+            for (std::size_t i = 0; i + 1 < n; ++i)
+            {
+                const std::size_t c = rxStages[k]*stride + i;
+                //  the step on the scale of the smaller of the two fractions it moves
+                scalar xn = 1.0;
+                for (std::size_t m = 0; m + 1 < n; ++m) xn -= u[rxStages[k]*stride + m];
+                const scalar h = 1.0e-4 * ((nu[n-1] != 0.0 && xn > 0.0) ? std::min(u[c], xn) : u[c]);
+                if (!(h > 0.0)) continue;
+                sVector up = u, dn = u;  up[c] += h;  dn[c] -= h;
+                ref[i] = (full(up)[r] - full(dn)[r]) / (2.0*h);
+                mix[i] = (smooth(up)[r] - smooth(dn)[r]) / (2.0*h) + Jc[r][c];
+                rowMax = std::max(rowMax, std::abs(ref[i]));
+                xMin = std::min(xMin, u[c]);  ++entries;
+            }
+            if (!(rowMax > 0.0)) continue;
+            for (std::size_t i = 0; i + 1 < n; ++i)
+            {
+                worst = std::max(worst, std::abs(mix[i] - ref[i]) / rowMax);
+                if (nu[i] != 0.0 && ref[i] != 0.0)       // a reacting species: on its own entry
+                    worstOwn = std::max(worstOwn, std::abs(mix[i] - ref[i]) / std::abs(ref[i]));
+            }
+        }
+        std::cout << "  [audit] " << tag << " equilibrium row, closed-form ln x term + FD of"
+                     " the rest against a central difference of the whole row (h = 1e-4 x): "
+                  << entries << " entries, smallest fraction " << xMin
+                  << ", max difference " << worst << " of the row's largest entry, "
+                  << worstOwn << " of a reacting species' own entry\n";
+    };
+    auto residualWith = [&](const sVector& u, const SplitCtx* sctx,
+                            bool lnXClosed = false) -> sVector {
         std::vector<sVector> x(N), y(N), K(N);
         sVector T(N);
         for (std::size_t j = 0; j < N; ++j) {
@@ -3941,7 +4015,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                             throw InfeasibleTrial("DistillationColumn(simultaneous):"
                                 " a reactive-stage trial has gamma x <= 0 for '"
                                 + thermo.comp(i).name() + "' (infeasible trial)");
-                        lnQ += nu[i] * std::log(meshBoxed ? a : std::max(a, 1.0e-300));
+                        if (lnXClosed && x[j][i] > 0.0)      // ln x_i is the closed-form part
+                            lnQ += nu[i] * std::log(std::max(gam[i], 1.0e-300));
+                        else
+                            lnQ += nu[i] * std::log(meshBoxed ? a : std::max(a, 1.0e-300));
                     }
                 g[N*nv + k] = lnQ - lnKaAt(T[j])
                             - (1.0 - homotopyS) * lnOffset[k];
@@ -3955,6 +4032,23 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         return g;
     };
     auto residual = [&](const sVector& u) -> sVector { return residualWith(u, nullptr); };
+    //  The same residual less the closed-form part, and that part's derivative
+    //  (C545, above): what the dense Newton differences and what it adds.
+    //  `solverDict { jacobian fd; }` keeps that term on finite differences too
+    //  (the word's meaning: finite differences everywhere, for comparison).
+    const bool lnQClosed = reactive && !kinetic
+                        && dict->lookupWordOrDefault("jacobian", "auto") != "fd";
+    auto residualSmooth = [&](const sVector& u) -> sVector { return residualWith(u, nullptr, true); };
+    auto lnQJacobian = [&](const sVector& u, std::vector<sVector>& J)
+    {
+        if (!rxnActive) return;                              // phase 1: the row is xi_k
+        sVector xj;  scalar Tj = 0.0;
+        for (std::size_t k = 0; k < nRx; ++k)
+        {
+            unpack(u, rxStages[k], xj, Tj);
+            lnQClosedForm(xj, N*nv + k, rxStages[k]*nv, J);
+        }
+    };
 
     // Initial guess: linear T, feed composition at every stage; extents ξ_j = 0.
     //  Non-reactive: the primary feed z + a Tf-anchored ramp (unchanged).
@@ -4335,6 +4429,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         throw std::runtime_error("DistillationColumn(simultaneous): solverDict `jacobian"
             " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
     const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
+    if (lnQClosed)             // C545: the explicit ln x term of the equilibrium row, exact
+    { opts.fdResidual = residualSmooth;  opts.closedFormJacobian = lnQJacobian; }
     //  A GATE'S SABOTAGE, never a setting: CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1 plants ONE wrong
     //  derivative term (d E_j / d T_j times 1.02) in the analytic Jacobian of a two-liquid or
     //  decanter column, said aloud, so check_column_analytic_jacobian can show that the
@@ -5041,6 +5137,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     auto res = ptAsked ? ptSolve(u0, "explicit pseudoTransient block", true)
                        : cmoPhases(warmStart ? uWarm : u0);
     opts.maxIter = maxIterDeclared;
+    if (lnQClosed && res.converged && rxnActive)
+        lnQAudit(residual, residualSmooth, lnQJacobian, res.x, N*nv, nv, "CMO MESH");
     if (warmStart)
     {
         if (res.converged)
@@ -5583,6 +5681,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             u2[j*bs + mvB + n - 1] = splitIn[j] ? columnStageSplit::betaOfPair(xs[j], seed[j].xI, seed[j].xII) : 0.0;
         }
         solver::NDOptions ob = obase;
+        ob.fdResidual = nullptr;  ob.closedFormJacobian = nullptr;   // another residual: all finite-difference
         if (obase.blockTri.declared())
         {
             //  the padded blocks; the caller's solve and fallback words are kept
@@ -5858,7 +5957,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       << f.str() << " kJ/kmol), so every row is a fraction and"
                          " the 1e-9 tolerance is relative\n";
         }
-        auto residualFwith = [&](const sVector& w, const SplitCtx* sctx) -> sVector {
+        auto residualFwith = [&](const sVector& w, const SplitCtx* sctx,
+                                 bool lnXClosed = false) -> sVector {
             std::vector<sVector> xs(N), ys(N);
             sVector Ts(N), Vs(N), Ls(N);
             for (std::size_t j = 0; j < N; ++j) {
@@ -6019,7 +6119,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     scalar lnQ = 0.0;
                     for (std::size_t i = 0; i < n; ++i)
                         if (nu[i] != 0.0)
-                            lnQ += nu[i] * std::log(std::max(gam[i] * xs[j][i], 1.0e-300));
+                            lnQ += nu[i] * std::log(std::max(
+                                (lnXClosed && xs[j][i] > 0.0) ? gam[i]       // C545: ln x_i in closed form
+                                                              : gam[i] * xs[j][i], 1.0e-300));
                     g[iXi + k] = lnQ - lnKaAt(Ts[j]) - (1.0 - sF) * lnOffF[k];
                 }
             return g;
@@ -6031,6 +6133,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         long fullJacobianEvals = 0, fullNewtonIters = 0, fullNewtons = 0;
         auto residualF = [&](const sVector& w) -> sVector
         { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, nullptr); };
+        //  The equilibrium row's explicit composition term in closed form (C545,
+        //  lnQClosedForm above): the full MESH differences the rest.
+        auto residualFSmooth = [&](const sVector& w) -> sVector
+        { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, nullptr, true); };
+        auto lnQJacobianF = [&](const sVector& w, std::vector<sVector>& J)
+        {
+            if (!rxnOnF) return;                             // reaction off: the row is xi_k
+            sVector xj;  scalar Tj = 0.0, Vj = 0.0, Lj = 0.0;
+            for (std::size_t k = 0; k < nRx; ++k)
+            {
+                unpackF(w, rxStages[k], xj, Tj, Vj, Lj);
+                lnQClosedForm(xj, iXi + k, rxStages[k]*mv, J);
+            }
+        };
         //  AN UNCONVERGED CMO PHASE SEEDS THE MESH ONLY AS AN ANNOUNCED SEED
         //  (DEV.md 4c C184 defect A).  This phase used to start on the model
         //  word alone: a CMO iterate that had NOT met its tolerance seeded the
@@ -6162,6 +6278,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             optsF.blockTri.denseSolve = true;
             optsF.blockTri.fallBackDense = true;
         }
+        if (lnQClosed)
+        { optsF.fdResidual = residualFSmooth;  optsF.closedFormJacobian = lnQJacobianF; }
         optsF.auditLedger = jacobianAuditLedger();
         optsF.auditPhase  = []() { return std::string("full MESH"); };
         if (verbosity >= 3)
@@ -6398,6 +6516,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (specBoil) R = L[0] / D;
         if (decant) R = resF.x[iDecF];
         bannerFull = true;  bannerIters = resF.iterations;  bannerResid = resF.residual;
+        if (lnQClosed && resF.converged)
+            lnQAudit(residualF, residualFSmooth, lnQJacobianF, resF.x, iXi, mv, "full MESH");
         if (cmoSeedFailed) { res.converged = resF.converged; res.residual = resF.residual; }
         else if (!resF.converged) res.converged = false;
         if (!resF.converged)

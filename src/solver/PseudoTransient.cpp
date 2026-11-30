@@ -72,6 +72,9 @@ PTResult pseudoTransient(
     bool first = true;
 
     NDOptions oi = inner;
+    //  The step's system is F plus the time term, not the caller's F: a
+    //  closed-form part declared for F (NDOptions::fdResidual) is not taken.
+    oi.fdResidual = nullptr;  oi.closedFormJacobian = nullptr;
     oi.maxIter   = pt.nInner;
     oi.tolerance = 1.0e-12;
     oi.onIter    = nullptr;
