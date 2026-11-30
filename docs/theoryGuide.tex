@@ -9056,6 +9056,30 @@ $J(0.1)\approx0.00353$, $J(1)\approx0.1158$, $J(10)\approx2.040$ (the
 $\sim10^{-3}$ deviation there is the published accuracy of the
 approximation \eqref{eq:Jfunc} itself, not an error).
 
+\paragraph{One Pitzer surface for a package that declares
+\code{Pitzer}.}\label{par:pitzer-package-speciator}
+A package whose aqueous model is written \code{model Pitzer;} prices its
+phase equilibrium with the single-salt kernel of \S\ref{ch:electrolytes}.
+When a unit asks that package for its aqueous speciation
+(\code{ThermoPackage::speciator}: the scaling audit of a membrane module,
+the ion exchanger, an acid--base split, a speciated saturation), the
+speciation kernel is built on \code{pitzerHMW}, because the collapse above
+makes the two the same equation for one salt and only the multi-ion form
+can price a liquor that holds two salts.  The declared word stays
+\code{Pitzer} in the case and in the run's announcements; the mapping is
+made in that one function.  Until this mapping such a request was refused
+(``unknown aqueous activity model \code{Pitzer}''), so no earlier result is
+changed by it.  What it adds is the mixing terms: for a liquor with
+$\text{Na}^+\,3$, $\text{K}^+\,2$, $\text{Cl}^-\,5$\,mol/kg at
+$298.15$\,K the package's speciator returns $\gamma_{\text{Na}}=0.8201$,
+$\gamma_{\text{K}}=0.5404$, $a_w=0.8217$, against $0.8734$, $0.5939$ and
+$0.8183$ when $\theta_{\text{K,Na}}$ and $\psi_{\text{K,Na,Cl}}$ are
+set to zero.  \emph{Limits.}  The two surfaces coexist in one run: the
+phase equilibrium and the enthalpy stay on the single-salt kernel, the
+speciation on the multi-ion one, and they agree exactly only for a single
+salt.  A package that declares \code{eNRTL} has no multi-ion speciation
+kernel and the same request is still refused by name.
+
 \begin{example}[Why $E_\theta$ is not optional in seawater]
 Standard seawater is roughly $\text{Na}^+\,0.49$, $\text{Mg}^{2+}\,0.055$,
 $\text{Cl}^-\,0.57$, $\text{SO}_4^{2-}\,0.029$\,mol/kg, giving
