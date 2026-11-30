@@ -8858,6 +8858,32 @@ solubility by the engine's own under the planted values and must return
 them (\file{bin/curate/check\_electrolyte\_mixing\_fit.py}); it writes no
 proposal.
 
+\emph{The first case: Na$^+$/NH$_4^+$ with chloride.}\label{par:hmw-mixing-fit-case}
+\file{data/curation/mixing/NH4-Na-Cl} fits $\theta_{\mathrm{Na,NH_4}}$ and
+$\psi_{\mathrm{Na,NH_4,Cl}}$ to the saturation fields of NaCl + NH$_4$Cl +
+water measured by Farelo, Fernandes and Avelino (J.\ Chem.\ Eng.\ Data 50
+(2005) 1470, Table~1), between 293.0 and 303.3~K because the pair record
+NH$_4$--Cl has no temperature form.  It is also the worked example of the
+leak named above.  With the catalogue's $K(T)$ the two fields disagreed and
+the grade was \code{refused}; priced at the same laboratory's pure-salt
+saturation points, $\ln\mathrm{IAP}-\ln K$ was $+0.03$ to $+0.04$ for halite
+near 298~K (1~\% of the solubility) and fell from $+0.014$ at 293.4~K to
+$-0.26$ at 340.2~K for sal-ammoniac (23~\%).  The case therefore carries its
+own $K(T)$ of the two solids, the van't Hoff line through
+$\ln\mathrm{IAP}$ of the engine at the binary rows inside the window
+(case-local \code{overlayOf} records, announced in the run; the standard
+records are untouched), and lists the binary rows as evidence so that each
+run prints what is left there (at most 0.13~\%).  Then
+$\theta=-0.127\pm0.025$, $\psi=+0.0155\pm0.0037$, correlation $-0.9997$, the
+two fields agree, the eleven fitted rows are reproduced to 0.57~\% at worst;
+held out, the series at 2.566~mol\,kg$^{-1}$ NaCl to 1.7~\%, the band
+301.15--303.3~K to 1.3~\%, and the invariant point at 298.2~K to $+2.9$~\%
+(NH$_4$Cl) and $+2.0$~\% (NaCl): grade \code{clean} in-sample, \code{severe}
+held out.  With that correlation only the combination
+$\theta+6.5\,\psi\approx-0.026$ is determined, so the two values are a pair
+for near-saturated brines in that window, and they hold only beside the
+case's $K(T)$.  The case's \file{README.md} carries the diagnosis table.
+
 \paragraph{Neutral solutes.}  A neutral species ($z=0$, e.g.\ dissolved
 $\text{CO}_2$) is excluded from every charged sum and from $I$; it
 interacts only through the salting-out terms

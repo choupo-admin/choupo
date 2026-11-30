@@ -1,0 +1,7 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  NH4-Na-Cl -- curation case (DEV.md 4c C570 slice S3).
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "NH4-Na-Cl: Pitzer theta(Na,NH4) and psi(Na,NH4,Cl) regressed on measured solubilities, with the binary end-points judged first";
+verbosity     2;
