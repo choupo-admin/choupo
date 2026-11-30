@@ -24,7 +24,13 @@ So this gate recomputes, from the tree, on every run:
      `system/controlDict`);
   5. no entry names a directory retired by the tree migrations;
   6. the catalogue does not call itself machine-generated while no generator
-     exists in `bin/`.
+     exists in `bin/`;
+  7. no entry's `since` names a RELEASE that predates its source file.  The
+     catalogue describes the development line, yet the page said "counted
+     from the release (Choupo-2608)" while five entries (LeeKeslerPloecker,
+     NASA9, UNIFACDortmund and their two databanks) had sources added after
+     the v2608 tag.  `since` is a release name or "dev"; for a release tag
+     that exists, the source must be present in that tag's tree.
 
 WHAT THIS GATE DOES NOT CHECK, and a reader should not infer:
   * that the catalogue is COMPLETE -- a model registered in `registerBuiltins()`
@@ -38,6 +44,7 @@ Exit 0 on success, 1 with the failing entries named.
 
 import json
 import pathlib
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -120,6 +127,18 @@ def main():
                         fails.append(
                             f"{key}: count says {item['count']}, the tree holds "
                             f"{have} .dat records under '{src}'")
+
+            since = item.get("since")
+            if since and since != "dev" and src:
+                tag = "v" + since.replace("Choupo-", "")
+                if subprocess.run(["git", "rev-parse", "-q", "--verify", tag],
+                                  cwd=ROOT, capture_output=True).returncode == 0:
+                    if subprocess.run(["git", "cat-file", "-e",
+                                       f"{tag}:{src.rstrip('/')}"], cwd=ROOT,
+                                      capture_output=True).returncode != 0:
+                        fails.append(
+                            f"{key}: since '{since}' but source '{src}' is not in "
+                            f"{tag}'s tree -- it postdates that release, say 'dev'")
 
             for t in item.get("tutorials", []):
                 n_tut += 1

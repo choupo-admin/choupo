@@ -3,10 +3,9 @@
 ## For a student with a browser and an AI assistant
 
 You need no checkout.  Run cases in the app at https://www.choupo.org/app.  To
-have your assistant (ChatGPT, Claude, ...) write a case, copy the three short
-prompts from https://www.choupo.org/llm/prompts.md (also on the home page,
-under "Work with your AI assistant", and in the app's Help menu): the first
-makes it read Choupo's own instructions before anything else.  The assistant gives
+have your assistant (ChatGPT, Claude, ...) write a case, copy the prompt from https://www.choupo.org/llm/prompts.md (also on the home page,
+under "Work with your AI assistant", and in the app's Help menu): it
+makes the assistant read Choupo's own instructions before anything else.  The assistant gives
 the case as a .zip; open it with File, Open Case from .zip, run it, look, and
 go back to the assistant with what you saw.  The rest of this file assumes a checkout.
 
@@ -15,7 +14,7 @@ go back to the assistant with what you saw.  The rest of this file assumes a che
 Two steps, the same two the student's prompt (`prompts.md`) asks for:
 
 1. **Onboarding, once per conversation.**  Read three documents whole, in this
-   order: this section, `brief.md` (the contract) and `capabilities.md` (what
+   order: this file (start-here.md, the whole of it), `brief.md` (the contract) and `capabilities.md` (what
    Choupo does and does not do).  Nothing else yet.
 2. **Then, for each task, read ONLY the pack or document its row names.**
    Never the whole directory, and never a pack the task does not need.
