@@ -26,6 +26,7 @@ path = [
   "gui/src/case/columnDesignRecorded.json",
   "gui/src/case/feedStageRecorded.json",
   "gui/src/case/columnNetworkRecorded.json",
+  "gui/src/case/twoRootsRecorded.json",
   "gui/src/case/interiorPointRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",

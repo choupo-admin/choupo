@@ -55,6 +55,16 @@ describe("method families", () => {
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
     expect(familyOf("psychro")?.id).toBe("drying");
+    for (const id of ["two-roots", "how-many-phases"] as const)
+      expect(familyOf(id)?.id).toBe("phase-equilibrium");
+  });
+  it("the phase-equilibrium family URL opens the Roots chapter, the pure fluid before the mixture", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=phase-equilibrium" } };
+    try { expect(bootTool()).toBe("two-roots"); } finally { g.window = saved; }
+    const ids = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!.steps.map((x) => x.tool);
+    expect(ids.indexOf("how-many-phases")).toBe(ids.indexOf("two-roots") + 1);
   });
   it("the family URL opens the first chapter", () => {
     const g = globalThis as { window?: unknown };

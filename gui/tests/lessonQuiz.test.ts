@@ -132,6 +132,8 @@ import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesso
 import { FilterPressTool } from "../src/ui/methods/FilterPressTool.js";
 import { PHASES_QUIZ, PHASES_STEPS } from "../src/ui/methods/howManyPhasesLesson.js";
 import { HowManyPhasesTool } from "../src/ui/methods/HowManyPhasesTool.js";
+import { TwoRootsTool } from "../src/ui/methods/TwoRootsTool.js";
+import { TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
 import { GasLineTool } from "../src/ui/methods/GasLineTool.js";
 import { OPT_QUIZ_ALL, OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
@@ -347,6 +349,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: PHASES_QUIZ, quizName: "PHASES_QUIZ",
     lesson: PHASES_STEPS, lessonName: "PHASES_STEPS",
     file: "src/ui/methods/HowManyPhasesTool.tsx", tool: HowManyPhasesTool,
+  },
+  "two-roots": {
+    quiz: TWO_ROOTS_QUIZ, quizName: "TWO_ROOTS_QUIZ",
+    lesson: TWO_ROOTS_STEPS, lessonName: "TWO_ROOTS_STEPS",
+    file: "src/ui/methods/TwoRootsTool.tsx", tool: TwoRootsTool,
   },
   optimizers: {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",

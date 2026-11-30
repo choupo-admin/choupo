@@ -4115,6 +4115,50 @@
         }
       ]
     },
+    "two-roots": {
+      "references": [
+        {
+          "text": "Peng, D.-Y.; Robinson, D. B. (1976). A New Two-Constant Equation of State. Ind. Eng. Chem. Fundam. 15(1), 59–64.",
+          "doi": "10.1021/i160057a011",
+          "note": "The cubic equation of state the page draws.  The paper was not read for this page: the constants and the forms on the page are the engine's own (PR.cpp, CubicEoS.H), and the paper is cited as their origin.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160057a011: authors Peng, Robinson, title 'A New Two-Constant Equation of State', container Industrial & Engineering Chemistry Fundamentals, volume 15, issue 1, pages 59-64, year 1976 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Maxwell, J. C. (1875). On the Dynamical Evidence of the Molecular Constitution of Bodies. Nature 11, 357–359.",
+          "doi": "10.1038/011357a0",
+          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in step 3 from the chemical potential, and the article is cited as its origin.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/011357a0: author Clerk-Maxwell, title 'On the Dynamical Evidence of the Molecular Constitution of Bodies', container Nature, volume 11, pages 357-359, year 1875 matched (the article not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Poling, B. E.; Grens, E. A.; Prausnitz, J. M. (1981). Thermodynamic properties from a cubic equation of state: avoiding trivial roots and spurious derivatives. Ind. Eng. Chem. Process Des. Dev. 20(1), 127–130.",
+          "doi": "10.1021/i200012a019",
+          "note": "The idea of a labelled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200012a019: authors Poling, Grens, Prausnitz, title, container Industrial & Engineering Chemistry Process Design and Development, volume 20, issue 1, pages 127-130, year 1981 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Mathias, P. M.; Boston, J. F.; Watanasiri, S. (1984). Effective utilization of equations of state for thermodynamic properties in process simulation. AIChE J. 30(2), 182–186.",
+          "doi": "10.1002/aic.690300203",
+          "note": "Builds the pseudo-density by extrapolating past the spinodal, where the engine holds it at the spinodal value (the engine's header states the difference).  The paper was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690300203: authors Mathias, Boston, Watanasiri, title, container AIChE Journal, volume 30, issue 2, pages 182-186, year 1984 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        }
+      ]
+    },
     "gas-line": {
       "references": [
         {

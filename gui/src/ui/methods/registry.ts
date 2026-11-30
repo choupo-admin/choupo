@@ -90,7 +90,8 @@ export type MethodToolId =
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
-  | "how-many-phases";
+  | "how-many-phases"
+  | "two-roots";
 
 /** WHAT KIND OF TOOL THIS IS, and the field exists to keep a boundary legible
  *  rather than to switch behaviour.
@@ -359,6 +360,15 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
       { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+    ],
+  },
+  {
+    id: "phase-equilibrium",
+    title: "Phase equilibrium",
+    intro: "From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.",
+    steps: [
+      { tool: "two-roots", label: "Roots", why: "One fluid: the loop of a cubic, its spinodals, its vapour pressure, and the root the engine takes." },
+      { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
     ],
   },
 ];
@@ -3113,6 +3123,27 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "a trial composition, negative somewhere when a phase is absent.  Every curve is the engine's own "
       + "run of a propertyScanBinary case; the page adds the lever rule and the tangent algebra.",
     theory: "sec:tangent-plane",
+  },
+  //  C547 (2026-11-30): the pure-fluid chapter of the Phase equilibrium family.
+  //  The whole loop is the page's live algebra on the Peng-Robinson cubic with
+  //  the engine's constants (gui/src/case/twoRoots.ts); the engine's part is a
+  //  RECORDED choupoProps scan of pure propane (vapour-label Z along six
+  //  isotherms, the cubic's own saturation pressure, the pseudo-root advisory),
+  //  written by bin/curate/c547_two_roots_table.py.
+  {
+    id: "two-roots", blurb: "See why a cubic gives two roots, and which the engine takes.",
+    label: "Why does a fluid have two roots? The loop, the spinodals, equal areas",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "Why a cubic equation of state returns three volumes at one temperature and pressure and what "
+      + "each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two "
+      + "spinodals where the slope of the isotherm changes sign and the unstable stretch between them, "
+      + "Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the "
+      + "metastable superheated liquid and subcooled vapour between saturation and spinodal, and the "
+      + "engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the "
+      + "spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's "
+      + "constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
+    theory: "sec:cubic-two-roots",
   },
 ];
 

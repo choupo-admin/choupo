@@ -11713,6 +11713,102 @@ $\hat\varphi_i$ supplier for the gas phase.}
 \label{fig:cubic-isotherm-roots}
 \end{figure}
 
+\subsection{The loop, the spinodals and the equal-area rule}\label{sec:cubic-two-roots}
+
+Figure~\ref{fig:cubic-isotherm-roots} shows three roots at one pressure.  This
+section says what each of them is, which pressure is the saturation pressure of
+the model, and which root the engine returns; the EduTool chapter \code{two-roots}
+(``Why does a fluid have two roots?'') draws all of it for propane on
+Peng--Robinson.
+
+\paragraph{The loop and its turning points.}  For the generalised cubic
+$P = \Rgas T/(v-b) - a/[(v+\varepsilon b)(v+\sigma b)]$ at fixed $T$, write
+$u = v/b$ and $\beta = a/(b\Rgas T)$.  The slope of the isotherm vanishes where
+\begin{equation}
+   \left(\frac{\partial P}{\partial v}\right)_T = 0
+   \quad\Longleftrightarrow\quad
+   \beta = h(u) = \frac{(u+\varepsilon)^2\,(u+\sigma)^2}{(2u+\varepsilon+\sigma)\,(u-1)^2},
+   \label{eq:cubic-spinodal}
+\end{equation}
+and $h$ has one minimum on $u>1$, at $(u_c,\beta_c)$, the critical point of the
+cubic ($\beta_c = \Omega_a/\Omega_b$: 4.934 at $u_c = 3.847$ for SRK, 5.877 at
+$u_c = 3.951$ for Peng--Robinson).  For $\beta\le\beta_c$ the isotherm is
+monotone.  For $\beta>\beta_c$ Eq.~\eqref{eq:cubic-spinodal} has two solutions
+$u_L<u_c<u_V$, the \emph{spinodals}: the minimum and the maximum of the loop.
+Between them $(\partial P/\partial v)_T>0$: a homogeneous phase there would
+lower its pressure when compressed, so it is mechanically unstable and is never
+observed.  The middle root of the cubic always lies in that stretch.  The
+liquid spinodal pressure can be negative (a liquid under tension).
+
+\paragraph{Equal fugacity is equal areas.}  Every pressure between the two
+spinodal pressures has a liquid root and a vapour root.  They coexist at the one
+pressure where the chemical potential is the same on both, which for a pure
+fluid is $\ln\varphi_L = \ln\varphi_V$ with $\ln\varphi$ of
+Eq.~\eqref{eq:srk-lnphi} (or its Peng--Robinson form) on each root.  Along an
+isotherm $\mathrm d\mu = v\,\mathrm dP$, so with both ends at $P^{\mathrm{sat}}$
+\begin{equation}
+   \Rgas T\,(\ln\varphi_V - \ln\varphi_L)
+   = \int_L^V v\,\mathrm dP
+   = P^{\mathrm{sat}}(v_V - v_L) - \int_{v_L}^{v_V} P\,\mathrm dv = 0 ,
+   \label{eq:cubic-maxwell}
+\end{equation}
+which is Maxwell's construction: the line at $P^{\mathrm{sat}}$ cuts two equal
+areas off the loop.  At any other pressure $P$ inside the loop the same
+integral gives $\Rgas T(\ln\varphi_L-\ln\varphi_V) = \mathcal A_{\mathrm{above}}
+- \mathcal A_{\mathrm{below}}$, the area between the loop and the line above it
+minus the area between the line and the loop below it; the root with the lower
+$\ln\varphi$ is the lasting phase.  The engine does not integrate areas: under a
+\code{phiPhi} package the bubble pressure of a pure fluid is found from the
+fugacity coefficients of the two roots, and it is the same number.
+
+\paragraph{Metastable states.}  $P^{\mathrm{sat}}$ lies strictly between the
+spinodal pressures, so each branch has a stretch that is mechanically stable
+and thermodynamically beaten: the liquid branch between $P^{\mathrm{sat}}$ and
+the liquid spinodal (a \emph{superheated liquid}), and the vapour branch between
+$P^{\mathrm{sat}}$ and the vapour spinodal (a \emph{subcooled}, or
+supersaturated, \emph{vapour}).  How long such a state lasts is a matter of
+nucleation, about which an equation of state says nothing.
+
+\paragraph{Which root the engine takes.}  \code{CubicEoS::pickRoot} is asked
+for the root of a \emph{named} phase, not for the stable one: with three roots
+the liquid is the smallest above $B$ and the vapour the largest, whatever their
+fugacities.  That is what an equilibrium calculation needs, since a flash
+evaluates both phases at trial conditions that are not yet equilibrium; a
+picker that returned the lower-Gibbs root under both names would make the two
+phases identical and every $K_i = 1$.  The consequence is that a named phase is
+priced on a metastable root wherever the name is wrong for the state, and, past
+its spinodal, on the pseudo-root of the paragraph above (the spinodal volume
+$u_s$ of that phase, $Z = B\,u_s$, announced).
+
+\paragraph{Numbers, and where they come from.}  Propane
+(\file{data/standards/components/propane.dat}: $T_c = 369.83$~K, $P_c =
+42.48$~bar, $\omega = 0.152$) on Peng--Robinson.  The spinodal pressures are
+the page's algebra on Eq.~\eqref{eq:cubic-spinodal}; $P^{\mathrm{sat}}$ is the
+engine's \code{P\_bubble} of a recorded \code{choupoProps} run
+(\file{bin/curate/c547\_two\_roots\_table.py}), which the page's equal-fugacity
+pressure reproduces to $10^{-6}$; the last column is the component record's
+Antoine correlation (fitted on 230.6--320.7~K, so the last two rows
+extrapolate it), another model and not a measurement.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$T$ [K] & liquid spinodal [bar] & $P^{\mathrm{sat}}$, cubic [bar] & vapour spinodal [bar] & Antoine [bar]\\
+\midrule
+280 & $-123.10$ & 5.8087 & 15.25 & 5.9886\\
+300 & $-72.07$ & 9.9815 & 18.95 & 10.2321\\
+320 & $-29.20$ & 16.0417 & 23.52 & 16.2601\\
+340 & 5.82 & 24.4510 & 29.31 & 24.3661\\
+360 & 32.82 & 35.7218 & 37.10 & 34.7944\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 320~K the two areas of Eq.~\eqref{eq:cubic-maxwell} are 397.23~J/mol each.
+Along each isotherm the engine's vapour-label $Z$ (119 pressures from 1 to
+60~bar) equals the rule above to $10^{-7}$: the stable vapour below
+$P^{\mathrm{sat}}$, the metastable vapour up to the vapour spinodal, and the
+pseudo-root beyond it, where the molar volume stays at the spinodal's and the
+run prints its advisory.  Held by \file{gui/tests/twoRoots.test.ts}.
+
 \subsection{The fugacity coefficient}
 
 Differentiating the residual Helmholtz energy with respect to mole
