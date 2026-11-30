@@ -7686,6 +7686,24 @@ PYEOF
     fi
     rm -f /tmp/iongd.$$
 
+    # Pitzer mixing override gate (C570 S1).  A fit of theta / psi prices its
+    # residual with the HMW engine through PitzerHMW::ScopedMixingOverride, and
+    # the readers of those terms keep process-wide memos: a trial value that
+    # entered a memo would be served to every later evaluation at exit 0, and
+    # no golden would see it because no shipped case opens a scope.  Held: the
+    # trial acts by the closed form, the gammas after the scope equal those
+    # before it bit for bit, and a record given the optional `validity` /
+    # `provenance` blocks announces them and moves no other line of a run.
+    if gate_exec "$ROOT/bin/curate/check_pitzer_mixing_override.py" > /tmp/mixovr.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pitzer-mixing-override-gate" "$(head -1 /tmp/mixovr.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pitzer_mixing_override.py)\n" "pitzer-mixing-override-gate"
+        cat /tmp/mixovr.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mixovr.$$
+
     # psat-range gate (2026-08-06).  All 108 vaporPressure blocks declare a
     # Trange, range() is a pure virtual every model implements -- and nothing
     # in the tree had ever CALLED it.  Zero consumers, on the correlation

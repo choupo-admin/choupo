@@ -32,6 +32,7 @@ License
 #include "thermo/electrolyte/PitzerForm.H"
 #include "thermo/electrolyte/PitzerSingleSalt.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
+#include "thermo/ReviewRecord.H"
 
 #include <algorithm>
 #include <cmath>
@@ -39,6 +40,7 @@ License
 #include <map>
 #include <numeric>
 #include <set>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -169,6 +171,157 @@ static const DictPtr& parsedOnceHMW(const fs::path& p)
     return it->second;
 }
 
+// ---- trial values and declared evidence of the mixing records (C570 S1) ----
+// The scope alive on THIS thread, or null.  Consulted by readTheta / readPsi
+// before their memos; see PitzerHMW::ScopedMixingOverride in the header.
+static thread_local const PitzerHMW::ScopedMixingOverride* activeMixingOverride = nullptr;
+
+static std::string likeKey(const std::string& a, const std::string& b)
+{
+    return a < b ? a + "|" + b : b + "|" + a;
+}
+
+// What a mixing record DECLARES about its own evidence (both blocks optional;
+// a record with neither never enters these maps, so the 68 records that
+// predate C570 cost one empty() test per evaluation and say nothing).
+struct MixingMeta
+{
+    std::string label;                  // "theta(NH4,Na)" / "psi(NH4,Na,Cl)"
+    bool        hasT = false;
+    double      Tmin = 0.0, Tmax = 0.0; // [K]
+    double      Imax = std::nan("");    // [mol/kg]; NaN = not declared
+    std::string reviewStatus;           // "" | interim | autoPromoted | ...
+    std::string reviewReason;
+    DictPtr     provenance;
+};
+
+// Keyed by the record ("theta/NH4-Na"): filled when the file is first read.
+static std::map<std::string, MixingMeta>& mixingMetaByRecord()
+{
+    static std::map<std::string, MixingMeta> m;
+    return m;
+}
+
+// Keyed by the reader's own memo key ("theta:i|j", "psi:l1|l2|opp"): the
+// record that ANSWERED that lookup, so a case-local legacy mixing.dat entry
+// that wins the precedence never borrows the catalogue record's statements.
+static std::map<std::string, const MixingMeta*>& mixingMetaInPlay()
+{
+    static std::map<std::string, const MixingMeta*> m;
+    return m;
+}
+
+static void noteMixingMeta(const std::string& kind, const std::string& name,
+                           const DictPtr& d)
+{
+    const bool hasValidity = d->found("validity");
+    const bool hasProv     = d->found("provenance");
+    if (!hasValidity && !hasProv) return;
+    MixingMeta m;
+    std::string ions = name;
+    std::replace(ions.begin(), ions.end(), '-', ',');
+    m.label = kind + "(" + ions + ")";
+    if (hasValidity)
+    {
+        const DictPtr v = d->subDict("validity");
+        if (v->found("Tmin") != v->found("Tmax"))
+            throw std::runtime_error("Pitzer mixing record " + kind + "/" + name
+                + ".dat: `validity` declares one of Tmin / Tmax without the"
+                  " other -- a temperature span has two ends");
+        if (v->found("Tmin"))
+        {
+            m.hasT = true;
+            m.Tmin = v->lookupScalar("Tmin");
+            m.Tmax = v->lookupScalar("Tmax");
+        }
+        if (v->found("ionicStrengthMax"))
+            m.Imax = v->lookupScalar("ionicStrengthMax");
+    }
+    if (hasProv)
+    {
+        m.provenance   = d->subDict("provenance");
+        m.reviewStatus = m.provenance->lookupWordOrDefault("reviewStatus", "");
+        m.reviewReason = m.provenance->lookupWordOrDefault("reviewReason", "");
+    }
+    if (!m.hasT && std::isnan(m.Imax)
+        && m.reviewStatus != "autoPromoted" && m.reviewStatus != "interim")
+        return;                                    // nothing this record would ever say
+    mixingMetaByRecord().emplace(kind + "/" + name, std::move(m));
+}
+
+// The reader found its value in record `kind/name`: remember which record
+// answered memo key `memoKey` (no-op for a record that declares nothing).
+static void noteMixingInPlay(const std::string& kind, const std::string& name,
+                             const std::string& memoKey)
+{
+    const auto& all = mixingMetaByRecord();
+    if (all.empty()) return;
+    auto it = all.find(kind + "/" + name);
+    if (it != all.end()) mixingMetaInPlay()[kind + ":" + memoKey] = &it->second;
+}
+
+// One record, used at (T, I) with its ions present: say what it declares.
+// Moves no number.  Once per record per run (core/Advisory.H, the per-pass
+// log with a process latch for the console line).
+static void announceMixingUse(const MixingMeta& m, double T, double I)
+{
+    AdvisoryLog& log = AdvisoryLog::instance();
+    const std::string subject = "mixing " + m.label;
+    if (m.reviewStatus == "autoPromoted" || m.reviewStatus == "interim")
+    {
+        const std::string key = m.reviewStatus + ":mixing:" + m.label;
+        if (!log.passHas(key)
+            && !(m.reviewStatus == "autoPromoted"
+                 && announceReviewBlock(subject, "mixing:" + m.label, "", m.provenance)))
+        {
+            const bool machine = (m.reviewStatus == "autoPromoted");
+            if (log.addAnnouncedOnce(key, "provenance", "warning", subject,
+                    machine ? "reviewStatus autoPromoted -- promoted AUTOMATICALLY by its"
+                              " fitting pipeline; NO human has reviewed it"
+                            : "reviewStatus interim -- this mixing record has not yet"
+                              " been reviewed against its evidence"))
+                std::cerr << "[unreviewed] " << subject << ": reviewStatus "
+                          << m.reviewStatus
+                          << (machine
+                              ? " -- this Pitzer mixing parameter was promoted into the"
+                                " catalogue AUTOMATICALLY by its fitting pipeline and NO"
+                                " human has reviewed it"
+                              : " -- not yet reviewed against its evidence")
+                          << (m.reviewReason.empty() ? "" : " (" + m.reviewReason + ")")
+                          << ".  Read its provenance{} block and the verdict it"
+                             " records before the result is cited.\n";
+        }
+    }
+
+    constexpr double tolT = 0.01;                  // K, the pair spans' own tolerance
+    const bool outT = m.hasT && (T < m.Tmin - tolT || T > m.Tmax + tolT);
+    const bool outI = !std::isnan(m.Imax) && I > m.Imax * (1.0 + 1e-9);
+    if (!outT && !outI) return;
+    const std::string key = "mixingSpan:" + m.label;
+    if (log.passHas(key)) return;                  // hot path: stop before building text
+    std::ostringstream msg;
+    if (outT)
+    {
+        const bool above = (T > m.Tmax);
+        msg << "used at T = " << T << " K, " << (above ? "ABOVE" : "BELOW")
+            << " its declared validity span (" << m.Tmin << " " << m.Tmax
+            << " K) by " << std::fabs(T - (above ? m.Tmax : m.Tmin)) << " K";
+    }
+    if (outI)
+        msg << (outT ? " and " : "used ") << "at I = " << I
+            << " mol/kg, ABOVE the ionic strength of its evidence ("
+            << m.Imax << " mol/kg)";
+    msg << " -- the value is extrapolated, still used; a Pitzer mixing term carries"
+           " no temperature dependence here, so it is the record's one value at"
+           " every T and I";
+    //  echoUnderTrial = false (PO-02): a state a search visited is not the answer.
+    if (log.addAnnouncedOnce(key, "validity", "warning", "Pitzer " + subject,
+                             msg.str(), /*echoUnderTrial=*/false))
+        std::cerr << "[mixing-span] Pitzer " << subject << ": " << msg.str()
+                  << ".  Read the record's validity{} and provenance{} before the"
+                     " result is cited.\n";
+}
+
 static double mixingFileValue(const std::string& kind, const std::string& name)
 {
     static std::map<std::string, double> cache;
@@ -185,9 +338,13 @@ static double mixingFileValue(const std::string& kind, const std::string& name)
     // silently drops a present term.
     const fs::path tp = records::resolveRecord(
         std::string("parameters/Pitzer/") + kind + "/" + name + ".dat");
-    const double v = (!tp.empty() && fs::exists(tp))
-        ? parsedOnceHMW(tp)->lookupScalar("value")
-        : std::nan("");
+    double v = std::nan("");
+    if (!tp.empty() && fs::exists(tp))
+    {
+        const DictPtr& d = parsedOnceHMW(tp);
+        v = d->lookupScalar("value");
+        if (kind == "theta" || kind == "psi") noteMixingMeta(kind, name, d);
+    }
     cache.emplace(key, v);
     return v;
 }
@@ -196,6 +353,11 @@ static double mixingFileValue(const std::string& kind, const std::string& name)
 // mixing.dat list (overlay, as before) then standards per-file.  Absent -> 0.
 double readTheta(const std::string& i, const std::string& j)
 {
+    if (activeMixingOverride)                  // a fit's trial value: never memoised
+    {
+        double trial = 0.0;
+        if (activeMixingOverride->findTheta(i, j, trial)) return trial;
+    }
     static std::map<std::string, double> memo;
     const std::string memoKey = i + "|" + j;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
@@ -214,9 +376,11 @@ double readTheta(const std::string& i, const std::string& j)
             }
         }
         double v = mixingFileValue("theta", i + "-" + j);
-        if (!std::isnan(v)) return v;
+        if (!std::isnan(v)) { noteMixingInPlay("theta", i + "-" + j, memoKey); return v; }
         v = mixingFileValue("theta", j + "-" + i);
-        return std::isnan(v) ? 0.0 : v;
+        if (std::isnan(v)) return 0.0;
+        noteMixingInPlay("theta", j + "-" + i, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -226,6 +390,11 @@ double readTheta(const std::string& i, const std::string& j)
 double readPsi(const std::string& like1, const std::string& like2,
                const std::string& opp)
 {
+    if (activeMixingOverride)                  // a fit's trial value: never memoised
+    {
+        double trial = 0.0;
+        if (activeMixingOverride->findPsi(like1, like2, opp, trial)) return trial;
+    }
     static std::map<std::string, double> memo;
     const std::string memoKey = like1 + "|" + like2 + "|" + opp;
     { auto it = memo.find(memoKey); if (it != memo.end()) return it->second; }
@@ -245,10 +414,14 @@ double readPsi(const std::string& like1, const std::string& like2,
                     return e->lookupScalar("psi");
             }
         }
-        double v = mixingFileValue("psi", like1 + "-" + like2 + "-" + opp);
-        if (!std::isnan(v)) return v;
-        v = mixingFileValue("psi", like2 + "-" + like1 + "-" + opp);
-        return std::isnan(v) ? 0.0 : v;
+        const std::string n1 = like1 + "-" + like2 + "-" + opp;
+        const std::string n2 = like2 + "-" + like1 + "-" + opp;
+        double v = mixingFileValue("psi", n1);
+        if (!std::isnan(v)) { noteMixingInPlay("psi", n1, memoKey); return v; }
+        v = mixingFileValue("psi", n2);
+        if (std::isnan(v)) return 0.0;
+        noteMixingInPlay("psi", n2, memoKey);
+        return v;
     }();
     memo.emplace(memoKey, memoVal);
     return memoVal;
@@ -701,7 +874,101 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         return std::exp(z * z * F);
     };
 
+    // What the mixing records in play DECLARE (C570 S1): validity span and
+    // review status, announced once.  "In play" = both like-sign ions carry
+    // molality (and the opposite ion, for psi).  Empty map for every record
+    // that predates the two optional blocks; silent under a fit's scope.
+    if (!mixingMetaInPlay().empty() && !activeMixingOverride)
+    {
+        const auto& inPlay = mixingMetaInPlay();
+        auto note = [&](const std::string& k1, const std::string& k2)
+        {
+            auto it = inPlay.find(k1);
+            if (it == inPlay.end()) it = inPlay.find(k2);
+            if (it != inPlay.end()) announceMixingUse(*it->second, T, I);
+        };
+        auto walk = [&](const std::vector<std::size_t>& like,
+                        const std::vector<std::size_t>& opp)
+        {
+            for (std::size_t p = 0; p < like.size(); ++p)
+                for (std::size_t q = p + 1; q < like.size(); ++q)
+                {
+                    const std::size_t i = like[p], j = like[q];
+                    if (!(st.molality[i] > 0.0 && st.molality[j] > 0.0)) continue;
+                    const std::string& ni = st.name[i];
+                    const std::string& nj = st.name[j];
+                    note("theta:" + ni + "|" + nj, "theta:" + nj + "|" + ni);
+                    for (std::size_t o : opp)
+                    {
+                        if (!(st.molality[o] > 0.0)) continue;
+                        const std::string& no = st.name[o];
+                        note("psi:" + ni + "|" + nj + "|" + no,
+                             "psi:" + nj + "|" + ni + "|" + no);
+                    }
+                }
+        };
+        walk(cats, ans);
+        walk(ans, cats);
+    }
+
     return r;
+}
+
+// ---- PitzerHMW::ScopedMixingOverride (C570 S1) ------------------------------
+PitzerHMW::ScopedMixingOverride::ScopedMixingOverride()
+{
+    if (activeMixingOverride)
+        throw std::runtime_error("PitzerHMW::ScopedMixingOverride: a scope is"
+            " already alive on this thread -- one set of trial theta / psi"
+            " values at a time");
+    activeMixingOverride = this;
+}
+
+PitzerHMW::ScopedMixingOverride::~ScopedMixingOverride()
+{
+    activeMixingOverride = nullptr;
+}
+
+void PitzerHMW::ScopedMixingOverride::setTheta(const std::string& a,
+                                               const std::string& b, double value)
+{
+    theta_[likeKey(a, b)] = value;
+}
+
+void PitzerHMW::ScopedMixingOverride::setPsi(const std::string& a,
+                                             const std::string& b,
+                                             const std::string& opposite,
+                                             double value)
+{
+    psi_[likeKey(a, b) + "|" + opposite] = value;
+}
+
+bool PitzerHMW::ScopedMixingOverride::findTheta(const std::string& a,
+                                                const std::string& b,
+                                                double& value) const
+{
+    if (theta_.empty()) return false;
+    auto it = theta_.find(likeKey(a, b));
+    if (it == theta_.end()) return false;
+    value = it->second;
+    return true;
+}
+
+bool PitzerHMW::ScopedMixingOverride::findPsi(const std::string& a,
+                                              const std::string& b,
+                                              const std::string& opposite,
+                                              double& value) const
+{
+    if (psi_.empty()) return false;
+    auto it = psi_.find(likeKey(a, b) + "|" + opposite);
+    if (it == psi_.end()) return false;
+    value = it->second;
+    return true;
+}
+
+bool PitzerHMW::ScopedMixingOverride::active()
+{
+    return activeMixingOverride != nullptr;
 }
 
 // ----------------------------------------------------------------------------

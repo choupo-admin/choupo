@@ -8725,6 +8725,46 @@ is one of a handful of \code{PitzerForm} calls:
         $0$.
 \end{itemize}
 
+\paragraph{What a mixing record may declare, and trial values for a
+fit.}\label{par:hmw-mixing-evidence}
+A $\theta$ or $\psi$ record is one number, \code{value}, used at every
+temperature and ionic strength (the mixing terms carry no temperature
+dependence here).  A record may also state where that number comes from, in
+two optional blocks that move no result:
+\code{validity \{ Tmin; Tmax; ionicStrengthMax; \}}, the temperature span
+[K] and the largest ionic strength [mol/kg] of the rows it was fitted to, and
+\code{provenance \{\ldots\}}, in the form the pair records use.  When a
+record that declares a \code{validity} is \emph{in play} --- both like-sign
+ions present, and the opposite ion for $\psi$ --- at a temperature outside
+the span or an ionic strength above the maximum, the run says so once
+(\code{[mixing-span]}) and still uses the value; a record whose
+\code{provenance} carries \code{reviewStatus autoPromoted} (fitted and
+promoted by a pipeline, read by nobody) is announced once at first use
+(\code{[unreviewed] mixing}).  A record with neither block, which is every
+record transcribed from the literature, reads exactly as before and says
+nothing: silence there means ``no span declared'', not ``inside the span''.
+
+A regression of $\theta$ and $\psi$ must price its residual with this same
+assembly, not with a second copy of
+eqs.~\eqref{eq:hmw-cation}--\eqref{eq:hmw-anion}.  For that the engine
+accepts \emph{trial values} for named terms during a declared scope
+(\code{PitzerHMW::ScopedMixingOverride},
+\file{src/thermo/electrolyte/PitzerHMW.H}): inside the scope the named
+$\theta_{ij}$, $\psi_{ijk}$ take the trial values and every other parameter
+is read from its record; when the scope ends the records are back, bit for
+bit.  For two cations $M$, $N$ of equal charge sharing the anion $X$ (so
+$E_\theta=0$ and $F$ is untouched) a change
+$(\Delta\theta,\Delta\psi)$ moves the activity coefficients by
+\begin{equation}
+   \Delta\ln\gamma_M = 2m_N\,\Delta\theta + m_N m_X\,\Delta\psi,\qquad
+   \Delta\ln\gamma_X = m_M m_N\,\Delta\psi ,
+   \label{eq:hmw-mixing-linear}
+\end{equation}
+exactly linear in both --- which is why such a fit is one linear
+least-squares step.  The suite holds the engine to
+eq.~\eqref{eq:hmw-mixing-linear} through the scope, and holds that nothing
+survives it (\file{bin/curate/check\_pitzer\_mixing\_override.py}).
+
 \paragraph{Neutral solutes.}  A neutral species ($z=0$, e.g.\ dissolved
 $\text{CO}_2$) is excluded from every charged sum and from $I$; it
 interacts only through the salting-out terms
