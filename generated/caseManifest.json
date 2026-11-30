@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2000,
+  "cases": 2017,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 37
+  "anchored": 38
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -5878,6 +5878,36 @@
      "ideal"
     ]
    },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/mixing/K-NH4-Cl": {
+   "application": "choupoProps",
+   "ops": [
+    "electrolyteMixingFit"
+   ],
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/mixing/K-Na-Cl": {
+   "application": "choupoProps",
+   "ops": [
+    "electrolyteMixingFit"
+   ],
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/mixing/NH4-Na-Cl": {
+   "application": "choupoProps",
+   "ops": [
+    "electrolyteMixingFit"
+   ],
    "roles": [
     "curationTrace"
    ],
@@ -16955,6 +16985,57 @@
    ],
    "hasGolden": false
   },
+  "data/curation/pairs/ethanol-water-benzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "phaseSplitScan",
+    "propertyScanTernary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
+  "data/curation/pairs/ethanol-water-benzene-hot": {
+   "application": "choupoProps",
+   "ops": [
+    "phaseSplitScan",
+    "propertyScanTernary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
+  "data/curation/pairs/ethanol-water-benzene-tieline": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
   "data/curation/pairs/ethylAcetate-ethylLactate": {
    "application": "choupoProps",
    "ops": [
@@ -23478,6 +23559,48 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/curation/curate15_synthetic_ternary_lle": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/curation/curate16_synthetic_composite_fit": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/curation/curate17_synthetic_tieline_fit": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/aminoBuffers01_tris_glycine": {
    "application": "choupoProps",
    "thermo": {
@@ -24989,6 +25112,38 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene": {
+   "application": "choupoProps",
+   "ops": [
+    "phaseSplitScan",
+    "propertyScan1D",
+    "propertyScanTernary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/scan/nrtl_ternary_mueller1997": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScan1D",
+    "propertyScanTernary"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/scan/phase01_water_full": {
    "application": "choupoProps",
    "ops": [
@@ -25790,6 +25945,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/crystallisation/crystalliser13_nh4cl_nacl_mixing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "crystalliser"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "Pitzer"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/crystallisation/overlay02_nacl_calorimetric": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -26190,12 +26362,10 @@
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
-     "UNIFAC"
+     "UNIFACDortmund"
     ]
    },
-   "roles": [
-    "expectedFail"
-   ],
+   "roles": [],
    "hasGolden": true
   },
   "tutorials/steady/distillation/column21_design_curve_ethanol_water": {
@@ -26307,6 +26477,42 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column26b_butanol_water_decanter_split": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column27_murphree_fullMESH": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -26319,6 +26525,24 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column28_young_benzene_dehydration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
     ]
    },
    "roles": [],
@@ -26398,6 +26622,34 @@
    "roles": [
     "anchored"
    ],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column32_kettle_reboiler_boiling": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column32b_thermosiphon_reboiler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
    "hasGolden": true
   },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
@@ -32546,6 +32798,9 @@
     "data/curation/henry/trans2Butene-styrene",
     "data/curation/henry/trans2Butene-tetrahydropyran",
     "data/curation/henry/trans2Butene-toluene",
+    "data/curation/mixing/K-NH4-Cl",
+    "data/curation/mixing/K-Na-Cl",
+    "data/curation/mixing/NH4-Na-Cl",
     "data/curation/pairs/1122Tetrachloroethane-1Hexanol",
     "data/curation/pairs/1122Tetrachloroethane-2Methyl1Butanol",
     "data/curation/pairs/1122Tetrachloroethane-acrylonitrile",
@@ -33166,6 +33421,9 @@
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-hot",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -33436,6 +33694,9 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
@@ -33553,6 +33814,8 @@
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/props/scan/hxy01_ethanol_water_1atm",
+    "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
+    "tutorials/props/scan/nrtl_ternary_mueller1997",
     "tutorials/props/scan/phase01_water_full",
     "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
@@ -33642,6 +33905,7 @@
     "tutorials/steady/crystallisation/crystalliser10_naoh_antisolvent",
     "tutorials/steady/crystallisation/crystalliser11_kcl_antisolvent_ethanol",
     "tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent",
+    "tutorials/steady/crystallisation/crystalliser13_nh4cl_nacl_mixing",
     "tutorials/steady/crystallisation/overlay02_nacl_calorimetric",
     "tutorials/steady/distillation/acetone06_luyben_column_C1",
     "tutorials/steady/distillation/acetone07_luyben_column_C2",
@@ -33673,11 +33937,16 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -34260,6 +34529,7 @@
     "tutorials/steady/crystallisation/crystalliser10_naoh_antisolvent",
     "tutorials/steady/crystallisation/crystalliser11_kcl_antisolvent_ethanol",
     "tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent",
+    "tutorials/steady/crystallisation/crystalliser13_nh4cl_nacl_mixing",
     "tutorials/steady/crystallisation/overlay02_nacl_calorimetric",
     "tutorials/steady/thermoTest/model3_enrtl_antisolvent_crystalliser"
    ],
@@ -34301,7 +34571,10 @@
     "tutorials/steady/gas-solid/cyclone06_barth"
    ],
    "decanter": [
-    "tutorials/steady/distillation/column26_butanol_water_decanter"
+    "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration"
    ],
    "dewT": [
     "tutorials/steady/flash/dewT01_ethanol_water"
@@ -34340,11 +34613,16 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35580,6 +35858,9 @@
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-hot",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -35827,12 +36108,17 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
     "tutorials/props/molecular/eval_nrtl_catalogue",
     "tutorials/props/molecular/eval_nrtl_pinned",
     "tutorials/props/molecular/mhv01_methanol_water_100C",
     "tutorials/props/molecular/nrtl01_ethanol_water_package",
     "tutorials/props/scan/hxy01_ethanol_water_1atm",
+    "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
+    "tutorials/props/scan/nrtl_ternary_mueller1997",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/scan/ternary01_audit_vlle",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
@@ -35842,6 +36128,7 @@
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/dewT01_ethanol_water",
@@ -35883,6 +36170,7 @@
     "tutorials/props/electrolyte/pitzer02_nacl_package",
     "tutorials/steady/crystallisation/crystalliser05_nacl_pitzer",
     "tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent",
+    "tutorials/steady/crystallisation/crystalliser13_nh4cl_nacl_mixing",
     "tutorials/steady/crystallisation/overlay02_nacl_calorimetric",
     "tutorials/steady/evaporation/evaporator06_nacl_pitzer",
     "tutorials/steady/evaporation/evaporator08_naoh_dilution_heat",
@@ -35912,7 +36200,6 @@
     "tutorials/steady/distillation/column14_klemola_c4_splitter",
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
-    "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
@@ -35920,13 +36207,16 @@
    ],
    "UNIFACDortmund": [
     "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure",
-    "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity"
+    "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity",
+    "tutorials/steady/distillation/column20_mtbe_kinetic_mesh"
    ],
    "UNIQUAC": [
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
@@ -37419,6 +37709,8 @@
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
+    "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37812,6 +38104,11 @@
     "data/curation/electrolytes/Zn-I",
     "data/curation/electrolytes/Zn-NO3",
     "tutorials/props/electrolyte/electrolyteFit01_nacl"
+   ],
+   "electrolyteMixingFit": [
+    "data/curation/mixing/K-NH4-Cl",
+    "data/curation/mixing/K-Na-Cl",
+    "data/curation/mixing/NH4-Na-Cl"
    ],
    "elementalComposition": [
     "data/curation/batches/species_c320",
@@ -38471,6 +38768,8 @@
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
     "data/curation/pairs/ethanol-water",
+    "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-tieline",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -38719,6 +39018,9 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/curation/curate13_synthetic_lle_butanol_water",
     "tutorials/props/curation/curate14_nrtl_butanol_water",
+    "tutorials/props/curation/curate15_synthetic_ternary_lle",
+    "tutorials/props/curation/curate16_synthetic_composite_fit",
+    "tutorials/props/curation/curate17_synthetic_tieline_fit",
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/labban2017_dspmde_validation",
     "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
@@ -38796,6 +39098,9 @@
     "tutorials/props/molecular/envelope05_natural_gas_phiphi"
    ],
    "phaseSplitScan": [
+    "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-hot",
+    "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol"
    ],
    "pitzerActivity": [
@@ -38842,6 +39147,7 @@
     "tutorials/props/molecular/zRoots01_propane_pr",
     "tutorials/props/safety/relief01_ammonia_loop_gas",
     "tutorials/props/safety/relief02_acetone_fire_case",
+    "tutorials/props/scan/nrtl_ternary_mueller1997",
     "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
@@ -39745,6 +40051,8 @@
     "tutorials/props/molecular/envelope04_water_benzene_two_liquids",
     "tutorials/props/molecular/flash01_operating_line",
     "tutorials/props/molecular/volumeTranslation01_nhexane_peneloux",
+    "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
+    "tutorials/props/scan/nrtl_ternary_mueller1997",
     "tutorials/props/scan/psatWindow01_propane_outside_trange",
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
@@ -39762,6 +40070,10 @@
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol"
    ],
    "propertyScanTernary": [
+    "data/curation/pairs/ethanol-water-benzene",
+    "data/curation/pairs/ethanol-water-benzene-hot",
+    "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
+    "tutorials/props/scan/nrtl_ternary_mueller1997",
     "tutorials/props/scan/ternary01_audit_vlle",
     "tutorials/props/scan/ternary02_bubbleT_benzene_toluene_water",
     "tutorials/props/scan/ternary03_lle_water_ethanol_benzene"
