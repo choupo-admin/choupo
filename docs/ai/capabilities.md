@@ -284,7 +284,7 @@ batch plan, sizing, clean utilities, costing and economics on top
   `system/controlDict` writes `reports/streams/streamTable.csv`.
 * Phase colour of a wire (flowsheet canvas, legend, Streams workspace): liquid,
   vapour, V+L, and since C555 L+L (two liquids, pink) and V+L+L (lime), read
-  from the solver's published `organicLiquid`, never inferred in the GUI.
+  from the solver's published second liquid, never inferred in the GUI.
   Witness: `tutorials/steady/flash/vlle04_two_liquids_decanter`.
 * Missing: piping and instrumentation diagrams (P&ID).
 * Witness: any case; `tutorials/batch/plant/apalutamide01_tablets`.
