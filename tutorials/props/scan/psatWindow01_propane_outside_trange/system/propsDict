@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|        |     O ptimization  |  Licence:  GPL-3.0-or-later                   |
+\*-----------------------------------------------------------------------------*/
+/*  psatWindow01 -- a vapour pressure outside its record's window is announced.
+    propane.dat: Antoine, Trange (230.6 320.7).  Points 340 and 360 K are
+    outside it: Psat_propane is still returned (extrapolation is a legitimate
+    choice) but the run says, once, that it is no longer covered by the fit.  */
+operations
+(
+    {
+        name        propane_psat_scan;
+        type        propertyScan1D;
+        vary        { variable T;  points ( 300 320 340 360 ); }
+        state       { P 10 bar;  composition { propane 1.0; } }
+        properties  ( Psat_propane );
+        output      { file propane_psat_scan.csv; }
+    }
+    {
+        name        propane_psat_340K;
+        type        propertyPoint;
+        state       { T 340 K;  P 10 bar;  composition { propane 1.0; } }
+        properties  ( Psat_propane );
+    }
+);

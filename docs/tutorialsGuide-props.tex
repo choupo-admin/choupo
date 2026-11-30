@@ -5869,6 +5869,37 @@ Complete pure-compound P-T phase diagram of water: liquid-vapour saturation (to 
 \end{tutgolden}
 
 \clearpage
+\tutentry{psatWindow01\_propane\_outside\_trange}{tutorials/props/scan/psatWindow01\_propane\_outside\_trange}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{propane\_psat\_scan}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{propane\_psat\_340K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The record's vapour pressure of propane scanned from 300 K to 360 K, across the upper edge (320.7 K) of its declared Trange: the run announces the excursion once.}
+\begin{tutnarrative}
+psatWindow01 -- a vapour pressure outside its record's window is announced. propane.dat: Antoine, Trange (230.6 320.7). Points 340 and 360 K are outside it: Psat\_propane is still returned (extrapolation is a legitimate choice) but the run says, once, that it is no longer covered by the fit.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{propane\_psat\_scan}{n\_emptyCurves}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_failures}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_points}{4}
+\goldrow{diag}{propane\_psat\_340K}{Cp\_ig}{82.8474636}
+\goldrow{diag}{propane\_psat\_340K}{H\_R}{-1006.07639696}
+\goldrow{diag}{propane\_psat\_340K}{H\_ig}{-101419.48256}
+\goldrow{diag}{propane\_psat\_340K}{H\_real}{-102425.558957}
+\goldrow{diag}{propane\_psat\_340K}{P}{1000000}
+\goldrow{diag}{propane\_psat\_340K}{Psat\_propane}{2436605.53946}
+\goldrow{diag}{propane\_psat\_340K}{S\_R}{-1.97837273914}
+\goldrow{diag}{propane\_psat\_340K}{S\_ig}{261.438425861}
+\goldrow{diag}{propane\_psat\_340K}{S\_real}{259.460053122}
+\goldrow{diag}{propane\_psat\_340K}{T}{340}
+\goldrow{diag}{propane\_psat\_340K}{Z}{0.877330567106}
+\goldmore{4}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pxy01\_ethanol\_water\_70C}{tutorials/props/scan/pxy01\_ethanol\_water\_70C}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
