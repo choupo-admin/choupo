@@ -32,14 +32,28 @@ def pairs():
             yield tag, "accent/panel", s["accent"], s["panel"], 4.5
             yield tag, "accentInk/accent", s["accentInk"], s["accent"], 4.5
             yield tag, "border/bg", s["border"], s["bg"], 1.5
+            r = g.site_mode(t, p, m)
+            for fg, bg, need in (("muted", "paper", 4.5), ("muted", "white", 4.5), ("ink", "white", 4.5),
+                                 ("teal-ink", "paper", 4.5), ("teal-ink", "white", 4.5), ("teal-ink", "tint", 4.5),
+                                 ("ink", "tint", 4.5), ("ink", "panel", 4.5), ("muted", "panel", 4.5),
+                                 ("on-teal", "teal-ink", 4.5), ("warn", "paper", 4.5), ("yellow", "paper", 3.0),
+                                 ("coral", "paper", 4.5), ("blue", "paper", 4.5), ("line", "paper", 1.3)):
+                yield tag, "site.%s/%s" % (fg, bg), r[fg], r[bg], need
             if m == "dark":
-                d2 = g.site_dark(t, p)
-                yield tag, "site.coralBright/night", d2["coralBright"], s["bg"], 4.5
-                yield tag, "site.bandInk/night", s["text"], s["bg"], 4.5
-                yield tag, "site.bandLine/night", g.mix(s["bg"], s["text"], 0.45), s["bg"], 3.0
-                yield tag, "site.muted/night", d2["muted"], s["bg"], 4.5
-                yield tag, "site.muted/surface", d2["muted"], d2["white"], 4.5
-                yield tag, "site.ink/surface", s["text"], d2["white"], 4.5
+                b_ = g.site_band(t, p)
+                night = s["bg"]
+                for fg, bg, need in (("band-ink", night, 4.5), ("band-soft", night, 4.5), ("band-dim", night, 4.5),
+                                     ("band-faint", night, 4.5), ("band-bright", night, 4.5), ("band-line", night, 3.0),
+                                     ("coral-bright", night, 4.5), ("blue-bright", night, 4.5), ("band-yellow", night, 4.5),
+                                     ("band-ink", b_["night-soft"], 4.5), ("band-soft", b_["night-soft"], 4.5),
+                                     ("band-faint", b_["night-soft"], 4.5), ("band-dim", b_["deep"], 4.5),
+                                     ("band-ink", b_["deep"], 4.5), ("band-bright", b_["deep"], 4.5),
+                                     ("band-line", b_["night-soft"], 3.0)):
+                    f = b_[fg] if fg in b_ else fg
+                    bb = bg if bg.startswith("#") else b_[bg]
+                    yield tag, "site.%s/%s" % (fg, [k for k, v in (("night", night), ("night-soft", b_["night-soft"]), ("deep", b_["deep"])) if v == bb][0]), f, bb, need
+                yield tag, "site.on-bright/accent", b_["on-bright"], s["accent"], 4.5
+                yield tag, "site.on-bright/bright-hover", b_["on-bright"], b_["bright-hover"], 4.5
             for k, v in t["semantic"][m].items():
                 yield tag, "semantic.%s/bg" % k, v, s["bg"], 4.5
                 yield tag, "semantic.%s/panel" % k, v, s["panel"], 4.5

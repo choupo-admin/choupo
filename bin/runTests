@@ -9247,6 +9247,17 @@ PYEOF
     fi
     rm -f /tmp/themefresh.$$
 
+    # Site hex gate (C579): no hex colour in a site page; colour is a theme role.
+    if gate_exec "$ROOT/bin/curate/check_site_hex.py" > /tmp/sitehex.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "site-hex-gate" "$(grep -m1 '^check_site_hex: OK' /tmp/sitehex.$$ || head -1 /tmp/sitehex.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (use a var(--role) from site/theme.css)\n" "site-hex-gate"
+        cat /tmp/sitehex.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/sitehex.$$
+
     # Backlog gate (C436): every item Vitor asked for has its row and status in
     # BACKLOG.tsv, each open item a horizon; PLAN.md and the page are views of it.
     if gate_exec "$ROOT/bin/curate/check_backlog.py" > /tmp/backlog.$$ 2>&1; then
