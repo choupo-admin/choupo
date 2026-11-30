@@ -161,11 +161,11 @@ def variant(edit):
         return gatekit.run(SOLVE, dst, timeout=600)
 
 
-rcf, outf = variant(lambda t: t.replace("model       simultaneous;", "model       fullMESH;"))
+rcf, outf = variant(lambda t: t.replace("model       fullMESH;", "model       simultaneous;"))
 if rcf != 0:
-    bad.append(f"{DEC.name} under fullMESH: exited {rcf} -- the decanter must solve under both models")
+    bad.append(f"{DEC.name} under simultaneous: exited {rcf} -- the decanter must solve under both models")
 else:
-    decanter_checks(DEC.name + " (fullMESH)", outf)
+    decanter_checks(DEC.name + " (simultaneous)", outf)
 rcr, outr = variant(lambda t: t.replace("distillateRate", "refluxRatio 1.5;\n            distillateRate"))
 if rcr == 0 or "RESULT" not in outr:
     bad.append("column26 with refluxRatio: a whole-layer decanter fixes the reflux, so refluxRatio must be refused by name")

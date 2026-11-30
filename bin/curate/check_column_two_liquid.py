@@ -20,12 +20,12 @@ mkdtemp; the engine arms run on private copies of shipped cases).
       solution, iso-activity and lever < 1e-12, the implicit stage step with a
       global dt and physical holdups equals a hand integration of one stage, and
       a split stage satisfies the three-phase fugacity equality.
-  (b) column29b (the witness): converges at exit 0 with 12 stages in the split
+  (b) column29b (the witness; ships `model fullMESH;`, the gate pins this arm to `simultaneous`): converges at exit 0 with 12 stages in the split
       set, iso-activity < 1e-9, lever rule < 1e-12, 0 < beta < 1 on every split
       stage and beta = 0 elsewhere (published `beta` column), every published
       liquid TPD-stable (the stage-stability check ran with tpd >= 0 on every
       stage), and the named energy-closure line is published.
-  (c) THE SAME COLUMN UNDER `model fullMESH;`: converged, the stage energy rows
+  (c) THE SHIPPED MODEL, `model fullMESH;`: converged, the stage energy rows
       re-read from the published profile close (the named closure is verified).
   (d) A STABLE-EVERYWHERE COLUMN IS TODAY'S COLUMN: column02, column03 and
       column07 with and without `liquidPhases two;` publish the same profile
@@ -109,7 +109,7 @@ def main():
             failures.append("(a) kernel arms failed:\n" + "\n".join(bad or [r.stdout[-400:]]))
         npass = sum(1 for ln in r.stdout.splitlines() if ln.startswith("PASS "))
 
-        for label, model in (("(b) simultaneous", None), ("(c) fullMESH", "fullMESH")):
+        for label, model in (("(b) simultaneous", "simultaneous"), ("(c) fullMESH", "fullMESH")):
             with gatekit.probe_copy(C25B) as c:
                 if model:
                     with_key(c, None, model)
@@ -136,7 +136,7 @@ def main():
                     failures.append(f"{label}: a published liquid is TPD-unstable (min tpd {min(cols['tpd'])})")
                 if "stageEnergyTwoLiquid_kW" not in out:
                     failures.append(f"{label}: the named two-liquid energy closure is not published")
-                if model and not re.search(r'"variable": "stageEnergyTwoLiquid_kW", "status": "verified"', out):
+                if model == "fullMESH" and not re.search(r'"variable": "stageEnergyTwoLiquid_kW", "status": "verified"', out):
                     failures.append(f"{label}: the two-liquid stage energy rows do not close on the published profile")
                 notes.append(f"{label}: {int(ns)} split stages, iso {iso:.1e}, beta {bmin:.3f}..{bmax:.3f}")
 

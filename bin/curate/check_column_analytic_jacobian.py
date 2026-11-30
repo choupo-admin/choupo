@@ -60,8 +60,16 @@ def force_fd(case):
     p.write_text(t)
 
 
+def simultaneous(case):
+    """Pin the probe to `model simultaneous;`: the shipped witnesses run fullMESH (sliceB), whose
+    own Newton is the rigorous answer, but the analytic-Jacobian subject of this gate is the
+    `simultaneous` assembler, so the private copy keeps it (nothing is written in the tree)."""
+    gatekit.edit(case / "system" / "flowsheetDict", r"model\s+fullMESH;", "model       simultaneous;", regex=True)
+
+
 def both_probe(case):
     """column26 with a wet feed on stage 2 and `liquidPhases two;`: split stages under the decanter."""
+    simultaneous(case)
     gatekit.edit(case / "system" / "flowsheetDict", r"feedStage\s+\d+;",
                  "feedStage      2;\n            liquidPhases   two;", regex=True)
     gatekit.edit(case / "system" / "flowsheetDict", r"distillateRate\s+[\d.]+", "distillateRate 88", regex=True)
@@ -95,8 +103,8 @@ def main():
     env = dict(os.environ, CHOUPO_HOME=str(gatekit.repo))
     env.pop("CHOUPO_COLUMN_JACOBIAN_SABOTAGE", None)
     sab = dict(env, CHOUPO_COLUMN_JACOBIAN_SABOTAGE="1")
-    arms = [("(a) column29b", C29B, None, "ANALYTIC Jacobian of the padded system", False),
-            ("(b) column26", C26, None, "the decanter's rows and unknowns are inside the analytic Jacobian", False),
+    arms = [("(a) column29b", C29B, simultaneous, "ANALYTIC Jacobian of the padded system", False),
+            ("(b) column26", C26, simultaneous, "the decanter's rows and unknowns are inside the analytic Jacobian", False),
             ("(c) split stages under a decanter", C26, both_probe, "the decanter's tail", True)]
     worst_all = 0.0
     for label, base, mutate, says, need_split in arms:

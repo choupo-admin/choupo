@@ -3696,16 +3696,16 @@ published liquid is now stable.
 \emph{Question:} what reflux does a decanter give?  \emph{Dict:} the block
 of \S\ref{sec:column-practice-two-liquids}.  \emph{The run prints:}
 \begin{lstlisting}
-[decanter] T = 313.15 K,  P = 1.0132 bar,  condensate 68.5040 kmol/h
-  organic  fraction 0.591265  x = (water 0.528274, nButanol 0.471726)
-  aqueous  fraction 0.408735  x = (water 0.982562, nButanol 0.017438)
-  reflux   the whole organic layer, 40.5040 kmol/h returned; the
+[decanter] T = 313.15 K,  P = 1.0132 bar,  condensate 64.0144 kmol/h
+  organic  fraction 0.562598  x = (water 0.528274, nButanol 0.471726)
+  aqueous  fraction 0.437402  x = (water 0.982562, nButanol 0.017438)
+  reflux   the whole organic layer, 36.0144 kmol/h returned; the
            whole other layer is the distillate, 28.0000 kmol/h
-  reflux ratio R = 1.44657062  (a RESULT of the decanter, not a
+  reflux ratio R = 1.28622858  (a RESULT of the decanter, not a
            specification)
-  LL closure max|ln(gamma x)_I - ln(gamma x)_II| = 2.442e-15
+  LL closure max|ln(gamma x)_I - ln(gamma x)_II| = 1.110e-15
 \end{lstlisting}
-\emph{Look at:} $R = 0.591265/0.408735 = 1.4466$, the lever rule; the
+\emph{Look at:} $R = 0.562598/0.437402 = 1.2862$, the lever rule; the
 distillate is the aqueous layer itself (water 0.9826), which a total
 condenser returning one liquid could not deliver; the bottoms are
 \code{x\_B(nButanol) = 0.96544}.

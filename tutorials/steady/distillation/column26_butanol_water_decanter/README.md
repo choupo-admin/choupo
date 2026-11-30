@@ -1,7 +1,7 @@
 # column26_butanol_water_decanter -- wet 1-butanol dried in one column with an overhead decanter
 
 Wet 1-butanol (30 kmol/h water + 70 kmol/h 1-butanol, 100 kmol/h, 370 K,
-1 atm) in a 10-stage column, `model simultaneous;`, feed on stage 5,
+1 atm) in a 10-stage column, `model fullMESH;`, feed on stage 5,
 distillate 28 kmol/h (no reflux ratio: the decanter fixes it).  UNIQUAC liquid, ideal-gas vapour, the
 liquid-liquid fit of the water + 1-butanol pair
 (`constant/parameters/UNIQUAC/`, Winkelman, Kraai and Heeres, *Fluid Phase
@@ -31,20 +31,23 @@ liquid-liquid closure max |ln(gamma x)_I - ln(gamma x)_II|.
 The whole butanol-rich layer returns as reflux and the whole water-rich layer
 is the distillate, so the decanter **fixes the reflux** and the column has one
 specification fewer: `distillateRate` alone.  `refluxRatio` together with a
-decanter is refused by name.  R is a **result**, R = w_organic / w_aqueous of
-the condensate's lever rule; the condensate is the column's own top vapour, so
-R is found by an outer iteration of the column (silent passes of the same
-equations, the last at the converged R; announced).  Here R = 1.44657062 in 15
-passes, the organic layer is 59.1 % of the 68.50 kmol/h condensate, and the
+decanter is refused by name.  R is a **result**, R = w_organic / w_aqueous of the condensate's lever rule; R and the
+two layers are unknowns of the column's own Newton (iso-activity, lever and
+whole-layer-reflux rows, started on the heterogeneous branch).  Here R =
+1.28622858, the organic layer is 56.3 % of the 64.01 kmol/h condensate, and the
 distillate is the aqueous layer itself (water 0.982562): one liquid at the
 binodal.  The engine tests every published liquid, the distillate included,
 with the tangent-plane test and refuses a column that would print two liquids
 as one.  `reflux ( fOrg fAq )` (a share of each layer) is refused: it leaves a
 two-liquid distillate, which this column does not publish.
 
-Under `model fullMESH;` the same case also converges from the default seed
-(R = 1.28622858: its energy-consistent top vapour is richer in water); the gate
-runs both.  A condensate that is one liquid at the decanter temperature has
+The case ships `model fullMESH;`, the rigorous answer: the stage enthalpies
+are the model's own, so the reboiler duty closes the reboiler's envelope on the
+solver's stage traffic (900.334 kW against 900.334 kW).  Under `model
+simultaneous;` (constant molar overflow seed of the same equations) the case
+also converges, but at R = 1.44657062 and a reboiler of 964.59 kW against an
+envelope of 898.15 kW (7 % apart: the constant-overflow energy balance is not
+the stage enthalpy balance); the gate runs both.  A condensate that is one liquid at the decanter temperature has
 nothing to decant and is refused by name.  The condenser duty includes the
 subcooling to the decanter temperature, and the reflux enters the top tray at
 that temperature.
