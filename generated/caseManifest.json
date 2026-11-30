@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1970,
+  "cases": 1971,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26340,6 +26340,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column28_young_benzene_dehydration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column29_refused_two_liquids": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33262,6 +33280,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
@@ -33851,7 +33870,8 @@
     "tutorials/steady/gas-solid/cyclone06_barth"
    ],
    "decanter": [
-    "tutorials/steady/distillation/column26_butanol_water_decanter"
+    "tutorials/steady/distillation/column26_butanol_water_decanter",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration"
    ],
    "dewT": [
     "tutorials/steady/flash/dewT01_ethanol_water"
@@ -33890,6 +33910,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
@@ -35370,6 +35391,7 @@
     "tutorials/steady/distillation/column21_design_curve_ethanol_water",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/dewT01_ethanol_water",
     "tutorials/steady/flash/flash02_ethanol_water",

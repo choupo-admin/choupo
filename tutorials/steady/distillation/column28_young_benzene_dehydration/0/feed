@@ -1,0 +1,9 @@
+/*--- Choupo stream state.  Rectified spirit: 5.49 kmol/h, ethanol 0.8554 / water 0.1446 (mole), near its bubble point. ---*/
+componentMolarFlows
+{
+    ethanol  4.6961 kmol/h;
+    water    0.7939 kmol/h;
+    benzene  0 kmol/h;
+}
+T               351.0 K;
+P               101325 Pa;
