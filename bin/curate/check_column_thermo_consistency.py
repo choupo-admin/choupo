@@ -255,6 +255,16 @@ def lsq2(rows):
     r12 = sum(q * b for q, (a, b, c) in zip(q1, rows))
     t = [b - r12 * q for q, (a, b, c) in zip(q1, rows)]
     r22 = math.sqrt(sum(v * v for v in t))
+    #  (NEARLY) COLLINEAR COLUMNS, r22 <= 1e-7 r11 (column24's bottom trays
+    #  sit at 1e-6 and stay on the weighted path).  A flat plateau:
+    #  y_{j+1} = x_j to every printed digit, e.g. column29b's heterogeneous-azeotrope stages 1-7 or
+    #  column30's pure-hexadecane tail (toluene 1e-9), where every
+    #  component row is a multiple of the total row to the printed digits).  Then r22 is rounding noise, its
+    #  normalised q2 is garbage, and the "solution" put 1e15 into (u, w).
+    #  Only V - L is determined: fit along q1 alone and let the caller see
+    #  smin = 0 (rank 1), so it skips the stage energy test it cannot run.
+    if r22 <= 1.0e-7 * r11:
+        r22 = 0.0
     q2 = [v / r22 for v in t] if r22 > 0 else [0.0] * len(t)
     c1 = sum(q * c for q, (a, b, c) in zip(q1, rows))
     c2 = sum(q * c for q, (a, b, c) in zip(q2, rows))
@@ -265,7 +275,7 @@ def lsq2(rows):
     #  singular values of R = [[r11, r12], [0, r22]]: s_min = |det| / s_max
     f2 = r11 * r11 + r12 * r12 + r22 * r22
     smax = math.sqrt(0.5 * (f2 + math.sqrt(max(f2 * f2 - 4.0 * (r11 * r22) ** 2, 0.0))))
-    return u, w, rho, max(r11 * r22 / smax, 1e-150)
+    return u, w, rho, (r11 * r22 / smax if r22 > 0 else 0.0)
 
 
 def norm(v):
@@ -524,6 +534,7 @@ def check_column(case, name, block, d, info, log=""):
     #  check, so it widens THAT stage's energy tolerance by the latent heat
     #  that common shift carries -- and the tolerance used is printed.
     delta = [0.0] * (N + 1)
+    rank1 = set()
     for j in range(1, N):
         rows = []
         for i in range(n):
@@ -540,7 +551,11 @@ def check_column(case, name, block, d, info, log=""):
         rows.append((1.0, -1.0, rhs))
         V[j + 1], L[j], rho, smin = lsq2(rows)
         worstRec = max(worstRec, rho / totFeed)
-        delta[j] = max(rho, 1.0e-9 * totFeed) / smin
+        if smin <= 0.0:
+            rank1.add(j)                # L_j, V_{j+1} not separately known
+            delta[j] = 0.0
+        else:
+            delta[j] = max(rho, 1.0e-9 * totFeed) / smin
     out.append(("a2-recon", worstRec <= RECON_TOL,
                 "%s: L, V reconstructed from the published compositions,"
                 " worst envelope residual %.2e of the feed" % (name, worstRec)))
@@ -556,11 +571,18 @@ def check_column(case, name, block, d, info, log=""):
 
     worst = (0.0, 0, 0.0)
     largest = (0.0, 0)
+    skipped = []
     for j in range(1, N + 1):
         if j in feedStages:
             continue
         if j == 1 and partial:
             continue                    # its duty is free: arm (a) holds it
+        if j == N and (N - 1) in rank1:
+            skipped.append(j)
+            continue
+        if j != N and (j in rank1 or (j - 1) in rank1):
+            skipped.append(j)
+            continue
         if j == N:
             terms = [V[N] * hV[N - 1], B * hL[N - 1], U[N] * hL[N - 1],
                      W[N] * hV[N - 1], -L[N - 1] * hL[N - 2]]
@@ -589,8 +611,18 @@ def check_column(case, name, block, d, info, log=""):
     out.append(("a2-stages", abs(worst[0]) <= worst[2],
                 "%s: stage energy on the streams' surface -- worst against its"
                 " tolerance %.6f kW at stage %d (tolerance %.1e kW); largest"
-                " %.6f kW at stage %d"
-                % (name, worst[0], worst[1], worst[2], largest[0], largest[1])))
+                " %.6f kW at stage %d%s"
+                % (name, worst[0], worst[1], worst[2], largest[0], largest[1],
+                   ("; stage(s) %s NOT tested: their envelope is collinear"
+                    " to 1e-7 (a flat or pure plateau, y_{j+1} = x_j), so only V - L"
+                    " is determined and L, V are not separately known"
+                    % ", ".join(str(v) for v in skipped)) if skipped else "")))
+    if N in skipped:
+        out.append(("a2-reboiler", True,
+                    "%s: Q_reboiler NOT tested against the stage-N balance:"
+                    " the envelope above it is a flat plateau, L and V are not"
+                    " separately determined by the published compositions"
+                    % name))
     return out
 
 
