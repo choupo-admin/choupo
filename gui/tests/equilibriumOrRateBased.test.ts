@@ -201,10 +201,10 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       ...EQ_RB_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.where ?? []).map((w) => w.means)])].join("\n");
     const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
     const CLAIMS: Record<string, string> = {
-      "DistillationColumn.cpp:1881": "lookupScalarOrDefault(\"murphreeEfficiency\", 1.0);",
-      "DistillationColumn.cpp:2013": "Keff[j][i] = std::max(0.0, Emv * K[j][i] + (1.0 - Emv) * yDown / xj);",
-      "DistillationColumn.cpp:2735": "lookupScalarOrDefault(\"murphreeEfficiency\", 1.0);",
-      "DistillationColumn.cpp:7118": "tray efficiency is implemented for a BINARY",
+      "DistillationColumn.cpp:1893": "lookupScalarOrDefault(\"murphreeEfficiency\", 1.0);",
+      "DistillationColumn.cpp:2025": "Keff[j][i] = std::max(0.0, Emv * K[j][i] + (1.0 - Emv) * yDown / xj);",
+      "DistillationColumn.cpp:2747": "lookupScalarOrDefault(\"murphreeEfficiency\", 1.0);",
+      "DistillationColumn.cpp:7488": "tray efficiency is implemented for a BINARY",
       "PackingDelft.cpp:131": "r.HETP = (std::abs(s.lambda - 1.0) < 1.0e-9) ? r.HOG",
       "RateBasedSegment.cpp:955": "profile_.columns[\"V\"]",
       "RateBasedSegment.cpp:956": "profile_.columns[\"L\"]",
@@ -222,7 +222,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       expect(files[file]![Number(ln) - 1], c).toContain(want);
     }
     //  The MESH rows carry the efficiency by the recursion defined a few lines below the read.
-    expect(files["DistillationColumn.cpp"]!.slice(2734, 2800).join("\n")).toContain("y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);");
+    expect(files["DistillationColumn.cpp"]!.slice(2746, 2812).join("\n")).toContain("y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);");
   });
   it("names the four witnesses it runs, and each exists in the tree", () => {
     for (const w of [MURPHREE_WITNESS, HETP_BED_WITNESS, ...EFFICIENCY_WITNESSES.map((x) => x.witness)])
