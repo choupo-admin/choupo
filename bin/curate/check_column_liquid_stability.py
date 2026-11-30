@@ -97,14 +97,20 @@ if mx:
     if rcf != 0 or (beta is not None and 1e-4 < beta < 1 - 1e-4):
         bad.append(f"cross-check: a water-rich liquid (0.5 % butanol) must be ONE liquid in the LL flash; got rc {rcf}, beta {beta}")
 
-#  ---- 2c. column20 (kinetic MTBE) is refused by name: methanol + C4 split
+#  ---- 2c. column20 (kinetic MTBE): the ORIGINAL UNIFAC invented a methanol + C4
+#  gap on stages 10-14 (tm = -0.0164) that measured methanol + alkane solubilities
+#  deny; the case declares modified UNIFAC (Dortmund) and must be TESTED and stable.
 C20 = ROOT / "tutorials/steady/distillation/column20_mtbe_kinetic_mesh"
 rc20, out20 = run(C20)
-m20 = re.search(r"stage (\d+) liquid \(T = ([\d.]+) K, P = 7 bar, x = methanol .*is unstable as ONE liquid"
-                r".*tm = (-[\d.eE+-]+)", out20)
-if rc20 == 0 or not m20 or not (float(m20.group(3)) < -1e-3):
-    bad.append("column20_mtbe_kinetic_mesh: expected the stage-liquid refusal (methanol + C4 second liquid), "
+if rc20 != 0 or "is unstable as ONE liquid" in out20:
+    bad.append("column20_mtbe_kinetic_mesh: expected a converged run with every stage liquid stable "
+               "(modified UNIFAC, Dortmund), "
                f"got rc {rc20}: {out20.strip().splitlines()[-1][:160] if out20.strip() else '(no output)'}")
+elif not re.search(r'"tpdTested": 1\b', out20) or not re.search(r'"stagesUnstable": 0\b', out20):
+    bad.append("column20_mtbe_kinetic_mesh: the run does not publish tpdTested 1 and stagesUnstable 0")
+if "UNIFACDortmund" not in (C20 / "constant" / "thermoPhysPropDict").read_text():
+    bad.append("column20_mtbe_kinetic_mesh: the liquid is no longer modified UNIFAC (Dortmund); the original "
+               "UNIFAC invents a methanol + C4 liquid-liquid gap on stages 10-14")
 
 rc2, out2 = run(STABLE)
 if rc2 != 0:
@@ -179,4 +185,4 @@ if bad:
     for b in bad:
         print("  " + b)
     sys.exit(1)
-print("column-liquid-stability: OK -- water + butanol (column25) and the kinetic MTBE column (column20) are refused by stage, T, x and tm < -1e-3, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).")
+print("column-liquid-stability: OK -- water + butanol (column25) is refused by stage, T, x and tm < -1e-3, the kinetic MTBE column (column20) on modified UNIFAC is tested and stable, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).")
