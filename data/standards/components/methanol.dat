@@ -47,6 +47,14 @@ idealGasHeatCapacity
     Trange        (200  1500);
 }
 
+//  CURATION FINDING (C536, 2026-11-30; named, NOT fixed; hand arithmetic on this record's
+//  polynomials). Until C536 the 298.15 K liquid bridge was Watson's (38058 J/mol from the HvapTb
+//  above), and the latent heat the engine then priced at Tb -- that bridge plus this record's own
+//  Cp_ig and liquid Cp integrated to Tb -- was 36645 J/mol against HvapTb 35210, +4.07 %. The
+//  bridge is now Kirchhoff on those laws (36623 J/mol), so the heat priced at Tb is HvapTb by
+//  construction and the disagreement sits in the derived 298.15 K latent heat instead (-1435 J/mol
+//  against Watson). It rests on the liquid Cp law below (a constant, window 280-340 K): to review
+//  against a measured primary.
 liquidHeatCapacity
 {
     model         polynomial;

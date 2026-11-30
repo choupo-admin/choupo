@@ -46,6 +46,13 @@ idealGasHeatCapacity
     Trange        (200  1000);
 }
 
+//  CURATION FINDING (C536, 2026-11-30; named, NOT fixed; hand arithmetic on this record's
+//  polynomials). The latent heat the engine prices at Tb -- the 298.15 K liquid bridge (Watson,
+//  14449 J/mol from the HvapTb above) plus this record's own Cp_ig and liquid Cp integrated to Tb
+//  -- is 17108 J/mol against HvapTb 18558, -7.81 %. The bridge stays Watson's, announced in the
+//  run, because Tb = 222.99 K is below the 298.15 K datum. To review: the path from the datum to Tb
+//  runs through a liquid above its normal boiling point and through the liquid Cp law outside or at
+//  the edge of its window (189-223 K); HvapTb and the heat capacities against their primaries.
 liquidHeatCapacity
 {
     model         polynomial;
