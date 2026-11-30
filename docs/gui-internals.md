@@ -500,10 +500,13 @@ the hand-drawn SVG figures (the electrolyte-models tool).
 as its own node above the column top (`ui/DecanterNode.tsx`, id `duty:<unit>:decanter`, the
 stub id family of `case/stubDocking.ts`, so it follows the column when dragged).  Wires
 (`case/toGraph.ts`): overhead vapour column -> decanter (phase vapour), the returned layer
-decanter -> column (liquid), the drawn layer decanter -> its destination (liquid 2), and the
+decanter -> column (liquid), the drawn layer decanter -> its destination (a material stream,
+coloured by the solver's phase of that stream like any other wire), and the
 cold-utility stub docks on the decanter.  `case/decanterView.ts` reads only KPIs the column
 publishes (`decanterT_K`, `decanterCondensate/Reflux/Draw_kmol_h`, `decanterXorg_/Xaq_/Xreflux_/
 Xdraw_/Y1_<component>`; DistillationColumn.cpp); an unpublished key is never filled in.
 Selecting the node shows `ui/DecanterDetails.tsx`.  The column profile plot gets the decanter
-as stage 0 (`withDecanterStage`, liquid 2 dashed); the phase model gained `liquid2` and
-`twoLiquid` (`ui/plotting/palette.ts`), read only from a stream's published `organicLiquid`.
+as stage 0 (`withDecanterStage`, liquid 2 dashed).  Two liquids in ONE stream have one
+classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` (L+L) and
+`threePhase` (V+L+L), read only from a stream's published `organicLiquid`; there is no kind for
+"the second liquid alone" (a single layer is a liquid).
