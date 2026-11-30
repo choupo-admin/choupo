@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1974,
+  "cases": 1975,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26369,6 +26369,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column27_murphree_fullMESH": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33328,6 +33346,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
@@ -33921,6 +33940,7 @@
    "decanter": [
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column28_young_benzene_dehydration"
    ],
    "dewT": [
@@ -33960,6 +33980,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column27_murphree_fullMESH",
     "tutorials/steady/distillation/column28_young_benzene_dehydration",
     "tutorials/steady/distillation/column29_refused_two_liquids",
@@ -35525,6 +35546,7 @@
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
+    "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column29_refused_two_liquids",
     "tutorials/steady/distillation/column29b_two_liquid_stages",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",

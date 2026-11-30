@@ -537,7 +537,10 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             else
                 c = choice.variant + " (the whole block: its formulation " + ff + " replaces the base's)";
         }
-        if (F && sub(F, "equilibrium"))
+        if (F && sub(F, "equilibrium") && choice.partOfUnitOnly)
+            c += "  -- used INSIDE a unit only (the liquid-liquid split of a column's decanter): no stream is"
+                 " priced on this world, every enthalpy stays on the unit's own package";
+        else if (F && sub(F, "equilibrium"))
             c += "  -- a MODEL BOUNDARY: this world's equilibrium differs from the system's;"
                  " the energy report accounts the step at the unit's boundary";
         out.row("equilibrium", c, d);

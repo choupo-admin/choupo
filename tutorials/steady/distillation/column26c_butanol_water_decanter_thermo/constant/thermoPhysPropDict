@@ -1,0 +1,63 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- water + 1-butanol, gamma-phi, UNIQUAC with the
+  pair's own LLE-fit record (Winkelman 2009, the vlle01 record, kept in this
+  case's constant/parameters).  The pair is partially miscible: this is the
+  system the stage-liquid stability test (C538 slice A) must refuse on a
+  one-liquid column.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  nButanol );
+
+equilibrium
+{
+    formulation gammaGamma;         // two named liquids (the decanter's) + vapour
+    liquid
+    {
+        activityModel
+        {
+            model UNIQUAC;
+            binaryParameters {
+                nButanol-water { }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name waterRich; }
+        { name butanolRich; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+//  THE DECANTER'S OWN WORLD (system/flowsheetDict: `condenser { thermo tieLines; }`).
+//  NRTL regressed on measured liquid-liquid tie lines of 1-butanol + water and the
+//  heteroazeotrope temperature (constant/parameters/NRTL/nButanol-water.dat): the
+//  right pair for a decanter at 313.15 K, and by its own header NOT the pair for the
+//  homogeneous butanol-rich stages, which keep the UNIQUAC pair above.
+variants
+{
+    tieLines
+    {
+        equilibrium
+        {
+            liquid
+            {
+                activityModel
+                {
+                    model NRTL;
+                    binaryParameters {
+                        nButanol-water { }
+                    }
+                }
+            }
+        }
+    }
+}

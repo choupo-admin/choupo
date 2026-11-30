@@ -35977,6 +35977,36 @@ Validity: one equilibrium split at $T_d$; the product is a molar flow.  Witness:
 353.15\,K: $R$ 1.4261 against 1.2862, the reboiler duty of the overall balance equal to the one
 read on the reboiler's own envelope).
 
+\paragraph{The decanter on its own property variant.}\label{sec:column-decanter-thermo}
+A pair fitted to bubble points serves the hot stages; a pair regressed on tie lines serves the
+decanter at $T_d$; one set seldom serves both.  The decanter may therefore name a variant of the
+case's property dictionary, \texttt{condenser \{ type decanter; ...; thermo <variant>; \}}, with
+the grammar a unit uses for its own (\texttt{variants \{ \}} of \texttt{thermoPhysPropDict}).
+The variant decides the liquid--liquid split and nothing else.  With superscript $d$ for the
+variant's activity model, the equal-activity rows of the decanter (and its seed, its printed
+closure, and the tangent-plane test of the distillate) become
+\begin{equation}
+  \ln\bigl(\gamma^{d}_i(x^{w},T_d)\,x^{w}_i\bigr)-\ln\bigl(\gamma^{d}_i(x^{s},T_d)\,x^{s}_i\bigr)=0,
+  \label{eq:column-decanter-thermo}
+\end{equation}
+while the lever rows, the reflux-ratio row, every stage's $K_i$ and \emph{every} enthalpy,
+$h^L(x^{w},T_w)$ and $h^L(x^{s},T_s)$ of Eq.~\eqref{eq:column-decanter-policy-reflux} and the
+distillate's included, stay on the column's own package.  The analytic Jacobian takes
+$\partial\ln\gamma^{d}/\partial x$ from the variant's model for those rows.  Because no stream
+is priced on the variant, there is no model boundary and no enthalpy step: the condenser duty
+and the reboiler's envelope close on one surface.  This is held by construction, not by comparing
+the two packages: the variant's package reaches the column through one door
+(\texttt{UnitOperation::setCompanion}) and is kept behind a handle that only the decanter's
+split opens.  The variant must list the column's components in the same order (refused by name
+otherwise); a \texttt{thermo} key in a condenser that is not a decanter, or in a sub-block of a
+unit that reads none, is refused by name.  Validity and limit: the distillate is one liquid in
+the variant's world and is published on the column's surface; the column's own model is not
+asked whether it would split it again, and the run says so.  Witness:
+\texttt{column26c\_butanol\_water\_decanter\_thermo} (stages on a UNIQUAC pair, decanter on an
+NRTL pair regressed on tie lines: $R$ 1.2823 against 1.2862, distillate water 0.98227 against
+0.98256, reboiler 899.28\,kW on the overall balance and on its own envelope).  Source: the
+engine's own construction; no published target.
+
 \begin{pitfall}
 The distillate is the other layer itself, one liquid at the binodal; the engine
 tangent-plane tests every published liquid, the distillate included, and refuses a column that

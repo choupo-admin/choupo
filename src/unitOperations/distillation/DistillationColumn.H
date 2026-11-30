@@ -94,6 +94,7 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
 #include "PackingRecord.H"
+#include "ColumnDecanter.H"
 
 #include <map>
 #include <string>
@@ -151,7 +152,16 @@ public:
     std::vector<std::string> readsInteriorKinds() const override
     { return { "stageProfile" }; }
 
+    //  The overhead decanter may split on its own property variant
+    //  (`condenser { type decanter; thermo <variant>; }`, ColumnDecanter.H).
+    bool acceptsCompanion(const std::string& block) const override { return block == "condenser"; }
+
 private:
+    //  The overhead decanter's specification (ColumnDecanter.H), with the package of its
+    //  own variant when the case declared one: the one reading for every site.
+    columnDecanter::Spec readDecanter(const DictPtr& operDict, const std::string& unit,
+                                      const ThermoPackage& thermo) const;
+
     //  The model dispatch; `solve` wraps it with the stage-liquid stability test (C538 A).
     int solveModel(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
 

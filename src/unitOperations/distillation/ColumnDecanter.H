@@ -71,6 +71,32 @@ License
   each at its own return temperature; the heat that warms a return is the
   named duty `Q_refluxHeater_kW`.
 
+  THE DECANTER'S OWN PROPERTY WORLD (decanter-thermo).  An activity model
+  fitted to tie lines at the decanter temperature is the right one for the
+  decanter and often the wrong one for the hot stages (and the reverse for a
+  set fitted to bubble points).  The decanter may name a variant of the case's
+  property dictionary, with the grammar a unit uses for its own:
+
+      condenser { type decanter; T 298.15 K; reflux organic; thermo tieLines298; }
+
+  The variant decides the liquid-liquid split (the seed's split, the
+  equal-activity rows inside the Newton, the printed closure); the stages keep
+  the column's package.  EVERY enthalpy of the column -- the layers', the
+  reflux's, the distillate's -- stays on the column's one surface, the one its
+  streams are priced on, so the condenser duty and the published distillate
+  close without a model-boundary step.  That is held BY CONSTRUCTION, not by
+  a comparison of the two packages: the variant's package arrives through the
+  one door (UnitOperation::setCompanion), is kept in `Spec::world`, an opaque
+  handle only ColumnDecanter.cpp can open, and that file calls the isothermal
+  flash kernel, `activityCoefficients` and the tangent-plane test on it --
+  never an enthalpy, a density or a K of a stage.  Every function below takes
+  the COLUMN's package and the Spec and picks the split's package itself, so
+  no caller can hand the wrong one.  The two packages must list the same
+  components in the same order: refused by name otherwise.  The distillate is
+  judged ONE liquid on the variant (the world that split it) and leaves priced
+  on the column's surface; the run says so.  No `thermo` key: the column's
+  package, number for number as before.
+
   What is not built: a product drawn from BOTH layers (the distillate would be
   two liquids), a volumetric product flow, a split of the STAGE liquids
   (slice B2), a decanter on a partial condenser, a decanter in Wang-Henke or
@@ -84,12 +110,27 @@ License
 #include "core/Dictionary.H"
 #include "core/Types.H"
 
-namespace Choupo { class ThermoPackage; }
+namespace Choupo { class ThermoPackage; class ActivityModel; }
 
 namespace Choupo::columnDecanter {
 
+//  THE PACKAGE THAT DECIDES THE LIQUID-LIQUID SPLIT, when the decanter names its own
+//  variant.  Opaque: set by read(), opened only inside ColumnDecanter.cpp (WorldAccess is
+//  defined there), so nothing outside can price a stream on it.  Empty: the column's package.
+class World
+{
+public:
+    bool declared() const { return package_ != nullptr; }
+    const std::string& variant() const { return variant_; }
+private:
+    const ThermoPackage* package_ = nullptr;
+    std::string          variant_;
+    friend struct WorldAccess;
+};
+
 struct Spec
 {
+    World       world;               // the split's own package (empty: the column's)
     bool        declared = false;
     scalar      T        = 0.0;      // [K]
     std::string word;                // "organic" | "aqueous" | "mix"
@@ -133,17 +174,36 @@ struct Result
 
 //  Reads `condenser { T; reflux; }` (the block already verified to say
 //  `type decanter`).  Throws by name on a missing T or a bad `reflux`.
-Spec read(const DictPtr& condenserDict, const std::string& unit);
+//  `own` / `variant`: the package the flowsheet built for `condenser { thermo <variant>; }`
+//  and handed to the column (UnitOperation::companion("condenser")); null when the block
+//  names none.  Refuses by name a `thermo` key no package came for, and a variant whose
+//  component list differs from the column's.
+Spec read(const DictPtr& condenserDict, const std::string& unit,
+          const ThermoPackage& column, const ThermoPackage* own = nullptr,
+          const std::string& variant = "");
+
+//  IN EVERY FUNCTION BELOW `column` IS THE COLUMN'S PACKAGE; the split's own
+//  (spec.world) is picked inside.
+
+//  The activity model of the decanter's equal-activity rows (the analytic Jacobian's
+//  ln gamma derivatives); null when the liquid phase carries none.
+const ActivityModel* rowsActivity(const ThermoPackage& column, const Spec& spec);
+
+//  The whole-layer distillate is ONE liquid in the world that split it: the tangent-plane
+//  test of columnLiquidStability::checkProduct on that world (0 = stable).  With a variant
+//  it announces, once, on which world the product was judged and on which it leaves.
+int checkDistillate(const std::string& unit, const ThermoPackage& column, const Spec& spec,
+                    scalar P_bar, scalar T, const sVector& x, int verbosity);
 
 //  Splits the condensate z (normalised) and fixes the reflux composition for a
 //  reflux flow `Lr` out of a condensate flow `C` (same units).  Throws
 //  std::runtime_error when the package cannot split liquids (needs two named
 //  liquid phases) or has no component `water` while the word needs one.
-Result split(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+Result split(const ThermoPackage& column, const Spec& spec, scalar P_Pa,
              const sVector& z, scalar C, scalar Lr);
 
 //  Printed block for the converged column.
-void print(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+void print(const ThermoPackage& column, const Spec& spec, scalar P_Pa,
            const Result& r, scalar C, scalar Lr, scalar D, const sVector& xDist);
 
 //  ---- THE DECANTER INSIDE THE COLUMN'S NEWTON (C538 B4b) ------------------
@@ -180,7 +240,7 @@ Trial unpack(const Spec& spec, std::size_t n, const sVector& u, std::size_t off,
 //  in `frozen`" (a decanter held at a given split and reflux ratio), so s = 0 is the plain
 //  total-condenser column at R = frozen.R, and the frozen rows keep the layer block regular
 //  while the condensate is still one liquid.
-sVector rows(const ThermoPackage& thermo, const Spec& spec, const Trial& t, const sVector& y1,
+sVector rows(const ThermoPackage& column, const Spec& spec, const Trial& t, const sVector& y1,
              scalar s = 1.0, const Trial* frozen = nullptr);
 
 //  Writes a converged split (and the reflux ratio) into the tail of u.
@@ -199,10 +259,13 @@ struct Seed
     scalar      R = 0.0;       // the lever-rule reflux ratio of the seed layers
     scalar      Tvlle = 0.0;
 };
-Seed heterogeneousSeed(const ThermoPackage& thermo, const Spec& spec, scalar P_Pa,
+//  Two roles, named: the heating scan that finds the heterogeneous vapour is the STAGES'
+//  equilibrium (the column's package); "two liquids at the decanter T" and the split of
+//  that vapour are the DECANTER's (spec.world when declared).
+Seed heterogeneousSeed(const ThermoPackage& column, const Spec& spec, scalar P_Pa,
                        const sVector& zOverall);
 
-//  max_i |ln(gamma^I x^I) - ln(gamma^II x^II)| (the equal-activity closure).
-scalar closure(const ThermoPackage& thermo, scalar T, const Result& r);
+//  max_i |ln(gamma^I x^I) - ln(gamma^II x^II)| (the equal-activity closure) at spec.T.
+scalar closure(const ThermoPackage& column, const Spec& spec, const Result& r);
 
 }

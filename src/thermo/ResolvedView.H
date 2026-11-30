@@ -91,6 +91,10 @@ struct Choice
     //  declares is attributed to it and any other to the parent.
     DictPtr     localFile;
     std::string inherited;  // e.g. "plant system, through `inherits` (../../constant)"
+    //  Selected ONLY by a part of a unit (a column's decanter): no stream is
+    //  priced on this world, so there is no model boundary and no step in the
+    //  energy report; the view says what the world decides instead.
+    bool        partOfUnitOnly = false;
 };
 
 //  Print the view of `pkg`, the package built from `resolved` (the system,

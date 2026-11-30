@@ -729,6 +729,24 @@ A unit inside a sector declares the variant in the SECTOR's own
 operation in `propsDict` keeps its own inline `thermo { }`, the props bench's
 grammar.
 
+**A part of a unit on its own variant.**  One sub-block reads the same word
+today, the overhead decanter of a distillation column:
+
+```
+condenser { type decanter; T 313.15 K; reflux organic; thermo tieLines; }
+```
+
+The variant (declared under `variants { }` like any other; an inline block is
+refused) decides the decanter's liquid-liquid split ONLY: its seed, its
+equal-activity rows, its closure, the stability test of the distillate.  The
+stages and EVERY enthalpy stay on the column's package, so no stream is priced
+on the variant and there is no model boundary and no `H` step (the resolved
+view says "used INSIDE a unit only").  The variant must list the column's
+components in the same order.  `thermo` in a `condenser` that is not
+`type decanter`, or in a sub-block of any unit that reads no package for it,
+is refused by name before any package is built.  Witness:
+`column26c_butanol_water_decanter_thermo`.
+
 A stream crossing from a unit with model X into one with model Y is
 **re-interpreted at the boundary**: (T,P,z) are held and each unit recomputes
 its own enthalpy, so `H` STEPS at the boundary — visibly, in the printed

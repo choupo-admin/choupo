@@ -2797,7 +2797,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const CondenserType condenser = readCondenserType(operDict, dict->name(), verbosity);
     const bool decant = (condenser == CondenserType::decanter);
     columnDecanter::Spec decSpec;
-    if (decant) decSpec = columnDecanter::read(operDict->subDict("condenser"), dict->name());
+    //  `condenser { thermo <variant>; }`: the package handed over through the one door
+    //  (UnitOperation::setCompanion) goes into the Spec and is picked INSIDE ColumnDecanter;
+    //  this file passes the column's package everywhere and never sees the other.
+    const Companion* decOwn = companion("condenser");
+    if (decOwn && !decant)
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { thermo "
+            + decOwn->variant + "; }` selects a property variant for the condenser, and only"
+              " `type decanter` reads one (it decides the liquid-liquid split).");
+    if (decant) decSpec = readDecanter(operDict, dict->name(), thermo);
     if (operDict->found("refluxTemperature"))
         throw std::runtime_error("DistillationColumn '" + dict->name()
             + "': `refluxTemperature` (subcooled reflux) is read by `model"
@@ -4448,6 +4456,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             if (const auto* lp = dynamic_cast<const LiquidPhase*>(&thermo.phase(liqIdx[0])))
                 liquidRowsActivity = &lp->activity();
     }
+    //  The decanter's rows: the model ColumnDecanter names (its own variant's when declared).
+    const ActivityModel* decanterRowsActivity =
+        decant ? columnDecanter::rowsActivity(thermo, decSpec) : nullptr;
     {
         if (murphreeMesh)         analyticWhyNot = "a Murphree efficiency below 1 (stages coupled)";
         else if (reactive)        analyticWhyNot = "a reactive column";
@@ -4463,8 +4474,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                   analyticWhyNot = "a decanter whose reflux is drawn from both layers"
                                                    " (its reflux-ratio row and reflux composition are"
                                                    " not in the analytic Jacobian)";
-        else if ((decant || twoLiq)
-                 && !(liquidRowsActivity && liquidRowsActivity->hasAnalyticDerivatives()))
+        else if ((twoLiq && !(liquidRowsActivity && liquidRowsActivity->hasAnalyticDerivatives()))
+                 || (decant && !(decanterRowsActivity && decanterRowsActivity->hasAnalyticDerivatives())))
                                   analyticWhyNot = "the liquid phase of the equal-activity rows (two liquids on a"
                                                    " stage, the decanter) has no analytic ln gamma derivatives";
     }
@@ -4796,7 +4807,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         if (decant)
         {
-            const ActivityModel& lm = *liquidRowsActivity;
+            const ActivityModel& lm = *decanterRowsActivity;
             sVector DO, DA, tO, tA;
             lm.lnGammaDerivatives(decSpec.T, xO, DO, tO);
             lm.lnGammaDerivatives(decSpec.T, xA, DA, tA);
@@ -7220,7 +7231,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             kpis_["decanterT_K"]        = decSpec.T;
             kpis_["decanterSplit"]      = decRes.split ? 1.0 : 0.0;
-            kpis_["decanterLLclosure"]  = columnDecanter::closure(thermo, decSpec.T, decRes);
+            kpis_["decanterLLclosure"]  = columnDecanter::closure(thermo, decSpec, decRes);
             kpis_["decanterOrganicFraction"] = decRes.wOrg;
             kpis_["decanterRefluxRatio"]     = R;
             scalar lev = 0.0;
@@ -8629,6 +8640,17 @@ int DistillationColumn::solvePackedReadingRecord(const DictPtr& dict,
 #include "unitOperations/distillation/ColumnLiquidStability.H"
 namespace Choupo {
 
+//  The decanter's Spec, read in ONE way by every site of this file: the package the
+//  flowsheet handed over for `condenser { thermo <variant>; }` (UnitOperation::companion)
+//  goes into the Spec, and ColumnDecanter picks it from there.
+columnDecanter::Spec DistillationColumn::readDecanter(const DictPtr& operDict, const std::string& unit,
+                                                      const ThermoPackage& thermo) const
+{
+    const Companion* own = companion("condenser");
+    return columnDecanter::read(operDict->subDict("condenser"), unit, thermo,
+                                own ? own->package : nullptr, own ? own->variant : std::string());
+}
+
 int DistillationColumn::solve(const DictPtr& dict,
                               const ThermoPackage& thermo,
                               int verbosity)
@@ -8647,7 +8669,7 @@ int DistillationColumn::solve(const DictPtr& dict,
             //  column's own Newton (ColumnDecanter.H), so there is ONE solve, no outer loop.
             decanterOneLiquid_ = false;
             rc = solveModel(dict, thermo, verbosity);
-            const columnDecanter::Spec sp0 = columnDecanter::read(od0->subDict("condenser"), dict->name());
+            const columnDecanter::Spec sp0 = readDecanter(od0, dict->name(), thermo);
             if (rc == 0 && verbosity >= 1 && sp0.mixedReflux())
                 std::cout << "  [decanter] the reflux ratio R = " << std::setprecision(10) << decanterR_
                           << (sp0.mode == columnDecanter::Spec::SplitMode::product
@@ -8672,8 +8694,9 @@ int DistillationColumn::solve(const DictPtr& dict,
     if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_) != 0)
         return 1;
     if (!produced_.empty() && readCondenserType(operDict, dict->name(), 0) == CondenserType::decanter
-        && columnLiquidStability::checkProduct(dict->name(), thermo, P / 1.0e5, produced_[0].T,
-                                               produced_[0].z, "distillate") != 0)
+        && columnDecanter::checkDistillate(dict->name(), thermo,
+               readDecanter(operDict, dict->name(), thermo),   // the Spec the solve read
+               P / 1.0e5, produced_[0].T, produced_[0].z, verbosity) != 0)
         return 1;
     if (readCondenserType(operDict, dict->name(), 0) == CondenserType::total
         && !produced_.empty() && profile_.xAxis == "stage")
