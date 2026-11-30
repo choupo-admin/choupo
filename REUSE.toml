@@ -32,6 +32,7 @@ path = [
   "gui/tests/thermomlShapes.synthetic.xml",
   "site/frozenApps.txt",
   "site/featuredTools.txt",
+  "site/teachTools.txt",
   "bin/curate/migrate_thermoPhysProp.skipped.txt",
   "bin/curate/recording_platform.txt",
   "bin/curate/suite_lanes.txt",
