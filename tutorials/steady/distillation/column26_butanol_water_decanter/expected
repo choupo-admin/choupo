@@ -41,11 +41,11 @@ utility column26               cooling.coolingWater.duty_kW -869.314889634   1e-
 utility column26               cooling.coolingWater.T 370.787850816    1e-4
 utility column26               cooling.coolingWater.kg_s 20.7970069291    1e-4
 utility column26               cooling.coolingWater.eur_h 1.25181344107    1e-4
-kpi     column26               decanterLLclosure 3.10862446895e-15 1e-4
+kpi     column26               decanterLLclosure 3.10862446895e-15 abs:1e-10
 kpi     column26               decanterOrganicFraction 0.562598416513   1e-4
 kpi     column26               decanterSplit    1                1e-4
 kpi     column26               decanterT_K      313.15           1e-4
-kpi     column26               decanterLeverResidual 5.55111512313e-17 1e-4
+kpi     column26               decanterLeverResidual 5.55111512313e-17 abs:1e-10
 kpi     column26               decanterRefluxRatio 1.28622857737    1e-4
 kpi     column26               decanterXaq_nButanol 0.0174378607309  1e-4
 kpi     column26               decanterXaq_water 0.982562139269   1e-4
