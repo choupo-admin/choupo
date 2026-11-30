@@ -704,19 +704,6 @@
       "href": "/app/?workspace=methods&tool=local-composition"
     },
     {
-      "id": "fitted-model-limits",
-      "label": "What a fitted model knows, and where it stops",
-      "blurb": "Where a fitted mixture model may be trusted, and where it stops.",
-      "discipline": "Thermodynamics",
-      "teaches": "That a fitted activity model is a summary of its data: the Gibbs-Duhem equation as a test of measured vapour-liquid data before any fit (the engine's consistency operation on a shipped measured set); the ladder of extrapolation from safest to riskiest, inside the data, in composition, in temperature (the excess enthalpy is the slope), from binaries to a ternary; why parameters fitted to vapour-liquid data do not predict a liquid-liquid partition, which is a ratio of two infinite-dilution activity coefficients; and one worked mixture, ethanol, water and benzene, with pairs alone, with ternary terms, against a fitted and a held-out set of tie lines, the plait point, and the spread of the data as the floor.",
-      "origins": [
-        "engine",
-        "page",
-        "reference"
-      ],
-      "href": "/app/?workspace=methods&tool=fitted-model-limits"
-    },
-    {
       "id": "unifac-theory",
       "label": "UNIFAC, derived (a pair nobody has measured)",
       "blurb": "Predict a binary pair nobody measured, from its groups.",
@@ -794,6 +781,19 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=flash-operating-line"
+    },
+    {
+      "id": "fitted-model-limits",
+      "label": "What a fitted model knows, and where it stops",
+      "blurb": "Where a fitted mixture model may be trusted, and where it stops.",
+      "discipline": "Thermodynamics",
+      "teaches": "That a fitted activity model is a summary of its data: the Gibbs-Duhem equation as a test of measured vapour-liquid data before any fit (the engine's consistency operation on a shipped measured set); the ladder of extrapolation from safest to riskiest, inside the data, in composition, in temperature (the excess enthalpy is the slope), from binaries to a ternary; why parameters fitted to vapour-liquid data do not predict a liquid-liquid partition, which is a ratio of two infinite-dilution activity coefficients; and one worked mixture, ethanol, water and benzene, with pairs alone, with ternary terms, against a fitted and a held-out set of tie lines, the plait point, and the spread of the data as the floor.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "href": "/app/?workspace=methods&tool=fitted-model-limits"
     },
     {
       "id": "bjerrum",

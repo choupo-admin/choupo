@@ -812,29 +812,6 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "refused unless the case authorised it.",
     theory: "ch:activity",
   },
-  //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
-  //  the Mixtures family.  Engine cards are recorded choupoProps runs
-  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
-  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
-  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
-  {
-    id: "fitted-model-limits", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
-    label: "What a fitted model knows, and where it stops",
-    discipline: "Thermodynamics", kind: "construction", status: "live",
-    origins: ["engine", "page", "reference"],
-    theory: "ch:fitted-model-limits",
-    teaches: "That a fitted activity model is a summary of its data: the "
-      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
-      + "any fit (the engine's consistency operation on a shipped measured set); "
-      + "the ladder of extrapolation from safest to riskiest, inside the data, "
-      + "in composition, in temperature (the excess enthalpy is the slope), from "
-      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
-      + "not predict a liquid-liquid partition, which is a ratio of two "
-      + "infinite-dilution activity coefficients; and one worked mixture, "
-      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
-      + "against a fitted and a held-out set of tie lines, the plait point, and "
-      + "the spread of the data as the floor.",
-  },
   {
     //  READ AFTER `local-composition`, and the page says so in its first
     //  sentence: UNIFAC is UNIQUAC's residual evaluated on groups, so
@@ -1009,6 +986,29 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "equilibrium curve is the flash. Every other construction in this "
       + "list is this step repeated, moved to other axes, or integrated.",
     theory: "ch:flash",
+  },
+  //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
+  //  the Mixtures family.  Engine cards are recorded choupoProps runs
+  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
+  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
+  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
+  {
+    id: "fitted-model-limits", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
+    label: "What a fitted model knows, and where it stops",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:fitted-model-limits",
+    teaches: "That a fitted activity model is a summary of its data: the "
+      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
+      + "any fit (the engine's consistency operation on a shipped measured set); "
+      + "the ladder of extrapolation from safest to riskiest, inside the data, "
+      + "in composition, in temperature (the excess enthalpy is the slope), from "
+      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
+      + "not predict a liquid-liquid partition, which is a ratio of two "
+      + "infinite-dilution activity coefficients; and one worked mixture, "
+      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
+      + "against a fitted and a held-out set of tie lines, the plait point, and "
+      + "the spread of the data as the floor.",
   },
   {
     //  THE OWNER ASKED FOR THIS ONE BY NAME, and for a reason that is the
