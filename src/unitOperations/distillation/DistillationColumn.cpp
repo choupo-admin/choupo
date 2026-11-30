@@ -4277,6 +4277,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  off-band maximum is announced below, because a declared structure
     //  is a solver aid and aids report aloud (the no-silent-crutch rule).
     if (!murphreeMesh) opts.blockTri = { N, nv };   // C538: Murphree couples every stage below
+    //  The audit (structure, analytic derivatives) is taken once per unit per
+    //  run (the flowsheet holds the ledger across recycle passes; architect's
+    //  decision of 2026-11-30): the reaction-off and reaction-on rows are two
+    //  systems, and a later Newton on the same rows reads the verdict.
+    opts.auditLedger = jacobianAuditLedger();
+    opts.auditPhase  = [&rxnActive]() { return std::string(rxnActive ? "CMO MESH, reaction on" : "CMO MESH"); };
     //  THE ANALYTIC MESH JACOBIAN (C545).  Where every K_i of the package is
     //  gamma_i(T, x) R_i(T, P) (ThermoPackage::gammaTimesTemperatureFactorK)
     //  and the activity model differentiates itself (NRTL), the CMO MESH's
@@ -5294,7 +5300,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                      " audit)\n";
     if (verbosity >= 2 && std::isfinite(res.offBandMax))
         std::cout << "  [solver] block-tridiagonal structure VERIFIED on the"
-                     " first iteration: max |J| outside the bands = "
+                  << (res.auditReused ? " first solve of these rows in this run (the audit is taken once"
+                                        " per unit per run, not repeated in this Newton)"
+                                      : " first iteration")
+                  << ": max |J| outside the bands = "
                   << std::scientific << std::setprecision(2) << res.offBandMax
                   << std::defaultfloat
                   << (analyticJac ? "; Jacobians assembled analytically (the residual evaluations counted"
@@ -5560,7 +5569,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             u2[j*bs + mvB + n - 1] = splitIn[j] ? columnStageSplit::betaOfPair(xs[j], seed[j].xI, seed[j].xII) : 0.0;
         }
         solver::NDOptions ob = obase;
-        if (obase.blockTri.declared()) ob.blockTri = { N, bs };
+        if (obase.blockTri.declared())
+        {
+            //  the padded blocks; the caller's solve and fallback words are kept
+            ob.blockTri.nBlocks = N;  ob.blockTri.blockSize = bs;
+            ob.blockTri.audit = true;  ob.blockTri.jacobian = nullptr;
+        }
         //  THE PADDED SYSTEM'S JACOBIAN: analytic on the CMO MESH (`simultaneous`) where the
         //  package allows it (cmoDenseJacobian: the split stages' vapour, the equal-activity rows,
         //  the identity rows, the decanter's tail); the full MESH's rows stay on finite differences.
@@ -5610,6 +5624,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                      " the set is fixed during the solve.\n";
         solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
         splitIters = r2.iterations;
+        if (r2.structureFallback && verbosity >= 2)
+            std::cout << "  [two liquids] the padded system's block-tridiagonal structure is FALSE here (max |J|"
+                         " outside the bands = " << std::scientific << std::setprecision(2) << r2.offBandMax
+                      << std::defaultfloat << "): its Jacobians are built DENSE\n";
         if (splitAnalytic && std::isfinite(r2.analyticMismatch))
         {
             splitJacMismatch = std::max(splitJacMismatch, r2.analyticMismatch);
@@ -5992,7 +6010,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 }
             return g;
         };
-        auto residualF = [&](const sVector& w) -> sVector { return residualFwith(w, nullptr); };
+        //  The full MESH counts its own work (announced below): every residual
+        //  evaluation, and those spent building Jacobians, over every Newton of
+        //  this solve (the seed ladder, the continuation, the retry).
+        std::atomic<long> fullResidualEvals{0};
+        long fullJacobianEvals = 0, fullNewtonIters = 0, fullNewtons = 0;
+        auto residualF = [&](const sVector& w) -> sVector
+        { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, nullptr); };
         //  AN UNCONVERGED CMO PHASE SEEDS THE MESH ONLY AS AN ANNOUNCED SEED
         //  (DEV.md 4c C184 defect A).  This phase used to start on the model
         //  word alone: a CMO iterate that had NOT met its tolerance seeded the
@@ -6104,6 +6128,28 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 std::cout << "fractions in [0, 1], V and L >= 0\n";
             }
         }
+        //  THE FULL MESH DECLARES ITS STRUCTURE WHERE IT HOLDS, AND KEEPS ITS
+        //  DENSE SOLVE.  With no unknown beyond the stage blocks (no D tail:
+        //  bottomsRate/boilupRatio; no extents; no decanter), no reaction (the
+        //  bottoms row reads every extent) and no Murphree efficiency (each
+        //  tray's vapour reads every tray below), stage j's rows read stages
+        //  j-1, j, j+1 only: the Jacobian is block-tridiagonal and is built by
+        //  3-colour finite differences, 6 (n+2) residual evaluations instead
+        //  of 2 N (n+2).  The claim is MEASURED on the first Newton of the run
+        //  (strictly: any non-zero entry outside the bands is a refutation)
+        //  and a refuted claim falls back to the dense Jacobian, announced.
+        //  The linear solve stays the dense Gauss elimination (settled
+        //  contract of 2026-08-25): the matrix is the dense builder's own,
+        //  entry for entry, so the iterates are the same doubles.
+        const bool fullBlockTri = (mU == N * mv) && !reactive && !kinetic && !murphreeMesh;
+        if (fullBlockTri)
+        {
+            optsF.blockTri.nBlocks = N;  optsF.blockTri.blockSize = mv;
+            optsF.blockTri.denseSolve = true;
+            optsF.blockTri.fallBackDense = true;
+        }
+        optsF.auditLedger = jacobianAuditLedger();
+        optsF.auditPhase  = []() { return std::string("full MESH"); };
         if (verbosity >= 3)
             optsF.onIter = [this](const solver::NDTrace& tr){ recordResidual(tr.normF); };
         //  THE FULL MESH PHASES AS ONE CALLABLE (C184 slice 2): the Newton with
@@ -6111,9 +6157,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  continuation.  The body is what always ran, unindented so the diff
         //  reads with `-w`; it runs once from the CMO seed, and once more from
         //  the thermodynamic profile only if that run returned NOT converged.
+        auto newtonF = [&](const sVector& wStart) -> solver::NDResult
+        {
+            solver::NDResult r = solver::newtonND(residualF, wStart, optsF);
+            fullJacobianEvals += r.jacobianEvals;  fullNewtonIters += r.iterations;  ++fullNewtons;
+            return r;
+        };
         auto fullPhases = [&](const sVector& wStart) -> solver::NDResult
         {
-        auto resF = solver::newtonND(residualF, wStart, optsF);   // reaction OFF (reactive) / the column
+        auto resF = newtonF(wStart);   // reaction OFF (reactive) / the column
         if (reactive && resF.converged)
         {
             //  THE REACTION ENTERS BY THE EXISTING HOMOTOPY, ANNOUNCED (C231):
@@ -6141,7 +6193,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 while (sDone < 1.0 && (sTry - sDone) >= sMin)
                 {
                     mCatScale = sTry;
-                    auto r = solver::newtonND(residualF, wK, optsF);
+                    auto r = newtonF(wK);
                     itersTot += r.iterations;
                     resF = r;
                     if (verbosity >= 3)
@@ -6198,7 +6250,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             while (sDone < 1.0 && ds >= 1.0 / 64.0)
             {
                 sF = std::min(1.0, sDone + ds);
-                auto r = solver::newtonND(residualF, wDone, optsF);
+                auto r = newtonF(wDone);
                 itersTot += r.iterations;
                 if (r.converged)
                 { wDone = r.x; sDone = sF; acc.push_back(sDone);
@@ -6303,7 +6355,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             sVector wb = resF.x;
             bool conv = true;
             if (twoLiquidSolve(mv, wb, optsF,
-                               [&](const sVector& w, const SplitCtx& c) { return residualFwith(w, &c); },
+                               [&](const sVector& w, const SplitCtx& c)
+                               { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, &c); },
                                conv, "fullMESH"))
             {
                 resF.x = wb;
@@ -6339,6 +6392,36 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             std::cerr << "  [solver] full-MESH: " << resF.stalledSteps
                       << " floor-damped line-search step(s) were taken"
                          " (announced; NDOptions::maxStalledSteps)\n";
+        if (verbosity >= 2)
+        {
+            const std::string once = resF.auditReused
+                ? " (measured on this column's first full-MESH solve of the run; the audit is taken"
+                  " once per unit per run)" : " on the first iteration";
+            if (!fullBlockTri)
+                std::cout << "  [solver] full-MESH Jacobian by DENSE finite differences ("
+                          << (murphreeMesh ? "a Murphree efficiency couples every tray below"
+                              : (reactive || kinetic) ? "the reaction's extents reach the bottoms row"
+                              : decant ? "the decanter's unknowns ride beyond the stage blocks"
+                              : "the distillate is an unknown beyond the stage blocks")
+                          << "): " << resF.jacobianEvals << " residual evaluations in the last Newton\n";
+            else if (resF.structureFallback)
+                std::cout << "  [solver] full-MESH: the block-tridiagonal structure is FALSE for this column"
+                          << once << ": max |J| outside the bands = " << std::scientific << std::setprecision(2)
+                          << resF.offBandMax << std::defaultfloat << "; Jacobians built DENSE ("
+                          << resF.jacobianEvals << " residual evaluations in the last Newton)\n";
+            else if (std::isfinite(resF.offBandMax))
+                std::cout << "  [solver] full-MESH: block-tridiagonal structure VERIFIED" << once
+                          << ": max |J| outside the bands = " << std::scientific << std::setprecision(2)
+                          << resF.offBandMax << std::defaultfloat << "; Jacobians built with 3-color finite"
+                             " differences, the linear solve kept dense (" << resF.jacobianEvals
+                          << " residual evaluations in the last Newton)\n";
+        }
+        if (verbosity >= 2)
+            std::cout << "  [solver] full-MESH work in this solve: " << fullResidualEvals.load()
+                      << " residual evaluations of the " << mU << "-unknown system, "
+                      << fullJacobianEvals << " of them in Jacobians (" << fullNewtonIters
+                      << " Newton iterations in " << fullNewtons << " Newton solve(s)"
+                      << (twoLiq ? "; the two-liquid polish's evaluations are in the first number only" : "") << ")\n";
         if (verbosity >= 2)
             std::cerr << "  full-MESH (Naphtali-Sandholm): "
                       << (resF.converged ? "converged" : "NOT converged")

@@ -75,6 +75,7 @@ PTResult pseudoTransient(
     oi.maxIter   = pt.nInner;
     oi.tolerance = 1.0e-12;
     oi.onIter    = nullptr;
+    oi.auditLedger = nullptr;    // the step's G is not the caller's F: each march audits its own
     //  An ANALYTIC Jacobian of F is not the Jacobian of the step's G = F + W (u - u_old)/dt:
     //  the time weights are added on its diagonal, at the step's own dt.
     scalar invDtNow = 0.0;

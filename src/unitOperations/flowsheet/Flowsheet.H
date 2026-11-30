@@ -463,6 +463,9 @@ private:
     std::vector<scalar>                                    globalMassResiduals_;
     std::vector<scalar>                                    globalEnergyResiduals_;
     std::map<std::string, UnitProfile>                     unitProfiles_;
+    //  One Jacobian-audit ledger per unit, alive for one solve of the
+    //  flowsheet (UnitOperation::setJacobianAuditLedger).
+    std::map<std::string, std::shared_ptr<solver::JacobianAuditLedger>> unitJacobianAudits_;
     //  Closure variables per unit (DEV.md 4c C174), qualified name -> records.
     std::map<std::string, std::vector<ClosureVariable>>    unitClosures_;
 

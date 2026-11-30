@@ -1147,6 +1147,7 @@ void runUnit(const DictPtr&                                          udict,
              std::map<std::string,std::map<std::string,std::string>>& unitKpiUnits,
              std::map<std::string,std::vector<scalar>>&               unitResiduals,
              std::map<std::string,UnitProfile>&                       unitProfiles, std::map<std::string,std::vector<ClosureVariable>>& unitClosures,
+             std::map<std::string,std::shared_ptr<solver::JacobianAuditLedger>>& unitJacobianAudits,
              const std::map<std::string,
                             std::map<std::string,UnitProfile>>&       declaredInteriors,
              const ThermoPackage&                                     thermo,
@@ -1266,6 +1267,15 @@ void runUnit(const DictPtr&                                          udict,
     {
         auto pp = unitProfiles.find(uname);
         if (pp != unitProfiles.end()) unit->setPreviousPassProfile(pp->second);
+    }
+    //  THE UNIT'S JACOBIAN AUDITS OF THIS RUN: one ledger per unit, made on
+    //  its first pass and handed to every later one, so a structure or an
+    //  analytic Jacobian is measured against the dense finite differences
+    //  once per unit per run (the unit announces a verdict it only read).
+    {
+        auto& led = unitJacobianAudits[uname];
+        if (!led) led = std::make_shared<solver::JacobianAuditLedger>();
+        unit->setJacobianAuditLedger(led);
     }
 
     // Silence inner logs during outer Wegstein iterations except the last one
@@ -2344,7 +2354,7 @@ int Flowsheet::solve(const DictPtr& dict,
     unitResiduals_.clear();
     globalMassResiduals_.clear();
     globalEnergyResiduals_.clear();
-    unitProfiles_.clear();  unitClosures_.clear();
+    unitProfiles_.clear();  unitClosures_.clear();  unitJacobianAudits_.clear();
 
     //  ---- A solverDict key nobody reads is refused (DEV.md 4c C246 (3)) ----
     //  The steady binary reads exactly these top-level entries of
@@ -3417,7 +3427,7 @@ int Flowsheet::solve(const DictPtr& dict,
         {
             auto wires = resolveEnergyInputs(udict, units, unitKpis_);
             for (auto& w : wires) energyWires_.push_back(std::move(w));
-            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_,
+            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_, unitJacobianAudits_,
                     declaredInteriors_,
                     thermoFor(udict->lookupWord("name"), udict, thermo),
                     solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
@@ -3536,7 +3546,7 @@ int Flowsheet::solve(const DictPtr& dict,
             {
                 auto wires = resolveEnergyInputs(udict, units, unitKpis_);
                 for (auto& w : wires) energyWires_.push_back(std::move(w));
-                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_,
+                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_, unitJacobianAudits_,
                         declaredInteriors_,
                         thermoFor(udict->lookupWord("name"), udict, thermo),
                         solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
