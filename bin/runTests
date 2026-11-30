@@ -8796,7 +8796,7 @@ PYEOF
     fi
     rm -f /tmp/ptgate.$$
 
-    # Two liquids on a stage (C538 P3a): the split kernel against a hand integration, column25b under both
+    # Two liquids on a stage (C538 P3a): the split kernel against a hand integration, column29b under both
     # models (iso-activity, lever, beta, TPD-stable, named energy closure), a stable column unmoved by the key.
     if gate_exec "$ROOT/bin/curate/check_column_two_liquid.py" > /tmp/tlgate.$$ 2>&1; then
         printf "PASS  %-40s  (%s)\n" "two-liquid-stage-gate" "$(head -1 /tmp/tlgate.$$)"

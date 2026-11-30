@@ -20,7 +20,7 @@ mkdtemp; the engine arms run on private copies of shipped cases).
       solution, iso-activity and lever < 1e-12, the implicit stage step with a
       global dt and physical holdups equals a hand integration of one stage, and
       a split stage satisfies the three-phase fugacity equality.
-  (b) column25b (the witness): converges at exit 0 with 12 stages in the split
+  (b) column29b (the witness): converges at exit 0 with 12 stages in the split
       set, iso-activity < 1e-9, lever rule < 1e-12, 0 < beta < 1 on every split
       stage and beta = 0 elsewhere (published `beta` column), every published
       liquid TPD-stable (the stage-stability check ran with tpd >= 0 on every
@@ -51,7 +51,7 @@ SCAN_ROOTS = ("src", "test/column_stage_split_check.cpp")
 SOURCES = ["unitOperations/distillation/ColumnStageSplit.cpp", "solver/NewtonND.cpp", "solver/LU.cpp",
            "solver/BlockTridiagonal.cpp"]
 DECANTER = "tutorials/steady/distillation/column26_butanol_water_decanter"
-C25B = "tutorials/steady/distillation/column25b_two_liquid_stages"
+C25B = "tutorials/steady/distillation/column29b_two_liquid_stages"
 STABLE = ["tutorials/steady/distillation/column02_simultaneous",
           "tutorials/steady/distillation/column03_azeotrope_mesh",
           "tutorials/steady/distillation/column07_naphtaliSandholm"]

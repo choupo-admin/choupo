@@ -35,7 +35,7 @@ WHAT IS CHECKED (private copies of shipped cases; nothing is written in the tree
       reboiler duty by the reboiler's own envelope (priced on the PUBLISHED
       vapour) equals the duty of the column's whole first law to 1e-6
       relative: the published profile is the vapour the energy rows used.
-  (e) TWO LIQUIDS.  column25b_two_liquid_stages at E = 0.7 converges and
+  (e) TWO LIQUIDS.  column29b_two_liquid_stages at E = 0.7 converges and
       prints the two-liquid convention (y* is the vapour in equilibrium with
       both liquids).
 
@@ -162,9 +162,9 @@ def main():
             notes.append(f"witness x_D {k['x_D_LK']:.4f}, own-envelope reboiler duty equal to {abs(q - qo) / abs(q):.1e}")
 
     # (e) two liquids
-    rc, k, _, out = solve(binary, "column25b_two_liquid_stages", "simultaneous", "0.7")
+    rc, k, _, out = solve(binary, "column29b_two_liquid_stages", "simultaneous", "0.7")
     if k is None or "Murphree on a stage with two liquids" not in out:
-        failures.append(f"(e) column25b at E = 0.7: exit {rc}, or the two-liquid convention was not printed")
+        failures.append(f"(e) column29b at E = 0.7: exit {rc}, or the two-liquid convention was not printed")
     else:
         notes.append("two-liquid column converges at E = 0.7 with its convention printed")
 

@@ -7,7 +7,7 @@ THE DEFECT IT NAMES (rule 4e-4): a column published ONE liquid on a stage
 whose liquid the package's own liquid-liquid test splits -- K-values,
 temperatures and duties of a liquid that cannot exist, at exit 0.
 
-`column25_refused_two_liquids` (water + 1-butanol) is marked
+`column29_refused_two_liquids` (water + 1-butanol) is marked
 `.expect-nonconvergence`, which makes `bin/runTests` SKIP it, so this gate
 RUNS it and asserts the refusal:
 
@@ -38,7 +38,7 @@ import gatekit  # noqa: E402  (the ONE probe-copy home, C421)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOLVE = ROOT / "choupoSolve"
-REFUSED = ROOT / "tutorials/steady/distillation/column25_refused_two_liquids"
+REFUSED = ROOT / "tutorials/steady/distillation/column29_refused_two_liquids"
 STABLE = ROOT / "tutorials/steady/distillation/column01_benzene_toluene"
 bad = []
 

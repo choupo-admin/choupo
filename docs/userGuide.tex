@@ -3655,7 +3655,7 @@ equal their envelopes (2876.71 and 1467.51~kW) because the stage energy
 balances are solved.  The vapour is ideal at 10~bar; the case header says
 what that costs.
 
-\paragraph{\file{column25\_refused\_two\_liquids}: the refusal.}
+\paragraph{\file{column29\_refused\_two\_liquids}: the refusal.}
 \emph{Question:} what happens when a one-liquid column converges on a
 liquid that cannot exist?  \emph{Dict:} water and 1-butanol,
 \code{model simultaneous;}, 15 stages, no \code{liquidPhases}.  \emph{The
@@ -3670,7 +3670,7 @@ distillationColumn 'column25': stage 7 liquid (T = 367.42 K,
 followed by the two remedies.  \emph{Look at:} the column \emph{had}
 converged and its balances closed.  Nothing but this test shows the error.
 
-\paragraph{\file{column25b\_two\_liquid\_stages}: the same column, two liquids.}
+\paragraph{\file{column29b\_two\_liquid\_stages}: the same column, two liquids.}
 \emph{Dict:} two lines added, \code{liquidPhases two;} and
 \code{condenser \{ type partial; \}} (the top stage splits, and a total
 condenser would return its two-liquid condensate as one).  \emph{The run

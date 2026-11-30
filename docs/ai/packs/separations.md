@@ -57,7 +57,7 @@ operation
     distillateRate  50 kmol/h; // XOR  distillateRecovery { component benzene; fraction 0.99; }
     P               1.01325 bar;   // optional single-feed (default = feed P); REQUIRED with several feeds
     condenser       { type total; }   // total (default) | partial (condenser IS stage 1, distillate leaves as vapour)
-    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous|fullMESH; column26_butanol_water_decanter); stage liquids that split: `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter, also beside a decanter; column25b)
+    // heteroazeotropic top: condenser { type decanter; T 313.15 K; reflux organic|aqueous; }  (whole layer returns; distillateRate only, R is a result; simultaneous|fullMESH; column26_butanol_water_decanter); stage liquids that split: `liquidPhases two;` (simultaneous|fullMESH, partial condenser or decanter, also beside a decanter; column29b)
     murphreeEfficiency 0.7;    // any model; nStages counts REAL trays
 }
 compositionTol 1e-7;           // unit-level keys, OUTSIDE operation (WangHenke): default 1e-6
@@ -90,7 +90,7 @@ Refusals you will meet:
 - `distillateRate AND distillateRecovery are BOTH declared` (:1961).
 - `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter.  `refluxRatio` beside it is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
 - Dehydrating column with an entrainer and a decanter: `distillateRate` is the aqueous layer (it carries the feed water), the entrainer make-up equals its losses, the boil-up sits well above the minimum (R is a result and large: lever rule w = 1 - D/V), the feed enters a few stages below the top, the decanter runs warm (check the pair set for a spurious third liquid at its T).  A declared `stageProfile` also seeds the decanter; a default start that stalls is marched by retry rung 3, announced.
-- `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a miscibility gap on a stage (tm < -1e-3); exit 1.  Witnesses `column25_refused_two_liquids`, `column20_mtbe_kinetic_mesh`.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
+- `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a miscibility gap on a stage (tm < -1e-3); exit 1.  Witnesses `column29_refused_two_liquids`, `column20_mtbe_kinetic_mesh`.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
 - unknown `model` word → lists the accepted words; typos are refused, never defaulted.
 - `Converged: NO` in the log at exit 2 (WangHenke hit `maxOuterIter`): raise `maxOuterIter`, or switch to `model simultaneous;`.
 
