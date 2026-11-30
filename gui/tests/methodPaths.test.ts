@@ -23,7 +23,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  METHOD_PATHS, METHOD_TOOLS, getActiveMethodTool, getActivePath, pathById,
+  METHOD_BLURB_MAX_CHARS, METHOD_LEVELS, METHOD_LEVEL_LABEL, METHOD_PATHS, METHOD_TOOLS,
+  getActiveMethodTool, getActivePath, pathById,
   setActiveMethodTool, setActivePath,
 } from "../src/ui/methods/registry.js";
 
@@ -55,6 +56,21 @@ describe("the pedagogical paths", () => {
       expect(words.length, t.id).toBeGreaterThan(0);
       expect(words.length, `${t.id}: ${t.blurb}`).toBeLessThanOrEqual(12);
       expect(t.blurb.trim().toLowerCase(), t.id).not.toBe(t.label.trim().toLowerCase());
+    }
+  });
+
+  it("every tool has a level and a one-line blurb the catalogue card can print (C548)", () => {
+    for (const t of METHOD_TOOLS) {
+      expect(METHOD_LEVELS, `${t.id}: level ${String(t.level)}`).toContain(t.level);
+      expect(t.blurb.trim().length, t.id).toBeGreaterThan(0);
+      expect(t.blurb.length, `${t.id}: ${t.blurb}`).toBeLessThanOrEqual(METHOD_BLURB_MAX_CHARS);
+      expect(t.blurb, t.id).not.toMatch(/\n/);
+    }
+    expect(METHOD_BLURB_MAX_CHARS).toBe(90);
+    // Every level is used and has a word; a level nobody holds is a dead filter.
+    for (const l of METHOD_LEVELS) {
+      expect(METHOD_LEVEL_LABEL[l].trim(), l).not.toBe("");
+      expect(METHOD_TOOLS.some((t) => t.status === "live" && t.level === l), l).toBe(true);
     }
   });
 

@@ -2,8 +2,8 @@
 
 30/70 ethanol/water (100 kmol/h) at 1 atm: at what temperature does the
 first bubble form, and what is in it?  The answer from the golden:
-**T_bubble = 354.57 K**<!--golden: kpi bubble01 T_bubble--> (81.42 °C<!--golden: kpi bubble01 T_bubble +-273.15-->), and the first vapour is
-**58.5 mol%<!--golden: kpi bubble01 y_ethanol *100--> ethanol** from a liquid that is 30 % — the enrichment every
+**T_bubble = 354.91 K**<!--golden: kpi bubble01 T_bubble--> (81.76 °C<!--golden: kpi bubble01 T_bubble +-273.15-->), and the first vapour is
+**58.7 mol%<!--golden: kpi bubble01 y_ethanol *100--> ethanol** from a liquid that is 30 % — the enrichment every
 distillation column lives on.
 
 ## The lesson
@@ -16,7 +16,7 @@ distillation column lives on.
    Newton.  The **Log** tab prints the whole table: five iterations from
    a 366.6 K guess, |f| driven to 3.1e-12.  Count them; read ΔT shrink.
 3. **K carries the non-ideality.**  The result table gives
-   K_ethanol = 1.951<!--golden: kpi bubble01 y_ethanol *3.333333333--> and K_water = 0.593<!--golden: kpi bubble01 y_water *1.428571429--> at 354.6 K<!--golden: kpi bubble01 T_bubble-->.  With Raoult alone
+   K_ethanol = 1.957<!--golden: kpi bubble01 y_ethanol *3.333333333--> and K_water = 0.590<!--golden: kpi bubble01 y_water *1.428571429--> at 354.9 K<!--golden: kpi bubble01 T_bubble-->.  With Raoult alone
    (K = Psat/P) ethanol's K would be far smaller here — the difference is
    the activity coefficient, and it is why the vapour is ethanol-rich.
 4. **This is one point on a curve.**  `dewT01_ethanol_water` asks the

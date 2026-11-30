@@ -10,18 +10,26 @@ makes it read Choupo's own instructions before anything else.  The assistant giv
 the case as a .zip; open it with File, Open Case from .zip, run it, look, and
 go back to the assistant with what you saw.  The rest of this file assumes a checkout.
 
-## For an AI assistant: route the task, then stop reading this file
+## For an AI assistant: the onboarding read once, then only what the task needs
 
-Read ONLY the one document your task needs.  `docs/ai/<path>` is served at
-`https://www.choupo.org/llm/<path>` (packs keep their `packs/` folder).
+Two steps, the same two the student's prompt (`prompts.md`) asks for:
 
-| The student asks | Read |
+1. **Onboarding, once per conversation.**  Read three documents whole, in this
+   order: this section, `brief.md` (the contract) and `capabilities.md` (what
+   Choupo does and does not do).  Nothing else yet.
+2. **Then, for each task, read ONLY the pack or document its row names.**
+   Never the whole directory, and never a pack the task does not need.
+
+`docs/ai/<path>` is served at `https://www.choupo.org/llm/<path>` (packs keep
+their `packs/` folder).
+
+| The student asks | Read, after the onboarding |
 |---|---|
-| "does Choupo do X?" | `capabilities.md` |
-| design a process, write a case | `brief.md` (all of it), then only the packs it names |
-| a tablet plant for their own drug and dose | `brief.md`, then `docs/ai/packs/pharmaceutical.md` |
-| a component or a binary pair Choupo lacks, measured data to fit | `brief.md`, then `docs/ai/packs/properties.md` |
-| heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram | `brief.md`, then the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`) |
+| "does Choupo do X?" | nothing more: `capabilities.md` answers it |
+| design a process, write a case | only the packs `brief.md` names for it |
+| a tablet plant for their own drug and dose | `docs/ai/packs/pharmaceutical.md` |
+| a component or a binary pair Choupo lacks, measured data to fit | `docs/ai/packs/properties.md` |
+| heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`) |
 | the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated; look up by `### name`, never read end to end) |
 | change an existing case (feedback, a new number) | `brief.md`, its section 10 |
 | how to run a case, what the files are | the rest of this file |

@@ -48,7 +48,7 @@ import { useCoarsePointer } from "./methodsChrome.js";
 import { accentCss } from "./sectionAccents.js";
 import { groupHits, type HomeMatch } from "./homeFilter.js";
 import {
-  METHOD_DISCIPLINES, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
+  METHOD_DISCIPLINES, METHOD_LEVEL_LABEL, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
   familyOf, openMethodToolAt, openToolFromHome,
 } from "./registry.js";
 
@@ -208,7 +208,15 @@ export function EduToolsHome(): JSX.Element {
                       <UnstyledButton onClick={() => openToolFromHome(m.id)}
                         style={{ display: "block", width: "100%", textAlign: "left",
                           padding: coarse ? "10px 12px" : "6px 10px" }}>
-                        <Text size="sm" fw={600}>{m.label}</Text>
+                        <Box style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                          <Text size="sm" fw={600} style={{ flex: 1, minWidth: 0 }}>{m.label}</Text>
+                          {/* The registry's level (C548), the same field the
+                              site's catalogue labels and filters by. */}
+                          <Text span c="dimmed" fw={600} tt="uppercase" data-method-home-level={m.level}
+                            style={{ flex: "none", fontSize: 10, letterSpacing: "0.04em" }}>
+                            {METHOD_LEVEL_LABEL[m.level]}
+                          </Text>
+                        </Box>
                         <Text size="xs" c="dimmed">{m.blurb}</Text>
                       </UnstyledButton>
                       {ch && (

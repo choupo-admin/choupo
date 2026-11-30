@@ -501,8 +501,13 @@ def main() -> int:
     #  T_bubble used to price the vapour at y = x while P_bubble iterated y,
     #  and the round trip P_bubble(T_bubble(P)) missed P by 1.3e-4 at 1 atm
     #  and 7.8e-4 at 20 bar on pxy01's liquid.  Both now iterate the
-    #  incipient vapour from the same Raoult seed; held here to 1e-9 on P
-    #  and 1e-8 on the vapour mole fraction.
+    #  incipient vapour from the same Raoult seed; held here to 1e-8 on P
+    #  and 1e-8 on the vapour mole fraction.  1e-8 is the bubble solvers' own
+    #  acceptance tolerance (SaturationCurves.cpp bubbleTSolve, 1.0e-8): the first
+    #  bound here, 1e-9, was tighter than the solver promises and held by the luck of
+    #  the Newton overshoot, until the ethanol-water NRTL refit (licence, 2026-11-30)
+    #  landed the same round trip at +3.1e-9.  The defect this arm guards missed by
+    #  1.3e-4 and 7.8e-4, four orders above the bound.
     import tempfile
     pxy = ROOT / "tutorials" / "props" / "scan" / "pxy01_ethanol_water_70C"
     eqb = (pxy / "constant" / "thermoPhysPropDict").read_text()
@@ -536,14 +541,14 @@ def main() -> int:
                 continue
             dP = b["P_bubble"] / P - 1.0
             dy = b["y_eqT_ethanol"] - a["y_eq_ethanol"]
-            if abs(dP) > 1.0e-9 or abs(dy) > 1.0e-8:
+            if abs(dP) > 1.0e-8 or abs(dy) > 1.0e-8:
                 fails.append("(n) the bubble round trip on a PR vapour misses at"
                              " %.5g bar: P_bubble(T_bubble(P))/P - 1 = %+.3e,"
                              " y differs by %+.3e -- T_bubble and P_bubble are"
                              " not reading the same incipient vapour (EX-04)"
                              % (P / 1e5, dP, dy))
     if not any(f.startswith("(n)") for f in fails):
-        notes.append("T_bubble and P_bubble round-trip to 1e-9 on pxy01's"
+        notes.append("T_bubble and P_bubble round-trip to 1e-8 on pxy01's"
                      " liquid with a PR vapour at 1 atm and 20 bar")
 
     for case, label in ((GAS, "envelope01"), (JUMP, "envelope02")):

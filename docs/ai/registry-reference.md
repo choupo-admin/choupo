@@ -1239,6 +1239,9 @@ residual.dataset s
 residual.data a<n>
 residual.membrane s
 residual.rejection s {intrinsic|observed}
+residual.excessEnthalpy o
+residual.excessEnthalpy.sigma n
+residual.excessEnthalpy.origin s
 residual.liquidLiquid o
 residual.liquidLiquid.sigma n
 residual.liquidLiquid.sigmaRelative n

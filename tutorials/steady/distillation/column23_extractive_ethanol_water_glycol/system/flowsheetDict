@@ -25,7 +25,7 @@
 
   FEED / SPECIFICATION.  100 kmol/h, 85/15 ethanol/water, liquid at 345 K,
   1.01325 bar (just on the ethanol side of the azeotrope).  Product spec:
-  ethanol above the azeotrope, here x_D(ethanol) = 0.9986 (mole fraction, run).
+  ethanol above the azeotrope, here x_D(ethanol) = 0.9991 (mole fraction, run).
   The distillate rate of the extractive column (84.5 kmol/h) and of the
   recovery column (16 kmol/h) are the specifications; their sum equals the
   feed (100) plus the make-up (0.5).  THAT SUM IS THE EG BALANCE: the make-up
@@ -37,8 +37,8 @@
 
   EXTRACTIVE COLUMN.  40 stages, R = 1.5, 1.01325 bar, `model simultaneous`
   (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2387 kW,
-  reboiler 2877 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
-  condenser -578 kW, reboiler 791 kW; the bottoms are 100 % EG at 470.5 K.
+  reboiler 2878 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
+  condenser -577 kW, reboiler 788 kW; the bottoms are 100 % EG at 470.5 K.
   SOLVENT COOLER: a `phaseChanger` with `outletT 360 K` (the duty, -676 kW, is
   the result; Choupo's heater takes a duty, so the temperature specification
   is the phaseChanger's, as the acetone plant's vaporiser does).

@@ -86,13 +86,13 @@ describe("the static quotes match their goldens", () => {
   //  A number quoted in prose is a second home; each is pinned against
   //  the golden runTests re-verifies, so the two cannot drift apart.
   it("flash20's twin-flash K-values and V/F", () => {
-    expect(flash20).toMatch(/flashNRTL\s+K_ethanol\s+3\.8168/);
-    expect(flash20).toMatch(/flashPCSAFT\s+K_ethanol\s+11\.4711/);
-    expect(flash20).toMatch(/flashNRTL\s+V_over_F\s+0\.4910/);
+    expect(flash20).toMatch(/flashNRTL\s+K_ethanol\s+3\.3278/);
+    expect(flash20).toMatch(/flashPCSAFT\s+K_ethanol\s+11\.4710/);
+    expect(flash20).toMatch(/flashNRTL\s+V_over_F\s+0\.4460/);
     expect(flash20).toMatch(/flashPCSAFT\s+V_over_F\s+0\.6489/);
-    expect(prose(SRC)).toContain("K_ethanol = 3.82");
+    expect(prose(SRC)).toContain("K_ethanol = 3.33");
     expect(prose(SRC)).toContain("K_ethanol = 11.47");
-    expect(prose(SRC)).toContain("V/F = 0.491");
+    expect(prose(SRC)).toContain("V/F = 0.446");
     expect(prose(SRC)).toContain("V/F = 0.649");
   });
 
