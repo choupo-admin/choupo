@@ -2357,6 +2357,10 @@ int DistillationColumn::solveModel(const DictPtr& dict,
                         -  feedEnthalpy(feedState, F, Tf, Pfeed, z, thermo, hs);
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = dH - Q_cond;                          // closes the balance
+        //  BOIL-UP, READ FROM THE SOLVED TRAFFIC (not derived from the duty):
+        //  the vapour leaving the reboiler stage, and its ratio to the bottoms.
+        kpis_["V_boilup_kmol_h"] = Vp * 3600.0;
+        kpis_["boilupRatio"]     = (B > 0.0) ? Vp / B : 0.0;
 
         //  THE PLUG IS NOT EVIDENCE (C174): publish the reboiler's own
         //  envelope on the CMO traffic beside it -- see `reboilerClosure`.
@@ -6981,6 +6985,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         const scalar dH = Hout - Hin;
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = dH - Q_cond;
+        //  BOIL-UP, READ FROM THE SOLVED STAGE TRAFFIC: V leaving stage N and
+        //  its ratio to the bottoms stream.
+        kpis_["V_boilup_kmol_h"] = V[N-1] * 3600.0;
+        kpis_["boilupRatio"]     = (Bf > 0.0) ? V[N-1] / Bf : 0.0;
         if (decant)
         {
             kpis_["decanterT_K"]        = decSpec.T;
