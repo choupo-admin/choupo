@@ -75,11 +75,14 @@ HEAD = BANNER + r"""
   here: `maxIter 0` EVALUATES the set against the evidence, and the flashes
   below are the engine's own.
 
-    fit_composite  maxIter 0: bubble T of ethanol + benzene (Wang et al. 2016,
-                   doi:10.1016/j.fluid.2015.09.030, 19 points, 101.33 kPa),
-                   benzene + water mutual solubility (Jou & Mather,
-                   doi:10.1021/je034033g), and the iso-activity residual of the
-                   Bancroft & Hubard tie lines (information).
+    fit_composite  maxIter 0: benzene + water mutual solubility (Jou &
+                   Mather, doi:10.1021/je034033g) and the iso-activity residual
+                   of the Bancroft & Hubard tie lines (information).  The
+                   ethanol + benzene bubble temperatures (Wang et al. 2016,
+                   doi:10.1016/j.fluid.2015.09.030) are NOT read here: their
+                   extract is fetched and gitignored, and this case runs from
+                   tracked files only (the set's bubble AAD 0.327 K, max
+                   0.566 K, was measured on the fetched extract).
     b01..b12       Bancroft & Hubard 1942, Table IV (FITTED by the script): a
                    liquid-liquid flash at the midpoint of the measured layers.
     v01..v13       Varteressian & Fenske 1936, Table I (NOT fitted): the same.
@@ -148,13 +151,6 @@ def write_dict(case):
             kind    composite;
             blocks
             (
-                {
-                    kind     T_bubble;
-                    pair     ( ethanol benzene );
-                    dataset  "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";
-                    sigma    0.2;
-                    origin   "declared by this case: 0.2 K, twice the typical expanded uncertainty the article reports per point (0.09-0.25 K)";
-                }
                 {
                     kind     LLE;
                     pair     ( benzene water );
@@ -240,10 +236,8 @@ def main():
 
     print("ENGINE CRITERIA, ethanol + water + benzene, extended NRTL")
     blocks = dict(re.findall(r'block (\d)\s+\S+\s+n\s+\d+\s+(AAD \S+\s+max \S+)', log))
-    aad, mx = (float(t) for t in re.findall(r'[\d.eE+-]+', blocks['0'].replace('AAD', '').replace('max', ''))[:2])
-    print(f"  bubble T, ethanol + benzene, 19 points (Wang 2016): AAD {aad:.3f} K, max {mx:.3f} K")
-    print(f"  benzene + water mutual solubility (Jou & Mather):   {blocks['1']} mole fraction")
-    print(f"  Bancroft tie lines, iso-activity (information):     {blocks['2']} ln a")
+    print(f"  benzene + water mutual solubility (Jou & Mather):   {blocks['0']} mole fraction")
+    print(f"  Bancroft tie lines, iso-activity (information):     {blocks['1']} ln a")
 
     for tag, lines, label in (('b', ev.fit, 'Bancroft & Hubard (fitted)'), ('v', ev.judge, 'Varteressian & Fenske (NOT fitted)')):
         devs = []; dx = []
