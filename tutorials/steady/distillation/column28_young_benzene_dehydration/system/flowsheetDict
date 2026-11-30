@@ -8,30 +8,27 @@
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   column28_young_benzene_dehydration -- absolute ethanol by Sydney Young's
-  benzene method (J. Chem. Soc. 81 (1902) 707), as ONE continuous column.
+  benzene method (J. Chem. Soc. 81 (1902) 707), as the continuous PROCESS of
+  the textbooks: a dehydrating column with a cooled decanter and an
+  entrainer-recovery column whose distillate returns to the dehydrator.
 
-  Rectified spirit (ethanol 0.8554 mole fraction, the water side of the
-  ethanol-water azeotrope) enters stage 8 of 40; benzene circulates: the
-  overhead is condensed and settled WARM (335 K), the whole benzene-rich
-  layer is refluxed, the whole water-rich layer is the distillate; a small
-  benzene make-up on stage 2 replaces what the water-rich layer carries away.
-  Dry ethanol is the bottoms.
+  column28  (40 stages)  rectified spirit (ethanol 0.8554) on stage 8, the
+            recycle on stage 8, a trace benzene make-up on stage 2.  The
+            overhead is condensed and settled at 298.15 K (25 C, the
+            temperature of the measured tie lines the public set was fitted
+            to); the whole benzene-rich layer is the reflux, the whole
+            water-rich layer goes to the recovery column.  Bottoms: dry ethanol.
+  recovery  (9 stages)   strips the water-rich layer: water (99.5 mol %) at
+            the bottom, everything else overhead and back to column28.
 
-  SPECIFICATIONS: the distillate rate (the water-rich layer) and the make-up
-  (0/benzeneMakeup).  The reflux ratio, the boil-up and both duties are
-  RESULTS.  The two numbers come from a design relaxation at a boil-up of
-  14 kmol/h and a benzene inventory of 15.3 stage-holdups (README.md).
+  SPECIFICATIONS: the water-rich layer's rate (2.62 kmol/h), the make-up
+  (0/benzeneMakeup, = the benzene the ethanol carries away), the recovery
+  column's distillate (1.8221 kmol/h = 2.62 - 0.7979, the feed's water at
+  99.5 mol %) and reflux ratio.  The dehydrator's reflux ratio, the boil-up
+  and every duty are RESULTS.
 
-  `model fullMESH` : stage energy balances; `liquidPhases two` : every stage
-  liquid is tested for a second liquid (none splits here: the two liquids
-  exist only in the decanter).
-
-  THE START IS DECLARED (0/internalStates/column28) ON PURPOSE: these
-  specifications have TWO steady states.  From the declared interior the
-  column carries benzene down to stage ~33 and the bottoms is 0.9990 ethanol
-  with no water; from the engine's default seed the same equations converge
-  to a column whose benzene ends near stage 14 and whose bottoms keeps
-  0.18 % water (README.md, "Two steady states").
+  THE START IS DECLARED (0/internalStates/) ON PURPOSE: the dehydrator has
+  more than one steady state for the same specifications (README.md).
 \*---------------------------------------------------------------------------*/
 
 units
@@ -40,8 +37,8 @@ units
         name        column28;
         type        distillationColumn;
         model       fullMESH;
-        inputs      ( feed  benzeneMakeup );
-        outputs     ( distillate  bottoms );
+        inputs      ( feed  benzeneMakeup  recycle );
+        outputs     ( aqueousLayer  absoluteEthanol );
 
         operation
         {
@@ -50,19 +47,37 @@ units
             (
                 { stream feed;           stage 8; }
                 { stream benzeneMakeup;  stage 2; }
+                { stream recycle;        stage 8; }
             );
-            distillateRate 2.382889 kmol/h;
+            distillateRate 2.62 kmol/h;
             P              1.01325 bar;
             liquidPhases   two;
             condenser
             {
                 type    decanter;
-                T       335.00 K;
+                T       298.15 K;
                 reflux  organic;     // the whole benzene-rich layer returns; R is a result
             }
         }
 
         compositionTol   1e-7;
         maxOuterIter     200;
+    }
+    {
+        name        recovery;
+        type        distillationColumn;
+        model       fullMESH;
+        in          aqueousLayer;
+        outputs     ( recycle  water );
+
+        operation
+        {
+            nStages        9;
+            feedStage      4;
+            refluxRatio    1.5;
+            distillateRate 1.8221 kmol/h;
+            P              1.01325 bar;
+            liquidPhases   two;
+        }
     }
 );
