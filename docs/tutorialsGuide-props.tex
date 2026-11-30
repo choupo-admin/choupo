@@ -444,7 +444,7 @@ Piece 2 -- the `experimental \{\}` overlay: lists the two ops as `models`, and p
 \goldrow{diag}{txy\_unifac}{n\_emptyCurves}{0}
 \goldrow{diag}{txy\_unifac}{n\_failures}{0}
 \goldrow{diag}{txy\_unifac}{n\_points}{51}
-\goldrow{diag}{consistency\_etoh\_water}{gamma1\_inf}{4.68506}
+\goldrow{diag}{consistency\_etoh\_water}{gamma1\_inf}{4.68506443863}
 \goldrow{diag}{consistency\_etoh\_water}{gamma2\_inf}{2.30420701981}
 \goldrow{diag}{consistency\_etoh\_water}{gd\_max\_resid}{0.0878280139478}
 \goldrow{diag}{consistency\_etoh\_water}{gd\_mean\_resid}{0.0454735026079}
@@ -4589,7 +4589,7 @@ A FITTED model (NRTL here) has binary parameters regressed to measurements of TH
 
 THE PREDICTIVE MODEL: COSMO-SAC variant LVPP-HFTZVP-2018 -- the 2002 equations (Lin \& Sandler, Ind. Eng. Chem. Res. 41 (2002) 899) with the constants Ferrarini, Flores, Muniz \& Soares fitted to the LVPP sigma-profile database's GAMESS HF/TZVP profiles (AIChE J. 64 (2018) 3443). The paper leaves two choices open; the reading the engine uses was SELECTED on Lin \& Sandler's Table 2 and every run announces that (record: docs/design/cosmo-sac-lvpp-hftzvp-2018.md). The profiles are LVPP's (MIT); which file stands for water and for ethanol is stated in each component's record (the archive holds water twice and ethanol as three conformers).
 
-THE FITTED MODEL: the ethanol-water NRTL pair in constant/parameters/NRTL (Choupo's own regression to 16 laboratories' ThermoML-located bubble temperatures, see the record's header; graded severe), the pair the sibling case eval\_nrtl\_catalogue scores on these same points (aad 2.04 K).
+THE FITTED MODEL: the ethanol-water NRTL pair in constant/parameters/NRTL (Gmehling \& Onken, DECHEMA Vol. I Part 1), the pair the sibling case eval\_nrtl\_catalogue scores on these same points (aad 2.04 K).
 
 THE MEASUREMENTS: eleven 1-atm bubble temperatures, the pedagogical subset of the DECHEMA ethanol-water isobar already used by fitNRTL01 and eval\_nrtl\_catalogue.
 
@@ -5050,8 +5050,8 @@ Nothing here is validated against measurement: every number is the engine's own 
 \end{tutscheme}
 \tutwhat{ethanol-water NRTL via the SAME property-package builder (molecular U4)}
 \begin{tutgolden}
-\goldrow{diag}{g\_nrtl}{gamma\_ethanol}{1.26245}
-\goldrow{diag}{g\_nrtl}{gamma\_water}{1.4349}
+\goldrow{diag}{g\_nrtl}{gamma\_ethanol}{1.30700444143}
+\goldrow{diag}{g\_nrtl}{gamma\_water}{1.36446134761}
 \end{tutgolden}
 
 \clearpage
@@ -5075,7 +5075,7 @@ HOW IT READS. The operations read the INSTALLATION catalogue (a question about t
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{diag}{p\_curated}{budget\_bytes}{2048}
-\goldrow{diag}{p\_curated}{card\_bytes}{947}
+\goldrow{diag}{p\_curated}{card\_bytes}{1517}
 \goldrow{diag}{p\_curated}{n\_records}{2}
 \goldrow{diag}{p\_regressed}{budget\_bytes}{2048}
 \goldrow{diag}{p\_regressed}{card\_bytes}{957}
@@ -5107,7 +5107,7 @@ THIS CASE: SEALED, and its manifest names Choupo-2607 -- a legitimate old seal (
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{diag}{p\_curated}{budget\_bytes}{2048}
-\goldrow{diag}{p\_curated}{card\_bytes}{1039}
+\goldrow{diag}{p\_curated}{card\_bytes}{1609}
 \goldrow{diag}{p\_curated}{n\_records}{2}
 \goldrow{verdict}{p\_curated}{caseSeal}{sealed}
 \goldrow{verdict}{p\_curated}{releaseDiffers}{true}
@@ -5798,15 +5798,15 @@ Run-only + KPI golden; see README.md for the provenance of every number and for 
 \tutreadme{enthalpyConcentration.meta --- a key,value sidecar, written on every run. It states the two components, the pressure, which enthalpy datum the two columns are on, which kernel computed each, the tie contract, whether the heat of mixing is included, and the reason for every refused node. The construction's lever arms are enthalpy $\ast$differences$\ast$, so a constant offset cancels in the geometry --- which is exactly why the file has to say what its axis means instead of letting the next reader assume.}
 \tutreadme{Both enthalpy columns are absolute on Choupo's one enthalpy base, the elements at 298.15 K, from the same two kernels every energy balance and duty in the engine is priced on:}
 \begin{tutgolden}
-\goldrow{diag}{hxy}{H\_vapour\_pure1\_J\_per\_mol}{-231233.18018}
-\goldrow{diag}{hxy}{H\_vapour\_pure2\_J\_per\_mol}{-239303.954931}
+\goldrow{diag}{hxy}{H\_vapour\_pure1\_J\_per\_mol}{-231233.180179}
+\goldrow{diag}{hxy}{H\_vapour\_pure2\_J\_per\_mol}{-239280.990543}
 \goldrow{diag}{hxy}{P\_Pa}{101325}
 \goldrow{diag}{hxy}{T\_bubble\_pure1\_K}{351.452745505}
 \goldrow{diag}{hxy}{T\_bubble\_pure2\_K}{373.124295805}
 \goldrow{diag}{hxy}{h\_liquid\_pure1\_J\_per\_mol}{-271912.766061}
 \goldrow{diag}{hxy}{h\_liquid\_pure2\_J\_per\_mol}{-280741.0324}
-\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{45082.0315001}
-\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{40679.5858814}
+\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{44937.3967789}
+\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{40679.5858817}
 \goldrow{diag}{hxy}{n\_nodes}{82}
 \goldrow{diag}{hxy}{n\_refused}{0}
 \end{tutgolden}
@@ -5861,7 +5861,7 @@ THE TEMPERATURE IN pxy\_point IS COPIED FROM txy\_point's golden row, and that i
 \goldrow{diag}{pxy\_peak}{H\_ig}{-232688.031908}
 \goldrow{diag}{pxy\_peak}{H\_real}{-232688.031908}
 \goldrow{diag}{pxy\_peak}{P}{101325}
-\goldrow{diag}{pxy\_peak}{P\_bubble}{72629.0555014}
+\goldrow{diag}{pxy\_peak}{P\_bubble}{72760.584761}
 \goldrow{diag}{pxy\_peak}{S\_R}{0}
 \goldrow{diag}{pxy\_peak}{S\_ig}{284.137931461}
 \goldrow{diag}{pxy\_peak}{S\_real}{284.137931461}
@@ -6456,7 +6456,7 @@ NOT MODELLED, said plainly (the run says it too): nucleation and supercooling --
 \tutreadme{What is published. freeze.csv (T first, then solved, nPhases, the amount of each phase --- L1, ice --- their compositions, the flash's own a\_water / aEq\_water / solidFraction) and the top-level result block phaseSplitScans (points, the event, the record-level announcements at the first point that raised each, what is not modelled). Every number in the block is a CSV cell or a diagnostic, so the csv and diag golden kinds pin all of it: the golden carries the diagnostics and ten authored CSV cells (rows 9, 15, 20).}
 \begin{tutgolden}
 \goldrow{diag}{freeze}{first\_L1}{273.15}
-\goldrow{diag}{freeze}{first\_ice}{264.15}
+\goldrow{diag}{freeze}{first\_ice}{263.15}
 \goldrow{diag}{freeze}{last\_L1}{253.15}
 \goldrow{diag}{freeze}{last\_ice}{253.15}
 \goldrow{diag}{freeze}{n\_announcements}{6}
@@ -6465,10 +6465,10 @@ NOT MODELLED, said plainly (the run says it too): nucleation and supercooling --
 \goldrow{diag}{freeze}{n\_refused}{0}
 \goldrow{diag}{freeze}{n\_solved}{21}
 \goldrow{diag}{freeze}{points\_L1}{21}
-\goldrow{diag}{freeze}{points\_ice}{12}
-\goldrow{csv}{freeze.csv}{9:ice}{3.2042311316e-02}
-\goldrow{csv}{freeze.csv}{9:x\_L1\_ethanol}{1.0331030082e-01}
-\goldrow{csv}{freeze.csv}{15:ice}{4.7599462325e-01}
+\goldrow{diag}{freeze}{points\_ice}{11}
+\goldrow{csv}{freeze.csv}{9:ice}{0.0000000000e+00}
+\goldrow{csv}{freeze.csv}{9:x\_L1\_ethanol}{1.0000000000e-01}
+\goldrow{csv}{freeze.csv}{15:ice}{3.7576518069e-01}
 \goldmore{7}
 \end{tutgolden}
 

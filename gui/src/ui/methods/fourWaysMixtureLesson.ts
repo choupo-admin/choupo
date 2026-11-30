@@ -170,7 +170,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "pcsaft-vs-nrtl", steps: [2],
-    q: "At 358.15 K and 1 atm the twin flash gives K_ethanol = 3.82 with fitted NRTL and 11.47 with predictive PC-SAFT.  What does the page do with that difference?",
+    q: "At 358.15 K and 1 atm the twin flash gives K_ethanol = 3.33 with fitted NRTL and 11.47 with predictive PC-SAFT.  What does the page do with that difference?",
     options: [
       "Hides it, because PC-SAFT is the more modern model",
       "Shows both side by side and does not call either one right: PC-SAFT’s generality (one surface for vapour, liquid and density) has a cost on a polar azeotropic pair",
