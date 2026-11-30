@@ -374,11 +374,13 @@
   .verdicts .v-yes { color: var(--teal-ink); }
   .verdicts .v-open { color: #8a5a00; }
   .included-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .included-grid.two { grid-template-columns: repeat(2, 1fr); }
+  .included.ref.first strong { font-size: 34px; }
   .included.ref strong { font-size: 26px; }
   .included.ref em { display: block; margin-bottom: 8px; color: var(--teal-ink); font-size: 12px; font-style: normal;
     font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
   .included.ref a.text-link { display: inline-block; margin-top: 10px; font-size: 13px; }
-  @media (max-width: 900px) { .included-grid.three { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .included-grid.three, .included-grid.two { grid-template-columns: 1fr; } }
   @media (max-width: 620px) { .verdicts li { grid-template-columns: 1fr; } }
 </style>
 <body>
@@ -414,7 +416,7 @@
     <p class="hero-copy">Learn chemical engineering, simulate real processes and understand every calculation, with or without AI.</p>
     <div class="door-grid">
       <a class="door" href="#learn"><strong>Learn</strong><span>Explore a method on a worked example. No case to open first.</span></a>
-      <a class="door" href="/app/?case=plant/acetonePlant" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>Open a complete plant in the app and run it in your browser.</span></a>
+      <a class="door" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>Open a measured industrial column in the app and run it in your browser.</span></a>
       <a class="door" href="#assistant"><strong>Work with AI</strong><span>Your own assistant prepares the case; Choupo computes it and shows every number.</span></a>
       <a class="door" href="#teach"><strong>Teach</strong><span>Pick a ready activity for tomorrow's class, one per course.</span></a>
     </div>
@@ -445,10 +447,15 @@
   <section class="section" id="plant" style="background:var(--white)">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">A complete plant, in the open</p>
-        <h2>A published process, converged, its mass closed and its energy gap reported.</h2>
-        <p class="lede">Acetone from 2-propanol: the base case of Turton's textbook in the flowsheet W. L. Luyben published in Ind. Eng. Chem. Res. 50 (2011) 1206. A reactor, a chilled separator, an absorber, a vent and two distillation columns around one recycle, solved together in your browser.</p>
+        <p class="eyebrow">Held to the outside, then a whole plant in the open</p>
+        <h2>A measured industrial column first; then a published process, converged, its mass closed and its energy gap reported.</h2>
       </div>
+      <div class="first-case">
+        <p class="eyebrow">First, a measured plant</p>
+        <div class="included-grid"><div class="included ref first"><em>A measured industrial column</em><strong>within <span data-ref="kleTol">…</span> %</strong><span>Both key product purities of a C4 splitter, isobutane overhead and n-butane bottoms, against the plant data of Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 2. In mole fraction the model sits <span data-ref="kleIso">…</span> (isobutane) and <span data-ref="kleN">…</span> (n-butane) from the measured values. The two minor keys miss (mole fraction), n-butane overhead <span data-ref="kleMinD">…</span> and isobutane in the bottoms <span data-ref="kleMinB">…</span>, and the case says so.</span><a class="text-link" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener">Open the case</a></div></div>
+      </div>
+      <h3 class="sub-head" id="glassbox">Then a whole plant, with its disagreement named unit by unit.</h3>
+      <p class="plant-copy">Acetone from 2-propanol: the base case of Turton's textbook in the flowsheet W. L. Luyben published in Ind. Eng. Chem. Res. 50 (2011) 1206. A reactor, a chilled separator, an absorber, a vent and two distillation columns around one recycle, solved together in your browser.</p>
       <!--PLANT:BEGIN-->
       <div class="included-grid">
         <div class="included"><strong data-plant="acetoneRate">…</strong><span>kmol/h of acetone product. The paper reports <span data-plant="acetoneRatePaper">…</span>.</span></div>
@@ -469,8 +476,7 @@
       </div>
 
       <h3 class="sub-head" id="references">Where it is held to an outside reference.</h3>
-      <div class="included-grid three">
-        <div class="included ref"><em>A measured industrial column</em><strong>within <span data-ref="kleTol">…</span> %</strong><span>Both key product purities of a C4 splitter, isobutane overhead and n-butane bottoms, against the plant data of Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 2. In mole fraction the model sits <span data-ref="kleIso">…</span> (isobutane) and <span data-ref="kleN">…</span> (n-butane) from the measured values. The two minor keys miss (mole fraction), n-butane overhead <span data-ref="kleMinD">…</span> and isobutane in the bottoms <span data-ref="kleMinB">…</span>, and the case says so.</span><a class="text-link" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener">Open the case</a></div>
+      <div class="included-grid two">
         <div class="included ref"><em>Critically evaluated measurements</em><strong><span data-ref="pitLo">…</span> to <span data-ref="pitHi">…</span> %</strong><span>Mean deviation of the activity coefficient of five salts (NaCl, KCl, KBr, HCl, NaOH) up to 6 mol/kg, with no refitting, against Hamer and Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047. A sixth, LiCl, was fitted to that table and is not counted: <span data-ref="pitLiCl">…</span> %.</span><a class="text-link" href="/app/?case=props/electrolyte/pitzer_gamma_hamer_wu" target="choupo-app" rel="noopener">Open the case</a></div>
         <div class="included ref"><em>A published reference program</em><strong><span data-ref="nanN">…</span> of <span data-ref="nanN">…</span></strong><span>Permeate concentrations of the nanofiltration pore model agree with NanoFiltran (Geraldes and Alves, J. Membr. Sci. 321 (2008) 172) within <span data-ref="nanLo">…</span> to <span data-ref="nanHi">…</span>. Code against code, the same model solved twice: a verification, not a measurement.</span><a class="text-link" href="/app/?case=props/membrane/nanofiltran_geraldesAlves2008" target="choupo-app" rel="noopener">Open the case</a></div>
       </div>
