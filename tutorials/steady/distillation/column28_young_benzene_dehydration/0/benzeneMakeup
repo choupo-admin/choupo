@@ -1,9 +1,9 @@
-/*--- Choupo stream state.  Benzene make-up on stage 2: what the water-rich layer carries away plus the trace in the bottoms. ---*/
+/*--- Choupo stream state.  Benzene make-up: what the dry ethanol carries away (0.064 mol %). ---*/
 componentMolarFlows
 {
     ethanol  0 kmol/h;
     water    0 kmol/h;
-    benzene  0.340822 kmol/h;
+    benzene  0.003 kmol/h;
 }
-T               335.0 K;
+T               298.15 K;
 P               101325 Pa;

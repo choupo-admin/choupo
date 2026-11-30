@@ -12,6 +12,6 @@
 
 tier          tutorial;
 application   choupoSolve;
-description   "Sydney Young's benzene dehydration of ethanol: one column, warm decanter, rigorous MESH, public ternary set";
+description   "Sydney Young's benzene dehydration of ethanol as the two-column process: cooled decanter (25 C), entrainer-recovery column, recycle; rigorous MESH, public ternary set";
 
 verbosity     3;
