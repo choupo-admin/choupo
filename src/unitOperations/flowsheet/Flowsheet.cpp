@@ -1158,7 +1158,8 @@ void runUnit(const DictPtr&                                          udict,
              const DictPtr&                                           sizeGridDict,
              int                                                      verbosity,
              int                                                      unitIdx,
-             bool                                                     quiet)
+             bool                                                     quiet,
+             const std::vector<Flowsheet::CompanionWorld>*            companions = nullptr)
 {
     const std::string uname  = udict->lookupWord("name");
     const std::string utype  = udict->lookupWord("type");
@@ -1259,6 +1260,10 @@ void runUnit(const DictPtr&                                          udict,
         auto di = declaredInteriors.find(uname);
         if (di != declaredInteriors.end()) unit->setDeclaredInterior(di->second);
     }
+    //  THE PARTS OF THIS UNIT ON THEIR OWN PROPERTY VARIANT (a column's
+    //  decanter), built before the solve by selectNamedVariants: the one door.
+    if (companions)
+        for (const auto& c : *companions) unit->setCompanion(c.block, *c.package, c.variant, uname);
     //  THE PROFILE THIS UNIT CONVERGED TO ON THE PREVIOUS RECYCLE PASS of this
     //  run (`unitProfiles` is emptied when a solve begins and written only
     //  after a unit returned converged).  The unit decides whether to start
@@ -2247,8 +2252,20 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
     const bool hasThermo  = hasThermoBlock
                             && declaresWorld(udict->subDict("thermo"));
     const bool hasContext = udict->found("propertyContextBase");
-    if ((!hasThermo && !hasContext) || !db_)
+    if (!hasThermo && !hasContext)
         return global;
+    if (!db_)
+    {
+        //  NO PROPERTY DATABASE WAS HANDED TO THIS FLOWSHEET, so the world the
+        //  unit declares cannot be built: it runs on the system's package, and
+        //  the run says so (once per unit) instead of letting the declaration
+        //  read as honoured.
+        if (announceOnce("thermoFor:noDatabase:" + uname))
+            std::cerr << "[thermo] unit '" << uname << "' declares its own property world (a variant or"
+                         " a sector dictionary), and this flowsheet holds no property database to build"
+                         " it from: the unit runs on the SYSTEM's package.\n";
+        return global;
+    }
 
     auto it = unitThermo_.find(uname);
     if (it != unitThermo_.end()) return *it->second;
@@ -2281,9 +2298,8 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
             const std::string base = hasContext
                 ? udict->lookupWord("propertyContextBase")
                 : std::string("constant");
-            const auto sfx = base.rfind("/constant");
-            if (sfx != std::string::npos && sfx + 9 == base.size())
-                mergedV2->insert("binaryPairsBase", base.substr(0, sfx));
+            if (const auto nodeDir = flowsheetVariants::nodeDirOf(base))
+                mergedV2->insert("binaryPairsBase", *nodeDir);
             ChemistrySystem nodeChem = resolveChemistryContext(base);
             auto tpn = std::make_unique<ThermoPackage>(
                 ThermoPackageBuilder::build(mergedV2, *db_,
@@ -2313,9 +2329,8 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
                 gnames.push_back(global.comp(i).name());
             pkg->insert("components", EntryValue(gnames));
             const std::string pcb = udict->lookupWord("propertyContextBase");
-            const auto sfx = pcb.rfind("/constant");
-            if (sfx != std::string::npos && sfx + 9 == pcb.size())
-                pkg->insert("binaryPairsBase", pcb.substr(0, sfx));
+            if (const auto nodeDir = flowsheetVariants::nodeDirOf(pcb))
+                pkg->insert("binaryPairsBase", *nodeDir);
             ChemistrySystem nodeChem = resolveChemistryContext(pcb);
             auto tpn = std::make_unique<ThermoPackage>(
                 ThermoPackageBuilder::build(pkg, *db_,
@@ -3431,7 +3446,8 @@ int Flowsheet::solve(const DictPtr& dict,
                     declaredInteriors_,
                     thermoFor(udict->lookupWord("name"), udict, thermo),
                     solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
-                    sizeGridDict_, verbosity, unitIdx++, /*quiet=*/false);
+                    sizeGridDict_, verbosity, unitIdx++, /*quiet=*/false,
+                    companionsOf(udict->lookupWord("name")));
         }
         // Solution-directory tap for a TEAR-FREE flowsheet: there is no recycle
         // loop, so the single pass IS the converged answer --- emit it as the
@@ -3550,7 +3566,8 @@ int Flowsheet::solve(const DictPtr& dict,
                         declaredInteriors_,
                         thermoFor(udict->lookupWord("name"), udict, thermo),
                         solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
-                        sizeGridDict_, verbosity, unitIdx++, quiet);
+                        sizeGridDict_, verbosity, unitIdx++, quiet,
+                        companionsOf(udict->lookupWord("name")));
             }
         };
 
@@ -5665,24 +5682,39 @@ int Flowsheet::runLint(const std::vector<DictPtr>&     units,
 void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
                                     const ThermoPackage& global)
 {
-    //  A sub-block of a unit's operation that selects a variant (a column's
-    //  decanter: VariantSelection.H, subBlockSelectors) resolves the name against
-    //  its unit's NODE dictionary (the case system, or the sector's own), by the
-    //  same resolve() as the unit itself.
+    //  An inline unit of the root writes `thermo <name>;` against the case
+    //  system (a folder unit was resolved by flattenNode against its node's).
+    for (const auto& u : units)
+        if (propertyVariants::selectsByName(u))
+            flowsheetVariants::resolve(u, authoredV2_, u->lookupWordOrDefault("name", "?"));
+
+    //  A SUB-BLOCK of a unit's operation that selects a variant (a column's
+    //  decanter: VariantSelection.H, subBlockSelectors).  Asked of the unit's
+    //  CLASS first: a sub-block no unit reads a package for is refused by name
+    //  before anything is resolved or built (UnitOperation::acceptsCompanion).
+    //  Then the name resolves against the unit's NODE dictionary (the case
+    //  system, or the sector's own), by the same resolve() as the unit itself.
+    companions_.clear();
     for (const auto& u : units)
         for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
         {
+            const std::string uname = u->lookupWordOrDefault("name", "?");
+            const std::string utype = u->lookupWordOrDefault("type", "");
+            if (!UnitOperation::New(utype)->acceptsCompanion(bname))
+                throw std::runtime_error(UnitOperation::companionRefusal(utype, uname, bname));
+            if (!db_)
+                throw std::runtime_error("unit '" + uname + "', `" + bname + " { thermo ...; }`: this"
+                    " flowsheet holds no property database, so the variant's package cannot be built;"
+                    " the sub-block would silently run on the unit's own package.");
             DictPtr sys = authoredV2_;
             if (u->found("propertyContextBase"))
             {
-                std::string dir = u->lookupWord("propertyContextBase");
-                const auto sfx = dir.rfind("/constant");
-                if (sfx != std::string::npos && sfx + 9 == dir.size()) dir = dir.substr(0, sfx);
-                sys = flowsheetVariants::nodeSystem(dir, authoredV2_);
+                const std::string pcb = u->lookupWord("propertyContextBase");
+                sys = flowsheetVariants::nodeSystem(
+                    flowsheetVariants::nodeDirOf(pcb).value_or(pcb), authoredV2_);
             }
-            const std::string who = "unit '" + u->lookupWordOrDefault("name", "?") + "', `" + bname + " { }`";
-            propertyVariants::refuseInlineFragment(b, who);     // C402, the unit's own refusal
-            flowsheetVariants::resolve(b, sys, u->lookupWordOrDefault("name", "?") + "." + bname);
+            propertyVariants::refuseInlineFragment(b, "unit '" + uname + "', `" + bname + " { }`");   // C402
+            flowsheetVariants::resolve(b, sys, uname + "." + bname);
         }
 
     //  Which units use each sector dictionary (no world of their own): the
@@ -5703,6 +5735,7 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
 
     //  Who selects which variant -- the view names them all.
     variantSelectors_.clear();
+    unitSelectedVariants_.clear();
     std::vector<DictPtr> selecting;
     for (const auto& u : units)
     {
@@ -5715,11 +5748,13 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         if (!named) continue;
         variantSelectors_[th->lookupWord(propertyVariants::selectedKey())]
             .push_back("unit '" + u->lookupWordOrDefault("name", "?") + "'");
+        unitSelectedVariants_.insert(th->lookupWord(propertyVariants::selectedKey()));
         selecting.push_back(u);
     }
     //  A SUB-BLOCK ON ITS OWN VARIANT: counted among the variant's selectors
     //  here, built below by the same thermoFor.
-    std::vector<std::pair<std::string, DictPtr>> subSelecting;    // "<unit>.<sub-block>", the block
+    struct SubSelecting { std::string unit, block; DictPtr holder; };
+    std::vector<SubSelecting> subSelecting;
     for (const auto& u : units)
         for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
         {
@@ -5732,7 +5767,7 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
             holder->insert("thermo", EntryValue(th));
             if (u->found("propertyContextBase"))
                 holder->insert("propertyContextBase", u->entryValue("propertyContextBase"));
-            subSelecting.emplace_back(uname + "." + bname, holder);
+            subSelecting.push_back({ uname, bname, holder });
         }
     //  EVERY VARIANT THE RUN USES IS RESOLVED COMPLETE BEFORE ANY CALCULATION
     //  (ruling point 1): each selecting unit's package is built now, by the
@@ -5760,9 +5795,13 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         else
             printFragmentView(uname, th, authoredV2_, pkg, "constant");
     }
-    for (const auto& [key, holder] : subSelecting)
-        companionPackages::declare(key, thermoFor(key, holder, global),
-            holder->subDict("thermo")->lookupWord(propertyVariants::selectedKey()));
+    //  The sub-blocks' packages: built by the same thermoFor (cached in
+    //  unitThermo_ for the run under "<unit>.<sub-block>") and kept per unit;
+    //  runUnit hands them to the unit instance of each pass (setCompanion).
+    for (const auto& s : subSelecting)
+        companions_[s.unit].push_back({ s.block,
+            &thermoFor(s.unit + "." + s.block, s.holder, global),
+            s.holder->subDict("thermo")->lookupWord(propertyVariants::selectedKey()) });
 }
 
 void Flowsheet::printFragmentView(const std::string& uname, const DictPtr& fragment,
@@ -5786,6 +5825,8 @@ void Flowsheet::printFragmentView(const std::string& uname, const DictPtr& fragm
     c.variant  = vname.empty() ? "inline thermo{} of unit '" + uname + "'"
                                : "variants." + vname + " (" + file + ")";
     c.fragment = fragment;
+    //  A variant only parts of units selected prices no stream: no boundary.
+    c.partOfUnitOnly = !vname.empty() && unitSelectedVariants_.count(vname) == 0;
     //  A SECTOR BASE that `inherits` its parent (review row SA-02): a block
     //  the sector file does not declare came from the parent, and the view
     //  says so -- the same reading printContextView gives the sector itself.

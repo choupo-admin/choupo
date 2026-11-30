@@ -204,6 +204,37 @@ public:
     //  a declared interior wins over it); a unit that ignores it is unchanged.
     void setPreviousPassProfile(UnitProfile p) { previousPassProfile_ = std::move(p); }
 
+    //  A PART OF THE UNIT ON ITS OWN PROPERTY VARIANT (the ONE door).  A
+    //  sub-block of the unit's `operation {}` that writes `thermo <variant>;`
+    //  (a column's `condenser { type decanter; thermo <variant>; }`) is
+    //  resolved and built by the flowsheet, by the builder of a unit's own
+    //  variant, and handed over here BEFORE solve(), under the sub-block's
+    //  name.  The package is the flowsheet's and outlives the unit (a unit
+    //  is rebuilt on every pass and keeps nothing); solve()'s `thermo`
+    //  stays the package the unit's streams are priced on.
+    //
+    //  A unit names the sub-blocks it reads a package for in
+    //  acceptsCompanion (default: none), so a sub-block nobody reads is
+    //  REFUSED BY NAME (companionRefusal, the one sentence) and no package is
+    //  built for it: the flowsheet asks before building, setCompanion again
+    //  at the hand-over.
+    struct Companion
+    {
+        const ThermoPackage* package = nullptr;
+        std::string          variant;      // the variant's name, for the run's announcement
+    };
+    virtual bool acceptsCompanion(const std::string& /*block*/) const { return false; }
+    static std::string companionRefusal(const std::string& type, const std::string& unit,
+                                        const std::string& block);
+    void setCompanion(const std::string& block, const ThermoPackage& package,
+                      const std::string& variant, const std::string& unit);
+    //  Null when the case declared none for that sub-block.
+    const Companion* companion(const std::string& block) const
+    {
+        auto it = companions_.find(block);
+        return it == companions_.end() ? nullptr : &it->second;
+    }
+
     //  THE UNIT'S JACOBIAN-AUDIT LEDGER FOR THIS RUN, held by the flowsheet
     //  for the same reason (a unit is rebuilt on every pass and keeps
     //  nothing): a Newton that audits a declared structure or an analytic
@@ -308,6 +339,7 @@ private:
     std::vector<scalar>                    residuals_;
     std::map<std::string, UnitProfile>     declaredInterior_;
     std::optional<UnitProfile>             previousPassProfile_;
+    std::map<std::string, Companion>       companions_;
     std::shared_ptr<solver::JacobianAuditLedger> jacobianAuditLedger_;
     static std::map<std::string, Factory>& registry();
 };

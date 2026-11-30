@@ -48,10 +48,10 @@ Description
 #include "core/Dictionary.H"
 #include "thermo/PropertyContext.H"
 #include "thermo/PropertyVariants.H"
-#include "thermo/CompanionPackages.H"
 
 #include <filesystem>
 #include <map>
+#include <optional>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -94,6 +94,20 @@ inline bool isRootContext(const std::string& constantDir, const DictPtr& rootSys
     return rootSystem && !rootSystem->sourceName().empty()
         && std::filesystem::equivalent(constantDir + "/thermoPhysPropDict",
                                        rootSystem->sourceName(), ec);
+}
+
+//  THE NODE FOLDER OF A PROPERTY-CONTEXT BASE: "<dir>/constant" -> "<dir>".
+//  Empty optional when the base is not a `/constant` folder (the root's
+//  "constant" has no node folder: its pairs resolve from the case).  The
+//  one reading of that suffix, for thermoFor's pair base and the sub-block
+//  resolve alike.
+inline std::optional<std::string> nodeDirOf(const std::string& constantDir)
+{
+    static const std::string tail = "/constant";
+    if (constantDir.size() >= tail.size()
+        && constantDir.compare(constantDir.size() - tail.size(), tail.size(), tail) == 0)
+        return constantDir.substr(0, constantDir.size() - tail.size());
+    return std::nullopt;
 }
 
 //  The system a unit whose folder is `memberDir` (no trailing slash; "" for
@@ -145,22 +159,22 @@ inline void resolve(const DictPtr& u, const DictPtr& system, const std::string& 
 //  column's `condenser { type decanter; thermo <name>; }` is the first).  The
 //  same word, resolved by the same resolve() against the same node
 //  dictionary and built by the same thermoFor as the unit's own; the unit
-//  finds the package under "<unit>.<sub-block>" (thermo/CompanionPackages.H).
-//  Walked through keys(), so nothing is noted as read.
+//  receives the package through UnitOperation::setCompanion, the one door.
+//  Walked through childDictsUnnoted(), so NOTHING is noted as read: a walk
+//  that consulted each key of `operation {}` would erase the unread-key
+//  audit's subject (a misspelt key would run silently again).
 inline std::vector<std::pair<std::string, DictPtr>> subBlockSelectors(const DictPtr& u)
 {
     std::vector<std::pair<std::string, DictPtr>> out;
     if (!u) return out;
     DictPtr op;
-    for (const auto& k : u->keys())
-        if (k == "operation" && std::holds_alternative<DictPtr>(u->entryValue(k)))
-            op = std::get<DictPtr>(u->entryValue(k));
+    for (const auto& [path, d] : u->childDictsUnnoted())
+        if (path == "operation") op = d;
     if (!op) return out;
-    for (const auto& k : op->keys())
+    for (const auto& [path, b] : op->childDictsUnnoted())
     {
-        if (!std::holds_alternative<DictPtr>(op->entryValue(k))) continue;
-        const DictPtr b = std::get<DictPtr>(op->entryValue(k));
-        for (const auto& kk : b->keys()) if (kk == "thermo") { out.emplace_back(k, b); break; }
+        if (path.find_first_of(".[") != std::string::npos) continue;   // direct `{ }` blocks only
+        for (const auto& kk : b->keys()) if (kk == "thermo") { out.emplace_back(path, b); break; }
     }
     return out;
 }

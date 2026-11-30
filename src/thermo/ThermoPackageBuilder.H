@@ -74,19 +74,6 @@ public:
     // v2NativeFormulation() does not claim.
     static ThermoPackage buildV2(const DictPtr& v2, const Database& db,
                                  const ChemistrySystem* chem = nullptr);
-
-    // TWO PACKAGES THAT MEET (at a stream boundary, or inside one unit that
-    // holds a device on another variant) SHARE THE ENTHALPY DATUM, OR THE
-    // RUN STOPS.  Same components in the same order, and each pure component
-    // priced alike as a liquid and as a vapour at (T, P) on both (the
-    // formation surface when both have it, the sensible one otherwise).
-    // Refuses by name, `who` leading the message and `nameA` / `nameB`
-    // naming the two packages; returns the largest pure-component difference
-    // [J/mol] and, in `worst`, which component and phase showed it.
-    static scalar requireSharedEnthalpyDatum(const ThermoPackage& a, const ThermoPackage& b,
-                                             scalar T, scalar P_Pa, const std::string& who,
-                                             const std::string& nameA, const std::string& nameB,
-                                             std::string* worst = nullptr);
 };
 
 } // namespace Choupo
