@@ -3391,9 +3391,17 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                     vm << "kij pair " << rec->lookupWord("i") << "-"
                        << rec->lookupWord("j") << " is a REGRESSED record whose"
                           " verdict is `" << verdict << "`";
-                    if (val->found("heldOut") && val->subDict("heldOut")->found("aad_pct")
-                        && val->found("acceptance")
-                        && val->subDict("acceptance")->found("maxAAD"))
+                    //  `heldOut none;` / `acceptance none;` are words, not blocks.
+                    const auto blockOf = [&val](const char* k) -> DictPtr
+                    {
+                        if (!val->found(k)) return nullptr;
+                        try { return val->subDict(k); }
+                        catch (const std::exception&) { return nullptr; }
+                    };
+                    const DictPtr heldBlk = blockOf("heldOut");
+                    const DictPtr accBlk  = blockOf("acceptance");
+                    if (heldBlk && heldBlk->found("aad_pct")
+                        && accBlk && accBlk->found("maxAAD"))
                         vm << std::fixed << std::setprecision(2) << " (held-out AAD "
                            << val->subDict("heldOut")->lookupScalar("aad_pct")
                            << " % against a band of "

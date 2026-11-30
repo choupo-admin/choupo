@@ -170,7 +170,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "pcsaft-vs-nrtl", steps: [2],
-    q: "At 358.15 K and 1 atm the twin flash gives K_ethanol = 3.82 with fitted NRTL and 11.47 with predictive PC-SAFT.  What does the page do with that difference?",
+    q: "At 358.15 K and 1 atm the twin flash gives K_ethanol = 3.33 with fitted NRTL and 11.47 with predictive PC-SAFT.  What does the page do with that difference?",
     options: [
       "Hides it, because PC-SAFT is the more modern model",
       "Shows both side by side and does not call either one right: PC-SAFT’s generality (one surface for vapour, liquid and density) has a cost on a polar azeotropic pair",
@@ -178,7 +178,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "Averages the two K-values",
     ],
     correct: 1,
-    feedback: "The twin flash is shown side by side, never hidden, with V/F = 0.491 against 0.649.  Where PC-SAFT earns its keep is high pressure, density and mixtures nobody has measured, not this well-measured binary (step 2).",
+    feedback: "The twin flash is shown side by side, never hidden, with V/F = 0.446 against 0.649.  Where PC-SAFT earns its keep is high pressure, density and mixtures nobody has measured, not this well-measured binary (step 2).",
     origins: ["engine"],
   },
 ];

@@ -172,6 +172,17 @@ tie lines in ONE fit; below).  NRTL, UNIQUAC (`a_ij b_ij c_ij`) and Wilson
 `.dat` carries the keys of its own model.  The other kinds are `isotherm`
 (adsorption) and `membrane`.
 
+**Heat of mixing pins what bubble temperatures cannot — `kind T_bubble+HE`.**
+Isobaric bubble temperatures leave the NRTL `a_ij, b_ij` trading off (|corr| 0.999)
+along the direction that sets H^E; add measured excess enthalpies to the same fit:
+`{ dataset "constant/archiveExtracts/A-B-HE-<article>.dat"; role fit; }` (columns `T`, `x[A]`,
+`H_E` in J/mol; `property binaryHE.excessEnthalpy;`, written by
+`bin/choupo-thermoml extract-he <article> --block N [--tmin K --tmax K]`), and
+`residual { kind T_bubble+HE; components ( A B ); weighting uncertainty;
+excessEnthalpy { sigma 20; origin "..."; } }` (sigma in J/mol, REQUIRED, with its origin).
+Use `objective { method leastSquares; }`.  Fit-only evidence.  Witness:
+`data/curation/pairs/ethanol-water` (the NRTL record carries `fitParameters(T_bubble+HE)`).
+
 **A partially miscible pair — `kind T_bubble+LLE` (since 2026-11-05).**
 Bubble temperatures alone leave the miscibility gap free (a pair can be
 `validated` and still split the liquid wherever it likes); measured binodal

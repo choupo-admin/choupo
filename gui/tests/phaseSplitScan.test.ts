@@ -212,10 +212,10 @@ describe("the reading, against the witness's own run", () => {
     expect(block.events).toHaveLength(1);
     const e = block.events[0]!;
     expect(e.phase).toBe("ice");
-    expect(e.from).toBeCloseTo(265.15, 8);
-    expect(e.to).toBeCloseTo(264.15, 8);
+    expect(e.from).toBeCloseTo(264.15, 8);
+    expect(e.to).toBeCloseTo(263.15, 8);
     expect(eventSentence(block, e, (v) => v.toFixed(2)))
-      .toBe("ice (solid: water) appeared between T = 265.15 and 264.15");
+      .toBe("ice (solid: water) appeared between T = 264.15 and 263.15");
   });
 
   it("the liquor's composition is the CSV's where present; ice's is a gap where absent", () => {

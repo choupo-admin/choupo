@@ -34,6 +34,7 @@ Description
 
 #include "core/Advisory.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/activityCoefficient/ActivityModel.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 
 #include <algorithm>
@@ -53,6 +54,7 @@ namespace {
 
 const char* const WHO = "fitParameters(T_bubble+LLE)";
 const char* const propertyVLE = "binaryVLE.T_bubble";
+const char* const WHO_HE = "fitParameters(T_bubble+HE)";
 
 std::string propertyOf(const EvidenceDataset& ds)
 {
@@ -66,7 +68,8 @@ Cache s_cache;
 
 }  // namespace
 
-bool isMixed(const std::string& kind) { return kind == kindMixed; }
+bool isMixed(const std::string& kind) { return kind == kindMixed || kind == kindHE; }
+bool isHE(const std::string& kind) { return kind == kindHE; }
 
 bool inRows(const Rows& r, std::size_t k) { return r.active() && r.isRow(k); }
 
@@ -77,13 +80,14 @@ std::vector<EvidenceDataset> vleSets(const std::vector<EvidenceDataset>& all, bo
     for (const auto& ds : all)
     {
         const std::string p = propertyOf(ds);
-        if (p == propertyLLE) continue;
+        if (p == propertyLLE || p == propertyHE) continue;
         if (p != propertyVLE)
             throw std::runtime_error(std::string(WHO) + ": dataset '" + ds.path
                 + "' declares `property " + p + ";`.  Under `kind "
                 + kindMixed + ";` every dataset is either `" + propertyVLE
                 + "` (the bubble-temperature rows) or `" + propertyLLE
-                + "` (the tie lines); any other kind of evidence is not read"
+                + "` (the tie lines) or `" + propertyHE + "` (the excess enthalpies, kind "
+                + kindHE + "); any other kind of evidence is not read"
                   " here and is refused rather than skipped.");
         out.push_back(ds);
     }
@@ -96,6 +100,70 @@ std::vector<EvidenceDataset> lleSets(const std::vector<EvidenceDataset>& all)
     for (const auto& ds : all)
         if (propertyOf(ds) == propertyLLE) out.push_back(ds);
     return out;
+}
+
+std::vector<EvidenceDataset> heSets(const std::vector<EvidenceDataset>& all)
+{
+    std::vector<EvidenceDataset> out;
+    for (const auto& ds : all)
+        if (propertyOf(ds) == propertyHE) out.push_back(ds);
+    return out;
+}
+
+void refuseHEValidation(const EvidencePartition& part)
+{
+    if (!heSets(part.validation()).empty())
+        throw std::runtime_error(std::string(WHO_HE) + ": an excess-enthalpy dataset"
+            " is declared `role validation`.  H^E rows are FIT evidence (they"
+            " constrain the direction the bubble temperatures cannot); a held-out"
+            " H^E verdict is not built, and the engine will not skip the dataset"
+            " silently.  Declare `role fit;`.");
+}
+
+scalar readSigmaHE(const DictPtr& resDict)
+{
+    if (!resDict->found("excessEnthalpy"))
+        throw std::runtime_error(std::string(WHO_HE) + ": `residual { excessEnthalpy"
+            " { sigma <J/mol>; origin \"...\"; } }` is REQUIRED.  The H^E rows are"
+            " (H^E_model - H^E_measured)/sigma, dimensionless, added to the"
+            " bubble-temperature rows (dT/U) in one chi2; sigma is the J/mol the"
+            " author judges equivalent to one standard uncertainty of a"
+            " calorimetric heat of mixing, and the engine will not choose it.");
+    auto b = resDict->subDict("excessEnthalpy");
+    if (!b->found("sigma") || !b->found("origin") || b->lookupWord("origin").empty())
+        throw std::runtime_error(std::string(WHO_HE) + ": `residual.excessEnthalpy`"
+            " needs BOTH `sigma <J/mol>;` and a non-empty `origin \"...\";` (where"
+            " the weight came from: the measurement's stated uncertainty, a"
+            " stated engineering choice).");
+    const scalar s = b->lookupScalar("sigma");
+    if (!(s > 0.0 && s <= 1.0e4))
+        throw std::runtime_error(std::string(WHO_HE) + ": `excessEnthalpy.sigma` = "
+            + std::to_string(s) + " -- J/mol, in (0, 10000].");
+    return s;
+}
+
+void loadHE(Rows& r, const std::vector<EvidenceDataset>& sets,
+            const std::string& comp1, const std::string& label)
+{
+    if (sets.empty()) return;
+    if (comp1.empty())
+        throw std::runtime_error(std::string(WHO_HE) + ": `residual.components`"
+            " must name the pair -- the H^E mole fractions are those of the"
+            " FIRST component named.");
+    const std::vector<std::string> tNames{"T", "temperature"};
+    const std::vector<std::string> xNames{"x_" + comp1, "x[" + comp1 + "]"};
+    const std::vector<std::string> hNames{"H_E", "HE", "excessEnthalpy"};
+    for (const auto& pt : EvidencePartition::loadAll(sets, tNames, xNames, label, hNames))
+    {
+        if (!pt.hasZ())
+            throw std::runtime_error(std::string(WHO_HE) + ": an H^E dataset needs"
+                " the columns T, x[" + comp1 + "] and H_E (J/mol of mixture).");
+        if (!(pt.y > 0.0 && pt.y < 1.0))
+            throw std::runtime_error(std::string(WHO_HE) + ": an H^E row at x = "
+                + std::to_string(pt.y) + " is a pure component (H^E = 0 by"
+                  " definition) and constrains nothing: extract with --interior-only.");
+        r.he.push_back(HeRow{pt.x, pt.y, pt.z});
+    }
 }
 
 scalar readSigma(const DictPtr& resDict, bool relative)
@@ -205,6 +273,12 @@ void append(const Rows& r, sVector& xExp, sVector& tExp, sVector& pExp)
             tExp.push_back(t.T);        // the tie's temperature (the validity span reads it)
             pExp.push_back(101325.0);   // unused: the liquid-liquid flash is liquid-only
         }
+    for (const auto& h : r.he)
+    {
+        xExp.push_back(h.x);
+        tExp.push_back(h.T);
+        pExp.push_back(101325.0);       // unused: H^E is a liquid property at T, x
+    }
 }
 
 sVector head(const sVector& v, const Rows& r)
@@ -220,7 +294,8 @@ sVector withRows(sVector w, const Rows& r)
         throw std::runtime_error(std::string(WHO) + ": " + std::to_string(w.size())
             + " bubble weights for " + std::to_string(r.first)
             + " bubble rows (internal).");
-    w.insert(w.end(), r.size(), 1.0 / r.sigma);
+    w.insert(w.end(), 2 * r.ties.size(), 1.0 / r.sigma);
+    w.insert(w.end(), r.he.size(), 1.0 / r.sigmaHE);
     return w;
 }
 
@@ -280,6 +355,19 @@ scalar row(const ThermoPackage& thermo, const Rows& r, std::size_t k,
            std::size_t i1, std::size_t i2, const sVector* weights)
 {
     const std::size_t j = k - r.first;
+    if (j >= 2 * r.ties.size())
+    {
+        //  an H^E row: the model's own excess enthalpy at (T, x), J/mol of
+        //  mixture, from the SAME activity model that gives the bubble points.
+        const HeRow& h = r.he[j - 2 * r.ties.size()];
+        sVector x(thermo.n(), 0.0);
+        x[i1] = h.x;
+        x[i2] = 1.0 - h.x;
+        const scalar model = thermo.activity().excessEnthalpy(h.T, x);
+        if (!std::isfinite(model)) return penalty;
+        if (!weights) return model - h.hE;
+        return (model - h.hE) * (*weights)[k];
+    }
     const std::size_t t = j / 2;
     const bool hi = (j % 2) == 1;
     if (!hi || !s_cache.valid || s_cache.tie != t)
@@ -298,7 +386,7 @@ scalar row(const ThermoPackage& thermo, const Rows& r, std::size_t k,
 
 void requireSplitAtStart(const Rows& r, const sVector& res)
 {
-    if (!r.active()) return;
+    if (r.ties.empty()) return;
     std::size_t nBad = 0;
     for (std::size_t t = 0; t < r.ties.size(); ++t)
         if (std::fabs(res[r.first + 2 * t]) >= 9.99e2) ++nBad;
@@ -358,7 +446,28 @@ Stats statsOf(const Rows& r, const sVector& u)
     }
     s.aad = n ? sum / static_cast<scalar>(n) : 0.0;
     closeBranch(s.lean); closeBranch(s.rich);
+    //  the H^E rows (unweighted: J/mol), reported apart from the tie lines
+    scalar hs = 0.0;
+    for (std::size_t j = 0; j < r.he.size(); ++j)
+    {
+        const scalar d = std::fabs(u[r.heFirst() + j]);
+        if (d >= 9.99e2 && d == penalty) continue;
+        ++s.heN;
+        hs += d;
+        s.heMax = std::max(s.heMax, d);
+        const scalar rel = d / std::max(std::fabs(r.he[j].hE), 1.0);
+        s.heMaxRel = std::max(s.heMaxRel, rel);
+    }
+    s.heAad = s.heN ? hs / static_cast<scalar>(s.heN) : 0.0;
     return s;
+}
+
+void printHE(std::ostream& os, const Stats& s, const std::string& label)
+{
+    if (s.heN == 0) return;
+    os << "    " << label << "  (" << s.heN << " rows)   mean |dH^E| "
+       << std::fixed << std::setprecision(2) << s.heAad << " J/mol   max "
+       << s.heMax << " J/mol\n";
 }
 
 void printBranches(std::ostream& os, const Stats& s, const std::string& label)
@@ -425,6 +534,13 @@ void publish(std::map<std::string, scalar>& diag, const Rows& fit,
 {
     if (!fit.active()) return;
     const Stats s = statsOf(fit, u);
+    if (!fit.he.empty())
+    {
+        diag["he_n"]       = static_cast<scalar>(s.heN);
+        diag["he_aad_Jmol"] = s.heAad;
+        diag["he_max_Jmol"] = s.heMax;
+    }
+    if (fit.ties.empty()) return;
     diag["lle_n_ties"]            = static_cast<scalar>(s.ties);
     diag["lle_penalised_ties"]    = static_cast<scalar>(s.penalisedTies);
     diag["lle_aad_dx"]            = s.aad;
@@ -494,10 +610,31 @@ PublishedTable fitPointsTable(const ThermoPackage& thermo, const Rows& r,
     return tab;
 }
 
+PublishedTable fitPointsTableHE(const ThermoPackage& thermo, const Rows& r,
+                                std::size_t i1, std::size_t i2)
+{
+    PublishedTable tab;
+    tab.name = "fitPointsHE";
+    tab.description = "one row per measured excess enthalpy: the measurement and the"
+                      " fitted model's H^E at the same T and x (J/mol of mixture)";
+    tab.columns.push_back({ "T_K", "K" });
+    tab.columns.push_back({ "x", "-" });
+    tab.columns.push_back({ "HE_measured", "J/mol" });
+    tab.columns.push_back({ "HE_model", "J/mol" });
+    for (const auto& h : r.he)
+    {
+        sVector x(thermo.n(), 0.0);
+        x[i1] = h.x;
+        x[i2] = 1.0 - h.x;
+        tab.rows.push_back({ h.T, h.x, h.hE, thermo.activity().excessEnthalpy(h.T, x) });
+    }
+    return tab;
+}
+
 std::string recordBlock(const EvidencePartition& part, const Rows& fit,
                         const Stats& inSample, const Stats* held, scalar band)
 {
-    if (!fit.active()) return {};
+    if (fit.ties.empty()) return {};
     scalar tlo = 1e30, thi = -1e30;
     for (const auto& t : fit.ties) { tlo = std::min(tlo, t.T); thi = std::max(thi, t.T); }
     std::ostringstream os;

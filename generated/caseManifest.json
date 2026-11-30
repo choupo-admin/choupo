@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1970,
+  "cases": 1971,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -16921,6 +16921,24 @@
    ],
    "hasGolden": true
   },
+  "data/curation/pairs/ethanol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": false
+  },
   "data/curation/pairs/ethylAcetate-ethylLactate": {
    "application": "choupoProps",
    "ops": [
@@ -32710,6 +32728,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -35061,6 +35080,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -36425,6 +36445,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -37921,6 +37942,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",
@@ -38929,6 +38951,7 @@
     "data/curation/pairs/ethanol-phenol",
     "data/curation/pairs/ethanol-tetrahydrofuran",
     "data/curation/pairs/ethanol-tetrahydropyran",
+    "data/curation/pairs/ethanol-water",
     "data/curation/pairs/ethylAcetate-ethylLactate",
     "data/curation/pairs/ethylAcetate-hexamethyldisiloxane",
     "data/curation/pairs/ethylAcetate-isopentylAcetate",

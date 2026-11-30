@@ -30,10 +30,10 @@
     }
   },
   "curationTraces": {
-    "cases": 1025,
+    "cases": 1026,
     "regressionChecks": 1025,
     "byOrigin": {
-      "pairs": 849,
+      "pairs": 850,
       "components": 103,
       "batches": 6,
       "electrolytes": 67
