@@ -182,6 +182,9 @@ async function main()
             id: t.id,
             label: t.label,
             blurb: t.blurb,
+            //  What the tool assumes of its reader (C548): the catalogue
+            //  labels, filters and orders its cards by it.
+            level: t.level,
             discipline: t.discipline,
             teaches: t.teaches,
             //  WHERE THE PAGE'S NUMBERS COME FROM (DEV.md 4c C112): the
@@ -247,6 +250,10 @@ async function main()
         //  Shelf order is the registry's, carried verbatim -- the landing
         //  groups by it and must not invent its own (owner, 2026-08-30).
         disciplines: mod.METHOD_DISCIPLINES,
+        //  The levels in reading order, each with the word a card prints --
+        //  the registry's own, so no page spells "Introductory" itself.
+        levels: (mod.METHOD_LEVELS ?? []).map((k) => ({
+            id: k, label: mod.METHOD_LEVEL_LABEL?.[k] ?? k })),
         //  The four origin words, in order, with what each means -- the same
         //  home (originKinds.ts) the app's legend reads.
         origins: (mod.ORIGIN_KINDS ?? []).map((k) => ({
