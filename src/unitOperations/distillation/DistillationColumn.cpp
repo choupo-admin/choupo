@@ -5823,13 +5823,25 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             auto hL = [&](const sVector& xx, scalar TT){ return hs.hL(xx, TT); };
             //  The enthalpy of a stage's liquid: ONE liquid, or the lever-weighted enthalpy of the
             //  two (the heat of demixing is inside it) on a stage of the split set.
+            //  Each stage's liquid and vapour enthalpy is priced ONCE per residual, on first
+            //  use (stage j's enters the energy rows of j and of a neighbour): the same
+            //  calls in the same order, the repeats answered from the trial's own memory.
+            std::vector<char> hLsKnown(N, 0), hVsKnown(N, 0);
+            sVector hLsOf(N, 0.0), hVsOf(N, 0.0);
             auto hLs = [&](std::size_t j) {
+                if (hLsKnown[j]) return hLsOf[j];
                 if (sctx && sctx->in[j])
-                    return (1.0 - sctx->beta[j]) * hs.hL(sctx->xI[j], Ts[j])
-                                 + sctx->beta[j] * hs.hL(sctx->xII[j], Ts[j]);
-                return hs.hL(xs[j], Ts[j]);
+                    hLsOf[j] = (1.0 - sctx->beta[j]) * hs.hL(sctx->xI[j], Ts[j])
+                                     + sctx->beta[j] * hs.hL(sctx->xII[j], Ts[j]);
+                else
+                    hLsOf[j] = hs.hL(xs[j], Ts[j]);
+                hLsKnown[j] = 1;
+                return hLsOf[j];
             };
-            auto hV = [&](const sVector& yy, scalar TT){ return hs.hV(yy, TT); };
+            auto hVs = [&](std::size_t j) {
+                if (!hVsKnown[j]) { hVsOf[j] = hs.hV(ys[j], Ts[j]); hVsKnown[j] = 1; }
+                return hVsOf[j];
+            };
             sVector g(mU, 0.0);
             columnDecanter::Trial dtF;                       // the decanter inside the Newton
             if (decant)
@@ -5910,8 +5922,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     if (decant)       //  the reflux leaves the decanter at ITS temperature
                     {
                         g[j*mv + n+1] = energyScale * (
-                              RtF*D*hL(dtF.xReflux, decSpec.T) + Vs[1]*hV(ys[1], Ts[1])
-                            - Ls[0]*hLs(0) - Vs[0]*hV(ys[0], Ts[0]));
+                              RtF*D*hL(dtF.xReflux, decSpec.T) + Vs[1]*hVs(1)
+                            - Ls[0]*hLs(0) - Vs[0]*hVs(0));
                     }
                     else
                     {
@@ -5928,17 +5940,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                             " bubble point (total condenser) did not converge"
                             " on this MESH trial");
                     g[j*mv + n+1] = energyScale * (
-                          RtF*D*hL(yD, Treflux) + Vs[1]*hV(ys[1], Ts[1])
-                        - Ls[0]*hLs(0) - Vs[0]*hV(ys[0], Ts[0]));
+                          RtF*D*hL(yD, Treflux) + Vs[1]*hVs(1)
+                        - Ls[0]*hLs(0) - Vs[0]*hVs(0));
                     }
                 }
                 else if (j == N-1)
                     g[j*mv + n+1] = (Ls[N-1] - BfF) * balanceScale; // bottoms spec
                 else {                                             // ENERGY balance (enthalpy residual)
                     g[j*mv + n+1] = energyScale * (
-                          Ls[j-1]*hLs(j-1) + Vs[j+1]*hV(ys[j+1],Ts[j+1])
+                          Ls[j-1]*hLs(j-1) + Vs[j+1]*hVs(j+1)
                         + stageFeedEnthalpy[j]
-                        - (Ls[j]+Udraw[j])*hLs(j) - (Vs[j]+Wdraw[j])*hV(ys[j],Ts[j]));
+                        - (Ls[j]+Udraw[j])*hLs(j) - (Vs[j]+Wdraw[j])*hVs(j));
                 }
             }
             //  Rows beyond the stage blocks.

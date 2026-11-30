@@ -39,6 +39,7 @@
 #include <stdexcept>
 #include <string>
 #include <tuple>
+#include <tuple>
 #include <vector>
 
 namespace Choupo {
@@ -534,6 +535,29 @@ DensityResolution resolveDensity(const ThermoPackage& thermo, const sVector& x)
         run().first.emplace(key, r);
     }
     return run().bySerial.emplace(sk, std::move(r)).first->second;
+}
+
+std::shared_ptr<const BoundDensity> boundPureDensity(const ThermoPackage& thermo, std::size_t i)
+{
+    struct Slot { unsigned generation = 0; std::shared_ptr<const BoundDensity> bound; };
+    using SlotKey = std::tuple<const ThermoPackage*, unsigned long long, std::size_t>;
+    thread_local std::map<SlotKey, Slot> slots;
+
+    const unsigned g = PropertySourceLog::instance().generation();
+    const SlotKey key{ &thermo, thermo.serial(), i };
+    const auto it = slots.find(key);
+    if (it != slots.end() && it->second.generation == g) return it->second.bound;
+
+    sVector e(thermo.n(), 0.0);
+    if (i < e.size()) e[i] = 1.0;
+    auto b = std::make_shared<BoundDensity>();
+    b->resolution = resolveDensity(thermo, e);
+    b->method     = build(b->resolution, thermo);
+    if (slots.size() > 4096) slots.clear();          // packages long dead (an outer driver's passes)
+    Slot& s = slots[key];
+    s.generation = g;
+    s.bound      = b;
+    return b;
 }
 
 //  THE PRESSURE ABOVE WHICH A METHOD THAT TAKES NONE IS ANNOUNCED [Pa].  A
