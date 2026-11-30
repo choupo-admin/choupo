@@ -215,6 +215,13 @@ report  { file optimization_history.csv; }
   unconstrained: give it a penalty term in the objective, or switch to sqp
   or mads).
 
+### Optimisation and the recycle tear (C561)
+
+Every `type optimization` run (any method) solves with `recycleTol` 1e-10, or
+`optimisationRecycleTol` from system/solverDict, when that is tighter than the case's `recycleTol`; announced once
+(`optimisation: recycle tear tolerance ...`). Reason: process05's FD gradient error 2.4e-2 at 1e-5, 1.2e-4 at 1e-10.
+Sweeps and plain solves are unchanged.
+
 ### `method sqp;` — `options { fdMode forward|central|auto; }` (C496)
 
 `fdMode forward` (default, step `fdStep`, n+1 runs per iteration) and `central` are as before.
