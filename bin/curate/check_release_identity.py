@@ -53,6 +53,12 @@ WHAT THIS CHECKS.
   (g) A PUBLISHED ARTEFACT THAT NAMES A RELEASE NAMES THE CURRENT ONE, so a
       hand-maintained file served live (generated/modelsCatalogue.json) cannot
       go on announcing the previous release invisibly.
+  (i) NO BARE FIGURE IN THE LANDING'S REFERENCE AND TEACH CARDS (C567), and
+      every value bin/curate/site_numbers.py computes has its data-ref hook.
+      Defect caught: the card that said the column14 minor keys miss "44 %
+      low and 54 % high" (pinned rows give 96 % / 38 %) and the Teach card
+      that said 5.35 K where the golden says 5.50 K -- hand copies of a
+      golden that nobody recomputed.  The same sources feed bin/buildSite.
   (h) A PATCH GETS NO ARTEFACT.  vYYMM.N is a packaging fix to a release, so
       an artefact named v2608.1.json would sort last, become "the newest
       release" for (c) and (g), and rewrite every site literal to a version
@@ -297,6 +303,24 @@ def main() -> int:
                     "the site repo -- so a link to it is a promise this repo "
                     "cannot keep.  Upload the copy, add the line, then link it.")
 
+    sn = importlib.util.spec_from_file_location(
+        "site_numbers", ROOT / "bin" / "curate" / "site_numbers.py")
+    site_numbers = importlib.util.module_from_spec(sn)
+    sn.loader.exec_module(site_numbers)
+    sn_src = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    sn_bad = site_numbers.check(sn_src)
+    if sn_bad:
+        fail.append("site/index.html: bare figures %s in the reference or Teach "
+                    "cards; each must be a data-ref hook filled from a case's "
+                    "`expected` (bin/curate/site_numbers.py)" % sn_bad)
+    try:
+        sn_missing = sorted(set(site_numbers.values())
+                            - set(re.findall(r'data-ref="(\w+)"', sn_src)))
+    except Exception as ex:
+        sn_missing = ["cannot compute: %r" % ex]
+    if sn_missing:
+        fail.append("site/index.html lacks data-ref hooks for %s" % sn_missing)
+
     if fail:
         print("check_release_identity: FAILED")
         for f in fail:
@@ -316,7 +340,7 @@ def main() -> int:
         "name the newest one.  Every "
         f"frozen-app link is declared in {FROZEN_APPS} "
         f"({len(declared) or 'none'} declared), so a link to an archive that "
-        "was never uploaded is refused by name.  NOT CHECKED, said plainly: "
+        "was never uploaded is refused by name.  The reference and Teach cards carry no bare figure (every one is a data-ref hook).  NOT CHECKED, said plainly: "
         "the PRODUCTION HOST (this gate reads repo sources; choupo.org may "
         "differ) -- and that is exactly what the declaration cannot prove "
         "either: it records that somebody SAYS the copy was uploaded, not "

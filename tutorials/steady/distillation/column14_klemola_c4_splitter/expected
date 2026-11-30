@@ -64,8 +64,8 @@ stream  bottoms                nButane          0.979722         1e-2     anchor
 #  self-recorded row, so drifting is caught and nothing is laundered:
 #
 #      quantity (mole fraction)    measured (Table 2)  model        verdict
-#      distillate n-butane         0.001966  (0.2 wt%)  0.001098    LOW  by 44 %
-#      bottoms    i-butane         0.002996  (0.3 wt%)  0.004625    HIGH by 54 %
+#      distillate n-butane         0.001966  (0.2 wt%)  0.0000813   LOW  by 96 %
+#      bottoms    i-butane         0.002996  (0.3 wt%)  0.004122    HIGH by 38 %
 #
 #  Rounding band (+/-0.05 wt %) would be 0.001475-0.002456 and 0.002498-0.003494:
 #  both model values lie OUTSIDE it.  Physical reading, none of it tuned:

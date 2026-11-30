@@ -209,8 +209,14 @@ python3 "$root/bin/curate/line_count.py" --json > "$dist/lineCount.json" 2>/dev/
 #  filled from the three artefacts below, and each such element sits inside a
 #  <!--GEN:BEGIN--> ... <!--GEN:END--> block.  A build that cannot count
 #  removes every such block, so the page never shows a placeholder.
+#  The snapshot the counts describe: the commit and its date, read from git
+#  when the site is built (C567).  Unreadable git removes the block, never a
+#  placeholder.
+site_commit=$(git -C "$root" rev-parse --short=10 HEAD 2>/dev/null || true)
+site_commit_date=$(git -C "$root" log -1 --format=%cs HEAD 2>/dev/null || true)
+export site_commit site_commit_date
 python3 - "$dist/index.html" "$dist/lineCount.json" "$root/generated/releaseInventory.json" "$root/generated/methodTools.json" <<'PY'
-import json, re, sys
+import json, os, re, sys
 page, lc_path, inv_path, tools_path = sys.argv[1:5]
 src = open(page, encoding="utf-8").read()
 try:
@@ -224,6 +230,8 @@ try:
         "engineCpp": "{:,}".format(round(lc["buckets"]["engineCpp"]["lines"], -3)),
         #  The line the counts were taken on, by its own name.
         "line": inv["line"],
+        "commit": os.environ["site_commit"] or (_ for _ in ()).throw(KeyError("no git commit")),
+        "builtOn": os.environ["site_commit_date"] or (_ for _ in ()).throw(KeyError("no commit date")),
         "eduTools": "{:,}".format(tools["liveTools"]),
         "runnableCases": "{:,}".format(inv["tutorials"]["runnableCases"]),
         "unitOperations": "{:,}".format(inv["engine"]["unitOperations"]),
@@ -244,6 +252,12 @@ for k, v in vals.items():
 open(page, "w", encoding="utf-8").write(src)
 print("generated counts: " + ", ".join("%s %s" % kv for kv in vals.items()))
 PY
+#  THE OUTSIDE-REFERENCE AND TEACH FIGURES (C567): every number in those cards
+#  is a data-ref hook filled from the named case's `expected` file by
+#  bin/curate/site_numbers.py, which REFUSES the build on a missing row, a hook
+#  with no value or a value with no hook.  check_site_numbers is its gate.
+python3 "$root/bin/curate/site_numbers.py" fill "$dist/index.html" \
+    || { echo "[buildSite] ERROR: the reference and Teach figures could not be read from their cases" >&2; exit 1; }
 #  THE ACETONE PLANT'S FIGURES (DEV.md 4c C537), by the same rule: read from
 #  the case's own files when the site is built, never typed.  Choupo's numbers
 #  are rows of tutorials/plant/acetonePlant/expected -- the golden file the
