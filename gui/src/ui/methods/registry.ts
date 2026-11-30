@@ -1015,7 +1015,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  fit made OUTSIDE the engine by the architect, recorded with its sources,
   //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
   {
-    id: "fitted-model-limits", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
+    id: "fitted-model-limits", level: "core", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
     label: "What a fitted model knows, and where it stops",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
@@ -1638,7 +1638,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
   //  bin/curate/c560_feed_stage_table.py.
   {
-    id: "feed-stage", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
+    id: "feed-stage", level: "core", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
     label: "Where to feed (feed stage)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
@@ -1657,7 +1657,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
   //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
   {
-    id: "column-network", blurb: "Several columns and a recycle, designed from the products inwards.",
+    id: "column-network", level: "advanced", blurb: "Several columns and a recycle, designed from the products inwards.",
     label: "A network of columns",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
@@ -3193,7 +3193,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  isotherms, the cubic's own saturation pressure, the pseudo-root advisory),
   //  written by bin/curate/c547_two_roots_table.py.
   {
-    id: "two-roots", blurb: "See why a cubic gives two roots, and which the engine takes.",
+    id: "two-roots", level: "core", blurb: "See why a cubic gives two roots, and which the engine takes.",
     label: "Why does a fluid have two roots? The loop, the spinodals, equal areas",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
