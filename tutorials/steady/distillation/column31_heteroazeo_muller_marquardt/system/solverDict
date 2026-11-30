@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column31_heteroazeo_muller_marquardt -- the reflux loop is a declared tear.
+  The overhead is condensed, decanted and returned; `recycle` (what goes back
+  to tray 1 at 323.15 K) is the tear, closed by Wegstein.
+\*---------------------------------------------------------------------------*/
+
+tearStreams    ( recycle );
+recycleSolver  Wegstein;
+recycleTol     1e-6;
+recycleMaxIter 300;

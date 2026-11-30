@@ -1,0 +1,8 @@
+componentMolarFlows
+{
+    water           36 kmol/h;
+    ethyleneGlycol  0.0036 kmol/h;
+}
+
+T               373.0 K;
+P               120000 Pa;

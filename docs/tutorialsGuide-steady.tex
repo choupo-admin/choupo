@@ -677,7 +677,7 @@ Basis (per kg water): 55.5 water, 3.0 KCl (below the 5 C saturation \textasciiti
 \goldrow{kpi}{cryst1}{c\_sat}{0.0034013435}
 \goldrow{kpi}{cryst1}{cakeLiquidFlow}{2.54671494088e-05}
 \goldrow{kpi}{cryst1}{cakeMoisture}{0.1}
-\goldmore{80}
+\goldmore{76}
 \end{tutgolden}
 
 \clearpage
@@ -867,7 +867,7 @@ WHAT IS NOT LUYBEN'S, and why each choice is the honest one:
 
 UNIQUAC vs UNIFAC. He runs UNIQUAC; Choupo ships no fitted pair for any of these binaries and inventing one would convert unsourced into falsely sourced. Predictive UNIFAC is what is available, and acetone04 measured what it costs on the binary that decides this column.
 
-The whole-column Newton (`model simultaneous`, constant molar overflow). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
+The rigorous MESH (`model simultaneous`). Wang-Henke is the corpus default and is documented as unstable through an azeotrope, which is precisely the feature under test here. Choosing the method that CAN resolve the feature is not tuning; choosing the one that cannot would have hidden it.
 
 Isopropanol's liquid heat capacity is Rowlinson-Bondi off the same Joback fragmentation as the rest of its record. Its measured accuracy on hydrogen-bonding molecules is 30-70 \%, stated in the record itself. It is 5 mol \% of the feed and it moves the DUTIES, not the split.
 
@@ -895,7 +895,7 @@ IT WAS RUN THE OTHER WAY FIRST, and the run is the reason this paragraph exists 
 \goldrow{kpi}{C1}{nFeeds}{1}
 \goldrow{kpi}{C1}{nSideDraws}{0}
 \goldrow{kpi}{C1}{nStages}{66}
-\goldmore{31}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -942,7 +942,7 @@ THE DISTILLATE RATE IS HIS, 5.88 kmol/h, and that matters here in a way it did n
 \goldrow{kpi}{C2}{nFeeds}{1}
 \goldrow{kpi}{C2}{nSideDraws}{0}
 \goldrow{kpi}{C2}{nStages}{19}
-\goldmore{31}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -991,7 +991,7 @@ WHAT THE MEASURED ALPHA ADDS (README.md, and the gate check\_olefin\_vle). Laura
 \goldrow{stream}{feed2}{T}{316}
 \goldrow{kpi}{fug}{B}{0.00843111111111}
 \goldrow{kpi}{fug}{D}{0.0193466666667}
-\goldmore{44}
+\goldmore{40}
 \end{tutgolden}
 
 \clearpage
@@ -1040,7 +1040,7 @@ THREE UNITS ON THREE IDENTICAL FEEDS (c3splitter01 has two): `fug` (the shortcut
 \goldrow{stream}{distillate3}{T}{314.412042559}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{316}
-\goldmore{79}
+\goldmore{71}
 \end{tutgolden}
 
 \clearpage
@@ -1076,7 +1076,7 @@ Benzene/toluene distillation --- classical textbook problem with Raoult, no azeo
 \goldrow{utility}{column01}{cooling.coolingWater.eur\_h}{1.89373347634}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{bottoms}{T}{381.514100345}
-\goldmore{26}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -1113,7 +1113,7 @@ Expected (identical to column01): T\_top $\approx$ 354.2 K, T\_bottom $\approx$ 
 \goldrow{kpi}{column01}{x\_D\_LK}{0.981263713884}
 \goldrow{utility}{column01}{heating.steamLP.duty\_kW}{1324.3366386}
 \goldrow{utility}{column01}{heating.steamLP.T}{382.894390544}
-\goldmore{27}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -1128,7 +1128,7 @@ Expected (identical to column01): T\_top $\approx$ 354.2 K, T\_bottom $\approx$ 
 \end{tutscheme}
 \tutwhat{Azeotropic distillation (ethanol/water, NRTL) by the rigorous simultaneous MESH method}
 \begin{tutnarrative}
-Ethanol/water (NRTL) distillation by the SIMULTANEOUS (whole-column Newton, constant molar overflow) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
+Ethanol/water (NRTL) distillation by the rigorous SIMULTANEOUS (MESH Newton) method. This is the payoff of the v0.48 solver: ethanol/water forms an azeotrope at x\_eth \textasciitilde{} 0.894 (1 atm), and the sequential bubble-point (Wang-Henke) is unstable here -- on this very case it does NOT converge (200 outer iters). The MESH Newton converges in \textasciitilde{}5 iterations to a PHYSICAL distillate (x\_eth \textasciitilde{} 0.80, below the azeotrope).
 
 Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, a SATURATED LIQUID -- said once, by the stream: `phase liquid;` at the feed's own bubble point under this case's NRTL, 354.42 K (the engine's bubbleT on this stream gives 354.4248 K; rounded DOWN so the feed's own equilibrium agrees with the pin). Until 2026-10-05 the stream said T = 363 K and the column said `feedQuality 1.0`: at 363 K this feed is a VAPOUR (V/F = 1 by the engine's own flash), so the case said two different things. The column priced a liquid, the energy report priced the vapour, and the plant boundary carried a 1149.69 kW residual -- the latent heat of the feed -- that this header used to describe as closing. The column now reads a feed by what it MEANS (DEV.md D1), so the contradiction refused, and the case was corrected to declare the saturated liquid it was designed around. A vapour feed at 363 K is NOT a drop-in alternative: with q = 0 this specification (R = 2.5, D = 25 kmol/h) leaves the stripping section without vapour, which the MESH reports as a non-positive flow. Column: 16 stages, feed at 8, R = 2.5, D = 25 kmol/h, method simultaneous.
 
@@ -1198,7 +1198,7 @@ Multiple feeds as FLOWSHEET STREAMS (`inputs ( feed feed2 )`) + a liquid side dr
 \goldrow{kpi}{radfracLite}{feedStage}{5}
 \goldrow{kpi}{radfracLite}{nFeeds}{2}
 \goldrow{kpi}{radfracLite}{nSideDraws}{1}
-\goldmore{38}
+\goldmore{34}
 \end{tutgolden}
 
 \clearpage
@@ -1238,7 +1238,7 @@ Both feeds are FLOWSHEET STREAMS (`inputs ( feed acidFeed )`) -- so the plant-bo
 \goldrow{kpi}{rdColumn}{feedStage}{20}
 \goldrow{kpi}{rdColumn}{nFeeds}{2}
 \goldrow{kpi}{rdColumn}{nSideDraws}{0}
-\goldmore{40}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -1281,7 +1281,7 @@ Expected --- close to, but NOT equal to, column02 (the gap IS the energy-balance
 \goldrow{kpi}{column06}{nFeeds}{1}
 \goldrow{kpi}{column06}{nSideDraws}{0}
 \goldrow{kpi}{column06}{nStages}{15}
-\goldmore{27}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -1316,7 +1316,7 @@ Expected --- close to, but NOT equal to, column02 (the gap IS the energy-balance
 \goldrow{kpi}{column07}{nStages}{20}
 \goldrow{kpi}{column07}{x\_B\_isopentane}{0.416635568207}
 \goldrow{kpi}{column07}{x\_B\_nButane}{0.166698760396}
-\goldmore{31}
+\goldmore{27}
 \end{tutgolden}
 
 \clearpage
@@ -1353,7 +1353,7 @@ Expected --- close to, but NOT equal to, column02 (the gap IS the energy-balance
 \goldrow{kpi}{radfrac}{T\_bottom}{450.046937595}
 \goldrow{kpi}{radfrac}{T\_top}{326.384554449}
 \goldrow{kpi}{radfrac}{feedStage}{10}
-\goldmore{42}
+\goldmore{38}
 \end{tutgolden}
 
 \clearpage
@@ -1398,7 +1398,7 @@ Read the printed table. The feed enters two-phase (370 K, 1 atm, 70 \% vapour), 
 \goldrow{kpi}{column09}{T\_top}{355.689111404}
 \goldrow{kpi}{column09}{V\_rect}{0.0416666666667}
 \goldrow{kpi}{column09}{V\_strip}{0.022298836509}
-\goldmore{101}
+\goldmore{97}
 \end{tutgolden}
 
 \clearpage
@@ -1441,7 +1441,7 @@ Note the downcomer, too: the backup reaches 253.8 mm against a 275 mm limit. Nar
 \goldrow{kpi}{column10}{T\_top}{355.689111404}
 \goldrow{kpi}{column10}{V\_rect}{0.0416666666667}
 \goldrow{kpi}{column10}{V\_strip}{0.022298836509}
-\goldmore{40}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -1478,7 +1478,7 @@ E\_MV 0.50 0.70 0.90 0.99 0.999 1.000 x\_D 0.8802 0.9179 0.9421 0.9502 0.9509 0.
 
 Nothing is switched on at E\_MV = 1; the effective K collapses to K and the case reproduces column09 to the last bit.
 
-NOTE: the efficiency is folded into an effective K, with the vapour from the tray below lagged one outer pass -- the linear solve keeps its tridiagonal shape. At convergence the lag vanishes and the Murphree relation holds exactly. The `simultaneous` and `fullMESH` models carry the same relation inside their rows (the vapour eliminated from the reboiler upwards; see column27\_murphree\_fullMESH) and give this column's answer to eight figures.
+NOTE: the efficiency is folded into an effective K, with the vapour from the tray below lagged one outer pass -- the linear solve keeps its tridiagonal shape. At convergence the lag vanishes and the Murphree relation holds exactly. The MESH `simultaneous` method REFUSES the keyword rather than quietly returning ideal stages: there the relation would have to enter the residual and Jacobian.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -1496,7 +1496,7 @@ NOTE: the efficiency is folded into an effective K, with the vapour from the tra
 \goldrow{kpi}{column11}{T\_top}{356.362521335}
 \goldrow{kpi}{column11}{V\_rect}{0.0416666666667}
 \goldrow{kpi}{column11}{V\_strip}{0.022298836509}
-\goldmore{41}
+\goldmore{37}
 \end{tutgolden}
 
 \clearpage
@@ -1560,7 +1560,7 @@ WHY THE DRAWS ARE ON ONE STAGE AND NOT TWO. Both draws come off stage 5. A liqui
 \goldrow{kpi}{recombine}{n\_in}{2}
 \goldrow{kpi}{recombine}{vf}{0.5}
 \goldrow{kpi}{restage}{F\_in}{0.00555555555556}
-\goldmore{51}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -1628,7 +1628,7 @@ WHAT THE COLUMN ACTUALLY DOES, since it is worth reading the profile. It converg
 \goldrow{kpi}{recombine}{n\_in}{2}
 \goldrow{kpi}{recombine}{vf}{0.24999999999}
 \goldrow{kpi}{restage}{F\_in}{0.000555555555556}
-\goldmore{48}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -1749,7 +1749,7 @@ TWO CAVEATS THE RUN ANNOUNCES FOR ITSELF, repeated here so they are read before 
 
 10. METHOD -- Wang-Henke, and it is not a preference
 
-On the Wang-Henke path the efficiency is folded into an effective K with the vapour from the tray below lagged one outer pass. (`model simultaneous` carries the same relation inside its rows since C538, but its Newton does not converge this 75-stage column from the default start, with or without the efficiency: measured 2026-11-29, exit 2 at E = 1 too.) So this case is Wang-Henke. It costs iterations: the corpus's other columns converge in tens of outer passes, this one in several hundred, because 74 trays of a close-boiling pair is a long cascade. maxOuterIter is raised accordingly.
+`model simultaneous` REFUSES a murphreeEfficiency other than 1: there the Murphree relation would have to enter the residual and the Jacobian, and it does not. The efficiency is implemented on the Wang-Henke path only, folded into an effective K with the vapour from the tray below lagged one outer pass, so this case is Wang-Henke because that is where the measured input is honoured. It costs iterations: the corpus's other columns converge in tens of outer passes, this one in several hundred, because 74 trays of a close-boiling pair is a long cascade. maxOuterIter is raised accordingly.
 
 11. E\_MV = 1.191 IS A MEASURED INPUT, AND IT IS ABOVE 1
 
@@ -1825,7 +1825,7 @@ That shape is worth more than a single number. At 74 trays and R = 11.4 this col
 \goldrow{kpi}{splitter}{T\_top}{319.766596166}
 \goldrow{kpi}{splitter}{V\_rect}{0.589418460081}
 \goldrow{kpi}{splitter}{V\_strip}{0.57508587994}
-\goldmore{35}
+\goldmore{31}
 \end{tutgolden}
 
 \clearpage
@@ -1896,7 +1896,7 @@ Neither case claims a duty anchor -- see column14's section 8.
 \goldrow{kpi}{splitter}{T\_top}{319.646401581}
 \goldrow{kpi}{splitter}{V\_rect}{0.589523689828}
 \goldrow{kpi}{splitter}{V\_strip}{0.575191109688}
-\goldmore{28}
+\goldmore{24}
 \end{tutgolden}
 
 \clearpage
@@ -1951,7 +1951,7 @@ WHAT THE STUDENT SHOULD DO WITH IT. Run the case and read the `iterations` KPI; 
 \goldrow{kpi}{column16}{Q\_reboiler\_kW}{679.407969833}
 \goldrow{kpi}{column16}{R}{2}
 \goldrow{kpi}{column16}{T\_bottom}{381.514100298}
-\goldmore{26}
+\goldmore{22}
 \end{tutgolden}
 
 \clearpage
@@ -1992,7 +1992,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.0926919}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407968963}
 \goldrow{kpi}{column17}{R}{2}
-\goldmore{201}
+\goldmore{197}
 \end{tutgolden}
 
 \clearpage
@@ -2035,7 +2035,7 @@ THE STAGE COUNT. `nStages` counts EQUILIBRIUM stages, top to bottom, the reboile
 \goldrow{kpi}{column18}{Q\_reboiler\_kW}{691.095871981}
 \goldrow{kpi}{column18}{R}{2}
 \goldrow{kpi}{column18}{T\_bottom}{381.514100345}
-\goldmore{25}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -2081,7 +2081,7 @@ THE EQUILIBRIUM CONSTANT is the case's own record, written (constant K\_a(T) fro
 \goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7762.31708497}
 \goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7762.31708497}
 \goldrow{kpi}{mtbeColumn}{R}{4.96355299883}
-\goldmore{33}
+\goldmore{29}
 \end{tutgolden}
 
 \clearpage
@@ -2099,43 +2099,42 @@ THE EQUILIBRIUM CONSTANT is the case's own record, written (constant K\_a(T) fro
 \begin{tutnarrative}
 column19's problem with a RATE-LIMITED reaction: methanol + isobutene $\rightleftharpoons$ MTBE on an acid ion-exchange resin.
 
-THE PROBLEM is column19's, unchanged: 15 equilibrium stages, stage 1 the PARTIAL condenser, stage 15 the reboiler, P = 7 bar, reactive stages 6 to 10, both feeds on stage 10, bottoms rate 240 kmol/h and boil-up ratio 5, SRK vapour, the same isobutene overlay. The liquid is modified UNIFAC (Dortmund) where column19's is the original UNIFAC, which invents a liquid-liquid gap on this column's stages 10-14 (constant/thermoPhysPropDict has the numbers). What changes besides is the reaction: where column19 closes an equilibrium quotient on each reactive stage, here the extent of a stage is COMPUTED from a rate law and the catalyst it holds, xi\_j = r(T\_j, a\_j) m\_cat,j, with no extent unknown and still NO heat-of-reaction term (the energy rows price on the elements datum, which already holds it).
+THE PROBLEM is column19's, unchanged: 15 equilibrium stages, stage 1 the PARTIAL condenser, stage 15 the reboiler, P = 7 bar, reactive stages 6 to 10, both feeds on stage 10, bottoms rate 240 kmol/h and boil-up ratio 5, UNIFAC liquid, SRK vapour, the same isobutene overlay. What changes is the reaction: where column19 closes an equilibrium quotient on each reactive stage, here the extent of a stage is COMPUTED from a rate law and the catalyst it holds, xi\_j = r(T\_j, a\_j) m\_cat,j, with no extent unknown and still NO heat-of-reaction term (the energy rows price on the elements datum, which already holds it).
 
 THE LAW is Rehfinger \& Hoffmann, Chem. Eng. Sci. 45 (1990) 1605-1617, doi 10.1016/0009-2509(90)80013-5, Amberlyst 15 (their Eq. 12):
 
 r = k ( a\_IB / a\_MeOH - a\_MTBE / (K\_a a\_MeOH\textasciicircum{}2) )
 
-in liquid-phase ACTIVITIES, r per acid equivalent. k(T) is their Eq. 15 (k(90 C) = 243.8 mmol/(s eq), E = 92.4 kJ/mol, Table 4), K\_a(T) their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4, the value the three-parameter fit returned, so that k and K\_a are the PAIR the paper fitted; Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is the better thermodynamics, and the difference is 5.8 \%). The capacity of Amberlyst 15, 4.9 meq/g, is the paper's (p. 1606). THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE MODIFIED UNIFAC (DORTMUND). The law and the activities were fitted together, so the pairing here is an approximation that is stated, not repaired.
+in liquid-phase ACTIVITIES, r per acid equivalent. k(T) is their Eq. 15 (k(90 C) = 243.8 mmol/(s eq), E = 92.4 kJ/mol, Table 4), K\_a(T) their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4, the value the three-parameter fit returned, so that k and K\_a are the PAIR the paper fitted; Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is the better thermodynamics, and the difference is 5.8 \%). The capacity of Amberlyst 15, 4.9 meq/g, is the paper's (p. 1606). THE PAPER'S ACTIVITIES ARE UNIQUAC; THIS CASE'S ARE UNIFAC. The law and the activities were fitted together, so the pairing here is an approximation that is stated, not repaired.
 
-THE CATALYST MASS (catalystMass) IS ILLUSTRATIVE: it is not any real column's loading. It is spread equally over the five reactive stages, and the conversion that follows (about 7 \% of the methanol) is a property of that choice AND of the law: the reactive stages run methanol-LEAN (x\_MeOH 0.05-0.18, below the 0.3 the law was measured down to), where 1/a\_MeOH is large but a\_MeOH itself is small. MEASURED while building the case (with the original UNIFAC liquid, not retaken): the continuation in the catalyst mass converges up to about 270 kg and stops at about 300 kg (s = 1 not reached), so this case does not claim a higher conversion than the engine reached.
+THE CATALYST MASS (catalystMass) IS ILLUSTRATIVE: it is not any real column's loading. It is spread equally over the five reactive stages, and the conversion that follows (about 9 \% of the methanol) is a property of that choice AND of the law: the reactive stages run methanol-LEAN (x\_MeOH 0.05-0.18, below the 0.3 the law was measured down to), where 1/a\_MeOH is large but a\_MeOH itself is small. MEASURED while building the case: the continuation in the catalyst mass converges up to about 270 kg and stops at about 300 kg (s = 1 not reached), so this case does not claim a higher conversion than the engine reached.
 
 WHAT THE LAW DOES NOT CARRY: the effectiveness factor (internal diffusion in the resin) -- the paper itself says the measured rates exceed the law's below x\_MeOH = 0.3, "caused by internal mass transfer". The law diverges as a\_MeOH $\to$ 0 (1/a\_MeOH, and 1/a\_MeOH\textasciicircum{}2 on the reverse leg); no floor is hidden in the engine and none is written here: a trial that drives a\_MeOH to zero is an INFEASIBLE trial (announced) and the Newton shortens its step. The run publishes a\_MeOH on every reactive stage (the `a\_methanol` profile column) so it can be read against the range the law was measured over; `validity` announces a stage below x\_MeOH = 0.3.
 
 Nothing here was read off, or fitted to, any simulator's result.
 
 \end{tutnarrative}
-\tutreadme{The liquid is modified UNIFAC (Dortmund), not column19's original UNIFAC, and the reason is a finding. With the original UNIFAC this column converged and was then refused: the stage test (Michelsen tangent-plane distance) found stage 10 at 325.22 K and 7 bar unstable as one liquid, tm = -0.0164, trial liquid 0.706 methanol, stages 10-14. That gap is the model's, not the mixture's. The original UNIFAC splits methanol + n-pentane at every temperature tried up to 365 K, and methanol + n-butane, isobutane, isobutene and 1-butene at 325 K. Measured, the methanol + n-pentane gap is already closing at 10 C (Kiser, Johnson \& Shetlar, J. Chem. Eng. Data 6 (1961) 338: pentane in the methanol-rich liquid 25.81 mol \% at 5 C and 31.25 at 10 C, the table's last row; the original UNIFAC gives 13.5 at 10 C and the Dortmund model 25.1). No methanol + C4 liquid-liquid measurement was found: that the C4 liquid at 325 K is one liquid is INFERRED from the pentane data, not read. With the Dortmund model every stage tests stable (tm = 0) and the column runs: conversion 6.9 \%, reboiler 7876 kW, condenser -5101 kW (the original UNIFAC, its stage test switched off, gave 7.0 \%, 7651 kW and -4893 kW). The numbers and what is not claimed are in constant/thermoPhysPropDict. The lesson: a stability test judges the activity model, and a group-contribution model fitted to vapour-liquid data can invent a second liquid.}
-\tutreadme{column19's problem (methanol + isobutene $\rightleftharpoons$ MTBE, Sum nu = -1; 15 stages, partial condenser, reactive stages 6-10, 7 bar, bottomsRate 240 kmol/h and boilupRatio 5, SRK vapour; the liquid model differs, see above) with the reaction closed by a rate law instead of an equilibrium quotient. On each reactive stage the extent is $\ast$computed$\ast$, xi\_j = r(T\_j, a\_j) m\_cat,j, from the law and the catalyst the stage holds; there is no extent unknown, and still no heat-of-reaction term in the stage energy rows (they price on the elements datum, which already holds it).}
+\tutreadme{column19's problem (methanol + isobutene $\rightleftharpoons$ MTBE, Sum nu = -1; 15 stages, partial condenser, reactive stages 6-10, 7 bar, bottomsRate 240 kmol/h and boilupRatio 5, UNIFAC liquid, SRK vapour) with the reaction closed by a rate law instead of an equilibrium quotient. On each reactive stage the extent is $\ast$computed$\ast$, xi\_j = r(T\_j, a\_j) m\_cat,j, from the law and the catalyst the stage holds; there is no extent unknown, and still no heat-of-reaction term in the stage energy rows (they price on the elements datum, which already holds it).}
 \tutreadme{Rehfinger \& Hoffmann, $\ast$Chem. Eng. Sci.$\ast$ 45 (1990) 1605-1617, doi 10.1016/0009-2509(90)80013-5, Amberlyst 15:}
 \tutreadme{in liquid-phase activities, r per acid equivalent; k(90 C) = 243.8 mmol/(s eq) and E = 92.4 kJ/mol (Eq. 15, Table 4); K\_a(T) from their Eq. 6 with K\_a(298.15 K) = 300.5 (Table 4: the value the fit returned together with k and E, so the three are the pair the paper fitted -- Eq. 6 with 284, the value of its Fig. 9 caption, reproduces Izquierdo's Table IV and is 5.8 \% lower); acid capacity 4.9 meq/g (p. 1606). The law is written in the case with named definitions and a[<component>] = gamma\_i x\_i, the package's activity at the stage.}
-\tutreadme{$\ast$ The catalyst mass (220 kg) is illustrative, not any column's loading. $\ast$ The paper's activities are UNIQUAC; this case's are modified UNIFAC (Dortmund). The law and its activities were fitted together; the pairing here is an approximation. $\ast$ The reactive stages run methanol-lean (x\_MeOH 0.05-0.18), below the 0.3 the paper says its model under-predicts at ("measured rates are greater ... internal mass transfer"). The law has no effectiveness factor, so the rate here is a lower bound there. The run announces the excursion. $\ast$ The law diverges as a\_MeOH $\to$ 0; the engine hides no floor. A trial that reaches it is an announced infeasible trial. $\ast$ The conversion (about 7 \% of the methanol) is a property of the illustrative mass and of the methanol-lean stages. The mass continuation converges up to about 270 kg and stops near 300 kg (measured), so no higher conversion is claimed. $\ast$ Nothing here is validated against a measured MTBE column.}
+\tutreadme{$\ast$ The catalyst mass (220 kg) is illustrative, not any column's loading. $\ast$ The paper's activities are UNIQUAC; this case's are UNIFAC. The law and its activities were fitted together; the pairing here is an approximation. $\ast$ The reactive stages run methanol-lean (x\_MeOH 0.05-0.18), below the 0.3 the paper says its model under-predicts at ("measured rates are greater ... internal mass transfer"). The law has no effectiveness factor, so the rate here is a lower bound there. The run announces the excursion. $\ast$ The law diverges as a\_MeOH $\to$ 0; the engine hides no floor. A trial that reaches it is an announced infeasible trial. $\ast$ The conversion (about 9 \% of the methanol) is a property of the illustrative mass and of the methanol-lean stages. The mass continuation converges up to about 270 kg and stops near 300 kg (measured), so no higher conversion is claimed. $\ast$ Nothing here is validated against a measured MTBE column.}
 \tutreadme{Gate: bin/curate/check\_kinetic\_mesh.py (the proof is a limit: a mass-action twin on column19's own K\_a converges on column19's equilibrium as the mass grows). Design record: docs/design/a-rate-law-in-the-full-mesh.md.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0666666666667}
-\goldrow{stream}{bottoms}{T}{347.149844007}
+\goldrow{stream}{bottoms}{T}{344.33676792}
 \goldrow{stream}{c4Feed}{F}{0.156444444444}
 \goldrow{stream}{c4Feed}{T}{323.15}
-\goldrow{stream}{distillate}{F}{0.151833315355}
-\goldrow{stream}{distillate}{T}{323.423436561}
+\goldrow{stream}{distillate}{F}{0.151749640787}
+\goldrow{stream}{distillate}{T}{324.017920766}
 \goldrow{stream}{methanolFeed}{F}{0.0666666666667}
 \goldrow{stream}{methanolFeed}{T}{323.15}
 \goldrow{kpi}{mtbeColumn}{B}{0.0666666666667}
-\goldrow{kpi}{mtbeColumn}{D}{0.151833315355}
-\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-5100.91818294}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7875.98626178}
-\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7875.98626178}
-\goldrow{kpi}{mtbeColumn}{R}{1.82359142066}
-\goldmore{33}
+\goldrow{kpi}{mtbeColumn}{D}{0.151749640787}
+\goldrow{kpi}{mtbeColumn}{Q\_condenser\_kW}{-4892.59142312}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_kW}{7650.97142322}
+\goldrow{kpi}{mtbeColumn}{Q\_reboiler\_ownEnvelope\_kW}{7650.97142322}
+\goldrow{kpi}{mtbeColumn}{R}{1.75623043453}
+\goldmore{29}
 \end{tutgolden}
 
 \clearpage
@@ -2213,7 +2212,7 @@ Expected: T\_top \textasciitilde{} 383.8 K, T\_bottom \textasciitilde{} 559.7 K 
 \goldrow{kpi}{column22}{R}{3}
 \goldrow{kpi}{column22}{T\_bottom}{559.653342122}
 \goldrow{kpi}{column22}{T\_top}{383.773093822}
-\goldmore{27}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -2333,88 +2332,6 @@ WHAT IT DOES NOT CLAIM. The vapour is IDEAL at 10 bar, where the real one is not
 \end{tutgolden}
 
 \clearpage
-\tutentry{column25\_kettle\_reboiler\_boiling}{tutorials/steady/distillation/column25\_kettle\_reboiler\_boiling}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{A kettle reboiler's boiling side without surface data: Mostinski, Palen's bundle and mixture factors, the bundle critical heat flux and the vapour space}
-\begin{tutnarrative}
-column17\_exchanger\_design's column, unchanged, with its REBOILER's boiling side designed WITHOUT surface data.
-
-The flowsheet below is column17's (which is column09's) to the last key. What changes is the reboiler's `boiling \{\}` block in system/postDict. Read column17\_exchanger\_design first; this case is the next question.
-
-column17 prices the kettle's boiling film with Rohsenow, which needs the surface-fluid constant C\_sf -- laboratory data for ONE surface finish, there borrowed from another fluid on another metal. This case uses a REDUCED-PRESSURE correlation instead (Mostinski): the fluid enters through its critical pressure alone. That correlation is for ONE plain tube and a PURE fluid, and a kettle is neither, so three more things are declared and printed:
-
-the BUNDLE: Palen's convection factor F\_b and a natural-convection term, h\_b = h\_nb F\_c F\_b + h\_nc; the MIXTURE: the pool is toluene with a little benzene, and a mixture boils worse than its components -- Palen's factor F\_c on the pool's boiling range (dew point minus bubble point, computed); the CEILING of a bundle, lower than a single tube's: Zuber's critical heat flux times Palen's bundle factor phi\_b;
-
-and the kettle's SHELL is sized for the vapour to leave the liquid without carrying drops (the allowable vapour loading). Open design/column25/reboiler after a run: every one of those intermediates is a row. Theory Guide, "The kettle reboiler's boiling side".
-
-\end{tutnarrative}
-\begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.0138888888889}
-\goldrow{stream}{bottoms}{T}{381.514100302}
-\goldrow{stream}{distillate}{F}{0.0138888888889}
-\goldrow{stream}{distillate}{T}{354.247899371}
-\goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{370}
-\goldrow{kpi}{column25}{B}{0.0138888888889}
-\goldrow{kpi}{column25}{D}{0.0138888888889}
-\goldrow{kpi}{column25}{L\_rect}{0.0277777777778}
-\goldrow{kpi}{column25}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column25}{Q\_condensate\_m3\_s}{0.00403798363642}
-\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
-\goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
-\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{215}
-\end{tutgolden}
-
-\clearpage
-\tutentry{column25b\_thermosiphon\_reboiler}{tutorials/steady/distillation/column25b\_thermosiphon\_reboiler}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{A vertical thermosiphon reboiler: Chen flow boiling in the tubes, the circulation rate from the loop's pressure balance, mist-flow and critical-flux limits}
-\begin{tutnarrative}
-column25\_kettle\_reboiler\_boiling's column, unchanged, with its REBOILER designed as a VERTICAL THERMOSIPHON.
-
-The flowsheet below is column17's (which is column09's) to the last key. What changes is the reboiler's `design \{\}` block in system/postDict. Read column25\_kettle\_reboiler\_boiling first; this case is the same duty in the other common reboiler.
-
-A kettle boils a POOL around a bundle. A vertical thermosiphon boils the bottoms INSIDE vertical tubes: the two-phase mixture in the tubes is lighter than the liquid standing in the column's sump, and that difference alone drives the liquid round the loop. So three things a kettle does not have are computed and printed:
-
-the CIRCULATION: how much liquid goes round is the root of the loop's pressure balance -- the liquid leg against the two-phase static head, the acceleration and the friction in the tubes and in the two lines. The vapour fraction at the tubes' exit is a result; the SENSIBLE ZONE: the liquid enters the tubes subcooled by the static head above it, and the bottom of each tube only heats it; FLOW BOILING: Chen's coefficient, a nucleate term suppressed by the flow plus a convective term enhanced by the vapour;
-
-and two limits are held: Fair's mist-flow mass flux and Palen's critical heat flux. Open design/column25/reboiler after a run: every one of those intermediates is a row. Theory Guide, "The vertical thermosiphon reboiler".
-
-\end{tutnarrative}
-\begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.0138888888889}
-\goldrow{stream}{bottoms}{T}{381.514100302}
-\goldrow{stream}{distillate}{F}{0.0138888888889}
-\goldrow{stream}{distillate}{T}{354.247899371}
-\goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{370}
-\goldrow{kpi}{column25}{B}{0.0138888888889}
-\goldrow{kpi}{column25}{D}{0.0138888888889}
-\goldrow{kpi}{column25}{L\_rect}{0.0277777777778}
-\goldrow{kpi}{column25}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column25}{Q\_condensate\_m3\_s}{0.00403798363642}
-\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
-\goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
-\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{251}
-\end{tutgolden}
-
-\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2451,7 +2368,7 @@ THE SWEEP moves the boil-up F-factor (reboiler vapour on the tower area) and sto
 \goldrow{kpi}{column}{dP\_over\_dPflood\_max}{0.135033509668}
 \goldrow{kpi}{column}{fFactor\_bedBottom}{1.59953159298}
 \goldrow{kpi}{column}{fFactor\_bedTop}{1.61418277986}
-\goldmore{19}
+\goldmore{18}
 \end{tutgolden}
 
 \clearpage
@@ -2491,7 +2408,7 @@ THE SWEEP moves the boil-up F-factor (reboiler vapour on the tower area) and sto
 \goldrow{kpi}{column}{dP\_over\_dPflood\_max}{0.169495903012}
 \goldrow{kpi}{column}{fFactor\_bedBottom}{1.59948642468}
 \goldrow{kpi}{column}{fFactor\_bedTop}{1.71726410509}
-\goldmore{19}
+\goldmore{18}
 \end{tutgolden}
 
 \clearpage
@@ -2531,7 +2448,7 @@ THE SWEEP moves the boil-up F-factor (reboiler vapour on the tower area) and sto
 \goldrow{kpi}{column}{dP\_over\_dPflood\_max}{0.065346294954}
 \goldrow{kpi}{column}{fFactor\_bedBottom}{1.79947189691}
 \goldrow{kpi}{column}{fFactor\_bedTop}{1.80391811841}
-\goldmore{19}
+\goldmore{18}
 \end{tutgolden}
 
 \clearpage
@@ -2571,7 +2488,7 @@ THE SWEEP moves the boil-up F-factor (reboiler vapour on the tower area) and sto
 \goldrow{kpi}{column}{dP\_over\_dPflood\_max}{0.0780507750878}
 \goldrow{kpi}{column}{fFactor\_bedBottom}{1.79941588633}
 \goldrow{kpi}{column}{fFactor\_bedTop}{1.85988418788}
-\goldmore{19}
+\goldmore{18}
 \end{tutgolden}
 
 \clearpage
@@ -2607,7 +2524,7 @@ MEASURED, ESTIMATED, FITTED: as packing01\_schulz\_0p10bar's header (the corruga
 \goldrow{kpi}{column}{dP\_over\_dPflood\_max}{0.135033509668}
 \goldrow{kpi}{column}{fFactor\_bedBottom}{1.59953159298}
 \goldrow{kpi}{column}{fFactor\_bedTop}{1.61418277986}
-\goldmore{22}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -2649,7 +2566,7 @@ THE SWEEP moves the boil-up F-factor exactly as packing01\_schulz\_0p10bar does.
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.00903609355}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.646072136608}
 \goldrow{kpi}{column}{alpha\_mean}{1.24117182647}
-\goldmore{34}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -2691,7 +2608,7 @@ THE SWEEP moves the boil-up F-factor exactly as packing02\_schulz\_0p02bar does.
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.00676410922}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.698521289903}
 \goldrow{kpi}{column}{alpha\_mean}{1.29091822076}
-\goldmore{34}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -2733,7 +2650,7 @@ THE SWEEP moves the boil-up F-factor exactly as packing03\_schulz\_delft\_0p10ba
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.00856953725}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.958110523954}
 \goldrow{kpi}{column}{alpha\_mean}{1.24124161667}
-\goldmore{34}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -2775,7 +2692,7 @@ THE SWEEP moves the boil-up F-factor exactly as packing04\_schulz\_delft\_0p02ba
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.00798173718}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.880560923058}
 \goldrow{kpi}{column}{alpha\_mean}{1.29207873185}
-\goldmore{34}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -2811,7 +2728,7 @@ INPUTS: column diameter and height, the top pressure and the F-factor are chosen
 \goldrow{kpi}{column}{V\_top\_over\_V\_bottom}{1.03416915699}
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.347940824921}
 \goldrow{kpi}{column}{alpha\_mean}{1.83806261475}
-\goldmore{41}
+\goldmore{40}
 \end{tutgolden}
 
 \clearpage
@@ -2902,7 +2819,7 @@ DATA SCOPE: sealed (bin/choupo-import); records mirrored under constant/ and sha
 \goldrow{kpi}{tower}{nFeeds}{1}
 \goldrow{kpi}{tower}{nSideDraws}{0}
 \goldrow{kpi}{tower}{nStages}{8}
-\goldmore{25}
+\goldmore{24}
 \end{tutgolden}
 
 \clearpage
@@ -2950,7 +2867,7 @@ DATA SCOPE: sealed (bin/choupo-import); records mirrored under constant/ and sha
 \goldrow{kpi}{tower}{nFeeds}{1}
 \goldrow{kpi}{tower}{nSideDraws}{0}
 \goldrow{kpi}{tower}{nStages}{8}
-\goldmore{37}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -2994,7 +2911,7 @@ THE HYDRAULICS here run on the default pressure-drop route (Sinnott) and print a
 \goldrow{kpi}{column}{diameter}{1.2}
 \goldrow{kpi}{column}{diameterDesigned}{0}
 \goldrow{kpi}{column}{downcomerBackup\_max\_mm}{180.6984657}
-\goldmore{33}
+\goldmore{29}
 \end{tutgolden}
 
 \clearpage
@@ -3032,7 +2949,7 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 \goldrow{kpi}{column}{T\_top}{321.789768266}
 \goldrow{kpi}{column}{V\_boilup}{0.0168802390235}
 \goldrow{kpi}{column}{V\_top}{0.0178288853662}
-\goldmore{37}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -3070,7 +2987,7 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 \goldrow{kpi}{column}{T\_top}{321.780804421}
 \goldrow{kpi}{column}{V\_boilup}{0.0155817590986}
 \goldrow{kpi}{column}{V\_top}{0.0164582770487}
-\goldmore{37}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -3108,7 +3025,7 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 \goldrow{kpi}{column}{T\_top}{371.483093099}
 \goldrow{kpi}{column}{V\_boilup}{0.0292290357746}
 \goldrow{kpi}{column}{V\_top}{0.0307398729056}
-\goldmore{37}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -3146,7 +3063,7 @@ WHAT THE MODEL CANNOT SEE: hole area. The AIChE transfer units carry none, so th
 \goldrow{kpi}{column}{T\_top}{371.488437183}
 \goldrow{kpi}{column}{V\_boilup}{0.0265718507042}
 \goldrow{kpi}{column}{V\_top}{0.0279445945615}
-\goldmore{37}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -3184,7 +3101,7 @@ WHAT THE MODEL SEES OF THE OPEN AREA: only the approach to flood f (Perry's open
 \goldrow{kpi}{column}{T\_top}{321.669397379}
 \goldrow{kpi}{column}{V\_boilup}{0.0168802390235}
 \goldrow{kpi}{column}{V\_top}{0.0178410403683}
-\goldmore{38}
+\goldmore{34}
 \end{tutgolden}
 
 \clearpage
@@ -3222,7 +3139,7 @@ WHAT THE MODEL SEES OF THE OPEN AREA: the hole velocity (the large-bubble diamet
 \goldrow{kpi}{column}{T\_reflux}{321.908240087}
 \goldrow{kpi}{column}{T\_top}{322.054092869}
 \goldrow{kpi}{column}{V\_boilup}{0.0168802390235}
-\goldmore{40}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -3260,7 +3177,7 @@ WHAT THE MODEL SEES OF THE OPEN AREA: the hole velocity (the large-bubble diamet
 \goldrow{kpi}{column}{T\_reflux}{321.819780051}
 \goldrow{kpi}{column}{T\_top}{321.938509646}
 \goldrow{kpi}{column}{V\_boilup}{0.0155817590986}
-\goldmore{40}
+\goldmore{36}
 \end{tutgolden}
 
 \subsection{drying}
@@ -6916,141 +6833,6 @@ What to read: the energy balance by unit (both rows close) and the plant first l
 \goldmore{35}
 \end{tutgolden}
 
-\clearpage
-\tutentry{vlle06\_benzene\_water\_ll\_298}{tutorials/steady/flash/vlle06\_benzene\_water\_ll\_298}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
-  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
-  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Liquid-liquid flash of benzene + water at 298.15 K with the catalogue NRTL pair benzene-water, fitted to measured tie lines; the mutual solubility is the witness. See README.}
-\begin{tutnarrative}
-liquid-liquid flash of benzene + water at 298.15 K with the catalogue's NRTL pair benzene-water (fitted to measured tie lines, data/curation/pairs/benzene-water).
-
-WITNESS of the mutual solubility the pair was fitted to. Published measurement at 298 K (Jou \& Mather, doi 10.1021/je034033g, fit set), x\_benzene in water 4.06e-4; water in benzene x\_water 3.2e-3 (x\_benzene 0.9968). (Neely et al., 10.1021/je700449z, held out, 299 K, 4.13e-4 and 3.2e-3.) The model's split is printed by the run and pinned in `expected`.
-
-\end{tutnarrative}
-\tutreadme{Catalogue pair benzene-water (NRTL), regressed by the curation pipeline from measured tie lines (fit 10.1021/je034033g, 279-398 K; held out 10.1021/je700449z, 299-400 K); reviewStatus interim.}
-\tutreadme{At 298.15 K the flash splits a 50/50 feed: benzene in the water-rich liquid 3.81e-4 (measured 4.06e-4 and 4.13e-4), water in the benzene-rich liquid 3.00e-3 (measured 3.2e-3), both about 6 \% low. The pair's first fit, with relative rows on x\_benzene, gave 1.1e-4 of water in benzene; this case found it.}
-\begin{tutgolden}
-\goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{organicRich}{F}{0.0139253765616}
-\goldrow{stream}{organicRich}{T}{298.15}
-\goldrow{stream}{waterRich}{F}{0.0138524012161}
-\goldrow{stream}{waterRich}{T}{298.15}
-\goldrow{kpi}{decanter01}{F\_alpha}{0.0138524012161}
-\goldrow{kpi}{decanter01}{F\_beta}{0.0139253765616}
-\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
-\goldrow{kpi}{decanter01}{P}{101300}
-\goldrow{kpi}{decanter01}{T}{298.15}
-\goldrow{kpi}{decanter01}{betaFraction}{0.501313556219}
-\goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-3292.26833287}
-\goldmore{3}
-\end{tutgolden}
-
-\clearpage
-\tutentry{vlle07\_ethanol\_benzene\_water\_azeotrope}{tutorials/steady/flash/vlle07\_ethanol\_benzene\_water\_azeotrope}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
-  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(decanter01.east)+(0,-0.34)$) -- ($(decanter01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapor};
-  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {waterRich};
-  \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Three-phase flash (vapour + two liquids) of ethanol + benzene + water at 1.01325 bar from the three catalogue NRTL pairs: a prediction of the heterogeneous azeotrope, uncompared with a primary measurement. See README.}
-\begin{tutnarrative}
-the three-phase (V + two liquids) equilibrium of ethanol + benzene + water at 1.01325 bar, the heterogeneous azeotropic dehydration system of Young (1902), from the THREE catalogue pairs: ethanol-water and benzene-ethanol (bubble-temperature fits) and benzene-water (tie-line fit, data/curation/pairs/benzene-water).
-
-WHAT THE RUN SHOWS (pinned in `expected`). Feed 45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K: three phases (a water-rich liquid, a benzene-rich liquid and a vapour; their compositions and the temperature scan around the three-phase point are in the README, not repeated here). THE HETEROAZEOTROPE HERE IS A PREDICTION from LLE-fitted pairs (the archive cache holds no benzene-water VLLE or bubble series); its temperature and vapour STAND UNCOMPARED until a primary measurement is read.
-
-\end{tutnarrative}
-\tutreadme{The heteroazeotrope here is a PREDICTION from LLE-fitted pairs. The three catalogue pairs were fitted independently (ethanol-water and benzene-ethanol to bubble temperatures, benzene-water to tie lines, because the archive cache holds no benzene-water VLLE or bubble series). The model's three-phase point (339.6 K at 1.01325 bar for this feed) and its vapour (0.249 water / 0.143 ethanol / 0.608 benzene) stand UNCOMPARED until a primary measurement is read; no remembered number is cited.}
-\tutreadme{Scanning the same feed: two liquids and no vapour up to 339.0 K, three phases at 339.6 K, vapour plus one liquid at 340.2 K. At 339.6 K: water-rich liquid 0.922 / 0.072 / 0.006, benzene-rich liquid 0.030 / 0.060 / 0.909 (water / ethanol / benzene, mole fractions).}
-\begin{tutgolden}
-\goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{organicRich}{F}{0.0074133947703}
-\goldrow{stream}{organicRich}{T}{339.6}
-\goldrow{stream}{vapor}{F}{0.00927840410171}
-\goldrow{stream}{vapor}{T}{339.6}
-\goldrow{stream}{waterRich}{F}{0.0110859789058}
-\goldrow{stream}{waterRich}{T}{339.6}
-\goldrow{kpi}{decanter01}{F\_alpha}{0.0110859789058}
-\goldrow{kpi}{decanter01}{F\_beta}{0.0074133947703}
-\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
-\goldrow{kpi}{decanter01}{F\_vapor}{0.00927840410171}
-\goldrow{kpi}{decanter01}{K\_vapor\_alpha\_benzene}{69.9506894609}
-\goldrow{kpi}{decanter01}{K\_vapor\_alpha\_ethanol}{1.6658651908}
-\goldmore{20}
-\end{tutgolden}
-
-\clearpage
-\tutentry{vlle08\_ll\_local\_minimum\_witness}{tutorials/steady/flash/vlle08\_ll\_local\_minimum\_witness}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
-  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
-  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .55/.05/.40: the witness of a local Gibbs minimum that the flash used to publish at exit 0. See README.}
-\begin{tutnarrative}
-liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs. WITNESS of a local Gibbs minimum: the minimiser used to stop in one and publish it at exit 0. The run now verifies equal activities and the tangent plane of both liquids; the verified split and the old wrong one are in the README.
-
-\end{tutnarrative}
-\tutreadme{Water / ethanol / benzene, feed 55 / 5 / 40 kmol/h at 298.15 K, 1.013 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water).}
-\tutreadme{This case is refused on purpose (.expect-nonconvergence): the run exits 2 and says why.}
-\tutreadme{Six Nelder-Mead starts stopped in a local minimum of the split and the run exited 0 with it (mole fractions water / ethanol / benzene, G/RT of the split -0.1197):}
-\tutreadme{Its equal-activity Newton converged (residual 6e-16) but to a stationary point that is not an equilibrium: both liquids are TPD-unstable (tm -0.030). Only a stderr warning said so.}
-\tutreadme{After the minimisation the answer is verified: equal activities to 1e-6 in ln a, and the Michelsen tangent-plane test of each published liquid stable. When that fails the flash announces a restart, seeds the Gibbs minimisation and the equal-activity Newton from the negative-TPD trial compositions, and keeps the verified split of lowest Gibbs energy. If none verifies, the run is refused by name.}
-\tutreadme{Here the restart finds the lower two-liquid stationary split (benzene-rich .007 / .030 / .963, fraction 0.4125; water-rich .931 / .064 / .0048, G/RT -0.12236, the same as the independent code below), but its liquids are TPD-unstable too (tm -0.0131, trial .477 / .108 / .415): on this model a third liquid is favoured (three liquids, G/RT -0.12425). phaseSet LL cannot represent that, so the run says "LL flash did not reach equilibrium: ... a third liquid is favoured" and exits 2.}
-
-\clearpage
-\tutentry{vlle09\_ll\_organic\_binodal\_witness}{tutorials/steady/flash/vlle09\_ll\_organic\_binodal\_witness}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
-  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
-  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .0054/.02/.9746, just inside the organic side of the binodal (aqueous liquid 3.6e-5 of the feed): the witness that the equal-activity Newton solves for the minor liquid. See README.}
-\begin{tutnarrative}
-liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs, with the feed just inside the ORGANIC side of the binodal: the aqueous liquid is 3.6e-5 of the feed. WITNESS of the equal-activity Newton's choice of unknowns: it solves for the MINOR liquid and takes the major one from the balance. With the minor liquid eliminated instead this feed was refused ("no step reduces the residual"). Numbers and the check in the README.
-
-\end{tutnarrative}
-\tutreadme{Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water). The feed lies just inside the organic side of the binodal: almost all of it is the benzene-rich liquid.}
-\tutreadme{The stability test says the feed is unstable as one liquid (tm -4.58e-3). The split lowers G/RT by only 8.2e-8, below what the Nelder-Mead minimisation resolves (its best split is 3.0e-7 above the feed), so the flash takes the route from the incipient phase: K-values from the stability test's trial phase, Rachford-Rice, successive substitution, then the equal-activity Newton (2 iterations, residual 1e-15).}
-\tutreadme{The equal-activity Newton solves for the composition and fraction of ONE liquid and takes the other from the mass balance. The liquid taken from the balance is divided by its own fraction of the feed. When that liquid is the minor one (here 3.6e-5), a change of 1e-9 in the major liquid moves it by 3e-5, the Jacobian is nearly singular and the Newton stalls:}
-\tutreadme{The flash now always solves for the liquid with the smaller fraction (llSplit::polishEqualActivity, src/unitOperations/flash/LiquidLiquidSplit.H). The same answer comes from an independent numpy Newton on the same three pairs: minor fraction 3.592357e-5, the compositions of the table.}
-\tutreadme{The catalogue pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered as one liquid by the stability test's tolerance, which this case does not exercise.}
-\begin{tutgolden}
-\goldrow{stream}{feed}{F}{0.0277777777778}
-\goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{organicRich}{F}{0.0277767799008}
-\goldrow{stream}{organicRich}{T}{298.15}
-\goldrow{stream}{waterRich}{F}{9.9787693998e-07}
-\goldrow{stream}{waterRich}{T}{298.15}
-\goldrow{kpi}{decanter01}{F\_alpha}{9.9787693998e-07}
-\goldrow{kpi}{decanter01}{F\_beta}{0.0277767799008}
-\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
-\goldrow{kpi}{decanter01}{P}{101325}
-\goldrow{kpi}{decanter01}{T}{298.15}
-\goldrow{kpi}{decanter01}{betaFraction}{0.99996407643}
-\goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{1138.84735811}
-\goldmore{3}
-\end{tutgolden}
-
 \subsection{flowsheets}
 \grouptheory{flowsheets}
 \clearpage
@@ -7685,7 +7467,7 @@ This is the case to open in the GUI and to read the reports/ CSVs from: streamTa
 \goldrow{kpi}{column}{T\_top}{350.016119304}
 \goldrow{kpi}{column}{V\_rect}{0.000258333333333}
 \goldrow{kpi}{column}{V\_strip}{0.000353113286138}
-\goldmore{51}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -7782,7 +7564,7 @@ This is the case to open in the GUI and to read the reports/ CSVs from: streamTa
 \goldrow{kpi}{column}{T\_top}{350.016118659}
 \goldrow{kpi}{column}{V\_rect}{0.000258333333333}
 \goldrow{kpi}{column}{V\_strip}{0.000353113287848}
-\goldmore{51}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -9274,7 +9056,7 @@ The preheater is heated by the column's rejected condenser duty (\textasciitilde
 \goldrow{kpi}{column01}{R}{2}
 \goldrow{kpi}{column01}{T\_bottom}{381.514100345}
 \goldrow{kpi}{column01}{T\_top}{355.689111404}
-\goldmore{37}
+\goldmore{33}
 \end{tutgolden}
 
 \clearpage
@@ -9313,7 +9095,7 @@ The preheater (UPSTREAM of the column) is heated by the column's CONDENSER duty 
 \goldrow{kpi}{column01}{T\_bottom}{366.003309682}
 \goldrow{kpi}{column01}{T\_top}{354.386744328}
 \goldrow{kpi}{column01}{V\_rect}{0.0347222222222}
-\goldmore{35}
+\goldmore{31}
 \end{tutgolden}
 
 \clearpage
@@ -9442,7 +9224,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{207}
+\goldmore{203}
 \end{tutgolden}
 
 \clearpage
@@ -11844,7 +11626,7 @@ Benzene/toluene distillation, used by the optimisation driver. Same column as se
 \goldrow{kpi}{column01}{V\_strip}{0.0361877253979}
 \goldrow{kpi}{column01}{feedStage}{9}
 \goldrow{kpi}{column01}{nStages}{15}
-\goldmore{20}
+\goldmore{16}
 \end{tutgolden}
 
 \clearpage
@@ -12048,7 +11830,7 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{T\_top}{354.273376618}
 \goldrow{kpi}{column01}{V\_rect}{0.0541578123589}
 \goldrow{kpi}{column01}{V\_strip}{0.0347899822012}
-\goldmore{23}
+\goldmore{19}
 \end{tutgolden}
 
 \clearpage
@@ -12081,7 +11863,7 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{Q\_reboiler\_kW}{1066.38961002}
 \goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1207.01661916}
 \goldrow{kpi}{column01}{R}{2.9015625}
-\goldmore{20}
+\goldmore{16}
 \end{tutgolden}
 
 \clearpage
@@ -12242,7 +12024,7 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{T\_top}{353.562993958}
 \goldrow{kpi}{column01}{V\_rect}{0.0757330469879}
 \goldrow{kpi}{column01}{V\_strip}{0.0563652168302}
-\goldmore{23}
+\goldmore{19}
 \end{tutgolden}
 
 \clearpage
@@ -12275,7 +12057,7 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{kpi}{column01}{T\_top}{353.921741298}
 \goldrow{kpi}{column01}{V\_rect}{0.0563271604938}
 \goldrow{kpi}{column01}{V\_strip}{0.0369593303361}
-\goldmore{20}
+\goldmore{16}
 \end{tutgolden}
 
 \clearpage
@@ -12308,7 +12090,7 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{kpi}{column01}{T\_top}{353.921741298}
 \goldrow{kpi}{column01}{V\_rect}{0.0563271604938}
 \goldrow{kpi}{column01}{V\_strip}{0.0369593303361}
-\goldmore{23}
+\goldmore{19}
 \end{tutgolden}
 
 \subsection{power}

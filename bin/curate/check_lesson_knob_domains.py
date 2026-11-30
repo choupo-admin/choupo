@@ -274,10 +274,27 @@ DOMAINS = [
     (M + "ColumnDesignTool.tsx", "capitalCharge", 0.0, 1.0,
      "the yearly charge on installed cost, a capital-recovery factor: above 1/yr the equipment would pay "
      "back in under a year; the page offers 0.05 to 0.4", False),
+    (M + "FeedStageTool.tsx", "feedStage", 1.0, None,
+     "a feed stage is a stage number of at least 1, counted from the top; its upper bound is the column's "
+     "own stage count, which differs per recorded sweep, so the page ends the slider at the last interior "
+     "stage of the sweep it shows (the coded max is the largest of them)", False),
+    (M + "ColumnNetworkTool.tsx", "solventSeed", 0.0, None,
+     "a solvent circulation is a positive flow and has no upper bound by physics; the page offers 1 to 300 kmol/h, "
+     "the range of the recorded runs, and picks the nearest recorded run (C560)", False),
+    (M + "ColumnNetworkTool.tsx", "reflux1", 0.0, None,
+     "a reflux ratio is positive and has no upper bound by physics (total reflux is the limit); the page offers "
+     "0.5 to 8, the range of the recorded runs, and picks the nearest recorded run (C560)", False),
+    (M + "ColumnNetworkTool.tsx", "pressureHP", 0.0, None,
+     "a column pressure is positive; the page offers 3 to 15 bar, the range of the recorded runs, and picks the "
+     "nearest recorded run; the vapour is ideal there, which the page's limits say (C560)", False),
     (M + "FilterPressTool.tsx", "cleaning", 0.0, None,
      "a press's dead time (discharge and cleaning) is positive and has no upper physical bound; the engine refuses a "
      "negative `cleaningTime` (CakeFilter.cpp, the batchPress argument check); the box runs from 5 to 90 min, the page's own choice around the case's "
      "authored 20 min (C511)", False),
+    (M + "TwoRootsTool.tsx", "pressure", 0.0, None,
+     "the line of constant pressure the page's algebra cuts the isotherm with; positive (the page does not "
+     "offer the negative pressures of a liquid under tension); the box runs from 1 to 60 bar, the range of "
+     "the recorded engine scans (bin/curate/c547_two_roots_table.py) (C547)", False),
     (M + "HowManyPhasesTool.tsx", "feed", 0.0, 1.0,
      "a mole fraction lies in [0, 1]; the box runs from 0.02 to 0.98, the engine's interior nodes of "
      "the grid (the page's own choice: the ends x = 0 and 1 are not sampled because ln x diverges)", False),

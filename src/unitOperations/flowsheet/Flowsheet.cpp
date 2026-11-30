@@ -1419,6 +1419,30 @@ void runUnit(const DictPtr&                                          udict,
                 + " -- the unit published a state that does not exist, so the"
                 + " run is refused rather than reported as converged.");
         }
+        //  C559 S2, the OUTLET arm of the declared-phase verdict: an outlet a
+        //  producer publishes with a pinned single phase gets the question an
+        //  authored inlet gets (`declaredPhaseVerdict`).  ANNOUNCED, once per
+        //  stream and run, never refused: measured over the shipped steam
+        //  cases, six publish a chest condensate pinned liquid at the
+        //  steam's own T (on the saturation line to 4e-4 K in the settled
+        //  runs, up to 0.1 K off in an iterate), so a refusal would reject
+        //  shipped cases for rounding at the line.
+        if (!quiet && s.phasePinned && s.F > 0.0
+            && (s.vf <= 0.0 || s.vf >= 1.0))
+        {
+            static std::set<std::string> announcedOutlets;
+            const std::string key = uname + "/" + outputs[k];
+            if (announcedOutlets.insert(key).second)
+            {
+                const auto v = flashState::declaredPhaseVerdict(outputs[k],
+                    "outlet of unit '" + uname + "'", s, thermo);
+                if (v.kind != flashState::DeclaredPhaseVerdict::Kind::match)
+                    AdvisoryLog::instance().add("model", "warning",
+                        "stream '" + outputs[k] + "'",
+                        "OUTLET " + v.message + "  (Announced, not refused: "
+                        "a producer's published pin, C559 S2.)");
+            }
+        }
         if (s.P <= 0.0) s.P = P_inherit;
         s.producedBy      = uname;                       // TD-17: who, and
         s.producedInWorld = flashState::pureWorldName(thermo, s.z, s.T);  // where
@@ -3268,6 +3292,12 @@ int Flowsheet::solve(const DictPtr& dict,
                     contradicted.push_back(*why);
                     refusedGlobally.insert(nm);
                 }
+                else if (auto opp = flashState::judgeDeclaredPhase(
+                        nm, "0/" + statePathOf(nm), s, thermo))
+                {
+                    contradicted.push_back(*opp);
+                    refusedGlobally.insert(nm);
+                }
             if (!isCandidate(nm, s)) continue;
             if (auto why = flashState::undeterminedSaturationRefusal(
                     nm, "0/" + statePathOf(nm), s.T, s.P, s.z, thermo))
@@ -3305,6 +3335,9 @@ int Flowsheet::solve(const DictPtr& dict,
                     if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                             in, "0/" + statePathOf(in), s, world))
                         contradicted.push_back(*why + own);
+                    else if (auto opp = flashState::judgeDeclaredPhase(
+                            in, "0/" + statePathOf(in), s, world, own))
+                        contradicted.push_back(*opp);
                 }
                 else if (auto why = flashState::undeterminedSaturationRefusal(
                         in, "0/" + statePathOf(in), s.T, s.P, s.z, world))

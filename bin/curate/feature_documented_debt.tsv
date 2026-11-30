@@ -25,4 +25,3 @@ Report	profiles	catalogue
 Signal	prbs	catalogue
 SizeDistribution	tabular	guide+catalogue
 TransportModel	constantRejection	guide
-UnitOperation	tsaTwinBed	guide

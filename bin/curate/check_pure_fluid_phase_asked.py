@@ -607,10 +607,19 @@ def overload_source(fail: list) -> None:
             fail.append(f"(j) source: ThermoPackage::{fn}(T, P, y, phase) not found")
             continue
         b = body.group(1)
-        if ("m." + m + "(T, pureFluidStreamPressure(") not in b.replace("\n", " ").replace("  ", " ") \
-                and not re.search(m + r"\(T,\s*pureFluidStreamPressure\(", b):
+        #  The stream functions' rule is ONE helper; since 2026-11-29 (round 2,
+        #  IF97 trace slices) it is pureFluidPhasePressure, pureFluidStreamPressure
+        #  plus the partial-pressure rule of a trace.  The phase overload must
+        #  price at that same helper, either inline or through a local it
+        #  returns at.
+        stream_rule = re.search(r"m\." + m + r"\(T,\s*(pureFluid\w+Pressure)\(", code)
+        rule = stream_rule.group(1) if stream_rule else "pureFluidStreamPressure"
+        inline = re.search(m + r"\(T,\s*" + rule + r"\(", b)
+        via = re.search(r"const scalar (\w+)\s*=\s*" + rule + r"\(", b)
+        if not inline and not (via and re.search(r"return m\." + m + r"\(T,\s*"
+                                                 + via.group(1) + r"\)", b)):
             fail.append(f"(j) source: {fn} with a phase no longer evaluates the pure fluid "
-                        "at pureFluidStreamPressure (the stream functions' rule)")
+                        f"at {rule} (the stream functions' rule)")
         if not re.search(r"announceAcross\([^;]*,\s*true\)", b):
             fail.append(f"(j) source: {fn} with a phase no longer announces a state "
                         "beyond the band priced at (T, P)")

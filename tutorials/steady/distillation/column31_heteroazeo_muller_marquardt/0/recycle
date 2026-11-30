@@ -1,0 +1,11 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI. ---*/
+// TEAR GUESS (a start, never a result): the measured SS2 stage-1 vapour of
+// Table 2 (0.712 / 0.094 / 0.193), at the overhead rate less the distillate.
+componentMolarFlows
+{
+    ethanol      4.631920e-03 mol/s;
+    water        6.115175e-04 mol/s;
+    cyclohexane  1.255563e-03 mol/s;
+}
+T               323.15 K;
+P               101300 Pa;

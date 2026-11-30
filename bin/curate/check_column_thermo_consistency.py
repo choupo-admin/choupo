@@ -180,6 +180,12 @@ def word(block, key):
     return m.group(1) if m else None
 
 
+#  A case carrying `.expect-refusal` is refused by design (bin/runTests holds
+#  that it refuses by name, exit 2): it has no converged column to judge here.
+#  Named in the verdict, never silently dropped.
+REFUSED_BY_DESIGN = []
+
+
 def discover():
     cases = set()
     for f in (ROOT / "tutorials").rglob("flowsheetDict"):
@@ -187,8 +193,10 @@ def discover():
             case = f.parent.parent
             while not (case / "system" / "controlDict").exists() and case != ROOT:
                 case = case.parent
-            if not gatekit.is_refusal_witness(case):
-                cases.add(case)
+            if (case / ".expect-refusal").exists() or gatekit.is_refusal_witness(case):
+                REFUSED_BY_DESIGN.append(str(case.relative_to(ROOT)))
+                continue
+            cases.add(case)
     return sorted(cases)
 
 
@@ -836,6 +844,11 @@ def main(argv):
     if skipped:
         skipnote = ("; skipped BY NAME for want of inputs (%d): %s"
                     % (len(skipped), " | ".join(skipped)))
+    if REFUSED_BY_DESIGN:
+        skipnote += ("; NOT RUN, refused by design (.expect-refusal or .expect-nonconvergence, held by"
+                     " bin/runTests) (%d): %s"
+                     % (len(set(REFUSED_BY_DESIGN)),
+                        " | ".join(sorted(set(REFUSED_BY_DESIGN)))))
     if fails:
         print(LABEL + ": FAILED -- %d finding(s) [%s]" % (len(fails), summary))
         return 1

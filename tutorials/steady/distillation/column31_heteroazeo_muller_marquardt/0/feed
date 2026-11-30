@@ -1,0 +1,11 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI. ---*/
+// Mueller & Marquardt 1997, Table 1 (p. 5416): 217 mL/h at 333.15 K,
+// x = 0.823 / 0.107 / 0.070; molar flow 1.049e-3 mol/s (p. 5413).
+componentMolarFlows
+{
+    ethanol      8.633270e-04 mol/s;
+    water        1.122430e-04 mol/s;
+    cyclohexane  7.343000e-05 mol/s;
+}
+T               333.15 K;
+P               101300 Pa;

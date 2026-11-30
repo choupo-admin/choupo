@@ -1,0 +1,46 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  condensate             F                0.001              1e-4
+stream  condensate             T                318.55466276       1e-4
+stream  superheatedSteam       F                0.001              1e-4
+stream  superheatedSteam       T                773.15             1e-4
+stream  wetExhaust             F                0.001              1e-4
+stream  wetExhaust             T                318.55466276       1e-4
+kpi     condenser              F                0.001              1e-4
+kpi     condenser              P                9795.83480971      1e-4
+kpi     condenser              Q                -37656.5140112     1e-4
+kpi     condenser              Q_kW             -37.6565140112     1e-4
+kpi     condenser              Q_latent_kW      -37.6565140112     1e-4
+kpi     condenser              Q_sensible_kW    4.26325641456e-14  1e-4
+kpi     condenser              T_in             318.55466276       1e-4
+kpi     condenser              T_out            318.55466276       1e-4
+kpi     condenser              Tsat             318.55466276       1e-4
+kpi     condenser              vf_in            0.87348474694      1e-4
+kpi     condenser              vf_out           0                  1e-4
+kpi     steamTurbine           F                0.001              1e-4
+kpi     steamTurbine           P_in             10000000           1e-4
+kpi     steamTurbine           P_out            9795.83480971      1e-4
+kpi     steamTurbine           T_in             773.15             1e-4
+kpi     steamTurbine           T_out            318.55466276       1e-4
+kpi     steamTurbine           T_out_isen       318.55466276       1e-4
+kpi     steamTurbine           W_gen_kW         19.72              1e-4
+kpi     steamTurbine           W_generated      19720              1e-4
+kpi     steamTurbine           W_shaft          -19720             1e-4
+kpi     steamTurbine           W_shaft_kW       -19.72             1e-4
+kpi     steamTurbine           dS_gen           10.9244126153      1e-4
+kpi     steamTurbine           dT               -454.59533724      1e-4
+kpi     steamTurbine           dT_isen          -454.59533724      1e-4
+kpi     steamTurbine           eta_isen         0.85               1e-4
+kpi     steamTurbine           ratio            1020.84204095      1e-4
+boundary global               H_feeds_kW       60.8016778299      1e-4
+boundary global               Q_boundary_kW    -57.3765140112     1e-4
+boundary global               H_products_kW    3.42516381868      1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 57.3765140112      1e-4
+boundary global               W_shaft_kW       -19.72             1e-4
+utility condenser              cooling.coolingWater.duty_kW -37.6565140112     1e-4
+utility condenser              cooling.coolingWater.T 318.55466276       1e-4
+utility condenser              cooling.coolingWater.kg_s 0.900873540937     1e-4
+utility condenser              cooling.coolingWater.eur_h 0.0542253801761    1e-4

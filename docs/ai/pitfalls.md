@@ -158,7 +158,7 @@ use the resolved one in the first law).
 |---|---|---|
 | `T` + `P` | resolves the split at `(T,P,z)`; the table and JSON show that `vf` | the implemented closure |
 | `T` + `P` + `phase gas;` / `phase liquid;` | prices the DECLARED phase (R-E2) | the single-phase pin |
-| `T` + `P` + `vaporFraction q` | **REFUSED** (over-specified) | the message names the three values and the two remedies |
+| `T` + `P` + `vaporFraction q` | **REFUSED** (over-specified) | the message names the three values and the remedy: keep all three with `T = Tsat(P)` as printed, or take it from `flashSpec` PVF |
 | `T` + `P` + `vaporFraction 0` or `1` | **REFUSED**, naming `phase liquid;` / `phase gas;` | a phase spelled as a number |
 | `P` + `vaporFraction` or `T` + `vaporFraction` (no `T` / no `P`) | **REFUSED**, naming the missing variable (was: the absent one read as 0 and reached the units as `P = 0 Pa`, review PA-09) | the engine does not solve `T` or `P` from a declared `β` at stream read; take it from choupoProps `flashSpec` (pair `PVF` / `TVF`) and write both |
 | a stream with `T` but no `P`, or `P` but no `T` (any pin: `phase`, none) | **REFUSED**, naming the missing variable (was: the absent one read as 0, `P = 0 Pa` or `T = 0 K`, exit 0; PA-09 sibling) | declare both; `T` and `P` are the stream's state |
@@ -168,6 +168,17 @@ use the resolved one in the first law).
   do not fix the split and `vaporFraction q;` stays its pin (a wet steam line,
   a partially condensed pure vapour).  That is where the old sentence "T,P
   alone do not fix the split" was true; for a mixture it never was.
+- **Any other declared phase is judged by its own equilibrium** (C559 S2): a
+  mixture, or a pure stream off a `pureFluids` formulation, declaring
+  `phase gas;` / `phase liquid;` while the unpinned equilibrium of the
+  consuming world at `(T, P, z)` is entirely the OTHER single phase is
+  REFUSED by name (stream, file, `T`, `P`, vapour fraction; a pure stream also
+  the package's `Tsat(P)`): delete the phase word or move `T`/`P`.  A
+  two-phase equilibrium under a single-phase declaration is announced once
+  (`DECLARED PHASE IS METASTABLE`) and the declaration is kept (R-E2).  Under
+  `electrolyteGammaPhi` the package cannot judge it and says so once.  An
+  OUTLET a unit publishes with a pinned phase (an evaporator's chest
+  condensate) gets the same question but is only announced, once per stream.
 - **A pure-fluid stream whose declared phase its own `(T, P)` contradict is
   REFUSED.**  On a `pureFluids { ... }` formulation, a pure stream declaring
   `phase liquid;` (or `vaporFraction 0;`) with `P < p_sat(T) (1 - 1e-6)`, or

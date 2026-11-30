@@ -57,7 +57,8 @@ describe("decanter child node", () => {
     expect([ref.source, ref.target, (ref.data as any).phase]).toEqual([id, "unit:col", "liquid"]);
     const draw = g.edges.find((e) => e.label === "aq")!;
     expect([draw.source, draw.sourceHandle]).toEqual([id, "aq"]);
-    expect((draw.data as any).layerPhase).toBe("liquid2");
+    //  The drawn layer carries no phase override: its colour is the solver's phase of the stream.
+    expect((draw.data as any)?.layerPhase).toBeUndefined();
     const duty = g.edges.find((e) => e.id === "e:duty:col:condenser")!;
     expect([duty.target, duty.targetHandle]).toEqual([id, "duty"]);
     const bot = g.edges.find((e) => e.label === "bot")!;
@@ -108,15 +109,16 @@ describe("second liquid in the phase model", () => {
     expect(classifyPhase({ F: 1, F_mass: 1, vf: 0.5 })).toBe("twoPhase");
     expect(classifyPhase({ F: 1, F_mass: 1 })).toBe("liquid");
   });
-  it("reads a second liquid only from the published organicLiquid block", () => {
+  it("reads a second liquid only from the published organicLiquid block (the C555 kinds)", () => {
     expect(classifyPhase({ F: 1, F_mass: 1, vf: 0, organicLiquid: { benzene: 0.4 } })).toBe("twoLiquid");
-    expect(classifyPhase({ F: 1, F_mass: 1, vf: 0, organicLiquid: { benzene: 1 } })).toBe("liquid2");
-    expect(classifyPhase({ F: 1, F_mass: 1, vf: 0.5, organicLiquid: { benzene: 0.4 } })).toBe("twoPhase");
+    expect(classifyPhase({ F: 1, F_mass: 1, vf: 0.5, organicLiquid: { benzene: 0.4 } })).toBe("threePhase");
+    expect(classifyPhase({ F: 1, F_mass: 1, vf: 0.5 })).toBe("twoPhase");
   });
   it("has a colour for each in every scheme and ui, distinct from liquid and vapour", () => {
     for (const sc of ["default", "cvd-safe"] as const) for (const ui of ["light", "dark"] as const) {
       const c = phaseColors(sc, ui);
-      expect(new Set([c.liquid, c.vapour, c.liquid2, c.twoLiquid]).size).toBe(4);
+      expect(new Set([c.liquid, c.vapour, c.twoLiquid, c.threePhase]).size).toBe(4);
     }
   });
+});
 });

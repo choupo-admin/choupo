@@ -132,6 +132,8 @@ import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesso
 import { FilterPressTool } from "../src/ui/methods/FilterPressTool.js";
 import { PHASES_QUIZ, PHASES_STEPS } from "../src/ui/methods/howManyPhasesLesson.js";
 import { HowManyPhasesTool } from "../src/ui/methods/HowManyPhasesTool.js";
+import { TwoRootsTool } from "../src/ui/methods/TwoRootsTool.js";
+import { TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
 import { GasLineTool } from "../src/ui/methods/GasLineTool.js";
 import { OPT_QUIZ_ALL, OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
@@ -269,6 +271,12 @@ import { RCM_QUIZ, RCM_STEPS } from "../src/ui/methods/residueCurvesLesson.js";
 import { ResidueCurvesTool } from "../src/ui/methods/ResidueCurvesTool.js";
 import { COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS } from "../src/ui/methods/columnDesignLesson.js";
 import { ColumnDesignTool } from "../src/ui/methods/ColumnDesignTool.js";
+import { FEED_STAGE_QUIZ, FEED_STAGE_STEPS } from "../src/ui/methods/feedStageLesson.js";
+import { FeedStageTool } from "../src/ui/methods/FeedStageTool.js";
+import { FITTED_LIMITS_QUIZ, FITTED_LIMITS_STEPS } from "../src/ui/methods/fittedModelLimitsLesson.js";
+import { FittedModelLimitsTool } from "../src/ui/methods/FittedModelLimitsTool.js";
+import { COLUMN_NETWORK_QUIZ, COLUMN_NETWORK_STEPS } from "../src/ui/methods/columnNetworkLesson.js";
+import { ColumnNetworkTool } from "../src/ui/methods/ColumnNetworkTool.js";
 import { SCREEN_QUIZ, SCREEN_SECTIONS } from "../src/ui/methods/routeScreeningLesson.js";
 import { RouteScreeningTool } from "../src/ui/methods/RouteScreeningTool.js";
 import { RULES_OF_THUMB_QUIZ, RULES_OF_THUMB_STEPS } from "../src/ui/methods/rulesOfThumbQuiz.js";
@@ -343,6 +351,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: PHASES_QUIZ, quizName: "PHASES_QUIZ",
     lesson: PHASES_STEPS, lessonName: "PHASES_STEPS",
     file: "src/ui/methods/HowManyPhasesTool.tsx", tool: HowManyPhasesTool,
+  },
+  "two-roots": {
+    quiz: TWO_ROOTS_QUIZ, quizName: "TWO_ROOTS_QUIZ",
+    lesson: TWO_ROOTS_STEPS, lessonName: "TWO_ROOTS_STEPS",
+    file: "src/ui/methods/TwoRootsTool.tsx", tool: TwoRootsTool,
   },
   optimizers: {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
@@ -684,6 +697,21 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: COLUMN_DESIGN_QUIZ, quizName: "COLUMN_DESIGN_QUIZ",
     lesson: COLUMN_DESIGN_STEPS, lessonName: "COLUMN_DESIGN_STEPS",
     file: "src/ui/methods/ColumnDesignTool.tsx", tool: ColumnDesignTool,
+  },
+  "fitted-model-limits": {
+    quiz: FITTED_LIMITS_QUIZ, quizName: "FITTED_LIMITS_QUIZ",
+    lesson: FITTED_LIMITS_STEPS, lessonName: "FITTED_LIMITS_STEPS",
+    file: "src/ui/methods/FittedModelLimitsTool.tsx", tool: FittedModelLimitsTool,
+  },
+  "feed-stage": {
+    quiz: FEED_STAGE_QUIZ, quizName: "FEED_STAGE_QUIZ",
+    lesson: FEED_STAGE_STEPS, lessonName: "FEED_STAGE_STEPS",
+    file: "src/ui/methods/FeedStageTool.tsx", tool: FeedStageTool,
+  },
+  "column-network": {
+    quiz: COLUMN_NETWORK_QUIZ, quizName: "COLUMN_NETWORK_QUIZ",
+    lesson: COLUMN_NETWORK_STEPS, lessonName: "COLUMN_NETWORK_STEPS",
+    file: "src/ui/methods/ColumnNetworkTool.tsx", tool: ColumnNetworkTool,
   },
   "route-screening": {
     quiz: SCREEN_QUIZ, quizName: "SCREEN_QUIZ", lesson: SCREEN_SECTIONS, lessonName: "SCREEN_SECTIONS",

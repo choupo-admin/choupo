@@ -1237,9 +1237,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  no stream name, so toGraph says which PHASE each is and the colour is that phase's.
         const decPhase = (e.data as { kind?: string; phase?: PhaseKind } | undefined)?.kind === "decanter"
           ? (e.data as { phase?: PhaseKind }).phase : undefined;
-        //  The decanter's DRAWN layer: the column published it as liquid 2 (decanterXaq_*),
-        //  so its wire is a second liquid whatever the stream's own flash says.
-        const layerPhase = (e.data as { layerPhase?: PhaseKind } | undefined)?.layerPhase;
+        //  The decanter's DRAWN layer is a material stream like any other: its colour
+        //  is the solver's phase of that stream (one liquid), from the ONE classifier
+        //  (palette.ts classifyPhase, C555); no layer-specific phase kind exists.
         //  ONE evaluation of what this wire IS: it paints the stroke below
         //  AND travels on `data` so the legend decodes the same answer.
         //  Deriving the legend by reading dasharrays back off the edges would
@@ -1276,8 +1276,8 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  A fixed ink (heat, work, duty, recipe) in the scheme's own shade
         //  (palette.ts `inkFor`); a wire with nothing to say is NEUTRAL --
         //  never the accent cyan, which reads as liquid (C168 slice 2).
-        const color = decPhase || layerPhase
-          ? phaseColorFor((decPhase ?? layerPhase)!, colorScheme, uiScheme)
+        const color = decPhase
+          ? phaseColorFor(decPhase, colorScheme, uiScheme)
           : stubRun
           ? inkFor(DUTY_TIER_COLOUR[stubRun.tier], uiScheme)
           : (isEnergy || isDuty || isRecipe)
@@ -1290,7 +1290,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  means the field, and the legend says so).
         const material0 = !isEnergy && !isDuty && !isRecipe && !decPhase;
         const wirePhase: PhaseKind | undefined = material0
-          ? (layerPhase ?? (ps && !ps.undeclared ? ps.phase : ovPhase?.phase)) : undefined;
+          ? (ps && !ps.undeclared ? ps.phase : ovPhase?.phase) : undefined;
         const wireGlyph = !material0 || colourField ? undefined
           : ps?.undeclared ? "?"
           : wirePhase && wirePhase !== "empty" ? PHASE_GLYPH[wirePhase] : undefined;

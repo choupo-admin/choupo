@@ -50,6 +50,8 @@ Description
           by inverse iteration) and the weakest equation and unknown are
           NAMED, with the physics that usually produces them (a component
           absent from a stage, a stage whose flow vanishes);
+      (A2) a NEAR-SINGULAR specification, named as a suspect beside the verdict: D (or B) within 5 % of one component's
+          feed, named with the way out (a rate a few percent away, or a purity spec);
       (D) an IMPLEMENTATION fault -- the residual or its Jacobian is not
           finite at the best iterate, or an equation involves no unknown /
           an unknown appears in no equation.

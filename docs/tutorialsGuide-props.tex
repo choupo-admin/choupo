@@ -5397,6 +5397,45 @@ THE EXERCISE. (1) The SRK liquid volume is too large, by a percentage that grows
 \goldmore{178}
 \end{tutgolden}
 
+\clearpage
+\tutentry{zRoots01\_propane\_pr}{tutorials/props/molecular/zRoots01\_propane\_pr}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{p12bar}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{p30bar\_one\_real\_root}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Both labelled compressibility roots of Peng-Robinson propane at 320 K: Z\_vapour and Z\_liquid across the two-root region, and one state with a single real root.}
+\begin{tutnarrative}
+THE TWO LABELLED ROOTS OF ONE CUBIC.
+
+`Z` (and its explicit name `Z\_vapour`) is the vapour-label root of the equation of state; `Z\_liquid` is the liquid-label root of the SAME cubic at the same T, P and composition. Propane, Peng-Robinson, 320 K:
+
+12 bar -- two real roots (Psat(320 K) is about 16 bar, so 12 bar is a superheated vapour and the liquid root is metastable): both labels carry a genuine root. 30 bar -- above the saturation pressure the only real root is the liquid's: the vapour label has no root of its own, the EoS returns its PSEUDO-root (the vapour spinodal volume, Z 0.5529) and announces it, once. Z\_vapour there is an extrapolation.
+
+\end{tutnarrative}
+\tutreadme{runCase tutorials/props/molecular/zRoots01\_propane\_pr (under choupoProps)}
+\tutreadme{A cubic equation of state has up to three real volume roots at one (T, P). Z (and its explicit name Z\_vapour) is the compressibility of the vapour-label root; Z\_liquid is the liquid-label root of the SAME cubic at the same T, P and composition.}
+\tutreadme{At 30 bar the run prints the EoS's pseudo-root advisory: Z\_vapour there is the vapour spinodal's value, an extrapolation, not a state of that phase.}
+\tutreadme{Exercise: check Z\_liquid = P v\_molar\_liq / (R T) from the printed v\_molar\_liq.}
+\begin{tutgolden}
+\goldrow{diag}{p12bar}{Cp\_ig}{78.6048512}
+\goldrow{diag}{p12bar}{H\_R}{-1402.29465598}
+\goldrow{diag}{p12bar}{H\_ig}{-103034.174736}
+\goldrow{diag}{p12bar}{H\_real}{-104436.469392}
+\goldrow{diag}{p12bar}{P}{1200000}
+\goldrow{diag}{p12bar}{S\_R}{-2.95346039919}
+\goldrow{diag}{p12bar}{S\_ig}{255.029314362}
+\goldrow{diag}{p12bar}{S\_real}{252.075853963}
+\goldrow{diag}{p12bar}{T}{320}
+\goldrow{diag}{p12bar}{Z}{0.815737828054}
+\goldrow{diag}{p12bar}{Z\_liquid}{0.043558834839}
+\goldrow{diag}{p12bar}{Z\_vapour}{0.815737828054}
+\goldrow{diag}{p12bar}{gamma}{1.11828733324}
+\goldrow{diag}{p12bar}{v\_molar}{0.00180864578065}
+\goldmore{16}
+\end{tutgolden}
+
 \subsection{powder}
 \grouptheory{powder}
 \clearpage
@@ -5827,6 +5866,37 @@ Complete pure-compound P-T phase diagram of water: liquid-vapour saturation (to 
 \goldrow{diag}{pd}{Pc\_bar}{220.64}
 \goldrow{diag}{pd}{Tc}{647.14}
 \goldrow{diag}{pd}{has\_solid}{1}
+\end{tutgolden}
+
+\clearpage
+\tutentry{psatWindow01\_propane\_outside\_trange}{tutorials/props/scan/psatWindow01\_propane\_outside\_trange}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{propane\_psat\_scan}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{propane\_psat\_340K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The record's vapour pressure of propane scanned from 300 K to 360 K, across the upper edge (320.7 K) of its declared Trange: the run announces the excursion once.}
+\begin{tutnarrative}
+psatWindow01 -- a vapour pressure outside its record's window is announced. propane.dat: Antoine, Trange (230.6 320.7). Points 340 and 360 K are outside it: Psat\_propane is still returned (extrapolation is a legitimate choice) but the run says, once, that it is no longer covered by the fit.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{propane\_psat\_scan}{n\_emptyCurves}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_failures}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_points}{4}
+\goldrow{diag}{propane\_psat\_340K}{Cp\_ig}{82.8474636}
+\goldrow{diag}{propane\_psat\_340K}{H\_R}{-1006.07639696}
+\goldrow{diag}{propane\_psat\_340K}{H\_ig}{-101419.48256}
+\goldrow{diag}{propane\_psat\_340K}{H\_real}{-102425.558957}
+\goldrow{diag}{propane\_psat\_340K}{P}{1000000}
+\goldrow{diag}{propane\_psat\_340K}{Psat\_propane}{2436605.53946}
+\goldrow{diag}{propane\_psat\_340K}{S\_R}{-1.97837273914}
+\goldrow{diag}{propane\_psat\_340K}{S\_ig}{261.438425861}
+\goldrow{diag}{propane\_psat\_340K}{S\_real}{259.460053122}
+\goldrow{diag}{propane\_psat\_340K}{T}{340}
+\goldrow{diag}{propane\_psat\_340K}{Z}{0.877330567106}
+\goldmore{4}
 \end{tutgolden}
 
 \clearpage

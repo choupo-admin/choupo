@@ -731,7 +731,6 @@ function buildGraph(
         // terminal, the terminal has no handle ids -- React Flow
         // attaches to its default.
 ...(sourceUnit ? { sourceHandle: drawSource(sourceUnit, s) ? "aq" : s } : {}),
-        ...(drawSource(sourceUnit, s) ? { data: { layerPhase: "liquid2" } } : {}),
         targetHandle: s,
         label: s,
         // Tear edges route via the custom TearEdge component, which
@@ -762,7 +761,6 @@ function buildGraph(
           source: drawSource(u.name, o) ?? `unit:${u.name}`,
           target: `stream:${o}`,
           sourceHandle: drawSource(u.name, o) ? "aq" : o,
-          ...(drawSource(u.name, o) ? { data: { layerPhase: "liquid2" } } : {}),
           label: o,
           type: wrapRoute ? "tear" : "smoothstep",
           animated: false,

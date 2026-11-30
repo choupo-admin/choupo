@@ -141,8 +141,11 @@ int AdiabaticFlash::solve(const DictPtr& dict,
     //  in closed form and every other state by its bracketed search.  What the
     //  old search carried and the home does not: the declared HIGH-SIDE rule
     //  (an unanswerable trial counted as above the answer), removed
-    //  2026-11-28: no shipped case reached it once the mixer priced its real
-    //  two-phase state; the home refuses by name a trial it cannot answer.
+    //  2026-11-28 (a refused trial has no known side: measured below the root
+    //  near a dew point).  The home refuses by name a trial it cannot answer;
+    //  only its stall rescue walks around a refused bisection trial, by
+    //  pricing other interior points (announced), and refuses by name when
+    //  none can be priced.
     FlashOptions iopts;
     iopts.tolerance  = 1.0e-9;          // inner flash: H error ~1e-5 J/mol
     iopts.maxIter    = 60;

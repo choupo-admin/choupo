@@ -52,9 +52,29 @@ describe("method families", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
     for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
       expect(familyOf(id)?.id).toBe("adsorption");
-    for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "equilibrium-or-rate-based"] as const)
+    for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
     expect(familyOf("psychro")?.id).toBe("drying");
+    for (const id of ["two-roots", "how-many-phases"] as const)
+      expect(familyOf(id)?.id).toBe("phase-equilibrium");
+    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "database-to-parameters", "fitted-model-limits"] as const)
+      expect(familyOf(id)?.id).toBe("mixtures");
+  });
+  it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=mixtures" } };
+    try { expect(bootTool()).toBe("four-ways-mixture"); } finally { g.window = saved; }
+    const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
+    expect(ids[ids.length - 1]).toBe("fitted-model-limits");
+  });
+  it("the phase-equilibrium family URL opens the Roots chapter, the pure fluid before the mixture", () => {
+    const g = globalThis as { window?: unknown };
+    const saved = g.window;
+    g.window = { location: { search: "?workspace=methods&family=phase-equilibrium" } };
+    try { expect(bootTool()).toBe("two-roots"); } finally { g.window = saved; }
+    const ids = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!.steps.map((x) => x.tool);
+    expect(ids.indexOf("how-many-phases")).toBe(ids.indexOf("two-roots") + 1);
   });
   it("the family URL opens the first chapter", () => {
     const g = globalThis as { window?: unknown };

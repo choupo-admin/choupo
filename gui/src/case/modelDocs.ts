@@ -99,6 +99,9 @@ const THEORY_DEST: Record<string, string> = {
   // the post-processing sizer of a catalyst converter's ONE pressure shell (C440): the beds' kinetic rate, Eq 39/40 and its 150 atm clamp, the wall
   converterShell: "sec:converter-shell",
   gibbsReactor: "ch:gibbs-reactor",
+  // the declared-reaction equilibrium reactor is derived inside the Gibbs-reactor chapter (same minimisation over the extents; its start is sec:equil-start)
+  equilibriumReactor: "ch:gibbs-reactor",
+  REquil: "ch:gibbs-reactor",
   // spec-driven (non-kinetic) reactors: outlet fixed by a user conversion
   // (RStoic) or by mass yields (RYield).  No kinetics -- the outlet is a pure
   // stoichiometric / yield balance.  The conversion reactor has its own chapter
@@ -176,7 +179,12 @@ const THEORY_DEST: Record<string, string> = {
   gasSolidSplitter: "ch:solids-sep",
   crystalliser: "ch:crystalliser",
   batchCrystalliser: "ch:crystalliser",
+  coolingTower: "ch:coolingTower",   // Merkel enthalpy driving force
   sprayDryer: "ch:drying",
+  evaporativeDryer: "sec:evaporative-dryer",   // free-moisture dryer: wet-bulb floor, three limits
+  psa: "sec:psa",                              // equilibrium PSA shortcut
+  tsaTwinBed: "sec:tsa-twin-bed",              // TSA twin bed regeneration duty
+  storageTank: "sec:storage-tank",             // steady inventory
   solidDryer: "ch:drying",
   batchDryer: "ch:drying",     // the tray's two periods; its solid-temperature word opens sec:batch-dryer-solid-T
   convectiveDryer: "sec:dryer-flow-arrangements",   // co-, counter- and cross-flow: the balances, the driving force, the book's equations
@@ -479,6 +487,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
+  "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that
   //  derives the profile; `seed default;` has no derivation of its own, and what

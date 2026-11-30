@@ -433,6 +433,105 @@ SABOTAGES += [
 
 SOURCE_SABOTAGES = [
     {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/implicit-step-IB",
+        "file": "src/thermo/equationOfState/CubicEoS.cpp",
+        "find": "    const scalar IB  = Z / den;",
+        "replace": "    const scalar IB  = 0.0;",
+        "why": "C545 design sabotage `cubicIB`: the d I/dB term of the cubic's d ln phi "
+               "dropped.  Every derivative of every state is then wrong; the finite "
+               "difference arm, Gibbs-Duhem, symmetry and both sum identities must fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/beta-T-dropped",
+        "file": "src/thermo/equationOfState/CubicEoS.cpp",
+        "find": "    direction(-B / T, mx.betaT, zero, mx.betabarT, dlnphi_dT);",
+        "replace": "    direction(-B / T, 0.0, zero, mx.betabarT, dlnphi_dT);",
+        "why": "C545 design sabotage `cubicBetaT`: d beta/dT dropped in the temperature "
+               "direction, i.e. a wrong dZ/dT.  The sum identity sum x dlnphi/dT = "
+               "-H^R/RT^2 is BLIND to it (G^R/RT is stationary in Z); only the "
+               "per-component finite difference of the gate can fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/mhv-q2-dropped",
+        "file": "src/thermo/equationOfState/CubicMixingRule.cpp",
+        "find": "                        ( 2.0 * q2 * beta * dbk + G[i * n_ + k]",
+        "replace": "                        ( 0.0 * q2 * beta * dbk + G[i * n_ + k]",
+        "why": "C545 S2 sabotage `mhvQ2`: the q2 term 2 q2 beta (betabar_k - beta) of the MHV "
+               "composition derivative (C8) dropped.  MHV1 (q2 = 0) cannot see it; MHV2's "
+               "d ln phi/dx is then wrong (measured 4e-2 to 8e-1), and the finite "
+               "difference arm, Gibbs-Duhem and symmetry of the MHV2 rows fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/mhv-gE-slope-dropped",
+        "file": "src/thermo/equationOfState/CubicMixingRule.cpp",
+        "find": "                    + dlngT[i] ) / Dn\n                    - N_i * 2.0 * q2 * beta_T / (Dn * Dn);",
+        "replace": "                    + 0.0 * dlngT[i] ) / Dn\n                    - N_i * 2.0 * q2 * beta_T / (Dn * Dn);",
+        "why": "C545 S2 sabotage: the activity model's d ln gamma_i/dT dropped from the MHV "
+               "betabar_i,T (C9).  The temperature derivative of every MHV state is then "
+               "wrong; the per-component T finite difference and the T identity fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/chain-cross-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "                               + cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])",
+        "replace": "                               + 0.0*cL23*(Zi[2][i]*Zi[3][j] + Zi[3][i]*Zi[2][j])",
+        "why": "C545 design sabotage `chainCross`: the zeta2-zeta3 cross term of the "
+               "PC-SAFT hard-chain Hessian dropped.  Gibbs-Duhem, symmetry and both sum "
+               "identities are BLIND to it (the error respects homogeneity and is "
+               "symmetric); only the per-component finite difference of the analytic "
+               "first derivative can fail.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/dispersion-mixed-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "        Puu[5][ix[a]] += -2.0*PI*g1[a];  Puu[ix[a]][5] += -2.0*PI*g1[a];",
+        "replace": "",
+        "why": "C545 design sabotage `dispMixed`: the A1-zeta mixed block of the "
+               "dispersion kernel Hessian dropped.  The identities do not see it; only "
+               "the per-component finite-difference arm does.",
+    },
+    {
+        "gate": "check_phi_derivatives.py",
+        "kind": "source/assoc-implicit-dropped",
+        "file": "src/thermo/equationOfState/PCSAFT.cpp",
+        "find": "            for (std::size_t a = 0; a < m; ++a) v += wgt[a]*Gk[a][k]*Xk[l][a];",
+        "replace": "            for (std::size_t a = 0; a < m; ++a) v += 0.0*wgt[a]*Gk[a][k]*Xk[l][a];",
+        "why": "C545 design sabotage `assocImplicit`: the implicit-step term (the site "
+               "fractions' own response to a density change, one 2n x 2n solve) dropped "
+               "from the association Hessian.  Gibbs-Duhem, symmetry and the sum "
+               "identities are BLIND to it (the error is symmetric and respects "
+               "homogeneity in the explicit part); only the per-component finite "
+               "difference of the analytic first derivative can fail, and only on the "
+               "associating package.",
+    },
+    {
+        "gate": "check_column_analytic_jacobian.py",
+        "kind": "source/step-weight-dropped-bands",
+        "file": "src/solver/PseudoTransient.cpp",
+        "find": "B.b[k / nv][1][k % nv][k % nv] += timeWeight[k] * invDtNow;",
+        "replace": "B.b[k / nv][1][k % nv][k % nv] += 0.0 * timeWeight[k] * invDtNow;",
+        "why": "C545 step-matrix sabotage: the time weights W/dt left off the diagonal of the "
+               "analytic BANDS inside the pseudo-transient step, so the step factorises F' "
+               "instead of F' + W/dt.  The steady-Newton arms (a)-(c) audit F' only and are "
+               "BLIND to it (the rung merely converges more slowly); arm (e), the recovered "
+               "step matrix against a finite difference of G, must fail by name.",
+    },
+    {
+        "gate": "check_column_analytic_jacobian.py",
+        "kind": "source/step-weight-dropped-dense",
+        "file": "src/solver/PseudoTransient.cpp",
+        "find": "if (timeWeight[k] > 0.0) J[k][k] += timeWeight[k] * invDtNow;",
+        "replace": "if (timeWeight[k] > 0.0) J[k][k] += 0.0 * timeWeight[k] * invDtNow;",
+        "why": "The same defect on the dense path of the step (a caller with an analytic dense "
+               "Jacobian): W/dt dropped from the diagonal.  Arm (e) probes both paths.",
+    },
+    {
         "gate": "check_vlle_fallback.py",
         "kind": "source/minor-liquid-eliminated",
         "file": "src/unitOperations/flash/LiquidLiquidSplit.H",
@@ -585,6 +684,58 @@ SOURCE_SABOTAGES = [
                "every run that uses it (the module-record contract); dropping "
                "the mark prints a guess as a nominal datum.  Arm (5) must see "
                "the nominal line lose its ESTIMATE note.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-theta-norm-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '            acc += q_[i] * q_[k];',
+        "replace": '            acc += 0.0 * q_[i] * q_[k];',
+        "why": "C545 design sabotage `drop_qq`: the q_i q_k / S_q term of the residual "
+               "composition derivative (R1) dropped.  The finite difference, Gibbs-Duhem "
+               "and Euler arms of the UNIFAC rows must fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-ref-dT-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '        dT += refT;',
+        "replace": '        dT += 0.0 * refT;',
+        "why": "C545 design sabotage `dT_drop_pure`: the derivative of the pure-component "
+               "reference (last line of R2) dropped.  The identities are blind to it; only "
+               "the temperature finite difference of the gate can fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/dortmund-r34-as-r",
+        "file": "src/thermo/activityCoefficient/UNIFACDortmund.cpp",
+        "find": 'const double Vp_i = r34_[i] / S_34, Vp_k = r34_[k] / S_34;',
+        "replace": 'const double Vp_i = r_[i] / S_r, Vp_k = r_[k] / S_r;',
+        "why": "C545 design sabotage `r_not_r34`: V' of the Dortmund combinatorial (C2) "
+               "built with r instead of r^(3/4).  It is the exact derivative of a different, "
+               "consistent model: Gibbs-Duhem, Euler and symmetry all hold; only the "
+               "composition finite difference can fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/dortmund-psi-c-dropped",
+        "file": "src/thermo/activityCoefficient/UNIFACDortmund.cpp",
+        "find": 'psi[ix] * (aSub_[ix] / (T * T) - cSub_[ix])',
+        "replace": 'psi[ix] * (aSub_[ix] / (T * T) - 0.0 * cSub_[ix])',
+        "why": "C545 design sabotage `dT_drop_c`: the c T^2 term of Dortmund's Psi dropped "
+               "from dPsi/dT.  The identities are blind to it; only the temperature finite "
+               "difference of the gate can fail.",
+    },
+    {
+        "gate": "check_activity_model_derivatives.py",
+        "kind": "source/unifac-groupless-dilutes",
+        "file": "src/thermo/activityCoefficient/UNIFAC.cpp",
+        "find": '    for (std::size_t i = 0; i < N; ++i) if (hasGroups_[i]) xp[i] = x[i] / sg;',
+        "replace": '    for (std::size_t i = 0; i < N; ++i) xp[i] = x[i];   /* SELFTEST */',
+        "why": "C552: the old dilution restored, the authorised groupless component (r = q = 0, "
+               "l = 1) enters sum x_j r_j and sum x_j l_j again and moves the OTHER components' "
+               "gamma with its mole fraction.  The `inert` witness arm and the Gibbs-Duhem and "
+               "symmetry arms of the unifac groupless system must fail.",
     },
 ]
 

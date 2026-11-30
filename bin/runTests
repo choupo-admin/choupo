@@ -7858,6 +7858,19 @@ PYEOF
     fi
     rm -f /tmp/pcsa.$$
 
+    # PC-SAFT root labelling gate (C545): a single density root is flagged on
+    # the other label (vapour/liquidRootIsPseudo), two roots unflagged; ln Z
+    # accuracy at its stated figure; sabotage-verified (overrides -> false).
+    if gate_exec "$ROOT/bin/curate/check_pcsaft_root_label.py" > /tmp/pcsrl.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pcsaft-root-label-gate" "$(tail -1 /tmp/pcsrl.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pcsaft_root_label.py)\n" "pcsaft-root-label-gate"
+        cat /tmp/pcsrl.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pcsrl.$$
+
     # Doc-reference gate: every repo path and tutorial case name mentioned in
     # the AI-facing docs (what bin/llmctx feeds an assistant) must exist.  A
     # dead path there is an instruction the reader follows into nothing.
@@ -8919,6 +8932,31 @@ PYEOF
     fi
     rm -f /tmp/adgate.$$
 
+    # Phi-derivative gate (C545, the phi side): the cubic's analytic d ln phi/dn,
+    # dT, dP equal a fourth-order finite difference of the engine's ln phi at
+    # seeded states on both roots and satisfy Gibbs-Duhem, symmetry and the
+    # (Z-1)/P and -H^R/RT^2 sum identities.
+    if gate_exec "$ROOT/bin/curate/check_phi_derivatives.py" > /tmp/pdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phi-derivatives-gate" "$(head -1 /tmp/pdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phi_derivatives.py)\n" "phi-derivatives-gate"
+        cat /tmp/pdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pdgate.$$
+    # UNIQUAC and Wilson analytic derivative gate (C545): same defect as the
+    # NRTL gate above (a wrong entry degrades the MESH Newton silently), plus
+    # the +1/X homogeneity term their formulas need for Gibbs-Duhem.
+    if gate_exec "$ROOT/bin/curate/check_activity_model_derivatives.py" > /tmp/amdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-model-derivatives-gate" "$(head -1 /tmp/amdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_model_derivatives.py)\n" "activity-model-derivatives-gate"
+        cat /tmp/amdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/amdgate.$$
     # Vapour-pressure slope gate (C545 step 3): the analytic d ln Psat/dT of
     # every record's vapour-pressure law, of the IF97 region-4 equation and of
     # each Helmholtz reference equation equals a sixth-order finite difference

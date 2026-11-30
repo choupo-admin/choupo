@@ -89,8 +89,12 @@ Description
     molecules / m³).  The density at a given (T,P,x) is bracketed and Newton-
     solved WITHIN the physical packing domain (η < ~0.74, the closest-packing
     geometric limit); vapour and liquid roots are the low-η and high-η brackets,
-    classified by Gibbs energy, and a requested root that does not exist is
-    REFUSED (never a silent clamp -- the no-silent-crutch credo).
+    taken as the lowest and highest bracket.  A requested root that does not
+    exist (a van der Waals loop with ONE root, on the other branch) returns
+    that root under the asked label and says so: vapourRootIsPseudo /
+    liquidRootIsPseudo are true there (C545; before, both were silently
+    false), the same contract as the cubics; outside the packing domain the
+    solve throws (never a silent clamp -- the no-silent-crutch credo).
 
     ln φ_i = μ_res_i/RT − ln Z is computed as a CENTRAL NUMERIC mole-number
     derivative of the ANALYTIC a_res at fixed (T, V) -- a deliberate, declared
@@ -102,8 +106,7 @@ Description
     C173: a step relative to a trace's own amount collapsed toward
     round-off and put ln φ of a trace nHexane 3.7x off its own a_res);
     verify() MEASURES the step convergence at construction (lnφ recomputed at
-    h/10 and 10h must agree -- the central-difference plateau, observed
-    1e-8..4e-8 across the curated alkane mixes) alongside the ideal-gas limit and the
+    h/10 and 10h must agree -- the central-difference plateau of the step) alongside the ideal-gas limit and the
     Σx·lnφ = g_res/RT (Gibbs-Duhem integral) identity, and the trace limit
     (each component at x = 1e-10 and at 0, held to 1e-4 in ln φ), and the
     constructor REFUSES a parameter set that fails any of them.
@@ -221,12 +224,45 @@ public:
     sVector phiLiquid (scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  molarVolume(scalar T_K, scalar P_Pa, const sVector& y) const override;
     bool    hasLiquidRoot() const override { return true; }
+    //  C545: true when the isotherm has a van der Waals loop at (T, P) and its
+    //  ONLY density root belongs to the OTHER branch (below the vapour
+    //  spinodal pressure: liquid asked, vapour-like root returned; above the
+    //  liquid spinodal pressure: the reverse).  The density returned is the
+    //  same one either way; the flag says what the label means.
+    bool    vapourRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const override;
+    bool    liquidRootIsPseudo(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  molarVolumeLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  Z         (scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  H_residual(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  S_residual(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  H_residualLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;
     scalar  S_residualLiquid(scalar T_K, scalar P_Pa, const sVector& y) const override;
+
+    //  ANALYTIC d ln phi (C545 slice S3; Theory Guide
+    //  sec:pcsaftPhiDerivatives; the convention and identities are in
+    //  EquationOfState.H).  The Helmholtz-density formulation: Phi(T, rho_i) =
+    //  rho a_res/(NkT) with its gradient and Hessian in the partial densities
+    //  (hard sphere, hard chain, dispersion), then the implicit density step
+    //  at the density solveDensity returns for the root asked (a pseudo-root
+    //  is the other branch's density, priced as the cubics price theirs: the
+    //  formulas hold at whatever density solves P(rho) = P).  Hard chain +
+    //  dispersion + Wertheim association (slice S4: Michelsen's Q function,
+    //  X from the aAssoc fixed point, one 2n x 2n solve).  phi, Z and
+    //  H_residual are NOT touched: no PC-SAFT case moves.
+    bool hasAnalyticPhiDerivatives() const override { return true; }
+    void lnPhiDerivatives(scalar T_K, scalar P_Pa, const sVector& y,
+                          bool liquidRoot, sVector& dlnphi_dn,
+                          sVector& dlnphi_dT,
+                          sVector& dlnphi_dP) const override;
+
+    //  ln phi_i = Phi_i - ln(P/(rho kT)) from the ANALYTIC gradient of the
+    //  Helmholtz density (no numeric derivative anywhere), at the root asked,
+    //  the density polished on the analytic pressure (smooth in T, P, x).
+    //  The handle of the gate check_phi_derivatives: the engine's own numeric
+    //  ln phi is noise-limited (about 1e-6 in a low-pressure liquid), so the
+    //  gate differences THIS function and holds it to phi() at 1e-5.
+    sVector lnPhiAnalytic(scalar T_K, scalar P_Pa, const sVector& y,
+                          bool liquidRoot) const;
 
     const std::string& modelName() const override { return name_; }
     std::vector<std::string> requiredComponentProperties() const override
@@ -241,6 +277,27 @@ public:
     scalar verify(int verbosity = 0) const;
 
 private:
+    //  The Helmholtz density Phi = rho a_res/(NkT) as a function of the
+    //  partial number densities r_i = rho x_i [1/m^3] and T, with its
+    //  derivatives: order 1 fills Phi, Phi_i; order 2 adds Phi_ij (n*n,
+    //  row-major, m^3), Phi_T and Phi_iT.  Hard sphere + hard chain +
+    //  dispersion and, when the package associates, Wertheim (assocDensity).
+    struct HelmholtzDensity
+    {
+        scalar  Phi = 0.0;
+        sVector Phi_i, Phi_ij, Phi_iT;
+        scalar  Phi_T = 0.0;
+    };
+    void helmholtzDensity(scalar T, const sVector& r, int order,
+                          HelmholtzDensity& out) const;
+    void assocDensity(scalar T, const sVector& r, int order,
+                      const sVector& d, const sVector& dp,
+                      const std::array<scalar, 4>& z,
+                      const std::array<scalar, 4>& zT,
+                      const std::array<sVector, 4>& Zi,
+                      const std::array<sVector, 4>& ZiT,
+                      HelmholtzDensity& out) const;
+
     // One body for both roots (C410): H^R / S^R at the root named.
     scalar H_residualAt(scalar T_K, scalar P_Pa, const sVector& y, bool liquid) const;
     scalar S_residualAt(scalar T_K, scalar P_Pa, const sVector& y, bool liquid) const;
@@ -289,7 +346,8 @@ private:
 
     // Solve rho at (T,P,x) starting from a packing-fraction seed (vapour: low
     // eta; liquid: high eta).  Refuses (throws) outside the physical domain.
-    scalar solveDensity(scalar T, scalar P, const sVector& x, bool liquidRoot) const;
+    scalar solveDensity(scalar T, scalar P, const sVector& x, bool liquidRoot,
+                        bool* pseudo = nullptr) const;
 
     // The bracketed root polished by Newton in ln rho (C245 slice 4): the
     // bisection that finds it stops on a RELATIVE width, and at most three

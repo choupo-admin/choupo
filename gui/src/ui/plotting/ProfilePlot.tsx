@@ -146,7 +146,7 @@ function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
         y: active.columns[k],
         xaxis: "x",
         yaxis: `y${ax}`,
-        legendgroup: g.id === "liquid" && k.startsWith("xII_") ? "liquid2" : g.id,
+        legendgroup: g.id === "liquid" && k.startsWith("xII_") ? "liquidII" : g.id,
         legendgrouptitle: { text: g.id !== "liquid" ? g.chip
           : k.startsWith("xII_") ? (hasDecanter ? "x (L2 aqueous)" : "x (L2)")
           : (hasDecanter ? "x (L1 organic)" : "x (L1)"), font: { size: 11 } },

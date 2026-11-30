@@ -328,14 +328,6 @@ sVector UNIQUAC::gamma(scalar T, const sVector& x) const
     return gam;
 }
 
-//  ANALYTIC DERIVATIVES (the analytic MESH Jacobian of a column on UNIQUAC).
-//  With mole numbers n (x = n/N), S_r = sum r n, S_q = sum q n, S_l = sum l n,
-//  Q_j = q_j n_j and A_i = sum_j Q_j tau_ji, the formula of gamma() reads
-//      ln gamma_i^C = ln r_i + ln N - ln S_r + (z/2) q_i [ln(q_i/r_i) + ln S_r - ln S_q]
-//                     + l_i - r_i S_l / S_r
-//      ln gamma_i^R = q_i [1 - ln A_i + ln S_q - sum_j Q_j tau_ij / A_j]
-//  and is differentiated term by term at N = 1.  tau_ij = exp(-(a + b T + c T^2)/T),
-//  so d tau_ij / dT = tau_ij (a_ij / T^2 - c_ij); the combinatorial has no T.
 void UNIQUAC::lnGammaDerivatives(scalar T, const sVector& x,
                                  sVector& dlng_dn, sVector& dlng_dT) const
 {
@@ -343,6 +335,9 @@ void UNIQUAC::lnGammaDerivatives(scalar T, const sVector& x,
         throw std::runtime_error("UNIQUAC::lnGammaDerivatives: x.size() != n_components");
     spanGuard_.check(T, x);
     const std::size_t n = n_;
+
+    //  tau_ij and its temperature derivative.  A_ij(T) = a + b T + c T^2, so
+    //  d tau_ij/dT = tau_ij (a_ij/T^2 - c_ij); b_ij drops out.
     std::vector<scalar> tau(n*n, 1.0), dtau(n*n, 0.0);
     for (std::size_t i = 0; i < n; ++i)
         for (std::size_t j = 0; j < n; ++j)
@@ -350,41 +345,57 @@ void UNIQUAC::lnGammaDerivatives(scalar T, const sVector& x,
             tau [i*n + j] = std::exp(-(a(i,j) + b(i,j) * T + c(i,j) * T * T) / T);
             dtau[i*n + j] = tau[i*n + j] * (a(i,j) / (T * T) - c(i,j));
         }
-    scalar Sr = 0.0, Sq = 0.0, Sl = 0.0;
-    sVector l(n, 0.0), Q(n, 0.0);
-    for (std::size_t i = 0; i < n; ++i)
-    {
-        l[i] = (z_coord_ / 2.0) * (r_[i] - q_[i]) - (r_[i] - 1.0);
-        Q[i] = q_[i] * x[i];
-        Sr += r_[i] * x[i];  Sq += Q[i];  Sl += l[i] * x[i];
-    }
-    dlng_dn.assign(n * n, 0.0);
+
+    scalar X = 0.0, R = 0.0, Q = 0.0;
+    for (std::size_t i = 0; i < n; ++i) { X += x[i]; R += r_[i] * x[i]; Q += q_[i] * x[i]; }
+
+    dlng_dn.assign(n*n, 0.0);
     dlng_dT.assign(n, 0.0);
-    if (!(Sr > 0.0) || !(Sq > 0.0)) return;
-    sVector A(n, 0.0), dA(n, 0.0);                 // A_i = sum_j Q_j tau_ji and its dT
-    for (std::size_t i = 0; i < n; ++i)
-        for (std::size_t j = 0; j < n; ++j)
-        { A[i] += Q[j] * tau[j*n + i];  dA[i] += Q[j] * dtau[j*n + i]; }
+    // gamma() returns 1 (a zero derivative row) when the sums are not positive.
+    if (!(R > 0.0) || !(Q > 0.0) || !(X > 0.0)) return;
+
+    sVector theta(n), l(n);
+    scalar L = 0.0;
     for (std::size_t i = 0; i < n; ++i)
     {
-        if (!(r_[i] > 0.0) || !(q_[i] > 0.0)) continue;      // gamma() returns 1 there
+        theta[i] = q_[i] * x[i] / Q;
+        l[i] = (z_coord_ / 2.0) * (r_[i] - q_[i]) - (r_[i] - 1.0);
+        L += x[i] * l[i];
+    }
+    sVector D(n, 0.0), dD(n, 0.0);
+    for (std::size_t m = 0; m < n; ++m)
         for (std::size_t k = 0; k < n; ++k)
         {
-            const scalar comb = 1.0 - r_[k] / Sr
-                + (z_coord_ / 2.0) * q_[i] * (r_[k] / Sr - q_[k] / Sq)
-                - r_[i] * l[k] / Sr + r_[i] * Sl * r_[k] / (Sr * Sr);
-            scalar cross = 0.0;
-            for (std::size_t j = 0; j < n; ++j)
-                if (A[j] > 0.0) cross += Q[j] * tau[i*n + j] * tau[k*n + j] / (A[j] * A[j]);
-            const scalar res = q_[i] * q_[k]
-                * (1.0 / Sq - tau[k*n + i] / A[i] - tau[i*n + k] / A[k] + cross);
-            dlng_dn[i*n + k] = comb + res;
+            D [m] += theta[k] * tau [k*n + m];
+            dD[m] += theta[k] * dtau[k*n + m];
         }
-        scalar s = 0.0;
+
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        if (!(r_[i] > 0.0) || !(q_[i] > 0.0)) continue;
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            // Combinatorial part, in the degree-0 form (the 1/X term: ln(phi_i/x_i)
+            // is written ln(r_i X / R) so that Gibbs-Duhem holds in the mole numbers).
+            scalar d = 1.0 / X - r_[k] / R
+                     + (z_coord_ / 2.0) * q_[i] * (r_[k] / R - q_[k] / Q)
+                     - (r_[i] / R) * (l[k] - r_[k] * L / R);
+            // Residual part.
+            scalar cross = 1.0;
+            if (D[i] > 0.0) cross -= tau[k*n + i] / D[i];
+            if (D[k] > 0.0) cross -= tau[i*n + k] / D[k];
+            for (std::size_t j = 0; j < n; ++j)
+                if (D[j] > 0.0)
+                    cross += theta[j] * tau[i*n + j] * tau[k*n + j] / (D[j] * D[j]);
+            d += q_[i] * q_[k] / Q * cross;
+            dlng_dn[i*n + k] = d;
+        }
+        scalar dT = 0.0;
+        if (D[i] > 0.0) dT -= dD[i] / D[i];
         for (std::size_t j = 0; j < n; ++j)
-            if (A[j] > 0.0)
-                s += Q[j] * (dtau[i*n + j] * A[j] - tau[i*n + j] * dA[j]) / (A[j] * A[j]);
-        dlng_dT[i] = q_[i] * (-dA[i] / A[i] - s);
+            if (D[j] > 0.0)
+                dT -= theta[j] * (dtau[i*n + j] / D[j] - tau[i*n + j] * dD[j] / (D[j] * D[j]));
+        dlng_dT[i] = q_[i] * dT;
     }
 }
 

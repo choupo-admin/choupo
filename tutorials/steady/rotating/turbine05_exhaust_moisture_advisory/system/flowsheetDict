@@ -1,0 +1,19 @@
+/*---------------------------------------------------------------------------*\
+  turbine05_exhaust_moisture_advisory -- ADVISORY WITNESS: turbine03's feed
+  with 4.2 kW extracted instead of 4.  The discharge (2.387 bar, 388.74 K) is
+  two-phase, V/F = 0.9839: an exhaust moisture of 1.2 % by mass.  The case
+  declares `maxExhaustMoisture 0.01` (default 0.12, the usual last-stage
+  erosion limit of steam turbines), so the run prints an ADVISORY; no number
+  changes.  A wet exhaust below the limit (see turbine03) prints
+  none.
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        turbine;
+        type        turbine;
+        in          feed;
+        outputs     ( exhaust );
+        operation   { W_shaft -4.2 kW;  eta 1.0; maxExhaustMoisture 0.01; }
+    }
+);

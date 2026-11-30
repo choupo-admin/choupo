@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  rankine03_wet_exhaust  --  a condensing steam turbine on IAPWS-IF97
+
+     [steamTurbine] ──► wetExhaust
+       10 MPa, 500 degC    inside the dome, at Tsat(P_out)
+
+  The textbook condensing turbine: superheated steam at 10 MPa and 773.15 K
+  expands at eta 0.85 to a vacuum back-pressure and leaves INSIDE the
+  saturation dome (quality about 0.87).  On the saturation plateau of a pure
+  fluid (T, P) does not name a state, so the turbine finds its discharge by
+  the one state-inversion door, flashState::specifiedFlash: the isentropic
+  state by (P, S_in) and the real one by (P, H_out).  The exhaust is
+  published as a two-phase stream at Tsat(P_out) with its vapour fraction.
+
+  The hardware is W_shaft and eta; P_out is the RESULT (the back-pressure
+  that produces that work).  W_shaft is the work the hand check below takes
+  to the 0.1 bar exhaust (README.md).
+
+  The liquid mass fraction of the exhaust exceeds the default of
+  `maxExhaustMoisture`, so the turbine announces its erosion advisory
+  (the numbers are NOT changed by it).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        steamTurbine;
+        type        turbine;
+        in          superheatedSteam;
+        outputs     ( wetExhaust );
+
+        operation
+        {
+            W_shaft  -19.72 kW;      // lands near 0.1 bar, quality about 0.87
+            eta       0.85;
+        }
+    }
+);

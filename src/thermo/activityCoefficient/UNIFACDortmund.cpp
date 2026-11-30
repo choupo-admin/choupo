@@ -238,6 +238,11 @@ std::vector<double> UNIFACDortmund::lnGammaGroups(const std::vector<double>& X,
     std::vector<double> theta(G, 0.0);
     for (std::size_t m = 0; m < G; ++m) theta[m] = (qsum > 0.0) ? Qk_[m] * X[m] / qsum : 0.0;
 
+    //  den_m = sum_n theta_n Psi_nm does not depend on k: once, not once per k (O(G^2), not O(G^3)).
+    std::vector<double> den(G, 0.0);
+    for (std::size_t m = 0; m < G; ++m)
+        for (std::size_t nn = 0; nn < G; ++nn) den[m] += theta[nn] * Psi(nn, m);
+
     std::vector<double> ln(G, 0.0);
     for (std::size_t k = 0; k < G; ++k)
     {
@@ -245,11 +250,7 @@ std::vector<double> UNIFACDortmund::lnGammaGroups(const std::vector<double>& X,
         for (std::size_t m = 0; m < G; ++m) s1 += theta[m] * Psi(m, k);
         double s2 = 0.0;
         for (std::size_t m = 0; m < G; ++m)
-        {
-            double den = 0.0;
-            for (std::size_t nn = 0; nn < G; ++nn) den += theta[nn] * Psi(nn, m);
-            if (den > 0.0) s2 += theta[m] * Psi(k, m) / den;
-        }
+            if (den[m] > 0.0) s2 += theta[m] * Psi(k, m) / den[m];
         ln[k] = (s1 > 0.0) ? Qk_[k] * (1.0 - std::log(s1) - s2) : 0.0;
     }
     return ln;
@@ -294,6 +295,113 @@ sVector UNIFACDortmund::gamma(scalar T, const sVector& x) const
         g[i] = std::exp(lnC + lnR);
     }
     return g;
+}
+
+//  Analytic derivatives (C545, Theory Guide sec:unifacDortmundDerivatives).  Placed after gamma()
+//  so no line above moves; never calls gamma() or lnGammaGroups.
+std::vector<double> UNIFACDortmund::dPsiMatrix(scalar T, const std::vector<double>& psi) const
+{
+    const std::size_t G = subgroupList_.size();
+    std::vector<double> dpsi(G * G, 0.0);
+    for (std::size_t m = 0; m < G; ++m)
+        for (std::size_t k = 0; k < G; ++k)
+            if (mainOf_[m] != mainOf_[k])
+            {
+                const std::size_t ix = m * G + k;
+                dpsi[ix] = psi[ix] * (aSub_[ix] / (T * T) - cSub_[ix]);
+            }
+    return dpsi;
+}
+
+void UNIFACDortmund::lnGammaDerivatives(scalar T, const sVector& x,
+                               sVector& dlng_dn, sVector& dlng_dT) const
+{
+    const std::size_t N = names_.size(), G = subgroupList_.size();
+    if (x.size() != N)
+        throw std::runtime_error("UNIFACDortmund::lnGammaDerivatives: x.size() != n_components");
+    dlng_dn.assign(N * N, 0.0);
+    dlng_dT.assign(N, 0.0);
+
+    double S_r = 0.0, S_q = 0.0, S_34 = 0.0;
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        S_r += r_[i] * x[i];
+        S_q += q_[i] * x[i];
+        S_34 += r34_[i] * x[i];
+    }
+    // gamma() gives 1 to every component when none with a surface is present.
+    if (!(S_r > 0.0) || !(S_q > 0.0) || !(S_34 > 0.0)) return;
+
+    // Psi, dPsi/dT (one pass each) and the component-level arrays
+    //   e_ip = nu_ip Q_p,  a_in = sum_p e_ip Psi_pn,  a'_in = sum_p e_ip dPsi_pn/dT.
+    const std::vector<double> psi  = psiMatrix(T);
+    const std::vector<double> dpsi = dPsiMatrix(T, psi);
+    std::vector<double> e(N * G, 0.0), a(N * G, 0.0), ap(N * G, 0.0);
+    for (std::size_t i = 0; i < N; ++i)
+        for (std::size_t p = 0; p < G; ++p)
+        {
+            e[i * G + p] = nu_[i][p] * Qk_[p];
+            if (!(e[i * G + p] > 0.0)) continue;
+            for (std::size_t n = 0; n < G; ++n)
+            {
+                a [i * G + n] += e[i * G + p] * psi [p * G + n];
+                ap[i * G + n] += e[i * G + p] * dpsi[p * G + n];
+            }
+        }
+
+    // theta_n = sum_j x_j e_jn / S_q;  E_n = sum_m theta_m Psi_mn = sum_j x_j a_jn / S_q.
+    std::vector<double> theta(G, 0.0), E(G, 0.0), Ep(G, 0.0);
+    for (std::size_t j = 0; j < N; ++j)
+        for (std::size_t n = 0; n < G; ++n)
+        {
+            theta[n] += x[j] * e [j * G + n] / S_q;
+            E    [n] += x[j] * a [j * G + n] / S_q;
+            Ep   [n] += x[j] * ap[j * G + n] / S_q;
+        }
+
+    for (std::size_t i = 0; i < N; ++i)
+    {
+
+        // Residual part, composition (R1): degree 0 in x, no homogeneity term.
+        for (std::size_t k = 0; k < N; ++k)
+        {
+            double acc = 0.0;
+            acc += q_[i] * q_[k];
+            for (std::size_t n = 0; n < G; ++n)
+            {
+                if (!(E[n] > 0.0)) continue;
+                acc -= (e[i * G + n] * a[k * G + n] + e[k * G + n] * a[i * G + n]) / E[n];
+                acc += theta[n] * a[i * G + n] * a[k * G + n] / (E[n] * E[n]);
+            }
+            dlng_dn[i * N + k] = acc / S_q;
+        }
+
+        // Residual part, temperature (R2).  refT is minus the derivative of the
+        // pure-component reference  ref_i = - sum_p e_ip ln(a_ip / q_i).
+        double dT = 0.0, refT = 0.0;
+        for (std::size_t n = 0; n < G; ++n)
+        {
+            if (!(E[n] > 0.0)) continue;
+            dT -= e[i * G + n] * Ep[n] / E[n];
+            dT -= theta[n] * ap[i * G + n] / E[n];
+            dT += theta[n] * a[i * G + n] * Ep[n] / (E[n] * E[n]);
+            if (e[i * G + n] > 0.0 && a[i * G + n] > 0.0)
+                refT += e[i * G + n] * ap[i * G + n] / a[i * G + n];
+        }
+        dT += refT;
+        dlng_dT[i] = dT;
+
+        // Combinatorial part, composition (no temperature dependence).
+        if (r_[i] > 0.0 && q_[i] > 0.0)
+            for (std::size_t k = 0; k < N; ++k)
+            {
+                const double Vp_i = r34_[i] / S_34, Vp_k = r34_[k] / S_34;
+                const double dV_i = q_[i] / S_q - r_[i] / S_r;
+                const double dV_k = q_[k] / S_q - r_[k] / S_r;
+                // (C2)
+                dlng_dn[i * N + k] += (1.0 - Vp_i) * (1.0 - Vp_k) - 5.0 * S_q * dV_i * dV_k;
+            }
+    }
 }
 
 } // namespace Choupo

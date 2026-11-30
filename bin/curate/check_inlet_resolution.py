@@ -145,8 +145,9 @@ WHAT THIS CHECKS, all from fresh runs of corpus cases:
              vf with the pin any more (`s.vf = *q`, `qInPinned ? *qInPinned`
              -- a second home for the rule beside the one home).
         (k2) OUTPUT: a fixture -- heatExchanger03's own water record and its
-             published wetFeed (pure water, 515.579742 K, 40 bar, pinned
-             `vaporFraction 0.09917968728`) declared as an AUTHORED inlet to
+             published wetFeed (pure water at the plateau state the
+             case's own run publishes, T = Tsat(40 bar) = 523.5036 K,
+             pinned `vaporFraction 0.083998`, derived at gate time) declared as an AUTHORED inlet to
              a splitter, a unit with no pre-check of its own -- must publish
              BOTH branches at that vapour fraction, and the plant must close
              its first law to 1e-6 kW.
@@ -574,6 +575,9 @@ WITNESS = "tutorials/steady/flowsheets/inletState01_undeclared_vapour"
 #  published wet feedwater, re-declared as an AUTHORED inlet to a splitter.
 PURE_PIN_SRC = "tutorials/steady/heat/heatExchanger03_pure_water_plateau"
 PURE_PIN_STREAM = "wetFeed"
+#  The readers of the pin inside the one home (k1).
+PURE_PIN_READERS = ("resolveStreamThermalState", "resolvedInletVaporFraction",
+                    "declaredInletEnthalpy")
 #  The override each of the three units carried before C37 (a second home).
 PURE_PIN_UNITS = {
     "heatTransfer/HeatExchanger.cpp": r"\bs\.vf\s*=\s*\*q\b",
@@ -1251,16 +1255,27 @@ def main() -> int:
             fail.append("(j1) IsothermalFlash.cpp's operating resolution does "
                         "not call `flashState::takeSupercriticalAsSinglePhase`")
 
-        # (k1) SOURCE: the pin is read in the one home, and only there.
-        n_pp = len(re.findall(r"\bpinnedPureQuality\s*\(", home))
-        if n_pp != 2:
+        # (k1) SOURCE: the pin is read in the one home, and only there.  The
+        #  readers are named: the two resolvers of C37 and, since the wet-inlet
+        #  slice of 2026-11-29, the enthalpy door `declaredInletEnthalpy`; the
+        #  definition itself lives in the same file and is not a call.
+        pp_calls = [m.start() for m in
+                    re.finditer(r"\bpinnedPureQuality\s*\(", home)
+                    if not re.search(r"optional<scalar>\s*$",
+                                     home[max(0, m.start() - 40):m.start()])]
+        readers = []
+        for pos in pp_calls:
+            fn = re.findall(r"^inline\s[^\n(]*?\b(\w+)\s*\(", home[:pos],
+                            re.M)
+            readers.append(fn[-1] if fn else "?")
+        if sorted(readers) != sorted(PURE_PIN_READERS):
             fail.append(
-                f"(k1) `pinnedPureQuality` is called {n_pp} time(s) in "
-                "StreamEquilibrium.H outside comments; expected exactly 2 -- "
-                "`resolvedInletVaporFraction` and `resolveStreamThermalState` "
-                "must read a pure two-phase inlet's pin before resolving it "
-                "(DEV.md C37 item 1), or every unit but three gets one side "
-                "of the saturation curve")
+                f"(k1) `pinnedPureQuality` is called by {sorted(readers)} in "
+                f"StreamEquilibrium.H outside comments; expected exactly "
+                f"{sorted(PURE_PIN_READERS)} -- every inlet resolver must read "
+                "a pure two-phase inlet's pin before resolving it (DEV.md C37 "
+                "item 1), or every unit but three gets one side of the "
+                "saturation curve")
         for rel, pat in PURE_PIN_UNITS.items():
             src = strip_comments((UNITS / rel).read_text())
             if re.search(pat, src):
@@ -1271,7 +1286,29 @@ def main() -> int:
 
         # (k2) OUTPUT: an authored pinned pure two-phase inlet to a splitter.
         pp_src = ROOT / PURE_PIN_SRC
+        #  The pin is DERIVED from a real run of heatExchanger03: the pure
+        #  two-phase stream it publishes (T, P, vf on the plateau), written
+        #  over the seed file's flows.  A stale seed (515.58 K at 40 bar,
+        #  Tsat = 523.50 K) is refused by the off-saturation check and would
+        #  not be a state of this fluid.
+        he_run = tmp / "purePinSource"
+        shutil.copytree(pp_src, he_run)
+        he_rc, he_log = run(he_run)
+        mpub = re.search(r'"' + PURE_PIN_STREAM + r'":\s*\{[^}]*?"T":\s*'
+                         r'([-0-9.eE+]+),\s*"P":\s*([-0-9.eE+]+),\s*"vf":'
+                         r'\s*([-0-9.eE+]+)', he_log)
         pin_txt = (pp_src / "0" / PURE_PIN_STREAM).read_text()
+        if he_rc != 0 or not mpub:
+            fail.append("(k2) heatExchanger03 did not run or did not publish "
+                        f"`{PURE_PIN_STREAM}` (rc={he_rc})")
+        else:
+            pin_txt = re.sub(r"^T\s+[^;]*;", f"T               {mpub.group(1)} K;",
+                             pin_txt, flags=re.M)
+            pin_txt = re.sub(r"^P\s+[^;]*;", f"P               {mpub.group(2)} Pa;",
+                             pin_txt, flags=re.M)
+            pin_txt = re.sub(r"^vaporFraction\s+[^;]*;",
+                             f"vaporFraction   {mpub.group(3)};",
+                             pin_txt, flags=re.M)
         mq = re.search(r"^\s*vaporFraction\s+([0-9.eE+-]+)\s*;", pin_txt,
                        re.M)
         pp = tmp / "purePinSplitter"

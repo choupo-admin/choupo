@@ -115,7 +115,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "equation is from holding (src/solver/NewtonND.cpp:672 builds the "
       + "right-hand side -F), J says how each equation changes when each "
       + "unknown moves, and dx is the move. The engine hands both to a "
-      + "dense solver (src/solver/NewtonND.cpp:771), which is the thing the "
+      + "dense solver (src/solver/NewtonND.cpp:798), which is the thing the "
       + "rest of this page opens up. Drag the point in the first figure: "
       + "when it sits where the two curves have the same slope, the rulers "
       + "are parallel and there is no crossing, which is what a singular "

@@ -1190,7 +1190,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `state` | ✓ | object | — | The (T, P, composition) at which properties are evaluated. |
-| `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_tension, thermal_cond… |
+| `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_t… |
 
 ## `propertyScan1D`  (propertyScan1D operation)
 
@@ -1596,6 +1596,7 @@ Gas-phase turbine (expander). Given the shaft power (negative, work extracted) a
 |---|:-:|---|---|---|
 | `W_shaft` | ✓ | number | W | Mechanical power extracted from the gas (negative). |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
+| `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 
 ## `valve`  (valve operation)
 

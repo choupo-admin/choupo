@@ -19,6 +19,15 @@
       "title": "Isentropic efficiency",
       "description": "Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust.",
       "unit": "-"
+    },
+    "maxExhaustMoisture": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1,
+      "default": 0.12,
+      "title": "Exhaust moisture limit",
+      "description": "Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine last-stage design practice). Announces only; no number changes.",
+      "unit": "-"
     }
   },
   "required": ["W_shaft", "eta"],

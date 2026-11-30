@@ -86,11 +86,13 @@ export type MethodToolId =
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
-  | "column-design"
+  | "column-design" | "column-network" | "feed-stage"
+  | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
-  | "how-many-phases";
+  | "how-many-phases"
+  | "two-roots";
 
 /** WHAT KIND OF TOOL THIS IS, and the field exists to keep a boundary legible
  *  rather than to switch behaviour.
@@ -356,7 +358,34 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
       { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
       { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
+      { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
+      { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+    ],
+  },
+  {
+    //  C551 (2026-11-30): the student's path through an activity model, from
+    //  what kinds exist to where a fitted one may be trusted.  The first four
+    //  chapters are pages that existed; they are not yet on the family skeleton
+    //  (lessonDocument.tsx).  Limits is.
+    id: "mixtures",
+    title: "Mixtures",
+    intro: "From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.",
+    steps: [
+      { tool: "four-ways-mixture", label: "Models", why: "Four ways to price one mixture, by what each knew beforehand." },
+      { tool: "local-composition", label: "Derive", why: "Wilson, NRTL and UNIQUAC as one idea carried three distances." },
+      { tool: "unifac-theory", label: "Predict", why: "A pair nobody measured, from its groups." },
+      { tool: "database-to-parameters", label: "Fit", why: "Measured data become an NRTL pair, graded." },
+      { tool: "fitted-model-limits", label: "Limits", why: "Where a fitted model may be trusted, and where it stops." },
+    ],
+  },
+  {
+    id: "phase-equilibrium",
+    title: "Phase equilibrium",
+    intro: "From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.",
+    steps: [
+      { tool: "two-roots", label: "Roots", why: "One fluid: the loop of a cubic, its spinodals, its vapour pressure, and the root the engine takes." },
+      { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
     ],
   },
 ];
@@ -980,6 +1009,29 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "list is this step repeated, moved to other axes, or integrated.",
     theory: "ch:flash",
   },
+  //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
+  //  the Mixtures family.  Engine cards are recorded choupoProps runs
+  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
+  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
+  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
+  {
+    id: "fitted-model-limits", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
+    label: "What a fitted model knows, and where it stops",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:fitted-model-limits",
+    teaches: "That a fitted activity model is a summary of its data: the "
+      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
+      + "any fit (the engine's consistency operation on a shipped measured set); "
+      + "the ladder of extrapolation from safest to riskiest, inside the data, "
+      + "in composition, in temperature (the excess enthalpy is the slope), from "
+      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
+      + "not predict a liquid-liquid partition, which is a ratio of two "
+      + "infinite-dilution activity coefficients; and one worked mixture, "
+      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
+      + "against a fitted and a held-out set of tie lines, the plait point, and "
+      + "the spread of the data as the floor.",
+  },
   {
     //  THE OWNER ASKED FOR THIS ONE BY NAME, and for a reason that is the
     //  tool's whole subject: speciation against pH in a single-family
@@ -1577,6 +1629,46 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "asymptotes; the cost optimum of stages against energy and how the "
       + "price of heat moves it; and the shortcut set beside the rigorous "
       + "result, agreeing on the ideal mixture and parting near the azeotrope.",
+  },
+  //  "Where to feed" (C560, slice A): the feed stage of a column with N stages
+  //  and a fixed specification.  Four cards: the U of reboiler duty against
+  //  feed stage (a RECORDED engine sweep, a designSpec per stage), why a
+  //  misplaced feed costs steam (the engine's stage profile), Kirkbride's
+  //  estimate against the rigorous optimum, and how the optimum moves.
+  //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
+  //  bin/curate/c560_feed_stage_table.py.
+  {
+    id: "feed-stage", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
+    label: "Where to feed (feed stage)",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:feed-stage",
+    teaches: "The feed stage of a column with a fixed number of stages and a fixed "
+      + "specification: the U of reboiler duty against the feed stage, with its flat "
+      + "floor and steep walls; why a misplaced feed costs steam (the feed is mixed "
+      + "into a liquid of another composition and leaves a pinched block of stages); "
+      + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
+      + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
+      + "with the specification, the mixture and the stage count.",
+  },
+  //  C560 (2026-11-30): a PLANT of columns with a recycle, from the products
+  //  inwards.  Two shipped cases (the extractive plant and the pressure-swing
+  //  pair) as RECORDED engine runs; the solvent rate of the extractive plant is
+  //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
+  //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
+  {
+    id: "column-network", blurb: "Several columns and a recycle, designed from the products inwards.",
+    label: "A network of columns",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:column-network",
+    teaches: "Designing a plant of columns from the products inwards: the network "
+      + "balance that fixes every column's job and every recycle; what each column "
+      + "can make across azeotropes; the shortcut where it holds and the rigorous "
+      + "curve where it does not; feed stages by sweep; the variables only the "
+      + "network has (the solvent circulation of an extractive plant, the "
+      + "pressure of a pressure-swing pair); and how the recycle is closed, on two "
+      + "shipped plants.",
   },
   {
     id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
@@ -3093,6 +3185,27 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "a trial composition, negative somewhere when a phase is absent.  Every curve is the engine's own "
       + "run of a propertyScanBinary case; the page adds the lever rule and the tangent algebra.",
     theory: "sec:tangent-plane",
+  },
+  //  C547 (2026-11-30): the pure-fluid chapter of the Phase equilibrium family.
+  //  The whole loop is the page's live algebra on the Peng-Robinson cubic with
+  //  the engine's constants (gui/src/case/twoRoots.ts); the engine's part is a
+  //  RECORDED choupoProps scan of pure propane (vapour-label Z along six
+  //  isotherms, the cubic's own saturation pressure, the pseudo-root advisory),
+  //  written by bin/curate/c547_two_roots_table.py.
+  {
+    id: "two-roots", blurb: "See why a cubic gives two roots, and which the engine takes.",
+    label: "Why does a fluid have two roots? The loop, the spinodals, equal areas",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "Why a cubic equation of state returns three volumes at one temperature and pressure and what "
+      + "each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two "
+      + "spinodals where the slope of the isotherm changes sign and the unstable stretch between them, "
+      + "Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the "
+      + "metastable superheated liquid and subcooled vapour between saturation and spinodal, and the "
+      + "engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the "
+      + "spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's "
+      + "constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
+    theory: "sec:cubic-two-roots",
   },
 ];
 

@@ -521,6 +521,129 @@ sVector CubicEoS::phiLiquid(scalar T, scalar P, const sVector& y) const
     return phiAt(T, P, y, /*liquid*/true);
 }
 
+//  THE ANALYTIC d ln phi (C545; design equations (C1)-(C7)).
+//  ln phi_i = (b_i/b)(Z - 1) - ln(Z - B) - betabar_i I - c_i P/(RT),
+//  I = ln[(Z + sig B)/(Z + eps B)]/(sig - eps), betabar_i = beta X_i.  The
+//  root enters through f(Z; A, B) = 0 (implicit function: Z_A, Z_B) or, for a
+//  pseudo-root Z = B u(beta), through beta = h(u).  The differential
+//      d ln phi_i = d(b_i/b)(Z - 1) + (b_i/b) dZ - (dZ - dB)/(Z - B)
+//                   - d(betabar_i) I - betabar_i (I_Z dZ + I_B dB)
+//  is evaluated along the three directions (mole number, T, P).
+void CubicEoS::lnPhiDerivatives(scalar T, scalar P, const sVector& y,
+                                bool liquidRoot, sVector& dlnphi_dn,
+                                sVector& dlnphi_dT, sVector& dlnphi_dP) const
+{
+    if (!rule_->hasSecondPartials())
+    {
+        EquationOfState::lnPhiDerivatives(T, P, y, liquidRoot, dlnphi_dn,
+                                          dlnphi_dT, dlnphi_dP);
+        return;
+    }
+    sVector x = y;
+    scalar sum = 0.0;
+    for (auto v : x) sum += v;
+    for (auto& v : x) v /= sum;                 // degree-0 form (EquationOfState.H)
+
+    CubicMixingRule::Pure pure;
+    buildAi(T, pure.a, pure.dadT, &pure.s, &pure.dsdT);
+    pure.b.resize(n_);
+    for (std::size_t i = 0; i < n_; ++i) pure.b[i] = pure_[i].b;
+    CubicMixingRule::Mixed mx;
+    rule_->mixSecond(T, x, pure, mx);
+
+    const scalar eps = c_.eps, sig = c_.sig;
+    const scalar RT = constant::R * T;
+    const scalar b = mx.b;
+    const scalar beta = mx.a / (b * RT);
+    const scalar B = b * P / RT;
+    const scalar A = mx.a * P / (RT * RT);
+    const Root r = pickRoot(A, B, eps, sig, liquidRoot);
+    if (r.pseudo) announcePseudo(liquidRoot);
+    const scalar Z = r.Z;
+
+    //  Root sensitivity Z_A, Z_B.
+    scalar ZA, ZB;
+    if (!r.pseudo)
+    {
+        const scalar es = eps * sig, ep = eps + sig;
+        const scalar c2 = (ep - 1.0) * B - 1.0;
+        const scalar c1 = es * B * B - ep * (B * B + B) + A;
+        const scalar fZ = (3.0 * Z + 2.0 * c2) * Z + c1;
+        const scalar fA = Z - B;
+        const scalar fB = (ep - 1.0) * Z * Z
+                        + (2.0 * es * B - ep * (2.0 * B + 1.0)) * Z
+                        - (es * (3.0 * B * B + 2.0 * B) + A);
+        ZA = -fA / fZ;
+        ZB = -fB / fZ;
+    }
+    else
+    {
+        //  Z = B u(beta), beta = h(u): Z_A = 1/h', Z_B = u - beta/h'.
+        const scalar u = Z / B;
+        const scalar uu = (u + eps) * (u + eps) * (u + sig) * (u + sig)
+                        / ((2.0 * u + eps + sig) * (u - 1.0) * (u - 1.0));
+        const scalar hp = uu * (2.0 / (u + eps) + 2.0 / (u + sig)
+                              - 2.0 / (2.0 * u + eps + sig) - 2.0 / (u - 1.0));
+        ZA = 1.0 / hp;
+        ZB = u - beta / hp;
+    }
+
+    const scalar den = (Z + sig * B) * (Z + eps * B);
+    const scalar I   = std::log((Z + sig * B) / (Z + eps * B)) / (sig - eps);
+    const scalar IZ  = -B / den;
+    const scalar IB  = Z / den;
+    const bool   clamped = !(Z - B > 1.0e-30);  // the engine's ln(max(Z-B, 1e-30))
+
+    std::vector<scalar> bb(n_), bi(n_);
+    for (std::size_t i = 0; i < n_; ++i)
+    {
+        bi[i] = pure.b[i];
+        bb[i] = beta * mx.X[i];                 // betabar_i
+    }
+
+    //  One direction: dB, dbeta, d(b_i/b) per i, d(betabar_i) per i -> d ln phi_i.
+    auto direction = [&](scalar dB, scalar dbeta,
+                         const std::vector<scalar>& dbi_over_b,
+                         const std::vector<scalar>& dbb, sVector& out)
+    {
+        const scalar dZ = ZA * (beta * dB + B * dbeta) + ZB * dB;
+        for (std::size_t i = 0; i < n_; ++i)
+        {
+            scalar d = dbi_over_b[i] * (Z - 1.0) + bi[i] / b * dZ
+                     - dbb[i] * I - bb[i] * (IZ * dZ + IB * dB);
+            if (!clamped) d -= (dZ - dB) / (Z - B);
+            out[i] = d;
+        }
+    };
+
+    dlnphi_dn.assign(n_ * n_, 0.0);
+    sVector col(n_);
+    std::vector<scalar> dbi(n_), dbb(n_);
+    for (std::size_t k = 0; k < n_; ++k)
+    {
+        for (std::size_t i = 0; i < n_; ++i)
+        {
+            dbi[i] = -bi[i] * (bi[k] - b) / (b * b);
+            dbb[i] = mx.betabarK[i * n_ + k];
+        }
+        direction(B * (bi[k] - b) / b, bb[k] - beta, dbi, dbb, col);
+        for (std::size_t i = 0; i < n_; ++i) dlnphi_dn[i * n_ + k] = col[i];
+    }
+    const std::vector<scalar> zero(n_, 0.0);
+    dlnphi_dT.assign(n_, 0.0);
+    direction(-B / T, mx.betaT, zero, mx.betabarT, dlnphi_dT);
+    dlnphi_dP.assign(n_, 0.0);
+    direction(B / P, 0.0, zero, zero, dlnphi_dP);
+    if (!cShift_.empty())                       // ln phi_i -= c_i P/(RT)
+    {
+        for (std::size_t i = 0; i < n_; ++i)
+        {
+            dlnphi_dT[i] += cShift_[i] * P / (constant::R * T * T);
+            dlnphi_dP[i] -= cShift_[i] / RT;
+        }
+    }
+}
+
 //  THE DEPARTURES AT A NAMED ROOT (C410).  One body prices both roots: the
 //  vapour-root family (H_residual, S_residual) and the liquid-root pair
 //  call it with the root they mean, so the two phases can never be priced

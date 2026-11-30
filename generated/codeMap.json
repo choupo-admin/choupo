@@ -317,6 +317,9 @@
   "BooksRow": [
    "src/core/ResultRecords.H"
   ],
+  "BoundDensity": [
+   "src/thermo/liquidProperty/DensityResolver.H"
+  ],
   "BracketedRoot": [
    "src/unitOperations/flash/PureSaturationPlateau.H"
   ],
@@ -1191,6 +1194,9 @@
   ],
   "HeldPhase": [
    "src/core/ResultRecords.H"
+  ],
+  "HelmholtzDensity": [
+   "src/thermo/equationOfState/PCSAFT.H"
   ],
   "HelmholtzPureFluid": [
    "src/thermo/equationOfState/ReferencePureFluid.H"
@@ -10456,6 +10462,7 @@
   ],
   "src/solver/PseudoTransient.cpp": [
    "src/core/Types.H",
+   "src/solver/BlockTridiagonal.H",
    "src/solver/NewtonND.H",
    "src/solver/PseudoTransient.H"
   ],
@@ -11784,6 +11791,7 @@
    "src/core/Identifiers.H",
    "src/core/Origin.H",
    "src/core/Types.H",
+   "src/solver/LU.H",
    "src/thermo/Component.H",
    "src/thermo/RecordLaws.H",
    "src/thermo/equationOfState/EquationOfState.H",
@@ -14005,6 +14013,7 @@
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/equationOfState/EquationOfState.H",
+   "src/thermo/phase/LiquidPhase.H",
    "src/thermo/phase/Phase.H",
    "src/thermo/pureFluid/PureFluidModel.H",
    "src/thermo/reaction/KineticsLibrary.H",
@@ -16670,6 +16679,7 @@
    "src/unitOperations/UnitOperation.H",
    "src/unitOperations/flash/IsothermalFlash.H",
    "src/unitOperations/flash/PureSaturationPlateau.H",
+   "src/unitOperations/flash/SpecifiedFlash.H",
    "src/unitOperations/flash/StreamEquilibrium.H",
    "src/unitOperations/rotating/IsentropicCore.H"
   ],
@@ -23400,6 +23410,7 @@
    "src/solver/ODE/Jacobian.cpp",
    "src/solver/ODE/Rosenbrock23.cpp",
    "src/solver/ODE/Seulex.cpp",
+   "src/solver/PseudoTransient.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/membrane/transport/PoreNernstPlanck.cpp"
   ],
@@ -23678,7 +23689,8 @@
    "src/propertyOps/DataReconciliation.cpp",
    "src/solver/BlockTridiagonal.cpp",
    "src/solver/LU.cpp",
-   "src/solver/NewtonND.cpp"
+   "src/solver/NewtonND.cpp",
+   "src/thermo/equationOfState/PCSAFT.cpp"
   ],
   "src/solver/MADS.H": [
    "src/outerDriver/OptimizationDriver.cpp",
@@ -28662,7 +28674,8 @@
   ],
   "src/thermo/phase/LiquidPhase.H": [
    "src/thermo/phase/LiquidPhase.cpp",
-   "src/thermo/phase/Phase.cpp"
+   "src/thermo/phase/Phase.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/thermo/phase/Phase.H": [
    "src/applications/choupoBatch/main.cpp",
@@ -30582,6 +30595,7 @@
    "src/unitOperations/flash/SpecifiedFlash.cpp",
    "src/unitOperations/mixer/Mixer.cpp",
    "src/unitOperations/reactor/ReactorOutlet.cpp",
+   "src/unitOperations/rotating/IsentropicCore.cpp",
    "src/unitOperations/valve/Valve.cpp"
   ],
   "src/unitOperations/flash/StreamEquilibrium.H": [

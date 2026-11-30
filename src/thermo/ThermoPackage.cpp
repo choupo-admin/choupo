@@ -2127,7 +2127,7 @@ scalar ThermoPackage::H_stream_formation(scalar T, scalar P_Pa,
         {
             const PureFluidModel& m = *pureFluid_.at(*i);
             if (vapFrac <= 0.0 || vapFrac >= 1.0)
-                return m.h_molar(T, pureFluidStreamPressure(m, T, P_Pa, vapFrac));
+                return m.h_molar(T, pureFluidPhasePressure(m, T, P_Pa, vapFrac, z[*i]));
             // Two-phase pure water: split on the saturation line.
             return (1.0 - vapFrac) * m.h_molar(T, m.p_sat(T))
                  +        vapFrac  * m.h_molar(T, m.p_sat(T) * (1.0 - 1.0e-9));
@@ -2256,7 +2256,7 @@ scalar ThermoPackage::S_stream_formation(scalar T, scalar P_Pa,
         {
             const PureFluidModel& m = *pureFluid_.at(*i);
             if (vapFrac <= 0.0 || vapFrac >= 1.0)
-                return m.s_molar(T, pureFluidStreamPressure(m, T, P_Pa, vapFrac));
+                return m.s_molar(T, pureFluidPhasePressure(m, T, P_Pa, vapFrac, z[*i]));
             //  Two-phase pure fluid: split on the saturation line, the same
             //  two evaluation points H_stream_formation uses.
             return (1.0 - vapFrac) * m.s_molar(T, m.p_sat(T))
@@ -2297,7 +2297,7 @@ scalar ThermoPackage::H_blendPerNaturalPhase(scalar T, scalar P_Pa,
         {
             const PureFluidModel& m = *pureFluid_.at(*i);
             if (vapFrac <= 0.0 || vapFrac >= 1.0)
-                return m.h_molar(T, pureFluidStreamPressure(m, T, P_Pa, vapFrac));
+                return m.h_molar(T, pureFluidPhasePressure(m, T, P_Pa, vapFrac, z[*i]));
             return (1.0 - vapFrac) * m.h_molar(T, m.p_sat(T))
                  +        vapFrac  * m.h_molar(T, m.p_sat(T) * (1.0 - 1.0e-9));
         }
@@ -2444,7 +2444,7 @@ scalar ThermoPackage::viscosityGas(scalar T, scalar P_Pa, const sVector& y) cons
 {
     if (!pureFluid_.empty())
         if (auto i = pureFluidRoute(pureFluid_, components_, y))
-            return pureFluidVapourTransport(*i, T, P_Pa, true);
+            return pureFluidVapourTransport(*i, T, P_Pa, true, y[*i]);
     return viscosityGas(T, y);
 }
 
@@ -2452,11 +2452,12 @@ scalar ThermoPackage::thermalConductivityGas(scalar T, scalar P_Pa, const sVecto
 {
     if (!pureFluid_.empty())
         if (auto i = pureFluidRoute(pureFluid_, components_, y))
-            return pureFluidVapourTransport(*i, T, P_Pa, false);
+            return pureFluidVapourTransport(*i, T, P_Pa, false, y[*i]);
     return thermalConductivityGas(T, y);
 }
 
-scalar ThermoPackage::pureFluidVapourTransport(std::size_t i, scalar T, scalar P_Pa, bool mu) const
+scalar ThermoPackage::pureFluidVapourTransport(std::size_t i, scalar T, scalar P_Pa, bool mu,
+                                               scalar share) const
 {
     const PureFluidModel& m = *pureFluid_.at(i);
     const std::string what = mu ? "vapour viscosity" : "vapour thermal conductivity";
@@ -2468,6 +2469,9 @@ scalar ThermoPackage::pureFluidVapourTransport(std::size_t i, scalar T, scalar P
     {
         const scalar ps = m.p_sat(T);
         if (P_Pa < 0.0) p = ps * (1.0 - 1.0e-9);           // the saturated vapour at T
+        else if (P_Pa > ps && share < 1.0
+                 && pureFluidPhasePressure(m, T, P_Pa, 1.0, share) != P_Pa)
+            p = pureFluidPhasePressure(m, T, P_Pa, 1.0, share);   // the trace's partial-pressure rule
         else if (P_Pa > ps)
             throw PropertyDomainError(PropertyDomainError::Kind::invalidState,
                 "the " + what + " of " + nm + " at T = " + std::to_string(T) + " K and P = "
@@ -2673,7 +2677,15 @@ scalar ThermoPackage::density(scalar T, scalar P_Pa, const sVector& z,
             //  asked, never the other root (pureFluid/PureFluidModel.H).
             const PureFluidPhaseState st = pureFluidPhaseState(
                 m, T, P_Pa, ph == DensityPhase::Liquid);
-            if (st.farAcross)
+            //  a trace VAPOUR (partial pressure) or a trace LIQUID (Raoult
+            //  share x*Psat) inside the window is a real phase, not a crossing
+            const bool traceVapour = ph == DensityPhase::Vapour && st.farAcross
+                && z[*i] < 1.0
+                && pureFluidPhasePressure(m, T, P_Pa, 1.0, z[*i]) != P_Pa;
+            const bool traceLiquid = ph == DensityPhase::Liquid && st.farAcross
+                && z[*i] < 1.0
+                && pureFluidPhasePressure(m, T, P_Pa, 0.0, z[*i]) != P_Pa;
+            if (st.farAcross && !traceVapour && !traceLiquid)
                 announceAcross("density", components_[*i].name(), ph, T,
                                P_Pa, m.p_sat(T), false);
             const scalar Mi = components_[*i].MW() / 1000.0;   // kg/mol
@@ -2984,8 +2996,9 @@ std::string ThermoPackage::surfaceTensionMethod() const
 
 // ---- THE CALORIC FUNCTIONS AT A PHASE THE CALLER HOLDS (C378 defect 3) ------
 //  Placed at the end of the file so that no line an EduTool lesson cites by
-//  `file:line` above it moved.  The pressure is pureFluidStreamPressure's,
-//  the ONE rule the stream functions price by: on or inside the band the
+//  `file:line` above it moved.  The pressure is pureFluidPhasePressure's
+//  (pureFluidStreamPressure's, with the partial-pressure rule of a vapour that
+//  carries a trace), the ONE rule the stream functions price by: on or inside the band the
 //  saturated branch of the phase held, beyond it (T, P) (review TD-04: a
 //  pump holding a "liquid" its T and P put on the vapour side priced the
 //  saturated liquid while the energy report priced the vapour).  The
@@ -2998,11 +3011,12 @@ scalar ThermoPackage::H_real(scalar T, scalar P_Pa, const sVector& y,
         {
             const PureFluidModel& m = *pureFluid_.at(*i);
             const bool liq = (ph == DensityPhase::Liquid);
-            if (pureFluidPhaseState(m, T, P_Pa, liq).farAcross)
+            const scalar pp = pureFluidPhasePressure(m, T, P_Pa,
+                                                     liq ? 0.0 : 1.0, y[*i]);
+            if (pp == P_Pa && pureFluidPhaseState(m, T, P_Pa, liq).farAcross)
                 announceAcross("enthalpy", components_[*i].name(), ph, T, P_Pa,
                                m.p_sat(T), true);
-            return m.h_molar(T, pureFluidStreamPressure(m, T, P_Pa,
-                                                        liq ? 0.0 : 1.0));
+            return m.h_molar(T, pp);
         }
     return H_real(T, P_Pa, y);
 }
@@ -3015,11 +3029,12 @@ scalar ThermoPackage::S_real(scalar T, scalar P_Pa, const sVector& y,
         {
             const PureFluidModel& m = *pureFluid_.at(*i);
             const bool liq = (ph == DensityPhase::Liquid);
-            if (pureFluidPhaseState(m, T, P_Pa, liq).farAcross)
+            const scalar pp = pureFluidPhasePressure(m, T, P_Pa,
+                                                     liq ? 0.0 : 1.0, y[*i]);
+            if (pp == P_Pa && pureFluidPhaseState(m, T, P_Pa, liq).farAcross)
                 announceAcross("entropy", components_[*i].name(), ph, T, P_Pa,
                                m.p_sat(T), true);
-            return m.s_molar(T, pureFluidStreamPressure(m, T, P_Pa,
-                                                        liq ? 0.0 : 1.0));
+            return m.s_molar(T, pp);
         }
     return S_real(T, P_Pa, y);
 }

@@ -193,10 +193,10 @@ Liquid `activityModel` choices:
 |---|---|---|
 | `ideal`  | γᵢ = 1 (Raoult).  Trivial baseline. | Air, dilute, hydrocarbons-only. |
 | `NRTL`   | Renon & Prausnitz (1968).  Handles LLE.  Supplies ANALYTIC `d ln gamma/dx` and `d ln gamma/dT` (`ActivityModel::lnGammaDerivatives`, C545; every other model inherits a central finite-difference default, announced once per run as `finite-difference derivatives for <model>`); the simultaneous MESH uses them for its Jacobian (Theory Guide `sec:nrtlDerivatives`, `sec:meshAnalyticJacobian`; gate `check_activity_derivatives`).  The temperature part of that Jacobian is the ANALYTIC `d ln Psat/dT` of each record's own vapour-pressure form (Antoine, Wagner, Ambrose-Walton, the 1/T continuation, IF97 region 4, the Clapeyron slope of a Helmholtz equation: `ThermoPackage::dlnPsatdT`, Theory Guide `sec:psatDerivatives`, gate `check_psat_derivatives`) when the vapour is ideal; a real vapour keeps a forward difference of the temperature factor, announced. | Polar non-ideal mixtures (ethanol/water, alcohols, …). |
-| `UNIQUAC`| Abrams & Prausnitz (1975). | Alternative to NRTL where UNIQUAC pairs exist. |
-| `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural). | Mild non-ideality, no expected liquid split. |
-| `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |
-| `UNIFACDortmund` | **Predictive** — modified UNIFAC (Dortmund; Weidlich & Gmehling 1987, Gmehling, Li & Schiller 1993): the r^(3/4) combinatorial part, temperature-dependent group interactions Psi = exp(−(a + bT + cT²)/T), refitted R_k/Q_k, OH split into `OH_p`/`OH_s`/`OH_t`, ring `c-CH2`/`c-CH`/`c-C`, 45 main groups.  Parameters ONLY as printed in that paper (Tables III–IV); later licensed revisions are not entered. | The same use as `UNIFAC`, where the Dortmund model is the better predictor: alcohol/alkane and alcohol/water mixtures, γ∞, excess enthalpy.  A main-group pair the paper does not print is REFUSED by name. |
+| `UNIQUAC`| Abrams & Prausnitz (1975).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; Theory Guide `sec:uniquacDerivatives`; gate `check_activity_model_derivatives`). | Alternative to NRTL where UNIQUAC pairs exist. |
+| `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; `sec:wilsonDerivatives`; gate `check_activity_model_derivatives`). | Mild non-ideality, no expected liquid split. |
+| `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; Theory Guide `sec:unifacDerivatives`; gate `check_activity_model_derivatives`). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |
+| `UNIFACDortmund` | **Predictive** — modified UNIFAC (Dortmund; Weidlich & Gmehling 1987, Gmehling, Li & Schiller 1993; ANALYTIC `d ln gamma/dn`, `d ln gamma/dT`, `sec:unifacDortmundDerivatives`): the r^(3/4) combinatorial part, temperature-dependent group interactions Psi = exp(−(a + bT + cT²)/T), refitted R_k/Q_k, OH split into `OH_p`/`OH_s`/`OH_t`, ring `c-CH2`/`c-CH`/`c-C`, 45 main groups.  Parameters ONLY as printed in that paper (Tables III–IV); later licensed revisions are not entered. | The same use as `UNIFAC`, where the Dortmund model is the better predictor: alcohol/alkane and alcohol/water mixtures, γ∞, excess enthalpy.  A main-group pair the paper does not print is REFUSED by name. |
 | `cosmoSAC` | **Predictive** — γ from each component's COSMO σ-profile (Lin & Sandler 2002, NIST constants).  Multi-set: `source <setName>;` picks a named profile set. | A binary with no pairs where the components carry `cosmo {}` data. |
 
 `UNIFAC` takes no pairs.  The group decomposition is COMPONENT data, resolved
@@ -215,7 +215,11 @@ the same molecule change structure per case); a pedagogical alternative
 decomposition goes in a case-local component overlay
 (`constant/components/<name>.dat`).  A UNIFAC system whose participating
 component lacks a decomposition is an ERROR with the remedy — never a silent
-γ = 1.
+γ = 1.  A component the case AUTHORISES
+(`approximations { componentOutsideActivityModel }`, e.g. H2) is an INERT DILUENT
+(C552): γ = 1 for itself, and the other components' γ and derivatives are those
+of the groupless-free composition (x restricted to grouped components,
+renormalised), independent of its mole fraction.
 
 `UNIFACDortmund` reads a DIFFERENT decomposition key.  The Dortmund subgroups are
 not the original's (the alcohol OH is `OH_p`, `OH_s` or `OH_t`; a ring CH2 is
@@ -343,6 +347,37 @@ never fake a liquid root), so it is never a legal liquid slot.  No
 `binaryInteractions` → `kij = 0`, announced (predictive-degraded;
 near-critical splits will be off).  SRK/PR read each component's `Tc`, `Pc`,
 `omega` — no model-specific data files.
+
+**Analytic d ln phi for the cubics (C545, the phi side).**  `EquationOfState`
+carries `lnPhiDerivatives(T, P, y, liquidRoot, M, dT, dP)` with `M_ik = N d ln
+phi_i/d n_k` (the degree-0 mole-number form, the same as the gamma side) and
+`hasAnalyticPhiDerivatives()`.  SRK and PR with the one-fluid rule (Soave, PR78
+or Mathias-Copeman alpha, kij, volume translation, both roots, the pseudo-root)
+answer analytically; so does SRK with MHV1/MHV2 (C545 S2: `ExcessGibbsRule::mixSecond`,
+equations (C8)-(C9) of the Theory Guide, fed by the activity model's analytic
+`lnGammaDerivatives`; the first-derivative `da/dT` for H^R still takes H^E from
+`excessEnthalpy`, so the T identity there closes to 2e-6, measured 2e-10); every other model inherits a central
+finite-difference default (mole numbers perturbed), announced once per run as
+`finite-difference phi derivatives for <model>`.  Nothing calls it yet: the
+column MESH uses it in a later slice.  Theory Guide `sec:cubicPhiDerivatives`;
+gate `check_phi_derivatives`.
+
+**Analytic d ln phi for PC-SAFT (C545 slices S3, S4).**  PC-SAFT hard chain +
+dispersion + Wertheim association overrides `lnPhiDerivatives` through a
+private Helmholtz density `Phi(T, rho_i) = rho a_res/(NkT)` with its gradient and
+Hessian in the partial densities (`PCSAFT::helmholtzDensity`), then the implicit
+density step: `M_ik = rho Phi_ik + 1 - p_i p_k/s`.  The association term (2B and
+4C by the same formulas, `PCSAFT::assocDensity`) is Michelsen's Q function with the
+site fractions X of the engine's own fixed point (`aAssoc`): first derivatives are
+explicit, the second need one dense 2n x 2n solve (`solver::luFactor`) written on
+the closure divided by `rho_i n_i`, so it stays non-singular at `x_i = 0`.
+`hasAnalyticPhiDerivatives()` is true for every PC-SAFT package.  Against the
+finite-difference default in a LIQUID the associating package differs by 0.77 (the
+default differences a noisy numeric ln phi; the reason the override exists).
+`PCSAFT::lnPhiAnalytic` is the analytic first derivative
+(`Phi_i - ln Z`), the gate's handle: the engine's numeric ln phi is noise-limited
+(about 1e-6), so the gate differences the analytic one.  `phi`, `Z`, `H_residual`
+are unchanged.  Theory Guide `sec:pcsaftPhiDerivatives`.
 
 **The cubic's alpha function (C408 slice 0, opt-in).**  The default is Soave
 for `SRK` and the PR78 slope for `PengRobinson`, one curve in omega for every
@@ -641,6 +676,12 @@ electrolyte package the evaporator solves a_w(m,T_b) Psat_w(T_b) =
 Psat_w(T_b - BPE) by Newton on the package's own Psat (it used the
 linearised -(R T_b^2/dHvap) ln a_w, which overstates a 40 K rise by 6-11 K
 at 50 wt % NaOH).  Theory Guide `sec:evap-exact-bpe`.
+
+**Temperature validity of a vapour-pressure law.**  A `vaporPressure` law evaluated outside its
+record's `Trange` is still returned (extrapolation) and announced ONCE per component per run
+(`[psat] component 'x': ... OUTSIDE its declared Trange`, plus the caveat block), by
+`VaporPressureModel::noteRange` (src/thermo/vaporPressure/VaporPressureModel.cpp), which every
+`Psat_Pa` call passes.  Witness: `props/scan/psatWindow01_propane_outside_trange`.
 
 **Temperature validity of a molecular pair (NRTL, Wilson, UNIQUAC; PO-01..03, 2026-11-12).**
 A catalogue pair outside its declared span prints ONE `[pair-span]` line per pair per run
@@ -1240,6 +1281,10 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   state at (T, P), refused where the formulation places the state in the
   liquid; ask `viscosity_liquid` / `thermal_conductivity_liquid` there.
   Until the review they returned the saturated LIQUID's values.
+- `Z` = `Z_vapour` is the vapour-label root of the EoS; `Z_liquid` is the
+  liquid-label root of the same EoS at the same (T, P, x) (P v_L / RT).  A
+  phase with no real root of its kind is priced on the EoS's pseudo-root and
+  announced by the EoS itself.  Witness `tutorials/props/molecular/zRoots01_propane_pr`.
 
 ## The three-tier model-parameter rule
 
