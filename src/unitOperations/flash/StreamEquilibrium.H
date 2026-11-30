@@ -818,6 +818,128 @@ declaredPhaseBeyondBandRefusal(const std::string&   name,
     return std::string(buf);
 }
 
+//  ---- THE VERDICT ON ANY DECLARED PHASE: match, announced, opposite (C559 S1) ----
+//
+//  R-E2 honours a declared single phase (`phase gas;` / `phase liquid;`) as a
+//  constrained, metastable reading.  It has no bound, and the pure-fluid
+//  refusal above reaches only a pure stream on a `pureFluids{}` formulation.
+//  This is the SAME question for every other stream, asked at the SAME home
+//  and by the same stamp walk: what does the UNPINNED equilibrium of the
+//  consuming world say at the stream's own (T, P, z)?
+//
+//    match      the equilibrium is the declared single phase (or the
+//               question has no meaning: a pure stream within the
+//               saturation band -- the pin decides --, above Tc, a Henry
+//               solute, a split discarded above every Tc, an unconverged or
+//               three-phase answer, or a pure stream the pure-fluid refusal
+//               above already judges).  Silent.
+//    announced  a mixture whose equilibrium is TWO-phase: the declaration is
+//               a saturated or metastable reading.
+//    opposite   the equilibrium is entirely the OTHER single phase.
+//
+//  S1 ANNOUNCES both non-matching verdicts and refuses nothing: the
+//  declaration is kept, no number moves.  `opposite` is flipped to a refusal
+//  in S2, after the cases that carry one are repaired.
+struct DeclaredPhaseVerdict
+{
+    enum class Kind { match, announced, opposite };
+    Kind        kind = Kind::match;
+    std::string message;
+};
+
+inline DeclaredPhaseVerdict
+declaredPhaseVerdict(const std::string&   name,
+                     const std::string&   file,
+                     const ProcessStream& s,
+                     const ThermoPackage& thermo)
+{
+    using Kind = DeclaredPhaseVerdict::Kind;
+    DeclaredPhaseVerdict out;
+    if (!s.phasePinned || !(s.vf <= 0.0 || s.vf >= 1.0)) return out;
+    if (!(s.F > 0.0) || thermo.phasesOfType("vapor").empty()) return out;
+    const bool declaredLiquid = s.vf <= 0.0;
+    const auto sole = soleComponent(s.z);
+    if (sole && *sole < thermo.n() && thermo.pureFluidModel(*sole))
+        return out;                         // judged by the refusal above
+
+    //  The probe flash is a SIDE QUESTION, not a state the run publishes: what
+    //  a property correlation announces while it answers (an Antoine read
+    //  above Tc, say) is a trial, never a caveat about the answer.
+    AdvisoryFrame probeFrame("declared-phase verdict", true);
+    scalar eqVf = 0.0;
+    std::string tsatNote;
+    if (sole)
+    {
+        const auto sp = pureSaturationProximity(s.T, s.P, s.z, thermo);
+        if (!sp || std::fabs(sp->lnK) <= sp->band) return out;  // pin decides
+        const bool vapourAtTP = sp->lnK > 0.0;
+        if (vapourAtTP == !declaredLiquid) return out;           // match
+        eqVf = vapourAtTP ? 1.0 : 0.0;
+        const scalar Tsat = saturationTemperature(s.T, s.P, s.z, thermo);
+        if (std::isfinite(Tsat))
+        {
+            char tb[160];
+            std::snprintf(tb, sizeof tb,
+                " (this package's saturation temperature at this P is "
+                "%.6g K, %.3g K away)", Tsat, std::fabs(s.T - Tsat));
+            tsatNote = tb;
+        }
+        out.kind = Kind::opposite;
+    }
+    else
+    {
+        std::string defer;
+        bool        discarded = false;
+        const auto  fs = equilibriumAt(s.T, s.P, s.z, false, s.vf, thermo,
+                                       "stream '" + name + "'", "model",
+                                       &defer, nullptr, &discarded);
+        if (!fs || discarded || fs->threePhase || fs->liquidLiquid) return out;
+        eqVf = fs->V_over_F;
+        if (eqVf <= 1.0e-9)
+        {
+            if (declaredLiquid) return out;
+            out.kind = Kind::opposite;
+        }
+        else if (eqVf >= 1.0 - 1.0e-9)
+        {
+            if (!declaredLiquid) return out;
+            out.kind = Kind::opposite;
+        }
+        else out.kind = Kind::announced;
+    }
+    char buf[1400];
+    std::snprintf(buf, sizeof buf,
+        "DECLARED PHASE %s -- stream '%s' (%s) declares the %s phase "
+        "(`%s`), but the unpinned equilibrium of its own package at "
+        "T = %.10g K, P = %.10g Pa says vapour fraction %.6g (%s)%s.  The "
+        "declaration is KEPT (a constrained, metastable single phase, R-E2) "
+        "and the units price the state it names; delete the phase word to "
+        "let T and P decide, or move T or P to the declared side.",
+        out.kind == Kind::opposite ? "CONTRADICTED BY ITS (T, P)"
+                                   : "IS METASTABLE AT ITS (T, P)",
+        name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
+        declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
+        out.kind == Kind::opposite
+            ? (eqVf >= 0.5 ? "entirely vapour" : "entirely liquid")
+            : "two-phase", tsatNote.c_str());
+    out.message = buf;
+    return out;
+}
+
+//  The ONE announcement of a non-matching verdict: once per stream and
+//  sentence on `AdvisoryLog` (the end-of-run caveat block).
+inline void announceDeclaredPhase(const std::string&   name,
+                                  const std::string&   file,
+                                  const ProcessStream& s,
+                                  const ThermoPackage& thermo,
+                                  const std::string&   suffix = "")
+{
+    const auto v = declaredPhaseVerdict(name, file, s, thermo);
+    if (v.kind == DeclaredPhaseVerdict::Kind::match) return;
+    AdvisoryLog::instance().add("model", "warning", "stream '" + name + "'",
+                                v.message + suffix);
+}
+
 //  ---- A COMPUTED INLET ITS CONSUMER'S OWN WORLD PLACES ACROSS THE LINE ----
 //
 //  Review TD-17 (the coordinator's ruling): a unit that holds ONE phase of

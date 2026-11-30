@@ -310,6 +310,8 @@ static void seedDynamicUnitsFrom0(const std::vector<DictPtr>& unitList,
                 if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                         w, "0/" + rel, s, thermo))
                     contradicted.push_back(*why);
+                else
+                    flashState::announceDeclaredPhase(w, "0/" + rel, s, thermo);
                 continue;
             }
             if (auto why = flashState::undeterminedSaturationRefusal(
