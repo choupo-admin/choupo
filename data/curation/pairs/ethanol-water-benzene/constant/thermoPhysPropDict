@@ -1,0 +1,41 @@
+/*---------------------------------------------------------------------------*\
+  data/curation/pairs/ethanol-water-benzene -- the property system of the
+  PUBLIC joint fit of the two benzene pairs (see system/propsDict).
+  ethanol-water is HELD at the catalogue record; the other two pairs start
+  from their single-pair fits and are FREE in the composite fit.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( ethanol  water  benzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water   { }      // HELD: the catalogue record (the H^E-constrained refit)
+                benzene-water   { i benzene; j water;   a_ij -4.81337487; b_ij 2998.99064462; a_ji 1.73792402; b_ji 1556.88047758; alpha 0.26; }   // FREE (alpha fixed): start = the binary-only fit
+                ethanol-benzene { i ethanol; j benzene; a_ij 0; b_ij 158.84169614; a_ji 0; b_ji 529.37627733; alpha 0.30; }   // FREE: start = the bubble-only fit
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

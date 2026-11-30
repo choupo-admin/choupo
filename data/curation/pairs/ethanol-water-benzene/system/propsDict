@@ -1,0 +1,135 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ethanol-water-benzene -- A JOINT FIT OF THE TWO BENZENE PAIRS to PUBLIC,
+  PRIMARY evidence of three kinds, in one least-squares problem (fitParameters,
+  `kind composite`; Theory Guide sec:fit-composite).  ethanol-water is HELD at
+  the catalogue record.  THE RESULT IS NOT PROMOTED: it misses the band declared
+  for the ethanol distribution (below), so data/standards is unchanged.
+
+  EVIDENCE (every block's dataset is in this case, with its source):
+    block 0  bubble temperatures of ethanol + benzene at 101.33 kPa, 19 points,
+             341-350 K: Wang et al., Fluid Phase Equilib. (2016),
+             doi:10.1016/j.fluid.2015.09.030 (regenerated from the article file
+             by `bin/choupo-curate fetch`, constant/archiveDatasets).
+    block 1  mutual solubility of benzene + water, 10 tie lines, 279-398 K:
+             Jou & Mather, doi:10.1021/je034033g.
+    block 2  TERNARY tie lines at 25 C, 12 lines: Bancroft & Hubard, J. Am. Chem.
+             Soc. 64 (1942) 347, Table IV p. 352 (weight per cent, converted by
+             curation/make_tielines.py).
+  NOT FITTED, kept beside for comparison: Chang & Moulton, Ind. Eng. Chem. 45
+  (1953) 2350, Table VI (10 tie lines, water by difference); Neely et al.,
+  doi:10.1021/je700449z (benzene + water).  Washburn, Hnizda & Vold, J. Am.
+  Chem. Soc. 53 (1931) 3237, Table III prints only the alcohol content of each
+  layer (from refractive index): not a tie line, not transcribed into a dataset.
+
+  FREE: ethanol-benzene a_ij, b_ij, a_ji, b_ji (alpha 0.30 fixed);
+        benzene-water  a_ij, b_ij, a_ji, b_ji (alpha 0.26 fixed).
+  WHY THE ALPHAS ARE FIXED.  With either alpha free the fit follows the tie
+  lines better (ln-activity AAD 0.12-0.14) and the package then has a SPURIOUS
+  second two-liquid solution over part of the triangle between 298 and 345 K
+  (a third liquid the measurements do not show).  A composite fit has no
+  stability row, so the alphas were scanned by hand (benzene-water 0.20-0.32,
+  ethanol-benzene 0.20-0.47) and the pair below is the best fit found whose
+  two-liquid flash has ONE solution, tangent-plane stable, at 171 compositions
+  x 9 temperatures from 298.15 to 345 K (an outside scan, not part of the run).
+
+  WHAT THE RUN SHOWS (2026-11-29), block by block:
+    bubble T      AAD 0.18 K, max 0.33 K
+    solubility    AAD 1.6e-4, max 6.0e-4 in mole fraction
+    tie lines     AAD 0.28, max 0.85 in ln(gamma x)
+  AND WHAT IT DOES NOT REACH: flashed from the measured layers, the model's
+  ethanol distribution (organic over aqueous) is +31 % on the most dilute line
+  and 21 to 72 % LOW on the other eleven (band declared before the fit: 30 %);
+  the binodal is too wide towards the plait point.  The 1-atm ternary
+  heteroazeotrope of the set is 337.76 K, vapour 0.265 / 0.197 / 0.539
+  (ethanol / water / benzene) against Young 1902, 338.0 K, 0.228 / 0.233 /
+  0.539: a prediction, not fitted.
+
+  IS THE BAND REACHABLE AT ALL WITH ethanol-water HELD?  An outside probe
+  (2026-11-29; a least squares on the FLASHED layer compositions and on
+  ln D of ethanol, with the same bubble points; not an engine operation, not
+  a record) scanned alpha 0.30-0.65 (ethanol-benzene) x 0.20-0.36
+  (benzene-water).  Its best sets bring eleven of the twelve lines within
+  19 % and leave the most dilute line 52 to 85 % HIGH (bubble T AAD 0.13 K);
+  none puts all twelve inside 30 %, and none was certified free of a third
+  liquid.  So the residual on activities costs most of the miss, and the
+  dilute end is a limit of three NRTL pairs with ethanol-water held.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_composite;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 158.84169614;  min -3000;  max 3000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 529.37627733;  min -3000;  max 3000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ij;    initial 2998.99064462; min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.b_ji;    initial 1556.88047758; min -3000;  max 15000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ij;    initial -4.81337487;   min -30;    max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.benzene-water.a_ji;    initial 1.73792402;    min -30;    max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        objective { method leastSquares; }
+        residual
+        {
+            kind    composite;
+            blocks
+            (
+                {
+                    kind     T_bubble;
+                    pair     ( ethanol benzene );
+                    dataset  "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";
+                    sigma    0.2;
+                    origin   "declared by this case: 0.2 K, twice the typical expanded uncertainty the article reports per point (0.09-0.25 K)";
+                }
+                {
+                    kind     LLE;
+                    pair     ( benzene water );
+                    dataset  "constant/experiments/benzene-water-lle-je034033g.dat";
+                    scale    absolute;
+                    liquidLiquid
+                    {
+                        sigma   5.0e-5;
+                        origin  "5e-5 in mole fraction, the scale of the minority component of each liquid: the weight the binary-only fit of this pair declared (data/curation/pairs/benzene-water)";
+                    }
+                }
+                {
+                    kind     ternaryLLE;
+                    dataset  "constant/experiments/ethanol-water-benzene-tielines-bancroft1942.dat";
+                    ternaryLLE
+                    {
+                        components  ( ethanol water benzene );
+                        sigma       0.10;
+                        origin      "declared by this case: 0.10 in ln(gamma x), about 10 % in an activity -- the table prints 0.1 weight per cent, which is 2 to 20 % of the minor component of a layer";
+                    }
+                }
+            );
+        }
+
+        options
+        {
+            maxIter      300;
+            tolerance    1.0e-8;
+            fdStep       1.0e-5;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_composite_history.csv;
+        }
+    }
+);

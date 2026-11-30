@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  ethanol-water-benzene: the PUBLIC joint fit of the two benzene pairs
+    (fitParameters, kind composite).
+    See system/propsDict for the whole story.  */
+
+application   choupoProps;
+description   "ethanol/water/benzene: the two benzene NRTL pairs fitted together to measured bubble temperatures, mutual solubilities and ternary tie lines; ethanol-water held at the catalogue record";
+verbosity     2;
