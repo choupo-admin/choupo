@@ -6592,6 +6592,14 @@ analytic derivatives with a fourth-order central difference on 200 random
 $(T,x)$ for a binary, a ternary and two five-component systems, and checks the
 Euler, Gibbs--Duhem and symmetry identities to $10^{-10}$.
 
+\paragraph{Analytic derivatives of $\ln\gamma$: the ideal solution.}\label{sec:idealDerivatives}
+For $\gamma_i=1$ at every $T$ and $x$ (Raoult) every derivative is exactly zero:
+\code{IdealSolution::lnGammaDerivatives} returns an $n\times n$ block and an $n$-vector of zeros and
+\code{hasAnalyticDerivatives()} is true, so a column on an ideal package takes the analytic
+Jacobian under \code{jacobian auto} (its temperature dependence is all in $\mathrm{d}\ln P^{\mathrm{sat}}/\mathrm{d}T$,
+which the assembler adds); \code{check\_activity\_model\_derivatives} holds the model reporting analytic
+derivatives and the entries equal to zero.
+
 \paragraph{Analytic derivatives of $\ln\gamma$: UNIQUAC.}\label{sec:uniquacDerivatives}
 UNIQUAC overrides \code{lnGammaDerivatives} too
 (\code{UNIQUAC::lnGammaDerivatives}).  Write $X=\sum_jx_j$,
@@ -36394,6 +36402,12 @@ differential-algebraic system):
   G(w;\,w_{\mathrm{old}},\Delta\tau)\;=\;F(w)\;+\;\frac{1}{\Delta\tau}\,D\,(w-w_{\mathrm{old}})\;=\;0,
   \qquad D_{kk}=\begin{cases}1&\text{component row}\\0&\text{bubble-point row.}\end{cases}
 \end{equation}
+\emph{The matrix of the step.}  With an analytic Jacobian $F'$ the Newton solve of each step factorises
+$G'=F'+D/\Delta\tau$ (the time weights added on the diagonal of the analytic bands, or of the dense matrix,
+at the step's own $\Delta\tau$), not $F'$; \code{check\_column\_analytic\_jacobian} (arm~e,
+\file{bin/curate/\_stepMatrixProbe.cpp}) recovers that matrix from one inner iteration on a linear $F$ with
+dynamic and algebraic rows and compares it with a finite difference of $G$ (worst entry $10^{-13}$, limit
+$10^{-5}$); a dropped $D/\Delta\tau$ term fails it by name.
 \emph{The sign damps.}  A balance row is $F=\text{out}-\text{in}-\text{generation}$,
 the accumulation is $H\,\dot x=-F$, and the implicit Euler step of that equation is
 \eqref{eq:pt-step} with a plus sign.  The holdup is taken as the column's total

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the UNIQUAC, Wilson, UNIFAC and UNIFAC-Dortmund ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
+"""Gate: the ideal, UNIQUAC, Wilson, UNIFAC and UNIFAC-Dortmund ANALYTIC d ln gamma / dn and d ln gamma / dT are right.
 
     bin/curate/check_activity_model_derivatives.py
 
@@ -54,7 +54,10 @@ resolve), for each of UNIQUAC and Wilson:
   * the base-class DEFAULT (finite differences inside the model) agrees with
     the analytic derivatives below 1e-4;
   * no vacuous pass: the derivatives are not all ~0, and a catalogue system
-    resolves at least one real pair record.
+    resolves at least one real pair record;
+  * IDEAL (Raoult, gamma = 1): the model reports analytic derivatives and the
+    n*n and n entries are exactly 0 (binary, ternary), so the column's analytic
+    MESH Jacobian no longer refuses an ideal package.
 The NRTL counterpart is check_activity_derivatives.py.
 """
 import re
@@ -103,6 +106,25 @@ def main():
         if r.returncode != 0:
             return gatekit.verdict("check_activity_model_derivatives",
                                    ["test/activity_model_derivatives_check.cpp did not compile: " + r.stderr[-800:]], "")
+        #  IDEAL (Raoult): gamma = 1, every derivative exactly zero.  The model must REPORT
+        #  analytic derivatives (analytic=1) so the column's analytic MESH Jacobian does not
+        #  refuse an ideal package; a model that reports false, returns a wrong size or any
+        #  non-zero entry fails, which also refuses a vacuous pass.
+        for label, args in (("binary", ["a", "b"]), ("ternary", ["a", "b", "c"])):
+            r = subprocess.run([str(exe), "ideal", label, "50", "545", "--names", *args], capture_output=True,
+                               text=True, timeout=300, cwd=str(root))
+            m = re.search(r"^RESULT ideal .*$", r.stdout, re.M)
+            tag = f"ideal {label}"
+            if not m:
+                failures.append(f"{tag}: the check did not run: {(r.stdout + r.stderr)[-400:]}")
+                continue
+            if "analytic=1" not in m.group(0):
+                failures.append(f"{tag}: IdealSolution does not report hasAnalyticDerivatives(): the column refuses an ideal package")
+            if "sized=1" not in m.group(0):
+                failures.append(f"{tag}: lnGammaDerivatives returned the wrong sizes (n*n and n expected)")
+            if r.returncode != 0 or not re.search(r"maxAbs=0\.00e\+00", m.group(0)):
+                failures.append(f"{tag}: a derivative of an ideal solution is not exactly zero: {m.group(0)}")
+            lines.append(f"{tag}: analytic, all derivatives exactly 0")
         for model in MODELS:
             for label, args in (GROUP_SYSTEMS if model in GROUP_MODELS else SYSTEMS):
                 if args[0] == "--groupless" and model != "unifac":
@@ -135,7 +157,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_activity_model_derivatives", failures,
-                           ", ".join({"uniquac": "UNIQUAC", "wilson": "Wilson", "unifac": "UNIFAC", "unifacDortmund": "UNIFAC-Dortmund"}[m] for m in MODELS) + " analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
+                           "ideal (exactly 0, reported analytic), " + ", ".join({"uniquac": "UNIQUAC", "wilson": "Wilson", "unifac": "UNIFAC", "unifacDortmund": "UNIFAC-Dortmund"}[m] for m in MODELS) + " analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, "
                            "Gibbs-Duhem + Euler to 1e-10 (" + "; ".join(lines) + ")")
 
 

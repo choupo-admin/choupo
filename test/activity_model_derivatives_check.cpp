@@ -30,6 +30,7 @@
 #include "thermo/ApproximationAuthorisation.H"
 #include "thermo/Database.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
+#include "thermo/activityCoefficient/IdealSolution.H"
 #include "thermo/activityCoefficient/UNIFAC.H"
 #include "thermo/activityCoefficient/UNIFACDortmund.H"
 #include "thermo/activityCoefficient/UNIQUAC.H"
@@ -62,6 +63,33 @@ int main(int argc, char** argv)
     const int nSamples = std::atoi(argv[3]);
     std::mt19937 rng(static_cast<unsigned>(std::atoi(argv[4])));
     std::uniform_real_distribution<double> U(0.0, 1.0);
+    //  `ideal` (Raoult): gamma = 1, so every derivative is EXACTLY zero.  The model must REPORT
+    //  analytic derivatives (the column's analytic MESH Jacobian refuses a model that does not),
+    //  return n*n and n entries, and satisfy the identities trivially.  Names only give n.
+    if (kind == "ideal")
+    {
+        const std::size_t ni = static_cast<std::size_t>(argc - 6);
+        IdealSolution ideal(ni);
+        double worst = 0.0;
+        bool analytic = ideal.hasAnalyticDerivatives();
+        bool sized = true;
+        for (int s = 0; s < nSamples; ++s)
+        {
+            sVector x(ni);
+            double sx = 0.0;
+            for (auto& v : x) { v = 0.05 + U(rng); sx += v; }
+            for (auto& v : x) v /= sx;
+            const double T = 280.0 + 120.0 * U(rng);
+            sVector dn, dT;
+            ideal.lnGammaDerivatives(T, x, dn, dT);
+            if (dn.size() != ni * ni || dT.size() != ni) sized = false;
+            for (double v : dn) worst = std::max(worst, std::fabs(v));
+            for (double v : dT) worst = std::max(worst, std::fabs(v));
+        }
+        std::printf("RESULT ideal %s n=%zu samples=%d analytic=%d sized=%d maxAbs=%.2e\n",
+                    label.c_str(), ni, nSamples, analytic ? 1 : 0, sized ? 1 : 0, worst);
+        return (analytic && sized && worst == 0.0) ? 0 : 1;
+    }
     const bool groupModel = (kind == "unifac" || kind == "unifacDortmund");
     if (kind != "uniquac" && kind != "wilson" && !groupModel)
     { std::cerr << "model must be uniquac, wilson, unifac or unifacDortmund\n"; return 2; }
