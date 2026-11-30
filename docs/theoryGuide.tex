@@ -33623,7 +33623,10 @@ $R_p$ in micrometres\cite{Cooper1984,SerthLestina2014},
 \end{equation}
 \code{roughness} defaults to $R_p = 1\,\mu$m, at which the exponent of $P_r$
 is 0.12 --- the form printed by Serth \& Lestina (their eq.~9.6b), who drop
-the roughness term.
+the roughness term.  The form and the roughness exponent were read in
+Cooper's paper (p.~204).  Cooper's factor of 1.7 for horizontal copper
+cylinders is not applied: a reboiler bundle is usually steel, and the factor is
+Cooper's own.
 
 \paragraph{A mixture.}  The critical pressure of a mixture pool is the
 mole-fraction average $P_{pc}=\sum_i x_i P_{c,i}$ and $M$ the mean molar
@@ -33715,8 +33718,8 @@ which rounds $1/0.33$ to 3.03), and the vapour loading of their Example~10.2,
 are as printed in Serth \& Lestina\cite{SerthLestina2014} (secs.~9.2, 9.3 and
 10.3.5), which was read; the primaries
 \cite{Mostinski1963,Cooper1984,Palen1988,ThomeShakir1987,PalenSmall1964}
-were not, and the roughness exponent of Eq.~\eqref{eq:cooper} is Cooper's as
-commonly cited.  Not modelled: boiling inside tubes (a thermosiphon), the
+were not, except Cooper's\cite{Cooper1984}, which was read (p.~204) and whose
+Eq.~\eqref{eq:cooper} matches the implementation.  Not modelled: boiling inside tubes (a thermosiphon), the
 circulation rate of the bundle, film boiling, and the cost of the enlarged
 shell (the sheet costs the bundle's).  Witness:
 \file{column25\_kettle\_reboiler\_boiling}.
@@ -38645,7 +38648,7 @@ printed in \cite{SerthLestina2014}.
 
 \bibitem{Cooper1984} Cooper, M. G., ``Saturation nucleate pool boiling: a
 simple correlation'', \emph{IChemE Symp.\ Ser.} \textbf{86}(2) (1984)
-785--793.  Not read; used as printed in \cite{SerthLestina2014}.
+785--793.  Read (p.~204); also as printed in \cite{SerthLestina2014}.
 
 \bibitem{Palen1988} Palen, J. W., ``Shell-and-tube reboilers'', in
 \emph{Heat Exchanger Design Handbook}, vol.~3, Hemisphere, 1988.  The design

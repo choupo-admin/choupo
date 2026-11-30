@@ -51,10 +51,12 @@ Description
 
     References:
       * Cooper, M. G. (1984) "Saturation nucleate pool boiling: a simple
-        correlation", IChemE Symp. Ser. 86 (2), 785-793 -- the primary; NOT
-        READ.  The roughness term in the exponent and the window quoted in
-        the validity note (0.001 <= P_r <= 0.9, 2 <= M <= 200) are the
-        primary's as commonly cited, not checked against it.
+        correlation", IChemE Symp. Ser. 86 (2), 785-793 -- the primary;
+        READ, p. 204: the form and the roughness exponent match this file.
+        Cooper's factor 1.7 for horizontal copper cylinders is NOT applied (a
+        reboiler bundle is usually steel, and the factor is Cooper's own).
+        The window quoted in the validity note (0.001 <= P_r <= 0.9,
+        2 <= M <= 200) is as commonly cited, not checked against it.
       * Serth, R. W. & Lestina, T. G. (2014) Process Heat Transfer, 2nd ed.,
         Academic Press, sec. 9.2.1 eq. (9.6b) and Example 9.1 (d) -- READ;
         the equation as implemented at R_p = 1 um and the anchor of verify().
@@ -111,7 +113,7 @@ public:
             ? "single plain tube or plate; in the source's worked example it"
               " gives about ten times Mostinski's coefficient"
             : "outside the window commonly cited for the primary"
-              " (0.001 <= P_r <= 0.9, 2 <= M <= 200; primary not read)";
+              " (0.001 <= P_r <= 0.9, 2 <= M <= 200; window as commonly cited)";
         return r;
     }
 
