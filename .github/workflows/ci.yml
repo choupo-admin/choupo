@@ -178,7 +178,9 @@ jobs:
       - name: Bring the checkout to the current tip of the branch
         run: |
           git fetch origin "${{ github.ref_name }}"
-          git checkout --detach "origin/${{ github.ref_name }}"
+          #  ON the branch, never detached: check_workspace_truth refuses a
+          #  detached HEAD (every nightly from C485 to 2026-11-30 aborted there).
+          git checkout -B "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
           git log -1 --format='checked out %h %s'
 
       - name: bin/runTests --fast (first)
