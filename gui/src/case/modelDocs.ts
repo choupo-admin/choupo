@@ -281,6 +281,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
   pitzerActivity:    { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },  // ionic strength, phi, Pitzer 1:1
   electrolyteActivity: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },
+  electrolyteMixingFit: { pdf: "theoryGuide.pdf", dest: "par:hmw-mixing-fit" },  // theta/psi from solubilities (C570)
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
   enrtlMultiSalt: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },     // Song & Chen 2009 multicomponent
   gibbsMap: { pdf: "theoryGuide.pdf", dest: "sec:gibbs-maps" },                  // equilibrium maps (forum 2026-07-02)

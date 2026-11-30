@@ -30,6 +30,7 @@ License
 
 #include "EvidencePartition.H"
 #include "FitAlgebra.H"
+#include "FitGrade.H"
 #include "FitObjective.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/ENRTLSingleSalt.H"
@@ -68,19 +69,8 @@ Salt saltOf(const std::string& cation, const std::string& anion)
     return { scalar(zc), scalar(-za), scalar((-za) / g), scalar(zc / g) };
 }
 
-int gradeOf(scalar maxPct, const sVector& lim)
-{
-    if (maxPct <= lim[0]) return 0;
-    if (maxPct <= lim[1]) return 1;
-    if (maxPct <= lim[2]) return 2;
-    return 3;
-}
-
-const char* gradeWord(int g)
-{
-    static const char* w[] = { "clean", "warning", "severe", "refused" };
-    return w[g];
-}
+using fitGrade::gradeOf;
+using fitGrade::gradeWord;
 
 }   // namespace
 
@@ -289,10 +279,7 @@ int ElectrolyteFit::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, in
     if (dict->found("grade"))
     {
         lim = dict->subDict("grade")->lookupList("limits_pct");
-        if (lim.size() != 3 || !(lim[0] > 0 && lim[0] < lim[1] && lim[1] < lim[2]))
-            throw std::runtime_error(op + ": `grade { limits_pct ( c w s ); }`"
-                " needs three increasing positive numbers (the upper limits of"
-                " clean, warning and severe, in per cent).");
+        fitGrade::requireLimits(lim, op);
         gIn = gradeOf(fe.maxPct, lim);
         diag_["grade_inSample"] = scalar(gIn);
         if (he.n) { gHeld = gradeOf(he.maxPct, lim); diag_["grade_heldOut"] = scalar(gHeld); }

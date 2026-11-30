@@ -8765,6 +8765,99 @@ least-squares step.  The suite holds the engine to
 eq.~\eqref{eq:hmw-mixing-linear} through the scope, and holds that nothing
 survives it (\file{bin/curate/check\_pitzer\_mixing\_override.py}).
 
+\paragraph{Fitting $\theta$ and $\psi$ to measured solubilities
+(\code{electrolyteMixingFit}).}\label{par:hmw-mixing-fit}
+The property operation \code{electrolyteMixingFit}
+(\file{src/propertyOps/ElectrolyteMixingFit.H}) regresses
+$\theta_{MN}$ and $\psi_{MNX}$ of two like-sign ions $M$, $N$ sharing the
+opposite ion $X$ against solubilities measured in the ternary system
+salt + salt + water.  Each measured point is a solution known to be saturated
+in one named solid, so the model must return a saturation index of zero
+there.  The residual of row $i$ is
+\begin{equation}
+   r_i(\theta,\psi) \;=\; \ln \mathrm{IAP}_s(T_i,\mathbf m_i;\theta,\psi)
+        \;-\; \ln K_s(T_i)
+   \;=\; \ln 10\;\mathrm{SI}_s ,
+   \label{eq:mixfit-residual}
+\end{equation}
+with $s$ the saturating solid of the row, the ion totals speciated by the
+same solver every case uses (pH solved) and the activity coefficients those
+of eqs.~\eqref{eq:hmw-cation}--\eqref{eq:hmw-anion}, the trial values
+entering through the scope of the previous paragraph.  For an anhydrous
+salt $M_aX_b$ in a solution that also holds $N$,
+eq.~\eqref{eq:hmw-mixing-linear} gives
+\begin{equation}
+   r_i \;=\; r_i^{0} \;+\; 2a\,m_N\,\theta \;+\; m_N\,(a\,m_X + b\,m_M)\,\psi ,
+   \label{eq:mixfit-linear}
+\end{equation}
+where $r_i^{0}$ is the residual with both terms zero and the molalities are
+those of the free ions.  The residual is \emph{exactly linear} in the two
+unknowns (for a 1:1 salt: $2m_N\theta + m_N(m_M+m_X)\psi$).  The operation
+therefore evaluates the engine three times per row (both terms zero, a step
+in each), which gives $r_i^0$ and the two sensitivities without a second copy
+of the HMW sums, and solves \emph{one} weighted linear least-squares problem,
+\begin{equation}
+   \min_{\theta,\psi}\;\sum_i \left(\frac{r_i(\theta,\psi)}{s_i}\right)^{\!2},
+   \qquad s_i=\frac{\partial r_i}{\partial \ln m_{\mathrm{sat},i}} ,
+   \label{eq:mixfit-objective}
+\end{equation}
+with no saturation solve inside the fit.  Since
+$r_i/s_i\simeq-\Delta\ln m_{\mathrm{sat},i}$, the objective is the relative
+error of the solubility, the quantity the paper reports.  The step from
+$\theta=\psi=0$ is the whole fit of a linear residual.  As a check the
+engine is linearised again \emph{at} the result and the step repeated, until
+it moves neither term by $10^{-10}$; the run prints the largest departure of
+the engine from the straight line~\eqref{eq:mixfit-linear} after the first
+step, what the second step moved, and the largest relative difference
+between the engine's sensitivities and the closed form.  They are not zero
+when an ion is a weak acid or base: $\text{NH}_4^+$ shifts a few parts in
+$10^5$ of itself to $\text{NH}_3$ as its activity coefficient changes, so
+the free molalities in eq.~\eqref{eq:mixfit-linear} are not quite
+constants (second step of order $10^{-7}$ on the
+$\text{Na}$--$\text{NH}_4$--$\text{Cl}$ rows).
+
+\emph{Held fixed, and announced.}  Both single-salt pair records and their
+temperature forms; $\log K_{25}$ and $K(T)$ of each solid exactly as the
+records have them --- never fitted here and never refitted on ternary rows;
+a term not declared \code{free}.  A pure-salt row has $m_N=0$, so it is
+blind to $\theta$ and $\psi$: its residual is what $K_s(T)$ and the pair
+record leave, and it is printed, not absorbed and not fitted.  Whatever error
+the fixed quantities carry at the ternary compositions is therefore pushed
+into $\theta$ and $\psi$; the operation exposes it by repeating the fit on
+each solid's rows alone.  Two parameter sets that differ by more than twice
+their combined standard errors mean that a binary surface or a $K(T)$ is
+leaking into the mixing terms, and the grade is \code{refused}.
+
+\emph{Reported in the measured quantity.}  After the fit each row's
+saturation molality is solved again at the fitted values (the co-salt and
+$T$ as measured) and compared with the measurement; the grade
+(\code{grade \{ limits\_pct ( c w s ); \}}) is on the largest relative
+error of the fitted rows.  Rows held out --- by the value of a column (one
+co-salt level), by a temperature band, or a whole table (the invariant
+points) --- are never handed to the fitter and are graded by the same limits,
+each group under the rule that held it.  The run also prints the standard
+errors, the correlation of the two estimates and the condition number
+$(1+|c|)/(1-|c|)$ of the column-scaled normal matrix ($c$ the cosine of the
+two sensitivity columns); above \code{maxCondition} the grade is
+\code{refused}, because on one saturation branch at one temperature the two
+columns are nearly proportional and only their combination is determined.
+
+\emph{Validity.}  Fully dissociated salts: a row in which more than
+$10^{-3}$ of an ion's total has left the free ion is refused by name, since
+eq.~\eqref{eq:mixfit-linear} no longer describes it.  Pure solid phases: a
+solid solution would hide a solid-phase activity in $\theta$ and $\psi$.
+The fitted values are constants, valid over the temperature span and up to
+the ionic strength of the fitted rows, both written into the proposal's
+\code{validity} block; and they are conjugate to the pair records and
+$K(T)$ they were fitted beside --- change one of those and the mixing terms
+must be fitted again.  The proposal is a case-local record whose
+\code{provenance} names the field it describes (\code{value}), the evidence
+by role and the grade; it is never written under the curated standards.  The
+self-test \code{planted \{ theta; psi; \}} replaces every measured
+solubility by the engine's own under the planted values and must return
+them (\file{bin/curate/check\_electrolyte\_mixing\_fit.py}); it writes no
+proposal.
+
 \paragraph{Neutral solutes.}  A neutral species ($z=0$, e.g.\ dissolved
 $\text{CO}_2$) is excluded from every charged sum and from $I$; it
 interacts only through the salting-out terms
