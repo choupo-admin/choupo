@@ -659,6 +659,12 @@ Psat_w(T_b - BPE) by Newton on the package's own Psat (it used the
 linearised -(R T_b^2/dHvap) ln a_w, which overstates a 40 K rise by 6-11 K
 at 50 wt % NaOH).  Theory Guide `sec:evap-exact-bpe`.
 
+**Temperature validity of a vapour-pressure law.**  A `vaporPressure` law evaluated outside its
+record's `Trange` is still returned (extrapolation) and announced ONCE per component per run
+(`[psat] component 'x': ... OUTSIDE its declared Trange`, plus the caveat block), by
+`VaporPressureModel::noteRange` (src/thermo/vaporPressure/VaporPressureModel.cpp), which every
+`Psat_Pa` call passes.  Witness: `props/scan/psatWindow01_propane_outside_trange`.
+
 **Temperature validity of a molecular pair (NRTL, Wilson, UNIQUAC; PO-01..03, 2026-11-12).**
 A catalogue pair outside its declared span prints ONE `[pair-span]` line per pair per run
 and is recorded in the caveat block; no number changes.  Three rules: (i) a pair is "used"
