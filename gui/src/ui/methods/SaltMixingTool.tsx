@@ -43,6 +43,7 @@ import { Plot, darkLayout } from "../plotting/plotly.js";
 import { SortTh, useSortable } from "../SortableTable.js";
 import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
+import { NH4NaDiagnosisCard, NH4NaFieldsCard, NH4NaZeroCard } from "./SaltMixingNH4Na.js";
 import { LessonQuiz } from "./lessonQuiz.js";
 import {
   SALT_DESIGN_QUESTION, SALT_MIXING_LIMITS, SALT_MIXING_QUIZ, SALT_MIXING_STEPS, SALT_PREDICTIONS,
@@ -721,6 +722,9 @@ export function SaltMixingTool(): JSX.Element {
           <EutonicPrediction model={model} fitRep={fitRep} T={Tiso} setT={setTiso} />
           <SixSystemsPrediction />
           <DesignCard model={model} fitRep={fitRep} />
+          <NH4NaFieldsCard />
+          <NH4NaZeroCard />
+          <NH4NaDiagnosisCard />
         </Moment>
 
         <Moment id="verify">

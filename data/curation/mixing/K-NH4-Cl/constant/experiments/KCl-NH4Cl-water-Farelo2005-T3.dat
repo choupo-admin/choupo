@@ -1,0 +1,34 @@
+/*--------------------------------------------------------------------------*\
+  KCl + NH4Cl + H2O -- invariant (double-saturation) points
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, C. Fernandes, A. Avelino, J. Chem. Eng. Data 50 (2005)
+               1470-1477, DOI 10.1021/je050111j, Table 3, p. 1472.
+               Visual polythermal method (Potter & Clynne) for the fields,
+               isothermal method for the invariant points.
+  system       KCl + NH4Cl + H2O
+  units        T in K; every composition in mol per kg of water (molality), as
+               published; the file keeps the published unit.
+  uncertainty  stated by the paper: T +-0.1 K (thermometers +-0.03 K); saturation
+               molality better than +-0.0007 mol/kg (invariant mixtures excluded);
+               invariant compositions +-0.006 (NaCl) and +-0.02 (KCl) mol/kg
+               (stated for Table 7; none is stated for Table 3 itself).
+  columns      see the header line below; `solid` is the crystallisation field
+               (the saturating solid phase, anhydrous); `level` is the fixed
+               co-salt molality of the series (the polythermal section).
+  transcription read twice (text extract and page image), 0 unresolved
+               disagreements; row diff in c570/s0-diff.txt.
+  redistribution  measured values reported in the article cited above; the article
+               is the source (publisher notice: ACS sharing guidelines).  Only the
+               numbers are reproduced; no table layout or text.
+  rows         5
+  precision    published to 2 decimals.
+  held out     ALL rows: the invariant points are the held-out evidence (design C570).
+\*--------------------------------------------------------------------------*/
+
+    T_K  m_NH4Cl_molkg    m_KCl_molkg          solid
+  298.2           5.75           2.23      NH4Cl+KCl
+  303.2           6.29           2.25      NH4Cl+KCl
+  313.1           6.82           2.32      NH4Cl+KCl
+  323.0           7.81            2.4      NH4Cl+KCl
+  332.9           8.82           2.43      NH4Cl+KCl

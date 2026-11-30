@@ -9,7 +9,7 @@ LOOK UP, never read end to end.  Prose, reasons and worked examples: [`unit-ops.
 
 Key line: `name[*] type [unit] bounds {enum} =default`; `*` required; `=x` the key's description says the engine defaults to x, `ui=x` only the GUI editor starts at x (the engine may still REQUIRE the key); type n number, i integer, s string, b boolean, o object, a<t> array; bounds `>=` `>` `<=` `<`; `a.b` is a key inside object `a`, `a[].b` inside its list items.  Keys are the unit's `operation { }` block (a props operation: its own keys).  `x = y` heading: the same unit under two registered names, identical keys.  A key with no unit is dimensionless or not a quantity.  The bracketed path after a description is the implementing class; in the registries block `Class <source under src/>: words`.
 
-Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 57 property operations.
+Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 58 property operations.
 
 ## Registries (the `model` / `type` words each factory accepts)
 
@@ -1094,6 +1094,40 @@ grade.limits_pct a<n> [%]
 proposal o
 proposal.file s
 objective o
+```
+
+### electrolyteMixingFit
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite... [`src/propertyOps/ElectrolyteMixingFit.H`]
+```
+ions* o
+ions.like* a<s>
+ions.common* s
+salts* a<o>
+salts[].name* s
+salts[].solid* s
+dataset* s
+window o
+window.Tmin n [K]
+window.Tmax n [K]
+free* a<s>
+heldOut a<o>
+heldOut[].column s
+heldOut[].equals n
+heldOut[].Tmin n [K]
+heldOut[].Tmax n [K]
+heldOut[].dataset s
+grade o
+grade.limits_pct a<n> [%]
+grade.maxCondition n
+source s
+fittedInCase s
+gradeCaps a<s>
+proposal o
+proposal.theta s
+proposal.psi s
+planted o
+planted.theta n [kg/mol]
+planted.psi n [kg^2/mol^2]
 ```
 
 ### elementalComposition

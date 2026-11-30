@@ -7686,6 +7686,43 @@ PYEOF
     fi
     rm -f /tmp/iongd.$$
 
+    # Pitzer mixing override gate (C570 S1).  A fit of theta / psi prices its
+    # residual with the HMW engine through PitzerHMW::ScopedMixingOverride, and
+    # the readers of those terms keep process-wide memos: a trial value that
+    # entered a memo would be served to every later evaluation at exit 0, and
+    # no golden would see it because no shipped case opens a scope.  Held: the
+    # trial acts by the closed form, the gammas after the scope equal those
+    # before it bit for bit, and a record given the optional `validity` /
+    # `provenance` blocks announces them and moves no other line of a run.
+    if gate_exec "$ROOT/bin/curate/check_pitzer_mixing_override.py" > /tmp/mixovr.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pitzer-mixing-override-gate" "$(head -1 /tmp/mixovr.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pitzer_mixing_override.py)\n" "pitzer-mixing-override-gate"
+        cat /tmp/mixovr.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mixovr.$$
+
+    # Electrolyte mixing fit gate (C570 S2).  `electrolyteMixingFit` regresses
+    # theta and psi on measured solubilities in one linear step built from
+    # three engine evaluations per row.  A wrong sensitivity, a weight applied
+    # twice or a trial value that never reached the engine still prints two
+    # numbers at exit 0, and with measurements nothing says which two are
+    # right.  Held: on evidence PLANTED with a known theta and psi (the
+    # engine's own solubilities) the fit returns them, the engine lies on the
+    # straight line and on the closed form, and no proposal can be written
+    # from planted evidence.
+    if gate_exec "$ROOT/bin/curate/check_electrolyte_mixing_fit.py" > /tmp/mixfit.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "electrolyte-mixing-fit-gate" "$(head -1 /tmp/mixfit.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_electrolyte_mixing_fit.py)\n" "electrolyte-mixing-fit-gate"
+        cat /tmp/mixfit.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mixfit.$$
+
     # psat-range gate (2026-08-06).  All 108 vaporPressure blocks declare a
     # Trange, range() is a pure virtual every model implements -- and nothing
     # in the tree had ever CALLED it.  Zero consumers, on the correlation

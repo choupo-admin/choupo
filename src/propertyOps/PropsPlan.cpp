@@ -113,6 +113,9 @@ const std::map<std::string, OpSlots>& table()
         m["vleConsistency"] = { { F("dataset") }, outFile };
         //  ElectrolyteFit.cpp: the gamma/phi table, the proposal it writes.
         m["electrolyteFit"] = { { F("dataset") }, { P("proposal.file") } };
+        //  ElectrolyteMixingFit.cpp: the solubility table(s), one proposal per term.
+        m["electrolyteMixingFit"] = { { F("dataset"), F("heldOut[].dataset") },
+                                      { P("proposal.theta"), P("proposal.psi") } };
         //  PolarisationIndex.cpp appends `.dat` to a dataset that lacks it.
         {
             Slot ds = F("dataset");

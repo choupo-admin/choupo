@@ -423,6 +423,10 @@ case declares it with `speciesTables ( NASA-TP-2002-211556 RRHO-computed );`.  T
 case that reads it is the Miller & Bowman case (not yet written); until then the home is held
 by `bin/curate/check_rrho_thermo.py`, not by a golden.  Theory Guide `sec:rrho-thermo`.
 
+## Curation cases of the Pitzer mixing terms (C570; under `data/curation/mixing/`, not `tutorials/`)
+
+`data/curation/mixing/NH4-Na-Cl` -- **runs under `choupoProps`.**  Fits the Pitzer-HMW mixing terms theta(Na,NH4) and psi(Na,NH4,Cl) with `electrolyteMixingFit` to the measured saturation fields of NaCl + NH4Cl + water (Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 1), 293.0-303.3 K.  Before fitting, the binary end-points of the same laboratory are priced: with the catalogue's K(T) halite is 1 % low near 298 K and sal-ammoniac drifts to +23 % at 340 K, and a fit on that basis is `refused` (the two fields disagree).  The case carries its own K(T) of the two solids (`overlayOf` records anchored on the binary rows, announced), then: theta -0.127 +/- 0.025, psi +0.0155 +/- 0.0037, correlation -0.9997; in-sample max 0.57 % (clean); held out: the 2.566 mol/kg NaCl series 1.7 %, the band 301.15-303.3 K 1.3 %, the invariant point +2.9 % / +2.0 % (severe).  A second, labelled operation fits theta alone (psi = 0): -0.0242, `refused`.  Writes two case-local proposals; nothing enters `data/standards/`.  Theory Guide `par:hmw-mixing-fit-case`; the case's `README.md` has the diagnosis table.
+
 ## Regression-focused cases
 
 Every tutorial doubles as a regression test (golden-master KPIs), but the

@@ -82,6 +82,23 @@ Description
     temperature dependence: they are the 25 C values at every T -- the
     deferral that remains.
 
+    MIXING RECORDS MAY DECLARE THEIR EVIDENCE (C570 S1).  A theta or psi
+    record may carry two OPTIONAL blocks, read here and moving no number:
+        validity   { Tmin <K>;  Tmax <K>;  ionicStrengthMax <mol/kg>; }
+        provenance { origin regressed;  reviewStatus autoPromoted;  ... }
+    `validity`: the first use of the record in a pass with both like-sign
+    ions (and, for psi, the opposite ion) present at T outside [Tmin, Tmax]
+    or at I above ionicStrengthMax is announced once (`[mixing-span]`); the
+    value is still used.  `reviewStatus autoPromoted` (or `interim`) is
+    announced once at first use (`[unreviewed] mixing`), the pair records'
+    own convention.  A record with neither block reads exactly as before.
+
+    TRIAL VALUES (C570 S1).  `ScopedMixingOverride` lets a fit evaluate THIS
+    engine with theta / psi values that are in no record: while one is alive
+    on the calling thread, the named terms take its values instead of the
+    record's (consulted before the readers' memos, so nothing it sets is ever
+    remembered); every other term is read as always.  Empty outside a fit.
+
     Neutral / non-ion species (z == 0, e.g. dissolved gases, the exchange site
     X-) are EXCLUDED from every sum and get gamma = 1, exactly as Davies excludes
     them -- their molality still enters the solver's ionic strength by the same
@@ -100,8 +117,8 @@ Description
 
 #include "thermo/electrolyte/AqueousActivity.H"
 
+#include <map>
 #include <set>
-
 #include <string>
 
 namespace Choupo {
@@ -156,6 +173,46 @@ public:
     // validation case (pitzer_hmw_hot_agreement, verifyGlobal).
     static double verify(int verbosity = 0,
                          const std::set<std::string>* onlyIons = nullptr);
+
+    // TRIAL theta / psi FOR A FIT (C570 S1): the seam through which a
+    // regression prices its residual with this engine rather than with a
+    // second formula.  RAII: while the object lives, evaluate() and
+    // announceParameters() on the CONSTRUCTING THREAD read the values set here
+    // for the named like-sign pair (theta) or triplet (psi) -- order of the
+    // two like-sign ions is irrelevant -- and the records for everything else;
+    // the destructor restores the records.  The trial values bypass the
+    // readers' process-wide memos in both directions (never served from one,
+    // never written to one), so no state survives the scope.  While one is
+    // alive the record announcements of the overridden terms are silent: a
+    // trial value is not a record.  One at a time per thread; a second
+    // construction throws.  Thread-local on purpose: a fit that evaluates on
+    // worker threads must open the scope on each of them.
+    class ScopedMixingOverride
+    {
+    public:
+        ScopedMixingOverride();
+        ~ScopedMixingOverride();
+        ScopedMixingOverride(const ScopedMixingOverride&) = delete;
+        ScopedMixingOverride& operator=(const ScopedMixingOverride&) = delete;
+
+        // Set (or replace) a trial value; may be called repeatedly in scope.
+        void setTheta(const std::string& a, const std::string& b, double value);
+        void setPsi(const std::string& a, const std::string& b,
+                    const std::string& opposite, double value);
+
+        // The readers' lookups: true (and `value` filled) when a trial is set.
+        bool findTheta(const std::string& a, const std::string& b,
+                       double& value) const;
+        bool findPsi(const std::string& a, const std::string& b,
+                     const std::string& opposite, double& value) const;
+
+        // Is a scope alive on this thread?
+        static bool active();
+
+    private:
+        std::map<std::string, double> theta_;   // "a|b", a < b
+        std::map<std::string, double> psi_;     // "a|b|opposite", a < b
+    };
 };
 
 } // namespace electrolyte
