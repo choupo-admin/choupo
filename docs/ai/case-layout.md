@@ -867,6 +867,39 @@ shell for vapour disengagement (`vapourLoading` against
 correlations differ by up to a factor of ten in `h_nb`; all are indicative.
 Runnable case: `tutorials/steady/distillation/column25_kettle_reboiler_boiling`.
 
+**A VERTICAL THERMOSIPHON REBOILER (C565 slice 2).**  The same `reboiler {
+design {} }` with `processSide tube;` and `tubePasses 1;` boils the bottoms
+INSIDE vertical tubes:
+
+```
+boiling
+{
+    model           Chen;       // flow boiling: h = h_mic + h_mac
+    thermosiphon
+    {
+        inletLine   { diameter 0.1541 m; equivalentLength 30.48 m; }
+        returnLine  { diameter 0.2545 m; equivalentLength 15.24 m; }
+    }
+}
+```
+
+Both lines are required (inside diameter, equivalent length with fittings);
+nothing is defaulted.  The circulation rate and the exit vapour fraction are
+RESULTS of the loop's pressure balance (`circulationRate`,
+`exitVapourFraction`, seven `dP_` rows that balance); the sheet also prints
+`sensibleFraction`, `X_tt`, `F_Chen`, `S_Chen`, `h_mic`, `h_mac`,
+`L_boiling` against `L_boiling_required`, `G_tube` against `G_mist` and
+`q_flux_outside` against `q_CHF`.  `A_required` is `A |Q| / Q_delivered`
+(sensible plus boiling zone), not `|Q|/(U F LMTD)`; `U` is the boiling
+zone's.  Refused by name: `processSide tube;` with a pool model, `model
+Chen;` on the shell side, a kettle key (`Csf`, `pressureFactor`,
+`bundleCorrection`, ...), more than one tube pass or shell, a mass flux at or
+above the mist-flow limit, a flux at or above the critical heat flux, an
+all-liquid Reynolds number under 3000.  The package must declare `transport {
+vapour { viscosity { model ...; } } }`.  A one-zone hand method with constant
+properties; indicative.
+Runnable case: `tutorials/steady/distillation/column25b_thermosiphon_reboiler`.
+
 **A DESIGN MARGIN AND A STOCK LIST (C503, 2026-11-25; opt-in).**  Inside the same
 `design {}`: `margin { area 0.10; reason "..."; }` (the duty times 1 + area, the
 reason REQUIRED and naming the uncertainty) and `stock { source "..."; reason

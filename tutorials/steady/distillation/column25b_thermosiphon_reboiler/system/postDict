@@ -1,0 +1,142 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column25b_thermosiphon_reboiler -- post-processing chain:
+  column25_kettle_reboiler_boiling's column and its five items, the REBOILER
+  now a VERTICAL THERMOSIPHON: the bottoms boil INSIDE the tubes, circulated
+  round the loop sump -> inlet line -> tubes -> return line by the density
+  difference alone.  Everything but the reboiler's `design {}` block is
+  column17's, and is explained there.
+
+  WHAT CHANGES AGAINST THE KETTLE, KEY BY KEY.
+    * `processSide tube;` with `tubePasses 1;`  the process boils in the
+      tubes, one pass, bottom to top; the steam condenses on the shell side.
+    * `tubeLength 2.438 m;`  8 ft.  A thermosiphon hangs on the column, and
+      the sump's liquid level stands at its upper tubesheet: short tubes keep
+      the column's skirt low.
+    * `boiling { model Chen; }`  flow boiling: h = h_mic + h_mac, a nucleate
+      term (Forster-Zuber) SUPPRESSED by S and a convective term
+      (Dittus-Boelter on the liquid flowing alone) ENHANCED by F.
+    * `thermosiphon { inletLine {...} returnLine {...} }`  the two lines, by
+      inside diameter and EQUIVALENT length (fittings, entrance and exit
+      included).  They are part of the exchanger: the circulation rate is the
+      root of the loop's pressure balance, and the exit vapour fraction is a
+      RESULT, not a choice.
+
+  WHAT TO READ ON THE SHEET.  circulationRate and exitVapourFraction; the
+  seven dP_ rows (the liquid leg on one side; two-phase static head,
+  acceleration and four friction terms on the other -- they balance);
+  sensibleFraction (the liquid enters subcooled by the static head, and that
+  share of the tube only heats it); F_Chen, S_Chen, X_tt, h_mic, h_mac;
+  L_boiling against L_boiling_required; G_tube against G_mist and
+  q_flux_outside against q_CHF.  Try `returnLine { diameter 0.154 m; ... }`:
+  the return line chokes the loop, the circulation falls and the exit vapour
+  fraction rises.
+
+  WHAT THIS FILE DECLARES THAT IS NOT A DESIGN CHOICE, AND WHERE IT IS FROM.
+    * Every equation of the route: Serth & Lestina, Process Heat Transfer,
+      2nd ed. (2014), sec. 9.5.2 (Chen's correlation and the curve fits of
+      his two figures), eq. 9.84 (Palen's critical heat flux) and sec. 10.5
+      (Fair's thermosiphon method) -- read; Chen (1966) p. 326 read for
+      eq. 18 and Figs. 6-7; Fair (1960) not read.
+    * The tubes and the two lines are those of that book's Example 10.4
+      (1-in 14 BWG tubes 8 ft long; 100 equivalent ft of 6-in and 50 of
+      10-in schedule-40 pipe), a service of nearly the same duty.
+    * The steam film and the fouling allowances: as in column17.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column25;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing     0.50;       // m -- the hydraulics' own
+                pressureDesign  2.0;        // bar (atmospheric column, x2 margin)
+                corrosionAllow  0.003;      // m
+                jointEfficiency 1.0;
+                trayMaterial    carbonSteel;
+
+                condenser
+                {
+                    utility         coolingWater;   // 25 -> 35 C, its record
+                    pressureDesign  2.0;            // bar
+                    design
+                    {
+                        method          Kern;
+                        processSide     shell;              // the vapour condenses outside the tubes
+                        tubeOD          19.05 mm;           // 3/4 in
+                        tubeID          15.75 mm;           // 1.65 mm wall
+                        tubeLength      4.877 m;            // 16 ft
+                        tubePitch       23.81 mm;           // 1.25 x OD
+                        tubePattern     triangular;
+                        tubePasses      2;
+                        baffleSpacingRatio 1.0;             // tube supports: the shell film is a condensate film
+                        tubeSide        { model Gnielinski; }   // the cooling water
+                        condensation    { model NusseltFilm; orientation horizontalTube; }
+                        fouling         { tubeSide 0.00035 m2.K/W;     // treated tower water
+                                          shellSide 0.0001 m2.K/W; }   // a clean organic vapour
+                    }
+                }
+
+                reboiler
+                {
+                    utility         steamLP;        // 2.5 bar, 127 C, condensing
+                    pressureDesign  4.0;            // bar -- the steam side sets it
+                    design
+                    {
+                        method          Kern;
+                        processSide     tube;               // a vertical thermosiphon: boiling in the tubes
+                        tubeOD          25.4 mm;            // 1 in
+                        tubeID          21.18 mm;           // 14 BWG
+                        tubeLength      2.438 m;            // 8 ft
+                        tubePitch       31.75 mm;           // 1.25 x OD
+                        tubePattern     triangular;         // the steam side needs no cleaning lanes
+                        tubePasses      1;                  // bottom to top, once
+                        baffleSpacingRatio 0.4;             // supports on the condensing side
+                        utilitySideFilm 8000 W/m2/K;        // condensing steam -- AUTHOR-SET, see column17_exchanger_design's header
+                        boiling
+                        {
+                            model           Chen;           // flow boiling: h_mic + h_mac
+                            thermosiphon
+                            {
+                                inletLine   { diameter 0.1541 m; equivalentLength 30.48 m; }   // 6-in sch 40, 100 ft
+                                returnLine  { diameter 0.2545 m; equivalentLength 15.24 m; }   // 10-in sch 40, 50 ft
+                            }
+                        }
+                        fouling         { tubeSide 0.0002 m2.K/W;      // an organic bottoms, in the tubes
+                                          shellSide 0.0001 m2.K/W; }   // steam condensate
+                    }
+                }
+
+                refluxDrum
+                {
+                    residenceTime   300.0;      // s -- 5 minutes of condensate
+                    pressureDesign  2.0;        // bar
+                    L_over_D        3.0;
+                    corrosionAllow  0.003;      // m
+                    jointEfficiency 1.0;
+                }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;        // target-year CEPCI
+    cepci2001   397;        // Turton base-year basis
+    usdToEur    0.92;
+}

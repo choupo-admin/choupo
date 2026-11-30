@@ -2373,6 +2373,47 @@ and the kettle's SHELL is sized for the vapour to leave the liquid without carry
 \end{tutgolden}
 
 \clearpage
+\tutentry{column25b\_thermosiphon\_reboiler}{tutorials/steady/distillation/column25b\_thermosiphon\_reboiler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A vertical thermosiphon reboiler: Chen flow boiling in the tubes, the circulation rate from the loop's pressure balance, mist-flow and critical-flux limits}
+\begin{tutnarrative}
+column25\_kettle\_reboiler\_boiling's column, unchanged, with its REBOILER designed as a VERTICAL THERMOSIPHON.
+
+The flowsheet below is column17's (which is column09's) to the last key. What changes is the reboiler's `design \{\}` block in system/postDict. Read column25\_kettle\_reboiler\_boiling first; this case is the same duty in the other common reboiler.
+
+A kettle boils a POOL around a bundle. A vertical thermosiphon boils the bottoms INSIDE vertical tubes: the two-phase mixture in the tubes is lighter than the liquid standing in the column's sump, and that difference alone drives the liquid round the loop. So three things a kettle does not have are computed and printed:
+
+the CIRCULATION: how much liquid goes round is the root of the loop's pressure balance -- the liquid leg against the two-phase static head, the acceleration and the friction in the tubes and in the two lines. The vapour fraction at the tubes' exit is a result; the SENSIBLE ZONE: the liquid enters the tubes subcooled by the static head above it, and the bottom of each tube only heats it; FLOW BOILING: Chen's coefficient, a nucleate term suppressed by the flow plus a convective term enhanced by the vapour;
+
+and two limits are held: Fair's mist-flow mass flux and Palen's critical heat flux. Open design/column25/reboiler after a run: every one of those intermediates is a row. Theory Guide, "The vertical thermosiphon reboiler".
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column25}{B}{0.0138888888889}
+\goldrow{kpi}{column25}{D}{0.0138888888889}
+\goldrow{kpi}{column25}{L\_rect}{0.0277777777778}
+\goldrow{kpi}{column25}{L\_strip}{0.0361877251337}
+\goldrow{kpi}{column25}{Q\_condensate\_m3\_s}{0.00403798363642}
+\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
+\goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
+\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
+\goldmore{251}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

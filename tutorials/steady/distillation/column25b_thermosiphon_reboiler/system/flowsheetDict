@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column25b_thermosiphon_reboiler  --  column25_kettle_reboiler_boiling's
+  column, unchanged, with its REBOILER designed as a VERTICAL THERMOSIPHON.
+
+  The flowsheet below is column17's (which is column09's) to the last key.
+  What changes is the reboiler's `design {}` block in system/postDict.  Read
+  column25_kettle_reboiler_boiling first; this case is the same duty in the
+  other common reboiler.
+
+  A kettle boils a POOL around a bundle.  A vertical thermosiphon boils the
+  bottoms INSIDE vertical tubes: the two-phase mixture in the tubes is
+  lighter than the liquid standing in the column's sump, and that difference
+  alone drives the liquid round the loop.  So three things a kettle does not
+  have are computed and printed:
+
+    * the CIRCULATION: how much liquid goes round is the root of the loop's
+      pressure balance -- the liquid leg against the two-phase static head,
+      the acceleration and the friction in the tubes and in the two lines.
+      The vapour fraction at the tubes' exit is a result;
+    * the SENSIBLE ZONE: the liquid enters the tubes subcooled by the static
+      head above it, and the bottom of each tube only heats it;
+    * FLOW BOILING: Chen's coefficient, a nucleate term suppressed by the
+      flow plus a convective term enhanced by the vapour;
+
+  and two limits are held: Fair's mist-flow mass flux and Palen's critical
+  heat flux.  Open design/column25/reboiler after a run: every one of those
+  intermediates is a row.  Theory Guide, "The vertical thermosiphon
+  reboiler".
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column25;
+        type        distillationColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50;     // m
+                weirHeight             0.050;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                orificeCoefficient     0.84;     // C_o -- read off the Liebson chart
+                floodFraction          0.80;     // design target
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

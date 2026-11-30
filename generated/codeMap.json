@@ -422,6 +422,12 @@
   "ChemistrySystem": [
    "src/thermo/ChemistrySystem.H"
   ],
+  "ChenInput": [
+   "src/unitOperations/heatTransfer/htc/Thermosiphon.H"
+  ],
+  "ChenResult": [
+   "src/unitOperations/heatTransfer/htc/Thermosiphon.H"
+  ],
   "Choice": [
    "src/thermo/ResolvedView.H"
   ],
@@ -1519,6 +1525,12 @@
   ],
   "LookupBase": [
    "src/propertyOps/CatalogueLookup.H"
+  ],
+  "LoopInput": [
+   "src/unitOperations/heatTransfer/htc/Thermosiphon.H"
+  ],
+  "LoopResult": [
+   "src/unitOperations/heatTransfer/htc/Thermosiphon.H"
   ],
   "MADSOptions": [
    "src/solver/MADS.H"
@@ -7097,7 +7109,8 @@
    "src/unitOperations/flash/StreamEquilibrium.H",
    "src/unitOperations/heatTransfer/htc/HeatTransferCorrelation.H",
    "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.H",
-   "src/unitOperations/heatTransfer/htc/ShellTubeDesign.H"
+   "src/unitOperations/heatTransfer/htc/ShellTubeDesign.H",
+   "src/unitOperations/heatTransfer/htc/Thermosiphon.H"
   ],
   "src/postProcessing/sizing/SprayDryerSize.cpp": [
    "src/core/Advisory.H",
@@ -30481,6 +30494,9 @@
    "src/postProcessing/sizing/ShellTubeHX.cpp",
    "src/unitOperations/heatTransfer/HeatExchanger.cpp",
    "src/unitOperations/heatTransfer/htc/ShellTubeDesign.cpp"
+  ],
+  "src/unitOperations/heatTransfer/htc/Thermosiphon.H": [
+   "src/postProcessing/sizing/ShellTubeHX.cpp"
   ],
   "src/unitOperations/heatTransfer/htc/ZuberCHF.H": [
    "src/unitOperations/heatTransfer/htc/PhaseChangeHTC.cpp"

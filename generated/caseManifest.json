@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 1969,
+  "cases": 1970,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 36
@@ -26227,6 +26227,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column25b_thermosiphon_reboiler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33200,6 +33214,7 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column25b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -33831,6 +33846,7 @@
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column25_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column25b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36868,6 +36884,7 @@
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
     "tutorials/steady/distillation/column25_kettle_reboiler_boiling",
+    "tutorials/steady/distillation/column25b_thermosiphon_reboiler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

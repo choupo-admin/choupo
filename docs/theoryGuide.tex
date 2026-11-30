@@ -33719,10 +33719,136 @@ are as printed in Serth \& Lestina\cite{SerthLestina2014} (secs.~9.2, 9.3 and
 10.3.5), which was read; the primaries
 \cite{Mostinski1963,Cooper1984,Palen1988,ThomeShakir1987,PalenSmall1964}
 were not, except Cooper's\cite{Cooper1984}, which was read (p.~204) and whose
-Eq.~\eqref{eq:cooper} matches the implementation.  Not modelled: boiling inside tubes (a thermosiphon), the
+Eq.~\eqref{eq:cooper} matches the implementation.  Not modelled here: the
 circulation rate of the bundle, film boiling, and the cost of the enlarged
 shell (the sheet costs the bundle's).  Witness:
 \file{column25\_kettle\_reboiler\_boiling}.
+
+% ---------------------------------------------------------------------
+\subsection{The vertical thermosiphon reboiler: the circulation loop and Chen's flow boiling}\label{sec:thermosiphon-reboiler}
+
+The other common reboiler boils the bottoms \emph{inside} vertical tubes
+(\code{processSide tube;}, \code{tubePasses 1;}, \code{boiling \{ model
+Chen; thermosiphon \{ inletLine \{ diameter; equivalentLength; \} returnLine
+\{ diameter; equivalentLength; \} \} \}}).  Nothing pumps it: the two-phase
+mixture in the tubes is lighter than the liquid in the column's sump, and that
+difference drives the liquid round the loop sump $\to$ inlet line $\to$ tubes
+$\to$ return line.  The circulation rate $\dot m_i$ is therefore a
+\emph{result} of the loop's hydraulics, and so is the vapour fraction at the
+tubes' exit, $x_e = \dot m_V/\dot m_i$, with $\dot m_V = |Q|/h_{fg}$.  The
+method is Fair's\cite{Fair1960}, as printed by Serth \&
+Lestina\cite{SerthLestina2014} (sec.~10.5, pp.~383--387), with one boiling
+zone and constant properties (those of the sump's liquid at its bubble point).
+
+\paragraph{The pressure balance.}  With the sump's level at the upper
+tubesheet, the liquid leg above the point C where boiling starts has the
+height $L_{CD}$ of the boiling zone, and (their Eq.~10.14, SI)
+\begin{equation}\label{eq:thermosiphon-loop}
+g\left(\rho_L - \bar\rho_{tp}\right)L_{CD}
+ = \frac{G_{ex}^2(\gamma+1) - G_t^2}{\rho_L}
+ + \frac{f_{in}L_{in}G_{in}^2}{2D_{in}\rho_L}
+ + \frac{f_t G_t^2\left(L_{BC} + L_{CD}\,\bar\phi_{LO}^2\right)}{2D_t\rho_L}
+ + \frac{f_{ex}L_{ex}G_{ex}^2\,\phi_{LO,ex}^2}{2D_{ex}\rho_L},
+\end{equation}
+the static head on the left; acceleration, inlet line, tubes (sensible and
+boiling zones) and return line on the right.  $G$ is a mass flux
+($\dot m_i$ over the flow area of $n_t$ tubes or of a line) and every loss
+goes as $\dot m_i^2$, so Eq.~\eqref{eq:thermosiphon-loop} gives $\dot m_i$
+explicitly at a given $x_e$ (their Eq.~10.15); the engine finds the $x_e$ at
+which that $\dot m_i$ equals $\dot m_V/x_e$.  Fair's averages are used:
+$\bar\rho_{tp} = \varepsilon_V\rho_V + (1-\varepsilon_V)\rho_L$ at $x_e/3$,
+with the void fraction $\varepsilon_V = x/[x + S_R(1-x)\rho_V/\rho_L]$ and
+Chisholm's slip ratio $S_R = (\rho_L/\rho_{hom})^{1/2}$ for $X_{tt} > 1$,
+$(\rho_L/\rho_V)^{1/4}$ otherwise; the two-phase multiplier of
+M\"uller-Steinhagen \& Heck,
+$\phi_{LO}^2 = Y^2x^3 + [1 + 2x(Y^2-1)](1-x)^{1/3}$ with
+$Y^2 = (\rho_L/\rho_V)(\mu_V/\mu_L)^{n}$, at $2x_e/3$ in the tubes
+($n = 0.2585$) and at $x_e$ in the return line ($n = 0.2314$); the
+acceleration group
+$\gamma = (1-x_e)^2/(1-\varepsilon_{V,e}) + \rho_L x_e^2/(\rho_V\varepsilon_{V,e}) - 1$;
+Darcy friction factors $0.4137\,Re^{-0.2585}$ in the tubes ($Re \ge 3000$)
+and $0.3673\,Re^{-0.2314}$ in the lines, on the all-liquid flow; and the
+Lockhart--Martinelli parameter
+$X_{tt} = [(1-x)/x]^{0.9}(\rho_V/\rho_L)^{0.5}(\mu_L/\mu_V)^{0.1}$.
+
+\paragraph{The sensible zone.}  The liquid enters the tubes subcooled by the
+static head above it and only \emph{heats} until it saturates.  With
+$s = (\mathrm{d}T/\mathrm{d}P)_{sat}$ the slope of the liquid's bubble line
+(a finite difference on the case's package), the fraction of the tube it takes
+is (their Eq.~10.20)
+\begin{equation}\label{eq:thermosiphon-sensible}
+\frac{L_{BC}}{L} = \frac{s}{s + (\Delta T/L)/(\Delta P/L)},\qquad
+\frac{\Delta P}{L} = \rho_L g,\qquad
+\frac{\Delta T}{L} = \frac{n_t\pi D_o\,U\,\Delta T_m}{\dot m_i\,c_{p,L}},
+\end{equation}
+$U$ on the all-liquid film $0.023\,Re^{0.8}Pr^{1/3}k_L/D_t$.  Boiling starts
+at $T_C = T_A + (\Delta T/L)L_{BC}$, which lowers the boiling zone's driving
+force by the same amount.
+
+\paragraph{The boiling zone: Chen.}  At the mean vapour fraction $x_e/2$,
+Chen's\cite{Chen1966} coefficient is the sum of a nucleate (``micro'') and a
+convective (``macro'') term,
+\begin{equation}\label{eq:chen}
+h = h_{mic} + h_{mac},\qquad
+h_{mac} = 0.023\,Re_L^{0.8}Pr_L^{0.4}\,\frac{k_L}{D_t}\,F,\qquad
+h_{mic} = S\,h_{FZ},
+\end{equation}
+\begin{equation}\label{eq:forster-zuber}
+h_{FZ} = 0.00122\,
+\frac{k_L^{0.79}c_{p,L}^{0.45}\rho_L^{0.49}}
+     {\sigma^{0.5}\mu_L^{0.29}h_{fg}^{0.24}\rho_V^{0.24}}\,
+\Delta T_e^{0.24}\,\Delta P_{sat}^{0.75},
+\end{equation}
+with $Re_L = G_t(1-x)D_t/\mu_L$ the liquid flowing alone, $\Delta T_e$ the wall
+superheat and $\Delta P_{sat} = \Delta T_e/s$ the saturation-pressure
+difference across it (taken on the same slope).  Chen gave the enhancement
+$F(1/X_{tt})$ and the suppression $S(Re_L F^{1.25})$ \emph{only as graphs}
+(his Figs.~6 and 7).  The engine uses the later curve fits of those two
+figures, as printed in Serth \& Lestina (Eqs.~9.70--9.72, p.~341):
+\begin{equation}\label{eq:chen-fits}
+F = 2.35\left(\frac{1}{X_{tt}} + 0.213\right)^{0.736}\ (X_{tt} < 10;\ 1\ \text{otherwise}),
+\qquad
+S = \frac{1}{1 + 2.53\times10^{-6}\,(Re_L F^{1.25})^{1.17}}.
+\end{equation}
+Read against Chen's own curves (p.~326, a 300\,dpi render, reading
+uncertainty about 5\,\%): $F$ at $1/X_{tt} = 13.6$ is 16.1 read, 16.2 fitted;
+at $1/X_{tt} = 1$, 2.6 and 2.71; $S$ at $Re = 7.4\times10^4$ is 0.46 read,
+0.444 fitted; at $1.5\times10^4$, 0.84 and 0.837.  At the far end of his
+Fig.~7 the fit falls \emph{below} the curve ($Re = 8\times10^5$: 0.09 read,
+0.047 fitted), and the run says so above $4\times10^5$.  The wall superheat is
+the one at which $h\,\Delta T_e$ equals the flux the other resistances pass,
+exactly as for the kettle.
+
+\paragraph{What is designed, and the two limits.}  The tube count is the
+smallest whose sensible zone (set by Eq.~\eqref{eq:thermosiphon-sensible})
+plus $U\,\Delta T_m\,n_t\pi D_o L_{CD}$ on the boiling length delivers $|Q|$;
+the sheet's $U$ is the boiling zone's and \code{A\_required} is
+$A\,|Q|/Q_{delivered}$.  Refused by name: a tube mass flux at or above Fair's
+mist-flow limit $G_{mist} = 2.44\times10^{3}X_{tt}$ kg\,s$^{-1}$\,m$^{-2}$ at
+the exit (Eq.~10.23b); a flux $U\Delta T_m$ at or above Palen's critical heat
+flux of a vertical thermosiphon,
+$q_c = 23\,660\,(D_t^2/L)^{0.35}P_c^{0.61}P_r^{0.25}(1-P_r)$ W\,m$^{-2}$ with
+$P_c$ in kPa (Eq.~9.84b); an all-liquid Reynolds number under 3000; more than
+one tube pass or shell; a missing line.  An exit vapour fraction above 0.30
+(the recommended ceiling for organic liquids, sec.~10.2) is announced.
+
+\paragraph{Validity and evidence.}  A hand method: one zone, constant
+properties, Fair's averages; a zone-by-zone integration would differ, and the
+run says so.  Chen's data were water, methanol, benzene, cyclohexane, pentane
+and heptane in vertical tubes; for a mixture the Forster--Zuber term is
+optimistic and the run announces it.  The kernel is held to two worked
+examples of Serth \& Lestina each time the route runs: Example~9.7(a),
+3784 W\,m$^{-2}$\,K$^{-1}$ printed and computed; and Example~10.4
+(cyclohexane, 106 tubes), whose loop the engine closes at $x_e = 0.1309$ and
+114\,627 lb\,h$^{-1}$ against the printed 0.132 and 113\,814 (0.7\,\%): the
+book stops its iteration 0.3\,\% from its own root and rounds the zone
+lengths.  Its critical flux, 23\,690 Btu\,h$^{-1}$\,ft$^{-2}$, is reproduced
+(23\,693).  Chen's paper was read for Eq.~\eqref{eq:chen} (his Eq.~18) and the
+two figures; Eqs.~\eqref{eq:thermosiphon-loop}--\eqref{eq:chen-fits} are as
+printed in Serth \& Lestina; Fair's paper was not read.  Not modelled: a
+horizontal thermosiphon, subcooled boiling, flow instability, a sump level
+other than the upper tubesheet, the lines' sizing.  Witness:
+\file{column25b\_thermosiphon\_reboiler}.
 
 \section{The water cooling tower: Merkel's enthalpy driving force}\label{ch:coolingTower}
 
@@ -38640,6 +38766,17 @@ Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
 and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
 are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
 is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
+Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
+(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
+10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
+
+\bibitem{Chen1966} Chen, J. C., ``Correlation for boiling heat transfer to
+saturated fluids in convective flow'', \emph{Ind. Eng. Chem. Process Des.
+Dev.} \textbf{5} (1966) 322--329.  Read: Eq.~18 and Figs.~6--7 (p.~326).
+
+\bibitem{Fair1960} Fair, J. R., ``What you need to design thermosyphon
+reboilers'', \emph{Pet. Refiner} \textbf{39}(2) (1960) 105--123.  Not read;
+used as printed in \cite{SerthLestina2014}.
 
 \bibitem{Mostinski1963} Mostinski, I. L., ``Application of the rule of
 corresponding states for calculation of heat transfer and critical heat
