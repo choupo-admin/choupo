@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column31_heteroazeo_muller_marquardt -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "Mueller-Marquardt measured 8-tray ethanol/water/cyclohexane column with decanter: the low-purity steady state (SS2), bottoms anchored on the measurement";
+
+verbosity     3;
+
+// A laboratory column: 1 mmol/s of feed.  The log prints in mol/s and kPa so
+// the flows are readable; the internals stay in SI.
+units
+{
+    pressure       kPa;
+    temperature    K;
+    flow           mol/s;
+}
+
+precision
+{
+    flow           7;
+    composition    4;
+}

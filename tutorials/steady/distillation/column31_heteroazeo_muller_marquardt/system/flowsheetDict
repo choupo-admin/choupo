@@ -1,0 +1,152 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column31_heteroazeo_muller_marquardt / flowsheetDict            (C563)
+
+  WHAT IT IS.  The laboratory column of Mueller & Marquardt, "Experimental
+  Verification of Multiple Steady States in Heterogeneous Azeotropic
+  Distillation", Ind. Eng. Chem. Res. 36 (1997) 5410-5418: ethanol / water /
+  cyclohexane, 8 bubble-cap trays (3 rectifying, 5 stripping), a total
+  condenser, the condensate cooled into a decanter at 293.15 K, the organic
+  layer refluxed whole, the aqueous layer partly drawn as distillate (78 mL/h)
+  and the rest returned, the return heated to 323.15 K, an electrical reboiler
+  of 285 W.  ONE specification, TWO measured steady states: SS1 (high purity:
+  the condensate splits, bottoms 95.8 % ethanol) and SS2 (low purity: the
+  condensate is one liquid, bottoms 89.1 % ethanol).
+
+  WHICH STATE THIS CASE IS.  SS2.  The engine solves SS2 and REFUSES SS1 by
+  name (README, "SS1"): on SS1 the liquid on trays 1 to 3 lies inside the
+  miscibility gap of this model, and the column's two-liquid stage solve does
+  not carry it.  The refusal is the finding; nothing was tuned to avoid it.
+
+  THE TOPOLOGY, and why the engine's own decanter is not used.
+  `condenser { type decanter; }` returns ONE layer whole and sends the WHOLE
+  other layer out as distillate (src/unitOperations/distillation/
+  ColumnDecanter.cpp:65-76: a share of each liquid, `reflux ( fOrg fAq );`,
+  "is not built").  This column returns the organic layer AND most of the
+  aqueous one (about nine tenths of the boil-up comes back), so the reflux
+  loop is written out as units:
+
+      column31 --overhead--> condensateCooler --> decanter (LL, 293.15 K)
+          --aqueousLayer--> aqueousSplit --> distillate   (the product)
+                                         --> aqueousReturn
+          organicLayer + aqueousReturn --> refluxMixer --> refluxHeater
+          --recycle (323.15 K)--> column31, tray 1            (the tear)
+
+  THE STAGE COUNT (10) AND ITS ONE DEVICE.  The simultaneous MESH refuses a
+  feed on stage 1 (DistillationColumn.cpp:108-119), and a total condenser
+  whose condensate is two liquids is refused too (ColumnLiquidStability.cpp:
+  252).  So stage 1 is declared a PARTIAL condenser that condenses 1 % of the
+  overhead (refluxRatio 0.01) and passes the rest on as vapour: a stage that
+  does almost nothing (its vapour differs from tray 1's by under 0.002 in
+  mole fraction, run), there only so the returned liquid can enter on stage
+  2.  Stages 2-9 are the paper's trays 1-8; stage 10 is the reboiler, an
+  equilibrium stage as in the paper.  The real condenser is condensateCooler.
+
+  DECLARED CHOICES (the paper does not state them):
+    feed tray      the paper's drawing puts the feed between trays 3 and 4:
+                   onto tray 4 = stage 5.  Feed phase: liquid at 333.15 K
+                   (Table 1), below its bubble point.
+    pressure       101.3 kPa on every stage.  The paper measured a tray
+                   pressure drop and does not print it.
+    efficiency     murphreeEfficiency 0.70 on the trays (the paper says "6
+                   theoretical stages" = 0.75 on p. 5413 and 70 % in Figs
+                   14-15 and the Conclusions; not reconciled there).  On SS2
+                   the choice moves no printed digit of the products
+                   (0.75: bottoms ethanol 0.8905 against 0.8904).
+    boil-up        the paper specifies Q_reboiler = 285 W; this column takes
+                   (refluxRatio, distillateRate), so the overhead rate
+                   6.815e-3 mol/s is the value at which the run's reboiler
+                   duty is 285 W (276.0 W at 6.6e-3 and 292.7 W at 7.0e-3,
+                   scratch runs).  The duty is a RESULT here, pinned in the
+                   golden.
+    distillate     78 mL/h (Table 1) of the measured SS2 decanter liquid
+                   (0.644 / 0.086 / 0.270) at the catalogue's liquid molar
+                   volumes at 298.15 K, ideal mixing: 0.316e-3 mol/s.  The
+                   splitter takes fractions, so the fraction is
+                   0.316e-3 / 6.815e-3 = 0.04637 of the one liquid.
+    reflux T       323.15 K (Table 1), set by refluxHeater.
+    decanter       293.15 K, the experiment's (the authors simulate at
+                   298.15 K, the temperature of their Table 3 fit).
+    thermo         column: Table 4, BINARY part only (the engine has no
+                   ternary NRTL term); decanter: Table 3.  See
+                   constant/thermoPhysPropDict.
+\*---------------------------------------------------------------------------*/
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column31;
+        type        distillationColumn;
+        model       fullMESH;
+        inputs      ( feed  recycle );
+        outputs     ( overhead  bottoms );
+
+        operation
+        {
+            nStages        10;              // device stage + 8 trays + reboiler
+            refluxRatio    0.01;            // the device stage's 1 % (see header)
+            distillateRate 6.815e-3 mol/s;  // the overhead vapour; gives Q_reboiler = 285 W
+            P              101.3 kPa;
+            murphreeEfficiency 0.70;
+            condenser      { type partial; }
+            feeds
+            (
+                { stream recycle; stage 2; }   // tray 1
+                { stream feed;    stage 5; }   // tray 4
+            );
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     300;
+    }
+    {
+        name        condensateCooler;       // the total condenser and the sub-cooler
+        type        phaseChanger;
+        in          overhead;
+        outputs     ( condensate );
+        operation   { outletT 293.15 K;  P 101.3 kPa; }
+    }
+    {
+        name        decanter;
+        type        isothermalFlash;
+        thermo      decanterLLE;            // Table 3 (LLE, 298.15 K)
+        in          condensate;
+        outputs     ( aqueousLayer  organicLayer );
+        operation
+        {
+            T          293.15 K;
+            P          101.3 kPa;
+            phaseSet   LL;
+            alphaRich  water;
+            betaRich   cyclohexane;
+        }
+    }
+    {
+        name        aqueousSplit;
+        type        splitter;
+        in          aqueousLayer;
+        outputs     ( distillate  aqueousReturn );
+        operation   { fractions ( 0.04637  0.95363 ); }
+    }
+    {
+        name        refluxMixer;
+        type        mixer;
+        inputs      ( organicLayer  aqueousReturn );
+        outputs     ( refluxCold );
+    }
+    {
+        name        refluxHeater;
+        type        phaseChanger;
+        in          refluxCold;
+        outputs     ( recycle );
+        operation   { outletT 323.15 K;  P 101.3 kPa; }
+    }
+);

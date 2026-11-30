@@ -1,0 +1,135 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  aqueousLayer           F                6.815e-06          1e-4
+stream  aqueousLayer           T                293.15             1e-4
+stream  aqueousReturn          F                6.49898845e-06     1e-4
+stream  aqueousReturn          T                293.15             1e-4
+stream  bottoms                F                7.3298845e-07      1e-4
+stream  bottoms                T                351.173976584      1e-4
+stream  condensate             F                6.815e-06          1e-4
+stream  condensate             T                293.15             1e-4
+stream  distillate             F                3.1601155e-07      1e-4
+stream  distillate             T                293.15             1e-4
+stream  feed                   F                1.049e-06          1e-4
+stream  feed                   T                333.15             1e-4
+stream  organicLayer           F                0                  1e-4
+stream  organicLayer           T                293.15             1e-4
+stream  overhead               F                6.815e-06          1e-4
+stream  overhead               T                345.421693168      1e-4
+stream  recycle                F                6.49898845e-06     1e-4
+stream  recycle                T                323.15             1e-4
+stream  refluxCold             F                6.49898845e-06     1e-4
+stream  refluxCold             T                293.15             1e-4
+kpi     column31               B                7.3298845e-07      1e-4
+kpi     column31               D                6.815e-06          1e-4
+kpi     column31               Q_condenser_kW   -0.00167483683475  1e-4
+kpi     column31               Q_reboiler_kW    0.284990970377     1e-4
+kpi     column31               Q_reboiler_ownEnvelope_kW 0.284990970377     1e-4
+kpi     column31               R                0.01               1e-4
+kpi     column31               T_bottom         351.173976584      1e-4
+kpi     column31               T_top            345.421693168      1e-4
+kpi     column31               feedStage        2                  1e-4
+kpi     column31               feed_feed_T_bubble 342.313900115      1e-4
+kpi     column31               feed_feed_T_dew  349.557387953      1e-4
+kpi     column31               feed_feed_q      1.02513986369      1e-4
+kpi     column31               feed_recycle_T_bubble 337.233792699      1e-4
+kpi     column31               feed_recycle_T_dew 345.421710841      1e-4
+kpi     column31               feed_recycle_q   1.04320961036      1e-4
+kpi     column31               murphreeEfficiency 0.7                1e-4
+kpi     column31               nFeeds           2                  1e-4
+kpi     column31               nSideDraws       0                  1e-4
+kpi     column31               nStages          10                 1e-4
+kpi     column31               stagesUnstable   0                  1e-4
+kpi     column31               tpdMin           0                  1e-4
+kpi     column31               tpdMinStage      1                  1e-4
+kpi     column31               tpdTested        1                  1e-4
+kpi     column31               x_B_cyclohexane  1.43049689205e-07  1e-4
+kpi     column31               x_B_ethanol      0.890406780894     1e-4
+kpi     column31               x_B_water        0.109593076056     1e-4
+kpi     column31               x_D_cyclohexane  0.232351069801     1e-4
+kpi     column31               x_D_ethanol      0.666662605601     1e-4
+kpi     column31               x_D_water        0.100986324598     1e-4
+kpi     condensateCooler       F                6.815e-06          1e-4
+kpi     condensateCooler       P                101300             1e-4
+kpi     condensateCooler       Q                -306.754436109     1e-4
+kpi     condensateCooler       Q_kW             -0.306754436109    1e-4
+kpi     condensateCooler       Q_latent_kW      -0.262036440416    1e-4
+kpi     condensateCooler       Q_sensible_kW    -0.0447179956931   1e-4
+kpi     condensateCooler       T_in             345.421693168      1e-4
+kpi     condensateCooler       T_out            293.15             1e-4
+kpi     condensateCooler       Tsat             351.44652993       1e-4
+kpi     condensateCooler       vf_in            1                  1e-4
+kpi     condensateCooler       vf_out           0                  1e-4
+kpi     decanter               F_alpha          6.815e-06          1e-4
+kpi     decanter               F_beta           0                  1e-4
+kpi     decanter               F_in             6.815e-06          1e-4
+kpi     decanter               P                101300             1e-4
+kpi     decanter               T                293.15             1e-4
+kpi     decanter               betaFraction     0                  1e-4
+kpi     decanter               phaseSet         1                  1e-4
+kpi     refluxHeater           F                6.49898845e-06     1e-4
+kpi     refluxHeater           P                101300             1e-4
+kpi     refluxHeater           Q                23.3487453521      1e-4
+kpi     refluxHeater           Q_kW             0.0233487453521    1e-4
+kpi     refluxHeater           Q_latent_kW      0                  1e-4
+kpi     refluxHeater           Q_sensible_kW    0.0233487453521    1e-4
+kpi     refluxHeater           T_in             293.15             1e-4
+kpi     refluxHeater           T_out            323.15             1e-4
+kpi     refluxHeater           Tsat             351.44652993       1e-4
+kpi     refluxHeater           vf_in            0                  1e-4
+kpi     refluxHeater           vf_out           0                  1e-4
+kpi     refluxMixer            F_out            6.49898845e-06     1e-4
+kpi     refluxMixer            P_out            101300             1e-4
+kpi     refluxMixer            T_out            293.15             1e-4
+kpi     refluxMixer            n_in             2                  1e-4
+kpi     refluxMixer            vf               0                  1e-4
+boundary global               H_feeds_kW       -0.279423248285    1e-4
+boundary global               Q_boundary_kW    -8.95572139283e-05 1e-4
+boundary global               H_products_kW    -0.27951333357     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 0.616768988673     1e-4
+closure decanter               raw_kW           0                  1e-4
+closure decanter               step_kW          8.24673662692e-13  abs:0.0001
+closure decanter               remaining_kW     0                  1e-4
+utility column31               heating.steamLP.duty_kW 0.284990970377     1e-4
+utility column31               heating.steamLP.T 351.173976584      1e-4
+utility column31               heating.steamLP.kg_s 0.000130370983704  1e-4
+utility column31               heating.steamLP.eur_h 0.0123116099203    1e-4
+utility column31               cooling.coolingWater.duty_kW -0.00167483683475  1e-4
+utility column31               cooling.coolingWater.T 345.421693168      1e-4
+utility column31               cooling.coolingWater.kg_s 4.006786686e-05    1e-4
+utility column31               cooling.coolingWater.eur_h 2.41176504204e-06  1e-4
+utility condensateCooler       cooling.chilledWater.duty_kW -0.306754436109    1e-4
+utility condensateCooler       cooling.chilledWater.T 293.15             1e-4
+utility condensateCooler       cooling.chilledWater.kg_s 0.0146073541004    1e-4
+utility condensateCooler       cooling.chilledWater.eur_h 0.00441726387996   1e-4
+utility refluxHeater           heating.steamLP.duty_kW 0.0233487453521    1e-4
+utility refluxHeater           heating.steamLP.T 323.15             1e-4
+utility refluxHeater           heating.steamLP.kg_s 1.06810363001e-05  1e-4
+utility refluxHeater           heating.steamLP.eur_h 0.00100866579921   1e-4
+#
+#  ANCHOR ROWS (authored; --record copies them through and never refreshes them).
+#  Source: Mueller & Marquardt, Ind. Eng. Chem. Res. 36 (1997) 5410-5418, Table 2
+#  (p. 5416), the LOW-PURITY steady state SS2 (measured 9/11/96), bottoms liquid
+#  0.891 / 0.109 / 0.000 (ethanol / water / cyclohexane, mole fraction).
+#  BAND: the paper's own GC uncertainty, +/-0.005 in mole fraction, absolute; it is
+#  the measurement's, not a solver tolerance.  Engine: 0.89041 / 0.10959.
+#  READ HONESTLY: the bottoms of SS2 sit beside the ethanol/water azeotrope of the
+#  column's NRTL set, so these two rows certify that the run is on the low-purity
+#  branch with the cyclohexane gone from the stripping section; they do not
+#  certify the tray efficiency (0.75 instead of 0.70 moves the fourth decimal).
+stream  bottoms                ethanol          0.891              abs:0.005 anchor
+stream  bottoms                water            0.109              abs:0.005 anchor
+#
+#  OPEN ANCHORS (no row, by the precedent of column14: a row that disagrees would
+#  commit a red suite over a gap that is explained, not fixed).  Measured SS2
+#  against the run, mole fractions ethanol / water / cyclohexane:
+#      tray 1 vapour      0.712 0.094 0.193   run 0.668 0.101 0.230   (-0.044 +0.007 +0.037)
+#      decanter liquid    0.644 0.086 0.270   run 0.667 0.101 0.232   (+0.023 +0.015 -0.038)
+#  At a steady state with ONE liquid in the decanter the condensed tray-1 vapour
+#  IS the decanter liquid; the paper's two measurements differ by 0.077 in
+#  cyclohexane and the run lies between them.  The tray-by-tray table (trays 2-8
+#  and the reboiler within 0.013) is in README.md; the stage vapours are not
+#  golden kinds, so they are compared there and not here.
