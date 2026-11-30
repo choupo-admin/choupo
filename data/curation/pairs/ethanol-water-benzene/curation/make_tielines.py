@@ -2,16 +2,18 @@
 
 usage: make_tielines.py <case-dir>
 
-The rows below are the PRINTED tables of two articles, in weight per cent,
-read from the page images by two independent readers whose transcriptions
-agreed digit for digit (2026-11-29).  This script converts them to mole
+The rows below are the PRINTED tables of three articles, in weight per cent.
+Bancroft & Hubard and Chang & Moulton were read from the page images by two
+independent readers whose transcriptions agreed digit for digit (2026-11-29);
+Varteressian & Fenske was read by ONE reader from the page image and from the
+file's text layer, which agree (2026-11-30).  This script converts them to mole
 fractions and writes constant/experiments/*.dat; nothing else touches the
 numbers.
 
 Molar masses (the catalogue's component records, kg/kmol):
     ethanol 46.069, water 18.015, benzene 78.114.
 A weight per cent that the table does not print is taken BY DIFFERENCE to 100
-(Chang & Moulton print ethanol and benzene only).  Each liquid is normalised
+(Chang & Moulton and Varteressian & Fenske print ethanol and benzene only).  Each liquid is normalised
 to its own printed sum (Bancroft & Hubard's rows add to 99.9-100.1).
 
 phase1 = the water-rich ("lower") liquid, phase2 = the benzene-rich ("upper")
@@ -58,6 +60,28 @@ CHANG = [
     (30.85, 62.01, 43.42, 42.89),
 ]
 
+#  Varteressian & Fenske 1936, Table I, p. 929, 25.0 deg C, weight per cent;
+#  benzene and alcohol printed for each layer, water NOT printed (by difference).
+#  light (benzene) layer: benzene, alcohol | heavy (water) layer: benzene, alcohol
+#  The article's critical (plait) composition, same table: 37.4 % alcohol,
+#  52.0 % benzene, 10.6 % water by weight.
+VARTERESSIAN = [
+    (99.35, 0.60, 0.13, 11.20),
+    (98.00, 1.85, 0.28, 22.00),
+    (96.30, 3.50, 0.53, 30.90),
+    (95.25, 4.45, 1.02, 36.00),
+    (95.20, 4.50, 1.10, 36.40),
+    (92.00, 7.40, 3.35, 43.50),
+    (91.80, 7.55, 3.70, 44.10),
+    (90.75, 8.45, 4.80, 45.90),
+    (84.40, 13.85, 13.70, 52.20),
+    (80.00, 17.45, 20.45, 52.15),
+    (70.60, 24.75, 33.20, 48.00),
+    (69.05, 25.85, 34.90, 47.20),
+    (64.10, 29.30, 40.95, 44.00),
+]
+PLAIT_VARTERESSIAN = (37.4, 10.6, 52.0)   # alcohol, water, benzene, weight per cent
+
 T25 = 298.15
 
 
@@ -81,6 +105,13 @@ def rows_chang():
     return out
 
 
+def rows_varteressian():
+    out = []
+    for lb, la, hb, ha in VARTERESSIAN:
+        out.append((T25,) + mole(ha, 100.0 - ha - hb, hb) + mole(la, 100.0 - la - lb, lb))
+    return out
+
+
 HEAD = """/*--------------------------------------------------------------------------*\\
   MEASURED TERNARY TIE LINES, ethanol + water + benzene, 25 C (298.15 K).
 
@@ -90,8 +121,7 @@ HEAD = """/*--------------------------------------------------------------------
   curation/make_tielines.py with the catalogue's molar masses (ethanol 46.069,
   water 18.015, benzene 78.114 kg/kmol).  {diff}
   phase1 = the water-rich liquid, phase2 = the benzene-rich liquid.
-  READ from the page images by two independent readers (2026-11-29), whose
-  transcriptions agreed digit for digit; not yet read back by a curator.
+  {read}
   {note}
 
   REDISTRIBUTION.  Measured values reported in the article cited; facts, cited
@@ -105,7 +135,7 @@ system       ( ethanol water benzene );
 provenance
 {{
     source       measured;
-    reviewStatus transcribedTwiceNotReviewed;
+    reviewStatus {status};
     citation     "{cite}";
     sha256       "{sha}";   // of the data rows below as written
     note         "{short}";
@@ -134,6 +164,9 @@ def write(case, name, rows, **kw):
     sha = hashlib.sha256(body.encode()).hexdigest()
     path = os.path.join(case, 'constant', 'experiments', name)
     with open(path, 'w') as f:
+        kw.setdefault('read', "READ from the page images by two independent readers (2026-11-29), whose\n"
+                              "  transcriptions agreed digit for digit; not yet read back by a curator.")
+        kw.setdefault('status', 'transcribedTwiceNotReviewed')
         f.write(HEAD.format(rows=body, sha=sha, n=len(rows), **kw))
     print(path, len(rows), sha)
 
@@ -152,6 +185,17 @@ def main():
           diff="Water is NOT printed: taken by difference to 100.",
           note="Water in the benzene-rich liquid is a difference of two printed numbers (0.14 wt % in row 1): coarse.",
           short="Table VI p. 2353, weight per cent, water by difference; converted to mole fraction")
+    pe, pw, pb = mole(*PLAIT_VARTERESSIAN)
+    write(case, 'ethanol-water-benzene-tielines-varteressian1936.dat', rows_varteressian(),
+          cite="Varteressian, K. A.; Fenske, M. R. Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent operation. Ind. Eng. Chem. 28 (1936) 928-933. doi:10.1021/ie50320a013",
+          table="Table I, p. 929, 25.0 C (benzene and alcohol printed for each layer).",
+          diff="Water is NOT printed: taken by difference to 100.",
+          note="The same table gives the critical (plait) composition: 37.4 % alcohol, 52.0 % benzene, 10.6 % water by weight"
+               f" = {pe:.4f} / {pw:.4f} / {pb:.4f} in mole fraction (ethanol / water / benzene).",
+          short="Table I p. 929, weight per cent, water by difference; converted to mole fraction",
+          read="READ by one reader from the page image and from the file's text layer, which agree\n"
+               "  (2026-11-30); not yet read back by a curator.",
+          status='transcribedOnceNotReviewed')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- ethanol / water / benzene, EXTENDED NRTL, the public
+  set of the catalogue (Theory Guide sec:pairs-benzene-joint, sec:nrtl-ternary).
+
+      tau_ij = a_ij + b_ij / T + sum_k x_k dg_ijk / (R T)        [b in K, dg in J/mol]
+
+  THREE PARTS, read together or not at all:
+    ethanol-water     the catalogue record, as every case reads it;
+    benzene-water     `set ternaryEWB;` of data/standards/parameters/NRTL/benzene-water.dat;
+    ethanol-benzene   `set ternaryEWB;` of data/standards/parameters/NRTL/benzene-ethanol.dat;
+    ternaryTerms      the six dg below.  A ternary term is not pair data, so it
+                      has no catalogue record: a case that uses the set copies
+                      this block.  A term { i; j; k; dg; } makes tau_ij linear
+                      in x_k.
+  SOURCE of the six dg and of the two pair sets: Choupo's own regression,
+  bin/curate/fit_ternary_tielines.py (alpha ethanol-benzene 0.65), fitted to
+  the tie lines of Bancroft & Hubard, J. Am. Chem. Soc. 64 (1942) 347, Table IV,
+  the benzene + water solubility of Jou & Mather (doi:10.1021/je034033g) and the
+  ethanol + benzene bubble temperatures of Wang et al.
+  (doi:10.1016/j.fluid.2015.09.030); judged against Varteressian & Fenske, Ind.
+  Eng. Chem. 28 (1936) 928, Table I; verified by the engine in
+  data/curation/pairs/ethanol-water-benzene.  VALID 298-350 K, 1 atm.
+  Two liquids (gamma-gamma) with an ideal-gas vapour for the bubble curve.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( ethanol  water  benzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                ethanol-water   { }
+                benzene-water   { set ternaryEWB; }
+                ethanol-benzene { set ternaryEWB; }
+            }
+            ternaryTerms
+            (
+                { i ethanol; j water; k benzene; dg 8533.54934545; }
+                { i water; j ethanol; k benzene; dg -8386.18287893; }
+                { i ethanol; j benzene; k water; dg -2845.37289289; }
+                { i benzene; j ethanol; k water; dg 560.12311795; }
+                { i water; j benzene; k ethanol; dg 10030.66134685; }
+                { i benzene; j water; k ethanol; dg 9167.13256310; }
+            );
+        }
+    }
+
+    liquidPhases
+    (
+        { name liquid1; }
+        { name liquid2; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

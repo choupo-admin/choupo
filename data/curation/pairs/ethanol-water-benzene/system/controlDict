@@ -12,5 +12,5 @@
     See system/propsDict for the whole story.  */
 
 application   choupoProps;
-description   "ethanol/water/benzene: the two benzene NRTL pairs fitted together to measured bubble temperatures, mutual solubilities and ternary tie lines; ethanol-water held at the catalogue record";
+description   "ethanol/water/benzene: extended NRTL (two benzene pairs and six ternary terms) fitted OUTSIDE the engine to measured bubble temperatures, mutual solubilities and Bancroft tie lines, then verified by the engine against Varteressian tie lines, the plait point and a third-liquid map; ethanol-water held at the catalogue record";
 verbosity     2;

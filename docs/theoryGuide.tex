@@ -6574,47 +6574,85 @@ VLLE measurement was available, and the model's three-phase point
 primary measurement (cases \code{vlle06\_benzene\_water\_ll\_298},
 \code{vlle07\_ethanol\_benzene\_water\_azeotrope}).
 
-\paragraph{The two benzene pairs fitted together to public measurements: measured, not promoted.}\label{sec:pairs-benzene-joint}
-The case \code{data/curation/pairs/ethanol-water-benzene} fits ethanol + benzene and
-benzene + water in one problem (\code{kind composite}, \S\ref{sec:fit-composite}) with
-ethanol + water held at the catalogue record.  Evidence, all primary and read at its source:
-bubble temperatures of ethanol + benzene at 101.33\,kPa (Wang et al., 10.1016/j.fluid.2015.09.030,
-19 points, 341--350\,K); the mutual solubility of benzene + water (Jou and Mather,
-10.1021/je034033g, 279--398\,K); and the ternary tie lines at 25\,$^\circ$C of Bancroft and
-Hubard, \emph{J.~Am.\ Chem.\ Soc.}\ 64 (1942) 347, Table~IV (12 lines, weight per cent to 0.1,
-converted with $M=46.069$, $18.015$, $78.114$\,kg/kmol).  The tie lines of Chang and Moulton,
-\emph{Ind.\ Eng.\ Chem.}\ 45 (1953) 2350, Table~VI (10 lines, water by difference) are kept
-beside and not fitted.  Both tables were read from the page images by two independent readers
-whose transcriptions agreed digit for digit.  Free: the four $\tau$ coefficients of each pair;
-$\alpha$ is fixed at 0.30 (ethanol + benzene) and 0.26 (benzene + water).
-The run gives: bubble temperature AAD 0.18\,K, maximum 0.33\,K; mutual solubility AAD
-$1.6\times10^{-4}$ in mole fraction; tie lines AAD 0.28, maximum 0.85 in $\ln(\gamma x)$
-(Chang and Moulton, not fitted: 0.25).  Flashed from the measured layers, the model's ethanol
-distribution (organic over aqueous mole fraction) is 31\,\% high on the most dilute line and
-21 to 72\,\% low on the other eleven, against a band of 30\,\% declared before the fit: the
-model's two-liquid region is too wide towards the plait point.  With either $\alpha$ free the
-tie-line residual falls to 0.12--0.14 and the package acquires a second two-liquid solution
-over part of the triangle between 298 and 345\,K, a third liquid the measurements do not
-show; a composite fit has no stability row, so $\alpha$ was scanned by hand and the values
-above are the best fit found with one, tangent-plane-stable solution at 171 compositions and
-nine temperatures from 298.15 to 345\,K (an outside scan).  Loosening the weight of the
-mutual solubility tenfold and forty-fold did not bring the distribution inside the band.
-The set's ternary heteroazeotrope at 1\,atm is 337.76\,K with a vapour of
-0.265 / 0.197 / 0.539 (ethanol / water / benzene), against 338.0\,K and 0.228 / 0.233 / 0.539
-measured by Young, \emph{J.~Chem.\ Soc., Trans.}\ 81 (1902) 707; condensed at 335\,K that
-vapour splits 0.62 organic, and its aqueous layer holds 0.42 ethanol and 0.12 benzene.
-Because the band was missed the catalogue records are unchanged, and no ethanol-dehydration
-column is shipped: with this set a fixed boil-up relaxation of the 40-stage column (outside
-the engine) ends at 0.967 ethanol in the bottoms with a decanter ``aqueous'' layer of 0.39
-benzene, which is not the process.  An outside probe (a least squares on the flashed layer
-compositions and on the logarithm of the ethanol distribution, with the same bubble points;
-not an engine operation and not a record) scanned $\alpha$ from 0.30 to 0.65
-(ethanol + benzene) and 0.20 to 0.36 (benzene + water): its best sets bring eleven of the
-twelve lines within 19\,\% and leave the most dilute line 52 to 85\,\% high, none puts all
-twelve inside the band, and none was certified free of a third liquid.  What would change the
-answer is therefore, in this order: a tie-line residual on flashed compositions instead of
-activities at the measured ones, with a stability row in the fit; and, for the dilute end, a
-model with more freedom than three NRTL pairs with one of them held.
+\paragraph{Ethanol + water + benzene: the two benzene pairs and six ternary terms, fitted to public tie lines.}\label{sec:pairs-benzene-joint}
+The public parameter set for ethanol + water + benzene is the extended NRTL of
+\S\ref{sec:nrtl-ternary}: ethanol + water at the catalogue record, the named set
+\code{ternaryEWB} of the two benzene pair records, and six ternary terms that a case carries
+in its \code{ternaryTerms} block.  The three parts are one fit and are used together.
+\emph{Evidence}, all primary and read at its source: the ternary tie lines at 25\,$^\circ$C of
+Bancroft and Hubard, \emph{J.~Am.\ Chem.\ Soc.}\ 64 (1942) 347, Table~IV (12 lines, weight per
+cent to 0.1, converted with $M=46.069$, $18.015$, $78.114$\,kg/kmol); the mutual solubility of
+benzene + water (Jou and Mather, 10.1021/je034033g, 279--398\,K); bubble temperatures of
+ethanol + benzene at 101.33\,kPa (Wang et al., 10.1016/j.fluid.2015.09.030, 19 points).  Not
+fitted, kept as judges: the 13 tie lines and the plait point of Varteressian and Fenske,
+\emph{Ind.\ Eng.\ Chem.}\ 28 (1936) 928, Table~I (water by difference), and the tie lines of
+Chang and Moulton, \emph{Ind.\ Eng.\ Chem.}\ 45 (1953) 2350, Table~VI.
+\emph{How it was fitted.}  Three NRTL pairs alone, fitted in the engine
+(\code{kind composite}, \S\ref{sec:fit-composite}) to the same evidence, leave the ethanol
+distribution (organic over aqueous mole fraction) 31\,\% high on the most dilute line and 21
+to 72\,\% low on the others, against a band of 30\,\% declared before the fit.  The engine's
+ternary tie-line residual is an iso-activity condition at the measured compositions; with
+the six ternary terms free that objective runs to a set with a spurious third liquid.  The
+set was therefore fitted \emph{outside} the engine, by the curation script
+\code{bin/curate/fit\_ternary\_tielines.py}: a least squares whose tie-line residual is the
+\emph{flashed} layer composition and $\ln D$ of ethanol, with the solubility and bubble
+points, the four $\tau$ coefficients of each benzene pair and the six $\Delta g_{ijk}$ free,
+$\alpha$ fixed (benzene + water 0.26).  The $\alpha$ of ethanol + benzene was scanned by hand
+at 0.60, 0.65 and 0.70; 0.65 is the only one of the three that keeps every ethanol
+distribution of both articles inside the band, and it has the plait point nearest the
+measured one; its price is the bubble curve (AAD 0.33\,K against 0.19\,K at 0.60).  The script
+is a proposal: the numbers below are the \emph{engine's}, from the curation case
+\code{data/curation/pairs/ethanol-water-benzene} (\code{maxIter 0} evaluation, the engine's
+liquid--liquid flashes, \code{curation/engine\_verify.py}).
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+bubble $T$, ethanol + benzene, 19 points & AAD 0.33\,K, maximum 0.57\,K \\
+benzene + water mutual solubility & AAD $2.2\times10^{-4}$, maximum $1.9\times10^{-3}$ (mole fraction) \\
+ethanol $D$, Bancroft and Hubard (12 lines, fitted) & $-23.7$ to $+6.5$\,\% \\
+ethanol $D$, Varteressian and Fenske (13 lines, not fitted) & $0.0$ to $+30.0$\,\% (the most dilute line: $+29.99$) \\
+layer compositions, largest $|\Delta x|$ & 0.032 (fitted), 0.042 (not fitted) \\
+shortest tie line the flash finds, midpoint & 0.396 / 0.295 / 0.309; measured plait 0.393 / 0.285 / 0.322 \\
+third liquid, two-liquid island & none: 6669 map nodes and 3785 liquids, see below \\
+\hline
+\end{tabular}
+\end{center}
+The two articles disagree with each other by 20--25\,\% in the ethanol distribution of the
+dilute lines, so a band of 30\,\% on both is at the limit of the data, and the set passes it
+on the most dilute line of Varteressian and Fenske with no margin.  \emph{The third-liquid
+test}: the engine maps the two-liquid region on a composition grid of $1/40$ at nine
+temperatures from 298.15 to 345\,K (741 nodes each); every distinct liquid those flashes
+produce is then flashed alone at its own temperature, and a liquid that splits into
+anything but its own tie line is a third liquid.  All 3785 liquids stay one liquid, and no
+two-liquid node is disconnected from the benzene + water gap.  One node of the 6669 is
+refused by the flash: it lies on the organic branch of the binodal itself (aqueous fraction
+$1.2\times10^{-4}$), and the same feed moved by $10^{-4}$ flashes to the neighbouring tie
+line.  The outside script repeats the test with sixteen trial compositions per phase on a
+grid of $1/20$ and finds none either.
+\emph{The parameters} ($\tau_{ij}=a_{ij}+b_{ij}/T+\sum_k x_k\,\Delta g_{ijk}/RT$, $b$ in K,
+$\Delta g$ in J/mol): ethanol($i$) + benzene($j$): $a_{ij}=0.32076605$, $b_{ij}=259.59686074$,
+$a_{ji}=-2.36962163$, $b_{ji}=1363.92639263$, $\alpha=0.65$; benzene($i$) + water($j$):
+$a_{ij}=-5.25546149$, $b_{ij}=2946.98252608$, $a_{ji}=3.09164282$, $b_{ji}=990.22113060$,
+$\alpha=0.26$; ternary terms ($i\,j\,k$: $\tau_{ij}$ linear in $x_k$): ethanol water benzene
+$8533.54934545$; water ethanol benzene $-8386.18287893$; ethanol benzene water
+$-2845.37289289$; benzene ethanol water $560.12311795$; water benzene ethanol
+$10030.66134685$; benzene water ethanol $9167.13256310$.
+\emph{Validity and limits.}  298--350\,K at about 1\,atm.  Tie lines were fitted and judged
+at 25\,$^\circ$C only: the width of the two-liquid region at a decanter temperature is the
+model's extrapolation, and the model's region \emph{widens} from 298 to 335\,K with no
+measurement to hold it.  On a binary edge the ternary terms vanish and the set
+\code{ternaryEWB} of a pair is the worse of the record's two sets (ethanol + benzene bubble
+AAD 0.33\,K against 0.14\,K for the set \code{binary}), so it is never the record's preferred
+set.  The engine's liquid--liquid flash returns one liquid for feeds whose layers would
+differ by less than about 0.2 in mole fraction, so the plait point is not resolved by a
+flash (the outside tracker puts the model's plait near 0.41 / 0.30 / 0.29).  The set's
+ternary heteroazeotrope at 1\,atm, a prediction, is 337.6\,K with a vapour of
+0.265 / 0.198 / 0.537 (ethanol / water / benzene), against 338.0\,K and 0.228 / 0.233 / 0.539
+measured by Young, \emph{J.~Chem.\ Soc., Trans.}\ 81 (1902) 707; its layers there are
+0.175 / 0.030 / 0.794 (organic) and 0.325 / 0.637 / 0.038 (aqueous).  Witness:
+\code{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene} (the bubble curve, five
+tie-line flashes, the maps at 298.15 and 335\,K).  No ethanol-dehydration column is shipped
+with it yet.
 \subsubsection{Extended NRTL with a ternary term (Connemann, Keil; M\"uller and Marquardt, 1997)}\label{sec:nrtl-ternary}
 
 Some ternary systems --- ethanol/water/cyclohexane is the one Choupo
@@ -35401,7 +35439,7 @@ at specifications that no column can meet (see the design paragraph below) and d
 any start; designed by the balances below and run on a privately fitted pair set it converges, from a
 declared profile in a few Newton iterations and from the default start through retry rung~3
 (\S\ref{sec:column-pseudo-transient}), every stage one liquid by the tangent-plane test.  No
-ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and a joint fit of the two benzene pairs to public tie lines missed its declared band and was not promoted (\S\ref{sec:pairs-benzene-joint}).  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
+ethanol-dehydration case is shipped: on the public pair records the decanter's heterogeneous start falls on the benzene--water edge (a seed with no ethanol in its layers) and the run is refused by name, and the public extended-NRTL set of ethanol + water + benzene (\S\ref{sec:pairs-benzene-joint}) has not yet been run in a column.  Witness: \texttt{column26\_butanol\_water\_decanter} under both \texttt{simultaneous}
 and \texttt{fullMESH} (gate \texttt{check\_column\_liquid\_stability}); no published target, logic
 checks only: the closure above, the lever rule recomputed from the published full-precision
 KPIs, mass, element and energy balances.

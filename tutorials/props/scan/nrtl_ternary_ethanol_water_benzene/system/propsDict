@@ -1,0 +1,112 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  nrtl_ternary_ethanol_water_benzene -- the PUBLIC extended-NRTL set of
+  ethanol / water / benzene at work (Theory Guide sec:pairs-benzene-joint).
+
+  The set (constant/thermoPhysPropDict): ethanol-water from the catalogue, the
+  named set `ternaryEWB` of the two benzene pair records, six ternary terms
+  carried by this case.  It was fitted OUTSIDE the engine to flashed tie lines
+  (bin/curate/fit_ternary_tielines.py) and VERIFIED by the engine
+  (data/curation/pairs/ethanol-water-benzene/curation/engine_verify.py); this
+  case pins what the engine computes with it.
+
+    eb_bubble   bubble temperature of ethanol + benzene at 101.33 kPa, 21
+                points (the ternary terms vanish on a binary edge: this is the
+                pair's set `ternaryEWB` alone).  Measured: Wang et al. 2016,
+                doi:10.1016/j.fluid.2015.09.030, minimum 341.15 K near
+                x_ethanol 0.37-0.43; the engine's AAD against its 19 points is
+                0.33 K, max 0.57 K.
+    b01 b06 b12 liquid-liquid flash at the midpoint of three tie lines of
+                Bancroft & Hubard 1942, Table IV (FITTED), 25 C.
+    v01 v09     the same for two tie lines of Varteressian & Fenske 1936,
+                Table I (NOT fitted).  v01 is the most dilute line, where the
+                two articles disagree by 20-25 % in the ethanol distribution.
+    lle298      the two-liquid map at 298.15 K, grid 1/20.
+    lle335      the same at 335 K, a decanter temperature: one two-liquid
+                region, no third liquid (the full test, grid 1/40 at nine
+                temperatures, is the curation case's).
+  Measured layers (mole fraction ethanol / water / benzene), for the reader:
+    b01  aqueous 0.0382 0.9613 0.0005   organic 0.0101 0.0043 0.9856
+    b06  aqueous 0.2407 0.7482 0.0111   organic 0.1334 0.0397 0.8269
+    b12  aqueous 0.4177 0.3718 0.2105   organic 0.3309 0.1661 0.5030
+    v01  aqueous 0.0469 0.9528 0.0003   organic 0.0101 0.0022 0.9877
+    v09  aqueous 0.3411 0.5691 0.0898   organic 0.2097 0.0346 0.7557  (see README)
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      eb_bubble;
+        type      propertyScan1D;
+        vary      { variable x[ethanol];  from 0.0;  to 1.0;  n 21; }
+        state     { T 345 K;  P 101.33 kPa;  composition { ethanol 0.5;  water 0.0;  benzene 0.5; } }
+        properties ( T_bubble  y_eq_ethanol );
+        output    { file eb_bubble.csv; }
+    }
+    {
+        name  b01;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.02413555; water 0.48282046; benzene 0.49304400; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b01.csv; }
+    }
+    {
+        name  b06;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.18704447; water 0.39394832; benzene 0.41900720; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b06.csv; }
+    }
+    {
+        name  b12;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.37431753; water 0.26890439; benzene 0.35677808; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file b12.csv; }
+    }
+    {
+        name  v01;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.02858379; water 0.47739009; benzene 0.49402612; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v01.csv; }
+    }
+    {
+        name  v09;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.27865690; water 0.32849403; benzene 0.39284908; } }
+        vary  { variable T;  from 298.15 K;  to 298.16 K;  n 2; }
+        phaseSet LL;
+        output { file v09.csv; }
+    }
+    {
+        name      lle298;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 298.15 K;  P 1 atm; }
+        grid      { n 20; }
+        tieStride 4;
+        output    { file lle298.csv; }
+    }
+    {
+        name      lle335;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 335 K;  P 1 atm; }
+        grid      { n 20; }
+        tieStride 4;
+        output    { file lle335.csv; }
+    }
+);

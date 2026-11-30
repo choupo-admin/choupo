@@ -1,8 +1,15 @@
 /*---------------------------------------------------------------------------*\
-  data/curation/pairs/ethanol-water-benzene -- the property system of the
-  PUBLIC joint fit of the two benzene pairs (see system/propsDict).
-  ethanol-water is HELD at the catalogue record; the other two pairs start
-  from their single-pair fits and are FREE in the composite fit.
+  data/curation/pairs/ethanol-water-benzene -- the property system the ENGINE
+  verifies (system/propsDict): extended NRTL (Theory Guide sec:nrtl-ternary),
+  ethanol-water HELD at the catalogue record, the two benzene pairs and the
+  six ternary terms as PROPOSED by the outside least squares
+  bin/curate/fit_ternary_tielines.py (curation/ternary_fit.json, set
+  alpha 0.65; curation/engine_verify.py refuses to run when the numbers
+  below and that file differ).  The same numbers are the named set
+  `ternaryEWB` of the two catalogue pair records; the ternary terms are not
+  pair data and are carried by each case that uses the set.
+  tau_ij = a_ij + b_ij / T + sum_k x_k dg_ijk / (R T); b in K, dg in J/mol;
+  a term { i; j; k; dg; } makes tau_ij linear in x_k.
 \*---------------------------------------------------------------------------*/
 
 recordType    thermophysicalPropertySystem;
@@ -21,10 +28,19 @@ equilibrium
             model NRTL;
             binaryParameters
             {
-                ethanol-water   { }      // HELD: the catalogue record (the H^E-constrained refit)
-                benzene-water   { i benzene; j water;   a_ij -4.81337487; b_ij 2998.99064462; a_ji 1.73792402; b_ji 1556.88047758; alpha 0.26; }   // FREE (alpha fixed): start = the binary-only fit
-                ethanol-benzene { i ethanol; j benzene; a_ij 0; b_ij 158.84169614; a_ji 0; b_ji 529.37627733; alpha 0.30; }   // FREE: start = the bubble-only fit
+                ethanol-water   { }      // HELD: the catalogue record
+                benzene-water   { i benzene; j water;   a_ij -5.25546149; b_ij 2946.98252608; a_ji 3.09164282; b_ji 990.22113060; alpha 0.26; }
+                ethanol-benzene { i ethanol; j benzene; a_ij 0.32076605; b_ij 259.59686074; a_ji -2.36962163; b_ji 1363.92639263; alpha 0.65; }
             }
+            ternaryTerms
+            (
+                { i ethanol; j water; k benzene; dg 8533.54934545; }
+                { i water; j ethanol; k benzene; dg -8386.18287893; }
+                { i ethanol; j benzene; k water; dg -2845.37289289; }
+                { i benzene; j ethanol; k water; dg 560.12311795; }
+                { i water; j benzene; k ethanol; dg 10030.66134685; }
+                { i benzene; j water; k ethanol; dg 9167.13256310; }
+            );
         }
     }
 

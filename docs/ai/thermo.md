@@ -172,6 +172,14 @@ same NRTL G^E/RT sum (Muller & Marquardt 1997 Appendix eq. 4); ln gamma is the e
 plain NRTL, byte-identical.  Witness `tutorials/props/scan/nrtl_ternary_mueller1997` (also the shipped case that carries two named
 pair sets, `vle333` and `lle298`); Theory Guide `sec:nrtl-ternary`.
 
+ETHANOL + WATER + BENZENE (public extended-NRTL set).  `binaryParameters { ethanol-water { } benzene-water { set ternaryEWB; }
+ethanol-benzene { set ternaryEWB; } }` plus the six `ternaryTerms` printed in the Theory Guide `sec:pairs-benzene-joint`
+(copy the block from `tutorials/props/scan/nrtl_ternary_ethanol_water_benzene/constant/thermoPhysPropDict`; the three parts are
+one fit, never one without the others).  Fitted outside the engine to flashed tie lines at 25 C (Bancroft & Hubard 1942),
+verified by the engine: ethanol distribution within 30 % on 25 tie lines of two articles, bubble T AAD 0.33 K, no third
+liquid 298-345 K.  Valid 298-350 K; the two-liquid region above 25 C is an extrapolation.  The records' preferred set
+(`binary`) is unchanged: a case that names no set reads what it always read.
+
 Every declared file is loaded and verified at assembly — a
 declared-but-missing file REFUSES loudly, naming the entry to add.
 

@@ -389,7 +389,7 @@ def evidence_entries(text):
     """Every `{ ... }` evidence entry of the record's provenance: (role,
     dataset, property)."""
     prov = block(text, "provenance") or ""
-    m = re.search(r"evidence\s*\((.*?)\n    \);", prov, re.S)
+    m = re.search(r"evidence\s*\((.*?)\n\s*\);", prov, re.S)   # any indentation: a set's provenance is nested (PairSets.H)
     out = []
     for b in re.finditer(r"\{([^{}]*)\}", m.group(1) if m else ""):
         d = b.group(1)
