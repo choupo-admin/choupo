@@ -53,6 +53,7 @@ Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulatio
 | phase split along T or P | `phaseSplitScan` | `thermo/phaseSplit01_freeze_water_ethanol` |
 | a flash at a spec pair (P,S) (P,H) (P,V/F) (T,V/F) | `flashSpec` | `thermo/flashSpec01_wet_steam_expansion` |
 | steam tables, IAPWS-95, a reference equation | `steamTables`, `referenceEoS` | `steam/steam01_if97_verification`, `thermo/refEoS01_iapws95_verification` |
+| minimum reflux, stages and feed stage of a declared product pair BEFORE a column (homogeneous binary or ternary, constant molar overflow; also the verdict "no reflux makes these products") | `minimumReflux` | `compare/minReflux01_benzene_toluene`, `compare/minReflux03_benzene_toluene_xylene` |
 | LLE tie lines against measurement, extraction shortcut | `lleTieLines`, `extractionShortcut` | `compare/lle01_acetic_mibk_perry` |
 | VLE thermodynamic consistency; H surface identity | `vleConsistency`; `hConsistency` | `compare/compare_vle_etoh_water`; `thermoTest/h_surface_identity` |
 | mixing rules, exergy, solubility parameter, Hansen | `mixingRules`, `exergy`, `solubilityParameter`, `hansenMixture` | `molecular/mixrules01_natural_gas`, `molecular/exergy01_air_dead_state`, `molecular/solubility01_hildebrand_ladder`, `solvents/solvent01_synthetic_mixture` |

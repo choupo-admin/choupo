@@ -56,6 +56,7 @@ License
 #include "LleTieLines.H"
 #include "CatalogueLookup.H"
 #include "ExtractionShortcutOp.H"
+#include "MinimumRefluxOp.H"
 #include "PropertyScanBinary.H"
 #include "PhaseEnvelope.H"
 #include "PhaseSplitScan.H"
@@ -221,6 +222,7 @@ void PropertyOperation::registerBuiltins()
     reg("pairLookup",      []{ return std::make_unique<PairLookup>();      });
     reg("componentLookup", []{ return std::make_unique<ComponentLookup>(); });
     reg("extractionShortcut", []{ return std::make_unique<ExtractionShortcutOp>(); });
+    reg("minimumReflux", []{ return std::make_unique<MinimumRefluxOp>(); });
     reg("propertyScanBinary",  []{ return std::make_unique<PropertyScanBinary>(); });
     //  THE ENTHALPY-CONCENTRATION LOCUS -- the first surface in the engine
     //  that publishes SATURATED-PHASE ENTHALPY against composition, with the

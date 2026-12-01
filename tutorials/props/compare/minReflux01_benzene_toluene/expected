@@ -1,0 +1,39 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    benzene_toluene        B_F              0.5                1e-4
+diag    benzene_toluene        D_F              0.5                1e-4
+diag    benzene_toluene        N_rect           9.97740588887      1e-4
+diag    benzene_toluene        N_strip          10                 1e-4
+diag    benzene_toluene        N_total          20                 1e-4
+diag    benzene_toluene        VB_F_min         1.14712471994      1e-4
+diag    benzene_toluene        controllingPinch 0                  1e-4
+diag    benzene_toluene        feasible         1                  1e-4
+diag    benzene_toluene        feasibleWindows  1                  1e-4
+diag    benzene_toluene        feedStage        10                 1e-4
+diag    benzene_toluene        marchesNotEnded  0                  1e-4
+diag    benzene_toluene        r                1.68252427184      1e-4
+diag    benzene_toluene        r_min            1.29424943988      1e-4
+diag    benzene_toluene        r_min_closedForm 1.29422007141      1e-4
+diag    benzene_toluene        r_over_r_min     1.3                1e-4
+diag    benzene_toluene        s                2.68252427184      1e-4
+diag    benzene_toluene        s_min            2.29424943988      1e-4
+diag    benzene_toluene        tau_min          0.564127604167     1e-4
+diag    book_fig4_16           B_F              0.449438202247     1e-4
+diag    book_fig4_16           D_F              0.550561797753     1e-4
+diag    book_fig4_16           N_rect           5.53402324758      1e-4
+diag    book_fig4_16           N_strip          10                 1e-4
+diag    book_fig4_16           N_total          16                 1e-4
+diag    book_fig4_16           VB_F_min         1.084            1e-3  anchor
+diag    book_fig4_16           controllingPinch 0                  1e-4
+diag    book_fig4_16           feasible         1                  1e-4
+diag    book_fig4_16           feasibleWindows  1                  1e-4
+diag    book_fig4_16           feedStage        6                  1e-4
+diag    book_fig4_16           marchesNotEnded  0                  1e-4
+diag    book_fig4_16           r                1.25827808206      1e-4
+diag    book_fig4_16           r_min            0.968            1e-3  anchor
+diag    book_fig4_16           r_min_closedForm 0.967883211679     1e-4
+diag    book_fig4_16           r_over_r_min     1.3                1e-4
+diag    book_fig4_16           s                2.76639065052      1e-4
+diag    book_fig4_16           s_min            2.41068511579      1e-4
+diag    book_fig4_16           tau_min          0.491845703125     1e-4

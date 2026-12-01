@@ -381,6 +381,10 @@
     }
    ]
   },
+  "minimumReflux": {
+   "reads": [],
+   "writes": []
+  },
   "mixingRules": {
    "reads": [],
    "writes": []
