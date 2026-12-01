@@ -146,7 +146,12 @@ def pair_cases(base=ROOT):
             c.relative_to(d)
         except ValueError:
             continue
-        a, b = case_pair(c)
+        if len(pair_stem_of(c).split("-")) != 2 and not (c / "system" / "propsDict").is_file():
+            continue
+        try:
+            a, b = case_pair(c)
+        except ValueError:
+            continue    # a ternary's case (ethanol-water-benzene*) is no binary pair
         out.append((c, a, b))
     return out
 
