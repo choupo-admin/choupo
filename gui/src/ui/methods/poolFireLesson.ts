@@ -268,7 +268,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     ],
     note: "Computed at gui/src/ui/methods/poolFire.ts:242 (lhvVapour), "
       + "poolFire.ts:250 (watsonHvap) and poolFire.ts:258 (lhvLiquid).  The "
-      + "rules are the engine's: Watson at src/thermo/Component.cpp:1474-1480 "
+      + "rules are the engine's: Watson at src/thermo/Component.cpp:1476-1482 "
       + "(Component::Hvap_latent), whose exponent 0.38 is the one home "
       + "closures::watsonLatent at src/thermo/DerivedClosures.H:85, and the "
       + "gas-to-liquid crossing at "

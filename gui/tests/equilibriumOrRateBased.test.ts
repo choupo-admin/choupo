@@ -222,7 +222,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       expect(files[file]![Number(ln) - 1], c).toContain(want);
     }
     //  The MESH rows carry the efficiency by the recursion defined a few lines below the read.
-    expect(files["DistillationColumn.cpp"]!.slice(2758, 2830).join("\n")).toContain("y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);");
+    expect(files["DistillationColumn.cpp"]!.slice(2890, 2910).join("\n")).toContain("y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);");
   });
   it("names the four witnesses it runs, and each exists in the tree", () => {
     for (const w of [MURPHREE_WITNESS, HETP_BED_WITNESS, ...EFFICIENCY_WITNESSES.map((x) => x.witness)])
