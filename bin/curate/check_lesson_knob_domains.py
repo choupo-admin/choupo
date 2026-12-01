@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "PsychroTool.tsx", "stRH", 0.0, 100.0,
+     "relative humidity of the state-point knob is a percentage of saturation, 0 to 100 (the box runs 1 to 99, "
+     "so the point never sits on the saturation line the engine reports as fog)", False),
     (M + "DryingCurveTool.tsx", "airY", 0.0,
      ("expr", "0.622 * psat_water(k('airT').min) / (101325.0 - psat_water(k('airT').min))"),
      "air humidity ratio cannot exceed saturation at the knob box's coldest air temperature "
