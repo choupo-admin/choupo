@@ -134,7 +134,7 @@ def resolve(t):
             s["accentInk"] = max(("#0b0f0e", "#ffffff"), key=lambda c: contrast(c, s["accent"]))
             s["accentSoft"] = mix(s["bg"], s["accent"], 0.16)
         out.append({"id": p["id"], "name": p["name"], "dark": dark, "light": light,
-                    "mantine": p.get("mantine") or mantine_tuples(dark, light)})
+                    "mantine": p.get("mantine") or mantine_tuples(dark, light), "site": p.get("site", {})})
     return out
 
 
@@ -252,6 +252,7 @@ def site_band(t, pal):
         "on-bright": pal["dark"]["accentInk"],
         "bright-hover": mix(acc, "#ffffff", 0.25),
     }
+    r.update(pal.get("site", {}).get("band", {}))  # a palette's own site roles (the original look) win
     return r
 
 
@@ -265,10 +266,12 @@ def site_mode(t, pal, m):
     else:
         white, line, muted = s["raised"], s["border"], s["textDim"]
         tint = mix(s["bg"], s["accent"], 0.06)
-    return {"ink": s["text"], "paper": s["bg"], "white": white, "line": line, "muted": muted, "tint": tint,
+    r = {"ink": s["text"], "paper": s["bg"], "white": white, "line": line, "muted": muted, "tint": tint,
             "panel": s["panel"], "teal-ink": s["accent"], "on-teal": s["accentInk"],
             "warn": t["semantic"][m]["warning"], "yellow": t["site"]["yellow"][m],
             "coral": t["site"]["coral"][m], "blue": t["site"]["blue"][m]}
+    r.update(pal.get("site", {}).get(m, {}))
+    return r
 
 
 def site_theme_color(pal, m):

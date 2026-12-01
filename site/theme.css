@@ -5,51 +5,52 @@
 :root {
   --night: #101614;
   --teal-bright: #16C7B5;
-  --band-ink: #D2DDD8;
-  --band-soft: #bbc5c0;
-  --band-dim: #9ca5a1;
-  --band-faint: #888f8d;
+  --band-ink: #d2ddd8;
+  --band-soft: #c1cdc8;
+  --band-dim: #aebcb6;
+  --band-faint: #81948c;
   --band-bright: #ffffff;
-  --band-line: #67706c;
-  --night-soft: #1e2422;
-  --deep: #0a0e0d;
+  --band-line: #60706a;
+  --night-soft: #1b2421;
+  --deep: #0b0f0e;
   --nav-bg: rgba(16,22,20,.96);
-  --coral-bright: #f5c6bd;
-  --blue-bright: #5aa0c7;
-  --band-yellow: #f0dca6;
-  --on-bright: #0b0f0e;
-  --bright-hover: #50d5c8;
-  --ink: #1f2e29;
-  --paper: #f6f8f8;
-  --white: #fcfdfd;
-  --line: #c2cbc8;
-  --muted: #4a5e58;
-  --tint: #e8f0f0;
+  --coral-bright: #df725d;
+  --blue-bright: #7fc3e5;
+  --band-yellow: #e4dac0;
+  --on-bright: #051815;
+  --bright-hover: #42dbc9;
+  --ink: #17201d;
+  --paper: #f4f5f1;
+  --white: #ffffff;
+  --line: #cfd7d2;
+  --muted: #5d6b66;
+  --tint: #eef8f5;
   --panel: #ebefee;
-  --teal-ink: #0d776c;
+  --teal-ink: #0c5b52;
   --on-teal: #ffffff;
-  --warn: #8f4f00;
+  --warn: #6b5f3c;
   --yellow: #a87b00;
   --coral: #b4412b;
   --blue: #2a6384;
+  --_noteInk: yellow, coral and blue stay the contrast-checked values: main's fail the 3:1 / 4.5:1 bar on paper;
 }
 [data-palette="original-choupo"] {
   --night: #101614;
   --teal-bright: #16C7B5;
-  --band-ink: #D2DDD8;
-  --band-soft: #bbc5c0;
-  --band-dim: #9ca5a1;
-  --band-faint: #888f8d;
+  --band-ink: #d2ddd8;
+  --band-soft: #c1cdc8;
+  --band-dim: #aebcb6;
+  --band-faint: #81948c;
   --band-bright: #ffffff;
-  --band-line: #67706c;
-  --night-soft: #1e2422;
-  --deep: #0a0e0d;
+  --band-line: #60706a;
+  --night-soft: #1b2421;
+  --deep: #0b0f0e;
   --nav-bg: rgba(16,22,20,.96);
-  --coral-bright: #f5c6bd;
-  --blue-bright: #5aa0c7;
-  --band-yellow: #f0dca6;
-  --on-bright: #0b0f0e;
-  --bright-hover: #50d5c8;
+  --coral-bright: #df725d;
+  --blue-bright: #7fc3e5;
+  --band-yellow: #e4dac0;
+  --on-bright: #051815;
+  --bright-hover: #42dbc9;
 }
 [data-palette="original-choupo"][data-mode="dark"] {
   --ink: #D2DDD8;
@@ -69,19 +70,20 @@
   color-scheme: dark;
 }
 [data-palette="original-choupo"][data-mode="light"] {
-  --ink: #1f2e29;
-  --paper: #f6f8f8;
-  --white: #fcfdfd;
-  --line: #c2cbc8;
-  --muted: #4a5e58;
-  --tint: #e8f0f0;
+  --ink: #17201d;
+  --paper: #f4f5f1;
+  --white: #ffffff;
+  --line: #cfd7d2;
+  --muted: #5d6b66;
+  --tint: #eef8f5;
   --panel: #ebefee;
-  --teal-ink: #0d776c;
+  --teal-ink: #0c5b52;
   --on-teal: #ffffff;
-  --warn: #8f4f00;
+  --warn: #6b5f3c;
   --yellow: #a87b00;
   --coral: #b4412b;
   --blue: #2a6384;
+  --_noteInk: yellow, coral and blue stay the contrast-checked values: main's fail the 3:1 / 4.5:1 bar on paper;
   --theme-color: #0d776c;
 }
 [data-palette="dark-olive"] {
