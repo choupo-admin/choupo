@@ -54,7 +54,9 @@ Description
 #include "core/Dimensions.H"
 #include "result/SimulationResult.H"
 
+#include <iosfwd>
 #include <string>
+#include <vector>
 
 namespace Choupo {
 
@@ -82,5 +84,27 @@ Dimensions expectedResponseDimensions(const SimulationResult& r,
 //  reads a number off it (gate check_driver_convergence, check_optimiser_
 //  converged arm (d)).  Empty = usable; otherwise the cause, in words.
 std::string simulationFailure(const SimulationResult& r);
+
+//  C585 S1a.  A failed sweep row is KEPT, with its `status` and a short
+//  `reason` (the solver's own refusal class).  `sweepFailureReason` turns a
+//  failure text into one CSV-safe token: the unconverged flowsheet is
+//  "not_converged", an exception keeps its own first clause, quoted, with no
+//  comma or newline.
+std::string sweepFailureReason(const std::string& failureText);
+
+//  The end-of-sweep summary, one home for `sweep` and `gridSweep`.  Points
+//  are laid out row-major over (nA x nB) (nB = 1 for a one-knob sweep);
+//  `ok[p]` is the row's status, `values[p][r]` response r (nan on a failed
+//  row).  Prints converged/failed counts, the contiguous failed holes (in
+//  point order) and every knob NONE of the responses responded to (the span
+//  of a response along that knob, at each fixed value of the other, stays
+//  within 1e-9 relative).
+void printSweepSummary(std::ostream&                          os,
+                       const std::vector<std::string>&        knobs,
+                       std::size_t                            nA,
+                       std::size_t                            nB,
+                       const std::vector<bool>&               ok,
+                       const std::vector<std::string>&        responses,
+                       const std::vector<std::vector<scalar>>& values);
 
 } // namespace Choupo

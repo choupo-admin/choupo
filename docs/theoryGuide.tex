@@ -525,6 +525,15 @@ functor}.  The driver:
   \item ends with a final replay at the converged design point.
 \end{itemize}
 
+\noindent A \code{sweep} or \code{gridSweep} writes each CSV row as soon
+as its point is computed, so a killed run keeps the rows done.  Every row ends
+with two columns appended after the existing ones, \code{status}
+(\code{converged} or \code{failed}) and \code{reason} (the solver's own
+refusal class, empty on a converged row); a failed row is kept with \code{nan}
+responses, never dropped.  The run closes with a summary: points converged and
+failed, the contiguous failed holes, and any knob along which no response
+changed (a knob fixed by a balance, or read by nothing the responses see).
+
 \noindent This outer layer --- \emph{Design Spec},
 \emph{Sensitivity}, \emph{Optimization} --- Choupo provides the same
 names.  The pedagogical point: the simulator never solves a

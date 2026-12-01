@@ -25,7 +25,7 @@ streams.feed.P                     // a feed stream's field (F, T, P), applied o
 variables.nMods                    // a case $variable
 reactions.myRxn.kinetics.A         // an Arrhenius prefactor
 ```
-Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `T`, `P`, `vf`; `F_mass` in a `designSpec` only).
+Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`; `F_mass` is served to every driver, ResponseExtractor.cpp:106).
 
 ## 3. designSpec: N knobs, N targets (the Newton-ND)
 
@@ -58,7 +58,7 @@ parameter { target units[0].operation.T; range ( 360.0 385.0 ); nPoints 26; }   
 responses ( flash01.V_over_F  flash01.Q_kW  flash01.F_alpha  flash01.F_beta );
 report { format csv; file sweep_flashT.csv; }
 ```
-A point that fails is written as `nan`, the sweep continues, exit code 1. Responses are unit KPIs or stream `F T P vf` (no compositions: use a unit KPI such as `column01.x_D_LK`). A distillation trend: `tutorials/steady/optimisation/sensitivity01_column_reflux`; a feasibility map beside it: `sensitivity02_feasibility_map`. Two knobs, from `tutorials/steady/flash/flash07_gridsweep_TP`:
+A point that fails is written as `nan` with `status failed` and a short `reason` (one token, spaces as `_`) (the last two columns, appended; `status converged` otherwise), the sweep continues and, completed, exits 0 (the failures are data; exit 1 only when NO point converged); every row is flushed as computed, so a killed run keeps the rows done; the run ends with a summary (converged/failed, contiguous failed holes, knobs nothing responded to). Responses are unit KPIs or stream `F F_mass T P vf` (no compositions: use a unit KPI such as `column01.x_D_LK`). A distillation trend: `tutorials/steady/optimisation/sensitivity01_column_reflux`; a feasibility map beside it: `sensitivity02_feasibility_map`. Two knobs, from `tutorials/steady/flash/flash07_gridsweep_TP`:
 ```
 type gridSweep;
 parameters ( { target units[0].operation.T; range ( 355.0 385.0 ); nPoints 7; }
