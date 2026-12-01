@@ -61,6 +61,7 @@ License
 #include "thermo/reaction/ReactionRate.H"
 #include "thermo/reaction/Reaction.H"   // Reaction::forwardOrder -- the ONE home of the forward order
 #include "unitOperations/reactor/ReactionHeat.H"
+#include <numeric>
 #include <algorithm>
 #include <atomic>
 #include <functional>
@@ -3242,7 +3243,23 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 " heterogeneous start exists: neither the three-phase flash of the overall feed"
                 " (scanned from " + std::to_string(decSpec.T) + " K up) nor the feed itself is"
                 " two liquids at the decanter temperature.  A decanter needs a condensate inside"
-                " the miscibility gap; use `type total`, or lower the decanter T.");
+                " the miscibility gap; use `type total`, or lower the decanter T."
+                + [&]() -> std::string
+                {
+                    //  E24: an entrainer that enters elsewhere (make-up, recycle) is absent from this
+                    //  column's own feed, and the default start can only carry what the feed carries.
+                    std::string trace;
+                    for (std::size_t i = 0; i < n; ++i)
+                        if (zAll[i] < 1.0e-3 * std::accumulate(zAll.begin(), zAll.end(), 0.0))
+                            trace += (trace.empty() ? "" : ", ") + thermo.comp(i).name();
+                    if (trace.empty()) return {};
+                    return "  NOTE: the feed of this column carries " + trace + " at less than 0.1 % of its moles."
+                           "  If that component is the ENTRAINER (it reaches the flowsheet only as make-up or recycle),"
+                           " the default start (feed composition on every stage) holds no inventory of it, and the"
+                           " condensate cannot split at any decanter temperature.  The unit cannot know the"
+                           " entrainer: declare a `stageProfile` in 0/internalStates/<unit> with an entrainer-rich"
+                           " top (docs/ai/stream-state.md section 7), or `seed thermodynamic;`.";
+                }());
         //  A DECLARED INTERIOR SEEDS THE DECANTER TOO (C538 Young).  The reflux ratio and the
         //  layers are unknowns of the same Newton as the stages; a declared stage profile next
         //  to a decanter start taken from the heteroazeotrope is an inconsistent seed whenever

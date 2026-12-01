@@ -147,7 +147,12 @@ std::string refusalFor(const std::string& where)
 }
 } // namespace
 
-void setRefusedItems(const std::map<std::string, std::string>& refusals) { refusedItems() = refusals; }
+void setRefusedItems(const std::map<std::string, std::string>& refusals)
+{
+    for (const auto& kv : refusals) refusedItems()[kv.first] = kv.second;
+}
+
+void noteRefusedItem(const std::string& unit, const std::string& refusal) { refusedItems()[unit] = refusal; }
 
 int report(const std::vector<Finding>& findings, int verbosity)
 {

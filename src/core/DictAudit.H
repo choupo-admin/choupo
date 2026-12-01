@@ -97,6 +97,9 @@ struct Finding
 //  refused before its reader got to it, not because the key is misspelled: the report says so
 //  and withholds the "did you mean / looked for" menu there.  Prints only.
 void setRefusedItems(const std::map<std::string, std::string>& refusals);
+//  An item (condenser, reboiler, shell) its sizer refused, noted at the moment of refusal so that the
+//  audit that follows can say a key under it was not read for that reason.
+void noteRefusedItem(const std::string& unit, const std::string& refusal);
 
 //- Levenshtein distance.  Small, published, and testable -- the same bar the
 //  project sets before taking on a dependency.

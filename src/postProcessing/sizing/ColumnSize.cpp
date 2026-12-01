@@ -13,6 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "ColumnSize.H"
+#include "core/DictAudit.H"
 
 #include "DesignDefaults.H"
 #include "ShellTubeHX.H"
@@ -56,6 +57,7 @@ void itemNotBuilt(const std::string& unitName,
         "the " + item + " of column '" + unitName + "' was NOT sized: " + why
         + "  Nothing was substituted -- an assumed value here would be priced"
           " into the capital cost as though it were the author's.";
+    dictAudit::noteRefusedItem(unitName, m);
     if (AdvisoryLog::instance().add("sizing", "warning",
                                     "distillationColumn '" + unitName + "'", m))
         std::cout << "  [not sized] " << m << "\n";
