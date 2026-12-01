@@ -65,6 +65,8 @@ Four rules hold in every stage:
   contract, compare it with the nearest tutorial afterwards and say where they
   differ.
 
+* **Before editing a case, re-read its dictionaries: the student may have saved values from the app.**  A value on disk is the student's.
+
 ### 5. For each task, read ONLY what its row names
 
 | The student asks | Read, after step 1 |

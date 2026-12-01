@@ -518,3 +518,23 @@ classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` 
 Colour data keeps ONE home: `gui/src/theme/tokens.json` (the palettes table stays, so a palette can return without rework) and `bin/curate/gen_theme.py`, which generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css` (plus site, TeX and manifest values); `check_theme_fresh` fails when stale and `theme_contrast.py` holds every pair to its WCAG bar.  Never edit a generated file.
 
 State (`gui/src/theme/themeState.ts`): localStorage key `choupo-theme` = `{v:1, mode}`; an old stored palette or accent is ignored, never an error; the legacy `choupo-color-scheme` is read once for the mode.  Applied as `data-palette` and `data-mode` on `<html>`; the Mantine theme comes from `buildAppTheme(state)` (also used by the CSV pop-out).  `forceColorScheme` is never used.  No flash: the inline script in `gui/index.html` reads the key and sets the attributes before the module loads; keep it in step with `themeState.ts`.
+
+## 12. Save to case: one value, one writer (C590)
+
+A pending what-if (`scratchEdits`, applied at Run) can be SAVED to the case
+folder, never by the GUI.  Chain: `ui/PropertyPanel.tsx` `SaveToCase` (shown
+only when `bridgeUp()` and the tab is a `local:` case) -> `case/saveValue.ts`
+(`saveTarget`: the what-if path to the engine's `<file>:<path>`) ->
+`cases/workspace.ts saveValueToCase` -> bridge `POST /api/case/set-value`
+(`bridge/setValue.mjs`: refuses a bundled tutorial, dry run returns the diff,
+the real call writes then runs `bin/choupo-lint` and restores on failure) ->
+`bin/choupo-set` = `choupoProps --set-value` = `dictedit::setCaseValue`
+(`src/core/DictSetValue.{H,cpp}`), which replaces the token of one existing
+scalar and proves, with `canonical::dump`, that nothing else moved.  Path and
+value travel, never dict text.  Refusals and scope: `docs/ai/gui-credo.md`.
+Gate: `bin/curate/check_set_value.py`.  Website: unchanged (a what-if only).
+
+A stream what-if on T or P patches the one token of the authored `0/` text
+(`case/streamStatePatch.ts`); it used to re-render the file from (F, T, P,
+composition) and dropped a declared `phase` / `vaporFraction` (fixed, pinned
+in `tests/scratch.test.ts`).

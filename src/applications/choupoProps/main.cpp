@@ -56,6 +56,7 @@ Description
 #include "core/Citation.H"
 #include "core/DictAudit.H"
 #include "core/DictCanonical.H"
+#include "core/DictSetValue.H"
 #include "core/Dictionary.H"
 #include "result/ResultEmitter.H"
 #include "postProcessing/views/Views.H"
@@ -362,6 +363,65 @@ try
                 std::cout << canonical::dump(*Dictionary::fromFile(f)) << "\n";
             else
                 std::cout << canonical::sha256OfFile(f) << "  " << f << "\n";
+            return 0;
+        }
+        //  ONE writer for a value a student saves from the app (C590):
+        //  bin/choupo-set and the local bridge both land here.
+        //    --set-value [--dry-run] [--json] <case> <file:path> <value [unit]>
+        if (a == "--set-value")
+        {
+            bool dry = false, json = false;
+            std::vector<std::string> pos;
+            for (int k = gi + 1; k < argc; ++k)
+            {
+                const std::string x = argv[k];
+                if (x == "--dry-run") dry = true;
+                else if (x == "--json") json = true;
+                else pos.push_back(x);
+            }
+            if (pos.size() < 3)
+            {
+                std::cerr << "choupo-set [--dry-run] [--json] <case> <path> <value [unit]>\n"
+                             "  path: units[0].operation.refluxRatio   (system/flowsheetDict)\n"
+                             "        0/feed:T                          (T or P of a stream file)\n";
+                return 2;
+            }
+            std::string value = pos[2];
+            for (std::size_t k = 3; k < pos.size(); ++k) value += " " + pos[k];
+            try
+            {
+                const auto r = dictedit::setCaseValue(pos[0], pos[1], value, !dry);
+                if (json)
+                {
+                    auto esc = [](const std::string& x)
+                    {
+                        std::string o;
+                        for (char c : x)
+                        {
+                            if (c == '"' || c == '\\') o += '\\';
+                            if (c == '\n') { o += "\\n"; continue; }
+                            o += c;
+                        }
+                        return o;
+                    };
+                    std::cout << "{\"file\":\"" << esc(r.file) << "\",\"path\":\""
+                              << esc(r.path) << "\",\"old\":\"" << esc(r.edit.oldToken)
+                              << "\",\"new\":\"" << esc(r.edit.newToken)
+                              << "\",\"oldLine\":\"" << esc(r.edit.oldLine)
+                              << "\",\"newLine\":\"" << esc(r.edit.newLine)
+                              << "\",\"written\":" << (r.written ? "true" : "false")
+                              << "}\n";
+                }
+                else
+                    std::cout << r.file << ": " << r.path << " " << r.edit.oldToken
+                              << " -> " << r.edit.newToken
+                              << (r.written ? "  (written)" : "  (dry run)") << "\n";
+            }
+            catch (const std::exception& e)
+            {
+                std::cerr << e.what() << "\n";
+                return 1;
+            }
             return 0;
         }
         if (a == "--aqueous-graph" || a == "--family")
