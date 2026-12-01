@@ -133,10 +133,17 @@ Polished polish(const LiquidModel& m, scalar T, const sVector& x, const Split& s
     return out;
 }
 
-Split label(const sVector& xA, const sVector& xB, scalar betaB)
+Split label(const sVector& xA, const sVector& xB, scalar betaB, const sVector& MW)
 {
+    //  A PROPERTY OF THE LIQUIDS, never a position in the component list: until
+    //  2026-12-01 liquid I was "the one richer in component 0", so writing
+    //  `components ( nButanol water )` instead of `( water nButanol )` exchanged
+    //  the two labels and published beta as 1 - beta (column29b: splitBetaMax
+    //  0.9214 against 0.4865; found by the component-order proof, check_proofs T2).
+    scalar mA = 0.0, mB = 0.0;
+    for (std::size_t i = 0; i < xA.size(); ++i) { mA += xA[i] * MW[i];  mB += xB[i] * MW[i]; }
     Split s;
-    if (xA[0] >= xB[0]) { s.xI = xA; s.xII = xB; s.beta = betaB; }
+    if (mA <= mB) { s.xI = xA; s.xII = xB; s.beta = betaB; }
     else                { s.xI = xB; s.xII = xA; s.beta = 1.0 - betaB; }
     return s;
 }

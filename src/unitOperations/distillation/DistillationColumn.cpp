@@ -5637,6 +5637,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitCtx.in.assign(N, 0);  splitCtx.xI.assign(N, sVector());  splitCtx.xII.assign(N, sVector());
         splitCtx.beta.assign(N, 0.0);
         std::vector<columnStageSplit::Split> seed(N);
+        sVector molarMass(n, 0.0);                      // the label of the two liquids reads it (columnStageSplit::label)
+        for (std::size_t i = 0; i < n; ++i) molarMass[i] = thermo.comp(i).MW();
         for (std::size_t j : flagged)
         {
             columnStageSplit::Split sd;
@@ -5647,7 +5649,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 FlashOptions fo;  fo.phaseSet = PhaseSet::LL;  fo.verbosity = 0;
                 const auto sol = IsothermalFlash::solveCore(fin, thermo, fo);
                 if (sol.converged && sol.liquidLiquid)
-                { sd = columnStageSplit::label(sol.x, sol.y, sol.V_over_F); seeded = true; }
+                { sd = columnStageSplit::label(sol.x, sol.y, sol.V_over_F, molarMass); seeded = true; }
             }
             catch (const std::exception&) {}
             std::vector<columnStageSplit::Split> cands;
@@ -5665,7 +5667,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     bool ok = true;
                     for (std::size_t i = 0; i < n; ++i)
                     { xa[i] = xs[j][i] - sh * (tr[i] - xs[j][i]); if (!(xa[i] > 0.0)) ok = false; }
-                    if (ok) cands.push_back(columnStageSplit::label(xa, tr, columnStageSplit::betaOfPair(xs[j], xa, tr)));
+                    if (ok) cands.push_back(columnStageSplit::label(xa, tr, columnStageSplit::betaOfPair(xs[j], xa, tr), molarMass));
                 }
             }
             if (cands.empty())
