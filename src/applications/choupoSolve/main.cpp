@@ -330,7 +330,7 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
         r.convergence["Mass balance (global)"] = flowsheet.globalMassResiduals();
     if (!flowsheet.globalEnergyResiduals().empty())
         r.convergence["Energy balance (global)"] = flowsheet.globalEnergyResiduals();
-    r.profiles    = flowsheet.unitProfiles();  r.closuresByConstruction = flowsheet.closuresInTopologyOrder();   // C174
+    r.profiles    = flowsheet.unitProfiles();  r.columnParts = flowsheet.unitParts();  r.closuresByConstruction = flowsheet.closuresInTopologyOrder();   // C174
     r.converged   = (rc == 0);
     if (flowsheet.tearRestartApplied())
     {

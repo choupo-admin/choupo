@@ -486,6 +486,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  `jacobian auto|fd|analytic;` opens the section that derives the chain rule,
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
+  "distillationColumn.designRules.condenser":                      { guide: "theory", dest: "sec:column-parts" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
   // the sizing block's condenser in zones, and the computed steam film (C539)
   "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },

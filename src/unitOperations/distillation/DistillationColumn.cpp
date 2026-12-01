@@ -7436,6 +7436,32 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
+        //  THE TOP'S INTERNAL STREAMS (C589): the numbers this site holds,
+        //  handed to the one helper; the sizer and the layout read the result.
+        {
+            ColumnTopStates ts;
+            ts.variant = partialCond ? "partial" : (decant ? "decanter" : "total");
+            ts.P = P;  ts.D = D;  ts.R = R;  ts.xD = xD;
+            ts.Vtop = top.Vtop;  ts.T1 = T[0];  ts.Tcond = dStream.T;
+            if (partialCond)
+            {
+                ts.Vin = V[1];  ts.y2 = top.y2;  ts.T2 = T[1];
+                ts.L1 = L[0];   ts.x1 = x[0];
+            }
+            if (decant)
+            {
+                ts.decC = decC;  ts.Tdec = decSpec.T;  ts.wOrg = decRes.wOrg;
+                ts.split = decRes.split;  ts.xOrg = decRes.xOrg;
+                ts.xReflux = decRes.xReflux;
+                if (decSpec.hasReturnT)
+                {
+                    ts.hasReturn = true;  ts.aW = top.aW;
+                    ts.TWhole = decSpec.returnTWhole;  ts.TSplit = decSpec.returnTSplit;
+                    ts.Q_heater_kW = Q_refluxHeater;  ts.xW = top.xW;  ts.xS = top.xS;
+                }
+            }
+            publishColumnTop(parts_, ts);
+        }
         //  BOIL-UP, READ FROM THE SOLVED STAGE TRAFFIC: V leaving stage N and
         //  its ratio to the bottoms stream.
         kpis_["V_boilup_kmol_h"] = V[N-1] * 3600.0;
@@ -8902,6 +8928,7 @@ int DistillationColumn::solve(const DictPtr& dict,
                               int verbosity)
 {
     int rc = 0;
+    parts_ = ColumnParts{};          // C589: streams are re-published by the path that solves
     {
         auto od0 = dict->subDict("operation");
         const bool dec = od0->found("condenser")
@@ -8931,6 +8958,18 @@ int DistillationColumn::solve(const DictPtr& dict,
         }
     }
     if (rc != 0) return rc;
+    {
+        //  THE PARTS' GRAPH, one for every model path: what the condenser
+        //  variant implies.  The streams (if this path published any) stay.
+        auto pd = dict->subDict("operation");
+        const CondenserType ct = pd->found("condenser")
+            ? readCondenserType(pd, dict->name(), 0) : CondenserType::total;
+        ColumnParts g = ColumnParts::graph(ct == CondenserType::partial ? "partial"
+            : ct == CondenserType::decanter ? "decanter" : "total");
+        g.streams = std::move(parts_.streams);
+        g.returnHeater = parts_.returnHeater;
+        parts_ = std::move(g);
+    }
     auto operDict = dict->subDict("operation");
     scalar P = 0.0;
     if (operDict->found("P")) P = operDict->lookupScalar("P", Dims::pressure);

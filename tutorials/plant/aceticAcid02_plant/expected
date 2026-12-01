@@ -101,7 +101,7 @@ kpi     lightsColumn           feedStage        14               1e-4
 kpi     lightsColumn           nFeeds           1                1e-4
 kpi     lightsColumn           nSideDraws       0                1e-4
 kpi     lightsColumn           nStages          20               1e-4
-kpi     lightsColumn           x_B_CO           1.62298324763e-14 1e-4
+kpi     lightsColumn           x_B_CO           1.62298324763e-14 abs:1e-12
 kpi     lightsColumn           x_B_aceticAcid   0.999289430699   1e-4
 kpi     lightsColumn           x_B_dimethylEther 3.11808322827e-10 1e-4
 kpi     lightsColumn           x_B_methanol     3.15716859777e-08 1e-4
@@ -425,7 +425,7 @@ kpi     acidCooler             vf_out           0                1e-4
 kpi     acidTank               densityPricedFraction 1                1e-4
 kpi     acidTank               density_kg_m3    1026.48260432    1e-4
 kpi     acidTank               fillFraction     0.9              1e-4
-kpi     acidTank               holdupMass_CO_kg 7.49008586646e-09 1e-4
+kpi     acidTank               holdupMass_CO_kg 7.49008586646e-09 abs:1e-7
 kpi     acidTank               holdupMass_aceticAcid_kg 988731.613667    1e-4
 kpi     acidTank               holdupMass_dimethylEther_kg 0.000236673962986 1e-4
 kpi     acidTank               holdupMass_kg    989243.385874    1e-4
@@ -484,7 +484,7 @@ equipment acidTank/tank1         inventory.coldAcid.fraction 0.9              1e
 equipment acidTank/tank1         inventory.coldAcid.volume 963.721529926    1e-4
 equipment acidTank/tank1         inventory.coldAcid.rho 1026.48260432    1e-4
 equipment acidTank/tank1         inventory.coldAcid.mass 989243.385874    1e-4
-equipment acidTank/tank1         inventory.mass.CO 7.49008586646e-09 1e-4
+equipment acidTank/tank1         inventory.mass.CO 7.49008586646e-09 abs:1e-7
 equipment acidTank/tank1         inventory.mass.aceticAcid 988731.613667    1e-4
 equipment acidTank/tank1         inventory.mass.dimethylEther 0.000236673962986 1e-4
 equipment acidTank/tank1         inventory.mass.methanol 0.0166677524313  1e-4

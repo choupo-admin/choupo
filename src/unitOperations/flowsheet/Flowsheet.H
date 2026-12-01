@@ -296,6 +296,8 @@ public:
     { return unitKpiUnits_; }
     const std::map<std::string, UnitProfile>& unitProfiles() const
     { return unitProfiles_; }
+    const std::map<std::string, ColumnParts>& unitParts() const
+    { return unitParts_; }
 
     // The CLOSURE VARIABLES each unit declared on the last pass (DEV.md 4c
     // C174, result/ClosureVariable.H): terms computed as the remainder of the
@@ -482,6 +484,7 @@ private:
     std::vector<scalar>                                    globalMassResiduals_;
     std::vector<scalar>                                    globalEnergyResiduals_;
     std::map<std::string, UnitProfile>                     unitProfiles_;
+    std::map<std::string, ColumnParts>                     unitParts_;
     //  One Jacobian-audit ledger per unit, alive for one solve of the
     //  flowsheet (UnitOperation::setJacobianAuditLedger).
     std::map<std::string, std::shared_ptr<solver::JacobianAuditLedger>> unitJacobianAudits_;
