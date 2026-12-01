@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.b_ij  0;   // +/- 100000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.b_ji  0;   // +/- 110000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.b_ij  0;   // +/- 87000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.b_ji  0;   // +/- 96000 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.A_ij  0;   // +/- 820000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.A_ji  0;   // +/- 700000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.A_ij  0;   // +/- 720000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.3Methylthiophene-124Trimethylbenzene.A_ji  0;   // +/- 620000 (1 sigma, from the fit)
     }
 
     evidence

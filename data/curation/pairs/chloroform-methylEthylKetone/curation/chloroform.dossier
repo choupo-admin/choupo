@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.chloroform-methylEthylKetone.b_ij  81;   // +/- 50 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.chloroform-methylEthylKetone.b_ji  -357;   // +/- 32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.chloroform-methylEthylKetone.b_ij  125;   // +/- 53 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.chloroform-methylEthylKetone.b_ji  -386;   // +/- 31 (1 sigma, from the fit)
     }
 
     evidence

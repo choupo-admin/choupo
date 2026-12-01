@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.aniline-13Dioxolane.A_ij  0;   // +/- 66000000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.aniline-13Dioxolane.A_ji  -4240;   // +/- 550 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.aniline-13Dioxolane.A_ij  0;   // +/- 67000000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.aniline-13Dioxolane.A_ji  -4240;   // +/- 560 (1 sigma, from the fit)
     }
 
     evidence

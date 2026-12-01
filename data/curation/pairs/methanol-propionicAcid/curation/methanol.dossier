@@ -170,7 +170,7 @@ properties
     fittedParameters
     {
         equilibrium.liquid.activityModel.binaryParameters.methanol-propionicAcid.a_ij  -102;   // +/- 47 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methanol-propionicAcid.a_ji  145;   // +/- 65 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-propionicAcid.a_ji  144;   // +/- 65 (1 sigma, from the fit)
     }
 
     evidence

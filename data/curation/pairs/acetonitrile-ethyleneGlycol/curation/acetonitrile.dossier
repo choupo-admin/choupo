@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.acetonitrile-ethyleneGlycol.b_ij  0;   // +/- 740 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.acetonitrile-ethyleneGlycol.b_ji  0;   // +/- 740 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetonitrile-ethyleneGlycol.b_ij  506;   // +/- 28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetonitrile-ethyleneGlycol.b_ji  -369;   // +/- 15 (1 sigma, from the fit)
     }
 
     evidence
