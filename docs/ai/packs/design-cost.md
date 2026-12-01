@@ -50,6 +50,7 @@ run produce the size, stop.  You NEVER type the middle column:
 | drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
 | compressor | stages, intercoolers, driver | `design { }` | `compressor` |
 
+Tray column, in order (minimum reflux, stages, a wt % spec, `transport` block, thermosiphon line sizes, open checks to report): `docs/ai/column-design.md`.
 Tray column details the engine prints (by-section table, `roundTo`, `assumed (default)` keys, weeping, surface tension): `design-cost-detail.md`.
 
 Utility and material names: `catalogue.md`, last section.

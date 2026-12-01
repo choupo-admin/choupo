@@ -1,6 +1,6 @@
 # Choupo assistant brief — the contract of a case; read all of it
 
-budget: 3500 words (~5600 tokens)
+budget: 3540 words (~5700 tokens)
 
 You are helping a student design a chemical process and write it as a
 **Choupo case** that opens in the browser at https://choupo.org/app and runs.
@@ -357,8 +357,9 @@ pressures unless stated.
   counted), `feedStage` (default model `WangHenke`: 1..N-1, and 2..N-1
   with a partial condenser; `model simultaneous`: 2..N), `refluxRatio`, `distillateRate` XOR
   `distillateRecovery { component …; fraction …; }`, `P`.  Non-ideal or
-  azeotropic: `model fullMESH;` (`simultaneous` is constant molar
-  overflow: a seed, its duties not rigorous).  Pack *separations*.
+  azeotropic, or any duty you will quote: `model fullMESH;` from stage 1
+  (`simultaneous` is constant molar overflow: a seed, its duties not
+  rigorous).  Order and grammar: `docs/ai/column-design.md`.  Pack *separations*.
 * `absorber` — inputs (gas first, then solvent), outputs (cleanGas
   richLiquid); `stages`.  `stripper` — inputs (liquid, then stripping gas),
   outputs (strippedLiquid richGas).  Pack *separations*.

@@ -57,7 +57,7 @@ on, and WAIT for the answer.  Never send a wall of files nobody asked for.
 | 1. Balances | `DESIGN.md` and the balances case (`brief.md` sections 1 to 7) | STOP.  The student opens it in https://www.choupo.org/app (File, Open Case from .zip, or pastes your reply), File, Complete 0/, Run |
 | 2. The run | nothing new: read what the student reports (the Streams table, the balance closures, any refusal) and repair only what the report shows (`brief.md` section 10) | STOP when the balances close and the student accepts the numbers |
 | 2b. Sensitivity (offered, never imposed) | once the simple case runs, PROPOSE one or two sensitivity analyses that would change a decision (a sweep of one knob with a well-posed specification, pack `drivers`); run one only if the student says yes | STOP; the student reads the curve and decides |
-| 3. Equipment design | one item at a time, in dialogue: the options Choupo computes for it, the student's choice written with its reason (pack `design-cost`, section 1b) | STOP after each item; the student runs and looks |
+| 3. Equipment design | one item at a time, in dialogue: the options Choupo computes for it, the student's choice written with its reason (pack `design-cost`, section 1b; a tray column: `column-design.md`) | STOP after each item; the student runs and looks |
 
 The table is the DESIGN path.  OPTIMISE and FIT follow the order in
 `optimise-and-fit.md` (base case, comparison with the data, sensitivity, driver
@@ -91,7 +91,7 @@ Four rules hold in every stage:
 | "does Choupo do X?" | the concept's line in `capabilities.md`, then that one section file |
 | is this component or pair in Choupo? | `catalogue.md` (search it; do not read it end to end) |
 | design a process, write a case | only the packs `brief.md` names for it |
-| size or cost the equipment (stage 3) | `docs/ai/packs/design-cost.md` |
+| size or cost the equipment (stage 3); any tray column, from the choice of N and R to its reboiler | `docs/ai/column-design.md` (order and grammar), then `docs/ai/packs/design-cost.md` |
 | a tablet plant for their own drug and dose | `docs/ai/packs/pharmaceutical.md` |
 | a component or a binary pair Choupo lacks, measured data to fit | `docs/ai/packs/properties.md` |
 | optimise a process that exists, fit a kinetic, isotherm or membrane law, plant data, any engineer | `docs/ai/optimise-and-fit.md`, then the pack it names |
