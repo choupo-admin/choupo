@@ -76,7 +76,7 @@ Optional, and only for parts you may never touch:
 make all              # native release, -O2 → ./choupoSolve ./choupoBatch
                       #                        ./choupoCtrl  ./choupoSemiContinuous  ./choupoProps
 make MODE=debug all   # -O0 -g, parallel build tree
-make wasm-gui         # WebAssembly builds for the browser GUI — all four
+make wasm-gui         # WebAssembly builds for the browser GUI — all five
                       # binaries into gui/public/wasm/ (never run two
                       # concurrently: they share that directory)
 make wasm-clean
@@ -178,12 +178,12 @@ The five binaries share `src/{core,thermo,solver,materials,unitOperations,contro
 | Phases                          | vapour, liquid, solid.  The solid's **crystallising** mode is implemented (one component's pure crystal in SLE — ice and minerals, `f_solid = Psat·exp(−ΔG_fus/RT)`); its **inert** mode (propagated but skipped by the flash) is still a stub and refuses by name |
 | Reactors                        | `cstr`, `pfr`, `gibbsReactor` (multi-phase, 3 selectable methods) |
 | Separation flash / saturation   | `isothermalFlash` (alias `flash`; VL / LL / VLLE), `adiabaticFlash`, `bubbleT`, `dewT` |
-| Distillation                    | `distillationColumn` (alias `column`; Wang-Henke or simultaneous MESH), `shortcutColumn` (alias `FUG`), `absorber`, `stripper` |
+| Distillation                    | `distillationColumn` (alias `column`; Wang-Henke, simultaneous MESH or full MESH — see `docs/ai/separations-detail.md` for the current method list), `shortcutColumn` (alias `FUG`), `absorber`, `stripper` |
 | Heat transfer + phase change    | `heater`, `heatExchanger` (ε-NTU), `evaporator` |
 | Rotating equipment              | `compressor`, `turbine`, `pump` (W_shaft + η), `electricLoad` (shaft / work sink) |
 | Flow manipulation               | `mixer`, `splitter`, `valve` |
 | Solids handling                 | `cyclone` (5 sub-models), `bagFilter`, `gasSolidSplitter`, `crystalliser` (MSMPR + FVM PBE), `sprayDryer`, `solidDryer` |
-| Membrane                        | `spiralWoundModule` (alias `membraneSW`; NF/RO, solution-diffusion + film model, spacer k_film + ΔP correlations, multi-element trains) |
+| Membrane                        | `spiralWoundModule` (alias `membraneSW`; NF/RO, solution-diffusion + film model, spacer k_film + ΔP correlations, multi-element trains), plus further membrane units (electrodialysis stack, pressure exchanger); the complete unit list is generated in `generated/releaseInventory.json` |
 | Energy + heat ports             | scalar work wires (`energyInputs` / `energyOutputs`), distillation condenser / reboiler heat ports, forward heat-links between units, utility allocation by temperature level — see [`docs/ai/energy.md`](docs/ai/energy.md) |
 | Batch unit operations           | `batchReactor` (isothermal / adiabatic, multi-reaction), `batchStill` (Rayleigh) |
 | Dynamic unit operations         | `dynamicCSTR` (continuous flow + Arrhenius reactions + jacket heat transfer) |
@@ -191,12 +191,12 @@ The five binaries share `src/{core,thermo,solver,materials,unitOperations,contro
 | Recipe layer (`choupoBatch`)   | time-triggered events: `transfer` (vessel-to-vessel), `setParameter` (runtime mutation) |
 | 1-D solvers                     | Newton-Raphson (bracket + damping + early-tolerance break) |
 | n-D solvers                     | NewtonND with Gauss elimination |
-| Direct minimisation             | Nelder-Mead simplex (relative-per-axis tolerance) |
+| Direct minimisation             | Nelder-Mead simplex (relative-per-axis tolerance); the optimiser's `method` also offers `sqp`, `mads`, `interiorPoint` and `bayesian` (opt-in) |
 | Phase stability                 | Michelsen TPD detector; LL + VLLE flash via Gibbs-energy minimisation on the simplex with multi-start |
-| Outer drivers                   | `sweep` (sensitivity), `gridSweep`, `paretoSweep` (multi-objective front), `optimization` (Nelder-Mead minimisation of KPI / cost / `costTotal`), `designSpec`.  (`fitBinaryPair` is RETIRED — the factory throws, naming `fitParameters`; pair regression lives in `choupoProps`, with identifiability diagnostics and a golden.) |
+| Outer drivers                   | `sweep` (sensitivity), `gridSweep`, `paretoSweep` (multi-objective front), `optimization` (Nelder-Mead by default, or `sqp` / `mads` / `interiorPoint` / `bayesian` by `method`; KPI / cost / `costTotal`), `designSpec`.  (`fitBinaryPair` is RETIRED — the factory throws, naming `fitParameters`; pair regression lives in `choupoProps`, with identifiability diagnostics and a golden.) |
 | Post-processing                 | sizing (`stirredTank`, `shellTubeHX`), Turton costing (`method Turton`), Materials registry (`carbonSteel` / `SS304` / `SS316` / `aluminium`) |
 | Flowsheet machinery             | sequential-modular with Wegstein on tear streams |
-| Web GUI                         | React + Mantine + React Flow + Plotly; all three binaries as WebAssembly, dispatched by `controlDict.application`; time-series trajectory plots for dynamic cases; drag-resizable output panel + pop-out windows |
+| Web GUI                         | React + Mantine + React Flow + Plotly; all five binaries as WebAssembly, dispatched by `controlDict.application`; time-series trajectory plots for dynamic cases; drag-resizable output panel + pop-out windows |
 
 ## Tutorials
 

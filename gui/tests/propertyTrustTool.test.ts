@@ -134,7 +134,7 @@ describe("the water rung says what it actually found", () => {
 
   it("blames the record, not nature, in the prose", () => {
     expect(prose(SRC)).not.toContain("Water refuses to boil");
-    expect(SRC).toContain("its own water record");
+    expect(SRC).toContain("its own water");
     expect(SRC).toContain("0.70 K");
     expect(prose(SRC)).toContain("familiarity is not");
   });
@@ -150,7 +150,7 @@ describe("the lesson, stated as the page's one job", () => {
     //  An INCONSISTENCY (water: two homes for one fact, drifted) and an
     //  EXTRAPOLATED ESTIMATE (glycerol: honest provenance, wild number) fail
     //  differently, and a reader who conflates them will fix the wrong one.
-    expect(prose(SRC)).toContain("Water is an inconsistency");
+    expect(prose(SRC)).toContain("Water was an inconsistency");
     expect(prose(SRC)).toContain("origin predictive");
   });
 

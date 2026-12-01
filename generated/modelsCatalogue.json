@@ -1189,6 +1189,138 @@
         "phases": null,
         "tutorials": [],
         "since": "Choupo-2608"
+      },
+      {
+        "key": "agitatedVessel",
+        "name": "Agitated vessel",
+        "source": "src/unitOperations/agitation/AgitatedVessel.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "agitation03_shear_thickening_refused"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "cakeFilter",
+        "name": "Cake filter",
+        "source": "src/unitOperations/solids/CakeFilter.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "filter04_leafFilter_sameAsFiltrateWash"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "classifier",
+        "name": "Classifier (solids)",
+        "source": "src/unitOperations/solids/Classifier.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "circuit01_herbstFuerstenau_closedCircuit"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "convectiveDryer",
+        "name": "Convective dryer",
+        "source": "src/unitOperations/heatTransfer/ConvectiveDryer.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "convDryer01_sugar_curve"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "coolingTower",
+        "name": "Cooling tower",
+        "source": "src/unitOperations/heatTransfer/CoolingTower.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "coolingTower01_merkel"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "hydrocyclone",
+        "name": "Hydrocyclone",
+        "source": "src/unitOperations/solids/Hydrocyclone.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "hydrocyclone01_quartz_willsTable91"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "mill",
+        "name": "Mill (size reduction)",
+        "source": "src/unitOperations/solids/Mill.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "circuit01_herbstFuerstenau_closedCircuit"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "pressureExchanger",
+        "name": "Pressure exchanger (energy recovery)",
+        "source": "src/unitOperations/rotating/PressureExchanger.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "membrane27_swro_energy_recovery"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "screen",
+        "name": "Screen (solids)",
+        "source": "src/unitOperations/solids/Screen.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "screen01_dolomite_karra"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "sedimentingCentrifuge",
+        "name": "Sedimenting centrifuge",
+        "source": "src/unitOperations/solids/SedimentingCentrifuge.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "centrifuge02_discStack_sigmaIdentity"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "storageTank",
+        "name": "Storage tank",
+        "source": "src/unitOperations/storage/StorageTank.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "ammonia03_quench_converter"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "thickener",
+        "name": "Thickener",
+        "source": "src/unitOperations/solids/Thickener.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "thickener01_settlingTest_talmageFitch"
+        ],
+        "since": "dev"
       }
     ],
     "databank": [
