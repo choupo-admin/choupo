@@ -12,6 +12,7 @@ provenance
     source   measured;
     citation "Hwang, Park & Choi (2008). Fluid Phase Equilib. 269, 1-5";
     doi      "10.1016/j.fluid.2008.04.010";
+    sha256   "6e9fdc6f3854867ab9855fb6587e4388151867792b9c563c82ed45d26fc8ed51";
 }
 columns
 (
