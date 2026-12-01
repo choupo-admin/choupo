@@ -815,6 +815,13 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
               destination as the top bar's "choupo.org" link, for a reader who
               looks for it where the guides are.  Same tab. */}
           <Menu.Divider />
+          {/* THE WAY TO A CASE, from a tool tab or the Explorer (usability
+              walk-through 2026-12-01, S1 task 5): the hub stays open in its
+              own tab, so this opens it in a NEW tab and says so. */}
+          <Menu.Item onClick={() => openAppTab("")} data-menu-hub=""
+            rightSection={<Text size="xs" c="dimmed">new tab {"\u2197"}</Text>}>
+            Open a case or tutorial
+          </Menu.Item>
           <Menu.Item component="a" href={SITE_URL} data-menu-site=""
             rightSection={<Text size="xs" c="dimmed">{"\u2197"}</Text>}>
             Choupo website (choupo.org)

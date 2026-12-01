@@ -26,7 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import { createTheme, Tooltip, type MantineColorsTuple } from "@mantine/core";
 import { DEFAULT_PALETTE, MANTINE_TUPLES } from "./theme/mantine.generated";
 
 // The accent (cyan-leaning teal) and the graphite-teal dark scale are DATA now:
@@ -63,6 +63,11 @@ export const theme = createTheme({
   //  draws it as an icon with none -- the audit's one unnamed control on the
   //  plant after a run.
   components: {
+    //  A TOOLTIP NEVER COVERS A POPOVER (walk-through 2026-12-01: the hover
+    //  tooltip of the model menu sat on top of the open gamma-model popover).
+    //  Mantine gives Tooltip and Popover the same z-index (300) and the later
+    //  mount wins; one step under the popover settles it for every surface.
+    Tooltip: Tooltip.extend({ defaultProps: { zIndex: 299 } }),
     Notification: { defaultProps: { closeButtonProps: { "aria-label": "Dismiss this message" } } },
   },
 });

@@ -197,9 +197,9 @@ export function WelcomeScreen() {
               second spelling of the contract with nothing checking it. */}
           {MODE_TABS.map((m) => (
             <Button key={m.label} leftSection={<IconChartLine size={16} />}
-              variant="default" title={m.blurb}
+              variant="default" title={`${m.blurb} (opens in a new tab)`}
               onClick={() => openAppTab(m.search)}>
-              {m.label}
+              {m.label}<Text span size="xs" c="dimmed" ml={6} aria-hidden>{"\u2197"} new tab</Text>
             </Button>
           ))}
           <Button leftSection={<IconFolderOpen size={16} />} variant="default"

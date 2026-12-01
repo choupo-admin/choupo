@@ -132,6 +132,17 @@ export interface EvidenceDataset {
   provenance: EvidenceProvenance;
 }
 
+/** A dataset that is NOT a measurement: generated from a correlation
+ *  (`provenance { source synthetic; }`) or carrying nothing a reader could
+ *  trace to a measurement (no citation, no DOI, no archive hash).  The picker
+ *  leaves these UNCHECKED by default, measured data first (walk-through
+ *  2026-12-01); one home for the test. */
+export function isSyntheticDataset(d: EvidenceDataset): boolean {
+  const p = d.provenance;
+  return /synthetic|generated/i.test(p.source)
+    || (p.citation.trim() === "" && p.doi.trim() === "" && p.sha256.trim() === "");
+}
+
 // ---- small readers over the JSON form of a dict ---------------------------
 
 function str(v: JsonValue | undefined): string {

@@ -69,7 +69,7 @@ import { resolveAdapter } from "../../adapters/index.js";
 import type { ComponentMeta } from "../../case/catalogue.js";
 import { dossiersFor, type DossierProperty } from "../../case/dossier.js";
 import {
-  EXPLORER_GUIDE_EVIDENCE, evidenceForPair, type EvidenceDataset, type EvidenceTier,
+  EXPLORER_GUIDE_EVIDENCE, evidenceForPair, isSyntheticDataset, type EvidenceDataset, type EvidenceTier,
 } from "../../case/evidence.js";
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
 import {
@@ -148,7 +148,13 @@ export function EvidenceLens({ pair, catalogue, caseRaw, localUnifac, componentF
   const boot = useMemo(() => (typeof window === "undefined"
     ? { datasets: null, models: null } : evidenceSelectionInSearch(window.location.search)), []);
   const [selData, setSelData] = useState<Set<string>>(
-    () => new Set(boot.datasets ?? datasets.map((d) => d.id)));
+    () => {
+      if (boot.datasets) return new Set(boot.datasets);
+      //  MEASURED FIRST: synthetic / untraceable sets start unchecked (when
+      //  every set is synthetic, all start checked so the view is not empty).
+      const measured = datasets.filter((d) => !isSyntheticDataset(d));
+      return new Set((measured.length > 0 ? measured : datasets).map((d) => d.id));
+    });
   const [selModels, setSelModels] = useState<Set<string>>(
     () => new Set(boot.models ?? candidates.map((c) => c.id)));
   const [listsOpen, setListsOpen] = useState(false);
@@ -348,8 +354,12 @@ export function EvidenceLens({ pair, catalogue, caseRaw, localUnifac, componentF
                   <Group gap={6} wrap="wrap">
                     <Text size="xs" fw={500} style={{ fontFamily: "monospace", wordBreak: "break-all" }}>{d.id}</Text>
                     <Badge size="xs" variant="outline" color="gray" tt="none" style={{ flexShrink: 0 }}>{tierWord(d.tier)}</Badge>
+                    {isSyntheticDataset(d) && (
+                      <Badge size="xs" variant="light" color="orange" tt="none" style={{ flexShrink: 0 }}
+                        title="generated or untraceable: not a measurement">synthetic</Badge>
+                    )}
                   </Group>
-                  <Text size="xs" c="dimmed" lineClamp={2}>{d.provenance.citation || "(no citation)"}</Text>
+                  <Text size="xs" c="dimmed" lineClamp={2}>{d.provenance.citation || "(no citation — not a traceable measurement)"}</Text>
                   <Group gap={6} wrap="wrap">
                     {d.provenance.doi && (
                       <Anchor size="xs" href={`https://doi.org/${d.provenance.doi}`} target="_blank" rel="noopener">

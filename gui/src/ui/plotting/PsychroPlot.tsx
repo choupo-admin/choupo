@@ -60,8 +60,9 @@ interface Trace {
   hovertemplate?: string; hoverinfo?: "skip";
 }
 
-export function PsychroPlot({ csv, yMax = 0 }: { csv: string; yMax?: number }) {
-  const Tu = useStore((s) => s.displayPrefs.temperature);   // respect the units menu
+export function PsychroPlot({ csv, yMax = 0, unit }: { csv: string; yMax?: number; unit?: Parameters<typeof kToDisplay>[1] }) {
+  const storeTu = useStore((s) => s.displayPrefs.temperature);   // respect the units menu
+  const Tu = unit ?? storeTu;   // a tool that works in degC says so
   const scheme = useComputedColorScheme("dark");
   const C = scheme === "dark" ? DARK_CURVES : LIGHT_CURVES;
   const toT = (tC: number) => kToDisplay(tC + 273.15, Tu);  // chart CSV is in °C
@@ -88,7 +89,7 @@ export function PsychroPlot({ csv, yMax = 0 }: { csv: string; yMax?: number }) {
 
   // Order: RH (background) < adiabatic < wet-bulb < saturation (on top).
   const order = (c: string) =>
-    c === "saturation" ? 3 : c.startsWith("wetbulb:") ? 2 : c.startsWith("adiabatic:") ? 1 : 0;
+    c === "state" ? 4 : c === "saturation" ? 3 : c.startsWith("wetbulb:") ? 2 : c.startsWith("adiabatic:") ? 1 : 0;
   const keys = [...groups.keys()].sort((a, b) => order(a) - order(b));
 
   const data: Trace[] = keys.map((curve): Trace => {
@@ -98,6 +99,14 @@ export function PsychroPlot({ csv, yMax = 0 }: { csv: string; yMax?: number }) {
     let dash = "solid";
     let width = 1;
     let showlegend = true;
+    if (curve === "state") {
+      return {
+        type: "scatter" as const, mode: "markers" as const, name: "your state point",
+        x: g.x.map(toT), y: g.y, legendgroup: "state", showlegend: true,
+        marker: { size: 13, color: C.wb, symbol: "diamond", line: { color: C.sat, width: 2 } },
+        hovertemplate: `your state point<br>T = %{x:.1f} ${temperatureLabel(Tu)}   Y = %{y:.4f} kg/kg<extra></extra>`,
+      } as unknown as Trace;
+    }
     if (curve === "saturation") {
       name = "saturation (100% RH)"; color = C.sat; width = 3;
     } else if (curve.startsWith("rh:")) {
