@@ -117,8 +117,37 @@ std::string compose(const std::vector<std::string>& citations, bool haveCase,
                       "@CASE@", casePart);
 }
 
+//  A case may declare `minEngine <YYMM>;` (e.g. 2612): the first release whose
+//  engine reads everything the case uses.  An engine of an earlier release
+//  REFUSES by that word, instead of failing later on a grammar it never had
+//  (the public app lacked `fitParameters kind composite`).  A development
+//  build ("Choupo-dev") has no release number and accepts.
+static void checkMinEngine(const Dictionary& controlDict)
+{
+    if (!controlDict.found("minEngine")) return;
+    int wantN = 0;
+    try { wantN = static_cast<int>(controlDict.lookupScalar("minEngine")); }
+    catch (const std::exception&)
+    {
+        throw std::runtime_error("controlDict: `minEngine` must be a release number "
+                                 "such as 2612");
+    }
+    const std::string want = std::to_string(wantN);
+    const std::string ver = CHOUPO_VERSION;
+    const auto dash = ver.rfind('-');
+    const std::string tail = dash == std::string::npos ? ver : ver.substr(dash + 1);
+    int haveN = 0;
+    try { haveN = std::stoi(tail); }
+    catch (const std::exception&) { return; }   // a development build accepts
+    if (haveN < wantN)
+        throw std::runtime_error(
+            "this case needs engine >= " + want + " (controlDict `minEngine`); this engine is "
+            + ver + ".  Update the app/engine, or open the case in a newer one.");
+}
+
 void readCaseCitations(const Dictionary& controlDict)
 {
+    checkMinEngine(controlDict);
     haveCaseFlag() = true;
     store().clear();
     //  The word a case author reaches for first, refused by name rather than

@@ -2376,6 +2376,199 @@ def cmd_extract_he(a):
     return 0
 
 
+def _lle_series(root):
+    """Read the liquid-liquid blocks of one article.  Returns (binary, ternary):
+    binary  {members: {T: {(org, phase): x}}},
+    ternary [(T, {phase: {org: x}}, members)], one entry per tie line."""
+    binary, ternary = {}, []
+    for pom in find_all(root, "PureOrMixtureData"):
+        phases = sorted({(e.text or "").strip() for e in find_all(pom, "ePhase")})
+        if phases != ["Liquid mixture 1", "Liquid mixture 2"]:
+            continue
+        members = [find_text(c, "nOrgNum") for c in find_all(pom, "Component")]
+        props = {}
+        for pr in find_all(pom, "Property"):
+            if find_text(pr, "ePropName") != "Mole fraction":
+                continue
+            props[find_text(pr, "nPropNumber")] = (find_text(pr, "nOrgNum"),
+                                                   find_text(pr, "ePropPhase"))
+        if not props:
+            continue
+        var = None
+        for v in find_all(pom, "Variable"):
+            var = v
+        cons = {}
+        for c in find_all(pom, "Constraint"):
+            for e in c.iter():
+                if local(e.tag) in ("eTemperature", "ePressure") and e.text:
+                    try:
+                        cons[local(e.tag)] = float(find_text(c, "nConstraintValue"))
+                    except ValueError:
+                        pass
+        for nv in find_all(pom, "NumValues"):
+            vals = {}
+            for vv in find_all(nv, "VariableValue"):
+                vals["v" + find_text(vv, "nVarNumber")] = float(find_text(vv, "nVarValue"))
+            for pv in find_all(nv, "PropertyValue"):
+                try:
+                    vals["p" + find_text(pv, "nPropNumber")] = float(find_text(pv, "nPropValue"))
+                except ValueError:
+                    pass
+            if len(members) == 2 and var is not None and \
+                    find_text(var, "eTemperature").startswith("Temperature"):
+                T = vals.get("v" + find_text(var, "nVarNumber"))
+                for k, (org, ph) in props.items():
+                    if T is not None and ("p" + k) in vals:
+                        binary.setdefault(tuple(members), {}).setdefault(T, {})[
+                            (org, ph)] = vals["p" + k]
+            elif len(members) == 3 and var is not None and \
+                    find_text(var, "eComponentComposition") == "Mole fraction" \
+                    and "eTemperature" in cons:
+                ph = {"Liquid mixture 1": {}, "Liquid mixture 2": {}}
+                ph[find_text(var, "eVarPhase")][find_text(var, "nOrgNum")] = \
+                    vals["v" + find_text(var, "nVarNumber")]
+                for k, (org, pph) in props.items():
+                    if ("p" + k) in vals:
+                        ph[pph][org] = vals["p" + k]
+                ternary.append((cons["eTemperature"], ph, tuple(members)))
+    return binary, ternary
+
+
+def cmd_extract_lle(a):
+    """Write Choupo liquid-liquid datasets (binodal, or ternary tie lines) from
+    one ThermoML article: the measured compositions of two coexisting liquids."""
+    src = pathlib.Path(a.file)
+    tag = "choupo-thermoml extract-lle"
+    if not src.is_file():
+        print(f"{tag}: no such file: {src}")
+        return 1
+    root = ET.parse(src).getroot()
+    if detect_dialect(root) != "published":
+        print(f"{tag}: REFUSED\n  the reader is written against the published archive dialect only.")
+        return 1
+    ident = _identity_map()
+    if ident is None:
+        print(f"{tag}: REFUSED\n  no identity.json in the cache; run `choupo-thermoml identity` "
+              "first (a dataset is joined to the catalogue by InChIKey, never by name).")
+        return 1
+    orgs = {find_text(c, "nOrgNum"): c for c in find_all(root, "Compound")}
+
+    def resolve(org):
+        key = find_text(orgs[org], "sStandardInChIKey")
+        hit = ident.get(key)
+        if not hit:
+            raise SystemExit(f"{tag}: REFUSED\n  the archive compound "
+                             f"'{find_text(orgs[org], 'sCommonName')}' (InChIKey {key or 'none'}) "
+                             "resolves to no catalogue component.")
+        return hit[0], hit[1], key
+    binary, ternary = _lle_series(root)
+    if not binary and not ternary:
+        print(f"{tag}: REFUSED\n  {src.name}: no two-liquid-phase mole-fraction block "
+              "(binary with T, or ternary tie lines at one T).  Nothing was written.")
+        return 1
+    dest = pathlib.Path(a.into)
+    dest.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    doi = find_text(root, "sDOI") or "none-declared"
+    authors = [e.text.strip() for e in find_all(root, "sAuthor") if e.text and e.text.strip()]
+    au = "; ".join(x.split("[")[0].strip() for x in authors[:6]) + (" et al." if len(authors) > 6 else "")
+    citation = (f"{au} ({find_text(root, 'yrPubYr')}). {find_text(root, 'sTitle')}. "
+                f"{find_text(root, 'sPubName')}. doi:{doi}").replace('"', "'")
+
+    def head(kind, extra):
+        return ["/*--------------------------------------------------------------------------*\\",
+                f"  LIQUID-LIQUID EVIDENCE ({kind}), extracted from a ThermoML file by",
+                "  bin/choupo-thermoml extract-lle.  phase1 / phase2 are the archive's own",
+                "  'Liquid mixture 1 / 2' labels.  " + extra,
+                "  REDISTRIBUTION.  Measured values reported in the article cited below,",
+                "  located through the NIST/TRC ThermoML Archive (a finding aid).",
+                "\\*--------------------------------------------------------------------------*/", ""]
+
+    def prov(ids):
+        L = ["provenance", "{", "    source       measured;",
+             "    reviewStatus transcribedNotCheckedAgainstArticle;",
+             f'    citation     "{citation}";', f'    archiveFile  "{src.name}";',
+             f'    archive      "{SYNC_TARBALL} (NIST/TRC ThermoML Archive, doi:{ARCHIVE_DOI})";',
+             f'    doi          "{doi}";', f'    sha256       "{sha}";', "    identity", "    {"]
+        for comp, cas, key in ids:
+            L.append(f'        {comp:<14} {{ cas "{cas}"; inchiKey "{key}"; }}')
+        return L + [f'        rule           "{IDENTITY_RULE}";', "    }", "}", ""]
+    written = []
+    #  Binary: series sharing a temperature are paired; every row in the x of
+    #  the system's FIRST member (1 - x when the article reports the other).
+    pairs = {}
+    for members, byT in binary.items():
+        pairs.setdefault(frozenset(members), []).append((members, byT))
+    for group in pairs.values():
+        a1, b1 = group[0][0]
+        merged = {}
+        for _, byT in group:
+            for T, d in byT.items():
+                merged.setdefault(T, {}).update(d)
+        rows = []
+        for T in sorted(merged):
+            xs = {}
+            for (org, ph), x in merged[T].items():
+                xs[ph] = x if org == a1 else 1.0 - x
+            if len(xs) == 2:
+                rows.append((T, xs["Liquid mixture 1"], xs["Liquid mixture 2"]))
+        if len(rows) < 2:
+            continue
+        ids = [resolve(a1), resolve(b1)]
+        c1, c2 = ids[0][0], ids[1][0]
+        out = dest / f"{c1}-{c2}-LLE-{src.stem}.dat".replace(" ", "_")
+        lines = head("binary binodal", f"x is {c1}'s liquid mole fraction.")
+        lines += ["property     binaryLLE.binodal;", f"system       ( {c1} {c2} );", ""] + prov(ids)
+        lines += ["columns", "(", "    { name T;  unit K; }",
+                  f"    {{ name x_{c1}_phase1;  unit -; }}", f"    {{ name x_{c1}_phase2;  unit -; }}",
+                  ");", "", "data", "("]
+        lines += [f"    {T:.2f}  {x1:.5f}  {x2:.5f}" for T, x1, x2 in rows] + [");", ""]
+        out.write_text("\n".join(lines))
+        written.append((out, len(rows)))
+    #  Ternary tie lines: one row per tie line; a phase's third mole fraction
+    #  is 1 - the two the article reports (said in the header).
+    systems = {}
+    for t in ternary:
+        systems.setdefault(frozenset(t[2]), []).append(t)
+    for group in systems.values():
+        order = list(group[0][2])
+        ids = [resolve(o) for o in order]
+        names = [i[0] for i in ids]
+        rows = []
+        for T, ph, _mem in group:
+            r, ok = [T], True
+            for pk in ("Liquid mixture 1", "Liquid mixture 2"):
+                d = dict(ph[pk])
+                miss = [o for o in order if o not in d]
+                if len(miss) > 1:
+                    ok = False
+                    break
+                if miss:
+                    d[miss[0]] = 1.0 - sum(d.values())
+                r += [d[o] for o in order]
+            if ok:
+                rows.append(r)
+        if rows:
+            out = dest / f"{'-'.join(names)}-tielines-{src.stem}.dat".replace(" ", "_")
+            lines = head("ternary tie lines",
+                         "A phase's third mole fraction is 1 - the two the article reports.")
+            lines += ["property     ternaryLLE.tieLines;", f"system       ( {' '.join(names)} );", ""] + prov(ids)
+            cols = ["    { name T; unit K; }"]
+            for k in (1, 2):
+                cols += [f"    {{ name x_{n}_phase{k}; unit -; }}" for n in names]
+            lines += ["columns", "("] + cols + [");", "", "data", "("]
+            lines += ["    " + "  ".join([f"{r[0]:.2f}"] + [f"{v:.5f}" for v in r[1:]]) for r in rows] + [");", ""]
+            out.write_text("\n".join(lines))
+            written.append((out, len(rows)))
+    if not written:
+        print(f"{tag}: REFUSED\n  {src.name}: no complete two-phase series.  Nothing was written.")
+        return 1
+    for out, n in written:
+        print(f"{tag}: {out}  ({n} rows)")
+    print(f"  sha256    {sha}")
+    return 0
+
+
 def cmd_sync(a):
     """Download the archive FROM NIST and unpack it into the cache.
 
@@ -2768,6 +2961,11 @@ def main():
                     help="write the series in the mole fraction of THIS member")
     eh.add_argument("--tmin", type=float, default=None, help="drop rows below this T (K)")
     eh.add_argument("--tmax", type=float, default=None, help="drop rows above this T (K)")
+    el = sub.add_parser("extract-lle",
+                        help="write the liquid-liquid dataset(s) of one article: binary "
+                             "binodal (T, x1, x2) and/or ternary tie lines")
+    el.add_argument("file", help="the ThermoML .xml to read")
+    el.add_argument("--into", required=True, help="destination directory")
     xv = sub.add_parser("extract-vp",
                         help="write ONE pure-component vapour-pressure dataset "
                              "from one article file, for one InChIKey")
@@ -2806,7 +3004,7 @@ def main():
         return cmd_search_online(a)
     return {"sync": cmd_sync, "index": cmd_index, "search": cmd_search,
             "extract": cmd_extract, "extract-vle": cmd_extract_vle, "extract-px": cmd_extract_px,
-            "extract-vp": cmd_extract_vp, "extract-he": cmd_extract_he,
+            "extract-vp": cmd_extract_vp, "extract-he": cmd_extract_he, "extract-lle": cmd_extract_lle,
             "identity": cmd_identity, "vle-index": cmd_vle_index,
             "vle-search": cmd_vle_search}[a.cmd](a)
 

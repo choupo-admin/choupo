@@ -411,7 +411,9 @@ int FitParameters::run(const DictPtr& dict,
     const std::string kind = resDict->lookupWord("kind"); if (kind == "composite") { std::vector<std::string> cPath; sVector cV, cLo, cHi; for (const auto& ps : params) { cPath.push_back(ps.path); cV.push_back(ps.value); cLo.push_back(ps.lo); cHi.push_back(ps.hi); } return runCompositeFit(dict, fitSource, cPath, cV, cLo, cHi, evalMode, replay, verbosity); }
     if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE && kind != lle::kindTern)
         throw std::runtime_error("fitParameters: kind must be T_bubble,"
-                                 " P_bubble, T_bubble+LLE, T_bubble+HE or T_bubble+ternaryLLE  (got '" + kind + "')");
+                                 " P_bubble, T_bubble+LLE, T_bubble+HE or T_bubble+ternaryLLE  (got '" + kind + "').  If the case was written for a newer"
+                                 " engine, declare `minEngine <YYMM>;` in its controlDict so an older engine"
+                                 " refuses by version");
     //  THE TWO BUBBLE-POINT KINDS ARE ONE ENGINE WITH THE ROLES SWAPPED
     //  (P_bubble since 2026-10-21, DEV.md 4c C123).  A binary bubble point is
     //  (x, P, T); the experimenter fixes one coordinate and measures the

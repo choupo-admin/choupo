@@ -180,6 +180,8 @@ along the direction that sets H^E; add measured excess enthalpies to the same fi
 `bin/choupo-thermoml extract-he <article> --block N [--tmin K --tmax K]`), and
 `residual { kind T_bubble+HE; components ( A B ); weighting uncertainty;
 excessEnthalpy { sigma 20; origin "..."; } }` (sigma in J/mol, REQUIRED, with its origin).
+Liquid-liquid evidence is extracted the same way: `bin/choupo-thermoml extract-lle <article> --into <dir>` writes
+`binaryLLE.binodal` (T, x_A phase1, x_A phase2) and `ternaryLLE.tieLines` (one file per ternary system in the article).
 Use `objective { method leastSquares; }`.  Fit-only evidence.  Witness:
 `data/curation/pairs/ethanol-water` (the NRTL record carries `fitParameters(T_bubble+HE)`).
 

@@ -12158,7 +12158,7 @@ its own $\ln\gamma$), added after the bubble rows $(T_{\mathrm{model}}-T)/U$ in 
 \code{weighting uncertainty}, so a kelvin and a J/mol are never summed unweighted.  The datasets are
 \code{property binaryHE.excessEnthalpy} with columns \code{T}, \code{x[<first component>]}, \code{H\_E}, written by
 \code{bin/choupo-thermoml extract-he} from the ThermoML excess-molar-enthalpy blocks with the same DOI and sha256
-provenance as the bubble sets; they are fit evidence only (a \code{role validation} H$^E$ set is refused by name).
+provenance as the bubble sets (liquid-liquid binodals and ternary tie lines come from \code{extract-lle} in the same way); they are fit evidence only (a \code{role validation} H$^E$ set is refused by name).
 The bubble statistics, the parity table and the grade read the bubble rows alone; the report prints the H$^E$ mean and
 maximum in J/mol beside them (\code{he\_aad\_Jmol}, \code{he\_max\_Jmol}).  Validity: a binary liquid, $x\in(0,1)$, the
 model's own $H^E$ (so \code{objective twoStage} is not advised: its minimax stage then chases the largest scaled
