@@ -71,7 +71,7 @@ const CLAIMS: { [key: string]: string } = {
   "src/propertyOps/EvidencePartition.cpp:428": "Canonical, order-independent fingerprint",
   "src/propertyOps/EvidencePartition.cpp:466": "agreement with measured data",
   "src/propertyOps/EvidencePartition.cpp:590": "ANNOUNCED, never adjudicated",
-  "src/propertyOps/FitParameters.cpp:1548": "std::fabs(rV[k]) / tVal[k]",
+  "src/propertyOps/FitParameters.cpp:1550": "std::fabs(rV[k]) / tVal[k]",
 };
 
 describe("sentence-to-decision: every claim about Choupo has a line", () => {

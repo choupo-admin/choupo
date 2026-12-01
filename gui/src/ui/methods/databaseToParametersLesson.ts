@@ -271,9 +271,9 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "bin/curate/check_regressed_pairs.py", line: 38, contains: "ONE LIQUID WHERE THE EVIDENCE SAYS ONE" },
   { file: "docs/design/from-a-database-to-binary-parameters.md", line: 189, contains: "Review is not validation" },
   { file: "src/propertyOps/FitParameters.cpp", line: 412, contains: "\"P_bubble\"" },
-  { file: "src/propertyOps/LleResidual.H", line: 101, contains: "T_bubble+LLE" },
+  { file: "src/propertyOps/LleResidual.H", line: 102, contains: "T_bubble+LLE" },
   { file: "data/standards/parameters/NRTL/nButanol-water.dat", line: 26, contains: "tie lines" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 3235, contains: "residual_rel" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 3238, contains: "residual_rel" },
 ];
 
 /** The questions at the foot of the page (DEV.md 4c C158): drafts for

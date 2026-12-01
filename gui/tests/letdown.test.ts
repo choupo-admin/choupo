@@ -476,7 +476,7 @@ describe("letdown: the lesson text", () => {
       "src/unitOperations/valve/Valve.cpp:161": "flashState::specifiedFlash(thermo, z, spec",
       "src/unitOperations/valve/Valve.cpp:234": "HOMOGENEOUS, NO SLIP",
       "src/thermo/ThermoPackage.cpp:2661": "ThermoPackage::density",
-      "src/unitOperations/flash/StreamEquilibrium.H:1443": "inline scalar priceState(",
+      "src/unitOperations/flash/StreamEquilibrium.H:1464": "inline scalar priceState(",
       "src/propertyOps/PropertyPoint.cpp:89": "Cp_ig / (Cp_ig - constant::R)",
       "src/propertyOps/PropertyEvaluator.cpp:168": "thermo.Psat(i, T)",
     };
