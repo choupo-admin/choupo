@@ -51,6 +51,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, sep, relative, basename } from "node:path";
 import { existsSync, writeFileSync, mkdirSync, readFileSync, readdirSync, statSync, rmSync, watch as fsWatch } from "node:fs";
 import { slugifyName, adoptExistingCase } from "./caseSlug.mjs";
+import { isCaseSourceFile } from "./caseSourceFile.mjs";
 import { homedir, tmpdir } from "node:os";
 
 import { createArtifactWatcher, readArtifactText } from "./artifactChannel.mjs";
@@ -408,17 +409,9 @@ function scaffoldWithNewCase(parentDir, name, statement) {
   });
 }
 
-// Files we expose when reading a case from disk: the dicts + marker + brief.
-// Skip generated output (logs / reports / CSVs / built binaries) and anything
-// too big to be a dict.
-function isCaseSourceFile(rel) {
-  if (/(^|\/)reports\//.test(rel)) return false;
-  if (/(^|\/)code\/\.build\//.test(rel)) return false;
-  if (/(^|\/)log\.[^/]*$/.test(rel) || rel.endsWith(".log")) return false;
-  if (rel.endsWith(".csv")) return false;
-  if (rel === "trajectory.csv") return false;
-  return true;
-}
+// Files we expose when reading a case from disk: the dicts + marker + brief
+// + the case's own data (a .csv under constant/ is INPUT).  Generated output
+// is skipped.  The rule lives in ./caseSourceFile.mjs, imported above.
 
 // Recursively collect a case's source files as { relPath: rawText }.
 function readCaseFiles(dir) {
@@ -690,7 +683,8 @@ function handleRest(req, res) {
   // path (the console can run there via ?dir=, the Claude session is keyed to it,
   // and the GUI live-reloads the agent's edits).  Hardened end to end:
   //   * SLUGIFY the arbitrary name (a folder name / zip stem is not NAME_RE-clean);
-  //   * FILTER through isCaseSourceFile() (no reports/logs/csv/built binaries);
+  //   * FILTER through isCaseSourceFile() (no reports/logs/run CSVs/built binaries;
+  //     a .csv under constant/ is case input and is kept);
   //   * GUARD every write with safeJoin() so a hostile zip's `../` cannot escape;
   //   * NORMALISE the .cho marker to <slug>.cho (synthesise one if absent) so
   //     isCaseDir() is true and the console's ?dir= gate passes;
