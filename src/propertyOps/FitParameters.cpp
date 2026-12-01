@@ -1092,7 +1092,7 @@ int FitParameters::run(const DictPtr& dict,
     //  a slice that moves them breaks a lesson for no gain to the engine.
     tables_.clear();
     tables_.push_back(bubbleFitPoints(thermo, fitalpha::cut(lle::head(xExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(pExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(tExp, lleFit), fitalpha::fitRows), iF1, iF2,
-                                      kindP, parityPath)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2)); if (!lleFit.tern.empty()) tables_.push_back(lle::fitPointsTableTern(thermo, lleFit));
+                                      kindP, parityPath)); if (!kindP) tables_.push_back(bubbleFitCurve(thermo, fitalpha::cut(lle::head(pExp, lleFit), fitalpha::fitRows), iF1, iF2)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2)); if (!lleFit.tern.empty()) tables_.push_back(lle::fitPointsTableTern(thermo, lleFit));
     //  The parameters' PATHS, so the default parameter table names
     //  fit.<i>.value by what it varied (diagnosticLabel); recorded here,
     //  beside the points, so the two descriptions of one fit are taken in
@@ -1630,7 +1630,7 @@ int FitParameters::run(const DictPtr& dict,
                 std::cout << "    none declared BEFORE the fit.\n";
 
             const std::string& verdict = curationVerdict;   // taken once, above
-            std::cout << "\n  VERDICT\n    " << verdict << "\n";
+            std::cout << "\n  VERDICT\n    " << verdict << "\n" << verdictCaveats(thermo);
             if (verdict == "validationRefused")
                 std::cout << "    VALIDATION REFUSED: no independent"
                              " experimental evidence remains after fitting.\n"
@@ -3190,7 +3190,7 @@ std::string FitParameters::defaultViews(const std::string& op) const
             }
         return s + "); }\n";
     }
-    if (isoTemperatures_.empty()) return {};
+    if (isoTemperatures_.empty()) return bubbleCurveViews(op);
     std::string s = "{ name isotherm; type series; title \"" + op + ": loading against pressure"
                     " -- the data (markers) and the fitted isotherm (lines), every temperature\";"
                     " xAxis { label \"pressure p\"; } yAxis { label \"loading q\"; } series ( ";
@@ -3291,6 +3291,92 @@ void FitParameters::appendHeldOutPoints(std::vector<PublishedTable>& tables,
         tab.rows.push_back(std::move(r));
     }
     tab.description += "; heldOut = 1 marks a point the fit never saw (predicted, not fitted)";
+}
+
+//  THE FITTED CURVE beside the points (proof 3, R2): the model's bubble line
+//  T(x) and dew line T(y) at each distinct fitted pressure (at most three),
+//  from the SAME package the points were priced on.
+PublishedTable FitParameters::bubbleFitCurve(const ThermoPackage& thermo, const sVector& pFit,
+                                             std::size_t iF1, std::size_t iF2)
+{
+    PublishedTable tab;
+    tab.name = "fitCurve";
+    tab.description = "the fitted model's bubble line T(x1) and its vapour y1 at each fitted pressure: T-x-y and y-x curves";
+    tab.columns.push_back({ "P_Pa", "Pa" });
+    tab.columns.push_back({ "x_1", "-" });
+    tab.columns.push_back({ "T_K", "K" });
+    tab.columns.push_back({ "y_1", "-" });
+    std::vector<scalar> Ps;
+    for (const scalar P : pFit)
+    {
+        bool seen = false;
+        for (const scalar q : Ps) seen = seen || std::fabs(q - P) <= 1e-6 * std::fabs(P);
+        if (!seen && std::isfinite(P) && Ps.size() < 3) Ps.push_back(P);
+    }
+    const int nPts = 41;
+    for (const scalar P : Ps)
+        for (int k = 0; k <= nPts; ++k)
+        {
+            sVector x(thermo.n(), 0.0);
+            x[iF1] = static_cast<scalar>(k) / nPts; x[iF2] = 1.0 - x[iF1];
+            const auto br = BubblePoint::compute(thermo, x, P);
+            if (!br.converged) continue;
+            tab.rows.push_back(std::vector<scalar>{ P, x[iF1], br.T, br.y.size() > iF1 ? br.y[iF1] : std::nan("") });
+        }
+    return tab;
+}
+
+//  The figures: T-x-y (markers = measured, bubble and dew lines = the fitted
+//  model) and y-x, one group per fitted pressure.
+std::string FitParameters::bubbleCurveViews(const std::string& op) const
+{
+    if (tables_.size() < 2 || tables_[1].name != "fitCurve" || tables_[1].rows.empty()) return {};
+    std::vector<scalar> Ps;
+    for (const auto& r : tables_[1].rows)
+    {
+        bool seen = false;
+        for (const scalar q : Ps) seen = seen || q == r[0];
+        if (!seen) Ps.push_back(r[0]);
+    }
+    bool held = false;
+    for (const auto& c : tables_[0].columns) held = held || c.name == "heldOut";
+    std::string s = "{ name txy; type series; title \"" + op + ": T-x-y -- measured bubble points (markers), the fitted model's bubble line"
+                    " and dew line (lines)\"; xAxis { label \"mole fraction x1, y1\"; } yAxis { label \"T [K]\"; } series ( ";
+    std::string yx = "{ name yx; type series; title \"" + op + ": y-x of the fitted model\"; xAxis { label \"x1\"; } yAxis { label \"y1\"; } series ( ";
+    for (std::size_t i = 0; i < Ps.size(); ++i)
+    {
+        std::ostringstream P, lab; P << std::setprecision(12) << Ps[i]; lab << std::fixed << std::setprecision(1) << Ps[i] / 1000.0;
+        const std::string g = "P" + std::to_string(i + 1), sel = "select { P_Pa " + P.str() + "; }";
+        s += "{ name data" + g + "; label \"measured, " + lab.str() + " kPa\"; op " + op + "; table fitPoints; "
+           + (held ? "select { P_Pa " + P.str() + "; heldOut 0; }" : sel) + " x x_1; y measured; style markers; group " + g + "; } ";
+        s += "{ name bub" + g + "; label \"fitted bubble line, " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x x_1; y T_K; style lines; group " + g + "b; } ";
+        s += "{ name dew" + g + "; label \"fitted dew line, " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x y_1; y T_K; style lines; group " + g + "d; } ";
+        yx += "{ name yx" + g + "; label \"y(x), " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x x_1; y y_1; style lines; group " + g + "; } ";
+    }
+    //  The held-out points may sit at another pressure than the fitted ones: one series, no pressure select.
+    if (held)
+        s += "{ name held; label \"held out (predicted, never fitted)\"; op " + op
+           + "; table fitPoints; select { heldOut 1; } x x_1; y measured; style markers; group held; } ";
+    return s + "); }\n" + yx + "); }\n";
+}
+
+//  A fit is only as good as the vapour pressures under it: the fitted pair
+//  absorbs any error in them.  Said in the verdict when a constituent's
+//  vapour pressure is an estimate, and the y the fit does NOT judge is said
+//  every time (R3, R5).
+std::string FitParameters::verdictCaveats(const ThermoPackage& thermo)
+{
+    std::string out;
+    for (std::size_t i = 0; i < thermo.n(); ++i)
+    {
+        const std::string src = thermo.comp(i).lawSource("vaporPressure", "");
+        if (src.find("origin predictive") != std::string::npos || src.find("origin estimated") != std::string::npos)
+            out += "    CAUTION: the vapour pressure of " + thermo.comp(i).name() + " is an ESTIMATE (" + src
+                 + "); the fitted pair ABSORBS its error -- fix the vapour pressure first (props operation `vaporPressureFit` on measured data).\n";
+    }
+    out += "    Judged on the bubble temperature only: any vapour composition y in the data is NOT scored by this fit"
+           " (compare the fitted y-x curve with it in the app).\n";
+    return out;
 }
 
 } // namespace Choupo

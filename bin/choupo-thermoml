@@ -104,7 +104,18 @@ WANTED = {
 
 def cache_root() -> pathlib.Path:
     env = os.environ.get("CHOUPO_THERMOML_HOME")
-    return pathlib.Path(env) if env else ROOT / "thirdParty" / "thermoml"
+    if env:
+        return pathlib.Path(env)
+    #  The archive is found WITHOUT the variable: this checkout's cache when
+    #  it holds files, else the one under $CHOUPO_HOME (a worktree or a
+    #  second clone borrows the primary checkout's synced copy; proof 3, R1).
+    own = ROOT / "thirdParty" / "thermoml"
+    home = os.environ.get("CHOUPO_HOME")
+    if home:
+        other = pathlib.Path(home) / "thirdParty" / "thermoml"
+        if other != own and not any(own.rglob("*.xml")) and any(other.rglob("*.xml")):
+            return other
+    return own
 
 
 def local(tag: str) -> str:

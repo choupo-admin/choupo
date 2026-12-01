@@ -1,6 +1,6 @@
 # Pack: properties -- a component or a binary pair Choupo does not have
 
-budget: 1500 words (~2400 tokens)
+budget: 1700 words (~2700 tokens)
 
 Read this pack when the design needs a component, a binary pair or a vapour
 pressure that the catalogue lacks, or when the student gives you measured
@@ -106,10 +106,23 @@ operations
   after the verdict. Ask the student, or state your rule. Bands: `maxAAD <x> percent;`
   (bubble points), `maxLLE <mole fraction>;` (tie lines); composite: also `maxLnD`, `maxHE`.
 
+* CHECK THE VAPOUR PRESSURES FIRST: the pair absorbs their error. The run's
+  `vapour-pressure laws` lines name each source (`origin literature` = a record;
+  `predictive` = an estimate, and the VERDICT then prints CAUTION). Fix an estimate
+  (`vaporPressureFit`) before fitting.
+* The fit judges the bubble temperature only, never a vapour y in the data (the verdict
+  says so); compare y against the fitted y-x curve.
+* Compare with the catalogue pair (`pairLookup` gives its values): a second
+  `fitParameters` pinned there scores it on the SAME data: `initial` = the pair's value,
+  `min`/`max` = it +-1e-7 for each `b_ij`, `b_ji`, with the equilibrium block carrying the same
+  values. (diisopropylEther-isopropanol: held-out AAD 0.152 % catalogue, 0.070 % refitted.)
+
 ONE CASE IS A NOTEBOOK: several operations in one `operations ( ... )` over ONE copy of
 the datasets; never one case per fit. A FIT SHOWS ITSELF: after Run, with no `views`
-declared, the app draws the measured points and the fitted curve per dataset (T-x-y,
-binodal, tie lines and partition D), the residuals and the verdict. Show them and ASK
+declared, the app draws the measured points and the fitted curve per dataset (T-x-y and
+y-x for a bubble-T fit, binodal, tie lines and partition D), the residuals and the verdict.
+Open the props case in the app (File, Open Case) to see them; the CLI writes the same
+figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). Show them and ASK
 the student whether the fit is reasonable for its use: that decision is theirs, not
 yours. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
 section 4.
@@ -153,7 +166,7 @@ The student opens the case in the app (File, Open Case from .zip) and runs it. I
   `kind T_bubble+HE` (`bin/choupo-thermoml extract-he`; witness `data/curation/pairs/ethanol-water`).
   Two coexisting liquids measured in an archive article (binodal T, x1, x2; ternary tie lines) are written by
   `bin/choupo-thermoml extract-lle <article.xml> --into <dir>` (`binaryLLE.binodal`, `ternaryLLE.tieLines`, third
-  mole fraction by difference, DOI and sha256 in `provenance`; the archive is local under `thirdParty/thermoml`,
+  mole fraction by difference, DOI and sha256 in `provenance`; the archive is local under `thirdParty/thermoml` (found under `$CHOUPO_HOME` too, or set `CHOUPO_THERMOML_HOME`; `choupo-thermoml sync` fetches it),
   the browser engine does not carry it: ask the student to run the tool or paste the table).
   A case that uses a grammar newer than the app declares `minEngine <YYMM>;` in `controlDict`; an older engine
   refuses with "this case needs engine >= YYMM".

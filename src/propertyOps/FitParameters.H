@@ -196,6 +196,12 @@ private:
 private:
     std::vector<PublishedTable> tables_;
     std::vector<std::string> paramPaths_;   // fit.<i>.* is the parameter at paramPaths_[i]
+    //  The fitted model's T-x-y curve (proof 3, R2), the bubble-T fit's figure beside its points.
+    static PublishedTable bubbleFitCurve(const ThermoPackage& thermo, const sVector& pFit,
+                                         std::size_t iF1, std::size_t iF2);
+    std::string bubbleCurveViews(const std::string& op) const;
+    //  Words a verdict must carry: an ESTIMATED vapour pressure and the unjudged y (proof 3, R3, R5).
+    static std::string verdictCaveats(const ThermoPackage& thermo);
     static PublishedTable bubbleFitPoints(const ThermoPackage& thermo,
         const sVector& xExp, const sVector& pExp, const sVector& tExp,
         std::size_t iF1, std::size_t iF2, bool kindP, const std::string& parityPath);
