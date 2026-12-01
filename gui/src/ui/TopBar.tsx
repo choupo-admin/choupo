@@ -68,7 +68,7 @@ import { useCaseMode } from "../state/useCaseMode.js";
 import { binaryForMode, MODE_LABEL } from "../case/caseModes.js";
 import { UnitsMenu } from "./UnitsMenu.js";
 import { ColoursMenu } from "./ColoursMenu.js";
-import { ThemeModeToggle } from "./AppearanceSection.js";
+import { ThemeModeToggle } from "./ThemeModeToggle.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
 import { CompleteZeroDialog, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 import { parseIncomplete0 } from "../case/completeZero.js";

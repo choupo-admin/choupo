@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  DEFAULT_STATE, LEGACY_KEY, THEME_KEY, accentRefusal, applyThemeToDocument, buildAppTheme,
+  DEFAULT_STATE, LEGACY_KEY, THEME_KEY, applyThemeToDocument, buildAppTheme,
   contrast, loadThemeState, reloadThemeState, restoreDefaultTheme, setThemeState, themeColorSchemeManager,
 } from "../src/theme/themeState";
 
@@ -40,30 +40,29 @@ describe("theme state", () => {
     localStorage.setItem(LEGACY_KEY, "auto");
     expect(loadThemeState().mode).toBe("system");
   });
-  it("persists to choupo-theme and reads it back", () => {
-    setThemeState({ palette: "burgundy", mode: "dark", accent: "#cf9b9e" });
-    expect(JSON.parse(localStorage.getItem(THEME_KEY)!)).toEqual({ v: 1, palette: "burgundy", mode: "dark", accent: "#cf9b9e" });
+  it("persists only the mode to choupo-theme", () => {
+    setThemeState({ palette: "original-choupo", mode: "dark" });
+    expect(JSON.parse(localStorage.getItem(THEME_KEY)!)).toEqual({ v: 1, mode: "dark" });
   });
-  it("round-trips and the new key wins over the legacy one", () => {
+  it("ignores a stored non-original palette and accent (no error), keeps the mode", () => {
+    localStorage.setItem(THEME_KEY, JSON.stringify({ v: 1, palette: "burgundy", mode: "light", accent: "#cf9b9e" }));
+    expect(loadThemeState()).toEqual({ palette: "original-choupo", mode: "light" });
+  });
+  it("the new key wins over the legacy one", () => {
     localStorage.setItem(LEGACY_KEY, "dark");
-    setThemeState({ palette: "forest-green", mode: "light" });
-    expect(loadThemeState()).toEqual({ palette: "forest-green", mode: "light" });
+    setThemeState({ palette: "original-choupo", mode: "light" });
+    expect(loadThemeState()).toEqual({ palette: "original-choupo", mode: "light" });
   });
-  it("sets data attributes on <html>", () => {
-    applyThemeToDocument({ palette: "dark-olive", mode: "dark" });
-    expect(fakeDoc.documentElement.getAttribute("data-palette")).toBe("dark-olive");
+  it("sets data attributes on <html>, always the original palette", () => {
+    applyThemeToDocument({ palette: "original-choupo", mode: "dark" });
+    expect(fakeDoc.documentElement.getAttribute("data-palette")).toBe("original-choupo");
     expect(fakeDoc.documentElement.getAttribute("data-mode")).toBe("dark");
-  });
-  it("refuses a low-contrast accent with a reason, accepts a good one", () => {
-    expect(accentRefusal("#2b3a36", "original-choupo", "dark")).toMatch(/Refused.*:1/);
-    expect(accentRefusal("zzz", "original-choupo", "dark")).toMatch(/Not a colour/);
-    expect(accentRefusal("#16C7B5", "original-choupo", "dark")).toBeNull();
   });
   it("contrast matches the generator's WCAG formula", () => {
     expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
   });
   it("restore default clears everything; Mantine manager maps system to auto", () => {
-    setThemeState({ palette: "burgundy", mode: "system" });
+    setThemeState({ palette: "original-choupo", mode: "system" });
     const m = themeColorSchemeManager();
     expect(m.get("light")).toBe("auto");
     m.set("dark");

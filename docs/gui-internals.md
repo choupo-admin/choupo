@@ -511,32 +511,10 @@ classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` 
 `threePhase` (V+L+L), read only from a stream's published `organicLiquid`; there is no kind for
 "the second liquid alone" (a single layer is a liquid).
 
-## 11. Theme (C579)
+## 11. Theme (C579, reverted 12-01)
 
-**The public site is FIXED** (Vitor, 12-01): Prussian Blue, light, with its fixed dark bands; there is no selector and no `choupo-theme` read or write on the site.  `site/themeHead.html` (the one stamped snippet) sets `data-palette="prussian-blue" data-mode="light"` and the browser-chrome colour from the generated `--theme-color`.  Only the simulator app lets the user change colours (below).  The palette swatches in the app are drawn from each palette's DARK background, panel and accent in both modes, with a border token and a ring on the selected one.
+**The palette is fixed: Original Choupo, in the app and on the site.  Only the mode (Light / Dark / System) is selectable.**  Vítor's decision (12-01): the six-palette Appearance section and the custom accent were removed because one recognisable look is worth more than a choice nobody asked for; the top bar keeps the quick `ThemeModeToggle` (`ui/ThemeModeToggle.tsx`, cycles Light, Dark, System) and the "Phase palette" (Default / Colour-blind-safe, the `colorScheme` display pref) sits in the Colours menu.  The site is light with its fixed dark bands: `site/themeHead.html` (the one stamped snippet) sets `data-palette="original-choupo" data-mode="light"` and the browser-chrome colour from the generated `--theme-color`; no selector, no `choupo-theme` access.
 
-ONE home for colour data: `gui/src/theme/tokens.json` (six palettes x light/dark,
-shared semantic, phase, plot and diagram inks).  `bin/curate/gen_theme.py`
-generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css`
-(plus the site, TeX and manifest values); `check_theme_fresh` fails when they
-are stale and `theme_contrast.py` holds every pair to its WCAG bar.  Never edit a
-generated file.
+Colour data keeps ONE home: `gui/src/theme/tokens.json` (the palettes table stays, so a palette can return without rework) and `bin/curate/gen_theme.py`, which generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css` (plus site, TeX and manifest values); `check_theme_fresh` fails when stale and `theme_contrast.py` holds every pair to its WCAG bar.  Never edit a generated file.
 
-State and storage (`gui/src/theme/themeState.ts`): palette id, mode
-(light / dark / system) and an optional custom accent, in localStorage key
-`choupo-theme` = `{v:1, palette, mode, accent?}`; the legacy `choupo-color-scheme`
-is read once for the mode.  Applied as `data-palette` and `data-mode` on `<html>`
-(the selectors of `tokens.generated.css`); the Mantine theme comes from
-`buildAppTheme(state)` (also used by the CSV pop-out's second provider).  The
-colour-scheme manager is a custom `MantineColorSchemeManager`;
-`forceColorScheme` is never used.  A custom accent is refused, with the ratio on
-screen, below 4.5:1 against the active panel (the contrast function is a port of
-the generator's).  No flash: the inline script in `gui/index.html` `<head>` reads the same
-key and sets the attributes before the module loads; keep it in step with
-`themeState.ts`.  The choice lives in ONE place: the "Appearance" section of the preferences
-panel (`ui/AppearanceSection.tsx`, inside `UnitsMenu`, the sliders icon): mode,
-six named swatches, custom accent (refused on contrast), "Stream colours"
-(default / colour-vision safe, the `colorScheme` display pref), Restore default;
-every change previews at once.  The top bar keeps only `ThemeModeToggle` (sun /
-moon / monitor icon, cycles Light, Dark, System).  Defaults: Original Choupo,
-mode System.
+State (`gui/src/theme/themeState.ts`): localStorage key `choupo-theme` = `{v:1, mode}`; an old stored palette or accent is ignored, never an error; the legacy `choupo-color-scheme` is read once for the mode.  Applied as `data-palette` and `data-mode` on `<html>`; the Mantine theme comes from `buildAppTheme(state)` (also used by the CSV pop-out).  `forceColorScheme` is never used.  No flash: the inline script in `gui/index.html` reads the key and sets the attributes before the module loads; keep it in step with `themeState.ts`.

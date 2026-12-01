@@ -1,10 +1,10 @@
 <link rel="stylesheet" href="/theme.css">
 <script>
-/* C579: the public site has ONE fixed look (Vitor, 12-01): Prussian Blue, light.  Only the simulator app lets the user change colours.
+/* C579: the public site has ONE fixed look (Vitor, 12-01): the ORIGINAL Choupo look, light (reverted from Prussian Blue).  Only the simulator app lets the user change colours.
    No selector, no localStorage.  The pair is stamped here, the ONE place; the browser-chrome colour is its generated --theme-color (site/theme.css). */
 (function () {
   var d = document.documentElement;
-  d.setAttribute("data-palette", "prussian-blue");
+  d.setAttribute("data-palette", "original-choupo");
   d.setAttribute("data-mode", "light");
   var mt = document.querySelector('meta[name="theme-color"]');
   if (!mt) { mt = document.createElement("meta"); mt.name = "theme-color"; document.head.appendChild(mt); }

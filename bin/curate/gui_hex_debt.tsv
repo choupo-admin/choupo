@@ -21,7 +21,6 @@ gui/src/case/toGraph.ts	7
 gui/src/case/workflowDiagram.ts	12
 gui/src/theme-overrides.css	7
 gui/src/theme.ts	3
-gui/src/theme/themeState.ts	6
 gui/src/ui/AgentConsole.tsx	27
 gui/src/ui/BatchPlanSection.tsx	6
 gui/src/ui/CaseWorkspace.tsx	6
