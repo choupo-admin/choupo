@@ -93,6 +93,8 @@ License
 
 namespace Choupo {
 
+bool g_trialFailureBudgetActive = false;   // E43: set by choupoSolve under an outer driver
+
 namespace {
 
 //  THE PERMANENT-GAS SCREEN, WITH ONE HOME.
@@ -1134,6 +1136,8 @@ std::optional<std::string> outletInadmissible(const ProcessStream& s,
 //  Trial sweeps (quiet: a Newton probe or a Wegstein iterate) that met a
 //  NEGATIVE outlet pressure and handled it as before; reset when a recycle
 //  solve starts, announced when it ends.
+//  E43: the tear Newton's trial-failure budget is ACTIVE only under an outer
+//  driver (set by choupoSolve); a plain run is byte-identical to before.
 std::size_t g_trialPressureClamps = 0;
 std::string g_trialPressureFirst;
 
@@ -4086,7 +4090,7 @@ int Flowsheet::solve(const DictPtr& dict,
             //  never a clock: the same point stops at the same trial on any
             //  machine.  Key `recycleTrialFailureBudget` (default 40).
             const std::size_t trialFailureBudget = static_cast<std::size_t>(
-                recScalar("recycleTrialFailureBudget", 40));
+                recScalar("recycleTrialFailureBudget", g_trialFailureBudgetActive ? 40.0 : 1.0e18));
             std::size_t trialFailures = 0;
             std::string lastTrialCause;
             auto budgetStop = [&]() {

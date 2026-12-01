@@ -152,6 +152,8 @@ namespace fs = std::filesystem;
 // or macro magic.  See bin/buildCode and CLAUDE.md §"case-local code".
 void registerUserTypes();
 
+namespace Choupo { extern bool g_trialFailureBudgetActive; }
+using Choupo::g_trialFailureBudgetActive;
 static fs::path g_restartCase;   // --restart-tears, a single direct pass only (io/RestartTears.H)
 // --------------------------------------------------------------------------
 //   One simulator pass: load thermo + run flowsheet → SimulationResult.
@@ -1006,6 +1008,7 @@ try
     //  handed over in the outerDict branch below, exactly as before.
     std::unique_ptr<OuterDriver> driver;
     if (outerDict) driver = OuterDriver::New(outerDict);
+    g_trialFailureBudgetActive = (outerDict != nullptr);
 
     std::cout << "Application:       " << application << "\n";
     if (!description.empty())
