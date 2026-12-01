@@ -147,7 +147,7 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   phase-split scan (`type phaseSplitScan;`, example
   `tutorials/props/thermo/phaseSplit01_freeze_water_ethanol`) or an LLE flash, and
   if the system is partially miscible, ask for LLE data (tie lines) and fit with
-  `kind T_bubble+LLE` (patterns.md section 4; witness
+  `kind T_bubble+LLE` (the fit frees only the keys listed under `parameters ( { path ...; } )`: `alpha` stays at its typed value unless you list `...alpha` too, so say which you freed; patterns.md section 4; witness
   `tutorials/props/curation/curate13_synthetic_lle_butanol_water`).
   When the temperature dependence of an NRTL pair matters (heat duties, H^E), the bubble
   temperatures leave it non-identifiable: add measured heats of mixing with

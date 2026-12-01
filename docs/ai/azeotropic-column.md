@@ -81,6 +81,8 @@ stage), same `responses`, plus `column.stagesUnstable`:
 type sweep;
 parameter { target units[0].operation.distillateRate; range ( 0.00050 0.00075 ); nPoints 11; }
 ```
+Two traps, both seen in a real run. (1) A `sweep`/`gridSweep` on `nStages` refuses every N whose declared `stageProfile` has another stage count (`carries 20 stages and this column declares nStages 15`): each N needs ITS OWN seed. `choupo-init0` writes none for a column and the default seed may not converge (§6); resample a solved profile to the new N yourself, outside the engine, and say so in `DESIGN.md`. (2) With BOTH product draws fixed, the product purity is a number of the OVERALL balance, identical (six figures) at every N: `x_B_<c>` is then no response, only the duty moves with N. Compute the balance limit (for the decanter column the water-layer draw has the minimum `F z_water / x_water,layer`) BEFORE proposing the grid, and keep the points inside it. A grid can also mix two kinds of solution (all stages ONE liquid at one N, a few stages in TWO liquids at another): read `stagesTwoLiquids` (published only when a stage splits; absent means none did) beside the duty.
+
 A point that fails or does not converge is a `nan` row, never skipped: show
 the whole table, holes included (a hole is information: the edge of the
 feasible region). The student chooses the point from the surface; you record
@@ -94,3 +96,7 @@ draw's sensitivity is the README of
 `tutorials/steady/distillation/column28_young_benzene_dehydration`: with the
 same stages and feed, a 7 % smaller draw nearly halved the boil-up ratio
 (7.95 to 4.23).
+
+## 6. Cold decanter: CMO seed, fullMESH answer
+
+A decanter column is often solved first with `model simultaneous` (CMO) and then with `fullMESH`; copy `converged/internalStates/<unit>` to `0/internalStates/<unit>` (the run prints `interior read from 0/ ...`) or just change the word. They are NOT the same physics: CMO has no stage energy balance, so a reflux returned at 25 C condenses nothing on stage 1; `fullMESH` does, the stage-1 liquid changes composition and can become unstable as ONE liquid. The run is then refused (`stage 1 liquid ... is unstable as ONE liquid ... tm = ...`) although the Newton converged, and the log's last lines can contradict (`NOT converged ... ||F|| = 3e-10` beside `Converged: NO`): read the refusal, not the residual. The way out is a DESIGN change the student must choose, never yours: heat the returned layer with `condenser { ... organic { returnT 333.15 K; } }` (the block is named after the layer that returns; its duty is the KPI `Q_refluxHeater_kW`, and in `utilityAllocation` it appears as `(unit T unknown)`, `allocated false`: no utility is assigned to it), or let stage 1 carry two liquids (`liquidPhases two;`). Grammar: `dict-syntax.md`, the decanter block.

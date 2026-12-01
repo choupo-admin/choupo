@@ -121,7 +121,7 @@ elsewhere: write `constant/parameters/NRTL/ethanol-water.dat` in the case (recor
 source) and declare it as a component overlay is declared when the catalogue holds a
 record of that name -- `variationOf ethanol-water; variationReason "...";` (a full
 record, read alone).  The entry stays `ethanol-water { }`; the run says the case-level
-file was read.  An undeclared homonym is refused (`records::checkLocalShadow`).
+file was read.  An undeclared homonym is refused (`records::checkLocalShadow`).  The case record is read ALONE and a record holds its `sets` itself, so a case that needs a second set (`lle`) beside a catalogue pair's set (`vle`) must carry BOTH in its own record: copy the catalogue's values from `data/standards/parameters/NRTL/<A>-<B>.dat` (the catalogue serves no values via `catalogue.md`), with a `provenance` that says `copy of <file>`, then add the new set.
 
 `source "<path>"` is RETIRED: a `source` equal to the file the cascade finds is
 announced once as redundant (an old case runs); any other is refused by name with the

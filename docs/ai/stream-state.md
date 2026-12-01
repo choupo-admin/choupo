@@ -353,8 +353,8 @@ that reads one gets its OWN seed written to `0/internalStates/…` — the guess
 would otherwise have made in silence, on disk where you can own it, never a
 better one chosen for you.  A unit that reads none gets no file.  And once a
 case declares an interior tree, it must be COMPLETE for the units that read one:
-declaring half of them refuses by name, because a snapshot that restores half a
-plant and re-invents the other half is not a restart.
+declaring half of them refuses by name (`MISSING 0/internalStates/<unit>`), because a snapshot that restores half a
+plant and re-invents the other half is not a restart.  So declaring ONE column's interior obliges you to declare every other column's.  The refusal names `bin/choupo-init0` as the remedy, but a column publishes no seed: init0 prints `reads an interior and publishes no seed` and writes nothing for it.  A column's seed is a file you copy from `converged/internalStates/` after a run (a run that never converged writes none), or remove the whole `0/internalStates/` tree.  (This corrects the sentence above for columns: init0 writes the interior only of units that publish a seed.)
 
 ## 8. Reading a sectored plant's stream table
 
