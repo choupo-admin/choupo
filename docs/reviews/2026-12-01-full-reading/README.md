@@ -1,4 +1,4 @@
-# Full reading before the 2612 cut (C585), 2026-12-01
+# Full reading before the 2612 cut (C595), 2026-12-01
 
 Asked by Vitor on 2026-12-01 ("a full reading of Choupo to make sure everything is impeccable,
 EduTools included").  Read-only: nine independent reviewers, each on a disjoint territory,
@@ -19,7 +19,7 @@ S2 = misleading, S3 = polish.  The S1 findings are rows FR-01..FR-17 of `../LEDG
 | I-landing-words.md | landing page, structure and words | 15 findings, S1-S3 | | |
 
 H and I led to the branch slice 43ab582776 + 265cfaec37 (first screen, way back from the app);
-the rest of H and I is C583.
+the rest of H and I is C593.
 
 ## What held
 
