@@ -1488,7 +1488,7 @@ export function ExploreWorkspace() {
         ) : (
           <>
             <LeftRail selected={selected} onAdd={addAndRead} onRemove={removeComp} caseComponents={caseList}
-              onEstimate={openEstimate} onInspect={openInspector} rail={catRail} title="CATALOGUE" setFirst={false} />
+              onEstimate={openEstimate} onInspect={openInspector} rail={catRail} title="CATALOGUE" setFirst={false} unlockLine={railLine} />
             <PanelResizeHandle panel={catRail} />
             {catRail.collapsed && <PanelReopenStrip panel={catRail} scent={`CATALOGUE · ${selected.length}`} />}
           </>

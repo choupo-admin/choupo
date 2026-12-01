@@ -31,7 +31,7 @@ A 1-D scan (`propertyScan1D`), a P-x-y from `tutorials/props/scan/pxy01_ethanol_
   properties ( P_bubble y_eqT_ethanol );
   output { file pxy.csv; } }
 ```
-(`vary { variable T; from 250 K; to 400 K; n 51; }` for a temperature scan.) A 2-D grid (`propertyScan2D`, a heat map), from `tutorials/props/scan/scan2d01_co2_compressibility`:
+(`variable T` scans temperature.) A 2-D grid (`propertyScan2D`), from `tutorials/props/scan/scan2d01_co2_compressibility`:
 ```
 { name Z_co2_TP; type propertyScan2D;
   varyX { variable T; from 280 K; to 420 K; n 15; }
@@ -53,11 +53,11 @@ Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulatio
 | phase split along T or P | `phaseSplitScan` | `thermo/phaseSplit01_freeze_water_ethanol` |
 | a flash at a spec pair (P,S) (P,H) (P,V/F) (T,V/F) | `flashSpec` | `thermo/flashSpec01_wet_steam_expansion` |
 | steam tables, IAPWS-95, a reference equation | `steamTables`, `referenceEoS` | `steam/steam01_if97_verification`, `thermo/refEoS01_iapws95_verification` |
-| minimum reflux, stages and feed stage of a declared product pair BEFORE a column (homogeneous binary or ternary, constant molar overflow; also the verdict "no reflux makes these products") | `minimumReflux` | `compare/minReflux01_benzene_toluene`, `compare/minReflux03_benzene_toluene_xylene` |
+| minimum reflux, stages and feed stage of a declared product pair BEFORE a column (homogeneous binary or ternary; also the verdict "no reflux makes these products") | `minimumReflux` | `compare/minReflux01_benzene_toluene`, `compare/minReflux03_benzene_toluene_xylene` |
 | LLE tie lines against measurement, extraction shortcut | `lleTieLines`, `extractionShortcut` | `compare/lle01_acetic_mibk_perry` |
 | VLE thermodynamic consistency; H surface identity | `vleConsistency`; `hConsistency` | `compare/compare_vle_etoh_water`; `thermoTest/h_surface_identity` |
 | mixing rules, exergy, solubility parameter, Hansen | `mixingRules`, `exergy`, `solubilityParameter`, `hansenMixture` | `molecular/mixrules01_natural_gas`, `molecular/exergy01_air_dead_state`, `molecular/solubility01_hildebrand_ladder`, `solvents/solvent01_synthetic_mixture` |
-| psychrometrics | `psychrometricChart` | `heat/psychro01_n2_water` |
+| psychrometrics (`state { T 30; RH 50; }` = one point's dew point) | `psychrometricChart` | `heat/psychro02_air_water` |
 | friction factor, Nusselt, Bell-Delaware | `frictionBench`, `heatTransferBench`, `bellDelawareBench` | `hydraulics/moody02_correlation_sweeps`, `heat/bellDelaware01_hewitt_example62` |
 | transport properties | `transportBench` | `transport/transport02_chapman_enskog` |
 | a rate law, a Thiele modulus, a reaction curve | `rateLawBench`, `thielePellet`, `reactionCurve`, `kinetics1D` | `kinetics/ammoniaRate01_dyson_simon`, `reactor/thiele01_sphere_first_order`, `compare/compare_kinetics_order` |

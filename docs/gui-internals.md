@@ -426,6 +426,16 @@ through the WASM adapter.
   (plotly-basic has no `scatterternary`) and draws either a scalar surface or a
   phase map + tie-lines.
 
+- **Walk-through fixes (C-explorer review).** The compound browser flags
+  components with no UNIFAC groups (`ComponentMeta.hasUnifac`); a gas+water set
+  links to the psychrometric tool (`?workspace=methods&tool=psychro&carrier=..`),
+  whose state-point inputs feed the op's optional `state { T; RH; }` block (the
+  readout is engine-computed; an older WASM bundle shows a placeholder);
+  the record panel closes on entering the surfaces; the measured-data lens has
+  a "Compare with measured data" button on T-x-y, P-x-y, y-x and gamma;
+  synthetic datasets start unchecked in the evidence lens; Help has "Open a
+  case or tutorial" (new tab).
+
 Engine side (the ops it drives) → `docs/developerGuide.tex` §"Property
 operations"; the theory of the diagrams → `docs/theoryGuide.tex` §"Ternary phase
 diagrams".

@@ -65,6 +65,14 @@ operations
         //  and even here it is an approximation rather than an identity.
         wetBulb          ( 10  20  30 );   // C
 
+        //  A STATE POINT read off the chart by the engine, not by eye: 30 C at
+        //  50 % relative humidity.  Hand check: Psat(30 C) = 4.246 kPa, so
+        //  Y = 0.622*2.123/(101.325-2.123) = 0.01331 and the dew point is the
+        //  temperature whose Psat is 2.123 kPa, 18.4 C (printed psychrometric
+        //  tables: 18.4 C).  Pinned so the Explorer's readout cannot drift
+        //  from the op that computes it.
+        state            { T 30; RH 50; }   // C, PERCENT
+
         output { file psychroChart.csv; }
     }
 );

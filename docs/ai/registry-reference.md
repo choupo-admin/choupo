@@ -1801,6 +1801,10 @@ relativeHumidity a<n> [%]
 wetBulb a<n> [degC]
 output o
 output.file* s
+state o
+state.T n [degC]
+state.RH n [%] >0 <=100
+state.Y n [kg/kg] >=0
 ```
 
 ### purePhaseDiagram

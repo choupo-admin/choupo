@@ -1289,6 +1289,7 @@ Psychrometric chart for ANY carrier + condensable pair, generated from the packa
 | `relativeHumidity` |   | array[number] | % | Which constant-RH curves to draw, in PERCENT (20 means 20 % relative humidity; the engine divides by 100).  Default 10 20 ... 90.  A frac… |
 | `wetBulb` |   | array[number] | degC | Which adiabatic-saturation / wet-bulb temperature lines to draw, in degrees Celsius.  Decimals are kept (20.1 and 20.9 are two curves). |
 | `output` |   | object | — | `{ file <name>.csv; }` — where the per-row results are written, relative to the case directory. |
+| `state` |   | object | — | Optional `{ T <degC>; RH <percent>; }` (or `Y` in place of `RH`).  Adds the diagnostics state_Y, state_dewPoint_C, state_wetBulb_C, state… |
 
 ## `pump`  (pump operation)
 

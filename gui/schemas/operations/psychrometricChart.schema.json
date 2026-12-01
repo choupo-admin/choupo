@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/psychrometricChart.schema.json",
   "title": "psychrometricChart operation",
-  "x-choupo": {"discipline": "Thermodynamics", "activity": "scan", "package": true},
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "scan",
+    "package": true
+  },
   "description": "Psychrometric chart for ANY carrier + condensable pair, generated from the package's own models rather than copied from a handbook: saturation line, constant-relative-humidity curves and wet-bulb lines over a declared temperature span. Carrier and condensable are NOT interchangeable — only the condensable needs a vapour-pressure model, and the op refuses by name when it has none. Air-water is one instance, not the definition; the reference case runs N2-water.",
   "type": "object",
   "properties": {
@@ -81,6 +85,31 @@
       "required": [
         "file"
       ]
+    },
+    "state": {
+      "type": "object",
+      "title": "State point",
+      "description": "Optional `{ T <degC>; RH <percent>; }` (or `Y` in place of `RH`).  Adds the diagnostics state_Y, state_dewPoint_C, state_wetBulb_C, state_adiabaticSat_C and state_enthalpy_kJperKgDry and a `state` row in the chart table; absent, the chart is unchanged.",
+      "properties": {
+        "T": {
+          "type": "number",
+          "title": "Dry-bulb temperature",
+          "unit": "degC"
+        },
+        "RH": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Relative humidity",
+          "unit": "%"
+        },
+        "Y": {
+          "type": "number",
+          "minimum": 0,
+          "title": "Humidity ratio",
+          "unit": "kg/kg"
+        }
+      }
     }
   },
   "required": [
