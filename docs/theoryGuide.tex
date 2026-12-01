@@ -525,6 +525,11 @@ functor}.  The driver:
   \item ends with a final replay at the converged design point.
 \end{itemize}
 
+\noindent The tear Newton's effort per point is bounded by a count, never a clock:
+after \code{recycleTrialFailureBudget} (default 40) trial iterates on which a unit
+failed it stops and the sweep row's \code{reason} is \code{budget\_exhausted}.  A
+\code{sweep} also draws itself (one figure per response against the knob, a cross on
+each failed point) from its published table \code{points}.
 \noindent A \code{sweep} or \code{gridSweep} writes each CSV row as soon
 as its point is computed, so a killed run keeps the rows done.  Every row ends
 with two columns appended after the existing ones, \code{status}

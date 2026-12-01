@@ -100,6 +100,16 @@ identical to 6 figures along a knob that moves another response (e.g. a purity f
 balance, not by stages).  The run ends with a summary: points converged/failed, the
 contiguous failed holes, and any knob no response changed along.
 
+A point that cannot converge is bounded by a COUNT, never a clock: Newton on the
+tears stops after `recycleTrialFailureBudget` (default 40) trial iterates on
+which a unit failed, and the row's `reason` is `budget_exhausted`.  The sweep
+also draws itself: one figure per response against the knob (a cross marks each
+failed point), or the case's own `views` in `system/postDict`, which name
+`op sweep; table points;` (columns `knob`, each response, `<response>_failed`).
+A recorded witness of why a hole is a hole (the IPA/DIPE grid, E44): the holes
+are not a continuation problem the driver can mend here; each carries its
+refusal class in `reason`.
+
 ## 2. `type designSpec;` — meet N specs with N knobs
 
 Canonical cases: `tutorials/steady/rotating/compressor02_designspec_pout`

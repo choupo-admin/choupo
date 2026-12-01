@@ -4080,17 +4080,41 @@ int Flowsheet::solve(const DictPtr& dict,
                       << " tear stream(s), " << x0.size() << " variables):\n"
                       << "   it    |r|2 (relative)  alpha\n"
                          "  ----  -----------  -----\n";
+            //  E43 (C585): a BOUNDED effort.  A trial iterate on which a unit
+            //  fails is counted; past the budget the solve stops, by name, so
+            //  one hopeless point cannot occupy a sweep for minutes.  A count,
+            //  never a clock: the same point stops at the same trial on any
+            //  machine.  Key `recycleTrialFailureBudget` (default 40).
+            const std::size_t trialFailureBudget = static_cast<std::size_t>(
+                recScalar("recycleTrialFailureBudget", 40));
+            std::size_t trialFailures = 0;
+            std::string lastTrialCause;
+            auto budgetStop = [&]() {
+                if (trialFailures > trialFailureBudget)
+                    throw std::runtime_error(
+                        "budget_exhausted: the recycle Newton met "
+                        + std::to_string(trialFailures) + " trial tear iterates on which a"
+                        " unit failed (budget " + std::to_string(trialFailureBudget)
+                        + ", key recycleTrialFailureBudget); last cause: " + lastTrialCause);
+            };
             auto residual = [&](const sVector& x) -> sVector {
                 unpackFlow(x, /*announce=*/false, /*trial=*/true);
                 //  A unit that throws on a TRIAL iterate is an infeasible
                 //  trial: the Newton shortens the step.  Nothing is swallowed
                 //  -- the reason travels in the exception and the final,
                 //  accepted sweep below still raises its own error visibly.
+                //  Past the budget no unit is run: every further trial is
+                //  refused at once (cheap), the Newton ends, and the stop is
+                //  reported below by name.
+                if (trialFailures > trialFailureBudget)
+                    throw InfeasibleTrial("recycle trial-failure budget spent");
                 try { sweep(/*quiet=*/true); }
-                catch (const InfeasibleTrial&) { throw; }
+                catch (const InfeasibleTrial& e)
+                { ++trialFailures; lastTrialCause = e.what(); throw; }
                 catch (const std::exception& e)
                 {
                     rethrowHardRefusal();   // C398 TG-01: a hard refusal is never a number
+                    ++trialFailures; lastTrialCause = e.what();
                     throw InfeasibleTrial(std::string("a unit failed on a"
                         " trial tear iterate: ") + e.what());
                 }
@@ -4202,6 +4226,7 @@ int Flowsheet::solve(const DictPtr& dict,
             try { res = solver::newtonND(residual, x0, ndo); }
             catch (const InfeasibleTrial& e)
             {
+                budgetStop();
                 //  The seed (or every probe around it) is infeasible: refuse
                 //  by name.  An ACCEPTED pass from the seed names a negative
                 //  pressure in full when that is the reason.
@@ -4212,6 +4237,7 @@ int Flowsheet::solve(const DictPtr& dict,
                                 " the seed tear has no feasible neighbourhood: ")
                     + e.what());
             }
+            budgetStop();
             unpackFlow(res.x, /*announce=*/true);   // accepted solution: clips here are real
             std::cout << "  ----  -----------\n";
             if (res.converged)

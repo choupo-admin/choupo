@@ -848,7 +848,13 @@ try
     std::unique_ptr<views::Reader> viewReader;
     std::vector<views::calibration::Request> calibrationRequests;   // C541
     std::vector<views::ternary::Request> ternaryRequests;           // C542
-    if (postDict && (postDict->found("views") || postDict->found("references")
+    //  E42 (C585): a `sweep` driver draws its OWN table (`op sweep; table
+    //  points;`, SweepDriver.cpp), so `views` and `references` are read there.
+    const bool sweepReadsViews = outerDict && postDict
+        && outerDict->lookupWordOrDefault("type", "") == "sweep"
+        && !postDict->found("calibration") && !postDict->found("ternary");
+    if (postDict && !sweepReadsViews
+        && (postDict->found("views") || postDict->found("references")
                      || postDict->found("calibration") || postDict->found("ternary")))
     {
         if (fs::exists("system/outerDict"))

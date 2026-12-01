@@ -31,9 +31,13 @@ License
 #include "result/ResultEmitter.H"
 #include "postProcessing/PostProcessor.H"
 #include "streams/StreamOverrides.H"
+#include "postProcessing/views/Views.H"
 
 #include "thermo/RecordResolver.H"
 #include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <memory>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -42,6 +46,72 @@ License
 #include <stdexcept>
 
 namespace Choupo {
+
+
+namespace {
+
+//  E42 (C585): the sweep's figures.  The run publishes ONE table, `points`
+//  (the knob, each response with nan where the point failed, and per response
+//  a `<r>_failed` column that sits at the lowest converged value where the
+//  point failed, nan elsewhere, so a failed point is MARKED on the curve and
+//  not merely missing).  A view names it `op sweep; table points;`.
+std::string wordOf(std::string s)
+{
+    for (char& c : s)
+        if (!(std::isalnum(static_cast<unsigned char>(c)) || c == '_')) c = '_';
+    return s;
+}
+
+views::Publication sweepPublication(const std::vector<std::string>& responses,
+                                    const std::vector<scalar>&      grid,
+                                    const std::vector<bool>&        ok,
+                                    const std::vector<std::vector<scalar>>& vals,
+                                    const std::string&              knob,
+                                    bool                            withDefaults)
+{
+    const scalar nan = std::numeric_limits<scalar>::quiet_NaN();
+    views::Publication pub;
+    pub.name = "sweep";
+    pub.type = "sweep";
+    PublishedTable t;
+    t.name = "points";
+    t.description = "one row per sweep point, in the order run";
+    t.columns.push_back({"knob", "-"});
+    for (const auto& r : responses) t.columns.push_back({r, "-"});
+    for (const auto& r : responses) t.columns.push_back({r + "_failed", "-"});
+    std::vector<scalar> floorOf(responses.size(), nan);
+    for (std::size_t i = 0; i < responses.size(); ++i)
+        for (std::size_t k = 0; k < grid.size(); ++k)
+            if (ok[k] && i < vals[k].size() && std::isfinite(vals[k][i])
+                && !(floorOf[i] <= vals[k][i]))
+                floorOf[i] = vals[k][i];
+    for (std::size_t k = 0; k < grid.size(); ++k)
+    {
+        std::vector<scalar> row{grid[k]};
+        for (std::size_t i = 0; i < responses.size(); ++i)
+            row.push_back(ok[k] && i < vals[k].size() ? vals[k][i] : nan);
+        for (std::size_t i = 0; i < responses.size(); ++i)
+            row.push_back(ok[k] ? nan : floorOf[i]);
+        t.rows.push_back(row);
+    }
+    pub.tables.push_back(t);
+    if (withDefaults)
+        for (const auto& r : responses)
+        {
+            const std::string w = wordOf(r);
+            pub.defaultViews +=
+                "{ name " + w + "; type series; op sweep; table points; title \""
+                + r + " against " + knob + " (a cross marks a point that failed)\";"
+                " xAxis { label \"" + knob + "\"; } yAxis { label \"" + r + "\"; } series ("
+                " { name value; label \"" + r + "\"; op sweep; table points; x knob; y " + r
+                + "; style lines; }"
+                " { name failed; label \"failed point\"; op sweep; table points; x knob; y "
+                + r + "_failed; style markers; } ); }\n";
+        }
+    return pub;
+}
+
+} // namespace
 
 SweepDriver::SweepDriver(const DictPtr& dict)
 {
@@ -325,6 +395,35 @@ int SweepDriver::run()
         std::cout << "  Feasibility map: " << nFeasible << " feasible / "
                   << nInfeasible << " infeasible of " << nPoints_
                   << " points (ALL rows in the CSV -- nothing filtered).\n\n";
+
+    //  E42: the sweep's figures (a default per response, or the case's own
+    //  `views` in postDict, which name `op sweep; table points;`).
+    if (haveRep)
+    {
+        try
+        {
+            const bool declared = postDict_ && (postDict_->found("views")
+                                                || postDict_->found("references"));
+            views::clearStale();
+            std::unique_ptr<views::Reader> rd;
+            if (declared)
+                rd = std::make_unique<views::Reader>(
+                    postDict_, std::vector<std::string>{"sweep"}, "postDict");
+            else
+            {
+                auto empty = Dictionary::fromString("views ( );", "sweep views");
+                rd = std::make_unique<views::Reader>(
+                    empty, std::vector<std::string>{"sweep"}, "postDict");
+            }
+            representative.postProcessingBlock = rd->evaluate(
+                {sweepPublication(responses_, grid_, okRow, valRow, targetPath_, !declared)},
+                1);
+        }
+        catch (const std::exception& e)
+        {
+            std::cerr << "[sweep] the figures were not drawn: " << e.what() << "\n";
+        }
+    }
 
     // Emit the representative point's structured result so downstream
     // consumers (the GUI) have a stream table to draw the flowsheet with.
