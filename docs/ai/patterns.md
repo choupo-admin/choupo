@@ -205,6 +205,22 @@ Block kinds: `T_bubble` (sigma in K; `P` when the dataset has no pressure), `LLE
 (`excessEnthalpy {}`), `ternaryLLE`.  No op-level `evidence`/`dataset` beside the blocks; fit only; least
 squares only.  The run prints per-block rows/AAD/max and per-pair parameters with the correlation matrix.
 Witness `tutorials/props/curation/curate16_synthetic_composite_fit`.
+A composite fit SHOWS ITSELF (Theory Guide sec:fit-shows-itself): per block it publishes the measured points beside
+the model and the fitted curve (`bubble<b>` + `bubbleCurve<b>`, `binodal<b>` + `binodalCurve<b>`, `tieLines<b>` with
+the partition ratio D + `tieMeasured<b>` / `tieModel<b>`), every scaled residual (`residuals`) and `blocks`; the
+default views draw them, no `views` needed.  `judgeOnly true;` is read on EVERY block kind.  Op-level
+`acceptance { maxAAD 0.1 percent; maxLLE 0.005; maxLnD 0.15; origin "..."; }` (also `maxHE`, `maxLnA`) gives the
+verdict per block and overall: `validated`/`notValidated` (a judged block carries a band), `fitConsistent`/
+`notFitConsistent` (fitted blocks only), `noCriterion`.  `output { proposal auto; }` writes the freed pairs with the
+verdict.  A start that splits no tie line of a fitted `LLE` block is SCANNED for and announced (sec:fit-lle-start):
+write the honest start, never a guessed one.
+THE STUDENT JUDGES (Vitor 2026-12-01): show the figures and the deviations and ask whether the fit is good enough
+for what the model will be used for; the verdict says whether a declared band was met, never "good model".  A
+properties case is a NOTEBOOK: several fits, scans and tests in ONE `operations ( ... )` list over one copy of
+`constant/experiments/` (example `tutorials/props/compare/`), never one case per fit.  `maxLLE` is a mole fraction
+(mean absolute deviation of tie-line compositions); `maxAAD 0.005 absolute` is not grammar.  If the run says
+`NOT DETERMINED: no row of the objective moves with <pair>.<key>`, a freed parameter is read by no FITTED block:
+hold it, or add a fitted block for its pair.
 
 **Ternary tie lines held by the engine's own flash — block `kind tieLine` (composite only).**  The `ternaryLLE`
 rows are iso-activity at the measured compositions and do not say where the model's own tie line lies; with

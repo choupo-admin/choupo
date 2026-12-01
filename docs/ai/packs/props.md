@@ -67,6 +67,14 @@ Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulatio
 | pore transport in a membrane, a shortlist | `poreTransport`, `membraneShortlist` | `membrane/dspmde01_water_treatment_salts`, `membrane/shortlist01_class_to_modules` |
 | reconcile measured plant data | `dataReconciliation` | `reconciliation/reconcile01_recycle_loop` |
 
+A CURVE FOR A VIEW IS A PUBLISHED TABLE, never a file read back. `phaseSplitScan` publishes table `scan`
+(the swept variable, `nPhases`, each phase amount, `x_<phase>_<component>`); `lleTieLines` publishes table
+`tieLines` (mass AND mole fractions of solute, carrier and extractant in raffinate and extract, and the solute's
+partition ratio `D_mass`, `D_mole`); a view names them (`op <name>; table scan; x T; y x_L1_water;`). Do not
+write an operation's CSV under `constant/reference/` to read it as a reference: references load BEFORE the
+operations run, so the figure would show the previous run. A `fitParameters` draws its own points and curves
+(pack `properties`, section 3).
+
 ## 4. Steam and other fixed laws
 
 ```
