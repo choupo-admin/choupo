@@ -513,6 +513,8 @@ classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` 
 
 ## 11. Theme (C579)
 
+**The public site is FIXED** (Vitor, 12-01): Prussian Blue, light, with its fixed dark bands; there is no selector and no `choupo-theme` read or write on the site.  `site/themeHead.html` (the one stamped snippet) sets `data-palette="prussian-blue" data-mode="light"` and the browser-chrome colour from the generated `--theme-color`.  Only the simulator app lets the user change colours (below).  The palette swatches in the app are drawn from each palette's DARK background, panel and accent in both modes, with a border token and a ring on the selected one.
+
 ONE home for colour data: `gui/src/theme/tokens.json` (six palettes x light/dark,
 shared semantic, phase, plot and diagram inks).  `bin/curate/gen_theme.py`
 generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css`

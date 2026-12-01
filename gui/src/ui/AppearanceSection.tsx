@@ -66,14 +66,18 @@ export function AppearanceSection() {
         <Text size="xs" c="dimmed" mb={4}>Palette: {PALETTES.find((p) => p.id === st.palette)?.name}</Text>
         <Group gap={6}>
           {PALETTES.map((p) => {
-            const t = paletteTokens(p.id, resolveMode(st.mode));
+            // The swatch is the palette's signature in BOTH modes: its dark background, panel and accent
+            // (the light backgrounds are near-white and read as empty circles).
+            const t = paletteTokens(p.id, "dark");
+            const tc = paletteTokens(st.palette, resolveMode(st.mode));
+            const on = st.palette === p.id;
             return (
               <Tooltip key={p.id} label={p.name} withArrow>
                 <ColorSwatch
-                  component="button" type="button" size={28} color={t.bg}
+                  component="button" type="button" size={28} color={t.accent}
                   aria-label={`${p.name} palette`} title={p.name} aria-pressed={st.palette === p.id}
                   onClick={() => pick(p.id)}
-                  style={{ cursor: "pointer", border: `2px solid ${st.palette === p.id ? t.accent : "transparent"}`, backgroundImage: `linear-gradient(135deg, ${t.bg} 0 34%, ${t.panel} 34% 62%, ${t.accent} 62% 100%)` }}
+                  style={{ cursor: "pointer", border: `2px solid ${on ? tc.accent : tc.border}`, outline: on ? `2px solid ${tc.accent}` : "none", outlineOffset: 2 }}
                 />
               </Tooltip>
             );
