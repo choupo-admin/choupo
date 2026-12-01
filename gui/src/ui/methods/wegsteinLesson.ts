@@ -177,19 +177,19 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "The wegstein branch packs the total flow, every mole "
           + "fraction, the temperature and the pressure — per torn stream "
-          + "(src/unitOperations/flowsheet/Flowsheet.cpp:1990-2023; the "
-          + "pressure, in bar, at Flowsheet.cpp:2004).",
+          + "(src/unitOperations/flowsheet/Flowsheet.cpp:1996-2029; the "
+          + "pressure, in bar, at Flowsheet.cpp:2010).",
         eq: String.raw`x = ( F,\ z_1,\ z_2,\ \ldots,\ z_{N_c},\ T,\ P )`},
       { step: "That is one number more than the stream has independent "
           + "content, because the fractions must sum to one. The redundant "
           + "direction is harmless but real, and the unpack step "
           + "renormalises the fractions back onto the simplex every "
-          + "iteration (Flowsheet.cpp:2058).",
+          + "iteration (Flowsheet.cpp:2064).",
         eq: String.raw`z_1 + z_2 + \ldots + z_{N_c} = 1`},
       { step: "The newton branch avoids the redundancy by tearing on "
           + "component molar flows instead, which are mutually independent, "
           + "followed by the temperature and the pressure "
-          + "(Flowsheet.cpp:3992-4001, the pressure, in pascals, at Flowsheet.cpp:3999). "
+          + "(Flowsheet.cpp:4003-4012, the pressure, in pascals, at Flowsheet.cpp:4010). "
           + "The total and the fractions are recovered afterwards.",
         eq: String.raw`x = ( F_1,\ \ldots,\ F_{N_c},\ T,\ P ), \qquad F_i = F z_i`},
     ],
@@ -370,7 +370,7 @@ x_{i,\mathrm{next}} &= q_i x_i + (1 - q_i) g_i(x) \qquad \text{one } i \text{ at
       + "that claim rather than take it: every coefficient in the table "
       + "stays put to the last digit. Choupo itself packs the Wegstein tear "
       + "in fixed units always — kmol/s and K, and the pressure in bar "
-      + "rather than pascals (Flowsheet.cpp:2000-2005), which matters to the "
+      + "rather than pascals (Flowsheet.cpp:2006-2011), which matters to the "
       + "stopping test of step 8 and not to the step; the re-expression is a "
       + "question about the method, not a switch the engine has.",
   },
@@ -435,7 +435,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       + "of them and they are not the same number. The Wegstein class "
       + "defaults to [-5, 0] (src/solver/Wegstein.H:74-75); the recycle loop "
       + "constructs it with [-1, 0] "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3735-3736). A Choupo "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3746-3747). A Choupo "
       + "recycle that declares nothing therefore runs at the gentler clamp. "
       + "A cut is never silent: the run counts the secants formed and the ones "
       + "cut to q_min or q_max, per tear, and prints \"q clamped to [q_min, "
@@ -499,8 +499,8 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       + "declared tolerance — a flow in kmol/s, a handful of mole fractions, "
       + "a temperature in kelvin and a pressure in bar, added in quadrature "
       + "with no scaling (src/unitOperations/flowsheet/Flowsheet.cpp:3639, "
-      + "the norm at Flowsheet.cpp:2094-2103; the pressure is carried in bar "
-      + "for exactly this reason, Flowsheet.cpp:1999-2004, since in pascals "
+      + "the norm at Flowsheet.cpp:2100-2109; the pressure is carried in bar "
+      + "for exactly this reason, Flowsheet.cpp:2005-2010, since in pascals "
       + "it would swamp everything else). A temperature near 360 dominates a "
       + "flow near 1e-4 by "
       + "six orders of magnitude, so a run can satisfy that test with the "
@@ -514,17 +514,17 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
           + "divides each residual by a characteristic scale — the tear's "
           + "own total flow for a flow entry, the temperature itself for the "
           + "temperature entry, the pressure itself for the pressure entry "
-          + "(Flowsheet.cpp:4056-4075, applied at Flowsheet.cpp:4098).",
+          + "(Flowsheet.cpp:4067-4086, applied at Flowsheet.cpp:4133).",
         eq: String.raw`r_i = \frac{g_i(x) - x_i}{\mathrm{scale}_i}`},
       { step: "The engine's own comment on that scaling names what its "
           + "absence costs, in those words: the latent under-convergence the "
-          + "old Wegstein default also had (Flowsheet.cpp:4058-4059)." },
+          + "old Wegstein default also had (Flowsheet.cpp:4069-4070)." },
       { step: "And for the convergence plot the engine publishes neither "
           + "norm. It computes two physical residuals instead — the recycle "
           + "mass imbalance and the recycle energy imbalance, each divided "
           + "by what enters the plant — because the solver's own figure "
           + "mixes flows and temperatures into one dimensionless number "
-          + "(Flowsheet.cpp:2110-2115). Those two are the curves you see "
+          + "(Flowsheet.cpp:2116-2121). Those two are the curves you see "
           + "below." },
     ],
     formula: String.raw`\begin{aligned}
@@ -606,16 +606,16 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     title: "The tear carries a flow, a composition, a temperature and a "
       + "pressure — and not the phase split",
     body: "The pack and unpack move exactly those four things "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:1990-2023 and "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:2032-2094). The pressure "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:1996-2029 and "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:2038-2100). The pressure "
       + "has been a tear variable since DEV.md 4c C186 (5) — the engine's "
-      + "comment at Flowsheet.cpp:1999 says so in capitals — because a loop "
+      + "comment at Flowsheet.cpp:2005 says so in capitals — because a loop "
       + "whose units lower the pressure has no steady state unless the "
       + "pressure that comes back is the one handed in. The phase split is "
       + "not torn: the vapour fraction sitting on the torn stream is whatever "
       + "the previous sweep left there — the engine says so in its own words "
       + "on the Newton side, calling it the phase proxy "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:4181-4182). So the state "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:4216-4217). So the state "
       + "handed to the first consumer of a tear is an assumption about four "
       + "quantities carrying a fifth along for the ride, and only at "
       + "convergence, when the assumption and its image agree, is it a state "

@@ -108,7 +108,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "laboratory's, and its held-out error would look smaller than it is. "
       + "The held-out error is reported in kelvin and as a percentage of the "
       + "measured temperature, the quantity the band is written in "
-      + "(src/propertyOps/FitParameters.cpp:1548).",
+      + "(src/propertyOps/FitParameters.cpp:1550).",
     formula: String.raw`\mathrm{AAD}_{\mathrm{K}}=\frac{1}{N}\sum_{k=1}^{N}\left|T_{\mathrm{calc},k}-T_{\mathrm{meas},k}\right|,\qquad \mathrm{AAD}_{\%}=\frac{100}{N}\sum_{k=1}^{N}\frac{\left|T_{\mathrm{calc},k}-T_{\mathrm{meas},k}\right|}{T_{\mathrm{meas},k}}`,
     where: [
       { sym: "\\mathrm{AAD}_{\\mathrm{K}}", means: "the mean absolute deviation over the held-out points, in kelvin", unit: "K" },
@@ -271,7 +271,7 @@ export const SD_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 386, contains: "the ONE independence" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 590, contains: "ANNOUNCED, never adjudicated" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 1548, contains: "std::fabs(rV[k]) / tVal[k]" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 1550, contains: "std::fabs(rV[k]) / tVal[k]" },
   { file: "src/propertyOps/CurationDossier.cpp", line: 74, contains: "aadPct <= part.acceptanceMaxAADPct()" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 466, contains: "agreement with measured data" },
   { file: "data/standards/parameters/NRTL/methanol-water.dat", line: 100, contains: "validity" },
