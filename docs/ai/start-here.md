@@ -18,7 +18,7 @@ and ask the student to paste it; do not work from memory of Choupo.
 
 ### 2. Come back and ask
 
-Say in three or four lines what Choupo is and what the two of you can do with
+Talk in the student's language.  Say in three or four lines what Choupo is and what the two of you can do with
 it, then ask: **"What do you want to simulate?"**  Write no file yet.  From the
 answer find out, asking ONE question at a time and only for what is missing:
 
