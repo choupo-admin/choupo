@@ -341,3 +341,39 @@
   --blue: #2a6384;
   --theme-color: #597247;
 }
+[data-palette="original-choupo"][data-mode="auto"] {
+  --ink: #17201d;
+  --paper: #f4f5f1;
+  --white: #ffffff;
+  --line: #cfd7d2;
+  --muted: #5d6b66;
+  --tint: #eef8f5;
+  --panel: #ebefee;
+  --teal-ink: #0c5b52;
+  --on-teal: #ffffff;
+  --warn: #6b5f3c;
+  --yellow: #a87b00;
+  --coral: #b4412b;
+  --blue: #2a6384;
+  --_noteInk: yellow, coral and blue stay the contrast-checked values: main's fail the 3:1 / 4.5:1 bar on paper;
+  --theme-color: #0d776c;
+  --theme-color-dark: #101614;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette="original-choupo"][data-mode="auto"] {
+    --ink: #D2DDD8;
+    --paper: #101614;
+    --white: #282d2c;
+    --line: #3b423f;
+    --muted: #98a19d;
+    --tint: #112f2b;
+    --panel: #1B2421;
+    --teal-ink: #16C7B5;
+    --on-teal: #0b0f0e;
+    --warn: #ffb74d;
+    --yellow: #e2b84d;
+    --coral: #e8806c;
+    --blue: #5aa0c7;
+    color-scheme: dark;
+  }
+}

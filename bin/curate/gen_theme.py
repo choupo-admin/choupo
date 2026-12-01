@@ -301,6 +301,15 @@ def emit_site(t, P):
             md["theme-color"] = site_theme_color(p, m)
             s += '[data-palette="%s"][data-mode="%s"] {\n%s%s}\n' % (
                 p["id"], m, decl(md), "  color-scheme: dark;\n" if m == "dark" else "")
+    # The public site honours the system: data-mode="auto" is the light roles, and the dark roles
+    # (page surfaces only; the bands are identical in both modes) under prefers-color-scheme: dark.
+    lt, dk = site_mode(t, d, "light"), site_mode(t, d, "dark")
+    lt["theme-color"], lt["theme-color-dark"] = site_theme_color(d, "light"), site_theme_color(d, "dark")
+    dk = dict(dk)
+    sel = '[data-palette="%s"][data-mode="auto"]' % d["id"]
+    s += "%s {\n%s}\n" % (sel, decl(lt))
+    s += "@media (prefers-color-scheme: dark) {\n  %s {\n%s    color-scheme: dark;\n  }\n}\n" % (
+        sel, decl(dk).replace("  --", "    --"))
     return s
 
 
