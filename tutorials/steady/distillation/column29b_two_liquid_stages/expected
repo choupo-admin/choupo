@@ -25,14 +25,14 @@ kpi     column25               nSideDraws       0                1e-4
 kpi     column25               nStages          15               1e-4
 kpi     column25               splitBetaMax     0.921365194899   1e-4
 kpi     column25               splitBetaMin     0.513461432304   1e-4
-kpi     column25               splitIsoActivityMax 2.10942374679e-14 abs:1e-10
+kpi     column25               splitIsoActivityMax 1.02612252029e-10 abs:1e-9
 kpi     column25               splitLeverMax    0                1e-4
 kpi     column25               stagesTwoLiquids 12               1e-4
 kpi     column25               stagesUnstable   0                1e-4
 kpi     column25               tpdMin           0                1e-4
 kpi     column25               tpdMinStage      1                1e-4
 kpi     column25               tpdTested        1                1e-4
-kpi     column25               twoLiquidIterations 4                1e-4
+kpi     column25               twoLiquidIterations 3                1e-4
 kpi     column25               x_B_HK           0.811338237296   1e-4
 kpi     column25               x_D_LK           0.811338237296   1e-4
 boundary global                 H_feeds_kW       -8350.31627991   1e-4

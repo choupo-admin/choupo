@@ -54,6 +54,16 @@ License
   effective K, K_eff,i = y_i / x_i with y_i = K_i(x^I) x^I_i, lets every
   balance written as `K x` price it with no further change.
 
+  WHICH LIQUID IS EXPLICIT is the caller's choice, stage by stage: `splitRows`
+  takes "the explicit liquid and its lever fraction" and returns the other
+  from the lever rule, whatever their labels.  The lever rule divides by the
+  fraction of the liquid it DERIVES, so the column makes the MINORITY liquid
+  of each stage the explicit one (C566: with 0.7 % of liquid I on a tray and
+  liquid II explicit, the trace liquid was a difference amplified 146 times
+  and the Newton stalled on refused trials).  A polished split is started at
+  its polished lever fraction, never at `betaOfPair` (a guard for raw seed
+  pairs, held inside (0.02, 0.98)).
+
   Every stage of a column that carries `liquidPhases two;` is PADDED to the
   same block (n + n unknowns) so the block-tridiagonal structure stays
   uniform.  A stage that does not split carries IDENTITY rows

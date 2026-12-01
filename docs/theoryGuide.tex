@@ -38292,8 +38292,11 @@ A stage whose liquid sits inside a miscibility gap carries two liquids.  Under
 fullMESH}, non-reactive; a decanter condenser may be declared, see below) the column solves its one-liquid profile
 first, runs the Michelsen tangent-plane test on every stage (the stage-stability
 check's own search), and puts the stages with $t_m<-10^{-6}$ in the \emph{split
-set}.  The set is fixed during the solve; updating it with hysteresis is a later
-slice.  Every stage block is padded to the same size so the block-tridiagonal
+set}.  The set is fixed during one Newton and updated between Newtons: the
+profile the Newton returned (converged or not) is tested again, and when the set
+it gives differs (the second liquid of a split stage runs down and may take the
+stage below out of the one-liquid region) the column is seeded and solved again
+on the new set, at most twenty rounds, each announced.  Every stage block is padded to the same size so the block-tridiagonal
 structure stays uniform.
 
 \paragraph{Equations as implemented.}  A split stage carries, beside its overall
@@ -38304,6 +38307,12 @@ The $n$ rows are the equal-activity law
 \begin{equation}
   \ln\!\left(\gamma_i^{I}x_i^{I}\right)-\ln\!\left(\gamma_i^{II}x_i^{II}\right)=0,\qquad i=1\ldots n .
 \end{equation}
+The lever rule divides by the fraction of the liquid it derives, so a stage whose liquid~I is the
+minority liquid at its seed ($\beta>0.5$) carries $x^{I}$ and $1-\beta$ as its explicit unknowns
+and takes liquid~II from the lever rule instead: the derived liquid is always the majority one
+(a top tray with $0.7\,\%$ of aqueous liquid would otherwise derive it from a difference amplified
+$1/(1-\beta)\approx 146$ times, and its Newton stalls on refused trials).  The labels and the
+published $\beta$ are unchanged, and the Newton starts at the polished lever fraction.
 Liquid~I is the one of lower mean molar mass ($\sum_i x_i M_i$; the aqueous layer of a water--organic pair), so the label does not depend on the order the case lists its components.  A stage outside the set
 carries the identity rows $x^{II}_i-x_i=0$ and $\beta=0$.  The vapour of a split
 stage is $y_i=K_i(x^{I})x^{I}_i$ (equal activities make it the vapour of liquid~II
