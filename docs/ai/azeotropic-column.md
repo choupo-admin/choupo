@@ -88,7 +88,12 @@ of percent), one liquid per stage (not tested), a distillate trace changes the
 answer. `feasible 0` ("infeasible at every reflux of the scan") is a finding
 about the PRODUCTS (a distillation boundary, or a trace the other section
 cannot reach): show it to the student and go back to §1; never repair it by
-changing a product silently. `marchesNotEnded` above 0 means some profile was
+changing a product silently. The verdict belongs to the MODEL: acetone + water on UNIFAC
+(an estimate; no fitted pair is shipped) has a minimum-boiling azeotrope near x_acetone 0.978
+(0.044 K under pure acetone, `tutorials/props/compare/acetone04_acetone_water_vle`), so a
+distillate of 98 mol % or more is infeasible there and 97-97.7 % gives r_min 4.6-5.9, while the
+literature describes a tangent pinch (no azeotrope) at 1 atm; the answer near pure acetone is
+decided in the fourth decimal of y - x, say so. `marchesNotEnded` above 0 means some profile was
 cut by `maxStages` before its pinch: raise `maxStages` before trusting an
 "infeasible" there. Example: `tutorials/props/compare/minReflux03_benzene_toluene_xylene`.
 

@@ -126,7 +126,7 @@ struct Stage
     scalar  T = 0.0;
 };
 
-enum class End { pinch, maxStages, notConverged };
+enum class End { pinch, maxStages, notConverged, crossed };
 
 struct Profile
 {
@@ -189,7 +189,11 @@ struct Result
 scalar reboilRatio(const Spec& spec, scalar r);
 
 //  Both marches and their crossing at one reflux ratio.
-Evaluation evaluate(const Equilibrium& eq, const Spec& spec, scalar r, const Options& opt);
+//  `testOnly`: a binary's rectifying march stops where it has crossed the far
+//  end of the stripping profile (feasible; fewer stages beside a tangent pinch).
+//  The design and the reported profiles use testOnly = false.
+Evaluation evaluate(const Equilibrium& eq, const Spec& spec, scalar r, const Options& opt,
+                    bool testOnly = false);
 
 //  Scan, bisection, and the design at r = refluxFactor * r_min, or at the
 //  declared `refluxRatio` when it is not negative.
