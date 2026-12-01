@@ -195,6 +195,14 @@ const ActivityModel* rowsActivity(const ThermoPackage& column, const Spec& spec)
 int checkDistillate(const std::string& unit, const ThermoPackage& column, const Spec& spec,
                     scalar P_bar, scalar T, const sVector& x, int verbosity);
 
+//  With a `thermo <variant>` decanter the reflux leaves it saturated per THAT surface and enters
+//  the stages under the column's own: a model-boundary step.  Announces it once with its size,
+//  the column surface's tangent-plane distance of the reflux at the decanter T and at stage 1's T
+//  (tm < 0: ONE liquid there is unstable, the stage-1 liquid sits at the edge of its gap).
+//  Prints only; moves no number.  Silent without a variant.
+void announceRefluxBoundary(const std::string& unit, const ThermoPackage& column, const Spec& spec,
+                            scalar P_bar, scalar T1, const sVector& xReflux, int verbosity);
+
 //  Splits the condensate z (normalised) and fixes the reflux composition for a
 //  reflux flow `Lr` out of a condensate flow `C` (same units).  Throws
 //  std::runtime_error when the package cannot split liquids (needs two named

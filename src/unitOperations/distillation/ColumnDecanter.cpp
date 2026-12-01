@@ -32,6 +32,8 @@ License
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <limits>
+#include <sstream>
 #include <stdexcept>
 #include <vector>
 
@@ -39,6 +41,7 @@ License
 #include "thermo/ThermoPackage.H"
 #include "thermo/phase/LiquidPhase.H"
 #include "thermo/phase/Phase.H"
+#include "solver/StabilityTest.H"
 #include "unitOperations/distillation/ColumnLiquidStability.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 
@@ -197,6 +200,31 @@ int checkDistillate(const std::string& unit, const ThermoPackage& column, const 
                      " column's own surface; the column's package was not asked whether it would"
                      " split it again.\n";
     return rc;
+}
+
+void announceRefluxBoundary(const std::string& unit, const ThermoPackage& column, const Spec& spec,
+                            scalar P_bar, scalar T1, const sVector& xReflux, int verbosity)
+{
+    if (!spec.world.declared() || verbosity < 1 || xReflux.size() != column.n()) return;
+    const auto liq = column.phasesOfType("liquid");
+    if (liq.empty() || column.hasReactiveEquilibrium()) return;
+    auto tm = [&](scalar T) -> double
+    {
+        solver::StabilityStarts st;
+        st.binaryMidpoints = true;
+        try { return solver::michelsenTPD(column.phase(liq[0]), T, P_bar, xReflux, -1.0e-3, 100, 1.0e-6, st).tmMin; }
+        catch (const std::exception&) { return std::numeric_limits<double>::quiet_NaN(); }
+    };
+    const double a = tm(spec.T), b = tm(T1);
+    std::ostringstream m;
+    m << std::setprecision(4) << "  [decanter] MODEL-BOUNDARY STEP in '" << unit << "': the reflux leaves the decanter"
+      << " saturated per variant '" << spec.world.variant() << "' (T = " << spec.T << " K) and enters stage 1 (T = "
+      << T1 << " K) under the column's own surface; that surface's tangent-plane distance of the reflux is tm = "
+      << a << " at the decanter T and " << b << " at stage 1's T ("
+      << ((a < 0.0 || b < 0.0) ? "negative: the column's surface takes the reflux for an unstable ONE liquid, a step the two surfaces do not close"
+                               : "non-negative: stable as ONE liquid on the column's surface, a small step")
+      << ").  Announced, not corrected.\n";
+    std::cout << m.str();
 }
 
 scalar wholeShare(const Spec& spec, scalar R, scalar wOrg)

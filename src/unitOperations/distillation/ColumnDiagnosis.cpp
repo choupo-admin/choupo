@@ -405,6 +405,8 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
     //  position is fixed only by trace impurities, and the Newton has no
     //  direction to follow.  Read from the DECLARED numbers only; it is reported
     //  as a named suspect beside the verdict, never as the verdict's cause.
+    auto dEq = [&](bool dNear, double bot, const Facts& ff, const Layout& LL, std::size_t, double) -> std::string
+    { return dNear ? std::string("the distillate rate") : "the bottoms rate (feed - distillate = " + num(bot * 3600.0) + " kmol/h)"; (void)ff; (void)LL; };
     std::string nearLine;
     if (!f.rateIsUnknown && !specHard && bottoms > 0.0 && f.feedComponent.size() == L.comp.size())
     {
@@ -415,15 +417,27 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
             const bool dNear = std::fabs(f.distillate - Fi) <= kNearKeyFeed * Fi;
             const bool bNear = std::fabs(bottoms - Fi) <= kNearKeyFeed * Fi;
             if (!dNear && !bNear) continue;
-            nearLine = std::string("the specification pair (distillateRate = ") + num(f.distillate * 3600.0)
-                + " kmol/h, refluxRatio = " + num(f.reflux) + ") is NEAR-SINGULAR: "
-                + (dNear ? "the distillate rate" : "the bottoms rate (feed - distillate = " + num(bottoms * 3600.0) + " kmol/h)")
-                + " equals the " + L.comp[i] + " fed (" + num(Fi * 3600.0) + " kmol/h) to within "
-                + num(100.0 * kNearKeyFeed, 2) + " %, so if both products are meant to be nearly pure the key"
-                " recoveries are pinned at the boundary of the feasible set and the position of the composition"
-                " front is fixed only by trace impurities.  Declare a distillateRate a few percent away from the "
-                + L.comp[i] + " feed (for example " + num(0.9 * Fi * 3600.0) + " kmol/h), or specify a purity or recovery"
-                " of a key component instead of the rate";
+            const std::string pair = std::string("the specification (distillateRate = ") + num(f.distillate * 3600.0)
+                + " kmol/h" + (f.refluxDeclared ? ", refluxRatio = " + num(f.reflux) : std::string()) + ")";
+            const std::string which = dEq(dNear, bottoms, f, L, i, Fi);
+            if (f.decanterCondenser)
+                //  A dehydration / entrainer column: the bottoms product IS the component fed (the
+                //  decanter takes the other component overhead as a layer), so this equality is the
+                //  design, not a defect to be moved away from.
+                nearLine = pair + " puts " + which + " equal to the " + L.comp[i] + " fed (" + num(Fi * 3600.0)
+                    + " kmol/h) to within " + num(100.0 * kNearKeyFeed, 2) + " %.  On a column with a decanter this is the"
+                    " expected split when " + L.comp[i] + " is the product leaving " + (dNear ? "overhead" : "below")
+                    + ", so do NOT move the rate away from it; check instead that the declared rate does not exceed what the"
+                    " decanter's second layer can carry (the overhead vapour must hold that much of the other"
+                    " components at the decanter temperature), and that the entrainer is seeded into the interior"
+                    " (it enters only as make-up, so the default start carries none)";
+            else
+                nearLine = pair + " is NEAR-SINGULAR: " + which + " equals the " + L.comp[i] + " fed (" + num(Fi * 3600.0)
+                    + " kmol/h) to within " + num(100.0 * kNearKeyFeed, 2) + " %, so if both products are meant to be nearly pure the key"
+                    " recoveries are pinned at the boundary of the feasible set and the position of the composition"
+                    " front is fixed only by trace impurities.  Declare a distillateRate a few percent away from the "
+                    + L.comp[i] + " feed (for example " + num(0.9 * Fi * 3600.0) + " kmol/h), or specify a purity or recovery"
+                    " of a key component instead of the rate";
         }
     }
 
