@@ -193,6 +193,8 @@
   .hero-content > :not(.door-grid) { max-width: 760px; }
   .hero .eyebrow { color: var(--teal-bright); }
   .hero h1 { margin: 0; font-size: 64px; line-height: 1.05; font-weight: 750; }
+  .hero h1 .h1-title { display: flex; align-items: center; gap: 0.25em; }
+  .hero h1 .hero-mark { display: block; height: 1em; width: auto; }
   .hero h1 .h1-sub { display: block; margin-top: 10px; font-size: 28px; line-height: 1.25; font-weight: 600; }
   .hero .hero-copy { max-width: 640px; margin: 16px 0 0; color: #d2ddd8; font-size: 18px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -437,7 +439,7 @@
 <header class="hero" id="top">
   <div class="wrap hero-content">
     <p class="eyebrow">Free. Runs in your browser. No installation, no account.</p>
-    <h1>CHOUPO <span class="h1-sub">The process simulator that shows its work.</span></h1>
+    <h1><span class="h1-title"><img class="hero-mark" src="logo2-mark.png" alt="" width="557" height="628">CHOUPO</span> <span class="h1-sub">The process simulator that shows its work.</span></h1>
     <p class="hero-copy">An open-source chemical process simulator for learning, teaching and research. Every equation, iteration and K-value is on screen, and every run reports whether its mass and energy balances closed.</p>
     <div class="hero-actions"><a class="button" href="/app/" target="choupo-app" rel="noopener">Open the app</a></div>
     <div class="door-grid">
