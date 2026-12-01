@@ -511,6 +511,19 @@ classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` 
 `threePhase` (V+L+L), read only from a stream's published `organicLiquid`; there is no kind for
 "the second liquid alone" (a single layer is a liquid).
 
+**Parts in physical order (C589 S3).**  A decanter column is drawn in the order of the plant:
+top vapour -> CONDENSER part (`ui/ColumnPartNode.tsx`, id `duty:<unit>:condPart`; the cold utility
+enters here) -> condensate -> DECANTER -> organic layer back to the column, aqueous layer out;
+the REBOILER part (`duty:<unit>:reboilerPart`) hangs below the base with its hot utility, and
+carries no stream because the engine publishes none at the bottom yet.  The nodes and wires are
+the dict's (the layout is fixed before a run); their CONTENT is the engine's `columnParts`
+(`RunResult.columnParts`, parsed in `WasmAdapter.ts`, read only by `case/columnPartsView.ts`):
+condenser zones listed as consecutive exchangers when several `condenser` parts are published, and
+each internal wire (`overhead`, `condensate`, `reflux`) coloured by the phase of ITS published
+stream through `classifyPhase` (the condensate is `twoLiquid` when it carries `organicLiquid`).
+A result without `columnParts` draws the same structure with toGraph's default phases and the KPI
+reading of `decanterView.ts`.  Columns without a decanter are drawn as before.
+
 ## 11. Theme (C579, reverted 12-01)
 
 **The palette is fixed: Original Choupo, in the app and on the site.  Only the mode (Light / Dark / System) is selectable.**  Vítor's decision (12-01): the six-palette Appearance section and the custom accent were removed because one recognisable look is worth more than a choice nobody asked for; the top bar keeps the quick `ThemeModeToggle` (`ui/ThemeModeToggle.tsx`, cycles Light, Dark, System) and the "Phase palette" (Default / Colour-blind-safe, the `colorScheme` display pref) sits in the Colours menu.  The site is light with its fixed dark bands: `site/themeHead.html` (the one stamped snippet) sets `data-palette="original-choupo" data-mode="light"` and the browser-chrome colour from the generated `--theme-color`; no selector, no `choupo-theme` access.

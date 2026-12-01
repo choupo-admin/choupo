@@ -139,7 +139,9 @@ const UNIT_LINE_H = 21;          // one `k = v` parameter line (xs mono + gap)
 const TERMINAL_W = 230;          // a feed/product terminal with its state line
 const TERMINAL_H = 64;
 const STUB_H = 42;               // a docked utility / power stub
-const DECANTER_H = 62;            // the decanter box docked above a column top
+const DECANTER_H = 62;
+const CONDPART_H = 62;           // a column's condenser part (C589 S3), above the top
+const REBPART_H = 50;            // a column's reboiler part, below the base            // the decanter box docked above a column top
 const STUB_GAP = 44;             // air between a box and its stub
 
 /** Port fraction along a side -- the same rule UnitNode's defaultFrac uses. */
@@ -188,12 +190,14 @@ export function terminalSize(name: string): { width: number; height: number } {
 /** The estimated rendered size of a docked utility / power stub. */
 export function stubSize(port: string): { width: number; height: number } {
   if (port === "decanter") return { width: 150, height: DECANTER_H };
+  if (port === "condPart") return { width: 150, height: CONDPART_H };
+  if (port === "reboilerPart") return { width: 130, height: REBPART_H };
   return { width: port === "power" ? 150 : 96, height: STUB_H };
 }
 
 /** A utility stub docked to a unit, and on which side of the box it sits. */
 export interface StubPlan {
-  port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter";
+  port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter" | "condPart" | "reboilerPart";
   side: "above" | "below";
   width: number;
 }
@@ -229,8 +233,14 @@ function stubPlanFor(
       plan.push({ port: "reboiler", side: "below", width: stubSize("reboiler").width });
     if (!heatLinked.has(`${u.name}:condenser`))
       plan.push({ port: "condenser", side: "above", width: stubSize("condenser").width });
-    if (decanterOf(u))
+    //  A decanter column draws its PARTS (C589 S3): physical order left to right above the
+    //  top -- the condenser's utility, the condenser, the decanter -- and the reboiler
+    //  part below the base beside its utility.
+    if (decanterOf(u)) {
+      plan.push({ port: "condPart", side: "above", width: stubSize("condPart").width });
       plan.push({ port: "decanter", side: "above", width: stubSize("decanter").width });
+      plan.push({ port: "reboilerPart", side: "below", width: stubSize("reboilerPart").width });
+    }
   }
   if (HEAT_DUTY_TYPES.has(u.type))
     plan.push({ port: "Q", side: dutyQSide(dutyTier), width: stubSize("Q").width });
@@ -484,7 +494,15 @@ function buildGraph(
     const list = (stubsOf.get(u.name) ?? []).filter((s) => s.side === plan.side);
     const k = list.indexOf(plan);
     const n = list.length;
-    const x = p.x + size.width / 2 - plan.width / 2 + (k - (n - 1) / 2) * (plan.width + 16);
+    //  A side that carries a column PART (condenser / decanter / reboiler) is packed by the
+    //  widths of its items, so the utility stub and the part beside it never overlap.
+    const packed = list.some((q) => q.port === "condPart" || q.port === "reboilerPart");
+    let x = p.x + size.width / 2 - plan.width / 2 + (k - (n - 1) / 2) * (plan.width + 16);
+    if (packed) {
+      const total = list.reduce((a, q) => a + q.width, 0) + 24 * (n - 1);
+      const before = list.slice(0, k).reduce((a, q) => a + q.width + 24, 0);
+      x = p.x + size.width / 2 - total / 2 + before;
+    }
     return plan.side === "below"
       ? { x: Math.round(x), y: p.y + size.height + STUB_GAP }
       : { x: Math.round(x), y: p.y - STUB_GAP - stubSize(plan.port).height };
@@ -594,12 +612,21 @@ function buildGraph(
       });
   }
 
-  //  A column's DECANTER (`condenser { type decanter; }`) is drawn as its own child
-  //  box above the column top; the cold-utility stub docks on it (below), the
-  //  overhead vapour goes up into it and the returned layer comes back (edges).
+  //  A column's DECANTER (`condenser { type decanter; }`) is drawn with its PARTS in the
+  //  physical order (C589 S3): top vapour -> CONDENSER part (the cold utility enters
+  //  here) -> condensate -> DECANTER -> reflux back / draw out; the REBOILER part
+  //  below the base with its hot utility.  What each part shows is what the engine
+  //  published (`columnParts`, ui/ColumnPartNode.tsx); the structure is the dict's.
   for (const u of view.units) {
     const dec = decanterOf(u);
     if (!dec) continue;
+    for (const part of ["condPart", "reboilerPart"] as const)
+      nodes.push({
+        id: stubNodeId(u.name, part),
+        type: "columnPartNode",
+        data: { ownerUnit: u.name, part: part === "condPart" ? "condenser" : "reboiler" },
+        position: stubAt(u, part),
+      });
     nodes.push({
       id: decanterNodeId(u.name),
       type: "decanterNode",
@@ -864,12 +891,12 @@ function buildGraph(
     if (!COLUMN_TYPES.has(u.type)) continue;
     for (const port of ["reboiler", "condenser"] as const) {
       const heating = port === "reboiler";
-      const onDecanter = port === "condenser" && !!decanterOf(u);
+      const onPart = !!decanterOf(u);
       edges.push({
         id: `e:duty:${u.name}:${port}`,
         source: stubNodeId(u.name, port),
-        target: onDecanter ? decanterNodeId(u.name) : `unit:${u.name}`,
-        targetHandle: onDecanter ? "duty" : port,
+        target: onPart ? stubNodeId(u.name, heating ? "reboilerPart" : "condPart") : `unit:${u.name}`,
+        targetHandle: onPart ? "duty" : port,
         type: "smoothstep",
         animated: false,
         style: {
@@ -888,13 +915,20 @@ function buildGraph(
     const dec = decanterOf(u);
     if (!dec) continue;
     const id = decanterNodeId(u.name);
+    const cond = stubNodeId(u.name, "condPart");
+    //  overhead vapour -> condenser -> condensate (two liquids once published) -> decanter
+    //  -> the returned layer back to the column.  `partStream` names the engine's internal
+    //  stream, so FlowCanvas colours the wire by ITS published phase when there is one.
     edges.push({ id: `e:decanter:${u.name}:vapour`, source: `unit:${u.name}`, sourceHandle: "decVap",
-                 target: id, targetHandle: "vap", label: "overhead vapour", type: "smoothstep",
-                 animated: false, data: { kind: "decanter", phase: "vapour" } });
+                 target: cond, targetHandle: "vap", label: "overhead vapour", type: "smoothstep",
+                 animated: false, data: { kind: "decanter", phase: "vapour", partStream: "overhead", owner: u.name } });
+    edges.push({ id: `e:decanter:${u.name}:condensate`, source: cond, sourceHandle: "out",
+                 target: id, targetHandle: "vap", label: "condensate (L + L)", type: "smoothstep",
+                 animated: false, data: { kind: "decanter", phase: "liquid", partStream: "condensate", owner: u.name } });
     edges.push({ id: `e:decanter:${u.name}:reflux`, source: id, sourceHandle: "org",
                  target: `unit:${u.name}`, targetHandle: "decReflux",
                  label: `${dec.reflux ?? "reflux"} layer (reflux)`, type: "smoothstep",
-                 animated: false, data: { kind: "decanter", phase: "liquid" } });
+                 animated: false, data: { kind: "decanter", phase: "liquid", partStream: "reflux", owner: u.name } });
   }
 
   // Duty stub -> heater/cooler: the same dashed UTILITY edge for the single-Q
@@ -990,7 +1024,10 @@ function buildGraph(
   for (const n of lNodes) sizes.set(n.id, { width: n.width, height: n.height });
   for (const n of nodes)
     if (!sizes.has(n.id)) {
-      const port = n.type === "decanterNode" ? "decanter" : (n.data as { dutyPort?: string }).dutyPort;
+      const port = n.type === "decanterNode" ? "decanter"
+        : n.type === "columnPartNode"
+          ? ((n.data as { part?: string }).part === "reboiler" ? "reboilerPart" : "condPart")
+          : (n.data as { dutyPort?: string }).dutyPort;
       sizes.set(n.id, port !== undefined ? stubSize(port) : terminalSize(n.id));
     }
 

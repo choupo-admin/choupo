@@ -87,6 +87,8 @@ import { FLOWSHEET_FIT_ANIMATED, FLOWSHEET_MIN_ZOOM, flowsheetFitFor } from "./f
 import { selectionLeafLabel } from "./panelFold.js";
 import { PropertyPanel } from "./PropertyPanel.js";
 import { DecanterNode } from "./DecanterNode.js";
+import { ColumnPartNode } from "./ColumnPartNode.js";
+import { columnTopView, topWirePhase } from "../case/columnPartsView.js";
 import { StreamTerminal } from "./StreamTerminal.js";
 import { RunSummaryStrip } from "./RunSummaryStrip.js";
 import { TearEdge } from "./TearEdge.js";
@@ -152,6 +154,7 @@ const NEUTRAL_WIRE: Record<UiScheme, string> = { light: PHASE_SCHEMES.default.li
 
 const NODE_TYPES = {
   decanterNode: DecanterNode,
+  columnPartNode: ColumnPartNode,
   unitNode: UnitNode,
   streamTerminal: StreamTerminal,
 };
@@ -1236,8 +1239,14 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         const isRecipe = (e.data as { kind?: string } | undefined)?.kind === "recipe";
         //  The decanter's own wires (overhead vapour up, returned layer down): they carry
         //  no stream name, so toGraph says which PHASE each is and the colour is that phase's.
-        const decPhase = (e.data as { kind?: string; phase?: PhaseKind } | undefined)?.kind === "decanter"
-          ? (e.data as { phase?: PhaseKind }).phase : undefined;
+        //  The phase of a part-wire is the PUBLISHED one of the engine's internal stream
+        //  (`columnParts`, via columnPartsView) when the run has it; else toGraph's default.
+        const decData = (e.data as { kind?: string; phase?: PhaseKind; partStream?: "overhead" | "condensate" | "reflux"; owner?: string } | undefined);
+        const decPhase = decData?.kind === "decanter" && decData.phase
+          ? (decData.partStream && decData.owner
+              ? topWirePhase(columnTopView(runResult?.columnParts?.[decData.owner]), decData.partStream, decData.phase)
+              : decData.phase)
+          : undefined;
         //  The decanter's DRAWN layer is a material stream like any other: its colour
         //  is the solver's phase of that stream (one liquid), from the ONE classifier
         //  (palette.ts classifyPhase, C555); no layer-specific phase kind exists.

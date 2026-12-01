@@ -52,7 +52,10 @@ describe("decanter child node", () => {
     const g = flowsheetToGraph(fs);
     const id = decanterNodeId("col");
     const vap = g.edges.find((e) => e.id === "e:decanter:col:vapour")!;
-    expect([vap.source, vap.target, (vap.data as any).phase]).toEqual(["unit:col", id, "vapour"]);
+    const cond = "duty:col:condPart";
+    expect([vap.source, vap.target, (vap.data as any).phase]).toEqual(["unit:col", cond, "vapour"]);
+    const cnd = g.edges.find((e) => e.id === "e:decanter:col:condensate")!;
+    expect([cnd.source, cnd.target]).toEqual([cond, id]);
     const ref = g.edges.find((e) => e.id === "e:decanter:col:reflux")!;
     expect([ref.source, ref.target, (ref.data as any).phase]).toEqual([id, "unit:col", "liquid"]);
     const draw = g.edges.find((e) => e.label === "aq")!;
@@ -60,7 +63,9 @@ describe("decanter child node", () => {
     //  The drawn layer carries no phase override: its colour is the solver's phase of the stream.
     expect((draw.data as any)?.layerPhase).toBeUndefined();
     const duty = g.edges.find((e) => e.id === "e:duty:col:condenser")!;
-    expect([duty.target, duty.targetHandle]).toEqual([id, "duty"]);
+    expect([duty.target, duty.targetHandle]).toEqual([cond, "duty"]);
+    const reb = g.edges.find((e) => e.id === "e:duty:col:reboiler")!;
+    expect(reb.target).toBe("duty:col:reboilerPart");
     const bot = g.edges.find((e) => e.label === "bot")!;
     expect(bot.source).toBe("unit:col");
   });

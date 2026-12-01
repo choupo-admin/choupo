@@ -47,8 +47,6 @@ export function DecanterNode({ data, selected }: NodeProps) {
       <Handle id="vap" type="target" position={Position.Bottom} isConnectable={false} style={{ ...h, left: "30%" }} />
       <Handle id="org" type="source" position={Position.Bottom} isConnectable={false} style={{ ...h, left: "70%" }} />
       <Handle id="aq" type="source" position={Position.Right} isConnectable={false} style={h} />
-      <Handle id="duty" type="target" position={Position.Top} isConnectable={false}
-        style={{ ...h, background: "var(--choupo-phase-liquid)" }} />
     </div>
   );
 }
