@@ -44,8 +44,8 @@ parameters
 {
     i           2Butanol;
     j           pCresol;
-    A_ij        -2631.17316419;   // J/mol
-    A_ji        3733.64335763;   // J/mol
+    A_ij        -2631.17714665;   // J/mol
+    A_ji        3733.65544605;   // J/mol
 }
 
 provenance
@@ -84,11 +84,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          2.12330368;
-    rms_K         0.47000906;
+    chi2          2.12330663;
+    rms_K         0.47000938;
     nDataPoints   10;
     identifiable  false;
-    maxAbsCorr    0.99932672;
+    maxAbsCorr    0.99932670;
 
     validity
     {
