@@ -185,7 +185,7 @@ WHAT MAKES THIS A CLEANER TEST THAN acetone01. Both components are CURATED: acet
 
 WHAT LUYBEN GIVES, and it is less than for the IPA binary: acetone's normal boiling point 329.4 K, and the qualitative statement that acetone/water has NO azeotrope but a pinch at the high-acetone end. A qualitative claim is still falsifiable -- a model that invents an azeotrope here would be wrong in a way no AAD would show.
 
-NOTE THE WATER LEG IS KNOWN TO BE 0.70 K LOW before it is measured again here: Choupo's curated water record puts the normal boiling point at 372.4536 K against the definition's 373.15 K, because its Antoine set is being used at the very top of its own declared window (see acetone01\_ipa\_water\_azeotrope/CLAUDE.md). It is repeated in this case rather than assumed, because a number quoted from another case is a number with two homes.
+NOTE ON THE WATER LEG. Until 2026-11-16 the curated water record put the normal boiling point 0.70 K low (372.4536 K against the definition's 373.15 K), because its Antoine set was used at the very top of its own declared window. The record's law is now the IAPWS equation and the water leg reads 373.1243 K (pinned in `expected`, bp\_water T\_bubble); the 0.70 K survives only in the older prose of acetone01\_ipa\_water\_azeotrope. The leg is repeated in this case rather than assumed, because a number quoted from another case is a number with two homes.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -473,7 +473,7 @@ THE EVIDENCE. constant/experiments/methanol-water-bubble-je200341c.dat: Yang, Ma
 
 THE THREE CANDIDATES. The catalogue NRTL pair (regressed by Choupo in curate04 on ANOTHER study, so this set is a validation of it), UNIFAC (predictive, from the components' groups) and ideal mixing. What the curate04 case found holds here to the digit: UNIFAC is closer than the fitted pair on this set, and the fitted pair is `validated` -- inside its declared band, never better than every alternative.
 
-WHAT IS NOT CLAIMED. Nothing is fitted here. Part of every residual is the catalogue water Antoine record's own 0.70 K at 101.32 kPa, which no pair can remove. This is the engine witness of the Property Explorer's Evidence view, which synthesises exactly these operations (one choupoProps run per candidate) and only subtracts.
+WHAT IS NOT CLAIMED. Nothing is fitted here. Part of every residual is the catalogue water record's own deviation at 101.32 kPa (0.70 K low while it was an Antoine fit; the record's law has been the IAPWS equation since 2026-11-16, and the `expected` file pins the current figures), which no pair can remove. This is the engine witness of the Property Explorer's Evidence view, which synthesises exactly these operations (one choupoProps run per candidate) and only subtracts.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -1122,7 +1122,7 @@ THE FIT. NRTL with a\_ij = a\_ji = 0 and alpha = 0.30 fixed: TWO parameters (b\_
 
 REFITTED 2026-11-16. Water's catalogue vapour pressure moved from an Antoine fit to the IAPWS equation, and this pair was fitted again on the new curve; the b\_ij, b\_ji, rms and held-out AAD below are the new run's. Figures that are not restated (the overlay's UNIFAC and ideal columns, the water record's boiling-point error) are the earlier run's and are SUPERSEDED by the `expected` file, which pins the current ones.
 
-WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 146.4 K, b\_ji = 61.4 K, in-sample rms 0.50 K over 54 points on six isobars. fit\_nrtl\_start2, from (800, -400), lands on the same pair to 0.01 K -- one minimum, not a start point's choice. HELD OUT (101.32 kPa, another laboratory): AAD 0.57 K (0.160 \%) against a band of 0.33 \% declared before the fit $\to$ `validated`, and the pair is the catalogue record NRTL/methanol-water.dat. fit\_nrtl\_ab frees a\_ij and a\_ji too: the run says `NOT individually identifiable` (a and b trade off, max|corr| 0.996) and its held-out AAD is WORSE (0.64 K). Six isobars over 15-95 kPa do not pay for a second temperature coefficient -- which is why the record carries two. THE OVERLAY SAYS SOMETHING THE VERDICT DOES NOT: on the held-out set UNIFAC (0.36 K) is closer than the fitted pair (0.53 K). The pair was regressed below atmospheric pressure and is validated, not best; `validated` means inside the declared band, never better than every alternative. Ideal mixing misses by 2.8 K. Part of every residual here is not the pair's: the catalogue water Antoine record boils 0.70 K low at 101.32 kPa (measured at this set's own pure endpoint), and no pair can remove that.
+WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 146.4 K, b\_ji = 61.4 K, in-sample rms 0.50 K over 54 points on six isobars. fit\_nrtl\_start2, from (800, -400), lands on the same pair to 0.01 K -- one minimum, not a start point's choice. HELD OUT (101.32 kPa, another laboratory): AAD 0.57 K (0.160 \%) against a band of 0.33 \% declared before the fit $\to$ `validated`, and the pair is the catalogue record NRTL/methanol-water.dat. fit\_nrtl\_ab frees a\_ij and a\_ji too: the run says `NOT individually identifiable` (a and b trade off, max|corr| 0.996) and its held-out AAD is WORSE (0.64 K). Six isobars over 15-95 kPa do not pay for a second temperature coefficient -- which is why the record carries two. THE OVERLAY SAYS SOMETHING THE VERDICT DOES NOT: on the held-out set UNIFAC (0.36 K) is closer than the fitted pair (0.53 K). The pair was regressed below atmospheric pressure and is validated, not best; `validated` means inside the declared band, never better than every alternative. Ideal mixing misses by 2.8 K. Part of every residual here is not the pair's: the catalogue water record's own deviation at 101.32 kPa (0.70 K low while it was an Antoine fit, measured at this set's own pure endpoint; the law has been the IAPWS equation since 2026-11-16), and no pair can remove that.
 
 WHAT IS NOT CLAIMED. The pair is correct at these pressures and in this frame (ideal-gas vapour, the catalogue's Antoine records); nothing here tests it at high pressure, against LLE, or with another vapour model.
 
@@ -1616,16 +1616,16 @@ WHAT IS NOT CLAIMED. The pair lives in this frame: ideal-gas vapour, the catalog
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484496587317}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132477465634}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354096906963}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484496587317}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492798374221}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623597734929}
-\goldrow{diag}{fit\_binodal}{chi2}{209.846056268}
-\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056268}
-\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.39384225073}
-\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.556001186}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484484275108}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132474099067}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354084599501}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484484275108}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492780076242}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623579427455}
+\goldrow{diag}{fit\_binodal}{chi2}{209.846056152}
+\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056152}
+\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.39384224609}
+\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.561265659}
 \goldrow{diag}{fit\_binodal}{converged}{1}
 \goldrow{diag}{fit\_binodal}{corr\_computed}{1}
 \goldrow{diag}{fit\_binodal}{dof}{25}
@@ -7059,7 +7059,7 @@ DOWTHERM A IS ABSENT AND THAT IS A FINDING, not an oversight. The hot-oil fluid 
 \tutreadme{At the temperature each substance's record calls its normal boiling point, what does its vapour-pressure correlation say the pressure is?}
 \tutreadme{It should be one atmosphere --- that is what a normal boiling point $\ast$means$\ast$. How close it lands measures the record, and the answer is published rather than assumed.}
 \tutreadme{The substance every engineer trusts most is the worst rung on the ladder.}
-\tutreadme{Water's Antoine fit declares Trange (273 373). Its normal boiling point is 373.15 K. The fit stops 0.15 K before the temperature everybody uses it at, and evaluated there it returns 1.026 atm instead of 1.000 --- 2.6 \% out, on the one substance whose boiling point every reader could recite.}
+\tutreadme{Water's vapour pressure used to be an Antoine fit declaring Trange (273 373) against a normal boiling point of 373.15 K. The fit stopped 0.15 K before the temperature everybody uses it at, and evaluated there it returned 1.026 atm instead of 1.000 --- 2.6 \% out, on the one substance whose boiling point every reader could recite. The record's law has been the IAPWS equation since 2026-11-16 and the water rung now reads 1.0009 atm (pinned in expected); the story is kept because the check that found it is the lesson.}
 \tutreadme{Seven cryogens the reader has no intuition for land inside 1.4 \%. The familiar one does not. Familiarity is not accuracy, and a declared validity range is worth more than a feeling.}
 \begin{tutgolden}
 \goldrow{diag}{rung\_H2}{Cp\_ig}{27.3234201316}
