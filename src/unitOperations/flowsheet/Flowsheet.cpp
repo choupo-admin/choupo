@@ -3012,7 +3012,7 @@ int Flowsheet::solve(const DictPtr& dict,
                     " incomplete snapshot restarts half the plant from the"
                     " answer and re-invents the other half in code:\n";
                 for (const auto& m : missing) msg += m + "\n";
-                msg += "Copy the missing ones from "
+                msg += "Materialise the missing ones: copy them from "
                        "converged/internalStates/ after a run of this case "
                        "(`bin/choupo-init0` writes the seed of a unit that "
                        "publishes one -- the extractor -- and names the units "
