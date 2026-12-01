@@ -356,6 +356,22 @@ case declares an interior tree, it must be COMPLETE for the units that read one:
 declaring half of them refuses by name (`MISSING 0/internalStates/<unit>`), because a snapshot that restores half a
 plant and re-invents the other half is not a restart.  So declaring ONE column's interior obliges you to declare every other column's.  The refusal names `bin/choupo-init0` as the remedy, but a column publishes no seed: init0 prints `reads an interior and publishes no seed` and writes nothing for it.  A column's seed is a file you copy from `converged/internalStates/` after a run (a run that never converged writes none), or remove the whole `0/internalStates/` tree.  (This corrects the sentence above for columns: init0 writes the interior only of units that publish a seed.)
 
+**Column seed grammar and its limits** (ledger E25, E26, E39).  A column's
+file is `0/internalStates/<SECTOR>/<unit>` holding one `stageProfile { ... }`
+block: `xAxis stage;` and columns `stage`, `T` and one `x_<component>` per
+component of the case, all of one length.  Write one by copying
+`converged/internalStates/<SECTOR>/<unit>` after a run (a run that never
+converged writes none: copy the last iterate from the log by hand).
+`bin/choupo-init0` does NOT write a column's seed today (it says so, by unit
+name): a column publishes no seed of its own, so an interior declared for ONE
+unit needs a hand-made or copied file for EVERY other column.  **A profile
+declared for another stage count is resampled** onto this column's `nStages`
+by linear interpolation on the relative height j/(N-1), and the run says
+`seed resampled from N1 to N2 stages`; a profile whose count matches is read
+as written, and a profile whose own columns disagree in length is refused.  A
+sweep or optimiser integer over `nStages` therefore needs ONE declared seed.
+It is a start only: the balances decide.
+
 ## 8. Reading a sectored plant's stream table
 
 `reports { streamTable; }` writes **one row per PHYSICAL stream** — one pipe,

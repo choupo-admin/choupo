@@ -1517,7 +1517,56 @@ bool DistillationColumn::seedFromDeclaredInterior(std::size_t           N,
     if (p->xAxis != "stage")
         refuse("its xAxis is `" + p->xAxis + "`, not `stage`");
 
+    //  A PROFILE DECLARED FOR ANOTHER STAGE COUNT IS RESAMPLED, ANNOUNCED
+    //  (ledger E39: a sweep or an optimiser integer that varies nStages
+    //  could not run from one declared seed).  Each column is interpolated
+    //  linearly on the RELATIVE height j/(M-1) of the declared profile onto
+    //  j/(N-1) of this column; the reader below then sees N values as ever.
+    //  A seed whose count matches is used untouched.
+    std::map<std::string, sVector> resampled;
+    bool   didResample = false;
+    std::size_t declaredM = N;
+    {
+        auto itS = p->columns.find("stage");
+        if (itS != p->columns.end() && itS->second.size() != N)
+        {
+            declaredM = itS->second.size();
+            if (declaredM < 2 || N < 2)
+                refuse("it carries " + std::to_string(declaredM)
+                       + " stages and this column declares nStages "
+                       + std::to_string(N) + " (too few to resample)");
+            for (const auto& [cname, vals] : p->columns)
+            {
+                if (vals.size() != declaredM)
+                    refuse("its `" + cname + "` column has "
+                           + std::to_string(vals.size()) + " values for "
+                           + std::to_string(declaredM) + " stages");
+                sVector out(N, 0.0);
+                for (std::size_t j = 0; j < N; ++j)
+                {
+                    const scalar h = (scalar(j) / scalar(N - 1))
+                                   * scalar(declaredM - 1);
+                    std::size_t k = static_cast<std::size_t>(h);
+                    if (k >= declaredM - 1) k = declaredM - 2;
+                    const scalar w = h - scalar(k);
+                    out[j] = (1.0 - w) * vals[k] + w * vals[k + 1];
+                }
+                if (cname == "stage")
+                    for (std::size_t j = 0; j < N; ++j) out[j] = scalar(j + 1);
+                resampled[cname] = std::move(out);
+            }
+            didResample = true;
+        }
+    }
+
     auto column = [&](const std::string& name) -> const sVector& {
+        if (didResample)
+        {
+            auto ir = resampled.find(name);
+            if (ir == resampled.end())
+                refuse("it carries no `" + name + "` column");
+            return ir->second;
+        }
         auto it = p->columns.find(name);
         if (it == p->columns.end())
             refuse("it carries no `" + name + "` column");
@@ -1589,6 +1638,10 @@ bool DistillationColumn::seedFromDeclaredInterior(std::size_t           N,
         for (std::size_t i = 0; i < n; ++i) x[j][i] = (*xcol[i])[j] / s;
     }
 
+    if (didResample)
+        std::cout << "  [seed] seed resampled from " << declaredM << " to " << N
+                  << " stages (declared stageProfile, linear in relative"
+                     " height) -- a start only, the balances still decide\n";
     if (verbosity >= 2)
     {
         std::cout << "  [seed] interior read from 0/ (stageProfile): " << N
