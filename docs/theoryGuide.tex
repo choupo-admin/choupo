@@ -35964,7 +35964,8 @@ one tube pass or shell; a missing line.  An exit vapour fraction above 0.30
 properties, Fair's averages; a zone-by-zone integration would differ, and the
 run says so.  Chen's data were water, methanol, benzene, cyclohexane, pentane
 and heptane in vertical tubes; for a mixture the Forster--Zuber term is
-optimistic and the run announces it.  The kernel is held to two worked
+optimistic: the run warns, or replaces it on request
+(Sec.~\ref{sec:thermosiphon-mixture}).  The kernel is held to two worked
 examples of Serth \& Lestina each time the route runs: Example~9.7(a),
 3784 W\,m$^{-2}$\,K$^{-1}$ printed and computed; and Example~10.4
 (cyclohexane, 106 tubes), whose loop the engine closes at $x_e = 0.1309$ and
@@ -35977,6 +35978,53 @@ printed in Serth \& Lestina; Fair's paper was not read.  Not modelled: a
 horizontal thermosiphon, subcooled boiling, flow instability, a sump level
 other than the upper tubesheet, the lines' sizing.  Witness:
 \file{column32b\_thermosiphon\_reboiler}.
+
+\subsubsection{A boiling mixture in the thermosiphon's tubes}\label{sec:thermosiphon-mixture}
+
+Forster--Zuber is a pure-fluid correlation.  In a mixture the light component
+is depleted at the bubble wall, the local boiling point rises, and the
+nucleate coefficient is \emph{lower}; left alone, the area is optimistic.
+\code{boiling \{ model Chen; mixtureCorrection Palen; \}} applies the route
+Serth \& Lestina prescribe for design (sec.~9.5.2, p.~342, and sec.~9.5.5,
+p.~343, after Palen): inside Chen's sum the Forster--Zuber coefficient is
+\emph{replaced} by Mostinski's with Palen's pressure factor and his mixture
+factor,
+\begin{equation}\label{eq:thermosiphon-mixture}
+  h = S\,h_{nb}\,F_m + F\,h_L, \qquad
+  h_{nb} = 0.00417\,P_c^{0.69}\,q^{0.7}\,F_P, \qquad
+  F_m = \frac{1}{1 + 0.023\,q^{0.15}\,BR^{0.75}}
+\end{equation}
+(their Eqs.~9.69, 9.2b, 9.17b), with
+$F_P = 2.1P_r^{0.27} + [9 + 1/(1-P_r^2)]P_r^2$ (Eq.~9.5; $1.8P_r^{0.17}$
+above $P_r = 0.2$, Eq.~9.18), $P_c$ in kPa the mole-fraction pseudo-critical
+pressure, $q = h\,\Delta T_e$ in W\,m$^{-2}$ the \emph{total} flux at the tube
+wall (Example~9.7(b): in convective boiling $q = h_{nb}\Delta T_e$ becomes
+$q = h_b\Delta T_e$) and $BR = T_{dew} - T_{bubble}$ in K, the boiling range
+of the sump liquid from the package's own dew point (or
+\code{boilingRange} declared).  At each wall superheat $q$ is the root of one
+scalar equation, solved by the same routine as the kettle's bundle
+(Sec.~\ref{sec:kettle-boiling}); $S$ and $F$ are Chen's, unchanged.
+
+\paragraph{Validity.}  $F_m$ is calibrated on Mostinski's correlation with
+Palen's $F_P$ and is not to be used with another (p.~324), so it is never
+applied to Forster--Zuber, and \code{mixtureCorrection ThomeShakir;} (a
+pool-boiling factor) is refused in the tubes: no source read prescribes it on
+Chen's nucleate term.  The route is conservative for the nucleate term only;
+in the source's words the end result may not be conservative if Chen's
+convective term or suppression factor is overestimated, both being fits to
+pure fluids.  No measured mixture flow-boiling coefficient anchors it here.
+The formula is held to Example~9.7(b) each time the route runs
+($q = 45\,826$ W\,m$^{-2}$, $h = 2829$ W\,m$^{-2}$\,K$^{-1}$, computed
+2829; the book's part (b) carries $P_c$ as 2500 kPa with the $F_P$ of 2550,
+reproduced as printed).  Palen's primary (1988) was not read.
+
+\paragraph{What the run says.}  Without the key a mixture is designed on
+Forster--Zuber as before and the run \emph{warns} that the design is not on
+the safe side, naming the key.  With it the basis sentence states the
+correction, and the sheet prints \code{F\_P}, \code{h\_nb\_Mostinski},
+\code{F\_m} and \code{boilingRange} beside \code{h\_ForsterZuber} (kept for
+comparison).  \code{mixtureCorrection none;} states the choice and still
+warns.  On a one-component liquid the key is refused.
 
 \subsection{The condenser in zones, and a condensing utility's film}\label{sec:condenser-zones}
 

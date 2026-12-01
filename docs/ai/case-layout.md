@@ -939,9 +939,9 @@ RESULTS of the loop's pressure balance (`circulationRate`,
 `L_boiling` against `L_boiling_required`, `G_tube` against `G_mist` and
 `q_flux_outside` against `q_CHF`.  `A_required` is `A |Q| / Q_delivered`
 (sensible plus boiling zone), not `|Q|/(U F LMTD)`; `U` is the boiling
-zone's.  A MIXTURE boiling liquid prints `the boiling liquid is a MIXTURE ... NOT on the safe side`: the Palen and Thome-Shakir mixture corrections belong to the kettle only, the Chen loop has none, so the area is optimistic.  The vapour-side pressure drop is not computed, and the sheet `design/<column>/reboiler` lists the column's inlets/outlets, not the reboiler's own streams.  Refused by name: `processSide tube;` with a pool model, `model
+zone's.  A MIXTURE boiling liquid: add `mixtureCorrection Palen;` to `boiling {}` (optionally `boilingRange <K>;`, else T_dew - T_bubble from the package).  It replaces Forster-Zuber inside Chen by Mostinski's coefficient with Palen's pressure and mixture factors, `h = S h_nb F_m + F h_L`, `F_m = 1/(1 + 0.023 q^0.15 BR^0.75)` (Serth & Lestina 2014 pp. 342-343); the basis states it and the sheet adds `F_P`, `h_nb_Mostinski`, `F_m`, `boilingRange`.  Conservative for the nucleate term only.  Without the key (or with `none`) the run WARNS `the boiling liquid is a MIXTURE ... NOT on the safe side` and the area is optimistic.  `ThomeShakir` is a kettle's pool factor and is refused in the tubes.  The vapour-side pressure drop is not computed, and the sheet `design/<column>/reboiler` lists the column's inlets/outlets, not the reboiler's own streams.  Refused by name: `processSide tube;` with a pool model, `model
 Chen;` on the shell side, a kettle key (`Csf`, `pressureFactor`,
-`bundleCorrection`, ...), more than one tube pass or shell, a mass flux at or
+`bundleCorrection`, ...), `mixtureCorrection` on a one-component liquid, more than one tube pass or shell, a mass flux at or
 above the mist-flow limit, a flux at or above the critical heat flux, an
 all-liquid Reynolds number under 3000.  The package must declare `transport {
 vapour { viscosity { model ...; } } }`.  A one-zone hand method with constant

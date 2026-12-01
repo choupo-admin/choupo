@@ -113,6 +113,11 @@ public:
              + 10.0 * std::pow(Pr, 10.0);
     }
 
+    //  a of h_nb = a q^0.7 (Serth & Lestina eq. 9.2b), Pc in Pa.  ONE home:
+    //  the kettle's pool and the thermosiphon's mixture route both read it.
+    static scalar prefactor(scalar Pc, scalar F_P)
+    { return 0.00417 * std::pow(Pc / 1000.0, 0.69) * F_P; }
+
     PhaseChangeResult evaluate(const PhaseChangeContext& c) const override
     {
         if (!(c.Pc > 0.0) || !(c.P > 0.0))
@@ -134,7 +139,7 @@ public:
         r.regime = "NUCLEATE";
         r.P_r = Pr;
         r.F_P = FP(Pr, palen_, c.wideBoilingFP);
-        r.a_q = 0.00417 * std::pow(c.Pc / 1000.0, 0.69) * r.F_P;
+        r.a_q = prefactor(c.Pc, r.F_P);
         r.n_q = 0.7;
         r.h = std::pow(r.a_q, 1.0 / 0.3) * std::pow(c.dT_excess, 0.7 / 0.3);
         r.q_flux = r.h * c.dT_excess;
