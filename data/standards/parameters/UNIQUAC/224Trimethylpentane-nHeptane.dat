@@ -44,10 +44,10 @@ parameters
 {
     i           224Trimethylpentane;
     j           nHeptane;
-    a_ij        15.93277528;
+    a_ij        16.99189927;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        -16.15218577;
+    a_ji        -17.15685000;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.00021377;
-    rms_rel       0.00311716;
+    chi2          0.00021376;
+    rms_rel       0.00311713;
     nDataPoints   22;
     identifiable  false;
-    maxAbsCorr    0.99999999;
+    maxAbsCorr    1.00000000;
 
     validity
     {

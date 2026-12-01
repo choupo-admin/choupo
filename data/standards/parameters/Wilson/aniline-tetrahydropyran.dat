@@ -44,8 +44,8 @@ parameters
 {
     i           aniline;
     j           tetrahydropyran;
-    A_ij        3832.78225272;   // J/mol
-    A_ji        -3832.72561825;   // J/mol
+    A_ij        3831.31437858;   // J/mol
+    A_ji        -3832.37599515;   // J/mol
 }
 
 provenance

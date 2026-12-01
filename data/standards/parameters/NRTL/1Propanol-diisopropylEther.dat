@@ -46,9 +46,9 @@ parameters
     i           diisopropylEther;
     j           1Propanol;
     a_ij        0.00000000;
-    b_ij        275.69366582;
+    b_ij        275.69382812;
     a_ji        0.00000000;
-    b_ji        109.27732333;
+    b_ji        109.27713255;
     alpha       0.30000000;
 }
 
@@ -88,10 +88,10 @@ provenance
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
     chi2          0.00027991;
-    rms_rel       0.00356697;
+    rms_rel       0.00356695;
     nDataPoints   22;
     identifiable  true;
-    maxAbsCorr    0.98112624;
+    maxAbsCorr    0.98112571;
 
     validity
     {

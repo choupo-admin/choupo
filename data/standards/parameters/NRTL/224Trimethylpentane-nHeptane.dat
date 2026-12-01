@@ -46,9 +46,9 @@ parameters
     i           224Trimethylpentane;
     j           nHeptane;
     a_ij        0.00000000;
-    b_ij        58.92282753;
+    b_ij        58.71448145;
     a_ji        0.00000000;
-    b_ji        -60.65863669;
+    b_ji        -60.47280384;
     alpha       0.30000000;
 }
 

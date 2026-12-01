@@ -44,8 +44,8 @@ parameters
 {
     i           2Pentanol;
     j           124Trimethylbenzene;
-    A_ij        3908.69507681;   // J/mol
-    A_ji        2.05829507;   // J/mol
+    A_ij        3908.69506016;   // J/mol
+    A_ji        2.05830844;   // J/mol
 }
 
 provenance
@@ -87,7 +87,7 @@ provenance
     rms_rel       0.00656382;
     nDataPoints   24;
     identifiable  true;
-    maxAbsCorr    0.94319848;
+    maxAbsCorr    0.94304938;
 
     validity
     {

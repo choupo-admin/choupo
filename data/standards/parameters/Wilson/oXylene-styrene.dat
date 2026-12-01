@@ -44,8 +44,8 @@ parameters
 {
     i           oXylene;
     j           styrene;
-    A_ij        2395.76046607;   // J/mol
-    A_ji        -2115.86975827;   // J/mol
+    A_ij        2395.76507447;   // J/mol
+    A_ji        -2115.87177753;   // J/mol
 }
 
 provenance
@@ -82,11 +82,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          388.37552136;
-    rms_K         0.89877130;
+    chi2          388.37559724;
+    rms_K         0.89877138;
     nDataPoints   38;
     identifiable  false;
-    maxAbsCorr    0.99930831;
+    maxAbsCorr    0.99930830;
 
     validity
     {

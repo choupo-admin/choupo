@@ -44,8 +44,8 @@ parameters
 {
     i           diNButylEther;
     j           nNDimethylacetamide;
-    A_ij        477.46207111;   // J/mol
-    A_ji        5149.52047677;   // J/mol
+    A_ij        477.46289622;   // J/mol
+    A_ji        5149.52004733;   // J/mol
 }
 
 provenance
@@ -87,7 +87,7 @@ provenance
     rms_rel       0.01685746;
     nDataPoints   52;
     identifiable  true;
-    maxAbsCorr    0.92431039;
+    maxAbsCorr    0.92431064;
 
     validity
     {

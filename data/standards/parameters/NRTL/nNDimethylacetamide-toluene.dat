@@ -46,9 +46,9 @@ parameters
     i           toluene;
     j           nNDimethylacetamide;
     a_ij        0.00000000;
-    b_ij        561.25021157;
+    b_ij        561.25713378;
     a_ji        0.00000000;
-    b_ji        -223.41643414;
+    b_ji        -223.42031448;
     alpha       0.30000000;
 }
 
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.00456669;
-    rms_rel       0.01042740;
+    chi2          0.00456700;
+    rms_rel       0.01042775;
     nDataPoints   42;
     identifiable  true;
-    maxAbsCorr    0.98089543;
+    maxAbsCorr    0.98089499;
 
     validity
     {

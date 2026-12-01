@@ -44,8 +44,8 @@ parameters
 {
     i           chloroform;
     j           2Ethoxyethanol;
-    A_ij        4050.10463004;   // J/mol
-    A_ji        -4050.11186692;   // J/mol
+    A_ij        4050.20206306;   // J/mol
+    A_ji        -4050.13550624;   // J/mol
 }
 
 provenance

@@ -44,8 +44,8 @@ parameters
 {
     i           R32;
     j           mXylene;
-    A_ij        3031.35601615;   // J/mol
-    A_ji        1073.80455271;   // J/mol
+    A_ij        3031.55938202;   // J/mol
+    A_ji        1073.12356018;   // J/mol
 }
 
 provenance
@@ -84,8 +84,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          47.86932744;
-    rms_K         1.53460051;
+    chi2          47.86939863;
+    rms_K         1.53460124;
     nDataPoints   8;
     identifiable  false;
     maxAbsCorr    0.99999984;

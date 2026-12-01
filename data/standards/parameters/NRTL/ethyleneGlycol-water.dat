@@ -47,9 +47,9 @@ parameters
     i           water;
     j           ethyleneGlycol;
     a_ij        0.00000000;
-    b_ij        311.92205198;
+    b_ij        311.91459028;
     a_ji        0.00000000;
-    b_ji        -298.86357401;
+    b_ji        -298.85880111;
     alpha       0.30000000;
 }
 
@@ -108,11 +108,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          15.33293135;
-    rms_K         0.80028621;
+    chi2          15.33295118;
+    rms_K         0.80028678;
     nDataPoints   72;
     identifiable  false;
-    maxAbsCorr    0.99998140;
+    maxAbsCorr    0.99998141;
 
     validity
     {

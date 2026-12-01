@@ -44,8 +44,8 @@ parameters
 {
     i           nPropylAcetate;
     j           2Ethoxyethanol;
-    A_ij        -3077.73668051;   // J/mol
-    A_ji        29999.88703505;   // J/mol
+    A_ij        -3077.73664391;   // J/mol
+    A_ji        29997.28124328;   // J/mol
 }
 
 provenance
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.09780553;
+    chi2          0.09780552;
     rms_rel       0.06824519;
     nDataPoints   21;
     identifiable  false;
-    maxAbsCorr    0.83093294;
+    maxAbsCorr    0.83036592;
 
     validity
     {

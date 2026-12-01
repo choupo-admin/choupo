@@ -44,8 +44,8 @@ parameters
 {
     i           benzene;
     j           nNDimethylacetamide;
-    A_ij        -2106.80894228;   // J/mol
-    A_ji        4729.00271702;   // J/mol
+    A_ij        -2068.64329090;   // J/mol
+    A_ji        4522.11247868;   // J/mol
 }
 
 provenance
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.01644345;
-    rms_rel       0.01831886;
+    chi2          0.01504316;
+    rms_rel       0.01752151;
     nDataPoints   49;
     identifiable  true;
-    maxAbsCorr    0.97730472;
+    maxAbsCorr    0.97958822;
 
     validity
     {

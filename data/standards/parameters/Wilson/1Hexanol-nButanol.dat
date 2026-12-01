@@ -44,8 +44,8 @@ parameters
 {
     i           nButanol;
     j           1Hexanol;
-    A_ij        -691.11310240;   // J/mol
-    A_ji        689.93909725;   // J/mol
+    A_ij        -691.17589185;   // J/mol
+    A_ji        690.04816637;   // J/mol
 }
 
 provenance

@@ -44,8 +44,8 @@ parameters
 {
     i           1Propoxy2Propanol;
     j           1Hexanol;
-    A_ij        1859.68451748;   // J/mol
-    A_ji        -1886.78044987;   // J/mol
+    A_ij        1859.68932957;   // J/mol
+    A_ji        -1886.78294607;   // J/mol
 }
 
 provenance
@@ -84,7 +84,7 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          7.34610587;
+    chi2          7.34610600;
     rms_K         0.18181715;
     nDataPoints   20;
     identifiable  false;

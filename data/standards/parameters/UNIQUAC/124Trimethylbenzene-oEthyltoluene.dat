@@ -44,10 +44,10 @@ parameters
 {
     i           oEthyltoluene;
     j           124Trimethylbenzene;
-    a_ij        -133.74395863;
+    a_ij        -133.74448048;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        133.78208132;
+    a_ji        133.78283199;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -88,7 +88,7 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          99.50750135;
+    chi2          99.50750210;
     rms_K         0.50654437;
     nDataPoints   14;
     identifiable  false;

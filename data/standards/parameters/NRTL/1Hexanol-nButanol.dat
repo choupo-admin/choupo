@@ -46,9 +46,9 @@ parameters
     i           nButanol;
     j           1Hexanol;
     a_ij        0.00000000;
-    b_ij        183.02743458;
+    b_ij        182.95001794;
     a_ji        0.00000000;
-    b_ji        -201.15706284;
+    b_ji        -201.10163825;
     alpha       0.30000000;
 }
 
@@ -88,10 +88,10 @@ provenance
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
     chi2          0.00802889;
-    rms_rel       0.02055658;
+    rms_rel       0.02055659;
     nDataPoints   19;
     identifiable  false;
-    maxAbsCorr    0.99999956;
+    maxAbsCorr    0.99999955;
 
     validity
     {

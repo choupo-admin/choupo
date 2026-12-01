@@ -46,9 +46,9 @@ parameters
     i           chloroform;
     j           methylEthylKetone;
     a_ij        0.00000000;
-    b_ij        80.88438966;
+    b_ij        124.52871298;
     a_ji        0.00000000;
-    b_ji        -356.52913850;
+    b_ji        -385.58372252;
     alpha       0.30000000;
 }
 
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.00334871;
-    rms_rel       0.01293968;
+    chi2          0.00285541;
+    rms_rel       0.01194866;
     nDataPoints   20;
     identifiable  true;
-    maxAbsCorr    0.99453716;
+    maxAbsCorr    0.99546183;
 
     validity
     {

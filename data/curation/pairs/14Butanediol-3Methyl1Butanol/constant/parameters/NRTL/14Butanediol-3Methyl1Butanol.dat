@@ -40,9 +40,9 @@ parameters
     i           3Methyl1Butanol;
     j           14Butanediol;
     a_ij        0.00000000;
-    b_ij        -12.46677798;
+    b_ij        -12.46679746;
     a_ji        0.00000000;
-    b_ji        7.55227552;
+    b_ji        7.55229529;
     alpha       0.30000000;
 }
 

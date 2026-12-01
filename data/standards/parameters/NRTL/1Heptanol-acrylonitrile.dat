@@ -47,9 +47,9 @@ parameters
     i           acrylonitrile;
     j           1Heptanol;
     a_ij        0.00000000;
-    b_ij        254.88691087;
+    b_ij        255.32114049;
     a_ji        0.00000000;
-    b_ji        -255.99954120;
+    b_ji        -256.29305856;
     alpha       0.30000000;
 }
 
@@ -88,11 +88,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1.62577323;
-    rms_K         0.74725902;
+    chi2          1.62577683;
+    rms_K         0.74725295;
     nDataPoints   14;
     identifiable  false;
-    maxAbsCorr    0.99997998;
+    maxAbsCorr    0.99998031;
 
     validity
     {

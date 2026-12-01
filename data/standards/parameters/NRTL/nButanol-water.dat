@@ -69,10 +69,10 @@ parameters
 {
     i           nButanol;
     j           water;
-    a_ij        -4.11160376;
-    b_ij        1708.88106578;
-    a_ji        4.05956908;
-    b_ji        -151.85707409;
+    a_ij        -4.11152710;
+    b_ij        1708.85494490;
+    a_ji        4.05954540;
+    b_ji        -151.84974088;
     alpha       0.44639312;
 }
 
@@ -355,11 +355,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          209.84605627;
-    rms_K         0.38029294;
+    chi2          209.84605615;
+    rms_K         0.38027929;
     nDataPoints   30;
     identifiable  true;
-    maxAbsCorr    0.99879583;
+    maxAbsCorr    0.99879584;
 
     validity
     {
@@ -376,8 +376,8 @@ validation
     heldOut
     {
         points      2;
-        aad_pct     0.132477;
-        aad_K       0.484497;
+        aad_pct     0.132474;
+        aad_K       0.484484;
         domain_x1   ( 0.021000 0.362200 );
     }
 

@@ -47,9 +47,9 @@ parameters
     i           tetrahydropyran;
     j           2Chlorobutane;
     a_ij        0.00000000;
-    b_ij        102.25234439;
+    b_ij        102.25188782;
     a_ji        0.00000000;
-    b_ji        -125.30375321;
+    b_ji        -125.30337903;
     alpha       0.30000000;
 }
 
@@ -88,8 +88,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          15.37239202;
-    rms_K         0.43337258;
+    chi2          15.37239051;
+    rms_K         0.43337256;
     nDataPoints   22;
     identifiable  false;
     maxAbsCorr    0.99996117;

@@ -44,8 +44,8 @@ parameters
 {
     i           chloroform;
     j           nNDimethylformamide;
-    A_ij        -2678.80228989;   // J/mol
-    A_ji        12318.26485894;   // J/mol
+    A_ij        -2678.80340852;   // J/mol
+    A_ji        12318.30728677;   // J/mol
 }
 
 provenance
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          31.58809951;
-    rms_K         1.05146730;
+    chi2          31.58810330;
+    rms_K         1.05146736;
     nDataPoints   14;
     identifiable  true;
-    maxAbsCorr    0.97744809;
+    maxAbsCorr    0.97744806;
 
     validity
     {

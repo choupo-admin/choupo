@@ -47,9 +47,9 @@ parameters
     i           nPropylAcetate;
     j           isopropylAcetate;
     a_ij        0.00000000;
-    b_ij        36.65471471;
+    b_ij        36.63907122;
     a_ji        0.00000000;
-    b_ji        -17.42933845;
+    b_ji        -17.41447403;
     alpha       0.30000000;
 }
 
@@ -88,11 +88,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          2.88212103;
-    rms_K         0.16881116;
+    chi2          2.88210591;
+    rms_K         0.16881083;
     nDataPoints   45;
     identifiable  false;
-    maxAbsCorr    0.99997182;
+    maxAbsCorr    0.99997183;
 
     validity
     {

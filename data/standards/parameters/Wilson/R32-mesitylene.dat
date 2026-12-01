@@ -44,8 +44,8 @@ parameters
 {
     i           R32;
     j           mesitylene;
-    A_ij        2767.19251412;   // J/mol
-    A_ji        918.06530124;   // J/mol
+    A_ij        2767.19474459;   // J/mol
+    A_ji        918.05734854;   // J/mol
 }
 
 provenance
@@ -83,7 +83,7 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          16.03955570;
+    chi2          16.03955573;
     rms_K         1.11563573;
     nDataPoints   7;
     identifiable  false;
