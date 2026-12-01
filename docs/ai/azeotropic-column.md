@@ -90,7 +90,7 @@ about the PRODUCTS (a distillation boundary, or a trace the other section
 cannot reach): show it to the student and go back to §1; never repair it by
 changing a product silently. `marchesNotEnded` above 0 means some profile was
 cut by `maxStages` before its pinch: raise `maxStages` before trusting an
-"infeasible" there. Example: `tutorials/props/compare/minReflux02_methanol_ipa_water`.
+"infeasible" there. Example: `tutorials/props/compare/minReflux03_benzene_toluene_xylene`.
 
 ## 4. Stage 3: a declared grid, every point shown
 

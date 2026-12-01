@@ -61,6 +61,9 @@ path = [
   "bin/curate/property_source_witnesses.tsv",
   "bin/curate/property_source_words.tsv",
   "bin/curate/vliq_datum_debt.tsv",
+  "bin/curate/gui_hex_debt.tsv",
+  "gui/src/theme/contrastFixture.generated.json",
+  "gui/src/theme/tokens.json",
 ]
 SPDX-FileCopyrightText = "Copyright (C) 2026 Vítor Geraldes"
 SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -2022,7 +2022,7 @@ column09 sizes its condenser and reboiler as A = Q/(U LMTD), with U and the LMTD
 
 the CONDENSER condenses the overhead on the outside of horizontal tubes, cooling water inside: Nusselt's laminar film, the condensate of one tube falling on the next (h\_1 N\textasciicircum{}-1/4 at the deepest tier); the REBOILER boils the bottoms as a pool around a tube bundle (a kettle), LP steam condensing inside: Rohsenow's nucleate flux, HELD UNDER the Zuber critical heat flux.
 
-NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (the top tray's dew point and the distillate's bubble point; the bottoms' bubble point; under a PARTIAL condenser, which is stage 1 itself, the vapour enters at stage 2's temperature and leaves at stage 1's, and the reflux drum is sized on the condensed reflux $L_1$, not on the distillate vapour), and every property a film needs -- density, viscosity, conductivity, heat capacity, surface tension, latent heat -- comes from constant/thermoPhysPropDict. That is why this case's package declares LIQUID transport models where column09's declares only a surface tension: delete one and the exchanger it prices refuses by name.
+NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (the top tray's dew point and the distillate's bubble point; the bottoms' bubble point), and every property a film needs -- density, viscosity, conductivity, heat capacity, surface tension, latent heat -- comes from constant/thermoPhysPropDict. That is why this case's package declares LIQUID transport models where column09's declares only a surface tension: delete one and the exchanger it prices refuses by name.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -2420,7 +2420,6 @@ wet 1-butanol dried in ONE column whose overhead is the water + 1-butanol HETERO
 \tutreadme{Water + 1-butanol is a heteroazeotrope: the overhead vapour condenses into two liquids. A total condenser that returns it as ONE liquid is refused (the condensate is tested like a stage liquid, see column29\_refused\_two\_liquids). The remedy is the decanter:}
 \tutreadme{The condensate (the vapour leaving stage 1) is cooled to 313.15 K at the column-top pressure and split by the same liquid-liquid kernel the flash uses (phaseSet LL: tangent-plane decision, Gibbs minimisation, equal-activity Newton polish). The butanol-rich layer is the reflux, the water-rich layer leaves as the distillate; the bottoms are dry butanol.}
 \tutreadme{The run prints the decanter block: both liquids, the fraction of the condensate that is each, which liquid refluxes, the distillate, and the liquid-liquid closure max .}
-\tutreadme{In the GUI the top is drawn in the order of the plant (C589): overhead vapour into the condenser, where the cold utility enters, then the two-liquid condensate into the decanter, the organic layer back to the column and the water layer out; the reboiler is a part below the base with its hot utility. Each wire takes the colour of the phase the engine published for it.}
 \tutreadme{The whole butanol-rich layer returns as reflux and the whole water-rich layer is the distillate, so the decanter fixes the reflux and the column has one specification fewer: distillateRate alone. refluxRatio together with a decanter is refused by name. R is a result, R = w\_organic / w\_aqueous of the condensate's lever rule; R and the two layers are unknowns of the column's own Newton (iso-activity, lever and whole-layer-reflux rows, started on the heterogeneous branch). Here R = 1.28622858, the organic layer is 56.3 \% of the 64.01 kmol/h condensate, and the distillate is the aqueous layer itself (water 0.982562): one liquid at the binodal. The engine tests every published liquid, the distillate included, with the tangent-plane test and refuses a column that would print two liquids as one. reflux ( fOrg fAq ) (a share of each layer) is refused: it leaves a two-liquid distillate, which this column does not publish.}
 \tutreadme{The case ships model fullMESH;, the rigorous answer: the stage enthalpies are the model's own, so the reboiler duty closes the reboiler's envelope on the solver's stage traffic (900.334 kW against 900.334 kW). Under model simultaneous; (constant molar overflow seed of the same equations) the case also converges, but at R = 1.44657062 and a reboiler of 964.59 kW against an envelope of 898.15 kW (7 \% apart: the constant-overflow energy balance is not the stage enthalpy balance); the gate runs both. A condensate that is one liquid at the decanter temperature has nothing to decant and is refused by name. The condenser duty includes the subcooling to the decanter temperature, and the reflux enters the top tray at that temperature.}
 \begin{tutgolden}
@@ -2867,7 +2866,7 @@ and two limits are held: Fair's mist-flow mass flux and Palen's critical heat fl
 \goldrow{kpi}{column25}{Q\_condenser\_kW}{-1315.09269215}
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
-\goldmore{251}
+\goldmore{259}
 \end{tutgolden}
 
 \clearpage
@@ -4425,7 +4424,6 @@ The feed is scaled to plant throughput so the reactor volume and the heat-exchan
 Prices (product/raw-material/labour) live in constant/economics, each dated and primary-cited. The postDict chain is sizing $\to$ costing $\to$ economics; the economics pass prints the COM\_d / NPV / IRR / payback appraisal and publishes the headline scalars into the economics KPIs.
 
 \end{tutnarrative}
-\tutreadme{Every sweep and grid sweep CSV ends with the columns \texttt{status} (converged or failed) and \texttt{reason}; rows are written as computed, failed rows are kept, and the run prints a summary of failed holes and of knobs nothing responded to, or a response that does not depend on a knob that moves another.  A knob may list its values (\texttt{values ( 6.9 7.0 7.15 )}) instead of a range, and a response may be a stream's mass fraction (\texttt{wpct\_<comp>}, wt\,\%).}
 \tutreadme{The same esterification plant as economics01, but driven by a sensitivity sweep over the reactor volume that reads economic responses at every point:}
 \tutreadme{The SweepDriver now runs the full post-processing chain (sizing $\to$ costing $\to$ economics) on each converged point, so the headline economic scalars the EconomicsPass publishes into result.kpis["economics"] resolve as ordinary unit.kpi responses. A sweep can finally $\ast$see cost$\ast$:}
 \tutreadme{On this case's declared price basis every point LOSES money: the yearly cash flow is negative, so there is no rate at which the NPV is zero (the IRR is published as null, never as a number) and no payback. The sweep still shows the trade-off: a bigger reactor raises conversion and CAPEX together, and over this range the NPV becomes less negative as the reactor grows. (This table was regenerated 2026-11-03 from the run; the one it replaced showed a profitable plant that the golden had stopped describing before then.)}
@@ -5702,7 +5700,7 @@ The outlet pressure is a plain editable value -- tweak it in the GUI's Propertie
 \tutreadme{A benzene/toluene liquid (40/60 mol, 100 kmol/h) at 380 K and 3 bar is let down to 1 atm across a drum with no heat added. Nothing tells the drum what temperature to settle at. The energy balance does: the outlet comes out at 368.66 K, an 11.34 K drop, with 5.22 \% of the feed flashed to vapour (5.22 kmol/h vapour, 94.78 kmol/h liquid). Every number here is the case's own golden (expected), which bin/runTests re-checks.}
 \tutreadme{1. Q = 0 is a definition, not a setting. The dict declares only the outlet pressure (system/flowsheetDict, operation \{ P 1.01325 bar; \}). There is no T to give; an adiabatic drum has none to receive. 2. A Newton in T over a flash. The unit asks the shared (P,H) flash, which walks T until the outlet enthalpy equals the inlet's; at every trial T an isothermal flash is solved. Watch it in the Log tab --- each step prints its H-residual, and the last one prints H\_residual at the round-off floor (-2.8e-7 J/mol). 3. Where the 11 K went. Vaporising 5 \% of the feed costs latent heat, and the only place it can come from is the sensible heat of the liquid. Open Streams: the vapour is benzene-rich, the liquid barely moved in composition, and both leave at the same 368.66 K. 4. Compare with flash01\_benzene\_toluene --- the same feed held at a $\ast$fixed$\ast$ 370 K. There the temperature is an input and the drum needs a duty to hold it. The two cases are the same split asked two ways.}
 \tutreadme{5. Read the caveat the engine prints --- it is about THIS case. The feed is at 380 K, and benzene's Antoine fit is declared for 287.7--354.07 K. The run says so on the console ([psat] ? OUTSIDE its declared Trange) and again in the caveat block at the end: the vapour pressure was $\ast$extrapolated$\ast$, still returned, and the answer stands with that stated. A number you were warned about is a number you can defend; one you were not is the dangerous kind.}
-\tutreadme{Click the drum and edit P in the Properties box on the right --- the Case tab is a read-only view of the files, so nothing is typed there. Set 0.5 bar and run again: a deeper let-down flashes more, and the drum ends colder. The edit is transient --- it never touches the file unless you choose \emph{Save to case} (local app, your own case folder, never a bundled tutorial): the engine then shows the one-line diff, asks, and changes that single value, leaving the rest of the file as you wrote it. Until then the node shows it in amber, and Reset puts the declared value back.}
+\tutreadme{Click the drum and edit P in the Properties box on the right --- the Case tab is a read-only view of the files, so nothing is typed there. Set 0.5 bar and run again: a deeper let-down flashes more, and the drum ends colder. The edit is transient --- it never touches the file, the node shows it in amber until you reset it, and Reset puts the declared value back.}
 \tutreadme{Now try the other direction, because it teaches more than it looks. Raise P to 1.5 bar and nothing happens: V/F goes to 0 and the temperature does not drop at all. That is not a broken run --- this feed's bubble pressure at 380 K is 1.4088 bar, so 1.5 bar leaves it 0.09 bar subcooled and there is nothing to flash. The engine says so in as many words (Regime: subcooled liquid). The wall is much closer above than below. Then look at the stream table printed $\ast$before$\ast$ the solve --- it shows the 0/ seed values, which look like an answer and are not one; the converged table further down is the answer.}
 \begin{tutgolden}
 \goldrow{kpi}{flashAdiab}{T\_out}{368.663786091}
@@ -7739,11 +7737,11 @@ liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the 
 liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs, with the feed just inside the ORGANIC side of the binodal: the aqueous liquid is 3.6e-5 of the feed. WITNESS of the equal-activity Newton's choice of unknowns: it solves for the MINOR liquid and takes the major one from the balance. With the minor liquid eliminated instead this feed was refused ("no step reduces the residual"). Numbers and the check in the README.
 
 \end{tutnarrative}
-\tutreadme{Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water). The feed lies just inside the organic side of the binodal: almost all of it is the benzene-rich liquid.}
+\tutreadme{Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, three NRTL pairs the case carries (benzene-water, benzene-ethanol, ethanol-water under constant/parameters/NRTL/: the catalogue's pairs as they stood when the witness was authored, each a declared variationOf). The feed lies just inside the organic side of the binodal: almost all of it is the benzene-rich liquid.}
 \tutreadme{The stability test says the feed is unstable as one liquid (tm -4.58e-3). The split lowers G/RT by only 8.2e-8, below what the Nelder-Mead minimisation resolves (its best split is 3.0e-7 above the feed), so the flash takes the route from the incipient phase: K-values from the stability test's trial phase, Rachford-Rice, successive substitution, then the equal-activity Newton (2 iterations, residual 1e-15).}
 \tutreadme{The equal-activity Newton solves for the composition and fraction of ONE liquid and takes the other from the mass balance. The liquid taken from the balance is divided by its own fraction of the feed. When that liquid is the minor one (here 3.6e-5), a change of 1e-9 in the major liquid moves it by 3e-5, the Jacobian is nearly singular and the Newton stalls:}
 \tutreadme{The flash now always solves for the liquid with the smaller fraction (llSplit::polishEqualActivity, src/unitOperations/flash/LiquidLiquidSplit.H). The same answer comes from an independent numpy Newton on the same three pairs: minor fraction 3.592357e-5, the compositions of the table.}
-\tutreadme{The catalogue pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered as one liquid by the stability test's tolerance, which this case does not exercise.}
+\tutreadme{The case carries its pairs because a second liquid of 3.6e-5 of the feed is a property of these numbers: on the catalogue's later refit of the three pairs the same feed splits 5.5e-4 and the minimisation finds it directly, so the route this case witnesses is not reached. The case's pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered as one liquid by the stability test's tolerance, which this case does not exercise.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{298.15}
@@ -10162,7 +10160,7 @@ column09 sizes its condenser and reboiler as A = Q/(U LMTD), with U and the LMTD
 
 the CONDENSER condenses the overhead on the outside of horizontal tubes, cooling water inside: Nusselt's laminar film, the condensate of one tube falling on the next (h\_1 N\textasciicircum{}-1/4 at the deepest tier); the REBOILER boils the bottoms as a pool around a tube bundle (a kettle), LP steam condensing inside: Rohsenow's nucleate flux, HELD UNDER the Zuber critical heat flux.
 
-NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (the top tray's dew point and the distillate's bubble point; the bottoms' bubble point; under a PARTIAL condenser, which is stage 1 itself, the vapour enters at stage 2's temperature and leaves at stage 1's, and the reflux drum is sized on the condensed reflux $L_1$, not on the distillate vapour), and every property a film needs -- density, viscosity, conductivity, heat capacity, surface tension, latent heat -- comes from constant/thermoPhysPropDict. That is why this case's package declares LIQUID transport models where column09's declares only a surface tension: delete one and the exchanger it prices refuses by name.
+NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (the top tray's dew point and the distillate's bubble point; the bottoms' bubble point), and every property a film needs -- density, viscosity, conductivity, heat capacity, surface tension, latent heat -- comes from constant/thermoPhysPropDict. That is why this case's package declares LIQUID transport models where column09's declares only a surface tension: delete one and the exchanger it prices refuses by name.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -12980,17 +12978,34 @@ The flagship CONSTRAINED-OPTIMISATION case. Same brackish-RO vessel and scaling 
 
 maximise water\_recovery varying feed pressure and the (continuous) module count subject to NO mineral scaling at the membrane wall: maxSI\_gypsum\_wall <= 0 maxSI\_calcite\_wall <= 0 (rigorous Davies saturation index -- smoother than the Stiff-Davis/Langelier chart fit)
 
-Recovery and wall saturation pull AGAINST each other: every extra \% recovery concentrates the retentate and drives the WALL composition (bulk x polarisation) further into supersaturation. The optimum therefore sits ON the scaling limit -- at least one of the two constraints is ACTIVE, with a strictly positive Lagrange multiplier (the shadow price: how much more recovery one unit of scaling head-room would buy). That is exactly what the SQP trace prints.
+Recovery and wall saturation pull AGAINST each other: every extra \% recovery concentrates the retentate and drives the WALL composition (bulk x polarisation) further into supersaturation. The optimum therefore sits ON the scaling limit -- at least one of the two constraints is ACTIVE, with a strictly positive Lagrange multiplier (the shadow price: how much more recovery one unit of scaling head-room would buy). The interior-point run prints it with the active bounds.
 
-GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT optimum (||grad L||inf \textasciitilde{} 3e-8, all feasibility 0, complementarity \textasciitilde{}1e-8, calcite-wall constraint ACTIVE with lambda \textasciitilde{} 1.14 > 0). Because this is a certified stationary point -- not a guessed answer -- its KPIs are pinned in `expected`, which ALSO guards against a regression to the singular-QP failure a readiness review caught earlier (a "QP subproblem failed: KKT system singular -- LICQ failure" at iteration 1 that left the design infeasible). The KPIs still inherit the polarisation + Davies model assumptions; the golden locks the answer THIS model gives at the certified optimum, not an independent ground truth. (If the engine ever fails to converge again, the optimum block prints an explicit "NO KKT certificate ... NOT a certified optimum" block -- never the misleading all-zeros certificate it used to forge on the failure path.)
+THIS CASE solves optim04's problem with `method interiorPoint;` (system/outerDict): the barrier keeps every iterate inside the box and the scaling limits, and the run ends on the optimum the SQP certifies in optim04, the calcite-wall constraint ACTIVE with the same multiplier and the feed pressure at its minimum (README.md has the two runs side by side). The KPIs inherit the polarisation + Davies model assumptions; the golden locks the answer THIS model gives at that point, not an independent ground truth. A run that does not converge says so and exits 1.
 
-Two design variables, written through \$references so the SQP can drive them and the trace shows their canonical-SI values.
+Two design variables, written through \$references so the optimiser can drive them and the trace shows their canonical-SI values.
 
 \end{tutnarrative}
 \tutreadme{The problem is that of optim04\_membrane\_recovery\_scaling (maximise brackish-RO water recovery over the feed pressure and the number of modules, subject to the gypsum and calcite wall-scaling limits), solved by the OPT-IN method method interiorPoint;.}
 \tutreadme{1. The bounded, constrained problem goes to Choupo-IP, the primal-dual interior-point optimizer with a filter line search (Wachter \& Biegler, Math. Prog. 106 (2006) 25-57, Algorithm A) that the Gibbs reactor's model interiorPoint uses. 2. Each bound is a logarithmic barrier and each inequality an equality with a bounded slack: no iterate leaves the box, and no active set is guessed. 3. The simulator has no derivatives: the gradient and the constraint Jacobian are the SQP back-end's fixed-step finite differences (fdMode forward or central, fdStep), the same routine; next to a bound the side outside the box is not evaluated. 4. The Hessian is a damped BFGS approximation built from those gradients, at no extra simulation. 5. The run prints the optimizer's own trace, then the iterations, the barrier parameter and the KKT error at exit, the active bounds and the multipliers, and the caveat that the optimum is only as valid as the model at that point.}
 \tutreadme{Theory: Theory Guide, "Interior point for the process optimiser". Options: options \{ maxIter 40; fdStep 1e-3; fdMode central; ipTol 1e-5; \} (ipTol is the tolerance on the scaled KKT error; fdMode auto is refused under this method).}
 \tutreadme{Read it plainly. Both land on the same optimum: the calcite limit active with the same shadow price, the feed pressure at its minimum. The recoveries differ by 3.1e-6 (8e-6 of the value): the interior-point iterate stops a distance of about mu / z inside an active bound (here 3.7 Pa above the 10 bar minimum, at mu = 1.8e-6), where the SQP sits on it. On this small, smooth problem the SQP is five times cheaper: it identifies the two active restrictions in its first QP, while the barrier method follows the central path with a quasi-Newton Hessian (19 of its 27 BFGS updates were damped, and iterations 7 to 19 wander before the model of the curvature settles). The method is for problems with many bounds and inequalities whose active set is not obvious; it is not the cheaper tool here.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.194444444431}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{permeate}{F}{0.0773371138877}
+\goldrow{stream}{permeate}{T}{298.15}
+\goldrow{stream}{retentate}{F}{0.117107330543}
+\goldrow{stream}{retentate}{T}{298.15}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_avg}{0.346673474407}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem1}{0.446911104159}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem2}{0.4117985214}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem3}{0.37745051404}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem4}{0.343545850907}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem5}{0.310138295154}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem6}{0.277308581819}
+\goldrow{kpi}{vessel}{Gamma\_Ca\_elem7}{0.257055512625}
+\goldmore{156}
+\end{tutgolden}
 
 \clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
@@ -13089,6 +13104,69 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{kpi}{column01}{V\_rect}{0.0563271604938}
 \goldrow{kpi}{column01}{V\_strip}{0.0369593303361}
 \goldmore{23}
+\end{tutgolden}
+
+\clearpage
+\tutentry{sensitivity03\_status\_failed\_holes}{tutorials/steady/optimisation/sensitivity03\_status\_failed\_holes}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Sweep distillate rate D = 45..117 kmol/h (12 pts, 3 past D = F refused: failed rows kept) across the column01 case; responses: x\_D purity + V\_strip (reboiler-duty proxy)}
+\begin{tutnarrative}
+the column01 benzene/toluene column (classical Raoult textbook problem, no azeotrope), reused UNCHANGED as the inner problem of a sensitivity sweep: system/outerDict varies units[0].operation.distillateRate over D = 45 .. 117 kmol/h (12 points; 3 past D = F are refused and kept as failed rows) and reads T\_top, T\_bottom, x\_D\_LK, x\_B\_HK and V\_strip (the reboiler-duty proxy) -- the classic purity-vs-energy trade-off, one CSV row per D.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{csv}{sweep\_results.csv}{0:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{1:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{2:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{3:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{4:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{5:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{6:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{7:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{8:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{9:status}{failed}
+\goldrow{csv}{sweep\_results.csv}{9:reason}{(A)\_the\_specification\_is\_physically\_infeasible}
+\goldrow{csv}{sweep\_results.csv}{10:status}{failed}
+\goldrow{csv}{sweep\_results.csv}{10:reason}{(A)\_the\_specification\_is\_physically\_infeasible}
+\goldrow{csv}{sweep\_results.csv}{11:status}{failed}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{sensitivity04\_values\_wtpct}{tutorials/steady/optimisation/sensitivity04\_values\_wtpct}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Sweep distillate rate D = 45..117 kmol/h (12 pts, 3 past D = F refused: failed rows kept) across the column01 case; responses: x\_D purity + V\_strip (reboiler-duty proxy)}
+\begin{tutnarrative}
+the column01 benzene/toluene column (as in sensitivity03), swept over an explicit `values` list of distillate rates and read in wt \% (`wpct\_<comp>` of a stream) -- the witness of C585 S1b.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{csv}{sweep\_results.csv}{0:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{1:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{2:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{3:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{4:status}{converged}
+\goldrow{csv}{sweep\_results.csv}{0:column01.x\_D\_LK}{0.964192}
+\goldrow{csv}{sweep\_results.csv}{0:distillate.wpct\_benzene}{95.8032}
+\goldrow{csv}{sweep\_results.csv}{2:column01.x\_D\_LK}{0.909835}
+\goldrow{csv}{sweep\_results.csv}{2:distillate.wpct\_benzene}{89.5338}
+\goldrow{csv}{sweep\_results.csv}{4:column01.x\_D\_LK}{0.790997}
+\goldrow{csv}{sweep\_results.csv}{4:distillate.wpct\_benzene}{76.2384}
+\goldrow{csv}{sweep\_results.csv}{4:bottoms.wpct\_toluene}{99.6167}
 \end{tutgolden}
 
 \subsection{power}

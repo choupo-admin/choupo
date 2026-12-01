@@ -37170,39 +37170,9 @@ bisection's value (\code{r\_min\_closedForm}).
         The run gives $1.538$ and $0.769$ with m-xylene and the catalogue's
         vapour pressures ($+1.3\,\%$ and $+0.8\,\%$; band of 3\,\% declared
         before the run; o-xylene gives 1.506, p-xylene 1.545).
-  \item \textbf{A rigorous column on the same package.}  For methanol /
-        isopropanol / water (NRTL, 1~atm) the stage counts, feed stages and
-        reflux ratios the operation returns were given to the
-        \code{simultaneous} column model, which is also constant molar
-        overflow: 23 stages with the feed on stage 3 at $r=40.65$ made
-        $x_D=(0.9923,\,0.0040,\,0.0037)$ for a specification of
-        $(0.99,\,0.005,\,0.005)$, with a boil-up ratio of 27.89 against the
-        operation's $s=27.887$; 25 stages with the feed on stage 6 at
-        $r=9.03$ made $(0.9912,\,0.0063,\,0.0025)$ for a specification of
-        $(0.99,\,0.007,\,0.003)$.  Run by hand, recorded in the header of
-        \file{minReflux02\_methanol\_ipa\_water}.
-  \item \textbf{The book's worked ternary: missed.}  Example~5.3
-        [pp.~223--225] prints, for that mixture with 0.5~mol\,\% water in the
-        distillate, $r_\mathrm{min}=5.0$ and, at $1.5\,r_\mathrm{min}$, 28
-        stages with the feed on stage 6; the band declared before the run
-        was 10\,\% on $r_\mathrm{min}$ and 4 stages.  On the catalogue's
-        NRTL pairs (the book does not print its own) the run gives
-        $r_\mathrm{min}=27.1$, 23 stages, feed on stage 3: outside the band,
-        and nothing was tuned.  The cause was measured: $r_\mathrm{min}$
-        climbs steeply with the declared water trace (3.6 at 2000~ppm, 6.0
-        at 3000, 11.7 at 4000, 27.1 at 5000, 118 at 6000, no reflux at all
-        from 7000~ppm), and at 3000~ppm the run gives the book's column
-        ($r_\mathrm{min}=6.0$, 25 stages, feed on stage 6).  The book's
-        second result is reproduced in kind: with 50~ppm water the profiles
-        intersect at no reflux (the book's threshold is 3400~ppm).  The
-        feasible window of the trace sits lower on the catalogue's pairs
-        than on the book's; a specification near its edge is not a
-        validation point for either.  The example's whole specification was re-read from the
-        page images (problem statement p.~224, Figs.~5.30--5.32): it is the
-        one run here, and no product table or model parameter is printed, so
-        the run cannot be repeated on the book's own model.  This example
-        therefore certifies the qualitative behaviour only; the printed
-        ternary value the method reproduces is the one above.
+  \item \textbf{The book's Example~5.3 is not reproduced.}  Its NRTL
+        set is not printed; with the catalogue's pairs $r_\mathrm{min}$
+        depends steeply on the distillate's water trace.
 \end{itemize}
 
 \section{Designing a column: the reflux--stage curve and its cost optimum}\label{ch:column-design}

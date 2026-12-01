@@ -189,6 +189,7 @@ Section file: `docs/ai/capabilities/separations.md` (https://www.choupo.org/llm/
 - Adsorption, PSA, ion exchange (fixed-bed breakthrough, numerical dispersion, convection scheme)
 - Fixed-bed transport correlations (axial dispersion, film coefficient, LDF constant from resistances in series)
 - Designing a column for a real, strongly non-ideal mixture (what a simple column can make ...)
+- Minimum reflux, stage count and feed stage of a DECLARED product pair before any column ...
 - The feed stage of a column of fixed height (the U of reboiler duty against ...)
 - Designing a PLANT of columns with a recycle, from the products inwards (the network balance ...)
 
