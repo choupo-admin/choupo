@@ -119,6 +119,11 @@ public:
     struct PhaseChangeProcess
     {
         bool        boiling = false;  // false: the process CONDENSES
+        //  A SUBCOOLING ZONE (C539): the condensate, a liquid cooled with no
+        //  phase change -- a single-phase film on `mdot` [kg/s], not a
+        //  phase-change one.  `boiling` is then false (a cooling duty).
+        bool        sensible = false;
+        scalar      mdot  = 0.0;      // [kg/s] the liquid's flow (sensible)
         std::string label;            // what the sheet calls it
         scalar      T_in  = 0.0;      // [K] the process side's entry
         scalar      T_out = 0.0;      // [K] ... and exit (== T_in for a pool)

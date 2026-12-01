@@ -104,7 +104,8 @@ sizing
                         tubePattern     triangular;         // the steam side needs no cleaning lanes
                         tubePasses      1;                  // bottom to top, once
                         baffleSpacingRatio 0.4;             // supports on the condensing side
-                        utilitySideFilm 8000 W/m2/K;        // condensing steam -- AUTHOR-SET, see column17_exchanger_design's header
+                        // The steam's film is COMPUTED (Nusselt's film on the outside of
+                        // the vertical tubes); a typed `utilitySideFilm` would override it.
                         boiling
                         {
                             model           Chen;           // flow boiling: h_mic + h_mac

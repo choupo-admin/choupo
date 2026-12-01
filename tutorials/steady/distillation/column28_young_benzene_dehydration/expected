@@ -57,10 +57,6 @@ utility column28               heating.steamLP.duty_kW 222.109841948    1e-4
 utility column28               heating.steamLP.T 351.400120734    1e-4
 utility column28               heating.steamLP.kg_s 0.101605600159   1e-4
 utility column28               heating.steamLP.eur_h 9.59514517217    1e-4
-utility column28               cooling.coolingWater.duty_kW -224.496299413   1e-4
-utility column28               cooling.coolingWater.T 339.119154759    1e-4
-utility column28               cooling.coolingWater.kg_s 5.37072486633    1e-4
-utility column28               cooling.coolingWater.eur_h 0.323274671154   1e-4
 stream  absoluteEthanol        F                0.00130508333333 1e-4
 stream  absoluteEthanol        T                351.400120734    1e-4
 stream  aqueousLayer           F                0.000547222222222 1e-4
@@ -254,3 +250,7 @@ source  column28               liquidDensity    idealMixing[referenceEquation.IA
 source  column28               surfaceTension   BrockBird/Butler exact
 source  recovery               liquidDensity    idealMixing[referenceEquation.IAPWS95+anchoredRackett] exact
 source  recovery               surfaceTension   BrockBird/Butler exact
+utility column28               cooling.chilledWater.duty_kW -224.496299413   1e-4
+utility column28               cooling.chilledWater.T 339.119154759    1e-4
+utility column28               cooling.chilledWater.kg_s 10.690299972     1e-4
+utility column28               cooling.chilledWater.eur_h 3.23274671154    1e-4

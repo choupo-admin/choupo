@@ -825,11 +825,59 @@ reboiler
 {
     utility steamLP;  pressureDesign 4.0;
     design { method Kern;  processSide shell;  /* a kettle: the pool outside */
-             utilitySideFilm 8000 W/m2/K;                        // condensing steam
+             utilitySideFilm 8000 W/m2/K;                        // steam INSIDE the tubes: declared (see below)
              boiling { model Rohsenow;  Csf 0.0101;  s 1.7;  citation "..."; }
              fouling { tubeSide 0.0001 m2.K/W;  shellSide 0.0002 m2.K/W; } }
 }
 ```
+
+**A CONDENSING UTILITY'S FILM IS COMPUTED WHEN IT IS OUTSIDE THE TUBES
+(C539).**  With `processSide tube;` (a vertical thermosiphon, a heater with
+the process in the tubes) steam condenses on the tubes' outside and its film
+is Nusselt's, computed at its own film temperature difference from water by
+IF97: do NOT type `utilitySideFilm` there (a typed value is an override, and
+the run announces it).  It stays REQUIRED when the utility condenses INSIDE
+the tubes (a kettle, `processSide shell;`) or boils.
+
+**A CONDENSER THAT MUST DELIVER COLD LIQUID IS DECLARED IN ZONES (C539).**  A
+decanter at 25 degC cannot be served by cooling water alone (it enters at
+25 degC: the temperatures cross), so the standard pair is a condensing
+exchanger on cooling water and a subcooler on chilled water:
+
+```
+condenser
+{
+    zones                       // in order along the condensing curve
+    (
+        { name condense;  to saturatedLiquid;      // dew point -> bubble point
+          utility coolingWater;  pressureDesign 6.0;
+          design { method Kern;  processSide shell;  /* bundle */
+                   tubeSide { model Gnielinski; }
+                   condensation { model NusseltFilm; orientation horizontalTube; }
+                   fouling { tubeSide 0.00018 m2.K/W;  shellSide 0.00009 m2.K/W; } } }
+        { name subcool;   to outlet;               // bubble point -> decanter T
+          utility chilledWater;  pressureDesign 6.0;
+          design { method Kern;  processSide shell;  /* bundle */
+                   tubeSide { model Gnielinski; }
+                   shellSide { model Kern; }       // a LIQUID film: no `condensation {}`
+                   fouling { tubeSide 0.00018 m2.K/W;  shellSide 0.00009 m2.K/W; } } }
+    );
+}
+```
+
+`to` is a closed set: `saturatedLiquid` (the overhead's bubble point) or
+`outlet` (the decanter temperature, else the distillate's); the last zone ends
+`to outlet;`, one zone alone is the plain block, and `utility`/`design`/`U`
+beside `zones` are refused.  NOBODY TYPES A DUTY: the column's `Q_condenser`
+is split by the package's own enthalpies along its condensing curve (top-tray
+dew point -> bubble point -> outlet; for a decanter the overhead composition
+is the column's own), the zones sum to it exactly, and each zone gets its own
+LMTD, U, tube count, sheet (`<unit>/condenser-<name>`) and cost.  The utility
+allocation then carries one row per zone (`"zone": "<name>"`), on the zone's
+utility; a utility whose temperatures cross a zone's is refused by name.
+Without zones a decanter column's condenser is allocated whole to a utility
+supplied BELOW the decanter temperature (the run says which warmer one could
+not reach the outlet).
 
 Nusselt condenses on the outside of horizontal tubes (a tier of N tubes as
 h_1 N^-1/4 at the bundle's deepest tier) or on vertical tubes; condensing
@@ -1211,7 +1259,8 @@ designRules
         tubeSide  { model Gnielinski; }            // REQUIRED: no default correlation
         shellSide { model Kern; }
         fouling { tubeSide 0.0002 m2.K/W;  shellSide 0.00035 m2.K/W; }   // REQUIRED; 0 = clean, said
-        // utilitySideFilm 2500 W/m2/K;            // REQUIRED for a boiling/condensing utility
+        // utilitySideFilm 2500 W/m2/K;            // REQUIRED for a boiling utility, or one condensing INSIDE the tubes;
+        //                                         // a utility condensing OUTSIDE the tubes is computed (Nusselt)
     }
 }
 ```
