@@ -112,10 +112,14 @@ Profile march(const Equilibrium& eq, const Spec& spec, bool stripping, scalar r,
             nx.x = prev.x;      // the hint: the previous stage's liquid (see packageEquilibrium)
             if (!eq.dew(nx.y, nx.x, nx.T)) { pr.end = End::notConverged; return pr; }
             //  The dew liquid is held to the bubble point it must invert: a dew
-            //  solve that settled on another root is not a stage.
+            //  solve that settled on another root is not a stage.  The band is
+            //  the dew iteration's own: its liquid is converged to |dx| 1e-6,
+            //  and where y(x) is steep (dilute liquid, dy/dx ~ 10) that is 1e-5
+            //  in y -- the old 1e-6 refused true roots (41 stalled refluxes on
+            //  acetone + water); another root differs by order 1e-2.
             sVector yb;
             scalar Tb = 0.0;
-            if (!eq.bubble(nx.x, yb, Tb) || maxAbsDiff(yb, nx.y) > 1.0e-6)
+            if (!eq.bubble(nx.x, yb, Tb) || maxAbsDiff(yb, nx.y) > 1.0e-4)
             { pr.end = End::notConverged; return pr; }
         }
         const scalar step = maxAbsDiff(nx.x, prev.x);
@@ -243,51 +247,6 @@ const char* endName(End e)
     return "";
 }
 
-namespace
-{
-bool binaryDewByBubble(const std::function<bool(const sVector&, sVector&, scalar&)>& bubble,
-                       const sVector& y, sVector& x, scalar& T)
-{
-    const scalar target = y[0];
-    const scalar uHi0 = x[0];
-    if (!(uHi0 > 0.0 && uHi0 <= 1.0)) return false;
-    auto f = [&](scalar u, scalar& Tu) -> scalar
-    {
-        sVector xv{ u, 1.0 - u }, yv;
-        if (!bubble(xv, yv, Tu)) return std::numeric_limits<scalar>::quiet_NaN();
-        return yv[0] - target;
-    };
-    scalar Tu = 0.0;
-    scalar hi = uHi0, fh = f(hi, Tu);
-    if (!std::isfinite(fh) || fh <= 0.0) return false;     // the line must lie below the curve
-    const int nSeg = 400;
-    scalar lo = hi, fl = fh;
-    bool bracket = false;
-    for (int k = 1; k <= nSeg; ++k)
-    {
-        const scalar u = uHi0 * (1.0 - static_cast<scalar>(k) / static_cast<scalar>(nSeg));
-        const scalar fu = f(u, Tu);
-        if (!std::isfinite(fu)) continue;
-        if (fu <= 0.0) { lo = u; fl = fu; bracket = true; break; }
-        hi = u; fh = fu;
-    }
-    if (!bracket) return false;
-    for (int it = 0; it < 200 && hi - lo > 1.0e-15; ++it)
-    {
-        const scalar mid = 0.5 * (lo + hi);
-        const scalar fm = f(mid, Tu);
-        if (!std::isfinite(fm)) return false;
-        if (fm > 0.0) hi = mid; else lo = mid;
-    }
-    (void)fl;
-    const scalar u = 0.5 * (lo + hi);
-    sVector yv;
-    if (!bubble({ u, 1.0 - u }, yv, T)) return false;
-    x = { u, 1.0 - u };
-    return true;
-}
-} // namespace
-
 Equilibrium packageEquilibrium(const ThermoPackage& thermo, scalar P)
 {
     const std::size_t n = thermo.n();
@@ -314,23 +273,12 @@ Equilibrium packageEquilibrium(const ThermoPackage& thermo, scalar P)
         T = sv.T;
         return true;
     };
-    eq.dew = [&thermo, P, Tsat, n, bub = eq.bubble](const sVector& y, sVector& x, scalar& T)
+    eq.dew = [&thermo, P, Tsat, n](const sVector& y, sVector& x, scalar& T)
     {
         scalar Tg = 0.0;
         for (std::size_t i = 0; i < n; ++i) Tg += y[i] * (*Tsat)[i];
         const DewPoint::Result dr = DewPoint::compute(thermo, y, P, Tg);
-        if (!dr.converged || dr.x.size() != n)
-        {
-            //  The package's dew iteration can fail on a strongly non-ideal binary
-            //  (acetone + water on UNIFAC, y = 0.8: its x-update cycles).  A binary's
-            //  dew liquid is the root of y*(x) = y, y* from the package's own bubble
-            //  point; the rectifying stage is the first root BELOW the previous
-            //  stage's liquid (`x` on entry), so a bracketed bisection from there
-            //  finds it and no other, even beside an azeotrope.  The march then
-            //  holds it to the bubble point it must invert, as for any dew point.
-            if (n != 2 || x.size() != 2) return false;
-            return binaryDewByBubble(bub, y, x, T);
-        }
+        if (!dr.converged || dr.x.size() != n) return false;
         x = dr.x;
         scalar sum = 0.0;
         for (const auto v : x) sum += v;
@@ -418,9 +366,33 @@ Evaluation evaluate(const Equilibrium& eq, const Spec& spec, scalar r, const Opt
         stop.u  = stop.sg * ev.strip.stages.back().x[static_cast<std::size_t>(stop.c)];
     }
     ev.rect  = march(eq, spec, false, r, ev.s, opt, stop);
-    if (ev.strip.stages.size() < 2 || ev.rect.stages.size() < 2) return ev;
+    auto cut = [](End e) { return e == End::maxStages || e == End::notConverged; };
+    if (ev.strip.stages.size() < 2 || ev.rect.stages.size() < 2)
+    {
+        ev.stalled = std::string(ev.strip.stages.size() < 2 ? "stripping" : "rectifying")
+                   + " march could not take a stage (" + endName(ev.strip.stages.size() < 2
+                                                                   ? ev.strip.end : ev.rect.end) + ")";
+        return ev;
+    }
     if (spec.zF.size() == 2) crossBinary(spec, ev);
     else                     crossTernary(ev);
+    //  A verdict is only as good as the marches under it.  A stripping march
+    //  that stopped short makes the far end of its profile wrong, so even a
+    //  crossing is not certified; a rectifying march that stopped short and
+    //  found no crossing has not shown there is none.  Either is "stalled",
+    //  never "feasible" and never "infeasible".
+    if (cut(ev.strip.end))
+    {
+        ev.stalled = std::string("stripping march: ") + endName(ev.strip.end);
+        ev.feasible = false;
+        ev.crossings.clear();
+        ev.distance = std::numeric_limits<scalar>::quiet_NaN();
+    }
+    else if (!ev.feasible && cut(ev.rect.end))
+    {
+        ev.stalled = std::string("rectifying march: ") + endName(ev.rect.end);
+        ev.distance = std::numeric_limits<scalar>::quiet_NaN();
+    }
     return ev;
 }
 
@@ -443,7 +415,13 @@ Result solve(const Equilibrium& eq, const Spec& spec, scalar refluxFactor, const
         row.distance = ev.distance;
         row.stages = static_cast<int>(ev.strip.stages.size() + ev.rect.stages.size());
         row.ended = ev.strip.end == End::pinch && (ev.rect.end == End::pinch || ev.rect.end == End::crossed);
+        row.stalled = !ev.stalled.empty();
         res.scan.push_back(row);
+        if (row.stalled)
+        {
+            if (res.nStalled++ == 0) res.stalledReason = ev.stalled;
+            continue;                        // neither side of a window
+        }
         if (ev.feasible && !prev)
         {
             ++res.windows;
@@ -463,13 +441,19 @@ Result solve(const Equilibrium& eq, const Spec& spec, scalar refluxFactor, const
     {
         scalar lo = res.scan[firstEdge - 1].tau, hi = res.scan[firstEdge].tau;
         res.distanceBelow = res.scan[firstEdge - 1].distance;
+        if (res.scan[firstEdge - 1].stalled) res.bracketStalled = true;
         for (int it = 0; it < 200; ++it)
         {
             if (rOf(hi) - rOf(lo) <= opt.tolR * std::max(1.0, rOf(hi))) break;
             const scalar mid = 0.5 * (lo + hi);
             Evaluation ev = evaluate(eq, spec, rOf(mid), opt, true);
             if (ev.feasible) hi = mid;
-            else             { lo = mid; res.distanceBelow = ev.distance; }
+            else
+            {
+                lo = mid;
+                if (!ev.stalled.empty()) res.bracketStalled = true;
+                else res.distanceBelow = ev.distance;
+            }
         }
         res.tauMin = hi;
         res.rMin   = rOf(hi);
