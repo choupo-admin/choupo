@@ -1191,6 +1191,8 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
                    << ", \"T_split\": " << num(h.T_split)
                    << ", \"Q_kW\": " << num(h.Q_kW) << " }";
             }
+            if (cp.reboilerEnvelope_kW)
+                os << ",\n      \"reboilerEnvelope_kW\": " << num(*cp.reboilerEnvelope_kW);
             os << "\n    }";
         }
         os << "\n  }";

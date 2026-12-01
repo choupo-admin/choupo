@@ -38,15 +38,15 @@ License
 namespace Choupo
 {
 
-ColumnParts ColumnParts::graph(const std::string& variant)
+ColumnParts ColumnParts::graph(const std::string& variant, bool noProducts)
 {
     ColumnParts g;
     const bool decanter = (variant == "decanter");
     {
         ColumnPart shell;
         shell.kind = "shell";  shell.tag = "shell";
-        shell.in   = { "reflux" };
-        shell.out  = { "overhead", "product:bottoms" };   // bottom slice: via the reboiler
+        shell.in   = { "reflux", "boilup" };
+        shell.out  = { "overhead", "sumpLiquid" };
         g.parts.push_back(shell);
     }
     {
@@ -62,13 +62,17 @@ ColumnParts ColumnParts::graph(const std::string& variant)
         d.kind = decanter ? "decanter" : "refluxDrum";
         d.tag  = decanter ? "decanter" : "refluxDrum";
         d.in   = { "condensate" };
-        d.out  = { "reflux", "product:distillate" };
+        d.out  = noProducts ? std::vector<std::string>{ "reflux" }
+                            : std::vector<std::string>{ "reflux", "product:distillate" };
         g.parts.push_back(d);
     }
     {
         ColumnPart r;
         r.kind = "reboiler";  r.tag = "reboiler";
-        r.dutyKpi = "Q_reboiler_kW";           // streams: the next slice
+        r.dutyKpi = "Q_reboiler_kW";
+        r.in  = { "sumpLiquid" };
+        r.out = noProducts ? std::vector<std::string>{ "boilup" }
+                           : std::vector<std::string>{ "boilup", "product:bottoms" };
         g.parts.push_back(r);
     }
     return g;
@@ -111,6 +115,19 @@ std::vector<std::string> ColumnParts::portChain(const std::string& role) const
     return chain;
 }
 
+void publishColumnBottom(ColumnParts& parts, const ColumnBottomStates& b)
+{
+    auto put = [&](const char* name, scalar F, scalar T, scalar vf, const sVector& z)
+    {
+        ProcessStream s;
+        s.name = name;  s.F = F;  s.T = T;  s.P = b.P;  s.vf = vf;  s.z = z;
+        parts.streams[s.name] = std::move(s);
+    };
+    put("sumpLiquid", b.Lsump, b.Tsump, 0.0, b.xsump);
+    put("boilup",     b.Vb,    b.Tb,    1.0, b.yb);
+    parts.reboilerEnvelope_kW = b.Q_env_kW;
+}
+
 void publishColumnTop(ColumnParts& parts, const ColumnTopStates& t)
 {
     auto make = [&](const char* name, scalar F, scalar T, scalar vf,
@@ -148,11 +165,11 @@ void publishColumnTop(ColumnParts& parts, const ColumnTopStates& t)
             c.organicLiquid = org;          // the aqueous layer is F*z - organic
         }
         put(std::move(c));
-        put(make("reflux", t.R * t.D, t.Tdec, 0.0, t.xReflux));
+        put(make("reflux", (t.refluxF >= 0.0 ? t.refluxF : t.R * t.D), t.Tdec, 0.0, t.xReflux));
         if (t.hasReturn)
         {
             ColumnReturnHeater h;
-            h.F = t.R * t.D;  h.aW = t.aW;
+            h.F = (t.refluxF >= 0.0 ? t.refluxF : t.R * t.D);  h.aW = t.aW;
             h.T_whole = t.TWhole;  h.T_split = t.TSplit;
             h.x_whole = t.xW;  h.x_split = t.xS;  h.Q_kW = t.Q_heater_kW;
             parts.returnHeater = h;
@@ -160,7 +177,7 @@ void publishColumnTop(ColumnParts& parts, const ColumnTopStates& t)
         return;
     }
     put(make("condensate", t.Vtop, t.Tcond, 0.0, t.xD));
-    put(make("reflux", t.R * t.D, t.Tcond, 0.0, t.xD));
+    put(make("reflux", (t.refluxF >= 0.0 ? t.refluxF : t.R * t.D), t.Tcond, 0.0, t.xD));
 }
 
 } // namespace Choupo

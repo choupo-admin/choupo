@@ -24,8 +24,14 @@
   sizer cannot build (the decanter vessel) is still a part: the sizer refuses
   it by name and the layout walks upstream to the part that is placed.
 
-  The bottom (sump liquid to the reboiler, boil-up back) comes in the next
-  slice: the reboiler is a part now, with no internal streams yet.
+  THE BOTTOM (C589 slice 3a).  The reboiler part takes `sumpLiquid` (the
+  liquid leaving the bottom tray of the column, read from the stage below the
+  reboiler stage) and gives `boilup` (the vapour back to the column) and the
+  bottoms product, named by role.  The reboiler's own envelope closes in mass
+  (sumpLiquid = boilup + bottoms).  A column with a feed or a draw ON the
+  reboiler stage, or a model that has no sump liquid of its own (the
+  total-reflux march), publishes no bottom streams: refused by omission, never
+  invented.
 \*---------------------------------------------------------------------------*/
 #pragma once
 
@@ -69,11 +75,19 @@ struct ColumnParts
     std::vector<ColumnPart>              parts;      // physical order, top to bottom
     std::map<std::string, ProcessStream> streams;    // INTERNAL streams only
     std::optional<ColumnReturnHeater>    returnHeater;
+    //  The reboiler's own energy envelope on the solver's traffic,
+    //  H(boilup) + H(bottoms) - H(sumpLiquid) [kW], where the model path
+    //  computed it (the same number as KPI `Q_reboiler_ownEnvelope_kW`).
+    std::optional<scalar>                reboilerEnvelope_kW;
+    //  A column at total reflux draws no product: its graph names none.
+    bool                                 atTotalReflux = false;
 
     //  The graph a condenser variant implies; ONE function, called once by
     //  the column for every model path.  `variant`: total | partial |
     //  decanter.  `drum`: a total or partial condenser feeds a reflux drum.
-    static ColumnParts graph(const std::string& variant);
+    //  `noProducts`: a column at total reflux draws nothing (no distillate, no
+    //  bottoms), so no part names a product.
+    static ColumnParts graph(const std::string& variant, bool noProducts = false);
 
     const ColumnPart* byKind(const std::string& kind) const;
     const ColumnPart* byTag(const std::string& tag) const;
@@ -92,6 +106,7 @@ struct ColumnTopStates
     std::string variant;                    // total | partial | decanter
     scalar  P = 0.0;                        // [Pa]
     scalar  D = 0.0, R = 0.0;               // distillate flow, reflux ratio
+    scalar  refluxF = -1.0;                 // >= 0: the reflux flow itself (total reflux: D = 0)
     sVector xD;                             // the distillate's / overhead's composition
     //  total and decanter: the overhead is V[0] at y_1 = xD and T[0]
     scalar  Vtop = 0.0, T1 = 0.0;
@@ -107,6 +122,21 @@ struct ColumnTopStates
     scalar  aW = 1.0, TWhole = 0.0, TSplit = 0.0, Q_heater_kW = 0.0;
     sVector xW, xS;                         // the whole layer, the other layer
 };
+
+//  THE NUMBERS THE BOTTOM SOLVED (kmol/s, K, Pa): the liquid from the tray above
+//  the reboiler stage, and the vapour leaving the reboiler stage.
+struct ColumnBottomStates
+{
+    scalar  P = 0.0;
+    scalar  Lsump = 0.0, Tsump = 0.0;       // sumpLiquid: L[N-2], T[N-2]
+    sVector xsump;                          //   x[N-2]
+    scalar  Vb = 0.0, Tb = 0.0;             // boilup: V[N-1], T[N-1]
+    sVector yb;                             //   y_N
+    std::optional<scalar> Q_env_kW;
+};
+
+//  Fills `parts.streams` with `sumpLiquid` and `boilup` (and the envelope).
+void publishColumnBottom(ColumnParts& parts, const ColumnBottomStates& b);
 
 //  Fills `parts.streams` with `overhead`, `condensate`, `reflux` (and the
 //  return heater's record) from `top`.  States as solved; no enthalpy, no

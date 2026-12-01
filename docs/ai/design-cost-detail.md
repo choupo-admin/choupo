@@ -4,7 +4,7 @@ Read from the pack `design-cost.md` §1b.
 
 ## Condenser delivering cold liquid: zones grammar
 
-| condenser delivering COLD liquid (a decanter at 25 degC) | the duty SPLIT between condensing and subcooling, and each zone's U, LMTD, area | `condenser { zones ( { name condense; to saturatedLiquid; utility coolingWater; pressureDesign; design {...} } { name subcool; to outlet; utility chilledWater; pressureDesign; design {... shellSide {model Kern;} } } ); }` | two exchangers in series on the column's condensing curve; one utility-allocation row per zone; a utility whose temperatures cross its zone is refused by name (`case-layout.md`, "DECLARED IN ZONES") |
+| condenser delivering COLD liquid (a decanter at 25 degC) | the duty SPLIT between condensing and subcooling, and each zone's U, LMTD, area | `condenser { zones ( { name condense; to saturatedLiquid; utility coolingWater; pressureDesign; design {...} } { name subcool; to outlet; utility chilledWater; pressureDesign; design {... shellSide {model Kern;} } } ); }` | two exchangers in series on the column's condensing curve; one utility-allocation row per zone; a utility whose temperatures cross its zone is refused by name (`case-layout.md`, "DECLARED IN ZONES") (the outlet temperature and the overhead composition are read from the column's parts, `overhead` / `condensate`, C589; the reboiler's `sumpLiquid` and `boilup` close beside the bottoms) |
 
 ## Tray column, details the engine already prints (E46-E50):
 * **By section.** The pass prints `by section: rectifying ... stripping ...` and a table "design by

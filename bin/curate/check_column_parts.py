@@ -14,6 +14,14 @@ condenser's temperatures and a drum on the distillate vapour's flow, both at
 exit 0.  This gate holds, per component and per column, on the result JSON:
 
   * the CONDENSER closes: overhead = condensate (a condenser does not react);
+  * the REBOILER closes (slice 3a): sumpLiquid = boilup + the flowsheet's own
+    bottoms (named by `product:bottoms=`); at total reflux, which draws
+    nothing, sumpLiquid = boilup; and where the model path computed the
+    reboiler's own energy envelope it is the same number as the KPI
+    `Q_reboiler_ownEnvelope_kW` (one home).  The gap between that envelope and
+    `Q_reboiler_kW` is NOT judged here: under CMO it is the other envelopes'
+    residual, announced and held by the column's own `reboilerClosure`
+    (measured 2026-12-01: 5-15 % on 30 CMO columns, so no tolerance fits);
   * the DRUM or DECANTER closes: condensate = reflux + the draw, where the draw
     is the flowsheet's own distillate stream (named by `product:distillate=`,
     never copied) -- for a partial condenser the vapour distillate leaves the
@@ -80,7 +88,15 @@ def flow(s):
     return {c: F * v for c, v in s["composition"].items()}
 
 
-def judge(case, parts, streams, bad):
+def product(rec, role):
+    for p in rec["parts"]:
+        for o in p["out"]:
+            if o.startswith("product:%s=" % role):
+                return o.split("=", 1)[1]
+    return None
+
+
+def judge(case, parts, streams, bad, kpis=None):
     rel = case.relative_to(ROOT).as_posix()
     n = 0
     for unit, rec in parts.items():
@@ -89,16 +105,13 @@ def judge(case, parts, streams, bad):
         st = rec["streams"]
         if "overhead" not in st:
             continue                 # this model path publishes no streams yet
-        prod = None
-        for p in rec["parts"]:
-            for o in p["out"]:
-                if o.startswith("product:distillate="):
-                    prod = o.split("=", 1)[1]
-        if prod is None or prod not in streams:
+        prod = product(rec, "distillate")
+        nodraw = not any(o.startswith("product:distillate") for p in rec["parts"] for o in p["out"])
+        if not nodraw and (prod is None or prod not in streams):
             bad.append("%s %s: the distillate product is not resolvable" % (rel, unit))
             continue
         ov, co, rf = flow(st["overhead"]), flow(st["condensate"]), flow(st["reflux"])
-        dr = flow(streams[prod])
+        dr = {} if nodraw else flow(streams[prod])
         scale = max(sum(co.values()), 1e-300)
         for c in co:
             e1 = abs(ov.get(c, 0) - co[c]) / scale
@@ -109,6 +122,29 @@ def judge(case, parts, streams, bad):
             if e2 > TOL:
                 bad.append("%s %s: drum/decanter, %s: condensate %.6g vs reflux+draw %.6g"
                            % (rel, unit, c, co[c], rf.get(c, 0) + dr.get(c, 0)))
+        if "sumpLiquid" in st:
+            sp, bo = flow(st["sumpLiquid"]), flow(st["boilup"])
+            bt = {}
+            if not any(o.startswith("product:bottoms") for p in rec["parts"] for o in p["out"]):
+                pass
+            else:
+                bn = product(rec, "bottoms")
+                if bn is None or bn not in streams:
+                    bad.append("%s %s: the bottoms product is not resolvable" % (rel, unit))
+                    continue
+                bt = flow(streams[bn])
+            scale = max(sum(sp.values()), 1e-300)
+            for c in sp:
+                e3 = abs(sp[c] - bo.get(c, 0) - bt.get(c, 0)) / scale
+                if e3 > TOL:
+                    bad.append("%s %s: reboiler, %s: sumpLiquid %.6g vs boilup+bottoms %.6g"
+                               % (rel, unit, c, sp[c], bo.get(c, 0) + bt.get(c, 0)))
+            env = rec.get("reboilerEnvelope_kW")
+            k = (kpis or {}).get(unit, {})
+            if env is not None and "Q_reboiler_ownEnvelope_kW" in k:
+                if abs(env - k["Q_reboiler_ownEnvelope_kW"]) > 1e-9 * max(abs(env), 1.0):
+                    bad.append("%s %s: reboiler envelope %.9g is not the KPI %.9g"
+                               % (rel, unit, env, k["Q_reboiler_ownEnvelope_kW"]))
         n += 1
     return n
 
@@ -125,7 +161,7 @@ def main():
         streams = json_block(txt, "streams") or {}
         if not parts:
             continue
-        judged += judge(case, parts, streams, bad)
+        judged += judge(case, parts, streams, bad, json_block(txt, "kpis") or {})
     if bad:
         print("FAIL column parts: %d identity break(s)" % len(bad))
         for b in bad:

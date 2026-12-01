@@ -2447,6 +2447,30 @@ int DistillationColumn::solveModel(const DictPtr& dict,
                                             /*fullMesh=*/false, terms,
                                             "a column of fewer than two stages"));
         if (Q_own) kpis_["Q_reboiler_ownEnvelope_kW"] = *Q_own;
+        //  THE PARTS' STREAMS (C589 slice 3a), on the CMO traffic this path
+        //  solved: the top through the one helper, the bottom from the
+        //  stripping liquid of stage N-1 (the feed never sits on the reboiler).
+        {
+            ColumnTopStates ts;
+            ts.variant = partialCond ? "partial" : "total";
+            ts.P = P;  ts.D = D;  ts.R = R;  ts.xD = xD;
+            ts.Vtop = top.Vtop;  ts.T1 = T[0];  ts.Tcond = dStream.T;
+            if (partialCond)
+            {
+                ts.Vin = Vl;  ts.y2 = top.y2;  ts.T2 = T[1];
+                ts.L1 = Ll;   ts.x1 = x[0];
+            }
+            publishColumnTop(parts_, ts);
+            if (N >= 2)
+            {
+                ColumnBottomStates bs;
+                bs.P = P;  bs.Lsump = Lp;  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+                bs.Vb = Vp;  bs.Tb = T[N-1];
+                bs.yb = normalisedVapour((Emv != 1.0) ? Keff[N-1] : Kst[N-1], x[N-1]);
+                bs.Q_env_kW = Q_own;
+                publishColumnBottom(parts_, bs);
+            }
+        }
     }
 
     // ---- Optional sieve-tray hydraulics ------------------------------
@@ -7581,6 +7605,24 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                                 terms,
                                                 "a column of fewer than two stages"));
             if (Q_own) kpis_["Q_reboiler_ownEnvelope_kW"] = *Q_own;
+            //  THE BOTTOM'S INTERNAL STREAMS (C589 slice 3a): only where the
+            //  reboiler stage has no feed and no draw of its own, so that
+            //  sumpLiquid = boilup + bottoms is the envelope; otherwise none.
+            if (N >= 2)
+            {
+                bool extra = Udraw[N-1] > 0.0 || Wdraw[N-1] > 0.0;
+                for (const auto& fr : feedRecords)
+                    if (fr.j == N - 1 && fr.F > 0.0) extra = true;
+                if (!extra)
+                {
+                    ColumnBottomStates bs;
+                    bs.P = P;  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+                    bs.Vb = V[N-1];  bs.Tb = T[N-1];
+                    bs.yb = normalisedVapour(Kfin[N-1], x[N-1]);
+                    bs.Q_env_kW = Q_own;
+                    publishColumnBottom(parts_, bs);
+                }
+            }
         }
         if (splitRan)
         {
@@ -8441,6 +8483,20 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
     kpis_["x_bottomTray_LK"]= x[N-2][lk];
     kpis_["Q_reboiler_kW"]  = QR;
     kpis_["Q_condenser_kW"] = QC;
+    {
+        //  THE PARTS' STREAMS (C589 slice 3a): total reflux draws nothing, so
+        //  the overhead, the condensate and the reflux are one flow V[0], and
+        //  the sump liquid is the boil-up (y = x on the cut).
+        parts_.atTotalReflux = true;
+        ColumnTopStates ts;
+        ts.variant = "total";  ts.P = P;  ts.xD = xD;
+        ts.Vtop = V[0];  ts.T1 = T[0];  ts.Tcond = TD;  ts.refluxF = Lreflux;
+        publishColumnTop(parts_, ts);
+        ColumnBottomStates bs;
+        bs.P = P;  bs.Lsump = L[N-2];  bs.Tsump = T[N-2];  bs.xsump = x[N-2];
+        bs.Vb = V[N-1];  bs.Tb = T[N-1];  bs.yb = y[N-1];
+        publishColumnBottom(parts_, bs);
+    }
     kpis_["alpha_mean"]     = alphaMean;
     kpis_["theoreticalStages_trays"] = Nt;
     kpis_["overallTrayEfficiency"]   = Eo;
@@ -8882,6 +8938,7 @@ int DistillationColumn::solveTotalRefluxPacked(const DictPtr& dict,
     kpis_["V_boilup"] = Vmol;
     kpis_["Q_reboiler_kW"] = QR;
     kpis_["Q_condenser_kW"] = -QR;
+    parts_.atTotalReflux = true;      // a packed bed has no stage states: graph only, no streams
 
     profile_ = UnitProfile{};
     profile_.xAxis = "z";
@@ -9018,7 +9075,10 @@ int DistillationColumn::solve(const DictPtr& dict,
         const CondenserType ct = pd->found("condenser")
             ? readCondenserType(pd, dict->name(), 0) : CondenserType::total;
         ColumnParts g = ColumnParts::graph(ct == CondenserType::partial ? "partial"
-            : ct == CondenserType::decanter ? "decanter" : "total");
+            : ct == CondenserType::decanter ? "decanter" : "total",
+            parts_.atTotalReflux);
+        g.atTotalReflux = parts_.atTotalReflux;
+        g.reboilerEnvelope_kW = parts_.reboilerEnvelope_kW;
         g.streams = std::move(parts_.streams);
         g.returnHeater = parts_.returnHeater;
         parts_ = std::move(g);

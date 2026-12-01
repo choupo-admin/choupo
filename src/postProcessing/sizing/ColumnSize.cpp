@@ -272,7 +272,6 @@ std::vector<CondenserZone> condenserZones(const std::string& unitName,
     std::string outletIs = "the distillate's temperature";
     sVector z = whole.z;
     std::string zIs = "the distillate's";
-    auto dIt = k.find("decanterT_K");
     if (!result.thermoForPost)
         throw std::runtime_error(who + ": this run carries no thermophysical"
             " package for its post-processing passes (only choupoSolve"
@@ -282,29 +281,34 @@ std::vector<CondenserZone> condenserZones(const std::string& unitName,
         throw std::runtime_error(who + ": the case's package could not be"
             " built for post-processing.");
     const ThermoPackage& tp = *pkg;
-    if (dIt != k.end())
+    //  A DECANTER: the overhead vapour is NOT the drawn layer.  The parts
+    //  (C589) hold the condenser's outlet (`condensate`, at the decanter
+    //  temperature) and the overhead vapour's composition: ONE home, read here
+    //  and never re-derived from KPIs.
+    const auto cpIt = result.columnParts.find(unitName);
+    const ColumnPart* condPart = cpIt != result.columnParts.end()
+        ? cpIt->second.byKind("condenser") : nullptr;
+    if (condPart && condPart->variant == "decanter")
     {
-        //  A DECANTER: the overhead vapour is NOT the drawn layer.  Its
-        //  composition is the column's own `decanterY1_<component>` and the
-        //  condenser's outlet is the decanter temperature.
-        Tout = dIt->second;
-        outletIs = "the decanter temperature (decanterT_K)";
+        const auto& cps = cpIt->second.streams;
+        const auto ov = cps.find("overhead"), co = cps.find("condensate");
+        if (ov == cps.end() || co == cps.end())
+            throw std::runtime_error(who + ": the column's parts publish no"
+                " `overhead` / `condensate` stream, so the decanter's outlet"
+                " temperature and the overhead vapour's composition are unknown.");
+        Tout = co->second.T;
+        outletIs = "the decanter temperature (the parts' `condensate`)";
         scalar sum = 0.0;
-        for (std::size_t i = 0; i < tp.n(); ++i)
+        for (std::size_t i = 0; i < tp.n() && i < ov->second.z.size(); ++i)
         {
-            auto yIt = k.find("decanterY1_" + tp.comp(i).name());
-            if (yIt == k.end())
-                throw std::runtime_error(who + ": the column publishes no"
-                    " 'decanterY1_" + tp.comp(i).name() + "' KPI, so the"
-                    " overhead vapour's composition is unknown.");
-            z[i] = yIt->second;
+            z[i] = ov->second.z[i];
             sum += z[i];
         }
         if (!(sum > 0.0))
             throw std::runtime_error(who + ": the overhead composition the"
                 " column published sums to zero.");
         for (auto& zi : z) zi /= sum;
-        zIs = "the column's overhead vapour (decanterY1_*)";
+        zIs = "the column's overhead vapour (the parts' `overhead`)";
     }
     whole.T_out = Tout;
     whole.z = z;
