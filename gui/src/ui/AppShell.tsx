@@ -80,7 +80,7 @@ import { fitsRow, useMeasuredBoxWidth } from "./methods/methodsChrome.js";
 import { ReportsWorkspace } from "./ReportsWorkspace.js";
 import { StreamsWorkspace } from "./StreamsWorkspace.js";
 import { VariablesWorkspace } from "./VariablesWorkspace.js";
-import { TopBar } from "./TopBar.js";
+import { SiteLink, TopBar } from "./TopBar.js";
 import { openGuide } from "../help/guideLinks.js";
 
 // PropsView lazy-loaded: it pulls in Plotly (~300 KB gz) via CsvAutoPlot, and
@@ -499,19 +499,27 @@ export function AppShell() {
             either component in the DOM: the tab strip stays the first thing a
             screen reader and the keyboard reach, which is what it should be
             when it is the navigation. */}
-        <Box
-          style={narrowHeader
-            ? { flex: "1 1 100%", order: 2, height: 32, minWidth: 0 }
-            : { flex: "0 1 auto", minWidth: 0 }}
-        >
-          <MenuBar availableWidthPx={menuAvailablePx} onRowWidth={setMenuRowPx} />
-        </Box>
+        {/* ONE LINE: the menu rides INSIDE the top bar, after the lockup, so
+            the mark is the first thing on the left (2026-12-01, visual review
+            section 4).  The measurement is unchanged: MenuBar still reports
+            its own row and is still told `headerWidth - topBarMinPx`. */}
+        {narrowHeader && (
+          <Box style={{ flex: "1 1 100%", order: 2, height: 32, minWidth: 0,
+            display: "flex", alignItems: "center", paddingRight: 4 }}>
+            <Box style={{ flex: "1 1 auto", minWidth: 0 }}>
+              <MenuBar availableWidthPx={menuAvailablePx} onRowWidth={setMenuRowPx} />
+            </Box>
+            <SiteLink />
+          </Box>
+        )}
         <Box
           style={narrowHeader
             ? { flex: "1 1 100%", order: 1, height: 32, minWidth: 0 }
             : { flex: 1, minWidth: 0 }}
         >
-          <TopBar onMinWidth={setTopBarMinPx} />
+          <TopBar onMinWidth={setTopBarMinPx} siteLinkHere={!narrowHeader}
+            menu={narrowHeader ? undefined
+              : <MenuBar availableWidthPx={menuAvailablePx} onRowWidth={setMenuRowPx} />} />
         </Box>
       </Box>
 

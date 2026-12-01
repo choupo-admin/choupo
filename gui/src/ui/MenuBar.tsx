@@ -135,6 +135,7 @@ import { buildSpecTargets, buildVariableRows } from "../case/variables.js";
 import { useLiteratureMirror } from "../state/useLiteratureMirror.js";
 import { guideUrl, openGuide } from "../help/guideLinks.js";
 import { GUIDES } from "../help/guides.generated.js";
+import { SITE_URL } from "./TopBar.js";
 import { caseTabSearch, openAppTab } from "./openInTab.js";
 import { fitsRow, useIntrinsicWidth } from "./methods/methodsChrome.js";
 
@@ -810,6 +811,14 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
               </Menu.Item>
             </>
           )}
+          {/* THE WAY BACK TO THE SITE, last (2026-12-01): the same
+              destination as the top bar's "choupo.org" link, for a reader who
+              looks for it where the guides are.  Same tab. */}
+          <Menu.Divider />
+          <Menu.Item component="a" href={SITE_URL} data-menu-site=""
+            rightSection={<Text size="xs" c="dimmed">{"\u2197"}</Text>}>
+            Choupo website (choupo.org)
+          </Menu.Item>
         </TopMenu>
     </>
   );
