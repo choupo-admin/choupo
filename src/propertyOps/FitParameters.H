@@ -202,6 +202,7 @@ private:
     static void appendHeldOutPoints(std::vector<PublishedTable>& tables,
         const ThermoPackage& thermo, const sVector& fixedVal, const sVector& xVal,
         const sVector& measVal, std::size_t iF1, std::size_t iF2, bool kindP);
+    std::string compositeViews_;            // the composite fit's own default views, `@OP@` for the op name (C581)
     std::vector<scalar> isoTemperatures_;   // the distinct T of an isotherm dataset
     bool isoUnweighted_ = true;              // every sigma the unweighted 1 mol/kg
 
