@@ -8,10 +8,10 @@ diag    ew_binary              n_emptyCurves    0                1e-4
 diag    ew_binary              n_failures       0                1e-4
 diag    ew_binary              n_points         21               1e-4
 diag    lle                    failures         0                1e-4
-diag    lle                    n_ll             85               1e-4
+diag    lle                    n_ll             89               1e-4
 diag    lle                    n_nodes          105              1e-4
-diag    lle                    n_onephase       20               1e-4
-diag    lle                    n_tielines       22               1e-4
+diag    lle                    n_onephase       16               1e-4
+diag    lle                    n_tielines       23               1e-4
 diag    lle                    n_vl             0                1e-4
 diag    lle                    n_vlle           0                1e-4
 diag    feed_point             Cp_ig            70.7205681843    1e-4
