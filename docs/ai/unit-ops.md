@@ -1814,7 +1814,8 @@ hydraulics
     weirLengthFraction     0.77;     // l_weir / D
     orificeCoefficient     0.84;     // C_o -- a CHART (Liebson 1957); declared, printed back
     floodFraction          0.80;     // design target
-    K2                     30.7;     // optional CHART constant; absent => weep check skipped
+    K2                     30.7;     // optional CHART constant (Eduljee 1959 weep chart); absent => weep check skipped, announced
+    roundTo                0.15;     // optional (DESIGN only): round D UP to this step, rate the trays at the rounded D
     // no property here: the surface tension is the package's (C398 A4; a typed `sigma` is refused)
 }
 ```
@@ -1825,7 +1826,12 @@ number it does not believe.  Pressure drop / weir crest / residual head / downco
 backup / weep point follow Sinnott (mm of clear liquid).  Kister & Haas (1990) is
 deliberately NOT implemented — two of its constants are unverified against a primary
 source.  **σ is required, from the package**: add `transport { interface { surfaceTension {
-model BrockBird; } } }` to the thermoPhysPropDict.  A `sigma` typed in `hydraulics {}` is
+model StoredCorrelation; } } }` (or `tauPower`; the record's own fit) for water and alcohols --
+`BrockBird` is a corresponding-states estimate that does not suit associating liquids
+(Poling 12.8).  The surface-tension models are `tauPower`, `StoredCorrelation` (record law, else
+Brock-Bird announced) and `BrockBird`.  Geometry keys the case does not write print as `assumed
+(default)`; entrainment is NOT checked and the run says so.  With `roundTo` the report prints the
+computed, the rounded and the RATED diameter.  A `sigma` typed in `hydraulics {}` is
 REFUSED (C398 A4): the hydraulics and the computed efficiency take ONE surface tension per
 tray.  KPIs: `diameter`, `floodApproach_max`, `floodStage`,
 `dP_column_kPa`, `downcomerBackup_max_mm`, `downcomerFloodStages`, `weepingStages`;

@@ -50,6 +50,22 @@ run produce the size, stop.  You NEVER type the middle column:
 | drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
 | compressor | stages, intercoolers, driver | `design { }` | `compressor` |
 
+Tray column, details the engine already prints (E46-E50):
+* **By section.** The pass prints `by section: rectifying ... stripping ...` and a table "design by
+  section" (D_req, % flood, backup, crest, dP, weep per section); it says whether to build straight
+  (< 15 % apart).  There is no key to build two diameters and the per-section D is not a KPI.
+* **Standard diameters.** `hydraulics { roundTo 0.15; }` rounds the designed D up to a step and
+  RATES the trays at the rounded D in the same run (computed, rounded, rated printed): no second run.
+* **Defaults.** Spacing, weir, holes, downcomer, weir length, C_o and flood fraction not written in
+  `hydraulics {}` print as `assumed (default)`: announce them to the student; only written keys are declared.
+* **Weeping / entrainment.** `K2` is an Eduljee (1959) chart value (Sinnott/Towler weep-point figure),
+  not computed; absent => "weeping NOT checked". Entrainment is NOT checked in this pass.
+* **Surface tension.** `hydraulics` needs `transport { interface { surfaceTension { model <m>; } } }`
+  in the package. Models: `tauPower`, `StoredCorrelation` (record's A tau^n fit, else Brock-Bird
+  announced), `BrockBird`. For water/alcohols use `StoredCorrelation`/`tauPower`; Brock-Bird is not for
+  associating liquids (Poling 12.8).
+* The per-tray dP is not fed back to the stage pressures (rating pass only).
+
 Utility and material names: `catalogue.md`, last section.
 
 Utility levels, selection and the case-local override: `heat.md` section 6.

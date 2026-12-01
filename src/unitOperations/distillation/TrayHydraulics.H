@@ -86,7 +86,9 @@ Class
 
         u_h,min = ( K2 - 0.90 (25.4 - d_h) ) / sqrt(rho_V)
 
-    K2 is read off a plot against (h_w + h_ow).  Choupo will not invent it: give
+    K2 is read off a plot (the Eduljee 1959 weep-point chart as reproduced by
+    Sinnott / Towler) against (h_w + h_ow); no published algebraic fit of that
+    chart was found that could be cited, so none is shipped (E49).  Choupo will not invent it: give
     `K2` and the weep check runs; leave it out and the pass says the check was
     not performed.  The orifice coefficient C_o is a chart too (against
     A_h/A_p and plate-thickness/hole-diameter) -- it is a declared input with an
@@ -163,6 +165,13 @@ public:
         scalar orificeCoeff  = 0.84;     // C_o -- Liebson chart; declared
         scalar floodFraction = 0.80;     // design target
         scalar K2            = 0.0;      // weep chart; 0 => no weep check
+        //  E47: round a DESIGNED diameter UP to a multiple of this (m; 0 = no
+        //  rounding, the default).  The pass then RATES every tray at the
+        //  rounded diameter in the same run.
+        scalar roundTo       = 0.0;
+        //  E48: the geometry keys the case did NOT write (names, ", "-
+        //  separated); the report prints each as `assumed (default)`.
+        std::string assumed;
         //  Tray pressure-drop route (C329): false = Sinnott (the default,
         //  h_d + h_w + h_ow + h_r); true = Bolles & Fair as printed by Perry
         //  9th ed. Eqs. 14-100..14-109, h_d + beta (h_w + h_ow), the aeration
@@ -191,7 +200,9 @@ public:
     struct Result
     {
         std::vector<Stage> stages;
-        scalar diameter        = 0.0;    // m (given, or designed)
+        scalar diameter        = 0.0;    // m (given, designed, or designed and rounded)
+        scalar diameterComputed = 0.0;   // m, before `roundTo` (0 when no rounding)
+        scalar diameterRounded  = 0.0;   // m, the rounded diameter the trays were rated at
 
         //  THE TWO SECTIONS, SIZED SEPARATELY (2026-09-07).  `diameter` above
         //  is the widest tray in the WHOLE column; these are the widest tray

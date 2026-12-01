@@ -38981,7 +38981,26 @@ u_{h,\min} \;=\; \frac{K_2 - 0.90\,(25.4 - d_h)}{\sqrt{\rho_V}} ,
 with $d_h$ the hole diameter in millimetres.  $K_2$ is read off a plot against
 $(h_w+h_{ow})$.  It is optional in Choupo, and its absence is announced: give
 $K_2$ and the weep check runs, omit it and the column tells you the check was not
-performed.  It never guesses.
+performed.  It never guesses.  The chart is the weep-point correlation of
+Eduljee (1959) as reproduced by Sinnott; no published algebraic fit of it was
+found that could be cited, so none is shipped and a declared $K_2$ is the only
+route.  Entrainment is not checked in this pass either, and the run says so.
+
+\subsection{Rounding the diameter, and what the pass assumes}\label{sec:hydraulics-round}
+
+\code{roundTo 0.15;} (metres, optional, DESIGN mode only) rounds the computed
+diameter \emph{up} to a multiple of the step.  The pass then rates every tray at
+the rounded diameter in the same run, so the flood fraction, the downcomer
+backup and the weep check printed are those of the tower as it would be built;
+the report prints the computed, the rounded and the rated values.  Without
+\code{roundTo} nothing changes.  Every geometry key the case does not write
+(tray spacing, weir height, hole diameter and open area, downcomer area, weir
+length, orifice coefficient $C_o$, flood fraction) is printed as
+\emph{assumed (default)}; only a key written in the block is \emph{declared}.
+The surface tension is the package's: for water and alcohols give
+\code{surfaceTension \{ model StoredCorrelation; \}} (the record's own fit of
+$\sigma=A\tau^n$) or \code{tauPower}; the Brock--Bird corresponding-states
+estimate is unsuitable for associating liquids.
 
 Between the flood point above and the weep point below lies the whole operating
 window of a tray column, and \emph{turndown} --- the ratio of the two --- is why
