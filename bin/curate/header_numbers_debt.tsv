@@ -119,7 +119,7 @@ tutorials/steady/distillation/column15_klemola_ideal_trays	16
 tutorials/steady/distillation/column18_partial_condenser	1
 tutorials/steady/distillation/column21_design_curve_ethanol_water	1
 tutorials/steady/distillation/column22_wide_boiling_retry	2
-tutorials/steady/distillation/column23_extractive_ethanol_water_glycol	13
+tutorials/steady/distillation/column23_extractive_ethanol_water_glycol	11
 tutorials/steady/distillation/column26b_butanol_water_decanter_split	1
 tutorials/steady/distillation/column28_young_benzene_dehydration	2
 tutorials/steady/distillation/column31_heteroazeo_muller_marquardt	3
