@@ -47,9 +47,9 @@ parameters
     i           cyclopentanol;
     j           cyclohexanol;
     a_ij        0.00000000;
-    b_ij        -25.55744020;
+    b_ij        -25.55705676;
     a_ji        0.00000000;
-    b_ji        22.13767703;
+    b_ji        22.13728045;
     alpha       0.30000000;
 }
 
@@ -89,7 +89,7 @@ provenance
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
     chi2          0.83315281;
-    rms_K         0.75749080;
+    rms_K         0.75749082;
     nDataPoints   36;
     identifiable  false;
     maxAbsCorr    0.99999939;

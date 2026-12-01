@@ -47,9 +47,9 @@ parameters
     i           Dichloroethane;
     j           nNDimethylformamide;
     a_ij        0.00000000;
-    b_ij        409.25612745;
+    b_ij        409.26183121;
     a_ji        0.00000000;
-    b_ji        -397.90100110;
+    b_ji        -397.90402363;
     alpha       0.30000000;
 }
 
@@ -89,11 +89,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          3.92068711;
-    rms_K         0.31343925;
+    chi2          3.92066890;
+    rms_K         0.31343852;
     nDataPoints   19;
     identifiable  false;
-    maxAbsCorr    0.99994095;
+    maxAbsCorr    0.99994094;
 
     validity
     {

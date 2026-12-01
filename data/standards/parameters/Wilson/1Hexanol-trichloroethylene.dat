@@ -44,8 +44,8 @@ parameters
 {
     i           trichloroethylene;
     j           1Hexanol;
-    A_ij        369.25011249;   // J/mol
-    A_ji        -410.98937705;   // J/mol
+    A_ij        369.21388131;   // J/mol
+    A_ji        -410.94454792;   // J/mol
 }
 
 provenance
@@ -84,8 +84,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          95.90594172;
-    rms_K         0.31407979;
+    chi2          95.90598652;
+    rms_K         0.31407986;
     nDataPoints   14;
     identifiable  false;
     maxAbsCorr    0.99999973;

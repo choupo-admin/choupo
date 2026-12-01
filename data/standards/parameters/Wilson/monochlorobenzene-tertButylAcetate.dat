@@ -44,8 +44,8 @@ parameters
 {
     i           tertButylAcetate;
     j           monochlorobenzene;
-    A_ij        991.31696929;   // J/mol
-    A_ji        -1157.11111698;   // J/mol
+    A_ij        991.30688237;   // J/mol
+    A_ji        -1157.10556041;   // J/mol
 }
 
 provenance
@@ -84,8 +84,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          326.83810005;
-    rms_K         1.62919549;
+    chi2          326.83812818;
+    rms_K         1.62919555;
     nDataPoints   18;
     identifiable  false;
     maxAbsCorr    0.99997707;

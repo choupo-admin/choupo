@@ -44,8 +44,8 @@ parameters
 {
     i           ethylBenzene;
     j           styrene;
-    A_ij        2148.55661297;   // J/mol
-    A_ji        -2083.29213751;   // J/mol
+    A_ij        2148.50227900;   // J/mol
+    A_ji        -2083.26735165;   // J/mol
 }
 
 provenance
@@ -91,11 +91,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1180.09869166;
-    rms_K         1.18152447;
+    chi2          1180.09718043;
+    rms_K         1.18152380;
     nDataPoints   71;
     identifiable  false;
-    maxAbsCorr    0.99953593;
+    maxAbsCorr    0.99953596;
 
     validity
     {

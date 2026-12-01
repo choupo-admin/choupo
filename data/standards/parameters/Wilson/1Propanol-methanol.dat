@@ -44,8 +44,8 @@ parameters
 {
     i           methanol;
     j           1Propanol;
-    A_ij        251.84151869;   // J/mol
-    A_ji        228.49857402;   // J/mol
+    A_ij        251.90850132;   // J/mol
+    A_ji        228.37174363;   // J/mol
 }
 
 provenance
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          40.49079183;
-    rms_K         0.08830499;
+    chi2          40.49201152;
+    rms_K         0.08830625;
     nDataPoints   95;
     identifiable  false;
-    maxAbsCorr    0.99916935;
+    maxAbsCorr    0.99916953;
 
     validity
     {

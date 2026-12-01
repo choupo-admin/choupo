@@ -44,8 +44,8 @@ parameters
 {
     i           acetonitrile;
     j           anisole;
-    A_ij        -2191.62990301;   // J/mol
-    A_ji        2410.10469205;   // J/mol
+    A_ij        -2191.63056339;   // J/mol
+    A_ji        2410.10745112;   // J/mol
 }
 
 provenance
@@ -84,7 +84,7 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1.52830402;
+    chi2          1.52830407;
     rms_K         0.58678505;
     nDataPoints   14;
     identifiable  false;

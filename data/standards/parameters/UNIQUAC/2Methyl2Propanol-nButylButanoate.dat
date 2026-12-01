@@ -44,10 +44,10 @@ parameters
 {
     i           nButylButanoate;
     j           2Methyl2Propanol;
-    a_ij        -81.86768385;
+    a_ij        -81.80854551;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        117.34269246;
+    a_ji        117.26497133;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -88,11 +88,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          92.10591467;
-    rms_K         0.28035165;
+    chi2          92.09653628;
+    rms_K         0.28033738;
     nDataPoints   30;
     identifiable  false;
-    maxAbsCorr    0.99994053;
+    maxAbsCorr    0.99994058;
 
     validity
     {

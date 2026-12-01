@@ -44,8 +44,8 @@ parameters
 {
     i           ethyleneGlycol;
     j           14Butanediol;
-    A_ij        -183.93635344;   // J/mol
-    A_ji        638.50859208;   // J/mol
+    A_ij        -185.25776473;   // J/mol
+    A_ji        640.89802451;   // J/mol
 }
 
 provenance
@@ -82,11 +82,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          13.74550035;
-    rms_K         0.88786468;
+    chi2          13.74569501;
+    rms_K         0.88785905;
     nDataPoints   31;
     identifiable  false;
-    maxAbsCorr    0.99962004;
+    maxAbsCorr    0.99961835;
 
     validity
     {

@@ -44,8 +44,8 @@ parameters
 {
     i           R32;
     j           benzene;
-    A_ij        2836.24788180;   // J/mol
-    A_ji        1216.73936366;   // J/mol
+    A_ij        2836.05399937;   // J/mol
+    A_ji        1217.23888852;   // J/mol
 }
 
 provenance
@@ -84,8 +84,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          40.42335946;
-    rms_K         1.88355503;
+    chi2          40.42336124;
+    rms_K         1.88355507;
     nDataPoints   5;
     identifiable  false;
     maxAbsCorr    1.00000000;

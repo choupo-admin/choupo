@@ -47,9 +47,9 @@ parameters
     i           1Pentanol;
     j           124Trimethylbenzene;
     a_ij        0.00000000;
-    b_ij        -324.81632434;
+    b_ij        -324.88458919;
     a_ji        0.00000000;
-    b_ji        1982.52859915;
+    b_ji        1982.02206151;
     alpha       0.30000000;
 }
 
@@ -81,11 +81,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.07559006;
-    rms_rel       0.05861665;
+    chi2          0.07558495;
+    rms_rel       0.05861467;
     nDataPoints   22;
     identifiable  true;
-    maxAbsCorr    0.97812146;
+    maxAbsCorr    0.97804115;
 
     validity
     {

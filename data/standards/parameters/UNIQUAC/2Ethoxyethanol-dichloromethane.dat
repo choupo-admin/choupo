@@ -44,10 +44,10 @@ parameters
 {
     i           dichloromethane;
     j           2Ethoxyethanol;
-    a_ij        -147.77851440;
+    a_ij        -147.78353084;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        147.77136881;
+    a_ji        147.77953658;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }

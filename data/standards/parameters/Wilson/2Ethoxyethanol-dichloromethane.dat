@@ -44,8 +44,8 @@ parameters
 {
     i           dichloromethane;
     j           2Ethoxyethanol;
-    A_ij        3345.05592043;   // J/mol
-    A_ji        -3345.07074584;   // J/mol
+    A_ij        3345.12465620;   // J/mol
+    A_ji        -3345.09967848;   // J/mol
 }
 
 provenance

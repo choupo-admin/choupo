@@ -46,9 +46,9 @@ parameters
     i           chloroform;
     j           2Ethoxyethanol;
     a_ij        0.00000000;
-    b_ij        -509.25780257;
+    b_ij        -509.25895271;
     a_ji        0.00000000;
-    b_ji        419.36032161;
+    b_ji        419.36316676;
     alpha       0.30000000;
 }
 
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.11236772;
-    rms_rel       0.07495589;
+    chi2          0.11236776;
+    rms_rel       0.07495591;
     nDataPoints   20;
     identifiable  false;
-    maxAbsCorr    0.99989823;
+    maxAbsCorr    0.99989820;
 
     validity
     {

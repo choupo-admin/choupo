@@ -44,8 +44,8 @@ parameters
 {
     i           1Propanol;
     j           nNDimethylformamide;
-    A_ij        2558.37316969;   // J/mol
-    A_ji        -2908.06709587;   // J/mol
+    A_ij        2558.37621145;   // J/mol
+    A_ji        -2908.06848126;   // J/mol
 }
 
 provenance
@@ -84,8 +84,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          48.88181620;
-    rms_K         0.28871502;
+    chi2          48.88182733;
+    rms_K         0.28871505;
     nDataPoints   19;
     identifiable  false;
     maxAbsCorr    0.99995858;

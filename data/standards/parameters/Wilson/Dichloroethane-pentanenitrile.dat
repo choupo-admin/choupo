@@ -44,8 +44,8 @@ parameters
 {
     i           Dichloroethane;
     j           pentanenitrile;
-    A_ij        -1798.37017173;   // J/mol
-    A_ji        2267.17872611;   // J/mol
+    A_ij        -1798.37188509;   // J/mol
+    A_ji        2267.18352622;   // J/mol
 }
 
 provenance
@@ -84,11 +84,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          18.47017567;
-    rms_K         0.57961136;
+    chi2          18.47018100;
+    rms_K         0.57961144;
     nDataPoints   12;
     identifiable  false;
-    maxAbsCorr    0.99973073;
+    maxAbsCorr    0.99973072;
 
     validity
     {

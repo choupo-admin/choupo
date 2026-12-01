@@ -44,10 +44,10 @@ parameters
 {
     i           ethanol;
     j           1Heptanol;
-    a_ij        -62.97075896;
+    a_ij        -62.95221320;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        380.58882343;
+    a_ji        380.51558750;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          2.24192998;
-    rms_K         1.50009995;
+    chi2          2.24197001;
+    rms_K         1.50011364;
     nDataPoints   4;
     identifiable  true;
-    maxAbsCorr    0.98835989;
+    maxAbsCorr    0.98836193;
 
     validity
     {

@@ -46,9 +46,9 @@ parameters
     i           aniline;
     j           tetrahydropyran;
     a_ij        0.00000000;
-    b_ij        -520.90661641;
+    b_ij        -521.02410564;
     a_ji        0.00000000;
-    b_ji        439.63619539;
+    b_ji        439.93133700;
     alpha       0.30000000;
 }
 
@@ -86,11 +86,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.02832065;
-    rms_rel       0.05609580;
+    chi2          0.02832066;
+    rms_rel       0.05609581;
     nDataPoints   9;
     identifiable  false;
-    maxAbsCorr    0.99983805;
+    maxAbsCorr    0.99983546;
 
     validity
     {

@@ -47,9 +47,9 @@ parameters
     i           Dichloroethane;
     j           monochlorobenzene;
     a_ij        0.00000000;
-    b_ij        159.95544700;
+    b_ij        159.95591739;
     a_ji        0.00000000;
-    b_ji        -155.70777117;
+    b_ji        -155.70813787;
     alpha       0.30000000;
 }
 
@@ -89,7 +89,7 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          15.01078110;
+    chi2          15.01078100;
     rms_K         0.38073778;
     nDataPoints   7;
     identifiable  false;

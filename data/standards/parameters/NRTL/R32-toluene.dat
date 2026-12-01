@@ -47,9 +47,9 @@ parameters
     i           R32;
     j           toluene;
     a_ij        0.00000000;
-    b_ij        126.70262403;
+    b_ij        126.69392454;
     a_ji        0.00000000;
-    b_ji        256.52981036;
+    b_ji        256.53670139;
     alpha       0.30000000;
 }
 
@@ -88,8 +88,8 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          13.50451492;
-    rms_K         1.26265815;
+    chi2          13.50451454;
+    rms_K         1.26265814;
     nDataPoints   5;
     identifiable  false;
     maxAbsCorr    1.00000000;

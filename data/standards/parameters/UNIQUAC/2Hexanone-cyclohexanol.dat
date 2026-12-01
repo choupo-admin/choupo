@@ -44,10 +44,10 @@ parameters
 {
     i           2Hexanone;
     j           cyclohexanol;
-    a_ij        86.95795098;
+    a_ij        86.96537477;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        -52.68838620;
+    a_ji        -52.69456135;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          43.92138427;
-    rms_K         0.42954117;
+    chi2          43.92131546;
+    rms_K         0.42954073;
     nDataPoints   21;
     identifiable  false;
-    maxAbsCorr    0.99982973;
+    maxAbsCorr    0.99982971;
 
     validity
     {

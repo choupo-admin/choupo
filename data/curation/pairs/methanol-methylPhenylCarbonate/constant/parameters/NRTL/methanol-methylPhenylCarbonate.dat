@@ -45,9 +45,9 @@ parameters
     i           methylPhenylCarbonate;
     j           methanol;
     a_ij        0.00000000;
-    b_ij        -115.15206731;
+    b_ij        -115.15294239;
     a_ji        0.00000000;
-    b_ji        1165.08498808;
+    b_ji        1165.09670096;
     alpha       0.30000000;
 }
 
@@ -80,11 +80,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1487.22970175;
-    rms_K         1.59552691;
+    chi2          1487.20180337;
+    rms_K         1.59552162;
     nDataPoints   14;
     identifiable  true;
-    maxAbsCorr    0.85312478;
+    maxAbsCorr    0.85311426;
 
     validity
     {
