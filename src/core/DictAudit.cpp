@@ -18,6 +18,7 @@ License
 
 #include <set>
 
+#include <map>
 #include <algorithm>
 #include <iostream>
 #include <vector>
