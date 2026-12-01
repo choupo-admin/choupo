@@ -272,7 +272,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "(Component::Hvap_latent), whose exponent 0.38 is the one home "
       + "closures::watsonLatent at src/thermo/DerivedClosures.H:85, and the "
       + "gas-to-liquid crossing at "
-      + "Component.cpp:1321-1322.  The page's Watson reproduces the "
+      + "Component.cpp:1323-1324.  The page's Watson reproduces the "
       + "24 076.63 J/mol the engine prints for acetone at 399.46 K in the "
       + "relief02 witness's pinned golden, to the last digit.",
   },
