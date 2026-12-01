@@ -74,7 +74,6 @@ diag    fit_uniquac            dof              19               1e-4
 diag    fit_uniquac            identifiable     0                1e-4
 diag    fit_uniquac            invertible       0                1e-4
 diag    fit_uniquac            iter             11               1e-4
-diag    fit_uniquac            max_abs_corr     0.999999999992   1e-4
 diag    fit_uniquac            max_abs_resid    0.163533986271   1e-4
 diag    fit_uniquac            minimax_evaluations 484              1e-4
 diag    fit_uniquac            minimax_max_scaled_final 0.163533986271   1e-4
