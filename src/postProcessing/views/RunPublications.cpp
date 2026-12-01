@@ -204,6 +204,10 @@ std::vector<Publication> publicationsOfRun(const SimulationResult& r)
                 pub.units["m_" + c] = "kg/s";
                 pub.diagnostics["w_" + c] = mass > 0.0 ? flow[c] * mw->second / mass : 0.0;
                 pub.units["w_" + c] = "-";
+                //  C585 S1b (E41): the spec of a product is in wt %; the unit
+                //  is HERE, never in a sweep CSV header.
+                pub.diagnostics["wpct_" + c] = 100.0 * pub.diagnostics["w_" + c];
+                pub.units["wpct_" + c] = "wt %";
             }
         }
         out.push_back(std::move(pub));

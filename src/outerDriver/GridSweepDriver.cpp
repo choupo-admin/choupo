@@ -30,6 +30,7 @@ License
 #include "ResponseExtractor.H"
 
 #include "thermo/RecordResolver.H"
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -44,16 +45,34 @@ GridSweepDriver::Axis readAxis(const DictPtr& pd, const char* which)
 {
     GridSweepDriver::Axis ax;
     ax.target  = pd->lookupWord("target");
-    auto rng   = pd->lookupList("range");
-    if (rng.size() != 2)
-        throw std::runtime_error(std::string("GridSweepDriver: ") + which
-            + " 'range' needs (min max)");
-    ax.min = rng[0];
-    ax.max = rng[1];
-    ax.n   = static_cast<std::size_t>(pd->lookupScalar("nPoints"));
-    if (ax.n < 2)
-        throw std::runtime_error(std::string("GridSweepDriver: ") + which
-            + " nPoints must be >= 2");
+    if (pd->found("values"))
+    {
+        //  C585 S1b (E40): an explicit list, run in the order written.
+        if (pd->found("range") || pd->found("nPoints"))
+            throw std::runtime_error(std::string("GridSweepDriver: ") + which
+                + " 'values' replaces 'range' and 'nPoints'; declare one or the other");
+        ax.vals = pd->lookupList("values");
+        if (ax.vals.size() < 2)
+            throw std::runtime_error(std::string("GridSweepDriver: ") + which
+                + " 'values' needs >= 2 entries");
+    }
+    else
+    {
+        auto rng   = pd->lookupList("range");
+        if (rng.size() != 2)
+            throw std::runtime_error(std::string("GridSweepDriver: ") + which
+                + " 'range' needs (min max)");
+        const auto n = static_cast<std::size_t>(pd->lookupScalar("nPoints"));
+        if (n < 2)
+            throw std::runtime_error(std::string("GridSweepDriver: ") + which
+                + " nPoints must be >= 2");
+        for (std::size_t k = 0; k < n; ++k)
+            ax.vals.push_back(rng[0] + (rng[1] - rng[0])
+                * static_cast<scalar>(k) / static_cast<scalar>(n - 1));
+    }
+    ax.min = *std::min_element(ax.vals.begin(), ax.vals.end());
+    ax.max = *std::max_element(ax.vals.begin(), ax.vals.end());
+    ax.n   = ax.vals.size();
     return ax;
 }
 
@@ -117,15 +136,11 @@ int GridSweepDriver::run()
     std::size_t pt = 0;
     for (std::size_t i = 0; i < a_.n; ++i)
     {
-        const scalar va =
-            a_.min + (a_.max - a_.min)
-            * static_cast<scalar>(i) / static_cast<scalar>(a_.n - 1);
+        const scalar va = a_.vals[i];
 
         for (std::size_t j = 0; j < b_.n; ++j, ++pt)
         {
-            const scalar vb =
-                b_.min + (b_.max - b_.min)
-                * static_cast<scalar>(j) / static_cast<scalar>(b_.n - 1);
+            const scalar vb = b_.vals[j];
 
             // Re-parse the template each pass (Dictionary has no deep copy;
             // cases are tiny).  Write BOTH targets, then run.

@@ -30,6 +30,7 @@ License
 #include <cmath>
 #include <ostream>
 #include "ResponseExtractor.H"
+#include "postProcessing/views/RunPublications.H"
 
 #include <stdexcept>
 #include <string>
@@ -107,8 +108,24 @@ scalar extractResponse(const SimulationResult& r,
         if (b == "T"     ) return s.T;                    // K
         if (b == "P"     ) return s.P;                    // Pa
         if (b == "vf"    ) return s.vf;                   // -
+        //  C585 S1b (E41): a composition field is read from the stream's
+        //  PUBLICATION (the one home): x_<c> | w_<c> | m_<c> | wpct_<c>.
+        for (const char* pre : { "x_", "w_", "m_", "wpct_" })
+            if (b.rfind(pre, 0) == 0)
+            {
+                for (const auto& pub : views::publicationsOfRun(r))
+                    if (pub.name == "stream:" + a)
+                    {
+                        auto it = pub.diagnostics.find(b);
+                        if (it != pub.diagnostics.end()) return it->second;
+                    }
+                throw std::runtime_error(ctx + ": stream '" + a
+                    + "' publishes no '" + b + "' (a component of this case"
+                      " is named after the prefix)");
+            }
         throw std::runtime_error(ctx + ": unknown stream field '" + b
-            + "' (allowed: F (kmol/s) | F_mass (kg/s) | T | P | vf)");
+            + "' (allowed: F (kmol/s) | F_mass (kg/s) | T | P | vf | x_<c> |"
+              " w_<c> | m_<c> (kg/s) | wpct_<c> (wt %))");
     }
 
     throw std::runtime_error(ctx + ": response '" + key
@@ -132,6 +149,7 @@ Dimensions expectedResponseDimensions(const SimulationResult& r,
         if (b == "T"     ) return Dims::temperature;
         if (b == "P"     ) return Dims::pressure;
         if (b == "vf"    ) return Dims::dimensionless;
+        if (b.rfind("m_", 0) == 0) return Dims::massFlow;
     }
     return Dims::dimensionless;
 }
@@ -218,6 +236,41 @@ void printSweepSummary(std::ostream&                           os,
             }
         return false;
     };
+    //  C585 S1b (E45): a response that does not move along a knob that moves
+    //  ANOTHER response.  No physics guessed: the table is read as it is.
+    auto movesResp = [&](std::size_t axis, std::size_t r) -> bool
+    {
+        const std::size_t outer = (axis == 0) ? nB : nA;
+        const std::size_t inner = (axis == 0) ? nA : nB;
+        for (std::size_t o = 0; o < outer; ++o)
+        {
+            scalar lo = 1e300, hi = -1e300, mag = 0;
+            std::size_t cnt = 0;
+            for (std::size_t k = 0; k < inner; ++k)
+            {
+                const std::size_t p = (axis == 0) ? k * nB + o : o * nB + k;
+                if (p >= n || !ok[p] || r >= values[p].size()) continue;
+                const scalar v = values[p][r];
+                if (!(v == v)) continue;
+                lo = std::min(lo, v); hi = std::max(hi, v);
+                mag = std::max(mag, std::abs(v)); ++cnt;
+            }
+            if (cnt >= 2 && (hi - lo) > 1e-6 * std::max(mag, 1e-300))
+                return true;
+        }
+        return false;
+    };
+    if (nOk >= 2 && responses.size() >= 2)
+        for (std::size_t a = 0; a < knobs.size(); ++a)
+        {
+            if (!moves(a)) continue;           // reported below as a whole
+            for (std::size_t r = 0; r < responses.size(); ++r)
+                if (!movesResp(a, r))
+                    os << "  Response " << responses[r] << " does not depend"
+                          " on knob " << knobs[a] << " (identical to 6 figures"
+                          " over the converged points): fixed by a balance, or"
+                          " read from nothing the knob changes.\n";
+        }
     for (std::size_t a = 0; a < knobs.size(); ++a)
     {
         std::size_t cnt = 0;

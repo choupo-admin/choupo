@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  WITNESS of `values ( ... )` and of a wt % response (C585 S1b, ledger E40,
+  E41, E45): the distillate rate of column01 is swept over an EXPLICIT list
+  (not an evenly spaced range) and the benzene purity of the distillate is read
+  in wt % straight from the stream's publication (`distillate.wpct_benzene`,
+  unit "wt %" in the publication, none in the CSV header).  `feed.F` is read
+  too: the feed is fixed, so the summary prints "Response feed.F does not
+  depend on knob units[0].operation.distillateRate".
+\*---------------------------------------------------------------------------*/
+
+type    sweep;
+
+parameter
+{
+    target    units[0].operation.distillateRate;
+    values    ( 0.0125  0.0140  0.0150  0.0160  0.0175 );
+}
+
+responses
+(
+    column01.x_D_LK
+    distillate.wpct_benzene
+    bottoms.wpct_toluene
+    column01.V_strip
+    feed.F
+);
+
+report
+{
+    format   csv;
+    file     sweep_results.csv;
+}
