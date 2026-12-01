@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2024,
+  "cases": 2025,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 39
+  "anchored": 40
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -23294,6 +23294,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/compare/minReflux03_benzene_toluene_xylene": {
+   "application": "choupoProps",
+   "ops": [
+    "minimumReflux"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/compare/n2ch4_kij_fit_stryjek1974_149K": {
    "application": "choupoProps",
    "ops": [
@@ -33778,6 +33794,7 @@
     "tutorials/props/compare/lle01_acetic_mibk_perry",
     "tutorials/props/compare/minReflux01_benzene_toluene",
     "tutorials/props/compare/minReflux02_methanol_ipa_water",
+    "tutorials/props/compare/minReflux03_benzene_toluene_xylene",
     "tutorials/props/compare/n2ch4_kij_fit_stryjek1974_149K",
     "tutorials/props/compare/olefins01_propane_propene_laurance1972",
     "tutorials/props/compare/olefins02_ethane_ethylene_fredenslund1976",
@@ -37709,6 +37726,7 @@
     "tutorials/props/compare/evidence01_methanol_water_points",
     "tutorials/props/compare/extractionShortcut01_perry_example15_1",
     "tutorials/props/compare/minReflux01_benzene_toluene",
+    "tutorials/props/compare/minReflux03_benzene_toluene_xylene",
     "tutorials/props/curation/curate01_water_evidence_partition",
     "tutorials/props/curation/curate02_vle_heldout_ethanol_water",
     "tutorials/props/curation/curate04_nrtl_methanol_water",
@@ -39205,7 +39223,8 @@
    ],
    "minimumReflux": [
     "tutorials/props/compare/minReflux01_benzene_toluene",
-    "tutorials/props/compare/minReflux02_methanol_ipa_water"
+    "tutorials/props/compare/minReflux02_methanol_ipa_water",
+    "tutorials/props/compare/minReflux03_benzene_toluene_xylene"
    ],
    "mixingRules": [
     "tutorials/props/molecular/mixrules01_natural_gas"

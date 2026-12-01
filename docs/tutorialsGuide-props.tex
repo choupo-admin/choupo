@@ -708,6 +708,48 @@ NOT IN IT. No energy balance (constant molar overflow), one liquid per stage (no
 \end{tutgolden}
 
 \clearpage
+\tutentry{minReflux03\_benzene\_toluene\_xylene}{tutorials/props/compare/minReflux03\_benzene\_toluene\_xylene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fig4\_18}\\[-1pt]{\tiny minimumReflux}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Minimum reflux, benzene / toluene / xylene (Raoult): boundary value method against the book's 1.518}
+\begin{tutnarrative}
+WHAT IT IS. The TERNARY anchor of `minimumReflux` (boundary value method; Theory Guide sec:minimum-reflux): the direct split of Doherty \& Malone, Conceptual Design of Distillation Systems (2001), Fig. 4.18, p. 147, whose whole specification is printed with the figure:
+
+feed distillate bottoms benzene 0.3000 0.9900 1.0e-5 toluene 0.3000 0.0100 0.4261 xylene 0.4000 1.0e-10 0.5739 1 atm, q = 1, Raoult's law
+
+The run declares the feed, the distillate and the bottoms' benzene; the balance returns 0.4261 and 0.5739.
+
+TARGET (p. 146 and Fig. 4.19): r\_min = 1.518 and (V\_B/F)\_min = 0.763. The book finds them by the zero-area alignment of three pinches (Eq. 4.72), exact at constant relative volatility; this run finds the reflux at which the stripping profile first ENDS on the rectifying one. Band declared before the run: 3 \% (the book does not say which xylene, nor print its vapour pressures; m-xylene and the catalogue's own are used here).
+
+WHAT THE RUN GIVES. r\_min = 1.538 (+1.3 \%), (V\_B/F)\_min = 0.769 (+0.8 \%): inside the band. As information, run by hand: o-xylene 1.506, p-xylene 1.545. At 1.3 r\_min: 43 theoretical stages, feed on stage 21 from the top (the book prints no stage count for this example).
+
+WHAT TO LOOK AT. The default figure: at r\_min the stripping profile stops on the rectifying profile, which has turned at its saddle on the benzene-toluene edge, as in Fig. 4.18(b).
+
+NOT IN IT. No energy balance (constant molar overflow).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fig4\_18}{B\_F}{0.696976737139}
+\goldrow{diag}{fig4\_18}{D\_F}{0.303023262861}
+\goldrow{diag}{fig4\_18}{N\_rect}{20.6292874869}
+\goldrow{diag}{fig4\_18}{N\_strip}{21.6774216261}
+\goldrow{diag}{fig4\_18}{N\_total}{43}
+\goldrow{diag}{fig4\_18}{VB\_F\_min}{0.763}
+\goldrow{diag}{fig4\_18}{controllingPinch}{1}
+\goldrow{diag}{fig4\_18}{crossings}{1}
+\goldrow{diag}{fig4\_18}{feasible}{1}
+\goldrow{diag}{fig4\_18}{feasibleWindows}{1}
+\goldrow{diag}{fig4\_18}{feedStage}{21}
+\goldrow{diag}{fig4\_18}{marchesNotEnded}{0}
+\goldrow{diag}{fig4\_18}{r}{1.99967776584}
+\goldrow{diag}{fig4\_18}{r\_min}{1.518}
+\goldmore{4}
+\end{tutgolden}
+
+\clearpage
 \tutentry{n2ch4\_kij\_fit\_stryjek1974\_149K}{tutorials/props/compare/n2ch4\_kij\_fit\_stryjek1974\_149K}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

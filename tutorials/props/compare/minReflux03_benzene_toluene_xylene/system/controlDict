@@ -1,0 +1,14 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Minimum reflux of an ideal ternary direct split by the boundary value
+    method, against the printed value of Doherty & Malone (2001), Fig. 4.18
+    and p. 146.  See system/propsDict. */
+application   choupoProps;
+description   "Minimum reflux, benzene / toluene / xylene (Raoult): boundary value method against the book's 1.518";
+verbosity     2;
