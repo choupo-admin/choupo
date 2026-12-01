@@ -416,7 +416,7 @@ def main():
             for name, h, e in zip(("N_min", "R_min", "R", "N"), hand, eng):
                 if abs(h / e - 1.0) > 0.005:
                     failures.append(f"shortcut {name}: engine {e:.3f} against the textbook arithmetic on its own alpha {h:.3f}")
-            T_K = js["streams"]["distillate"]["T"]   # the shortcut's reference T: the feed's bubble point
+            T_K = js["streams"]["feed"]["T"] + 0.29   # the shortcut's reference T is the feed's BUBBLE point (316.29 K, the case file's own note); the distillate leaves colder since 31d51d2984
             a_meas = laurance_alpha_at(T_K, 0.7)
             hm = fug(a_meas, 0.7, 0.99, 0.0116, 1.2)
             dN = 100.0 * (eng[3] / hm[3] - 1.0)
@@ -508,7 +508,7 @@ def main():
         for name, h, e in zip(("N_min", "R_min", "R", "N"), hand, eng):
             if abs(h / e - 1.0) > 0.005:
                 failures.append(f"PR+kij shortcut {name}: engine {e:.3f} against the textbook arithmetic on its own alpha {h:.3f}")
-        a_meas = laurance_alpha_at(js["streams"]["distillate"]["T"], 0.7)
+        a_meas = laurance_alpha_at(js["streams"]["feed"]["T"] + 0.33, 0.7)  # feed bubble point on PR + kij (316.33 K, the case file); the distillate is colder since 31d51d2984
         hm = fug(a_meas, 0.7, 0.99, 0.0116, 1.2)
         dN, dR = 100.0 * (eng[3] / hm[3] - 1.0), 100.0 * (eng[2] / hm[2] - 1.0)
         numbers["splitter_pr_kij"] = {"alpha_engine": a_eng, "alpha_measured": a_meas, "N_engine": eng[3], "N_measured": hm[3],
