@@ -33,6 +33,7 @@ License
 #include "streams/StreamOverrides.H"
 
 #include "thermo/RecordResolver.H"
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -48,14 +49,31 @@ SweepDriver::SweepDriver(const DictPtr& dict)
     targetPath_  = pdict->lookupWord("target");
     if (pdict->found("linkedTargets"))
         linkedTargets_ = pdict->lookupWordList("linkedTargets");
-    auto rng     = pdict->lookupList("range");
-    if (rng.size() != 2)
-        throw std::runtime_error("SweepDriver: 'range' needs (min max)");
-    rangeMin_    = rng[0];
-    rangeMax_    = rng[1];
-    nPoints_     = static_cast<std::size_t>(pdict->lookupScalar("nPoints"));
-    if (nPoints_ < 2)
-        throw std::runtime_error("SweepDriver: nPoints must be >= 2");
+    if (pdict->found("values"))
+    {
+        //  C585 S1b (E40): an explicit list, run in the order written.
+        if (pdict->found("range") || pdict->found("nPoints"))
+            throw std::runtime_error("SweepDriver: 'values' replaces 'range'"
+                " and 'nPoints'; declare one or the other");
+        grid_ = pdict->lookupList("values");
+        if (grid_.size() < 2)
+            throw std::runtime_error("SweepDriver: 'values' needs >= 2 entries");
+    }
+    else
+    {
+        auto rng     = pdict->lookupList("range");
+        if (rng.size() != 2)
+            throw std::runtime_error("SweepDriver: 'range' needs (min max)");
+        const auto n = static_cast<std::size_t>(pdict->lookupScalar("nPoints"));
+        if (n < 2)
+            throw std::runtime_error("SweepDriver: nPoints must be >= 2");
+        for (std::size_t k = 0; k < n; ++k)
+            grid_.push_back(rng[0] + (rng[1] - rng[0])
+                * static_cast<scalar>(k) / static_cast<scalar>(n - 1));
+    }
+    rangeMin_ = *std::min_element(grid_.begin(), grid_.end());
+    rangeMax_ = *std::max_element(grid_.begin(), grid_.end());
+    nPoints_  = grid_.size();
 
     responses_   = dict->lookupWordList("responses");
     constraints_ = parseConstraints(dict, "SweepDriver");
@@ -128,9 +146,7 @@ int SweepDriver::run()
     std::size_t nFeasible = 0, nInfeasible = 0;
     for (std::size_t k = 0; k < nPoints_; ++k)
     {
-        const scalar val =
-            rangeMin_ + (rangeMax_ - rangeMin_)
-            * static_cast<scalar>(k) / static_cast<scalar>(nPoints_ - 1);
+        const scalar val = grid_[k];
 
         // Clone the flowsheetDict via re-parse from its source.  The
         // current Dictionary class does not have a deep-copy operator,

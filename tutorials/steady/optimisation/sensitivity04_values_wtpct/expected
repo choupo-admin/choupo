@@ -1,0 +1,14 @@
+# Reference KPIs: `values ( ... )` and a wt % response (C585 S1b).  Five explicit rates; purity in wt % from the stream's publication.
+# kind   name      key         expected        reltol
+csv     sweep_results.csv      0:status  converged  exact
+csv     sweep_results.csv      1:status  converged  exact
+csv     sweep_results.csv      2:status  converged  exact
+csv     sweep_results.csv      3:status  converged  exact
+csv     sweep_results.csv      4:status  converged  exact
+csv     sweep_results.csv      0:column01.x_D_LK  0.964192  1e-4
+csv     sweep_results.csv      0:distillate.wpct_benzene  95.8032  1e-4
+csv     sweep_results.csv      2:column01.x_D_LK  0.909835  1e-4
+csv     sweep_results.csv      2:distillate.wpct_benzene  89.5338  1e-4
+csv     sweep_results.csv      4:column01.x_D_LK  0.790997  1e-4
+csv     sweep_results.csv      4:distillate.wpct_benzene  76.2384  1e-4
+csv     sweep_results.csv      4:bottoms.wpct_toluene  99.6167  1e-4

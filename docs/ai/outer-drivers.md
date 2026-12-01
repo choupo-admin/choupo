@@ -69,6 +69,8 @@ parameter
     target    units[0].operation.T;        // any scalar dict path
     range     ( 360.0  385.0 );            // (min max), raw SI of the target
     nPoints   26;                          // >= 2, evenly spaced
+    // or an explicit list, run in the order written (replaces range+nPoints;
+    // also per axis of gridSweep):   values ( 6.9 7.0 7.15 7.3 7.5 );
 }
 
 responses                                  // word list of result paths
@@ -88,11 +90,14 @@ report
 Runs the simulator `nPoints` times; the CSV gets one row per point
 (`point, <target>, <response>...`).  A point that fails to converge is
 reported and written as `nan` — the sweep continues (a completed sweep exits 0: failed
-points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf`
-(no compositions — use a unit KPI for those).  Every CSV row is written as it is
+points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf` and, read from the stream's
+publication, a composition per component: `x_<c>` (mole fraction), `w_<c>` (mass fraction),
+`m_<c>` (kg/s), `wpct_<c>` (wt %, the unit is in the publication, never in the CSV header).  Every CSV row is written as it is
 computed (a killed run keeps the rows done) and ends with `status`
 (`converged` / `failed`) and `reason` (the solver's refusal class, one token); failed
-rows are kept.  The run ends with a summary: points converged/failed, the
+rows are kept.  The summary also says `Response X does not depend on knob Y` when X is
+identical to 6 figures along a knob that moves another response (e.g. a purity fixed by a
+balance, not by stages).  The run ends with a summary: points converged/failed, the
 contiguous failed holes, and any knob no response changed along.
 
 ## 2. `type designSpec;` — meet N specs with N knobs

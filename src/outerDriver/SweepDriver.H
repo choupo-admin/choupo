@@ -36,7 +36,7 @@ Description
         {
             target   units[0].operation.refluxRatio;
             range    ( 1.5  5.0 );
-            nPoints  10;
+            nPoints  10;            // or:  values ( 6.9 7.0 7.15 7.3 7.5 );
         }
         responses (column01.T_top  column01.T_bottom  column01.V_strip );
         report
@@ -94,6 +94,7 @@ private:
     //  block, and sweeping them apart would measure a mismatch, not a
     //  process).
     std::vector<std::string> linkedTargets_;
+    std::vector<scalar>      grid_;     // the values run, in order
     scalar                   rangeMin_ = 0.0;
     scalar                   rangeMax_ = 0.0;
     std::size_t              nPoints_  = 0;

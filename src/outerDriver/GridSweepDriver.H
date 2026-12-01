@@ -84,6 +84,7 @@ public:
         scalar      min = 0.0;
         scalar      max = 0.0;
         std::size_t n   = 0;
+        std::vector<scalar> vals;   // the values run, in order (C585 S1b)
     };
 
 private:
