@@ -76,8 +76,16 @@ P  8 bar;
 * You write it.  `bin/choupo-init0 <case>` (the app's *Case > Complete 0/*)
   fills every OTHER stream by propagating from the inlets and the seeds.
 * It only has to be in range: right components, flow within a factor of a few.
-  Give every recycled component a small positive flow (a component seeded at
-  zero is hard to grow back).  Exception: a gas the loop's absorber refuses in the liquid (N2/O2): seed 1e-12 and use Wegstein; Newton refuses a zero tear variable.
+  Give every component the loop CARRIES AND CAN GROW a small positive flow (a
+  component seeded at zero is hard to grow back).  A component that a unit in
+  the loop cannot carry in that stream (N2 in the liquid of an `absorber`,
+  which holds only the solvent and the Henry solutes there) is NOT seeded: omit
+  it, or seed it at a trace below 1e-12 of the stream.  A larger seed is
+  refused by that unit, by name, and is not the loop's real composition.
+  A zero-seeded component that a unit refuses to see perturbed is held at zero
+  by the tear Newton, announced (`[aid] recycle Newton: ... held at zero`).
+  `choupo-init0` composes the outlets of an `absorber` the same way (liquid =
+  solvent + Henry solutes, gas = the rest) and announces it.
 * A graph stream with no `0/` file is refused before any unit runs:
   `0/ COMPLETENESS violated BEFORE the solve ... MISSING  0/recycle`.
 * Never put `vaporFraction` beside T and P on a mixture (refused).
