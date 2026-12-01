@@ -199,7 +199,7 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Methyl2Propanol-nNDimethylformamide.A_ij  -3030;   // +/- 910 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methyl2Propanol-nNDimethylformamide.A_ij  -3030;   // +/- 900 (1 sigma, from the fit)
         equilibrium.liquid.activityModel.binaryParameters.2Methyl2Propanol-nNDimethylformamide.A_ji  4900;   // +/- 2900 (1 sigma, from the fit)
     }
 

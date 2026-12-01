@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.b_ij  200;   // +/- 8500 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.b_ji  -200;   // +/- 6100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.b_ij  200;   // +/- 8300 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.b_ji  -200;   // +/- 6000 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.a_ij  100;   // +/- 5000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.a_ji  -100;   // +/- 3900 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.a_ij  100;   // +/- 4800 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.a_ji  -100;   // +/- 3700 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.A_ij  0;   // +/- 450000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.A_ji  0;   // +/- 780000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.A_ij  0;   // +/- 480000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-1Hexanol.A_ji  0;   // +/- 830000 (1 sigma, from the fit)
     }
 
     evidence

@@ -313,7 +313,7 @@ operations
 
         options
         {
-            maxIter      80;
+            maxIter      200;   // the landing sits ON the A_ij bound (30000), a flat valley: 63 to 81+ iterations by rounding of the extrapolated Psat; 80 stopped it short (exit 1)
             tolerance    1.0e-6;
             fdStep       1.0e-4;
             lambda0      1.0e-3;

@@ -482,7 +482,7 @@ operations
 
         //  C280: the fitter's default objective, twoStage, on the promoted partition -- kept as the demonstration
         //  of what the minimax stage does on evidence with a 15 % laboratory scatter (see the header).
-        objective { method twoStage; }
+        objective { method twoStage; maxEvaluations 30000; }   // 1500 stopped the minimax at its cap: the golden pinned where the budget ran out
 
         residual
         {

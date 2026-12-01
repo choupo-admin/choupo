@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ij  22.2;   // +/- 8.6 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ji  32.0;   // +/- 8.7 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ij  22.4;   // +/- 8.6 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ji  31.8;   // +/- 8.7 (1 sigma, from the fit)
     }
 
     evidence
@@ -167,7 +167,7 @@ properties
     fittedParameters
     {
         equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ij  22.4;   // +/- 8.6 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ji  31.8;   // +/- 8.7 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methanol-1Propanol.a_ji  31.9;   // +/- 8.7 (1 sigma, from the fit)
     }
 
     evidence

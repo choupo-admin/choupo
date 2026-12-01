@@ -123,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.pEthyltoluene-124Trimethylbenzene.a_ij  -100;   // +/- 6900 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.pEthyltoluene-124Trimethylbenzene.a_ji  100;   // +/- 8700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pEthyltoluene-124Trimethylbenzene.a_ij  -100;   // +/- 7000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pEthyltoluene-124Trimethylbenzene.a_ji  100;   // +/- 8800 (1 sigma, from the fit)
     }
 
     evidence
