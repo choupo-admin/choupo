@@ -662,7 +662,19 @@ def probe_info(case):
 
 def check_case(case, label=None):
     label = label or str(case.relative_to(ROOT))
-    rc, d, log = run_case(case)
+    #  A case with a declared TEAR is run on a copy with the tear closed
+    #  below this gate's tolerances (gatekit.tighten_tear: a unit fed by a
+    #  tear publishes the tear's next iterate, so its envelope is open by the
+    #  tear residual -- column31's a2-recon 6.5e-7 at recycleTol 1e-6).
+    if gatekit.tear_feeds_column(case):
+        with tempfile.TemporaryDirectory() as td:
+            dst = Path(td) / Path(case).name
+            case_records.copytree(case, dst, ignore=shutil.ignore_patterns(
+                "converged", "reports", "iterations", "design", "economics"))
+            gatekit.tighten_tear(dst)
+            rc, d, log = run_case(dst)
+    else:
+        rc, d, log = run_case(case)
     if rc != 0 or d is None:
         return label, [("run", False, "%s: did not run to a converged answer"
                         " (exit %d)\n%s" % (label, rc, log[-800:]))]
