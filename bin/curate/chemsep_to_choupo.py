@@ -500,6 +500,9 @@ def parse_components(xml_path: Path, report: list, write: bool,
                 body += ['    Trange        unknown;']
             body += ['}']
             emitted.add('vaporPressure')
+            #  The header named the Ambrose-Walton estimate before the law was known.
+            body[3:5] = ['  Critical constants and Psat (Antoine, eqno 10) are source data.',
+                         '  The vapour pressure is the database\'s own, not an estimate.']
         elif all(k in consts for k in ('Tc', 'Pc', 'omega')):
             body += ['', 'vaporPressure', '{',
                      '    model AmbroseWalton;  // [origin=estimated method=Ambrose-Walton]', '}']

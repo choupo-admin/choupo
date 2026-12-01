@@ -2054,18 +2054,10 @@ namespace {
 //  entry when the law is the block's one or preferred law (the property's
 //  entry is that law's: Component::readFromDict); else none.
 std::string sourceRule(const std::map<std::string, OriginInfo>& prov, const std::string& property,
-                       const std::string& law, const std::string& preferredName,
-                       const std::string& lawType = std::string())
+                       const std::string& law, const std::string& preferredName)
 {
-    auto describe = [&](const OriginInfo& oi)
+    auto describe = [](const OriginInfo& oi)
     {
-        //  A STALE LABEL (proof 3, R3): 308 catalogue records carry ChemSep's own Antoine yet a
-        //  provenance entry written for the Ambrose-Walton estimate they do not use.  A law of
-        //  another type is not that estimate, so the run says what the record's law is.
-        if (property == "vaporPressure" && oi.origin == Origin::predictive && !lawType.empty()
-            && lawType != "AmbroseWalton" && oi.method.find("Ambrose-Walton") != std::string::npos)
-            return std::string("origin literature, method the record's own ") + lawType
-                 + " (a database import; the provenance entry naming the Ambrose-Walton estimate is stale and ignored)";
         std::string s = std::string("origin ") + originToWord(oi.origin);
         if (!oi.method.empty()) s += ", method " + oi.method;
         return s;
@@ -2085,8 +2077,7 @@ std::string Component::lawSource(const std::string& property, const std::string&
 {
     const recordLaws::Block* b = recordLaws(property);
     const std::string pref = (b && b->preferred >= 0) ? b->laws[std::size_t(b->preferred)].name : std::string();
-    const recordLaws::Law* lw = b ? b->find(law.empty() ? pref : law) : nullptr;
-    return sourceRule(self_->prov.empty() ? provenanceMap_ : self_->prov, property, law, pref, lw ? lw->type : std::string());
+    return sourceRule(self_->prov.empty() ? provenanceMap_ : self_->prov, property, law, pref);
 }
 
 void Component::consumeProperty(const std::string& property) const
@@ -2136,7 +2127,7 @@ std::function<void(const Model&)> Component::firstUse_(const std::string& proper
             double v = std::numeric_limits<double>::quiet_NaN();
             try { v = valueOf(m, Tp); } catch (const std::exception&) {}
             recordLaws::traceCall(*self->pkg, recordLaws::selfLine(name, property, token, type, by, window,
-                sourceRule(self->prov, property, lawName, preferredName, type),
+                sourceRule(self->prov, property, lawName, preferredName),
                 recordLaws::valueText(v, Tp), lawHome.empty() ? self->home : lawHome));
             //  THE IDEAL-GAS LAW A RowlinsonBondi OBJECT HOLDS (review CV-20):
             //  described from the held copy, so a stale injection fails the gate.
