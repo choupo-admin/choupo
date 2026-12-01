@@ -1660,6 +1660,41 @@ WHAT THE RUN SHOWS (pinned in `expected`). Both pairs are recovered from the wro
 \goldmore{10}
 \end{tutgolden}
 
+\clearpage
+\tutentry{curate18\_dipe\_water\_fit\_shows\_itself}{tutorials/props/curation/curate18\_dipe\_water\_fit\_shows\_itself}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fitA}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fitB}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{DIPE + water NRTL fitted to Hwang 2008 solubility; start scan, acceptance verdicts (notValidated and validated), proposal, judged tie-line and bubble blocks}
+\begin{tutnarrative}
+A FIT THAT SHOWS ITSELF (C581).
+
+WHAT THIS IS. The diisopropyl ether + water NRTL pair fitted to its measured mutual solubility (Hwang, Park \& Choi 2008, Fluid Phase Equilib. 269, 1-5, doi:10.1016/j.fluid.2008.04.010); the ternary tie lines of the same article (isopropanol the third component; four of the eight, the others being held back) and the isopropanol + water bubble line (Zhang et al. 2016, Fluid Phase Equilib., doi:10.1016/j.fluid.2015.11.034) are JUDGED, never fitted (judgeOnly). Each file under constant/experiments/ names its source, DOI and uncertainty.
+
+WHAT IT PINS (C581). START SCAN: fitA starts from b\_ij = b\_ji = 0 (ideal mixing: one liquid at every tie line); the run announces START SCAN and takes the grid point that splits the liquids. ACCEPTANCE: fitA's band is tight (maxLLE 0.005, maxLnD 0.15) and its verdict is notValidated; fitB starts from 1000/1000 with a wide band (maxLLE 0.08, maxLnD 1.5) and its verdict is validated. The bands are this case's own, origin said in each: a verdict is what a band says. output \{ proposal auto \}: the freed pair and the verdict are written to constant/parameters/NRTL/<operation>.fit.dat; the reader decides. a judged bubble block beside a judged tieLine block, neither moving the fit. The fit's own tables and default views appear with no declaration.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fitA}{chi2}{68.9469737505}
+\goldrow{diag}{fitA}{chi2\_reduced}{4.92478383932}
+\goldrow{diag}{fitA}{cond}{105.892891418}
+\goldrow{diag}{fitA}{converged}{1}
+\goldrow{diag}{fitA}{dof}{14}
+\goldrow{diag}{fitA}{identifiable}{1}
+\goldrow{diag}{fitA}{iter}{5}
+\goldrow{diag}{fitA}{maxAbsCorr}{0.552328032851}
+\goldrow{diag}{fitA}{n\_blocks}{3}
+\goldrow{diag}{fitA}{n\_data}{54}
+\goldrow{diag}{fitA}{n\_params}{2}
+\goldrow{diag}{fitA}{params\_at\_bound}{0}
+\goldrow{diag}{fitA}{penalised\_points}{0}
+\goldrow{diag}{fitA}{rms}{2.07585786108}
+\goldmore{24}
+\end{tutgolden}
+
 \subsection{electrolyte}
 \grouptheory{electrolyte}
 \clearpage
