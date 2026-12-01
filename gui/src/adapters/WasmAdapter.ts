@@ -86,6 +86,7 @@ import type {
   ExperimentalDataset,
   ValidationBlock,
   ModelBoundary,
+  ColumnPartsRecord,
   ClosureByConstruction,
   RecycleLoop,
   OperationResult,
@@ -198,7 +199,7 @@ export class WasmAdapter implements SolverAdapter {
         if (signal) signal.removeEventListener("abort", onAbort);
         worker.terminate();
         const { displayLog, streams, streamAliases, convergence, profiles, txy, componentMolarMass, unitSectors, equipment, equipmentList, kpis,
-          utilityAllocation, globalEnergyBoundary, globalMassBoundary, engine, computed, timeline, transfers, energyLedger, advisories, divergences, modelBoundaries, closuresByConstruction, recycleLoops, operationResults, thermoResolution,
+          utilityAllocation, globalEnergyBoundary, globalMassBoundary, engine, computed, timeline, transfers, energyLedger, advisories, divergences, modelBoundaries, columnParts, closuresByConstruction, recycleLoops, operationResults, thermoResolution,
           componentCoverage, experimentalDatasets, validation, economics, layout, building, phaseSplitScans,
           postProcessing, batchPlan, panel, propertySources, converged } =
           extractStructured(log, caseFiles);
@@ -227,6 +228,7 @@ export class WasmAdapter implements SolverAdapter {
         if (advisories && advisories.length > 0) result.advisories = advisories;
         if (divergences && divergences.length > 0) result.divergences = divergences;
         if (modelBoundaries && modelBoundaries.length > 0) result.modelBoundaries = modelBoundaries;
+        if (columnParts && Object.keys(columnParts).length > 0) result.columnParts = columnParts;
         if (closuresByConstruction && closuresByConstruction.length > 0)
           result.closuresByConstruction = closuresByConstruction;
         if (recycleLoops && recycleLoops.length > 0) result.recycleLoops = recycleLoops;
@@ -481,6 +483,7 @@ export function extractStructured(log: string,
   divergences?: Divergence[];
   /** Model-boundary audit findings (adjacent units on different thermo models). */
   modelBoundaries?: ModelBoundary[];
+  columnParts?: { [unit: string]: ColumnPartsRecord };
   /** Closures by construction (engine `closuresByConstruction`, C174). */
   closuresByConstruction?: ClosureByConstruction[];
   /** The loop each declared tear cuts (engine `recycleLoops`, C42). */
@@ -761,6 +764,9 @@ export function extractStructured(log: string,
     : {}),
 ...(parsed.modelBoundaries && parsed.modelBoundaries.length > 0
       ? { modelBoundaries: parsed.modelBoundaries }
+    : {}),
+...(parsed.columnParts && Object.keys(parsed.columnParts).length > 0
+      ? { columnParts: parsed.columnParts }
     : {}),
 ...(parsed.closuresByConstruction && parsed.closuresByConstruction.length > 0
       ? { closuresByConstruction: parsed.closuresByConstruction }
@@ -1468,6 +1474,7 @@ interface ResultPayload {
    *  advisories, carried under its JSON name here and renamed at the seam. */
   problemDivergence?: Divergence[];
   modelBoundaries?: ModelBoundary[];
+  columnParts?: { [unit: string]: ColumnPartsRecord };
   closuresByConstruction?: ClosureByConstruction[];
   recycleLoops?: RecycleLoop[];
   convergence?: { [unitName: string]: number[] };
