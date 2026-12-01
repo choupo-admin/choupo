@@ -212,7 +212,7 @@ Decision rule (write the reason in `DESIGN.md`):
 | similar hydrocarbons / aromatics, low P | `gammaPhi` + `ideal` (Raoult) |
 | polar / non-ideal liquid, low P | `gammaPhi` + `NRTL` if the pair is in the catalogue, else `UNIFAC` |
 | gases, high P, light hydrocarbons, H2/N2/CO2 | `phiPhi` + `SRK` or `PengRobinson` |
-| two liquid phases (extraction) | `gammaGamma` → pack *separations* |
+| two liquid phases (extraction, decanter) | `gammaGamma` + `liquidPhases` → pack *separations* |
 | salts in water | `electrolyteGammaPhi` → pack *electrolytes* |
 
 Ideal (Raoult):
