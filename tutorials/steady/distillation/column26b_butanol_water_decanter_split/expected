@@ -56,7 +56,6 @@ utility column26b              cooling.coolingWater.duty_kW -905.72113147    1e-
 utility column26b              cooling.coolingWater.T 368.237218619    1e-4
 utility column26b              cooling.coolingWater.kg_s 21.6679696524    1e-4
 utility column26b              cooling.coolingWater.eur_h 1.30423842932    1e-4
-utility column26b              heating.refluxHeater.unserved 1                1e-4
 stream  boilup                 F                0.0201208120258  1e-4
 stream  boilup                 T                388.789099052    1e-4
 stream  condensate             F                0.0188692792456  1e-4
