@@ -1,6 +1,6 @@
 # Pack: equipment sizing, costing and economics (CAPEX, OPEX, NPV)
 
-budget: 3250 words (~5200 tokens)
+budget: 3600 words (~5800 tokens)
 
 Read this pack when the design must say how BIG the equipment is, what it
 COSTS and whether the plant pays: vessels, exchangers, columns, machines;
@@ -32,6 +32,26 @@ pack `layout`.
   and no appraisal is made.  Every boundary inlet the plant consumes needs a
   `rawMaterials` entry, priced or declared free with `price 0;` and its
   `provenance`; utility-circuit supplies are exempt.
+
+## 1b. Stage 3: the student chooses, Choupo computes
+
+Equipment design comes AFTER the balances case has run and the student has
+reported it (brief §1), in dialogue and ONE item at a time: name the options
+Choupo computes for that item, wait for the student's choice, write the choice
+with its reason (`reason "...";` or a `//` comment naming the source), let the
+run produce the size, stop.  You NEVER type the middle column:
+
+| Item | Choupo COMPUTES (never type) | from these CHOICES | engine route |
+|---|---|---|---|
+| tray column | diameter (the widest tray sets it), approach to flood and pressure drop per tray | `hydraulics { trayType sieve; traySpacing; floodFraction; }` in the unit's `operation {}`, with `diameter` LEFT OUT | design mode of the tray hydraulics; a column with no hydraulics has no diameter and its shell is refused |
+| column condenser, reboiler | U, LMTD, area, tube count | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column |
+| exchanger, heater | LMTD and area; with `design {}` also U | `utility <name>;` beside `design { ... }` (route 4), or beside a `U` the STUDENT gives with its source (route 2) | a typed `LMTD` beside `utility`, or a typed `U`/`LMTD` beside `design {}`, is refused |
+| drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
+| compressor | stages, intercoolers, driver | `design { }` | `compressor` |
+
+Utility and material names: `catalogue.md`, last section.  A duty is always a
+result of the run.  If the student insists on a number of their own (a vendor's
+U), it is THEIR declared value with THEIR source, never yours.
 
 ## 2. `sizing { units ( ... ) }`
 
@@ -378,13 +398,14 @@ OUTSIDE the correlation range [10, 1000] -- cost EXTRAPOLATED`.
 ## 6. What a student should still decide (write it in DESIGN.md)
 
 * Which items are sized, which are quoted, which are left out of the capital.
-* U and LMTD (or the `design {}` route), residence times, design pressures,
-  materials, corrosion allowance: each with a reason.
+* The CHOICES of §1b (utility, internals, residence times, design pressures,
+  materials, corrosion allowance): each with a reason.
 * Every price and its year; the discount rate; the operating fraction.
 * The accuracy class and what moves the answer most (the tornado).
 
 <!-- RUN: scratch case plotMini (this example, verbatim); CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0, converged. -->
 <!-- SOURCES (src/postProcessing unless noted)
+ §1b computed, never typed: src/unitOperations/distillation/TrayHydraulics.H:43-49 (design mode), :157-164 (traySpacing, floodFraction); sizing/ColumnSize.cpp:169-181 (no diameter KPI: refusal naming hydraulics), :379-400 (condenser/reboiler design {}); sizing/ShellTubeHX.cpp:438-445 (route 4), :451-462 (route 2, typed LMTD refused), :532-545 (typed U/LMTD beside design refused); sizing/VesselSize.cpp:214; sizing/CompressorSize.cpp:55.
  sizer types registered: sizing/EquipmentSize.cpp:78-139; lists units/storage/gasStorage/liquefiedGasStorage and trains: SizingPass.cpp:219-262.
  vessel keys: sizing/VesselSize.H:20-33, .cpp (volume, residenceTime, spaceVelocity, flowKey, flowUnit; measured FAILED text).
  shellTubeHX routes: sizing/ShellTubeHX.H:31-60.  stirredTank pass-through V_R: sizing/StirredTank.cpp:114 (basis).

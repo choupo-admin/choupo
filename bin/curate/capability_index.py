@@ -76,7 +76,8 @@ def region():
         m = re.match(r"#\s+(?:Capabilities:\s*)?(.+)", text)
         title = m.group(1).strip() if m else f.stem
         out += ["", "## %s" % title, "",
-                "Section file: [capabilities/%s](capabilities/%s)" % (f.name, f.name), ""]
+                "Section file: `docs/ai/capabilities/%s` "
+                "(https://www.choupo.org/llm/capabilities/%s)" % (f.name, f.name), ""]
         out += ["- " + short(c) for c in concepts(text)]
     return "\n".join(out) + "\n"
 

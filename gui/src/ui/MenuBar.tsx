@@ -756,11 +756,11 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           >
             Browse help topics…
           </Menu.Item>
-          {/* THE THREE PROMPTS for the student's own AI assistant (DEV.md 4c
+          {/* THE ONE PROMPT (one sentence, C580) for the student's own AI assistant (DEV.md 4c
               C252): a viewer in a pop-out tab, text generated from
               docs/ai/prompts.md -- no new panel. */}
           <Menu.Item onClick={() => popOutPrompts()} data-menu-prompts="">
-            Prompts for your AI assistant…
+            The prompt for your AI assistant…
           </Menu.Item>
           <Menu.Divider />
           {/* EVERY manual docs/Makefile publishes, in ITS order.

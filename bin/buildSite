@@ -462,7 +462,7 @@ open(page, "w", encoding="utf-8").write(src)
 print("teach: %d course cards linked to their EduTool" % len(slots))
 PY
 #  WORK WITH YOUR AI ASSISTANT (DEV.md 4c C252).  The landing section's text is
-#  INJECTED from docs/ai/prompts.md, the one home of the three student prompts
+#  INJECTED from docs/ai/prompts.md, the one home of the student prompt
 #  (bin/curate/prompts_home.py reads it); a page that cannot carry them, or a
 #  marker pair that is missing, FAILS the build -- a landing with an empty
 #  prompt section is the defect this step exists to prevent.
@@ -474,7 +474,7 @@ import prompts_home
 src = open(page, encoding="utf-8").read()
 out = prompts_home.inject(src)   # raises BEFORE the page is opened for writing
 open(page, "w", encoding="utf-8").write(out)
-print("prompts: 3 prompts written into the landing from docs/ai/prompts.md")
+print("prompts: the one-sentence prompt written into the landing from docs/ai/prompts.md")
 PY
 #  NO PLACEHOLDER REACHES A READER (C537).  Every generated number above
 #  either filled its hook or removed its block; one left over is a hook no

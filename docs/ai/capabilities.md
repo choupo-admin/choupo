@@ -47,7 +47,7 @@ The section files are served at https://www.choupo.org/llm/capabilities/<section
 
 ## Heat transfer, fluid flow, machines and bought sizes
 
-Section file: [capabilities/heat-pressure.md](capabilities/heat-pressure.md)
+Section file: `docs/ai/capabilities/heat-pressure.md` (https://www.choupo.org/llm/capabilities/heat-pressure.md)
 
 - Kettle reboiler boiling side (nucleate pool boiling without a surface constant, reduced-pressure boiling correlation, Mostinski ...)
 - Vertical thermosiphon reboiler (thermosyphon, flow boiling in tubes, in-tube boiling, convective boiling, Chen correlation, suppression ...)
@@ -63,7 +63,7 @@ Section file: [capabilities/heat-pressure.md](capabilities/heat-pressure.md)
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
-Section file: [capabilities/numerics-control.md](capabilities/numerics-control.md)
+Section file: `docs/ai/capabilities/numerics-control.md` (https://www.choupo.org/llm/capabilities/numerics-control.md)
 
 - The figure a control engineer looks at first (a loop's controlled variable against its set ...)
 - Analytic derivatives of an activity model, an analytic MESH Jacobian, two-liquid and decanter columns included ...
@@ -85,7 +85,7 @@ Section file: [capabilities/numerics-control.md](capabilities/numerics-control.m
 
 ## Pharmaceutical (oral solid dose) plant and batch manufacture
 
-Section file: [capabilities/pharma-plant.md](capabilities/pharma-plant.md)
+Section file: `docs/ai/capabilities/pharma-plant.md` (https://www.choupo.org/llm/capabilities/pharma-plant.md)
 
 - Batch plan, lots, campaigns, Gantt chart (scheduling, cycle time, number of batches)
 - Machine utilisation (does one machine carry the lot? equipment rating, capacity check)
@@ -101,7 +101,7 @@ Section file: [capabilities/pharma-plant.md](capabilities/pharma-plant.md)
 
 ## Plot plan, drawings, equipment list, cost and economics
 
-Section file: [capabilities/plant-design.md](capabilities/plant-design.md)
+Section file: `docs/ai/capabilities/plant-design.md` (https://www.choupo.org/llm/capabilities/plant-design.md)
 
 - Plot plan and site layout (plant layout, equipment spacing, pipe rack, roads)
 - Equipment list and tags (equipment register, tag numbers)
@@ -115,7 +115,7 @@ Section file: [capabilities/plant-design.md](capabilities/plant-design.md)
 
 ## Properties, thermodynamic models and data
 
-Section file: [capabilities/properties.md](capabilities/properties.md)
+Section file: `docs/ai/capabilities/properties.md` (https://www.choupo.org/llm/capabilities/properties.md)
 
 - Where a unit's liquid properties come from (liquid density source, which density did the pump ...)
 - A case that references the catalogue instead of carrying copies of its records (pins, which ...)
@@ -148,7 +148,7 @@ Section file: [capabilities/properties.md](capabilities/properties.md)
 
 ## Reactors, kinetics and reaction mechanisms
 
-Section file: [capabilities/reactions.md](capabilities/reactions.md)
+Section file: `docs/ai/capabilities/reactions.md` (https://www.choupo.org/llm/capabilities/reactions.md)
 
 - Where a product comes from and when a vessel ignites (net NO formed by thermal ...)
 - A fed-batch fermentation or a yeast culture from a published kinetic model (biomass growth, Monod ...)
@@ -171,7 +171,7 @@ Section file: [capabilities/reactions.md](capabilities/reactions.md)
 
 ## Flash, distillation, absorption, membranes, adsorption and solids
 
-Section file: [capabilities/separations.md](capabilities/separations.md)
+Section file: `docs/ai/capabilities/separations.md` (https://www.choupo.org/llm/capabilities/separations.md)
 
 - Flash, phase split (VLE, LLE, bubble/dew point)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet steam quality)
