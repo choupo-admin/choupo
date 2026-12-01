@@ -387,6 +387,7 @@ int ShortcutColumn::solve(const DictPtr& dict,
     kpis_["R"]            = R;
     if (feedStageAvailable) kpis_["feed_stage"] = feedStage;
     kpis_["alpha_LK_HK"]  = aLK;
+    kpis_["T_alpha_K"]    = Tref;   // the temperature (feed bubble point) at which alpha, N_min, R_min are evaluated
     kpis_["theta"]        = theta;
     kpis_["D"]            = D;
     kpis_["B"]            = B;
