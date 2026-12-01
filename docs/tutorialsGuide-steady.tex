@@ -1026,11 +1026,11 @@ WHAT THE MEASURED ALPHA ADDS (README.md, and the gate check\_olefin\_vle). Laura
 \tutreadme{$\ast$ No published column: the stage count, reflux and purities are an illustrative design problem, not a plant. $\ast$ The tower from the measured alpha is Fenske-Underwood-Gilliland arithmetic on ONE alpha (constant-alpha method): the shape of alpha(x) across a real column and the column pressure drop (none here) are not in it. $\ast$ The measured alpha is Laurance \& Swift's Table IV, computed by the authors from measured pressures, not a sampled vapour; it carries their +-0.005 (0.5 \% at alpha = 1.11, i.e. about 5 \% in alpha - 1 and in the tower). $\ast$ Energy closure of mesh is closed by construction on the reboiler and verified by the unit's second route (the engine's report says so); the shortcut has no energy balance.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.00843111111111}
-\goldrow{stream}{bottoms}{T}{316.290883561}
+\goldrow{stream}{bottoms}{T}{321.968363777}
 \goldrow{stream}{bottoms2}{F}{0.00843111111111}
 \goldrow{stream}{bottoms2}{T}{321.962538227}
 \goldrow{stream}{distillate}{F}{0.0193466666667}
-\goldrow{stream}{distillate}{T}{316.290883561}
+\goldrow{stream}{distillate}{T}{313.990802934}
 \goldrow{stream}{distillate2}{F}{0.0193466666667}
 \goldrow{stream}{distillate2}{T}{313.993000512}
 \goldrow{stream}{feed}{F}{0.0277777777778}
@@ -1039,7 +1039,7 @@ WHAT THE MEASURED ALPHA ADDS (README.md, and the gate check\_olefin\_vle). Laura
 \goldrow{stream}{feed2}{T}{316}
 \goldrow{kpi}{fug}{B}{0.00843111111111}
 \goldrow{kpi}{fug}{D}{0.0193466666667}
-\goldmore{44}
+\goldmore{60}
 \end{tutgolden}
 
 \clearpage
@@ -1075,20 +1075,20 @@ THREE UNITS ON THREE IDENTICAL FEEDS (c3splitter01 has two): `fug` (the shortcut
 \tutreadme{Gate: bin/curate/check\_olefin\_vle.py part (G): the shortcut equals the textbook arithmetic on its own alpha to 0.5 \%, the tower against the measured-alpha tower is pinned, mesh is pinned short of the specification and meshM meets it within 0.002.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.00843111111111}
-\goldrow{stream}{bottoms}{T}{316.32501928}
+\goldrow{stream}{bottoms}{T}{322.370774636}
 \goldrow{stream}{bottoms2}{F}{0.00843111111111}
 \goldrow{stream}{bottoms2}{T}{322.254893223}
 \goldrow{stream}{bottoms3}{F}{0.00843111111111}
 \goldrow{stream}{bottoms3}{T}{322.372172058}
 \goldrow{stream}{distillate}{F}{0.0193466666667}
-\goldrow{stream}{distillate}{T}{316.32501928}
+\goldrow{stream}{distillate}{T}{314.412368987}
 \goldrow{stream}{distillate2}{F}{0.0193466666667}
 \goldrow{stream}{distillate2}{T}{314.439550797}
 \goldrow{stream}{distillate3}{F}{0.0193466666667}
 \goldrow{stream}{distillate3}{T}{314.412042559}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{316}
-\goldmore{79}
+\goldmore{97}
 \end{tutgolden}
 
 \clearpage
@@ -3308,7 +3308,7 @@ Compare with the rigorous column01 (Wang-Henke): FUG is a fast design estimate; 
 \goldrow{kpi}{column}{theta}{1.42716041594}
 \goldrow{kpi}{column}{x\_B\_HK}{0.99}
 \goldrow{kpi}{column}{x\_D\_LK}{0.99}
-\goldmore{8}
+\goldmore{13}
 \end{tutgolden}
 
 \clearpage
@@ -6441,6 +6441,15 @@ The base point is 370 K, 1 bar. The gridSweep in system/outerDict overrides BOTH
 \goldrow{csv}{gridsweep\_TP.csv}{46:flashDrum.V\_over\_F}{0.385974}
 \goldrow{csv}{gridsweep\_TP.csv}{0:flashDrum.V\_over\_F}{1}
 \goldrow{csv}{gridsweep\_TP.csv}{1:flashDrum.V\_over\_F}{0}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{stream}{liquid}{F}{0.0277777777778}
+\goldrow{stream}{liquid}{T}{370}
+\goldrow{stream}{vapor}{F}{0}
+\goldrow{stream}{vapor}{T}{370}
+\goldrow{kpi}{flashDrum}{F\_alpha}{0.0277777777778}
+\goldrow{kpi}{flashDrum}{F\_beta}{0}
+\goldmore{11}
 \end{tutgolden}
 
 \clearpage
@@ -13136,7 +13145,7 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{csv}{sweep\_results.csv}{10:status}{failed}
 \goldrow{csv}{sweep\_results.csv}{10:reason}{(A)\_the\_specification\_is\_physically\_infeasible}
 \goldrow{csv}{sweep\_results.csv}{11:status}{failed}
-\goldmore{3}
+\goldmore{49}
 \end{tutgolden}
 
 \clearpage
@@ -13167,6 +13176,9 @@ the column01 benzene/toluene column (as in sensitivity03), swept over an explici
 \goldrow{csv}{sweep\_results.csv}{4:column01.x\_D\_LK}{0.790997}
 \goldrow{csv}{sweep\_results.csv}{4:distillate.wpct\_benzene}{76.2384}
 \goldrow{csv}{sweep\_results.csv}{4:bottoms.wpct\_toluene}{99.6167}
+\goldrow{stream}{bottoms}{F}{0.0127777777778}
+\goldrow{stream}{bottoms}{T}{382.887276436}
+\goldmore{44}
 \end{tutgolden}
 
 \subsection{power}

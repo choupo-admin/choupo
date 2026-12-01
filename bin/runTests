@@ -9864,7 +9864,28 @@ check_case() {
         && printf "[reuse] REFIT %s: %s\n" "${_d#"$ROOT"/}" "${CASE_WHY[$_d]}"
     local _p0=$pass _f0=$fail _kb0=$known_broken _ef0=$expected_fail
     PASSED_LABELS=()
+    #  A run rewrites the case's tracked curation dossier; its printed digits
+    #  (a fit's last rounded digit, a held-out AAD at five figures) flip inside
+    #  the fit's own uncertainty from one platform or run to the next (rule 4g:
+    #  that is noise, not a result), and a sweep left the tree dirty
+    #  (diNButylEther-*, curate14, 2026-12-01).  The dossier is not a golden:
+    #  the suite keeps the committed text and puts it back after the walk.
+    #  A dossier already edited (uncommitted) is left alone.
+    #  CHOUPO_KEEP_DOSSIERS=1 keeps what the run wrote.
+    local _snap="" _f
+    if [ -z "${CHOUPO_KEEP_DOSSIERS:-}" ] && [ -d "$_d/curation" ]; then
+        _snap=$(mktemp -d)
+        while IFS= read -r _f; do
+            [ -n "$_f" ] || continue
+            git -C "$ROOT" diff --quiet -- "$_f" 2>/dev/null \
+                && (cd "$ROOT" && cp --parents -p "$_f" "$_snap/")
+        done < <(git -C "$ROOT" ls-files -- "${_d#"$ROOT"/}/curation" 2>/dev/null | grep '\.dossier$')
+    fi
     check_case_body "$_d"
+    if [ -n "$_snap" ]; then
+        cp -a "$_snap/." "$ROOT/" 2>/dev/null
+        rm -rf "$_snap"
+    fi
     if [ -n "$_k" ] && [ "$fail" -eq "$_f0" ] && [ "$known_broken" -eq "$_kb0" ] \
        && [ "$expected_fail" -eq "$_ef0" ] && [ "$pass" -gt "$_p0" ] \
        && [ "${#PASSED_LABELS[@]}" -eq $((pass - _p0)) ]; then
