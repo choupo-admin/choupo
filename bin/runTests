@@ -9235,6 +9235,29 @@ PYEOF
     fi
     rm -f /tmp/brainfresh.$$
 
+    # Theme gate (C579): every colour output equals a fresh gen_theme run and
+    # every palette x mode pair holds its WCAG bar.
+    if gate_exec "$ROOT/bin/curate/check_theme_fresh.py" > /tmp/themefresh.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "theme-fresh-gate" "$(grep -m1 '^check_theme_fresh: OK' /tmp/themefresh.$$ || head -1 /tmp/themefresh.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/gen_theme.py, or fix a contrast pair)\n" "theme-fresh-gate"
+        cat /tmp/themefresh.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/themefresh.$$
+
+    # Colour ratchet (C579 S3): raw hex/rgb literals in gui/src only fall.
+    if gate_exec "$ROOT/bin/curate/check_gui_hex.py" > /tmp/guihex.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "gui-hex-ratchet-gate" "$(grep -m1 '^check_gui_hex: OK' /tmp/guihex.$$ | cut -c1-110 || head -1 /tmp/guihex.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (a hard-coded colour: use a token; or lower the pin with --pin)\n" "gui-hex-ratchet-gate"
+        cat /tmp/guihex.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/guihex.$$
+
     # Backlog gate (C436): every item Vitor asked for has its row and status in
     # BACKLOG.tsv, each open item a horizon; PLAN.md and the page are views of it.
     if gate_exec "$ROOT/bin/curate/check_backlog.py" > /tmp/backlog.$$ 2>&1; then

@@ -92,18 +92,13 @@ import {
   isComponentKind,
   parseFieldKey,
 } from "../case/streamColouring.js";
-import { type ColorScheme, type ColorMap, gradientCss } from "./plotting/palette.js";
+import { type ColorMap, gradientCss } from "./plotting/palette.js";
 import { flowBasis, formatSig } from "../state/displayUnits.js";
 
 const MAP_OPTS: { value: ColorMap; label: string; hint: string }[] = [
   { value: "turbo", label: "Turbo", hint: "blue → green → red (intuitive, default)" },
   { value: "coolwarm", label: "Cool–Warm", hint: "blue → grey → red" },
   { value: "viridis", label: "Viridis", hint: "colour-blind-safe (not T-intuitive)" },
-];
-
-const SCHEME_OPTS: { value: ColorScheme; label: string }[] = [
-  { value: "default", label: "Default" },
-  { value: "cvd-safe", label: "Colour-blind-safe" },
 ];
 
 const QTY_LABEL: Record<ComponentKind, string> = {
@@ -341,14 +336,6 @@ export function ColoursMenu() {
                 )}
               </>
             )}
-
-            <Divider />
-            <Group justify="space-between" wrap="nowrap">
-              <Text size="xs" fw={700} c="dimmed" tt="uppercase">Phase palette</Text>
-              <SegmentedControl size="xs" value={prefs.colorScheme}
-                data={SCHEME_OPTS}
-                onChange={(v) => setPrefs({ colorScheme: v as ColorScheme })} />
-            </Group>
 
             <Divider />
             <Group justify="space-between" wrap="nowrap">

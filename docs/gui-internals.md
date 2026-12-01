@@ -510,3 +510,31 @@ as stage 0 (`withDecanterStage`, liquid 2 dashed).  Two liquids in ONE stream ha
 classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` (L+L) and
 `threePhase` (V+L+L), read only from a stream's published `organicLiquid`; there is no kind for
 "the second liquid alone" (a single layer is a liquid).
+
+## 11. Theme (C579)
+
+ONE home for colour data: `gui/src/theme/tokens.json` (six palettes x light/dark,
+shared semantic, phase, plot and diagram inks).  `bin/curate/gen_theme.py`
+generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css`
+(plus the site, TeX and manifest values); `check_theme_fresh` fails when they
+are stale and `theme_contrast.py` holds every pair to its WCAG bar.  Never edit a
+generated file.
+
+State and storage (`gui/src/theme/themeState.ts`): palette id, mode
+(light / dark / system) and an optional custom accent, in localStorage key
+`choupo-theme` = `{v:1, palette, mode, accent?}`; the legacy `choupo-color-scheme`
+is read once for the mode.  Applied as `data-palette` and `data-mode` on `<html>`
+(the selectors of `tokens.generated.css`); the Mantine theme comes from
+`buildAppTheme(state)` (also used by the CSV pop-out's second provider).  The
+colour-scheme manager is a custom `MantineColorSchemeManager`;
+`forceColorScheme` is never used.  A custom accent is refused, with the ratio on
+screen, below 4.5:1 against the active panel (the contrast function is a port of
+the generator's).  No flash: the inline script in `gui/index.html` `<head>` reads the same
+key and sets the attributes before the module loads; keep it in step with
+`themeState.ts`.  The choice lives in ONE place: the "Appearance" section of the preferences
+panel (`ui/AppearanceSection.tsx`, inside `UnitsMenu`, the sliders icon): mode,
+six named swatches, custom accent (refused on contrast), "Stream colours"
+(default / colour-vision safe, the `colorScheme` display pref), Restore default;
+every change previews at once.  The top bar keeps only `ThemeModeToggle` (sun /
+moon / monitor icon, cycles Light, Dark, System).  Defaults: Original Choupo,
+mode System.

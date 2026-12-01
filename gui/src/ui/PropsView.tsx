@@ -748,7 +748,7 @@ export function PropsView({ view = "workflow" }: { view?: PropsViewKind }) {
             <Checkbox size="xs" checked={showLab} onChange={(e) => setShowLab(e.currentTarget.checked)}
               label={
                 <Group gap={4} align="center">
-                  <Box style={{ width: 9, height: 9, borderRadius: 9, background: "#ff5252" }} />
+                  <Box style={{ width: 9, height: 9, borderRadius: 9, background: "var(--choupo-error)" }} />
                   <Text size="xs">Lab data</Text>
                 </Group>
               }

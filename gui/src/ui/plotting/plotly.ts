@@ -45,6 +45,7 @@ import { AxisScaleToggles } from "./AxisScaleToggles.js";
 import Plotly from "plotly.js-basic-dist-min";
 import createPlotlyComponent from "react-plotly.js/factory";
 
+import { ink, phaseInk } from "../../theme/inks";
 const RawPlot = createPlotlyComponent(Plotly);
 
 // Mantine v7 dark palette (resolved hex so Plotly can render -- it does
@@ -56,9 +57,9 @@ export const PLOT_COLORS = {
   grid: "#3b3b3b",
   axis: "#828282",
   text: "#c9c9c9",
-  accent: "#26c6da",
+  get accent() { return phaseInk("liquid"); },
   accent2: "#80deea",
-  warm: "#ffb74d",
+  get warm() { return ink("warning"); },
   warm2: "#ff8a65",
   series: ["#26c6da", "#ffb74d", "#80deea", "#ff8a65", "#a5d6a7", "#ce93d8"],
 };

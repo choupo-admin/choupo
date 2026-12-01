@@ -73,6 +73,7 @@ License
 
 import type { GlobalEnergyBoundary } from "../adapters/SolverAdapter.js";
 
+import { ink } from "../theme/inks";
 /** One signed contribution to a column's net. */
 export interface FirstLawTerm {
   /** short algebraic name, as it appears in the equation ("+Σ H(out)") */
@@ -140,8 +141,8 @@ export interface FirstLawFigure {
 export const FIRST_LAW_COLORS = {
   positive: "#40c057",   // green
   negative: "#fa5252",   // red
-  heat: "#ffb74d",       // PLOT_COLORS.warm  -- Q
-  work: "#26c6da",       // PLOT_COLORS.accent -- W
+  get heat() { return ink("heat"); },        // the heat token -- Q
+  get work() { return ink("work"); },        // the work token -- W
 };
 
 /** Opacity of a SUBTRACTING term, drawn over the solid stack. */

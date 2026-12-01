@@ -27,42 +27,14 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import { DEFAULT_PALETTE, MANTINE_TUPLES } from "./theme/mantine.generated";
 
-// Cyan-leaning teal -- distinguishes from the default Mantine blue,
-// reads as engineering/scientific.
-const accent: MantineColorsTuple = [
-  "#e0f7fa",
-  "#b2ebf2",
-  "#80deea",
-  "#4dd0e1",
-  "#26c6da",
-  "#00bcd4",
-  "#00acc1",
-  "#0097a7",
-  "#00838f",
-  "#006064",
-];
-
-// Graphite-teal DARK scale (overrides Mantine's neutral-grey `dark`).  Goal: a
-// dark mode that reads as a polished engineering tool, NOT a flat near-black
-// debug console -- a subtle teal-tinted graphite with WELL-SEPARATED steps so
-// the UI layers (canvas < panels < object blocks) are visibly distinct.
-// Index 0 = lightest (default dark-mode text), 9 = darkest (deepest bg).
-// Surface map already in the components: canvas/header = dark-8, panels/shell =
-// dark-7, unit + stream blocks = dark-6 (so objects sit a layer above canvas),
-// borders = dark-4/5.  light-dark()'s dark branch picks these up everywhere.
-const graphite: MantineColorsTuple = [
-  "#E8F2F2", // 0  text primary
-  "#C9D6D7", // 1
-  "#A6B4B7", // 2  text secondary / dimmed
-  "#748388", // 3  text dim
-  "#3A484C", // 4  object border / selected-adjacent
-  "#2B383B", // 5  borders / hover
-  "#212B2E", // 6  unit + stream block background (a layer above the canvas)
-  "#172123", // 7  panels / sidebars / shell
-  "#121A1C", // 8  canvas + header (graphite, not black)
-  "#0E1517", // 9  deepest
-];
+// The accent (cyan-leaning teal) and the graphite-teal dark scale are DATA now:
+// gui/src/theme/tokens.json -> mantine.generated.ts (C579).  Original Choupo's
+// tuples are exactly the ones this file carried; the surface map (dark-8 canvas,
+// dark-7 panels, dark-6 blocks, dark-4/5 borders) is unchanged.
+const accent: MantineColorsTuple = MANTINE_TUPLES[DEFAULT_PALETTE].accent as unknown as MantineColorsTuple;
+const graphite: MantineColorsTuple = MANTINE_TUPLES[DEFAULT_PALETTE].dark as unknown as MantineColorsTuple;
 
 export const theme = createTheme({
   primaryColor: "accent",

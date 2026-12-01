@@ -12,6 +12,19 @@
     <link rel="apple-touch-icon" href="/icons/icon-180.png" />
     <meta name="apple-mobile-web-app-title" content="Choupo" />
     <meta name="theme-color" content="#0b7a75" />
+    <!-- No flash (C579): twin of theme/themeState.ts -- same key, same attributes. -->
+    <script>
+      (function () {
+        var d = document.documentElement, m = "system", p = "original-choupo";
+        try {
+          var s = JSON.parse(localStorage.getItem("choupo-theme") || "null");
+          if (s && s.v === 1) { m = s.mode || m; p = s.palette || p; }
+          else { var l = localStorage.getItem("choupo-color-scheme"); m = l === "dark" ? "dark" : l === "auto" ? "system" : l === "light" ? "light" : "system"; }
+        } catch (e) {}
+        if (m === "system") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        d.setAttribute("data-palette", p); d.setAttribute("data-mode", m); d.setAttribute("data-mantine-color-scheme", m);
+      })();
+    </script>
     <title>Choupo</title>
   </head>
   <body>
