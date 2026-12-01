@@ -1,7 +1,8 @@
 # vlle09_ll_organic_binodal_witness -- an LL flash whose second liquid is 3.6e-5 of the feed
 
-Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, `phaseSet LL`, the three
-catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water). The feed lies just inside the
+Water / ethanol / benzene, feed 0.54 / 2 / 97.46 kmol/h at 298.15 K, 1.01325 bar, `phaseSet LL`, three
+NRTL pairs the case carries (benzene-water, benzene-ethanol, ethanol-water under `constant/parameters/NRTL/`:
+the catalogue's pairs as they stood when the witness was authored, each a declared `variationOf`). The feed lies just inside the
 organic side of the binodal: almost all of it is the benzene-rich liquid.
 
 ```bash
@@ -38,6 +39,8 @@ Newton on the same three pairs: minor fraction 3.592357e-5, the compositions of 
 
 ## Limits
 
-The catalogue pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted
+The case carries its pairs because a second liquid of 3.6e-5 of the feed is a property of these numbers:
+on the catalogue's later refit of the three pairs the same feed splits 5.5e-4 and the minimisation finds it
+directly, so the route this case witnesses is not reached. The case's pairs put the organic binodal at about 0.0054 water for 0.02 ethanol; that is the fitted
 model, not a measurement at this feed. A feed still closer to the binodal (tm above -1e-3) is answered
 as one liquid by the stability test's tolerance, which this case does not exercise.
