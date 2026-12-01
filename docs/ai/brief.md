@@ -33,8 +33,7 @@ stages and STOP at the end of each; never send files nobody asked for:
 packing type, material, flood fraction, tray spacing, residence time) carries
 its source or the student's reason.  NEVER type a number the engine computes
 from the choices: a column diameter, an exchanger's U, LMTD or area, a duty.
-Each has an engine route (pack `design-cost` §1b); "a unit and a source" never
-licenses an invented source.
+Each has an engine route (pack `design-cost` §1b).
 
 `DESIGN.md` opens stage 1, written before you look at any tutorial or write
 any case file.  A tutorial is a worked check, never a template: derive the
@@ -52,8 +51,7 @@ contains, with numbers:
 5. **Specification per unit** — what you fix, what the engine computes,
    and the degree-of-freedom count that shows the unit is exactly specified.
 6. **Expected results** — an order of magnitude for each key number
-   (outlet T, V/F, duty, purity), from a hand estimate, so a wrong run is
-   visible at once.
+   (outlet T, V/F, duty, purity),, from a hand estimate.
 7. **Left out** — what the design deliberately ignores.
 8. **Revisions** — empty in round 0; one dated entry per later round (§10).
 
@@ -244,7 +242,8 @@ Every pair Choupo holds, by model, is listed in `docs/ai/catalogue.md` (https://
 For a pair NOT in the catalogue, in this order (pack `properties` has the fit grammar):
 
 1. UNIFAC (`activityModel { model UNIFAC; }`), and SAY to the student that it
-   is an ESTIMATE from group contributions, not a measured pair.
+   is an ESTIMATE from group contributions, not a measured pair.  UNIFAC REFUSES a
+   groupless component (N2, O2): pack *separations* §4b.
 2. Where UNIFAC is weak (azeotropes, partial miscibility), ASK the student for
    MEASURED data from a paper he has read, write a `fitParameters` case on it
    and let Choupo fit and validate on held-out points.
@@ -253,7 +252,7 @@ For a pair NOT in the catalogue, in this order (pack `properties` has the fit gr
    rule exists to stop.
 4. NEVER take a value from a database without a redistribution licence.
 
-A pair is FOUND BY NAME, never by a path: the entry is `ethanol-water { }`,
+A pair is FOUND BY NAME: the entry is `ethanol-water { }`,
 resolved through the case's own `constant/parameters/NRTL/`, then the catalogue,
 then `data/local`.  Numbers the student hands you from a paper are a RECORD IN
 THE CASE'S OWN FOLDER (`constant/parameters/NRTL/<i>-<j>.dat`: a `parameters`
@@ -308,24 +307,24 @@ tells you to.
 
 ## 6. Components
 
-Names are EXACT catalogue file names, not chemistry names: small molecules
+Names are EXACT catalogue file names: small molecules
 by formula (`N2` `O2` `H2` `CO` `CO2` `CH4` `NH3` `H2S` `Ar` `NaCl`),
 organics in camelCase (`water` `methanol` `ethanol` `acetone` `benzene`
 `toluene` `nHexane` `nHeptane` `cyclohexane` `aceticAcid` `styrene`;
 `air` exists as a pseudo-component).  Check every name in
-`docs/ai/catalogue.md` (https://www.choupo.org/llm/catalogue.md: every
-component with its formula); a name that is not there makes the case refuse.
+`docs/ai/catalogue.md` (https://www.choupo.org/llm/catalogue.md); a name that is not there makes the case refuse.
 If a compound is missing, say so in `DESIGN.md` and propose the closest
-catalogued substitute as an explicit, labelled approximation.
+catalogued substitute, labelled an approximation.  A solute an absorber transfers needs
+`role solute;` in a case-local component overlay (pack *separations* §4).
 
 ## 7. Unit catalogue (steady) — what you SPECIFY → what is COMPUTED
 
 Ports in `outputs` order.  Pressures in the operation block are OUTLET
 pressures unless stated.
 
-* `isothermalFlash` (`flash`) — out (liquid vapour); spec `T`, `P` (each
+* `isothermalFlash` (`flash`) — outputs (liquid vapour); spec `T`, `P` (each
   defaults to the feed's) → V/F, compositions, duty `Q`.
-* `adiabaticFlash` — out (liquid vapour); spec `P` → T, V/F (Q = 0).
+* `adiabaticFlash` — outputs (liquid vapour); spec `P` → T, V/F (Q = 0).
 * `heater` — 1 in/1 out; spec `Q` (W; negative cools) → T, V/F.  It does
   NOT take an outlet temperature.
 * `phaseChanger` (`boiler`, `condenser`) — 1 in/1 out; spec exactly ONE of
@@ -336,7 +335,7 @@ pressures unless stated.
   `Tsat(P_out)` is the dominant component's, not either of them.
 * `heatExchanger` — inputs (hot cold), outputs (hotOut coldOut); spec
   `area`, `U`, `flow counter|co` → duty and both outlets (ε-NTU rating).
-* `mixer` — inputs (…), out (1); `operation {}` adiabatic → T; or
+* `mixer` — `inputs (…)`, `outputs ( x )` (never `out`); `operation {}` adiabatic → T; or
   `operation { T … K; }` → its duty.
 * `splitter` — 1 in, outputs (…); spec `fractions ( 0.6 0.4 );`.
 * `valve` — spec `P` (downstream) → T, V/F (isenthalpic).
@@ -353,7 +352,7 @@ pressures unless stated.
   `recoveryHK`, `refluxFactor` (R/Rmin) → N, Nmin, Rmin, feed stage (NO duties:
   size them with a rigorous column).
   Runs at the feed's P.  Good for a first design.
-* `distillationColumn` (`column`) — out (distillate bottoms); spec
+* `distillationColumn` (`column`) — outputs (distillate bottoms); spec
   `nStages` (equilibrium stages incl. reboiler, total condenser NOT
   counted), `feedStage` (default model `WangHenke`: 1..N-1, and 2..N-1
   with a partial condenser; `model simultaneous`: 2..N), `refluxRatio`, `distillateRate` XOR
