@@ -10,8 +10,10 @@ the engine computes.
 Why no shortcut: `shortcutColumn` holds every alpha constant at the feed
 bubble point and splits two keys; an azeotrope is alpha = 1 and a distillation
 boundary is a product the column cannot reach, so its N and R mean nothing
-here. Choupo has NO minimum-reflux method for azeotropic columns yet
-(backlog), so no floor is known beforehand and the grid of step 4 starts wide.
+here. The floor comes instead from the props operation `minimumReflux`
+(boundary value method on the case's own K-values, §3): homogeneous binary or
+ternary, constant molar overflow. A column with a decanter is NOT covered yet
+(backlog); for it no floor is known beforehand and the grid of step 4 starts wide.
 
 ## 1. Feasibility on the ternary map
 
@@ -62,6 +64,33 @@ Stages, feed stage(s), reflux (homogeneous column only) and draw each go in
 (a text's worked column, with page) or a stated argument ("enough stages for
 the profile to follow the residue curve from the bottoms to the azeotrope");
 never an unexplained number. They exist to close the balances of stages 1-2.
+
+For a HOMOGENEOUS column the source is one `minimumReflux` operation in the
+stage-1 props case (`system/propsDict`), at the products of the balance of §2:
+```
+{ name rmin;  type minimumReflux;  state { P 1 atm; }
+  feed       { composition { methanol 0.40; isopropanol 0.20; water 0.40; }  q 1; }
+  distillate { methanol 0.99; water 0.005; }   // nComponents - 1 fractions; the trace is a declaration
+  bottoms    { methanol 0.005; }               // ONE fraction; the rest is the overall balance
+  refluxFactor 1.5; }                          // no default: the STUDENT's choice
+```
+It prints and publishes `feasible`, `r_min`, and at `refluxFactor * r_min` the
+`N_total` (reboiler included) and `feedStage` (from the top), with the two
+section profiles and the `scan` of feasibility against reflux as tables and a
+default figure. Use it in this order: (1) run it and SHOW the figure and the
+`scan` table; (2) the student picks `refluxFactor` (a text's first estimate is
+1.5 for a homogeneous column); (3) write `N_total`, `feedStage` and
+`r = refluxFactor * r_min` into `DESIGN.md` as the initial values, source
+"minimumReflux, constant molar overflow"; (4) the grid of §4 is then a CHECK
+around that point, not a search. Limits to state every time: no energy balance
+(the rigorous column's reflux at the same purity will differ, sometimes by tens
+of percent), one liquid per stage (not tested), a distillate trace changes the
+answer. `feasible 0` ("infeasible at every reflux of the scan") is a finding
+about the PRODUCTS (a distillation boundary, or a trace the other section
+cannot reach): show it to the student and go back to §1; never repair it by
+changing a product silently. `marchesNotEnded` above 0 means some profile was
+cut by `maxStages` before its pinch: raise `maxStages` before trusting an
+"infeasible" there. Example: `tutorials/props/compare/minReflux02_methanol_ipa_water`.
 
 ## 4. Stage 3: a declared grid, every point shown
 

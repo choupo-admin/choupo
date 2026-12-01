@@ -9,7 +9,7 @@ LOOK UP, never read end to end.  Prose, reasons and worked examples: [`unit-ops.
 
 Key line: `name[*] type [unit] bounds {enum} =default`; `*` required; `=x` the key's description says the engine defaults to x, `ui=x` only the GUI editor starts at x (the engine may still REQUIRE the key); type n number, i integer, s string, b boolean, o object, a<t> array; bounds `>=` `>` `<=` `<`; `a.b` is a key inside object `a`, `a[].b` inside its list items.  Keys are the unit's `operation { }` block (a props operation: its own keys).  `x = y` heading: the same unit under two registered names, identical keys.  A key with no unit is dimensionless or not a quantity.  The bracketed path after a description is the implementing class; in the registries block `Class <source under src/>: words`.
 
-Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 58 property operations.
+Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 59 property operations.
 
 ## Registries (the `model` / `type` words each factory accepts)
 
@@ -248,6 +248,7 @@ distillateRecovery.tolerance n >0 ui=1e-06
 distillateRecovery.maxIter i >=1 ui=40
 P n [Pa] >0
 newton s {bounded|legacy} =bounded
+liquidPhases s {one|two} =one
 seed s {default|thermodynamic} =default
 feedQuality n >=0 <=1 ui=1.0
 method s {WangHenke|simultaneous}
@@ -1274,6 +1275,11 @@ residual.dataset s
 residual.data a<n>
 residual.membrane s
 residual.rejection s {intrinsic|observed}
+residual.blocks a<o>
+residual.ternaryLLE o
+residual.ternaryLLE.components a<s>
+residual.ternaryLLE.sigma n
+residual.ternaryLLE.origin s
 residual.excessEnthalpy o
 residual.excessEnthalpy.sigma n
 residual.excessEnthalpy.origin s
@@ -1541,6 +1547,20 @@ operation* o
 operation.P_permeate* n [Pa] >0
 output o
 output.file s
+```
+
+### minimumReflux
+Minimum reflux by the boundary value method (Doherty & Malone 2001, Secs [`src/propertyOps/MinimumRefluxOp.H`]
+```
+state o
+feed* o
+distillate* o
+bottoms* o
+refluxFactor* n
+relativeVolatility o
+scan o
+tolerance o
+maxStages n
 ```
 
 ### mixingRules

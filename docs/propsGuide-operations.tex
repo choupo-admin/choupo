@@ -32,7 +32,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/aceticWater01\_txy\_association}
-\quad (and 34 more)
+\quad (and 36 more)
 \end{tutoriallink}
 
 \paragraph{\code{explainProperty}}\label{op:explainProperty}
@@ -94,7 +94,7 @@ One-dimensional property sweep: varies one state variable (T, P or a mole fracti
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/aceticWater01\_txy\_association}
-\quad (and 38 more)
+\quad (and 41 more)
 \end{tutoriallink}
 
 \paragraph{\code{propertyScan2D}}\label{op:propertyScan2D}
@@ -150,8 +150,8 @@ Ternary map at one (T, P): sweeps the composition simplex and reports the phase 
 
 
 \begin{tutoriallink}
-\file{tutorials/props/scan/ternary01\_audit\_vlle}
-\quad (and 2 more)
+\file{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene}
+\quad (and 4 more)
 \end{tutoriallink}
 
 \paragraph{\code{purePhaseDiagram}}\label{op:purePhaseDiagram}
@@ -464,7 +464,7 @@ Levenberg-Marquardt regression of thermophysical-model parameters against experi
 
 \begin{tutoriallink}
 \file{tutorials/props/adsorption/isotherm02\_fit\_jaschik}
-\quad (and 24 more)
+\quad (and 28 more)
 \end{tutoriallink}
 
 \paragraph{\code{vaporPressureFit}}\label{op:vaporPressureFit}
@@ -886,6 +886,29 @@ FROM A FUNCTIONAL CLASS TO THE COMMERCIAL ELEMENTS THAT DO IT. Hard filters on e
 \file{tutorials/props/membrane/shortlist01\_class\_to\_modules}
 \end{tutoriallink}
 
+\paragraph{\code{minimumReflux}}\label{op:minimumReflux}
+Minimum reflux by the boundary value method (Doherty \& Malone 2001, Secs. 4.2, 4.3, 5.5) for a homogeneous binary or ternary at a DECLARED product pair, under constant molar overflow, on the case's own K-values: the liquid profile of each section is marched stage by stage from its product to its pinch; the separation is feasible when the two profiles intersect. A scan of tau = r/(r+1) and a bisection give r\_min (or the verdict that no reflux makes the products); at \code{refluxFactor} times r\_min the crossing gives the stage count and the feed stage. Publishes the scan and both section profiles as tables with \code{X}, \code{Y} columns (the triangle, or y-x for a binary). A first estimate for a rigorous column, not a replacement for it: no energy balance, one liquid per stage (not tested).
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{bottoms}\textbf{*} & Bottoms \\
+\code{distillate}\textbf{*} & Distillate \\
+\code{feed}\textbf{*} & Feed \\
+\code{maxStages} & Largest march \\
+\code{refluxFactor}\textbf{*} & Reflux factor \\
+\code{relativeVolatility} & Constant relative volatilities \\
+\code{scan} & Scan \\
+\code{state} & Pressure \\
+\code{tolerance} & Tolerances \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/compare/minReflux01\_benzene\_toluene}
+\quad (and 1 more)
+\end{tutoriallink}
+
 \paragraph{\code{pairLookup}}\label{op:pairLookup}
 ONE TOOL CALL, ONE EVIDENCE CARD for a binary: what the installation catalogue holds for the pair, in a fixed byte budget (2048 bytes). The honesty ladder: a curated catalogue pair record (paste-ready \code{source} entry, validity, provenance) -> Choupo's own regression (\code{fittedInCase}, verdict) -> UNIFAC, said to be an ESTIMATE with its measured warning -> 'I do not have this pair' and what the student can bring. Never a number invented; the fields the C16 chain will add are listed as announced-absent. Reads the installation catalogue, not the case's constant/. Every card carries ONE provenance line (and the result JSON a catalogue object): the source (the installation catalogue), its release (data/standards/CATALOGUE.dat) and the case's seal state; a sealed case whose manifest names another release is told so with differs.
 
@@ -931,7 +954,8 @@ The full phase split of ONE fixed feed swept along temperature (at fixed pressur
 
 
 \begin{tutoriallink}
-\file{tutorials/props/thermo/phaseSplit01\_freeze\_water\_ethanol}
+\file{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene}
+\quad (and 1 more)
 \end{tutoriallink}
 
 \paragraph{\code{polarisationIndex}}\label{op:polarisationIndex}

@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  minReflux02_methanol_ipa_water
+  ==============================
+
+  WHAT IT IS.  The boundary value method (`minimumReflux`; Theory Guide
+  sec:minimum-reflux) on a ternary with a distillation boundary: Example 5.3
+  of Doherty & Malone, Conceptual Design of Distillation Systems (2001),
+  pp. 223-225.  Methanol / isopropanol / water at 1 atm, NRTL liquid and an
+  ideal vapour, saturated-liquid feed (0.40, 0.20, 0.40); distillate 99 mol %
+  methanol with 0.5 % water, bottoms 0.5 % methanol.  Isopropanol and water
+  form a minimum-boiling azeotrope, and the residue-curve boundary runs from
+  the methanol corner to it.
+
+  THE BOOK PRINTS (p. 225): r_min = 5.0; at 1.5 r_min, 28 theoretical stages
+  with the feed on stage 6 from the top; and (part 2) with less than
+  3400 ppm water in the distillate the two profiles intersect at NO reflux.
+  The book does not print its NRTL parameters.  The band was declared before
+  the run: r_min within 10 %, stages within 4.
+
+  WHAT THIS RUN GIVES, on the catalogue's three NRTL pairs:
+
+  `example5_3`      the book's specification.  r_min = 27.1, and at
+      1.5 r_min 23 stages with the feed on stage 3.  OUTSIDE THE BAND: the
+      anchor is MISSED, and nothing was tuned.
+  `example5_3_dry`  50 ppm water in the distillate: infeasible at every
+      reflux of the scan.  AGREES with part 2 of the example.
+  `water_3000ppm`   information, NOT the anchor: the same column with
+      3000 ppm water (and 0.7 % isopropanol) in the distillate gives
+      r_min = 6.0, 25 stages, feed on stage 6 -- the book's column.
+
+  WHY THE MISS (measured, not argued).  The rectifying profile leaves the
+  methanol corner along the trace it is given: with the catalogue's pairs it
+  heads for water, carrying at most 6.5 % isopropanol, and the stripping
+  pinch has to come down to it.  r_min therefore climbs steeply with the
+  declared water trace: 3.6 at 2000 ppm, 6.0 at 3000, 11.7 at 4000, 27.1 at
+  5000, 118 at 6000, and no reflux at all from 7000 ppm up; below the
+  feasible window (50 ppm) the profile turns to the isopropanol side of the
+  boundary, as the book says.  The feasible window of the trace exists in
+  both descriptions and sits lower on the catalogue's pairs than on the
+  book's (whose lower edge is 3400 ppm); a specification at 5000 ppm is
+  inside the book's window and near the upper edge of this one.  The lesson
+  is the book's own (Fig. 4.3): a trace in a product is a design variable.
+
+  HELD TO A RIGOROUS COLUMN (run by hand, same package, `model
+  simultaneous`, which is also constant molar overflow): 23 stages, feed on
+  stage 3, R = 40.654, D/F = 0.40102 gives x_D = (0.9923, 0.0040, 0.0037)
+  and 0.35 % methanol in the bottoms, boil-up ratio 27.89 (this run's s =
+  27.887); 25 stages, feed on 6, R = 9.033 gives x_D = (0.9912, 0.0063,
+  0.0025).  Both meet the specification the profiles were marched for.
+
+  WHAT TO LOOK AT.  The default figure is the triangle (methanol on top,
+  isopropanol left, water right) with both profiles at r_min -- the
+  stripping profile ENDS on the rectifying one -- and at the operating
+  reflux, where they cross: the crossing is the feed stage.  The `scan`
+  figure is the distance between the profiles against r/(r+1).
+
+  NOT IN IT.  No energy balance (constant molar overflow), one liquid per
+  stage (not tested).  `maxStages 1500` so that every march of the scans
+  reaches its pinch.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name    example5_3;
+        type    minimumReflux;
+        state   { P 1 atm; }
+        feed       { composition { methanol 0.40; isopropanol 0.20; water 0.40; }  q 1; }
+        distillate { methanol 0.99; water 0.005; }
+        bottoms    { methanol 0.005; }
+        refluxFactor 1.5;
+        maxStages 1500;
+    }
+    {
+        name    example5_3_dry;
+        type    minimumReflux;
+        state   { P 1 atm; }
+        feed       { composition { methanol 0.40; isopropanol 0.20; water 0.40; }  q 1; }
+        distillate { methanol 0.99; water 50e-6; }
+        bottoms    { methanol 0.005; }
+        refluxFactor 1.5;
+        maxStages 1500;
+    }
+    {
+        name    water_3000ppm;
+        type    minimumReflux;
+        state   { P 1 atm; }
+        feed       { composition { methanol 0.40; isopropanol 0.20; water 0.40; }  q 1; }
+        distillate { methanol 0.99; water 0.003; }
+        bottoms    { methanol 0.005; }
+        refluxFactor 1.5;
+        maxStages 1500;
+    }
+);

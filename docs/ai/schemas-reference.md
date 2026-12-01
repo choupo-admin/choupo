@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*127 of 127 registered operations carry a schema and are documented below.*
+*128 of 128 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -234,6 +234,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |
 | `method` |   | string | — | WangHenke (sequential bubble-point, the default, fine for ideal systems) or simultaneous (rigorous MESH Newton, stable through an azeotro… |
@@ -415,6 +416,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |
 | `method` |   | string | — | WangHenke (sequential bubble-point, the default, fine for ideal systems) or simultaneous (rigorous MESH Newton, stable through an azeotro… |
@@ -984,6 +986,22 @@ Size reduction as a breakage population balance on the case's size grid (`sizeGr
 | `selection` | ✓ | object | — | The parameters of the law the unit's `model` word names. austin: S1, x1, alpha, mu, Lambda. herbstFuerstenau: S1E, x1, zeta1, zeta2. voge… |
 | `breakage` | ✓ | object | — | B(u) = phi u^gamma + (1 - phi) u^beta, u = x/y (King 2001 eq. 5.78). |
 | `bond` |   | object | — | W = 10 Wi (1/sqrt(P80) - 1/sqrt(F80)) on the run's own F80 and P80, printed beside the population-balance energy with their ratio and the… |
+
+## `minimumReflux`  (minimumReflux operation)
+
+Minimum reflux by the boundary value method (Doherty & Malone 2001, Secs. 4.2, 4.3, 5.5) for a homogeneous binary or ternary at a DECLARED product pair, under constant molar overflow, on the case's own K-values: the liquid profile of each section is marched stage by stage from its product to its pinch; the separation is feasible when the two profiles intersect. A scan of tau = r/(r+1) and a bisection give r_min (or the verdict that no reflux makes the products); at `refluxFactor` times r_min the crossing gives the stage count and the feed stage. Publishes the scan and both section profiles as tables with `X`, `Y` columns (the triangle, or y-x for a binary). A first estimate for a rigorous column, not a replacement for it: no energy balance, one liquid per stage (not tested).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `state` |   | object | — | `{ P 1 atm; }` — the pressure of every stage. Not read with `relativeVolatility`. |
+| `feed` | ✓ | object | — | `composition { <component> <mole fraction>; ... }` summing to 1, and `q`, the feed's liquid fraction (1 saturated liquid, 0 saturated vap… |
+| `distillate` | ✓ | object | — | Mole fractions of nComponents - 1 components; the last is the difference to 1. The trace of the heaviest component matters and is a decla… |
+| `bottoms` | ✓ | object | — | Exactly ONE mole fraction; the others follow from the overall balance (the products and the feed are collinear). |
+| `refluxFactor` | ✓ | number | — | The operating reflux as a multiple of r_min (>= 1) at which stages and the feed stage are counted. No default: it is a design choice. |
+| `relativeVolatility` |   | object | — | `{ <name> <alpha>; ... }` — replaces the package by y_i = alpha_i x_i / sum(alpha x) on the names listed (2 or 3). No property is read. |
+| `scan` |   | object | — | `{ n 60; }` — the number of equal steps of tau = r/(r+1) from 0 (default 60, r up to 59). |
+| `tolerance` |   | object | — | `{ r 1e-4; pinch 1e-9; }` — the bisection's bracket on r (relative above 1) and the stage-to-stage change that ends a march at a pinch. |
+| `maxStages` |   | number | — | Stages marched per section before a march is stopped without a pinch (default 400); such points are marked in the `scan` table. |
 
 ## `mixer`  (mixer operation)
 

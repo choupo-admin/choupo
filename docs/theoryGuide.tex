@@ -37015,6 +37015,184 @@ asymptotes, and the rigorous stage ladder beside it.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{Minimum reflux on real K-values: the boundary value method}\label{sec:minimum-reflux}
+
+Underwood's minimum reflux (Section~\ref{ch:fug}) holds every relative
+volatility constant and names two keys.  An azeotrope is a relative
+volatility of one and a distillation boundary is a product no column
+reaches, so for the mixtures where the question matters most that number
+means nothing.  The property operation \code{minimumReflux} answers the
+question from its definition instead, on the case's own K-values, BEFORE any
+column is run: can this product pair be made from this feed at all, what is
+the smallest reflux ratio that makes it, and how many stages, fed where, does
+a declared multiple of it need.  The method and every equation below are
+those of Doherty and Malone \cite{DohertyMalone2001}; the numbers in
+brackets are the book's equation numbers and pages.  The kernel is
+\file{src/unitOperations/distillation/MinimumReflux.H}; it shares no code
+with the column solvers.
+
+\subsection*{Equations as implemented}
+
+With $r=L/D$ the reflux ratio, $s=V/B$ the reboil ratio, $q$ the liquid
+fraction of the feed, a total condenser and a partial reboiler:
+
+\begin{align}
+  \frac{D}{F} &= \frac{z_{k,F}-x_{k,B}}{x_{k,D}-x_{k,B}},\qquad
+  x_{i,B} = \frac{z_{i,F}-(D/F)\,x_{i,D}}{1-D/F}
+  && \text{overall balance [4.4--4.7, p.~116]}\label{eq:mr-balance}\\
+  \frac{D}{B} &= \frac{s+1-q}{r+q}
+  && \text{constant molar overflow [4.10, p.~117]}\label{eq:mr-cmo}\\
+  y_{i,n-1} &= \frac{r}{r+1}\,x_{i,n}+\frac{x_{i,D}}{r+1}
+  && \text{rectifying line [4.11, p.~117]}\label{eq:mr-rect}\\
+  y_{i,n} &= \frac{s+1}{s}\,x_{i,n+1}-\frac{x_{i,B}}{s}
+  && \text{stripping line [4.12, p.~117]}\label{eq:mr-strip}
+\end{align}
+
+The distillate is declared whole ($n-1$ fractions) and ONE fraction of the
+bottoms, component $k$; Eq.~\eqref{eq:mr-balance} gives the rest, which is the
+statement that the two products and the feed are collinear [4.13, p.~118].
+A negative bottoms fraction, or $D/F$ outside $(0,1)$, is refused by name.
+
+\paragraph{The two marches (Sec.~4.2, pp.~117--121).}  The stripping profile
+starts at the reboiler liquid $x_B$: a bubble point gives the stage's vapour
+$y_n=y^*(x_n)$, and Eq.~\eqref{eq:mr-strip} solved for the liquid above,
+$x_{n+1}=(s\,y_n+x_B)/(s+1)$, gives the next stage.  The rectifying profile
+starts at the reflux $x_D$: Eq.~\eqref{eq:mr-rect} gives the vapour entering
+a stage from below and a dew point gives that stage's liquid.  Both solves
+are the package's own (\code{bubbleTSolve}, \code{DewPoint::compute}); a solve
+that does not converge ENDS the march with that reason, never with a guessed
+point.  A march ends at a \emph{pinch}, a fixed point of the stage map, when
+the largest change of a mole fraction between two stages falls below
+\code{tolerance.pinch}:
+\begin{align}
+  (r+1)\,y^*(x_p)-r\,x_p-x_D &= 0 && \text{rectifying pinch [4.57, p.~139]}\label{eq:mr-pinch-r}\\
+  (s+1)\,x_p-s\,y^*(x_p)-x_B &= 0 && \text{stripping pinch [4.58, p.~139]}\label{eq:mr-pinch-s}
+\end{align}
+The residual of the pinch equation at the end of each march, and the
+collinearity of the product, $x_p$ and $y^*(x_p)$ that it implies [4.60,
+4.62, p.~141], are published in the table \code{pinches}.
+
+\paragraph{Feasibility and the feed stage.}  The separation is feasible at
+$r$ when the two liquid profiles intersect.  The crossing IS the feed stage's
+liquid: it obeys the stripping line with the stage below and its vapour obeys
+the rectifying line with the stage above, so it belongs to both marches, for
+any $q$ ($q$ enters only through Eq.~\eqref{eq:mr-cmo}).  The stage counts are
+therefore results.  With the crossing at the fractional position
+$N_\mathrm{rect}$ along the rectifying march (the top tray is 1; the total
+condenser is not a stage) and $N_\mathrm{strip}$ along the stripping march
+(the reboiler is its first stage), the column has
+$N=\lceil N_\mathrm{rect}+N_\mathrm{strip}\rceil$ theoretical stages, reboiler
+included, with the feed on stage $\mathrm{round}(N_\mathrm{rect})$ from the
+top.  When the profiles intersect more than once [p.~220, step 3d] every
+crossing is counted and the design with the fewest stages is reported.  For a
+ternary the test is the intersection of two polylines in the plane of the
+first two mole fractions; for a binary it is the overlap of the two marches
+on the composition axis, the fixed-point distance $e_1$ of the book's
+Figs.~4.16--4.17 [pp.~144--146].
+
+\paragraph{Minimum reflux.}  Below $r_\mathrm{min}$ the profiles do not
+intersect; at $r_\mathrm{min}$ one profile ends on the other [pp.~144--147].
+The operation finds it as the definition says: a scan of
+$\tau=r/(r+1)$ on \code{scan.n} equal steps from 0, published whole in the
+table \code{scan} with the smallest distance between the profiles at each
+point, then a bisection on the lowest infeasible/feasible edge until
+$|r_\mathrm{hi}-r_\mathrm{lo}|\le\code{tolerance.r}\,\max(1,r_\mathrm{hi})$.
+Feasibility is NOT assumed monotone in $r$: every feasible window of the scan
+is counted (\code{feasibleWindows}), and $r_\mathrm{min}$ is the lower edge of
+the lowest.  The minimum vapour rate follows as
+\begin{equation}
+  \left(\frac{V_B}{F}\right)_\mathrm{min}=(r_\mathrm{min}+q)\,\frac{D}{F}+(q-1)\,\frac{B}{F}
+  \qquad\text{[4.69, p.~144]}\label{eq:mr-vb}
+\end{equation}
+A tangent pinch needs no code of its own: feasibility jumps there and the
+bisection lands on the jump [Example~4.9, pp.~173--174]; it shows as a
+distance between the profiles that has not closed just below
+$r_\mathrm{min}$ (\code{controllingPinch} 2; the distance is printed in the log).  A product
+pair on two sides of a distillation boundary shows as ``infeasible at every
+reflux of the scan'', which is a finding about the PRODUCTS and is printed as
+one.
+
+\paragraph{The binary limit.}  For a binary with a saturated-liquid feed and
+no tangent pinch the two pinches meet at the feed composition, and
+Eq.~\eqref{eq:mr-pinch-r} there is the closed form
+\begin{equation}
+  r_\mathrm{min}=\frac{x_D-y^*(z_F)}{y^*(z_F)-z_F}\qquad\text{[4.59, p.~141]}\label{eq:mr-binary}
+\end{equation}
+which the operation evaluates with the same $y^*$ and publishes beside the
+bisection's value (\code{r\_min\_closedForm}).
+
+\subsection*{Validity}
+
+\begin{itemize}
+  \item \textbf{Constant molar overflow.}  No energy balance enters the
+        marches.  This is not a small assumption: the book's own
+        acetaldehyde/methanol/water example moves from
+        $r_\mathrm{min}=0.559$ to $0.786$ when energy balances are added
+        [pp.~148--151].  Every run prints the assumption; the rigorous column
+        (\code{distillationColumn}, Chapter~\ref{ch:distillation}) is the answer, this is its
+        first estimate.
+  \item \textbf{One liquid on every stage.}  A stage liquid is not tested for
+        a second liquid in this version; a heterogeneous column with a
+        decanter is not covered.
+  \item \textbf{Two or three components.}  Four or more need the zero-volume
+        construction of the book's Sec.~4.5, which is not built, and are
+        refused by name.
+  \item \textbf{A march that does not end.}  A march stopped by
+        \code{maxStages} before its pinch can hide a crossing beyond the
+        marched stages; the scan table marks such points (\code{ended} 0) and
+        the run counts them (\code{marchesNotEnded}).
+  \item \textbf{Trace specifications matter.}  The rectifying profile depends
+        strongly on the trace of the heaviest component declared in the
+        distillate [Fig.~4.3]; the declared fractions are printed with the
+        result.
+\end{itemize}
+
+\subsection*{What it was held to}
+
+\begin{itemize}
+  \item \textbf{The binary closed form} (logic).  On the mixture and products
+        of \file{shortcut01\_benzene\_toluene} (50/50, saturated liquid,
+        1~atm, $x_D=0.99$, $x_B=0.01$, the case's own K-values) the bisection
+        gives $r_\mathrm{min}=1.2943$ and Eq.~\eqref{eq:mr-binary} with the
+        same $y^*$ gives $1.2942$: a difference of $2.9\times10^{-5}$, inside
+        the bisection's tolerance of $10^{-4}$.
+  \item \textbf{The book's check value.}  The binary of the book's
+        Figs.~4.16--4.17 (constant relative volatility 2.37, $x_F=0.5$,
+        $x_D=0.9$, $x_B=0.01$, $q=1$): the book prints
+        $r_\mathrm{min}=0.968$ and $(V_B/F)_\mathrm{min}=1.084$ [p.~146];
+        the run gives $0.9679$ and $1.0834$.
+  \item \textbf{A rigorous column on the same package.}  For methanol /
+        isopropanol / water (NRTL, 1~atm) the stage counts, feed stages and
+        reflux ratios the operation returns were given to the
+        \code{simultaneous} column model, which is also constant molar
+        overflow: 23 stages with the feed on stage 3 at $r=40.65$ made
+        $x_D=(0.9923,\,0.0040,\,0.0037)$ for a specification of
+        $(0.99,\,0.005,\,0.005)$, with a boil-up ratio of 27.89 against the
+        operation's $s=27.887$; 25 stages with the feed on stage 6 at
+        $r=9.03$ made $(0.9912,\,0.0063,\,0.0025)$ for a specification of
+        $(0.99,\,0.007,\,0.003)$.  Run by hand, recorded in the header of
+        \file{minReflux02\_methanol\_ipa\_water}.
+  \item \textbf{The book's worked ternary: missed.}  Example~5.3
+        [pp.~223--225] prints, for that mixture with 0.5~mol\,\% water in the
+        distillate, $r_\mathrm{min}=5.0$ and, at $1.5\,r_\mathrm{min}$, 28
+        stages with the feed on stage 6; the band declared before the run
+        was 10\,\% on $r_\mathrm{min}$ and 4 stages.  On the catalogue's
+        NRTL pairs (the book does not print its own) the run gives
+        $r_\mathrm{min}=27.1$, 23 stages, feed on stage 3: outside the band,
+        and nothing was tuned.  The cause was measured: $r_\mathrm{min}$
+        climbs steeply with the declared water trace (3.6 at 2000~ppm, 6.0
+        at 3000, 11.7 at 4000, 27.1 at 5000, 118 at 6000, no reflux at all
+        from 7000~ppm), and at 3000~ppm the run gives the book's column
+        ($r_\mathrm{min}=6.0$, 25 stages, feed on stage 6).  The book's
+        second result is reproduced in kind: with 50~ppm water the profiles
+        intersect at no reflux (the book's threshold is 3400~ppm).  The
+        feasible window of the trace sits lower on the catalogue's pairs
+        than on the book's; a specification near its edge is not a
+        validation point for either.  This anchor therefore certifies the
+        qualitative behaviour only, and the method has no measured or
+        printed ternary value it reproduces yet.
+\end{itemize}
+
 \section{Designing a column: the reflux--stage curve and its cost optimum}\label{ch:column-design}
 
 \begin{whatyoulllearn}
@@ -37055,9 +37233,10 @@ stages $N_\mathrm{min}$.  For an ideal mixture the first is Underwood's
 $R_\mathrm{min}$ is set by a pinch that may lie away from the feed, at the
 tangent of the operating line with the equilibrium curve in the rectifying
 section, and past an azeotrope by the boundary value construction
-\cite{LevyDoherty1985,JulkaDoherty1990}; that calculation is the next
-step for the engine, and the curve's own floor, the reflux at the largest
-recorded $N$, is an upper bound of it.
+\cite{LevyDoherty1985,JulkaDoherty1990}; under constant molar overflow that
+calculation is the property operation \code{minimumReflux}
+(Section~\ref{sec:minimum-reflux}), and the curve's own floor, the reflux at
+the largest recorded $N$, is an upper bound of the rigorous value.
 
 \subsection*{The cost optimum}
 
@@ -42731,6 +42910,10 @@ one whose root bracket the engine refuses to guess at.
 \textbf{32}, 1220, 1940.  The empirical $N(R)$ correlation between the
 Fenske and Underwood limits.  Choupo evaluates it in the Molokanov
 closed form, for which this repository records no reference at all.
+
+\bibitem{DohertyMalone2001} Doherty, M. F., \& Malone, M. F.,
+\emph{Conceptual Design of Distillation Systems}, McGraw-Hill, New York
+(2001).
 
 \bibitem{LevyDoherty1985} Levy, S. G., Van Dongen, D. B., \& Doherty, M. F.,
 ``Design and synthesis of homogeneous azeotropic distillations. 2. Minimum

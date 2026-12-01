@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/minimumReflux.schema.json",
+  "title": "minimumReflux operation",
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "evaluate"
+  },
+  "description": "Minimum reflux by the boundary value method (Doherty & Malone 2001, Secs. 4.2, 4.3, 5.5) for a homogeneous binary or ternary at a DECLARED product pair, under constant molar overflow, on the case's own K-values: the liquid profile of each section is marched stage by stage from its product to its pinch; the separation is feasible when the two profiles intersect. A scan of tau = r/(r+1) and a bisection give r_min (or the verdict that no reflux makes the products); at `refluxFactor` times r_min the crossing gives the stage count and the feed stage. Publishes the scan and both section profiles as tables with `X`, `Y` columns (the triangle, or y-x for a binary). A first estimate for a rigorous column, not a replacement for it: no energy balance, one liquid per stage (not tested).",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "object",
+      "title": "Pressure",
+      "description": "`{ P 1 atm; }` — the pressure of every stage. Not read with `relativeVolatility`."
+    },
+    "feed": {
+      "type": "object",
+      "title": "Feed",
+      "description": "`composition { <component> <mole fraction>; ... }` summing to 1, and `q`, the feed's liquid fraction (1 saturated liquid, 0 saturated vapour; no default)."
+    },
+    "distillate": {
+      "type": "object",
+      "title": "Distillate",
+      "description": "Mole fractions of nComponents - 1 components; the last is the difference to 1. The trace of the heaviest component matters and is a declaration."
+    },
+    "bottoms": {
+      "type": "object",
+      "title": "Bottoms",
+      "description": "Exactly ONE mole fraction; the others follow from the overall balance (the products and the feed are collinear)."
+    },
+    "refluxFactor": {
+      "type": "number",
+      "title": "Reflux factor",
+      "description": "The operating reflux as a multiple of r_min (>= 1) at which stages and the feed stage are counted. No default: it is a design choice."
+    },
+    "relativeVolatility": {
+      "type": "object",
+      "title": "Constant relative volatilities",
+      "description": "`{ <name> <alpha>; ... }` — replaces the package by y_i = alpha_i x_i / sum(alpha x) on the names listed (2 or 3). No property is read."
+    },
+    "scan": {
+      "type": "object",
+      "title": "Scan",
+      "description": "`{ n 60; }` — the number of equal steps of tau = r/(r+1) from 0 (default 60, r up to 59)."
+    },
+    "tolerance": {
+      "type": "object",
+      "title": "Tolerances",
+      "description": "`{ r 1e-4; pinch 1e-9; }` — the bisection's bracket on r (relative above 1) and the stage-to-stage change that ends a march at a pinch."
+    },
+    "maxStages": {
+      "type": "number",
+      "title": "Largest march",
+      "description": "Stages marched per section before a march is stopped without a pinch (default 400); such points are marked in the `scan` table."
+    }
+  },
+  "required": [
+    "feed",
+    "distillate",
+    "bottoms",
+    "refluxFactor"
+  ],
+  "additionalProperties": false
+}
