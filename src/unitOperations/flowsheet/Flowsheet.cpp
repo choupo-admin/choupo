@@ -90,6 +90,7 @@ License
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include "thermo/liquidProperty/ExperimentsFile.H"
+#include "thermo/henrysLaw/HenrysLawRegistry.H"
 
 namespace Choupo {
 
@@ -4106,7 +4107,15 @@ int Flowsheet::solve(const DictPtr& dict,
                         " unit failed (budget " + std::to_string(trialFailureBudget)
                         + ", key recycleTrialFailureBudget); last cause: " + lastTrialCause);
             };
-            auto residual = [&](const sVector& x) -> sVector {
+            //  FROZEN-AT-ZERO COMPONENTS (proof584 P5).  Empty until a first
+            //  Newton fails to probe a zero-seeded component (see the catch
+            //  below); then the components the seed holds at exactly zero and
+            //  the units cannot carry are held at zero (identity row r = x).
+            std::vector<char> frozen;
+            auto residual = [&](const sVector& xin) -> sVector {
+                sVector x = xin;
+                for (std::size_t i = 0; i < frozen.size(); ++i)
+                    if (frozen[i]) x[i] = 0.0;
                 unpackFlow(x, /*announce=*/false, /*trial=*/true);
                 //  A unit that throws on a TRIAL iterate is an infeasible
                 //  trial: the Newton shortens the step.  Nothing is swallowed
@@ -4131,6 +4140,8 @@ int Flowsheet::solve(const DictPtr& dict,
                 sVector r(x.size());
                 for (std::size_t i = 0; i < x.size(); ++i)
                     r[i] = (gx[i] - x[i]) / scale[i];   // relative residual
+                for (std::size_t i = 0; i < frozen.size(); ++i)
+                    if (frozen[i]) r[i] = xin[i] / scale[i];   // identity row
                 return r;
             };
             solver::NDOptions ndo;
@@ -4233,8 +4244,34 @@ int Flowsheet::solve(const DictPtr& dict,
             };
             solver::NDResult res;
             try { res = solver::newtonND(residual, x0, ndo); }
-            catch (const InfeasibleTrial& e)
+            catch (const InfeasibleTrial& e0)
             {
+              bool retried = false;
+              try
+              {
+                //  A component the seed holds at exactly zero cannot be
+                //  perturbed upward when a unit refuses it (an absorber's
+                //  liquid takes no N2): the Newton then has no probe for that
+                //  variable.  It is held at zero, ANNOUNCED, and the Newton is
+                //  run again; a seed that omits a component the loop cannot
+                //  carry is the right seed (docs/ai/packs/recycles.md 3).
+                frozen.assign(x0.size(), 0);
+                std::string names;
+                for (std::size_t t = 0; t < tears.size(); ++t)
+                    for (std::size_t i = 0; i < nc; ++i)
+                        if (x0[t * (nc + 2) + i] == 0.0)
+                        { frozen[t * (nc + 2) + i] = 1;
+                          names += " " + thermo.comp(i).name(); }
+                if (names.empty()) { frozen.clear(); throw; }
+                std::cout << "  [aid] recycle Newton: a probe of a zero-seeded"
+                             " component was refused by a unit; held at zero:"
+                          << names << "  (the seed names what the loop carries)\n";
+                retried = true;
+                res = solver::newtonND(residual, x0, ndo);
+              }
+              catch (const InfeasibleTrial& e)
+              {
+                (void) e0; (void) retried;
                 budgetStop();
                 //  The seed (or every probe around it) is infeasible: refuse
                 //  by name.  An ACCEPTED pass from the seed names a negative
@@ -4245,6 +4282,7 @@ int Flowsheet::solve(const DictPtr& dict,
                     std::string("Flowsheet: the recycle Newton cannot start:"
                                 " the seed tear has no feasible neighbourhood: ")
                     + e.what());
+              }
             }
             budgetStop();
             unpackFlow(res.x, /*announce=*/true);   // accepted solution: clips here are real
@@ -5113,6 +5151,47 @@ int Flowsheet::runInit0(const std::vector<DictPtr>&     units,
                 //  this propagation, so without this the files init0 writes
                 //  are exactly the ones the screen never reached.
                 screenPermanentGas(est, thermo);
+                //  UNIT-AWARE COMPOSITION (proof584 P6).  The mix above is
+                //  unit-agnostic; an absorber cascade holds the solvent and
+                //  the Henry solutes in the liquid and every other component
+                //  in the gas (KremserAcceptance), so a seed that carries N2
+                //  in the rich liquid is one the unit REFUSES.  Its outlets
+                //  (gas, liquid) are re-composed from that rule, announced.
+                if (u->lookupWordOrDefault("type", "") == "absorber"
+                    && ins.size() == 2 && outs.size() == 2)
+                {
+                    const ThermoPackage& ut = thermoFor(
+                        u->lookupWordOrDefault("name", "unit"), u, thermo);
+                    const std::string& solv = ut.solventName();
+                    if (!solv.empty())
+                    {
+                        const bool isLiquidOut = (so == outs[1]);
+                        sVector fl(thermo.n(), 0.0);
+                        for (const auto& si : ins)
+                        {
+                            const auto& st = streams_.at(si);
+                            for (std::size_t i = 0; i < fl.size() && i < st.z.size(); ++i)
+                            {
+                                const bool liq = ut.comp(i).name() == solv
+                                    || (ut.comp(i).role() == "solute"
+                                        && HenrysLawRegistry::has(ut.comp(i).name(), solv));
+                                if (liq == isLiquidOut) fl[i] += st.F * st.z[i];
+                            }
+                        }
+                        scalar tot = 0.0;
+                        for (auto f : fl) tot += f;
+                        if (tot > 0.0)
+                        {
+                            est.F = tot;
+                            for (std::size_t i = 0; i < fl.size(); ++i) est.z[i] = fl[i] / tot;
+                            std::cout << "  [init0] " << so
+                                      << ": composed for absorber '"
+                                      << u->lookupWordOrDefault("name", "unit")
+                                      << "' (liquid = solvent + Henry solutes, gas = the rest;"
+                                         " an estimate, not a result)\n";
+                        }
+                    }
+                }
                 streams_[so] = est;
                 known.insert(so);
                 generated.insert(so);
