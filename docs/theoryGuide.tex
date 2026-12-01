@@ -41614,9 +41614,6 @@ Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
 
-\bibitem{MullerMarquardt1997} M\"uller, D., \& Marquardt, W., ``Experimental Verification of
-  Multiple Steady States in Heterogeneous Azeotropic Distillation,'' \emph{Ind.\ Eng.\ Chem.\ Res.}
-  \textbf{36}, 5410--5418 (1997), Appendix, Tables~3--4.
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
@@ -41643,6 +41640,10 @@ Properties'', \emph{Ind. Eng. Chem. Res.}, 32, 178--193 (1993). The model
 equations (eqs 1--10) and the printed $R_k,Q_k$ (Table III) and $a,b,c$
 (Table IV) bundled in \file{data/standards/parameters/UNIFACDortmund/}.
 
+\bibitem{MullerMarquardt1997} M\"uller, D., \& Marquardt, W., ``Experimental Verification of
+  Multiple Steady States in Heterogeneous Azeotropic Distillation,'' \emph{Ind.\ Eng.\ Chem.\ Res.}
+  \textbf{36}, 5410--5418 (1997), Appendix, Tables~3--4.
+
 \bibitem{Hansen1991} Hansen, H. K., Rasmussen, P., Fredenslund, A.,
 Schiller, M., \& Gmehling, J., ``Vapor-Liquid Equilibria by UNIFAC Group
 Contribution. 5.\ Revision and Extension'', \emph{Ind. Eng. Chem. Res.},
@@ -41654,6 +41655,12 @@ main-group $a_{mn}$ tables bundled in \file{data/standards/parameters/UNIFAC/}.
 26, 1372--1381 (1987). The $r_i^{3/4}$ combinatorial part (eq 5) and the
 temperature-dependent group interaction (eq 7), with a first six-main-group
 matrix.
+
+\bibitem{VanNess1973} Van Ness, H. C., Byer, S. M., \& Gibbs, R. E.,
+``Vapor--liquid equilibrium: Part I.  An appraisal of data reduction methods'',
+\emph{AIChE Journal} \textbf{19}(2), 238--244 (1973).  The Gibbs--Duhem
+consistency appraisal of measured vapour--liquid data used in
+Section~\ref{ch:fitted-model-limits}.
 
 \bibitem{Pitzer1973} Pitzer, K. S., ``Thermodynamics of Electrolytes.
 I.\ Theoretical Basis and General Equations'', \emph{J.\ Phys.\ Chem.},
@@ -41921,17 +41928,6 @@ for Function Minimization'', \emph{The Computer Journal}, 7(4),
 308--313 (1965). The original direct-search simplex algorithm
 implemented in \code{solver::nelderMead} and used by the \code{OptimizationDriver}.
 
-\bibitem{Kirkbride1944} Kirkbride, C. G., ``Process design procedure for
-multicomponent fractionators'', \emph{Petroleum Refiner} \textbf{23}(9), 87--102
-(1944).  The empirical feed-stage ratio that Section~\ref{ch:feed-stage} compares
-with the rigorous optimum.
-
-\bibitem{VanNess1973} Van Ness, H. C., Byer, S. M., \& Gibbs, R. E.,
-``Vapor--liquid equilibrium: Part I.  An appraisal of data reduction methods'',
-\emph{AIChE Journal} \textbf{19}(2), 238--244 (1973).  The Gibbs--Duhem
-consistency appraisal of measured vapour--liquid data used in
-Section~\ref{ch:fitted-model-limits}.
-
 \bibitem{NocedalWright} Nocedal, J., \& Wright, S. J., \emph{Numerical
 Optimization}, 2nd ed., Springer, 2006. Primary reference for Choupo's
 line-search SQP (Ch.~18: damped-BFGS, $\ell_1$ merit, merit directional
@@ -42178,49 +42174,6 @@ the validity windows of \code{DittusBoelter} (eq.~8.60) and
 \code{Gnielinski} (eq.~8.62); Ch.~10 the film-condensation and
 nucleate-boiling worked examples that are the \code{verify()} anchors of
 \code{NusseltFilm}, \code{Rohsenow} and \code{ZuberCHF}.
-
-\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
-Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
-Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
-and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
-are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
-is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
-Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
-(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
-10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
-
-\bibitem{Chen1966} Chen, J. C., ``Correlation for boiling heat transfer to
-saturated fluids in convective flow'', \emph{Ind. Eng. Chem. Process Des.
-Dev.} \textbf{5} (1966) 322--329.  Read: Eq.~18 and Figs.~6--7 (p.~326).
-
-\bibitem{Fair1960} Fair, J. R., ``What you need to design thermosyphon
-reboilers'', \emph{Pet. Refiner} \textbf{39}(2) (1960) 105--123.  Not read;
-used as printed in \cite{SerthLestina2014}.
-
-\bibitem{Mostinski1963} Mostinski, I. L., ``Application of the rule of
-corresponding states for calculation of heat transfer and critical heat
-flux'', \emph{Teploenergetika} \textbf{4} (1963) 66.  Not read; used as
-printed in \cite{SerthLestina2014}.
-
-\bibitem{Cooper1984} Cooper, M. G., ``Saturation nucleate pool boiling: a
-simple correlation'', \emph{IChemE Symp.\ Ser.} \textbf{86}(2) (1984)
-785--793.  Read (p.~204); also as printed in \cite{SerthLestina2014}.
-
-\bibitem{Palen1988} Palen, J. W., ``Shell-and-tube reboilers'', in
-\emph{Heat Exchanger Design Handbook}, vol.~3, Hemisphere, 1988.  The design
-pressure function, the mixture factor, the bundle convection factor and the
-bundle critical heat flux.  Not read; used as printed in
-\cite{SerthLestina2014}.
-
-\bibitem{ThomeShakir1987} Thome, J. R. \& Shakir, S., ``A new correlation
-for nucleate pool boiling of aqueous mixtures'', \emph{AIChE Symp.\ Ser.}
-\textbf{83}(257) (1987) 46--51.  Not read; used as printed in
-\cite{SerthLestina2014}.
-
-\bibitem{PalenSmall1964} Palen, J. W. \& Small, W. M., ``A new way to design
-kettle and internal reboilers'', \emph{Hydrocarbon Processing}
-\textbf{43}(11) (1964) 199--208.  The allowable vapour loading.  Not read;
-used as printed in \cite{SerthLestina2014}.
 
 \bibitem{RuddPowers1973} Rudd, D. F., \& Powers, G. J.,
 \emph{Process Synthesis}, Prentice-Hall, 1973.  The book that
@@ -42852,6 +42805,49 @@ turbulent friction factor $f = 0.079\,Re^{-1/4}$ (Fanning); Choupo's
 \code{Blasius} friction-factor model, and the tube-side drop in the
 heat-exchanger design chapter.
 
+\bibitem{Mostinski1963} Mostinski, I. L., ``Application of the rule of
+corresponding states for calculation of heat transfer and critical heat
+flux'', \emph{Teploenergetika} \textbf{4} (1963) 66.  Not read; used as
+printed in \cite{SerthLestina2014}.
+
+\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
+Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
+Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
+and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
+are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
+is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
+Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
+(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
+10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
+
+\bibitem{Palen1988} Palen, J. W., ``Shell-and-tube reboilers'', in
+\emph{Heat Exchanger Design Handbook}, vol.~3, Hemisphere, 1988.  The design
+pressure function, the mixture factor, the bundle convection factor and the
+bundle critical heat flux.  Not read; used as printed in
+\cite{SerthLestina2014}.
+
+\bibitem{Cooper1984} Cooper, M. G., ``Saturation nucleate pool boiling: a
+simple correlation'', \emph{IChemE Symp.\ Ser.} \textbf{86}(2) (1984)
+785--793.  Read (p.~204); also as printed in \cite{SerthLestina2014}.
+
+\bibitem{ThomeShakir1987} Thome, J. R. \& Shakir, S., ``A new correlation
+for nucleate pool boiling of aqueous mixtures'', \emph{AIChE Symp.\ Ser.}
+\textbf{83}(257) (1987) 46--51.  Not read; used as printed in
+\cite{SerthLestina2014}.
+
+\bibitem{PalenSmall1964} Palen, J. W. \& Small, W. M., ``A new way to design
+kettle and internal reboilers'', \emph{Hydrocarbon Processing}
+\textbf{43}(11) (1964) 199--208.  The allowable vapour loading.  Not read;
+used as printed in \cite{SerthLestina2014}.
+
+\bibitem{Fair1960} Fair, J. R., ``What you need to design thermosyphon
+reboilers'', \emph{Pet. Refiner} \textbf{39}(2) (1960) 105--123.  Not read;
+used as printed in \cite{SerthLestina2014}.
+
+\bibitem{Chen1966} Chen, J. C., ``Correlation for boiling heat transfer to
+saturated fluids in convective flow'', \emph{Ind. Eng. Chem. Process Des.
+Dev.} \textbf{5} (1966) 322--329.  Read: Eq.~18 and Figs.~6--7 (p.~326).
+
 \bibitem{Turner1970} Turner, D. B., \emph{Workbook of Atmospheric
 Dispersion Estimates}, US EPA Office of Air Programs, Publication AP-26,
 1970 (public domain).  The key to the stability categories and the
@@ -42926,6 +42922,11 @@ doi:\code{10.1021/i100020a011}.
 and minimum flows for nonideal multicomponent distillation,'' \emph{Chem.
 Eng. Sci.}\ \textbf{45}(7), 1801--1822 (1990).
 doi:\code{10.1016/0009-2509(90)87057-y}.
+
+\bibitem{Kirkbride1944} Kirkbride, C. G., ``Process design procedure for
+multicomponent fractionators'', \emph{Petroleum Refiner} \textbf{23}(9), 87--102
+(1944).  The empirical feed-stage ratio that Section~\ref{ch:feed-stage} compares
+with the rigorous optimum.
 
 \bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
 penalty function and outer-approximation method for MINLP optimization,''
