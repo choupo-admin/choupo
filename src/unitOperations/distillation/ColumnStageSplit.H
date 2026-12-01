@@ -45,8 +45,10 @@ License
 
         x^I = (x - beta x^II) / (1 - beta),     x = (1-beta) x^I + beta x^II.
 
-  Liquid I is the one RICHER IN COMPONENT 0 (the first-listed): a label, so
-  the answer never depends on the order an iteration visits the liquids.  The
+  Liquid I is the one of LOWER MEAN MOLAR MASS (sum x_i M_i; the aqueous
+  layer of a water-organic pair): a label taken from the liquids themselves,
+  so the answer depends neither on the order an iteration visits them nor on
+  the order the case lists its components.  The
   vapour of a split stage leaves in equilibrium with liquid I (the equal-
   activity law makes it the same vapour from either liquid); the stage's
   effective K, K_eff,i = y_i / x_i with y_i = K_i(x^I) x^I_i, lets every
@@ -128,9 +130,10 @@ Polished polish(const LiquidModel& m, scalar T, const sVector& x, const Split& s
 //  Lever fraction of II implied by a seed pair (a seed is a pair, never a guessed beta).
 scalar betaOfPair(const sVector& x, const sVector& xI, const sVector& xII);
 
-//  Labels a pair so that I is the liquid richer in component 0 (beta is the
-//  lever fraction of whichever liquid is II after the swap).
-Split label(const sVector& xA, const sVector& xB, scalar betaB);
+//  Labels a pair so that I is the liquid of lower mean molar mass, MW the
+//  components' molar masses in list order (beta is the lever fraction of
+//  whichever liquid is II after the swap).  Independent of the component order.
+Split label(const sVector& xA, const sVector& xB, scalar betaB, const sVector& MW);
 
 //  ---- the implicit stage step (holdup and dt from the caller) -------------
 struct StepIn

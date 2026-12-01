@@ -693,7 +693,18 @@ def t6(case):
         return NOTJ, 'converged/ holds no state files'
     d = fresh_copy(case, SCR / 'T6' / case.name)
     shutil.rmtree(d / '0')
-    shutil.copytree(conv, d / '0', ignore=shutil.ignore_patterns('problemDivergence', 'internalStates'))   # a projection: the engine refuses it as a seed
+    shutil.copytree(conv, d / '0', ignore=shutil.ignore_patterns('problemDivergence'))   # a projection: the engine refuses it as a seed
+    # THE INTERIOR IS HALF OF THE STATE (settled contract "a state view holds both halves"), and a NO-OP restart starts
+    # from the same halves the case does: an interior the shipped 0/ DECLARES (column28's two stage profiles) is replaced
+    # by the one the run wrote at the same address; an interior the case does not declare stays undeclared, so the unit
+    # seeds itself exactly as in the base run.  Until 2026-12-01 every interior was dropped, which restarted column28
+    # WITHOUT the half its own 0/ starts from, and it failed.  Keeping EVERY interior a unit can read was measured the same
+    # day and is a different experiment (a retry ladder no longer runs, an outer driver that varies the stage count is
+    # handed a profile of the wrong length); it is not what this proof judges.
+    declared = {f.relative_to(case / '0') for f in (case / '0').rglob('*') if f.is_file() and 'internalStates' in f.parts}
+    for f in sorted((d / '0').rglob('*')):
+        if f.is_file() and 'internalStates' in f.parts and f.relative_to(d / '0') not in declared:
+            f.unlink()
     if SABOTAGE:
         f = next((f for f in sorted((d / '0').rglob('*')) if f.is_file() and 'componentMolarFlows' in read(f)), None)
         if f:

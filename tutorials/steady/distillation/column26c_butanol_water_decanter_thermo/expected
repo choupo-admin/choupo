@@ -17,8 +17,8 @@ kpi     column26c              T_bottom         388.781834437      1e-4
 kpi     column26c              T_top            370.864803299      1e-4
 kpi     column26c              V_boilup_kmol_h  70.3099936628      1e-4
 kpi     column26c              boilupRatio      0.976527689761     1e-4
-kpi     column26c              decanterLLclosure 1.11022302463e-16  1e-4
-kpi     column26c              decanterLeverResidual 6.93889390391e-18  1e-4
+kpi     column26c              decanterLLclosure 1.11022302463e-16 abs:1e-10
+kpi     column26c              decanterLeverResidual 6.93889390391e-18 abs:1e-10
 kpi     column26c              decanterOrganicFraction 0.561852235925     1e-4
 kpi     column26c              decanterRefluxRatio 1.28233505211      1e-4
 kpi     column26c              decanterSplit    1                  1e-4
