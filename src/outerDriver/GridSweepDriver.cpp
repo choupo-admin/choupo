@@ -28,6 +28,9 @@ License
 
 #include "GridSweepDriver.H"
 #include "ResponseExtractor.H"
+#include "SweepPublication.H"
+#include "result/ResultEmitter.H"
+#include "postProcessing/views/Views.H"
 
 #include "thermo/RecordResolver.H"
 #include <algorithm>
@@ -35,6 +38,7 @@ License
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 
 namespace Choupo {
@@ -134,6 +138,10 @@ int GridSweepDriver::run()
     std::vector<std::vector<scalar>> valRow(total);
     std::string failText;
     std::size_t pt = 0;
+    SimulationResult representative;   // the converged point nearest the grid middle
+    bool             haveRep = false;
+    std::size_t      bestDist = 0;
+    const std::size_t midPt = total / 2;
     for (std::size_t i = 0; i < a_.n; ++i)
     {
         const scalar va = a_.vals[i];
@@ -198,6 +206,13 @@ int GridSweepDriver::run()
                     valRow[pt].push_back(v);
                 }
                 okRow[pt] = true;
+                const std::size_t d = (pt > midPt) ? (pt - midPt) : (midPt - pt);
+                if (!haveRep || d < bestDist)
+                {
+                    representative = result;
+                    haveRep = true;
+                    bestDist = d;
+                }
             }
             if (converged) csv << ",converged,\n";
             else csv << ",failed," << sweepFailureReason(failText) << "\n";
@@ -217,6 +232,30 @@ int GridSweepDriver::run()
     printSweepSummary(std::cout, {a_.target, b_.target}, a_.n, b_.n, okRow,
                       responses_, valRow);
     std::cout << "\n";
+
+    //  E42: the grid's figures, one curve per value of knob A (a default per
+    //  response, or the case's own `views` in postDict naming
+    //  `op sweep; table points;`), failed points marked.
+    if (haveRep)
+    {
+        try
+        {
+            const bool declared = postDict_ && (postDict_->found("views")
+                                                || postDict_->found("references"));
+            views::clearStale();
+            auto src = declared ? postDict_
+                                : Dictionary::fromString("views ( );", "sweep views");
+            views::Reader rd(src, std::vector<std::string>{"sweep"}, "postDict");
+            representative.postProcessingBlock = rd.evaluate(
+                {gridSweepPublication(responses_, a_.vals, b_.vals, okRow, valRow,
+                                      a_.target, b_.target, !declared)}, 1);
+        }
+        catch (const std::exception& e)
+        {
+            std::cerr << "[gridSweep] the figures were not drawn: " << e.what() << "\n";
+        }
+        emitResultJson(std::cout, representative);
+    }
 
     //  Completed grid = a result; failed points are rows of the table.
     //  (Every point failing throws above.)
