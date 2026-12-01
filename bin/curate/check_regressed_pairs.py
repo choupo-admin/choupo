@@ -644,6 +644,56 @@ def close(a, b, rel=1e-6, abs_=1e-6):
     return abs(a - b) <= max(abs_, rel * max(abs(a), abs(b)))
 
 
+#  ARISTOTLE'S RULE OF PRECISION (CLAUDE.md 4g, Vitor 2026-12-01): a record
+#  drifts from its evidence only by an amount its own uncertainty can see.
+#  A fitted parameter is judged against its 1-sigma from the case's own fit
+#  (`fit.<i>.stderr` in the fit operation's diagnostics): the record must lie
+#  within SIGMA_FRAC (0.1) of that sigma of what the case proposes now.  Where
+#  the fit published no sigma (not computed, or the value matches no fit
+#  parameter) a relative band of FALLBACK_REL (1e-2, the golden table's
+#  `objective` class) stands in; a statistic of the fit (points, aad_pct,
+#  maxAAD) takes the same relative band.  Before this a ~1e-5 Psat drift
+#  (Antoine's exact slope, C545) made the gate demand 91 regenerated records
+#  whose parameters had moved far inside their own sigma.
+#  THE REAL DEFECT THIS STILL CATCHES: a record whose evidence moved by a
+#  physically meaningful amount -- 2Butanol-nDodecane's record held a failed
+#  fit (chi2 1e6, A_ij 2746 against 7296 now) while its case converges (chi2
+#  0.017); that shift is many sigma, and maxAAD 48.7 % against 3.7 % is far
+#  outside 1e-2.  Hand-edited numbers fail the same way.
+SIGMA_FRAC = 0.1
+FALLBACK_REL = 1e-2
+
+
+def fit_sigmas(out):
+    """[(value, stderr)] of every `fit.<i>.value/stderr` pair in the run's result JSON."""
+    m = re.search(r"<<<Choupo:result-begin>>>(.*?)<<<Choupo:result-end>>>", out, re.S)
+    try:
+        js = json.loads(m.group(1)) if m else {}
+    except json.JSONDecodeError:
+        return []
+    pairs = []
+    for o in js.get("operationResults", []):
+        dg = o.get("diagnostics", {})
+        for key, v in dg.items():
+            mm = re.fullmatch(r"fit\.(\d+)\.value", key)
+            if mm:
+                se = dg.get(f"fit.{mm.group(1)}.stderr")
+                if isinstance(v, (int, float)) and isinstance(se, (int, float)) \
+                        and se == se and se > 0:
+                    pairs.append((float(v), float(se)))
+    return pairs
+
+
+def drifted(rv, pv, sig_pairs=()):
+    """True when record value rv differs from the case's proposal pv beyond its uncertainty."""
+    if rv is None or pv is None:
+        return rv is not pv
+    for v, se in sig_pairs:
+        if abs(v - pv) <= 1e-6 * max(1.0, abs(pv)):
+            return abs(rv - pv) > SIGMA_FRAC * se
+    return abs(rv - pv) > FALLBACK_REL * max(abs(rv), abs(pv), 1e-9)
+
+
 def check_dataset(path, fails, tag):
     t = path.read_text()
     prov = block(t, "provenance") or ""
@@ -1911,8 +1961,9 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 if rf[k] != pf[k]:
                     fails.append(f"{tag}: `{k}` differs from what its case regresses now -- "
                                  f"record {rf[k]!r}, run {pf[k]!r}")
+            sigs = fit_sigmas(out)
             for k in MODEL_KEYS[model]:
-                if not close(rf[k], pf[k]):
+                if drifted(rf[k], pf[k], sigs):
                     fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} from its "
                                  "case -- the record has drifted from its evidence")
             if model == "UNIQUAC" and any(rf[k] not in (0.0, None) for k in
@@ -2136,9 +2187,10 @@ def main():
             if rf[k] != pf[k]:
                 fails.append(f"{tag}: `{k}` differs from what its case regresses "
                              f"now -- record {rf[k]!r}, run {pf[k]!r}")
+        sigs = fit_sigmas(out)
         for k in ("a_ij", "b_ij", "a_ji", "b_ji", "alpha", "points",
                   "aad_pct", "maxAAD"):
-            if not close(rf[k], pf[k]):
+            if drifted(rf[k], pf[k], sigs if k in ("a_ij", "b_ij", "a_ji", "b_ji") else ()):
                 fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} "
                              "from its case -- the record has drifted from its "
                              "evidence")
