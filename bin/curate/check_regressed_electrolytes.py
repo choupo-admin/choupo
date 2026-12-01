@@ -392,8 +392,12 @@ def main():
         for f in sorted((STD / "Pitzer" / sub).glob("*.dat")):
             if "fittedInCase" in f.read_text():
                 nmix += 1; mix_check(f, True)
-    if nmix == 0 and MIXING.is_dir():
-        fails.append("no mixing proposal under data/curation/mixing -- collapsed scan")
+    # A proposal is a RUN OUTPUT (gitignored: data/curation/**/*.proposal.dat), so a
+    # fresh clone holds none until the cases run; the collapsed-scan guard counts
+    # the mixing CASES (tracked), and the proposals are held when they exist.
+    nmixcases = len(list(MIXING.glob("*/system/controlDict"))) if MIXING.is_dir() else 0
+    if MIXING.is_dir() and nmixcases == 0:
+        fails.append("no mixing case under data/curation/mixing -- collapsed scan")
     for f in fails:
         print("FAIL " + f)
     if fails:
