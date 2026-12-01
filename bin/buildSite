@@ -190,6 +190,22 @@ cp "$src/compare.html" "$dist/compare/index.html"
 # The releases page at /releases/ (same clean-route pattern).
 mkdir -p "$dist/releases"
 cp "$src/releases.html" "$dist/releases/index.html" 2>/dev/null || true
+# C579 S4: the ONE theme snippet (site/themeHead.html: stylesheet link, no-flash
+# script, selector, dark-mode surfaces) is stamped into every page at its
+# <!--choupo-theme--> marker; site/theme.css is generated from tokens.json.
+cp "$src/theme.css" "$dist/theme.css"
+python3 - "$dist" "$src/themeHead.html" <<'PYSTAMP'
+import sys, pathlib
+dist, snip = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text()
+for p in ("index.html", "models/index.html", "edutools/index.html", "compare/index.html", "releases/index.html"):
+    f = dist / p
+    if not f.exists():
+        continue
+    t = f.read_text()
+    if "<!--choupo-theme-->" not in t:
+        sys.exit("buildSite: theme marker missing in " + p)
+    f.write_text(t.replace("<!--choupo-theme-->", snip, 1))
+PYSTAMP
 # The generated single-source-of-truth JSONs the landing + /models consume.
 python3 "$root/bin/curate/release_inventory.py" >/dev/null 2>&1 || true
 cp "$root/generated/releaseInventory.json" "$dist/" 2>/dev/null || true

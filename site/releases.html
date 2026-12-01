@@ -6,29 +6,27 @@
 <meta name="description" content="Choupo releases: the current stable release, the Choupo-dev development line, how to cite the exact version, and the release history.">
 <title>Releases | Choupo</title>
 <link rel="icon" href="logo2-mark.png">
+<!--choupo-theme-->
 <style>
-  :root { --night:#101614; --paper:#f4f6f5; --white:#ffffff; --teal:#0c5b52;
-    --teal-bright:#39d3bd; --line:#dde4e1; --muted:#5b6a65;
-    /*  Declared because `code` below needs it.  An UNDEFINED var() is not an
-        error, it is an inherit -- which is exactly the bug being fixed. */
-    --ink:#182420; }
+  /*  C579: --night --paper --ink --teal-bright --teal-ink come from theme.css; the page-local --teal is retired into --teal-ink.  */
+  :root { --teal:var(--teal-ink); }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 "Inter",system-ui,sans-serif; color:#182420; background:var(--paper); }
+  body { margin:0; font:16px/1.6 "Inter",system-ui,sans-serif; color:var(--ink); background:var(--paper); }
   .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
-  .nav { position:sticky; top:0; z-index:20; color:#fff; background:rgba(16,22,20,.96); backdrop-filter:blur(6px); }
+  .nav { position:sticky; top:0; z-index:20; color:var(--band-bright); background:var(--nav-bg); backdrop-filter:blur(6px); }
   .nav-inner { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-  .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:.06em; text-decoration:none; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--band-bright); font-weight:800; letter-spacing:.06em; text-decoration:none; }
   .brand img { height:30px; }
   .nav-links { display:flex; gap:20px; align-items:center; }
   /*  `:not(.button)` -- `.nav-links a` (0,2,0) outranks `.button` (0,1,0), so
       the header CTA was painted the nav LINK grey instead of its own label
       colour.  Same defect as site/index.html, where it measured 1.30:1. */
-  .nav-links a:not(.button) { color:#c1cdc8; font-size:14px; font-weight:650; text-decoration:none; }
-  .nav-links a:not(.button):hover { color:#fff; }
-  header.head { color:#fff; background:var(--night); padding:56px 0 40px; }
+  .nav-links a:not(.button) { color:var(--band-soft); font-size:14px; font-weight:650; text-decoration:none; }
+  .nav-links a:not(.button):hover { color:var(--band-bright); }
+  header.head { color:var(--band-bright); background:var(--night); padding:56px 0 40px; }
   .eyebrow { margin:0 0 10px; color:var(--teal-bright); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
   h1 { margin:0; font-size:44px; line-height:1.05; }
-  .sub { max-width:760px; margin:14px 0 0; color:#c1cdc8; font-size:17px; }
+  .sub { max-width:760px; margin:14px 0 0; color:var(--band-soft); font-size:17px; }
   main { padding:8px 0 80px; }
   .rel { padding:38px 0 8px; }
   .rel h2 { margin:0 0 4px; font-size:26px; }
@@ -37,30 +35,30 @@
   .card p { margin:10px 0; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
   .button { display:inline-block; border-radius:8px; padding:10px 18px; font-weight:700; font-size:14px;
-    text-decoration:none; background:var(--teal); color:#fff; }
-  .button.light { background:#eef2f0; color:var(--teal); border:1px solid var(--line); }
+    text-decoration:none; background:var(--teal); color:var(--on-teal); }
+  .button.light { background:var(--panel); color:var(--teal); border:1px solid var(--line); }
   pre.cite { white-space:pre-wrap; padding:16px 18px; border-radius:10px; background:var(--paper);
     border:1px solid var(--line); font-size:14.5px; }
   ul.history { list-style:none; margin:14px 0 0; padding:0; }
   ul.history li { padding:12px 0; border-bottom:1px solid var(--line); }
   /*  A CHIP THAT SETS A BACKGROUND MUST SET ITS FOREGROUND.  `code` painted a
       near-white chip and INHERITED whatever text colour surrounded it -- so
-      every <code> inside the dark `header.head` (.sub is #c1cdc8) rendered
+      every <code> inside the dark `header.head` (.sub is var(--band-soft)) rendered
       pale grey on near-white: 1.45:1, measured.  In the light cards the same
       rule happened to inherit the body colour and looked fine, which is why
       it survived.
       Declaring the colour fixes the dark header (14.17:1) and leaves the cards
       where they already were. */
-  code { font:13px/1.4 "JetBrains Mono",Consolas,monospace; color:var(--ink); background:#eef2f0; border-radius:4px; padding:1px 5px; }
+  code { font:13px/1.4 "JetBrains Mono",Consolas,monospace; color:var(--ink); background:var(--panel); border-radius:4px; padding:1px 5px; }
   /*  `.text-link` HAD NO RULE ON THIS PAGE.  It is styled in site/index.html
       only, so the release link in the dark header fell back to the browser's
-      default unvisited blue (#0000EE) on --night: 1.95:1, the worst pair on
+      default unvisited blue (the UA default) on --night: 1.95:1, the worst pair on
       the page and invisible in practice.  A class that exists in the markup
       and nowhere in the stylesheet is not a style, it is a default. */
   .text-link { color:var(--teal-bright); font-weight:800; }
   .head .text-link { color:var(--teal-bright); }
-  footer { padding:30px 0; color:#aab9b3; background:#0b0f0e; font-size:13px; }
-  footer a { color:#d8e1dd; }
+  footer { padding:30px 0; color:var(--band-dim); background:var(--deep); font-size:13px; }
+  footer a { color:var(--band-ink); }
   @media (max-width:760px){ h1{font-size:34px;} .card{padding:20px;} }
 </style>
 </head>

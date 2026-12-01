@@ -208,20 +208,96 @@ def emit_css(t, P):
     return s
 
 
+def hold(fg, bg, need=4.5, toward="#ffffff", step=0.05):
+    """fg raised toward `toward` until it holds `need`:1 on bg (text) -- never a typed value."""
+    w = 0.0
+    c = fg
+    while contrast(c, bg) < need and w < 1.0:
+        w += step
+        c = mix(fg, toward, w)
+    return c
+
+
+def site_dark(t, pal):
+    """The dark-band surfaces of one palette, derived from its own night and dark ink (C579 S4b)."""
+    night, ink = pal["dark"]["bg"], pal["dark"]["text"]
+    cd = t["site"]["coral"]["dark"]
+    w = 0.55  # coral as TEXT on the dark band: 4.5:1 on night, raised toward white until it holds
+    coral = mix(cd, "#ffffff", w)
+    while contrast(coral, night) < 4.5 and w < 1.0:
+        w += 0.05
+        coral = mix(cd, "#ffffff", w)
+    return {"white": mix(night, "#ffffff", 0.10), "line": mix(night, ink, 0.22),
+            "muted": mix(night, ink, 0.70), "coralBright": coral}
+
+
+def site_band(t, pal):
+    """Roles of the dark bands (nav, hero, footer), identical in both modes: derived from the palette's night / ink / accent."""
+    night, ink, acc = pal["dark"]["bg"], pal["dark"]["text"], pal["dark"]["accent"]
+    d = site_dark(t, pal)
+    deep = mix(night, "#000000", 0.35)
+    r = {
+        "band-ink": ink,
+        "band-soft": mix(night, ink, 0.88),
+        "band-dim": hold(mix(night, ink, 0.72), deep),
+        "band-faint": hold(mix(night, ink, 0.55), mix(night, ink, 0.07)),
+        "band-bright": "#ffffff",
+        "band-line": mix(night, ink, 0.45),
+        "night-soft": mix(night, ink, 0.07),
+        "deep": deep,
+        "nav-bg": "rgba(%d,%d,%d,.96)" % tuple(round(v * 255) for v in rgb(night)),
+        "coral-bright": d["coralBright"],
+        "blue-bright": hold(t["site"]["blue"]["dark"], night),
+        "band-yellow": hold(mix(t["site"]["yellow"]["dark"], "#ffffff", 0.5), night),
+        "on-bright": pal["dark"]["accentInk"],
+        "bright-hover": mix(acc, "#ffffff", 0.25),
+    }
+    return r
+
+
+def site_mode(t, pal, m):
+    """Roles of the page surfaces in one mode: paper, raised surface, line, muted text, tint, panel, accent ink and its fill ink."""
+    s = pal[m]
+    if m == "dark":
+        d = site_dark(t, pal)
+        white, line, muted = d["white"], d["line"], d["muted"]
+        tint = mix(s["bg"], s["accent"], 0.14)
+    else:
+        white, line, muted = s["raised"], s["border"], s["textDim"]
+        tint = mix(s["bg"], s["accent"], 0.06)
+    return {"ink": s["text"], "paper": s["bg"], "white": white, "line": line, "muted": muted, "tint": tint,
+            "panel": s["panel"], "teal-ink": s["accent"], "on-teal": s["accentInk"],
+            "warn": t["semantic"][m]["warning"], "yellow": t["site"]["yellow"][m],
+            "coral": t["site"]["coral"][m], "blue": t["site"]["blue"][m]}
+
+
+def site_theme_color(pal, m):
+    """Browser chrome colour: the dark band in dark mode, the palette's light accent ink in light mode."""
+    return pal["dark"]["bg"] if m == "dark" else pal["light"]["accent"]
+
+
+def decl(d):
+    return "".join("  --%s: %s;\n" % (k, v) for k, v in d.items())
+
+
 def emit_site(t, P):
     d = next(p for p in P if p["id"] == t["defaultPalette"])
-    s = "/* %s\n   Maps the site's existing variables (--night --paper --ink --teal-bright --teal-ink --coral --blue);\n" % HDR
-    s += "   releases.html's --teal is retired into this file.  Not linked by a page until S4. */\n"
-    s += ":root {\n  --night: %s; --paper: %s; --ink: %s;\n  --teal-bright: %s; --teal-ink: %s;\n  --coral: %s; --blue: %s;\n}\n" % (
-        d["dark"]["bg"], d["light"]["bg"], d["light"]["text"], d["dark"]["accent"], d["light"]["accent"],
-        t["site"]["coral"]["light"], t["site"]["blue"]["light"])
+    s = "/* %s\n   The site's colour roles per palette x mode: page surfaces (--paper --white --line --muted --tint --panel --teal-ink --on-teal --warn --yellow --coral --blue),\n" % HDR
+    s += "   and the dark bands (--night --night-soft --deep --band-*, --teal-bright, --on-bright).  No page holds a hex of its own (check_site_hex).\n"
+    s += "   --theme-color is read by the no-flash script (site/themeHead.html). */\n"
+    root = {"night": d["dark"]["bg"], "teal-bright": d["dark"]["accent"]}
+    root.update(site_band(t, d))
+    root.update(site_mode(t, d, "light"))
+    s += ":root {\n" + decl(root) + "}\n"
     for p in P:
-        s += '[data-palette="%s"] {\n  --night: %s; --paper: %s;\n  --teal-bright: %s; --teal-ink: %s;\n}\n' % (
-            p["id"], p["dark"]["bg"], p["light"]["bg"], p["dark"]["accent"], p["light"]["accent"])
+        pal = {"night": p["dark"]["bg"], "teal-bright": p["dark"]["accent"]}
+        pal.update(site_band(t, p))
+        s += '[data-palette="%s"] {\n%s}\n' % (p["id"], decl(pal))
         for m in MODES:
-            s += '[data-palette="%s"][data-mode="%s"] {\n  --ink: %s;\n}\n' % (p["id"], m, p[m]["text"])
-    for m in MODES:
-        s += '[data-mode="%s"] {\n  --coral: %s; --blue: %s;\n}\n' % (m, t["site"]["coral"][m], t["site"]["blue"][m])
+            md = site_mode(t, p, m)
+            md["theme-color"] = site_theme_color(p, m)
+            s += '[data-palette="%s"][data-mode="%s"] {\n%s%s}\n' % (
+                p["id"], m, decl(md), "  color-scheme: dark;\n" if m == "dark" else "")
     return s
 
 
