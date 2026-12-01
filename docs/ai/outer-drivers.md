@@ -105,7 +105,9 @@ tears stops after `recycleTrialFailureBudget` (default 40) trial iterates on
 which a unit failed, and the row's `reason` is `budget_exhausted`.  The sweep
 also draws itself: one figure per response against the knob (a cross marks each
 failed point), or the case's own `views` in `system/postDict`, which name
-`op sweep; table points;` (columns `knob`, each response, `<response>_failed`).
+`op sweep; table points;` (columns `knob`, each response, `<response>_failed`).  A `gridSweep` draws the same way: one figure per response,
+one curve per value of knob A against knob B (table `points`: `knob` = B, columns
+`<response>_A<i>` and `<response>_A<i>_failed`).
 A recorded witness of why a hole is a hole (the IPA/DIPE grid, E44): the holes
 are not a continuation problem the driver can mend here; each carries its
 refusal class in `reason`.
