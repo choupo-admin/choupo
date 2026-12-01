@@ -202,7 +202,7 @@ inline const std::vector<HeatDutyPort>& heatDutyPorts()
         {"Q_kW",                    "",                  ""},
         {"Q_reboiler_kW",           "reboiler",          "T_bottom"},
         {"Q_condenser_kW",          "condenser",         "T_top"},
-        {"Q_refluxHeater_kW",       "refluxHeater",      ""},
+        {"Q_refluxHeater_kW",       "refluxHeater",      "T_refluxHeater"},
         {"Q_removed_kW",            "removed",           ""},
         {"Q_regeneration_kW",       "regeneration",      "T_regeneration"},
         {"Q_adsorption_cooling_kW", "adsorptionCooling", "T_adsorption"},

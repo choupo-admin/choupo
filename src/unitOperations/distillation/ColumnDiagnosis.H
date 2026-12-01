@@ -110,6 +110,8 @@ struct Facts
     double distillate = 0.0;            // D (the seed's, or the declared one)
     double reflux = 0.0;                // R = L/D
     bool   rateIsUnknown = false;       // D is solved for (boil-up spec)
+    bool   refluxDeclared = true;       // R is a declared spec (false: R is a result, its value is not the user's)
+    bool   decanterCondenser = false;   // the condenser is a decanter (the draw is one layer, not the column's purity)
     std::vector<double> feedComponent;  // total feed of each component (kmol/s)
     //- The Newton's own account (NDResult), copied so this file does not
     //  include NewtonND.H.

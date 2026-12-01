@@ -91,21 +91,28 @@ inline int announce(const SimulationResult& r, const std::string& balance,
         if (c.balance != balance) continue;
         ++n;
         std::ostringstream m;
-        m << "unit '" << c.unit << "': " << c.variable << " is computed as the "
-             "remainder of its own " << balance << " balance (" << c.rule
-          << "), so the unit's " << balance << " closure holds BY CONSTRUCTION"
-             " and is not evidence about it -- it cannot see " << c.blindTo
-          << ".  ";
         if (c.verified)
         {
+            //  A term the unit's own second route verified leads with that:
+            //  the by-construction sentence is the caveat, not the verdict.
             ++nVerified;
-            m << "VERIFIED by a second route: " << c.check << " (gap "
-              << std::scientific << std::setprecision(3) << c.gap << " "
-              << c.units << ", tolerance " << c.tolerance << ").";
+            m << "unit '" << c.unit << "': " << c.variable << " is VERIFIED by a second route: "
+              << c.check << " (gap " << std::scientific << std::setprecision(3)
+              << c.gap << " " << c.units << ", tolerance " << c.tolerance
+              << ").  It is also computed as the remainder of its own " << balance
+              << " balance (" << c.rule << "), which alone could not see "
+              << c.blindTo << ".";
         }
         else
-            m << "NOT VERIFIED: " << c.note << ".";
-        std::cout << "  [report] " << label << ": closure by construction -- "
+        {
+            m << "unit '" << c.unit << "': " << c.variable << " is computed as the "
+                 "remainder of its own " << balance << " balance (" << c.rule
+              << "), so the unit's " << balance << " closure holds BY CONSTRUCTION"
+                 " and is not evidence about it -- it cannot see " << c.blindTo
+              << ".  NOT VERIFIED: " << c.note << ".";
+        }
+        std::cout << "  [report] " << label << ": "
+                  << (c.verified ? "closure verified -- " : "closure by construction -- ")
                   << m.str() << "\n";
         if (!c.verified)
             AdvisoryLog::instance().add(
@@ -115,10 +122,9 @@ inline int announce(const SimulationResult& r, const std::string& balance,
                 m.str());
     }
     if (n > 0)
-        std::cout << "  [report] " << label << ": " << n << " closure(s) BY"
-                     " CONSTRUCTION -- not evidence (" << nVerified
-                  << " verified by the unit's second route, " << (n - nVerified)
-                  << " not verified)\n";
+        std::cout << "  [report] " << label << ": " << n << " closure term(s) computed as a remainder: "
+                  << nVerified << " VERIFIED by the unit's second route, "
+                  << (n - nVerified) << " by construction and not evidence (not verified)\n";
     return n;
 }
 

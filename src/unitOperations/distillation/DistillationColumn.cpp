@@ -5602,6 +5602,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         fa.model = full ? "fullMESH" : "simultaneous";
         fa.totalFeed = totFeed;  fa.totalDraws = totDraw;
         fa.distillate = D;  fa.reflux = R;  fa.rateIsUnknown = specBoil;
+        fa.refluxDeclared = hasR;  fa.decanterCondenser = decant;
         fa.feedComponent.assign(n, 0.0);
         for (std::size_t j = 0; j < N; ++j)
             for (std::size_t i = 0; i < n; ++i) fa.feedComponent[i] += Ffeed[j] * zfeed[j][i];
@@ -6899,6 +6900,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             std::cerr << "  full-MESH (Naphtali-Sandholm): "
                       << (resF.converged ? "converged" : "NOT converged")
                       << " in " << resF.iterations << " iters, ||F|| = " << resF.residual
+                      << (!resF.converged && resF.residual <= 1.0e-8
+                              ? "  (the residual itself is below tolerance: the state was REFUSED by a check after the"
+                                " Newton -- stage stability or admissibility, named above -- not for want of iterations)"
+                              : "")
                       << "  (V,L now energy-consistent, not CMO)\n";
     }
     else if (!res.converged && !twoLiq)
@@ -7189,7 +7194,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                     : "\n=============  DistillationColumn (simultaneous MESH)  ============\n")
                   << "  Converged:   " << (res.converged ? "yes" : "NO")
                   << "   Newton iters: " << (bannerFull ? bannerIters : res.iterations)
-                  << "   ||F|| = " << std::scientific << std::setprecision(3) << (bannerFull ? bannerResid : res.residual) << "\n\n"
+                  << "   ||F|| = " << std::scientific << std::setprecision(3) << (bannerFull ? bannerResid : res.residual)
+                  << (!res.converged && (bannerFull ? bannerResid : res.residual) <= 1.0e-8
+                          ? "   (residual below tolerance: refused by a post-Newton check, named above)" : "")
+                  << "\n\n"
                   << "  Stage-by-stage profile  (T, x_i, y_i):\n"
                   << "    stage      T [K]   ";
         for (std::size_t i = 0; i < n; ++i)
@@ -7505,12 +7513,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   top.aW * (hs.hL(top.xW, decSpec.returnTWhole) - hs.hL(top.xW, decSpec.T))
                 + (1.0 - top.aW) * (hs.hL(top.xS, decSpec.returnTSplit) - hs.hL(top.xS, decSpec.T)));
             kpis_["Q_refluxHeater_kW"] = Q_refluxHeater;
+            //  the heater's hot end: the warmer of the two returns (what its utility must exceed)
+            kpis_["T_refluxHeater"] = std::max(decSpec.returnTWhole, decSpec.returnTSplit);
             if (verbosity >= 1)
                 std::cout << "  [decanter] return heater: " << std::setprecision(6) << Q_refluxHeater
                           << " kW warms the return from " << decSpec.T << " K (" << decSpec.word << " layer to "
                           << decSpec.returnTWhole << " K, " << decSpec.other() << " recycle to "
                           << decSpec.returnTSplit << " K); a duty of its own, `Q_refluxHeater_kW`.\n";
         }
+        if (decant && decRes.split)
+            columnDecanter::announceRefluxBoundary(dict->name(), thermo, decSpec, P / 1.0e5, T[0], decRes.xReflux, verbosity);
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
         //  THE TOP'S INTERNAL STREAMS (C589): the numbers this site holds,

@@ -1687,6 +1687,7 @@ try
         //  accumulate on these objects and one audit at the end sees them all
         //  -- where auditing inside buildChain would repeat itself per sweep
         //  point.
+        dictAudit::setRefusedItems(result.sizingRefusals);
         if (postDict)
             dictAudit::report(dictAudit::auditTree(*postDict, "postDict"),
                               verbosity);
