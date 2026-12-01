@@ -38232,7 +38232,24 @@ internal streams are kept out of \texttt{result.streams}, \texttt{0/} and
 The sizer's condenser and reboiler items, its reflux drum and its refusal of
 the decanter vessel, and the layout's rule for where the distillate leaves
 (the producing part, else the nearest placed part upstream of it) all read this
-record.  The bottom (sump liquid to the reboiler, boil-up back) follows.
+record.
+
+\emph{The bottom.}  The reboiler part takes \texttt{sumpLiquid}, the liquid
+$L_{N-1}$ at $x_{N-1}$, $T_{N-1}$ leaving the tray above the reboiler stage,
+and gives \texttt{boilup}, the vapour $V_N$ at $y_N$, $T_N$, back to the
+column, and the bottoms product $B$, named by role.  Its envelope closes in
+mass, $L_{N-1}=V_N+B$ per component (under constant molar overflow
+$L'=V'+B$).  At total reflux nothing is drawn: no part names a product, the
+overhead, the condensate and the reflux are one flow $V_1$, and
+\texttt{sumpLiquid} $=$ \texttt{boilup} ($y=x$ on the cut).  A column with a feed or
+a draw on the reboiler stage, and a packed bed (no stage states), publish no
+bottom streams: they are not invented.  Where the model path computed the
+reboiler's own energy envelope $H_V+H_B-H_L$ it is carried as
+\texttt{reboilerEnvelope\_kW}, the same number as the KPI
+\texttt{Q\_reboiler\_ownEnvelope\_kW}; its gap to the duty $Q_R$ is the
+other envelopes' residual, announced by the column's reboiler closure, not
+judged by the parts gate.  The sizer reads the decanter's outlet temperature
+and the overhead composition from these streams, not from KPIs.
 Gate: \texttt{check\_column\_parts}.  Source: the column's own stage balances;
 no external reference is needed.
 
