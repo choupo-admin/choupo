@@ -357,9 +357,9 @@ pressures unless stated.
   `nStages` (equilibrium stages incl. reboiler, total condenser NOT
   counted), `feedStage` (default model `WangHenke`: 1..N-1, and 2..N-1
   with a partial condenser; `model simultaneous`: 2..N), `refluxRatio`, `distillateRate` XOR
-  `distillateRecovery { component …; fraction …; }`, `P`.  Use
-  `model simultaneous;` for non-ideal/azeotropic systems.  Pack
-  *separations*.
+  `distillateRecovery { component …; fraction …; }`, `P`.  Non-ideal or
+  azeotropic: `model fullMESH;` (`simultaneous` is constant molar
+  overflow: a seed, its duties not rigorous).  Pack *separations*.
 * `absorber` — inputs (gas first, then solvent), outputs (cleanGas
   richLiquid); `stages`.  `stripper` — inputs (liquid, then stripping gas),
   outputs (strippedLiquid richGas).  Pack *separations*.
