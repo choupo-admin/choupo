@@ -36912,6 +36912,19 @@ not}\label{sec:fug-limits}
         is representable at all}.  A shortcut column applied to
         ethanol/water will return a stage count, and the stage count will
         be an answer to a system that does not exist.
+  \item \textbf{The condenser rule and the product states.}  Each product
+        leaves at its own saturation point, never at the feed's
+        temperature.  Total condenser (default): the distillate is a
+        saturated liquid at its bubble point and $Q_c = -(R{+}1)\,D\,
+        \lambda_D$.  If the distillate carries a component whose critical
+        temperature lies below that bubble point (H$_2$, CH$_4$ at 35\,bar),
+        no total-condenser liquid exists; the unit announces a
+        \emph{partial condenser}, the distillate leaves as saturated
+        \emph{vapour} at its dew point $T_{dew}$, the reflux $RD$ is
+        liquid there, and $Q_c = R\,D\,(H^{L}_{D}-H^{V}_{D})$ at $T_{dew}$.
+        The bottoms leave at their bubble point, and the reboiler duty is
+        the remainder of the column's first-law balance, so the energy
+        closes by construction.
   \item \textbf{Constant molar overflow.}  Underwood's derivation assumes
         equal molar latent heats, so the internal $V$ and $L$ do not
         change from stage to stage.  This is the same CMO assumption the

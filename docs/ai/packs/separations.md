@@ -31,15 +31,15 @@ operation
     refluxFactor  1.3;         // R/Rmin   -- XOR --   refluxRatio 2.0;   (L/D)
 }
 ```
-Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Non-key distribution follows Fenske. Both products leave as saturated liquids at the feed bubble-point T. It publishes NO duties; get them from the rigorous column.
+Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Non-key distribution follows Fenske. Both products leave as saturated liquids, each at ITS OWN bubble point at P (distillate at its condenser T, bottoms at its reboiler T; the alphas stay at the feed bubble point). It publishes `Q_condenser_kW` (negative, (R+1)·D·latent heat of the distillate) and `Q_reboiler_kW` (the remainder of the enthalpy balance); judge them as FUG estimates and take the quoted duty from `fullMESH`.
 Every alpha is taken at the feed bubble point (constant alpha). Recorded on each run as a declared approximation.
 
 DOF: feed + P fixed; 2 recoveries + 1 reflux = fully specified.
 
 Refusals you will meet:
 - `ShortcutColumn: no operating reflux declared` — give `refluxFactor` or `refluxRatio` (ShortcutColumn.cpp:290).
-- `operating reflux R = … <= R_min` — raise it (:263).
-- `Underwood's equation does not change sign …` — a non-key component has alpha between the keys; FUG cannot do it; go to `simultaneous` (:205).
+- `operating reflux R = … <= R_min` — raise it (:303).
+- `Underwood's equation does not change sign …` — a non-key component has alpha between the keys; FUG cannot do it; go to `simultaneous` (:235).
 - `the FEED BUBBLE POINT did not converge` — feed T is the initial guess; check phase/pressure (:117).
 
 ## 3. distillationColumn  (alias `column`)
@@ -180,7 +180,7 @@ Worked example (benzene/toluene, FUG shortcut `btA` then rigorous `btB`, with th
  shortcut keys lightKey/heavyKey/recoveryLK/HK: src/unitOperations/distillation/ShortcutColumn.cpp:96-98
  refluxRatio / refluxFactor XOR, no default: ShortcutColumn.cpp:287-302
  runs at feed P, ports distillate/bottoms: ShortcutColumn.cpp:73-76,315-322
- KPIs (no duties): ShortcutColumn.cpp:344-355
+ KPIs and duties: ShortcutColumn.cpp:344-375
  Underwood / bubble-point refusals: ShortcutColumn.cpp:117,199-221,234
  column model word + default WangHenke: DistillationColumn.cpp:1299-1300,2212-2213
  model refusal (accepted words): DistillationColumn.cpp:1315-1320

@@ -12,7 +12,7 @@ engine computes the rest.
 | Stream | Raise P | Lower P (work recovered) | Lower P (no work) | Lose P in a line |
 |---|---|---|---|---|
 | liquid | `pump` | - | `valve` | `pipe` |
-| vapour | `compressor` | `turbine` | `valve` | NOT modelled (refused) |
+| vapour | `compressor` | `turbine` | `valve` | `pipe` (gas line §2) |
 | two-phase | - | - | `valve` | `pipe` (own correlations) |
 
 * `valve` is isenthalpic: T drops for a real gas or a flashing liquid.
