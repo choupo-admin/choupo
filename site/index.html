@@ -6,6 +6,7 @@
 <meta name="description" content="Choupo is the free and open-source chemical process simulator that shows its work: learn chemical engineering, simulate real processes and understand every calculation, in your browser, with or without AI.">
 <title>CHOUPO – Open Source Chemical Process Simulator</title>
 <link rel="icon" type="image/png" href="logo2-mark.png">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Choupo">
@@ -21,6 +22,30 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Choupo","alternateName":"CHOUPO","url":"https://www.choupo.org/","applicationCategory":"ScientificApplication","applicationSubCategory":"Chemical process simulation","operatingSystem":"Web browser, Linux","programmingLanguage":"C++","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"codeRepository":"https://github.com/choupo-admin/choupo","sameAs":["https://github.com/choupo-admin/choupo"],"keywords":"open source chemical process simulator, chemical engineering simulation software, process flowsheet simulator, steady-state and dynamic simulation, thermodynamics, distillation, reactors, membranes, WebAssembly","featureList":["Steady-state flowsheet simulation with recycle convergence","Batch, semi-continuous and process-control simulation","Thermodynamic property models and parameter fitting","Mass, element and energy balances on every run","Equipment sizing and Turton capital costing","Runs in the browser through WebAssembly, no installation"],"author":{"@type":"Person","name":"Vítor Geraldes"},"description":"Free and open-source, glass-box chemical process simulator: steady, batch, dynamic, control and property workflows."}</script>
 <meta name="twitter:card" content="summary">
 <style>
+  /*  THE TYPEFACE IS SHIPPED, NOT ASSUMED (2026-12-01, visual review F2).
+      `Inter` was named and never loaded, so a visitor without it installed
+      saw Segoe UI or San Francisco, and the 800/850/880 weights resolved to
+      their Black cuts.  Inter variable (SIL OFL 1.1, LICENSES/OFL-1.1.txt;
+      from @fontsource-variable/inter 5.3.0), the Latin and Latin Extended
+      subsets with their own unicode ranges, so a page in English loads one
+      48 kB file.  The page uses THREE weights only: 400 text, 600 labels,
+      h3 and links, 750 h1, h2, buttons and stat numbers. */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
   :root {
     --ink: #17201d;
     --muted: #5d6b66;
@@ -66,12 +91,13 @@
     margin: 0 0 12px;
     color: var(--teal-ink);
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
   }
   h1, h2, h3, p { letter-spacing: 0; }
-  h2 { margin: 0; font-size: 36px; line-height: 1.15; }
-  h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  b, strong { font-weight: 600; }
+  h2 { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 750; }
+  h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; }
   .lede { max-width: 760px; margin: 14px 0 0; color: var(--muted); font-size: 18px; }
   .section { padding: 84px 0; }
   .section-head { margin-bottom: 42px; }
@@ -104,7 +130,7 @@
     justify-content: space-between;
     gap: 24px;
   }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; }
   .brand img { width: 30px; height: 36px; object-fit: contain; }
   .brand span { font-size: 18px; }
   .nav-links { display: flex; align-items: center; gap: 24px; }
@@ -114,7 +140,7 @@
       of the near-black the button declares: 1.30:1, measured in the rendered
       page, the worst pair on the site.  A grep could not find it; only a
       cascade could.  The same idiom is already used by the 620px rule below. */
-  .nav-links a:not(.button) { color: #c1cdc8; font-size: 14px; font-weight: 650; text-decoration: none; }
+  .nav-links a:not(.button) { color: #c1cdc8; font-size: 14px; font-weight: 600; text-decoration: none; }
   .nav-links a:not(.button):hover, .nav-links a:not(.button):focus-visible { color: var(--white); }
 
   .button {
@@ -136,7 +162,7 @@
     background: var(--teal-bright);
     font: inherit;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 750;
     text-decoration: none;
     cursor: pointer;
   }
@@ -149,7 +175,7 @@
 
   .hero {
     position: relative;
-    min-height: 660px;
+    min-height: 0;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -158,21 +184,26 @@
       radial-gradient(900px 480px at 85% 20%, rgba(0, 143, 131, 0.18), transparent 70%),
       var(--night);
   }
-  .hero-mark { display: block; width: 86px; height: auto; margin-bottom: 22px;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)); }
-  .hero-content { position: relative; z-index: 1; max-width: 820px; padding: 90px 0 96px; }
+  /*  THE HERO IS ON THE PAGE'S GRID (2026-12-01, visual review F1): it was a
+      820 px box centred inside the 1160 px .wrap, so its left edge sat 170 px
+      right of the nav logo and of every section.  The .wrap keeps its full
+      width; the text lines are limited instead, and the doors take the whole
+      row.  Four type levels: eyebrow, h1 with its one sub-line, copy, doors. */
+  .hero-content { position: relative; z-index: 1; padding: 48px 0 44px; }
+  .hero-content > :not(.door-grid) { max-width: 760px; }
   .hero .eyebrow { color: var(--teal-bright); }
-  .hero h1 { margin: 0; font-size: 76px; line-height: 0.98; font-weight: 880; }
-  .hero-tagline { margin: 18px 0 0; font-size: 29px; font-weight: 720; }
-  .hero-assistant { margin: 10px 0 0; font-size: 19px; line-height: 1.45; max-width: 46em; }
-  .hero-copy { max-width: 760px; margin: 18px 0 0; color: #d2ddd8; font-size: 20px; }
-  .hero-meta { margin: 22px 0 0; color: #aebcb6; font-size: 14px; }
+  .hero h1 { margin: 0; font-size: 64px; line-height: 1.05; font-weight: 750; }
+  .hero h1 .h1-sub { display: block; margin-top: 10px; font-size: 28px; line-height: 1.25; font-weight: 600; }
+  .hero .hero-copy { max-width: 640px; margin: 16px 0 0; color: #d2ddd8; font-size: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero-meta { margin: 18px 0 0; color: #aebcb6; font-size: 14px; }
   /*  THE DOORS (DEV.md 4c C537): Learn, Simulate, Work with AI; Teach since C548.  */
-  .door-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }
-  .door { display: block; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 6px; padding: 16px 18px;
+  .door-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+  .door { display: block; border: 1px solid rgba(255, 255, 255, 0.42); border-radius: 6px; padding: 16px 18px;
     color: var(--white); background: rgba(16, 22, 20, 0.72); text-decoration: none; }
   .door:hover, .door:focus-visible { border-color: var(--teal-bright); background: var(--night); }
-  .door strong { display: block; color: var(--teal-bright); font-size: 20px; line-height: 1.2; }
+  .door strong { display: block; color: var(--teal-bright); font-size: 20px; line-height: 1.2; font-weight: 600; }
+  .door strong::after { content: " \2192"; }
   .door span { display: block; margin-top: 5px; color: #c1cdc8; font-size: 14px; line-height: 1.4; }
   .hero-meta strong { color: var(--white); }
 
@@ -189,11 +220,11 @@
   }
   .trace .dim { color: #81948c; }
   .trace .hot { color: var(--yellow); }
-  .trace .ok { color: var(--teal-bright); font-weight: 800; }
+  .trace .ok { color: var(--teal-bright); font-weight: 600; }
 
   .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
   .capability { min-height: 250px; padding: 30px; background: var(--night-soft); }
-  .capability .number { display: inline-block; margin-bottom: 42px; color: var(--yellow); font-weight: 850; }
+  .capability .number { display: inline-block; margin-bottom: 42px; color: var(--yellow); font-weight: 750; }
   .capability:nth-child(2) .number { color: var(--coral); }
   .capability:nth-child(3) .number { color: var(--teal-bright); }
   .capability:nth-child(4) .number { color: #7fc3e5; }
@@ -210,7 +241,7 @@
     padding: 28px 0;
     border-bottom: 1px solid var(--line);
   }
-  .workflow .type { color: var(--teal-ink); font-size: 13px; font-weight: 850; text-transform: uppercase; }
+  .workflow .type { color: var(--teal-ink); font-size: 13px; font-weight: 750; text-transform: uppercase; }
   .workflow p { margin: 0; color: var(--muted); }
   .teach-body p + p { margin-top: 8px; }
   .teach-body b { color: var(--ink); }
@@ -220,7 +251,7 @@
   .score { min-height: 150px; padding: 24px; border-right: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
   .score:nth-child(2n) { border-right: 0; }
   .score:nth-last-child(-n+2) { border-bottom: 0; }
-  .score strong { display: block; color: var(--teal-bright); font-size: 30px; }
+  .score strong { display: block; color: var(--teal-bright); font-size: 30px; font-weight: 750; }
   .score span { display: block; margin-top: 8px; color: #b8c5c0; }
   .evidence-copy p { color: #b8c5c0; }
   .evidence-copy .caution { border-left: 3px solid var(--yellow); padding-left: 16px; color: #e4dac0; }
@@ -241,7 +272,7 @@
   .resource:nth-child(2) { border-color: var(--yellow); }
   .resource:nth-child(3) { border-color: var(--coral); }
   .resource p { min-height: 66px; color: var(--muted); }
-  .text-link { color: var(--teal-ink); font-weight: 800; }
+  .text-link { color: var(--teal-ink); font-weight: 600; }
 
   .citation { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; border: 1px solid var(--line); border-left: 5px solid var(--teal); padding: 26px; background: var(--white); }
   .citation p { margin: 0; color: var(--muted); }
@@ -257,7 +288,7 @@
   /* "What is included" inventory grid */
   .included-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .included { padding: 22px 20px; background: var(--white); }
-  .included strong { display: block; color: var(--ink); font-size: 30px; line-height: 1.05; font-weight: 850; }
+  .included strong { display: block; color: var(--ink); font-size: 30px; line-height: 1.05; font-weight: 750; }
   .included span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
   .included a { color: inherit; text-decoration: none; display: block; }
   .included-note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
@@ -269,7 +300,7 @@
     background: var(--line); }
   .edutool-box + .edutool-box { margin-top: 1px; }
   .edutool-shelf { display: block; cursor: pointer; margin: 0; padding: 12px 20px 10px;
-    background: var(--white); font-size: 13px; font-weight: 800;
+    background: var(--white); font-size: 13px; font-weight: 600;
     letter-spacing: .06em; text-transform: uppercase; color: var(--teal-ink); }
   .edutool-shelf:hover, .edutool-shelf:focus-visible { background: #eef8f5; }
   .edutool-n { margin-left: 8px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
@@ -286,9 +317,9 @@
   .edutool p { margin: 0; color: var(--muted); font-size: 14px; }
   .edutool p.edutool-blurb { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; }
   .edutool p.edutool-teaches { margin-top: 8px; color: var(--muted); opacity: .8; font-size: 12px; line-height: 1.45; }
-  .edutool-go { display: inline-block; margin-top: 14px; color: var(--teal-ink); font-size: 13px; font-weight: 800; }
+  .edutool-go { display: inline-block; margin-top: 14px; color: var(--teal-ink); font-size: 13px; font-weight: 600; }
   .edutool-origin { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
-  .edutool-origin b { color: var(--ink); font-weight: 700; }
+  .edutool-origin b { color: var(--ink); font-weight: 600; }
   .edutool-legend { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
   .edutool-note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
   .edutool-msg { margin: 0; padding: 30px 20px; color: var(--muted); background: var(--white); }
@@ -305,8 +336,8 @@
 
   @media (max-width: 900px) {
     .nav-links a:not(.button) { display: none; }
-    .hero-content { padding-top: 70px; }
-    .hero h1 { font-size: 60px; }
+    .hero-content { padding-top: 40px; }
+    .hero h1 { font-size: 56px; }
     .principle-grid, .evidence-grid, .install-grid, .about, .run-grid { grid-template-columns: 1fr; gap: 34px; }
     .included-grid { grid-template-columns: repeat(2, 1fr); }
     .edutool-cards { grid-template-columns: repeat(2, 1fr); }
@@ -325,10 +356,9 @@
     .nav-inner { min-height: 58px; }
     .nav .button { min-height: 36px; padding: 7px 11px; font-size: 13px; }
     .hero { min-height: 0; display: block; }
-    .hero-content { padding: 68px 0 46px; }
+    .hero-content { padding: 36px 0 40px; }
     .hero h1 { font-size: 48px; }
-    .hero-mark { width: 64px; margin-bottom: 16px; }
-    .hero-tagline { font-size: 24px; }
+    .hero h1 .h1-sub { font-size: 24px; }
     .hero-copy { font-size: 17px; }
     .door-grid { grid-template-columns: 1fr; }
     .included-grid { grid-template-columns: 1fr 1fr; }
@@ -345,7 +375,6 @@
     .citation .button { width: 100%; }
     .footer-grid { display: grid; }
   }
-  .h1-sub{display:block;font-size:.34em;font-weight:500;letter-spacing:.02em;text-transform:none;opacity:.88;margin-top:.25em}
   /*  C537: the merged glass-box and verification section sits on --night.  */
   .dark .principle-copy p { color: #b8c5c0; }
   .dark .trace { background: var(--night-soft); }
@@ -356,11 +385,11 @@
   .plant-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 24px; }
   .learn-head { margin: 34px 0 14px; font-size: 20px; }
   .prompt-details { margin: 14px 0 0; }
-  .prompt-details summary { cursor: pointer; color: var(--teal-ink); font-size: 14px; font-weight: 800; }
+  .prompt-details summary { cursor: pointer; color: var(--teal-ink); font-size: 14px; font-weight: 600; }
   .prompt-details .prompt-text { margin-top: 12px; }
   .run-details { border-top: 1px solid var(--line); }
   .run-details:last-of-type { border-bottom: 1px solid var(--line); }
-  .run-details > summary { cursor: pointer; padding: 16px 0; font-size: 17px; font-weight: 800; }
+  .run-details > summary { cursor: pointer; padding: 16px 0; font-size: 17px; font-weight: 600; }
   .run-details > summary:hover, .run-details > summary:focus-visible { color: var(--teal-ink); }
   .run-details[open] { padding-bottom: 28px; }
   .run-more { margin: 44px 0 10px; color: var(--muted); font-size: 15px; }
@@ -376,7 +405,7 @@
   .included-grid.three { grid-template-columns: repeat(3, 1fr); }
   .included.ref strong { font-size: 26px; }
   .included.ref em { display: block; margin-bottom: 8px; color: var(--teal-ink); font-size: 12px; font-style: normal;
-    font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .included.ref a.text-link { display: inline-block; margin-top: 10px; font-size: 13px; }
   @media (max-width: 900px) { .included-grid.three { grid-template-columns: 1fr; } }
   @media (max-width: 620px) { .verdicts li { grid-template-columns: 1fr; } }
@@ -394,7 +423,7 @@
       <a href="#assistant">Work with AI</a>
       <a href="#run">Run it</a>
       <a href="#resources">Docs</a>
-      <a class="button compact" href="/app/" target="choupo-app" rel="noopener">Open Choupo-dev</a>
+      <a class="button compact" href="/app/" target="choupo-app" rel="noopener">Open the app</a>
     </div>
   </div>
 </nav>
@@ -407,18 +436,17 @@
      rather than publish a placeholder.  -->
 <header class="hero" id="top">
   <div class="wrap hero-content">
-    <img class="hero-mark" src="logo2-mark.png" alt="" width="557" height="628">
-    <p class="eyebrow">Free. Open source. No installation. No account.</p>
-    <h1>CHOUPO <span class="h1-sub">Open Source Chemical Process Simulator</span></h1>
-    <p class="hero-tagline">The process simulator that shows its work.</p>
-    <p class="hero-copy">Learn chemical engineering, simulate real processes and understand every calculation, with or without AI.</p>
+    <p class="eyebrow">Free. Runs in your browser. No installation, no account.</p>
+    <h1>CHOUPO <span class="h1-sub">The process simulator that shows its work.</span></h1>
+    <p class="hero-copy">An open-source chemical process simulator for learning, teaching and research. Every equation, iteration and K-value is on screen, and every run reports whether its mass and energy balances closed.</p>
+    <div class="hero-actions"><a class="button" href="/app/" target="choupo-app" rel="noopener">Open the app</a></div>
     <div class="door-grid">
       <a class="door" href="#learn"><strong>Learn</strong><span>Explore a method on a worked example. No case to open first.</span></a>
       <a class="door" href="/app/?case=plant/acetonePlant" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>Open a complete plant in the app and run it in your browser.</span></a>
       <a class="door" href="#assistant"><strong>Work with AI</strong><span>Your own assistant prepares the case; Choupo computes it and shows every number.</span></a>
       <a class="door" href="#teach"><strong>Teach</strong><span>Pick a ready activity for tomorrow's class, one per course.</span></a>
     </div>
-    <!--GEN:BEGIN--><p class="hero-meta" id="heroCounts"><strong data-size="eduTools">…</strong> EduTools · <strong data-size="runnableCases">…</strong> runnable cases · <strong data-size="unitOperations">…</strong> unit operations, counted on <span data-size="line">…</span> when this page was built.</p><!--GEN:END-->
+    <!--GEN:BEGIN--><p class="hero-meta" id="heroCounts"><strong data-size="eduTools">…</strong> interactive lessons (EduTools) · <strong data-size="runnableCases">…</strong> runnable cases · <strong data-size="unitOperations">…</strong> unit operations</p><!--GEN:END-->
   </div>
 </header>
 
