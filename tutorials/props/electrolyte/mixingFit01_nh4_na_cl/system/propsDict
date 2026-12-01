@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  NH4-Na-Cl -- the curation case of the Pitzer (HMW) mixing terms theta(Na,NH4)
+  and psi(Na,NH4,Cl) (DEV.md 4c C570 slice S3).
+
+  Evidence: Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470,
+  Table 1 (p. 1471, the two saturation fields) and Table 3 (the invariant
+  point); the binary end-points of the same laboratory (Table 2 of that
+  paper, m_KCl = 0; Farelo, von Brachel & Offermann, Can. J. Chem. Eng. 71
+  (1993) 141, Table 1).
+
+  WINDOW 293.0-303.3 K: the catalogue pair NH4-Cl has no temperature form
+  (its record is a 298.15 K fit), so the fit stays within about 5 K of it.
+  K(T) of halite and of sal-ammoniac are CASE-LOCAL (constant/components/,
+  `overlayOf`), re-anchored on the binary end-points; the binary rows are
+  listed as evidence so that every run prints what K(T) leaves there.  The
+  reason and the numbers before the re-anchoring: README.md, "The diagnosis".
+
+  HELD OUT, never handed to the fitter: the series at 2.566 mol/kg NaCl, the
+  band 301.15-303.3 K, the invariant point of Table 3 (298.2 K).
+
+  mix_NH4_Na_Cl  the fit: free ( theta psi ); writes the two proposals.
+  mix_thetaOnly  A LABELLED DIAGNOSTIC, not a proposal: theta alone with
+                 psi = 0, on the same rows.  It shows what one parameter
+                 can do when the two are almost perfectly correlated.
+\*-----------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name     mix_NH4_Na_Cl;
+        type     electrolyteMixingFit;
+        ions     { like ( NH4 Na );  common Cl; }
+        salts    ( { name NaCl;  solid halite; }
+                   { name NH4Cl; solid salammoniac; } );
+        dataset  "constant/experiments/NaCl-NH4Cl-water-Farelo2005-T1.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        free     ( theta psi );
+        heldOut  ( { column level_molkg; equals 2.566; }
+                   { Tmin 301.15 K; Tmax 303.3 K; }
+                   { dataset "constant/experiments/NaCl-NH4Cl-water-Farelo2005-T3.dat"; }
+                   { dataset "constant/experiments/NaCl-water-Farelo1993-T1.dat"; }
+                   { dataset "constant/experiments/NH4Cl-water-Farelo2005-T2.dat"; } );
+        grade    { limits_pct ( 1 2 5 );  maxCondition 1e4; }
+        source   "Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 1, p. 1471 (293.2-300.2 K); K(T) of both solids case-local, anchored on the same laboratory's binary end-points";
+        fittedInCase "tutorials/props/electrolyte/mixingFit01_nh4_na_cl";
+        gradeCaps ( singleLaboratory pairTFlat caseLocalKT );
+        proposal { theta "theta.NH4-Na.proposal.dat";
+                   psi   "psi.NH4-Na-Cl.proposal.dat"; }
+    }
+    {
+        name     mix_thetaOnly;
+        type     electrolyteMixingFit;
+        ions     { like ( NH4 Na );  common Cl; }
+        salts    ( { name NaCl;  solid halite; }
+                   { name NH4Cl; solid salammoniac; } );
+        dataset  "constant/experiments/NaCl-NH4Cl-water-Farelo2005-T1.dat";
+        window   { Tmin 293.0 K;  Tmax 303.3 K; }
+        free     ( theta );
+        heldOut  ( { column level_molkg; equals 2.566; }
+                   { Tmin 301.15 K; Tmax 303.3 K; }
+                   { dataset "constant/experiments/NaCl-NH4Cl-water-Farelo2005-T3.dat"; } );
+        grade    { limits_pct ( 1 2 5 );  maxCondition 1e4; }
+    }
+);
