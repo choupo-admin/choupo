@@ -117,9 +117,12 @@ equilibrium { formulation diluteSolution;
                      binaryParameters { NH3-water { } } } }
   vapour { fugacityModel idealGas; } }
 ```
-Other gases (N2) are inert carriers; the solvent never evaporates. Refused: a solute with no Henry pair, a wrong-phase port, a non-solute in the liquid. Exactly two inputs.
+Other gases (N2) are inert carriers; the solvent never evaporates. `role solute;` is NOT in the catalogue record of most solutes (acetone): supply it in the CASE, `constant/components/acetone.dat` = `recordType component; name acetone; overlayOf acetone; role solute; variationReason "<why>";` (the run prints the overlay). Refused: a solute with no Henry pair, a wrong-phase port, a non-solute in the liquid. Exactly two inputs.
 
 Guidance: absorption factor `A = L/(K·V)`, want 1.2–2 for the key solute (K = H/P); lower T and higher P raise absorption.
+
+### 4b. Permanent gas + condensable solute, then a column (acetone from air)
+UNIFAC refuses N2/O2 (no groups). Give the absorber its own Henry variant (`thermo henryAbs;` on that unit, `variants { henryAbs { equilibrium { formulation diluteSolution; ... } } }`), keep the column on the global UNIFAC package, and declare N2/O2 under `approximations { componentOutsideActivityModel { ... } }`. Two worlds make a model boundary: an energy residual (-62 kW, 0.29 % there) is ANNOUNCED; state its size in `DESIGN.md` §7, never tune it away. Full route and the one-package case: `docs/ai/separations-detail.md` §9.
 
 ## 5. extractor  (liquid-liquid, counter-current)
 
@@ -156,6 +159,8 @@ Decanter (two liquids, no vapour): needs a `gammaGamma` package as in §5 (or a 
 3. Fenske by hand: `N_min = ln[(xD,LK/xD,HK)(xB,HK/xB,LK)] / ln α`, α at the feed bubble point. Real N ≈ 2·N_min for R/R_min ≈ 1.3.
 4. R/R_min 1.2–1.5 (economic optimum is flat); below 1.1 stages explode, above 2 energy is wasted. Never run R below R_min.
 5. Feed stage ≈ Kirkbride's, rounded; an off-optimum feed stage costs purity, not feasibility.
+5b. **Feed condition (q).** A cold liquid feed (q >> 1) makes the stripping vapour negative: preheat with a `phaseChanger { outletState saturatedLiquid; }` and read q.
+5c. **Dilute feed, sharp spec.** Run `minimumReflux` (props, `docs/ai/azeotropic-column.md` §3) on the feed and products BEFORE the column: `r_min`. Acetone/water (UNIFAC), 0.56 mol% feed: `r_min` 5.6 for 97 % distillate. At 98-99.5 % the tool printed "INFEASIBLE" even with the scan to r = 999: UNEXPLAINED (no azeotrope; open tool limit): report it, never as proof the spec is impossible. Then give the column `distillateRate` from the balance and R above `r_min`; `distillateRecovery` can fail on a dilute feed (R well above `r_min`). A recycle moves D.
 6. FUG → rigorous: take `nStages = ceil(N_theoretical)`, `feedStage = round(feed_stage)`, `refluxRatio = R`, `distillateRate = recoveryLK·F·z_LK + recoveryHK·F·z_HK`. The rigorous purity differs slightly (FUG is approximate); iterate on `refluxRatio` or `nStages` until the specification is met.
 7. Sanity: `Q_condenser ≈ (R+1)·D·λ`; distillate T ≈ pure-LK boiling point at P; bottoms T ≈ HK's. Check `massBalance` closes (it does; the energy plug in the reboiler is not a check).
 8. Real trays: ideal stages / overall efficiency (50–80 %); or declare `murphreeEfficiency` (any model; reboiler and partial condenser stay equilibrium) and `nStages` counts real trays.

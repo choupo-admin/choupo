@@ -77,7 +77,7 @@ P  8 bar;
   fills every OTHER stream by propagating from the inlets and the seeds.
 * It only has to be in range: right components, flow within a factor of a few.
   Give every recycled component a small positive flow (a component seeded at
-  zero is hard to grow back).
+  zero is hard to grow back).  Exception: a gas the loop's absorber refuses in the liquid (N2/O2): seed 1e-12 and use Wegstein; Newton refuses a zero tear variable.
 * A graph stream with no `0/` file is refused before any unit runs:
   `0/ COMPLETENESS violated BEFORE the solve ... MISSING  0/recycle`.
 * Never put `vaporFraction` beside T and P on a mixture (refused).
