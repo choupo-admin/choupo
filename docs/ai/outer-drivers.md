@@ -50,7 +50,7 @@ K).  *Reading* results back uses a different, dotted RESULT path:
 
 ```
 <unitName>.<kpiName>        // e.g. flash01.V_over_F  (any KPI the unit reports)
-<streamName>.<field>        // field ∈ F, T, P, vf  (+ F_mass in designSpec only)
+<streamName>.<field>        // field ∈ F, F_mass, T, P, vf  (F_mass in every driver)
 ```
 
 KPI names are whatever the unit op publishes (run the case once at
@@ -87,9 +87,13 @@ report
 
 Runs the simulator `nPoints` times; the CSV gets one row per point
 (`point, <target>, <response>...`).  A point that fails to converge is
-reported and written as `nan` — the sweep continues (exit code 1 if any
-point failed).  Sweep responses accept stream fields `F, T, P, vf` only
-(no `F_mass`, no compositions — use a unit KPI for those).
+reported and written as `nan` — the sweep continues (a completed sweep exits 0: failed
+points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf`
+(no compositions — use a unit KPI for those).  Every CSV row is written as it is
+computed (a killed run keeps the rows done) and ends with `status`
+(`converged` / `failed`) and `reason` (the solver's refusal class, one token); failed
+rows are kept.  The run ends with a summary: points converged/failed, the
+contiguous failed holes, and any knob no response changed along.
 
 ## 2. `type designSpec;` — meet N specs with N knobs
 

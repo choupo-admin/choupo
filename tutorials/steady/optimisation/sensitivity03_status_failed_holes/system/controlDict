@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  sensitivity03_status_failed_holes -- meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Sweep distillate rate D = 45..117 kmol/h (12 pts, 3 past D = F refused: failed rows kept) across the column01 case; responses: x_D purity + V_strip (reboiler-duty proxy)";
+
+verbosity     1;

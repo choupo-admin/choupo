@@ -108,9 +108,12 @@ int GridSweepDriver::run()
 
     csv << "point," << a_.target << "," << b_.target;
     for (const auto& r : responses_) csv << "," << r;
-    csv << "\n";
+    csv << ",status,reason\n" << std::flush;   // C585 S1a: appended last
 
     int failures = 0;
+    std::vector<bool> okRow(total, false);
+    std::vector<std::vector<scalar>> valRow(total);
+    std::string failText;
     std::size_t pt = 0;
     for (std::size_t i = 0; i < a_.n; ++i)
     {
@@ -132,12 +135,14 @@ int GridSweepDriver::run()
 
             SimulationResult result;
             bool converged = true;
+            failText.clear();
             try { result = simulator_(clone, StreamOverrides{}); }
             catch (const std::exception& e)
             {
                 std::cerr << "  [point " << pt << "  A=" << va << " B=" << vb
                           << "]  simulator FAILED: " << e.what() << "\n";
                 converged = false;
+                failText = std::string("simulator FAILED: ") + e.what();
                 ++failures;
             }
             //  An UNCONVERGED simulation is a failed point too (DEV.md 4c
@@ -151,6 +156,7 @@ int GridSweepDriver::run()
                     std::cerr << "  [point " << pt << "  A=" << va << " B=" << vb
                               << "]  FAILED -- " << why << "\n";
                     converged = false;
+                    failText = why;
                     ++failures;
                 }
             }
@@ -160,6 +166,8 @@ int GridSweepDriver::run()
             {
                 // Honest hole: emit the row with nan responses, never skip.
                 for (std::size_t r = 0; r < responses_.size(); ++r) csv << ",nan";
+                valRow[pt].assign(responses_.size(),
+                                  std::numeric_limits<scalar>::quiet_NaN());
             }
             else
             {
@@ -172,9 +180,13 @@ int GridSweepDriver::run()
                         std::cerr << "  [warning: " << e.what() << "]\n";
                     }
                     csv << "," << v;
+                    valRow[pt].push_back(v);
                 }
+                okRow[pt] = true;
             }
-            csv << "\n";
+            if (converged) csv << ",converged,\n";
+            else csv << ",failed," << sweepFailureReason(failText) << "\n";
+            csv << std::flush;      // a killed run keeps the rows done
         }
     }
 
@@ -186,9 +198,14 @@ int GridSweepDriver::run()
             + reportFile_ + " holds only nan rows");
     std::cout << "\n  Grid sweep complete.  " << (total - static_cast<std::size_t>(failures))
               << "/" << total << " points converged.\n"
-              << "  CSV written to: " << reportFile_ << "\n\n";
+              << "  CSV written to: " << reportFile_ << "\n";
+    printSweepSummary(std::cout, {a_.target, b_.target}, a_.n, b_.n, okRow,
+                      responses_, valRow);
+    std::cout << "\n";
 
-    return (failures == 0) ? 0 : 1;
+    //  Completed grid = a result; failed points are rows of the table.
+    //  (Every point failing throws above.)
+    return 0;
 }
 
 } // namespace Choupo

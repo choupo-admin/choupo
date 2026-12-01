@@ -1,0 +1,20 @@
+# Reference KPIs: the failed-row path of a sweep (C585 S1a).  Status and reason words are exact:
+# 9 converged / 3 failed, the hole 9-11, the refusal's class on the first failed row.
+# kind   name      key         expected        reltol
+csv     sweep_results.csv      0:status  converged  exact
+csv     sweep_results.csv      1:status  converged  exact
+csv     sweep_results.csv      2:status  converged  exact
+csv     sweep_results.csv      3:status  converged  exact
+csv     sweep_results.csv      4:status  converged  exact
+csv     sweep_results.csv      5:status  converged  exact
+csv     sweep_results.csv      6:status  converged  exact
+csv     sweep_results.csv      7:status  converged  exact
+csv     sweep_results.csv      8:status  converged  exact
+csv     sweep_results.csv      9:status  failed  exact
+csv     sweep_results.csv      9:reason  (A)_the_specification_is_physically_infeasible  exact
+csv     sweep_results.csv      10:status  failed  exact
+csv     sweep_results.csv      10:reason  (A)_the_specification_is_physically_infeasible  exact
+csv     sweep_results.csv      11:status  failed  exact
+csv     sweep_results.csv      11:reason  (A)_the_specification_is_physically_infeasible  exact
+csv     sweep_results.csv      0:column01.x_D_LK  0.964192  1e-4
+csv     sweep_results.csv      8:column01.x_D_LK  0.513528  1e-4
