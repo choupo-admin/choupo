@@ -61,6 +61,9 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curation_roots  # noqa: E402  (the second case root: ONE home)
 
+#  What this gate walks, declared for bin/integrate --plan (check_scan_roots).
+SCAN_ROOTS = ("tutorials", "data/curation", "src")
+
 fails = []
 
 

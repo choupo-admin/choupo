@@ -100,7 +100,8 @@ ENTRIES = [
     _e("themeOutputs",
        ["gui/src/theme/mantine.generated.ts", "gui/src/theme/tokens.generated.ts",
         "gui/src/theme/tokens.generated.css", "site/theme.css",
-        "docs/colors.generated.tex"],
+        "docs/colors.generated.tex",
+        "gui/src/theme/contrastFixture.generated.json"],
        [PY, "bin/curate/gen_theme.py"],
        [PY, "bin/curate/gen_theme.py", "--check"], "pre",
        note="C579: one generator from gui/src/theme/tokens.json; also patches "
