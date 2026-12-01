@@ -101,7 +101,7 @@ For a missing property / pair, the student may:
 2. **Fit experimental data** — `fitParameters` (e.g. an NRTL, UNIQUAC or
    Wilson pair from the student's Txy points, plus tie lines for a partially
    miscible pair with `kind T_bubble+LLE`; an Antoine from measured Psat).
-   `kind T_bubble+HE` adds measured heats of mixing (`choupo-thermoml extract-he`)
+   `kind T_bubble+HE` adds measured heats of mixing (`choupo-thermoml extract-he`; binodal and tie lines: `extract-lle`)
    when bubble temperatures alone leave H^E unconstrained, and
    `kind T_bubble+ternaryLLE` fits one pair of a three-component package to measured
    ternary tie lines (iso-activity rows from the full package; witness

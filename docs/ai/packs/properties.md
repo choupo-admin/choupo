@@ -152,6 +152,12 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   When the temperature dependence of an NRTL pair matters (heat duties, H^E), the bubble
   temperatures leave it non-identifiable: add measured heats of mixing with
   `kind T_bubble+HE` (`bin/choupo-thermoml extract-he`; witness `data/curation/pairs/ethanol-water`).
+  Two coexisting liquids measured in an archive article (binodal T, x1, x2; ternary tie lines) are written by
+  `bin/choupo-thermoml extract-lle <article.xml> --into <dir>` (`binaryLLE.binodal`, `ternaryLLE.tieLines`, third
+  mole fraction by difference, DOI and sha256 in `provenance`; the archive is local under `thirdParty/thermoml`,
+  the browser engine does not carry it: ask the student to run the tool or paste the table).
+  A case that uses a grammar newer than the app declares `minEngine <YYMM>;` in `controlDict`; an older engine
+  refuses with "this case needs engine >= YYMM".
   When a ternary two-liquid region matters and one pair was fitted to VLE only, refit that pair to
   measured ternary tie lines with `kind T_bubble+ternaryLLE` (patterns.md; witness
   `tutorials/props/curation/curate15_synthetic_ternary_lle`).
