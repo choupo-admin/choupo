@@ -510,6 +510,20 @@ int PhaseSplitScan::run(const DictPtr& dict,
     if (!csv.is_open())
         throw std::runtime_error("phaseSplitScan: cannot open '" + outFile
                                  + "' for writing");
+    //  THE SAME ROWS AS A PUBLISHED TABLE (C581, dialectic E19): a view names
+    //  `table scan;` of this operation; no CSV is read back as a reference.
+    tables_.clear();
+    PublishedTable tab;
+    tab.name = "scan";
+    tab.description = "one row per grid point of " + variable + ": solved (1/0), the number of phases, the amount of"
+                      " each phase and the mole fractions x_<phase>_<component> (NaN where the phase is absent)";
+    tab.columns.push_back({ variable, variable == "T" ? "K" : "Pa" });
+    tab.columns.push_back({ "solved", "-" });
+    tab.columns.push_back({ "nPhases", "-" });
+    for (const auto& p : phaseNames) tab.columns.push_back({ p, "-" });
+    for (const auto& p : phaseNames)
+        for (std::size_t i = 0; i < n; ++i)
+            if (z[i] > 0.0) tab.columns.push_back({ "x_" + p + "_" + thermo.comp(i).name(), "-" });
     csv << variable << ",solved,nPhases";
     for (const auto& p : phaseNames) csv << "," << p;
     for (const auto& p : phaseNames)
@@ -523,6 +537,7 @@ int PhaseSplitScan::run(const DictPtr& dict,
     {
         csv << pt.var << "," << (pt.solved ? 1 : 0) << ","
             << (pt.solved ? std::to_string(pt.phases.size()) : "nan");
+        std::vector<scalar> row{ pt.var, pt.solved ? 1.0 : 0.0, pt.solved ? static_cast<scalar>(pt.phases.size()) : NAN };
         auto find = [&](const std::string& name) -> const PhaseAmount*
         {
             for (const auto& p : pt.phases) if (p.name == name) return &p;
@@ -533,6 +548,7 @@ int PhaseSplitScan::run(const DictPtr& dict,
             const auto* p = find(name);
             if (!pt.solved) csv << ",nan";
             else            csv << "," << (p ? p->amount : 0.0);
+            row.push_back(!pt.solved ? NAN : (p ? p->amount : 0.0));
         }
         for (const auto& name : phaseNames)
         {
@@ -542,8 +558,10 @@ int PhaseSplitScan::run(const DictPtr& dict,
                 {
                     if (p) csv << "," << p->x[i];
                     else   csv << ",nan";
+                    row.push_back(p ? p->x[i] : NAN);
                 }
         }
+        tab.rows.push_back(std::move(row));
         for (const auto& k : kpiKeys)
         {
             auto it = pt.kpis.find(k);
@@ -559,6 +577,7 @@ int PhaseSplitScan::run(const DictPtr& dict,
         csv << "\n";
     }
     csv.close();
+    if (!tab.rows.empty()) tables_.push_back(std::move(tab));
 
     // ---- the console table -------------------------------------------------
     std::size_t nSolved = 0, nRefused = 0;

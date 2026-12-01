@@ -86,6 +86,7 @@ Description
 #include "core/Types.H"
 
 #include <cstdio>
+#include <functional>
 #include <iosfwd>
 #include <map>
 #include <memory>
@@ -287,6 +288,26 @@ Binodal solveTie(const ThermoPackage& thermo, scalar T, scalar xLo, scalar xHi,
 //  Refuse (by name) a start that splits no measured tie line; announce the
 //  ones it does not.  `residuals` = the first residual vector.
 void requireSplitAtStart(const Rows& r, const sVector& residuals);
+
+//  THE ENGINE FINDS ITS OWN START THAT SPLITS (C581, dialectic E9).  A fit of
+//  a partially miscible pair cannot start from ideal mixing (all zero): no
+//  liquid splits there, the penalty is flat and the search has no gradient.
+//  When EVERY measured tie line is one liquid at the declared start, the
+//  free interaction-energy parameters named by `which` (keys a_*, b_*, A_*;
+//  an alpha is never scanned) are scanned on a grid inside their bounds
+//  (b: at most +/-3000 K, a: +/-10, A: +/-25000 J/mol), and the start that
+//  splits the most tie lines, then with the smallest sum of squares over
+//  them, replaces the declared one.  ANNOUNCED on `os`: a numerical aid,
+//  never a datum -- the fitted values are the result, and they are judged
+//  by the data.  Returns true when `v` was replaced; refuses (the message of
+//  requireSplitAtStart) when no grid point splits or nothing can be scanned.
+//  `residualsAt(v)` gives the residual vector `residuals` is, at parameters v.
+bool startThatSplits(const Rows& r, const sVector& residuals,
+                     const std::vector<std::string>& paths,
+                     const std::vector<std::size_t>& which,
+                     const sVector& lo, const sVector& hi, sVector& v,
+                     const std::function<sVector(const sVector&)>& residualsAt,
+                     std::ostream& os, std::size_t* tried = nullptr);
 
 //  One liquid of the tie lines (C280): the mean and the largest error, absolute
 //  (mole fraction) and relative (to the measured mole fraction).  A measured

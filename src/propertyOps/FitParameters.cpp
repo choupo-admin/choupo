@@ -973,7 +973,7 @@ int FitParameters::run(const DictPtr& dict,
     ThermoPackage thermo = buildThermo(params);
     const auto [iF1, iF2] = pairIdx(thermo);
     scalar chi2 = computeResiduals(thermo, pExp, xExp, tExp, r_curr,
-                                   nullptr, iF1, iF2, wPtr); lle::requireSplitAtStart(lleFit, r_curr);
+                                   nullptr, iF1, iF2, wPtr); { sVector sv, slo, shi; std::vector<std::string> sp; std::vector<std::size_t> sw; for (const auto& q : params) { sw.push_back(sp.size()); sp.push_back(q.path); sv.push_back(q.value); slo.push_back(q.lo); shi.push_back(q.hi); } if (lle::startThatSplits(lleFit, r_curr, sp, sw, slo, shi, sv, [&](const sVector& v) { auto pp = params; for (std::size_t q = 0; q < pp.size(); ++q) pp[q].value = v[q]; ThermoPackage th = buildThermo(pp); sVector rr; computeResiduals(th, pExp, xExp, tExp, rr, nullptr, iF1, iF2, wPtr); return rr; }, std::cout)) { for (std::size_t q = 0; q < params.size(); ++q) params[q].value = sv[q]; thermo = buildThermo(params); chi2 = computeResiduals(thermo, pExp, xExp, tExp, r_curr, nullptr, iF1, iF2, wPtr); } }
 
     auto logIter = [&](int iter)
     {
@@ -3151,6 +3151,7 @@ std::string FitParameters::diagnosticLabel(const std::string& key) const
 //  reviewer reads first; the parity, residuals and parameters come generically.
 std::string FitParameters::defaultViews(const std::string& op) const
 {
+    if (!compositeViews_.empty()) { std::string s = compositeViews_; for (std::size_t q; (q = s.find("@OP@")) != std::string::npos; ) s.replace(q, 4, op); return s; }
     //  THE MEMBRANE FIT ITSELF (C149): every measured quantity of every
     //  dataset against the permeate flux -- the data as markers and the
     //  fitted law at the same points as a line, fit and held-out sets alike

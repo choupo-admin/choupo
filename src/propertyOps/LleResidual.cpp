@@ -696,6 +696,85 @@ void requireSplitAtStart(const Rows& r, const sVector& res)
                      " fit proceeds on the others.\n";
 }
 
+bool startThatSplits(const Rows& r, const sVector& res,
+                     const std::vector<std::string>& paths,
+                     const std::vector<std::size_t>& which,
+                     const sVector& lo, const sVector& hi, sVector& v,
+                     const std::function<sVector(const sVector&)>& residualsAt,
+                     std::ostream& os, std::size_t* tried)
+{
+    if (tried) *tried = 0;
+    if (r.ties.empty()) return false;
+    auto count = [&](const sVector& rr, scalar& sse)
+    {
+        std::size_t n = 0; sse = 0.0;
+        for (std::size_t t = 0; t < r.ties.size(); ++t)
+        {
+            const scalar a = rr[r.first + 2 * t], b = rr[r.first + 2 * t + 1];
+            if (std::fabs(a) >= 9.99e2 || std::fabs(b) >= 9.99e2) continue;
+            ++n; sse += a * a + b * b;
+        }
+        return n;
+    };
+    scalar sse0 = 0.0;
+    if (count(res, sse0) > 0) { requireSplitAtStart(r, res); return false; }
+
+    //  the scannable axes: the energy parameters, each on its own range
+    struct Axis { std::size_t i; scalar a, b; };
+    std::vector<Axis> axes;
+    for (std::size_t i : which)
+    {
+        const std::string key = paths[i].substr(paths[i].rfind('.') + 1);
+        scalar cap = 0.0;
+        if (key.rfind("b_", 0) == 0) cap = 3000.0;
+        else if (key.rfind("a_", 0) == 0) cap = 10.0;
+        else if (key.rfind("A_", 0) == 0) cap = 25000.0;
+        else continue;
+        const scalar a = std::max(lo[i], -cap), b = std::min(hi[i], cap);
+        if (b > a) axes.push_back({i, a, b});
+    }
+    if (axes.empty() || axes.size() > 6) { requireSplitAtStart(r, res); return false; }
+    const std::size_t m = axes.size() <= 2 ? 13 : axes.size() == 3 ? 7 : axes.size() == 4 ? 5 : 3;
+    std::size_t total = 1;
+    for (std::size_t q = 0; q < axes.size(); ++q) total *= m;
+    sVector best; std::size_t bestN = 0; scalar bestSse = 0.0; std::size_t nTried = 0;
+    for (std::size_t g = 0; g < total; ++g)
+    {
+        sVector trial = v;
+        std::size_t rem = g;
+        for (const Axis& ax : axes)
+        {
+            trial[ax.i] = ax.a + (ax.b - ax.a) * static_cast<scalar>(rem % m) / static_cast<scalar>(m - 1);
+            rem /= m;
+        }
+        sVector rr;
+        try { rr = residualsAt(trial); } catch (...) { continue; }
+        ++nTried;
+        scalar sse = 0.0;
+        const std::size_t n = count(rr, sse);
+        if (n > bestN || (n == bestN && n > 0 && sse < bestSse)) { bestN = n; bestSse = sse; best = trial; }
+    }
+    if (tried) *tried = nTried;
+    if (bestN == 0)
+        throw std::runtime_error(std::string(WHO) + ": at the STARTING parameters the model"
+            " predicts ONE liquid at all " + std::to_string(r.ties.size()) + " measured tie"
+            " line(s), and the engine's own start scan (" + std::to_string(nTried) + " starts on"
+            " a grid of the pair's free energy parameters, inside their bounds) found none that"
+            " splits.  Widen the bounds of the pair's b (or a) parameters, or check that the"
+            " package declares two `liquidPhases` and that the dataset names this pair.");
+    os << "\n  START SCAN (an ANNOUNCED numerical aid, never a datum): the declared start leaves ONE"
+          " liquid at all " << r.ties.size() << " measured tie line(s); a flat penalty gives the"
+          " search no gradient.\n    " << nTried << " starts tried on a grid of";
+    for (const Axis& ax : axes) os << " " << paths[ax.i].substr(paths[ax.i].rfind('.') + 1) << " [" << ax.a << ", " << ax.b << "]";
+    os << "; the fit starts from\n";
+    for (const Axis& ax : axes)
+        os << "      " << paths[ax.i] << " = " << best[ax.i] << "   (declared " << v[ax.i] << ")\n";
+    os << "    which splits " << bestN << " of " << r.ties.size() << " tie line(s).  The fitted values are"
+          " the result; this start only lets the search begin.\n";
+    v = best;
+    return true;
+}
+
 namespace {
 void addBranch(Branch& b, scalar dx, scalar meas)
 {

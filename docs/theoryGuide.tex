@@ -12215,6 +12215,49 @@ gate arm (f) of \code{check\_lle\_residual}); no laboratory value is involved.  
 (\code{pairs\_c283.py}, \code{check\_regressed\_pairs.py}) re-derive ONE pair record from one \code{fit\_nrtl} operation and
 do not re-derive a composite fit.
 
+\paragraph{The start of a liquid--liquid fit: the engine finds one that splits.}\label{sec:fit-lle-start}  A measured tie
+line the model leaves as ONE liquid has no residual to give; its two rows take the penalty $10^{3}$, which is flat in the
+parameters.  At ideal mixing ($\tau_{ij}=\tau_{ji}=0$, $\gamma_i=1$) no liquid splits, so a fit of a partially miscible
+pair started from zero has every tie line penalised, a zero Jacobian, and a search that cannot move.  The fit used to
+refuse such a start by name.  It now looks for its own (\code{lle::startThatSplits}, called by \code{kind T\_bubble+LLE}
+and by every fitted \code{LLE} block of a composite): when ALL the measured tie lines are one liquid at the declared start,
+the free energy parameters of the pair (keys \code{a\_*}, \code{b\_*}, \code{A\_*}; a non-randomness $\alpha$ is never
+scanned) are placed on a regular grid inside their declared bounds, clipped to $|b|\le 3000$\,K, $|a|\le 10$,
+$|A|\le 25\,000$\,J/mol (13 points per axis for one or two parameters, 7 for three, 5 for four, 3 for five or six), the
+tie-line rows are evaluated at each grid point with the same flash, and the point that splits the MOST tie lines, and among
+those has the smallest $\sum r^2$ over the split rows, becomes the start.  For NRTL with $a=0$ this is a scan of
+$\tau_{ij}=b_{ij}/T$ over about $\pm 10$ at 300\,K; a split needs $\tau$ of order 2 or more on at least one side, which the
+grid contains.  The run ANNOUNCES it (\code{START SCAN}: the number of starts tried, the start taken beside the declared
+one, the tie lines it splits) and publishes \code{start\_scan.block} and \code{start\_scan.tried}.  The start is a
+numerical aid and not a datum: the least squares that follows decides the values, and the data judge them.  Validity: a
+grid can miss a narrow split region; when no grid point splits, the fit refuses and says to widen the bounds or to check
+that the package declares two \code{liquidPhases}.  A start that already splits at least one tie line is left as declared.
+Source: Choupo's own procedure.
+
+\paragraph{A fit shows itself: points, curve, residuals, verdict.}\label{sec:fit-shows-itself}  A composite fit publishes
+what a reader needs to judge it, and the application draws it with no \code{views} declaration.  Per block $b$: for
+\code{T\_bubble}, table \code{bubble<b>} (the measured $x$, $P$, $T$, the model's $T$ and their difference) and, when the
+block is isobaric, \code{bubbleCurve<b>}, the bubble and dew lines of the fitted model at 51 compositions; for \code{LLE},
+\code{binodal<b>} (each measured tie line beside the model's, from the same flash as the residual) and
+\code{binodalCurve<b>}, the two branches at 31 temperatures across the measured range; for \code{tieLine},
+\code{tieLines<b>} (the measured layers, the layers of the model's own flash of each measured midpoint, in mole
+fractions, and the partition ratio $D=x_d^{\mathrm{II}}/x_d^{\mathrm I}$ measured and calculated) with \code{tieMeasured<b>}
+and \code{tieModel<b>}, the same tie lines as segments; for \code{HE} and \code{ternaryLLE} the tables of the single kinds.
+Table \code{residuals} holds every row as $r=(\text{model}-\text{measured})/\sigma$ with the block's declared $\sigma$, so
+all blocks read on one dimensionless axis ($|r|\lesssim 2$ is the scatter the declared uncertainty allows), and
+\code{blocks} the statistics per block.  \code{judgeOnly true;} is read on every block kind: the block is evaluated with
+the fitted parameters and enters neither $\chi^2$ nor the degrees of freedom.  The op-level
+\code{acceptance \{ maxAAD <x> percent; maxLLE <x>; maxLnD <x>; maxHE <J/mol>; maxLnA <x>; origin "..."; \}} is judged
+block by block on the block's mean absolute deviation: $100\,\overline{|\Delta T|/T}$ for \code{T\_bubble}; the mole
+fraction rows for \code{LLE} and \code{tieLine} (\code{maxLLE}), with $\overline{|\Delta\ln D|}$ against \code{maxLnD} and
+a tie line the model does not split counted as a miss; J/mol for \code{HE}; $\ln a$ for \code{ternaryLLE}.  The verdict is
+\code{validated} or \code{notValidated} when a judged block carries a band, \code{fitConsistent} or
+\code{notFitConsistent} when only fitted blocks do (in-sample: no validation is claimed), \code{noCriterion} without an
+\code{acceptance} block; \code{output \{ proposal <file>|auto; \}} writes the freed pairs with it.  When the normal matrix
+cannot be inverted the run says which parameter no fitted row moves with, or which two directions coincide, and reports no
+standard error.  A band answers a declared question; whether the fit is reasonable for its use is the reader's decision,
+taken on the figures.  Witness: \code{tutorials/props/curation/curate16\_synthetic\_composite\_fit}.
+
 \paragraph{The flashed tie line as a regression residual.}\label{sec:fit-tieline-residual}  The \code{ternaryLLE} rows of
 \S\ref{sec:fit-ternary-lle-residual} are evaluated AT the measured compositions: they vanish when the model's tie line passes
 through the data, but they do not say where the model's OWN tie line lies when it does not, nor whether the two liquids it

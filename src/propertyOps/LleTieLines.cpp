@@ -80,6 +80,23 @@ int LleTieLines::run(const DictPtr& dict,
         << ",wE_" << sName << ",wE_" << cName << ",wE_" << eName << "\n";
     csv << std::scientific << std::setprecision(8);
 
+    //  THE SAME TIE LINES AS A PUBLISHED TABLE (C581, dialectic E19-E20): a
+    //  view names it, with no CSV read back as a reference; it carries the
+    //  MOLE fractions beside the mass fractions and the partition ratio of
+    //  the solute, D = (extract)/(raffinate), on both bases.
+    tables_.clear();
+    PublishedTable tab;
+    tab.name = "tieLines";
+    tab.description = "one row per feed that split: mass fractions (w) and mole fractions (x) of solute " + sName
+                    + ", carrier " + cName + " and extractant " + eName + " in the raffinate (R, the carrier-rich liquid)"
+                      " and the extract (E), and the partition ratio of the solute D = E/R on each basis";
+    tab.columns = { {"w_feed_solute", "-"},
+                    {"wR_solute", "-"}, {"wR_carrier", "-"}, {"wR_extractant", "-"},
+                    {"wE_solute", "-"}, {"wE_carrier", "-"}, {"wE_extractant", "-"},
+                    {"xR_solute", "-"}, {"xR_carrier", "-"}, {"xR_extractant", "-"},
+                    {"xE_solute", "-"}, {"xE_carrier", "-"}, {"xE_extractant", "-"},
+                    {"D_mass", "-"}, {"D_mole", "-"} };
+
     FlashOptions opts;
     opts.phaseSet  = PhaseSet::LL;
     opts.verbosity = 0;
@@ -127,10 +144,18 @@ int LleTieLines::run(const DictPtr& dict,
         const scalar* E = aIsRaff ? wB : wA;
         csv << R[0] << "," << R[1] << "," << R[2] << ","
             << E[0] << "," << E[1] << "," << E[2] << "\n";
+        {
+            const sVector& xR = aIsRaff ? sol.x : sol.y;
+            const sVector& xE = aIsRaff ? sol.y : sol.x;
+            tab.rows.push_back({ w, R[0], R[1], R[2], E[0], E[1], E[2],
+                                 xR[idx[0]], xR[idx[1]], xR[idx[2]], xE[idx[0]], xE[idx[1]], xE[idx[2]],
+                                 E[0] / R[0], xE[idx[0]] / xR[idx[0]] });
+        }
         ++nSplit;
         if (R[0] > wPlait) wPlait = R[0];
     }
     csv.close();
+    if (!tab.rows.empty()) tables_.push_back(std::move(tab));
 
     if (verbosity >= 2)
         std::cout << "\n=========================  lleTieLines  ============================\n"

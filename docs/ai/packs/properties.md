@@ -68,7 +68,8 @@ in the file: the operation declares it.
 binaryParameters { A-B { i A; j B; a_ij 0; b_ij 0; a_ji 0; b_ji 0; alpha 0.30; } } }
 standardState pureLiquid; } vapour { fugacityModel idealGas; } }`), exactly as in
 curate04. Starting values: ZERO (ideal mixing) or a stated placeholder, never a
-guessed "typical" value. (A flash run on a typed guess prints `[unreviewed] pair`:
+guessed "typical" value. For a pair with TWO LIQUIDS still write zero: the
+engine scans for a start that splits and announces it (`START SCAN`), an aid, not a datum. (A flash run on a typed guess prints `[unreviewed] pair`:
 the engine announces every pair no one reviewed.)
 
 `system/propsDict`, skeleton:
@@ -102,7 +103,16 @@ operations
   temperatures over a modest range identify. Freeing four makes the engine say
   `NOT individually identifiable`: read that line to the student.
 * The `acceptance` band is chosen BEFORE running, with its reason; do not tune it
-  after the verdict. Ask the student, or state your rule.
+  after the verdict. Ask the student, or state your rule. Bands: `maxAAD <x> percent;`
+  (bubble points), `maxLLE <mole fraction>;` (tie lines); composite: also `maxLnD`, `maxHE`.
+
+ONE CASE IS A NOTEBOOK: several operations in one `operations ( ... )` over ONE copy of
+the datasets; never one case per fit. A FIT SHOWS ITSELF: after Run, with no `views`
+declared, the app draws the measured points and the fitted curve per dataset (T-x-y,
+binodal, tie lines and partition D), the residuals and the verdict. Show them and ASK
+the student whether the fit is reasonable for its use: that decision is theirs, not
+yours. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
+section 4.
 
 RESULT: the run prints the fitted values and a VERDICT; the fitted pair is written as a
 `proposal` record, at the path named in `proposal` inside the case (`proposal auto;`
