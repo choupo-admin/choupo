@@ -2289,6 +2289,8 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     }
     kpis_["B"]          = B;
     kpis_["T_top"]      = T[0];
+    //  The DECLARED condenser kind, published for the sizer (C589 S1): present (1) only for `partial`.
+    if (condenser == CondenserType::partial) kpis_["condenserPartial"] = 1.0;
     kpis_["T_bottom"]   = T[N-1];
     kpis_["V_rect"]     = Vl;       // vapour flow in rectifying section
     kpis_["L_rect"]     = Ll;
@@ -7256,6 +7258,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         kpis_["retryHistoryStartsAt"] = static_cast<scalar>(retryHistoryMark);
     kpis_["B"]          = Bf;
     kpis_["T_top"]      = T[0];
+    //  The DECLARED condenser kind, published for the sizer (C589 S1): present (1) only for `partial`.
+    if (condenser == CondenserType::partial) kpis_["condenserPartial"] = 1.0;
     kpis_["T_bottom"]   = T[N-1];
     publishKeyKpis(kpis_, thermo, operDict, dict->name(), xD, x[N-1], Keq);
     kpis_["iterations"] = static_cast<scalar>(res.iterations);
@@ -7774,11 +7778,19 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
     //  A package that cannot supply a liquid density publishes NOTHING here
     //  and the drum sizer refuses by name; the pass itself does not fail,
     //  because the diameters above are a complete answer without it.
-    if (!V.empty() && V[0] > 0.0)
+    //  UNDER A PARTIAL CONDENSER (C589 S1) V[0] is the distillate VAPOUR, not
+    //  what condenses: the drum holds the condensed liquid, the reflux L[0]
+    //  at x[0].  The total condenser is unchanged.
+    const bool partialDrum =
+        (readCondenserType(operDict, unitName, 0) == CondenserType::partial);
+    const scalar Fcond = partialDrum ? (L.empty() ? 0.0 : L[0])
+                                     : (V.empty() ? 0.0 : V[0]);
+    const sVector& zcond = partialDrum ? x[0] : y[0];
+    if (!V.empty() && Fcond > 0.0)
     {
         const std::size_t nc = thermo.n();
         scalar MW_V = 0.0;
-        for (std::size_t i = 0; i < nc; ++i) MW_V += y[0][i] * thermo.comp(i).MW();
+        for (std::size_t i = 0; i < nc; ++i) MW_V += zcond[i] * thermo.comp(i).MW();
         try
         {
             //  THE SAME DOOR AS THE TRAYS' LIQUID (C79): a condensate that
@@ -7786,12 +7798,12 @@ void DistillationColumn::hydraulicsPass(const DictPtr&              operDict,
             //  over the rest, renormalised, and what was left out joins the
             //  announcement below.  Its MASS is counted whole.
             const TrayHydraulics::LiquidDensity lq =
-                TrayHydraulics::liquidDensity(thermo, T[0], P, y[0]);
+                TrayHydraulics::liquidDensity(thermo, T[0], P, zcond);
             const scalar rho = lq.rho;                                  // kg/m3
             if (rho > 0.0 && std::isfinite(rho))
             {
                 //  V is kmol/s and MW kg/kmol, so the product is kg/s.
-                kpis_["Q_condensate_m3_s"] = V[0] * MW_V / rho;
+                kpis_["Q_condensate_m3_s"] = Fcond * MW_V / rho;
                 TrayHydraulics::noteDropped(lq, dropped, droppedMax);
             }
         }

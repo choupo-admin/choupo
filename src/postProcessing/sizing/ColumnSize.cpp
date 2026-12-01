@@ -134,6 +134,38 @@ ShellTubeHX::PhaseChangeProcess columnProcessSide(const std::string& unitName,
         p.label = "the overhead vapour";
         p.T_in  = tIt->second;
         p.T_out = s.T;
+        //  A PARTIAL CONDENSER (C589 S1): stage 1 IS the condenser and the
+        //  distillate leaves it as a saturated VAPOUR at T_1 (= T_top), so
+        //  T_in = T_out = T_top would size an isothermal exchanger.  What
+        //  enters is the vapour rising from stage 2, at stage 2's
+        //  temperature (profile row 2); what leaves is the distillate vapour
+        //  plus the reflux, both at T_1 (the stream's T).
+        bool partial = false;
+        if (k.count("condenserPartial"))   // the DECLARED kind, published by the column
+        {
+            auto pIt = result.profiles.find(unitName);
+            if (pIt != result.profiles.end())
+            {
+                auto tc = pIt->second.columns.find("T");
+                if (tc != pIt->second.columns.end() && tc->second.size() >= 2
+                    && tc->second[1] > p.T_out)
+                {
+                    p.T_in = tc->second[1];
+                    partial = true;
+                }
+            }
+        }
+        if (partial)
+        {
+            std::snprintf(b, sizeof(b), "PARTIAL condenser (stage 1): T_in is"
+                " the vapour rising from stage 2 (%.2f K, profile row 2),"
+                " T_out the distillate vapour's and reflux's T_1 (%.2f K),"
+                " P and composition the distillate's ('%s')",
+                static_cast<double>(p.T_in), static_cast<double>(p.T_out),
+                sName.c_str());
+            p.source = b;
+            return p;
+        }
         std::snprintf(b, sizeof(b), "T_in is the column's T_top KPI (%.2f K,"
             " the top tray: the overhead's dew point), T_out its distillate"
             " stream '%s' (%.2f K, its bubble point), P and composition the"
