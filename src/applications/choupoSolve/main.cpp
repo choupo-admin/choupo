@@ -855,11 +855,17 @@ try
     const bool sweepReadsViews = outerDict && postDict
         && outerDict->lookupWordOrDefault("type", "") == "sweep"
         && !postDict->found("calibration") && !postDict->found("ternary");
+    //  Q1 (proof2): an `optimization` driver ends on ONE representative pass
+    //  (the replay at the optimum), so the views are drawn on THAT pass, once,
+    //  announced (below, after the driver).  Any other outer driver refuses.
+    const bool optimiserReadsViews = outerDict && postDict
+        && outerDict->lookupWordOrDefault("type", "") == "optimization"
+        && !postDict->found("calibration") && !postDict->found("ternary");
     if (postDict && !sweepReadsViews
         && (postDict->found("views") || postDict->found("references")
                      || postDict->found("calibration") || postDict->found("ternary")))
     {
-        if (fs::exists("system/outerDict"))
+        if (fs::exists("system/outerDict") && !optimiserReadsViews)
             throw std::runtime_error("system/postDict declares `views`, and the case"
                 " runs under an outerDict: a view draws ONE solved pass, an outer"
                 " driver makes many.  Declare the views in a case without an outerDict.");
@@ -1506,6 +1512,13 @@ try
         if (driver->hasFinalResult())
         {
             SimulationResult& r = representative;  r = driver->finalResult();
+            if (viewReader && optimiserReadsViews)
+            {
+                std::cout << "[views] drawn once, on the optimiser's final"
+                             " (optimal) pass -- not on each evaluation\n";
+                auto runPubs = views::publicationsOfRun(r);
+                r.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
+            }
             applyLayout(r);
             if (r.layout.present() && driver->emitsRepresentativeJson())
                 std::cout << "[layout] checked on the representative pass; the"

@@ -356,7 +356,32 @@ int SweepDriver::run()
         }
         catch (const std::exception& e)
         {
-            std::cerr << "[sweep] the figures were not drawn: " << e.what() << "\n";
+            //  Q1 (proof2): a `views` entry that names a unit operation draws ONE
+            //  solved pass, which a sweep does not have.  Said once; the sweep's
+            //  own default figures are drawn instead and the block is no longer
+            //  reported as unread (the same declaration drives the optimiser,
+            //  which draws it on its optimal pass).
+            std::cout << "[sweep] the case's `views` were NOT drawn (" << e.what()
+                      << ").  A view that names a unit operation draws one pass; a"
+                         " sweep draws `op sweep; table points;` views.  Its own"
+                         " default figures are drawn instead.\n";
+            if (postDict_)
+            {
+                postDict_->noteForeignBlock("views");
+                postDict_->noteForeignBlock("references");
+            }
+            try
+            {
+                views::clearStale();
+                auto empty = Dictionary::fromString("views ( );", "sweep views");
+                views::Reader rd2(empty, std::vector<std::string>{"sweep"}, "postDict");
+                representative.postProcessingBlock = rd2.evaluate(
+                    {sweepPublication(responses_, grid_, okRow, valRow, targetPath_, true)}, 1);
+            }
+            catch (const std::exception& e2)
+            {
+                std::cerr << "[sweep] the figures were not drawn: " << e2.what() << "\n";
+            }
         }
     }
 

@@ -252,7 +252,28 @@ int GridSweepDriver::run()
         }
         catch (const std::exception& e)
         {
-            std::cerr << "[gridSweep] the figures were not drawn: " << e.what() << "\n";
+            std::cout << "[gridSweep] the case's `views` were NOT drawn (" << e.what()
+                      << ").  A view that names a unit operation draws one pass; a"
+                         " sweep draws `op sweep; table points;` views.  Its own"
+                         " default figures are drawn instead.\n";
+            if (postDict_)
+            {
+                postDict_->noteForeignBlock("views");
+                postDict_->noteForeignBlock("references");
+            }
+            try
+            {
+                views::clearStale();
+                auto empty = Dictionary::fromString("views ( );", "sweep views");
+                views::Reader rd2(empty, std::vector<std::string>{"sweep"}, "postDict");
+                representative.postProcessingBlock = rd2.evaluate(
+                    {gridSweepPublication(responses_, a_.vals, b_.vals, okRow, valRow,
+                                          a_.target, b_.target, true)}, 1);
+            }
+            catch (const std::exception& e2)
+            {
+                std::cerr << "[gridSweep] the figures were not drawn: " << e2.what() << "\n";
+            }
         }
         emitResultJson(std::cout, representative);
     }

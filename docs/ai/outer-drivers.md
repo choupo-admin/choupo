@@ -309,6 +309,17 @@ what was read and every deviation).  Same `variables`, `objective` and
   `docs/audits/2026-11-24-optimizer-comparison.md`); choose it for what `sqp` cannot take.
 * Witness: `tutorials/steady/optimisation/optim07_mads_mixed_column` (stages integer +
   reflux continuous + purity constraint, one run, against `optim06`'s enumeration).
+* A COMPLETE `system/outerDict` (integer feed stage + continuous reflux + one constraint), run and read:
+  ```
+  type    optimization;
+  method  mads;
+  variables ( { path units[0].operation.feedStage;   integer true; min 5; max 12; initial 8; }
+              { path units[0].operation.refluxRatio; min 1.2; max 4.0; initial 2.0; } );
+  objective   { kind kpi; path column01.Q_reboiler_kW; sense minimise; }
+  constraints ( { kpi column01.x_D_LK; atLeast 0.98; } );
+  options { maxEvaluations 300; tolX 1e-3; seed 0; }
+  ```
+  A `views` block in `system/postDict` is welcome under `optimization`: the views are drawn ONCE, on the final (optimal) pass, announced `[views] drawn once ...`.  Under a `sweep` only views of `op sweep; table points;` are drawn; a view naming a unit operation is announced once and the sweep's default figures are drawn instead.
 
 ### `method bayesian;` (C499) — an expensive simulation, few runs
 

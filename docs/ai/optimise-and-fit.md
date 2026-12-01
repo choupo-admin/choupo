@@ -36,12 +36,25 @@ The order, one stop after each (the user reads and decides):
    (`validating-against-data.md` sections 3 and 5: the error as a function of
    something).  Fit only what the data identify (section 2 below), never a
    free parameter to make the table match.  Say what remains uncalibrated.
+2b. **Count the degrees of freedom before any driver.**  Each fixed spec removes
+   a knob: with `distillateRate` fixed and a purity constraint, the reflux is
+   PINNED by the purity and the "optimum" is the base point, whatever the driver
+   reports.  Free the spec the engineer may really move (the distillate rate, or
+   replace it by a purity spec so the rate becomes an answer) and tell the engineer
+   which spec you freed and why.
+   A duty-based objective (reboiler or condenser duty, steam cost) needs an
+   energy-rigorous column, `model fullMESH;`: CMO closes its duty by construction
+   (constant molar overflow), and the run prints the gap (energy closure NOT
+   VERIFIED, own-envelope reboiler duty differing from the CMO one, 14 % on
+   benzene/toluene); an optimum of a CMO duty is an optimum of an assumption.
 3. **Sensitivity first** (`drivers` pack, `sweep`): which knob moves the
    objective, over what range, and where the model fails (a failed point is a
    finding).  A knob the objective does not depend on is dropped.
 4. **Then the driver** (`drivers` pack): `designSpec` when a target must be met
    exactly (as many knobs as targets); `optimization` for a best value, with
-   `method sqp;` as soon as a constraint exists (it prints the shadow price of
+   `method sqp;` as soon as a constraint exists and ALL variables are continuous (an INTEGER knob
+   such as a feed stage or the stage count: `method mads;` with `integer true;`, snippet in
+   `outer-drivers.md`; sqp would float it) (it prints the shadow price of
    each active constraint: report them, they are the answer to "what does the
    limit cost?"); `paretoSweep` when two objectives pull apart.  Without a
    constraint a minimum usually sits on a bound: that is a missing constraint.
