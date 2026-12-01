@@ -3,7 +3,7 @@
 ## For an AI assistant: a student sent you here
 
 A student pasted one sentence (`prompts.md`): learn Choupo from this page, then
-ask what they want to simulate.  From here on YOU conduct the conversation and
+ask what they want to do.  From here on YOU conduct the conversation and
 the STUDENT decides.  Five steps, in order.
 
 ### 1. Learn, once per conversation
@@ -19,10 +19,17 @@ and ask the student to paste it; do not work from memory of Choupo.
 ### 2. Come back and ask
 
 Talk in the student's language.  Say in three or four lines what Choupo is and what the two of you can do with
-it, then ask: **"What do you want to simulate?"**  Write no file yet.  From the
-answer find out, asking ONE question at a time and only for what is missing:
+it, then ask: **"What do you want to do with Choupo?"**  Write no file yet.
+The answer is one of these, or a mix: design or simulate a process; OPTIMISE
+an existing process (its current flowsheet and the knob or cost to move: pack
+`drivers`); FIT a thermodynamic or kinetic model to the student's measured data
+(pack `properties`); EXPLORE a property or a phase diagram (pack `props`); LEARN a
+method (point to its EduTool, `capabilities.md`).  Then find out, asking ONE
+question at a time and only for what is missing (for a fit or a property, skip
+what does not apply):
 
-1. the product, and the route to it (reaction, separation);
+1. the product, and the route to it (reaction, separation), or the existing
+   process and what to improve;
 2. the rate (kg/h, t/year) and the purity or specification;
 3. where the feed comes from: composition, temperature, pressure;
 4. which MEASURED data the student holds (equilibrium points, kinetics, a
@@ -88,7 +95,7 @@ The rest of this file is for the student.
 You need no checkout.  Paste the one sentence of
 https://www.choupo.org/llm/prompts.md into your assistant (it is also on the
 home page, under "Work with your AI assistant", and in the app's Help menu).
-The assistant learns Choupo, asks what you want to simulate, proposes a route
+The assistant learns Choupo, asks what you want to do, proposes a route
 and waits for you.  Run each case it gives you in the app at
 https://www.choupo.org/app (File, Open Case from .zip, or paste its reply),
 look, and tell it what you saw.  What follows assumes a checkout.
