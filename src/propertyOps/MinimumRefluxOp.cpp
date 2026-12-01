@@ -172,6 +172,7 @@ int MinimumRefluxOp::run(const DictPtr& dict, const ThermoPackage& globalThermo,
     int notEnded = 0;
     for (const auto& row : res.scan) if (!row.ended) ++notEnded;
     diag_["marchesNotEnded"] = static_cast<scalar>(notEnded);
+    diag_["stalledRefluxes"] = static_cast<scalar>(res.nStalled);
     if (res.found)
     {
         diag_["r_min"]    = res.rMin;
@@ -253,11 +254,12 @@ int MinimumRefluxOp::run(const DictPtr& dict, const ThermoPackage& globalThermo,
         t.description = "one row per reflux ratio of the scan: tau = r/(r+1), r, whether the two profiles "
                         "intersect (1) or not (0), the smallest distance between them in mole fraction, the "
                         "points marched in both sections, and whether both marches ended at a pinch (1)";
-        t.columns = { {"tau", "-"}, {"r", "-"}, {"feasible", "-"}, {"distance", "-"}, {"stages", "-"}, {"ended", "-"} };
+        t.columns = { {"tau", "-"}, {"r", "-"}, {"feasible", "-"}, {"distance", "-"}, {"stages", "-"}, {"ended", "-"}, {"stalled", "-"} };
         for (const auto& row : res.scan)
             t.rows.push_back({ row.tau, row.r, row.feasible ? 1.0 : 0.0,
                                std::isfinite(row.distance) ? row.distance : -1.0,
-                               static_cast<scalar>(row.stages), row.ended ? 1.0 : 0.0 });
+                               static_cast<scalar>(row.stages), row.ended ? 1.0 : 0.0,
+                               row.stalled ? 1.0 : 0.0 });
         tables_.push_back(std::move(t));
     }
     const std::string stageDoc = ": stage 0 is the product (reboiler liquid / reflux), then one row per "
@@ -395,7 +397,15 @@ int MinimumRefluxOp::run(const DictPtr& dict, const ThermoPackage& globalThermo,
             std::cout << "  NOTE: at " << notEnded << " reflux ratio(s) of the scan a march did not end at a\n"
                       << "  pinch within maxStages = " << opt.maxStages << " (or its equilibrium solve stopped):\n"
                       << "  a crossing beyond the marched stages is not seen (table `scan`, column `ended`).\n";
-        if (!res.found)
+        if (res.nStalled > 0)
+            std::cout << "  STALLED: " << res.nStalled << " reflux ratio(s) of the scan have NO verdict (first: "
+                      << res.stalledReason << ");\n"
+                      << "  they are counted neither feasible nor infeasible (table `scan`, column `stalled`).\n";
+        if (!res.found && res.nStalled > 0)
+            std::cout << "  VERDICT: STALLED, NOT INFEASIBLE.  No reflux of the scan was certified feasible,\n"
+                      << "  and the verdict at " << res.nStalled << " of them is unknown (" << res.stalledReason << ").\n"
+                      << "  Raise maxStages or change the equilibrium route before reading this as a finding.\n";
+        else if (!res.found)
             std::cout << "  VERDICT: INFEASIBLE AT EVERY REFLUX OF THE SCAN.  The two profiles never\n"
                       << "  intersect: no column makes this product pair from this feed, however\n"
                       << "  tall.  This is a finding about the PRODUCTS (a distillation boundary,\n"
@@ -419,6 +429,9 @@ int MinimumRefluxOp::run(const DictPtr& dict, const ThermoPackage& globalThermo,
                 std::cout << "  binary closed form (4.59 at the feed pinch) = " << closed
                           << "   difference = " << std::scientific << std::setprecision(2)
                           << res.rMin - closed << std::fixed << std::setprecision(5) << "\n";
+            if (res.bracketStalled)
+                std::cout << "  NOTE: the bracket of r_min touched a stalled reflux (no verdict): r_min is an UPPER\n"
+                          << "  bound within the bisection tolerance, not a certified lower edge.\n";
             if (res.windows > 1)
                 std::cout << "  NOTE: " << res.windows << " feasible windows on the scan; r_min is the lower edge of the\n"
                           << "  LOWEST one, and feasibility is lost and regained above it (table `scan`).\n";

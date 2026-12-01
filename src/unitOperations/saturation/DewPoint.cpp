@@ -157,6 +157,20 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
     scalar Tdew = T0;
     int    outerIt = 0;
 
+    //  ACCELERATION OF THE OUTER LOOP (announced in `out.note`).  The
+    //  successive substitution x <- y/K converges LINEARLY, at the rate of the
+    //  dominant eigenvalue of the map; where the liquid is strongly non-ideal
+    //  that rate is near one (acetone + water on UNIFAC, y_acetone = 0.8,
+    //  1 atm: lambda = 0.82, |dx| 3e-4 after the 30-pass budget, so the dew
+    //  point of a perfectly ordinary vapour was reported "not converged").
+    //  The dominant-eigenvalue step (Crowe & Nishio 1975; Michelsen &
+    //  Mollerup 2007, section 12.2) extrapolates the geometric tail when two
+    //  successive corrections are parallel.  It never replaces the
+    //  convergence test: the loop ends only on |dx| < compTol.
+    sVector dPrev;
+    int     sinceAccel = 0;
+    int     nAccel     = 0;
+
     for (outerIt = 0; outerIt < maxOuter; ++outerIt)
     {
         auto f = [&](scalar T)
@@ -207,9 +221,48 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
         }
         out.compDelta = std::sqrt(dsum);
         if (onOuter) onOuter(outerIt, Tdew, out.compDelta);
+        sVector dCur(n);
+        for (std::size_t i = 0; i < n; ++i) dCur[i] = xNew[i] - x[i];
         x = xNew;
         if (out.compDelta < compTol) break;
+        if (!isIdeal && !dPrev.empty() && ++sinceAccel >= 3)
+        {
+            scalar dd = 0.0, dp = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                dd += dCur[i] * dPrev[i];
+                dp += dPrev[i] * dPrev[i];
+            }
+            const scalar lam = (dp > 0.0) ? dd / dp : 0.0;
+            if (lam > 0.3 && lam < 0.97)
+            {
+                sVector xa(n);
+                scalar  sum = 0.0;
+                bool    ok  = true;
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    xa[i] = x[i] + dCur[i] * lam / (1.0 - lam);
+                    if (y[i] == 0.0) xa[i] = 0.0;
+                    else if (!(xa[i] > 0.0)) ok = false;
+                    sum += xa[i];
+                }
+                if (ok && sum > 0.0)
+                {
+                    for (auto& v : xa) v /= sum;
+                    x = xa;
+                    ++nAccel;
+                    sinceAccel = 0;
+                    dPrev.clear();
+                    continue;
+                }
+            }
+        }
+        dPrev = dCur;
     }
+    if (nAccel > 0)
+        out.note = "outer loop on the liquid composition accelerated by the"
+                   " dominant-eigenvalue step " + std::to_string(nAccel)
+                   + " time(s) (linear rate near 1)";
     out.T = Tdew;
     out.x = x;
     out.outerIterations = outerIt + 1;
@@ -347,6 +400,8 @@ int DewPoint::solve(const DictPtr& dict,
                      " point and is reported as NOT converged.\n";
     if (!converged && !res.note.empty())
         std::cout << "  [dewT] NOT converged: " << res.note << ".\n";
+    else if (converged && !res.note.empty())
+        std::cout << "  [dewT] " << res.note << ".\n";
     std::cout << "\n=========================  Dew-T Result  ===========================\n"
               << "  T_dew:         " << std::fixed << std::setprecision(4) << Tdew
               << "  K  ( " << (Tdew - 273.15) << " °C )\n"
