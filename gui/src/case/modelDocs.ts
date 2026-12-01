@@ -293,7 +293,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
   enrtlMultiSalt: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },     // Song & Chen 2009 multicomponent
   gibbsMap: { pdf: "theoryGuide.pdf", dest: "sec:gibbs-maps" },                  // equilibrium maps (forum 2026-07-02)
-  fitParameters:     { pdf: "theoryGuide.pdf", dest: "ch:lm" },            // Levenberg-Marquardt
+  fitParameters:     { pdf: "theoryGuide.pdf", dest: "sec:fit-shows-itself" },  // points, curve, residuals, verdict (C581); the search is ch:lm
   vaporPressureFit:  { pdf: "theoryGuide.pdf", dest: "ch:lm" },
   heatCapacityFit:   { pdf: "theoryGuide.pdf", dest: "ch:lm" },
   kinetics1D:        { pdf: "theoryGuide.pdf", dest: "ch:lm" },
