@@ -13,6 +13,10 @@ Choupo uses separate licences for different kinds of material:
   the guides/manuals: `GPL-3.0-or-later`.
 - Curated data under `data/`: licensed per component, with provenance and
   licence notes in the relevant data files/folders.
+- The Inter typeface self-hosted by the website (`site/fonts/*.woff2`):
+  `OFL-1.1`, Copyright 2016 The Inter Project Authors; see
+  [`OFL-1.1.txt`](OFL-1.1.txt) and the annotation in
+  [`../REUSE.toml`](../REUSE.toml).
 - Choupo name, logos, wordmarks, and brand assets: not licensed by GPL or
   CC BY-SA; see [`../TRADEMARKS.md`](../TRADEMARKS.md).
 
