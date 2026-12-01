@@ -25,7 +25,7 @@ kpi     column25               nSideDraws       0                1e-4
 kpi     column25               nStages          15               1e-4
 kpi     column25               splitBetaMax     0.921365194899   1e-4
 kpi     column25               splitBetaMin     0.513461432304   1e-4
-kpi     column25               splitIsoActivityMax 1.02612252029e-10 abs:1e-9
+kpi     column25               splitIsoActivityMax 1.02612252029e-10 abs:1e-10
 kpi     column25               splitLeverMax    0                1e-4
 kpi     column25               stagesTwoLiquids 12               1e-4
 kpi     column25               stagesUnstable   0                1e-4
