@@ -3,9 +3,28 @@
 # below pin four interior points -- both phase boundaries crossed and two
 # genuinely two-phase cells -- through the `csv` kind (2026-08-22).
 # kind   name      key         expected        reltol
-csv     gridsweep_TP.csv       8:flashDrum.V_over_F  0.235178  1e-4
-csv     gridsweep_TP.csv       23:flashDrum.V_over_F 0.303984  1e-4
-csv     gridsweep_TP.csv       38:flashDrum.V_over_F 0.641142  1e-4
-csv     gridsweep_TP.csv       46:flashDrum.V_over_F 0.385974  1e-4
-csv     gridsweep_TP.csv       0:flashDrum.V_over_F  1         1e-4
-csv     gridsweep_TP.csv       1:flashDrum.V_over_F  0         1e-4
+csv     gridsweep_TP.csv       8:flashDrum.V_over_F 0.235178         1e-4
+csv     gridsweep_TP.csv       23:flashDrum.V_over_F 0.303984         1e-4
+csv     gridsweep_TP.csv       38:flashDrum.V_over_F 0.641142         1e-4
+csv     gridsweep_TP.csv       46:flashDrum.V_over_F 0.385974         1e-4
+csv     gridsweep_TP.csv       0:flashDrum.V_over_F 1                1e-4
+csv     gridsweep_TP.csv       1:flashDrum.V_over_F 0                1e-4
+stream  feed                   F                0.0277777777778  1e-4
+stream  feed                   T                370              1e-4
+stream  liquid                 F                0.0277777777778  1e-4
+stream  liquid                 T                370              1e-4
+stream  vapor                  F                0                1e-4
+stream  vapor                  T                370              1e-4
+kpi     flashDrum              F_alpha          0.0277777777778  1e-4
+kpi     flashDrum              F_beta           0                1e-4
+kpi     flashDrum              F_in             0.0277777777778  1e-4
+kpi     flashDrum              P                125000           1e-4
+kpi     flashDrum              Q                -275501.613967   1e-4
+kpi     flashDrum              Q_kW             -275.501613967   1e-4
+kpi     flashDrum              T                370              1e-4
+kpi     flashDrum              V_over_F         0                1e-4
+kpi     flashDrum              phaseSet         0                1e-4
+utility flashDrum              cooling.coolingWater.duty_kW -275.501613967   1e-4
+utility flashDrum              cooling.coolingWater.T 370              1e-4
+utility flashDrum              cooling.coolingWater.kg_s 6.59094770257    1e-4
+utility flashDrum              cooling.coolingWater.eur_h 0.396722324113   1e-4
