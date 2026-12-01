@@ -8,7 +8,13 @@
 Design record: DEV.md 4c C211.
 
 `docs/ai/capabilities.md` answers "does Choupo do X?" for a student's AI
-assistant (served at /llm/capabilities.md, first in /llms.txt).  The question
+assistant (served at /llm/capabilities.md, first in /llms.txt).  Since C580 it
+is an INDEX (one generated line per concept) and the concepts live in the
+section files `docs/ai/capabilities/*.md`; this gate reads the index AND every
+section file, listed by ONE function (`capability_index.section_files()`), and
+also holds the two generated pages an assistant is sent to: the index region
+(fresh, within its word budget) and `docs/ai/catalogue.md` (fresh against
+`data/standards/`).  The question
 it was written for (2026-11-03) was answered wrongly because the only thing a
 search found was a unit CALLED `tabletPress` that is a `splitter`.  An index
 that names a unit type, an operation or a case that does not exist would be
@@ -156,9 +162,22 @@ def stale_claim_findings(brief_text, caps_text, units):
         for w, unit in words.items():
             if unit in units and re.search(r"\ba (?:solid-liquid )?%s\b" % w, m.group(1)) \
                and unit not in m.group(1):
-                bad.append("capabilities.md:%d: says a %s is missing but `%s` is registered"
+                bad.append("capabilities (index + sections), line %d: says a %s is missing but `%s` is registered"
                            % (n, w, unit))
     return bad
+
+
+def generated_page_findings():
+    """C580 (ledger E2): docs/ai/catalogue.md is the served list of component
+    names and binary pairs.  A stale copy would tell an assistant that a pair
+    the catalogue holds is missing, or the reverse; so it is held to the tree
+    on every run, by its own generator's text."""
+    import gen_llm_catalogue
+    dest = ROOT / gen_llm_catalogue.OUT
+    if not dest.is_file() or dest.read_text(encoding="utf-8") != gen_llm_catalogue.render():
+        return ["%s is stale against data/standards/ -- run bin/curate/gen_llm_catalogue.py"
+                % gen_llm_catalogue.OUT]
+    return []
 
 
 PROMPT_MAX_WORDS = 250
@@ -249,7 +268,12 @@ def main():
         print("check_capability_index: FAIL: %s is missing or empty -- a gate "
               "with nothing to read must not pass" % index)
         return 1
-    text = index.read_text(encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "bin" / "curate"))
+    import capability_index
+    #  The index and, for the tree's own index, every section file (C580).
+    #  `--index <file>` (the self-test) reads that one file alone, as before.
+    files = [index] + (capability_index.section_files() if index == INDEX else [])
+    text = "\n".join(f.read_text(encoding="utf-8") for f in files)
     regs = {k: registered(v) for k, v in REGISTRIES.items()}
     for k, v in regs.items():
         if not v:
@@ -309,10 +333,14 @@ def main():
             bad.append("concept '%s': names no typed unit/op/pass/key" % head)
         if not re.search(r"`tutorials/[^`]+`", sec):
             bad.append("concept '%s': names no witness case" % head)
-    #  The table rows of the general section (section 2), likewise.
-    general = text.split("\n## 2.", 1)[1] if "\n## 2." in text else ""
-    for line in general.splitlines():
-        if line.startswith("| ") and "`tutorials/" not in line and \
+    #  The rows of every `| Concept` table (the general sections), likewise.
+    table = False
+    for line in text.splitlines():
+        if line.startswith("| Concept"):
+            table = True
+        elif not line.startswith("|"):
+            table = False
+        elif table and line.startswith("| ") and "`tutorials/" not in line and \
            re.search(r"`(?:unit|op|batchUnit|dynUnit|pass):", line):
             bad.append("table row without a witness case: %s" % line[:60])
 
@@ -321,8 +349,10 @@ def main():
         bad += prompts_findings()
         bad += stale_claim_findings(
             (ROOT / "docs" / "ai" / "brief.md").read_text(encoding="utf-8"),
-            index.read_text(encoding="utf-8"),
+            text,
             registered("src/unitOperations/UnitOperation.cpp"))
+        bad += capability_index.findings()
+        bad += generated_page_findings()
 
     if bad:
         print("check_capability_index: FAIL: %d dead or incomplete reference(s) "
@@ -334,7 +364,7 @@ def main():
     print("check_capability_index: OK: %d typed name(s) resolved against their "
           "registries, %d path(s) present (%d witness case(s)), %d untyped "
           "name(s) found in the tree; every concept names a typed name and a "
-          "witness (names only -- the prose about them is not checked); every "
+          "witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every "
           "brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within %d words and are carried verbatim by /llm/prompts.md, the landing and the Help module"
           % (counts["typed"], counts["paths"], counts["cases"], counts["untyped"], PROMPT_MAX_WORDS))
     return 0

@@ -15,7 +15,9 @@ one-sentence summary, then links with a line each.
 
 DERIVED, NEVER HAND-KEPT.  The files served are the files that exist:
     docs/ai/start-here.md       -> /llm/start-here.md         (THE entry: routes every task)
-    docs/ai/capabilities.md     -> /llm/capabilities.md       ("does Choupo do X?")
+    docs/ai/capabilities.md     -> /llm/capabilities.md       ("does Choupo do X?": the INDEX, C580)
+    docs/ai/capabilities/*.md   -> /llm/capabilities/<name>.md (its section files, read one at a time)
+    docs/ai/catalogue.md        -> /llm/catalogue.md          (GENERATED: component names, binary pairs)
     docs/ai/prompts.md          -> /llm/prompts.md            (the ONE student prompt, C257)
     docs/ai/brief.md            -> /llm/brief.md              ("design a process")
     docs/ai/packs/*.md          -> /llm/packs/<name>.md
@@ -65,10 +67,12 @@ SUMMARY = ("Point the assistant at https://www.choupo.org/llm/start-here.md: it 
            "assistant to design a process and write it as a Choupo case.")
 INTRO = ("Two questions, one path each.  To answer whether Choupo does "
          "something (a unit, a calculation, a check), read the capability "
-         "index: per concept it says what Choupo computes, what it only "
-         "balances, what it only checks and what is missing, with a witness "
-         "case.  To DESIGN a process, read the brief first and all of it: it "
+         "index (short: one line per concept) and then only the section file "
+         "it names: per concept that file says what Choupo computes, what it "
+         "only balances, what it only checks and what is missing, with a "
+         "witness case.  To DESIGN a process, read the brief first and all of it: it "
          "is the contract for a case and ends with an index of task packs.  "
+         "Component names and binary pairs are listed in the catalogue page.  "
          "Read only the packs the design needs.  The reference documents are "
          "long and are for lookups a pack points to, not for reading end to "
          "end.")
@@ -126,7 +130,9 @@ def url_of_source(abs_path):
     if rel.startswith(".."):
         return None
     name = os.path.basename(rel)
-    if rel in ("start-here.md", "capabilities.md", "prompts.md", "brief.md"):
+    if rel in SPECIAL:
+        return "/llm/" + rel
+    if rel.startswith("capabilities/") and rel.count("/") == 1 and name.endswith(".md"):
         return "/llm/" + rel
     if rel.startswith("packs/") and rel.count("/") == 1 and name.endswith(".md"):
         return "/llm/" + rel
@@ -236,7 +242,14 @@ def sources():
     return brief, packs, refs
 
 
-SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md")
+SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md", "catalogue.md")
+
+
+def capability_sections():
+    """docs/ai/capabilities/*.md, sorted: the section files of the index."""
+    d = os.path.join(AI, "capabilities")
+    return sorted(os.path.join(d, n) for n in os.listdir(d)
+                  if n.endswith(".md")) if os.path.isdir(d) else []
 
 
 def published_urls():
@@ -245,7 +258,8 @@ def published_urls():
     names is real).  Paths only, no host: '/llm/brief.md'."""
     brief, packs, refs = sources()
     urls = {"/llm/start-here.md", "/llm/capabilities.md", "/llm/prompts.md",
-            "/llm/brief.md", "/llm/models.md"}
+            "/llm/brief.md", "/llm/models.md", "/llm/catalogue.md"}
+    urls |= {"/llm/capabilities/" + os.path.basename(c) for c in capability_sections()}
     urls |= {"/llm/packs/" + os.path.basename(p) for p in packs}
     urls |= {"/llm/reference/" + os.path.basename(r) for r in refs}
     return urls
@@ -267,6 +281,15 @@ def build(dist):
                     "question would have no entry path; refusing to assemble /llm")
     if not packs:
         return fail("docs/ai/packs/ holds no pack -- refusing to assemble /llm")
+    sections = capability_sections()
+    if not sections:
+        return fail("docs/ai/capabilities/ holds no section file -- the capability "
+                    "index would point at nothing; refusing to assemble /llm")
+    catalogue = os.path.join(AI, "catalogue.md")
+    if not os.path.isfile(catalogue) or os.path.getsize(catalogue) == 0:
+        return fail("docs/ai/catalogue.md is missing or empty (run "
+                    "bin/curate/gen_llm_catalogue.py) -- an assistant could not "
+                    "check a component name or a pair; refusing to assemble /llm")
     for need in (INVENTORY, CATALOGUE):
         if not os.path.isfile(need):
             return fail("%s is missing -- the version line or the model "
@@ -276,12 +299,16 @@ def build(dist):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, "packs"))
     os.makedirs(os.path.join(out, "reference"))
+    os.makedirs(os.path.join(out, "capabilities"))
     start = os.path.join(AI, "start-here.md")
     if not os.path.isfile(start) or os.path.getsize(start) == 0:
         return fail("docs/ai/start-here.md is missing or empty -- the one entry "
                     "an assistant is pointed at; refusing to assemble /llm")
     copy_versioned(start, os.path.join(out, "start-here.md"), note)
     copy_versioned(caps, os.path.join(out, "capabilities.md"), note)
+    for c in sections:
+        copy_versioned(c, os.path.join(out, "capabilities", os.path.basename(c)), note)
+    copy_versioned(catalogue, os.path.join(out, "catalogue.md"), note)
     copy_versioned(brief, os.path.join(out, "brief.md"), note)
     prompts = os.path.join(AI, "prompts.md")
     if not os.path.isfile(prompts) or os.path.getsize(prompts) == 0:
@@ -302,10 +329,14 @@ def build(dist):
              "## Start here (the one entry; it routes every task)", "",
              "- [start-here.md](%s/llm/start-here.md): read its first section "
              "and follow the route it gives" % SITE, "",
-             "## Prompts to give the assistant (three short ones: learn Choupo, learn the area, the task)", "",
+             "## The one sentence a student pastes", "",
              entry("/llm/prompts.md", prompts), "",
-             "## Does Choupo do X?", "",
-             entry("/llm/capabilities.md", caps), "",
+             "## Does Choupo do X? (an index; then one section file)", "",
+             entry("/llm/capabilities.md", caps)]
+    lines += [entry("/llm/capabilities/" + os.path.basename(c), c) for c in sections]
+    lines += ["",
+             "## Is this component or binary pair in Choupo?", "",
+             entry("/llm/catalogue.md", catalogue), "",
              "## Design a process: start here", "",
              entry("/llm/brief.md", brief), "",
              "## Task packs", ""]
@@ -321,7 +352,7 @@ def build(dist):
         f.write("\n".join(lines))
     print("llm_site: /llm/capabilities.md, /llm/brief.md, %d pack(s), %d "
           "reference document(s), /llm/models.md, /llms.txt (%d links)"
-          % (len(packs), len(refs), len(packs) + len(refs) + 5))
+          % (len(packs), len(refs), len(packs) + len(refs) + len(sections) + 6))
     return 0
 
 
@@ -369,6 +400,14 @@ def verify(dist):
         bad += 1
     if "/llm/capabilities.md" not in links:
         print("llm_site: ERROR: llms.txt does not list /llm/capabilities.md",
+              file=sys.stderr)
+        bad += 1
+    if "/llm/catalogue.md" not in links:
+        print("llm_site: ERROR: llms.txt does not list /llm/catalogue.md",
+              file=sys.stderr)
+        bad += 1
+    if not any(l.startswith("/llm/capabilities/") for l in links):
+        print("llm_site: ERROR: llms.txt lists no section file of the capability index",
               file=sys.stderr)
         bad += 1
     if "/llm/models.md" not in links:

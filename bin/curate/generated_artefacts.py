@@ -168,6 +168,18 @@ ENTRIES = [
        note="only the regions between BEGIN/END GENERATED unit-acceptance "
             "markers; the rest of the catalogue is hand-written.  Runs both "
             "binaries' --describe-units (DEV.md 4c C188 slice C)"),
+    _e("llmCatalogue", ["docs/ai/catalogue.md"],
+       [PY, "bin/curate/gen_llm_catalogue.py"],
+       [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
+       note="C580: the served list of component names and binary pairs, from "
+            "data/standards/; check_capability_index holds it fresh in the suite"),
+    _e("capabilityIndex", ["docs/ai/capabilities.md"],
+       [PY, "bin/curate/capability_index.py"],
+       [PY, "bin/curate/capability_index.py", "--check"], "pre",
+       conflict="human", scope="region",
+       note="C580: only the region between the INDEX markers, one line per "
+            "concept of docs/ai/capabilities/*.md; the head of the page is "
+            "hand-written"),
     _e("unitAcceptanceJson", ["gui/schemas/unitAcceptance.json"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",

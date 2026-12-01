@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Write docs/ai/catalogue.md: every catalogue NAME an assistant may use.
+
+    bin/curate/gen_llm_catalogue.py            write docs/ai/catalogue.md
+    bin/curate/gen_llm_catalogue.py --check    exit 1 when that file is stale
+
+Design record: DEV.md 4c C580 (ledger E2).  A student's assistant works in a
+browser: it cannot list `data/standards/`, and the brief used to send it there
+to confirm a component name or to learn whether a binary pair exists.  The
+defect it produced (2026-12-01): the assistant could not know that the NRTL
+pair diisopropylEther-water is absent without walking the repository.  This
+page is that listing, SERVED (/llm/catalogue.md, bin/curate/llm_site.py) and
+GENERATED from the tracked tree, so it cannot name a record that is not there
+nor miss one that is:
+
+    data/standards/components/*.dat      name (formula); `*` = no UNIFAC groups
+    data/standards/components/ALIASES    alias -> name
+    data/standards/species/*.dat         aqueous species names
+    data/standards/parameters/<model>/   one record per pair, `<a>-<b>.dat`
+    data/standards/utilities/, assets/   the names a design CHOICE is made from
+
+Names only: no parameter value is printed (a value read off a page is a value
+typed into a case, which the brief forbids; the engine resolves a pair by its
+name).  Freshness is held by bin/curate/check_capability_index.py and the
+entry in bin/curate/generated_artefacts.py.  Pure standard library."""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STD = ROOT / "data" / "standards"
+OUT = Path("docs/ai/catalogue.md")
+
+#  (folder under parameters/, heading, how the brief/packs name it)
+PAIR_MODELS = [
+    ("NRTL", "NRTL", "`activityModel { model NRTL; }`"),
+    ("UNIQUAC", "UNIQUAC", "`activityModel { model UNIQUAC; }`"),
+    ("Wilson", "Wilson", "`activityModel { model Wilson; }` (one liquid phase only)"),
+    ("Henry", "Henry constants (solute-solvent)", "a dissolved gas in a named solvent"),
+    ("SRK", "SRK kij", "`binaryInteractions {}` of `model SRK;`"),
+    ("PengRobinson", "Peng-Robinson kij", "`binaryInteractions {}` of `model PengRobinson;`"),
+    ("LKP", "Lee-Kesler-Ploecker kij", "the Lee-Kesler-Ploecker equation"),
+    ("eNRTL", "eNRTL (cation-anion)", "pack `electrolytes`"),
+    ("solution", "Solution records (solute-solvent)", "solid solubility and solution properties"),
+]
+PITZER_SUBS = [("pairs", "cation-anion"), ("lambda", "neutral-ion"), ("theta", "like-charged ions"),
+               ("psi", "ion triplets"), ("zeta", "neutral-cation-anion")]
+
+
+def stems(d):
+    return sorted((p.stem for p in d.glob("*.dat")), key=str.lower) if d.is_dir() else []
+
+
+def key_of(text, key):
+    m = re.search(r"(?m)^\s*%s\s+\"?([^;\"]+)\"?\s*;" % key, text)
+    return m.group(1).strip() if m else ""
+
+
+def components():
+    out, bare = [], 0
+    for p in sorted((STD / "components").glob("*.dat"), key=lambda q: q.stem.lower()):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        formula = key_of(text, "formula")
+        has_groups = re.search(r"(?m)^\s*unifac\s*\(", text) is not None
+        bare += 0 if has_groups else 1
+        out.append("%s%s%s" % (p.stem, "" if has_groups else "*",
+                               " (%s)" % formula if formula and formula != p.stem else ""))
+    return out, bare
+
+
+def aliases():
+    f = STD / "components" / "ALIASES"
+    if not f.is_file():
+        return []
+    return ["%s = %s" % (a, b) for a, b in re.findall(
+        r"(?m)^\s+([A-Za-z0-9_]+)\s+([A-Za-z0-9_]+);", f.read_text(encoding="utf-8"))]
+
+
+def grouped(names):
+    """`a-b` stems as lines `key: partner, partner`, grouped on whichever side
+    makes fewer groups (Henry groups on the solvent, NRTL on the first name)."""
+    pairs = [n.split("-", 1) for n in names if "-" in n]
+    odd = [n for n in names if "-" not in n]
+    left, right = {}, {}
+    for a, b in pairs:
+        left.setdefault(a, []).append(b)
+        right.setdefault(b, []).append(a)
+    side, tag = (left, "first") if len(left) <= len(right) else (right, "second")
+    lines = ["- %s: %s" % (k, ", ".join(sorted(v, key=str.lower)))
+             for k, v in sorted(side.items(), key=lambda kv: kv[0].lower())]
+    if odd:
+        lines.append("- (other records): " + ", ".join(odd))
+    return lines, tag
+
+
+def by_initial(names):
+    """One line per initial character: a line an assistant can fetch and search."""
+    groups = {}
+    for n in names:
+        groups.setdefault(n[0].upper(), []).append(n)
+    return ["- %s: %s" % (k, ", ".join(v)) for k, v in sorted(groups.items())]
+
+
+def render():
+    comps, bare = components()
+    species = stems(STD / "species")
+    out = [
+        "# Choupo catalogue: component names and binary pairs",
+        "",
+        "GENERATED by bin/curate/gen_llm_catalogue.py from `data/standards/`.  DO NOT",
+        "EDIT.  Served at https://www.choupo.org/llm/catalogue.md.",
+        "",
+        "A lookup page: search it, do not read it end to end.  It lists NAMES; the",
+        "engine finds a record by its name, and you never copy a parameter value.",
+        "",
+        "* A component name that is not in the first list is not in Choupo: say so and",
+        "  follow the brief's section 6.  Names are case-sensitive.",
+        "* A pair `a-b` is ONE record, listed once.  Under each model the lines read",
+        "  `key: partners`; the heading says whether the key is the record's first",
+        "  or second name.  Search for BOTH component names before saying a pair is",
+        "  missing.  In a case the entry is written `a-b { }` in that order.",
+        "* A pair that is missing is missing: the brief's section 5 says what to do",
+        "  (UNIFAC as a labelled estimate, or a fit from the student's measured data).",
+        "  A record's presence is no certificate for your temperature range.",
+        "",
+        "## Components (%d)" % len(comps),
+        "",
+        "`name (formula)`.  `*` after a name: the record carries no UNIFAC groups, so",
+        "`model UNIFAC;` refuses a mixture that holds it (%d of %d)." % (bare, len(comps)),
+        "",
+    ] + by_initial(comps) + [""]
+    al = aliases()
+    if al:
+        out += ["### Aliases (%d)" % len(al), "",
+                "Accepted in a case and resolved to the name on the right.", "",
+                ", ".join(al), ""]
+    out += ["## Aqueous species (%d)" % len(species), "",
+            "Ions and dissolved neutrals of the electrolyte packages (pack "
+            "`electrolytes`; inlet forms: reference `stream-state.md`).", "",
+            ", ".join(species), ""]
+    out += ["## Binary pairs by model", ""]
+    for folder, head, where in PAIR_MODELS:
+        names = stems(STD / "parameters" / folder)
+        if not names:
+            continue
+        lines, tag = grouped(names)
+        out += ["### %s (%d)" % (head, sum(1 for n in names if "-" in n)), "",
+                "Used by %s.  Key = the record's %s name." % (where, tag), ""] + lines + [""]
+    out += ["### Pitzer", "", "Used by `model Pitzer;` (pack `electrolytes`).", ""]
+    for sub, what in PITZER_SUBS:
+        names = stems(STD / "parameters" / "Pitzer" / sub)
+        if names:
+            out.append("- %s (%s, %d): %s" % (sub, what, len(names), ", ".join(names)))
+    ep = stems(STD / "parameters" / "EdwardsPitzer")
+    if ep:
+        out += ["", "### Edwards-Pitzer weak electrolytes (%d records)" % len(ep), "",
+                ", ".join(ep)]
+    helm = stems(STD / "parameters" / "Helmholtz")
+    if helm:
+        out += ["", "### Reference (Helmholtz) equations of state", "", ", ".join(helm)]
+    out += ["", "## Names a design choice is made from", "",
+            "- Utilities (`utility <name>;`): " + ", ".join(stems(STD / "utilities")),
+            "- Materials, packings, membranes, adsorbents and resins (asset records): "
+            + ", ".join(stems(STD / "assets")), ""]
+    return "\n".join(out)
+
+
+def main(argv):
+    text = render()
+    dest = ROOT / OUT
+    if "--check" in argv:
+        if not dest.is_file() or dest.read_text(encoding="utf-8") != text:
+            print("gen_llm_catalogue: STALE: %s differs from data/standards/ -- run "
+                  "bin/curate/gen_llm_catalogue.py" % OUT)
+            return 1
+        print("gen_llm_catalogue: OK: %s is fresh" % OUT)
+        return 0
+    dest.write_text(text, encoding="utf-8")
+    print("gen_llm_catalogue: wrote %s (%d words)" % (OUT, len(text.split())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
