@@ -68,6 +68,7 @@ Description
 
 #pragma once
 
+#include "core/PublishedTable.H"
 #include "PropertyOperation.H"
 
 #include <map>
@@ -87,10 +88,12 @@ public:
             int verbosity) override;
 
     std::map<std::string, scalar> diagnostics() const override { return diag_; }
+    std::vector<PublishedTable> publishedTables() const override { return tables_; }
 
 private:
     inline static const std::string type_ = "lleTieLines";
     std::map<std::string, scalar>   diag_;
+    std::vector<PublishedTable>     tables_;   // what a view can name (C581, dialectic E19)
 };
 
 } // namespace Choupo
