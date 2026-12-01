@@ -37,8 +37,10 @@ WHAT IT CHECKS, over every `expected*` file of tutorials/ and data/:
       copies of two small cases with CHOUPO_GOLDEN_MODE forced: a wrong value
       FAILS and a right one PASSES in the relative form, the `abs:` form and the
       `exact` form (strict and cross); and a count/objective row off by a factor
-      FAILS in strict mode and PASSES in cross mode, while one off by ten times
-      still FAILS in cross mode.
+      PASSES in both modes for a COUNT (CLAUDE.md 4g: a work counter is never pinned
+      tighter than its own chaos, class band 2.0 on every platform) and still FAILS
+      at ten times; an OBJECTIVE off by 0.5 % FAILS in strict mode and PASSES in cross
+      mode, and at 10 % FAILS in cross mode.
   (e) THE GATE'S OWN CHECKER rejects a residual with a relative band, a wrong
       absolute value and a band under the floor.
 
@@ -336,7 +338,8 @@ def arm_comparator():
         ik, ck = irow.split(), crow.split()
         mki = lambda v: f"{ik[0]} {ik[1]} {ik[2]} {v:.12g} {ik[4]}"
         mkc = lambda v: f"{ck[0]} {ck[1]} {ck[2]} {v:.12g} {ck[4]}"
-        attempt("fit", "count 2x off", "strict", [(irow, mki(iv / 2))], False)
+        attempt("fit", "count 2x off", "strict", [(irow, mki(iv / 2))], True)   # 4g: a work counter is judged on its own scale on every platform
+        attempt("fit", "count 10x off", "strict", [(irow, mki(iv / 10))], False)
         attempt("fit", "count 2x off", "cross", [(irow, mki(iv / 2))], True)
         attempt("fit", "count 10x off", "cross", [(irow, mki(iv / 10))], False)
         attempt("fit", "objective 0.5 % off", "strict", [(crow, mkc(cv * 1.005))], False)

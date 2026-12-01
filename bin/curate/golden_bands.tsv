@@ -13,6 +13,9 @@
 #             only in cross mode, and never tighter than the file's own band.
 #   residual  (residual_*): ON DISK as `abs:<v>`, because a closure residual is
 #             round-off of a balance and its meaning is absolute on any platform.
+# EXCEPTION (CLAUDE.md 4g, Aristotle's rule of precision, 2026-12-01): the classes `count` and `condition` apply
+# in EVERY mode, strict included -- a work counter or a condition number is never pinned tighter than its own
+# chaos; parameters and objectives stay as written on the recording platform.
 # A row of NO class is a DIRECT RESULT: the band of the file, in every mode.
 #
 # Columns (TAB separated):  class | kinds | name regex | key regex | rule | param | reason
