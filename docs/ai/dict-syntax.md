@@ -1055,6 +1055,7 @@ instruction the author believes is in force):
 | `recycleTol` | convergence of the tear loop | `1e-5` |
 | `optimisationRecycleTol` | tear tolerance used inside an optimisation run when tighter than `recycleTol` | `1e-10` |
 | `recycleMaxIter` | maximum passes of the tear loop | `100` |
+| `recycleTrialFailureBudget` | Newton on the tears: trial iterates on which a unit failed before the solve stops with `budget_exhausted` (a count, never a clock) | `40` |
 | `recycleWegsteinQmin`, `recycleWegsteinQmax` | clamp of Wegstein's q; every cut is counted and printed (verbosity 2 per iteration, verbosity 1 "q clamped to [qMin, qMax] in N of M updates on tear X") | `-1`, `0` |
 | `recycleRelaxation w;` | fixed relaxation factor, `0 < w <= 1`; ONLY with `directSubstitution` | `1` |
 | `recycleMaxStep f;` | Newton on the tears: no tear unknown moves more than `f` x its scale per step | no cap |
@@ -1234,7 +1235,7 @@ rows-table row whose `cells` each name their own source (`cells { duty {
 unitOp splitter; key Q_reboiler_kW; } iC4 { reference klemola; select { item
 isoButane; } key top_wt; } }`).  Views are parsed before the solve; unit and
 stream names are held to the run after it (a refusal lists what exists).
-An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`.  Witness: `tutorials/steady/distillation/
+An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`, except a `sweep`, which publishes `op sweep; table points;` (columns `knob`, each response, `<response>_failed`) and draws one default figure per response, failed points marked.  Witness: `tutorials/steady/distillation/
 column14_klemola_c4_splitter` (the measured plant, drawn against the run).
 
 ### The measurements a pair stands on (`calibration`, choupoSolve, C541)

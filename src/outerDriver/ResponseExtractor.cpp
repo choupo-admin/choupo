@@ -167,6 +167,8 @@ std::string sweepFailureReason(const std::string& text)
 {
     if (text.rfind("the simulation did not converge", 0) == 0)
         return "not_converged";
+    if (text.find("budget_exhausted") != std::string::npos)
+        return "budget_exhausted";   // a deterministic effort bound, E43
     std::string t = text;
     for (char& c : t)
         if (c == ',' || c == '\n' || c == '\r' || c == '"') c = ' ';

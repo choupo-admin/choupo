@@ -152,6 +152,8 @@ namespace fs = std::filesystem;
 // or macro magic.  See bin/buildCode and CLAUDE.md §"case-local code".
 void registerUserTypes();
 
+namespace Choupo { extern bool g_trialFailureBudgetActive; }
+using Choupo::g_trialFailureBudgetActive;
 static fs::path g_restartCase;   // --restart-tears, a single direct pass only (io/RestartTears.H)
 // --------------------------------------------------------------------------
 //   One simulator pass: load thermo + run flowsheet → SimulationResult.
@@ -848,7 +850,13 @@ try
     std::unique_ptr<views::Reader> viewReader;
     std::vector<views::calibration::Request> calibrationRequests;   // C541
     std::vector<views::ternary::Request> ternaryRequests;           // C542
-    if (postDict && (postDict->found("views") || postDict->found("references")
+    //  E42 (C585): a `sweep` driver draws its OWN table (`op sweep; table
+    //  points;`, SweepDriver.cpp), so `views` and `references` are read there.
+    const bool sweepReadsViews = outerDict && postDict
+        && outerDict->lookupWordOrDefault("type", "") == "sweep"
+        && !postDict->found("calibration") && !postDict->found("ternary");
+    if (postDict && !sweepReadsViews
+        && (postDict->found("views") || postDict->found("references")
                      || postDict->found("calibration") || postDict->found("ternary")))
     {
         if (fs::exists("system/outerDict"))
@@ -1000,6 +1008,7 @@ try
     //  handed over in the outerDict branch below, exactly as before.
     std::unique_ptr<OuterDriver> driver;
     if (outerDict) driver = OuterDriver::New(outerDict);
+    g_trialFailureBudgetActive = (outerDict != nullptr);
 
     std::cout << "Application:       " << application << "\n";
     if (!description.empty())
