@@ -69,7 +69,7 @@ describe("C154: F1 on a thermoPhysPropDict key opens the Theory Guide section of
 
   it("a model word opens that model's section", () => {
     const h = keyHelp("constant/thermoPhysPropDict", T, 5);
-    expect(decodeURIComponent(h.guide?.url ?? "")).toContain("ch:activity");
+    expect(decodeURIComponent(h.guide?.url ?? "")).toContain("sec:nrtl");
     expect(h.description).toContain("No schema documents");
   });
 
