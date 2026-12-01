@@ -66,6 +66,7 @@ import {
 } from "../state/displayUnits.js";
 import { useStore } from "../state/store.js";
 import type { ReactNode } from "react";
+import { AppearanceSection } from "./AppearanceSection.js";
 
 // One labelled row of the display sheet: dimmed label left, control fills the rest.
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -232,6 +233,8 @@ export function UnitsMenu() {
               onChange={(v) => setPrefs({ sigFigs: Number(v) })}
             />
           </Row>
+
+          <AppearanceSection />
         </Stack>
       </Menu.Dropdown>
     </Menu>

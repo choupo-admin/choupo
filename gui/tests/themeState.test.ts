@@ -30,9 +30,9 @@ vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) });
 beforeEach(() => { store.clear(); attrs.clear(); styleProps.clear(); reloadThemeState(); });
 
 describe("theme state", () => {
-  it("defaults to Original Choupo, light", () => {
+  it("defaults to Original Choupo, system", () => {
     expect(loadThemeState()).toEqual(DEFAULT_STATE);
-    expect(DEFAULT_STATE).toEqual({ palette: "original-choupo", mode: "light" });
+    expect(DEFAULT_STATE).toEqual({ palette: "original-choupo", mode: "system" });
   });
   it("migrates the legacy colour-scheme key for the mode", () => {
     localStorage.setItem(LEGACY_KEY, "dark");

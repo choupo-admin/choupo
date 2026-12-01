@@ -19,7 +19,7 @@ export const THEME_KEY = "choupo-theme";
 export const LEGACY_KEY = "choupo-color-scheme";
 export type ThemeMode = "light" | "dark" | "system";
 export interface ThemeState { palette: PaletteId; mode: ThemeMode; accent?: string }
-export const DEFAULT_STATE: ThemeState = { palette: DEFAULT_PALETTE, mode: "light" };
+export const DEFAULT_STATE: ThemeState = { palette: DEFAULT_PALETTE, mode: "system" };
 export { PALETTE_IDS, PALETTES };
 export type { PaletteId };
 
@@ -81,7 +81,6 @@ export function loadThemeState(): ThemeState {
     if (s) return s;
     const legacy = localStorage.getItem(LEGACY_KEY);       // migration: the mode only
     if (legacy === "dark" || legacy === "light") return { ...DEFAULT_STATE, mode: legacy };
-    if (legacy === "auto") return { ...DEFAULT_STATE, mode: "system" };
   } catch { /* storage blocked: defaults */ }
   return { ...DEFAULT_STATE };
 }

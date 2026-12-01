@@ -68,7 +68,7 @@ import { useCaseMode } from "../state/useCaseMode.js";
 import { binaryForMode, MODE_LABEL } from "../case/caseModes.js";
 import { UnitsMenu } from "./UnitsMenu.js";
 import { ColoursMenu } from "./ColoursMenu.js";
-import { ThemeMenu } from "./ThemeMenu.js";
+import { ThemeModeToggle } from "./AppearanceSection.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
 import { CompleteZeroDialog, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 import { parseIncomplete0 } from "../case/completeZero.js";
@@ -556,7 +556,7 @@ export function TopBar({ onMinWidth }: {
         )}
         <UnitsMenu />
         <ColoursMenu />
-        <ThemeMenu />
+        <ThemeModeToggle />
         <Tooltip label="Ask your own claude.ai — copy the case+guide, paste the reply back (any OS, no install)" withArrow>
           <ActionIcon
             variant="subtle" size="sm" color="gray"

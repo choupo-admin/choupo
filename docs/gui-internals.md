@@ -531,5 +531,10 @@ colour-scheme manager is a custom `MantineColorSchemeManager`;
 screen, below 4.5:1 against the active panel (the contrast function is a port of
 the generator's).  No flash: the inline script in `gui/index.html` `<head>` reads the same
 key and sets the attributes before the module loads; keep it in step with
-`themeState.ts`.  The selector is `ui/ThemeMenu.tsx` (one popover in the top bar:
-mode, six swatches, accent, Restore default); default is Original Choupo.
+`themeState.ts`.  The choice lives in ONE place: the "Appearance" section of the preferences
+panel (`ui/AppearanceSection.tsx`, inside `UnitsMenu`, the sliders icon): mode,
+six named swatches, custom accent (refused on contrast), "Stream colours"
+(default / colour-vision safe, the `colorScheme` display pref), Restore default;
+every change previews at once.  The top bar keeps only `ThemeModeToggle` (sun /
+moon / monitor icon, cycles Light, Dark, System).  Defaults: Original Choupo,
+mode System.
