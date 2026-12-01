@@ -2,7 +2,7 @@
 
 budget: 1400 words (~2240 tokens)
 
-Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; the unit schemas say "for 'I need P_out = X' wrap the unit in a DesignSpec": that is section 3. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver: it is `fitParameters` under `choupoProps` (pack `properties`).
+Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; "I need P_out = X" is section 3. The CSV is plotted by one click in the app: tell the student to run and click the chip. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver (`fitParameters` under `choupoProps`, pack `properties`). Optimising a process that EXISTS, with plant data: first `optimise-and-fit.md` section 1 (what to ask, calibrate before optimising, how to report).
 
 ## 1. Which driver
 
@@ -58,7 +58,7 @@ parameter { target units[0].operation.T; range ( 360.0 385.0 ); nPoints 26; }   
 responses ( flash01.V_over_F  flash01.Q_kW  flash01.F_alpha  flash01.F_beta );
 report { format csv; file sweep_flashT.csv; }
 ```
-A point that fails is written as `nan` with `status failed` and a short `reason` (one token, spaces as `_`) (the last two columns, appended; `status converged` otherwise), the sweep continues and, completed, exits 0 (the failures are data; exit 1 only when NO point converged); every row is flushed as computed, so a killed run keeps the rows done; a recycle that cannot converge a point stops after `recycleTrialFailureBudget` (default 40) trial iterates on which a unit failed, a COUNT never a clock, and the row says `reason budget_exhausted` (so a hopeless point costs seconds, not minutes; Wegstein is bounded by `recycleMaxIter`); a sweep also DRAWS itself: one figure per response against the knob under `postProcessing/` (a cross marks each failed point), or the case's own `views` in `system/postDict` over `op sweep; table points;` (columns `knob`, each response, and `<response>_failed`); the run ends with a summary (converged/failed, contiguous failed holes, knobs nothing responded to). Responses are unit KPIs or stream `F F_mass T P vf` (no compositions: use a unit KPI such as `column01.x_D_LK`). A distillation trend: `tutorials/steady/optimisation/sensitivity01_column_reflux`; a feasibility map beside it: `sensitivity02_feasibility_map`. Two knobs, from `tutorials/steady/flash/flash07_gridsweep_TP`:
+An approved list of points: `values ( 6.9 7.0 7.15 );` replaces `range` and `nPoints` (also per `gridSweep` axis; `outer-drivers.md`). A point that fails is written as `nan` with `status failed` and a short `reason` (one token, spaces as `_`) (the last two columns, appended; `status converged` otherwise), the sweep continues and, completed, exits 0 (the failures are data; exit 1 only when NO point converged); rows are flushed as computed; a hopeless recycle point stops by COUNT (`reason budget_exhausted`); the sweep DRAWS one figure per response under `postProcessing/` (failed points marked) and ends with a summary of failed holes and knobs nothing responded to (detail: `drivers-detail.md`). Responses are unit KPIs or stream `F F_mass T P vf` (no compositions: use a unit KPI such as `column01.x_D_LK`). A distillation trend: `tutorials/steady/optimisation/sensitivity01_column_reflux`; a feasibility map beside it: `sensitivity02_feasibility_map`. Two knobs, from `tutorials/steady/flash/flash07_gridsweep_TP`:
 ```
 type gridSweep;
 parameters ( { target units[0].operation.T; range ( 355.0 385.0 ); nPoints 7; }
@@ -99,8 +99,6 @@ constraints ( { kpi vessel.maxSI_gypsum_wall; atMost 0.0; } );        // atMost 
 - `designSpec` with more knobs than targets (or fewer): refused. Pick one knob per spec.
 - A composition response is a stream field `<stream>.x_<component>` (also `w_`, `m_`, `wpct_`); a component the stream does not publish is refused by name.
 - `fitBinaryPair` is retired and refused: use `fitParameters` in `choupoProps`.
-- The CSV the driver writes is plotted by one click in the GUI; tell the student to run the case and click the chip.
-- Guides: `docs/ai/outer-drivers.md`; Tutorials Guide `docs/tutorialsGuide-steady.tex` (sweep and optimisation chapters).
 
 <!-- RUN: flash06, compressor02, optim01, pareto01 and flash07 are golden-checked by bin/runTests.
      SOURCES: docs/ai/outer-drivers.md sections 1-4; docs/ai/unit-ops.md lines 4635-4690; the outerDict of every case named above.

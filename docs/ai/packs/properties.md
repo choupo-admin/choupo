@@ -121,8 +121,7 @@ into the project's own `binaryParameters` (the flash then announces
 `[unreviewed] pair`: that is correct, a human has not reviewed it) and keep the
 dataset citation in DESIGN.md. The engine refuses to write under `data/standards/`.
 
-The student opens the fitting case in the app (File, Open Case from .zip) and runs it;
-you cannot run it for them. If you could not run it, say what you expect to see.
+The student opens the case in the app (File, Open Case from .zip) and runs it. If you could not run it, say what you expect to see.
 
 ## 4. What the verdict means (one line each)
 
@@ -168,9 +167,7 @@ you cannot run it for them. If you could not run it, say what you expect to see.
 
 ## 6. Other fits
 
-`vaporPressureFit` (a pure component's vapour pressure from measured points) and
-`heatCapacityFit` follow the same evidence and verdict grammar; see
-`tutorials/props/curation` and patterns.md section 13.
+`vaporPressureFit` and `heatCapacityFit` follow the same grammar (`tutorials/props/curation`, patterns.md section 13). Kinetic constants, adsorption isotherms, membrane parameters, plant data and what Choupo cannot fit: `optimise-and-fit.md` section 2.
 
 ## 7. The archive, on a computer with the repository
 

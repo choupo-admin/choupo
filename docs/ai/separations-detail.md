@@ -94,3 +94,14 @@ UNIFAC refuses N2/O2: no groups. Route, verified: the absorber takes a `variants
 
 ### Tray hydraulics: the downcomer verdict is a CHOICE to make
 The design pass prints per tray `h_b` (downcomer backup) against `h_b,max` (= 0.5 (traySpacing + weirHeight)) and marks `<- downcomer FLOODS`; KPI `downcomerFloodStages`. At defaults (`traySpacing 0.6 m`, `downcomerAreaFraction 0.12`) this column flooded on 18 trays (h_b 357 > 325 mm, dP 1.4 kPa/tray). Declared remedies, each the student's choice with its price (diameter, dP, steel): raise `traySpacing` (0.75 m: 0 flooding stages, diameter 1.50 -> 1.35 m, verified), raise `downcomerAreaFraction`, lower `weirHeight`. Change one, re-run, show the table.
+
+### FUG does not apply (azeotropic and decanter columns, stage 1)
+FUG does not apply (an azeotrope is alpha = 1). For a HOMOGENEOUS binary or ternary the props operation `minimumReflux` (boundary value method, constant molar overflow, the case's own K-values) gives feasibility, `r_min`, and the stage count and feed stage at a declared `refluxFactor` before any column runs (`docs/ai/azeotropic-column.md` §3; `tutorials/props/compare/minReflux03_benzene_toluene_xylene`); a column with a decanter has no such method yet (backlog). Never invent stages, reflux or draw: in stage 1 follow `docs/ai/azeotropic-column.md`: feasibility on the `ternary` map (`system/postDict`); lever rule, decanter tie line and water balance for the rates (the draw is FREE, the boil-up sensitive to it); stages, feed stage, reflux, draw as choices labelled `initial choice for the balances; decided in stage 3`; there, a declared `gridSweep` per stage count, `nan` points shown.
+
+### Recycle example result (pack recycles, propane/butane with N2 purge)
+Result as run: exit 0, `Recycle converged in 3 Newton iteration(s)
+(|r|2 = 4.7e-14)`; liquid 98.59 kmol/h (N2 1.16 %), purge 1.41 kmol/h
+(N2 60.3 %), recycle 12.71 kmol/h; global mass closure 100.000 %, energy
+residual 0.0000 kW.  N2 check: 0.0116 x 98.59 + 0.6031 x 1.412 = 1.99 = 2.
+Delete `solverDict` and the run refuses with `MISSING TEAR: stream 'recycle'
+closes the material cycle  M1 -> F1 -> S1 --recycle--> M1`.

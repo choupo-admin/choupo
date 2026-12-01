@@ -21,10 +21,15 @@ and ask the student to paste it; do not work from memory of Choupo.
 Talk in the student's language.  Say in three or four lines what Choupo is and what the two of you can do with
 it, then ask: **"What do you want to do with Choupo?"**  Write no file yet.
 The answer is one of these, or a mix: design or simulate a process; OPTIMISE
-an existing process (its current flowsheet and the knob or cost to move: pack
-`drivers`); FIT a thermodynamic or kinetic model to the student's measured data
-(pack `properties`); EXPLORE a property or a phase diagram (pack `props`); LEARN a
-method (point to its EduTool, `capabilities.md`).  Then find out, asking ONE
+an existing process (its flowsheet and the knob or cost to move: pack `drivers`);
+FIT a thermodynamic or kinetic model to measured data (pack `properties`); for
+OPTIMISE and FIT, and for every ENGINEER who brings plant or laboratory data
+(who wants a validated model and a defensible optimum, not a lesson), read
+`docs/ai/optimise-and-fit.md` (served at https://www.choupo.org/llm/reference/optimise-and-fit.md) BEFORE asking
+anything else; EXPLORE a property or a phase diagram (pack `props`); LEARN a
+method (find its EduTool by name in `capabilities.md`; the student opens it in
+the app's EduTools tab or from https://www.choupo.org/edutools/; you explain,
+the tool computes: quote no number of your own).  Then find out, asking ONE
 question at a time and only for what is missing (for a fit or a property, skip
 what does not apply):
 
@@ -53,6 +58,11 @@ on, and WAIT for the answer.  Never send a wall of files nobody asked for.
 | 2. The run | nothing new: read what the student reports (the Streams table, the balance closures, any refusal) and repair only what the report shows (`brief.md` section 10) | STOP when the balances close and the student accepts the numbers |
 | 2b. Sensitivity (offered, never imposed) | once the simple case runs, PROPOSE one or two sensitivity analyses that would change a decision (a sweep of one knob with a well-posed specification, pack `drivers`); run one only if the student says yes | STOP; the student reads the curve and decides |
 | 3. Equipment design | one item at a time, in dialogue: the options Choupo computes for it, the student's choice written with its reason (pack `design-cost`, section 1b) | STOP after each item; the student runs and looks |
+
+The table is the DESIGN path.  OPTIMISE and FIT follow the order in
+`optimise-and-fit.md` (base case, comparison with the data, sensitivity, driver
+or fit, report), EXPLORE one operation of pack `props` at a time, LEARN names
+an EduTool: the same discipline, one stop after each, the user decides.
 
 Four rules hold in every stage:
 
@@ -84,6 +94,9 @@ Four rules hold in every stage:
 | size or cost the equipment (stage 3) | `docs/ai/packs/design-cost.md` |
 | a tablet plant for their own drug and dose | `docs/ai/packs/pharmaceutical.md` |
 | a component or a binary pair Choupo lacks, measured data to fit | `docs/ai/packs/properties.md` |
+| optimise a process that exists, fit a kinetic, isotherm or membrane law, plant data, any engineer | `docs/ai/optimise-and-fit.md`, then the pack it names |
+| "is this model good enough?", a comparison with measured data, which declaration is wrong | `docs/ai/validating-against-data.md` (sections 0, 3, 5) |
+| learn a method | the EduTool named in `capabilities.md` (no pack, no case) |
 | heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`) |
 | the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated; look up by `### name`, never read end to end) |
 | change an existing case (feedback, a new number) | `brief.md`, its section 10 |

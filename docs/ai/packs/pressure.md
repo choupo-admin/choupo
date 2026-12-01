@@ -253,8 +253,7 @@ IC `Q` -123.6 kW (to 310 K); C2 ratio 3.53, `W_shaft` 137.5 kW, `T_out`
 432.1 K; total 270.3 kW.  Mass closure 100.000 %, energy residual -0.0004 kW.
 The same duty in ONE stage (1 -> 12 bar): 299.9 kW and `T_out` 546 K - the
 intercooling saves about 10 % of the work and keeps T_out below 160 degC.
-The hand estimate was about 10 % low because Cp rises with T and the gas is
-real.
+The hand estimate was 10 % low: Cp rises with T and the gas is real.
 
 <!-- RUN: scratch case pr; CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0.
      Variants run: one stage 1->12 bar (299.9 kW, 546.2 K); turbine->compressor energy wire (exit 0, residual -0.0002 kW), first attempt without ';' after energyOutputs list -> parse error quoted above. -->

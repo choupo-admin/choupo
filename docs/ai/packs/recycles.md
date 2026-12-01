@@ -226,12 +226,7 @@ componentMolarFlows { N2 3 kmol/h;  propane 40 kmol/h;  nButane 10 kmol/h; }
 T  270 K;
 P  8 bar;
 ```
-Result as run: exit 0, `Recycle converged in 3 Newton iteration(s)
-(|r|2 = 4.7e-14)`; liquid 98.59 kmol/h (N2 1.16 %), purge 1.41 kmol/h
-(N2 60.3 %), recycle 12.71 kmol/h; global mass closure 100.000 %, energy
-residual 0.0000 kW.  N2 check: 0.0116 x 98.59 + 0.6031 x 1.412 = 1.99 = 2.
-Delete `solverDict` and the run refuses with `MISSING TEAR: stream 'recycle'
-closes the material cycle  M1 -> F1 -> S1 --recycle--> M1`.
+Result as run: exit 0, converged in 3 Newton iterations, mass closure 100.000 %; deleting `solverDict` is refused with `MISSING TEAR` (numbers: `separations-detail.md`, "Recycle example result").
 
 <!-- RUN: scratch case; CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0, converged.
      Variants run: empty solverDict -> exit 2, MISSING TEAR text above; Wegstein + recycleMaxIter 2 + recycleTol 1e-12 -> exit 1, "recycle did NOT converge", no converged/; 0/recycle deleted -> "0/ COMPLETENESS violated". -->
