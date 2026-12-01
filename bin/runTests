@@ -5032,6 +5032,18 @@ PYEOF
     fi
     rm -f /tmp/scanroots.$$
 
+    # column-parts gate (C589 S2): the internal streams a column publishes
+    # for its top close in mass (overhead = condensate = reflux + draw).
+    if gate_exec "$ROOT/bin/curate/check_column_parts.py" > /tmp/colparts.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-parts-gate" "$(head -1 /tmp/colparts.$$ | cut -c1-200)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_parts.py)\n" "column-parts-gate"
+        cat /tmp/colparts.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/colparts.$$
+
     # caveat-surface gate (2026-08-06).  The end-of-run ASSUMPTIONS AND
     # CAVEATS block shipped WITHOUT a gate, which by this project's own
     # three-part criterion left it unconsolidated.  Modelled on
