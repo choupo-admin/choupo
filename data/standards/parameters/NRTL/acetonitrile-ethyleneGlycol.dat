@@ -19,7 +19,7 @@
   its fitting pipeline (every laboratory fitted, outliers beyond 3 K
   discarded by name, max |T_model - T| over the kept points GRADED
   clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: clean in-sample, 0.5729 K, CAPPED at warning by C300 (singleLaboratory); one liquid
+  amended, C285, C286; THIS fit: clean in-sample, 0.5310 K, CAPPED at warning by C300 (singleLaboratory); one liquid
   across its validity span), and NO HUMAN HAS REVIEWED IT.  The
   engine says so on every run that reads it, and voices a warning
   or a severe grade beside it.
@@ -64,7 +64,7 @@ provenance
     fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
     fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.5729;
+    fitGradeMaxTemperatureError_K 0.5310;
     promotedBy    "bin/choupo-curate pair --promote";
     promotedDate  "2026-11-11";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
@@ -122,7 +122,7 @@ curation
     outliersDropped 0;
     pointsKept      19;
     noBubblePoint   0;
-    maxAbsError     0.5729 K;
+    maxAbsError     0.5310 K;
     meanAbsError    0.2034 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused

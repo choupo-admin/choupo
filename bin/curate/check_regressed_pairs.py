@@ -1590,7 +1590,7 @@ def ideal_failures(prov, applied, mx, kind, case, tag, fails):
         fails.append(f"{tag}: severe fit max {mx:.4f} does not beat the ideal mixture's "
                      f"{ideal:.4f} (C334) -- it must not be in the catalogue")
     got = pc.ideal_max(case, kind)
-    if abs(got - ideal) > 5e-5 * max(1.0, ideal) + 1e-4:
+    if abs(got - ideal) > FALLBACK_REL * max(1.0, ideal):
         fails.append(f"{tag}: provenance {key} {ideal}, the case's own fit op at zero "
                      f"parameters gives {got:.6f}")
 
@@ -1617,7 +1617,7 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
         fails.append(f"{tag}: its case published no fit_nrtl bubble_max_fit / n_data -- "
                      "arm (j) cannot hold the curation block to the run")
         return
-    if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+    if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
         fails.append(f"{tag}: curation maxAbsError {rmx} K, the run's bubble_max_fit {mx:.6f} K")
     if rnk != nk:
         fails.append(f"{tag}: curation pointsKept {rnk}, the run fitted {nk} points")
@@ -1666,7 +1666,7 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
                          f"`{applied}` (max |dT| {mx:.4f} K, in-sample {grade}, "
                          f"{nT} temperature(s), {nL} laboratory(ies); C285, C300)")
         g_mx = num(prov, "fitGradeMaxTemperatureError_K")
-        if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+        if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
             fails.append(f"{tag}: provenance fitGradeMaxTemperatureError_K {g_mx}, the run's "
                          f"max |dT| {mx:.6f} K")
         ideal_failures(prov, applied, mx, "tx", case, tag, fails)
@@ -1748,7 +1748,7 @@ def c291_failures(rec, cur, case, out, tag, fails, in_std=False):
         return
     mx = 100.0 * mx_rel
     rmx, rnk = num(cur, "maxRelError_pct"), num(cur, "pointsKept")
-    if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+    if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
         fails.append(f"{tag}: curation maxRelError_pct {rmx}, the run's bubble_max_fit {mx:.6f} %")
     if rnk != nk:
         fails.append(f"{tag}: curation pointsKept {rnk}, the run fitted {nk} points")
@@ -1801,7 +1801,7 @@ def c291_failures(rec, cur, case, out, tag, fails, in_std=False):
                          f"`{applied}` (max |dP|/P {mx:.4f} %, in-sample {grade}, "
                          f"{len(temps)} temperature(s), {len(labs)} laboratory(ies); C285, C300)")
         g_mx = num(prov, "fitGradeMaxRelativeError_pct")
-        if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+        if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
             fails.append(f"{tag}: provenance fitGradeMaxRelativeError_pct {g_mx}, the run's {mx:.6f} %")
         ideal_failures(prov, applied, mx, "px", case, tag, fails)
         rf = facts(rec)
@@ -1986,7 +1986,7 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 rmx, lim_words = num(cur, "maxRelError_pct"), ("%", px.grade_of)
             else:
                 rmx, lim_words = num(cur, "maxAbsError"), ("K", pc.grade_of)
-            if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+            if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
                 fails.append(f"{tag}: curation max error {rmx}, the run's {mx:.6f} {lim_words[0]}")
             nan = num(cur, "noBubblePoint") or 0
             #  The tool counts in pointsKept the kept points the model prices
@@ -2040,7 +2040,7 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 key = ("fitGradeMaxRelativeError_pct" if kind == "px"
                        else "fitGradeMaxTemperatureError_K")
                 g_mx = num(prov, key)
-                if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+                if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
                     fails.append(f"{tag}: provenance {key} {g_mx}, the run's {mx:.6f}")
                 ideal_failures(prov, applied, mx, kind, case, tag, fails)
                 if status != "autoPromoted" or word(rec, "promotedBy") != pc.MODELS_PROMOTED_BY:
