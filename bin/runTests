@@ -6486,6 +6486,19 @@ PYEOF
     fi
     rm -f /tmp/seulex.$$
 
+    # set-value gate (C590).  bin/choupo-set is the ONE writer of a value a
+    # student saves from the app; a defect rewrites a case file quietly (a lost
+    # comment, a second key moved, an inserted key) and trips no balance.
+    if gate_exec "$ROOT/bin/curate/check_set_value.py" > /tmp/setvalue.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "set-value-gate" "$(head -1 /tmp/setvalue.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_set_value.py)\n" "set-value-gate"
+        cat /tmp/setvalue.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/setvalue.$$
+
     # Billet-Schultes packing gate (2026-11-25, C513).  The law is ~30 equations and
     # six per-packing constants typed from a scan; an exponent off by a digit or a
     # constant in the wrong column of Table 2 crashes nothing, trips no balance, and

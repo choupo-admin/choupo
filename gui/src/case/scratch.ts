@@ -49,6 +49,7 @@ import type { JsonDict, JsonValue } from "../dict/json.js";
 import { scalarToSI } from "../dict/scalarSI.js";
 import { streamStateSpec, zeroStatePath } from "./toGraph.js";
 import { frozenStreamStateText } from "./resultSlice.js";
+import { patchTopLevelScalar } from "./streamStatePatch.js";
 
 /** One tinkered scalar.  `value`/`from` are in DISPLAY units (what the student
  *  typed / saw); `unit` is the display unit suffix the engine will read back
@@ -179,6 +180,18 @@ export function applyScratch(files: CaseFiles, edits: ScratchEdits): CaseFiles {
       if (rel === undefined || !spec) continue;   // no authored 0/ state
       const si = scalarToSI(scratchToJsonValue(edits[path]!));
       if (!Number.isFinite(si)) continue;
+      //  T and P: patch the ONE token of the authored text, so a declared
+      //  `phase` / `vaporFraction` / phases{} survives (C590).  F rescales
+      //  every component line and keeps the projection below.
+      if (field === "T" || field === "P") {
+        const patched = patchTopLevelScalar(
+          merged[rel]!, field, String(scratchToJsonValue(edits[path]!)));
+        if (patched !== undefined) {
+          extra = { ...(extra ?? files.extraFiles ?? {}) };
+          extra[rel] = patched;
+          continue;
+        }
+      }
       if (field === "F") spec.F = si;
       else if (field === "T") spec.T = si;
       else if (field === "P") spec.P = si;

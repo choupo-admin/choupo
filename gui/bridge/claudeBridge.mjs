@@ -52,6 +52,7 @@ import { dirname, resolve, join, sep, relative, basename } from "node:path";
 import { existsSync, writeFileSync, mkdirSync, readFileSync, readdirSync, statSync, rmSync, watch as fsWatch } from "node:fs";
 import { slugifyName, adoptExistingCase } from "./caseSlug.mjs";
 import { isCaseSourceFile } from "./caseSourceFile.mjs";
+import { saveValue } from "./setValue.mjs";
 import { homedir, tmpdir } from "node:os";
 
 import { createArtifactWatcher, readArtifactText } from "./artifactChannel.mjs";
@@ -810,6 +811,23 @@ function handleRest(req, res) {
         writeFileSync(abs, String(body.content ?? ""), "utf8");
         console.log(`[claudeBridge] wrote ${abs}`);
         sendJson(res, 200, { ok: true, path: abs });
+      } catch (e) { sendJson(res, 500, { error: e.message }); }
+    });
+    return true;
+  }
+  // POST /api/case/set-value  {dir, target, value, dryRun?}  (C590)
+  // "Save to case": ONE existing scalar, written by the ENGINE (bin/choupo-set),
+  // then linted by the engine.  Path and value only -- never dict text.
+  if (req.method === "POST" && url.pathname === "/api/case/set-value") {
+    readBody(req).then((body) => {
+      if (!body) { sendJson(res, 400, { error: "bad JSON" }); return; }
+      const dir = body.dir ? resolve(String(body.dir)) : null;
+      if (!dir || !isAllowed(dir)) { sendJson(res, 403, { error: "case outside your home / project / workspace" }); return; }
+      if (!isCaseDir(dir)) { sendJson(res, 404, { error: `no case at ${dir}` }); return; }
+      try {
+        const r = saveValue({ dir, target: String(body.target ?? ""), value: String(body.value ?? ""), dryRun: !!body.dryRun }, PROJECT_ROOT);
+        if (r.status === 200 && !body.dryRun) console.log(`[claudeBridge] set-value ${dir} ${body.target} -> ${body.value}`);
+        sendJson(res, r.status, r.body);
       } catch (e) { sendJson(res, 500, { error: e.message }); }
     });
     return true;

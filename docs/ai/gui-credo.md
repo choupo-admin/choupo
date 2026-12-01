@@ -716,10 +716,24 @@ focus-tab arrangement:
   `operation` scalars, run the synthesised 1-unit clone, sweep a
   parameter, and SEE the resulting plots in the same page.  Manipulate
   where you plot; one page per unit.
-- **NEVER a save option.**  The what-if is transient by definition:
-  no download, no write-back, no "save edited dict" — closing the tab
+- **No save option -- ONE bounded exception (C590, 2026-12-01).**  The
+  what-if is transient by definition: no download of an edited dict, no
+  "save edited dict", no write-back of GUI-serialized text; closing the tab
   is the reset.  Showing/copying the equivalent dict text is allowed
-  (glass-box: the screen teaches the dict); SAVING it is not.
+  (glass-box: the screen teaches the dict); SAVING it is not.  The
+  exception, which overturns the earlier absolute ruling by decision of the
+  architect after an independent review: beside a pending what-if the card
+  offers **Save to case** -- only when the LOCAL bridge answers and the case
+  is the student's own folder (never a bundled tutorial, never the website).
+  It shows the engine's diff (`0/feed: T 350 K -> 380 K`), asks, then the
+  ENGINE (`bin/choupo-set`, one function beside the dictionary parser)
+  replaces the ONE existing scalar and keeps every other byte; the engine's
+  lint runs and a refused value is put back.  The reason: the AI authors the
+  case, the student owns the values, and there must be ONE writer -- the
+  engine -- so the GUI never emits dict text (a second dictionary grammar).
+  What it refuses: a key not in the file, an integer, a `$ref`, a model word,
+  a single mole fraction, anything but `units[i].operation` scalars and the
+  T/P of a `0/` stream file.  No auto-save, no save on Run, no journal.
 - **Honesty banner is mandatory:** the clone's inlets are FROZEN from
   the parent run — plant-level feedback (recycles, controllers,
   heat-links) is NOT in the loop.  Say so on the surface.

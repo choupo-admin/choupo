@@ -203,6 +203,30 @@ export async function writeCaseFile(
   return String(body.path ?? "");
 }
 
+/** "Save to case" (C590): ONE existing scalar, written by the ENGINE through
+ *  the bridge (bin/choupo-set).  Path and value only, never dict text.
+ *  `dryRun` returns the diff without writing.  Throws with the engine's own
+ *  refusal. */
+export interface SetValueResult {
+  file: string; path: string; old: string; new: string;
+  oldLine: string; newLine: string; written: boolean; lint?: string;
+}
+export async function saveValueToCase(
+  dir: string, target: string, value: string, dryRun: boolean,
+): Promise<SetValueResult> {
+  let r: Response;
+  try {
+    r = await fetch(`${bridgeBase()}/api/case/set-value`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dir, target, value, dryRun }),
+    });
+  } catch { throw new Error("bridge not reachable -- start it with  bin/runGui"); }
+  const body = await asJson(r);
+  if (!r.ok) throw new Error(String(body.error ?? `bridge returned ${r.status}`));
+  return body as unknown as SetValueResult;
+}
+
 /** Read an existing case at an absolute directory into CaseFiles. */
 export async function readCaseAt(dir: string): Promise<{ name: string; dir: string; caseFiles: CaseFiles }> {
   const body = await get(`/api/case?dir=${encodeURIComponent(dir)}`);

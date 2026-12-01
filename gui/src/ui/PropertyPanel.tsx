@@ -58,6 +58,7 @@ import {
   Anchor,
   Alert,
   Badge,
+  Button,
   Group,
   NumberInput,
   Progress,
@@ -81,7 +82,7 @@ import { caseThermo, thermoSentence,
   type ThermoReading } from "../case/caseThermo.js";
 import { theoryLink } from "../case/modelDocs.js";
 import { UnitLiquidProperties } from "./LiquidPropertySources.js";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 
 import { boundaryForStream } from "../case/modelBoundary.js";
 import { streamCardSource } from "../case/streamCardState.js";
@@ -98,6 +99,7 @@ import {
   type OperationSchema,
 } from "../case/operationSchemas.js";
 import type { StreamSpec, UnitSpec } from "../case/types.js";
+import type { ScratchEdit } from "../case/scratch.js";
 import type { JsonDict, JsonValue } from "../dict/index.js";
 import { parse, toJson } from "../dict/index.js";
 import { parseScalarString } from "../dict/json.js";
@@ -133,6 +135,9 @@ import {
 } from "../state/displayUnits.js";
 import { useStore } from "../state/store.js";
 import { recordFit } from "../case/caseModes.js";
+import { bridgeUp, readCaseAt, saveValueToCase } from "../cases/workspace.js";
+import { diffText, saveTarget, saveValueText } from "../case/saveValue.js";
+import { notifications } from "@mantine/notifications";
 //  LAZY: the workflow card reaches the figure modules (Plotly), which a
 //  module importing this panel for its pure helpers (normaliseStreamSpec,
 //  tests/streamSpec.test.ts) must not load at import time
@@ -1335,8 +1340,65 @@ function ScratchField({
               <IconX size={11} />
             </ActionIcon>
           </Tooltip>
+          <SaveToCase path={path} edit={scratch!} />
         </Group>
       )}
+    </Group>
+  );
+}
+
+/** "Save to case" (C590), beside a pending what-if.  Present ONLY when the
+ *  local bridge answers and the case is the student's own folder (a
+ *  `local:` case, never a bundled tutorial).  It asks the ENGINE for the diff
+ *  (a dry run), shows it, and writes only on a second click; the value is
+ *  written by bin/choupo-set (comments and layout of the file untouched) and
+ *  linted by the engine.  No auto-save; no GUI-serialized dict text. */
+function SaveToCase({ path, edit }: { path: string; edit: ScratchEdit }) {
+  const tutorialName = useStore((s) => s.tutorialName);
+  const rawFiles = useStore((s) => s.caseFiles.rawFiles);
+  const [bridge, setBridge] = useState(false);
+  const [diff, setDiff] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { void bridgeUp().then(setBridge); }, []);
+  const dir = tutorialName.startsWith("local:") ? tutorialName.slice("local:".length) : null;
+  const target = saveTarget(path, rawFiles);
+  if (!bridge || !dir || !target) return null;
+  const value = saveValueText(edit);
+  const fail = (e: unknown) => notifications.show({
+    title: "Not saved to the case", message: (e as Error).message, color: "red", autoClose: false });
+  const ask = () => {
+    setBusy(true);
+    saveValueToCase(dir, target, value, true)
+      .then((d) => setDiff(diffText(d)))
+      .catch(fail)
+      .finally(() => setBusy(false));
+  };
+  const save = () => {
+    setBusy(true);
+    saveValueToCase(dir, target, value, false)
+      .then(async (d) => {
+        setDiff(null);
+        const st = useStore.getState();
+        const others = Object.entries(st.scratchEdits).filter(([k]) => k !== path);
+        const fresh = await readCaseAt(dir);
+        st.refreshLocalCaseFiles(fresh.caseFiles);   // the open copy now holds the saved value
+        for (const [k, v] of others) st.setScratch(k, v);
+        notifications.show({ title: "Saved to the case", color: "teal",
+          message: `${diffText(d)} (written by the engine; the lint passed).` });
+      })
+      .catch(fail)
+      .finally(() => setBusy(false));
+  };
+  return diff === null ? (
+    <Tooltip label="Write this value into the case folder (you confirm the diff first)" withArrow>
+      <Button size="compact-xs" variant="light" color="teal" loading={busy}
+        data-save-to-case="" onClick={ask}>Save to case</Button>
+    </Tooltip>
+  ) : (
+    <Group gap={4} wrap="nowrap" data-save-to-case-confirm="">
+      <Text size="11px" ff="monospace">{diff}</Text>
+      <Button size="compact-xs" color="teal" loading={busy} onClick={save}>Save</Button>
+      <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setDiff(null)}>Cancel</Button>
     </Group>
   );
 }
