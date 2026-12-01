@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2019,
+  "cases": 2020,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 38
@@ -23831,6 +23831,14 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/mixingFit01_nh4_na_cl": {
+   "application": "choupoProps",
+   "ops": [
+    "electrolyteMixingFit"
+   ],
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/olsson01_naoh_high_concentration": {
    "application": "choupoProps",
    "ops": [
@@ -30431,7 +30439,7 @@
     "aqueousChemistry": true
    },
    "roles": [],
-   "hasGolden": false
+   "hasGolden": true
   },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
@@ -33748,6 +33756,7 @@
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
+    "tutorials/props/electrolyte/mixingFit01_nh4_na_cl",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
@@ -38145,7 +38154,8 @@
    "electrolyteMixingFit": [
     "data/curation/mixing/K-NH4-Cl",
     "data/curation/mixing/K-Na-Cl",
-    "data/curation/mixing/NH4-Na-Cl"
+    "data/curation/mixing/NH4-Na-Cl",
+    "tutorials/props/electrolyte/mixingFit01_nh4_na_cl"
    ],
    "elementalComposition": [
     "data/curation/batches/species_c320",

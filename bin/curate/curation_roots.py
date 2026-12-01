@@ -50,7 +50,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 CURATION_REL = "data/curation"
-ORIGINS = ("pairs", "components", "batches", "electrolytes")
+ORIGINS = ("pairs", "components", "batches", "electrolytes", "mixing")
 TEACHING_REL = "tutorials/props/curation"
 
 CURATION = ROOT / CURATION_REL
