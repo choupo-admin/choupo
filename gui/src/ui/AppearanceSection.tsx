@@ -12,7 +12,7 @@ import { useState, useSyncExternalStore } from "react";
 import { ActionIcon, Button, ColorSwatch, Divider, Group, SegmentedControl, Stack, Text, TextInput, Tooltip } from "@mantine/core";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import {
-  PALETTES, accentRefusal, getThemeState, normaliseHex, paletteTokens, restoreDefaultTheme,
+  PALETTES, accentRefusal, getThemeState, normaliseHex, paletteTokens, resolveMode, restoreDefaultTheme,
   setThemeState, subscribeTheme, type ThemeMode,
 } from "../theme/themeState.js";
 import { useStore } from "../state/store.js";
@@ -66,14 +66,14 @@ export function AppearanceSection() {
         <Text size="xs" c="dimmed" mb={4}>Palette: {PALETTES.find((p) => p.id === st.palette)?.name}</Text>
         <Group gap={6}>
           {PALETTES.map((p) => {
-            const t = paletteTokens(p.id, "dark");
+            const t = paletteTokens(p.id, resolveMode(st.mode));
             return (
               <Tooltip key={p.id} label={p.name} withArrow>
                 <ColorSwatch
-                  component="button" type="button" size={26} color={t.bg}
-                  aria-label={p.name} aria-pressed={st.palette === p.id}
+                  component="button" type="button" size={28} color={t.bg}
+                  aria-label={`${p.name} palette`} title={p.name} aria-pressed={st.palette === p.id}
                   onClick={() => pick(p.id)}
-                  style={{ cursor: "pointer", border: `2px solid ${st.palette === p.id ? t.accent : "transparent"}`, boxShadow: `inset -9px 0 0 ${t.accent}` }}
+                  style={{ cursor: "pointer", border: `2px solid ${st.palette === p.id ? t.accent : "transparent"}`, backgroundImage: `linear-gradient(135deg, ${t.bg} 0 34%, ${t.panel} 34% 62%, ${t.accent} 62% 100%)` }}
                 />
               </Tooltip>
             );
