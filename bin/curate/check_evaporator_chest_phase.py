@@ -58,7 +58,7 @@ WHAT THIS GATE CHECKS.
       than a refusal is a FINDING, recorded in DEV.md 4d D1, not hidden here.
       Since C36 item 1 (2026-10-05) a pure undeclared chest AT T_SAT -- within
       the flash's own tolerance of the curve -- is refused before any unit
-      runs as UNDETERMINED (check_overspecified_stream arm (g)); 392.17 K is
+      runs as UNDETERMINED (check_overspecified_stream arm (g)); T_SUB (0.008 K below Tsat) is
       outside that band, so arm (a) still reaches THIS unit's refusal.
 
   (b) THE NEGATIVE: the same fixture with `phase gas;` on the chest RUNS.
@@ -66,7 +66,7 @@ WHAT THIS GATE CHECKS.
       everything.
 
   (c) THE SUPERHEATED ARM, rewritten 2026-10-05 (DEV.md 4d D1, the chest
-      half).  A chest 37.8 K above its saturation temperature is
+      half).  A chest 36.6 K above its saturation temperature is
       UNAMBIGUOUSLY vapour.  It used to be REFUSED as liquid, because
       `resolveStreamThermalState` answers "is there a split to price" and on
       a converged single-phase answer keeps the CARRIED vf, whose default is
@@ -190,7 +190,7 @@ byte-identical (md5 checked against the pre-sabotage copy) and `make all`.
       -> "(i) ... 'evap' leaves +9.437500 kW", effect1/2/3 +103.81 / +69.69
       / +75.59 kW, "(c1) ... leaves +103.812500 kW".
   W3  drop the single-phase reading of the chest (keep only
-      `resolveStreamThermalState`) -> "(c1) a chest 37.8 K above its
+      `resolveStreamThermalState`) -> "(c1) a chest 36.6 K above its
       saturation temperature ... did not run (exit 2)", AND "(c2) the
       superheated chest refused, but the refusal does not say the package
       COULD NOT RESOLVE its equilibrium" -- the diagnosis lives in the same
@@ -200,7 +200,7 @@ SABOTAGE-VERIFIED 2026-10-05 (C35), arm (c2) as flipped, by hand, restored
 with git + `make all`:
 
   Z1  drop the `z_i = 0` skip from the g(V=0)/g(V=1) phase test only (RR
-      and the substitution keep theirs) -> ONLY "(c2) a chest 37.8 K above
+      and the substitution keep theirs) -> ONLY "(c2) a chest 36.6 K above
       its saturation temperature in the donor's water + sucrose package did
       not run (exit 2)"; (c1)'s water-only package has no zero component
       and passes.  (W3 above was taken when (c2) was the stale pin; its
@@ -441,16 +441,24 @@ def result_json(out: str):
     return None
 
 
-#  Tsat(200 kPa) for the donor's own water record, and 37.8 K above it.  The
+#  Tsat(200 kPa) for the donor's own water record, and 36.6 K above it.  The
 #  first is the ambiguous state the corpus shipped; the second is the
 #  unambiguous one arm (c) needs.
-T_SAT = "392.1781136"
+#  C559 S2 (2026-11-30) moved it: 392.1781136 K was the Tsat of the water
+#  record the donor read before the catalogue's water took its IAPWS vapour
+#  pressure, and is SUBCOOLED LIQUID (1.18 K below the curve) in the package
+#  the donor reads today.  A chest declaring `phase gas;` there is now refused
+#  before any unit runs (the declared phase is the other single phase), which
+#  is right, and the donor's own steam was moved to 393.361 K for that reason.
+#  The fixture follows the donor: T_SAT is the package's saturation
+#  temperature at 200 kPa, and T_SUB stays 0.008 K below it.
+T_SAT = "393.361"
 #  (a)'s fixture (2026-10-05, C35): 0.008 K BELOW T_SAT, a state the flash
 #  reads as single-phase liquid.  At T_SAT itself the flash now ANSWERS (the
 #  phase test no longer goes NaN on the donor's zero sucrose), and on the
 #  curve its answer is set by the last digits: 392.1781136 K reads as vapour.
 #  The refusal is about a chest read as liquid, so its fixture must be one.
-T_SUB = "392.17"
+T_SUB = "393.353"
 T_SUPERHEAT = "430.0"
 
 
@@ -511,7 +519,7 @@ def main() -> int:
         rc, out = run(case)
         if rc != 0:
             failures.append(
-                "(c1) a chest 37.8 K above its saturation temperature, "
+                "(c1) a chest 36.6 K above its saturation temperature, "
                 "declaring no phase, in a package whose flash resolves it as "
                 "single-phase VAPOUR, did not run (exit %d).  It is "
                 "unambiguously vapour; the evaporator must read the vapour "
@@ -547,7 +555,7 @@ def main() -> int:
         rc, out = run(case)
         if rc != 0:
             failures.append(
-                "(c2) a chest 37.8 K above its saturation temperature in the "
+                "(c2) a chest 36.6 K above its saturation temperature in the "
                 "donor's water + sucrose package did not run (exit %d).  It "
                 "carries ZERO sucrose, whose K is 0: if the flash's phase test "
                 "sums that component again, g(V=1) is 0/0 = NaN, the chest is "
@@ -774,7 +782,7 @@ def main() -> int:
           "heating stream's thermal state and REFUSES a chest that is not "
           "vapour, naming the stream, the state file, the `phase gas;` edit "
           "and the alternative that this is the wrong unit; the same fixture "
-          "with the word present RUNS; a chest 37.8 K superheated RUNS, is "
+          "with the word present RUNS; a chest 36.6 K superheated RUNS, is "
           "published at vf = 1 and closes, in a water-only package AND in "
           "the donor's water + sucrose package, whose zero sucrose (K = 0) "
           "the flash's phase test no longer sums; a chest pinned "

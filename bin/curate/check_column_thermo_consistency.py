@@ -367,6 +367,15 @@ def check_column(case, name, block, d, info, log=""):
                      " layers (or names reflux `%s`)" % (name, rw))]
         xRefl = lay[rw]
         xDist = lay["aqueous" if rw == "organic" else "organic"]
+        #  DECANTER-SPLIT (column26b): one layer returns whole and a declared
+        #  share of the OTHER returns with it, so the returned liquid is a
+        #  blend of the two layers and not the layer `reflux` names.  The
+        #  engine publishes the returned liquid as it solved it
+        #  (`decanterXreflux_*`); where it does, the reflux is priced on THAT
+        #  composition at the decanter T.  On a whole-layer decanter the two
+        #  readings are the same liquid.
+        if all(("decanterXreflux_" + c) in k for c in comps):
+            xRefl = [k["decanterXreflux_" + c] for c in comps]
 
     # The published distillate and bottoms, found by WHAT THEY ARE (their
     # flow and composition), never by a name a sectored plant qualifies.
@@ -605,6 +614,12 @@ def check_column(case, name, block, d, info, log=""):
             continue
         if j == 1:
             terms = [R * D * hLD, V[2] * hV[1], -L[1] * hL[0], -V[1] * hV[0]]
+            #  A return warmed on its way back (`returnT`) reaches stage 1
+            #  with the heat of the return heater, the NAMED duty
+            #  `Q_refluxHeater_kW` the column publishes apart from the
+            #  condenser's; the condenser itself (arm a) ends at the decanter T.
+            if k.get("Q_refluxHeater_kW", 0.0) != 0.0:
+                terms.append(k["Q_refluxHeater_kW"])
         else:
             terms = [L[j - 1] * hL[j - 2], V[j + 1] * hV[j],
                      -(L[j] + U[j]) * hL[j - 1], -(V[j] + W[j]) * hV[j - 1]]
@@ -647,7 +662,19 @@ def probe_info(case):
 
 def check_case(case, label=None):
     label = label or str(case.relative_to(ROOT))
-    rc, d, log = run_case(case)
+    #  A case with a declared TEAR is run on a copy with the tear closed
+    #  below this gate's tolerances (gatekit.tighten_tear: a unit fed by a
+    #  tear publishes the tear's next iterate, so its envelope is open by the
+    #  tear residual -- column31's a2-recon 6.5e-7 at recycleTol 1e-6).
+    if gatekit.tear_feeds_column(case):
+        with tempfile.TemporaryDirectory() as td:
+            dst = Path(td) / Path(case).name
+            case_records.copytree(case, dst, ignore=shutil.ignore_patterns(
+                "converged", "reports", "iterations", "design", "economics"))
+            gatekit.tighten_tear(dst)
+            rc, d, log = run_case(dst)
+    else:
+        rc, d, log = run_case(case)
     if rc != 0 or d is None:
         return label, [("run", False, "%s: did not run to a converged answer"
                         " (exit %d)\n%s" % (label, rc, log[-800:]))]

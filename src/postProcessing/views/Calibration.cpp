@@ -388,15 +388,20 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                 for (const auto& e : recEv)
                     if ((!L.sha256.empty() && e.sha == L.sha256) || (!L.doi.empty() && e.doi == L.doi))
                         role = e.role;
+                //  The role is a GRAMMAR KEY of the record's evidence table, read here; the
+                //  sentence printed below claims only what the record itself declares.
+                const bool declaredHeldOut = (role == "validation");
                 if (role == "fit")
                     std::cout << "    NOTE  the record was FITTED to this dataset (role fit in its evidence):"
                                  " these deviations are IN-SAMPLE.\n";
-                else if (role == "validation")
-                    std::cout << "    NOTE  this dataset was HELD OUT of the record's fit (role validation in"
-                                 " its evidence): these deviations are a validation.\n";
+                else if (declaredHeldOut)
+                    std::cout << "    NOTE  the record's own evidence declares this dataset HELD OUT of its fit:"
+                                 " these deviations are OUT-OF-SAMPLE by that declaration (no partition was"
+                                 " consumed by this run).\n";
                 else
                     std::cout << "    NOTE  the record's evidence does NOT list this dataset: this is a"
-                                 " VALIDATION of the record, not a check of its calibration.\n";
+                                 " COMPARISON of the record with data it does not claim, not a check of its"
+                                 " calibration.\n";
             }
             else if (rec && !recFit.empty())
             {
@@ -404,7 +409,8 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                     || (!L.doi.empty() && recFit.find(L.doi) != std::string::npos);
                 if (!named)
                     std::cout << "    NOTE  the record's fitData does not name this dataset: this is a"
-                                 " VALIDATION of the record, not a check of its calibration.\n";
+                                 " COMPARISON of the record with data it does not claim, not a check of its"
+                                 " calibration.\n";
             }
             else if (rec)
                 std::cout << "    NOTE  the record lists no evidence and no fitData: whether it was fitted to this"

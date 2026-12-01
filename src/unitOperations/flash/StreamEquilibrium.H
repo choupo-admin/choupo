@@ -903,6 +903,27 @@ declaredPhaseVerdict(const std::string&   name,
     }
     else
     {
+        //  NAMED LIMIT (C559 S2): a species with NO liquid model that the
+        //  stream carries (role gasData: ideal-gas data only) leaves the
+        //  package no equilibrium to ask -- the K site reaches its Psat and
+        //  refuses by name.  That refusal belongs to the UNIT that asks a
+        //  liquid property of it (it names the unit); thrown from this
+        //  probe it would name none, and would refuse a gas-phase reactor
+        //  that asks no liquid property at all.  Not judged, said once.
+        for (std::size_t i = 0; i < thermo.n() && i < s.z.size(); ++i)
+            if (s.z[i] > 0.0 && thermo.components()[i].hasNoLiquidModel()
+                && !thermo.pureFluidModel(i))
+            {
+                AdvisoryLog::instance().add("model", "info",
+                    "stream '" + name + "'",
+                    "the declared phase of stream '" + name + "' (" + file
+                    + ") is NOT JUDGED: it carries '"
+                    + thermo.components()[i].name() + "', a species with no "
+                      "liquid model, so its package has no unpinned "
+                      "equilibrium to check the declaration against (a named "
+                      "limit, C559).");
+                return out;
+            }
         std::string defer;
         bool        discarded = false;
         const auto  fs = equilibriumAt(s.T, s.P, s.z, false, s.vf, thermo,

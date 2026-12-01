@@ -146,3 +146,60 @@ def verdict(label, failures, ok_text, ok_head=None, fail_head=None, fail_bullet=
         return 1
     print((ok_head if ok_head is not None else f"{label}: OK -- ") + ok_text)
     return 0
+
+
+def tighten_tear(case, tol="1e-11"):
+    """Tighten `recycleTol` of a case COPY that declares tear streams; True
+    when the copy was edited.
+
+    Why (release 2612, measured): a unit fed by a tear is solved on the
+    tear's LAST iterate, and the result publishes the NEXT one, so a balance
+    taken over that unit's published ports is open by the tear's own residual
+    whatever the unit did.  column31 (recycleTol 1e-6): cyclohexane 5.66e-7
+    of the column's feed as shipped, 6.3e-11 at recycleTol 1e-10, with the
+    column's own ||F|| at 1.6e-14 both times; column28: 8.1e-9 -> 2.8e-12.  A
+    gate that judges the UNIT's closure at 1e-9 runs the case with the tear
+    closed below that, so what it reads is the unit, at an unchanged
+    tolerance.
+    """
+    import re as _re
+    from pathlib import Path as _P
+    if not tear_feeds_column(case):
+        return False
+    sd = _P(case) / "system" / "solverDict"
+    text = sd.read_text()
+    new, n = _re.subn(r"^(\s*recycleTol\s+)[0-9.eE+-]+\s*;",
+                      r"\g<1>" + tol + ";", text, flags=_re.M)
+    if n == 0:
+        new = text.rstrip("\n") + "\nrecycleTol     " + tol + ";\n"
+    if new == text:
+        return False
+    sd.write_text(new)
+    return True
+
+
+def tear_feeds_column(case):
+    """True when a declared tear stream of the case is an INLET of one of its
+    distillation columns -- the one situation `tighten_tear` is for.  A plant
+    whose tear feeds another unit is left as shipped (aceticAcid02_plant does
+    not reach recycleTol 1e-11, and its columns do not read the tear)."""
+    import re as _re
+    from pathlib import Path as _P
+    sd = _P(case) / "system" / "solverDict"
+    fd = _P(case) / "system" / "flowsheetDict"
+    if not sd.is_file() or not fd.is_file():
+        return False
+    strip = lambda s: _re.sub(r"//[^\n]*", "", _re.sub(r"/\*.*?\*/", "", s, flags=_re.S))
+    m = _re.search(r"^\s*tearStreams\s*\(([^)]*)\)", strip(sd.read_text()), flags=_re.M)
+    if not m:
+        return False
+    tears = set(m.group(1).split())
+    fs = strip(fd.read_text())
+    for u in _re.finditer(r"type\s+distillationColumn\s*;", fs):
+        head = fs[u.end():u.end() + 800].split("operation", 1)[0]
+        ins = set()
+        for a in _re.finditer(r"\b(?:in|inputs)\s+(?:\(([^)]*)\)|(\w+))\s*;", head):
+            ins |= set((a.group(1) or a.group(2)).split())
+        if ins & tears:
+            return True
+    return False
