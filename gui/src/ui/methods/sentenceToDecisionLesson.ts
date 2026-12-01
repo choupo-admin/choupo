@@ -265,8 +265,8 @@ export const SD_QUIZ: readonly QuizQuestion[] = [
 ];
 
 export const SD_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 81, contains: "name        fit_nrtl;" },
-  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 114, contains: "weighting   uncertainty;" },
+  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 82, contains: "name        fit_nrtl;" },
+  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 115, contains: "weighting   uncertainty;" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 428, contains: "Canonical, order-independent fingerprint" },
   { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 386, contains: "the ONE independence" },

@@ -97,7 +97,7 @@ describe("the lesson", () => {
 
   it("cites the engine where it prices the reaction heat", () => {
     expect(all(5)).toContain("ReactionHeat.cpp:42");
-    expect(all(5)).toContain("PFR.cpp:502");  // C421: the call moved to 502 (the door helper above it)
+    expect(all(5)).toContain("PFR.cpp:606");  // C421: the call moved to 502 (the door helper above it)
   });
 
   it("names its three limits", () => {

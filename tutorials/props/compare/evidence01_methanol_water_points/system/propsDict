@@ -37,7 +37,9 @@
   declared band, never better than every alternative.
 
   WHAT IS NOT CLAIMED.  Nothing is fitted here.  Part of every residual is
-  the catalogue water Antoine record's own 0.70 K at 101.32 kPa, which no
+  the catalogue water record's own deviation at 101.32 kPa (0.70 K low while
+  it was an Antoine fit; the record's law has been the IAPWS equation since
+  2026-11-16, and the `expected` file pins the current figures), which no
   pair can remove.  This is the engine witness of the Property Explorer's
   Evidence view, which synthesises exactly these operations (one choupoProps
   run per candidate) and only subtracts.

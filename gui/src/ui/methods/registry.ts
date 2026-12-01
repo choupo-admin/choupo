@@ -518,7 +518,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "calibration and its assumptions, and decimal places are not "
       + "uncertainty.  The entropy definition, K vs T90 and pyrometry are "
       + "an optional third part.",
-    theory: "ch:criticals",
+    theory: "sec:its90",
   },
   {
     //  ONE page, ONE mental model (the temperature page's ruling, applied to
@@ -541,7 +541,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "ideal-gas separation (T times the mixing line) with its conditions, "
       + "how an adiabatic machine GENERATES entropy (dS_gen), and which "
       + "lines cancel when two states are compared.",
-    theory: "ch:criticals",
+    theory: "sec:integral-entropy",
   },
   {
     //  THE SEQUEL the entropy ledger buys: exergy is the PRICE TAG -- what
@@ -565,7 +565,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "datum-independent but NOT model-independent, and Gouy-Stodola: "
       + "every dS_gen an adiabatic machine publishes costs T0 times itself "
       + "in exergy destroyed.",
-    theory: "ch:criticals",
+    theory: "sec:exergy",
   },
   {
     //  THE DEEP DIVE behind the page above, for the reader who wants the
@@ -585,7 +585,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "instruments that DEFINE the scale (not the only ones that measure "
       + "on it), what a quoted platinum melting point is worth, and Hasok "
       + "Chang's four circles, labelled as his interpretation.",
-    theory: "ch:criticals",
+    theory: "sec:its90",
   },
   {
     //  THE STEP BEFORE the trust page: before a reader can judge whether a
@@ -606,7 +606,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "which groups at what typical error.  The anatomy of a .dat file by "
       + "what CONSUMES each field, and the standing rule that estimation is "
       + "a curation-time act, never a runtime one.",
-    theory: "ch:criticals",
+    theory: "sec:data-provenance-questions",
   },
   {
     //  WHERE TO FIND A NUMBER, AND WHETHER IT MAY BE PUBLISHED (2026-11-12,
@@ -633,7 +633,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "estimated values and the held-out deviation; cite the primary, "
       + "never the compiler; a real NRTL record's provenance read line by "
       + "line; and an exercise deciding whether six data may be published.",
-    theory: "ch:criticals",
+    theory: "sec:data-provenance-questions",
   },
   {
     //  FROM A MOLECULE TO A PROPERTY, WITH OPEN PROGRAMS (2026-11-22).  A
@@ -700,7 +700,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "Thirteen records cross-examined against themselves, live -- water's "
       + "own file disagrees with itself by 0.70 K, and a predictive glycerol "
       + "correlation that asked to be validated misses by a factor of 19.",
-    theory: "ch:criticals",
+    theory: "ch:fitted-model-limits",
   },
   {
     //  FROM A DATABASE TO A BINARY PAIR (2026-11-12, DEV.md 4c C332 item 3,
@@ -723,7 +723,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "one-liquid check, and what a record does not prove; a map of which "
       + "measurement constrains which parameter; and a live fit of your own "
       + "ThermoML file by the engine.",
-    theory: "ch:criticals",
+    theory: "ch:fittable",
   },
   {
     //  FROM A SENTENCE TO A DECISION (2026-11-22, DEV.md 4c C127; Vitor,

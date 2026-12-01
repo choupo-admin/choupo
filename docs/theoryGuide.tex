@@ -5838,6 +5838,47 @@ Acetic acid is harder to evaporate at 350~K than at its boiling point
 \emph{decreases} as $T$ rises toward $T_c$.
 \end{example}
 
+\subsection{Physical exergy against a declared dead state}
+\label{sec:exergy}
+
+The \code{exergy} property operation reports the \emph{physical}
+(thermo-mechanical) exergy of a stream relative to a dead state
+$(T_0,P_0)$ that the case author declares in \code{deadState \{\}}:
+\begin{equation}
+  b \;=\; (h - h_0) \;-\; T_0\,(s - s_0),
+  \label{eq:exergy-physical}
+\end{equation}
+with $h_0=H(T_0,P_0,z)$ and $s_0=S(T_0,P_0,z)$ evaluated on the same
+package at the same composition, so the enthalpy and entropy data cancel
+and $b$ does not depend on the datum.  It is the least work a reversible
+path would extract while bringing the stream to $(T_0,P_0)$ and exchanging
+heat only with a reservoir at $T_0$ (Gouy--Stodola; Bejan, \emph{Advanced
+Engineering Thermodynamics}).  Validity: the dead state is the problem's
+declaration, never a default, and the operation refuses a case without it.
+\emph{Chemical} exergy (composition against the environment's) is not
+implemented, and \code{chemical true;} is refused by name: it needs a
+curated reference-environment table, which is a data decision the engine does
+not take on its own.  Source: \code{src/propertyOps/Exergy.cpp}.
+
+\subsection{Temperature as a measurement: the scale ITS-90}
+\label{sec:its90}
+
+Thermodynamic temperature is defined through the second law (the Carnot
+ratio of heats exchanged, fixed at the triple point of water, and since 2019
+through the Boltzmann constant $k_B$).  A thermometer does not measure it
+directly: it reads a signal (a resistance, an emf) and converts it through a
+\emph{scale}.  The International Temperature Scale of 1990 (ITS-90,
+Preston-Thomas, \emph{Metrologia} \textbf{27} (1990) 3--10) fixes a set of
+defining fixed points (triple point of water 273.16~K, melting and freezing
+points of metals up to copper) and the interpolating instruments between them
+(helium gas, platinum resistance, radiation above the silver point); $T_{90}$
+approximates the thermodynamic $T$ to within the scale's stated
+uncertainty, which grows away from the fixed points.  Decimal places of a
+reading are therefore not uncertainty: the figure that matters is the chain
+signal--calibration--scale.  Example used elsewhere in this guide: water
+boils at 373.124~K on ITS-90, not 373.15~K.  The engine itself works in
+kelvin on the thermodynamic scale and does not model instrument error.
+
 \subsection{Pure-component entropy and Gibbs energy}
 \label{sec:integral-entropy}
 
@@ -40903,7 +40944,7 @@ specification) is not where the modelling effort goes.
         integrates $H^{\text{ig}}$, a liquid uses $H^L$ --- the same
         datum on both sides, so a combustor reaching $>1000$\,K is fine.
         A target outlet temperature is a DesignSpec on $Q$, not a spec.
-  \item[Saturation \& adiabatic flash]\label{ch:bubble-dew-ref}
+  \item[Saturation \& adiabatic flash]\phantomsection\label{ch:bubble-dew-ref}
         \code{bubbleT} solves $\sum_i K_i(T)\,x_i = 1$ for the bubble
         temperature; \code{dewT} solves $\sum_i y_i/K_i(T) = 1$ for the
         dew temperature (Newton-1D in $T$).  The \code{adiabaticFlash}

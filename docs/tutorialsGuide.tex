@@ -469,12 +469,15 @@ Three reading rules:
         number, the state, and whether the property kernel gave it or the
         unit computed it itself (a 25\,\textdegree C molar volume, a
         constant 1000\,kg/m\textsuperscript{3}).  A \texttt{[twice]} line
-        means two units gave the same liquid two densities: in
-        \file{plant/aceticAcid02\_plant} the methanol tank says
-        785.12\,kg/m\textsuperscript{3} and the pump 787.27; in
-        \file{steady/membranes/membrane27\_swro\_energy\_recovery} the
-        high-pressure pump prices the seawater at 1030.94 and the RO module at
-        1000.  Theory Guide, ``Where a unit takes its liquid properties from''.
+        means two units gave the same liquid two different densities, a
+        disagreement between two homes for one number.  The two cases that
+        once printed it (the methanol tank and pump of
+        \file{plant/aceticAcid02\_plant}, 785.12 against 787.27, and the
+        high-pressure pump and RO module of
+        \file{steady/membranes/membrane27\_swro\_energy\_recovery},
+        1030.94 against 1000) were repaired and now print no such line; the
+        line stays as the signal to look for when you build your own flowsheet.
+        Theory Guide, ``Where a unit takes its liquid properties from''.
 \end{enumerate}
 
 % =====================================================================

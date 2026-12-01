@@ -227,9 +227,9 @@ K(T)`,
       + "when one announces a reaction enthalpy it evaluates it at the "
       + "reactor's own temperature, never at 25 °C (`reactionHeat`, "
       + "ReactionHeat.cpp:42, called with the local temperature — for a plug "
-      + "flow reactor at PFR.cpp:502).  Not every vessel does: `batchReactor` "
-      + "(BatchReactor.cpp:484, :1498) and `dynamicCSTR` off its canonical "
-      + "route (DynamicCSTR.cpp:319, :841) integrate a frozen reaction "
+      + "flow reactor at PFR.cpp:606).  Not every vessel does: `batchReactor` "
+      + "(BatchReactor.cpp:499, :1609) and `dynamicCSTR` off its canonical "
+      + "route (DynamicCSTR.cpp:319, :860) integrate a frozen reaction "
       + "enthalpy, resolved once at the charge temperature — a surrogate "
       + "the engine itself announces.",
     formula: String.raw`\dot{Q} = \sum_i \dot{n}_i^\mathrm{out}\, h_i(T_\mathrm{out})

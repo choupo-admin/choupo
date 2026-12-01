@@ -34,7 +34,7 @@ License
       Test its internal consistency, and read its declared validity.
 
   The material here — the boiling-point ladder, the water record that
-  disagrees with itself by 0.70 K, the glycerol correlation that misses by a
+  disagreed with itself by 0.70 K until it was replaced (2026-11-16), the glycerol correlation that misses by a
   factor of 19 — was born inside the temperature page, where it was teaching
   the wrong lesson in the right words: it is not about what a temperature IS,
   it is about when a DATABASE can be believed.  Moved whole, not destroyed,
@@ -148,20 +148,22 @@ export const TRUST_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "water", steps: [1, 2],
-    q: "Water's rung comes out at 1.026 atm.  What does the lesson say that "
-      + "shows?",
+    q: "Water's rung reads 1.0009 atm today; before 2026-11-16 it read "
+      + "1.026 atm.  What did the check find, and what changed?",
     options: [
-      "That water disobeys its own boiling point",
-      "That the 0.15 K extrapolation outside the window is the whole cause",
-      "That the record does not close: its Tb and its fitted correlation, "
-        + "two homes for one fact, have drifted apart",
+      "That water disobeys its own boiling point, so the record was left as it was",
+      "That the extrapolation 0.15 K outside the window was the whole cause",
+      "That the record did not close (its Tb and its fitted Antoine "
+        + "correlation, two homes for one fact, had drifted 0.70 K apart), "
+        + "so the correlation was replaced by the IAPWS equation",
     ],
     correct: 2,
-    feedback: "Inside the window the same correlation already reads about "
-      + "1.020 atm, so extrapolation explains only a small part; solving "
-      + "the record's own coefficients for one atmosphere gives a "
-      + "temperature that differs from its declared Tb (sections 1 and 2).  "
-      + "The check shows they cannot both be right, not which one is wrong.",
+    feedback: "Inside the window the old Antoine set already read about "
+      + "1.020 atm, so extrapolation explained only a small part; solving "
+      + "its own coefficients for one atmosphere gave a temperature that "
+      + "differed from the declared Tb.  The check shows two homes cannot "
+      + "both be right, not which one is wrong; the record's law is now the "
+      + "IAPWS SR1-86 equation and the two agree (sections 1 and 2).",
     origins: ["engine"],
   },
   {
@@ -310,38 +312,42 @@ export function PropertyTrustTool(): JSX.Element {
           title="And the worst rung is the one you trust most">
           <Text size="sm">
             Seven cryogens no reader has any intuition for land inside 1.4 %.
-            <strong> Water does not</strong> — it comes out at 1.026 atm.  And
-            it is worth being exact about what that does and does not show,
-            because the obvious reading is wrong.
+            <strong> Water did not</strong> — until 2026-11-16 it came out at
+            1.026 atm, and this page was written about that.  The record has
+            since been repaired (below), so the live table now shows water
+            at 1.0009 atm, one of the better rungs; what follows is the story
+            of how the check found the defect, kept because the lesson
+            outlived the defect.
           </Text>
           <Text size="sm" mt={6}>
-            The run does raise an extrapolation notice, unasked:{" "}
-            <code>[psat] component &apos;water&apos;: Antoine evaluated at
-            T = 373.15 K, OUTSIDE its declared Trange (273 373).</code>{" "}
-            <strong>But 0.15 K of extrapolation is not what went wrong.</strong>
+            The old record&apos;s Antoine set, evaluated at 373.15 K, was
+            outside its declared Trange (273 373) and the run raised an
+            extrapolation notice, unasked.{" "}
+            <strong>But 0.15 K of extrapolation was not what went wrong.</strong>
             {" "}At 373.00 K, safely inside the window, the same correlation
-            already reads 1.020 atm.  The extrapolation is worth about 0.6 of
+            already read 1.020 atm: the extrapolation was worth about 0.6 of
             the 2.6 per cent.
           </Text>
           <Text size="sm" mt={6}>
-            What the rung actually found is this:{" "}
-            <strong>solve the record’s own Antoine coefficients for one
-            atmosphere and they give 372.45 K</strong>, while the same record
-            declares <code>Tb 373.15</code> a few lines above.  The file
-            disagrees with itself by <strong>0.70 K</strong>.
+            What the rung actually found:{" "}
+            <strong>solve that record&apos;s own Antoine coefficients for one
+            atmosphere and they gave 372.45 K</strong>, while the same record
+            declared <code>Tb 373.15</code> a few lines above.  The file
+            disagreed with itself by <strong>0.70 K</strong>.
           </Text>
           <Text size="sm" mt={6}>
-            So the engine has <em>not</em> discovered that water disobeys its
-            boiling point.  It has discovered that <strong>its own water record
-            does not close</strong> — two homes for one fact, drifted apart,
-            and nothing had ever asked them the same question until this table
-            did.  That is a data defect, and finding it is exactly why
-            declared validity ranges and a correlation you can interrogate are
-            worth having.
+            So the engine had <em>not</em> discovered that water disobeys its
+            boiling point.  It had discovered that <strong>its own water
+            record did not close</strong> — two homes for one fact, drifted
+            apart, and nothing had ever asked them the same question until
+            this table did.  The fix was in the data: the record&apos;s law is
+            now the IAPWS SR1-86 equation (Wagner and Pruss 2002), and the
+            rung reads 1.0009 atm.  That is exactly why declared validity
+            ranges and a correlation you can interrogate are worth having.
           </Text>
           <Text size="sm" mt={6}>
             The lesson, aimed correctly: <strong>familiarity is not
-            accuracy</strong>.  The rung nobody would think to check is the
+            accuracy</strong>.  The rung nobody would think to check was the
             one that failed.
           </Text>
         </Alert>
@@ -353,9 +359,9 @@ export function PropertyTrustTool(): JSX.Element {
             page:
           </Text>
           <Text size="sm" mt={6}>
-            <strong>Water is an inconsistency.</strong>  Two homes for one
-            fact — a declared Tb and a fitted correlation — drifted 0.70 K
-            apart, in the most familiar record in the file.  No one home is
+            <strong>Water was an inconsistency</strong> (repaired 2026-11-16).  Two
+            homes for one fact — a declared Tb and a fitted correlation —
+            had drifted 0.70 K apart, in the most familiar record in the file.  No one home is
             “the wrong one” until a primary source is consulted; what the
             check establishes is only, and exactly, that they cannot both be
             right.
@@ -398,10 +404,10 @@ export function PropertyTrustTool(): JSX.Element {
               <li><strong>internal-consistency checks run in the test
                 suite</strong>, so an Antoine record whose declared Tb and
                 fitted Psat disagree past a band is a named finding, not a
-                surprise — with a reach worth knowing: that check does not
-                catch either record above, because water misses by 2.6 %
-                (inside its 3 % band) at a Tb 0.15 K outside its window, and
-                glycerol’s curve is not an Antoine set at all;</li>
+                surprise — with a reach worth knowing: that check did not
+                catch the old water record, which missed by 2.6 % (inside its
+                3 % band) at a Tb 0.15 K outside its window, and it cannot
+                catch glycerol, whose curve is not an Antoine set at all;</li>
               <li>and <strong>a gap is left visible rather than filled
                 in</strong>: a missing datum refuses by name, because a
                 plausible invented value is the one failure no reader can
@@ -437,7 +443,7 @@ export function PropertyTrustTool(): JSX.Element {
             <br />• Not a reason to distrust simulation — a reason to
             interrogate inputs.  The record that admits its origin
             (glycerol) served the reader better than the familiar one that
-            said nothing (water).
+            said nothing (the old water record).
           </Text>
         </Box>
 

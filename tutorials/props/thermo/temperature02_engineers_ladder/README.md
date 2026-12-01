@@ -31,10 +31,13 @@ assumed.
 
 **The substance every engineer trusts most is the worst rung on the ladder.**
 
-Water's Antoine fit declares `Trange (273 373)`.  Its normal boiling point is
-373.15 K.  **The fit stops 0.15 K before the temperature everybody uses it at**,
-and evaluated there it returns 1.026 atm instead of 1.000 — 2.6 % out, on the
-one substance whose boiling point every reader could recite.
+Water's vapour pressure used to be an Antoine fit declaring `Trange (273 373)`
+against a normal boiling point of 373.15 K.  **The fit stopped 0.15 K before the
+temperature everybody uses it at**, and evaluated there it returned 1.026 atm
+instead of 1.000 — 2.6 % out, on the one substance whose boiling point every
+reader could recite.  The record's law has been the IAPWS equation since
+2026-11-16 and the water rung now reads 1.0009 atm (pinned in `expected`); the
+story is kept because the check that found it is the lesson.
 
 The run says so without being asked:
 

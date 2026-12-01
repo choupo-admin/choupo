@@ -110,8 +110,9 @@ export const MODEL_LADDER = [
     line: "γ from group interactions",
     cite: "src/thermo/activityCoefficient/UNIFAC.cpp",
     note: "Predictive: the pair may never have been measured.  On this "
-      + "well-studied binary it lands 0.41 K — close behind the fitted "
-      + "models, which is the method working exactly as advertised on "
+      + "well-studied binary it lands 0.23 K on T_bubble (about twice "
+      + "the fitted NRTL's 0.11 K) and level with the fitted pair models on "
+      + "the vapour composition, which is the method working as advertised on "
       + "chemistry its group table has seen a thousand times.  Trust it "
       + "less the stranger your molecule.",
   },
@@ -207,7 +208,8 @@ function AadTable({ aad }: { aad: AadRecord[] }) {
         deviation).  Another dataset, property or metric could order the
         models differently.  Note what the table actually says: on a binary
         this well studied, the predictive
-        UNIFAC sits close behind the fitted pair models — and the ideal
+        UNIFAC sits close to the fitted pair models (behind them on T_bubble,
+        level with them on y_ethanol) — and the ideal
         baseline is off by an order of magnitude more than any of them.
       </Text>
     </Box>
