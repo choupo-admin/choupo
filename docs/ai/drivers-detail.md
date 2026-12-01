@@ -1,0 +1,15 @@
+# Drivers: long detail (moved out of the drivers pack)
+
+Read from the pack `drivers.md`.
+
+## 6. paretoSweep: the front by epsilon-constraint
+
+From `tutorials/steady/optimisation/pareto01_purity_energy`: one constrained SQP run per point, the second objective becomes a swept bound.
+```
+type paretoSweep;  method sqp;
+variables ( { path units[0].operation.refluxRatio; min 1.5; max 6.0; initial 3.0; } );
+objective { kind kpi; path column01.V_strip; sense minimise; }
+tradeoff  { kpi column01.x_D_LK; bound atLeast; range ( 0.96 0.994 ); nPoints 5; }
+report    { file pareto.csv; }
+```
+`pareto.csv` keeps failed and infeasible points, marked. The constraint multiplier printed per point is the marginal price of purity.
