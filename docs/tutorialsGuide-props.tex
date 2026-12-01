@@ -704,6 +704,45 @@ NOT IN IT. No energy balance (constant molar overflow).
 \end{tutgolden}
 
 \clearpage
+\tutentry{minReflux04\_acetone\_water\_unifac}{tutorials/props/compare/minReflux04\_acetone\_water\_unifac}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{d970}\\[-1pt]{\tiny minimumReflux}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{d990}\\[-1pt]{\tiny minimumReflux}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Minimum reflux, acetone + water on UNIFAC: 97 \% gives r\_min (closed form), 99 \% is infeasible as the model's azeotrope}
+\begin{tutnarrative}
+WHAT IT IS. The minimum reflux of a NON-IDEAL binary by the boundary value method (`minimumReflux`; Theory Guide sec:minimum-reflux), on the package's own K-values: acetone + water, UNIFAC liquid, ideal vapour, 1 atm, a dilute saturated-liquid feed (x\_F = 0.0056, bottoms 0.0003 acetone). Two distillate specifications on the SAME feed:
+
+`d970` x\_D(acetone) = 0.97. TARGET (logic): the bisection's r\_min equals the binary closed form (Eq. 4.59 at the feed pinch, with y$\ast$ from the package's bubble point) to the bisection's tolerance: 4.3133 against 4.3132. Every march ends at a pinch, one feasible window, no stalled reflux.
+
+`d990` x\_D = 0.99. TARGET (the MODEL's prediction): INFEASIBLE. UNIFAC predicts an acetone + water azeotrope at x about 0.978 at 1 atm; a distillate beyond it cannot be reached from the dilute side at any reflux, however tall the column. The verdict is the model's. MEASURED acetone + water data show NO azeotrope (the system is a pinched, non- azeotropic one), so this refusal is a UNIFAC artefact to be read as such, not as a property of the real mixture; compare a fitted model (NRTL) before trusting a high-purity acetone design.
+
+WHAT TO LOOK AT. The log's `scan`: every march ends (marchesNotEnded 0), a single feasible window for `d970`, none for `d990`. A march that stops before its pinch is reported "stalled", never feasible or infeasible.
+
+NOT IN IT. No energy balance (constant molar overflow); the stage count is a first estimate for a rigorous column.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{d970}{B\_F}{0.99453439208}
+\goldrow{diag}{d970}{D\_F}{0.00546560791998}
+\goldrow{diag}{d970}{N\_rect}{14.964750739}
+\goldrow{diag}{d970}{N\_strip}{6}
+\goldrow{diag}{d970}{N\_total}{21}
+\goldrow{diag}{d970}{VB\_F\_min}{0.0290402517061}
+\goldrow{diag}{d970}{controllingPinch}{0}
+\goldrow{diag}{d970}{feasible}{1}
+\goldrow{diag}{d970}{feasibleWindows}{1}
+\goldrow{diag}{d970}{feedStage}{15}
+\goldrow{diag}{d970}{marchesNotEnded}{0}
+\goldrow{diag}{d970}{r}{5.60725126476}
+\goldrow{diag}{d970}{r\_min}{4.31327020366}
+\goldrow{diag}{d970}{r\_min\_closedForm}{4.31321438732}
+\goldmore{11}
+\end{tutgolden}
+
+\clearpage
 \tutentry{n2ch4\_kij\_fit\_stryjek1974\_149K}{tutorials/props/compare/n2ch4\_kij\_fit\_stryjek1974\_149K}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
