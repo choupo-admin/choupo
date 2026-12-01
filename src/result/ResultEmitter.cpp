@@ -773,8 +773,9 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
             os << (firstA ? " " : ", ");
             firstA = false;
             os << "{ \"unit\": " << esc(a.unit)
-               << ", \"port\": " << esc(a.port)
-               << ", \"tier\": " << esc(a.tier)
+               << ", \"port\": " << esc(a.port);
+            if (!a.zone.empty()) os << ", \"zone\": " << esc(a.zone);
+            os << ", \"tier\": " << esc(a.tier)
                << ", \"utility\": " << esc(a.utility)
                << ", \"duty_kW\": " << num(a.duty_kW)
                << ", \"T\": " << num(a.T)

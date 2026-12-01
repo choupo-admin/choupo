@@ -321,6 +321,15 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
                 if (pit != heatLinkPort.end()) carriedBy = "heat-link -> " + pit->second;
             }
             const std::string declKey = unit + "/" + dty.port;
+            //  A DECANTER'S CONDENSER DELIVERS ITS CONDENSATE COLD (C539):
+            //  the utility must reach the decanter temperature, not only
+            //  take the overhead at the top tray's.
+            scalar Tcold = 0.0;
+            if (dty.port == "condenser" && Q < 0.0)
+            {
+                auto cIt = k.find("decanterT_K");
+                if (cIt != k.end()) Tcold = cIt->second;
+            }
             const auto dit = declaredUtility.find(declKey);
             if (!carriedBy.empty() && dit != declaredUtility.end())
                 throw std::runtime_error(
@@ -399,9 +408,56 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
                           " by the auto-pick.\n    REMEDY: declare a utility"
                           " that can serve this duty, or remove the"
                           " declaration to accept the auto-pick.");
+                //  ...AND IT MUST REACH THE CONDENSER'S OUTLET (C539).
+                if (Tcold > 0.0 && u->T_in >= Tcold)
+                    throw std::runtime_error(
+                        "utility allocation refused: " + where + " declares"
+                        " utility '" + dit->second + "', supplied at "
+                        + std::to_string(u->T_in) + " K, and the condenser"
+                          " must deliver its condensate at "
+                        + std::to_string(Tcold) + " K (the decanter"
+                          " temperature): the temperatures CROSS.\n"
+                          "    REMEDY: declare a colder utility, or design the"
+                          " condenser in zones (`condenser { zones ( ... ); }`"
+                          " in the column's sizing `designRules {}`), each on"
+                          " its own utility.");
                 declaredServed.insert(declKey);
             }
             if (!u && r.T > 0.0) u = pick(Q > 0.0, r.T);
+            if (dit == declaredUtility.end() && u && Tcold > 0.0
+                && u->T_in >= Tcold)
+            {
+                //  the auto-pick looked at the top temperature only: take
+                //  the closest utility that ALSO reaches the outlet, and say
+                //  which one could not
+                const std::string crossed = u->name;
+                const Utility* best = nullptr;
+                scalar bestMargin = std::numeric_limits<scalar>::infinity();
+                for (const auto& name : UtilityCatalogue::availableNames())
+                {
+                    const Utility& c = UtilityCatalogue::byName(name);
+                    if (c.cost < 0.0) continue;
+                    if (!UtilityCatalogue::canServe(c, false, r.T, dTmin)) continue;
+                    if (c.T_in >= Tcold) continue;
+                    const scalar margin = Tcold - c.T_in;
+                    if (margin < bestMargin) { bestMargin = margin; best = &c; }
+                }
+                u = best;
+                const std::string msg = where + ": utility '" + crossed
+                    + "' can take the overhead at " + std::to_string(r.T)
+                    + " K but cannot deliver the condensate at "
+                    + std::to_string(Tcold) + " K (the decanter temperature;"
+                      " the temperatures cross), so the WHOLE duty is"
+                      " allocated to "
+                    + (u ? "'" + u->name + "'" : std::string("nothing"))
+                    + ".  A condenser declared in zones (`condenser {"
+                      " zones ( ... ); }` in the sizing `designRules {}`)"
+                      " replaces this row with one per zone, the condensing"
+                      " duty on the warmer utility.";
+                if (AdvisoryLog::instance().add("utilityAllocation", "warning",
+                        "condenser outlet below the picked utility", msg))
+                    std::cerr << "[utilityAllocation] " << msg << "\n";
+            }
             if (u)
             {
                 r.allocated = true;
@@ -554,7 +610,15 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
 void UtilityAllocationReport::run(const DictPtr& dict, const ReportContext& ctx)
 {
     const scalar dTmin = dict ? dict->lookupTemperatureDifferenceOrDefault("dTmin", 10.0) : 10.0;
-    const auto rows = allocateUtilities(ctx.result, ctx.flowsheetDict, dTmin);
+    auto rows = allocateUtilities(ctx.result, ctx.flowsheetDict, dTmin);
+    //  the zones of a zoned condenser (C539), as the sizing pass allocated
+    //  them: carried on the result, put in place of the column's one row
+    {
+        std::vector<UtilityAllocation> zoned;
+        for (const auto& r : ctx.result.utilityAllocation)
+            if (!r.zone.empty()) zoned.push_back(r);
+        applyZoneAllocation(rows, zoned);
+    }
 
     std::map<std::string, std::pair<scalar,scalar>> byUtil;   // util -> (kg/s, €/h)
     for (const auto& r : rows)
@@ -568,7 +632,7 @@ void UtilityAllocationReport::run(const DictPtr& dict, const ReportContext& ctx)
     std::ofstream csv(uaDir / "utilityAllocation.csv");
     csv << "unit,port,duty_kW,process_T_K,tier,utility,massflow_kg_s,load_MW,cost_eur_h\n";
     for (const auto& r : rows)
-        csv << r.unit << ',' << r.port << ',' << r.duty_kW << ',' << r.T << ',' << r.tier << ','
+        csv << r.unit << ',' << r.port << (r.zone.empty() ? "" : "-" + r.zone) << ',' << r.duty_kW << ',' << r.T << ',' << r.tier << ','
             << r.utility << ',' << r.kg_s << ',' << r.MW << ',' << r.eur_h << '\n';
     csv.close();
 

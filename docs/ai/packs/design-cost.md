@@ -44,7 +44,8 @@ run produce the size, stop.  You NEVER type the middle column:
 | Item | Choupo COMPUTES (never type) | from these CHOICES | engine route |
 |---|---|---|---|
 | tray column | diameter (the widest tray sets it), approach to flood and pressure drop per tray | `hydraulics { trayType sieve; traySpacing; floodFraction; }` in the unit's `operation {}`, with `diameter` LEFT OUT | design mode of the tray hydraulics; a column with no hydraulics has no diameter and its shell is refused |
-| column condenser, reboiler | U, LMTD, area, tube count | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column |
+| column condenser, reboiler | U, LMTD, area, tube count; the film of steam condensing OUTSIDE the tubes (a thermosiphon: no `utilitySideFilm`) | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column |
+| condenser delivering COLD liquid (a decanter at 25 degC) | the duty SPLIT between condensing and subcooling, and each zone's U, LMTD, area | `condenser { zones ( { name condense; to saturatedLiquid; utility coolingWater; pressureDesign; design {...} } { name subcool; to outlet; utility chilledWater; pressureDesign; design {... shellSide {model Kern;} } } ); }` | two exchangers in series on the column's condensing curve; one utility-allocation row per zone; a utility whose temperatures cross its zone is refused by name (`case-layout.md`, "DECLARED IN ZONES") |
 | exchanger, heater | LMTD and area; with `design {}` also U | `utility <name>;` beside `design { ... }` (route 4), or beside a `U` the STUDENT gives with its source (route 2) | a typed `LMTD` beside `utility`, or a typed `U`/`LMTD` beside `design {}`, is refused |
 | drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
 | compressor | stages, intercoolers, driver | `design { }` | `compressor` |
@@ -408,8 +409,8 @@ OUTSIDE the correlation range [10, 1000] -- cost EXTRAPOLATED`.
 
 <!-- RUN: scratch case plotMini (this example, verbatim); CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0, converged. -->
 <!-- SOURCES (src/postProcessing unless noted)
- §1b computed, never typed: src/unitOperations/distillation/TrayHydraulics.H:43-49 (design mode), :157-164 (traySpacing, floodFraction); sizing/ColumnSize.cpp:169-181 (no diameter KPI: refusal naming hydraulics), :379-400 (condenser/reboiler design {}); sizing/ShellTubeHX.cpp:438-445 (route 4), :451-462 (route 2, typed LMTD refused), :532-545 (typed U/LMTD beside design refused); sizing/VesselSize.cpp:214; sizing/CompressorSize.cpp:55.
- sizer types registered: sizing/EquipmentSize.cpp:78-139; lists units/storage/gasStorage/liquefiedGasStorage and trains: SizingPass.cpp:219-262.
+ §1b computed, never typed: src/unitOperations/distillation/TrayHydraulics.H:43-49 (design mode), :157-164 (traySpacing, floodFraction); sizing/ColumnSize.cpp:461-473 (no diameter KPI: refusal naming hydraulics), :709-734 (condenser/reboiler design {}), :147-381 and :672-708 (the condenser in zones); sizing/ShellTubeHX.cpp:438-445 (route 4), :451-462 (route 2, typed LMTD refused), :532-545 (typed U/LMTD beside design refused); sizing/VesselSize.cpp:214; sizing/CompressorSize.cpp:55.
+ sizer types registered: sizing/EquipmentSize.cpp:78-139; lists units/storage/gasStorage/liquefiedGasStorage and trains: SizingPass.cpp:221-264.
  vessel keys: sizing/VesselSize.H:20-33, .cpp (volume, residenceTime, spaceVelocity, flowKey, flowUnit; measured FAILED text).
  shellTubeHX routes: sizing/ShellTubeHX.H:31-60.  stirredTank pass-through V_R: sizing/StirredTank.cpp:114 (basis).
  column keys: sizing/ColumnSize.cpp (design, pressureDesign, refluxDrum, residenceTime, trayMaterial, traySpacing).

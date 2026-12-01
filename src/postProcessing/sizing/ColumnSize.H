@@ -116,6 +116,16 @@ public:
         const Material&         material,
         const DictPtr&          designRules) const override;
 
+    //  WHAT EACH ZONE OF A ZONED CONDENSER BUYS (C539): one allocation row
+    //  per zone of `condenser { zones ( ... ); }`, on the zone's declared
+    //  utility and its own share of the column's duty; empty when the column
+    //  declares no zones.  The curve and the split have ONE home (this
+    //  sizer's); the sizing pass puts the rows in place of the column's one
+    //  `condenser` row.  Throws the sentence the sizer would print.
+    static std::vector<UtilityAllocation> condenserZoneServices(
+        const std::string& unitName, const SimulationResult& result,
+        const DictPtr& designRules);
+
 private:
     inline static const std::string type_ = "distillationColumn";
 };

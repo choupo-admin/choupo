@@ -30,6 +30,7 @@ License
 #include "core/Advisory.H"
 #include "materials/MaterialRegistry.H"
 #include "sizing/EquipmentSize.H"
+#include "sizing/ColumnSize.H"
 #include "sizing/EquipmentTag.H"
 #include "sizing/MaterialLimits.H"
 #include "sizing/Inventory.H"
@@ -608,6 +609,20 @@ int SizingPass::run(SimulationResult& result)
             //  `ColumnSize` returns exactly one, with an empty tag, so the
             //  loop below runs once and prints what it always printed.
             auto itemList = sizer->size(uname, result, material, rulesDict);
+            //  A ZONED CONDENSER BUYS ONE UTILITY PER ZONE (C539): the
+            //  column's single `condenser` allocation row -- made before any
+            //  postDict was read, on the top temperature alone -- gives way
+            //  to one row per zone, on the zone's declared utility.
+            if (utype == "distillationColumn")
+            {
+                try
+                {
+                    applyZoneAllocation(result.utilityAllocation,
+                        ColumnSize::condenserZoneServices(uname, result,
+                                                          rulesDict));
+                }
+                catch (const std::exception&) {}   // said by the sizer above
+            }
             if (itemList.empty())
                 throw std::runtime_error("sizer '" + utype + "' produced no"
                     " equipment item for unit '" + uname + "'");

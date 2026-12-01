@@ -35921,6 +35921,81 @@ horizontal thermosiphon, subcooled boiling, flow instability, a sump level
 other than the upper tubesheet, the lines' sizing.  Witness:
 \file{column32b\_thermosiphon\_reboiler}.
 
+\subsection{The condenser in zones, and a condensing utility's film}\label{sec:condenser-zones}
+
+\paragraph{Why zones.}  A column's condenser that must deliver its condensate
+cold (a heteroazeotropic column's decanter at 25\,$^\circ$C) is built as two
+exchangers in series: the vapour condenses against cooling water, and the
+condensate is then subcooled against a colder utility.  One exchanger on
+cooling water is impossible (the water enters at the temperature the
+condensate must leave at), and one on chilled water buys the whole latent heat
+at the dearer level.  The sizing block \code{condenser \{ zones ( \ldots ); \}}
+declares the zones in order, each with its own \code{utility},
+\code{pressureDesign} and \code{design \{\}}; a zone ends
+\code{to saturatedLiquid} (the overhead's bubble point) or \code{to outlet}
+(the decanter temperature, else the distillate's).  One zone ending at the
+outlet is the plain \code{condenser \{\}} block.
+
+\paragraph{The duty split is the column's, never typed.}  The curve is read
+off the converged column: the overhead vapour of composition $y_1$ (the
+distillate's for a total condenser; the column's published overhead for a
+decanter) enters at the top tray's temperature $T_{dew}$, reaches its bubble
+point $T_{bub}$ at the column pressure, and leaves at $T_{out}$.  With the
+case's own package pricing the molar enthalpies at $y_1$,
+\begin{equation}\label{eq:condenser-zone-split}
+  \frac{Q_{sub}}{Q_C} =
+  \frac{h_L(T_{bub}) - h_L(T_{out})}{h_V(T_{dew}) - h_L(T_{out})},
+  \qquad Q_{cond} = Q_C - Q_{sub},
+  \qquad \dot m = \frac{|Q_C|\,M}{h_V(T_{dew}) - h_L(T_{out})},
+\end{equation}
+so the two zones sum to the column's $Q_C$ exactly, whatever the column's own
+enthalpy route for the two layers.  The condensing zone is designed as the
+one-zone condenser is (Nusselt's film between $T_{dew}$ and $T_{bub}$); the
+subcooling zone is a single-phase liquid film on $\dot m$ by the declared
+correlation, with its Kern pressure drop.  Each zone has its own LMTD, $F$,
+$U$, tube count and cost.
+
+\paragraph{Validity.}  The bubble point is the package's one-liquid bubble
+point; when it lies above $T_{dew}$ (an azeotropic overhead, or a top tray
+solved on another liquid model) the zone is taken to condense at $T_{dew}$
+and the run says so.  The subcooled condensate is priced as ONE liquid at the
+overall composition: a condensate that has split in two layers is not priced
+layer by layer, and the vapour-side resistance of a condensing mixture is not
+credited (as for the one-zone condenser).  A subcooling zone inside the same
+shell (a flooded condenser) is not modelled: the zones are separate
+exchangers.
+
+\paragraph{What each zone buys.}  The utility allocation gives one row per
+zone, on the zone's declared utility and its own duty.  A utility whose
+temperatures cross the zone's ($T_{in}^{zone} \le T_{out}^{utility}$ or
+$T_{out}^{zone} \le T_{in}^{utility}$) is refused by name and the row stays
+unallocated.  Without zones, a decanter column's condenser is allocated only
+to a utility supplied below the decanter temperature, and the run says which
+warmer utility could not reach the outlet.
+
+\paragraph{A condensing utility's film.}\label{sec:utility-condensing-film}
+When a condensing utility (steam) is OUTSIDE the tubes --- the shell of a
+vertical thermosiphon, or of a horizontal heater with the process in the
+tubes --- its film coefficient is computed, not typed: Nusselt's laminar film,
+\begin{equation}\label{eq:utility-nusselt}
+  h = C\left[\frac{\lambda_l^3\,\rho_l(\rho_l-\rho_v)\,g\,h_{fg}'}
+                  {\mu_l\,\ell\,\Delta T_f}\right]^{1/4},
+  \qquad h_{fg}' = h_{fg} + 0.68\,c_{p,l}\,\Delta T_f ,
+\end{equation}
+with $C = 0.943$, $\ell = L$ on vertical tubes and $C = 0.729$, $\ell = D_o$,
+times $N_{rows}^{-1/4}$ on a horizontal bundle.  The film temperature
+difference $\Delta T_f$ is the fixed point at which $h\,\Delta T_f$ equals the
+flux the bundle transfers on the tubes' outside ($U\,F\,\Delta T_{lm}$; for a
+thermosiphon $Q_{delivered}/A$); the condensate is priced at
+$T_{sat} - \Delta T_f/2$ by the utility's own fluid (water by IF97), $h_{fg}$
+is the record's \code{dutyPerKg} and $\rho_v$ the ideal-gas density at the
+header pressure.  Waves and turbulence in the film are not credited, so the
+coefficient is on the safe side.  A typed \code{utilitySideFilm} is an
+override, announced in the run; it stays REQUIRED for a utility condensing
+inside the tubes (a kettle's steam: stratified flow, not a falling film) and
+for a boiling utility.  Witness: \file{column32b\_thermosiphon\_reboiler}.
+
+
 \section{The water cooling tower: Merkel's enthalpy driving force}\label{ch:coolingTower}
 
 \begin{whatyoulllearn}

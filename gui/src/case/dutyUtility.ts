@@ -20,13 +20,13 @@
  * AND THE CAUSE IS A FACT THIS PROJECT ALREADY RULED ON.  The engine's
  * `UtilityAllocation.utility` is a NAME field that also carries PROSE when
  * there is no name to give: `r.utility = "(carried: " + carriedBy + ")"`
- * (src/reporting/UtilityAllocationReport.cpp:336).  On 2026-09-03 the record
+ * (src/reporting/UtilityAllocationReport.cpp:345).  On 2026-09-03 the record
  * gained a typed `carried` flag for exactly this reason, and said why in its
  * own words: *"prose is not a field a reader may test, so the golden format
  * pinned both as `unserved` and heatExchanger01 stood for a month as
  * 93.79 kW of UNSERVED HEATING."*
  *
- * The engine emits it (`ResultEmitter.cpp:766` writes `"carried": ...`).  The
+ * The engine emits it (`ResultEmitter.cpp:786` writes `"carried": ...`).  The
  * GUI's `UtilityAllocationRow` never declared it, so the canvas had only the
  * prose to draw and drew it.  A typed fact published and not read is the same
  * defect as one never published, one surface along.

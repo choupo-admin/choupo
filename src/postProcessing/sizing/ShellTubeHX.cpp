@@ -735,6 +735,10 @@ struct Side
     std::string  name;                 // "process", "utility <name>", stream
     bool         declaredFilm = false;
     scalar       hDeclared = 0.0;
+    //  a CONDENSING UTILITY's film COMPUTED (C539): `declaredFilm` stays true
+    //  for the search (no single-phase correlation, no pressure drop) and
+    //  `hDeclared` is then the Nusselt film's own answer, not a typed number
+    bool         utilityFilmComputed = false;
     SideFluid    film;                 // the state the film is evaluated on
     SideFluid    hydraulic;            // the state the dP is evaluated on
     scalar       Tprops = 0.0;         // the film state's temperature [K]
@@ -1151,6 +1155,10 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     scalar mdotUtility = -1.0;      // < 0: no utility (two process streams)
     std::string uName;
     bool condensing = false;
+    //  a condensing utility's computed film (C539): its fluid, its film
+    std::shared_ptr<const ThermoPackage> steamPkg;
+    std::unique_ptr<PcFilm>              steamFilm;
+    std::string                          steamSource;
     std::string ratedNote;
     scalar A_rated = -1.0, U_rated = -1.0;
 
@@ -1724,7 +1732,38 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         P.name = "process";
         ExchangerSide& XP = processInTubes ? xTube : xShell;
         XP.role   = "process";
-        if (pcp)
+        if (pcp && pcp->sensible)
+        {
+            //  A SUBCOOLING ZONE (C539): the column's condensate, one liquid
+            //  cooled with no phase change -- a single-phase film by the
+            //  declared correlation, as a flowsheet cooler's.
+            if (!(pcp->mdot > 0.0))
+                throw std::runtime_error(who + ": the subcooling zone carries"
+                    " no condensate flow.");
+            FluidState fs;
+            fs.label  = pcp->label;
+            fs.T      = 0.5 * (Tpi + Tpo);
+            fs.P      = pcp->P;
+            fs.z      = pcp->z;
+            fs.mdot   = pcp->mdot;
+            fs.vapour = false;
+            P.film = P.hydraulic = price(tp, fs, !cooling, who);
+            P.Tprops = fs.T;
+            requireCorr(P, processInTubes ? "tubeSide" : "shellSide");
+            XP.regime = "liquid";
+            char nb[700];
+            std::snprintf(nb, sizeof(nb),
+                "process side (%s) is a LIQUID cooled %.2f -> %.2f K with no"
+                " phase change, %.4g kg/s, priced at the mean %.2f K as ONE"
+                " liquid at the condensate's overall composition (a condensate"
+                " that has split in two layers is NOT priced layer by layer);"
+                " %s",
+                pcp->label.c_str(), static_cast<double>(Tpi),
+                static_cast<double>(Tpo), static_cast<double>(pcp->mdot),
+                static_cast<double>(fs.T), pcp->source.c_str());
+            notes.push_back(nb);
+        }
+        else if (pcp)
             phaseChangeSide(P, XP, processInTubes);
         else
         {
@@ -1813,21 +1852,101 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         }
         else if (ut.mechanism == "evaporation" || ut.mechanism == "condensation")
         {
-            if (!dg->found("utilitySideFilm"))
+            //  A CONDENSING UTILITY OUTSIDE THE TUBES IS COMPUTED (C539):
+            //  Nusselt's laminar film on the tubes' outside, as the column's
+            //  condenser computes its own.  A typed `utilitySideFilm` is then
+            //  an OVERRIDE, announced.  Inside the tubes (a kettle's steam)
+            //  and for a boiling utility the coefficient stays declared.
+            const bool computable = ut.mechanism == "condensation"
+                                 && processInTubes;
+            if (!dg->found("utilitySideFilm") && !computable)
                 throw std::runtime_error(who + ": utility '" + uName + "' "
                     + (ut.mechanism == "evaporation" ? "BOILS" : "CONDENSES")
-                    + " (mechanism " + ut.mechanism + "), and a single-phase"
-                      " film correlation does not describe it.  Declare the"
-                      " coefficient you design on: `utilitySideFilm <h>"
+                    + " (mechanism " + ut.mechanism + ")"
+                    + (ut.mechanism == "evaporation" ? ""
+                        : " INSIDE the tubes, a stratified or annular"
+                          " two-phase flow that Nusselt's film does not"
+                          " describe")
+                    + ", and no correlation here computes its film.  Declare"
+                      " the coefficient you design on: `utilitySideFilm <h>"
                       " W/m2/K;` in `design {}` -- an author-set value, said"
-                      " on the sheet.");
+                      " on the sheet.  (A condensing utility OUTSIDE the"
+                      " tubes, `processSide tube;`, is computed.)");
             refuseUnusedCorr(ublock);
             Uside.declaredFilm = true;
+            Uside.Tprops = ut.T_in;
+            if (!dg->found("utilitySideFilm"))
+            {
+                DictPtr sys = ut.thermophysicalSystem;
+                std::string sysSource = "the system its own record declares";
+                if (!sys)
+                {
+                    if (ut.componentsList.size() != 1
+                        || ut.componentsList.front() != "water")
+                        throw std::runtime_error(who + ": utility '" + uName
+                            + "' condenses outside the tubes and its record"
+                              " declares no `thermophysicalSystem {}`, so its"
+                              " condensate film cannot be priced.  Declare"
+                              " `utilitySideFilm <h> W/m2/K;` in `design {}`"
+                              " (an author-set override, said on the sheet).");
+                    sys = Dictionary::fromString(
+                        "recordType thermophysicalPropertySystem;"
+                        " schemaVersion 1; components ( water );"
+                        " equilibrium { formulation gammaPhi;"
+                        " liquid { activityModel ideal; standardState"
+                        " pureLiquid; } vapour { fugacityModel idealGas; } }"
+                        " pureFluids { water { method IF97; } }",
+                        "<condensing steam: water by IF97>");
+                    sysSource = "water by IF97 (its record declares"
+                                " `components ( water )` and no system)";
+                }
+                if (!result.thermoForSystem)
+                    throw std::runtime_error(who + ": this run cannot build the"
+                        " utility's fluid (only choupoSolve can).");
+                try { steamPkg = result.thermoForSystem(sys); }
+                catch (const std::exception& e)
+                {
+                    rethrowHardRefusal();
+                    throw std::runtime_error(who + ": the fluid of utility '"
+                        + uName + "' could not be built: " + e.what());
+                }
+                if (!steamPkg || steamPkg->n() != 1)
+                    throw std::runtime_error(who + ": utility '" + uName
+                        + "' must be ONE component for its film to be computed.");
+                PhaseChangeHTC::registerBuiltins();     // idempotent
+                steamFilm = std::make_unique<PcFilm>();
+                steamFilm->boiling = false;
+                steamFilm->model = PhaseChangeHTC::New("NusseltFilm");
+                steamFilm->modelName = "NusseltFilm";
+                steamFilm->tp = steamPkg.get();
+                steamFilm->who = who;
+                steamFilm->P = ut.P;
+                steamFilm->z = sVector(1, 1.0);
+                //  a vertical thermosiphon's shell holds vertical tubes;
+                //  every other bundle here is horizontal
+                steamFilm->orientation = (pcp && pcp->boiling)
+                    ? "verticalTube" : "horizontalTube";
+                steamFilm->Tsat = ut.T_in;
+                steamFilm->hfg = ut.dutyPerKg;
+                steamFilm->rho_v = ut.P * steamPkg->comp(0).MW() / 1000.0
+                                 / (constant::R * ut.T_in);
+                steamSource = sysSource;
+                Uside.utilityFilmComputed = true;
+                Uside.hDeclared = 0.0;      // the search sets it (evaluate)
+            }
+            else
+            {
             Uside.hDeclared = dg->lookupScalar("utilitySideFilm",
                                                Dims::heatTransfer_h);
             if (!(Uside.hDeclared > 0.0))
                 throw std::runtime_error(who + ": `utilitySideFilm` must be > 0.");
-            Uside.Tprops = ut.T_in;
+            if (computable)
+                std::cout << "  [design] shellTubeHX '" << (equipmentTag.empty()
+                        ? unitName : unitName + "/" + equipmentTag)
+                    << "': `utilitySideFilm` is DECLARED and OVERRIDES the"
+                       " Nusselt film this route computes for utility '"
+                    << uName << "' condensing outside the tubes -- delete the"
+                       " key to have it computed.\n";
             char nb[240];
             std::snprintf(nb, sizeof(nb),
                 "utility %s %s at %.2f K, %.4g kg/s = |Q|/dutyPerKg; its film"
@@ -1838,17 +1957,22 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 static_cast<double>(ut.T_in), static_cast<double>(mdotUtility),
                 static_cast<double>(Uside.hDeclared));
             notes.push_back(nb);
+            }
         }
         else
             throw std::runtime_error(who + ": utility '" + uName + "' has"
                 " mechanism '" + ut.mechanism + "', which no exchanger film"
                 " describes.");
         basisFluids = pcp
-          ? "process on the " + where + " side, a PHASE-CHANGE film whose"
+          ? (pcp->sensible
+            ? "process on the " + where + " side, a LIQUID priced by the case's"
+              " package (density, viscosity and conductivity on its liquid"
+              " routes, heat capacity the derivative of its liquid enthalpy)"
+            : "process on the " + where + " side, a PHASE-CHANGE film whose"
             " liquid is priced by the case's package (density on its liquid"
             " route, heat capacity the derivative of its liquid enthalpy,"
             " viscosity and conductivity from its declared LIQUID transport"
-            " models)"
+            " models)")
           : "process on the " + where + " side, priced by the case's"
             " package (density on its phase route, heat capacity the"
             " derivative of its enthalpy, DILUTE-gas viscosity and"
@@ -1960,8 +2084,9 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         ShellSideState s;
         Resistances    r;
         PcState        pc;           // the phase-change film, when one (C124)
+        PcState        steam;        // a condensing utility's film (C539)
     };
-    auto evaluate = [&](int N) -> Eval
+    auto evaluateOnce = [&](int N) -> Eval
     {
         Eval e;
         e.N  = N;
@@ -2003,6 +2128,40 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         }
         e.r = shellTubeDesign::overall(b, e.h_t, e.h_s, RfTube, RfShell);
         e.A = nShells * shellTubeDesign::outsideArea(b, N);   // all shells
+        return e;
+    };
+    //  A CONDENSING UTILITY'S FILM (C539) depends on its own film
+    //  temperature difference, dT = q / h on the tubes' outside, and q is
+    //  what the bundle transfers with that h: a fixed point (h goes as
+    //  dT^-1/4, so direct substitution contracts).
+    auto evaluate = [&](int N) -> Eval
+    {
+        if (!steamFilm) return evaluateOnce(N);
+        const scalar dTm = F * LMTD;
+        int rows = 1;
+        if (steamFilm->orientation == "horizontalTube")
+        {
+            const scalar Db = shellTubeDesign::shellFromTubes(b, N)
+                            - shellTubeDesign::shellClearance;
+            const scalar pv = b.triangular ? std::sqrt(3.0) * b.pitch : b.pitch;
+            rows = std::max(1, static_cast<int>(std::lround(Db / pv)));
+        }
+        scalar dT = 0.1 * dTm;
+        Eval e;
+        PcState st;
+        for (int it = 0; it < 100; ++it)
+        {
+            st = phaseChangeAt(*steamFilm, b, rows, dT);
+            shell.hDeclared = st.h;
+            e = evaluateOnce(N);
+            const scalar q = (tube.pc && tube.pc->flow)
+                ? e.pc.Qdelivered / e.A : e.r.U * dTm;        // W/m2 outside
+            const scalar dTn = std::min(dTm, std::max(1.0e-6 * dTm, q / st.h));
+            const bool done = std::abs(dTn - dT) <= 1.0e-10 * dTm;
+            dT = dTn;
+            if (done) break;
+        }
+        e.steam = st;
         return e;
     };
     const bool thermosiphonDesign = tube.pc && tube.pc->flow;
@@ -2349,6 +2508,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     auto filmWord = [](const Side& s)
     {
         return s.pc ? (s.pc->flow ? std::string("Chen") : s.pc->model->type())
+             : s.utilityFilmComputed ? std::string("NusseltFilm")
              : s.declaredFilm ? std::string("DECLARED") : s.corr->type();
     };
     std::ostringstream basis;
@@ -2370,6 +2530,26 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
           << (pcf ? " mm; the Kern pressure drop of the single-phase side"
                     " only (a two-phase pressure drop is not modelled); "
                   : " mm; Kern pressure drops; ") << basisFluids;
+    if (steamFilm)
+    {
+        char nb[900];
+        std::snprintf(nb, sizeof(nb),
+            "utility %s condenses at %.2f K OUTSIDE the tubes, %.4g kg/s ="
+            " |Q|/dutyPerKg; its film %.0f W/m2/K is COMPUTED: Nusselt's"
+            " laminar film on %s, at the film temperature difference %.3f K"
+            " where q/h on the tubes' outside equals what the bundle"
+            " transfers, condensate priced at T_sat - dT/2 by %s, h_fg its"
+            " record's dutyPerKg, vapour density ideal-gas; waves and"
+            " turbulence in the film are NOT credited (the safe side), and no"
+            " utility-side pressure drop is computed",
+            uName.c_str(), static_cast<double>(steamFilm->Tsat),
+            static_cast<double>(mdotUtility), static_cast<double>(e.steam.h),
+            steamFilm->orientation == "verticalTube"
+                ? "vertical tubes (height = tubeLength)"
+                : "horizontal tubes (a vertical tier of N_rows as h_1 N^-1/4)",
+            static_cast<double>(e.steam.dT), steamSource.c_str());
+        notes.push_back(nb);
+    }
     for (const auto& n : notes) basis << "; " << n;
     if (A_rated > 0.0)
         basis << "; COSTED on the DESIGNED area A, not on the unit's own rated"
@@ -2598,7 +2778,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     //  so a datasheet draws them instead of parsing the basis.
     auto filmOf = [](ExchangerSide& x, const Side& s)
     {
-        x.film = s.declaredFilm ? "declared" : "computed";
+        x.film = (s.declaredFilm && !s.utilityFilmComputed) ? "declared" : "computed";
+        if (s.utilityFilmComputed) x.correlation = "NusseltFilm";
         if (!s.declaredFilm && s.corr) x.correlation = s.corr->type();
     };
     filmOf(xTube, tube);
@@ -2614,7 +2795,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         d.exchanger.declared.push_back("shellsInSeries");
     if (haveMargin) d.exchanger.declared.push_back("designMargin");
     if (tube.declaredFilm)  d.exchanger.declared.push_back("h_tube");
-    if (shell.declaredFilm) d.exchanger.declared.push_back("h_shell");
+    if (shell.declaredFilm && !shell.utilityFilmComputed)
+        d.exchanger.declared.push_back("h_shell");
     if (pcf && pcf->flow)
     {
         for (const char* k : {"inletLineID", "inletLineLength", "returnLineID",
@@ -2627,6 +2809,16 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         d.exchanger.declared.push_back("frothAllowance");
         if (pcf->BRsource == "declared")
             d.exchanger.declared.push_back("boilingRange");
+    }
+    else if (pcp)
+    {
+        d.set("T_process_in",  pcp->T_in,       "K");
+        d.set("T_process_out", pcp->T_out,      "K");
+    }
+    if (steamFilm)
+    {
+        d.set("dT_film_utility", e.steam.dT,    "K");
+        d.set("T_film_utility",  e.steam.Tfilm, "K");
     }
     else if (pcf && pcf->boiling)
     {

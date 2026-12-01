@@ -487,6 +487,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  // the sizing block's condenser in zones, and the computed steam film (C539)
+  "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },
+  "shellTubeHX.design.utilitySideFilm":                            { guide: "theory", dest: "sec:utility-condensing-film" },
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
