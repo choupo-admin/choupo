@@ -365,6 +365,13 @@ def main():
                 edit(c, "constant/thermoPhysPropDict",
                      "    liquidPhases\n    (\n        { name liquid1; }\n        { name liquid2; }\n    );\n", "")
             rc, o = run(c)
+            if name == "idealStart":
+                # C581: an ideal start no longer refuses -- the engine's own
+                # start scan finds a splitting start and ANNOUNCES it.
+                if rc != 0 or "START SCAN (an ANNOUNCED numerical aid" not in o:
+                    fails.append(f"(c) idealStart: exit {rc}; the start scan "
+                                 f"must run and be announced: {o[-300:]}")
+                continue
             if rc == 0:
                 fails.append(f"(c) {name}: the run EXITED 0 -- it must refuse")
             elif needle not in o:

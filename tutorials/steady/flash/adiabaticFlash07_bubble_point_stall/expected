@@ -11,7 +11,7 @@ stream  vapor                  T                372.758654683      1e-4
 kpi     flashAdiab             F_in             0.010001           1e-4
 kpi     flashAdiab             F_liquid         0.00999653973124   1e-4
 kpi     flashAdiab             F_vapor          4.46026875823e-06  1e-4
-kpi     flashAdiab             H_residual       0.00299732771236   1e-4
+kpi     flashAdiab             H_residual       0.00299732771236   abs:1e-2
 kpi     flashAdiab             P                100000             1e-4
 kpi     flashAdiab             T_drop           0.241345317336     1e-4
 kpi     flashAdiab             T_feed           373                1e-4

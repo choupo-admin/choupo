@@ -480,6 +480,9 @@
    "src/core/PublishedTable.H",
    "src/thermo/liquidProperty/ExperimentsFile.H"
   ],
+  "ColumnBottomStates": [
+   "src/result/ColumnParts.H"
+  ],
   "ColumnPart": [
    "src/result/ColumnParts.H"
   ],
@@ -5447,6 +5450,7 @@
    "src/core/Origin.H",
    "src/core/PanelRecords.H",
    "src/core/ProblemDivergence.H",
+   "src/core/PublishedTable.H",
    "src/core/ReadLog.H",
    "src/core/ResultRecords.H",
    "src/core/ThermoResolution.H",
@@ -5454,8 +5458,11 @@
    "src/outerDriver/GridSweepDriver.H",
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ResponseExtractor.H",
+   "src/outerDriver/SweepPublication.H",
+   "src/postProcessing/views/Views.H",
    "src/result/ClosureVariable.H",
    "src/result/ColumnParts.H",
+   "src/result/ResultEmitter.H",
    "src/result/SimulationResult.H",
    "src/result/UnitProfile.H",
    "src/solver/Convergence.H",
@@ -5741,6 +5748,7 @@
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ResponseExtractor.H",
    "src/outerDriver/SweepDriver.H",
+   "src/outerDriver/SweepPublication.H",
    "src/postProcessing/PostProcessor.H",
    "src/postProcessing/views/Views.H",
    "src/result/ClosureVariable.H",
@@ -6483,6 +6491,7 @@
    "src/core/BuildingRecords.H",
    "src/core/CacheGuard.H",
    "src/core/Constants.H",
+   "src/core/DictAudit.H",
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
    "src/core/FlatUnit.H",
@@ -19816,6 +19825,7 @@
    "src/core/Formula.cpp",
    "src/core/RegistryRefusal.cpp",
    "src/postProcessing/panel/PanelPass.cpp",
+   "src/postProcessing/sizing/ColumnSize.cpp",
    "src/postProcessing/views/Views.cpp",
    "src/reporting/ModelBoundaryLedger.cpp",
    "src/thermo/reaction/ExpressionRate.cpp",
@@ -21980,6 +21990,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/outerDriver/GridSweepDriver.cpp",
    "src/outerDriver/ResponseExtractor.cpp",
    "src/outerDriver/SweepDriver.cpp",
    "src/postProcessing/views/BatchPublications.cpp",
@@ -23433,6 +23444,10 @@
    "src/outerDriver/OuterDriver.cpp",
    "src/outerDriver/SweepDriver.cpp"
   ],
+  "src/outerDriver/SweepPublication.H": [
+   "src/outerDriver/GridSweepDriver.cpp",
+   "src/outerDriver/SweepDriver.cpp"
+  ],
   "src/postProcessing/BatchPlanPass.H": [
    "src/postProcessing/BatchPlanPass.cpp",
    "src/postProcessing/PostProcessor.cpp"
@@ -23735,6 +23750,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/outerDriver/GridSweepDriver.cpp",
    "src/outerDriver/ResponseExtractor.cpp",
    "src/outerDriver/SweepDriver.cpp",
    "src/postProcessing/views/BatchPublications.cpp",
@@ -24649,6 +24665,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/outerDriver/GridSweepDriver.cpp",
    "src/outerDriver/OptimizationDriver.cpp",
    "src/outerDriver/OptimizationDriverIP.cpp",
    "src/outerDriver/ParetoSweepDriver.cpp",

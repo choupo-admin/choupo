@@ -226,7 +226,13 @@ def csv_rows(case: Path, name: str):
     f = case / name
     if not f.exists():
         return []
-    return [l.split(",") for l in f.read_text().strip().splitlines()[1:]]
+    lines = f.read_text().strip().splitlines()
+    rows = [l.split(",") for l in lines[1:]]
+    # C585 S1a appends `status,reason` after the response; the response is the
+    # last column this gate judges, so drop the two appended ones.
+    if lines[0].split(",")[-2:] == ["status", "reason"]:
+        rows = [r[:-2] for r in rows]
+    return rows
 
 
 # ------------------------------------------------------------------ arms
@@ -295,11 +301,12 @@ def arm_partial(tmp: Path):
     ok = (len(named) > 0 and len(fin) > 0 and len(named) == len(nan)
           and {n[0] for n in named} == {r[0] for r in nan}
           and all(re.fullmatch(r"[-+0-9.e]+", r[-1]) for r in fin))
-    if not ok or rc == 0:
+    # C585 S1a: a COMPLETED sweep exits 0; failed points are data in the table.
+    if not ok or rc != 0:
         fails.append(f"(c) recycleMaxIter {PARTIAL_CAP}: {len(named)} FAILED "
                      f"line(s), {len(nan)} nan row(s), {len(fin)} finite "
-                     f"row(s), exit {rc} (a sweep with a failed point exits "
-                     f"non-zero); the fixture may no longer partition -- "
+                     f"row(s), exit {rc} (a completed sweep with a failed point exits "
+                     f"0, C585 S1a); the fixture may no longer partition -- "
                      f"re-measure PARTIAL_CAP:\n{out[-500:]}")
     return len(named), len(rows)
 

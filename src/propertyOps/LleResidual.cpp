@@ -43,6 +43,7 @@ Description
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <functional>
 #include <map>
 #include <sstream>
 #include <stdexcept>

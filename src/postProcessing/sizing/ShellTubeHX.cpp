@@ -1947,7 +1947,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 if (!sys)
                 {
                     if (ut.componentsList.size() != 1
-                        || ut.componentsList.front() != "water")
+                        || ut.componentsList.front() != ThermoPackage::defaultAqueousSolvent())
                         throw std::runtime_error(who + ": utility '" + uName
                             + "' condenses outside the tubes and its record"
                               " declares no `thermophysicalSystem {}`, so its"
