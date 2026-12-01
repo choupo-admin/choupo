@@ -28,7 +28,7 @@
       (maxLLE 0.08, maxLnD 1.5) and its verdict is validated.  The bands are
       this case's own, origin said in each: a verdict is what a band says.
     * output { proposal auto }: the freed pair and the verdict are written to
-      constant/parameters/NRTL/<operation>.fit.dat; the reader decides.
+      constant/parameters/NRTL/<operation>.fit-proposal.dat; the reader decides.
     * a judged bubble block beside a judged tieLine block, neither moving the
       fit.
   The fit's own tables and default views appear with no declaration.

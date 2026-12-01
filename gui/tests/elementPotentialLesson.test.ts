@@ -248,7 +248,7 @@ function citations(): { file: string; lo: number; hi: number }[] {
   const src = readFileSync(join(ROOT, "gui/src/ui/methods/elementPotentialLesson.ts"), "utf-8");
   const out: { file: string; lo: number; hi: number }[] = [];
   let last = "";
-  for (const m of src.matchAll(/([A-Za-z]+\.(?:H|cpp))?:(\d+)(?:–(\d+))?/g)) {
+  for (const m of src.matchAll(/([A-Za-z]+\.(?:H|cpp))?:(\d+)(?:[–-](\d+))?/g)) {
     if (m[1]) last = m[1];
     else if (m.index! > 0 && /[\w.]/.test(src[m.index! - 1]!)) continue;
     if (!last) continue;

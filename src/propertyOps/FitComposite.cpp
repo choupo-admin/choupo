@@ -1176,7 +1176,7 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
             {
                 const fs::path dir = fs::path("constant") / "parameters" / model;
                 std::error_code ec; fs::create_directories(dir, ec);
-                out = (dir / (dict->lookupWordOrDefault("name", "composite") + ".fit.dat")).string();
+                out = (dir / (dict->lookupWordOrDefault("name", "composite") + ".fit-proposal.dat")).string();
             }
             records::refuseStandardsWrite("fitParameters(composite)", "proposal", out);
             std::ofstream f(out);

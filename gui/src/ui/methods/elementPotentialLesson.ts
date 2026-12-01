@@ -252,7 +252,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "bisection, each step of which is a whole gas Newton.  The liquid, "
       + "on gibbs07 (1 CO : 3 steam at 350 K): the test compares y_i P with "
       + "Psat_i for every species with a vapour pressure "
-      + `(ElementPotential.cpp:58–66); water is at ${Q.liquidYP} Pa against `
+      + `(ElementPotential.cpp:58-66); water is at ${Q.liquidYP} Pa against `
       + `Psat(350 K) = ${Q.liquidPsat} Pa, supersaturated.  The engine fixes `
       + "the liquid amount L, solves the gas on the atoms that remain, and "
       + "bisects L until the gas leaves exactly saturated "
@@ -305,8 +305,8 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "nitrogen), every column of the 4 × 4 Jacobian is dominated by the "
       + "same two directions, and the Gauss elimination meets a zero pivot "
       + "at iteration 0 — the Newton stops without taking a step "
-      + "(NewtonND.cpp:897–908; the damped backtracking it never reaches is :932–1070).  The engine does not give up and does not "
-      + "stay silent: it re-seeds (GibbsMethod.cpp:230–289) from a primal "
+      + "(NewtonND.cpp:897-908; the damped backtracking it never reaches is :932–1070).  The engine does not give up and does not "
+      + "stay silent: it re-seeds (GibbsMethod.cpp:230-289) from a primal "
       + "Newton on ln n_i started from equal amounts of every species (the "
       + "reduced equations of Gordon & McBride, NASA RP-1311, "
       + "GibbsMethod.cpp:413–537), whose matrix is weighted by the current "

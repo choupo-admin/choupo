@@ -1110,7 +1110,6 @@ LESSON_PROSE_CITATIONS_UNMANAGED = {
     "gui/src/ui/methods/databaseToParametersFit.ts": 9,
     "gui/src/ui/methods/databaseToParametersLesson.ts": 7,
     "gui/src/ui/methods/declaredPathwaysLesson.ts": 13,
-    "gui/src/ui/methods/elementPotentialLesson.ts": 2,
     "gui/src/ui/methods/epsilonNtuLesson.ts": 1,
     "gui/src/ui/methods/equilibriumLandscapesLesson.ts": 23,
     "gui/src/ui/methods/frontEndLoading.ts": 2,
