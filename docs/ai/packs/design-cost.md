@@ -49,7 +49,10 @@ run produce the size, stop.  You NEVER type the middle column:
 | drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
 | compressor | stages, intercoolers, driver | `design { }` | `compressor` |
 
-Utility and material names: `catalogue.md`, last section.  A duty is always a
+Utility and material names: `catalogue.md`, last section.
+
+Utility levels, selection and the case-local override: `heat.md` section 6.
+  A duty is always a
 result of the run.  If the student insists on a number of their own (a vendor's
 U), it is THEIR declared value with THEIR source, never yours.
 

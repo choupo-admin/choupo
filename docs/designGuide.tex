@@ -1113,6 +1113,16 @@ utility (cheaper MP steam, or raising steam from recovered heat), and
 see where a fired heater or molten salt is GENUINELY needed versus where
 recovered heat suffices.
 
+\textbf{Utility levels in the catalogue.} LP steam 2.5 bar, 127 C; MP
+steam 11 bar, 184 C; HP steam 41 bar, 252 C; cooling water 25 to 35 C;
+chilled water 7 to 12 C (the choice for a condenser that must reach 25 C
+or lower); propylene-glycol brine 0 to 5 C. A case names a level
+(\texttt{utility steamLP;}); to change its temperature or pressure it
+carries its own copy of the record in \texttt{constant/utilities/}, which
+wins over the catalogue by name. Cooling and chilled water design an
+exchanger through their own water properties; the brine record carries a
+heat capacity only, so an exchanger design on it is refused by name.
+
 \hypertarget{fired-heaters--furnaces}{%
 \section{Fired heaters \& furnaces}\label{fired-heaters--furnaces}}
 

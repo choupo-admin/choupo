@@ -32,3 +32,33 @@ cost        4.0;                       // €/GJ rejected
 costYear    2022;
 costSource  "assumption: an indicative figure written into the catalogue at its creation (v0.0.40, commit 77211e8795, 2026-05-28); the header names Sinnott & Towler 6th ed. (2022) section 6.5.3 as its context, but the number was not traced to a table or page of it, so it is NOT claimed as published; EUR/GJ, price year 2022";
 description "Chilled water from central chiller plant (7 -> 12 C)";
+
+//  HOW THIS UTILITY'S OWN FLUID IS PRICED (2026-10-07, DEV.md 4c C48).
+//  An exchanger DESIGN (`design {}` in a postDict's shellTubeHX designRules)
+//  needs the chilled water's density, viscosity, conductivity and heat
+//  capacity for its film and its pressure drop, and water is not one of the
+//  case's components -- so the record that says what this utility IS also
+//  says how its fluid is evaluated, once, for every case that names it.  It
+//  is the case grammar of constant/thermoPhysPropDict, built against the
+//  case's own component database (a SEALED case must therefore carry
+//  water.dat -- `bin/choupo-import` grows the seal).  IF97 for water is the
+//  route the corpus's water exchangers already take (hxWorkflow1/2): IAPWS
+//  density and enthalpy, IAPWS R12-08 viscosity, IAPWS R15-11 conductivity.
+//  Nothing here moves any number of a run that does not design an exchanger
+//  against this utility: the block is read only by that design.
+thermophysicalSystem
+{
+    recordType    thermophysicalPropertySystem;
+    schemaVersion 1;
+
+    components    ( water );
+
+    equilibrium
+    {
+        formulation gammaPhi;
+        liquid { activityModel ideal;  standardState pureLiquid; }
+        vapour { fugacityModel idealGas; }
+    }
+
+    pureFluids { water { method IF97; } }
+}
