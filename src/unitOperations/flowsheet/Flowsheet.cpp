@@ -3012,9 +3012,14 @@ int Flowsheet::solve(const DictPtr& dict,
                     " incomplete snapshot restarts half the plant from the"
                     " answer and re-invents the other half in code:\n";
                 for (const auto& m : missing) msg += m + "\n";
-                msg += "Materialise the missing ones with `bin/choupo-init0` "
-                       "(it writes each unit's OWN seed), or copy them from "
-                       "converged/internalStates/ after a run of this case.  "
+                msg += "Copy the missing ones from "
+                       "converged/internalStates/ after a run of this case "
+                       "(`bin/choupo-init0` writes the seed of a unit that "
+                       "publishes one -- the extractor -- and names the units "
+                       "that read an interior and publish none, such as the "
+                       "distillation column: for those, copy or hand-write "
+                       "a `stageProfile` block, see docs/ai/stream-state.md "
+                       "section 7).  "
                        "Removing the whole 0/internalStates/ tree is also "
                        "valid: every unit then seeds itself and announces it.";
                 throw std::runtime_error(msg);
