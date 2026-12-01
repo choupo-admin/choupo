@@ -54,6 +54,7 @@ Description
 #include "core/Types.H"
 #include "streams/ProcessStream.H"
 #include "result/UnitProfile.H"
+#include "result/ColumnParts.H"
 #include "result/ClosureVariable.H"
 #include "unitOperations/UnitAcceptance.H"
 
@@ -157,6 +158,12 @@ public:
     // stage table for a column,...).  Default: no profile.  Empty
     // optional means "do not show a profile plot for this unit".
     virtual std::optional<UnitProfile> profile() const { return std::nullopt; }
+
+    //  THE UNIT'S PARTS (C589): the pieces of equipment its model implies and
+    //  the named streams between them inside the node (a distillation column:
+    //  condenser, reflux drum or decanter, reboiler).  Kept out of the
+    //  flowsheet's streams.  Default: none.
+    virtual std::optional<ColumnParts> columnParts() const { return std::nullopt; }
 
     // ---- THE DECLARED INTERIOR (the other direction of the same object) ----
     //

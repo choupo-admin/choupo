@@ -38092,6 +38092,45 @@ decanter as well: the declared top stage's own vapour is condensed at $T_d$ and,
 liquids, its layers and its lever-rule $R$ start the decanter's unknowns (announced), so the profile
 and the reflux ratio it implies enter the Newton together.
 
+\subsection{The column's parts: the top as equipment, one home}\label{sec:column-parts}
+
+A column is one unit of the flowsheet and, in the plant, several pieces of
+equipment.  The column states which pieces its model implies, in physical
+order (tower, condenser, reflux drum \emph{or} decanter, reboiler), and the
+named streams that run between them inside the node.  The solver writes this
+record where the numbers are; the sizer and the layout read it, so that what
+sits on top of a column is stated once (\texttt{src/result/ColumnParts.H}).
+
+For a condenser variant the top streams are, as the column solved them
+(kmol/s, K, Pa; no flash, no enthalpy repriced):
+\begin{itemize}
+\item \textbf{total}: \texttt{overhead} is the vapour $V_1$ at $y_1=x_D$ and
+  $T_1$; \texttt{condensate} is the same flow at $x_D$, saturated liquid at the
+  distillate's temperature (the bubble point, or the declared reflux
+  temperature); \texttt{reflux} is $R\,D$ at that state.
+\item \textbf{partial}: stage~1 \emph{is} the condenser.  \texttt{overhead} is
+  the vapour from stage~2 ($V_2$, $y_2$, $T_2$); \texttt{condensate} is the
+  two-phase outlet at $T_1$, flow $D+L_1$, vapour fraction $D/(D+L_1)$;
+  \texttt{reflux} is $L_1$ at $x_1$.
+\item \textbf{decanter}: \texttt{condensate} is $(R+1)D$ at the decanter
+  temperature with its two liquid layers (the organic layer carried per
+  component, the aqueous one by subtraction); \texttt{reflux} is the returned
+  liquid at its apparent composition.  The return heater has its own record
+  because the two returned layers leave at two temperatures, which one stream
+  cannot hold.
+\end{itemize}
+The identities that hold are overhead $=$ condensate (a condenser does not
+react) and condensate $=$ reflux $+$ the draw, where the draw is the
+flowsheet's own distillate stream, referenced by name and never copied.  The
+internal streams are kept out of \texttt{result.streams}, \texttt{0/} and
+\texttt{converged/}; they appear only under \texttt{columnParts} in the result.
+The sizer's condenser and reboiler items, its reflux drum and its refusal of
+the decanter vessel, and the layout's rule for where the distillate leaves
+(the producing part, else the nearest placed part upstream of it) all read this
+record.  The bottom (sump liquid to the reboiler, boil-up back) follows.
+Gate: \texttt{check\_column\_parts}.  Source: the column's own stage balances;
+no external reference is needed.
+
 \subsection{A starting profile from the package's own equilibrium, and the retry that uses it}\label{sec:column-thermo-seed}
 
 The stage Newton of the previous subsections needs a starting profile, and

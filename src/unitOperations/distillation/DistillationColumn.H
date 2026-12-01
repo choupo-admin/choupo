@@ -141,6 +141,15 @@ public:
         return profile_;
     }
 
+    //  The column's parts (C589): the graph for its condenser variant,
+    //  and the internal streams of the top where the model path publishes
+    //  them (the fullMESH / simultaneous site first).  Empty until solved.
+    std::optional<ColumnParts> columnParts() const override
+    {
+        if (parts_.parts.empty()) return std::nullopt;
+        return parts_;
+    }
+
     //  THE COLUMN IS THE FIRST UNIT TO READ ITS OWN INTERIOR BACK.
     //
     //  Its stage profile is exactly what a `stageProfile` file carries -- the
@@ -303,6 +312,7 @@ private:
     bool                           decanterOneLiquid_ = false;
     int                            subcoolPass_ = 0;
     UnitProfile                    profile_;
+    ColumnParts                    parts_;       // C589; reset at the head of solve()
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):
     //  `Q_reboiler_kW = dH - Q_condenser`, so the column's closure verifies
     //  only the SUM of the two duties.  The record carries the reboiler's

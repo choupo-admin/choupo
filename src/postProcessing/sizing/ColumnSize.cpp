@@ -674,12 +674,19 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     //  `ShellTubeHX::sizeFromDuty` -- with the duty this column published and
     //  the U and LMTD the author declared.  Writing A = Q/(U*LMTD) again here
     //  would be a second home for the correlation AND for its five units.
-    struct Exchanger { const char* tag; const char* kpi; const char* block; };
-    const Exchanger exchangers[] =
-    {
-        { "condenser", "Q_condenser_kW", "condenser" },
-        { "reboiler",  "Q_reboiler_kW",  "reboiler"  },
-    };
+    //  WHICH EXCHANGERS A COLUMN HAS, AND WHICH KPI IS EACH ONE'S DUTY, is the
+    //  column's own statement (`ColumnParts`, C589): one home, no table here.
+    const auto cpIt = result.columnParts.find(unitName);
+    if (cpIt == result.columnParts.end())
+        throw std::runtime_error("ColumnSize: unit '" + unitName
+            + "' published no parts (`columnParts`), so it is not known which"
+              " pieces of equipment this column has.");
+    const ColumnParts& colParts = cpIt->second;
+    struct Exchanger { std::string tag; std::string kpi; std::string block; };
+    std::vector<Exchanger> exchangers;
+    for (const auto& pt : colParts.parts)
+        if ((pt.kind == "condenser" || pt.kind == "reboiler") && !pt.dutyKpi.empty())
+            exchangers.push_back({ pt.tag, pt.dutyKpi, pt.kind });
     for (const auto& e : exchangers)
     {
         const scalar* Q = have(e.kpi);
@@ -790,7 +797,7 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     //  dispersed drops' settling velocity and each layer's residence time,
     //  which this sizer does not carry yet -- said by name, never sized as a
     //  drum (a single-liquid hold-up volume would be a wrong vessel).
-    if (have("decanterT_K"))
+    if (colParts.byKind("decanter"))
     {
         itemNotBuilt(unitName, "decanter vessel",
             "this column's condenser is a DECANTER (two liquid layers settled"
@@ -805,7 +812,7 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     }
 
     //  ---- THE REFLUX DRUM ----------------------------------------------
-    if (designRules->found("refluxDrum"))
+    if (colParts.byKind("refluxDrum") && designRules->found("refluxDrum"))
     {
         auto sub = designRules->subDict("refluxDrum");
         const std::string missing =

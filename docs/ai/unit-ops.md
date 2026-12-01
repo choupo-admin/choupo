@@ -5062,3 +5062,7 @@ Removed from the engine: `OuterDriver::New` throws on this name and points
 at `fitParameters`, which subsumes it (LM regression + identifiability
 diagnostics + mode evaluate + the GUI Fit view).  Kept here as a one-line
 HISTORICAL (legacy) note only — there is no runnable grammar to document.
+
+## A column's parts (C589)
+
+A `distillationColumn` publishes, beside its streams, its PARTS (`columnParts` in the result JSON): condenser, reflux drum or decanter, reboiler, with the internal streams `overhead`, `condensate`, `reflux` of the top as solved (never re-flashed; the product is named, not copied). They are not in `result.streams`, `0/` or `converged/`. The sizer and the layout read them (one home); `check_column_parts` holds overhead = condensate = reflux + draw. Theory Guide `sec:column-parts`.
