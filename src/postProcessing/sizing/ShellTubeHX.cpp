@@ -783,19 +783,8 @@ scalar mixtureFactor(const PcFilm& f, scalar q, scalar h_id)
 void boilingFluxAt(const PcFilm& f, scalar Fb, PcState& s)
 {
     const scalar a = s.r.a_q, n = s.r.n_q, dT = s.dT;
-    auto rhs = [&](scalar q)
-    {
-        const scalar h_id = a * std::pow(q, n);
-        return dT * (h_id * mixtureFactor(f, q, h_id) * Fb + f.hnc);
-    };
-    scalar lo = 0.0, hi = 1.0;
-    for (int it = 0; it < 200 && rhs(hi) > hi; ++it) { lo = hi; hi *= 2.0; }
-    for (int it = 0; it < 200 && hi - lo > 1.0e-13 * hi; ++it)
-    {
-        const scalar mid = 0.5 * (lo + hi);
-        (rhs(mid) > mid ? lo : hi) = mid;
-    }
-    s.q = 0.5 * (lo + hi);
+    s.q = nucleateFlux::root(a, n, dT, Fb, f.hnc,
+        [&](scalar q, scalar h_id) { return mixtureFactor(f, q, h_id); });
     s.h_nb = a * std::pow(s.q, n);
     s.F_c = mixtureFactor(f, s.q, s.h_nb);
     s.F_b = Fb;
@@ -908,8 +897,23 @@ PcState thermosiphonAt(const PcFilm& f, const TubeBundle& b, int N, scalar Qw,
     c.G = s.loop.Gt;  c.x = 0.5 * s.loop.xe;  c.D = b.tubeID;
     c.rhoL = in.rhoL;  c.rhoV = in.rhoV;  c.muL = in.muL;  c.muV = in.muV;
     c.cpL = in.cpL;  c.kL = in.kL;  c.sigma = f.sigma;  c.hfg = f.hfg;
+    //  A MIXTURE on `mixtureCorrection Palen;`: Mostinski's flux-form
+    //  coefficient with Palen's F_P and F_m replaces Forster-Zuber inside
+    //  Chen (Serth & Lestina 2014 pp. 342-343; `htc/Thermosiphon.H` 2b), the
+    //  factor from the kettle's own `mixtureFactor`.
+    const bool palen = (f.mixture == "Palen");
+    const scalar FP = palen
+        ? Mostinski::FP(s.P_C / f.Pc, true, f.BR > 0.0) : 0.0;
+    const scalar aM = palen ? Mostinski::prefactor(f.Pc, FP) : 0.0;
+    scalar qIn = 0.0, hnb = 0.0, Fc = 1.0;
     auto at = [&](scalar dT)
-    { c.dTe = dT;  c.dPsat = dT / f.dTdPsat;  return flowBoiling::chen(c); };
+    {
+        c.dTe = dT;  c.dPsat = dT / f.dTdPsat;
+        if (!palen) return flowBoiling::chen(c);
+        return flowBoiling::chenOnFlux(c, aM, 0.7,
+            [&](scalar q, scalar h_id) { return mixtureFactor(f, q, h_id); },
+            qIn, hnb, Fc);
+    };
     const scalar ratio = b.tubeOD / b.tubeID;               // A_o / A_film
     const scalar Urest = U_of(1.0e300);
     scalar lo = 0.0, hi = s.dTmBoiling;
@@ -921,6 +925,7 @@ PcState thermosiphonAt(const PcFilm& f, const TubeBundle& b, int N, scalar Qw,
     }
     s.dT = 0.5 * (lo + hi);
     s.chen = at(s.dT);
+    s.h_nb = hnb;  s.F_c = Fc;  s.r.F_P = FP;
     s.h = s.chen.h;
     s.q = s.h * s.dT;
     s.U_boiling = U_of(s.h);
@@ -1242,6 +1247,34 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         f->z = pcp->z;
         f->modelName = model;
         f->reduced = reduced;
+        //  THE BOILING RANGE BR = T_dew - T_bubble of a mixture factor:
+        //  declared, or the package's own dew point of the boiling liquid.
+        //  ONE reader for the kettle's pool and the thermosiphon's tubes.
+        auto readBoilingRange = [&]()
+        {
+            if (bd->found("boilingRange"))
+            {
+                f->BR = bd->lookupScalar("boilingRange");
+                f->BRsource = "declared";
+            }
+            else
+            {
+                try
+                {
+                    f->BR = dewTemperature(tp, pcp->z, pcp->P,
+                                           pcp->T_in, who) - pcp->T_in;
+                }
+                catch (const std::exception& ex)
+                {
+                    throw std::runtime_error(who + ": the pool's dew"
+                        " point could not be found (" + ex.what()
+                        + "), so its boiling range is unknown.  Declare"
+                          " it: `boilingRange <K>;` in `boiling {}`.");
+                }
+                f->BRsource = "computed";
+            }
+            if (!(f->BR >= 0.0)) f->BR = 0.0;
+        };
         if (reduced)
         {
             //  THE REDUCED-PRESSURE ROUTE (C565): what the designer chooses is
@@ -1347,31 +1380,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                         " and is not conservative on any other (Serth & Lestina"
                         " 2014 sec. 9.2.2, Example 9.2 c).  With `model "
                         + model + ";` use `mixtureCorrection ThomeShakir;`.");
-                if (f->mixture != "none")
-                {
-                    if (bd->found("boilingRange"))
-                    {
-                        f->BR = bd->lookupScalar("boilingRange");
-                        f->BRsource = "declared";
-                    }
-                    else
-                    {
-                        try
-                        {
-                            f->BR = dewTemperature(tp, pcp->z, pcp->P,
-                                                   pcp->T_in, who) - pcp->T_in;
-                        }
-                        catch (const std::exception& ex)
-                        {
-                            throw std::runtime_error(who + ": the pool's dew"
-                                " point could not be found (" + ex.what()
-                                + "), so its boiling range is unknown.  Declare"
-                                  " it: `boilingRange <K>;` in `boiling {}`.");
-                        }
-                        f->BRsource = "computed";
-                    }
-                    if (!(f->BR >= 0.0)) f->BR = 0.0;
-                }
+                if (f->mixture != "none") readBoilingRange();
             }
             else if (bd->found("mixtureCorrection"))
                 throw std::runtime_error(who + ": `mixtureCorrection` is"
@@ -1386,8 +1395,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
             //  circulation, so the two lines are part of the exchanger.
             for (const char* k : {"Csf", "s", "citation", "pressureFactor",
                                   "roughness", "bundleCorrection",
-                                  "naturalConvection", "mixtureCorrection",
-                                  "boilingRange", "frothAllowance"})
+                                  "naturalConvection", "frothAllowance"})
                 if (bd->found(k))
                     throw std::runtime_error(who + ": `boiling { " + k + " }`"
                         " belongs to a kettle's pool-boiling models; `model"
@@ -1441,6 +1449,39 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 throw std::runtime_error(who + ": the liquid's (pseudo-)"
                     "critical pressure " + std::to_string(f->Pc) + " Pa is not"
                     " above its pressure -- there is no boiling to design.");
+            //  A MIXTURE (E58): `mixtureCorrection Palen;` puts Mostinski's
+            //  coefficient with Palen's F_P and F_m in place of Forster-Zuber
+            //  (`htc/Thermosiphon.H` 2b).  Not declared = the case as it ran
+            //  before the key existed: Forster-Zuber, and the run WARNS.
+            int nComp = 0;
+            for (std::size_t i = 0; i < tp.n() && i < pcp->z.size(); ++i)
+                if (pcp->z[i] > 1.0e-6) ++nComp;
+            if (bd->found("mixtureCorrection"))
+            {
+                if (nComp < 2)
+                    throw std::runtime_error(who + ": `mixtureCorrection` is"
+                        " declared but the boiling liquid is one component --"
+                        " nothing to correct.  Delete it.");
+                f->mixture = bd->lookupWord("mixtureCorrection");
+                if (f->mixture == "ThomeShakir")
+                    throw std::runtime_error(who + ": `mixtureCorrection"
+                        " ThomeShakir;` is a POOL-boiling factor (a kettle's);"
+                        " no source read here prescribes it on Chen's nucleate"
+                        " term.  In a thermosiphon's tubes declare"
+                        " `mixtureCorrection Palen;` (Mostinski's coefficient"
+                        " with Palen's mixture factor in place of"
+                        " Forster-Zuber: Serth & Lestina 2014 pp. 342-343) or"
+                        " `mixtureCorrection none;`.");
+                if (f->mixture != "Palen" && f->mixture != "none")
+                    throw std::runtime_error(who + ": "
+                        + registryRefusal::message("mixture-boiling correction",
+                            f->mixture, {"Palen", "none"}, "Accepted"));
+                if (f->mixture != "none") readBoilingRange();
+            }
+            else if (bd->found("boilingRange"))
+                throw std::runtime_error(who + ": `boilingRange` is read only"
+                    " with `mixtureCorrection Palen;`.  Delete it, or declare"
+                    " the correction.");
         }
         else if (boil)
         {
@@ -1543,7 +1584,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         XP.correlation = model;
 
         //  the sentence the basis carries
-        char nb[2048];
+        char nb[2800];
         if (flow)
         {
             scalar hChen = 0.0;
@@ -1555,6 +1596,30 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                     " longer reproduces its two textbook anchors (Chen "
                     + std::to_string(devChen) + ", loop "
                     + std::to_string(devLoop) + ") -- refusing to design.");
+            char mx[640] = "";
+            if (f->mixture == "Palen")
+            {
+                scalar hCM = 0.0;
+                const scalar devCM = flowBoiling::verifyChenMostinski(hCM);
+                if (devCM > 0.01)
+                    throw std::runtime_error(who + ": Chen on Mostinski's"
+                        " nucleate term no longer reproduces its textbook"
+                        " anchor (" + std::to_string(devCM)
+                        + ") -- refusing to design.");
+                std::snprintf(mx, sizeof(mx),
+                    "; MIXTURE CORRECTION APPLIED (`mixtureCorrection Palen;`):"
+                    " Forster-Zuber is REPLACED in h_mic = S h_nb F_m by"
+                    " Mostinski's h_nb = 0.00417 Pc^0.69 q^0.7 F_P with Palen's"
+                    " pressure factor and his mixture factor F_m = 1/(1 +"
+                    " 0.023 q^0.15 BR^0.75) on the boiling range %.3f K (%s),"
+                    " q = h dT_e the total flux at the wall (Serth & Lestina"
+                    " 2014 pp. 342-343, eqs. 9.2b, 9.17b); conservative for"
+                    " the nucleate term only -- Chen's F and S stay a"
+                    " pure-fluid fit; anchor %.4g vs 2829 W/m2/K (Example"
+                    " 9.7 b)",
+                    static_cast<double>(f->BR), f->BRsource.c_str(),
+                    static_cast<double>(hCM));
+            }
             std::snprintf(nb, sizeof(nb),
                 "process side (%s) BOILS INSIDE the tubes of a VERTICAL"
                 " THERMOSIPHON: the circulation rate is the root of the loop's"
@@ -1576,14 +1641,14 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 " anchors: Chen %.4g vs 3784 W/m2/K (Example 9.7 a),"
                 " circulation %.4g vs 14.340 kg/s at x_e %.4f vs 0.132"
                 " (Example 10.4, whose printed iteration stops 0.3 %% from its"
-                " own root); %s",
+                " own root)%s; %s",
                 pcp->label.c_str(), static_cast<double>(f->Din),
                 static_cast<double>(f->Lin), static_cast<double>(f->Dex),
                 static_cast<double>(f->Lex), static_cast<double>(f->dTdPsat),
                 static_cast<double>(f->Tsat), static_cast<double>(f->hfg),
                 static_cast<double>(P.film.mdot), static_cast<double>(hChen),
                 static_cast<double>(lv.mi), static_cast<double>(lv.xe),
-                pcp->source.c_str());
+                mx, pcp->source.c_str());
         }
         else if (reduced)
         {
@@ -2379,12 +2444,15 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
             warn("condensing film: " + e.pc.r.validityNote);
         if (pcf->flow)
         {
-            if (nComp > 1)
+            if (nComp > 1 && pcf->mixture == "none")
                 warn(fmt("the boiling liquid is a MIXTURE (%.0f components"
                          " above 1e-6): Forster-Zuber's nucleate term is a"
                          " pure-fluid correlation and a mixture's is LOWER --"
                          " not credited, so this design is NOT on the safe"
-                         " side", nComp));
+                         " side", nComp)
+                     + "; `mixtureCorrection Palen;` in `boiling {}` applies"
+                       " Palen's mixture factor on Mostinski's coefficient"
+                       " in its place");
         }
         else if (nComp > 1 && pcf->boiling && pcf->reduced)
         {
@@ -2718,6 +2786,14 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 d.set("S_Chen",             ch.S,       "-");
                 d.set("dP_sat",             e.pc.dT / pcf->dTdPsat, "Pa");
                 d.set("h_ForsterZuber",     ch.hFZ,     "W/m2/K");
+                if (pcf->mixture == "Palen")
+                {
+                    //  what replaced Forster-Zuber in h_mic = S h_nb F_m
+                    d.set("F_P",            e.pc.r.F_P, "-");
+                    d.set("h_nb_Mostinski", e.pc.h_nb,  "W/m2/K");
+                    d.set("F_m",            e.pc.F_c,   "-");
+                    d.set("boilingRange",   pcf->BR,    "K");
+                }
                 d.set("h_mic",              ch.h_mic,   "W/m2/K");
                 d.set("h_mac",              ch.h_mac,   "W/m2/K");
                 d.set("h_boiling",          ch.h,       "W/m2/K");
@@ -2802,6 +2878,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         for (const char* k : {"inletLineID", "inletLineLength", "returnLineID",
                               "returnLineLength"})
             d.exchanger.declared.push_back(k);
+        if (pcf->BRsource == "declared")
+            d.exchanger.declared.push_back("boilingRange");
     }
     else if (pcf && pcf->boiling && pcf->reduced)
     {

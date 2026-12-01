@@ -86,6 +86,32 @@ Description
         vapour fraction x_e = mdot_V / mdot_i is the RESULT: the root of
         (10.15) in x_e.
 
+    2b. A BOILING MIXTURE (flowBoiling::chenOnFlux; `mixtureCorrection
+        Palen;`).  Forster-Zuber is a pure-fluid correlation and a mixture's
+        nucleate coefficient is LOWER (the light component is depleted at the
+        bubble wall).  Serth & Lestina sec. 9.5.2 (p. 342) and sec. 9.5.5
+        (p. 343) prescribe Palen's conservative route: Chen's h_FZ is
+        REPLACED by Mostinski's coefficient with Palen's pressure factor and
+        his mixture factor,
+
+            h = S h_nb F_m + F h_L                           (eq. 9.69)
+            h_nb = 0.00417 Pc^0.69 q^0.7 F_P                 (eq. 9.2b)
+            F_m  = 1 / (1 + 0.023 q^0.15 BR^0.75)            (eq. 9.17b)
+            F_P  = 2.1 P_r^0.27 + (9 + 1/(1 - P_r^2)) P_r^2  (eq. 9.5; 1.8
+                   P_r^0.17 above P_r 0.2 on a mixture, eq. 9.18)
+
+        with q = h dT_e the TOTAL flux at the wall (Example 9.7 b: "for
+        convective boiling q = h_nb dT_e is replaced by q = h_b dT_e"), Pc
+        in kPa the mole-fraction pseudo-critical pressure and BR = T_dew -
+        T_bubble [K].  One scalar root in q at each dT_e (nucleateFlux::root,
+        the kettle's).  F_m is calibrated on Mostinski ONLY (their p. 324), so
+        it is never applied to Forster-Zuber.  VALIDITY, as the source states
+        it: conservative for the NUCLEATE term; "the end result may not be
+        conservative if the convective contribution or the suppression factor
+        is overestimated by Chen's method" (p. 343).  No mixture flow-boiling
+        measurement anchors it here; the anchor is the formula's (Example
+        9.7 b, a pure fluid: q 45 826 W/m2, h 2829 W/m2/K).
+
     3.  THE TWO LIMITS: Fair's mist-flow mass flux G_mist = 2.44e3 X_tt
         kg/s/m2 at the exit (eq. 10.23b) and Palen's critical heat flux of a
         vertical thermosiphon q_c = 23660 (D^2/L)^0.35 Pc^0.61 P_r^0.25
@@ -101,6 +127,11 @@ Description
         pp. 343-344, eq. 9.84 (Palen's critical flux), sec. 10.5 pp. 383-387
         (Fair's method) and Example 10.4 pp. 387-394 -- READ; the equations
         as implemented and the anchors of the two verify functions.
+      * Same book, sec. 9.2.2 pp. 323-324 (eqs. 9.16-9.18, the mixture
+        factors and their restriction to Mostinski), p. 342 and p. 343
+        (Palen's route on Chen for mixtures), Example 9.7 (b) p. 344 -- READ.
+        Palen, J. W. (1988) "Shell-and-tube reboilers", Heat Exchanger Design
+        Handbook 3.6 -- the primary of F_m; NOT READ.
       * Fair, J. R. (1960) "What you need to design thermosyphon reboilers",
         Pet. Refiner 39(2), 105-123 -- the primary of the method; NOT READ.
 \*---------------------------------------------------------------------------*/
@@ -108,6 +139,7 @@ Description
 #pragma once
 
 #include "core/Types.H"
+#include "Mostinski.H"
 
 #include <cmath>
 #include <functional>
@@ -186,6 +218,43 @@ inline scalar verifyChen(scalar& h)
     c.dTe = 16.2;  c.dPsat = 106300.0;
     h = chen(c).h;
     return std::abs(h - 3784.0) / 3784.0;
+}
+
+//  Chen on a FLUX-FORM nucleate term h_nb = a q^n F_c(q, h_nb) in place of
+//  Forster-Zuber (Serth & Lestina eq. 9.69 with eq. 9.2b; description 2b).
+//  `c.dTe` is the wall superheat; q, h_nb and F_c at the root are returned.
+//  `hFZ` keeps Forster-Zuber's value, for the sheet to show beside it.
+template <class MixtureFactor>
+inline ChenResult chenOnFlux(const ChenInput& c, scalar a, scalar n,
+                             const MixtureFactor& Fc, scalar& q,
+                             scalar& h_nb, scalar& F_c)
+{
+    ChenResult r = chen(c);
+    q    = nucleateFlux::root(a, n, c.dTe, r.S, r.h_mac, Fc);
+    h_nb = a * std::pow(q, n);
+    F_c  = Fc(q, h_nb);
+    r.h_mic = r.S * h_nb * F_c;
+    r.h = r.h_mic + r.h_mac;
+    return r;
+}
+
+//  Serth & Lestina Example 9.7 (b): Chen with Mostinski's nucleate term and
+//  Palen's F_P on the fluid of Example 9.7 (a): q = 45 826 W/m2, h_b = 2829
+//  W/m2/K.  The book's part (b) carries Pc as 2500 kPa (Example 9.1 prints
+//  2550) with F_P 1.3375 (which is 2550's): its arithmetic is reproduced AS
+//  PRINTED, a = 0.00417 x 2500^0.69 x 1.3375 = 1.2331.  Returns the relative
+//  deviation; `h` receives the computed coefficient.
+inline scalar verifyChenMostinski(scalar& h)
+{
+    ChenInput c;
+    c.G = 300.0;  c.x = 0.2;  c.D = 0.0212;
+    c.rhoL = 567.0;  c.rhoV = 18.09;  c.muL = 156.0e-6;  c.muV = 7.11e-6;
+    c.cpL = 2730.0;  c.kL = 0.086;  c.sigma = 8.2e-3;  c.hfg = 272000.0;
+    c.dTe = 16.2;  c.dPsat = 106300.0;
+    scalar q = 0.0, h_nb = 0.0, F_c = 1.0;
+    h = chenOnFlux(c, Mostinski::prefactor(2500.0e3, 1.3375), 0.7,
+                   [](scalar, scalar) { return 1.0; }, q, h_nb, F_c).h;
+    return std::abs(h - 2829.0) / 2829.0;
 }
 
 } // namespace flowBoiling

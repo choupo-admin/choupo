@@ -72,6 +72,7 @@ Description
 
 #pragma once
 
+#include <cmath>
 #include "core/Dictionary.H"
 #include "core/Types.H"
 
@@ -184,5 +185,38 @@ public:
 private:
     static std::map<std::string, Factory>& registry();
 };
+
+//  THE FLUX of a nucleate film h_nb = a q^n that is multiplied and added to:
+//  the root of
+//
+//      q = dT ( a q^n F_c(q, a q^n) mult + hAdd )
+//
+//  -- a kettle's bundle (mult = F_b, hAdd = h_nc: Serth & Lestina 2014
+//  eq. 9.19) and Chen's flow boiling on a flux-form nucleate term (mult = S,
+//  hAdd = F h_L: their Example 9.7 b).  F_c is the mixture factor at that
+//  flux.  The right side grows slower than q (n < 1, F_c falling), so the
+//  root is unique; bracketed, then bisected.  ONE home for both.
+namespace nucleateFlux {
+
+template <class MixtureFactor>
+inline scalar root(scalar a, scalar n, scalar dT, scalar mult, scalar hAdd,
+                   const MixtureFactor& Fc)
+{
+    auto rhs = [&](scalar q)
+    {
+        const scalar h_id = a * std::pow(q, n);
+        return dT * (h_id * Fc(q, h_id) * mult + hAdd);
+    };
+    scalar lo = 0.0, hi = 1.0;
+    for (int it = 0; it < 200 && rhs(hi) > hi; ++it) { lo = hi; hi *= 2.0; }
+    for (int it = 0; it < 200 && hi - lo > 1.0e-13 * hi; ++it)
+    {
+        const scalar mid = 0.5 * (lo + hi);
+        (rhs(mid) > mid ? lo : hi) = mid;
+    }
+    return 0.5 * (lo + hi);
+}
+
+} // namespace nucleateFlux
 
 } // namespace Choupo
