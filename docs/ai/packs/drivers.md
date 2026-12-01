@@ -11,7 +11,7 @@ Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a 
 | "How does X trend with T?" (one knob, a range) | `sweep` |
 | "A map over two knobs" | `gridSweep` |
 | "What area gives exactly 4500 kg/h?" (as many knobs as specs) | `designSpec` |
-| "Which reflux minimises the reboiler vapour?" (a best value) | `optimization` (`method nelderMead;`, `sqp;` or `mads;`) |
+| "Which reflux minimises the reboiler vapour?" (a best value) | `optimization` (`method nelderMead;` (default), `sqp;`, `mads;`, `interiorPoint;` or `bayesian;`, section 5) |
 | "The purity-energy trade-off curve" | `paretoSweep` |
 | "One more point" | edit the dict and rerun; no driver |
 | "How exposed is the NPV to the price or the discount rate?" | NO driver: `economics { sensitivity {} }` in the postDict (pack `design-cost`) |
@@ -25,7 +25,7 @@ streams.feed.P                     // a feed stream's field (F, T, P), applied o
 variables.nMods                    // a case $variable
 reactions.myRxn.kinetics.A         // an Arrhenius prefactor
 ```
-Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`; `F_mass` is served to every driver, ResponseExtractor.cpp:106).
+Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`, and a composition `x_<c>` | `w_<c>` | `m_<c>` | `wpct_<c>`; served to every driver, ResponseExtractor.cpp:107-125).
 
 ## 3. designSpec: N knobs, N targets (the Newton-ND)
 
@@ -97,7 +97,7 @@ constraints ( { kpi vessel.maxSI_gypsum_wall; atMost 0.0; } );        // atMost 
 - A `sweep` range with a unit suffix (`360 K`): not accepted; write the SI number.
 - A sweep over a `$variable` target, a stream target and a unit target all work; a path that does not exist is refused by name: check the index (`units[0]` is the FIRST unit of `flowsheetDict`).
 - `designSpec` with more knobs than targets (or fewer): refused. Pick one knob per spec.
-- A response that is a composition: not available in a sweep; use the unit's KPI.
+- A composition response is a stream field `<stream>.x_<component>` (also `w_`, `m_`, `wpct_`); a component the stream does not publish is refused by name.
 - `fitBinaryPair` is retired and refused: use `fitParameters` in `choupoProps`.
 - The CSV the driver writes is plotted by one click in the GUI; tell the student to run the case and click the chip.
 - Guides: `docs/ai/outer-drivers.md`; Tutorials Guide `docs/tutorialsGuide-steady.tex` (sweep and optimisation chapters).
