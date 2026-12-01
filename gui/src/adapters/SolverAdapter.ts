@@ -1577,6 +1577,9 @@ export interface UtilityAllocationRow {
    *  result written before the flag existed genuinely does not carry it, and
    *  `case/dutyUtility.ts` refuses to guess which of the two it was. */
   carried?: boolean;
+  /** Plot-plan zone the unit stands in (`ResultEmitter.cpp`, emitted only when
+   *  the case declares a layout); absent otherwise. */
+  zone?: string;
 }
 
 export interface SolverAdapter {
