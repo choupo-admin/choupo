@@ -1,6 +1,6 @@
 /*---------------------------------------------------------------------------*\
 |       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\|//   H eat-transfer |  Version:  Choupo-2612                        |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
 |     \\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \|/    P roperties    |  Copyright (C) 2026 Vítor Geraldes            |

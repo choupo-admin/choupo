@@ -622,7 +622,7 @@ def props_text(pl, case_name, stem, unifac, discards=None, outlier_txt=None,
     P = _pressure(pl["fit"])
     hdr = f"""/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\\\|//   H eat-transfer |  Version:  Choupo-2612                        |
+|      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
 |     \\\\\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\\\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \\|/    P roperties    |  Tutorial case file -- part of Choupo         |

@@ -12,6 +12,8 @@ too rudimentary to be what a student meets) -- its tag, its GitHub Release
 and its entry on the site are gone.  Its section below is kept as the
 record of the work, not as a release anybody can obtain.
 
+## Choupo-dev (unreleased)
+
 ## [Choupo-2612] — 2026-12-02 — the December line
 
 The development line, continuously updated on `main`.  Entries land here

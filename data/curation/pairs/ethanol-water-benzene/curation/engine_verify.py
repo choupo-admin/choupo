@@ -52,7 +52,7 @@ PATHS = [f"equilibrium.liquid.activityModel.binaryParameters.{p}.{k}"
 
 BANNER = r"""/*--------------------------------*- Choupo -*--------------------------------*\
 |       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\|//   H eat-transfer |  Version:  Choupo-2612                        |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
 |     \\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
