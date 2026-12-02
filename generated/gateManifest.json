@@ -148,7 +148,7 @@
     },
     "check_block_tridiagonal": {
       "exit": 0,
-      "claim": "check_block_tridiagonal: OK -- column02's MESH declares 15 blocks of 2 and the declaration is VERIFIED live: measured off-band max = 0.0 (the coupling really is nearest-neighbour), the evaluation count equals the CPR formula recomputed here (3 colors * nv * 2 per iteration + the first-iteration dense audit), and the column converges to its golden.  Measured the day this landed, 48-stage reactive stripper: 62.7 s dense -> 28.9 s structured, identical convergence, Jacobian evaluations down 16x.  NOT covered: fullMESH stays dense (bordered structure, not declared), wall-clock times (machine-dependent), and the inner reactive solvers (their own gates).",
+      "claim": "check_block_tridiagonal: OK -- column02's MESH declares 15 blocks of 2 and the declaration is VERIFIED live: measured off-band max = 0.0 (the coupling really is nearest-neighbour), the evaluation count equals the CPR formula recomputed here (3 colors * nv * 2 per iteration + the first-iteration dense audit), and the column converges to its golden.  Measured the day this landed, 48-stage reactive stripper: 62.7 s dense -> 28.9 s structured, identical convergence, Jacobian evaluations down 16x.  NOT covered: a fullMESH WITH a tail (D, extents, decanter, reaction, Murphree) stays dense (bordered), wall-clock times (machine-dependent), and the inner reactive solvers (their own gates).",
       "seconds": 0.1
     },
     "check_boron_split": {
