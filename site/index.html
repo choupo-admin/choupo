@@ -394,7 +394,13 @@
   .included-grid.three { grid-template-columns: repeat(3, 1fr); }
   .included-grid.two { grid-template-columns: repeat(2, 1fr); }
   .included-grid.one { grid-template-columns: 1fr; }
+  .included-grid.shot { grid-template-columns: minmax(260px, 1fr) 2.6fr; }
+  .run-shot { margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .run-shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  .run-shot figcaption { font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) { .included-grid.shot { grid-template-columns: 1fr; } }
   .included.ref.first strong { white-space: nowrap; }
+  .included strong span { display: inline; margin: 0; color: inherit; font-size: inherit; }
   .included.ref.first strong { font-size: 34px; }
   .included.ref strong { font-size: 26px; }
   .included.ref em { display: block; margin-bottom: 8px; color: var(--teal-ink); font-size: 12px; font-style: normal;
@@ -470,7 +476,7 @@
       </div>
       <div class="first-case">
         <p class="eyebrow">First, a measured plant</p>
-        <div class="included-grid one"><div class="included ref first"><em>A measured industrial column</em><strong>within <span data-ref="kleTol">…</span> %</strong><span>Both key product purities of a C4 splitter, isobutane overhead and n-butane bottoms, against the plant data of Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 2. In mole fraction the model sits <span data-ref="kleIso">…</span> (isobutane) and <span data-ref="kleN">…</span> (n-butane) from the measured values. The two minor keys miss (mole fraction), n-butane overhead <span data-ref="kleMinD">…</span> and isobutane in the bottoms <span data-ref="kleMinB">…</span>, and the case says so.</span><a class="text-link" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener">Open the case</a></div></div>
+        <div class="included-grid shot"><div class="included ref first"><em>A measured industrial column</em><strong>within <span data-ref="kleTol">…</span> %</strong><span>Both key product purities of a C4 splitter, isobutane overhead and n-butane bottoms, against the plant data of Klemola and Ilme, Ind. Eng. Chem. Res. 35 (1996) 4579, Table 2. In mole fraction the model sits <span data-ref="kleIso">…</span> (isobutane) and <span data-ref="kleN">…</span> (n-butane) from the measured values. The two minor keys miss (mole fraction), n-butane overhead <span data-ref="kleMinD">…</span> and isobutane in the bottoms <span data-ref="kleMinB">…</span>, and the case says so.</span><a class="text-link" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener">Open the case</a></div><figure class="included run-shot"><a href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener"><img src="column14-run.png" alt="The Klemola-Ilme C4 splitter after a run in the Choupo app: converged, mass 100 %, energy residual 0 kW, condenser and reboiler duties with their utility costs" loading="lazy"></a><figcaption>The same column, run in the app: converged, mass closed, energy residual 0 kW, both duties priced.</figcaption></figure></div>
       </div>
       <h3 class="sub-head" id="glassbox">Then a whole plant, with its disagreement named unit by unit.</h3>
       <p class="plant-copy">Acetone from 2-propanol: the base case of Turton's textbook in the flowsheet W. L. Luyben published in Ind. Eng. Chem. Res. 50 (2011) 1206. A reactor, a chilled separator, an absorber, a vent and two distillation columns around one recycle, solved together in your browser.</p>
