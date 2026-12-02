@@ -14,6 +14,8 @@ record of the work, not as a release anybody can obtain.
 
 ## Choupo-dev (unreleased)
 
+## [Choupo-2612] — 2026-12-02 — the December line
+
 The development line, continuously updated on `main`.  Entries land here
 as they ship; the section is renamed to `## [Choupo-YYMM] — <date>` on the
 day it is cut, which is the form `bin/curate/release_inventory.py` reads to

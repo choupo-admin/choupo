@@ -94,15 +94,15 @@
 
 <main>
   <section class="rel wrap" id="stable">
-    <h2><span data-inv="release">Choupo-2608</span> — current stable release</h2>
-    <p class="when">Released 2&nbsp;September&nbsp;2026 · tag <code>v2608</code></p>
+    <h2><span data-inv="release">Choupo-2612</span> — current stable release</h2>
+    <p class="when">Released 2&nbsp;December&nbsp;2026 · tag <code>v2612</code></p>
     <div class="card">
       <p>Four solver binaries (steady, batch, dynamic + control, properties),
-      <span data-inv="unitOperations">50</span> unit-operation models, a curated
-      thermodynamic catalogue (<span data-inv="components">603</span> components,
-      <span data-inv="henryPairs">205</span> Henry pairs, Pitzer and
+      <span data-inv="unitOperations">61</span> unit-operation models, a curated
+      thermodynamic catalogue (<span data-inv="components">656</span> components,
+      <span data-inv="henryPairs">486</span> Henry pairs, Pitzer and
       electrolyte-NRTL sets),
-      <span data-inv="runnableCases">393</span> runnable tutorials, and the three-level conservation discipline —
+      <span data-inv="runnableCases">757</span> runnable tutorials, and the three-level conservation discipline —
       mass, per-element atoms and energy — with the element balance emitted
       by default on every converged steady run.  Runs natively (C++17, zero
       dependencies) and in the browser via WebAssembly.</p>
@@ -137,9 +137,9 @@
     <div class="card">
       <p>A moving branch is not a citable object — cite the versioned
       release you actually used:</p>
-      <pre class="cite"><span data-inv="citationRendered">Geraldes, V. (2026). Choupo — Open-source Chemical Process Simulator (version 2608) [Computer software]. https://www.choupo.org/</span></pre>
+      <pre class="cite"><span data-inv="citationRendered">Geraldes, V. (2026). Choupo — Open-source Chemical Process Simulator (version 2612) [Computer software]. https://www.choupo.org/</span></pre>
       <div class="actions">
-        <a class="button light" href="https://github.com/choupo-admin/choupo/blob/v2608/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+        <a class="button light" href="https://github.com/choupo-admin/choupo/blob/v2612/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
         <a class="button light" href="https://github.com/choupo-admin/choupo/releases" target="_blank" rel="noopener">All versioned releases</a>
       </div>
     </div>
@@ -148,10 +148,17 @@
   <section class="rel wrap" id="history">
     <h2>Release history</h2>
     <ul class="history">
+      <li><strong>Choupo-2612</strong> &mdash; released 2&nbsp;December&nbsp;2026.
+        The December line: columns with two liquid phases on stages, the column
+        as equipment, an analytic MESH Jacobian, minimum reflux of azeotropic
+        columns, AI-assisted case creation, user colour themes.
+        <a href="https://github.com/choupo-admin/choupo/releases/tag/v2612" target="_blank" rel="noopener">Announcement &amp; notes</a></li>
       <li><strong>Choupo-2608</strong> — released 2&nbsp;September&nbsp;2026.
         The August line: verification as the product's spine, batch membranes,
         a structured MESH Newton, ice as a phase, and every EduTool symbol
-        glossed against the engine.
+        glossed against the engine.  <em>Historical: superseded by
+        Choupo-2612.  The first public version; its known limitations are
+        corrected in 2612.</em>
         <a href="https://github.com/choupo-admin/choupo/releases/tag/v2608" target="_blank" rel="noopener">Announcement &amp; notes</a></li>
     </ul>
   </section>

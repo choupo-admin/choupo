@@ -33,15 +33,15 @@ keywords:
   - Wilson
   - parameter estimation
   - C++
-version: "2608"
-date-released: 2026-09-02
+version: "2612"
+date-released: 2026-12-02
 preferred-citation:
   type: software
   title: "Choupo — Open-source Chemical Process Simulator"
   authors:
     - family-names: Geraldes
       given-names: Vítor
-  version: "2608"
+  version: "2612"
   year: 2026
-  url: "https://github.com/choupo-admin/choupo/releases/tag/v2608"
+  url: "https://github.com/choupo-admin/choupo/releases/tag/v2612"
   license: "GPL-3.0-or-later"

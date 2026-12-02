@@ -70,7 +70,7 @@
   <p class="eyebrow">Model catalogue</p>
   <h1>The models on the development line.</h1>
   <p class="sub">The implemented thermodynamic, phase-equilibrium, unit-operation, solver and databank models in Choupo — with implementation status, engine and source location. Roadmap items are not listed. Hand-curated from the development line and checked against the tree on every run; entries newer than the latest release say so.</p>
-  <p class="meta">development line, latest release <span data-inv="release">Choupo-2608</span> · <span id="totalCount">…</span> catalogued entries</p>
+  <p class="meta">development line, latest release <span data-inv="release">Choupo-2612</span> · <span id="totalCount">…</span> catalogued entries</p>
 </div></header>
 
 <div class="controls"><div class="wrap">
@@ -82,7 +82,7 @@
 </div></main>
 
 <footer><div class="wrap">
-  <span data-inv="release">Choupo-2608</span> · GPL-3.0-or-later ·
+  <span data-inv="release">Choupo-2612</span> · GPL-3.0-or-later ·
   <a href="https://github.com/choupo-admin/choupo" target="_blank" rel="noopener">Source</a> ·
   <a href="/">Home</a>
 </div></footer>
@@ -157,7 +157,7 @@
     });
   }
 
-  fetch("/releases/v2608.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null;})
+  fetch("/releases/v2612.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null;})
     .then(function(inv){ if(!inv) return;
       document.querySelectorAll('[data-inv="release"]').forEach(function(e){ e.textContent = inv.release; });
     }).catch(function(){});
@@ -172,5 +172,5 @@
       document.getElementById("loading").textContent =
         "The model catalogue could not be loaded. Browse the source on GitHub instead.";
     });
-</script></body>
+</script>Choupo-2612</body>
 </html>

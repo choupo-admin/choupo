@@ -1,0 +1,57 @@
+{
+  "release": "Choupo-2612",
+  "tag": "v2612",
+  "commit": "e1e8613c4447f8aab5111ac09ed17c53d8291594",
+  "releasedAt": "2026-12-02",
+  "citation": {
+    "author": "Geraldes, V.",
+    "year": "2026",
+    "title": "Choupo \u2014 Open-source Chemical Process Simulator",
+    "version": "2612",
+    "dateReleased": "2026-12-02",
+    "url": "https://www.choupo.org/",
+    "rendered": "Geraldes, V. (2026). Choupo \u2014 Open-source Chemical Process Simulator (version 2612) [Computer software]. https://www.choupo.org/"
+  },
+  "citationRendered": "Geraldes, V. (2026). Choupo \u2014 Open-source Chemical Process Simulator (version 2612) [Computer software]. https://www.choupo.org/",
+  "catalogue": {
+    "components": 656,
+    "aqueousSpecies": 250,
+    "nrtlPairs": 794,
+    "wilsonPairs": 790,
+    "uniquacPairs": 374,
+    "henryPairs": 486,
+    "pitzerPairs": 99,
+    "enrtlPairs": 48,
+    "materials": 4,
+    "membranes": 4,
+    "adsorbents": 3,
+    "utilities": 10
+  },
+  "engine": {
+    "unitOperations": 61,
+    "engines": 5
+  },
+  "tutorials": {
+    "runnableCases": 757,
+    "regressionChecks": 723,
+    "byTier": {
+      "witness": 671,
+      "tutorial": 70,
+      "showcase": 16
+    }
+  },
+  "curationTraces": {
+    "cases": 1033,
+    "regressionChecks": 1028,
+    "byOrigin": {
+      "pairs": 854,
+      "components": 103,
+      "batches": 6,
+      "electrolytes": 67,
+      "mixing": 3
+    }
+  },
+  "totals": {
+    "mixtureParameterRecords": 2591
+  }
+}
