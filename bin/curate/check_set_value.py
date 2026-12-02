@@ -104,7 +104,7 @@ def main():
                 failures.append(f"refusal '{target} {value}' (want '{needle}'): rc {rc}: {out.strip()}")
             if (feed.read_text(), flow.read_text()) != before:
                 failures.append(f"refusal '{target} {value}' changed a file")
-    return gatekit.verdict("set-value gate", failures,
+    return gatekit.verdict("check_set_value", failures,
         "bin/choupo-set changes one token and keeps every other byte; 11 refusals leave the files alone")
 
 

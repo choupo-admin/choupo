@@ -2080,6 +2080,31 @@
       "exit": 0,
       "claim": "check_pseudo_transient: OK -- 8 kernel arms PASS (implicit-Euler factor, algebraic row, fixed point); one step |F| 3.852e-01 -> 2.815e-01; large-Co profile equals Newton's to 1.0e-09; column22 via rung 2: 70 steps, 4 rejected, same answer to 1.0e-09 K; a march that cannot hand off falls back to the ladder and converges",
       "seconds": 2.9
+    },
+    "check_gui_hex": {
+      "exit": 0,
+      "claim": "check_gui_hex: OK -- 1215 literals in 154 files, all at their pin.  NOT CHECKED: that a token is the right token; drawings and plot series (C579 classes 5-6) remain pinned debt.",
+      "seconds": 0.4
+    },
+    "check_site_hex": {
+      "exit": 0,
+      "claim": "check_site_hex: OK -- 6 site pages, 0 hex colours.  NOT CHECKED: rgb()/hsl() literals, rendering.",
+      "seconds": 0.0
+    },
+    "check_theme_fresh": {
+      "exit": 0,
+      "claim": "check_theme_fresh: OK -- gen_theme: 8 outputs equal a fresh run; contrast: 960 pairs of 6 palettes x 2 modes at or above their bar.  NOT CHECKED: that the GUI uses tokens only, or how a theme renders.",
+      "seconds": 0.1
+    },
+    "check_column_parts": {
+      "exit": 0,
+      "claim": "check_column_parts: OK -- 69 column(s) close overhead = condensate = reflux + draw to 1e-06",
+      "seconds": 128.9
+    },
+    "check_set_value": {
+      "exit": 0,
+      "claim": "check_set_value: OK -- bin/choupo-set changes one token and keeps every other byte; 11 refusals leave the files alone",
+      "seconds": 0.1
     }
   }
 }

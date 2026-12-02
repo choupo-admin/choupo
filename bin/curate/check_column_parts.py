@@ -170,7 +170,7 @@ def main():
     if judged == 0 and SCOPED:
         print("NO SUBJECT: no column in this pass published parts")
         return 3
-    print("PASS column parts: %d column(s) close overhead = condensate = "
+    print("check_column_parts: OK -- %d column(s) close overhead = condensate = "
           "reflux + draw to %.0e%s" % (judged, TOL,
           (" (%d case(s) not in this pass)" % skipped) if skipped else ""))
     return 0
