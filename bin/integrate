@@ -1443,8 +1443,12 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
         done = sorted(rec)
     if rerun:
         say(f"[{stamp()}] gate_manifest.py --only {' '.join(rerun)}")
+        #  gate_manifest runs the gates one after another: each keeps its own
+        #  GATE_TIMEOUT, so the step's budget is that times their number (a
+        #  single GATE_TIMEOUT killed a 95-gate step at 1 h, 2026-12-02).
         rc, out = run([sys.executable, "bin/curate/gate_manifest.py", "--only"]
-                      + rerun, wt, env=tree_env(wt), timeout=GATE_TIMEOUT,
+                      + rerun, wt, env=tree_env(wt),
+                      timeout=GATE_TIMEOUT * max(1, len(rerun)),
                       log=logdir / "gate-manifest.log")
         results.append(("gate_manifest --only", rc == 0, tail(out, 12).strip()))
         if rc != 0:

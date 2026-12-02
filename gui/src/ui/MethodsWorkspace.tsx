@@ -357,6 +357,15 @@ const ResidueCurvesTool = lazy(() =>
 const ColumnDesignTool = lazy(() =>
   import("./methods/ColumnDesignTool.js")
     .then((m) => ({ default: m.ColumnDesignTool })));
+const FittedModelLimitsTool = lazy(() =>
+  import("./methods/FittedModelLimitsTool.js")
+    .then((m) => ({ default: m.FittedModelLimitsTool })));
+const FeedStageTool = lazy(() =>
+  import("./methods/FeedStageTool.js")
+    .then((m) => ({ default: m.FeedStageTool })));
+const ColumnNetworkTool = lazy(() =>
+  import("./methods/ColumnNetworkTool.js")
+    .then((m) => ({ default: m.ColumnNetworkTool })));
 const AdsorptionIsothermsTool = lazy(() =>
   import("./methods/AdsorptionIsothermsTool.js")
     .then((m) => ({ default: m.AdsorptionIsothermsTool })));
@@ -456,6 +465,9 @@ const GasLineTool = lazy(() =>
 const HowManyPhasesTool = lazy(() =>
   import("./methods/HowManyPhasesTool.js")
     .then((m) => ({ default: m.HowManyPhasesTool })));
+const TwoRootsTool = lazy(() =>
+  import("./methods/TwoRootsTool.js")
+    .then((m) => ({ default: m.TwoRootsTool })));
 const LubScaleupTool = lazy(() =>
   import("./methods/LubScaleupTool.js")
     .then((m) => ({ default: m.LubScaleupTool })));
@@ -662,6 +674,9 @@ export function MethodsWorkspace() {
             : tool === "stack-dispersion" ? <StackDispersionTool />
             : tool === "residue-curves" ? <ResidueCurvesTool />
             : tool === "column-design" ? <ColumnDesignTool />
+            : tool === "feed-stage" ? <FeedStageTool />
+            : tool === "fitted-model-limits" ? <FittedModelLimitsTool />
+            : tool === "column-network" ? <ColumnNetworkTool />
             : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
             : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
             : tool === "batch-adsorption" ? <BatchAdsorptionTool />
@@ -695,6 +710,7 @@ export function MethodsWorkspace() {
             : tool === "filter-press-cycle" ? <FilterPressTool />
             : tool === "gas-line" ? <GasLineTool />
             : tool === "how-many-phases" ? <HowManyPhasesTool />
+            : tool === "two-roots" ? <TwoRootsTool />
             : tool === "lub-scaleup" ? <LubScaleupTool />
             : tool === "batch-membrane" ? <BatchMembraneTool />
             : tool === "least-squares" ? <LeastSquaresTool />

@@ -5032,6 +5032,18 @@ PYEOF
     fi
     rm -f /tmp/scanroots.$$
 
+    # column-parts gate (C589 S2): the internal streams a column publishes
+    # for its top close in mass (overhead = condensate = reflux + draw).
+    if gate_exec "$ROOT/bin/curate/check_column_parts.py" > /tmp/colparts.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-parts-gate" "$(head -1 /tmp/colparts.$$ | cut -c1-200)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_parts.py)\n" "column-parts-gate"
+        cat /tmp/colparts.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/colparts.$$
+
     # caveat-surface gate (2026-08-06).  The end-of-run ASSUMPTIONS AND
     # CAVEATS block shipped WITHOUT a gate, which by this project's own
     # three-part criterion left it unconsolidated.  Modelled on
@@ -6486,6 +6498,19 @@ PYEOF
     fi
     rm -f /tmp/seulex.$$
 
+    # set-value gate (C590).  bin/choupo-set is the ONE writer of a value a
+    # student saves from the app; a defect rewrites a case file quietly (a lost
+    # comment, a second key moved, an inserted key) and trips no balance.
+    if gate_exec "$ROOT/bin/curate/check_set_value.py" > /tmp/setvalue.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "set-value-gate" "$(head -1 /tmp/setvalue.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_set_value.py)\n" "set-value-gate"
+        cat /tmp/setvalue.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/setvalue.$$
+
     # Billet-Schultes packing gate (2026-11-25, C513).  The law is ~30 equations and
     # six per-packing constants typed from a scan; an exponent off by a digit or a
     # constant in the wrong column of Table 2 crashes nothing, trips no balance, and
@@ -7686,6 +7711,43 @@ PYEOF
     fi
     rm -f /tmp/iongd.$$
 
+    # Pitzer mixing override gate (C570 S1).  A fit of theta / psi prices its
+    # residual with the HMW engine through PitzerHMW::ScopedMixingOverride, and
+    # the readers of those terms keep process-wide memos: a trial value that
+    # entered a memo would be served to every later evaluation at exit 0, and
+    # no golden would see it because no shipped case opens a scope.  Held: the
+    # trial acts by the closed form, the gammas after the scope equal those
+    # before it bit for bit, and a record given the optional `validity` /
+    # `provenance` blocks announces them and moves no other line of a run.
+    if gate_exec "$ROOT/bin/curate/check_pitzer_mixing_override.py" > /tmp/mixovr.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pitzer-mixing-override-gate" "$(head -1 /tmp/mixovr.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pitzer_mixing_override.py)\n" "pitzer-mixing-override-gate"
+        cat /tmp/mixovr.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mixovr.$$
+
+    # Electrolyte mixing fit gate (C570 S2).  `electrolyteMixingFit` regresses
+    # theta and psi on measured solubilities in one linear step built from
+    # three engine evaluations per row.  A wrong sensitivity, a weight applied
+    # twice or a trial value that never reached the engine still prints two
+    # numbers at exit 0, and with measurements nothing says which two are
+    # right.  Held: on evidence PLANTED with a known theta and psi (the
+    # engine's own solubilities) the fit returns them, the engine lies on the
+    # straight line and on the closed form, and no proposal can be written
+    # from planted evidence.
+    if gate_exec "$ROOT/bin/curate/check_electrolyte_mixing_fit.py" > /tmp/mixfit.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "electrolyte-mixing-fit-gate" "$(head -1 /tmp/mixfit.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_electrolyte_mixing_fit.py)\n" "electrolyte-mixing-fit-gate"
+        cat /tmp/mixfit.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mixfit.$$
+
     # psat-range gate (2026-08-06).  All 108 vaporPressure blocks declare a
     # Trange, range() is a pure virtual every model implements -- and nothing
     # in the tree had ever CALLED it.  Zero consumers, on the correlation
@@ -7820,6 +7882,19 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/pcsa.$$
+
+    # PC-SAFT root labelling gate (C545): a single density root is flagged on
+    # the other label (vapour/liquidRootIsPseudo), two roots unflagged; ln Z
+    # accuracy at its stated figure; sabotage-verified (overrides -> false).
+    if gate_exec "$ROOT/bin/curate/check_pcsaft_root_label.py" > /tmp/pcsrl.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pcsaft-root-label-gate" "$(tail -1 /tmp/pcsrl.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pcsaft_root_label.py)\n" "pcsaft-root-label-gate"
+        cat /tmp/pcsrl.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pcsrl.$$
 
     # Doc-reference gate: every repo path and tutorial case name mentioned in
     # the AI-facing docs (what bin/llmctx feeds an assistant) must exist.  A
@@ -8803,6 +8878,125 @@ PYEOF
     fi
     rm -f /tmp/brgate.$$
 
+    # Column liquid-stability gate (C538 slice A): a stage liquid inside a
+    # miscibility gap is refused by name (stage, T, x, tm); an ideal liquid
+    # solves and publishes tpdMin.  column23 is `.expect-nonconvergence`, so
+    # the sweep skips it; without this gate its refusal could rot.
+    if gate_exec "$ROOT/bin/curate/check_column_liquid_stability.py" > /tmp/clsgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-liquid-stability-gate" "$(head -1 /tmp/clsgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_liquid_stability.py)\n" "column-liquid-stability-gate"
+        cat /tmp/clsgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/clsgate.$$
+
+    # Column pseudo-transient gate (C538 P1): the time term damps (one relaxation
+    # step reduces the error by the implicit-Euler factor: the sign error found in
+    # review would amplify it), no block + a ladder that succeeds is today's path,
+    # a very large Co publishes Newton's profile, and rung 2 rescues a column whose
+    # declared start Newton cannot solve.
+    if gate_exec "$ROOT/bin/curate/check_pseudo_transient.py" > /tmp/ptgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "pseudo-transient-gate" "$(head -1 /tmp/ptgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_pseudo_transient.py)\n" "pseudo-transient-gate"
+        cat /tmp/ptgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ptgate.$$
+
+    # Two liquids on a stage (C538 P3a): the split kernel against a hand integration, column29b under both
+    # models (iso-activity, lever, beta, TPD-stable, named energy closure), a stable column unmoved by the key.
+    if gate_exec "$ROOT/bin/curate/check_column_two_liquid.py" > /tmp/tlgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "two-liquid-stage-gate" "$(head -1 /tmp/tlgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_two_liquid.py)\n" "two-liquid-stage-gate"
+        cat /tmp/tlgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/tlgate.$$
+
+    # The analytic MESH Jacobian of the two-liquid and decanter columns against finite differences
+    # (column29b, column26, split stages under a decanter); a planted wrong term must be seen.
+    if gate_exec "$ROOT/bin/curate/check_column_analytic_jacobian.py" > /tmp/cajgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-analytic-jacobian-gate" "$(head -1 /tmp/cajgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_analytic_jacobian.py)\n" "column-analytic-jacobian-gate"
+        cat /tmp/cajgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cajgate.$$
+
+    # Murphree efficiency in the MESH rows (C538): simultaneous equals Wang-Henke at E = 0.7 as closely as at
+    # E = 1 (total and partial condenser), E = 1 written out is the ideal stage, purity rises with E, the
+    # witness's published vapour is the vapour of its energy rows, a two-liquid column prints its convention.
+    if gate_exec "$ROOT/bin/curate/check_murphree_mesh.py" > /tmp/mmgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "murphree-mesh-gate" "$(head -1 /tmp/mmgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_murphree_mesh.py)\n" "murphree-mesh-gate"
+        cat /tmp/mmgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/mmgate.$$
+    # Activity-model derivative gate (C545): the analytic NRTL d ln gamma/dx and
+    # d ln gamma/dT equal a fourth-order finite difference at random states and
+    # satisfy Euler and Gibbs-Duhem; a wrong derivative would silently degrade
+    # the column MESH's Newton (it converges slower, never fails loudly).
+    if gate_exec "$ROOT/bin/curate/check_activity_derivatives.py" > /tmp/adgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-derivatives-gate" "$(head -1 /tmp/adgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_derivatives.py)\n" "activity-derivatives-gate"
+        cat /tmp/adgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/adgate.$$
+
+    # Phi-derivative gate (C545, the phi side): the cubic's analytic d ln phi/dn,
+    # dT, dP equal a fourth-order finite difference of the engine's ln phi at
+    # seeded states on both roots and satisfy Gibbs-Duhem, symmetry and the
+    # (Z-1)/P and -H^R/RT^2 sum identities.
+    if gate_exec "$ROOT/bin/curate/check_phi_derivatives.py" > /tmp/pdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phi-derivatives-gate" "$(head -1 /tmp/pdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phi_derivatives.py)\n" "phi-derivatives-gate"
+        cat /tmp/pdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pdgate.$$
+    # UNIQUAC and Wilson analytic derivative gate (C545): same defect as the
+    # NRTL gate above (a wrong entry degrades the MESH Newton silently), plus
+    # the +1/X homogeneity term their formulas need for Gibbs-Duhem.
+    if gate_exec "$ROOT/bin/curate/check_activity_model_derivatives.py" > /tmp/amdgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "activity-model-derivatives-gate" "$(head -1 /tmp/amdgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_activity_model_derivatives.py)\n" "activity-model-derivatives-gate"
+        cat /tmp/amdgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/amdgate.$$
+    # Vapour-pressure slope gate (C545 step 3): the analytic d ln Psat/dT of
+    # every record's vapour-pressure law, of the IF97 region-4 equation and of
+    # each Helmholtz reference equation equals a sixth-order finite difference
+    # of the value; a wrong slope would silently degrade the column MESH's
+    # chain-rule Jacobian (slower Newton, never a loud failure).
+    if gate_exec "$ROOT/bin/curate/check_psat_derivatives.py" > /tmp/psgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "psat-derivatives-gate" "$(head -1 /tmp/psgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_psat_derivatives.py)\n" "psat-derivatives-gate"
+        cat /tmp/psgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/psgate.$$
+
     # Second-liquid gate: the reactive three-phase answer really carries two
     # liquids, and the activity equality that ties them holds at the answer.
     # No golden-master KPI can see this -- the two liquids leave as ONE
@@ -9065,6 +9259,40 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/brainfresh.$$
+
+    # Theme gate (C579): every colour output equals a fresh gen_theme run and
+    # every palette x mode pair holds its WCAG bar.
+    if gate_exec "$ROOT/bin/curate/check_theme_fresh.py" > /tmp/themefresh.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "theme-fresh-gate" "$(grep -m1 '^check_theme_fresh: OK' /tmp/themefresh.$$ || head -1 /tmp/themefresh.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/gen_theme.py, or fix a contrast pair)\n" "theme-fresh-gate"
+        cat /tmp/themefresh.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/themefresh.$$
+
+    # Colour ratchet (C579 S3): raw hex/rgb literals in gui/src only fall.
+    if gate_exec "$ROOT/bin/curate/check_gui_hex.py" > /tmp/guihex.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "gui-hex-ratchet-gate" "$(grep -m1 '^check_gui_hex: OK' /tmp/guihex.$$ | cut -c1-110 || head -1 /tmp/guihex.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (a hard-coded colour: use a token; or lower the pin with --pin)\n" "gui-hex-ratchet-gate"
+        cat /tmp/guihex.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/guihex.$$
+
+    # Site hex gate (C579): no hex colour in a site page; colour is a theme role.
+    if gate_exec "$ROOT/bin/curate/check_site_hex.py" > /tmp/sitehex.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "site-hex-gate" "$(grep -m1 '^check_site_hex: OK' /tmp/sitehex.$$ || head -1 /tmp/sitehex.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (use a var(--role) from site/theme.css)\n" "site-hex-gate"
+        cat /tmp/sitehex.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/sitehex.$$
 
     # Backlog gate (C436): every item Vitor asked for has its row and status in
     # BACKLOG.tsv, each open item a horizon; PLAN.md and the page are views of it.
@@ -9613,7 +9841,7 @@ check_case_replay() {
 #                                          run PASSED is stored under the key taken
 #                                          before the walk.
 #  Any other case is checked by check_case_body.
-check_case() {
+check_case_inner() {
     local _d="$1" _k="${CASE_KEY[$1]:-}" _l
     if [ -n "${CASE_REUSE[$_d]:-}" ]; then
         while IFS= read -r _l; do
@@ -9643,6 +9871,33 @@ check_case() {
         store_case_verdict "$_d" "$_k"
     fi
 }
+
+#  check_case <case_dir> -- every way of checking a case (reuse, REPLAY, REFIT,
+#  live) runs inside ONE dossier guard: a run rewrites the case's tracked
+#  curation dossier, whose printed digits flip inside the fit's own
+#  uncertainty (rule 4g: noise, not a result), and the suite left the tree
+#  dirty (diNButylEther-*, R32-*, 2026-12-01: the REPLAY path returned before
+#  the restore that only the REFIT path had).  The dossier is not a golden:
+#  the suite keeps the committed text and puts it back.  A dossier already
+#  edited (uncommitted) is left alone.  CHOUPO_KEEP_DOSSIERS=1 keeps what the
+#  run wrote.
+check_case() {
+    local _d="$1" _snap="" _f
+    if [ -z "${CHOUPO_KEEP_DOSSIERS:-}" ] && [ -d "$_d/curation" ]; then
+        _snap=$(mktemp -d)
+        while IFS= read -r _f; do
+            [ -n "$_f" ] || continue
+            git -C "$ROOT" diff --quiet -- "$_f" 2>/dev/null \
+                && (cd "$ROOT" && cp --parents -p "$_f" "$_snap/")
+        done < <(git -C "$ROOT" ls-files -- "${_d#"$ROOT"/}/curation" 2>/dev/null | grep '\.dossier$')
+    fi
+    check_case_inner "$_d"
+    if [ -n "$_snap" ]; then
+        cp -a "$_snap/." "$ROOT/" 2>/dev/null
+        rm -rf "$_snap"
+    fi
+}
+
 
 #  The curation fits' plan (C394): one python call keys every case before the
 #  walk, so neither the walk nor the pool computes a hash.

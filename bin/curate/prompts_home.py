@@ -7,7 +7,8 @@
     bin/curate/prompts_home.py --check         exit 1 when that file is stale
     bin/curate/prompts_home.py --landing       print the landing section's HTML
 
-Design record: DEV.md 4c C252.  The student prompt (one since C257) lives in ONE file,
+Design record: DEV.md 4c C252.  The student prompt (one since C257; ONE SENTENCE
+since C580, the instructions living in start-here.md and the brief) lives in ONE file,
 docs/ai/prompts.md.  Three views are DERIVED from it and never hand-copied:
 /llm/prompts.md (bin/curate/llm_site.py copies the file), the landing section
 "Work with your AI assistant" (bin/buildSite injects `landing_html()`), and the
@@ -81,15 +82,13 @@ def landing_html(doc=None):
     out.append('<div class="prompt-list">')
     for s in doc["sections"]:
         out.append('<div class="prompt-card"><h3>%s</h3>' % inline(s["heading"]))
-        #  THE BUTTON FIRST, THE TEXT FOLDED (DEV.md 4c C537): a first-time
-        #  visitor needs the action; the full prompt stays in the page (the
-        #  copy reads its textContent, open or closed) for whoever reads it.
-        out.append('<button type="button" class="button light prompt-copy" '
-                   'data-copy="prompt">Copy the prompt for your AI</button>')
-        out.append('<details class="prompt-details"><summary>Read the full prompt</summary>')
+        #  THE SENTENCE IN SIGHT, THE BUTTON UNDER IT (DEV.md 4c C580): the
+        #  prompt is ONE sentence since C580, so nothing is folded away (C537
+        #  folded a 250-word prompt); the copy reads the <pre>'s textContent.
         out.append('<pre class="prompt-text" id="prompt">%s</pre>'
                    % (html.escape(s["prompt"], quote=False)))
-        out.append('</details>')
+        out.append('<button type="button" class="button light prompt-copy" '
+                   'data-copy="prompt">Copy the prompt for your AI</button>')
         for n in s["notes"]:
             out.append('<p class="prompt-note">%s</p>' % inline(n))
         out.append('</div>')

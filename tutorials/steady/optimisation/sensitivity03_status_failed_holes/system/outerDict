@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  WITNESS of the failed-row path (C585 S1a): the distillate rate of column01
+  (feed 100 kmol/h, R = 2) is swept from 45 kmol/h UP through the physical
+  limit D = F.  Points 0-8 converge (the purity of the distillate falls as the
+  draw passes the light key's supply); points 9-11 (D = 104, 110, 117 kmol/h)
+  are refused by the column ("the specification is physically infeasible: the
+  distillate rate is not less than the total feed") and are KEPT in the CSV
+  with nan responses, status `failed` and the refusal in `reason`.  The run
+  ends with a summary (9 converged / 3 failed, the hole 9-11) and exits 0: a
+  completed sweep has produced its result.  The golden pins status and reason.
+\*---------------------------------------------------------------------------*/
+
+type    sweep;
+
+parameter
+{
+    target    units[0].operation.distillateRate;
+    range     ( 0.0125 0.0325 );
+    nPoints   12;
+}
+
+responses
+(
+    column01.T_top
+    column01.T_bottom
+    column01.x_D_LK
+    column01.x_B_HK
+    column01.V_strip
+    column01.iterations
+);
+
+report
+{
+    format   csv;
+    file     sweep_results.csv;
+}

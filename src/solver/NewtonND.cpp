@@ -644,6 +644,38 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
     scalar  offBand  = std::numeric_limits<scalar>::quiet_NaN();
     scalar  mismatch = std::numeric_limits<scalar>::quiet_NaN();
     long    jacEvals = 0;
+    //  A dense finite-difference Jacobian is counted by the residual calls it
+    //  really makes (a one-sided probe is one call, a central probe two).
+    std::atomic<long> fdCalls{0};
+    const std::function<sVector(const sVector&)> Fcount = [&](const sVector& w)
+        { fdCalls.fetch_add(1, std::memory_order_relaxed); return F(w); };
+    //  A part of the residual in closed form (NDOptions::fdResidual): the
+    //  finite differences are taken on the residual without it, from that
+    //  residual's own value at x (one more call, counted), and the caller
+    //  adds the part's derivative.
+    if (static_cast<bool>(opts.fdResidual) != static_cast<bool>(opts.closedFormJacobian))
+        throw std::invalid_argument("newtonND: NDOptions::fdResidual and"
+            " closedFormJacobian are given together or not at all");
+    if (opts.fdResidual && opts.blockTri.declared()
+        && x.size() == opts.blockTri.nBlocks * opts.blockTri.blockSize)
+        throw std::invalid_argument("newtonND: NDOptions::fdResidual is not taken"
+            " with a declared block-tridiagonal structure (dense Jacobian only)");
+    const std::function<sVector(const sVector&)> FsmoothCount = [&](const sVector& w)
+        { fdCalls.fetch_add(1, std::memory_order_relaxed); return opts.fdResidual(w); };
+    auto countedFD = [&]() {
+        const long before = fdCalls.load();
+        std::vector<sVector> Jd;
+        if (opts.fdResidual)
+        {
+            const sVector Fs = FsmoothCount(x);
+            Jd = fdJacobian(FsmoothCount, x, Fs, rule, opts.parallel);
+            opts.closedFormJacobian(x, Jd);
+        }
+        else
+            Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);
+        jacEvals += fdCalls.load() - before;
+        return Jd;
+    };
 
     //  The BEST iterate seen, and the stalled-step count (NDOptions::
     //  maxStalledSteps).  An unconverged exit returns the best, which is what
@@ -654,18 +686,72 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
     auto restoreBest = [&]() {
         if (bestNorm < normF) { x = bestX; Fx = bestF; normF = bestNorm; }
     };
+    //  THE AUDIT LEDGER (NewtonND.H, JacobianAuditLedger): a system this
+    //  caller already audited in this run is not audited again.
+    const bool btDeclared = opts.blockTri.declared()
+                         && x.size() == opts.blockTri.nBlocks * opts.blockTri.blockSize;
+    bool btFalse = false, fellBack = false, auditReused = false;
+    std::string ledgerKey;
+    if (opts.auditLedger && (btDeclared || opts.denseJacobian))
+    {
+        ledgerKey = std::to_string(x.size()) + "/";
+        if (btDeclared)
+            ledgerKey += std::to_string(opts.blockTri.nBlocks) + "x"
+                       + std::to_string(opts.blockTri.blockSize)
+                       + (opts.blockTri.jacobian ? "/analytic bands" : "/colored");
+        else
+            ledgerKey += "analytic dense";
+        if (opts.auditPhase) ledgerKey += "/" + opts.auditPhase();
+        const auto found = opts.auditLedger->entries.find(ledgerKey);
+        if (found != opts.auditLedger->entries.end())
+        {
+            //  the measurements of this system's one audit ride out again,
+            //  marked as read (NDResult::auditReused), for the caller to word
+            auditReused = true;
+            ++found->second.reused;
+            btFalse  = found->second.structureFalse;
+            fellBack = btFalse;
+            offBand  = found->second.offBandMax;
+            mismatch = found->second.analyticMismatch;
+        }
+    }
+    auto recordAudit = [&](scalar off, scalar mis, bool isFalse) {
+        if (!opts.auditLedger || ledgerKey.empty()) return;
+        JacobianAuditLedger::Entry e;
+        e.offBandMax = off; e.analyticMismatch = mis; e.structureFalse = isFalse;
+        opts.auditLedger->entries[ledgerKey] = e;
+    };
     auto finish = [&](NDResult r) {
         r.stalledSteps = stalled; r.lmSteps = lmSteps;
         r.trialRefusals = refusals; r.boundedSteps = bounded;
+        r.structureFallback = fellBack; r.auditReused = auditReused;
         return r;
     };
 
     int it = 0;
+    scalar stallRef = normF;  int stallMark = 0;
     for (; it < opts.maxIter; ++it)
     {
         if (normF < opts.tolerance)
             return finish({x, Fx, normF, it, true, offBand, jacEvals, {}, mismatch});
         if (normF < bestNorm) { bestX = x; bestF = Fx; bestNorm = normF; }
+        if (opts.stallWindow > 0 && it - stallMark >= opts.stallWindow)
+        {
+            if (bestNorm > opts.stallFactor * stallRef)
+            {
+                if (opts.onIter) opts.onIter({it, x, Fx, normF, 0.0});
+                restoreBest();
+                return finish({x, Fx, normF, it, false, offBand, jacEvals,
+                        announceStop("STALLED: the best |F| fell only from "
+                            + std::to_string(stallRef) + " to "
+                            + std::to_string(bestNorm) + " in "
+                            + std::to_string(it - stallMark)
+                            + " iterations (a converging solve falls below "
+                            + std::to_string(opts.stallFactor)
+                            + " of it in that window)", it, normF), mismatch});
+            }
+            stallRef = bestNorm;  stallMark = it;
+        }
 
         // Build J(x) and solve J · dx = -F
         sVector minusFx(Fx.size());
@@ -676,8 +762,10 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
         //  Armijo contract needs it: the slope along the shaped step and the
         //  Levenberg-Marquardt fallback.
         std::vector<sVector> Jkeep;
-        const bool bt = opts.blockTri.declared()
-                     && x.size() == opts.blockTri.nBlocks * opts.blockTri.blockSize;
+        const bool bt = btDeclared && !btFalse;
+        //  The dense matrix of this step, when the step is solved dense.
+        std::vector<sVector> J;
+        bool solveDense = !bt;
         try {
         if (bt)
         {
@@ -696,15 +784,14 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                 jacEvals += colored.evals;
             }
 
-            if (it == 0 && opts.blockTri.audit)
+            if (it == 0 && opts.blockTri.audit && !auditReused)
             {
                 //  THE DECLARATION IS A CLAIM, AND A CLAIM IS MEASURED.  The
                 //  first iteration also builds the dense Jacobian and takes
                 //  the largest entry OUTSIDE the three block bands.  A
                 //  materially false structure refuses by name -- a wrong
                 //  declaration must never become a silently wrong answer.
-                auto Jd = fdJacobian(F, x, Fx, rule, opts.parallel);
-                jacEvals += 2 * long(x.size());
+                auto Jd = countedFD();
                 scalar off = 0.0, inBand = 0.0;
                 for (std::size_t i = 0; i < x.size(); ++i)
                     for (std::size_t j = 0; j < x.size(); ++j)
@@ -740,7 +827,16 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                     }
                     mismatch = mis;
                 }
-                if (off > 1.0e-4 * std::max(inBand, scalar(1.0)))
+                if (opts.blockTri.fallBackDense && off > 0.0)
+                {
+                    //  FALSE, and the caller asked for the dense fallback:
+                    //  the audit's own dense Jacobian is this step's, and
+                    //  every later Jacobian of the solve is dense.
+                    btFalse = true;  fellBack = true;  solveDense = true;
+                    J = std::move(Jd);
+                    recordAudit(off, mismatch, true);
+                }
+                else if (off > 1.0e-4 * std::max(inBand, scalar(1.0)))
                     throw std::runtime_error(
                         "newtonND: the DECLARED block-tridiagonal structure ("
                         + std::to_string(N) + " blocks of "
@@ -751,7 +847,16 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                         " blocks; solve it dense, or fix the declaration."
                         "  Refusing -- a wrong structure must not become a"
                         " silently wrong answer.");
+                else
+                    recordAudit(off, mismatch, false);
             }
+            if (!solveDense && opts.blockTri.denseSolve)
+            {
+                solveDense = true;
+                J = bandsToDense(colored.bands);
+            }
+            if (!solveDense)
+            {
             if (armijo) Jkeep = bandsToDense(colored.bands);
             try { dx = blockThomasSolve(colored.bands, minusFx); }
             catch (const std::exception& e)
@@ -763,11 +868,40 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                             " solve of the Newton step failed (")
                             + e.what() + ")", it, normF), mismatch});
             }
+            }
         }
         else
         {
-            auto J = fdJacobian(F, x, Fx, rule, opts.parallel);
-            jacEvals += 2 * long(x.size());
+            if (opts.denseJacobian)
+            {
+                //  the caller's ANALYTIC dense Jacobian; the first iteration
+                //  measures it against the dense finite differences
+                J.assign(x.size(), sVector(x.size(), 0.0));
+                opts.denseJacobian(x, J);
+                if (it == 0 && !auditReused)
+                {
+                    const auto Jd = countedFD();
+                    scalar mis = 0.0;
+                    for (std::size_t i = 0; i < x.size(); ++i)
+                    {
+                        scalar rowMax = 0.0;
+                        for (std::size_t j = 0; j < x.size(); ++j)
+                            rowMax = std::max(rowMax, std::abs(Jd[i][j]));
+                        if (!(rowMax > 0.0)) continue;
+                        for (std::size_t j = 0; j < x.size(); ++j)
+                            mis = std::max(mis, std::abs(J[i][j] - Jd[i][j]) / rowMax);
+                    }
+                    mismatch = mis;
+                    recordAudit(std::numeric_limits<scalar>::quiet_NaN(), mis, false);
+                }
+            }
+            else
+            {
+                J = countedFD();
+            }
+        }
+        if (solveDense)
+        {
             try { dx = gaussSolve(J, minusFx); }
             catch (const std::exception& e)
             {
@@ -777,7 +911,7 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                 return finish({x, Fx, normF, it, false, offBand, jacEvals,
                         announceStop(std::string("the dense linear solve of"
                             " the Newton step failed (") + e.what() + ")",
-                            it, normF)});
+                            it, normF), mismatch});
             }
             if (armijo) Jkeep = std::move(J);
         }

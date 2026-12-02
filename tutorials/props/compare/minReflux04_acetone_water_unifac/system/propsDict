@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  minReflux04_acetone_water_unifac
+  ================================
+
+  WHAT IT IS.  The minimum reflux of a NON-IDEAL binary by the boundary value
+  method (`minimumReflux`; Theory Guide sec:minimum-reflux), on the package's
+  own K-values: acetone + water, UNIFAC liquid, ideal vapour, 1 atm, a dilute
+  saturated-liquid feed (x_F = 0.0056, bottoms 0.0003 acetone).  Two
+  distillate specifications on the SAME feed:
+
+  `d970`  x_D(acetone) = 0.97.  TARGET (logic): the bisection's r_min equals
+      the binary closed form (Eq. 4.59 at the feed pinch, with y* from the
+      package's bubble point) to the bisection's tolerance: 4.3133 against
+      4.3132.  Every march ends at a pinch, one feasible window, no stalled
+      reflux.
+
+  `d990`  x_D = 0.99.  TARGET (the MODEL's prediction): INFEASIBLE.  UNIFAC
+      predicts an acetone + water azeotrope at x about 0.978 at 1 atm; a
+      distillate beyond it cannot be reached from the dilute side at any
+      reflux, however tall the column.  The verdict is the model's.  MEASURED
+      acetone + water data show NO azeotrope (the system is a pinched, non-
+      azeotropic one), so this refusal is a UNIFAC artefact to be read as
+      such, not as a property of the real mixture; compare a fitted model
+      (NRTL) before trusting a high-purity acetone design.
+
+  WHAT TO LOOK AT.  The log's `scan`: every march ends (marchesNotEnded 0),
+  a single feasible window for `d970`, none for `d990`.  A march that stops
+  before its pinch is reported "stalled", never feasible or infeasible.
+
+  NOT IN IT.  No energy balance (constant molar overflow); the stage count is
+  a first estimate for a rigorous column.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name    d970;
+        type    minimumReflux;
+        maxStages 3000;
+        state   { P 1 atm; }
+        feed       { composition { acetone 0.0056; water 0.9944; }  q 1; }
+        distillate { acetone 0.97; }
+        bottoms    { acetone 0.0003; }
+        refluxFactor 1.3;
+    }
+    {
+        name    d990;
+        type    minimumReflux;
+        maxStages 3000;
+        state   { P 1 atm; }
+        feed       { composition { acetone 0.0056; water 0.9944; }  q 1; }
+        distillate { acetone 0.99; }
+        bottoms    { acetone 0.0003; }
+        refluxFactor 1.3;
+    }
+);

@@ -729,6 +729,24 @@ A unit inside a sector declares the variant in the SECTOR's own
 operation in `propsDict` keeps its own inline `thermo { }`, the props bench's
 grammar.
 
+**A part of a unit on its own variant.**  One sub-block reads the same word
+today, the overhead decanter of a distillation column:
+
+```
+condenser { type decanter; T 313.15 K; reflux organic; thermo tieLines; }
+```
+
+The variant (declared under `variants { }` like any other; an inline block is
+refused) decides the decanter's liquid-liquid split ONLY: its seed, its
+equal-activity rows, its closure, the stability test of the distillate.  The
+stages and EVERY enthalpy stay on the column's package, so no stream is priced
+on the variant and there is no model boundary and no `H` step (the resolved
+view says "used INSIDE a unit only").  The variant must list the column's
+components in the same order.  `thermo` in a `condenser` that is not
+`type decanter`, or in a sub-block of any unit that reads no package for it,
+is refused by name before any package is built.  Witness:
+`column26c_butanol_water_decanter_thermo`.
+
 A stream crossing from a unit with model X into one with model Y is
 **re-interpreted at the boundary**: (T,P,z) are held and each unit recomputes
 its own enthalpy, so `H` STEPS at the boundary — visibly, in the printed
@@ -937,6 +955,12 @@ over design variables.  Three methods:
   probability of feasibility) for an expensive simulation; options `budget`, `seed`, `eiTol`,
   `nInit`; no equality constraints and no multipliers; witness `optim08_bayesian_membrane`.
 
+* `method interiorPoint;` — **interior point** (Choupo-IP, primal-dual with a filter line
+  search) for a smooth problem with bounds, equalities and inequalities; gradients by the
+  SQP's finite differences (`fdMode forward` or `central`, not `auto`), damped BFGS Hessian;
+  options `maxIter`, `fdStep`, `fdMode`, `ipTol` (KKT-error tolerance, default 1e-5); prints
+  active bounds and multipliers; witness `optim10_interior_point_membrane`.
+
 `sqp`, `mads` and `bayesian` accept a `constraints (...)` list (asking Nelder-Mead for
 constraints is a loud error — add a penalty term or switch method):
 
@@ -1006,6 +1030,7 @@ explicit; what must NOT exist is a solver option ignored in silence):
 |---|---|---|
 | `system/solverDict` | steady FLOWSHEET numerics (choupoSolve only) | per-unit-TYPE subdicts merged into each unit; `tearStreams (…)`; recycle-driver scalars (`recycleSolver`, tolerances) |
 | unit `solver {}` (inside its flowsheetDict entry) | per-UNIT integrator choice (batch vessel units) | `integrator`, `rtol`, per-unit `verbosity` |
+| `controlDict` `minEngine <YYMM>;` | the first release whose engine reads everything the case uses | an engine of an earlier release refuses: "this case needs engine >= YYMM"; a development build accepts; read in `core/Citation.cpp` with the case's citations |
 | `controlDict` `timeStepping` / `timeSteppingControl {}` | TIME control of the transient binaries (choupoBatch/choupoSemiContinuous/choupoCtrl) | `adaptive;` + `rtol/atol/deltaT0/deltaTmax/maxGrowth/maxSteps`; on batchReactor-only runs `deltaTmax` is uncapped when absent and write points come from dense output; `solutionControl { interval T; }` = cadence of choupoBatch's `<t>/` (default at most 100) |
 | `fixedBedAdsorber` sub-stepping | that unit's own inner discretisation | reads BOTH its `solver{rtol, samplingInterval, jacobian}` and controlDict timing |
 
@@ -1028,7 +1053,9 @@ instruction the author believes is in force):
 | `tearStreams ( a b );` | which streams the recycle iteration cuts | detected |
 | `recycleSolver` | `Newton`, `Wegstein`, `DominantEigenvalue` or `directSubstitution` | `Newton` |
 | `recycleTol` | convergence of the tear loop | `1e-5` |
+| `optimisationRecycleTol` | tear tolerance used inside an optimisation run when tighter than `recycleTol` | `1e-10` |
 | `recycleMaxIter` | maximum passes of the tear loop | `100` |
+| `recycleTrialFailureBudget` | Newton on the tears: trial iterates on which a unit failed before the solve stops with `budget_exhausted` (a count, never a clock) | `40` |
 | `recycleWegsteinQmin`, `recycleWegsteinQmax` | clamp of Wegstein's q; every cut is counted and printed (verbosity 2 per iteration, verbosity 1 "q clamped to [qMin, qMax] in N of M updates on tear X") | `-1`, `0` |
 | `recycleRelaxation w;` | fixed relaxation factor, `0 < w <= 1`; ONLY with `directSubstitution` | `1` |
 | `recycleMaxStep f;` | Newton on the tears: no tear unknown moves more than `f` x its scale per step | no cap |
@@ -1059,6 +1086,30 @@ distillationColumn            // the `simultaneous` MESH model
                               // -- declare it once, both at once is refused
     maxStepT    10 K;         // largest stage-temperature change per Newton step
     maxStepX    0.1;          // largest mole-fraction change per Newton step
+    murphreeEfficiency 0.7;   // operation key, every column model (C538): in the MESH rows y_j = y_{j+1} + E (K_j x_j - y_{j+1}) on the trays; reboiler and partial condenser at equilibrium; dense FD Jacobian, announced
+    liquidPhases two;         // operation key: stages whose liquid splits carry two liquids (simultaneous | fullMESH; with a decanter condenser too, C538 P3c)
+    condenser                 // operation block: total (default) | partial | decanter
+    {
+        type    decanter;     // the condensate is cooled to T and split into two liquids
+        T       313.15 K;
+        reflux  organic;      // organic | aqueous: the layer that returns WHOLE; specify distillateRate only, R is a result
+        aqueous               // OPTIONAL block named after the OTHER layer: its return policy
+        {
+            reflux   0.30;    // none (default) | a fraction below 1: the share returned; replaces the reflux-ratio row
+            // product 28 kmol/h;   // INSTEAD of `reflux`: the layer's product (= the distillate); then `refluxRatio` is REQUIRED
+            returnT  353.15 K;      // optional, >= T: the recycle is heated; its duty is the KPI Q_refluxHeater_kW
+        }
+        // organic { returnT 320 K; }   // the whole layer's block takes returnT only
+    }
+    jacobian    auto;         // auto (default) | fd | analytic: the MESH Jacobian (C545);
+                              // auto = chain rule on the activity model's analytic
+                              // d ln gamma where the package allows (NRTL, non-reactive,
+                              // gamma-phi, no decanter), else coloured finite differences;
+                              // fd forces the differences; analytic refuses where it cannot apply
+    pseudoTransient           // march to the steady state, then the Newton (C538 P1)
+    {   Co0 1;  maxCo 1e6;  growthMax 4;  serExponent 1;  nOuterCorrectors 3;
+        maxSteps 500;  handOffTol 0.1;  acceptRatio 0.9;  maxRejected 60;   // all optional
+    }                         // absent: today's path, plus retry rung 2 when the ladder fails, then rung 3 (the same march to handOffTol x 1e-4, >= 3000 steps)
 }
 cstr                          // the multi-reaction CSTR
 {
@@ -1184,5 +1235,67 @@ rows-table row whose `cells` each name their own source (`cells { duty {
 unitOp splitter; key Q_reboiler_kW; } iC4 { reference klemola; select { item
 isoButane; } key top_wt; } }`).  Views are parsed before the solve; unit and
 stream names are held to the run after it (a refusal lists what exists).
-An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`.  Witness: `tutorials/steady/distillation/
+An axis may declare a drawing range (`yAxis { unit "%"; scale log; min 0.05; max 150; }`); the CSV keeps every point. Not under an `outerDict`, except a `sweep`, which publishes `op sweep; table points;` (columns `knob`, each response, `<response>_failed`) and draws one default figure per response, failed points marked.  Witness: `tutorials/steady/distillation/
 column14_klemola_c4_splitter` (the measured plant, drawn against the run).
+
+### The measurements a pair stands on (`calibration`, choupoSolve, C541)
+
+A third top-level key of `system/postDict`, beside `views`: draw the measured
+T-x-y (or x-y) points of the pair the case prices with, beside the model, with
+the deviations.  It expands into ordinary views over tables published on the
+named unit (nothing new to draw; not under an `outerDict`).
+
+```
+calibration
+(
+    { name methanolWater;  unitOp drum;  pair ( methanol water );  kind txy;   // txy | xy
+      data ( "constant/experiments/methanol-water-bubble-je200341c.dat" ); }   // IN the case
+);
+```
+
+The model is never written: it is the case's own package, asked at EACH
+MEASURED POINT's own x and pressure (the dataset's `P` column, else its
+`pressure`), never at a unit's pressure.  The dataset is the props grammar
+(`columns` `x[<first of pair>]`, `T_bubble`, `y_eq_<first>`; `provenance {
+citation ...; }` required).  The run prints the record that priced the pair,
+the citation, AAD and max |dT|, |dy|, and whether the record's own `evidence`
+lists the dataset as `fit` (in-sample), `validation` (held out) or not at all.
+A deviation never fails the run; a missing file, a pair outside the case, no
+citation, an unknown key are refused by name.  v1: the case-level package
+(a unit's own variant is not read).  Witness
+`tutorials/steady/flash/flash24_methanol_water_calibration`; Theory Guide
+`sec:calibration-evidence`.
+
+### The ternary map of a process case (`ternary`, choupoSolve, C542)
+
+A top-level key of `system/postDict`, beside `views` and `calibration`: draw the
+triangle of three components with the residue curves of the package the case
+prices with, the singular points, each named column's liquid stage profile as
+a path and its lever line (distillate, total feed, bottoms).  It expands into
+ordinary views under `postProcessing/ternary_<name>/` (not under an `outerDict`).
+
+```
+ternary
+(
+    { name ethanolWaterGlycol;
+      components ( ethanol water ethyleneGlycol );     // exactly three: top, left, right
+      units ( extractiveColumn recoveryColumn );       // distillationColumn units
+      residueCurves on;                                // on | off
+      // pressure 1.01325 bar;  grid 24;  seeds 10;    // optional; P defaults to the first unit's
+    }
+);
+```
+
+The model is never written.  Refused by name: a binary case, more than three
+components (no projection rule in v1), a unit that is not a distillationColumn,
+`boundaries` and `decanter` (not built), an unknown key.  The run prints the
+singular points (T, type) and the lever residual.  Witness
+`tutorials/steady/distillation/column23_extractive_ethanol_water_glycol`;
+Theory Guide `sec:ternary-case-view`.
+
+Threads: the grid nodes and the residue-curve seeds are evaluated in parallel when
+their probed serial cost exceeds 20 ms (not a dictionary key: the environment
+variable `CHOUPO_THREADS` caps the thread count, default allowed CPUs - 2, and
+`CHOUPO_PARALLEL_MIN_MS` changes the 20 ms threshold, 0 forces the pool).  The
+published files and printed numbers are byte-identical at any thread count; the
+run prints cost per slot and threads used on stderr.

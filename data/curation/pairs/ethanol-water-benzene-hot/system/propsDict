@@ -1,0 +1,124 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ethanol-water-benzene-hot -- THE ENGINE VERIFIES the set `hotVLE` of the two
+  benzene pairs.  WRITTEN BY curation/engine_verify.py --write-dict; do not edit
+  by hand.
+
+  The set is the proposal of an OUTSIDE least squares (curation/fit_hot_set.py):
+  what decides it is Young's ternary heteroazeotrope, and the engine's composite
+  fit has no azeotrope row.  So nothing is fitted here; these are the engine's
+  own flashes.
+
+    sol        benzene + water, liquid-liquid at 333.15, 343.15, 353.15 K
+               (measured: Jou & Mather, doi:10.1021/je034033g).
+    bwaz       benzene + water, three-phase scan: the temperature at which the
+               vapour appears is the heteroazeotrope (Young 1902, J. Chem. Soc.
+               Trans. 81, p. 710: 69.25 C, 8.83 weight per cent of water).
+    young      three-phase scan at Young's ternary composition (ibid.: 64.85 C;
+               18.5 / 7.4 / 74.1 weight per cent of alcohol / water / benzene).
+    map330..   the two-liquid map on a grid of 1/40 at seven temperatures.
+
+  curation/engine_verify.py runs this dictionary, judges the model's own
+  azeotrope (two liquids, each layer's bubble point), flashes alone every distinct liquid the maps found (the
+  third-liquid test) and prints the criteria table.  Its numbers are in the
+  headers of the two pair records and in the Theory Guide, sec:pairs-benzene-hot.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name  sol;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.00000000; water 0.50000000; benzene 0.50000000; } }
+        vary  { variable T;  from 333.15 K;  to 353.15 K;  n 3; }
+        phaseSet LL;
+        output { file sol.csv; }
+    }
+    {
+        name  bwaz;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.00000000; water 0.50000000; benzene 0.50000000; } }
+        vary  { variable T;  from 342.00 K;  to 343.00 K;  n 101; }
+        phaseSet VLLE;
+        output { file bwaz.csv; }
+    }
+    {
+        name  young;
+        type  phaseSplitScan;
+        state { P 1 atm;  composition { ethanol 0.22800000; water 0.23300000; benzene 0.53900000; } }
+        vary  { variable T;  from 337.00 K;  to 340.00 K;  n 301; }
+        phaseSet VLLE;
+        output { file young.csv; }
+    }
+    {
+        name      map330;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 330.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map330.csv; }
+    }
+    {
+        name      map334;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 334.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map334.csv; }
+    }
+    {
+        name      map338;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 338.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map338.csv; }
+    }
+    {
+        name      map342;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 342.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map342.csv; }
+    }
+    {
+        name      map346;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 346.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map346.csv; }
+    }
+    {
+        name      map350;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 350.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map350.csv; }
+    }
+    {
+        name      map352;
+        type      propertyScanTernary;
+        mode      lle;
+        state     { T 352.00 K;  P 1 atm; }
+        grid      { n 40; }
+        tieStride 1;
+        output    { file map352.csv; }
+    }
+);

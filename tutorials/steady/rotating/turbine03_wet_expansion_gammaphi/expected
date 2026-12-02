@@ -1,0 +1,29 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  exhaust                F                0.001            1e-4
+stream  exhaust                T                390.703598585    1e-4
+stream  feed                   F                0.001            1e-4
+stream  feed                   T                460              1e-4
+kpi     turbine                F                0.001            1e-4
+kpi     turbine                P_in             800000           1e-4
+kpi     turbine                P_out            254196.437311    1e-4
+kpi     turbine                T_in             460              1e-4
+kpi     turbine                T_out            390.703598585    1e-4
+kpi     turbine                T_out_isen       390.703598585    1e-4
+kpi     turbine                W_gen_kW         4                1e-4
+kpi     turbine                W_generated      4000             1e-4
+kpi     turbine                W_shaft          -4000            1e-4
+kpi     turbine                W_shaft_kW       -4               1e-4
+kpi     turbine                dS_gen           7.50216599954e-09 1e-4
+kpi     turbine                dT               -69.2964014151   1e-4
+kpi     turbine                dT_isen          -69.2964014151   1e-4
+kpi     turbine                eta_isen         1                1e-4
+kpi     turbine                ratio            3.14717235404    1e-4
+boundary global                 H_feeds_kW       -232.088444723   1e-4
+boundary global                 Q_boundary_kW    -4               1e-4
+boundary global                 H_products_kW    -236.08844472    1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 4                1e-4
+boundary global                 W_shaft_kW       -4               1e-4

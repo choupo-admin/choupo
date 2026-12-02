@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  minReflux01_benzene_toluene
+  ===========================
+
+  WHAT IT IS.  The minimum reflux of a BINARY by the boundary value method
+  (`minimumReflux`; Theory Guide sec:minimum-reflux; Doherty & Malone,
+  Conceptual Design of Distillation Systems, 2001, Secs. 4.2-4.3), held to
+  the two closed forms a binary has.  The method marches the liquid profile
+  of each section from its product to its pinch under constant molar
+  overflow; the separation is feasible when the two profiles overlap, and
+  r_min is where they first do.  For a binary with a saturated-liquid feed
+  that is the feed pinch, and Eq. 4.59 (p. 141) gives it in one line:
+
+      r_min = (x_D - y*(z_F)) / (y*(z_F) - z_F)
+
+  `benzene_toluene`  the mixture and products of
+      tutorials/steady/distillation/shortcut01_benzene_toluene (50/50,
+      saturated liquid, 1 atm, 99 % of the benzene overhead and 1 % of the
+      toluene: x_D = 0.99, x_B = 0.01) on the case's own K-values (Raoult).
+      TARGET (logic): the bisection's r_min equals the closed form with the
+      same y* to the bisection's tolerance (1e-4):  1.2943 against 1.2942,
+      difference 2.9e-5.  Underwood's value in shortcut01 holds alpha
+      constant at the feed bubble point and is NOT an identity with this.
+      At 1.3 r_min: 20 theoretical stages (reboiler included), feed on
+      stage 10 from the top.
+
+  `book_fig4_16`  the book's own binary of Figs. 4.16-4.17 (pp. 144-146):
+      hexane / heptane at a constant relative volatility 2.37, x_F = 0.5,
+      x_D = 0.9, x_B = 0.01, q = 1.  No property is read
+      (`relativeVolatility`).  TARGET (check value): the book prints
+      r_min = 0.968 and (V_B/F)_min = 1.084 (p. 146); by hand
+      (0.9 - 0.70326)/(0.70326 - 0.5) = 0.9679.  The run gives 0.9679 and
+      1.0834.
+
+  WHAT TO LOOK AT.  The default figure is the y-x diagram with the two
+  marches at r_min (they meet at the feed composition) and at the operating
+  reflux (they overlap: any stage in the overlap can take the feed, and the
+  one that gives the fewest stages is reported).  The `scan` figure is the
+  book's Fig. 4.17: the distance between the two pinches against r/(r+1),
+  reaching zero at r_min.
+
+  NOT IN IT.  No energy balance (constant molar overflow); the stage count
+  is a first estimate for a rigorous column, not a replacement for it.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name    benzene_toluene;
+        type    minimumReflux;
+        state   { P 1 atm; }
+        feed       { composition { benzene 0.50; toluene 0.50; }  q 1; }
+        distillate { benzene 0.99; }
+        bottoms    { benzene 0.01; }
+        refluxFactor 1.3;
+    }
+    {
+        name    book_fig4_16;
+        type    minimumReflux;
+        relativeVolatility { hexane 2.37; heptane 1; }
+        feed       { composition { hexane 0.5; heptane 0.5; }  q 1; }
+        distillate { hexane 0.9; }
+        bottoms    { hexane 0.01; }
+        refluxFactor 1.3;
+    }
+);

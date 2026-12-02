@@ -4115,6 +4115,50 @@
         }
       ]
     },
+    "two-roots": {
+      "references": [
+        {
+          "text": "Peng, D.-Y.; Robinson, D. B. (1976). A New Two-Constant Equation of State. Ind. Eng. Chem. Fundam. 15(1), 59–64.",
+          "doi": "10.1021/i160057a011",
+          "note": "The cubic equation of state the page draws.  The paper was not read for this page: the constants and the forms on the page are the engine's own (PR.cpp, CubicEoS.H), and the paper is cited as their origin.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160057a011: authors Peng, Robinson, title 'A New Two-Constant Equation of State', container Industrial & Engineering Chemistry Fundamentals, volume 15, issue 1, pages 59-64, year 1976 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Maxwell, J. C. (1875). On the Dynamical Evidence of the Molecular Constitution of Bodies. Nature 11, 357–359.",
+          "doi": "10.1038/011357a0",
+          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in step 3 from the chemical potential, and the article is cited as its origin.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/011357a0: author Clerk-Maxwell, title 'On the Dynamical Evidence of the Molecular Constitution of Bodies', container Nature, volume 11, pages 357-359, year 1875 matched (the article not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Poling, B. E.; Grens, E. A.; Prausnitz, J. M. (1981). Thermodynamic properties from a cubic equation of state: avoiding trivial roots and spurious derivatives. Ind. Eng. Chem. Process Des. Dev. 20(1), 127–130.",
+          "doi": "10.1021/i200012a019",
+          "note": "The idea of a labelled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200012a019: authors Poling, Grens, Prausnitz, title, container Industrial & Engineering Chemistry Process Design and Development, volume 20, issue 1, pages 127-130, year 1981 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Mathias, P. M.; Boston, J. F.; Watanasiri, S. (1984). Effective utilization of equations of state for thermodynamic properties in process simulation. AIChE J. 30(2), 182–186.",
+          "doi": "10.1002/aic.690300203",
+          "note": "Builds the pseudo-density by extrapolating past the spinodal, where the engine holds it at the spinodal value (the engine's header states the difference).  The paper was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690300203: authors Mathias, Boston, Watanasiri, title, container AIChE Journal, volume 30, issue 2, pages 182-186, year 1984 matched (the paper not read)",
+            "date": "2026-11-30"
+          }
+        }
+      ]
+    },
     "gas-line": {
       "references": [
         {
@@ -4146,6 +4190,219 @@
             "method": "pdf",
             "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)",
             "date": "2026-11-28"
+          }
+        }
+      ]
+    },
+    "fitted-model-limits": {
+      "references": [
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "The Gibbs-Duhem equation, the test of vapour-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE Journal 19(2), 238–244.",
+          "doi": "10.1002/aic.690190206",
+          "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapour, judge the residual of y.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, container, volume, issue, pages and year matched (C551)",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+          "doi": "10.1002/aic.690140124",
+          "note": "NRTL, the model whose pairs and non-randomness factor the page's example fits.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Varteressian, K. A.; Fenske, M. R. (1936). Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent [title as Crossref holds it]. Ind. Eng. Chem. 28(8), 928–933.",
+          "doi": "10.1021/ie50320a013",
+          "note": "Measured tie lines and plait point of ethanol / water / benzene (Table I, p. 929, as the architect's note cites it): the HELD-OUT set of the worked example.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ie50320a013, authors, title, container, volume 28, issue 8, pages 928-933 and year 1936 matched (C551); the table itself was read by the architect, not in this slice",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Bancroft, W. D.; Hubard, S. S. (1942). A new method for determining dineric distribution. J. Am. Chem. Soc. 64(2), 347–353.",
+          "doi": "10.1021/ja01254a035",
+          "note": "Measured tie lines of ethanol / water / benzene: the FITTED set of the worked example. The architect's note names the authors only; this is the paper of theirs on the subject that Crossref holds.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ja01254a035, authors, title, container, volume 64, issue 2, pages 347-353 and year 1942 matched (C551); the identification with the architect's source is by authors and subject",
+            "date": "2026-11-30"
+          }
+        }
+      ]
+    },
+    "feed-stage": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Section 9.1 'Fenske-Underwood-Gilliland (FUG) Method': the shortcut chain whose last step, Kirkbride's feed-stage estimate, this page sets against the rigorous optimum.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "column-network": {
+      "references": [
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1990). A combined penalty function and outer-approximation method for MINLP optimization. Computers & Chemical Engineering 14(7), 769–782.",
+          "doi": "10.1016/0098-1354(90)87085-4",
+          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimisation of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0098-1354(90)87085-4: authors, title, container, volume 14, issue 7, pages 769-782 and year 1990 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
+          "doi": "10.1021/ie00023a069",
+          "note": "Optimal feed tray and number of trays posed as a mixed-integer programme. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). An alternate MINLP model for finding the number of trays required for a specified separation objective. Computers & Chemical Engineering 17(9), 949–955.",
+          "doi": "10.1016/0098-1354(93)80076-y",
+          "note": "The number of trays for a specified separation as a mixed-integer model. Cited by title only: its text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0098-1354(93)80076-y: title, container, volume 17, issue 9, pages 949-955 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Luyben, W. L. (2008). Comparison of Extractive Distillation and Pressure-Swing Distillation for Acetone-Methanol Separation. Industrial & Engineering Chemistry Research 47(8), 2696–2707.",
+          "doi": "10.1021/ie701695u",
+          "note": "The pressure-swing design (1 and 10 atm, 52 and 62 stages, the recycle) that column24 scales to 100 kmol/h; the case's README gives the pages it was read at.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie701695u: authors, title, container, volume 47, issue 8, pages 2696-2707 and year 2008 matched (column-network EduTool, C560); the case README cites the figure and table pages",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Fenske, M. R. (1932). Fractionation of Straight-Run Pennsylvania Gasoline. Ind. Eng. Chem. 24(5), 482–485.",
+          "doi": "10.1021/ie50269a003",
+          "note": "Minimum stages at total reflux.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50269a003: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Underwood, A. J. V. (1949). Fractional Distillation of Multicomponent Mixtures. Ind. Eng. Chem. 41(12), 2844–2847.",
+          "doi": "10.1021/ie50480a044",
+          "note": "The theta equations for minimum reflux.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50480a044: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Gilliland, E. R. (1940). Multicomponent Rectification: Estimation of the Number of Theoretical Plates as a Function of the Reflux Ratio. Ind. Eng. Chem. 32(9), 1220–1223.",
+          "doi": "10.1021/ie50369a035",
+          "note": "The stages-against-reflux correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50369a035: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Molokanov, Yu. K.; Korablina, T. P.; Mazurina, N. I.; Nikiforov, G. A. (1971). An approximate method of calculating the basic parameters of a multicomponent fractionation. Chemistry and Technology of Fuels and Oils 7(2), 129–133.",
+          "doi": "10.1007/bf00718702",
+          "note": "The closed form of Gilliland's correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf00718702: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Section 9.1 'Fenske-Underwood-Gilliland (FUG) Method'.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Levy, S. G.; Van Dongen, D. B.; Doherty, M. F. (1985). Design and synthesis of homogeneous azeotropic distillations. 2. Minimum reflux calculations for nonideal and azeotropic columns. Industrial & Engineering Chemistry Fundamentals 24(4), 463–474.",
+          "doi": "10.1021/i100020a011",
+          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: the calculation the page names as the engine's next step.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i100020a011: authors (Levy, Van Dongen, Doherty), title, container, volume 24, pages 463-474 and year 1985 matched (column-design EduTool)",
+            "date": "2026-11-25"
+          }
+        },
+        {
+          "text": "Julka, V.; Doherty, M. F. (1990). Geometric behavior and minimum flows for nonideal multicomponent distillation. Chemical Engineering Science 45(7), 1801–1822.",
+          "doi": "10.1016/0009-2509(90)87057-y",
+          "note": "The geometric theory of minimum flows for non-ideal mixtures: why the minimum reflux of an azeotropic column is set by a pinch and not by the feed's volatility.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(90)87057-y: authors (Julka, Doherty), title, container, volume 45, pages 1801-1822 and year 1990 matched (column-design EduTool)",
+            "date": "2026-11-25"
+          }
+        },
+        {
+          "text": "Doherty, M. F.; Perkins, J. D. (1978). On the dynamics of distillation processes—I. Chemical Engineering Science 33(3), 281–301.",
+          "doi": "10.1016/0009-2509(78)80086-4",
+          "note": "The residue curve equation dx/dξ = x − y*, and the classification of its singular points.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(78)80086-4: authors, title, container, volume, pages and year matched (residue-curves EduTool)",
+            "date": "2026-11-12"
+          }
+        }
+      ]
+    },
+    "unifac-theory": {
+      "references": [
+        {
+          "text": "Fredenslund, Aa.; Jones, R. L.; Prausnitz, J. M. (1975). Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal 21(6), 1086–1099.",
+          "doi": "10.1002/aic.690210607",
+          "note": "UNIFAC itself: the group-contribution model this page derives.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210607: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); PDF fredenslund1975-unifac.pdf present in ~/Choupo-Literature",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hansen, H. K.; Rasmussen, P.; Fredenslund, Aa.; Schiller, M.; Gmehling, J. (1991). Vapor-liquid equilibria by UNIFAC group contribution. 5. Revision and extension. Industrial & Engineering Chemistry Research 30(10), 2352–2355.",
+          "doi": "10.1021/ie00058a017",
+          "note": "The published group-interaction table whose holes the gap paragraph names.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00058a017: authors, title, container, volume, pages and year matched (C535 five-leads conversion)",
+            "date": "2026-11-30"
           }
         }
       ]

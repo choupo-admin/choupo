@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- ethanol / water / cyclohexane for
+  column31_heteroazeo_muller_marquardt.  Every interaction number below is the
+  paper's: Mueller & Marquardt, Ind. Eng. Chem. Res. 36 (1997) 5410-5418,
+  Appendix pp. 5417-5418.  The numbers live in the case's own pair records,
+  constant/parameters/NRTL/ (a pair is found by NAME), each holding the
+  paper's two sets: `column` (preferred) and `decanter`.
+
+  THE CASE'S SYSTEM (the column): the BINARY part of the paper's Table 4, the
+  "extended NRTL" of Keil et al. (1994) fitted to VLLE at 333.1 K.  The
+  paper's model adds six composition-dependent ternary terms,
+      tau'_ij = (g_ij - g_jj + sum_k x_k Dg_ijk) / (R T),
+  Dg123 5789.98, Dg213 -9645.53, Dg132 2573.26, Dg312 -6122.53,
+  Dg231 17804.3, Dg321 151.907 J/mol (1 ethanol, 2 water, 3 cyclohexane).
+  This case does NOT declare them: it was recorded before the engine's NRTL
+  read a ternary term, so the column runs on the binary part alone.  The term
+  exists now (`ternaryTerms`, the one NRTL home; its witness is
+  tutorials/props/scan/nrtl_ternary_mueller1997, which carries these same
+  two tables of the paper, read twice, and whose pair values equal this
+  case's digit for digit).  Declaring it here moves this case's answer and
+  is a re-record with its own reason; not done at the integration.  That is a different model from the paper's; the README says what it
+  costs.
+
+  THE VARIANT decanterLLE (the decanter only): the paper's Table 3, the
+  original NRTL fitted to the liquid-liquid equilibrium at 298.15 K, the set
+  the authors use for their decanter.  It is an LLE fit: on the column it
+  gives a meaningless ethanol/water vapour-liquid surface (scratch run: a
+  bottoms temperature of 381 K at 101.3 kPa), so it is confined to the
+  decanter, as in the paper.
+
+  Vapour: ideal gas at 101.3 kPa (the paper does not state its vapour model).
+  Vapour pressures, heat capacities and liquid volumes: the catalogue records
+  of the three components (the paper states none of its sources).
+  The pair values are typed from the paper into the case's records; the
+  second, independent reading is the witness case named above (same values).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( ethanol  water  cyclohexane );
+
+equilibrium
+{
+    formulation gammaGamma;         // two named liquids (the decanter's) + vapour
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters        // the records' preferred set: `column` (Table 4, binary part)
+            {
+                ethanol-water       { }
+                cyclohexane-ethanol { }
+                cyclohexane-water   { }
+            }
+        }
+    }
+
+    liquidPhases
+    (
+        { name aqueous; }
+        { name organic; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+variants
+{
+    decanterLLE                     // Table 3, LLE at 298.15 K (the decanter)
+    {
+        equilibrium
+        {
+            liquid
+            {
+                activityModel
+                {
+                    model NRTL;
+                    binaryParameters
+                    {
+                        ethanol-water       { set decanter; }
+                        cyclohexane-ethanol { set decanter; }
+                        cyclohexane-water   { set decanter; }
+                    }
+                }
+            }
+        }
+    }
+}

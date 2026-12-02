@@ -232,6 +232,20 @@ int main(int argc, char** argv)
                     out << "OK " << P * v / (constant::R * T) << " "
                         << (ps ? 1 : 0) << "\n";
                 }
+                else if (op == "ZEOS")
+                {
+                    //  Z as the EoS's own Z() reports it (PC-SAFT: from the
+                    //  density derivative) beside P v / RT on the same root
+                    //  (C545: the header's ln Z accuracy claim).
+                    scalar T = 0.0, P = 0.0;
+                    ls >> T >> P;
+                    sVector y(n, 0.0);
+                    for (auto& v : y) ls >> v;
+                    const auto& eos = thermo.eos();
+                    out << "OK " << eos.Z(T, P, y) << " "
+                        << P * eos.molarVolume(T, P, y) / (constant::R * T)
+                        << "\n";
+                }
                 else if (op == "TRIVIAL")
                 {
                     scalar tol = 0.0, T = 0.0, P = 0.0;

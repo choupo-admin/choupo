@@ -156,7 +156,7 @@ struct ExchangerSide
     std::string outlet;        //   ... and leaving it (empty for a utility)
     std::string utility;       // the utility record (empty for a process side)
     std::string regime;        // gas | liquid | condensing | boils | condenses
-                               // | filmCondensation | nucleateBoiling (a
+                               // | filmCondensation | nucleateBoiling | flowBoiling (a
                                // column's condenser / reboiler, C124)
     std::string film;          // computed | declared
     std::string correlation;   // the film correlation's word, empty if declared
@@ -637,6 +637,7 @@ struct UtilityAllocation
 {
     std::string unit;
     std::string port;        // "reboiler" / "condenser" / "" (generic duty)
+    std::string zone;        // a zoned condenser's zone name (C539); else ""
     std::string tier;        // "heating" / "cooling"
     std::string utility;     // catalogue name, or "(carried: ...)" / "(none adequate)"
     scalar      duty_kW = 0.0;
@@ -655,6 +656,30 @@ struct UtilityAllocation
     //  UNSERVED HEATING.  `carried` is the typed fact; `allocated` stays.
     bool        carried   = false;
 };
+
+//  A ZONED CONDENSER'S ROWS IN PLACE OF THE COLUMN'S ONE (C539).  `zoneRows`
+//  carry (unit, port, zone); each (unit, port) group replaces the row of that
+//  unit and port, where it stood.  A CARRIED row (a heat-link) is left: the
+//  heat is not bought, whatever the sizing declares.
+inline void applyZoneAllocation(std::vector<UtilityAllocation>& rows,
+                         const std::vector<UtilityAllocation>& zoneRows)
+{
+    if (zoneRows.empty()) return;
+    std::vector<UtilityAllocation> out;
+    for (const auto& r : rows)
+    {
+        bool zoned = false;
+        if (r.zone.empty() && !r.carried)
+            for (const auto& z : zoneRows)
+                if (z.unit == r.unit && z.port == r.port)
+                {
+                    out.push_back(z);
+                    zoned = true;
+                }
+        if (!zoned) out.push_back(r);
+    }
+    rows = std::move(out);
+}
 
 // Per-component thermo COVERAGE: which capabilities the loaded component data
 // actually provides, so the GUI can show whether each component is

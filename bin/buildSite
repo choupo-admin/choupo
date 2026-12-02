@@ -176,6 +176,7 @@ mkdir -p "$dist/app"
 cp -r "$gui/dist/." "$dist/"          # app assets + the app index.html at root
 mv "$dist/index.html" "$dist/app/index.html"   # the APP lives at /app
 cp "$src/index.html" "$dist/index.html"         # the LANDING lives at /
+cp -r "$src/fonts" "$dist/fonts"                # the landing's self-hosted Inter (SIL OFL 1.1, LICENSES/OFL-1.1.txt)
 # The model catalogue page at /models/ (clean route via a directory index).
 mkdir -p "$dist/models"
 cp "$src/models.html" "$dist/models/index.html" 2>/dev/null || true
@@ -183,9 +184,29 @@ cp "$src/models.html" "$dist/models/index.html" 2>/dev/null || true
 # so the landing features a few tools and the whole list stays indexable).
 mkdir -p "$dist/edutools"
 cp "$src/edutools.html" "$dist/edutools/index.html"
+# Where Choupo fits, at /compare/ (C537: the comparison by KIND of tool,
+# naming no product, on its own page and off the landing).
+mkdir -p "$dist/compare"
+cp "$src/compare.html" "$dist/compare/index.html"
 # The releases page at /releases/ (same clean-route pattern).
 mkdir -p "$dist/releases"
 cp "$src/releases.html" "$dist/releases/index.html" 2>/dev/null || true
+# C579 S4: the ONE theme snippet (site/themeHead.html: stylesheet link, no-flash
+# script, selector, dark-mode surfaces) is stamped into every page at its
+# <!--choupo-theme--> marker; site/theme.css is generated from tokens.json.
+cp "$src/theme.css" "$dist/theme.css"
+python3 - "$dist" "$src/themeHead.html" <<'PYSTAMP'
+import sys, pathlib
+dist, snip = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text()
+for p in ("index.html", "models/index.html", "edutools/index.html", "compare/index.html", "releases/index.html"):
+    f = dist / p
+    if not f.exists():
+        continue
+    t = f.read_text()
+    if "<!--choupo-theme-->" not in t:
+        sys.exit("buildSite: theme marker missing in " + p)
+    f.write_text(t.replace("<!--choupo-theme-->", snip, 1))
+PYSTAMP
 # The generated single-source-of-truth JSONs the landing + /models consume.
 python3 "$root/bin/curate/release_inventory.py" >/dev/null 2>&1 || true
 cp "$root/generated/releaseInventory.json" "$dist/" 2>/dev/null || true
@@ -209,8 +230,14 @@ python3 "$root/bin/curate/line_count.py" --json > "$dist/lineCount.json" 2>/dev/
 #  filled from the three artefacts below, and each such element sits inside a
 #  <!--GEN:BEGIN--> ... <!--GEN:END--> block.  A build that cannot count
 #  removes every such block, so the page never shows a placeholder.
+#  The snapshot the counts describe: the commit and its date, read from git
+#  when the site is built (C567).  Unreadable git removes the block, never a
+#  placeholder.
+site_commit=$(git -C "$root" rev-parse --short=10 HEAD 2>/dev/null || true)
+site_commit_date=$(git -C "$root" log -1 --format=%cs HEAD 2>/dev/null || true)
+export site_commit site_commit_date
 python3 - "$dist/index.html" "$dist/lineCount.json" "$root/generated/releaseInventory.json" "$root/generated/methodTools.json" <<'PY'
-import json, re, sys
+import json, os, re, sys
 page, lc_path, inv_path, tools_path = sys.argv[1:5]
 src = open(page, encoding="utf-8").read()
 try:
@@ -224,6 +251,8 @@ try:
         "engineCpp": "{:,}".format(round(lc["buckets"]["engineCpp"]["lines"], -3)),
         #  The line the counts were taken on, by its own name.
         "line": inv["line"],
+        "commit": os.environ["site_commit"] or (_ for _ in ()).throw(KeyError("no git commit")),
+        "builtOn": os.environ["site_commit_date"] or (_ for _ in ()).throw(KeyError("no commit date")),
         "eduTools": "{:,}".format(tools["liveTools"]),
         "runnableCases": "{:,}".format(inv["tutorials"]["runnableCases"]),
         "unitOperations": "{:,}".format(inv["engine"]["unitOperations"]),
@@ -244,6 +273,12 @@ for k, v in vals.items():
 open(page, "w", encoding="utf-8").write(src)
 print("generated counts: " + ", ".join("%s %s" % kv for kv in vals.items()))
 PY
+#  THE OUTSIDE-REFERENCE AND TEACH FIGURES (C567): every number in those cards
+#  is a data-ref hook filled from the named case's `expected` file by
+#  bin/curate/site_numbers.py, which REFUSES the build on a missing row, a hook
+#  with no value or a value with no hook.  check_site_numbers is its gate.
+python3 "$root/bin/curate/site_numbers.py" fill "$dist/index.html" \
+    || { echo "[buildSite] ERROR: the reference and Teach figures could not be read from their cases" >&2; exit 1; }
 #  THE ACETONE PLANT'S FIGURES (DEV.md 4c C537), by the same rule: read from
 #  the case's own files when the site is built, never typed.  Choupo's numbers
 #  are rows of tutorials/plant/acetonePlant/expected -- the golden file the
@@ -351,9 +386,9 @@ if hook in src:
     print("edutools: %d tools written into the static catalogue page" % len(tools))
 PY
 #  WHAT THE LANDING FEATURES UNDER "LEARN" (DEV.md 4c C537): the registry's
-#  FAMILIES and three standalone tools, written between the LEARN markers from
+#  FAMILIES and six standalone tools, written between the LEARN markers from
 #  the same artefact.  The landing's source names no tool (check_method_tools
-#  holds that); which three tools are featured is site/featuredTools.txt, and
+#  holds that); which six tools are featured is site/featuredTools.txt, and
 #  their label, their one line and their link are the registry's own.  A
 #  missing marker pair, artefact, family list or a featured id that is not a
 #  live tool FAILS the build: a landing with an empty Learn section is the
@@ -428,7 +463,7 @@ open(page, "w", encoding="utf-8").write(src)
 print("teach: %d course cards linked to their EduTool" % len(slots))
 PY
 #  WORK WITH YOUR AI ASSISTANT (DEV.md 4c C252).  The landing section's text is
-#  INJECTED from docs/ai/prompts.md, the one home of the three student prompts
+#  INJECTED from docs/ai/prompts.md, the one home of the student prompt
 #  (bin/curate/prompts_home.py reads it); a page that cannot carry them, or a
 #  marker pair that is missing, FAILS the build -- a landing with an empty
 #  prompt section is the defect this step exists to prevent.
@@ -440,7 +475,7 @@ import prompts_home
 src = open(page, encoding="utf-8").read()
 out = prompts_home.inject(src)   # raises BEFORE the page is opened for writing
 open(page, "w", encoding="utf-8").write(out)
-print("prompts: 3 prompts written into the landing from docs/ai/prompts.md")
+print("prompts: the one-sentence prompt written into the landing from docs/ai/prompts.md")
 PY
 #  NO PLACEHOLDER REACHES A READER (C537).  Every generated number above
 #  either filled its hook or removed its block; one left over is a hook no
@@ -491,7 +526,7 @@ site_url="https://www.choupo.org"
 {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-    for p in "/" "/app/" "/edutools/" "/models/" "/releases/" "/releases.html" "/guide.html"; do
+    for p in "/" "/app/" "/edutools/" "/compare/" "/models/" "/releases/" "/releases.html" "/guide.html"; do
         [ -e "$dist${p%/}/index.html" ] || [ -e "$dist$p" ] || continue
         echo "  <url><loc>${site_url}${p}</loc></url>"
     done

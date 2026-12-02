@@ -36,6 +36,7 @@ License
   Pure UI: it renders names + role badges and emits component NAMES; no physics.
 \*---------------------------------------------------------------------------*/
 
+import type { ReactNode } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Badge, Box, Button, Chip, CloseButton, Group, ScrollArea, Stack, Text, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
 import { IconArrowRight, IconFlask } from "@tabler/icons-react";
@@ -243,7 +244,7 @@ export function CompoundBrowser({
   onInspect?: (name: string) => void;
   /** "what unlocks next" — a structural fact shown under the SET chips
    *  (EXPLORER-ux-redesign §4); null when nothing further unlocks. */
-  unlockLine?: string | null;
+  unlockLine?: ReactNode;
 }) {
   const [q, setQ] = useState("");
   //  THE CAPABILITY FILTER BELONGS TO THE SURFACE THAT NEEDS IT, NOT TO THE
@@ -302,7 +303,14 @@ export function CompoundBrowser({
     onInspect?.(name);
   }, [onInspect]);
 
+  //  UNIFAC AVAILABILITY has ONE home: `ComponentMeta.hasUnifac`, read from the
+  //  record's own `groups { unifac }` by case/catalogue.ts (the same flag the
+  //  model applicability and the Explorer's disabled-model reason read).  This
+  //  chip only filters on it, so a student can SEE which compounds UNIFAC
+  //  cannot price (usability walk-through 2026-12-01, S1 task 4).
+  const [noUnifacOnly, setNoUnifacOnly] = useState(false);
   const passFilter = (m: ComponentMeta) =>
+    (noUnifacOnly && m.hasUnifac) ? false :
     filter === "vle" ? m.vleAble : filter === "solute" ? m.kind === "nonvolatile" : true;
 
   // Case components (separate list) and standard catalogue — the standard side
@@ -311,12 +319,12 @@ export function CompoundBrowser({
     const t = q.trim().toLowerCase();
     return (!t || m.name.toLowerCase().includes(t) || m.formula.toLowerCase().includes(t)) && passFilter(m);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [caseComponents, q, filter]);
+  }), [caseComponents, q, filter, noUnifacOnly]);
   const localNames = useMemo(() => new Set(caseComponents.map((m) => m.name)), [caseComponents]);
   const stdResults = useMemo(
     () => searchCatalogue(q, CATALOGUE).filter((m) => !localNames.has(m.name) && passFilter(m)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [q, filter, localNames],
+    [q, filter, localNames, noUnifacOnly],
   );
   // data/local/ — the private working tier, UNVERIFIED; drop any name a curated
   // standard or a case-local file already provides.  This mirrors the engine's
@@ -326,7 +334,7 @@ export function CompoundBrowser({
     () => searchCatalogue(q, DATA_LOCAL_CATALOGUE)
       .filter((m) => !localNames.has(m.name) && !stdNames.has(m.name) && passFilter(m)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [q, filter, localNames],
+    [q, filter, localNames, noUnifacOnly],
   );
   const nothing = caseResults.length === 0 && stdResults.length === 0 && dataLocalResults.length === 0;
 
@@ -411,6 +419,12 @@ export function CompoundBrowser({
                 </Badge>
               </Tooltip>
             )}
+            {!m.hasUnifac && (
+              <Tooltip withArrow multiline w={220}
+                label="no UNIFAC groups — the UNIFAC model cannot price this compound">
+                <Badge size="xs" variant="outline" color="gray" data-badge="no-unifac">no UNIFAC</Badge>
+              </Tooltip>
+            )}
             {!m.vleAble && (
               <Tooltip withArrow multiline w={220}
                 label={m.kind === "nonvolatile"
@@ -447,7 +461,7 @@ export function CompoundBrowser({
           {unlockLine && (
             <Group gap={4} mt={6} wrap="nowrap" align="flex-start">
               <IconArrowRight size={13} style={{ marginTop: 2, flexShrink: 0, opacity: 0.7 }} />
-              <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>{unlockLine}</Text>
+              <Text component="div" size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>{unlockLine}</Text>
             </Group>
           )}
         </Box>
@@ -485,6 +499,13 @@ export function CompoundBrowser({
       </Group>
       <TextInput size="xs" placeholder="search name / formula"
         value={q} onChange={(e) => setQ(e.currentTarget.value)} />
+      <Tooltip withArrow multiline w={240}
+        label="List only compounds that have NO UNIFAC group decomposition: the UNIFAC model cannot price them (they are listed disabled in the model menu).">
+        <Chip size="xs" color="accent" checked={noUnifacOnly} onChange={setNoUnifacOnly}
+          data-testid="no-unifac-chip">
+          {`no UNIFAC groups (${CATALOGUE.filter((m) => !m.hasUnifac).length})`}
+        </Chip>
+      </Tooltip>
       {vleContext && (
         <Chip.Group value={filter} onChange={(v) => setFilter((v as RoleFilter) || "all")}>
           <Group gap={4}>

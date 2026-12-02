@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The letdown of adiabaticFlash03 (450 K, 20 -> 1 bar, 1e-5 methanol) with
+  water on IAPWS-IF97.  Each phase is almost pure water, so it is priced on the
+  fundamental equation; the vapour of the mixture lies 4e-4 K under the pure
+  fluid's Tsat, where (T, P) alone would price it as liquid and lose the
+  latent heat across the whole two-phase band (before: "no root").  The
+  vapour is priced at its water partial pressure.  Held: H_out = H_in.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        flashAdiab;
+        type        adiabaticFlash;
+        in          feed;
+        outputs     ( liquid  vapor );
+        operation   { P 1 bar; }
+    }
+    {
+        name comp1; type compressor; in vapor; outputs ( hp );
+        operation { W_shaft 5 kW; eta 0.75; }
+    }
+);

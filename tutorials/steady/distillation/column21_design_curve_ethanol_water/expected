@@ -113,3 +113,7 @@ utility column                 cooling.coolingWater.kg_s 27.4277136387    1e-4
 utility column                 cooling.coolingWater.eur_h 1.65092893934    1e-4
 source  column                 liquidDensity    idealMixing[referenceEquation.IAPWS95+anchoredRackett] exact
 source  column                 surfaceTension   BrockBird/Butler exact
+kpi     column                 stagesUnstable   0                1e-4
+kpi     column                 tpdMin           0                1e-4
+kpi     column                 tpdMinStage      1                1e-4
+kpi     column                 tpdTested        1                1e-4

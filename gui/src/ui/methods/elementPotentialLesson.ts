@@ -156,10 +156,10 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "The Newton, iteration by iteration",
     body: "The engine solves F(x) = 0 with its general Newton (solver/"
-      + "NewtonND.cpp): a finite-difference Jacobian (NewtonND.cpp:769), one "
-      + "Gauss elimination for the step (:771), then a line search that "
-      + "halves the step until |F| falls (:798; the default branch, "
-      + ":926–937).  It stops when "
+      + "NewtonND.cpp): a finite-difference Jacobian (NewtonND.cpp:675), one "
+      + "Gauss elimination for the step (:887), then a line search that "
+      + "halves the step until |F| falls (:914; the default branch, "
+      + ":1042–1053).  It stops when "
       + "|F| < 10⁻⁸ of the feed's total moles (a relative residual), within 80 iterations (GibbsMethod.cpp:131–132).  "
       + "It starts from a least-squares fit of the potentials that pretends "
       + "the feed is already the answer (GibbsMethod.cpp:102–126).  On the "
@@ -252,7 +252,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "bisection, each step of which is a whole gas Newton.  The liquid, "
       + "on gibbs07 (1 CO : 3 steam at 350 K): the test compares y_i P with "
       + "Psat_i for every species with a vapour pressure "
-      + `(ElementPotential.cpp:58–66); water is at ${Q.liquidYP} Pa against `
+      + `(ElementPotential.cpp:58-66); water is at ${Q.liquidYP} Pa against `
       + `Psat(350 K) = ${Q.liquidPsat} Pa, supersaturated.  The engine fixes `
       + "the liquid amount L, solves the gas on the atoms that remain, and "
       + "bisects L until the gas leaves exactly saturated "
@@ -305,8 +305,8 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "nitrogen), every column of the 4 × 4 Jacobian is dominated by the "
       + "same two directions, and the Gauss elimination meets a zero pivot "
       + "at iteration 0 — the Newton stops without taking a step "
-      + "(NewtonND.cpp:771–781).  The engine does not give up and does not "
-      + "stay silent: it re-seeds (GibbsMethod.cpp:230–289) from a primal "
+      + "(NewtonND.cpp:897-908; the damped backtracking it never reaches is :932–1070).  The engine does not give up and does not "
+      + "stay silent: it re-seeds (GibbsMethod.cpp:230-289) from a primal "
       + "Newton on ln n_i started from equal amounts of every species (the "
       + "reduced equations of Gordon & McBride, NASA RP-1311, "
       + "GibbsMethod.cpp:413–537), whose matrix is weighted by the current "

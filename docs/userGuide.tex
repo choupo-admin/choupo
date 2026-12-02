@@ -1610,7 +1610,7 @@ The complete catalogue of steady-state unit operations --- what each
 \code{type}            & \textbf{What it does}    & \textbf{Key spec} \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Columns and staged separations (\S\ref{sec:columns})}} \\
-\code{distillationColumn} \textit{(alias \code{column})} & Rigorous MESH; models \code{WangHenke} / \code{simultaneous}; multi-feed, side draws, Murphree, hydraulics, reactive & \code{nStages}, \code{feedStage}, \code{refluxRatio} or \code{distillateRate}, \code{P} \\
+\code{distillationColumn} \textit{(alias \code{column})} & Column; models \code{WangHenke} / \code{simultaneous} (constant molal overflow) / \code{fullMESH} (rigorous MESH); multi-feed, side draws, Murphree, hydraulics, reactive & \code{nStages}, \code{feedStage}, \code{refluxRatio} or \code{distillateRate}, \code{P} \\
 \code{shortcutColumn} \textit{(alias \code{FUG})} & Fenske--Underwood--Gilliland design & keys, recoveries, \code{refluxFactor}, \code{P} \\
 \code{absorber} / \code{stripper} & Counter-current staged gas--liquid contact (Henry) & \code{stages} \\
 \code{extractor} \textit{(alias \code{extract})} & Counter-current staged LL extraction (Gibbs-split stages) & \code{stages} \\
@@ -2098,6 +2098,10 @@ input.  Heat duties follow a different rule --- see
 
 \subsubsection{The rigorous column}
 
+How to choose the model, pose the specifications, converge a hard column,
+carry two liquids and design an azeotropic column is the subject of
+\S\ref{sec:column-practice}; this subsection is the syntax.
+
 \code{distillationColumn} solves the full MESH stage equations with two
 selectable numerical strategies (the \code{model} slot):
 
@@ -2288,9 +2292,8 @@ exactly.
 
 \subsubsection{Real trays: Murphree efficiency}\label{sec:murphree}
 
-Add \code{murphreeEfficiency 0.70;} to \code{operation}
-(\code{WangHenke} only --- \code{simultaneous} refuses the keyword
-rather than silently returning ideal stages) and \code{nStages} stops
+Add \code{murphreeEfficiency 0.70;} to \code{operation} (any column model; under \code{simultaneous} and \code{fullMESH} it enters the MESH rows, Theory Guide Section \emph{Murphree efficiency in the MESH rows})
+and \code{nStages} stops
 counting ideal stages and starts counting \emph{real trays}:
 $y_j = E\,K_j x_j + (1-E)\,y_{j+1}$, folded into an effective $K$.
 $E$ is a \emph{declared} number --- O'Connell's correlation, a chart, or
@@ -3088,6 +3091,642 @@ the column's own feed) is an energy tear --- the flowsheet detects it,
 turns the recycle loop on, and converges the duty by successive
 substitution.  Tutorials: \file{heatlink01\_condenser\_to\_heater},
 \file{heatlink02\_condenser\_feed\_preheat}.
+
+% =====================================================================
+\section{Rigorous (MESH) distillation in practice}\label{sec:column-practice}
+
+\begin{whatyoulllearn}
+How to \emph{use} the rigorous column: which \code{model} to choose and what
+each one conserves, which pairs of specifications are well posed, what the
+column does by itself when the Newton stalls and what you can declare to help
+it, how to carry two liquids on a stage or in an overhead decanter, how to
+declare real trays, how to \emph{design} an azeotropic column before running
+it, and how to read a failure.  The equations are not repeated here: each
+subsection names the Theory Guide section that derives them (its title and
+its anchor, which is also what the F1 key opens).  Every line of output
+quoted in this section was printed by the case named beside it.
+\end{whatyoulllearn}
+
+The syntax of the unit (ports, feeds, side draws, reactive stages,
+hydraulics) is in \S\ref{sec:columns}.  This section is the practice.
+
+\subsection{Choosing the model}\label{sec:column-practice-model}
+
+The word after \code{model} in the unit block selects one of five solution
+methods.  A word the column does not know is refused with the accepted
+list; it never falls back to another method.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}
+                                 >{\raggedright\arraybackslash}X
+                                 >{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\toprule
+\code{model} & \textbf{What is solved, what is conserved} & \textbf{Use it for} \\
+\midrule
+\code{WangHenke} (default) &
+  Bubble-point sweep under constant molal overflow.  Component balances and
+  equilibrium on every stage; \emph{no} stage energy balance.  One feed, no
+  side draws.  The only model that reads \code{refluxTemperature}
+  (subcooled reflux). &
+  Ideal and wide-boiling mixtures; watching the method work pass by pass. \\
+\code{simultaneous} (aliases \code{MESH}, \code{NaphtaliSandholm}) &
+  Newton on all stages at once, still constant molal overflow: component
+  balances, equilibrium, $\sum y = 1$; \emph{no} stage energy balance.
+  Several feeds, side draws, reactive stages, a decanter, two-liquid stages,
+  the pseudo-transient march. &
+  Azeotropes and strongly non-ideal mixtures where only the stability
+  matters; the duty is a remainder of the overall balance (constant
+  molal overflow), not a rigorous one. \\
+\code{fullMESH} &
+  The same Newton with the total and the \emph{energy} balance of every
+  stage; the stage flows $V_j$, $L_j$ are unknowns and follow the latent
+  heats.  Started from the constant-molal solution.  Takes the second
+  specification pair (\S\ref{sec:column-practice-specs}). &
+  Unequal latent heats, heat of mixing, a reaction that changes the number
+  of moles, any duty you intend to quote. \\
+\code{totalReflux} &
+  A binary column at total reflux; the only model that reads
+  \code{efficiency \{ model AIChE|ChanFair|SyedaChuang; \}} and, with
+  \code{rateBased}, \code{packing \{ ... \}}. &
+  Tray efficiency and packing studies against total-reflux data. \\
+\code{rateBased} &
+  A binary packed bed at total reflux cut into segments in which vapour
+  and liquid are separate control volumes meeting at an interface; no
+  equilibrium between the phases leaving a segment is assumed. &
+  Packed-bed mass transfer; HETP as a result. \\
+\bottomrule
+\end{tabularx}
+
+\paragraph{The reboiler duty and ``by construction''.}  Every column
+computes \code{Q\_reboiler\_kW} as the remainder of its own first law
+(streams in and out, minus the condenser).  The energy balance over the
+column therefore closes whatever the stages did, and the run says so:
+\begin{lstlisting}
+[report] energyBalance: 1 closure(s) BY CONSTRUCTION -- not evidence
+         (0 verified by the unit's second route, 1 not verified)
+\end{lstlisting}
+The second route is the reboiler's own envelope on the solver's stage
+traffic, published as \code{Q\_reboiler\_ownEnvelope\_kW}.  Under
+\code{fullMESH} the two agree and the closure is reported \emph{verified}
+(\file{column27}: 1328.81 and 1328.81~kW).  Under the constant-molal models
+they need not: on \file{column22} (toluene from n-hexadecane, very
+different latent heats) the duty is 4266.9~kW and the envelope 3224.7~kW.
+That gap is not a defect to report; it is the size of the constant-molal
+approximation on that mixture, and it is the reason to switch to
+\code{fullMESH} before quoting a duty.
+
+Derivations: Theory Guide, \emph{Distillation column, Wang--Henke
+bubble-point} (\theorydest{ch:distillation}), \emph{Rigorous distillation by
+simultaneous MESH Newton} (\theorydest{ch:mesh}), \emph{Total reflux, and
+what closes the problem} (\theorydest{sec:total-reflux}), \emph{The
+rate-based packed segment} (\theorydest{sec:rateBasedSegment}).
+
+\subsection{Well-posed specifications}\label{sec:column-practice-specs}
+
+With the feeds, the pressure, \code{nStages} and the feed stages fixed, a
+column has two degrees of freedom.  The pairs that exist:
+
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item \code{refluxRatio} and \code{distillateRate}: every model.
+\item \code{refluxRatio} and \code{distillateRecovery \{ component <name>;
+      fraction <f>; \}}: the column searches the distillate rate that
+      recovers that fraction of the component (single feed;
+      \code{distillateRate} beside it is refused).
+\item \code{bottomsRate} and \code{boilupRatio}: \code{model fullMESH;}
+      with \code{condenser \{ type partial; \}} only.  Both keys of one
+      pair and none of the other; any other mixture of the four keys is
+      refused by name as over- or under-determined.
+\item \code{distillateRate} alone, with \code{condenser \{ type decanter;
+      ... \}}: the decanter fixes the reflux, so the reflux ratio is a
+      result (\S\ref{sec:column-practice-two-liquids}).
+\end{itemize}
+
+\code{nStages} counts equilibrium stages.  Under a total condenser (the
+default, announced when not declared) stage~1 is the top tray and the
+condenser is not a stage; under \code{condenser \{ type partial; \}} the
+condenser \emph{is} stage~1 and the distillate leaves as vapour.  The last
+stage is the reboiler.
+
+\paragraph{A purity is a result.}  None of these pairs declares a purity.
+A column whose reflux cannot reach the purity you hoped for converges with
+an impure distillate, as it should.  To hold a purity, wrap the column in a
+\code{designSpec} that manipulates \code{refluxRatio} or
+\code{distillateRate} (\S\ref{sec:outer}).
+
+\paragraph{Specifications that are legal and nearly singular.}  Two
+situations give a system that is well posed on paper and almost
+undetermined in practice.
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item \emph{The distillate rate equals the feed rate of a component (or of
+      the light group) and the split is sharp.}  Both products are then
+      almost pure, the trace component on each side has a mole fraction
+      near zero, and its balance has almost no sensitivity to its own
+      fraction.  The column usually still converges (\file{column22} is
+      exactly this: $D = 50$ of 100~kmol/h, a 50/50 feed, both products
+      printed as 1.00000), but a \code{designSpec} on a trace impurity
+      moves over many orders of magnitude for a small change of $D$.
+      Specify $D$ slightly off the component's feed rate, or specify the
+      split through \code{distillateRecovery}.
+\item \emph{A flow that goes to zero.}  A side draw that takes all the
+      liquid of a stage, or a distillate rate that leaves no bottoms.
+\end{itemize}
+When such a column fails, the diagnosis
+(\S\ref{sec:column-practice-diagnose}) is where the cause is named: an
+impossible overall balance is verdict~(A) and is refused before any
+iteration; a near-singular system is verdict~(C), which gives the condition
+number and translates the weakest direction into the column's words (the
+material balance of a named component on a named stage, with the remark
+``all but absent'' when the least-determined unknown is a mole fraction
+below $10^{-6}$).
+
+\subsection{Getting it to converge}\label{sec:column-practice-converge}
+
+A column that converges from its default start prints nothing of what
+follows.  When it does not, it climbs a ladder, and every rung is announced
+in the log and repeated as an advisory in the result.  No rung swaps in
+another model: the verdict is always the residual of the model you asked for.
+
+\begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
+\item \textbf{The default seed.}  The feed composition on every stage and a
+      straight line in temperature from $T_\mathrm{feed}-5$~K to
+      $T_\mathrm{feed}+15$~K.  Crude on purpose, and wrong for a cold feed,
+      a wide-boiling mixture or a high pressure.
+\item \textbf{Rung 1: the thermodynamic profile.}  The feed's bubble and
+      dew points, relative volatilities at the bubble point, a Fenske-like
+      split that honours the declared distillate rate, each stage at the
+      bubble point of its own liquid.  To start there directly, write
+      \code{seed thermodynamic;} in \code{operation} (accepted words:
+      \code{default}, \code{thermodynamic}; if the profile cannot be built
+      the run is refused by name).
+\item \textbf{Rung 2: the pseudo-transient march} (non-reactive
+      \code{simultaneous} columns).  Implicit relaxation steps toward the
+      steady state until the residual is small enough for the steady Newton
+      to finish.
+\item \textbf{Rung 3:} the same march to a hand-off $10^{4}$ times tighter,
+      for a column whose composition front must still travel many stages
+      (an entrainer inventory that settles slowly).
+\end{enumerate}
+If every rung fails, the result of the \emph{first} attempt is the one
+kept and diagnosed, and the run says a retry was tried.
+
+\paragraph{Your own profile: \code{stageProfile}.}  Every run writes the
+converged interior of each column, a \code{stageProfile} block, to the file
+\begin{lstlisting}
+converged/internalStates/<unit>
+\end{lstlisting}
+Copy that file to \file{0/internalStates/} at the same address and the
+next run starts from it; the log then reads
+\begin{lstlisting}
+[seed] interior read from 0/ (stageProfile)
+\end{lstlisting}
+This is the tool for a family of hard columns: converge an
+easy neighbor (a lower reflux, a looser split), declare its profile, then
+move the specification.  A declared profile always wins over
+\code{seed thermodynamic;} and over rung~1, and with a decanter it seeds
+the decanter too: the declared top stage's vapour is condensed at the
+decanter temperature and its two layers start the decanter's unknowns.  A
+declared profile that does not satisfy the balances is a seed, not an
+answer.
+
+\paragraph{The march on request: \code{pseudoTransient \{\}}.}  To make the
+march the first attempt, add the block to the column's entry in
+\file{system/solverDict}:
+\begin{lstlisting}[language=dict]
+distillationColumn
+{
+    pseudoTransient { }          // all nine keys defaulted
+}
+\end{lstlisting}
+The nine keys, with their defaults: \code{Co0}~1 (the first pseudo-time
+step), \code{maxCo}~$10^{6}$, \code{growthMax}~4, \code{serExponent}~1,
+\code{nOuterCorrectors}~3 (Newton iterations inside each step),
+\code{maxSteps}~500, \code{handOffTol}~0.1 (the residual at which the
+steady Newton takes over), \code{acceptRatio}~0.9, \code{maxRejected}~60.
+Any other key inside the block is refused by name.  The block is read by
+the non-reactive \code{simultaneous} column; a reactive column and
+\code{fullMESH} refuse it.  Run on \file{column22} with the empty block
+above, the log prints every key with ``default'' or ``declared'' and then
+\begin{lstlisting}
+[solver] column 'column22' (explicit pseudoTransient block):
+  pseudo-transient continuation, 70 step(s), 4 rejected, 210 inner
+  Newton iterations, |F| 1.430e+00 -> 8.694e-02 (hand-off to the
+  steady Newton at |F| <= 0.100000); the steady Newton then
+  CONVERGED in 32 iteration(s), |F| = 6.514e-10
+\end{lstlisting}
+Read it as: how long the march was (steps, rejections), where it started
+and where it handed off, and whether the steady Newton finished.  The
+answer is the steady Newton's; the march changes the path, never the
+solution.  On this column the thermodynamic profile is the cheaper cure
+(8 Newton iterations, \S\ref{sec:column-practice-examples}); the march
+earns its place where no good profile can be guessed.
+
+\paragraph{The fall-back.}  An aid that was asked for must not turn a
+converging column into a failing one.  If the march does not reach its
+hand-off, or the Newton after it stalls, the column announces ``falling
+back to the seed ladder'' and runs the ladder above from the plain seed.
+
+\paragraph{Step caps.}  \code{lineSearch armijo|none;}, \code{maxStepT} and
+\code{maxStepX} in the same \code{distillationColumn \{\}} block of
+\file{solverDict} bound the Newton step; declared values are announced.
+
+\paragraph{A column inside a \code{designSpec}.}  The outer Newton
+differentiates the converged column by finite differences with the step
+$h = \mathtt{fdStep}\cdot\max(|x|,1)$, \code{fdStep} $10^{-4}$ by default
+(\code{options \{ fdStep ...; \}} in the spec).  The step is therefore
+relative for a manipulated value above one and \emph{absolute} below it: a
+manipulated value much smaller than one is perturbed by a large fraction
+of itself.  If the outer loop fails while the column alone converges, look
+at the size of that step relative to the manipulated value before blaming
+the column's start.
+
+Derivations: Theory Guide, \emph{A starting profile from the package's own
+equilibrium, and the retry that uses it}
+(\theorydest{sec:column-thermo-seed}).
+
+Theory Guide, \emph{Pseudo-transient continuation: marching the column to
+its steady state} (\theorydest{sec:column-pseudo-transient}).
+
+\subsection{Two liquids: on a stage and in the decanter}\label{sec:column-practice-two-liquids}
+
+\paragraph{The test every column runs.}  After any one-liquid column
+converges, the liquid of every stage is tested with the tangent-plane
+distance of the liquid--liquid flash.  The profile gains a column
+\code{tpd} and the KPIs \code{tpdMin}, \code{tpdMinStage},
+\code{stagesUnstable}, \code{tpdTested}.  Three outcomes:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item a stage with $\mathrm{tm} < -10^{-3}$: the run is refused.  The
+      message names the stage, its $T$, $P$ and liquid, the second liquid
+      that lowers the Gibbs energy, the list of affected stages, and the
+      two remedies (below);
+\item $-10^{-3} \le \mathrm{tm} < 0$: an advisory (a stage at the edge of a
+      gap); the run stands;
+\item otherwise nothing changes.  \code{tpdTested} $= 0$ means the test
+      could not be run (a reactive-equilibrium package, a liquid with no
+      activity model, the packed models) and is announced.
+\end{itemize}
+The test judges the \emph{activity model}.  A pair fitted to vapour--liquid
+data alone can predict a gap that does not exist; before changing the
+column, check the pair against liquid--liquid data.
+
+\paragraph{Remedy 1: \code{liquidPhases two;}.}  In \code{operation}, for
+\code{model simultaneous;} and \code{model fullMESH;}.  The column solves
+its one-liquid profile, tests it, and carries every flagged stage as two
+liquids at equal activity with a lever fraction $\beta$.  What the
+refusals mean:
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}
+                                 >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{The run says} & \textbf{What to do} \\
+\midrule
+\code{liquidPhases two;} is built for \code{model simultaneous;} and
+\code{model fullMESH;} &
+  The column runs another model.  Change the model. \\
+is not combined with a reacting column &
+  Reactive stages or a reactive-equilibrium package: split stages are not
+  built there. \\
+\code{bottomsRate} / \code{boilupRatio} is not combined with split stages &
+  Use \code{refluxRatio} with \code{distillateRate}, or the decanter. \\
+stage \ldots{} splits, and it is the reboiler or the stage above it &
+  Only stages 1 to $N-2$ may split.  The specification puts the reboiler
+  inside the gap: move \code{distillateRate} so that the bottoms leave it. \\
+the condensate of a total condenser is unstable as one liquid &
+  A total condenser would return two liquids as one.  Declare
+  \code{condenser \{ type partial; \}} or the decanter. \\
+every stage liquid is stable as ONE liquid &
+  Not a refusal: no stage needed splitting and the published numbers are
+  those of the one-liquid column. \\
+\bottomrule
+\end{tabularx}
+
+A column with split stages prints one line per split stage ($T$, $\beta$,
+both liquids) and a logic line (the largest iso-activity and lever-rule
+residuals), and publishes the KPIs \code{stagesTwoLiquids},
+\code{splitBetaMin}, \code{splitBetaMax}, \code{splitIsoActivityMax},
+\code{splitLeverMax}, and \code{demixingHeat\_kW} under the constant-molal
+model (under \code{fullMESH} the demixing heat is inside the stage energy
+rows).  In a binary heteroazeotropic column every split stage sits on the
+three-phase line: all share one temperature and one pair of liquids, and
+only $\beta$ changes from stage to stage.
+
+\paragraph{Remedy 2: the decanter.}  A heteroazeotropic overhead condenses
+into two liquids; the plant returns one layer and takes the other.
+\begin{lstlisting}[language=dict]
+operation
+{
+    nStages        10;
+    feedStage      5;
+    distillateRate 28 kmol/h;          // the only rate specification
+    P              1.01325 bar;
+    condenser
+    {
+        type    decanter;
+        T       313.15 K;              // the condensate is cooled to it
+        reflux  organic;               // or aqueous
+    }
+}
+\end{lstlisting}
+The \emph{whole} named layer returns as reflux and the whole other layer is
+the distillate.  The reflux ratio is the lever rule of the two layers, a
+\emph{result}: \code{refluxRatio} beside a decanter is refused, and so is a
+share of each layer (\code{reflux ( fOrg fAq )}), which would leave a
+two-liquid distillate.  The thermodynamic package must declare two named
+liquid phases and a vapour (\code{formulation gammaGamma}); the aqueous
+layer is the one richer in the component named \code{water}.  The decanter
+is solved inside the column's Newton, for \code{simultaneous} and
+\code{fullMESH}.  Its other refusals: a missing \code{T} or \code{reflux};
+and ``no heterogeneous start exists'' (neither the three-phase flash of the
+feed nor the feed itself is two liquids at the decanter temperature, so
+there is nothing to decant: use \code{type total} or lower \code{T}).
+\code{liquidPhases two;} may be declared beside a decanter.
+
+Derivations: Theory Guide, \emph{When a stage liquid would split}
+(\theorydest{sec:column-liquid-stability}), \emph{Two liquids on a stage}
+(\theorydest{sec:column-two-liquid-stages}), \emph{The overhead decanter}
+(\theorydest{sec:column-decanter}).
+
+\subsection{Real trays: efficiency}\label{sec:column-practice-efficiency}
+
+\code{murphreeEfficiency <E>;} in \code{operation} declares one Murphree
+vapour efficiency for every tray.  It is read by \code{WangHenke},
+\code{simultaneous} and \code{fullMESH}.  Under the two Newton models it
+enters the stage rows as
+$y_j = y_{j+1} + E_{MV}\,(K_j x_j - y_{j+1})$
+from the reboiler upward; the reboiler and a partial condenser stay
+equilibrium devices.  \code{nStages} then counts \emph{real trays} plus the
+reboiler.  Three things to know:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item The liquid leaving a real tray is still at its bubble point; it is
+      the vapour that is not at its dew point.
+\item The vapour of a tray now depends on every stage below it, so the
+      Newton uses a dense finite-difference Jacobian and says so.  Expect
+      a slower solve on tall columns.
+\item On a stage with two liquids the equilibrium vapour $y^{*}$ is the
+      one in equilibrium with \emph{both} liquids (equal activities make
+      it the same whichever is named); the run prints this convention
+      when it applies.
+\end{itemize}
+The number is \emph{declared}: the engine does not invent it.  An
+efficiency \emph{computed} from tray geometry
+(\code{efficiency \{ model AIChE|ChanFair|SyedaChuang; \}}) is read by
+\code{model totalReflux;} only, on a binary at total reflux; on any other
+model the block is refused, so that a declared correlation is never
+silently replaced by ideal stages.  The working route is therefore: compute
+the efficiency at total reflux on the tray you intend to buy, then declare
+that number on the rigorous column.  Derivation: Theory Guide,
+\emph{Murphree efficiency in the MESH rows} (\theorydest{sec:murphree-mesh})
+and \emph{Point efficiency, Murphree efficiency and entrainment}
+(\theorydest{sec:tray-efficiency}).
+
+\subsection{Designing an azeotropic or heterogeneous column}\label{sec:column-practice-design}
+
+\begin{keyidea}
+``Does not converge'' may mean ``the specification is infeasible''.  A
+rigorous column solves the specification it is given; it does not tell you
+that no column could meet it.  For an azeotropic system, establish
+feasibility \emph{before} the first run.
+\end{keyidea}
+
+\paragraph{Step 1: the map.}  Draw the residue-curve map of the ternary at
+the column pressure (EduTool \code{residue-curves}; Theory Guide,
+\emph{Residue curve maps}, \theorydest{ch:residue-curves}).  Locate the
+azeotropes, classify them, and draw the boundaries.  A simple column's
+distillate and bottoms lie, approximately, in the region of its feed and on
+a straight line through it.  The bottoms can only be a point that residue
+curves of that region run toward.  If the product you want as bottoms is in
+another region, no reflux and no number of stages will produce it from that
+feed.
+
+\paragraph{Step 2: how the boundary is crossed.}  Three devices exist, and
+each is one of the examples of \S\ref{sec:column-practice-examples}: a heavy
+solvent that changes the volatilities (\file{column23}); a second pressure
+at which the azeotrope has moved (\file{column24}); a liquid--liquid split,
+which is not bound by the distillation boundary, in a decanter
+(\file{column26}).
+
+\paragraph{Step 3: the balances of a decanter column.}  A generic case: a
+feed of alcohol and water, an entrainer E that forms a heterogeneous
+ternary azeotrope, the organic layer refluxed whole, dry alcohol wanted as
+bottoms.  Three balances fix the specifications before any Newton runs.
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item \emph{The distillate is the aqueous layer and it carries the feed
+      water}: $D\,x^{\mathrm{aq}}_{w} \approx F z_w$.  A larger
+      \code{distillateRate} sends alcohol out with the water; a smaller one
+      leaves water in the product.  $D$ is not a free choice.
+\item \emph{The reflux follows from the boil-up}: with $V_\mathrm{top}$ the
+      overhead vapour, the organic fraction of the condensate is
+      $w = 1 - D/V_\mathrm{top}$ and $R = w/(1-w)$.  Only at the smallest
+      vapour rate is the overhead the azeotrope itself; a working column
+      runs well above it, with an organic reflux several times the feed.
+\item \emph{The entrainer make-up equals its losses},
+      $D\,x^{\mathrm{aq}}_{E} + B\,x_{B,E}$.  More than that leaves in the
+      product; less empties the column of entrainer and the stripping
+      section falls back onto the binary azeotrope.  The make-up is an
+      inventory control, not a free feed.
+\end{itemize}
+Water leaves the alcohol only on stages where the entrainer is present, so
+the entrainer front must reach the lower stages and the feed enters a few
+stages below the top.  A specification that violates any of these (the
+minimum vapour rate with a dry product, a distillate rate that does not
+match the feed water) has \emph{no solution}, and the symptom is exactly
+that of a hard column: every rung of the ladder fails from every start.
+Change the specification, not the solver settings.
+
+\paragraph{Step 4: the pair set at the decanter temperature.}  Parameters
+fitted to tie lines at one temperature can show a spurious third liquid at
+another, where a two-liquid decanter has no unique answer and the Newton
+jumps between two splits.  Examine the liquid--liquid diagram of your pair
+set \emph{at the decanter temperature} before the column, and decant warm
+(a few kelvin under the head temperature) if the cold diagram is suspect.
+
+\paragraph{Step 5: start it.}  Converge a neighboring feasible column,
+declare its \code{stageProfile}, and move toward the design.  A default
+start that stalls on the entrainer front is marched by rung~3, announced.
+
+\begin{pitfall}
+No ethanol-dehydration case with an entrainer is shipped: on the public
+pair records the decanter's heterogeneous start is refused by name, and
+those records have not been examined at a decanter temperature.  The
+shipped witness of the decanter is the binary \file{column26}.
+\end{pitfall}
+
+\subsection{Diagnosing a failure from what the run prints}\label{sec:column-practice-diagnose}
+
+Read in this order.
+\begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
+\item \textbf{Was it refused before solving?}  An impossible overall
+      balance is stated with its numbers.  With
+      \code{distillateRate 120 kmol/h} on the 100~kmol/h feed of
+      \file{column22}:
+\begin{lstlisting}
+ERROR: column 'column22': (A) the specification is physically
+  infeasible: the distillate rate (120 kmol/h) is not less than the
+  total feed (100 kmol/h), so by the overall balance nothing is left
+  for the bottoms.  Lower `distillateRate`, or raise the feed.
+\end{lstlisting}
+\item \textbf{Which rungs ran?}  Each \code{[solver] column '...'} line
+      names the rung, the residual the previous attempt stopped at, and
+      the outcome.  A column that stalls from the default seed and
+      converges from the thermodynamic profile had a bad start and nothing
+      else.  A column that stalls from every rung has a specification or a
+      data problem.
+\item \textbf{The \code{[diagnosis]} block} of a column that failed gives
+      one of four verdicts or an honest ``could not tell'': (A) infeasible
+      specification; (B) thermodynamic data missing or a stage that could
+      not be priced (the first refused property is quoted); (C) an
+      ill-conditioned or singular system, with the condition number, the
+      weakest equations and the least-determined unknowns named by stage
+      and component; (D) an implementation fault (a non-finite residual, an
+      equation with no unknown), which is the engine's and not your case's.
+      Wang--Henke has no Jacobian and can report (A) or ``could not tell''
+      only.
+\item \textbf{Two-liquid columns} add \code{[two liquids]} lines: the split
+      set and each stage's tm, the Newton's verdict on the padded system,
+      any ``set update, round \ldots'' (a stage pinned at $\beta = 0$ or 1,
+      or a missed unstable stage, re-tested and re-seeded), and, on a
+      failure, ``largest residual rows at the best iterate'', which names
+      the five worst rows.
+\item \textbf{Extrapolation notices} (a vapour pressure outside its
+      \code{Trange}) are notes, not causes: they appear under converged
+      columns too.
+\end{enumerate}
+A diagnosis is a reading, not a proof.  Derivation and limits: Theory
+Guide, \emph{When the column does not converge: which of four things it is}
+(\theorydest{sec:column-diagnosis}).
+
+\subsection{Worked examples}\label{sec:column-practice-examples}
+
+All under \file{tutorials/steady/distillation/}.  Run each with
+\code{runCase} and compare with the lines quoted.
+
+\paragraph{\file{column22\_wide\_boiling\_retry}: a start that decides.}
+\emph{Question:} why does a simple two-component column fail from the
+default seed?  \emph{Dict:} \code{model simultaneous;}, 20 stages, feed on
+10, \code{refluxRatio 3.0;}, \code{distillateRate 50.0 kmol/h;}, a cold
+feed (300~K) of toluene and n-hexadecane.  \emph{The run prints:}
+\begin{lstlisting}
+[seed] thermodynamic profile at P = 101325 Pa: feed bubble point
+  409.963 K, dew point 530.980552 K; relative volatilities up to
+  273.319 at the bubble point; Fenske-like split for D/F = 0.5;
+  stage T 383.773 K (top) -> 559.653 K (bottom)
+[solver] column 'column22' (simultaneous): the MESH from the default
+  seed did NOT converge; it was re-solved from the thermodynamic
+  profile (the same equations, never another model) -- CONVERGED in
+  8 Newton iterations (the default seed stopped at |F| = 5.303e-02)
+\end{lstlisting}
+\emph{Look at:} the default ramp ran from 295 to 315~K while the column
+runs from 384 to 560~K; the duty (4266.9~kW) against its own envelope
+(3224.7~kW), the constant-molal gap of \S\ref{sec:column-practice-model}.
+Add \code{seed thermodynamic;} and the column starts from the profile.
+
+\paragraph{\file{column23\_extractive\_ethanol\_water\_glycol}: a solvent.}
+\emph{Question:} how does a heavy solvent take a distillate past the
+ethanol/water azeotrope?  \emph{Dict:} two \code{simultaneous} columns in a
+recycle.  The extractive column has two feeds, the solvent on stage~3 and
+the mixture on stage~28 (\code{feeds ( ... );}), 40 stages,
+\code{refluxRatio 1.5;}, \code{distillateRate 84.5 kmol/h;}; the recovery
+column has 20 stages and \code{distillateRate 16 kmol/h;}; the glycol
+returns through a declared tear.  \emph{The run prints:} both columns
+re-solved from the thermodynamic profile (7 and 6 Newton iterations),
+``Recycle converged in 3 Wegstein iteration(s)'', the extractive distillate
+\code{x\_D(ethanol) = 0.99865}, the recovery bottoms
+\code{x\_B(ethyleneGlycol) = 1.00000}, mass closure 100.000~\%.
+\emph{Look at:} the two distillate rates sum to the fresh feed plus the
+make-up ($84.5 + 16 = 100 + 0.5$).  That sum \emph{is} the glycol balance:
+with any other pair the solvent inventory has no steady state and the tear
+never converges, which is an ill-posed loop and not a slow one.  Both
+columns are constant-molal, so both closures are ``not verified'' (the
+extractive column's duty 2876.7~kW against an envelope of 3903.8~kW).  The
+case header states what the regressed glycol pairs do and do not support.
+
+\paragraph{\file{column24\_pressure\_swing\_acetone\_methanol}: two pressures.}
+\emph{Question:} how do two columns at 1 and 10~atm separate a mixture
+whose azeotrope moves with pressure?  \emph{Dict:} two \code{fullMESH}
+columns (52 and 62 stages, \code{refluxRatio 2.84;} and \code{3.11;},
+\code{distillateRate 84.94} and \code{34.89 kmol/h}), a pump, a cooler and a
+valve between them, the high-pressure distillate recycled.  \emph{The run
+prints:} the low-pressure column re-solved from the thermodynamic profile
+in 6 iterations; ``Recycle converged in 8 Wegstein iteration(s)''; the
+low-pressure column \code{x\_D(acetone) = 0.75617},
+\code{x\_B(methanol) = 0.99997}; the high-pressure column
+\code{x\_D(acetone) = 0.40787}, \code{x\_B(methanol) = 0.00103} (acetone
+0.99897); ``2 verified by the unit's second route''.  \emph{Look at:} each
+column's distillate sits near its own pressure's azeotrope and each bottoms
+is a pure component: each column crosses the other's azeotrope.  The duties
+equal their envelopes (2876.71 and 1467.51~kW) because the stage energy
+balances are solved.  The vapour is ideal at 10~bar; the case header says
+what that costs.
+
+\paragraph{\file{column29\_refused\_two\_liquids}: the refusal.}
+\emph{Question:} what happens when a one-liquid column converges on a
+liquid that cannot exist?  \emph{Dict:} water and 1-butanol,
+\code{model simultaneous;}, 15 stages, no \code{liquidPhases}.  \emph{The
+run prints} (and stops with a non-zero exit):
+\begin{lstlisting}
+distillationColumn 'column25': stage 7 liquid (T = 367.42 K,
+  P = 1.0132 bar, x = water 0.8194, nButanol 0.1806) is unstable as
+  ONE liquid: a second liquid of composition y = (water 0.9831,
+  nButanol 0.0169) lowers the Gibbs energy, tm = -0.024482 ...
+  on the 12 affected stage(s) (stages 1 2 3 4 5 6 7 8 9 10 11 12)
+\end{lstlisting}
+followed by the two remedies.  \emph{Look at:} the column \emph{had}
+converged and its balances closed.  Nothing but this test shows the error.
+
+\paragraph{\file{column29b\_two\_liquid\_stages}: the same column, two liquids.}
+\emph{Dict:} two lines added, \code{liquidPhases two;} and
+\code{condenser \{ type partial; \}} (the top stage splits, and a total
+condenser would return its two-liquid condensate as one).  \emph{The run
+prints:}
+\begin{lstlisting}
+[two liquids] Newton on the padded system: CONVERGED in 3
+  iterations, |F| = 6.241e-10
+  stage 1: T = 367.747 K, beta (liquid II) = 0.513461,
+    liquid I (water 0.980275, nButanol 0.019725),
+    liquid II (water 0.651260, nButanol 0.348740)
+  ...
+  stage 12: T = 367.747 K, beta (liquid II) = 0.918122, ...
+[two liquids] logic: iso-activity max 3.38e-10, lever rule max
+  0.00e+00
+\end{lstlisting}
+\emph{Look at:} twelve stages at one temperature with the same two
+liquids, only $\beta$ changing (0.513 on stages 1 to 7, 0.880 on 8 to 11,
+0.918 on stage~12): the three-phase line of a binary.  KPIs
+\code{stagesTwoLiquids} 12, \code{stagesUnstable} 0, \code{tpdMin} 0: every
+published liquid is now stable.
+
+\paragraph{\file{column26\_butanol\_water\_decanter}: the decanter.}
+\emph{Question:} what reflux does a decanter give?  \emph{Dict:} the block
+of \S\ref{sec:column-practice-two-liquids}.  \emph{The run prints:}
+\begin{lstlisting}
+[decanter] T = 313.15 K,  P = 1.0132 bar,  condensate 64.0144 kmol/h
+  organic  fraction 0.562598  x = (water 0.528274, nButanol 0.471726)
+  aqueous  fraction 0.437402  x = (water 0.982562, nButanol 0.017438)
+  reflux   the whole organic layer, 36.0144 kmol/h returned; the
+           whole other layer is the distillate, 28.0000 kmol/h
+  reflux ratio R = 1.28622858  (a RESULT of the decanter, not a
+           specification)
+  LL closure max|ln(gamma x)_I - ln(gamma x)_II| = 1.110e-15
+\end{lstlisting}
+\emph{Look at:} $R = 0.562598/0.437402 = 1.2862$, the lever rule; the
+distillate is the aqueous layer itself (water 0.9826), which a total
+condenser returning one liquid could not deliver; the bottoms are
+\code{x\_B(nButanol) = 0.96544}.
+
+\paragraph{\file{column27\_murphree\_fullMESH}: real trays.}
+\emph{Question:} what do fourteen real trays do that fourteen ideal ones
+do not?  \emph{Dict:} \code{model fullMESH;}, \code{nStages 15;},
+\code{murphreeEfficiency 0.70;}, \code{refluxRatio 2.0;},
+\code{distillateRate 50.0 kmol/h;} (benzene/toluene).  \emph{The run
+prints:}
+\begin{lstlisting}
+[column] Murphree vapour efficiency E_MV = 0.7 in the MESH rows:
+  y_j = y_{j+1} + E_MV (K_j x_j - y_{j+1}) on stages 1 to 14 (REAL
+  trays, counted from the top); the reboiler (stage 15) is an
+  equilibrium device.  The vapour of a tray depends on every stage
+  below it, so the Newton used the dense finite-difference Jacobian
+\end{lstlisting}
+and \code{x\_D(benzene) = 0.94593}.  \emph{Look at:} the case header gives
+0.9776 for the same column on ideal stages (\file{column06\_fullMESH}); the
+energy closure is ``verified'' (duty and envelope both 1328.81~kW).
 
 % =====================================================================
 \section{Reports}\label{sec:reports}
@@ -5081,7 +5720,8 @@ NaN/inf for exactly this reason.
 \subsection*{Wang--Henke column oscillates or crosses an azeotrope}
 
 The bubble-point method is not stable on strongly non-ideal systems.
-Select \code{model simultaneous;} on the column --- the whole-block
+Select \code{model simultaneous;} on the column (still constant molal
+overflow; \code{model fullMESH;} when stage energy balances matter) --- the whole-block
 Newton converges quadratically and refuses to invent a
 ``past-the-azeotrope'' answer (\S\ref{sec:columns}).
 

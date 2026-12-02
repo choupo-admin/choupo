@@ -82,6 +82,12 @@ when it and this file disagree, the philosophy wins.
    file:line, one Fable designer reads across the code and writes the
    design, an independent reviewer (not shown the design's conclusion)
    challenges it, and only then short Sonnet slices build it.
+4g. **Aristotle's rule of precision** (Vítor, 2026-12-01; *Nicomachean
+   Ethics* I.3: seek in each thing the precision its nature admits, no more).
+   A number is judged against its OWN uncertainty: a fitted parameter by its
+   sigma, a residual on its balance's scale, a work counter not at all.  A
+   difference far inside that uncertainty is not a defect, not a re-record,
+   not a regenerated record.  Bit-equality is for identities and closures.
 5. Do not change a permanent rule as a reflex to criticism.
 6. Before calling a task done, verify it; say what was validated and what
    is pending.

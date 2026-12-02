@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ij  -2107;   // +/- 89 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ji  4730;   // +/- 400 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ij  -2069;   // +/- 90 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ji  4520;   // +/- 380 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ij  -2096;   // +/- 89 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ji  4670;   // +/- 390 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ij  -2142;   // +/- 88 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nNDimethylacetamide.A_ji  4940;   // +/- 420 (1 sigma, from the fit)
     }
 
     evidence

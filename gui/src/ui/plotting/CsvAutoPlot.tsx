@@ -73,6 +73,7 @@ import {
 } from "../../state/displayUnits.js";
 import { detectCategoricalCsv, hasSiColumns, type CategoricalCsv } from "./csvShape.js";
 
+import { ink } from "../../theme/inks";
 interface ParsedCsv {
   header: string[];
   rows: number[][];
@@ -1223,10 +1224,10 @@ function buildPlot(mode: TxyMode,
     // if the data supplies both.
     for (const ov of overlays) {
       const bub = convT(matchOverlay(ov, comp, "x", "T"));
-      if (bub) data.push(overlayTrace(bub, "#ff5252", "circle",
+      if (bub) data.push(overlayTrace(bub, ink("experimental"), "circle",
                                        `exp bubble · ${ov.name}`));
       const dew = convT(matchOverlay(ov, comp, "y", "T"));
-      if (dew) data.push(overlayTrace(dew, "#ff5252", "circle-open",
+      if (dew) data.push(overlayTrace(dew, ink("experimental"), "circle-open",
                                        `exp dew · ${ov.name}`));
     }
     return {
@@ -1250,7 +1251,7 @@ function buildPlot(mode: TxyMode,
     const data: object[] = [bubbleTrace];
     for (const ov of overlays) {
       const m = convT(matchOverlay(ov, comp, "x", "T"));
-      if (m) data.push(overlayTrace(m, "#ff5252", "circle"));
+      if (m) data.push(overlayTrace(m, ink("experimental"), "circle"));
     }
     return {
       data,
@@ -1273,7 +1274,7 @@ function buildPlot(mode: TxyMode,
     const data: object[] = [dewTrace];
     for (const ov of overlays) {
       const m = convT(matchOverlay(ov, comp, "y", "T"));
-      if (m) data.push(overlayTrace(m, "#ff5252", "circle-open"));
+      if (m) data.push(overlayTrace(m, ink("experimental"), "circle-open"));
     }
     return {
       data,
@@ -1322,7 +1323,7 @@ function buildPlot(mode: TxyMode,
   }
   for (const ov of overlays) {
     const m = matchOverlay(ov, comp, "x", "y");
-    if (m) data.push(overlayTrace(m, "#ff5252", "circle"));
+    if (m) data.push(overlayTrace(m, ink("experimental"), "circle"));
   }
   return {
     data,
@@ -1906,7 +1907,7 @@ function buildMultiTxyPlot(
     // student can judge which model passes through the points in the McCabe view.
     for (const ov of overlays) {
       const m = matchOverlay(ov, comp, "x", "y");
-      if (m) data.push(overlayTrace(m, "#ff5252", "circle", `exp · ${ov.name}`) as object);
+      if (m) data.push(overlayTrace(m, ink("experimental"), "circle", `exp · ${ov.name}`) as object);
     }
     return {
       data,
@@ -1942,13 +1943,13 @@ function buildMultiTxyPlot(
   for (const ov of overlays) {
     if (mode === "T-x" || mode === "T-x-y") {
       const b = matchOverlay(ov, comp, "x", "T");
-      if (b) data.push(overlayTrace(b, "#ff5252", "circle", `exp · ${ov.name}`) as object);
+      if (b) data.push(overlayTrace(b, ink("experimental"), "circle", `exp · ${ov.name}`) as object);
     }
     if (mode === "T-y" || mode === "T-x-y") {
       const d = matchOverlay(ov, comp, "y", "T");
       // Filled when dew is the only series (T-y); open ONLY in T-x-y, where it
       // must be told apart from the filled bubble points.
-      if (d) data.push(overlayTrace(d, "#ff5252", mode === "T-x-y" ? "circle-open" : "circle",
+      if (d) data.push(overlayTrace(d, ink("experimental"), mode === "T-x-y" ? "circle-open" : "circle",
                                     mode === "T-x-y" ? `exp dew · ${ov.name}` : `exp · ${ov.name}`) as object);
     }
   }

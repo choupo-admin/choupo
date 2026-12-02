@@ -180,8 +180,62 @@ along the direction that sets H^E; add measured excess enthalpies to the same fi
 `bin/choupo-thermoml extract-he <article> --block N [--tmin K --tmax K]`), and
 `residual { kind T_bubble+HE; components ( A B ); weighting uncertainty;
 excessEnthalpy { sigma 20; origin "..."; } }` (sigma in J/mol, REQUIRED, with its origin).
+Liquid-liquid evidence is extracted the same way: `bin/choupo-thermoml extract-lle <article> --into <dir>` writes
+`binaryLLE.binodal` (T, x_A phase1, x_A phase2) and `ternaryLLE.tieLines` (one file per ternary system in the article).
 Use `objective { method leastSquares; }`.  Fit-only evidence.  Witness:
 `data/curation/pairs/ethanol-water` (the NRTL record carries `fitParameters(T_bubble+HE)`).
+
+**A pair that fixes a TERNARY two-liquid region — `kind T_bubble+ternaryLLE`.**
+Binary VLE/LLE fits of the three pairs of a ternary can predict a far too small
+(or a spurious third-liquid) region.  Fit ONE pair to measured ternary tie lines:
+`{ dataset "constant/archiveExtracts/<A>-<B>-<C>-TERN-<article>.dat"; role fit; }` (`property
+ternaryLLE.tieLines;`, columns `T`, `x_<c>_phase1`, `x_<c>_phase2` for the three components,
+provenance with DOI, table, page, sha256) with the bubble set of the fitted pair, and
+`residual { kind T_bubble+ternaryLLE; components ( A B ); weighting uncertainty;
+ternaryLLE { components ( A B C ); sigma 0.05; origin "..."; } }` (sigma in ln-activity units,
+REQUIRED).  Rows are iso-activity differences at the measured compositions from the FULL package
+(the other two pairs held).  Fit-only.  Witness `tutorials/props/curation/curate15_synthetic_ternary_lle`.
+
+**Several pairs fitted TOGETHER — `kind composite`.**  When bubble temperatures of two binaries and ternary
+tie lines must constrain the same package, list every free parameter under `parameters` (the pairs they
+belong to are free, the rest are held) and declare the evidence as blocks, each with its own pair, dataset
+and sigma with its origin:
+`residual { kind composite; blocks ( { kind T_bubble; pair ( A B ); dataset "..."; sigma 0.2; origin "..."; }
+{ kind T_bubble; pair ( A C ); dataset "..."; sigma 0.2; origin "..."; }
+{ kind ternaryLLE; dataset "..."; ternaryLLE { components ( A B C ); sigma 0.05; origin "..."; } } ); }`.
+Block kinds: `T_bubble` (sigma in K; `P` when the dataset has no pressure), `LLE` (`liquidLiquid {}`), `HE`
+(`excessEnthalpy {}`), `ternaryLLE`.  No op-level `evidence`/`dataset` beside the blocks; fit only; least
+squares only.  The run prints per-block rows/AAD/max and per-pair parameters with the correlation matrix.
+Witness `tutorials/props/curation/curate16_synthetic_composite_fit`.
+A composite fit SHOWS ITSELF (Theory Guide sec:fit-shows-itself): per block it publishes the measured points beside
+the model and the fitted curve (`bubble<b>` + `bubbleCurve<b>`, `binodal<b>` + `binodalCurve<b>`, `tieLines<b>` with
+the partition ratio D + `tieMeasured<b>` / `tieModel<b>`), every scaled residual (`residuals`) and `blocks`; the
+default views draw them, no `views` needed.  `judgeOnly true;` is read on EVERY block kind.  Op-level
+`acceptance { maxAAD 0.1 percent; maxLLE 0.005; maxLnD 0.15; origin "..."; }` (also `maxHE`, `maxLnA`) gives the
+verdict per block and overall: `validated`/`notValidated` (a judged block carries a band), `fitConsistent`/
+`notFitConsistent` (fitted blocks only), `noCriterion`.  `output { proposal auto; }` writes the freed pairs with the
+verdict.  A start that splits no tie line of a fitted `LLE` block is SCANNED for and announced (sec:fit-lle-start):
+write the honest start, never a guessed one.
+THE STUDENT JUDGES (Vitor 2026-12-01): show the figures and the deviations and ask whether the fit is good enough
+for what the model will be used for; the verdict says whether a declared band was met, never "good model".  A
+properties case is a NOTEBOOK: several fits, scans and tests in ONE `operations ( ... )` list over one copy of
+`constant/experiments/` (example `tutorials/props/compare/`), never one case per fit.  `maxLLE` is a mole fraction
+(mean absolute deviation of tie-line compositions); `maxAAD 0.005 absolute` is not grammar.  If the run says
+`NOT DETERMINED: no row of the objective moves with <pair>.<key>`, a freed parameter is read by no FITTED block:
+hold it, or add a fitted block for its pair.
+
+**Ternary tie lines held by the engine's own flash — block `kind tieLine` (composite only).**  The `ternaryLLE`
+rows are iso-activity at the measured compositions and do not say where the model's own tie line lies; with
+ternary terms free they diverge.  A `tieLine` block flashes each measured midpoint (phaseSet LL) and holds six
+rows per tie line: four layer compositions, ln D of the `distributed` component, and the tangent-plane distance
+of the flashed liquids (zero when stable):
+`{ kind tieLine; dataset "..."; tieLine { components ( A B C ); distributed A; sigmaX 0.02; sigmaLnD 0.08;
+sigmaStability 0.001; origin "..."; } }` (all three scales REQUIRED, same `ternaryLLE.tieLines` datasets, case needs
+two `liquidPhases`).  `judgeOnly true;` on a tieLine block reports its rows with the fitted parameters and keeps
+them out of the objective (not-fitted evidence in the same run).  The stability row tests the flashed liquids
+only: map the fitted package for a third liquid before using it.  Theory Guide sec:fit-tieline-residual.
+Witness `tutorials/props/curation/curate17_synthetic_tieline_fit`; real system
+`data/curation/pairs/ethanol-water-benzene-tieline` (a proposal, promoted nowhere).
 
 **A partially miscible pair — `kind T_bubble+LLE` (since 2026-11-05).**
 Bubble temperatures alone leave the miscibility gap free (a pair can be

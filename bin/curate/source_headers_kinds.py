@@ -162,7 +162,7 @@ EXCLUSIONS = [
                  "*.webmanifest", "*.manifest", "bin/curate/helmholtz/*.txt",
                  "bin/curate/svehla1962/*.txt", "bin/curate/fixtures/*",
                  "bin/curate/carried_kinds/*", "bin/curate/*.expected",
-                 "gui/tests/fixtures/*.csv"]),
+                 "gui/tests/fixtures/*.csv", "site/fonts/*.woff2"]),
     _e("not-a-code-kind-prose",
        "prose documentation (README, notes) inside a code root: not a code "
        "kind; the root NOTICE covers it",

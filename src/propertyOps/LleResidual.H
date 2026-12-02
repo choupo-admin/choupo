@@ -86,6 +86,7 @@ Description
 #include "core/Types.H"
 
 #include <cstdio>
+#include <functional>
 #include <iosfwd>
 #include <map>
 #include <memory>
@@ -101,6 +102,8 @@ namespace lle {
 constexpr const char* kindMixed   = "T_bubble+LLE";
 constexpr const char* kindHE      = "T_bubble+HE";
 constexpr const char* propertyHE  = "binaryHE.excessEnthalpy";
+constexpr const char* kindTern    = "T_bubble+ternaryLLE";
+constexpr const char* propertyTern = "ternaryLLE.tieLines";
 constexpr const char* propertyLLE = "binaryLLE.binodal";
 constexpr scalar      penalty     = 1.0e3;      // the bubble-T rows' sentinel
 
@@ -115,6 +118,14 @@ struct Tie { scalar T = 0.0; scalar xLo = 0.0; scalar xHi = 0.0; };
 //  mole fraction of the FIRST named component, H^E [J/mol of mixture].
 struct HeRow { scalar T = 0.0; scalar x = 0.0; scalar hE = 0.0; };
 
+//  One measured TERNARY tie line (kind T_bubble+ternaryLLE): T [K] and the
+//  mole fractions of the three named components in each liquid, in the
+//  order of Rows::ternNames.  Three rows per tie line, the iso-activity
+//  residuals  ln(gamma_i^I x_i^I) - ln(gamma_i^II x_i^II),  i = 1..3,
+//  from the FULL package (every pair of it; only the fitted pair's parameters
+//  move), dimensionless, over the declared sigma (in ln-activity units).
+struct TernTie { scalar T = 0.0; scalar xI[3] = {0, 0, 0}; scalar xII[3] = {0, 0, 0}; };
+
 struct Rows
 {
     std::size_t      first = 0;
@@ -125,8 +136,13 @@ struct Rows
     //  (H^E_model - H^E)/sigmaHE, sigmaHE in J/mol, declared with its origin.
     std::vector<HeRow> he;
     scalar           sigmaHE = 1.0;
-    std::size_t size() const { return 2 * ties.size() + he.size(); }
-    bool active() const { return !ties.empty() || !he.empty(); }
+    //  Ternary tie-line rows sit AFTER the H^E rows, three per tie line.
+    std::vector<TernTie>     tern;
+    std::vector<std::string> ternNames;   // the three components, as the dataset names them
+    scalar           sigmaTern = 1.0;     // ln-activity units, declared with its origin
+    std::size_t size() const { return 2 * ties.size() + he.size() + 3 * tern.size(); }
+    std::size_t ternFirst() const { return first + 2 * ties.size() + he.size(); }
+    bool active() const { return !ties.empty() || !he.empty() || !tern.empty(); }
     std::size_t heFirst() const { return first + 2 * ties.size(); }
     bool isRow(std::size_t k) const { return k >= first && k < first + size(); }
 };
@@ -151,6 +167,7 @@ inline std::string fmt8(scalar v)
 
 bool isMixed(const std::string& kind);   // T_bubble+LLE or T_bubble+HE: evidence routed by `property`
 bool isHE(const std::string& kind);
+bool isTern(const std::string& kind);
 bool inRows(const Rows& r, std::size_t k);
 
 //  Evidence routing: a dataset is liquid-liquid when its header says
@@ -169,6 +186,71 @@ scalar readSigmaHE(const DictPtr& resDict);
 void   loadHE(Rows& r, const std::vector<EvidenceDataset>& sets,
               const std::string& comp1, const std::string& label);
 void   refuseHEValidation(const EvidencePartition& part);
+
+//  The ternary tie-line datasets (`property ternaryLLE.tieLines;`; columns T
+//  and x_<comp>_phase1 / x_<comp>_phase2 for each of the three components of
+//  `residual.ternaryLLE.components`), the declared sigma
+//  (`residual { ternaryLLE { components ( a b c ); sigma <ln a>; origin
+//  "..."; } }`, REQUIRED, no default) and the loader.  FIT evidence only: a
+//  validation-role ternary dataset is refused by name.  A zero mole fraction
+//  is refused (ln 0): drop the tie line or the trace component.
+std::vector<EvidenceDataset> ternSets(const std::vector<EvidenceDataset>& all);
+scalar readSigmaTern(const DictPtr& resDict);
+std::vector<std::string> readTernComponents(const DictPtr& resDict);
+void   loadTern(Rows& r, const std::vector<EvidenceDataset>& sets,
+                const std::vector<std::string>& comps, const std::string& label);
+void   refuseTernValidation(const EvidencePartition& part);
+//  The three ln-activities ln(gamma_i x_i) of one liquid of a tie line, from the
+//  FULL package (components found by name in the BUILT package).
+void   ternLnActivity(const ThermoPackage& thermo, const Rows& r, scalar T,
+                      const scalar* x3, scalar* lnA3);
+
+//  THE FLASHED TIE LINE (block kind `tieLine` of a composite fit; DEV.md 4c
+//  C564).  The iso-activity rows above are evaluated AT the measured
+//  compositions: they are zero when the model's tie line passes through the
+//  data and say nothing about where the model's OWN tie line lies when it
+//  does not; with ternary terms free that objective ran to a set whose
+//  flashed layers were far from the data and whose two-liquid region held an
+//  unstable third liquid.  This block asks the question the user of the
+//  parameters asks: the engine's own liquid-liquid flash
+//  (IsothermalFlash::solveCore, phaseSet LL) of the tie line's MIDPOINT, at
+//  the measured T, and its rows are, per tie line (tieLineRowsPer of them):
+//      4  x_i^model - x_i^measured   in each layer for the two components
+//                                    that are NOT that layer's largest
+//                                    measured one (the third is minus their
+//                                    sum, not a datum of its own), / sigmaX
+//      1  ln D_model - ln D_measured  D = x_d^phase2 / x_d^phase1 of the
+//                                    `distributed` component,     / sigmaLnD
+//      1  max(0, -tm_min)             Michelsen's tangent-plane distance of
+//                                    the two FLASHED liquids, with the binary
+//                                    midpoints and the centroid as extra
+//                                    starts: zero when both are stable, the
+//                                    depth of the deeper well when a third
+//                                    liquid lies below their tangent plane,
+//                                                                / sigmaStability
+//  The flashed liquids are an unordered pair: they are matched to the
+//  measured phases by the smaller total |dx|.  A midpoint the model does not
+//  split gives the five data rows the penalty (never a made-up number) and
+//  the stability row zero.  Declared, never defaulted:
+//      tieLine { components ( a b c ); distributed a; sigmaX <mole fraction>;
+//                sigmaLnD <->; sigmaStability <->; origin "..."; }
+constexpr std::size_t tieLineRowsPer = 6;
+struct TieLineSpec
+{
+    std::vector<std::string> comps;      // the three components, dataset order
+    std::size_t distributed = 0;         // index into comps
+    scalar sigmaX = 1.0, sigmaLnD = 1.0, sigmaStability = 1.0;
+    std::string origin;
+};
+TieLineSpec readTieLineSpec(const DictPtr& blockDict);
+//  One tie line through the engine.  `unw` (6): the physical rows (dx, dx,
+//  dx, dx, d ln D, max(0, -tm_min)); `xI`, `xII` (3 each): the flashed
+//  layers matched to phase 1 / phase 2; `tmMin`: the smaller tangent-plane
+//  distance of the two.  Returns false when the midpoint does not split
+//  (the five data rows of `unw` are then the penalty).
+bool tieLineFlash(const ThermoPackage& thermo, const TieLineSpec& spec,
+                  const TernTie& tie, scalar* unw, scalar* xI, scalar* xII,
+                  scalar& tmMin);
 
 //  The declared sigma (REQUIRED, with its origin) and the mode's refusals.
 //  `relative` (C280, objective.scale.binodal): the weight is `sigmaRelative`, a
@@ -207,6 +289,26 @@ Binodal solveTie(const ThermoPackage& thermo, scalar T, scalar xLo, scalar xHi,
 //  ones it does not.  `residuals` = the first residual vector.
 void requireSplitAtStart(const Rows& r, const sVector& residuals);
 
+//  THE ENGINE FINDS ITS OWN START THAT SPLITS (C581, dialectic E9).  A fit of
+//  a partially miscible pair cannot start from ideal mixing (all zero): no
+//  liquid splits there, the penalty is flat and the search has no gradient.
+//  When EVERY measured tie line is one liquid at the declared start, the
+//  free interaction-energy parameters named by `which` (keys a_*, b_*, A_*;
+//  an alpha is never scanned) are scanned on a grid inside their bounds
+//  (b: at most +/-3000 K, a: +/-10, A: +/-25000 J/mol), and the start that
+//  splits the most tie lines, then with the smallest sum of squares over
+//  them, replaces the declared one.  ANNOUNCED on `os`: a numerical aid,
+//  never a datum -- the fitted values are the result, and they are judged
+//  by the data.  Returns true when `v` was replaced; refuses (the message of
+//  requireSplitAtStart) when no grid point splits or nothing can be scanned.
+//  `residualsAt(v)` gives the residual vector `residuals` is, at parameters v.
+bool startThatSplits(const Rows& r, const sVector& residuals,
+                     const std::vector<std::string>& paths,
+                     const std::vector<std::size_t>& which,
+                     const sVector& lo, const sVector& hi, sVector& v,
+                     const std::function<sVector(const sVector&)>& residualsAt,
+                     std::ostream& os, std::size_t* tried = nullptr);
+
 //  One liquid of the tie lines (C280): the mean and the largest error, absolute
 //  (mole fraction) and relative (to the measured mole fraction).  A measured
 //  value <= 0 has no relative error; it is left out of the relative figures and
@@ -220,6 +322,8 @@ struct Branch
 };
 struct Stats
 {
+    std::size_t ternN = 0;          // ternary tie lines
+    scalar      ternAad = 0.0, ternMax = 0.0;   // |ln a^I - ln a^II| (unweighted)
     std::size_t heN = 0;            // H^E rows (J/mol)
     scalar      heAad = 0.0, heMax = 0.0, heMaxRel = 0.0;
     std::size_t ties = 0;
@@ -233,6 +337,14 @@ Stats statsOf(const Rows& r, const sVector& unweighted);
 
 //  The H^E line of a Stats (nothing when it has no H^E rows).
 void printHE(std::ostream& os, const Stats& s, const std::string& label);
+
+//  The ternary line of a Stats (nothing when it has no ternary tie lines).
+void printTern(std::ostream& os, const Stats& s, const std::string& label);
+
+//  The PUBLISHED table of the ternary tie lines: one row per tie line and
+//  component, the two ln-activities the model gives at the measured
+//  compositions (equal at equilibrium).
+PublishedTable fitPointsTableTern(const ThermoPackage& thermo, const Rows& r);
 
 //  The per-liquid table of a Stats (fit or held-out), one block of lines.
 void printBranches(std::ostream& os, const Stats& s, const std::string& label);

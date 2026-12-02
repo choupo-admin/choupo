@@ -426,6 +426,16 @@ through the WASM adapter.
   (plotly-basic has no `scatterternary`) and draws either a scalar surface or a
   phase map + tie-lines.
 
+- **Walk-through fixes (C-explorer review).** The compound browser flags
+  components with no UNIFAC groups (`ComponentMeta.hasUnifac`); a gas+water set
+  links to the psychrometric tool (`?workspace=methods&tool=psychro&carrier=..`),
+  whose state-point inputs feed the op's optional `state { T; RH; }` block (the
+  readout is engine-computed; an older WASM bundle shows a placeholder);
+  the record panel closes on entering the surfaces; the measured-data lens has
+  a "Compare with measured data" button on T-x-y, P-x-y, y-x and gamma;
+  synthetic datasets start unchecked in the evidence lens; Help has "Open a
+  case or tutorial" (new tab).
+
 Engine side (the ops it drives) → `docs/developerGuide.tex` §"Property
 operations"; the theory of the diagrams → `docs/theoryGuide.tex` §"Ternary phase
 diagrams".
@@ -493,3 +503,61 @@ the case DECLARED log (a `views` axis with `scale log;`) gets no button.  Only t
 `type` (and a declared window, converted to decades) changes; no trace is altered.  Not
 covered: figures with a heatmap, contour or ternary trace on the axis, category axes, and
 the hand-drawn SVG figures (the electrolyte-models tool).
+
+## 10. The decanter of a column: a docked child node (C572)
+
+`condenser { type decanter; }` is declared inside the column, and the canvas draws it
+as its own node above the column top (`ui/DecanterNode.tsx`, id `duty:<unit>:decanter`, the
+stub id family of `case/stubDocking.ts`, so it follows the column when dragged).  Wires
+(`case/toGraph.ts`): overhead vapour column -> decanter (phase vapour), the returned layer
+decanter -> column (liquid), the drawn layer decanter -> its destination (a material stream,
+coloured by the solver's phase of that stream like any other wire), and the
+cold-utility stub docks on the decanter.  `case/decanterView.ts` reads only KPIs the column
+publishes (`decanterT_K`, `decanterCondensate/Reflux/Draw_kmol_h`, `decanterXorg_/Xaq_/Xreflux_/
+Xdraw_/Y1_<component>`; DistillationColumn.cpp); an unpublished key is never filled in.
+Selecting the node shows `ui/DecanterDetails.tsx`.  The column profile plot gets the decanter
+as stage 0 (`withDecanterStage`, liquid 2 dashed).  Two liquids in ONE stream have one
+classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` (L+L) and
+`threePhase` (V+L+L), read only from a stream's published `organicLiquid`; there is no kind for
+"the second liquid alone" (a single layer is a liquid).
+
+**Parts in physical order (C589 S3).**  A decanter column is drawn in the order of the plant:
+top vapour -> CONDENSER part (`ui/ColumnPartNode.tsx`, id `duty:<unit>:condPart`; the cold utility
+enters here) -> condensate -> DECANTER -> organic layer back to the column, aqueous layer out;
+the REBOILER part (`duty:<unit>:reboilerPart`) hangs below the base with its hot utility, and
+carries no stream because the engine publishes none at the bottom yet.  The nodes and wires are
+the dict's (the layout is fixed before a run); their CONTENT is the engine's `columnParts`
+(`RunResult.columnParts`, parsed in `WasmAdapter.ts`, read only by `case/columnPartsView.ts`):
+condenser zones listed as consecutive exchangers when several `condenser` parts are published, and
+each internal wire (`overhead`, `condensate`, `reflux`) coloured by the phase of ITS published
+stream through `classifyPhase` (the condensate is `twoLiquid` when it carries `organicLiquid`).
+A result without `columnParts` draws the same structure with toGraph's default phases and the KPI
+reading of `decanterView.ts`.  Columns without a decanter are drawn as before.
+
+## 11. Theme (C579, reverted 12-01)
+
+**The palette is fixed: Original Choupo, in the app and on the site.  Only the mode (Light / Dark / System) is selectable.**  Vítor's decision (12-01): the six-palette Appearance section and the custom accent were removed because one recognisable look is worth more than a choice nobody asked for; the top bar keeps the quick `ThemeModeToggle` (`ui/ThemeModeToggle.tsx`, cycles Light, Dark, System) and the "Phase palette" (Default / Colour-blind-safe, the `colorScheme` display pref) sits in the Colours menu.  The site is light with its fixed dark bands: `site/themeHead.html` (the one stamped snippet) sets `data-palette="original-choupo" data-mode="light"` and the browser-chrome colour from the generated `--theme-color`; no selector, no `choupo-theme` access.
+
+Colour data keeps ONE home: `gui/src/theme/tokens.json` (the palettes table stays, so a palette can return without rework) and `bin/curate/gen_theme.py`, which generates `mantine.generated.ts`, `tokens.generated.ts`, `tokens.generated.css` (plus site, TeX and manifest values); `check_theme_fresh` fails when stale and `theme_contrast.py` holds every pair to its WCAG bar.  Never edit a generated file.
+
+State (`gui/src/theme/themeState.ts`): localStorage key `choupo-theme` = `{v:1, mode}`; an old stored palette or accent is ignored, never an error; the legacy `choupo-color-scheme` is read once for the mode.  Applied as `data-palette` and `data-mode` on `<html>`; the Mantine theme comes from `buildAppTheme(state)` (also used by the CSV pop-out).  `forceColorScheme` is never used.  No flash: the inline script in `gui/index.html` reads the key and sets the attributes before the module loads; keep it in step with `themeState.ts`.
+
+## 12. Save to case: one value, one writer (C590)
+
+A pending what-if (`scratchEdits`, applied at Run) can be SAVED to the case
+folder, never by the GUI.  Chain: `ui/PropertyPanel.tsx` `SaveToCase` (shown
+only when `bridgeUp()` and the tab is a `local:` case) -> `case/saveValue.ts`
+(`saveTarget`: the what-if path to the engine's `<file>:<path>`) ->
+`cases/workspace.ts saveValueToCase` -> bridge `POST /api/case/set-value`
+(`bridge/setValue.mjs`: refuses a bundled tutorial, dry run returns the diff,
+the real call writes then runs `bin/choupo-lint` and restores on failure) ->
+`bin/choupo-set` = `choupoProps --set-value` = `dictedit::setCaseValue`
+(`src/core/DictSetValue.{H,cpp}`), which replaces the token of one existing
+scalar and proves, with `canonical::dump`, that nothing else moved.  Path and
+value travel, never dict text.  Refusals and scope: `docs/ai/gui-credo.md`.
+Gate: `bin/curate/check_set_value.py`.  Website: unchanged (a what-if only).
+
+A stream what-if on T or P patches the one token of the authored `0/` text
+(`case/streamStatePatch.ts`); it used to re-render the file from (F, T, P,
+composition) and dropped a declared `phase` / `vaporFraction` (fixed, pinned
+in `tests/scratch.test.ts`).

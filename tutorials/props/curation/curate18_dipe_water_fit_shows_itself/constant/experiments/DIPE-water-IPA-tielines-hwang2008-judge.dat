@@ -1,0 +1,27 @@
+// tie lines 2,4,6,8 of the article: JUDGED ONLY
+// DIPE + water + isopropanol tie lines at 298.15 K, atmospheric pressure.
+// Hwang, Park & Choi (2008). Fluid Phase Equilib. 269, 1-5. doi:10.1016/j.fluid.2008.04.010.
+// Transcribed from the NIST ThermoML record of the article (same file as the binodal).
+// phase1 = ether-rich, phase2 = water-rich; water by difference (1 - DIPE - IPA): the record gives DIPE and IPA.
+property     ternaryLLE.tieLines;
+system       ( diisopropylEther water isopropanol );
+provenance
+{
+    source   measured;
+    citation "Hwang, Park & Choi (2008). Fluid Phase Equilib. 269, 1-5";
+    doi      "10.1016/j.fluid.2008.04.010";
+    sha256   "6e9fdc6f3854867ab9855fb6587e4388151867792b9c563c82ed45d26fc8ed51";
+}
+columns
+(
+    { name T; unit K; }
+    { name x_diisopropylEther_phase1; unit -; } { name x_water_phase1; unit -; } { name x_isopropanol_phase1; unit -; }
+    { name x_diisopropylEther_phase2; unit -; } { name x_water_phase2; unit -; } { name x_isopropanol_phase2; unit -; }
+);
+data
+(
+    298.15  0.7948 0.0791 0.1261   0.0020 0.9876 0.0104
+    298.15  0.5924 0.1573 0.2503   0.0025 0.9738 0.0237
+    298.15  0.2447 0.3862 0.3691   0.0043 0.9080 0.0877
+    298.15  0.0635 0.6825 0.2540   0.0273 0.7985 0.1742
+);

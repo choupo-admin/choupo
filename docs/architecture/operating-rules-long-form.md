@@ -1222,3 +1222,17 @@ capabilities narrative, tutorials index, GUI internals + WASM quirks moved
 to `docs/engine-capabilities.md`, `docs/tutorials-catalogue.md`,
 `docs/gui-internals.md`.  Per-version history →
 [`CHANGELOG.md`](../../CHANGELOG.md).*
+
+4g. ARISTOTLE'S RULE OF PRECISION (Vítor, 2026-12-01).  The defect: the
+    release sweep of 2612 saw an exact Antoine slope move Psat by ~1e-5 below
+    the window; check_regressed_pairs compared each binary-pair record with
+    its evidence digit by digit, and 91 records were regenerated and 270
+    curation goldens re-recorded although the drift was a thousand times
+    smaller than the parameters' own 1-sigma (dossiers carry A_ij 0 +/- 8e5).
+    Vítor: "Por causa de uma parte em cem mil?! ... Vê o que disse
+    Aristóteles sobre a precisão!" -- Nicomachean Ethics I.3, 1094b: it is
+    the mark of an educated mind to seek precision in each class of things
+    only so far as the nature of the subject admits.  Rule: judge a number
+    against its own uncertainty (sigma for a fitted parameter, the balance
+    scale for a residual); never pin a work counter; bit-equality only for
+    identities and closures.

@@ -1,0 +1,39 @@
+/*---------------------------------------------------------------------------*\
+  column26_butanol_water_decanter -- wet 1-butanol dried in ONE column whose
+  overhead is the water + 1-butanol HETEROAZEOTROPE, split in a decanter
+  (C538 B4).  The classic arrangement: the butanol-rich layer is refluxed,
+  the water-rich layer leaves; dry butanol is the bottoms.
+
+  `condenser { type decanter; T 313.15 K; reflux organic; }` cools the
+  condensate to 313.15 K at the column-top pressure and splits it with the
+  flash's own liquid-liquid kernel (one home).  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column26;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        10;
+            feedStage      5;
+            
+            distillateRate 28 kmol/h;
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       313.15 K;
+                reflux  organic;     // the whole butanol layer returns; R is a result
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

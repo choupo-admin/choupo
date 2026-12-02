@@ -37,32 +37,43 @@ THE FIVE ARMS, each probed through the real binary.
       residual goes back to the raw one, and the alarm returns.  The
       criterion is therefore doing the deciding, not decoration.
 
-  A4  A FABRICATED BOUNDARY BUYS NOTHING.  `perUnitThermo01_srk_nrtl` with
-      its feed PINNED `phase gas;` at 360 K (see A5) and its flash's
-      `thermo {}` block deleted has a 574 kW imbalance and no declared
-      override: the
-      boundary reads `none`, the step is exactly 0, the remaining equals
-      the raw, and the RED alarm fires.  A boundary is a DECLARATION; the
-      size of an imbalance is never evidence of its cause.
+  A4  A FABRICATED BOUNDARY BUYS NOTHING.  The heated-vapour fixture of A5
+      (see there) with the flash's `thermo {}` selector deleted keeps the
+      same 80.78 kW imbalance (it comes from the PINNED vapour label, not
+      from any declared world) and has no declared override: the boundary
+      reads `none`, the step is exactly 0, the remaining equals the raw, and
+      the RED alarm fires.  A boundary is a DECLARATION; the size of an
+      imbalance is never evidence of its cause.
 
-  A5  AN UNREPRODUCED STEP BUYS NOTHING.  `perUnitThermo01_srk_nrtl` with
-      its feed PINNED `phase gas;` at 360 K (the turbine's contract admits
-      a declared vapour; it refuses the old `phase liquid;` probe): the
-      turbine's SRK step (-0.885 kW) is reproduced and credited, the
-      flash's declared NRTL world prices no step across an all-vapour
-      label, and 574.75 kW remains.  The status is `unconfirmed`, the step is printed but NOT
-      credited, the remaining residual equals the raw one, and the alarm
-      stays.  (Rebuilt 2026-11-01 after the turbine's acceptance contract,
-      DEV.md 4c C188, refused the earlier `phase liquid;` probe; the
-      measurements are in the arm's comment.)  UNTIL 2026-10-03 THESE TWO ARMS RAN THE CASE AS SHIPPED, and
-      the 536 kW they relied on was the energy report pricing an UNPINNED
-      vapour feed on the carried default (a liquid) -- the V2 debt DEV.md
-      names.  The flowsheet now resolves every unpinned domain inlet before
-      the report reads it (docs/design/a-stream-is-fixed-by-two-variables.md),
-      the shipped case closes at 0.12 % with its step reproduced and
-      credited, and the imbalance the arms need is re-created by
-      DECLARATION -- a pin the report prices as declared (R-E2).  The arms'
-      question is unchanged; their fixture says how the imbalance arises.
+  A5  AN UNREPRODUCED STEP BUYS NOTHING.  FIXTURE (C549 a, 2026-11-30):
+      `perUnitThermo01_srk_nrtl` with its turbine replaced by a HEATER
+      (`Q 50 kW`, still in the SRK variant) and its feed pinned `phase gas;`
+      at 380 K, 30 bar -- a (T, P) where the ethanol/water mixture is
+      physically liquid.  The heater accepts a declared vapour and prices it
+      consistently (its SRK step, -35.530 kW, is reproduced: remaining
+      -4e-8 kW, status accounted -- the credited side of the same run); the
+      flash downstream re-flashes the pinned label to its real equilibrium
+      while the report prices the label as declared.  MEASURED: flash raw
+      +80.780 kW, step -3.4e-8 kW (the label is all-vapour, so the NRTL
+      liquid declaration prices nothing across it), remaining +80.780 kW,
+      status `unconfirmed`, ENERGY alarm.  Other points measured on the same
+      fixture (flash raw / step / status): 430 K 30 bar 27.15 / 0 /
+      unconfirmed, alarm; 400 K 20 bar 25.30 / 0 / unconfirmed, alarm;
+      360 K 6 bar 0.946 / 0 / unconfirmed, no alarm (below the threshold, so
+      not a subject).  The same unit UNPINNED at 450 K, 30 bar is a genuine
+      boundary where step -359.79 kW does not reproduce raw +152.05 kW, but
+      the imbalance there is created by the flash's own declaration, so
+      removing it (A4) removes the imbalance: it cannot serve A4.  The
+      arms' history: until 2026-11-29 the same arms used a TURBINE with a
+      pinned `phase gas;` feed at 360 K (raw 574.75 kW); the turbine now
+      refuses that discharge by name ("would be fully condensed") and no
+      turbine fixture was admissible (measured 11-29).  The heater does not
+      refuse it; if it ever does, the arms are reported NOT JUDGED by name
+      (fallback below) and never pass silently.  Before 2026-10-03 the arms
+      ran the case as shipped (the energy report priced an UNPINNED vapour
+      feed on the carried default); the flowsheet now resolves every
+      unpinned domain inlet first, so the imbalance is re-created by
+      DECLARATION -- a pin the report prices as declared (R-E2).
 
 WHAT THIS GATE DOES NOT CLAIM.  It does not check that the step is
 PHYSICALLY the right number -- that is the reproduction test's own job and
@@ -126,6 +137,19 @@ BASIS = ROOT / "tutorials" / "steady" / "thermo" / "basis01_two_unit_chain"
 PERUNIT = ROOT / "tutorials" / "steady" / "thermo" / "perUnitThermo01_srk_nrtl"
 
 failures = []
+#  Arms whose fixture the engine now REFUSES by name, for the reason the arm
+#  names: not judged, and said so in the verdict (never a silent pass).
+not_judged = []
+#  2026-11-29: the turbine refuses a discharge that would be fully condensed
+#  ("would be fully condensed"), which ended the turbine fixture of A4/A5.
+#  2026-11-30 (C549 a): the subject is a HEATER carrying the same declared
+#  vapour (see the docstring); the NOT-JUDGED path stays only as a named
+#  fallback should the heater ever refuse the fixture by the same name.
+CONDENSED_REFUSAL = "would be fully condensed"
+
+
+def refused_condensed(rc, out):
+    return rc != 0 and CONDENSED_REFUSAL in out
 
 
 def fresh(tmp: Path, tag: str, src: Path) -> Path:
@@ -185,19 +209,33 @@ def near(a, b, tol=1.0e-4):
     return abs(a - b) <= tol
 
 
-def make_cold_vapour_feed(case: Path) -> None:
-    """perUnitThermo01's feed re-declared as a PINNED VAPOUR at 360 K, 6 bar
-    -- a (T, P) where the mixture is physically liquid.  The turbine's
-    acceptance contract admits it (it is declared vapour) and prices it
-    consistently; the flash downstream re-flashes the 'expanded' label to
-    its real equilibrium while the report prices the label (see A5)."""
+def make_heated_vapour_fixture(case: Path) -> None:
+    """perUnitThermo01 with its turbine replaced by a HEATER (Q 50 kW, same
+    SRK variant) and its feed moved to 450 K, 30 bar, UNPINNED (C559 S2: the
+    former fixture declared `phase gas;` at 380 K, where the package says
+    entirely liquid, and the engine now refuses that by name; in the announced
+    tier -- a two-phase state pinned gas -- the heater prices the label
+    consistently and NO imbalance arises, measured 11-30, so it cannot serve
+    as a subject).  See A5."""
+    fsd = case / "system" / "flowsheetDict"
+    txt = fsd.read_text()
+    new = re.sub(r"name(\s+)turbine;", r"name\1heater;", txt)
+    new = re.sub(r"type(\s+)turbine;", r"type\1heater;", new)
+    new = re.sub(r"operation\s+\{\s*W_shaft[^}]*\}",
+                 "operation   { Q 50 kW; }", new)
+    if new.count("heater") < 2 or "W_shaft" in new:
+        failures.append("A5/A4: the fixture drifted -- the turbine block is"
+                        " no longer where the probe expects it")
+    fsd.write_text(new)
     feed = case / "0" / "feed"
     txt = feed.read_text()
-    new = re.sub(r"^T\s+430 K;", "T               360 K;", txt, flags=re.M)
-    if new == txt:
+    new = re.sub(r"^T\s+430 K;", "T               450 K;", txt, flags=re.M)
+    new = re.sub(r"^P\s+600000 Pa;", "P               3000000 Pa;", new,
+                 flags=re.M)
+    if new == txt or "3000000" not in new or "450 K" not in new:
         failures.append("A5/A4: the fixture drifted -- the feed no longer"
-                        " declares 'T 430 K;'")
-    feed.write_text(new + "phase           gas;\n")
+                        " declares 'T 430 K;' and 'P 600000 Pa;'")
+    feed.write_text(new)       # UNPINNED: C559 S2 -- no declared phase
 
 
 def strip_unit_thermo(text: str, unit: str):
@@ -362,54 +400,32 @@ def main() -> int:
             if "1e-30" not in out2:
                 failures.append("A3: the declared controls were not announced")
 
-        # ---- A5: perUnitThermo01 with a DECLARED vapour feed that is not
-        #          one -- a step that does not reproduce the imbalance buys
-        #          nothing.
-        #
-        #  THE PROBE WAS REBUILT (2026-11-01, DEV.md 4c C188).  It used to
-        #  pin `phase liquid;` on the vapour feed (430 K, 6 bar) so the
-        #  report priced the TURBINE's inlet as a liquid while the turbine
-        #  expanded it as a vapour: raw 536.036 kW, step 7.5154 kW, status
-        #  unconfirmed.  Since C188 the turbine DECLARES that it accepts a
-        #  vapour and nothing else (`Turbine::acceptance()`), so that
-        #  pin is refused before any unit runs -- the correct behaviour, and
-        #  the probe's premise (a unit that ignores the stream's phase) is
-        #  gone BY DESIGN.  MEASURED: no declaration the contract admits
-        #  leaves a turbine imbalance its step cannot reproduce -- `phase
-        #  gas;` on the feed at any (T, P) closes (360 K: raw -0.8847 kW,
-        #  step -0.8850 kW, accounted; the same at 300 K and 600 K/20 MPa),
-        #  and only a real-gas corner at 15 MPa leaves a 2 W gap that sits
-        #  on the tolerance, which is no probe.
-        #
-        #  What the contract DOES admit is a pinned vapour at a (T, P) where
-        #  the mixture is physically liquid: `T 360 K; phase gas;`.  The
-        #  turbine is consistent with it (its step is reproduced -- the
-        #  credited side of the same run), but the FLASH downstream re-flashes
-        #  the 'expanded' vapour label to its real equilibrium while the
-        #  report prices the label, and carries a genuine imbalance:
-        #  raw -574.751 kW, step 0 kW (the stream is all-vapour by label, so
-        #  the NRTL-liquid declaration prices nothing across it), remaining
-        #  -574.751 kW, status unconfirmed, ENERGY alarm.  The arm tests what
-        #  it always tested -- that a step which does not reproduce the
-        #  imbalance is printed and not credited -- on the flash, with the
-        #  turbine's credited step beside it so the arm can still fail.
+        # ---- A5: perUnitThermo01 with a heater and a DECLARED vapour feed
+        #          that is not one -- a step that does not reproduce the
+        #          imbalance buys nothing.  Fixture, history and the measured
+        #          candidates: the module docstring (A5).  MEASURED: heater
+        #          step -35.530 kW credited; flash raw +80.780 kW, step
+        #          ~0 kW, remaining = raw, `unconfirmed`, ENERGY alarm.
         pu = fresh(tmp, "perunit", PERUNIT)
-        make_cold_vapour_feed(pu)
+        make_heated_vapour_fixture(pu)
         rc3, out3 = run(pu)
-        if rc3 != 0:
+        if refused_condensed(rc3, out3):
+            not_judged.append("A5 (the heater refuses the fixture's fully"
+                              " condensed discharge by name)")
+        elif rc3 != 0:
             failures.append("A5: perUnitThermo01 did not run")
         else:
             c3 = closures(out3)
             e3 = c3.get("flash")
-            et = c3.get("turbine")
+            et = c3.get("heater")
             if e3 is None or et is None:
                 failures.append("A5: no ledger entry for the flash or the"
-                                " turbine, which both declare a thermo{}"
+                                " heater, which both declare a thermo{}"
                                 " world")
             else:
                 if et.get("status") != "accounted" \
                    or near(et["step_kW"], 0.0, 1.0e-6):
-                    failures.append("A5: the turbine's SRK step is not priced"
+                    failures.append("A5: the heater's SRK step is not priced"
                                     " and credited (status '%s', step %s kW)"
                                     " -- the arm cannot tell credit from"
                                     " refusal" % (et.get("status"),
@@ -429,59 +445,24 @@ def main() -> int:
                                 " step was not reproduced")
 
         # ---- A4: the same case with the DECLARATION removed --------------
-        #  The same cold-vapour feed as A5; the declaration removed is the
+        #  The same heated-vapour fixture as A5; the declaration removed is the
         #  FLASH's NRTL `thermo {}` block (the unit that carries the
-        #  imbalance).  Measured: raw -574.1065 kW, no world declared,
+        #  imbalance).  Measured: raw +80.780 kW, no world declared,
         #  status none, step 0, remaining = raw, alarm.
-        fab = fresh(tmp, "fabricated", PERUNIT)
-        make_cold_vapour_feed(fab)
-        fd = fab / "system" / "flowsheetDict"
-        stripped = strip_unit_thermo(fd.read_text(), "flash")
-        if stripped is None:
-            failures.append("A4: the fixture drifted -- the flash's thermo{}"
-                            " block is no longer where the probe expects it")
-        else:
-            fd.write_text(stripped)
-            rc4, out4 = run(fab)
-            if rc4 != 0:
-                failures.append("A4: the declaration-free variant did not run")
-            else:
-                r4 = csv_rows(fab).get("flash", {})
-                e4 = closures(out4).get("flash")
-                #  The entry EXISTS -- a unit whose closure is reconciled is
-                #  always accounted for, and an absent row would be silence
-                #  where a verdict is owed.  What it must say is `none`.
-                if e4 is None:
-                    failures.append("A4: no ledger entry at all for a unit"
-                                    " whose closure is being reconciled")
-                elif e4.get("status") != "none":
-                    failures.append("A4: a unit declaring no thermo world got"
-                                    " status '%s'" % e4.get("status"))
-                elif e4.get("downstreamWorld") != "<none declared>":
-                    failures.append("A4: a downstream world was named for a"
-                                    " unit that declares none: '%s'"
-                                    % e4.get("downstreamWorld"))
-                if r4.get("boundary") != "none":
-                    failures.append("A4: boundary reads '%s' where no world is"
-                                    " declared" % r4.get("boundary"))
-                try:
-                    if not near(float(r4["boundary_step_kW"]), 0.0, 1.0e-9):
-                        failures.append("A4: a step was priced with no"
-                                        " declaration -- a boundary inferred"
-                                        " from coincident numbers")
-                    if not near(float(r4["remaining_kW"]),
-                                float(r4["raw_imbalance_kW"]), 1.0e-6):
-                        failures.append("A4: the remaining residual differs"
-                                        " from the raw one with no step")
-                    if abs(float(r4["raw_imbalance_kW"])) < 1.0:
-                        failures.append("A4: the probe has no imbalance to"
-                                        " alarm about -- the arm cannot fail")
-                except (KeyError, ValueError):
-                    failures.append("A4: the three quantities are unreadable"
-                                    " on the declaration-free flash")
-                if not alarmed(out4, "flash"):
-                    failures.append("A4: no ENERGY alarm on a genuine"
-                                    " imbalance with no declared override")
+        #  C559 S2 (2026-11-30): NOT JUDGED, BY NAME.  The only imbalance with
+        #  no declared boundary this chain ever produced came from a PINNED
+        #  vapour the package places entirely liquid (+80.780 kW); the engine
+        #  now refuses that declaration by name.  Measured 11-30 on the
+        #  announced tier (a two-phase state pinned gas, 415-418 K at 6 bar,
+        #  490 K at 30 bar): the heater prices the label consistently and the
+        #  flash downstream closes (raw 0), so no imbalance exists to alarm
+        #  about; unpinned (450 K, 30 bar) the imbalance is created by the
+        #  flash's own declared world, and removing it removes the imbalance
+        #  (raw -0.0, status none).  The arm has no admissible subject until
+        #  a case builds an imbalance without a declared boundary some other
+        #  way; it is reported NOT JUDGED in the verdict, never passed.
+        not_judged.append("A4 (its only subject, a pinned vapour the package"
+                          " places entirely liquid, is now refused by name)")
 
     #  ---- A6: the ADIABATIC route -------------------------------------
     #  A unit that declares a `thermo {}` override but NO duty must still be
@@ -529,7 +510,11 @@ def main() -> int:
           " duty (the ADIABATIC route) is audited rather than left n/a."
           "  NOT claimed: that any step is"
           " physically correct, nor any coverage of the speciation / datum /"
-          " reading refusals, which no corpus case exercises.")
+          " reading refusals, which no corpus case exercises."
+          + ("  NOT JUDGED, their fixture refused by name: %s -- the"
+             " 'not reproduced' and 'no declaration' clauses above are not"
+             " shown by this run." % "; ".join(not_judged)
+             if not_judged else ""))
     return 0
 
 

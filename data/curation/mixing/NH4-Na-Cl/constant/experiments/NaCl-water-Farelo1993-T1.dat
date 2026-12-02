@@ -1,0 +1,35 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + H2O -- the BINARY end-point of this laboratory (pure NaCl saturated in water)
+  MEASURED solid-liquid equilibria, transcribed (reviewStatus transcribed).
+
+  source       F. Farelo, G. von Brachel, H. Offermann, Can. J. Chem. Eng. 71 (1993)
+               141-146, Table 1, p. 142 (the NaCl rows up to 333.7 K).  It is the
+               source (reference 6) of the NaCl solubility equation that Farelo,
+               Fernandes & Avelino (2005) use as the binary limit of their Table 1.
+  system       NaCl + H2O
+  units        T in K.  PUBLISHED unit: g of salt per kg of water (kept in the
+               column S_gkgw); m_NaCl_molkg = S_gkgw / 58.44 (the molar mass of
+               the NaCl record) is the column this case's operation reads.
+  uncertainty  stated by the paper: T +-0.13 K; +-0.6 g/kg water.
+  same rows    those of
+               data/curation/mixing/K-Na-Cl/constant/experiments/NaCl-KCl-water-Farelo1993-T1.dat
+               (transcribed there, C570 S0), repeated here because a case carries
+               its own evidence.
+  use          the end-point at which the case's K(T) of halite is judged and
+               re-anchored (README, "The diagnosis"); blind to theta and psi.
+  rows         12
+\*--------------------------------------------------------------------------*/
+
+    T_K   m_NaCl_molkg  m_NH4Cl_molkg   solid   S_gkgw
+  293.1         6.1343         0.0000    NaCl   358.49
+  297.6         6.1360         0.0000    NaCl   358.59
+  302.0         6.1605         0.0000    NaCl   360.02
+  304.3         6.1780         0.0000    NaCl   361.04
+  307.8         6.1894         0.0000    NaCl   361.71
+  311.5         6.2072         0.0000    NaCl   362.75
+  313.9         6.2168         0.0000    NaCl   363.31
+  318.1         6.2457         0.0000    NaCl   365.00
+  321.5         6.2640         0.0000    NaCl   366.07
+  323.4         6.2801         0.0000    NaCl   367.01
+  327.8         6.3090         0.0000    NaCl   368.70
+  333.7         6.3573         0.0000    NaCl   371.52

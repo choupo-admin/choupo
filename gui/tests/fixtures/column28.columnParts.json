@@ -1,0 +1,177 @@
+{
+ "column28": {
+  "parts": [
+   {
+    "kind": "shell",
+    "tag": "shell",
+    "variant": "",
+    "dutyKpi": "",
+    "in": [
+     "reflux"
+    ],
+    "out": [
+     "overhead",
+     "product:bottoms=absoluteEthanol"
+    ]
+   },
+   {
+    "kind": "condenser",
+    "tag": "condenser",
+    "variant": "decanter",
+    "dutyKpi": "Q_condenser_kW",
+    "in": [
+     "overhead"
+    ],
+    "out": [
+     "condensate"
+    ]
+   },
+   {
+    "kind": "decanter",
+    "tag": "decanter",
+    "variant": "",
+    "dutyKpi": "",
+    "in": [
+     "condensate"
+    ],
+    "out": [
+     "reflux",
+     "product:distillate=aqueousLayer"
+    ]
+   },
+   {
+    "kind": "reboiler",
+    "tag": "reboiler",
+    "variant": "",
+    "dutyKpi": "Q_reboiler_kW",
+    "in": [],
+    "out": []
+   }
+  ],
+  "streams": {
+   "condensate": {
+    "F": 0.00544654970272,
+    "T": 298.15,
+    "P": 101325,
+    "vf": 0,
+    "composition": {
+     "ethanol": 0.31639887323,
+     "water": 0.14334399928,
+     "benzene": 0.54025712749
+    },
+    "organicLiquid": {
+     "ethanol": 0.00150174771895,
+     "water": 0.0005424591028,
+     "benzene": 0.00285512065875
+    }
+   },
+   "overhead": {
+    "F": 0.00544654970272,
+    "T": 339.119154759,
+    "P": 101325,
+    "vf": 1,
+    "composition": {
+     "ethanol": 0.31639887323,
+     "water": 0.14334399928,
+     "benzene": 0.54025712749
+    }
+   },
+   "reflux": {
+    "F": 0.0048993274805,
+    "T": 298.15,
+    "P": 101325,
+    "vf": 0,
+    "composition": {
+     "ethanol": 0.306521196006,
+     "water": 0.110721135699,
+     "benzene": 0.582757668295
+    }
+   }
+  }
+ },
+ "recovery": {
+  "parts": [
+   {
+    "kind": "shell",
+    "tag": "shell",
+    "variant": "",
+    "dutyKpi": "",
+    "in": [
+     "reflux"
+    ],
+    "out": [
+     "overhead",
+     "product:bottoms=water"
+    ]
+   },
+   {
+    "kind": "condenser",
+    "tag": "condenser",
+    "variant": "total",
+    "dutyKpi": "Q_condenser_kW",
+    "in": [
+     "overhead"
+    ],
+    "out": [
+     "condensate"
+    ]
+   },
+   {
+    "kind": "refluxDrum",
+    "tag": "refluxDrum",
+    "variant": "",
+    "dutyKpi": "",
+    "in": [
+     "condensate"
+    ],
+    "out": [
+     "reflux",
+     "product:distillate=recycle"
+    ]
+   },
+   {
+    "kind": "reboiler",
+    "tag": "reboiler",
+    "variant": "",
+    "dutyKpi": "Q_reboiler_kW",
+    "in": [],
+    "out": []
+   }
+  ],
+  "streams": {
+   "condensate": {
+    "F": 0.000939583333333,
+    "T": 340.466913658,
+    "P": 101325,
+    "vf": 0,
+    "composition": {
+     "ethanol": 0.588754486438,
+     "water": 0.178651353811,
+     "benzene": 0.232594159751
+    }
+   },
+   "overhead": {
+    "F": 0.000939583333333,
+    "T": 346.220885914,
+    "P": 101325,
+    "vf": 1,
+    "composition": {
+     "ethanol": 0.588754486438,
+     "water": 0.178651353811,
+     "benzene": 0.232594159751
+    }
+   },
+   "reflux": {
+    "F": 0.00056375,
+    "T": 340.466913658,
+    "P": 101325,
+    "vf": 0,
+    "composition": {
+     "ethanol": 0.588754486438,
+     "water": 0.178651353811,
+     "benzene": 0.232594159751
+    }
+   }
+  }
+ }
+}

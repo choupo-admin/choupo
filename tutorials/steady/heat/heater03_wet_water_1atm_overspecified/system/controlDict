@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  heater03_wet_water_1atm_overspecified  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Pure water at 373.15 K, 1 atm, vaporFraction 0.5: over-specified, refused";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

@@ -89,7 +89,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       { sym: "U_k", means: "the point's own stated expanded uncertainty", unit: "K" },
     ],
     note: "The equation the engine evaluates: src/thermo/activityCoefficient/"
-      + "NRTL.cpp:114. The weighting by each point's own uncertainty is the "
+      + "NRTL.cpp:115. The weighting by each point's own uncertainty is the "
       + "case's `weighting uncertainty;` (system/propsDict:114).",
   },
   {
@@ -108,7 +108,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "laboratory's, and its held-out error would look smaller than it is. "
       + "The held-out error is reported in kelvin and as a percentage of the "
       + "measured temperature, the quantity the band is written in "
-      + "(src/propertyOps/FitParameters.cpp:1545).",
+      + "(src/propertyOps/FitParameters.cpp:1552).",
     formula: String.raw`\mathrm{AAD}_{\mathrm{K}}=\frac{1}{N}\sum_{k=1}^{N}\left|T_{\mathrm{calc},k}-T_{\mathrm{meas},k}\right|,\qquad \mathrm{AAD}_{\%}=\frac{100}{N}\sum_{k=1}^{N}\frac{\left|T_{\mathrm{calc},k}-T_{\mathrm{meas},k}\right|}{T_{\mathrm{meas},k}}`,
     where: [
       { sym: "\\mathrm{AAD}_{\\mathrm{K}}", means: "the mean absolute deviation over the held-out points, in kelvin", unit: "K" },
@@ -265,13 +265,13 @@ export const SD_QUIZ: readonly QuizQuestion[] = [
 ];
 
 export const SD_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 81, contains: "name        fit_nrtl;" },
-  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 114, contains: "weighting   uncertainty;" },
+  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 82, contains: "name        fit_nrtl;" },
+  { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 115, contains: "weighting   uncertainty;" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 428, contains: "Canonical, order-independent fingerprint" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 114, contains: "tau_ij = a_ij + b_ij / T" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 386, contains: "the ONE independence" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 590, contains: "ANNOUNCED, never adjudicated" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 1545, contains: "std::fabs(rV[k]) / tVal[k]" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 1552, contains: "std::fabs(rV[k]) / tVal[k]" },
   { file: "src/propertyOps/CurationDossier.cpp", line: 74, contains: "aadPct <= part.acceptanceMaxAADPct()" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 466, contains: "agreement with measured data" },
   { file: "data/standards/parameters/NRTL/methanol-water.dat", line: 100, contains: "validity" },

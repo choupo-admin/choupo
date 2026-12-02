@@ -112,6 +112,32 @@
     }
    ]
   },
+  "electrolyteMixingFit": {
+   "reads": [
+    {
+     "key": "dataset",
+     "kind": "file",
+     "default": ""
+    },
+    {
+     "key": "heldOut[].dataset",
+     "kind": "file",
+     "default": ""
+    }
+   ],
+   "writes": [
+    {
+     "key": "proposal.theta",
+     "kind": "proposal",
+     "default": ""
+    },
+    {
+     "key": "proposal.psi",
+     "kind": "proposal",
+     "default": ""
+    }
+   ]
+  },
   "elementalComposition": {
    "reads": [],
    "writes": []
@@ -354,6 +380,10 @@
      "default": ""
     }
    ]
+  },
+  "minimumReflux": {
+   "reads": [],
+   "writes": []
   },
   "mixingRules": {
    "reads": [],

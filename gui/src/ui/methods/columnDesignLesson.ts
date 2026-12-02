@@ -117,7 +117,7 @@ F\,z &= D\,x_D + B\,x_B\\
       + "targets, solves two equations in two unknowns with a Newton iteration "
       + "(repeated linearisation) on the whole column, once per N "
       + "(DesignSpec.cpp:375). The purities it matches are the column's own "
-      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:661-662). Every "
+      + "published x_D_LK and x_B_HK (DistillationColumn.cpp:726-727). Every "
       + "point on the curve is therefore on specification, which is what makes the "
       + "curve a design tool: moving along it trades stages against reflux and "
       + "nothing else. Its two asymptotes are the two limits of the column. With "
@@ -172,7 +172,7 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
       + "bare-module method (a published correlation from equipment size and "
       + "material to installed cost) for the shell, the trays, the condenser, the "
       + "reboiler and the reflux drum. The reboiler's duty is the column's "
-      + "published Q_reboiler_kW (DistillationColumn.cpp:5148). The page adds two "
+      + "published Q_reboiler_kW (DistillationColumn.cpp:7544). The page adds two "
       + "numbers it owns, a capital charge and the price of the heat, and both "
       + "are knobs: dearer energy moves the optimum to more stages and less "
       + "reflux, and a dearer capital charge moves it back. The optimum is "
@@ -209,8 +209,8 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
       + "stage count in between. They take one relative volatility (the ratio of "
       + "the light key's K-value to the heavy key's, a measure of how easily the "
       + "pair separates) frozen at the feed's bubble point "
-      + "(ShortcutColumn.cpp:136), and an empirical interpolation "
-      + "(ShortcutColumn.cpp:306). Run on the ideal benzene/toluene mixture, "
+      + "(ShortcutColumn.cpp:137), and an empirical interpolation "
+      + "(ShortcutColumn.cpp:307). Run on the ideal benzene/toluene mixture, "
       + "whose relative volatility barely changes down the column, they land on "
       + "the rigorous curve's limits. Run on ethanol/water with the same method, "
       + "the same kind of specification and the same engine, they take the "
@@ -274,7 +274,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
     title: "Constant molar overflow, ideal vapour.",
     body: "The simultaneous column the recorded points come from solves the material "
       + "and equilibrium rows with constant molar overflow and an ideal-gas vapour, "
-      + "and closes the first law on the reboiler (DistillationColumn.cpp:5148). "
+      + "and closes the first law on the reboiler (DistillationColumn.cpp:7544). "
       + "Its duties are those of that approximation.",
   },
   {
@@ -282,7 +282,8 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
     title: "The feed stage is a fixed fraction, not an optimum.",
     body: "Each point places the feed at the same fraction of the column. The best "
       + "feed stage moves with N, so every point is a little above the true "
-      + "minimum reflux for its stage count.",
+      + "minimum reflux for its stage count. The Where to feed chapter sweeps "
+      + "the feed stage and puts a number on what the placement costs.",
   },
   {
     id: "cost-model",

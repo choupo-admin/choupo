@@ -42,11 +42,12 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useState } from "react";
+import { useStore } from "../../state/store.js";
 import { Chip, Group, SegmentedControl, Stack, Text } from "@mantine/core";
 
 import type { UnitProfile } from "../../adapters/SolverAdapter.js";
 import {
-  groupProfileSeries, initiallyDrawn, panelDomains, profileXAxisTitle,
+  groupProfileSeries, initiallyDrawn, withDecanterStage, panelDomains, profileXAxisTitle,
   type ProfileGroup,
 } from "../../case/profileSeries.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
@@ -98,7 +99,11 @@ export function ProfilePlot(
   );
 }
 
-function ProfileBody({ profile: active }: { profile: UnitProfile }) {
+function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
+  //  the decanter (a column with `condenser { type decanter; }`) is stage 0, from its published KPIs
+  const unitKpis = useStore((s) => s.runResult?.kpis?.[raw.unit]);
+  const active = useMemo(() => withDecanterStage(raw, unitKpis), [raw, unitKpis]);
+  const hasDecanter = active !== raw;
   const groups = useMemo(
     () => groupProfileSeries(active.columns, active.xAxis),
     [active],
@@ -123,7 +128,7 @@ function ProfileBody({ profile: active }: { profile: UnitProfile }) {
   const colourOf = useMemo(() => {
     const names: string[] = [];
     for (const g of groups) for (const k of g.keys) {
-      const l = g.label(k);
+      const l = g.label(k).replace(/ \(L[12]\)$/, "");
       if (!names.includes(l)) names.push(l);
     }
     return (l: string) => PLOT_COLORS.series[names.indexOf(l) % PLOT_COLORS.series.length];
@@ -134,15 +139,17 @@ function ProfileBody({ profile: active }: { profile: UnitProfile }) {
   panels.forEach((g, pi) => {
     const ax = pi === 0 ? "" : String(pi + 1);
     for (const k of g.keys) {
-      const colour = colourOf(g.label(k));
+      const colour = colourOf(g.label(k).replace(/ \(L[12]\)$/, ""));
       const common = {
         name: g.label(k),
         x,
         y: active.columns[k],
         xaxis: "x",
         yaxis: `y${ax}`,
-        legendgroup: g.id,
-        legendgrouptitle: { text: g.chip, font: { size: 11 } },
+        legendgroup: g.id === "liquid" && k.startsWith("xII_") ? "liquidII" : g.id,
+        legendgrouptitle: { text: g.id !== "liquid" ? g.chip
+          : k.startsWith("xII_") ? (hasDecanter ? "x (L2 aqueous)" : "x (L2)")
+          : (hasDecanter ? "x (L1 organic)" : "x (L1)"), font: { size: 11 } },
         visible: drawn.has(k) ? true : ("legendonly" as const),
         hovertemplate: `${active.xAxis}=%{x:.3g}<br>${k}=%{y:.4g}<extra></extra>`,
       };
@@ -154,7 +161,7 @@ function ProfileBody({ profile: active }: { profile: UnitProfile }) {
               ...common,
               type: "scatter" as const,
               mode: "lines+markers" as const,
-              line: { color: colour, width: 2 },
+              line: { color: colour, width: 2, ...(k.startsWith("xII_") ? { dash: "dash" as const } : {}) },
               marker: { size: 4 },
             },
       );

@@ -76,8 +76,16 @@ P  8 bar;
 * You write it.  `bin/choupo-init0 <case>` (the app's *Case > Complete 0/*)
   fills every OTHER stream by propagating from the inlets and the seeds.
 * It only has to be in range: right components, flow within a factor of a few.
-  Give every recycled component a small positive flow (a component seeded at
-  zero is hard to grow back).
+  Give every component the loop CARRIES AND CAN GROW a small positive flow (a
+  component seeded at zero is hard to grow back).  A component that a unit in
+  the loop cannot carry in that stream (N2 in the liquid of an `absorber`,
+  which holds only the solvent and the Henry solutes there) is NOT seeded: omit
+  it, or seed it at a trace below 1e-12 of the stream.  A larger seed is
+  refused by that unit, by name, and is not the loop's real composition.
+  A zero-seeded component that a unit refuses to see perturbed is held at zero
+  by the tear Newton, announced (`[aid] recycle Newton: ... held at zero`).
+  `choupo-init0` composes the outlets of an `absorber` the same way (liquid =
+  solvent + Henry solutes, gas = the rest) and announces it.
 * A graph stream with no `0/` file is refused before any unit runs:
   `0/ COMPLETENESS violated BEFORE the solve ... MISSING  0/recycle`.
 * Never put `vaporFraction` beside T and P on a mixture (refused).
@@ -218,12 +226,7 @@ componentMolarFlows { N2 3 kmol/h;  propane 40 kmol/h;  nButane 10 kmol/h; }
 T  270 K;
 P  8 bar;
 ```
-Result as run: exit 0, `Recycle converged in 3 Newton iteration(s)
-(|r|2 = 4.7e-14)`; liquid 98.59 kmol/h (N2 1.16 %), purge 1.41 kmol/h
-(N2 60.3 %), recycle 12.71 kmol/h; global mass closure 100.000 %, energy
-residual 0.0000 kW.  N2 check: 0.0116 x 98.59 + 0.6031 x 1.412 = 1.99 = 2.
-Delete `solverDict` and the run refuses with `MISSING TEAR: stream 'recycle'
-closes the material cycle  M1 -> F1 -> S1 --recycle--> M1`.
+Result as run: exit 0, converged in 3 Newton iterations, mass closure 100.000 %; deleting `solverDict` is refused with `MISSING TEAR` (numbers: `separations-detail.md`, "Recycle example result").
 
 <!-- RUN: scratch case; CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0, converged.
      Variants run: empty solverDict -> exit 2, MISSING TEAR text above; Wegstein + recycleMaxIter 2 + recycleTol 1e-12 -> exit 1, "recycle did NOT converge", no converged/; 0/recycle deleted -> "0/ COMPLETENESS violated". -->

@@ -267,20 +267,20 @@ describe("solvent-mixture: the lesson text", () => {
     };
     const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
     const CLAIMS: Record<string, string | RegExp> = {
-      "Component.cpp:279": 'if (!h->found("Tref"))',
-      "Component.cpp:295": 'if (h->found("R0"))',
-      "HansenMixture.cpp:123": "return std::sqrt(4.0 * a * a + b * b + c * c);",
-      "HansenMixture.cpp:290": "the Hansen parameters are held constant at their reference",
-      "HansenMixture.cpp:357": 'if (checkModel == "ideal")',
-      "HansenMixture.cpp:404-406":
+      "Component.cpp:281": 'if (!h->found("Tref"))',
+      "Component.cpp:297": 'if (h->found("R0"))',
+      "HansenMixture.cpp:124": "return std::sqrt(4.0 * a * a + b * b + c * c);",
+      "HansenMixture.cpp:291": "the Hansen parameters are held constant at their reference",
+      "HansenMixture.cpp:358": 'if (checkModel == "ideal")',
+      "HansenMixture.cpp:405-407":
         /p\.dD \+= phi\[i\] \* solvents\[i\]\.dD;\s*p\.dP \+= phi\[i\] \* solvents\[i\]\.dP;\s*p\.dH \+= phi\[i\] \* solvents\[i\]\.dH;/,
-      "HansenMixture.cpp:418-420":
+      "HansenMixture.cpp:419-421":
         /michelsenTPD\(thermo\.phase\(liqIdx\), T, P, z\);[\s\S]*p\.phase = st\.unstable \? "twoPhase" : "homogeneous";/,
-      "HansenMixture.cpp:423": 'if (p.phase != "twoPhase")',
-      "HansenMixture.cpp:442": 'const scalar n0 = basis == "mass" ? f0 / solvents[0].MW : f0;',
-      "HansenMixture.cpp:512": "if (p.hasRa && (!best || p.Ra < best->Ra)) best = &p;",
-      "HansenMixture.cpp:557": "Ra IS AN AFFINITY, NOT A SOLUBILITY",
-      "StabilityTest.cpp:221": "best.unstable = (best.tmMin < tmTol);",
+      "HansenMixture.cpp:429": 'if (p.phase != "twoPhase")',
+      "HansenMixture.cpp:448": 'const scalar n0 = basis == "mass" ? f0 / solvents[0].MW : f0;',
+      "HansenMixture.cpp:530": "if (p.hasRa && (!best || p.Ra < best->Ra)) best = &p;",
+      "HansenMixture.cpp:575": "Ra IS AN AFFINITY, NOT A SOLUBILITY",
+      "StabilityTest.cpp:241": "best.unstable = (best.tmMin < tmTol);",
       //  C259: the step-5 formula now carries ln gamma_i(y) at the TRIAL
       //  composition, and its gloss cites the engine line that adds it.
       "StabilityTest.cpp:69": "tm += Yi * (std::log(Yi) + lnGamma[i] - h[i] - 1.0);",

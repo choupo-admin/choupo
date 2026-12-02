@@ -3756,6 +3756,205 @@ column (the pinch in the rectifying section and, past an azeotrope, the boundary
 value method) is the next step for the engine.
 \declaredanchor{ch:column-design}
 
+\subsection{Where to feed}\label{sec:edu-feed-stage}
+
+\noindent\textit{\small Tool:} \code{tool=feed-stage}.  \textit{\small
+Case it starts from:} \file{tutorials/steady/distillation/column21\_design\_curve\_ethanol\_water}
+(one point of a design curve; the page reads recorded sweeps of the feed stage).
+
+\subsubsection*{The question}
+
+\emph{My column has a fixed number of stages and must meet two purities.  On
+which stage do I put the feed, and what does the wrong stage cost me in steam?}
+
+The page answers in four cards.  \textbf{Card~1, the U:} with the stage count
+and both key purities fixed, for each feed stage the reflux at which the
+rigorous column meets the specification, and the reboiler duty that follows;
+a stage slider moves a marker along the curve and the chips print the reflux,
+the duty and the percentage above the least duty of the sweep.
+\textbf{Card~2, why:} the engine's liquid composition of every stage, the feed's
+own composition as a line, and for each feed stage the gap between the feed and
+the liquid it meets and the length of the pinched block of stages next to it.
+\textbf{Card~3, Kirkbride:} the engine's shortcut column run at the reflux of the
+rigorous optimum of each sweep, its feed stage carried onto the column, and the
+duty of feeding there against the least.  \textbf{Card~4, the optimum moves:} the
+four sweeps normalised and laid on one plot, the cost of one, two and five stages
+off the optimum, and the placement the column design page uses.  The link at
+step~2 opens the McCabe--Thiele page and the one at step~3 the shortcut page.
+
+\subsubsection*{What the engine says, and what the page computes}
+
+The four sweeps are a \emph{recorded run}.  Each point is a \code{designSpec}
+(two unknowns, the reflux ratio and the distillate rate; two targets, the
+column's own \code{x\_D\_LK} and \code{x\_B\_HK}) around a
+\code{model simultaneous} column, about twenty MESH solves, so the page does not
+repeat it in the browser: \file{bin/curate/c560\_feed\_stage\_table.py} runs
+\code{choupoSolve} once per feed stage and writes the table the page reads
+(\file{gui/src/case/feedStageRecorded.json}); the case above reproduces any row
+by changing \code{nStages} and \code{feedStage}.  The recording also holds the
+engine's liquid profile of every stage of the first sweep and the shortcut
+column's answers at the optimum's reflux.  The page computes the percentage
+above the least duty, the position of the minimum over the recorded stages, the
+pinched block (the run of stages next to the feed over which the liquid
+composition changes by less than a stated tolerance) and Kirkbride's fraction
+carried onto the column's stages; it says so beside each figure.
+
+\subsubsection*{What to vary, what to watch}
+
+\begin{tryit}
+On the first sweep drag the stage slider from the optimum five stages up the
+column: the marker climbs the wall of the U, and in card~2 the liquid profile
+develops a plateau below the feed, a block of stages doing almost nothing; drag
+it five stages down and the plateau appears above the feed.  Read the percentage
+for one stage off and for five.  In card~3 compare the Kirkbride stage with the
+rigorous optimum on the three benzene/toluene sweeps and then on ethanol/water.
+In card~4 look at where the four minima fall.
+\end{tryit}
+
+\begin{pitfall}
+\textbf{Reading the optimum as general.}  The best stage is a fact of one
+column, one specification and one mixture; the fraction $N_F/N$ differs from
+sweep to sweep, and Kirkbride's fraction is a first guess that a non-ideal
+mixture defeats.  And the criterion is the reboiler duty at a fixed stage count,
+not the annual cost.
+\end{pitfall}
+
+\subsubsection*{What this tool does not carry}
+
+Four recorded columns stand for the general case: a saturated-liquid feed, one
+feed and no side draw, constant molar overflow and an ideal-gas vapour, ideal
+stages.  A subcooled or partly vaporised feed, a second feed and a Murphree
+efficiency are not swept.  Kirkbride's equation is an empirical fit and the page
+sets it against the rigorous optimum without defending it.  Liquid profiles are
+recorded for one sweep only.
+\declaredanchor{ch:feed-stage}
+
+\subsection{A network of columns}\label{sec:edu-column-network}
+
+\noindent\textit{\small Tool:} \code{tool=column-network}.  \textit{\small
+Cases it reads:} \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}
+(an extractive column, a recovery column and a solvent recycle) and
+\file{tutorials/steady/distillation/column24\_pressure\_swing\_acetone\_methanol}
+(two columns at two pressures and one recycle); the page reads recorded runs of
+scratch copies of both.
+
+\subsubsection*{The question}
+
+\emph{I hold the product specifications of a plant with several columns and a
+recycle.  How do I fix each column's separation, reflux, number of stages and
+feed stage, and close the recycles?}
+
+The page follows one procedure, from the products inwards, in eight steps and
+eight cards.  \textbf{Card~1, the network balance:} the base runs' streams, the
+lever rule that fixes the pressure-swing recycle, and the identity that leaves
+the extractive plant's solvent inventory free.  \textbf{Card~2, boundaries:}
+the two distillate compositions against the pressure of the high-pressure
+column.  \textbf{Card~3, the shortcut where it holds:} the engine's shortcut
+column on the recovery column's own converged feed, and the multiple of its
+minimum reflux at which the shipped column runs.  \textbf{Card~4, feed stages:}
+three sweeps, the mixture's and the solvent's feed stage of the extractive
+column and the feed stage of the recovery column.  \textbf{Card~5, the variables
+only the network has:} three sliders over recorded runs (solvent circulation,
+extractive reflux, pressure of the high-pressure column).  \textbf{Card~6,
+sequencing:} rules and a reference, with no engine number.  \textbf{Card~7,
+closing the recycle:} the engine's tear histories.  \textbf{Card~8, as
+shipped and as the procedure would have fixed it.}  Links lead to the residue
+curve, shortcut, feed-stage and column-design pages.
+
+\subsubsection*{What the engine says, and what the page computes}
+
+Every column result is a \emph{recorded run}:
+\file{bin/curate/c560\_column\_network\_table.py} moves one dict scalar at a time
+in scratch copies of the two cases, runs \code{choupoSolve}, and writes
+\file{gui/src/case/columnNetworkRecorded.json}; a point that did not converge is
+recorded as failed with the engine's message and listed under its panel.  The
+sliders pick the nearest recorded run: they are visualisers of a record, not a
+live solve.  The page computes the lever rule
+$D_\mathrm{HP}=B_\mathrm{HP}(x_\mathrm{B}-x_\mathrm{LP})/(x_\mathrm{LP}-x_\mathrm{HP})$,
+the sum of the two reboilers, and the percentages, and says so beside each
+figure.  In the extractive plant the circulating solvent is the tear's
+\emph{seed}; the table beside card~5 prints the seed and the converged rate,
+which differ by one constant each time (the make-up and the seed's own water).
+
+\subsubsection*{What to vary, what to watch}
+
+\begin{tryit}
+In card~5(a) drag the solvent circulation: purity rises steeply and then
+flattens while both reboiler duties and the cooler keep rising, and the table
+under it shows that the converged rate exceeds the seed by one constant every time.
+In card~5(b) move the reflux: purity has a maximum, so more reflux gives a worse
+product.  In card~5(c) move the pressure of the high-pressure column and watch
+the recycle the network balance asks for fall as the azeotrope moves; compare
+the products with the shipped recycle kept.  In card~4 read the recovery
+column's feed-stage table: the wrong stage costs the whole plant its purity.
+\end{tryit}
+
+\begin{pitfall}
+\textbf{Reading a converged recycle as a good design.}  A recycle that converges
+in a few iterations has shown that the loop's map is contracting from the seed;
+in the extractive plant the fixed point is the seed itself.  And the procedure's
+column is better than the shipped one, not optimal: one variable moved at a time,
+no annual cost.
+\end{pitfall}
+
+\subsubsection*{What this tool does not carry}
+
+Two plants stand for the general case.  The thermodynamics is a regression used
+outside its data (the glycol pairs are auto-promoted, the acetone and methanol
+record is fitted near atmospheric pressure and used at ten times that with an
+ideal vapour).  The extractive plant runs constant molar overflow.  The
+sequencing card is rules and a reference; the tree holds no study of alternative
+sequences.  The pressure-swing pair is not heat-integrated.  The literature
+optimises stages and feed trays by mixed-integer programming; Choupo enumerates
+an integer variable.
+\declaredanchor{ch:column-network}
+
+\subsection{What a fitted model knows, and where it stops}\label{sec:edu-fitted-model-limits}
+
+\noindent\textit{\small Tool:} \code{tool=fitted-model-limits}; family Mixtures,
+chapter Limits (\code{family=mixtures} opens the family at its first chapter).
+\textit{\small Cases it reads:} recorded runs of scratch copies of
+\file{tutorials/props/compare/compare\_vle\_etoh\_water},
+\file{tutorials/props/scan/binary04\_tangent\_plane\_water\_nbutanol} and
+\file{tutorials/props/scan/ternary03\_lle\_water\_ethanol\_benzene}.
+
+\subsubsection*{The question}
+
+\emph{I have an activity model whose parameters were fitted to measurements.  For
+which questions may I trust its answer?}
+
+Five steps and four cards.  \textbf{Card~1, the data first:} the engine's
+\code{vleConsistency} operation on the measured ethanol and water set a shipped
+case carries: the area test, its allowance, the verdict and the slope residual of
+the point test; no model enters.  \textbf{Card~2, the ladder:} the three catalogue
+pairs of the worked example, what each was fitted to, the window its record
+declares, and how far the example's temperature lies outside it.
+\textbf{Card~3, a change of kind:} the trace activity coefficients of ethanol in
+water and in benzene from the engine, their ratio, the engine's own
+liquid--liquid scan of the ternary on those pairs, and two measured partitions.
+\textbf{Card~4, the worked example:} a ternary fit with pairs alone and with
+ternary terms, against a fitted and a held-out set of tie lines, with a selector
+that walks the values of the non-randomness factor that were tried.
+
+\subsubsection*{Where the numbers come from}
+
+Cards~1 to~3 are recorded engine runs
+(\file{bin/curate/c551\_fitted\_model\_limits\_table.py}); the percentages and
+ratios are the page's arithmetic.  Card~4 is \emph{not} an engine run: it is a fit
+made outside the engine by the architect, transcribed with its sources into
+\file{gui/src/case/fittedModelLimitsRecorded.json}, and the card says so.  The
+selector runs nothing.
+
+\subsubsection*{What this tool does not carry}
+
+One mixture at one temperature stands for the general ladder.  The point test is
+the constant-temperature form applied to constant-pressure data.  The measured tie
+lines are not reproduced, only the deviations the architect's note gives.  The
+1942 reference is identified by its authors and subject.  The first four chapters
+of the Mixtures family are pages that existed before the family and are not yet on
+its skeleton.
+\declaredanchor{ch:fitted-model-limits}
+
 \section{Constructions not yet documented here}\label{sec:edu-stubs}
 
 %  No count here.  This sentence used to say "Six live tools", against a
@@ -3872,6 +4071,34 @@ ends, one declared feed for the engine's test, and the two forms of $\mathrm{tm}
 Michelsen (1982, Parts I and II; the paper was not read for this page and is cited as the origin of the criterion) and
 Winkelman, Kraai and Heeres (2009) for the UNIQUAC set.  Theory: Section~\ref{sec:tangent-plane}.
 \declaredanchor{sec:tangent-plane}
+
+\subsection*{Why does a fluid have two roots? The loop, the spinodals, equal areas \quad(\code{tool=two-roots})}\label{sec:edu-two-roots}
+The first chapter of the \emph{Phase equilibrium} family (\code{family=phase-equilibrium}: \emph{Roots}, then
+\emph{Stability}, the page above).  At one temperature and pressure a cubic equation of state can return a liquid volume
+and a vapour volume: which is the fluid, what are the others, and which does the engine take?  Five steps and five cards
+on propane with Peng--Robinson, on the family skeleton (question, try it, what you see, why it goes wrong, check
+yourself, limits and sources) with a ten-minute lead.  Two origins, marked on every card.  The \emph{page} computes the
+whole loop live, in closed form, from the engine's constants (\file{gui/src/case/twoRoots.ts}: the isotherm, the roots
+of the cubic, the spinodals from $\beta = h(u)$, $\ln\varphi$ on each root, the two areas).  The \emph{engine} part is a
+recorded \code{choupoProps} run (\file{bin/curate/c547\_two\_roots\_table.py}: a \code{propertyScan1D} in pressure per
+isotherm, 280 to 380~K, 1 to 60~bar, \code{formulation phiPhi}, \code{model PengRobinson}): the compressibility factor
+under the vapour label, the cubic's own saturation pressure (\code{P\_bubble}), the record's vapour-pressure
+correlation and the pseudo-root advisories, verbatim.  A selector chooses the recorded isotherm and one slider moves
+the line of constant pressure.  \emph{Card 1} draws the isotherm with the roots at the slider's pressure and the
+engine's recorded points on it.  \emph{Card 2} shades the unstable stretch between the spinodals and tabulates them for
+every isotherm (at 320~K the loop runs from $-29.20$ to 23.52~bar; the 380~K isotherm is monotone).  \emph{Card 3}
+plots $\ln\varphi$ on the two roots against pressure, prints the two areas the line cuts off the loop at the slider's
+pressure (equal, 397.2~J/mol, at 320~K and 16.04~bar) and sets the page's equal-fugacity pressure beside the engine's
+\code{P\_bubble} (equal to $10^{-6}$) and the record's Antoine correlation with its fitted window.  \emph{Card 4} names
+each root at the slider's pressure: stable, superheated liquid, subcooled vapour or unstable.  \emph{Card 5} plots the
+engine's recorded $Z$ under the vapour label against the page's statement of the root picker for both labels: the
+engine stays on the metastable vapour between saturation and the vapour spinodal and follows the pseudo-root beyond
+it, and its advisory is quoted.  Limits stated on the page: one pure fluid on one cubic; the loop is the model's and
+no measured vapour pressure is on the page; limits of metastability and not lifetimes; the recorded engine scan is the
+vapour label only (the liquid branch is the page's algebra, checked through the saturation pressure).  References
+(Crossref, none read for the page, each cited as an origin): Peng and Robinson (1976), Maxwell (1875), Poling, Grens
+and Prausnitz (1981), Mathias, Boston and Watanasiri (1984).  Theory: Section~\ref{sec:cubic-two-roots}.
+\declaredanchor{sec:cubic-two-roots}
 
 \subsection*{Drying curve, batch tray \quad(\code{tool=drying})}
 The two classical drying plots side by side on one run --- moisture

@@ -1,0 +1,22 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    propane_psat_scan      n_emptyCurves    0                1e-4
+diag    propane_psat_scan      n_failures       0                1e-4
+diag    propane_psat_scan      n_points         4                1e-4
+diag    propane_psat_340K      Cp_ig            82.8474636       1e-4
+diag    propane_psat_340K      H_R              -1006.07639696   1e-4
+diag    propane_psat_340K      H_ig             -101419.48256    1e-4
+diag    propane_psat_340K      H_real           -102425.558957   1e-4
+diag    propane_psat_340K      P                1000000          1e-4
+diag    propane_psat_340K      Psat_propane     2436605.53946    1e-4
+diag    propane_psat_340K      S_R              -1.97837273914   1e-4
+diag    propane_psat_340K      S_ig             261.438425861    1e-4
+diag    propane_psat_340K      S_real           259.460053122    1e-4
+diag    propane_psat_340K      T                340              1e-4
+diag    propane_psat_340K      Z                0.877330567106   1e-4
+diag    propane_psat_340K      Z_liquid         0.0434018306182  1e-4
+diag    propane_psat_340K      gamma            1.11155411037    1e-4
+diag    propane_psat_340K      v_molar          0.0024801409493  1e-4
+diag    propane_psat_340K      v_molar_liq      0.000122693385397 1e-4

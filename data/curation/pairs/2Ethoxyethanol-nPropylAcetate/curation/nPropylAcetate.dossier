@@ -167,7 +167,7 @@ properties
     fittedParameters
     {
         equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-2Ethoxyethanol.A_ij  -3080;   // +/- 210 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-2Ethoxyethanol.A_ji  0;   // +/- 7100000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-2Ethoxyethanol.A_ji  0;   // +/- 6900000 (1 sigma, from the fit)
     }
 
     evidence

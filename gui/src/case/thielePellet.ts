@@ -708,7 +708,7 @@ export const THIELE_LIMITS: readonly ToolLimit[] = [
       + "`catalystLoading` as a unit conversion and then evaluate the rate at "
       + "BULK conditions — which is eta = 1, announced on every run that "
       + "declares a loading. So do not leave this screen thinking your packed "
-      + "bed has been corrected: an eta of 0.19 means a bed sized on the "
+      + "bed has been corrected: an eta of 0.19 would mean a bed sized on the "
       + "intrinsic rate is undersized about fivefold, and nothing in the "
       + "engine has applied that yet.",
   },

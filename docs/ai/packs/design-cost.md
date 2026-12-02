@@ -1,6 +1,6 @@
 # Pack: equipment sizing, costing and economics (CAPEX, OPEX, NPV)
 
-budget: 3250 words (~5200 tokens)
+budget: 3600 words (~5800 tokens)
 
 Read this pack when the design must say how BIG the equipment is, what it
 COSTS and whether the plant pays: vessels, exchangers, columns, machines;
@@ -32,6 +32,33 @@ pack `layout`.
   and no appraisal is made.  Every boundary inlet the plant consumes needs a
   `rawMaterials` entry, priced or declared free with `price 0;` and its
   `provenance`; utility-circuit supplies are exempt.
+
+## 1b. Stage 3: the student chooses, Choupo computes
+
+Equipment design comes AFTER the balances case has run and the student has
+reported it (brief §1), in dialogue and ONE item at a time: name the options
+Choupo computes for that item, wait for the student's choice, write the choice
+with its reason (`reason "...";` or a `//` comment naming the source), let the
+run produce the size, stop.  You NEVER type the middle column:
+
+| Item | Choupo COMPUTES (never type) | from these CHOICES | engine route |
+|---|---|---|---|
+| tray column | diameter (the widest tray sets it), approach to flood and pressure drop per tray | `hydraulics { trayType sieve; traySpacing; floodFraction; }` in the unit's `operation {}`, with `diameter` LEFT OUT | design mode of the tray hydraulics; a column with no hydraulics has no diameter and its shell is refused; if a tray prints `downcomer FLOODS` (`downcomerFloodStages`), offer the student `traySpacing` up, `downcomerAreaFraction` up or `weirHeight` down as a CHOICE (separations-detail §9) |
+| column condenser, reboiler | U, LMTD, area, tube count; the film of steam condensing OUTSIDE the tubes (a thermosiphon: no `utilitySideFilm`) | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column; grammar in `case-layout.md` ("THE CONDENSER AND THE REBOILER CAN BE DESIGNED"); thermosiphon on a MIXTURE: warning, no correction |
+| condenser delivering COLD liquid (a decanter at 25 degC) | the duty SPLIT between condensing and subcooling, each zone's U, LMTD, area | `condenser { zones ( ... ); }` (grammar: `design-cost-detail.md`) | two exchangers in series; a utility whose temperatures cross its zone is refused |
+| exchanger, heater | LMTD and area; with `design {}` also U | `utility <name>;` beside `design { ... }` (route 4), or beside a `U` the STUDENT gives with its source (route 2) | a typed `LMTD` beside `utility`, or a typed `U`/`LMTD` beside `design {}`, is refused |
+| drum, tank, reactor shell | volume, D, H, wall | `residenceTime` or `spaceVelocity`, `L_over_D`, `material`, `pressureDesign` | `vessel` |
+| compressor | stages, intercoolers, driver | `design { }` | `compressor` |
+
+Tray column, in order (minimum reflux, stages, a wt % spec, `transport` block, thermosiphon line sizes, open checks to report): `docs/ai/column-design.md`.
+Tray column details the engine prints (by-section table, `roundTo`, `assumed (default)` keys, weeping, surface tension): `design-cost-detail.md`.
+
+Utility and material names: `catalogue.md`, last section.
+
+Utility levels, selection and the case-local override: `heat.md` section 6.
+  A duty is always a
+result of the run.  If the student insists on a number of their own (a vendor's
+U), it is THEIR declared value with THEIR source, never yours.
 
 ## 2. `sizing { units ( ... ) }`
 
@@ -70,57 +97,7 @@ SIZER, not always the unit type.
 
 ### 2b. The plant tag and the equipment list
 
-Every sized item gets a TAG, the name it answers to in the design sheet, the
-cost table and the list (Turton's `XX-YZZ A/B` form, ONE rule in
-`src/postProcessing/sizing/EquipmentTag.cpp`, generated unless you declare it):
-
-* `XX` the kind letters (our own convention, not a standard): `P` pump (a
-  `ratedMachine` of kind `volumeRate`), `C` compressor, `E` exchanger
-  (`shellTubeHX`; a column's condenser and reboiler), `EV` evaporator, `V`
-  vessel (drum, reflux drum, gas store), `T` tower shell, `TR` tray stack, `R`
-  reactor (`stirredTank`, a `pfr`/`converterShell` shell), `CAT` catalyst
-  charge, `TK` tank, `D` spray dryer, `CR` crystalliser, `CY` cyclone, `PX`
-  pressure exchanger, `MB` membrane bank, `PSV` relief valve, `PH` header pipe,
-  `AH` air handling, `WG` water generator, `M` process machine (kinds
-  `batchVolume`, `massRate`), `TP` tablet press, `PK` packaging line.
-* `Y` the sector number in the order the flowsheet declares its top-level
-  sectors; `1` for a flat case; `0` for an item of a sectored plant that
-  belongs to no sector.
-* `ZZ` a running number within (sector, letters) in declaration order
-  (flowsheet unit order, then the order the sizing produced the items).
-* The suffix: N identical parallel items (`perTrain yes;` trains, a tank bank,
-  the vessels of a gas store) share ONE number and take `A`, `B`, ...
-  (`P-102A` .. `P-102F`); one item standing for several machines in parallel
-  (`installed { count 3; }` plus `spare`) is `A/B` (two) or `A-D` (more).
-* Declare it: `tag P-201;` in the `sizing` entry (also in a `storage` /
-  `gasStorage` / `liquefiedGasStorage` entry).  It wins and the run says
-  `[tag] ...` once; on a train family it is the base and the letters follow.
-  A unit that realises several items (a column) needs
-  `itemTags { shell T-101; condenser E-101; reboiler E-102; trays TR-101;
-  refluxDrum V-101; }` (the item words of its sheets); `tag` there is refused.
-  A generated number skips the numbers you declared.  Two items with the same
-  final tag REFUSE: `tag: items 'A' and 'B' would both be tagged 'V-901'`.
-
-What it writes: a `tag` line on every `design/` sheet; a `tag` column in
-`sizing.csv` and `costs.csv`; `"tagNo"` per item (and the `equipmentList`
-block) in the result JSON; the golden `equipment` kind pins `tagNo`.  THE
-EQUIPMENT LIST is `reports/equipment/equipmentList.csv`, regenerated whole each
-run, one row per item: `tag,item,unit,sector,equipment,installed,sizeKey,
-sizeValue,sizeUnit,dimensions,pressureDesign,pressureUnit,material,currency,
-purchased,bareModule,totalModule,costNote,tagBy` (design temperature is not in
-it: no sheet carries one).  The app prints it from Reports (Open equipment list,
-A3 landscape).  RUN (`tutorials/plant/swro01_campoDalias`, six trains):
-
-```
-tag,item,unit,...,equipment,installed,...
-P-101A-D,IntakePump,IntakePump,,ratedMachine,4,utilisation,0.782,...   // 3 running + 1 spare
-P-102A,HPpump/train1,HPpump,,ratedMachine,1,utilisation,0.499,...      // ... P-102F = train6
-PX-101A,PX/train1,PX,,pressureExchanger,1,...,pressureDesign 75 bar
-TK-101,Remineralisation/tank1,...                                      // one tank: no letter
-```
-and `tutorials/batch/plant/donepezil01_tablets` (flat; `M-101` granulator ..
-`TP-101` tablet press, `V-101` binder tank with `D 0.434 m; H 0.652 m`, `E-101`
-air heater with 21.6 m2 and its cost).
+Every sized item gets a TAG (Turton `XX-YZZ A/B`, generated by `src/postProcessing/sizing/EquipmentTag.cpp` unless declared), written on the design sheet, the cost table and the equipment list. Rule, kind letters, declaring a tag, list columns: `design-cost-detail.md`, section 2b.
 
 ## 3. `costing`
 
@@ -378,14 +355,15 @@ OUTSIDE the correlation range [10, 1000] -- cost EXTRAPOLATED`.
 ## 6. What a student should still decide (write it in DESIGN.md)
 
 * Which items are sized, which are quoted, which are left out of the capital.
-* U and LMTD (or the `design {}` route), residence times, design pressures,
-  materials, corrosion allowance: each with a reason.
+* The CHOICES of §1b (utility, internals, residence times, design pressures,
+  materials, corrosion allowance): each with a reason.
 * Every price and its year; the discount rate; the operating fraction.
 * The accuracy class and what moves the answer most (the tornado).
 
 <!-- RUN: scratch case plotMini (this example, verbatim); CHOUPO_HOME=/home/vitor/Choupo bin/choupo-init0 . ; choupoSolve .  -> exit 0, converged. -->
 <!-- SOURCES (src/postProcessing unless noted)
- sizer types registered: sizing/EquipmentSize.cpp:78-139; lists units/storage/gasStorage/liquefiedGasStorage and trains: SizingPass.cpp:219-262.
+ §1b computed, never typed: src/unitOperations/distillation/TrayHydraulics.H:43-49 (design mode), :157-164 (traySpacing, floodFraction); sizing/ColumnSize.cpp:461-473 (no diameter KPI: refusal naming hydraulics), :709-734 (condenser/reboiler design {}), :147-381 and :672-708 (the condenser in zones); sizing/ShellTubeHX.cpp:438-445 (route 4), :451-462 (route 2, typed LMTD refused), :532-545 (typed U/LMTD beside design refused); sizing/VesselSize.cpp:214; sizing/CompressorSize.cpp:55.
+ sizer types registered: sizing/EquipmentSize.cpp:78-139; lists units/storage/gasStorage/liquefiedGasStorage and trains: SizingPass.cpp:221-264.
  vessel keys: sizing/VesselSize.H:20-33, .cpp (volume, residenceTime, spaceVelocity, flowKey, flowUnit; measured FAILED text).
  shellTubeHX routes: sizing/ShellTubeHX.H:31-60.  stirredTank pass-through V_R: sizing/StirredTank.cpp:114 (basis).
  column keys: sizing/ColumnSize.cpp (design, pressureDesign, refluxDrum, residenceTime, trayMaterial, traySpacing).

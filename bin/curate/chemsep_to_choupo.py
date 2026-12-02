@@ -193,7 +193,7 @@ def component_source_block(source_file: str, source_sha256: str,
     return '\n'.join(lines)
 
 
-def component_provenance_block(keys: set) -> str:
+def component_provenance_block(keys: set, antoine: bool = False) -> str:
     lines = ['provenance', '{']
     for key in ('MW', 'Tc', 'Pc', 'omega', 'Tb'):
         if key not in keys:
@@ -205,7 +205,17 @@ def component_provenance_block(keys: set) -> str:
                   '        uncertainty   "not quantified by source";',
                   '        notes         "ChemSep v8.3 record; Artistic-2.0";',
                   '    }']
-    if all(k in keys for k in ('Tc', 'Pc', 'omega')):
+    if antoine:
+        #  The record carries ChemSep's own Antoine: its source is the
+        #  database, never the corresponding-states estimate (proof 3, R3).
+        lines += ['    vaporPressure', '    {',
+                  '        origin        literature;',
+                  '        method        "ChemSep database import (Antoine, eqno 10)";',
+                  '        methodVersion "chemsep-pcd-8.3";',
+                  '        uncertainty   "not quantified by source";',
+                  '        notes         "ChemSep v8.3 record; Artistic-2.0";',
+                  '    }']
+    elif all(k in keys for k in ('Tc', 'Pc', 'omega')):
         lines += ['    vaporPressure', '    {',
                   '        origin        predictive;',
                   '        method        "Ambrose-Walton corresponding states";',
@@ -490,6 +500,9 @@ def parse_components(xml_path: Path, report: list, write: bool,
                 body += ['    Trange        unknown;']
             body += ['}']
             emitted.add('vaporPressure')
+            #  The header named the Ambrose-Walton estimate before the law was known.
+            body[3:5] = ['  Critical constants and Psat (Antoine, eqno 10) are source data.',
+                         '  The vapour pressure is the database\'s own, not an estimate.']
         elif all(k in consts for k in ('Tc', 'Pc', 'omega')):
             body += ['', 'vaporPressure', '{',
                      '    model AmbroseWalton;  // [origin=estimated method=Ambrose-Walton]', '}']
@@ -745,7 +758,7 @@ def parse_components(xml_path: Path, report: list, write: bool,
             collide_note = f'name collision with {prior}; existing file kept'
         body += ['', component_source_block(xml_path.name, source_sha256, name,
                                             collide_note),
-                 '', component_provenance_block(set(consts))]
+                 '', component_provenance_block(set(consts), 'vaporPressure' in emitted)]
         if write:
             out_path.write_text('\n'.join(body) + '\n')
         report.append(f'- {name} (CAS {cas}) -> `{out_path.relative_to(ROOT)}`'

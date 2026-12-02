@@ -142,7 +142,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       { sym: "G_{ij}", means: "the NRTL weighting factor" },
       { sym: "\\alpha", means: "the non-randomness parameter, fixed at 0.30 by the fit on this page" },
     ],
-    note: "The equation the engine evaluates: src/thermo/activityCoefficient/NRTL.cpp:114.",
+    note: "The equation the engine evaluates: src/thermo/activityCoefficient/NRTL.cpp:115.",
   },
   {
     n: 2,
@@ -151,7 +151,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "names repeat, and two substances can share a formula.  The pipeline "
       + "joins each compound to a catalogue component through an InChIKey "
       + "bridge, and refuses a pair it cannot join.",
-    note: "bin/choupo-thermoml:1046 (no CAS in the archive); bin/curate/pairs_c283.py:436 "
+    note: "bin/choupo-thermoml:1057 (no CAS in the archive); bin/curate/pairs_c283.py:436 "
       + "(the refusal).  On this page you make the join yourself.",
   },
   {
@@ -162,7 +162,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "uncertainty on every point and at least five interior points.  The "
       + "pure endpoints are set aside.  A vapour composition with no liquid "
       + "one, a varying temperature or a repeated row is refused.",
-    note: "The refusals: bin/choupo-thermoml:1803, :1870, :642.  The rules: "
+    note: "The refusals: bin/choupo-thermoml:1814, :1881, :653.  The rules: "
       + "bin/curate/pairs_c283.py:469.",
   },
   {
@@ -253,12 +253,12 @@ export const DP_LIMITS: readonly LessonLimit[] = [
 // ---- citations, read back by the test -----------------------------------------
 
 export const CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 114, contains: "tau_ij = a_ij + b_ij / T" },
-  { file: "bin/choupo-thermoml", line: 1046, contains: "NO CAS number" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
+  { file: "bin/choupo-thermoml", line: 1057, contains: "NO CAS number" },
   { file: "bin/curate/pairs_c283.py", line: 436, contains: "does not join the archive by InChIKey" },
-  { file: "bin/choupo-thermoml", line: 1803, contains: "REPORTS y BUT NO x" },
-  { file: "bin/choupo-thermoml", line: 1870, contains: "THE TEMPERATURE VARIES ACROSS" },
-  { file: "bin/choupo-thermoml", line: 642, contains: "A REPEATED OBSERVATION IS REFUSED" },
+  { file: "bin/choupo-thermoml", line: 1814, contains: "REPORTS y BUT NO x" },
+  { file: "bin/choupo-thermoml", line: 1881, contains: "THE TEMPERATURE VARIES ACROSS" },
+  { file: "bin/choupo-thermoml", line: 653, contains: "A REPEATED OBSERVATION IS REFUSED" },
   { file: "bin/curate/pairs_c283.py", line: 469, contains: "uncertaintyDeclared" },
   { file: "docs/design/binary-pairs-from-open-measurements.md", line: 733, contains: "than they claim" },
   { file: "src/propertyOps/FitObjective.H", line: 50, contains: "`twoStage`" },
@@ -271,9 +271,9 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "bin/curate/check_regressed_pairs.py", line: 38, contains: "ONE LIQUID WHERE THE EVIDENCE SAYS ONE" },
   { file: "docs/design/from-a-database-to-binary-parameters.md", line: 189, contains: "Review is not validation" },
   { file: "src/propertyOps/FitParameters.cpp", line: 412, contains: "\"P_bubble\"" },
-  { file: "src/propertyOps/LleResidual.H", line: 101, contains: "T_bubble+LLE" },
+  { file: "src/propertyOps/LleResidual.H", line: 102, contains: "T_bubble+LLE" },
   { file: "data/standards/parameters/NRTL/nButanol-water.dat", line: 26, contains: "tie lines" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 3232, contains: "residual_rel" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 3240, contains: "residual_rel" },
 ];
 
 /** The questions at the foot of the page (DEV.md 4c C158): drafts for

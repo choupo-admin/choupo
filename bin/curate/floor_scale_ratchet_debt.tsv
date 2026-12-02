@@ -5,6 +5,7 @@ src/applications/choupoBatch/main.cpp	1
 src/dynamicDriver/DynamicDriver.cpp	1
 src/propertyOps/FitParameters.cpp	2
 src/propertyOps/FitParametersMembrane.cpp	1
+src/solver/PseudoTransient.cpp	1
 src/thermo/VapourAssociation.H	1
 src/thermo/electrolyte/PitzerHMW.cpp	2
 src/thermo/electrolyte/ReactiveVLE.cpp	6

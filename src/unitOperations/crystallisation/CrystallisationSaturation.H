@@ -62,6 +62,7 @@ Description
 
 #include "core/Types.H"
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -93,6 +94,36 @@ struct SatState
     //  Filled by crystSaturation(); every caller prints them verbatim.  Empty
     //  means the resolver has nothing to confess, which is itself a claim.
     std::vector<std::string> notes;
+
+    //  ---- `operation { saturation speciated; }` (C570 S6b) ---------------
+    //  Filled only by the speciated route; `speciated == false` leaves every
+    //  field at its default and the caller on the path it always took.
+    //
+    //  THE KSP HOME.  Under `speciated` the law the unit crystallises on is
+    //  the product phase's `solidPhases.<phase>.equilibrium` (logK25 and its
+    //  T-form) with the multi-ion Pitzer (HMW) activity; under `singleSalt`
+    //  it is `calorimetric.solubility` + `dissolutionEnthalpy` with the
+    //  single-salt surface.  Two homes for one law (they can disagree); the
+    //  unit uses ONE, names it in `kspHome`, and prints the other's answer
+    //  beside it as a diagnostic, never as an input:
+    //    m_sat_single    (i)   the single-salt home, pure salt in water
+    //                          (negative = the record carries no such home);
+    //    m_sat_noMixing  (ii)  speciated, every theta and psi held at zero;
+    //    m_sat           (iii) speciated, the records' theta and psi.
+    //  (i) - (ii) is the common-ion effect, (ii) - (iii) what the mixing
+    //  parameters are worth.
+    bool        speciated = false;
+    std::string productPhase;
+    std::string kspHome;
+    scalar      logK_product   = 0.0;    // log10 K of the product phase at T_op
+    scalar      m_feed         = 0.0;    // mol product salt / kg water in the feed
+    scalar      m_sat_single   = -1.0;
+    scalar      m_sat_noMixing = 0.0;
+    scalar      ionicStrength  = 0.0;    // of the liquor that leaves, mol/kg
+    //  Saturation index log10(IAP/K) of every OTHER admitted solid in the
+    //  liquor that leaves.  A positive one never reaches a caller: the
+    //  resolver refuses the run, naming the phase.
+    std::map<std::string, scalar> otherSI;
 };
 
 //- Identify solute / solvent / (antisolvent) and resolve the saturation at
@@ -102,13 +133,16 @@ struct SatState
 //  feed carries more than one crystallisable salt.  `consumerUnit` (the
 //  crystalliser's name in the case, empty = none) names the unit the
 //  property door records the mixed-solvent antisolvent's volume against
-//  (DEV.md 4c C421); empty records nothing.
+//  (DEV.md 4c C421); empty records nothing.  `speciated` (the steady unit's
+//  `operation { saturation speciated; }`, C570 S6b) saturates the ONE product
+//  salt against all the ions of the liquor instead; see SatState.
 SatState crystSaturation(const ThermoPackage& thermo,
                          const sVector&       z,
                          scalar               F,
                          scalar               T_op,
                          const std::string&   soluteOverride = "",
-                         const std::string&   consumerUnit = "");
+                         const std::string&   consumerUnit = "",
+                         bool                 speciated = false);
 
 //- The two FEED facts the saturation stands on, without an operation-
 //  selected solute (DEV.md 4c C188 item 5): the solute the unit would pick

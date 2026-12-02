@@ -94,7 +94,7 @@ int HeatExchanger::solve(const DictPtr& dict,
         s.vf = flashState::resolvedInletVaporFraction(
             sd, s.T, s.P, s.z, thermo,
             "heatExchanger inlet '" + s.name + "'");
-        if (const auto q = flashState::pinnedPureQuality(sd, s.z))
+        if (const auto q = flashState::pinnedPureQuality(sd, s.T, s.P, s.z, thermo, "heatExchanger inlet '" + s.name + "'"))
             s.qPinned = *q;
         try
         {

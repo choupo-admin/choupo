@@ -1,0 +1,146 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-11-29";
+    importerVersion    "3";
+    records
+    {
+        "components/sucrose.dat"
+        {
+            type          imported;
+            sha256        "21a8b3f4aa5e482cde4d87d3c7df1b5877d64e6b740ca1b9e4906294999c4445";
+            computationalSha256 "0f672de68a751fafd5257f7c55a79aa9203ea02d8d641a03b44b506c12d96901";
+            origin        "data/standards/components/sucrose.dat";
+            originSha256  "3c0482ab066fa74f99b6e1fa8172e5df615da90e2ddc32e02302458b02cb766a";
+            release       Choupo-2608;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+            origin        "data/standards/components/water.dat";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "utilities/chilledWater.dat"
+        {
+            type          imported;
+            sha256        "311cb5997547c3294c2d9b5f7b61683e6894394790b515c26ce696daa431621d";
+            computationalSha256 "e8f9634db77e4c631f421d743840f4e9e723b7ada3e580b9b0f45383c30b7cdb";
+            origin        "data/standards/utilities/chilledWater.dat";
+            originSha256  "2db27f6b2cf89b689eb342a87755a4c0a3ef087cfbba85b69ab4959f5faa3fd5";
+            release       Choupo-2608;
+        }
+        "utilities/coolingWater.dat"
+        {
+            type          imported;
+            sha256        "57807fedad75239be16c283fc60b2a3465a722d35cdaa467d1749e9111dab6ae";
+            computationalSha256 "1a102e5d6af04d64dad773826b58c3ceb20d872d98c2cfb39be5641d0aa0f153";
+            origin        "data/standards/utilities/coolingWater.dat";
+            originSha256  "15cb5bdc27ff328665c32278a9dbc3424cdf07cd4fc222131c0aa818fc0b9929";
+            release       Choupo-2608;
+        }
+        "utilities/dowthermA.dat"
+        {
+            type          imported;
+            sha256        "6946df63df964d5b1c11c018b88d679d0ed91f9042cee01e66317485e888326d";
+            computationalSha256 "12506102a30c8fa002ba8b67eeaca1d2fbc62ba66527e4e89f84295c80f20c30";
+            origin        "data/standards/utilities/dowthermA.dat";
+            originSha256  "b8c3aace25528747beeb629f3dc92a11f27b9644938a317e9f019b93011c3858";
+            release       Choupo-2608;
+        }
+        "utilities/electricity.dat"
+        {
+            type          imported;
+            sha256        "53c1f3ac16090f8b69eed5e3d540e32ed13d0d6f1564dd646c59571f07c3d546";
+            computationalSha256 "a9370d7fd9c469a44e3c7abae696d68bdf305eeb8cb3db0292acc391bf45c36d";
+            origin        "data/standards/utilities/electricity.dat";
+            originSha256  "0e3bf9bd984287a6fa010033b55b59e6949293a835551a74bb6d49810c5dad9c";
+            release       Choupo-2608;
+        }
+        "utilities/hitecSalt.dat"
+        {
+            type          imported;
+            sha256        "c6d282d6dca50a738023751ea66d2a2c551575b9cd27c4dbf0e11d71b418d689";
+            computationalSha256 "e684e2ff958cd7846cda3d0737b9f93864a19f872ac814e9a065b05de1ccc862";
+            origin        "data/standards/utilities/hitecSalt.dat";
+            originSha256  "ad46a5f1db7f0e4f23f5c6077bed90afd967deddddf45070309c0767845ee047";
+            release       Choupo-2608;
+        }
+        "utilities/refrigerationNH3.dat"
+        {
+            type          imported;
+            sha256        "84d952b1fbb7642ad9b931cbdbb2651b1b7de1757cc680eae021e2bfe6054b78";
+            computationalSha256 "5e9fa617e6cce5d10229ee73526a0e11bcb170ae7c9d8e53336f0db427cd0c78";
+            origin        "data/standards/utilities/refrigerationNH3.dat";
+            originSha256  "72a26c1c6f8346d952d664b14355ebe7776113b782b4ccd8c287f86b65110a5a";
+            release       Choupo-2608;
+        }
+        "utilities/refrigerationPG.dat"
+        {
+            type          imported;
+            sha256        "f653865e24347d942f11b3d5cb425925c969129843161d9a6af0b9f44c2a0c72";
+            computationalSha256 "80244c1a1cbc1c4ea709fec700220777ac14f1b1ab243eefa895b2bb0647d406";
+            origin        "data/standards/utilities/refrigerationPG.dat";
+            originSha256  "862d691233c467531a294d6ab63a3b26c32deba8a45509bc12020adec5708a66";
+            release       Choupo-2608;
+        }
+        "utilities/steamHP.dat"
+        {
+            type          imported;
+            sha256        "b5f7af18eae9da5799a37a8dccd6b85ba05895fb576b7b6ce385ff1acf4f6ab5";
+            computationalSha256 "cea1c5d08e2ec25691a9122ef766f0597f4b35c7ed87092b9039df367fff804d";
+            origin        "data/standards/utilities/steamHP.dat";
+            originSha256  "a0e74824ed7058dd396faf8c7dbec145c5ab14f03a96e4d0821fe49882a4afcd";
+            release       Choupo-2608;
+        }
+        "utilities/steamLP.dat"
+        {
+            type          imported;
+            sha256        "b3aa1a94238fa6eaf5002717c4dc69e63640968e23dac58ecf28878cb8936de1";
+            computationalSha256 "f55087a7273dcc1026a7081a48460d476f940159d6d6c7febeb0eb704b05b56e";
+            origin        "data/standards/utilities/steamLP.dat";
+            originSha256  "dbdbb2c27fc17a2cb380ff4624f79380f85c37636b4642dff94ab9c38bb3bc22";
+            release       Choupo-2608;
+        }
+        "utilities/steamMP.dat"
+        {
+            type          imported;
+            sha256        "be99a52975832ce2520bc47d5638a375bf8053509908512ae4e8a026bfb67d54";
+            computationalSha256 "397d022f731fcbebdf25283c0f0ff4025eb098bc0c5bf484fb88c59e44d8ed6d";
+            origin        "data/standards/utilities/steamMP.dat";
+            originSha256  "4d25a447e0fdaaecf1b7c7b352f68fc1e181754925ab4120a3d8cbab15f37883";
+            release       Choupo-2608;
+        }
+    }
+}

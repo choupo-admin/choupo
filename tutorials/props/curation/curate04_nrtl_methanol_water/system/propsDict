@@ -67,8 +67,9 @@
       `validated` means inside the declared band, never better than every
       alternative.  Ideal mixing misses by 2.8 K.
     * Part of every residual here is not the pair's: the catalogue water
-      Antoine record boils 0.70 K low at 101.32 kPa (measured at this set's
-      own pure endpoint), and no pair can remove that.
+      record's own deviation at 101.32 kPa (0.70 K low while it was an
+      Antoine fit, measured at this set's own pure endpoint; the law has
+      been the IAPWS equation since 2026-11-16), and no pair can remove that.
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this
   frame (ideal-gas vapour, the catalogue's Antoine records); nothing here

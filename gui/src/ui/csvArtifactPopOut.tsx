@@ -42,7 +42,7 @@ License
 import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
 
-import { theme } from "../theme.js";
+import { buildAppTheme } from "../theme/themeState.js";
 import { CsvAutoPlot, dropPointColumn } from "./plotting/CsvAutoPlot.js";
 import { popOutPlotElement } from "./plotPopOut.js";
 
@@ -68,7 +68,7 @@ export async function popOutCsvArtifact(rel: string, csvText: string): Promise<v
   const root = createRoot(host);
   try {
     root.render(
-      <MantineProvider theme={theme} defaultColorScheme="light">
+      <MantineProvider theme={buildAppTheme()} defaultColorScheme="light">
         <div style={{ width: RENDER_W, height: RENDER_H }}>
           <CsvAutoPlot csv={dropPointColumn(csvText)} filename={rel} />
         </div>

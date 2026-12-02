@@ -194,6 +194,14 @@ TrayHydraulics::Geometry TrayHydraulics::readGeometry(const DictPtr& hyd)
     geo.orificeCoeff   = hyd->lookupScalarOrDefault("orificeCoefficient",    0.84);
     geo.floodFraction  = hyd->lookupScalarOrDefault("floodFraction",   0.80);
     geo.K2             = hyd->lookupScalarOrDefault("K2",              0.0);
+    geo.roundTo        = hyd->lookupScalarOrDefault("roundTo",         0.0);
+    if (geo.roundTo < 0.0)
+        throw std::runtime_error("TrayHydraulics: roundTo must be positive (a diameter step in m)");
+    for (const char* k : { "traySpacing", "weirHeight", "holeDiameter", "holeAreaFraction",
+                           "downcomerAreaFraction", "weirLengthFraction",
+                           "orificeCoefficient", "floodFraction" })
+        if (!hyd->found(k))
+            geo.assumed += std::string(geo.assumed.empty() ? "" : ", ") + k;
     {
         const std::string dpm = hyd->lookupWordOrDefault("pressureDropModel", "Sinnott");
         if (dpm != "Sinnott" && dpm != "BollesFair")
@@ -221,12 +229,21 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
                                                 const std::vector<scalar>&  V,
                                                 const std::vector<scalar>&  L,
                                                 const Geometry&             geo,
-                                                std::size_t                 feedStage)
+                                                std::size_t                 feedStage,
+                         const TwoLiquids*            split)
 {
     const std::size_t N = T.size(), n = thermo.n();
     Result res;
     res.designed = (geo.diameter <= 0.0);
     if (N < 3) return res;                      // no trays between the ends
+
+    //  C574: is stage j held as two liquids, with a usable lever fraction?
+    const auto splitOn = [&](std::size_t j)
+    {
+        return split && j < split->in.size() && split->in[j]
+            && split->xI[j].size() == n && split->xII[j].size() == n
+            && split->beta[j] > 0.0 && split->beta[j] < 1.0;
+    };
 
     const scalar TS_mm = geo.traySpacing * 1000.0;
     const scalar dh_mm = geo.holeDiameter * 1000.0;
@@ -257,9 +274,34 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         try
         {
             s.rhoV = thermo.density(T[j], P, y[j], DensityPhase::Vapour);
+            if (splitOn(j))
+            {
+                //  C574: two layers, each priced at its own composition;
+                //  the tray's density is their total mass over their total
+                //  volume.
+                const scalar b = split->beta[j];
+                scalar MI = 0.0, MII = 0.0;
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    MI  += split->xI[j][i]  * thermo.comp(i).MW();
+                    MII += split->xII[j][i] * thermo.comp(i).MW();
+                }
+                const LiquidDensity lI  = liquidDensity(thermo, T[j], P, split->xI[j]);
+                const LiquidDensity lII = liquidDensity(thermo, T[j], P, split->xII[j]);
+                const scalar mass = (1.0 - b) * MI + b * MII;
+                const scalar vol  = (1.0 - b) * MI / lI.rho + b * MII / lII.rho;
+                s.rhoL = mass / vol;
+                noteDropped(lI,  res.liquidDensityDropped, res.liquidDensityDroppedMax);
+                noteDropped(lII, res.liquidDensityDropped, res.liquidDensityDroppedMax);
+                if (res.twoLiquidTrays++ == 0) res.twoLiquidFirst = j + 1;
+                res.twoLiquidLast = j + 1;
+            }
+            else
+            {
             const LiquidDensity lq = liquidDensity(thermo, T[j], P, x[j]);
             s.rhoL = lq.rho;
             noteDropped(lq, res.liquidDensityDropped, res.liquidDensityDroppedMax);
+            }
         }
         catch (const std::exception& e)
         {
@@ -284,15 +326,29 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
         //  in this block is refused, ColumnTypedProperties.H).
         if (thermo.hasSurfaceTension())
         {
+            if (splitOn(j))
+            {
+                //  C574: the lower of the two layers' surface tensions.
+                const LiquidDensity sI  = surfaceTension(thermo, T[j], 0.0, split->xI[j]);
+                const LiquidDensity sII = surfaceTension(thermo, T[j], 0.0, split->xII[j]);
+                const LiquidDensity& st = (sI.rho <= sII.rho) ? sI : sII;
+                s.sigma = st.rho;
+                s.sigmaUnpriced = std::max(sI.droppedFraction, sII.droppedFraction);
+                noteDropped(sI,  res.surfaceTensionDropped, res.surfaceTensionDroppedMax);
+                noteDropped(sII, res.surfaceTensionDropped, res.surfaceTensionDroppedMax);
+            }
+            else
+            {
             const LiquidDensity st = surfaceTension(thermo, T[j], 0.0, x[j]);
             s.sigma = st.rho;
             s.sigmaUnpriced = st.droppedFraction;
             noteDropped(st, res.surfaceTensionDropped, res.surfaceTensionDroppedMax);
+            }
         }
         else
             throw std::runtime_error("TrayHydraulics: the flooding correlation needs the "
                 "surface tension.  Add `transport { interface { surfaceTension { model"
-                " BrockBird; } } }` to the property dictionary -- it will not be guessed,"
+                " tauPower; } } }` (water, alcohols: NOT BrockBird) to the property dictionary -- it will not be guessed,"
                 " and a column block does not carry a property (C398 A4)");
 
         s.F_LV  = (mL / mV) * std::sqrt(s.rhoV / s.rhoL);
@@ -326,6 +382,15 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
     if (res.designed)
         for (const auto& s : res.stages)
             res.diameter = std::max(res.diameter, s.diameterRequired);
+    //  E47: the standard-size step.  The computed diameter is kept; the trays
+    //  are rated (pass 2) at the rounded one.
+    if (res.designed && geo.roundTo > 0.0 && res.diameter > 0.0
+        && std::isfinite(res.diameter))
+    {
+        res.diameterComputed = res.diameter;
+        res.diameter = std::ceil(res.diameter / geo.roundTo - 1e-9) * geo.roundTo;
+        res.diameterRounded = res.diameter;
+    }
     //  THE TRUE CAUSE, when there is no diameter to build on.  Every tray's
     //  requirement is finite by now, so this fires only on a column whose
     //  traffic asks for none -- and it says so, rather than letting a zero
@@ -462,6 +527,11 @@ TrayHydraulics::Result TrayHydraulics::evaluate(const ThermoPackage&        ther
 }
 
 
+static bool isAssumed(const TrayHydraulics::Geometry& g, const std::string& key)
+{
+    return (", " + g.assumed + ", ").find(", " + key + ", ") != std::string::npos;
+}
+
 void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
 {
     if (verbosity < 2 || r.stages.empty()) return;
@@ -475,7 +545,20 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
               << geo.holeDiameter * 1000.0 << " mm at " << geo.holeAreaFrac * 100.0
               << " % of the active area\n"
               << "  C_o = " << geo.orificeCoeff
-              << "  (declared -- the Liebson chart value for this A_h/A_p and t/d_h)\n";
+              << (isAssumed(geo, "orificeCoefficient")
+                    ? "  (assumed (default) -- the Liebson chart value for A_h/A_p ~ 0.1 and t/d_h ~ 0.5; declare `orificeCoefficient` to change it)\n"
+                    : "  (declared)\n");
+    if (!geo.assumed.empty())
+        std::cout << "  geometry ASSUMED (default, not declared in hydraulics {}): "
+                  << geo.assumed << "  (every other geometry key is declared in the block)\n";
+    if (r.diameterRounded > 0.0)
+        std::cout << "  diameter: computed " << r.diameterComputed << " m -> ROUNDED UP to "
+                  << r.diameterRounded << " m (roundTo " << geo.roundTo
+                  << " m); every tray below is RATED at the rounded diameter\n";
+    else if (geo.roundTo > 0.0)
+        std::cout << "  roundTo ignored: the diameter is given (RATING)\n";
+    std::cout << "  entrainment NOT checked (no entrainment / Fair-correlation check in this"
+                 " pass; `efficiency { entrainment ...; }` is a separate block)\n";
     if (geo.bollesFair)
         std::cout << "  pressure drop: Bolles & Fair, h_d + beta (h_w + h_ow)"
                      " (Perry 9th ed. Eqs. 14-100..14-109)\n";
@@ -493,9 +576,11 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
     //  section and nothing to compare.
     if (r.diameterRectifying > 0.0 && r.diameterStripping > 0.0)
     {
-        const scalar big = std::max(r.diameterRectifying, r.diameterStripping);
+        const scalar big = (r.diameterRounded > 0.0)
+            ? r.diameterRounded : std::max(r.diameterRectifying, r.diameterStripping);
         const scalar sml = std::min(r.diameterRectifying, r.diameterStripping);
-        const scalar gap = (big - sml) / big;
+        const scalar gap = (std::max(r.diameterRectifying, r.diameterStripping) - sml)
+                         / std::max(r.diameterRectifying, r.diameterStripping);
         std::cout << std::setprecision(3)
                   << "  by section: rectifying (above stage " << r.feedStage
                   << ") needs " << r.diameterRectifying << " m,  stripping needs "
@@ -544,6 +629,66 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
                       << "\n";
     }
 
+    //  THE DESIGN BY SECTION (C574): what a tray data sheet asks for, per
+    //  section of the tower, read from the trays rated above.  The tower is
+    //  rated at ONE diameter (the widest tray's), so the areas are the built
+    //  tower's; the section's own requirement is printed beside them.
+    if (r.feedStage > 0 && r.diameter > 0.0)
+    {
+        const scalar At = 0.25 * constant::pi * r.diameter * r.diameter;
+        const scalar Ad = geo.downcomerFrac * At;
+        const scalar Aa = At - 2.0 * Ad;
+        std::cout << std::setprecision(4)
+                  << "\n  design by section (tower built at D = " << r.diameter << " m):"
+                     "  A_tower " << At << " m2,  A_downcomer " << Ad
+                  << " m2 (each),  A_net " << (At - Ad) << " m2,  A_active " << Aa
+                  << " m2,  A_holes " << geo.holeAreaFrac * Aa << " m2,  weir "
+                  << geo.weirLengthFrac * r.diameter << " m\n"
+                  << "  section      trays   D_req   %flood    backup / limit   weir crest"
+                     "    dP per tray     hole velocity / weep point\n"
+                     "                        (m)     (max)        (mm, max)      (mm)    "
+                     "      (Pa)             (min ratio)\n";
+        for (int sec = 0; sec < 2; ++sec)
+        {
+            std::size_t nT = 0, nWeep = 0, nDc = 0;
+            scalar fl = 0.0, hb = 0.0, hbLim = 0.0, owLo = 0.0, owHi = 0.0;
+            scalar dpLo = 0.0, dpHi = 0.0, wr = 0.0;
+            for (const auto& s : r.stages)
+            {
+                const bool rect = s.index < r.feedStage;
+                if (rect != (sec == 0)) continue;
+                const scalar ratio = (s.u_hMin > 0.0) ? s.u_h / s.u_hMin : 0.0;
+                if (nT == 0) { owLo = owHi = s.h_ow; dpLo = dpHi = s.dP; wr = ratio; }
+                ++nT;
+                fl = std::max(fl, s.floodApproach);
+                hb = std::max(hb, s.h_b);  hbLim = s.h_bMax;
+                owLo = std::min(owLo, s.h_ow);  owHi = std::max(owHi, s.h_ow);
+                dpLo = std::min(dpLo, s.dP);    dpHi = std::max(dpHi, s.dP);
+                wr = std::min(wr, ratio);
+                if (s.weeps) ++nWeep;
+                if (s.downcomerFloods) ++nDc;
+            }
+            if (nT == 0) continue;
+            std::cout << "  " << (sec == 0 ? "rectifying " : "stripping  ")
+                      << std::setw(6) << nT
+                      << std::setprecision(3) << std::setw(9)
+                      << (sec == 0 ? r.diameterRectifying : r.diameterStripping)
+                      << std::setprecision(1) << std::setw(8) << fl * 100.0
+                      << std::setw(10) << hb << " / " << hbLim
+                      << (nDc > 0 ? " FLOODS" : "       ")
+                      << std::setw(6) << owLo << " - " << owHi
+                      << std::setprecision(0) << std::setw(8) << dpLo << " - " << dpHi;
+            if (r.weepChecked)
+                std::cout << std::setprecision(2) << std::setw(12) << wr
+                          << (nWeep > 0 ? "  (" + std::to_string(nWeep) + " tray(s) WEEP)"
+                                        : "  (none weeps)");
+            else
+                std::cout << "     not checked (no K2)";
+            std::cout << "\n";
+        }
+        std::cout << std::setprecision(3);
+    }
+
     std::cout << std::setprecision(1)
               << "  worst tray: " << r.floodApproachMax * 100.0 << " % of flood on stage "
               << r.floodStage << "    column dP = " << std::setprecision(2)
@@ -562,8 +707,9 @@ void TrayHydraulics::report(const Result& r, const Geometry& geo, int verbosity)
         std::cout << "  WARNING: " << r.nDcFlood << " tray(s) back the downcomer above "
                      "half the (spacing + weir) -- the column floods from below\n";
     if (!r.weepChecked)
-        std::cout << "  weeping NOT checked: give `K2` (read off the weep-point chart "
-                     "against h_w + h_ow) and the check runs\n";
+        std::cout << "  weeping NOT checked: give `K2` (read off the Eduljee 1959 weep-point "
+                     "chart, as reproduced by Sinnott / Towler, against h_w + h_ow; no "
+                     "published algebraic fit is shipped) and the check runs\n";
     else if (r.nWeeping > 0)
         std::cout << "  WARNING: " << r.nWeeping << " tray(s) weep -- the hole velocity "
                      "falls below the weep point, liquid rains through\n";

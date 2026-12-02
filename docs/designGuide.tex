@@ -1008,7 +1008,17 @@ small tubes).
   the \textbf{critical \textasciitilde30--40 kW/m\textsuperscript{2}} to dodge film
   boiling. See Choupo \texttt{tutorials/steady/distillation}
   (condenser/reboiler duties) and
-  \texttt{tutorials/steady/heat}.
+  \texttt{tutorials/steady/heat}.  Beyond the rule of thumb, the kettle's
+  boiling side is designed by the engine: a reduced-pressure nucleate
+  correlation (Mostinski or Cooper), Palen's bundle and mixture factors, the
+  bundle's critical heat flux and the shell's vapour space --- Theory Guide,
+  ``The kettle reboiler's boiling side'', and
+  \texttt{tutorials/steady/distillation/column32\_kettle\_reboiler\_boiling}.
+  A vertical thermosiphon is designed too (the circulation rate from the
+  loop's pressure balance, Chen's flow-boiling coefficient, the mist-flow and
+  critical-flux limits) --- Theory Guide, ``The vertical thermosiphon
+  reboiler'', and
+  \texttt{tutorials/steady/distillation/column32b\_thermosiphon\_reboiler}.
 \end{itemize}
 
 \hypertarget{ux3b4t_min-lmtd-correction-fouling}{%
@@ -1102,6 +1112,16 @@ cheapest steam/refrigerant the pockets allow, spot an intermediate
 utility (cheaper MP steam, or raising steam from recovered heat), and
 see where a fired heater or molten salt is GENUINELY needed versus where
 recovered heat suffices.
+
+\textbf{Utility levels in the catalogue.} LP steam 2.5 bar, 127 C; MP
+steam 11 bar, 184 C; HP steam 41 bar, 252 C; cooling water 25 to 35 C;
+chilled water 7 to 12 C (the choice for a condenser that must reach 25 C
+or lower); propylene-glycol brine 0 to 5 C. A case names a level
+(\texttt{utility steamLP;}); to change its temperature or pressure it
+carries its own copy of the record in \texttt{constant/utilities/}, which
+wins over the catalogue by name. Cooling and chilled water design an
+exchanger through their own water properties; the brine record carries a
+heat capacity only, so an exchanger design on it is refused by name.
 
 \hypertarget{fired-heaters--furnaces}{%
 \section{Fired heaters \& furnaces}\label{fired-heaters--furnaces}}

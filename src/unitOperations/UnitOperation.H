@@ -54,6 +54,7 @@ Description
 #include "core/Types.H"
 #include "streams/ProcessStream.H"
 #include "result/UnitProfile.H"
+#include "result/ColumnParts.H"
 #include "result/ClosureVariable.H"
 #include "unitOperations/UnitAcceptance.H"
 
@@ -71,6 +72,7 @@ namespace Choupo {
 // of the 95-unit include fan-out; each .cpp that actually CALLS package
 // methods includes thermo/ThermoPackage.H itself (build hygiene 3/6).
 class ThermoPackage;
+namespace solver { struct JacobianAuditLedger; }   // solver/NewtonND.H
 
 class UnitOperation
 {
@@ -157,6 +159,12 @@ public:
     // optional means "do not show a profile plot for this unit".
     virtual std::optional<UnitProfile> profile() const { return std::nullopt; }
 
+    //  THE UNIT'S PARTS (C589): the pieces of equipment its model implies and
+    //  the named streams between them inside the node (a distillation column:
+    //  condenser, reflux drum or decanter, reboiler).  Kept out of the
+    //  flowsheet's streams.  Default: none.
+    virtual std::optional<ColumnParts> columnParts() const { return std::nullopt; }
+
     // ---- THE DECLARED INTERIOR (the other direction of the same object) ----
     //
     //  A STATE DIRECTORY IS A RESTARTABLE SNAPSHOT.  In OpenFOAM a time
@@ -193,6 +201,59 @@ public:
         auto it = declaredInterior_.find(kind);
         return it == declaredInterior_.end() ? nullptr : &it->second;
     }
+
+    //  THE UNIT'S OWN PROFILE OF THE PREVIOUS RECYCLE PASS, held by the
+    //  flowsheet (a unit is rebuilt on every pass and keeps nothing) and
+    //  handed over BEFORE solve() from the second pass of a run on.  It is
+    //  the profile a CONVERGED solve of this same unit published in this same
+    //  run -- a unit that fails throws, so no other kind is ever stored.  A
+    //  unit may START from it (a convergence aid: announced by the unit, and
+    //  a declared interior wins over it); a unit that ignores it is unchanged.
+    void setPreviousPassProfile(UnitProfile p) { previousPassProfile_ = std::move(p); }
+
+    //  A PART OF THE UNIT ON ITS OWN PROPERTY VARIANT (the ONE door).  A
+    //  sub-block of the unit's `operation {}` that writes `thermo <variant>;`
+    //  (a column's `condenser { type decanter; thermo <variant>; }`) is
+    //  resolved and built by the flowsheet, by the builder of a unit's own
+    //  variant, and handed over here BEFORE solve(), under the sub-block's
+    //  name.  The package is the flowsheet's and outlives the unit (a unit
+    //  is rebuilt on every pass and keeps nothing); solve()'s `thermo`
+    //  stays the package the unit's streams are priced on.
+    //
+    //  A unit names the sub-blocks it reads a package for in
+    //  acceptsCompanion (default: none), so a sub-block nobody reads is
+    //  REFUSED BY NAME (companionRefusal, the one sentence) and no package is
+    //  built for it: the flowsheet asks before building, setCompanion again
+    //  at the hand-over.
+    struct Companion
+    {
+        const ThermoPackage* package = nullptr;
+        std::string          variant;      // the variant's name, for the run's announcement
+    };
+    virtual bool acceptsCompanion(const std::string& /*block*/) const { return false; }
+    static std::string companionRefusal(const std::string& type, const std::string& unit,
+                                        const std::string& block);
+    void setCompanion(const std::string& block, const ThermoPackage& package,
+                      const std::string& variant, const std::string& unit);
+    //  Null when the case declared none for that sub-block.
+    const Companion* companion(const std::string& block) const
+    {
+        auto it = companions_.find(block);
+        return it == companions_.end() ? nullptr : &it->second;
+    }
+
+    //  THE UNIT'S JACOBIAN-AUDIT LEDGER FOR THIS RUN, held by the flowsheet
+    //  for the same reason (a unit is rebuilt on every pass and keeps
+    //  nothing): a Newton that audits a declared structure or an analytic
+    //  Jacobian against a dense finite-difference one does it once per unit
+    //  per run, and reads the verdict on later passes (solver/NewtonND.H,
+    //  JacobianAuditLedger).  Null when the unit runs outside a flowsheet
+    //  pass: the unit then audits every solve, as it always did.
+    void setJacobianAuditLedger(std::shared_ptr<solver::JacobianAuditLedger> l)
+    { jacobianAuditLedger_ = std::move(l); }
+    solver::JacobianAuditLedger* jacobianAuditLedger() const { return jacobianAuditLedger_.get(); }
+    const UnitProfile* previousPassProfile() const
+    { return previousPassProfile_ ? &*previousPassProfile_ : nullptr; }
 
     //  THE SEED THIS UNIT WOULD USE IF THE CASE DECLARED NOTHING, published
     //  so `choupo-init0` can MATERIALISE it as a `0/internalStates/` file.
@@ -284,6 +345,9 @@ public:
 private:
     std::vector<scalar>                    residuals_;
     std::map<std::string, UnitProfile>     declaredInterior_;
+    std::optional<UnitProfile>             previousPassProfile_;
+    std::map<std::string, Companion>       companions_;
+    std::shared_ptr<solver::JacobianAuditLedger> jacobianAuditLedger_;
     static std::map<std::string, Factory>& registry();
 };
 

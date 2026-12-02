@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/isopropanol.dat"  "98bd3d2c1d7b3a76a417f2842c80994f2b2bb216ad589408994ab03a7d2028e8";
+        "components/isopropanol.dat"  "6ba427c7a9ad77ae0513e0bcf26a73dd46b37d2622b924a0d02bd0b862d16618";
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/NRTL/isopropanol-water.dat"  "3e03a684d6b51c3a844d410058ee087542d7879787861b81fc2bb4c7ef63666e";

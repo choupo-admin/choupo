@@ -64,7 +64,7 @@ export function DeclaredViews({ result }: { result: Pick<RunResult, "postProcess
       {items.map((it) => (
         <Box key={`${it.op}/${it.name}`} data-declared-view={it.name}
           style={{ minWidth: 0, ...(it.kind === "table" ? { gridColumn: "1 / -1" } : {}) }}>
-          <ViewFigure item={it} csv={csvFiles[it.file]} references={result.postProcessing?.references} />
+          <ViewFigure item={it} csv={csvFiles[it.file]} files={csvFiles} references={result.postProcessing?.references} />
         </Box>
       ))}
     </Box>

@@ -97,6 +97,16 @@ ENTRIES = [
        [PY, "bin/curate/release_inventory.py", "--check"], "pre",
        note="its --check ALSO refuses a corpus count hand-carried in prose; "
             "regeneration cannot fix that half"),
+    _e("themeOutputs",
+       ["gui/src/theme/mantine.generated.ts", "gui/src/theme/tokens.generated.ts",
+        "gui/src/theme/tokens.generated.css", "site/theme.css",
+        "docs/colors.generated.tex",
+        "gui/src/theme/contrastFixture.generated.json"],
+       [PY, "bin/curate/gen_theme.py"],
+       [PY, "bin/curate/gen_theme.py", "--check"], "pre",
+       note="C579: one generator from gui/src/theme/tokens.json; also patches "
+            "theme_color in gui/public/manifest.webmanifest and gui/index.html "
+            "in place (hand-written files, so not listed)"),
     _e("designGuideIndex", ["generated/designGuideIndex.json"],
        [PY, "bin/curate/design_guide_index.py"],
        [PY, "bin/curate/design_guide_index.py", "--check"], "pre"),
@@ -159,6 +169,18 @@ ENTRIES = [
        note="only the regions between BEGIN/END GENERATED unit-acceptance "
             "markers; the rest of the catalogue is hand-written.  Runs both "
             "binaries' --describe-units (DEV.md 4c C188 slice C)"),
+    _e("llmCatalogue", ["docs/ai/catalogue.md"],
+       [PY, "bin/curate/gen_llm_catalogue.py"],
+       [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
+       note="C580: the served list of component names and binary pairs, from "
+            "data/standards/; check_capability_index holds it fresh in the suite"),
+    _e("capabilityIndex", ["docs/ai/capabilities.md"],
+       [PY, "bin/curate/capability_index.py"],
+       [PY, "bin/curate/capability_index.py", "--check"], "pre",
+       conflict="human", scope="region",
+       note="C580: only the region between the INDEX markers, one line per "
+            "concept of docs/ai/capabilities/*.md; the head of the page is "
+            "hand-written"),
     _e("unitAcceptanceJson", ["gui/schemas/unitAcceptance.json"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",

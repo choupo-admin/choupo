@@ -1,0 +1,33 @@
+// Mutual solubility of diisopropyl ether (DIPE) and water at atmospheric pressure.
+// Hwang, I.-C., Park, S.-J., Choi, J.-S. (2008). Fluid Phase Equilibria 269, 1-5.
+// doi:10.1016/j.fluid.2008.04.010.  Values transcribed from the NIST ThermoML
+// record of that article (thirdParty/thermoml/10.1016/j.fluid.2008.04.010.json,
+// sha256 6e9fdc6f...); the measurements belong to the article.  Expanded
+// uncertainty stated in the record: 0.002 in each mole fraction (95 %).
+// phase1 = the ether-rich liquid, phase2 = the water-rich liquid.
+property     binaryLLE.binodal;
+system       ( diisopropylEther water );
+provenance
+{
+    source   measured;
+    citation "Hwang, Park & Choi (2008). Fluid Phase Equilib. 269, 1-5";
+    doi      "10.1016/j.fluid.2008.04.010";
+    sha256   "6e9fdc6f3854867ab9855fb6587e4388151867792b9c563c82ed45d26fc8ed51";
+}
+columns
+(
+    { name T;                            unit K; }
+    { name x_diisopropylEther_phase1;    unit -; }
+    { name x_diisopropylEther_phase2;    unit -; }
+);
+data
+(
+    288.15  0.9758  0.0012
+    293.15  0.9730  0.0016
+    298.15  0.9709  0.0018
+    303.15  0.9668  0.0023
+    308.15  0.9634  0.0025
+    313.15  0.9612  0.0028
+    318.15  0.9545  0.0035
+    323.15  0.9490  0.0049
+);

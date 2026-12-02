@@ -282,7 +282,12 @@ export function UnitNode({ id, data, selected }: NodeProps) {
           <>
             <Handle id="reboiler" type={linked.includes("reboiler") ? "source" : "target"}
               position={Position.Bottom} isConnectable={false}
-              style={{ left: "50%", background: "#e8590c", width: 8, height: 8, pointerEvents: "none" }} />
+              style={{ left: "50%", background: "var(--choupo-heat)", width: 8, height: 8, pointerEvents: "none" }} />
+            {/* a decanter column: overhead vapour leaves up, the returned layer comes back (toGraph) */}
+            <Handle id="decVap" type="source" position={Position.Top} isConnectable={false}
+              style={{ left: "30%", background: "var(--choupo-phase-vapour)", width: 8, height: 8, pointerEvents: "none" }} />
+            <Handle id="decReflux" type="target" position={Position.Top} isConnectable={false}
+              style={{ left: "70%", background: "var(--choupo-phase-liquid)", width: 8, height: 8, pointerEvents: "none" }} />
             <Handle id="condenser" type={linked.includes("condenser") ? "source" : "target"}
               position={Position.Top} isConnectable={false}
               style={{ left: "50%", background: "#22b8cf", width: 8, height: 8, pointerEvents: "none" }} />

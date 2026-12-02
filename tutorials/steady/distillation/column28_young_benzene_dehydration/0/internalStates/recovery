@@ -1,0 +1,94 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  THE INTERNAL STATE OF ONE UNIT, inside the state view that
+  holds its streams.  A state directory is a RESTARTABLE
+  SNAPSHOT: the streams are the boundary, this is what the
+  equipment holds between them.  One file per unit, one block
+  per kind of field (stageProfile, axialProfile,
+  sizeDistribution, swingTable), filed under `internalStates/`
+  so a unit and a stream sharing a name can never collide.
+
+  In `converged/` this file is REGENERATED WHOLE on every run
+  together with the streams beside it.  Do not edit it there --
+  an edit is destroyed by the next run without a word.
+
+  COPY it into the case's `0/internalStates/` at the
+  same address to DECLARE it as the interior the next
+  run starts from -- this unit reads stageProfile.  A
+  declared profile that does not satisfy the balances
+  is a SEED, not an answer.
+
+  It is a PROJECTION of the profile this unit publishes through
+  `UnitOperation::profile()` -- the same record the result JSON
+  carries under `profiles` and `profile.csv` carries in the
+  reports.  Nothing here was computed for this file.
+
+  Internal state is a field over a coordinate of the equipment
+  (position, stage, particle size) or its inventory (loadings
+  per component); a construction over a parameter sweep
+  (van Heerden, Merkel) is an analysis and stays in the reports.
+\*---------------------------------------------------------------------------*/
+
+recordType  internalState;
+
+unit        "recovery";
+equipment   distillationColumn;
+
+stageProfile
+{
+    xAxis       stage;
+    nPoints     9;
+
+    columns
+    {
+        stage
+        (
+            1 2 3 4 5 6 7 8
+            9
+        );
+        T
+        (
+            346.220883171 348.964839061 349.616260787 350.095812412 352.544832681 354.048446775 359.825611573 369.706369689
+            372.702176798
+        );
+        tpd
+        (
+            0 0 0 0 0 0 0 0
+            0
+        );
+        x_benzene
+        (
+            0.0498405716509 0.0193622659753 0.0138534021675 0.0105224887854 0.000927437657134 4.11582418203e-05 1.80007254547e-07 1.40389477821e-10
+            8.00470800755e-14
+        );
+        x_ethanol
+        (
+            0.706617445611 0.688000569355 0.638482922922 0.565497732467 0.523329056739 0.374513794371 0.108612302796 0.0141983904631
+            0.00152240084008
+        );
+        x_water
+        (
+            0.243541982738 0.29263716467 0.34766367491 0.423979778748 0.475743505604 0.625445047387 0.891387517196 0.985801609396
+            0.99847759916
+        );
+        y_benzene
+        (
+            0.232594256786 0.124580626417 0.106762314062 0.103679861559 0.0123996855954 0.00109295842271 4.85811870119e-05 2.12703305779e-07
+            1.65649839972e-10
+        );
+        y_ethanol
+        (
+            0.58875448334 0.658415494178 0.647321341734 0.618061819299 0.666110117528 0.616456434641 0.441783302365 0.128063864395
+            0.0164657249943
+        );
+        y_water
+        (
+            0.178651259874 0.217003879404 0.245916344203 0.278258319141 0.321490196876 0.382450606936 0.558168116448 0.871935922901
+            0.98353427484
+        );
+    }
+
+    markers
+    (
+        { x 4; label "feed"; }
+    );
+}

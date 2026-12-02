@@ -125,6 +125,11 @@ public:
            const std::string& dictName = "propsDict", bool flowsheetRun = false);
     ~Reader();
 
+    //  Declare further views from dictionaries built by the engine itself (the
+    //  postDict `calibration` request expands into ordinary views, C541).
+    //  The same parse, the same refusals, the same one-file-per-name rule.
+    void addViews(const std::vector<DictPtr>& list, const std::string& at);
+
     //  Add each operation's default views, resolve every view against the
     //  run's publications, write the CSVs and sidecars, print the tables, and
     //  return the result-JSON block body (a JSON object), or "" when the run

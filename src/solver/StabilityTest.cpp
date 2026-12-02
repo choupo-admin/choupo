@@ -154,7 +154,8 @@ StabilityResult michelsenTPD(const Phase&   phase,
     const sVector& z,
     scalar         tmTol,
     int            maxIter,
-    scalar         ssTol)
+    scalar         ssTol,
+    const StabilityStarts& extra)
 {
     const std::size_t n = z.size();
 
@@ -217,8 +218,36 @@ StabilityResult michelsenTPD(const Phase&   phase,
         tryProbe(std::move(Y0), static_cast<int>(n));
     }
 
+    //  Extra starts (C538 slice A), after the flash's own, so a caller that
+    //  asks for none gets the same probes and the same probeIndex as before.
+    int extraId = static_cast<int>(n) + 1;
+    if (extra.binaryMidpoints)
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = i + 1; j < n; ++j)
+            {
+                sVector Y0(n, 1.0e-3);
+                Y0[i] = 0.5; Y0[j] = 0.5;
+                tryProbe(std::move(Y0), extraId++);
+            }
+    for (const auto& c : extra.compositions)
+    {
+        if (c.size() != n) continue;
+        sVector Y0(n);
+        for (std::size_t i = 0; i < n; ++i) Y0[i] = std::max<scalar>(1.0e-6, c[i]);
+        tryProbe(std::move(Y0), extraId++);
+    }
+
     // Discriminate: tm < tmTol  ⇒  feed is unstable, split exists.
     best.unstable = (best.tmMin < tmTol);
+    //  The band between tmTol and the arithmetic floor (C553 a): a weak but
+    //  real instability, flagged for the caller to confirm or announce.
+    if (!best.unstable && best.tmMin < -tmMarginalFloor && best.trialY.size() == n)
+    {
+        scalar d = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+            d = std::max(d, std::abs(best.trialY[i] - z[i]));
+        best.marginal = d > tmMarginalDistinct;
+    }
     return best;
 }
 

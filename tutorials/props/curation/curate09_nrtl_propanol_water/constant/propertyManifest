@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/1Propanol.dat"  "2bf5df6f1e5ad74a07ed3465b77c95233f5e4f5c2964b3bf17fb2a6ee568a425";
+        "components/1Propanol.dat"  "1d92cabe7e89b9beab2cbbabbff3a1c46504a3560b51f5c2c967d8f6948b962a";
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:547a384505722e26dbab886045a02da3dc6eeb64ff5ae038276f56ef9db4dc19";
         "parameters/Henry/1Propanol-water.dat"  "9795532df5ad92245a3672b9900e3eaeba209f32bce5b743310b54e82f4e38d7";

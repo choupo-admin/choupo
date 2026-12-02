@@ -1,0 +1,41 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fitA                   chi2             68.9469737505      1e-4
+diag    fitA                   chi2_reduced     4.92478383932      1e-4
+diag    fitA                   cond             105.892891418      1e-4
+diag    fitA                   converged        1                  1e-4
+diag    fitA                   dof              14                 1e-4
+diag    fitA                   identifiable     1                  1e-4
+diag    fitA                   iter             5                  1e-4
+diag    fitA                   maxAbsCorr       0.552328032851     1e-4
+diag    fitA                   n_blocks         3                  1e-4
+diag    fitA                   n_data           54                 1e-4
+diag    fitA                   n_params         2                  1e-4
+diag    fitA                   params_at_bound  0                  1e-4
+diag    fitA                   penalised_points 0                  1e-4
+diag    fitA                   rms              2.07585786108      1e-4
+diag    fitB                   chi2             68.9469737054      1e-4
+diag    fitB                   chi2_reduced     4.9247838361       1e-4
+diag    fitB                   cond             105.899245292      1e-4
+diag    fitB                   converged        1                  1e-4
+diag    fitB                   dof              14                 1e-4
+diag    fitB                   identifiable     1                  1e-4
+diag    fitB                   iter             18                 1e-4
+diag    fitB                   maxAbsCorr       0.552319049317     1e-4
+diag    fitB                   n_blocks         3                  1e-4
+diag    fitB                   n_data           54                 1e-4
+diag    fitB                   n_params         2                  1e-4
+diag    fitB                   params_at_bound  0                  1e-4
+diag    fitB                   penalised_points 0                  1e-4
+diag    fitB                   rms              2.0758578604       1e-4
+diag    fitA                   start_scan.tried 169                1e-4
+diag    fitA                   start_scan.block 0                  1e-4
+diag    fitA                   fit.0.value      525.588382655      1e-3
+diag    fitA                   fit.1.value      1360.33081949      1e-3
+diag    fitA                   block.1.within_band 0               1e-4
+diag    fitB                   fit.0.value      525.587844119      1e-3
+diag    fitB                   fit.1.value      1360.34047688      1e-3
+diag    fitB                   block.1.within_band 1               1e-4
+verdict fitA                   verdict          notValidated       exact
+verdict fitB                   verdict          validated          exact

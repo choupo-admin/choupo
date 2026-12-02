@@ -56,6 +56,7 @@ import {
   dismissChip, pushChip, type ArtifactChip,
 } from "../agent/artifactChips.js";
 
+import { PHASE_SCHEMES } from "../theme/tokens.generated";
 // The CSV pop-out pulls CsvAutoPlot -> Plotly (~1 MB).  AgentConsole is EAGER
 // in the AppShell, so a static import here would drag Plotly into the main
 // bundle (every CsvAutoPlot consumer is deliberately lazy -- see AppShell).
@@ -72,7 +73,7 @@ const FLOAT_W = 760;
 // xterm themes per colour scheme.  The light theme remaps the 16 ANSI colours to
 // dark-on-white variants so the CLI's output (which assumes a dark terminal --
 // bright-white text, etc.) stays legible on a light background.
-const TERM_DARK = { background: "#151b1e", foreground: "#d4d4d4", cursor: "#26c6da" };
+const TERM_DARK = { background: "#151b1e", foreground: "#d4d4d4", cursor: PHASE_SCHEMES.default.dark.liquid };
 const TERM_LIGHT = {
   background: "#ffffff", foreground: "#1f2933", cursor: "#0097a7",
   selectionBackground: "#c5f6fa",

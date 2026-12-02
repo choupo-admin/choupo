@@ -152,6 +152,9 @@ export interface ExploreSpec {
     carrier: string; condensable: string;
     P: number; TminC: number; TmaxC: number; gridN: number;
     rh: number[]; wetBulb: number[];
+    /** optional ONE state point the ENGINE reads (dew point, wet bulb, h):
+     *  dry-bulb T [degC] and relative humidity [%]. */
+    state?: { TC: number; RHpct: number };
   };
   /** Membrane-scaling audit via the scalingScan engine op: speciate a water
    *  analysis at a series of RO/NF recoveries -> SI = log10(IAP/K) per mineral
@@ -406,6 +409,8 @@ export function synthesizeExploreCase(spec: ExploreSpec): CaseFiles {
         grid: { n: spec.psychrometry.gridN },
         relativeHumidity: [...spec.psychrometry.rh],
         wetBulb: [...spec.psychrometry.wetBulb],
+        ...(spec.psychrometry.state
+          ? { state: { T: spec.psychrometry.state.TC, RH: spec.psychrometry.state.RHpct } } : {}),
         output: { file: EXPLORE_OUTPUT },
       }
     : null;

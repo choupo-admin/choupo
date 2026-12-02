@@ -216,6 +216,8 @@ export function psychroSpec(args: {
   rhStep: number;
   /** ΔT [°C] between wet-bulb / adiabatic-saturation anchor lines. */
   wbStepC: number;
+  /** the student's state point (T degC, RH %), read by the engine. */
+  state?: { TC: number; RHpct: number };
   componentFiles?: Record<string, string>;
 }): ExploreSpec {
   const byTb = [...args.pair].sort((a, b) =>
@@ -242,6 +244,7 @@ export function psychroSpec(args: {
     psychrometry: {
       carrier, condensable, P: args.P, TminC, TmaxC,
       gridN: Math.max(20, Math.round(args.gridN)), rh, wetBulb,
+      ...(args.state ? { state: args.state } : {}),
     },
     transport: { model: "Chung", thermalConductivity: "Eucken", diffusivity: "Fuller" },
     ...(args.componentFiles && Object.keys(args.componentFiles).length > 0

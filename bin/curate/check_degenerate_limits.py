@@ -678,10 +678,20 @@ def worst_closure(js: dict, unit: str, ins, outs, nu):
     return worst, where, f_in
 
 
+#  A case carrying `.expect-refusal` is refused by design (bin/runTests holds
+#  that it refuses by name, exit 2): no column closure exists to read.  Named
+#  in the verdict, never silently dropped.
+REFUSED_BY_DESIGN = set()
+
+
 def column_cases(models):
     out = []
     for fs in sorted(ROOT.glob("tutorials/**/system/flowsheetDict")):
         if "distillationColumn" not in fs.read_text():
+            continue
+        if ((fs.parent.parent / ".expect-refusal").exists()
+                or gatekit.is_refusal_witness(fs.parent.parent)):
+            REFUSED_BY_DESIGN.add(str(fs.parent.parent.relative_to(ROOT)))
             continue
         cols = [c for c in column_units(fs) if c[1] in models]
         if cols:
@@ -764,12 +774,18 @@ def mesh_closure_arm():
         #  (bin/curate/suite_cache.py), so it is read rather than repeated --
         #  acetonePlant alone is 40 s.  Standalone, or for a case the cache
         #  does not hold, the case is run live.
-        cached = suite_cache.stdout_of(case)
+        #  A case whose column is FED BY A DECLARED TEAR is never read from the
+        #  cache: its column is judged on a copy with the tear closed below
+        #  this arm's 1e-9 (gatekit.tighten_tear says why, with the numbers
+        #  of column28 and column31), so the closure read is the column's.
+        torn = gatekit.tear_feeds_column(case)
+        cached = None if torn else suite_cache.stdout_of(case)
         if cached is not None:
             return 0, cached
         with tempfile.TemporaryDirectory() as td:
             probe = Path(td) / case.name
             copy_case(case, probe)
+            gatekit.tighten_tear(probe)
             return run(probe)
 
     #  Independent runs, so they go side by side: the arm is ~15 cases and a
@@ -1187,7 +1203,11 @@ def main() -> int:
              a7[4]["stage"][0], a7[4]["stage"][1], ", ".join(a8), TINY,
              HUGE, SCALE_TOL,
              ", ".join("%s (%d KPIs, worst %.1e)" % t for t in a9), ORDER_TOL,
-             ", ".join(a10)))
+             ", ".join(a10))
+          + ("  NOT RUN, refused by design (.expect-refusal or .expect-nonconvergence, held by"
+             " bin/runTests) (%d): %s." % (len(REFUSED_BY_DESIGN),
+                                          " | ".join(sorted(REFUSED_BY_DESIGN)))
+             if REFUSED_BY_DESIGN else ""))
     return 0
 
 

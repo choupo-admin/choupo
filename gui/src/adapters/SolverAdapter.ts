@@ -743,6 +743,8 @@ export interface RunResult {
    *  readout; surfaced so the student SEES the inconsistency, never a silent
    *  T-nudge. */
   modelBoundaries?: ModelBoundary[];
+  /** C589: per column, the parts the engine published (shell, condenser, drum/decanter, reboiler) and the top's internal streams. */
+  columnParts?: { [unit: string]: ColumnPartsRecord };
   /** CLOSURES BY CONSTRUCTION (DEV.md 4c C174, engine
    *  `closuresByConstruction`): the terms a unit computed as the REMAINDER of
    *  its own balance, so that balance's closure over the unit is not
@@ -1575,6 +1577,9 @@ export interface UtilityAllocationRow {
    *  result written before the flag existed genuinely does not carry it, and
    *  `case/dutyUtility.ts` refuses to guess which of the two it was. */
   carried?: boolean;
+  /** Plot-plan zone the unit stands in (`ResultEmitter.cpp`, emitted only when
+   *  the case declares a layout); absent otherwise. */
+  zone?: string;
 }
 
 export interface SolverAdapter {
@@ -1592,4 +1597,18 @@ export interface SolverAdapter {
      *  mock) ignores the flag and returns no `init0Files`. */
     opts?: { init0?: boolean },
   ): Promise<RunResult>;
+}
+
+/** One column's published parts (engine `columnParts`, C589 S2; Theory Guide sec:column-parts). */
+export interface ColumnPartRecord {
+  kind: string; tag: string; variant: string; dutyKpi: string; in: string[]; out: string[];
+}
+export interface ColumnPartStream {
+  F: number; T: number; P: number; vf: number;
+  composition: { [c: string]: number }; organicLiquid?: { [c: string]: number };
+}
+export interface ColumnPartsRecord {
+  parts: ColumnPartRecord[];
+  streams: { [name: string]: ColumnPartStream };
+  refluxHeated?: { F: number; wholeShare: number; T_whole: number; T_split: number; Q_kW: number };
 }

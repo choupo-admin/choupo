@@ -1,0 +1,7 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  K-Na-Cl -- curation CHECK (DEV.md 4c C570 slice S5), no record.
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description "K-Na-Cl: the catalogue theta(K,Na) and psi(K,Na,Cl) HELD against Farelo 1993, no fit of slopes (C570 S5)";
+verbosity     2;

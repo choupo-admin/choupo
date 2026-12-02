@@ -583,6 +583,135 @@ pureSaturationProximity(scalar               T,
     return sp;
 }
 
+//  Tsat(P) of the one present component by bisection on ln K (the message of
+//  a refusal only; NaN when the package gives no bracket).
+inline scalar saturationTemperature(scalar T, scalar P, const sVector& z,
+                                    const ThermoPackage& thermo)
+{
+    const scalar NaN = std::numeric_limits<scalar>::quiet_NaN();
+    std::size_t idx = 0;
+    for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
+        if (z[i] > 0.0) idx = i;
+    auto lnK = [&](scalar Tq) -> scalar
+    {
+        try
+        {
+            const sVector K = thermo.Kvec(Tq, P, z, z);
+            if (idx < K.size() && K[idx] > 0.0 && std::isfinite(K[idx]))
+                return std::log(K[idx]);
+        }
+        catch (const std::exception&) { rethrowHardRefusal(); }
+        return NaN;
+    };
+    scalar lo = 0.5 * T, hi = 2.0 * T;
+    scalar fl = lnK(lo), fh = lnK(hi);
+    if (!std::isfinite(fl) || !std::isfinite(fh) || fl * fh > 0.0) return NaN;
+    for (int it = 0; it < 80; ++it)
+    {
+        const scalar mid = 0.5 * (lo + hi), fm = lnK(mid);
+        if (!std::isfinite(fm)) return NaN;
+        if (fl * fm <= 0.0) { hi = mid; } else { lo = mid; fl = fm; }
+    }
+    return 0.5 * (lo + hi);
+}
+
+//  `%.<n>g` as a string (the refusal text of a wet pure stream).
+inline std::string fmtG(scalar v, int digits)
+{
+    char b[64];
+    std::snprintf(b, sizeof b, "%.*g", digits, v);
+    return b;
+}
+
+//  A stream dict that carries a pure two-phase state: one component, 0 < vf
+//  < 1, and either PINNED (authored) or PRODUCED (`authoredInlet` 0, absent
+//  meaning authored, as `consumerSearchApplies` reads it).  Its quality, or
+//  nothing.
+//
+//  For such a stream (T, P) sit on the saturation curve and do not fix the
+//  split; the quality IS the state (CLAUDE.md §3).  A reader that resolves
+//  the stream by a flash at (T, P, z) gets one side of the curve, chosen by
+//  the last digits of T, and loses it -- so the one home that reads an
+//  inlet's vapour fraction, `resolvedInletVaporFraction` (and
+//  `resolveStreamThermalState` beside it), asks this first, for every unit
+//  (DEV.md C37 item 1); a unit calls it directly only to PRICE its inlet at
+//  the quality.  A produced stream carries its producer's answer, which for
+//  a pure fluid inside the dome IS the state exactly as a pin is (a
+//  condensing turbine's exhaust, a valve's flash outlet).
+//
+//  THE BAND CONDITION: a carried 0 < vf < 1 means something only ON the
+//  saturation line, |ln K| <= the flash's tolerance at the stream's own
+//  (T, P) (`pureSaturationProximity`).  Off it, a PRODUCED stream's quality
+//  is stale (water at 400 K and 10 bar, Tsat 453 K, "half vapour" would be
+//  priced as a plateau state and a cooling duty would raise T by 53 K): the
+//  carried value is dropped, the old (T, P) route resolves the stream, and
+//  the drop is announced.  A PINNED stream off the line is a declaration
+//  that no pure fluid can satisfy: REFUSED by name.  Where no saturation
+//  curve exists to test (the proximity is empty) the carried quality stands.
+inline std::optional<scalar> pinnedPureQuality(const DictPtr&       streamDict,
+                                               scalar               T,
+                                               scalar               P,
+                                               const sVector&       z,
+                                               const ThermoPackage& thermo,
+                                               const std::string&   locus)
+{
+    if (!streamDict) return std::nullopt;
+    const bool pinned   =
+        streamDict->lookupScalarOrDefault("phasePinned", 0.0) > 0.5;
+    const bool produced =
+        streamDict->lookupScalarOrDefault("authoredInlet", 1.0) < 0.5;
+    if (!pinned && !produced) return std::nullopt;
+    const scalar vf = streamDict->lookupScalarOrDefault("vf", 0.0);
+    if (!(vf > 0.0 && vf < 1.0)) return std::nullopt;
+    if (!soleComponent(z)) return std::nullopt;
+    const auto sp = pureSaturationProximity(T, P, z, thermo);
+    if (!sp || std::fabs(sp->lnK) <= sp->band) return vf;
+    char buf[512];
+    if (pinned)
+    {
+        //  Tsat is not computed far from the curve (see the early return in
+        //  `pureSaturationProximity`), so the message finds it here.
+        const scalar Tsat = saturationTemperature(T, P, z, thermo);
+        std::size_t idx = 0;
+        for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
+            if (z[i] > 0.0) idx = i;
+        const std::string cname  = thermo.comp(idx).name();
+        const std::string method = thermo.pureFluidMethod(idx);
+        const std::string source = method.empty()
+            ? "the case's own K-value model" : method;
+        //  The two-variable rule: a wet pure stream is T-or-P plus vf.
+        std::string msg = "stream " + locus + " is OVER-SPECIFIED: a wet pure "
+            "stream is fixed by TWO variables (P with the vapour fraction, or "
+            "T with the vapour fraction), and it declares T, P and a vapour "
+            "fraction (vaporFraction " + fmtG(vf, 6) + ") at T = "
+            + fmtG(T, 10) + " K, P = " + fmtG(P, 10) + " Pa.  The saturation "
+            "temperature at its P is Tsat(" + fmtG(P / 1.0e5, 6) + " bar) = "
+            + fmtG(Tsat, 7) + " K (" + source + "); the declared T differs by "
+            + fmtG(T - Tsat, 3) + " K (|ln K| = "
+            + fmtG(std::fabs(sp->lnK), 3) + " > " + fmtG(sp->band, 1) + ").";
+        if (cname == ThermoPackage::defaultAqueousSolvent()
+            && std::fabs(P - 101325.0) < 1.0)
+            msg += "  100 C (373.15 K) is not the boiling point of water at "
+                   "1 atm on ITS-90: it is 99.97 C.";
+        msg += "  Remedy: keep T, P and vaporFraction but write T = Tsat(P) "
+               "on this package's own curve, T = " + fmtG(Tsat, 12)
+            + " K at P = " + fmtG(P, 10) + " Pa (or obtain it from "
+               "choupoProps `flashSpec` with pair PVF); the engine does not "
+               "solve a missing T from vaporFraction when it reads a stream, "
+               "so T must stay in the 0/ file.  For a single phase, drop "
+               "`vaporFraction`.";
+        throw std::runtime_error(msg);
+    }
+    std::snprintf(buf, sizeof buf,
+        "stream %s carries vf=%.6g at T=%.10g K, P=%.10g Pa, which is OFF "
+        "the saturation line (|ln K| = %.3e > %.0e): the carried quality is "
+        "not a state of this pure fluid and is dropped; the stream is "
+        "resolved at its own (T, P).",
+        locus.c_str(), vf, T, P, std::fabs(sp->lnK), sp->band);
+    AdvisoryLog::instance().add("model", "warning", locus, buf);
+    return std::nullopt;
+}
+
 //  The refusal itself, or nothing.  `name` and `file` are for the message;
 //  the caller decides WHICH streams are declarations (only an authored,
 //  unpinned inlet is: a unit's outlet or a tear seed is the engine's own
@@ -689,6 +818,199 @@ declaredPhaseBeyondBandRefusal(const std::string&   name,
     return std::string(buf);
 }
 
+//  ---- THE VERDICT ON ANY DECLARED PHASE: match, announced, opposite (C559 S1) ----
+//
+//  R-E2 honours a declared single phase (`phase gas;` / `phase liquid;`) as a
+//  constrained, metastable reading.  It has no bound, and the pure-fluid
+//  refusal above reaches only a pure stream on a `pureFluids{}` formulation.
+//  This is the SAME question for every other stream, asked at the SAME home
+//  and by the same stamp walk: what does the UNPINNED equilibrium of the
+//  consuming world say at the stream's own (T, P, z)?
+//
+//    match      the equilibrium is the declared single phase (or the
+//               question has no meaning: a pure stream within the
+//               saturation band -- the pin decides --, above Tc, a Henry
+//               solute, a split discarded above every Tc, an unconverged or
+//               three-phase answer, or a pure stream the pure-fluid refusal
+//               above already judges).  Silent.
+//    announced  a mixture whose equilibrium is TWO-phase: the declaration is
+//               a saturated or metastable reading.
+//    opposite   the equilibrium is entirely the OTHER single phase.
+//
+//  S2: `opposite` is REFUSED (`judgeDeclaredPhase`), `announced` stays an
+//  advisory row; in the second case the declaration is kept, no number moves.
+struct DeclaredPhaseVerdict
+{
+    enum class Kind { match, announced, opposite };
+    Kind        kind = Kind::match;
+    std::string message;
+};
+
+inline DeclaredPhaseVerdict
+declaredPhaseVerdict(const std::string&   name,
+                     const std::string&   file,
+                     const ProcessStream& s,
+                     const ThermoPackage& thermo)
+{
+    using Kind = DeclaredPhaseVerdict::Kind;
+    DeclaredPhaseVerdict out;
+    if (!s.phasePinned || !(s.vf <= 0.0 || s.vf >= 1.0)) return out;
+    if (!(s.F > 0.0) || thermo.phasesOfType("vapor").empty()) return out;
+    const bool declaredLiquid = s.vf <= 0.0;
+    const auto sole = soleComponent(s.z);
+    if (sole && *sole < thermo.n() && thermo.pureFluidModel(*sole))
+        return out;                         // judged by the refusal above
+
+    //  The probe flash is a SIDE QUESTION, not a state the run publishes: what
+    //  a property correlation announces while it answers (an Antoine read
+    //  above Tc, say) is a trial, never a caveat about the answer.
+    AdvisoryFrame probeFrame("declared-phase verdict", true);
+    scalar eqVf = 0.0;
+    std::string tsatNote;
+    if (sole)
+    {
+        const auto sp = pureSaturationProximity(s.T, s.P, s.z, thermo);
+        if (!sp)
+        {
+            //  NAMED LIMIT (C559 S2): where the package yields no K for a
+            //  pure fluid below its critical T (electrolyteGammaPhi), the
+            //  declared phase cannot be judged -- say so, once.
+            if (!thermo.isHenrySolute(*sole)
+                && !aboveEveryCriticalT(s.T, s.z, thermo))
+                AdvisoryLog::instance().add("model", "info",
+                    "stream '" + name + "'",
+                    "the declared phase of stream '" + name + "' (" + file
+                    + ") is NOT JUDGED: the package of the consuming unit "
+                      "yields no saturation line for this pure fluid, so a "
+                      "declared phase cannot be checked against its (T, P) "
+                      "here (a named limit, C559).");
+            return out;
+        }
+        if (std::fabs(sp->lnK) <= sp->band) return out;         // pin decides
+        const bool vapourAtTP = sp->lnK > 0.0;
+        if (vapourAtTP == !declaredLiquid) return out;           // match
+        eqVf = vapourAtTP ? 1.0 : 0.0;
+        const scalar Tsat = saturationTemperature(s.T, s.P, s.z, thermo);
+        if (std::isfinite(Tsat))
+        {
+            char tb[160];
+            std::snprintf(tb, sizeof tb,
+                " (this package's saturation temperature at this P is "
+                "%.6g K, %.3g K away)", Tsat, std::fabs(s.T - Tsat));
+            tsatNote = tb;
+        }
+        out.kind = Kind::opposite;
+    }
+    else
+    {
+        //  NAMED LIMIT (C559 S2): a species with NO liquid model that the
+        //  stream carries (role gasData: ideal-gas data only) leaves the
+        //  package no equilibrium to ask -- the K site reaches its Psat and
+        //  refuses by name.  That refusal belongs to the UNIT that asks a
+        //  liquid property of it (it names the unit); thrown from this
+        //  probe it would name none, and would refuse a gas-phase reactor
+        //  that asks no liquid property at all.  Not judged, said once.
+        for (std::size_t i = 0; i < thermo.n() && i < s.z.size(); ++i)
+            if (s.z[i] > 0.0 && thermo.components()[i].hasNoLiquidModel()
+                && !thermo.pureFluidModel(i))
+            {
+                AdvisoryLog::instance().add("model", "info",
+                    "stream '" + name + "'",
+                    "the declared phase of stream '" + name + "' (" + file
+                    + ") is NOT JUDGED: it carries '"
+                    + thermo.components()[i].name() + "', a species with no "
+                      "liquid model, so its package has no unpinned "
+                      "equilibrium to check the declaration against (a named "
+                      "limit, C559).");
+                return out;
+            }
+        std::string defer;
+        bool        discarded = false;
+        const auto  fs = equilibriumAt(s.T, s.P, s.z, false, s.vf, thermo,
+                                       "stream '" + name + "'", "model",
+                                       &defer, nullptr, &discarded);
+        if (!fs && !defer.empty())
+        {
+            //  NAMED LIMIT (C559 S2): the package will not resolve this
+            //  stream's own equilibrium (electrolyteGammaPhi on a mixed-basis
+            //  state), so the declared phase cannot be judged here.  Say so.
+            AdvisoryLog::instance().add("model", "info",
+                "stream '" + name + "'",
+                "the declared phase of stream '" + name + "' (" + file
+                + ") is NOT JUDGED: the package cannot resolve this stream's "
+                  "own equilibrium at its (T, P, z) -- " + defer);
+            return out;
+        }
+        if (!fs || discarded || fs->threePhase || fs->liquidLiquid) return out;
+        eqVf = fs->V_over_F;
+        if (eqVf <= 1.0e-9)
+        {
+            if (declaredLiquid) return out;
+            out.kind = Kind::opposite;
+        }
+        else if (eqVf >= 1.0 - 1.0e-9)
+        {
+            if (!declaredLiquid) return out;
+            out.kind = Kind::opposite;
+        }
+        else out.kind = Kind::announced;
+    }
+    char buf[1500];
+    const char* eqWord = out.kind == Kind::opposite
+        ? (eqVf >= 0.5 ? "entirely vapour" : "entirely liquid") : "two-phase";
+    if (out.kind == Kind::opposite)
+        std::snprintf(buf, sizeof buf,
+            "stream '%s' (%s) declares the %s phase (`%s`), but the unpinned "
+            "equilibrium of its own package at T = %.10g K, P = %.10g Pa says "
+            "vapour fraction %.6g (%s)%s.  A declared single phase is a "
+            "constrained, metastable reading (R-E2) only where the package "
+            "also admits it; here the declaration is the OTHER single phase, "
+            "so every unit would price a state the package says does not "
+            "exist.  Say one state: delete the phase word and let T and P "
+            "decide, or move T or P to the declared side.",
+            name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
+            declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
+            eqWord, tsatNote.c_str());
+    else
+        std::snprintf(buf, sizeof buf,
+            "DECLARED PHASE IS METASTABLE AT ITS (T, P) -- stream '%s' (%s) "
+            "declares the %s phase (`%s`), but the unpinned equilibrium of "
+            "its own package at T = %.10g K, P = %.10g Pa says vapour "
+            "fraction %.6g (%s).  The declaration is KEPT (a constrained, "
+            "metastable single phase, R-E2) and the units price the state it "
+            "names; delete the phase word to let T and P decide, or move T or "
+            "P to the declared side.",
+            name.c_str(), file.c_str(), declaredLiquid ? "LIQUID" : "VAPOUR",
+            declaredLiquid ? "phase liquid;" : "phase gas;", s.T, s.P, eqVf,
+            eqWord);
+    out.message = buf;
+    return out;
+}
+
+//  The ONE judgement of a declared phase (C559 S2): `opposite` is a REFUSAL
+//  (the returned sentence, collected by the caller's stamp walk and thrown
+//  with the others); `announced` is an advisory row once per stream and
+//  sentence on `AdvisoryLog`, and nothing is returned.
+//
+//  NAMED LIMIT: under `electrolyteGammaPhi` the unpinned flash cannot be
+//  asked for a mixed-basis state, so the verdict is `match` there (the
+//  package cannot judge a declared phase); the first such stream says so once.
+inline std::optional<std::string>
+judgeDeclaredPhase(const std::string&   name,
+                   const std::string&   file,
+                   const ProcessStream& s,
+                   const ThermoPackage& thermo,
+                   const std::string&   suffix = "")
+{
+    const auto v = declaredPhaseVerdict(name, file, s, thermo);
+    if (v.kind == DeclaredPhaseVerdict::Kind::match) return std::nullopt;
+    if (v.kind == DeclaredPhaseVerdict::Kind::opposite)
+        return v.message + suffix;
+    AdvisoryLog::instance().add("model", "warning", "stream '" + name + "'",
+                                v.message + suffix);
+    return std::nullopt;
+}
+
 //  ---- A COMPUTED INLET ITS CONSUMER'S OWN WORLD PLACES ACROSS THE LINE ----
 //
 //  Review TD-17 (the coordinator's ruling): a unit that holds ONE phase of
@@ -784,8 +1106,9 @@ inline std::string contradictedStreamsMessage(
     std::string msg = (who.empty() ? std::string() : who + ": ")
         + "DECLARED PHASE CONTRADICTED BY T AND P -- "
         + std::to_string(contradicted.size())
-        + " authored pure stream(s) declare a phase their own (T, P) place on "
-          "the other side of the saturation line:";
+        + " authored stream(s) declare a phase their own (T, P) place on "
+          "the other side of the saturation line (a pure stream) or whose "
+          "package says is entirely the other single phase (a mixture):";
     for (const auto& c : contradicted) msg += "\n  * " + c;
     return msg;
 }
@@ -1029,7 +1352,7 @@ inline StreamThermalState resolveStreamThermalState(const DictPtr&       streamD
     //  curve (T, P) do not fix the split, so the pin is the state and there is
     //  nothing to resolve (the rule `resolvedInletVaporFraction` applies
     //  below, DEV.md C37 item 1).
-    if (const auto q = pinnedPureQuality(streamDict, z))
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus))
     {
         st.vf     = *q;
         st.origin = "declared by the stream (pure, on its saturation curve)";
@@ -1093,11 +1416,11 @@ inline scalar resolvedInletVaporFraction(const DictPtr&       streamDict,
     //  until then only heatExchanger, heater and phaseChanger asked
     //  `pinnedPureQuality` first, and every other unit got one side of the
     //  curve.
-    if (const auto q = pinnedPureQuality(streamDict, z)) return *q;
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus)) return *q;
     //  Only an AUTHORED inlet is resolved: a produced stream keeps its
     //  producer's answer (column12's mixer writes the right vf at a
     //  fictitious T), the rule the flowsheet's own surface pass applies.
-    if (streamDict->lookupScalarOrDefault("authoredInlet", 0.0) < 0.5)
+    if (streamDict->lookupScalarOrDefault("authoredInlet", 1.0) < 0.5)
         return vfCarried;
     //  A DISCARDED split (above every present Tc) leaves an UNPINNED authored
     //  stream the one fluid phase it can be, on the vapour leg -- the same
@@ -1182,6 +1505,11 @@ inline std::optional<scalar> declaredInletEnthalpy(const DictPtr&       streamDi
                                                    const std::string&   locus)
 {
     if (!streamDict) return std::nullopt;
+    //  A pure fluid INSIDE the dome, pinned or produced (a wet turbine
+    //  exhaust): its quality is the state, priced at that quality, never by
+    //  a (T, P) flash that names one side of the plateau.
+    if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus))
+        return thermo.H_stream_formation(T, P, *q, z);
     if (streamDict->lookupScalarOrDefault("phasePinned", 0.0) < 0.5)
         return std::nullopt;
     //  `resolveStreamThermalState` is the one reading of a pinned dict: a

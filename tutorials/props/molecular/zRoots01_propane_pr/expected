@@ -1,0 +1,34 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    p12bar                 Cp_ig            78.6048512         1e-4
+diag    p12bar                 H_R              -1402.29465598     1e-4
+diag    p12bar                 H_ig             -103034.174736     1e-4
+diag    p12bar                 H_real           -104436.469392     1e-4
+diag    p12bar                 P                1200000            1e-4
+diag    p12bar                 S_R              -2.95346039919     1e-4
+diag    p12bar                 S_ig             255.029314362      1e-4
+diag    p12bar                 S_real           252.075853963      1e-4
+diag    p12bar                 T                320                1e-4
+diag    p12bar                 Z                0.815737828054     1e-4
+diag    p12bar                 Z_liquid         0.043558834839     1e-4
+diag    p12bar                 Z_vapour         0.815737828054     1e-4
+diag    p12bar                 gamma            1.11828733324      1e-4
+diag    p12bar                 v_molar          0.00180864578065   1e-4
+diag    p12bar                 v_molar_liq      9.65782143874e-05  1e-4
+diag    p30bar_one_real_root   Cp_ig            78.6048512         1e-4
+diag    p30bar_one_real_root   H_R              -4321.48585844     1e-4
+diag    p30bar_one_real_root   H_ig             -103034.174736     1e-4
+diag    p30bar_one_real_root   H_real           -107355.660595     1e-4
+diag    p30bar_one_real_root   P                3000000            1e-4
+diag    p30bar_one_real_root   S_R              -9.3655309954      1e-4
+diag    p30bar_one_real_root   S_ig             247.410849324      1e-4
+diag    p30bar_one_real_root   S_real           238.045318329      1e-4
+diag    p30bar_one_real_root   T                320                1e-4
+diag    p30bar_one_real_root   Z                0.552887113932     1e-4
+diag    p30bar_one_real_root   Z_liquid         0.105280448387     1e-4
+diag    p30bar_one_real_root   Z_vapour         0.552887113932     1e-4
+diag    p30bar_one_real_root   gamma            1.11828733324      1e-4
+diag    p30bar_one_real_root   v_molar          0.000490342319015  1e-4
+diag    p30bar_one_real_root   v_molar_liq      9.33707042687e-05  1e-4

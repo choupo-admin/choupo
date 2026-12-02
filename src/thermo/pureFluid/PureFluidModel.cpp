@@ -27,6 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/pureFluid/PureFluidModel.H"
+
+#include <cmath>
 #include "thermo/pureFluid/IF97WaterFluid.H"
 #include "thermo/equationOfState/ReferencePureFluid.H"
 #include "thermo/iapws/IF97.H"
@@ -70,6 +72,33 @@ scalar IF97WaterFluid::cp_molar(scalar T_K, scalar p_Pa) const
 scalar IF97WaterFluid::p_sat(scalar T_K) const
 {
     return IF97::psat(T_K);   // region 4, [Pa]
+}
+
+scalar IF97WaterFluid::dlnp_sat_dT(scalar T_K) const
+{
+    return IF97::dlnpsat_dT(T_K);   // region 4, closed form, [1/K]
+}
+
+int PureFluidModel::compareToSaturation(scalar T_K, scalar p_Pa, scalar factor) const
+{
+    const scalar line = p_sat(T_K) * factor;
+    return p_Pa > line ? 1 : (p_Pa < line ? -1 : 0);
+}
+
+//  The default: a kernel that declares no closed slope is differenced on its
+//  own p_sat (fourth-order central, relative step 1e-4; second-order one-sided
+//  within two steps of a window edge).  Documented local fallback (C545 step 3).
+scalar PureFluidModel::dlnp_sat_dT(scalar T_K) const
+{
+    const auto w = saturationWindow();
+    const scalar h = 1.0e-4 * T_K;
+    auto lnP = [this](scalar T) { return std::log(p_sat(T)); };
+    if (T_K - 2.0 * h < w.first)
+        return (-3.0 * lnP(T_K) + 4.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (2.0 * h);
+    if (T_K + 2.0 * h > w.second)
+        return ( 3.0 * lnP(T_K) - 4.0 * lnP(T_K - h) + lnP(T_K - 2.0 * h)) / (2.0 * h);
+    return (lnP(T_K - 2.0 * h) - 8.0 * lnP(T_K - h)
+            + 8.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (12.0 * h);
 }
 
 scalar IF97WaterFluid::T_sat(scalar p_Pa) const
@@ -171,24 +200,28 @@ PureFluidPhaseState pureFluidPhaseState(const PureFluidModel& m, scalar T_K,
     const auto w = m.saturationWindow();
     if (!(T_K >= w.first && T_K < w.second))
         return s;                                   // no saturation line: one fluid
-    const scalar ps = m.p_sat(T_K);
+    //  The two CLEAR sides are decided by the kernel's comparison with the
+    //  line, which need not solve p_sat (compareToSaturation); the saturated
+    //  branches need the pressure itself.
     if (liquidAsked)
     {
-        if (p_Pa > ps * (1.0 + pureFluidSaturationBand))
+        if (m.compareToSaturation(T_K, p_Pa, 1.0 + pureFluidSaturationBand) > 0)
         {
             s.branch = PureFluidPhaseBranch::liquidBranch;
             return s;
         }
+        const scalar ps = m.p_sat(T_K);
         s.branch    = PureFluidPhaseBranch::saturatedLiquid;
         s.pEval     = ps;                           // the router's liquid side
         s.farAcross = p_Pa < ps * (1.0 - pureFluidSaturationBand);
         return s;
     }
-    if (p_Pa < ps * (1.0 - pureFluidSaturationBand))
+    if (m.compareToSaturation(T_K, p_Pa, 1.0 - pureFluidSaturationBand) < 0)
     {
         s.branch = PureFluidPhaseBranch::vapourBranch;
         return s;
     }
+    const scalar ps = m.p_sat(T_K);
     s.branch    = PureFluidPhaseBranch::saturatedVapour;
     s.pEval     = ps * (1.0 - 1.0e-9);              // just below: the vapour side
     s.farAcross = p_Pa > ps * (1.0 + pureFluidSaturationBand);
@@ -204,6 +237,40 @@ scalar pureFluidStreamPressure(const PureFluidModel& m, scalar T_K,
                       || s.branch == PureFluidPhaseBranch::saturatedVapour)
                      && !s.farAcross;
     return onLine ? s.pEval : p_Pa;
+}
+
+//  The same rule for a PHASE of a mixture the pure-fluid route prices (x >= the
+//  pure threshold, a trace of something else).  A VAPOUR phase whose total
+//  pressure lies above the pure fluid's saturation band but whose PARTIAL
+//  pressure share*P does not is a legitimate vapour (the trace lowers the
+//  boiling point of the mixture below the pure fluid's: methanol 1e-5 in water,
+//  the band edge 4e-4 K under Tsat); pricing it at (T, P) would hand it the
+//  liquid branch and lose the latent heat across the whole two-phase band.
+//  Every other state is pureFluidStreamPressure's, bit for bit.
+scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K, scalar p_Pa,
+                              scalar vapFrac, scalar share)
+{
+    if (vapFrac >= 1.0 && share > 0.0 && share < 1.0
+        && pureFluidPhaseState(m, T_K, p_Pa, false).farAcross)
+    {
+        const scalar pw = share * p_Pa;
+        if (!pureFluidPhaseState(m, T_K, pw, false).farAcross)
+            return pureFluidStreamPressure(m, T_K, pw, 1.0);
+    }
+    //  The mirror: a LIQUID phase with a LESS volatile trace.  Raoult lowers the
+    //  liquid's own vapour pressure to share*psat, so the liquid is stable for
+    //  every P above share*psat, including the window psat(1 - band) > P >
+    //  share*psat where the pure fluid would be a vapour.  There the liquid is
+    //  priced on its saturated side (the router's liquid branch), never on the
+    //  vapour branch (T, P) would hand it.
+    if (vapFrac <= 0.0 && share > 0.0 && share < 1.0)
+    {
+        const PureFluidPhaseState sl = pureFluidPhaseState(m, T_K, p_Pa, true);
+        if (sl.branch == PureFluidPhaseBranch::saturatedLiquid && sl.farAcross
+            && p_Pa >= share * m.p_sat(T_K) * (1.0 - pureFluidSaturationBand))
+            return pureFluidStreamPressure(m, T_K, m.p_sat(T_K), 0.0);
+    }
+    return pureFluidStreamPressure(m, T_K, p_Pa, vapFrac);
 }
 
 // ===========================================================================

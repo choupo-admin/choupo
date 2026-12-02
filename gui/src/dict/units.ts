@@ -189,6 +189,9 @@ const TABLE: Record<string, UnitSpec> = {
   // (`ppm` is the w/v water-analysis convention: 1 ppm = 1 mg/L)
   "kg/m3": { factor: 1.0, affine: false },
   "g/cm3": { factor: 1.0e3, affine: false },
+  "kg/s/m3": { factor: 1.0, affine: false },
+  "kg/s/m2": { factor: 1.0, affine: false },
+  "K/Pa": { factor: 1.0, affine: false },
   "g/mL": { factor: 1.0e3, affine: false },
   "mg/L": { factor: 1.0e-3, affine: false },
   "g/L": { factor: 1.0, affine: false },

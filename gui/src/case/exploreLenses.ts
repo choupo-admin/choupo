@@ -131,7 +131,7 @@ export const PLOT_TYPES: PlotType[] = [
   //  these two components, each parameter record of any tier a candidate,
   //  the engine asked at the measured conditions, residuals and AAD shown.
   //  Offered only where a dataset for the pair exists (exploreViews).
-  { id: "evidence", label: "Evidence (measured vs models)", min: 2, max: 2, vle: false,
+  { id: "evidence", label: "Compare with measured data", min: 2, max: 2, vle: false,
     why: "needs exactly 2 components with a measured dataset in the catalogue, data/local or the open case" },
   //  The phase split of ONE feed along T (fixed P) or P (fixed T): V / L1 /
   //  L2 / every solid a record declares, pH where the package speciates
@@ -173,7 +173,7 @@ export const LENS_SHORT: Record<PlotKind, string> = {
   binaryLle: "LLE", ternary: "ternary", ternaryLle: "tern.LLE",
   scaling: "scaling", steam: "steam", gibbsmap: "gibbsmap", bjerrum: "Bjerrum",
   solubility: "delta",
-  evidence: "evidence",
+  evidence: "measured data",
   phaseSplit: "phase split",
   pxy: "P-x-y",
   envelope: "envelope",

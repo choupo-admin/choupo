@@ -174,6 +174,95 @@ bool smallSolve(std::vector<sVector> M, sVector r, sVector& x)
 
 } // anonymous namespace
 
+bool usableResponse(const SQPResponse& r, std::size_t nEq, std::size_t nIneq)
+{
+    if (!r.ok || !std::isfinite(r.f)) return false;
+    if (r.h.size() != nEq || r.g.size() != nIneq) return false;
+    for (scalar v : r.h) if (!std::isfinite(v)) return false;
+    for (scalar v : r.g) if (!std::isfinite(v)) return false;
+    return true;
+}
+
+// ---------------------------------------------------------------------------
+//  The fixed-step finite differences (forward or central), with the C178
+//  fallbacks: declared in SQP.H, used by sqp() below and by the process
+//  optimiser's interior-point back-end.  Without a box (lo, hi null) the
+//  evaluations and their order are those sqp() always made.
+// ---------------------------------------------------------------------------
+bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPResponse& base,
+                         std::size_t nEq, std::size_t nIneq,
+                         scalar fdStep, bool central, const sVector& typX,
+                         sVector& gradF, std::vector<sVector>& Jh, std::vector<sVector>& Jg,
+                         int& oneSided, std::string& fdNote, std::string& fdFailure,
+                         const sVector* lo, const sVector* hi)
+{
+    const std::size_t n = x.size();
+    gradF.assign(n, 0.0);
+    Jh.assign(nEq,   sVector(n, 0.0));
+    Jg.assign(nIneq, sVector(n, 0.0));
+    fdNote.clear();
+
+    auto diff = [&](std::size_t j, const SQPResponse& a,
+                    const SQPResponse& b, scalar width)
+    {
+        gradF[j] = (a.f - b.f) / width;
+        for (std::size_t i = 0; i < nEq;   ++i)
+            Jh[i][j] = (a.h[i] - b.h[i]) / width;
+        for (std::size_t i = 0; i < nIneq; ++i)
+            Jg[i][j] = (a.g[i] - b.g[i]) / width;
+    };
+    auto announce = [&](std::size_t j, const char* side, bool outside)
+    {
+        ++oneSided;
+        if (!fdNote.empty()) fdNote += "; ";
+        fdNote += "FD x[" + std::to_string(j) + "]: " + side
+                + (outside ? " difference (the other side is outside the box)"
+                           : " difference (the other side's evaluation failed)");
+    };
+    auto refuse = [&](std::size_t j, scalar h)
+    {
+        fdFailure = "no finite difference exists for variable x["
+            + std::to_string(j) + "] at x = " + std::to_string(x[j])
+            + ": the model failed at BOTH x + h and x - h (h = "
+            + std::to_string(h) + ")";
+        return false;
+    };
+    //  With a box, a side outside it is never evaluated: it counts as a side
+    //  that cannot be taken, and the difference is one-sided, announced.
+    auto inside = [&](std::size_t j, scalar v)
+    { return !lo || !hi || (v >= (*lo)[j] && v <= (*hi)[j]); };
+
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        const scalar h = fdStep * std::max(std::abs(x[j]), typX[j]);
+        const bool inp = inside(j, x[j] + h), inm = inside(j, x[j] - h);
+        sVector xp = x; xp[j] = x[j] + h;
+        const SQPResponse rp = inp ? E(xp) : SQPResponse();
+        const bool okp = inp && usableResponse(rp, nEq, nIneq);
+
+        if (central)
+        {
+            sVector xm = x; xm[j] = x[j] - h;
+            const SQPResponse rm = inm ? E(xm) : SQPResponse();
+            const bool okm = inm && usableResponse(rm, nEq, nIneq);
+            if (okp && okm)  diff(j, rp,   rm,   2.0 * h);
+            else if (okp)  { diff(j, rp,   base, h); announce(j, "forward",  !inm); }
+            else if (okm)  { diff(j, base, rm,   h); announce(j, "backward", !inp); }
+            else           return refuse(j, h);
+        }
+        else if (okp)
+            diff(j, rp, base, h);
+        else
+        {
+            sVector xm = x; xm[j] = x[j] - h;
+            const SQPResponse rm = inm ? E(xm) : SQPResponse();
+            if (inm && usableResponse(rm, nEq, nIneq)) { diff(j, base, rm, h); announce(j, "backward", !inp); }
+            else            return refuse(j, h);
+        }
+    }
+    return true;
+}
+
 SQPResult sqp(const SQPEvaluator& eval,
               const sVector&      x0,
               const sVector&      lo,
@@ -203,13 +292,7 @@ SQPResult sqp(const SQPEvaluator& eval,
     //  returns whatever they held when the simulator threw), and a response
     //  whose h/g are not sized would be read out of bounds (C178).
     auto usable = [&](const SQPResponse& r) -> bool
-    {
-        if (!r.ok || !std::isfinite(r.f)) return false;
-        if (r.h.size() != nEq || r.g.size() != nIneq) return false;
-        for (scalar v : r.h) if (!std::isfinite(v)) return false;
-        for (scalar v : r.g) if (!std::isfinite(v)) return false;
-        return true;
-    };
+    { return usableResponse(r, nEq, nIneq); };
 
     // ----------------------------------------------------------------------
     //  C496 -- ADAPTIVE DIFFERENCES (opts.adaptiveFd; off by default).
@@ -268,6 +351,10 @@ SQPResult sqp(const SQPEvaluator& eval,
     };
     sVector epsR(nR, 0.0);
     bool noiseKnown = false;                              // all responses' noise measured
+    //  C561 (b): every response's noise sat at the rounding floor (1e-14 |f|): the
+    //  error bar of a gradient is then rounding divided by a step, and a tolerance
+    //  tighter than that cannot be met by ANY finite difference
+    bool noiseAtFloor = false;
     std::vector<sVector> Lj(n, sVector(nR, kNaN)), Mj(n, sVector(nR, kNaN));
     sVector hFwd(n, 1.0e-6), hCen(n, 0.0);
     std::vector<char> cenWanted(n, 0), fixedJ(n, 1);
@@ -361,6 +448,14 @@ SQPResult sqp(const SQPEvaluator& eval,
                 }
             }
         noiseKnown = unknownWhy.empty();
+        noiseAtFloor = false;
+        if (noiseKnown)
+        {
+            noiseAtFloor = true;
+            for (std::size_t r = 0; r < nR; ++r)
+                if (!(eps[r] <= 1.0e-14 * std::max(1.0, std::abs(f0[r])) * (1.0 + 1.0e-12)))
+                    noiseAtFloor = false;
+        }
         if (!noiseKnown)
         {
             for (std::size_t j = 0; j < n; ++j)
@@ -653,39 +748,13 @@ SQPResult sqp(const SQPEvaluator& eval,
             return refuse(j, h1);
         };
 
+        //  The fixed-step differences have ONE home, shared with the
+        //  interior-point back-end of the process optimiser (SQP.H).
+        if (!opts.adaptiveFd)
+            return fdResponseGradients(E, x, base, nEq, nIneq, opts.fdStep, opts.central,
+                                       typX, gradF, Jh, Jg, R.fdOneSided, fdNote, fdFailure);
         for (std::size_t j = 0; j < n; ++j)
-        {
-            if (opts.adaptiveFd)
-            {
-                if (!adaptiveColumn(j)) return false;
-                continue;
-            }
-            const scalar h = opts.fdStep * std::max(std::abs(x[j]), typX[j]);
-            const bool cen = opts.central;
-            sVector xp = x; xp[j] = x[j] + h;
-            const SQPResponse rp = E(xp);
-            const bool okp = usable(rp);
-
-            if (cen)
-            {
-                sVector xm = x; xm[j] = x[j] - h;
-                const SQPResponse rm = E(xm);
-                const bool okm = usable(rm);
-                if (okp && okm)  diff(j, rp,   rm,   2.0 * h);
-                else if (okp)  { diff(j, rp,   base, h); announce(j, "forward");  }
-                else if (okm)  { diff(j, base, rm,   h); announce(j, "backward"); }
-                else           return refuse(j, h);
-            }
-            else if (okp)
-                diff(j, rp, base, h);
-            else
-            {
-                sVector xm = x; xm[j] = x[j] - h;
-                const SQPResponse rm = E(xm);
-                if (usable(rm)) { diff(j, base, rm, h); announce(j, "backward"); }
-                else            return refuse(j, h);
-            }
-        }
+            if (!adaptiveColumn(j)) return false;
         return true;
     };
 
@@ -827,6 +896,7 @@ SQPResult sqp(const SQPEvaluator& eval,
     //  gradFresh: the gradients in hand were taken with noise, curvature and
     //  steps estimated AT THIS POINT.  A certificate needs it (F2).
     bool gradFresh = false;
+    bool roundingFloorUsed = false;   // C561 (b): a stationarity tolerance raised to the rounding bar
     bool gradSavedFresh = false;
     std::vector<bool> lastIneqActive;
     scalar lastStatBar = kNaN, lastStatTol = 0.0, lastStatRes = kNaN, lastStatResTol = 0.0, lastComplTol = 0.0;
@@ -1192,6 +1262,19 @@ SQPResult sqp(const SQPEvaluator& eval,
                         S = std::max(S, std::abs(QP.lambdaIneq[mUser + r]));
                 tolJ[j] = opts.tolStat * S;
             }
+        //  C561 (b): when every response's noise is the rounding floor (eps |f|, measured
+        //  by the estimator, not assumed), a tolerance below the gradient's rounding bar
+        //  asks for what no finite difference gives (optim02: bar 8.2e-5 against 1e-5 on
+        //  an 8.8e5 objective, 4e-16 relative noise).  The tolerance of a component is
+        //  then the rounding bar (3 sd) if that is larger, ANNOUNCED in the certificate.
+        roundingFloorUsed = false;
+        if (scaledTol && noiseAtFloor)
+            for (std::size_t j = 0; j < n; ++j)
+                if (std::isfinite(eLsig[j]) && 3.0 * eLsig[j] > tolJ[j])
+                {
+                    tolJ[j] = 3.0 * eLsig[j];
+                    roundingFloorUsed = true;
+                }
         //  the component that binds the verdict: the largest |gL_j| / tol_j
         std::size_t jWorst = 0;
         for (std::size_t j = 1; j < n; ++j)
@@ -1378,6 +1461,7 @@ SQPResult sqp(const SQPEvaluator& eval,
             }
             R.converged = certified;
             R.certified = certified;
+            R.roundingFloorUsed = roundingFloorUsed;
             R.reason = certified ? "KKT conditions satisfied"
                      : !whyNot.empty() ? whyNot
                      : !relaxNote.empty()

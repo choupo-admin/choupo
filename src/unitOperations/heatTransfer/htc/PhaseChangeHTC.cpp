@@ -40,6 +40,8 @@ License
 #include "NusseltFilm.H"
 #include "ZuberCHF.H"
 #include "Rohsenow.H"
+#include "Mostinski.H"
+#include "Cooper.H"
 
 #include <map>
 #include <memory>
@@ -85,6 +87,8 @@ void PhaseChangeHTC::registerBuiltins()
     registerType("NusseltFilm", []{ return std::make_unique<NusseltFilm>(); });
     registerType("ZuberCHF",    []{ return std::make_unique<ZuberCHF>(); });
     registerType("Rohsenow",    []{ return std::make_unique<Rohsenow>(); });
+    registerType("Mostinski",   []{ return std::make_unique<Mostinski>(); });
+    registerType("Cooper",      []{ return std::make_unique<Cooper>(); });
 }
 
 } // namespace Choupo

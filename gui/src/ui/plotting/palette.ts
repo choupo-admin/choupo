@@ -50,11 +50,15 @@ License
   the shipped default and the one-click resting state.
 \*---------------------------------------------------------------------------*/
 
+import { PHASE_SCHEMES, LIGHT_INK } from "../../theme/tokens.generated";
+
 export type PhaseKind =
   | "empty"
   | "liquid"
   | "vapour"
   | "twoPhase"
+  | "twoLiquid"
+  | "threePhase"
   | "slurry"
   | "solid";
 
@@ -81,58 +85,16 @@ export type ColorMode = "phase" | "temperature" | "pressure" | "field";
  *  `empty` is the one dark-scheme change: #555a60 was 2.5:1 on the dark
  *  canvas. */
 export type UiScheme = "light" | "dark";
-const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> = {
-  default: {
-    dark: {
-      empty: "#868e96",
-      liquid: "#26c6da", // project cyan (matches accent-5)
-      vapour: "#fa8c16", // warm orange
-      twoPhase: "#b06ec1", // muted purple (liquid + vapour together)
-      slurry: "#a07050", // warm brown (liquid + solid)
-      solid: "#c89060", // tan
-    },
-    light: {
-      empty: "#555a60",
-      liquid: "#0c8599", // cyan, 3.9:1 on gray-1
-      vapour: "#d9480f", // orange, 3.9:1
-      twoPhase: "#9c36b5", // purple, 5.2:1
-      slurry: "#8a5a35", // brown, 5.3:1
-      solid: "#8f7a00", // ochre, 3.8:1
-    },
-  },
-  "cvd-safe": {
-    dark: {
-      empty: "#868e96",
-      liquid: "#56b4e9", // sky blue
-      vapour: "#e69f00", // orange
-      twoPhase: "#cc79a7", // reddish purple
-      slurry: "#8c6d31", // brown
-      solid: "#f0e442", // yellow
-    },
-    light: {
-      empty: "#555a60",
-      liquid: "#0072b2", // Okabe-Ito blue, 4.7:1 on gray-1
-      vapour: "#d55e00", // Okabe-Ito vermillion, 3.5:1
-      twoPhase: "#a64d79", // reddish purple, 4.8:1
-      slurry: "#8c6d31", // brown, 4.3:1
-      solid: "#7a6a00", // dark yellow, 4.9:1
-    },
-  },
-};
+//  The values live in gui/src/theme/tokens.json (C579) and reach here through
+//  the generated module; they moved verbatim, byte for byte.
+const SCHEMES: Record<ColorScheme, Record<UiScheme, Record<PhaseKind, string>>> = PHASE_SCHEMES;
 
 /** The FIXED wire inks of the canvas -- a heat or work link, a duty, a
  *  recipe transfer, an undecided sign -- written once (toGraph.ts,
  *  edgeDashes.ts, dutySign.ts) in their dark-canvas hue, mapped here to the
  *  light-canvas ink that holds 3:1 (same hue, darker).  A colour with no
  *  entry is drawn as given. */
-const LIGHT_INK: Record<string, string> = {
-  "#e8590c": "#c2410c", // heat / heating duty (orange)      4.5:1 on gray-1
-  "#22b8cf": "#1971c2", // cooling duty (cyan -> blue)         4.5:1
-  "#fab005": "#a85d00", // shaft work (amber)                  4.5:1
-  "#9775fa": "#7048e8", // electrical power (violet)           5.0:1
-  "#20c997": "#087f5b", // recipe transfer (teal)              4.5:1
-  "#868e96": "#6c757d", // a sign the run has not decided      4.2:1
-};
+//  LIGHT_INK (fixed wire ink -> its light-canvas twin) is tokens.json's `lightInk`.
 
 /** The ink a fixed canvas colour is drawn in under the UI scheme. */
 export function inkFor(colour: string, ui: UiScheme): string {
@@ -145,6 +107,8 @@ export const PHASE_LABEL: Record<PhaseKind, string> = {
   liquid: "liquid",
   vapour: "vapour",
   twoPhase: "two-phase",
+  twoLiquid: "two liquids",
+  threePhase: "vapour + two liquids",
   //  "solid + liquid" (C264): the engine publishes a stream's phases as
   //  `liquid` and `solid` (converged/<stream> `phases {}`), not a regime --
   //  a dry tablet carrying 0.6 % moisture is not a slurry, and nothing in
@@ -160,6 +124,8 @@ export const PHASE_GLYPH: Record<PhaseKind, string> = {
   liquid: "L",
   vapour: "V",
   twoPhase: "V+L",
+  twoLiquid: "L+L",
+  threePhase: "V+L+L",
   slurry: "S+L",
   solid: "S",
 };
@@ -169,6 +135,8 @@ export const PHASE_ORDER: PhaseKind[] = [
   "liquid",
   "vapour",
   "twoPhase",
+  "twoLiquid",
+  "threePhase",
   "slurry",
   "solid",
 ];
@@ -193,6 +161,19 @@ export interface PhaseInput {
   F_mass?: number;
   F_solid_mass?: number;
   vf?: number;
+  /** The SECOND liquid, per component [kmol/s], exactly as the solver
+   *  publishes it (`organicLiquid` in the result's stream payload).  Its
+   *  presence with material in it IS the solver's statement that the stream
+   *  holds two liquids; the GUI never decides that from composition. */
+  organicLiquid?: { [component: string]: number };
+}
+
+/** True when the solver published a second liquid carrying material. */
+export function hasSecondLiquid(s: PhaseInput): boolean {
+  const o = s.organicLiquid;
+  if (!o) return false;
+  for (const k in o) if ((o[k] ?? 0) > 1e-15) return true;
+  return false;
 }
 
 export function classifyPhase(s: PhaseInput): PhaseKind {
@@ -205,8 +186,9 @@ export function classifyPhase(s: PhaseInput): PhaseKind {
   const vf = s.vf;
   if (vf === undefined) return "liquid";
   if (vf >= 0.999) return "vapour";
-  if (vf <= 0.001) return "liquid";
-  return "twoPhase";
+  const two = hasSecondLiquid(s);
+  if (vf <= 0.001) return two ? "twoLiquid" : "liquid";
+  return two ? "threePhase" : "twoPhase";
 }
 
 /** Total mass flow in kg/s -- drives the √F line thickness.  The engine's

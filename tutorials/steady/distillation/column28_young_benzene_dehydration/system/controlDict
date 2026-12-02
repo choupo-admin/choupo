@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column28_young_benzene_dehydration -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "Sydney Young's benzene dehydration of ethanol as the two-column process: cooled decanter (25 C), entrainer-recovery column, recycle; rigorous MESH; two thermodynamic zones, the hot VLE set on the stages and the 25 C tie-line set in the decanter";
+
+verbosity     3;

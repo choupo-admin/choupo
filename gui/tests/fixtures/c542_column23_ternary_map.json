@@ -1,0 +1,67 @@
+{
+ "item": {
+  "name": "map",
+  "op": "ternary:ethanolWaterGlycol",
+  "origin": "declared",
+  "type": "series",
+  "kind": "plot",
+  "title": "Ternary map ethanolWaterGlycol",
+  "file": "postProcessing/ternary_ethanolWaterGlycol/map.csv",
+  "xAxis": {
+   "label": "equilateral X (corners: ethanol (top), water (left), ethyleneGlycol (right))",
+   "unit": "-",
+   "scale": "linear"
+  },
+  "yAxis": {
+   "label": "equilateral Y",
+   "unit": "-",
+   "scale": "linear"
+  }
+ },
+ "series": [
+  {
+   "name": "outline",
+   "label": "triangle",
+   "role": "computed",
+   "style": "lines"
+  },
+  {
+   "name": "curves",
+   "label": "residue curves",
+   "role": "computed",
+   "style": "lines"
+  },
+  {
+   "name": "singular",
+   "label": "singular points",
+   "role": "computed",
+   "style": "markers"
+  },
+  {
+   "name": "path_extractiveColumn",
+   "label": "extractiveColumn, liquid",
+   "role": "computed",
+   "style": "lines"
+  },
+  {
+   "name": "lever_extractiveColumn",
+   "label": "extractiveColumn, lever line D-F-B",
+   "role": "computed",
+   "style": "lines"
+  },
+  {
+   "name": "path_recoveryColumn",
+   "label": "recoveryColumn, liquid",
+   "role": "computed",
+   "style": "lines"
+  },
+  {
+   "name": "lever_recoveryColumn",
+   "label": "recoveryColumn, lever line D-F-B",
+   "role": "computed",
+   "style": "lines"
+  }
+ ],
+ "mapCsv": "series,x,y,yError\noutline,0,0,\noutline,1,0,\noutline,0.5,0.866025403784,\noutline,0,0,\ncurves,0.447308021561,0.774760219977,\ncurves,0.464457844819,0.753579920675,\ncurves,0.469332313439,0.744563391322,\ncurves,,,\ncurves,0.474182303534,0.735547543049,\ncurves,0.4790351308,0.726531612513,\ncurves,0.483889834253,0.717515628132,\nsingular,0.5,0.866025403784,\nsingular,0,0,\nsingular,1,0,\nsingular,0.447308021561,0.774760219977,\npath_extractiveColumn,0.499500494102,0.864808025305,\npath_extractiveColumn,0.504730730767,0.8558769461,\npath_extractiveColumn,0.706044074972,0.507098830215,\npath_extractiveColumn,0.705765852635,0.506622676288,\npath_extractiveColumn,0.705457372778,0.506094730852,\npath_extractiveColumn,0.705114975922,0.505508728131,\nlever_extractiveColumn,0.499326110103,0.864854122763,\nlever_extractiveColumn,0.739228998439,0.333841992389,\nlever_extractiveColumn,0.888286307736,0.00391166138397,\n",
+ "singularCsv": "x,kind,xa,xb,xc,T,type,jacobianType,X,Y\n1,0,1,0,0,351.452745505,3,3,0.5,0.866025403784\n2,0,0,1,0,373.124295805,3,3,0,0\n3,0,0,0,1,470.509178204,2,2,1,0\n4,1,0.894616043122,0.105383956878,0,351.293076245,1,1,0.447308021561,0.774760219977\n"
+}

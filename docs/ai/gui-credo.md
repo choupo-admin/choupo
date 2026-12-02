@@ -274,7 +274,7 @@ has an agitator, a PFR is a tube) and no tag replaces it.
 **COLOUR IS NOT USED TO CLASSIFY, and the reason is this canvas's own
 grammar.**  A proposal coloured the symbols by family -- reaction red, heat
 amber, separation blue.  Refused: colour here ALREADY means phase (cyan
-liquid, orange vapour, purple two-phase), duty tier and utility class, every
+liquid, orange vapour, purple two-phase, pink two-liquid, lime vapour + two liquids), duty tier and utility class, every
 one of them a RESULT the engine computed.  A fixed equipment colour puts a
 second grammar of colour on one picture, and a blue vessel among blue wires
 stops saying which of the two it means.  Symbols in ink; colour for what is
@@ -341,7 +341,7 @@ it is untouched.
 
 **(d) NO MEANING IN COLOUR ALONE.**  Every fact a colour carries has a
 second channel:
-- **Phase on a wire** is a LETTER on the wire's move-point: L, V, V+L, S,
+- **Phase on a wire** is a LETTER on the wire's move-point: L, V, V+L, L+L, V+L+L, S,
   S+L, or "?" before a run where `0/` declares none
   (`ui/WirePhaseMark.tsx`).  Until this slice only the terminals had one.
 - **Wire kinds** each have a dash pattern of their OWN, differing in SHAPE:
@@ -716,10 +716,24 @@ focus-tab arrangement:
   `operation` scalars, run the synthesised 1-unit clone, sweep a
   parameter, and SEE the resulting plots in the same page.  Manipulate
   where you plot; one page per unit.
-- **NEVER a save option.**  The what-if is transient by definition:
-  no download, no write-back, no "save edited dict" — closing the tab
+- **No save option -- ONE bounded exception (C590, 2026-12-01).**  The
+  what-if is transient by definition: no download of an edited dict, no
+  "save edited dict", no write-back of GUI-serialized text; closing the tab
   is the reset.  Showing/copying the equivalent dict text is allowed
-  (glass-box: the screen teaches the dict); SAVING it is not.
+  (glass-box: the screen teaches the dict); SAVING it is not.  The
+  exception, which overturns the earlier absolute ruling by decision of the
+  architect after an independent review: beside a pending what-if the card
+  offers **Save to case** -- only when the LOCAL bridge answers and the case
+  is the student's own folder (never a bundled tutorial, never the website).
+  It shows the engine's diff (`0/feed: T 350 K -> 380 K`), asks, then the
+  ENGINE (`bin/choupo-set`, one function beside the dictionary parser)
+  replaces the ONE existing scalar and keeps every other byte; the engine's
+  lint runs and a refused value is put back.  The reason: the AI authors the
+  case, the student owns the values, and there must be ONE writer -- the
+  engine -- so the GUI never emits dict text (a second dictionary grammar).
+  What it refuses: a key not in the file, an integer, a `$ref`, a model word,
+  a single mole fraction, anything but `units[i].operation` scalars and the
+  T/P of a `0/` stream file.  No auto-save, no save on Run, no journal.
 - **Honesty banner is mandatory:** the clone's inlets are FROZEN from
   the parent run — plant-level feedback (recycles, controllers,
   heat-links) is NOT in the loop.  Say so on the surface.
@@ -1136,3 +1150,9 @@ Update this file when:
 
 Do NOT update for routine implementation work; that belongs in the
 component itself and `CLAUDE.md`.
+
+**Two liquids (C555).**  A stream the solver publishes with a second liquid
+(`organicLiquid` in the result payload, `src/result/ResultEmitter.cpp`) is drawn
+L+L (pink) or, with vapour, V+L+L (lime); `classifyPhase` in
+`gui/src/ui/plotting/palette.ts` reads only that published field, never the
+composition.  The legend lists them when a run has such a stream.

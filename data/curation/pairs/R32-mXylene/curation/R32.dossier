@@ -124,7 +124,7 @@ properties
     fittedParameters
     {
         equilibrium.liquid.activityModel.binaryParameters.R32-mXylene.A_ij  3000;   // +/- 64000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.R32-mXylene.A_ji  0;   // +/- 220000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.R32-mXylene.A_ji  0;   // +/- 210000 (1 sigma, from the fit)
     }
 
     evidence

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+# choupo-set -- change ONE existing scalar of a case, in place (C590).
+#
+#   choupo-set [--dry-run] [--json] <caseDir> <path> <value [unit]>
+#
+#   choupo-set cases/my units[0].operation.refluxRatio 2.5
+#   choupo-set cases/my 0/feed:T 380 K
+#
+# The ONE writer of a value the student saves from the app: it replaces the
+# token of a key already written in system/flowsheetDict (units[i].operation)
+# or the T / P of a stream file in 0/, byte for byte elsewhere (comments and
+# layout stay), and proves with the canonical dump that nothing else moved.
+# It never inserts a key and refuses integers, $refs, words, fractions and
+# any other file (its message names why).  Follow with `choupo-lint <case>`.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [ "$#" -eq 0 ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+    awk 'NR>=2 && (/^#/ || /^[[:space:]]*$/) { sub(/^# ?/,""); print; next } NR>=2 { exit }' "$0"
+    exit "$([ "$#" -eq 0 ] && echo 1 || echo 0)"
+fi
+exec "$ROOT/choupoProps" --set-value "$@"

@@ -1,0 +1,14 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  The public extended-NRTL set of ethanol / water / benzene (two named pair
+    sets + six ternary terms), pinned.  See system/propsDict. */
+application   choupoProps;
+description   "Extended NRTL (ternary term), ethanol/water/benzene: the public set fitted to flashed tie lines at 25 C, its bubble curve, five tie lines and two two-liquid maps";
+verbosity     2;

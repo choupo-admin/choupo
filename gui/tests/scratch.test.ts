@@ -103,6 +103,21 @@ describe("applyScratch", () => {
     expect(files.extraFiles?.["0/feed"]).toContain("T    370 K;");
   });
 
+  it("a stream T edit KEEPS the declared phase, comments and every other line (C590 defect)", () => {
+    const declared = "// pure vapour feed\ncomponentMolarFlows\n{\n    water    0.01;\n}\n"
+      + "phase gas;   // declared\nT    450 K;  // keep me\nP    2 bar;\n";
+    const files = { ...base(), extraFiles: { "0/feed": declared } } as CaseFiles;
+    const out = applyScratch(files, {
+      "streams.feed.T": { value: 480, from: 450, unit: "K", label: "feed.T" },
+    });
+    expect(out.extraFiles?.["0/feed"]).toBe(declared.replace("T    450 K;", "T    480 K;"));
+    const outP = applyScratch(files, {
+      "streams.feed.P": { value: 3, from: 2, unit: "bar", label: "feed.P" },
+    });
+    expect(outP.extraFiles?.["0/feed"]).toContain("phase gas;");
+    expect(outP.extraFiles?.["0/feed"]).toContain("P    3 bar;");
+  });
+
   it("overlays an operation scalar by units[idx] path", () => {
     const out = applyScratch(base(), {
       "units[0].operation.refluxRatio": { value: 2.6, from: 2, label: "refluxRatio" },

@@ -39,3 +39,7 @@ utility column22               cooling.coolingWater.T 383.773093822    1e-4
 utility column22               cooling.coolingWater.kg_s 46.0608463358    1e-4
 utility column22               cooling.coolingWater.eur_h 2.77249446264    1e-4
 kpi     column22               retryHistoryStartsAt 80               1e-4
+kpi     column22               stagesUnstable   0                1e-4
+kpi     column22               tpdMin           0                1e-4
+kpi     column22               tpdMinStage      1                1e-4
+kpi     column22               tpdTested        1                1e-4

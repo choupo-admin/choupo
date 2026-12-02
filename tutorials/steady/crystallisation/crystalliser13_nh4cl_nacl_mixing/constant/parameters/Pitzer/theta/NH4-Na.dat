@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer like-charge mixing parameter theta(Na,NH4) --- the two cations.
+  CASE-LOCAL: the catalogue has no record for this pair.  Fitted, with
+  psi(Na,NH4,Cl), by the curation case data/curation/mixing/NH4-Na-Cl
+  (operation electrolyteMixingFit) on 11 measured saturation rows of Farelo,
+  Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 1, p. 1471.
+  Standard error 0.025; correlation with psi -0.9997: the PAIR is identified
+  (about theta + 6.5 psi = -0.026), not each number.  Valid 293.0-303.3 K,
+  near-saturated brines, and ONLY beside the K(T) of constant/components/.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind theta;
+a NH4;
+b Na;
+value -0.127139759246;
+source "fitted in data/curation/mixing/NH4-Na-Cl (C570 S3) on Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470-1477, Table 1, p. 1471; -0.127 +/- 0.025";
+
+provenance
+{
+    origin        fitted;
+    source        "data/curation/mixing/NH4-Na-Cl (its `expected`: param_theta, se_theta)";
+    method        "electrolyteMixingFit: weighted linear least squares on ln IAP - ln K(T) of the saturating solid, 11 rows, 293.2-300.2 K, ionic strength up to 8.5 mol/kg";
+    fitBasis      inSample;
+    validity
+    {
+        temperature { min 293.0 K; max 303.3 K; }
+        note        "grade clean in-sample (max 0.57 % of the solubility), severe held out (max 2.90 %, the invariant point); caps singleLaboratory, pairTFlat, caseLocalKT";
+    }
+}

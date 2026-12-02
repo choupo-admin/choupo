@@ -182,6 +182,28 @@ int Crystalliser::solve(const DictPtr& dict,
             + (dict->name().empty() ? type() : dict->name()) + "'");
     }
 
+    //  `operation { saturation speciated; }` (C570 S6b) is an EQUILIBRIUM
+    //  statement: c_sat is the product's saturation in the liquor that has
+    //  ALREADY given up its crop.  A population balance holds a
+    //  supersaturated liquor with more of the common ion in it, so that c_sat
+    //  is not its driving force's reference -- refused by name, not biased.
+    {
+        const std::string satWord = dict->subDict("operation")
+            ->lookupWordOrDefault("saturation", "singleSalt");
+        if (satWord != "singleSalt" && satWord != "speciated")
+            throw std::runtime_error("Crystalliser: " + registryRefusal::message(
+                "crystalliser saturation", satWord,
+                {"singleSalt", "speciated"}, "Accepted"));
+        if (satWord == "speciated" && model != "equilibrium")
+            throw std::runtime_error("Crystalliser: `saturation speciated;`"
+                " is refused under `model " + model + ";` -- the speciated"
+                " saturation is that of the EQUILIBRIUM liquor, which is not"
+                " the supersaturated liquor a population balance holds (its"
+                " common-ion content is higher), so the driving force would"
+                " be biased.  Use `model equilibrium;`, or `saturation"
+                " singleSalt;` with this model.");
+    }
+
     if (isMSMPR) return solveMSMPR(dict, thermo, verbosity);
     if (isFVM)   return solveDiscretizedPBE(dict, thermo, verbosity);
     return solveEquilibrium(dict, thermo, verbosity);
@@ -267,8 +289,11 @@ int Crystalliser::solveEquilibrium(const DictPtr& dict,
     //  per-component solubility curve.  `useElec` is now PER-SOLUTE: true only when
     //  the target solute IS the package's electrolyte salt (so KHT can use its
     //  curve while KCl uses the eNRTL, in one package).
+    const bool speciated =
+        oper->lookupWordOrDefault("saturation", "singleSalt") == "speciated";
     const SatState sat = crystSaturation(thermo, z, F, T_op, soluteSel,
-        dict->name().empty() ? std::string("crystalliser") : dict->name());
+        dict->name().empty() ? std::string("crystalliser") : dict->name(),
+        speciated);
     const bool   useElec = sat.useElec;
     const scalar elecSolubility = useElec ? thermo.electrolyte().solubility() : 0.0;
     const scalar elecDHcryst    = oper->lookupScalarOrDefault("dHcryst", 0.0);
@@ -287,7 +312,7 @@ int Crystalliser::solveEquilibrium(const DictPtr& dict,
     // actually moves the yield is set by the salt's enthalpy of solution: announce
     // when it is ABSENT, so a student is never misled into reading a cooling effect
     // the data cannot support (NaCl's dHsol is small -> nearly T-independent anyway).
-    if (useElec && verbosity >= 1 && std::abs(T_op - 298.15) > 1.0
+    if (useElec && !speciated && verbosity >= 1 && std::abs(T_op - 298.15) > 1.0
         && thermo.electrolyte().dissolutionEnthalpy() == 0.0)
         std::cout << "[Crystalliser] NOTE: '" << sol.name() << "' carries no dissolutionEnthalpy, so "
                      "its solubility product Ksp is held flat in T (van't Hoff off); T_op = "
@@ -400,7 +425,20 @@ int Crystalliser::solveEquilibrium(const DictPtr& dict,
                                                   //   (heat ADDED to the process) -> the GUI's
                                                   //   cold-utility stub (dashed energy wire)
     kpis_["liquorFlow"]      = F_liq;             // kmol/s
-    if (useElec)
+    if (speciated)
+    {
+        //  The speciated route's own numbers; the single-salt gamma_pm and
+        //  Ksp are NOT published beside them (they are not what ran).
+        kpis_["m_sat"]          = m_sat_eff;            // (iii), used
+        kpis_["m_sat_noMixing"] = sat.m_sat_noMixing;   // (ii), diagnostic
+        if (sat.m_sat_single >= 0.0)
+            kpis_["m_sat_singleSalt"] = sat.m_sat_single;   // (i), the other home
+        kpis_["m_feed"]         = sat.m_feed;
+        kpis_["logK_product"]   = sat.logK_product;
+        kpis_["ionicStrength"]  = sat.ionicStrength;
+        for (const auto& [ph, si] : sat.otherSI) kpis_["SI_" + ph] = si;
+    }
+    else if (useElec)
     {
         kpis_["m_sat"]        = m_sat_eff;                                 // mol/kg (aqueous OR mixed), at T_op
         kpis_["gamma_pm_sat"] = mixedSolvent

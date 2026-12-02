@@ -196,12 +196,19 @@ private:
 private:
     std::vector<PublishedTable> tables_;
     std::vector<std::string> paramPaths_;   // fit.<i>.* is the parameter at paramPaths_[i]
+    //  The fitted model's T-x-y curve (proof 3, R2), the bubble-T fit's figure beside its points.
+    static PublishedTable bubbleFitCurve(const ThermoPackage& thermo, const sVector& pFit,
+                                         std::size_t iF1, std::size_t iF2);
+    std::string bubbleCurveViews(const std::string& op) const;
+    //  Words a verdict must carry: an ESTIMATED vapour pressure and the unjudged y (proof 3, R3, R5).
+    static std::string verdictCaveats(const ThermoPackage& thermo);
     static PublishedTable bubbleFitPoints(const ThermoPackage& thermo,
         const sVector& xExp, const sVector& pExp, const sVector& tExp,
         std::size_t iF1, std::size_t iF2, bool kindP, const std::string& parityPath);
     static void appendHeldOutPoints(std::vector<PublishedTable>& tables,
         const ThermoPackage& thermo, const sVector& fixedVal, const sVector& xVal,
         const sVector& measVal, std::size_t iF1, std::size_t iF2, bool kindP);
+    std::string compositeViews_;            // the composite fit's own default views, `@OP@` for the op name (C581)
     std::vector<scalar> isoTemperatures_;   // the distinct T of an isotherm dataset
     bool isoUnweighted_ = true;              // every sigma the unweighted 1 mol/kg
 
@@ -216,6 +223,13 @@ private:
     // operating point per dataset row, the transport law evaluated per row
     // exactly as the units evaluate it; FitParametersMembrane.cpp.
     int runMembraneFit(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
+    //  residual.kind == composite: a JOINT fit over blocks of several kinds and
+    //  pairs (FitComposite.cpp).
+    int runCompositeFit(const DictPtr& dict, const DictPtr& fitSource,
+                        const std::vector<std::string>& paths, const sVector& value0,
+                        const sVector& lo, const sVector& hi, bool evalMode,
+                        bool replay, int verbosity);
     std::vector<std::string> memQuantities_;   // the measured quantity of fitPoints' `quantity`
     std::vector<std::string> memSets_;         // the dataset of fitPoints' `set`
     std::vector<bool>        memSetHeldOut_;   // per set: held out of the fit (C172)

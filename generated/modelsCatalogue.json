@@ -1,6 +1,7 @@
 {
   "release": "Choupo-2608",
-  "note": "Hand-curated from the explicit registerBuiltins() factories in src/ and from the data/standards/ tree.  Only models that are actually registered/wired are listed (no roadmap items); retired keys (e.g. outerDict fitBinaryPair, which throws) are excluded.  It is NOT machine-generated -- it used to say so, while nine databank paths pointed at directories retired by the 2026-07-16 tree migrations and one count described a directory that now holds no records at all.  bin/curate/check_models_catalogue.py now recomputes every source path and every databank count from the tree on each runTests, so the claim is checked rather than asserted.",
+  "describes": "development line (main), not the release",
+  "note": "`release` names the latest release; the catalogue describes the development line (main): each entry with a source carries `since` (the release that already held its source file, or \"dev\").  Hand-curated from the explicit registerBuiltins() factories in src/ and from the data/standards/ tree.  Only models that are actually registered/wired are listed (no roadmap items); retired keys (e.g. outerDict fitBinaryPair, which throws) are excluded.  It is NOT machine-generated -- it used to say so, while nine databank paths pointed at directories retired by the 2026-07-16 tree migrations and one count described a directory that now holds no records at all.  bin/curate/check_models_catalogue.py now recomputes every source path and every databank count from the tree on each runTests, so the claim is checked rather than asserted.",
   "categories": {
     "activityModel": [
       {
@@ -11,7 +12,8 @@
         "phases": "liquid",
         "tutorials": [
           "cosmoSAC01_water_ethanol"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "ideal",
@@ -19,7 +21,8 @@
         "source": "src/thermo/activityCoefficient/IdealSolution.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "NRTL",
@@ -31,7 +34,8 @@
           "bubbleT01_ethanol_water",
           "column03_azeotrope_mesh",
           "crystalliser09_KHT_KCl_series"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "UNIFAC",
@@ -43,7 +47,8 @@
           "column05_reactive_methylacetate",
           "extract01_ethanol_water_benzene",
           "ternary03_lle_water_ethanol_benzene"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "UNIFACDortmund",
@@ -54,7 +59,8 @@
         "tutorials": [
           "unifacDortmund01_ethanol_water_reduced_pressure",
           "unifacDortmund02_butanol_water_gamma_infinity"
-        ]
+        ],
+        "since": "dev"
       },
       {
         "key": "UNIQUAC",
@@ -66,7 +72,8 @@
           "batch07_lhhw_methylAcetate",
           "binary01_lle_water_nbutanol",
           "bubbleT02_uniquac_ethanol_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "Wilson",
@@ -76,7 +83,8 @@
         "phases": "liquid",
         "tutorials": [
           "flash03_wilson_ethanol_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "equationOfState": [
@@ -89,7 +97,8 @@
         "tutorials": [
           "adiabaticFlash01_benzene_toluene",
           "absorber01_NH3_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "PR",
@@ -97,7 +106,8 @@
         "source": "src/thermo/equationOfState/PR.cpp",
         "engine": "all",
         "phases": "vapour/liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "LeeKeslerPloecker",
@@ -108,7 +118,8 @@
         "tutorials": [
           "lkp01_lee_kesler_tables",
           "lkp02_n2_ch4_ar_112K"
-        ]
+        ],
+        "since": "dev"
       },
       {
         "key": "SRK",
@@ -120,7 +131,8 @@
           "ammonia01_synthesis_loop",
           "ammonia02_full_plant",
           "gibbs10_ammonia_fugacity"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "vaporPressure": [
@@ -133,7 +145,8 @@
         "tutorials": [
           "compare_psat_ambrose_walton",
           "estimate_acetone"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "Antoine",
@@ -144,7 +157,8 @@
         "tutorials": [
           "adiabaticFlash01_benzene_toluene",
           "absorber01_NH3_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "heatCapacity": [
@@ -157,7 +171,8 @@
         "tutorials": [
           "gibbs11_carbon_deposition",
           "gibbs12_element_potential_newton"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "NASA9",
@@ -170,7 +185,8 @@
           "ignition01_h2o2",
           "ignition02_h2air_slack",
           "nox01_zeldovich_postflame"
-        ]
+        ],
+        "since": "dev"
       },
       {
         "key": "polynomial",
@@ -181,7 +197,8 @@
         "tutorials": [
           "adiabaticFlash01_benzene_toluene",
           "absorber01_NH3_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "electrolyteModel": [
@@ -195,7 +212,8 @@
           "composition01_nacl",
           "ksp_temperature",
           "membrane09_index_vs_rigorous"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "eNRTL",
@@ -207,7 +225,8 @@
           "crystalliser05_nacl_pitzer",
           "crystalliser06_nacl_antisolvent",
           "crystalliser07_nacl_antisolvent_cooled"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pitzer",
@@ -218,7 +237,8 @@
         "tutorials": [
           "crystalliser05_nacl_pitzer",
           "crystalliser06_nacl_antisolvent"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pitzerHMW",
@@ -229,7 +249,8 @@
         "tutorials": [
           "farelo_licl_range",
           "farelo_nacl_nh4cl"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "speciationSolver",
@@ -239,7 +260,8 @@
         "phases": "aqueous",
         "tutorials": [
           "composition01_nacl"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "transportModel": [
@@ -249,7 +271,8 @@
         "source": "src/thermo/transport/Andrade.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Chung",
@@ -257,7 +280,8 @@
         "source": "src/thermo/transport/ChungViscosity.cpp",
         "engine": "all",
         "phases": "vapour",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Eucken",
@@ -265,7 +289,8 @@
         "source": "src/thermo/transport/Eucken.cpp",
         "engine": "all",
         "phases": "vapour",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Fuller",
@@ -273,7 +298,8 @@
         "source": "src/thermo/transport/Fuller.cpp",
         "engine": "all",
         "phases": "vapour",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "SatoRiedel",
@@ -281,7 +307,8 @@
         "source": "src/thermo/transport/SatoRiedel.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Vogel",
@@ -289,7 +316,8 @@
         "source": "src/thermo/transport/Vogel.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "WilkeChang",
@@ -297,7 +325,8 @@
         "source": "src/thermo/transport/WilkeChang.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       }
     ],
     "phaseEquilibrium": [
@@ -309,7 +338,8 @@
         "phases": "solid",
         "tutorials": [
           "batch11_adsorber_henry"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "langmuir",
@@ -320,7 +350,8 @@
         "tutorials": [
           "batch09_adsorber_co2",
           "batch10_adsorber_co2_n2"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "liquid",
@@ -328,7 +359,8 @@
         "source": "src/thermo/phase/LiquidPhase.cpp",
         "engine": "all",
         "phases": "liquid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "solid",
@@ -336,7 +368,8 @@
         "source": "src/thermo/phase/SolidPhase.cpp",
         "engine": "all",
         "phases": "solid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "stabilityTest",
@@ -346,7 +379,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "vlle03_audit_artificial"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "vapor",
@@ -354,7 +388,8 @@
         "source": "src/thermo/phase/VaporPhase.cpp",
         "engine": "all",
         "phases": "vapour",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       }
     ],
     "numericalSolver": [
@@ -364,7 +399,8 @@
         "source": "src/solver/ActiveSetQP.cpp",
         "engine": "choupoSolve",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "EulerSI",
@@ -372,7 +408,8 @@
         "source": "src/solver/ODE/EulerSI.cpp",
         "engine": "choupoBatch",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "LU",
@@ -380,7 +417,8 @@
         "source": "src/solver/LU.cpp",
         "engine": "all",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "NelderMead",
@@ -390,7 +428,8 @@
         "phases": null,
         "tutorials": [
           "optim01_column_reflux"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "NewtonND",
@@ -398,7 +437,8 @@
         "source": "src/solver/NewtonND.cpp",
         "engine": "all",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "NewtonRaphson",
@@ -406,7 +446,8 @@
         "source": "src/solver/NewtonRaphson.cpp",
         "engine": "all",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Rosenbrock23",
@@ -418,7 +459,8 @@
           "batch06_adaptive_runaway",
           "batch13_breakthrough_co2",
           "batch15_mesh_study"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "RK4",
@@ -430,7 +472,8 @@
           "batch01_first_order",
           "batch04_reversible_wgs",
           "batch05_crystalliser"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "SQP",
@@ -440,7 +483,8 @@
         "phases": null,
         "tutorials": [
           "optim02_process_cost"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "Wegstein",
@@ -448,7 +492,8 @@
         "source": "src/solver/Wegstein.cpp",
         "engine": "choupoSolve",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       }
     ],
     "outerDriver": [
@@ -462,7 +507,8 @@
           "compressor02_designspec_pout",
           "designSpec01_triple_equal_areas",
           "brayton01_gas_turbine"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "gridSweep",
@@ -472,7 +518,8 @@
         "phases": null,
         "tutorials": [
           "flash07_gridsweep_TP"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "optimization",
@@ -484,7 +531,8 @@
           "optim01_column_reflux",
           "optim02_process_cost",
           "optim04_membrane_recovery_scaling"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "paretoSweep",
@@ -494,7 +542,8 @@
         "phases": null,
         "tutorials": [
           "pareto01_purity_energy"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "sweep",
@@ -505,7 +554,8 @@
         "tutorials": [
           "flash06_sweep_T",
           "economics02_irr_sweep"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "postProcessing": [
@@ -518,7 +568,8 @@
         "tutorials": [
           "economics01_esterification_dcf",
           "ammonia02_full_plant"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "economics",
@@ -530,7 +581,8 @@
           "economics01_esterification_dcf",
           "economics02_irr_sweep",
           "optim05_reactor_npv"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "sizing",
@@ -542,7 +594,8 @@
           "economics01_esterification_dcf",
           "sprayDryer07_design",
           "ammonia02_full_plant"
-        ]
+        ],
+        "since": "Choupo-2608"
       }
     ],
     "unitOperation": [
@@ -554,7 +607,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "absorber01_NH3_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "adiabaticFlash",
@@ -564,7 +618,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "adiabaticFlash01_benzene_toluene"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "bagFilter",
@@ -574,7 +629,8 @@
         "phases": "vapour/solid",
         "tutorials": [
           "bagFilter01_dust"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "bubbleT",
@@ -585,7 +641,8 @@
         "tutorials": [
           "bubbleT01_ethanol_water",
           "bubbleT02_uniquac_ethanol_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "compressor",
@@ -596,7 +653,8 @@
         "tutorials": [
           "brayton01_gas_turbine",
           "ammonia02_full_plant"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "conversionReactor",
@@ -608,7 +666,8 @@
           "conversion01_hda",
           "conversion02_parallel_selectivity",
           "chlorophenol01_chlorination"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "crystalliser",
@@ -620,7 +679,8 @@
           "crystalliser05_nacl_pitzer",
           "crystalliser06_nacl_antisolvent",
           "crystalliser09_KHT_KCl_series"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "cstr",
@@ -632,7 +692,8 @@
           "cstr01_first_order",
           "cstr02_reversible_wgs",
           "cstr03_series_selectivity"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "cyclone",
@@ -643,7 +704,8 @@
         "tutorials": [
           "cyclone01_dust_removal",
           "cyclone02_leith_licht"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "dewT",
@@ -653,7 +715,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "dewT01_ethanol_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "distillationColumn",
@@ -665,7 +728,8 @@
           "column01_benzene_toluene",
           "column02_simultaneous",
           "column03_azeotrope_mesh"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "electrodialysisStack",
@@ -676,7 +740,8 @@
         "tutorials": [
           "ed01_nacl_desalination",
           "ed02_over_limiting_current"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "electricLoad",
@@ -687,7 +752,8 @@
         "tutorials": [
           "combined01_brayton_rankine",
           "ed01_nacl_desalination"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "equilibriumReactor",
@@ -697,7 +763,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "equil01_reforming"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "evaporativeDryer",
@@ -705,7 +772,8 @@
         "source": "src/unitOperations/heatTransfer/EvaporativeDryer.cpp",
         "engine": "choupoSolve",
         "phases": "vapour/liquid/solid",
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "evaporator",
@@ -715,7 +783,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "designSpec01_triple_equal_areas"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "extractor",
@@ -725,7 +794,8 @@
         "phases": "liquid",
         "tutorials": [
           "extract01_ethanol_water_benzene"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "gasSolidSplitter",
@@ -735,7 +805,8 @@
         "phases": "vapour/solid",
         "tutorials": [
           "gasSolidSplitter01_ideal"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "gibbsReactor",
@@ -748,7 +819,8 @@
           "gibbs06_h2_flame_radicals",
           "gibbs10_ammonia_fugacity",
           "gibbs11_carbon_deposition"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "heatExchanger",
@@ -759,7 +831,8 @@
         "tutorials": [
           "ammonia02_full_plant",
           "combined01_brayton_rankine"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "heater",
@@ -770,7 +843,8 @@
         "tutorials": [
           "air01_heater_expand",
           "brayton01_gas_turbine"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "ionExchanger",
@@ -780,7 +854,8 @@
         "phases": "aqueous/solid",
         "tutorials": [
           "membrane08_softened_scaling"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "isothermalFlash",
@@ -791,7 +866,8 @@
         "tutorials": [
           "absorption01_CO2_water",
           "ammonia01_synthesis_loop"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "mixer",
@@ -802,7 +878,8 @@
         "tutorials": [
           "ammonia01_synthesis_loop",
           "ammonia02_full_plant"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "multiStreamHX",
@@ -812,7 +889,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "mheatx01_two_hot_one_cold"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "phaseChanger",
@@ -824,7 +902,8 @@
           "condenser01_film_nusselt",
           "phasechange01_partial_condenser",
           "rankine02_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pfr",
@@ -836,7 +915,8 @@
           "pfr01_first_order",
           "pfr02_reversible_wgs",
           "pfr03_series_selectivity"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pipe",
@@ -847,7 +927,8 @@
         "tutorials": [
           "pipe01_water_line",
           "pipe02_airwater_twophase"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pneumaticConveyor",
@@ -858,7 +939,8 @@
         "tutorials": [
           "pneumaticConveyor01_sand",
           "pneumaticConveyor02_bends"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "psa",
@@ -868,7 +950,8 @@
         "phases": "vapour/solid",
         "tutorials": [
           "psa01_h2_psa"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "pump",
@@ -880,7 +963,8 @@
           "pump01_water",
           "pump02_pressure_spec",
           "rankine02_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "shortcutColumn",
@@ -890,7 +974,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "shortcut01_benzene_toluene"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "solidDryer",
@@ -900,7 +985,8 @@
         "phases": "vapour/liquid/solid",
         "tutorials": [
           "solidDryer01_sugar"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "splitter",
@@ -911,7 +997,8 @@
         "tutorials": [
           "ammonia01_synthesis_loop",
           "ammonia02_full_plant"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "spiralWoundModule",
@@ -923,7 +1010,8 @@
           "membrane01_RO_NaCl_seawater",
           "membrane02_NF_sugar",
           "membrane03_concentration_polarization"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "sprayDryer",
@@ -933,7 +1021,8 @@
         "phases": "vapour/liquid/solid",
         "tutorials": [
           "sprayDryer01_sugar"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "stripper",
@@ -943,7 +1032,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "stripper01_NH3_water"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "tsaTwinBed",
@@ -954,7 +1044,8 @@
         "tutorials": [
           "tsa01_co2_twin_bed",
           "tsa02_refused_capacity"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "turbine",
@@ -965,7 +1056,8 @@
         "tutorials": [
           "brayton01_gas_turbine",
           "combined01_brayton_rankine"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "valve",
@@ -975,7 +1067,8 @@
         "phases": "vapour/liquid",
         "tutorials": [
           "credo01_valve_heater_drum"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "batchAccumulator",
@@ -987,7 +1080,8 @@
           "recipe04_charge_enthalpy",
           "still03_with_receiver",
           "still04_rectifier_benzene_toluene"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "batchAdsorber",
@@ -999,7 +1093,8 @@
           "batch09_adsorber_co2",
           "batch10_adsorber_co2_n2",
           "batch11_adsorber_henry"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "batchCrystalliser",
@@ -1009,7 +1104,8 @@
         "phases": "liquid/solid",
         "tutorials": [
           "batch05_crystalliser"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "batchReactor",
@@ -1021,7 +1117,8 @@
           "batch01_first_order",
           "batch02_adiabatic",
           "batch03_consecutive"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "batchStill",
@@ -1033,7 +1130,8 @@
           "still01_benzene_toluene",
           "recipe01_react_then_distill",
           "recipe03_conditional_partial"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "fixedBedAdsorber",
@@ -1045,7 +1143,8 @@
           "batch13_breakthrough_co2",
           "batch14_transport_only",
           "batch15_mesh_study"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "dynamicCSTR",
@@ -1057,7 +1156,8 @@
           "ctrl01_cstr_temp_control",
           "ctrl02_disturbance_rejection",
           "ctrl03_adaptive_disturbance"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "PID",
@@ -1069,7 +1169,8 @@
           "ctrl01_cstr_temp_control",
           "ctrl02_disturbance_rejection",
           "ctrl03_adaptive_disturbance"
-        ]
+        ],
+        "since": "Choupo-2608"
       },
       {
         "key": "Schedule",
@@ -1077,7 +1178,8 @@
         "source": "src/control/ScheduleController.cpp",
         "engine": "choupoCtrl",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
       },
       {
         "key": "Signal",
@@ -1085,7 +1187,140 @@
         "source": "src/control/SignalController.cpp",
         "engine": "choupoCtrl",
         "phases": null,
-        "tutorials": []
+        "tutorials": [],
+        "since": "Choupo-2608"
+      },
+      {
+        "key": "agitatedVessel",
+        "name": "Agitated vessel",
+        "source": "src/unitOperations/agitation/AgitatedVessel.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "agitation03_shear_thickening_refused"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "cakeFilter",
+        "name": "Cake filter",
+        "source": "src/unitOperations/solids/CakeFilter.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "filter04_leafFilter_sameAsFiltrateWash"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "classifier",
+        "name": "Classifier (solids)",
+        "source": "src/unitOperations/solids/Classifier.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "circuit01_herbstFuerstenau_closedCircuit"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "convectiveDryer",
+        "name": "Convective dryer",
+        "source": "src/unitOperations/heatTransfer/ConvectiveDryer.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "convDryer01_sugar_curve"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "coolingTower",
+        "name": "Cooling tower",
+        "source": "src/unitOperations/heatTransfer/CoolingTower.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "coolingTower01_merkel"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "hydrocyclone",
+        "name": "Hydrocyclone",
+        "source": "src/unitOperations/solids/Hydrocyclone.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "hydrocyclone01_quartz_willsTable91"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "mill",
+        "name": "Mill (size reduction)",
+        "source": "src/unitOperations/solids/Mill.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "circuit01_herbstFuerstenau_closedCircuit"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "pressureExchanger",
+        "name": "Pressure exchanger (energy recovery)",
+        "source": "src/unitOperations/rotating/PressureExchanger.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "membrane27_swro_energy_recovery"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "screen",
+        "name": "Screen (solids)",
+        "source": "src/unitOperations/solids/Screen.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "screen01_dolomite_karra"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "sedimentingCentrifuge",
+        "name": "Sedimenting centrifuge",
+        "source": "src/unitOperations/solids/SedimentingCentrifuge.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "centrifuge02_discStack_sigmaIdentity"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "storageTank",
+        "name": "Storage tank",
+        "source": "src/unitOperations/storage/StorageTank.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "ammonia03_quench_converter"
+        ],
+        "since": "dev"
+      },
+      {
+        "key": "thickener",
+        "name": "Thickener",
+        "source": "src/unitOperations/solids/Thickener.cpp",
+        "engine": "choupoSolve",
+        "phases": null,
+        "tutorials": [
+          "thickener01_settlingTest_talmageFitch"
+        ],
+        "since": "dev"
       }
     ],
     "databank": [
@@ -1093,121 +1328,141 @@
         "key": "components",
         "name": "Pure-component property records",
         "source": "data/standards/components/",
-        "count": 656
+        "count": 656,
+        "since": "Choupo-2608"
       },
       {
         "key": "species",
         "name": "Aqueous / gas / solid model-species records",
         "source": "data/standards/species/",
-        "count": 250
+        "count": 250,
+        "since": "Choupo-2608"
       },
       {
         "key": "chemistry",
         "name": "Equilibrium reaction records (dissolution, association, gas-liquid)",
         "source": "data/standards/chemistry/",
-        "count": 233
+        "count": 233,
+        "since": "Choupo-2608"
       },
       {
         "key": "conventions",
         "name": "Versioned convention profiles (identity of a parameterisation)",
         "source": "data/standards/conventions/",
-        "count": 4
+        "count": 4,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.NRTL",
         "name": "NRTL binary-interaction pairs (public catalogue)",
         "source": "data/standards/parameters/NRTL/",
-        "count": 793
+        "count": 794,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.UNIQUAC",
         "name": "UNIQUAC binary-interaction pairs (public catalogue)",
         "source": "data/standards/parameters/UNIQUAC/",
-        "count": 374
+        "count": 374,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.UNIFAC",
         "name": "UNIFAC group-interaction tables",
         "source": "data/standards/parameters/UNIFAC/",
-        "count": 2
+        "count": 2,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.UNIFACDortmund",
         "name": "Modified UNIFAC (Dortmund) group tables, as printed in Gmehling, Li & Schiller 1993",
         "source": "data/standards/parameters/UNIFACDortmund/",
-        "count": 2
+        "count": 2,
+        "since": "dev"
       },
       {
         "key": "parameters.Henry",
         "name": "Henry's-law gas-solvent pairs",
         "source": "data/standards/parameters/Henry/",
-        "count": 486
+        "count": 486,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.Pitzer",
         "name": "Pitzer (Harvie-Moller-Weare) ion-interaction pairs",
         "source": "data/standards/parameters/Pitzer/",
-        "count": 182
+        "count": 182,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.eNRTL",
         "name": "eNRTL electrolyte pairs",
         "source": "data/standards/parameters/eNRTL/",
-        "count": 48
+        "count": 48,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.EdwardsPitzer",
         "name": "Edwards et al. (1978) truncated-Pitzer pairs",
         "source": "data/standards/parameters/EdwardsPitzer/",
-        "count": 34
+        "count": 34,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.SRK",
         "name": "SRK binary interaction parameters",
         "source": "data/standards/parameters/SRK/",
-        "count": 1
+        "count": 1,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.LKP",
         "name": "Lee-Kesler-Ploecker binary kappa, as printed in Ploecker, Knapp & Prausnitz 1978 Table I",
         "source": "data/standards/parameters/LKP/",
-        "count": 131
+        "count": 131,
+        "since": "dev"
       },
       {
         "key": "parameters.adsorption",
         "name": "Adsorption isotherm parameter records",
         "source": "data/standards/parameters/adsorption/",
-        "count": 15
+        "count": 15,
+        "since": "Choupo-2608"
       },
       {
         "key": "parameters.solution",
         "name": "Solution-property parameter records",
         "source": "data/standards/parameters/solution/",
-        "count": 13
+        "count": 13,
+        "since": "Choupo-2608"
       },
       {
         "key": "mixtures",
         "name": "Named mixture records",
         "source": "data/standards/mixtures/",
-        "count": 3
+        "count": 3,
+        "since": "Choupo-2608"
       },
       {
         "key": "assets",
         "name": "Plant assets, flat with a `kind` field: construction materials, membranes, membrane classes, membrane modules, feed spacers, electrodialysis stacks, adsorbents, ion-exchange media, column packings",
         "source": "data/standards/assets/",
-        "count": 40
+        "count": 40,
+        "since": "Choupo-2608"
       },
       {
         "key": "utilities",
         "name": "Plant utility services",
         "source": "data/standards/utilities/",
-        "count": 10
+        "count": 10,
+        "since": "Choupo-2608"
       },
       {
         "key": "groupEstimative",
         "name": "Choupo's own open group-contribution estimates (Joback / Lee-Kesler), flagged as estimates",
         "source": "data/groupEstimative/",
-        "count": 28563
+        "count": 28563,
+        "since": "Choupo-2608"
       }
     ]
   }

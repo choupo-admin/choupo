@@ -32,7 +32,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/aceticWater01\_txy\_association}
-\quad (and 33 more)
+\quad (and 36 more)
 \end{tutoriallink}
 
 \paragraph{\code{explainProperty}}\label{op:explainProperty}
@@ -94,7 +94,7 @@ One-dimensional property sweep: varies one state variable (T, P or a mole fracti
 
 \begin{tutoriallink}
 \file{tutorials/props/compare/aceticWater01\_txy\_association}
-\quad (and 38 more)
+\quad (and 41 more)
 \end{tutoriallink}
 
 \paragraph{\code{propertyScan2D}}\label{op:propertyScan2D}
@@ -150,8 +150,8 @@ Ternary map at one (T, P): sweeps the composition simplex and reports the phase 
 
 
 \begin{tutoriallink}
-\file{tutorials/props/scan/ternary01\_audit\_vlle}
-\quad (and 2 more)
+\file{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene}
+\quad (and 4 more)
 \end{tutoriallink}
 
 \paragraph{\code{purePhaseDiagram}}\label{op:purePhaseDiagram}
@@ -183,6 +183,7 @@ Psychrometric chart for ANY carrier + condensable pair, generated from the packa
 \code{grid} & Grid resolution \\
 \code{output} & CSV output \\
 \code{relativeHumidity} & RH curves [\%] [\%] \\
+\code{state} & State point \\
 \code{wetBulb} & Wet-bulb lines [degC] [degC] \\
 \hline
 \end{tabular}
@@ -464,7 +465,7 @@ Levenberg-Marquardt regression of thermophysical-model parameters against experi
 
 \begin{tutoriallink}
 \file{tutorials/props/adsorption/isotherm02\_fit\_jaschik}
-\quad (and 24 more)
+\quad (and 28 more)
 \end{tutoriallink}
 
 \paragraph{\code{vaporPressureFit}}\label{op:vaporPressureFit}
@@ -719,6 +720,29 @@ Regresses the parameters of ONE fully dissociated salt in water against its mean
 \file{tutorials/props/electrolyte/electrolyteFit01\_nacl}
 \end{tutoriallink}
 
+\paragraph{\code{electrolyteMixingFit}}\label{op:electrolyteMixingFit}
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite ion against measured solubilities in the ternary salt + salt + water system. Per measured saturation point the residual is ln IAP - ln K(T) of the saturating solid, with the ions speciated by the engine's own solver on PitzerHMW and the trial values applied through PitzerHMW::ScopedMixingOverride; the residual is linear in theta and psi, so the search is one weighted linear least-squares step (weight 1 / (d residual / d ln m\_sat): the objective is the relative solubility error). Held fixed and announced: both single-salt pair records, and logK25 and K(T) of each solid exactly as the records have them. Reports each row's re-solved saturation molality against the measurement, grades the in-sample maximum relative solubility error, grades held-out rows (a column value, a temperature band, a whole dataset) by the same limits, prints standard errors, correlation, condition number and the fit repeated on each solid's field alone, and writes one case-local proposal record per fitted term. \code{planted \{ theta; psi; \}} is the fitter's self-test (DEV.md 4c C570).
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{dataset}\textbf{*} & Dataset \\
+\code{fittedInCase} & Case named in the proposal's provenance \\
+\code{free}\textbf{*} & Free terms \\
+\code{grade} & Grade \\
+\code{gradeCaps} & Grade caps \\
+\code{heldOut} & Held-out rows \\
+\code{ions}\textbf{*} & Ions \\
+\code{planted} & Planted-parameter self-test \\
+\code{proposal} & Proposal files \\
+\code{salts}\textbf{*} & Salts \\
+\code{source} & Source of the measurements \\
+\code{window} & Temperature window \\
+\hline
+\end{tabular}
+
+
+\emph{No tutorial case declares this operation yet.}
+
 \paragraph{\code{enthalpyConcentration}}\label{op:enthalpyConcentration}
 The saturated-liquid and saturated-vapour enthalpy loci of a BINARY at ONE pressure — the data an enthalpy-concentration (Ponchon-Savarit) construction is drawn on; the construction itself belongs to a drawing tool. Every row is one equilibrium: it carries BOTH ends of a tie line (the liquid x1 with h\_liquid, the vapour y1 with H\_vapour) at the ONE temperature they share, so a consumer never pairs rows by index and never interpolates one end of a tie. \code{role bubble} rows put x1 on the uniform grid, \code{role dew} rows put y1 on it; both are solved through the SAME bubble-point kernel, a dew node being the inversion y\_eq(x) = y1. The op REFUSES up front unless the thermophysical system has EXACTLY 2 components, and unless every component can be priced on the project's one enthalpy datum (the elements at 298.15 K): it names any component with no route to that datum, any component with no idealGasHeatCapacity\{\} block (no saturated-vapour leg), and any component whose standardThermochemistry.referenceState is off the ideal-gas rung — no private Cp integral is ever substituted. A node that cannot be solved (bubble Newton not converged, a non-monotonic y\_eq(x1) that has no single-valued dew inversion, a y1 outside the converged bubble image, an enthalpy kernel refusal) is PUBLISHED as a refusal row with its status, never dropped. Diagnostics headline lambda = H\_vapour $-$ h\_liquid over the locus, the spread of which measures what constant molar overflow costs.
 
@@ -863,6 +887,29 @@ FROM A FUNCTIONAL CLASS TO THE COMMERCIAL ELEMENTS THAT DO IT. Hard filters on e
 \file{tutorials/props/membrane/shortlist01\_class\_to\_modules}
 \end{tutoriallink}
 
+\paragraph{\code{minimumReflux}}\label{op:minimumReflux}
+Minimum reflux by the boundary value method (Doherty \& Malone 2001, Secs. 4.2, 4.3, 5.5) for a homogeneous binary or ternary at a DECLARED product pair, under constant molar overflow, on the case's own K-values: the liquid profile of each section is marched stage by stage from its product to its pinch; the separation is feasible when the two profiles intersect. A scan of tau = r/(r+1) and a bisection give r\_min (or the verdict that no reflux makes the products); at \code{refluxFactor} times r\_min the crossing gives the stage count and the feed stage. Publishes the scan and both section profiles as tables with \code{X}, \code{Y} columns (the triangle, or y-x for a binary). A first estimate for a rigorous column, not a replacement for it: no energy balance, one liquid per stage (not tested).
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{bottoms}\textbf{*} & Bottoms \\
+\code{distillate}\textbf{*} & Distillate \\
+\code{feed}\textbf{*} & Feed \\
+\code{maxStages} & Largest march \\
+\code{refluxFactor}\textbf{*} & Reflux factor \\
+\code{relativeVolatility} & Constant relative volatilities \\
+\code{scan} & Scan \\
+\code{state} & Pressure \\
+\code{tolerance} & Tolerances \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/compare/minReflux01\_benzene\_toluene}
+\quad (and 2 more)
+\end{tutoriallink}
+
 \paragraph{\code{pairLookup}}\label{op:pairLookup}
 ONE TOOL CALL, ONE EVIDENCE CARD for a binary: what the installation catalogue holds for the pair, in a fixed byte budget (2048 bytes). The honesty ladder: a curated catalogue pair record (paste-ready \code{source} entry, validity, provenance) -> Choupo's own regression (\code{fittedInCase}, verdict) -> UNIFAC, said to be an ESTIMATE with its measured warning -> 'I do not have this pair' and what the student can bring. Never a number invented; the fields the C16 chain will add are listed as announced-absent. Reads the installation catalogue, not the case's constant/. Every card carries ONE provenance line (and the result JSON a catalogue object): the source (the installation catalogue), its release (data/standards/CATALOGUE.dat) and the case's seal state; a sealed case whose manifest names another release is told so with differs.
 
@@ -908,7 +955,8 @@ The full phase split of ONE fixed feed swept along temperature (at fixed pressur
 
 
 \begin{tutoriallink}
-\file{tutorials/props/thermo/phaseSplit01\_freeze\_water\_ethanol}
+\file{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene}
+\quad (and 1 more)
 \end{tutoriallink}
 
 \paragraph{\code{polarisationIndex}}\label{op:polarisationIndex}

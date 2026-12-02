@@ -54,6 +54,7 @@ Description
 
 #include <functional>
 #include <limits>
+#include <map>
 #include <string>
 
 namespace Choupo::solver {
@@ -113,6 +114,39 @@ struct NDResult
     //- Declared bounds only: iterations whose Newton step was shortened by
     //  the fraction-to-boundary rule or by NDOptions::maxStep.
     int       boundedSteps   = 0;
+    //- The declared structure was measured FALSE on the first iteration and
+    //  the caller had asked for the dense fallback (BlockTri::fallBackDense):
+    //  this solve built dense Jacobians.  The caller announces it.
+    bool      structureFallback = false;
+    //- The first-iteration audit was NOT repeated: the caller's ledger
+    //  (NDOptions::auditLedger) already holds it for this system.  offBandMax
+    //  and analyticMismatch are then that one audit's measurements, read from
+    //  the ledger, and jacobianEvals carries no dense audit.
+    bool      auditReused = false;
+};
+
+//- THE AUDIT IS TAKEN ONCE PER UNIT PER RUN (architect's decision,
+//  2026-11-30).  The first-iteration audit of a declared structure or of an
+//  analytic Jacobian costs one dense finite-difference Jacobian, and a unit
+//  inside a recycle, a continuation or a retry calls newtonND many times on
+//  the SAME residual function: the structure and the derivative code are
+//  properties of the code, not of the pass.  A caller that owns a ledger
+//  (one per unit, alive for the run) has each system audited on its FIRST
+//  solve; later solves of the same system read the verdict and skip the
+//  dense Jacobian.  "The same system" is the key: unknown count, declared
+//  blocks, which Jacobian is in force, and the caller's own phase word
+//  (NDOptions::auditPhase -- e.g. reaction off / on, where the rows differ).
+//  No ledger, nothing changes: every solve audits.
+struct JacobianAuditLedger
+{
+    struct Entry
+    {
+        scalar offBandMax       = std::numeric_limits<scalar>::quiet_NaN();
+        scalar analyticMismatch = std::numeric_limits<scalar>::quiet_NaN();
+        bool   structureFalse   = false;   // measured false: this system is solved dense
+        long   reused           = 0;       // solves that read this entry instead of auditing
+    };
+    std::map<std::string, Entry> entries;
 };
 
 //- A DECLARED block-tridiagonal structure: unknowns grouped in nBlocks
@@ -149,6 +183,20 @@ struct BlockTri
     std::size_t nBlocks   = 0;
     std::size_t blockSize = 0;
     bool        audit     = true;
+    //- KEEP THE DENSE LINEAR SOLVE.  The colored finite differences fill the
+    //  three bands and the step is solved by the dense Gauss elimination with
+    //  partial pivoting, not by block-Thomas (which pivots only inside a
+    //  block).  For the full MESH, whose settled contract keeps its dense
+    //  solve: on a structure that truly holds the matrix is the dense
+    //  builder's own, entry for entry, so the iterates are the same doubles.
+    bool        denseSolve = false;
+    //- A FALSE DECLARATION FALLS BACK instead of refusing.  For a caller
+    //  whose structure holds in some configurations and not in others: the
+    //  audit's test is then STRICT (any non-zero entry outside the bands),
+    //  the audit's own dense Jacobian is the one stepped on, every later
+    //  Jacobian of the solve is dense, and NDResult::structureFallback says
+    //  so for the caller to announce.  Never silent, never a wrong structure.
+    bool        fallBackDense = false;
     std::function<void(const sVector&, BlockBands&)> jacobian = nullptr;
     bool declared() const { return nBlocks > 1 && blockSize > 0; }
 };
@@ -196,11 +244,49 @@ struct NDOptions
     //  acetone06: 2 of 15), so a strict default would turn working cases
     //  into failures; the count travels in NDResult::stalledSteps.
     int       maxStalledSteps  = 25;
+    //- A STALLED SOLVE (C536 extractive diagnosis).  stallWindow > 0: when the
+    //  BEST |F| seen has not fallen below stallFactor x the best of stallWindow
+    //  iterations earlier, the solve stops NOT converged and returns the best
+    //  iterate, naming the numbers in stopReason.  The measured stall: a full
+    //  MESH from a bad seed went 2.411 -> 2.379 in 57 iterations at 4 s each;
+    //  a converging solve falls by orders of magnitude in 20.  0 = off (the
+    //  default: nothing changes for a caller that does not ask).
+    int       stallWindow      = 0;
+    scalar    stallFactor      = 0.5;
     // Parallelise the finite-difference Jacobian across cores.  Opt-in: set ONLY
     // when the residual F is thread-safe (a pure function, no shared mutable
     // state).  The recycle / flowsheet Newton mutates unit state -> leave false.
     bool      parallel         = false;
     BlockTri  blockTri;        // declared structure; see above
+    //- AN ANALYTIC DENSE JACOBIAN, for a system the block-tridiagonal path
+    //  does not take (unknowns beyond the blocks: a column whose decanter's
+    //  rows and unknowns ride at the tail).  When set and the dense path is
+    //  the one in force, J[row][col] is the caller's, assembled with no
+    //  residual evaluation; the FIRST iteration still builds the dense
+    //  finite-difference Jacobian and measures the caller's against it, each
+    //  entry relative to the largest |J| of its row
+    //  (NDResult::analyticMismatch, announced by the caller: a number, not a
+    //  refusal, as with BlockTri::jacobian).  Unset, nothing changes.
+    std::function<void(const sVector&, std::vector<sVector>&)> denseJacobian = nullptr;
+    //- A PART OF THE RESIDUAL DIFFERENTIATED IN CLOSED FORM (C545).  Some
+    //  residuals carry one term no finite-difference step resolves: nu ln x
+    //  of a chemical-equilibrium row where x is 1e-10 has the slope nu / x,
+    //  and a step small enough for it is below round-off for the O(1)
+    //  entries of the same column.  The caller then gives BOTH: `fdResidual`,
+    //  the residual WITHOUT that term (smooth, differenced exactly as F
+    //  would be: same rule, same box, same parallelism), and
+    //  `closedFormJacobian`, which ADDS the term's derivative to J.  Every
+    //  dense finite-difference Jacobian of the solve is then
+    //  FD(fdResidual) + closed form; F itself is untouched (the merit, the
+    //  line search and the convergence test read F).  One without the other
+    //  refuses by name; with a declared block structure it refuses too (the
+    //  coloured builder does not take it).  Unset, nothing changes.
+    std::function<sVector(const sVector&)> fdResidual = nullptr;
+    std::function<void(const sVector&, std::vector<sVector>&)> closedFormJacobian = nullptr;
+    //- The audit ledger (see JacobianAuditLedger) and the caller's phase
+    //  word, part of the ledger's key.  Unset, every solve audits as before.
+    JacobianAuditLedger* auditLedger = nullptr;
+    std::function<std::string()> auditPhase = nullptr;
     std::function<void(const NDTrace&)> onIter;
 
     //  ---- The globalisation contract (C245).  Every field below is EMPTY

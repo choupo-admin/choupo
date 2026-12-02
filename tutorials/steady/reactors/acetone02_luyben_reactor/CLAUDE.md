@@ -154,3 +154,6 @@ rows.
     design record has no tube dimensions, so a `pfr` on his kinetics cannot be
     dimensioned from what is in hand. The kinetics are transcribed in the
     record and deliberately unused here.
+
+
+**Rin repaired (C559 S2, 2026-11-30).**  `phase gas;` stays (the contract above), but at 389 K and 2.6 atm this case's package says the feed is entirely LIQUID (dew point 393.97 K), and the engine now refuses a declared single phase its package places entirely on the other side.  T moved to 394 K, the package's own dew point rounded up; Q fell 840.26 -> 833.55 kW (the feed arrives 5 K hotter).  `acetone02_declared_gas_is_liquid_refusal` keeps the refused state as a witness.

@@ -48,3 +48,7 @@ source  column                 liquidDensity    idealMixing[anchoredRackett] exa
 source  column                 liquidDiffusivity effective.AndersonBabb[WilkeChang] exact
 source  column                 liquidViscosity  stated.yanagi1982_34kPa_liquidViscosity exact
 source  column                 surfaceTension   BrockBird/Butler exact
+kpi     column                 stagesUnstable   0                1e-4
+kpi     column                 tpdMin           0                1e-4
+kpi     column                 tpdMinStage      1                1e-4
+kpi     column                 tpdTested        1                1e-4

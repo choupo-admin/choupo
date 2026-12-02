@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/electrolyteMixingFit.schema.json",
+  "title": "electrolyteMixingFit operation",
+  "x-choupo": {"discipline": "Thermodynamics", "activity": "fit", "models": [{"choice": ["PitzerHMW"], "role": "multi-ion activity model (fixed)"}], "data": [{"key": "dataset", "kind": "file", "label": "measured solubilities of the ternary salt + salt + water system", "flow": "evidence"}]},
+  "description": "Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite ion against measured solubilities in the ternary salt + salt + water system. Per measured saturation point the residual is ln IAP - ln K(T) of the saturating solid, with the ions speciated by the engine's own solver on PitzerHMW and the trial values applied through PitzerHMW::ScopedMixingOverride; the residual is linear in theta and psi, so the search is one weighted linear least-squares step (weight 1 / (d residual / d ln m_sat): the objective is the relative solubility error). Held fixed and announced: both single-salt pair records, and logK25 and K(T) of each solid exactly as the records have them. Reports each row's re-solved saturation molality against the measurement, grades the in-sample maximum relative solubility error, grades held-out rows (a column value, a temperature band, a whole dataset) by the same limits, prints standard errors, correlation, condition number and the fit repeated on each solid's field alone, and writes one case-local proposal record per fitted term. `planted { theta; psi; }` is the fitter's self-test (DEV.md 4c C570).",
+  "type": "object",
+  "required": ["ions", "salts", "dataset", "free"],
+  "additionalProperties": false,
+  "properties": {
+    "ions": {
+      "type": "object", "title": "Ions",
+      "description": "`{ like ( M N ); common X; }` -- the two like-sign ions whose mixing terms are fitted and the opposite ion they share; charges come from the species records.",
+      "required": ["like", "common"],
+      "properties": {
+        "like": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2, "title": "Like-sign ions"},
+        "common": {"type": "string", "title": "Common opposite ion"}
+      }
+    },
+    "salts": {
+      "type": "array", "title": "Salts", "minItems": 2, "maxItems": 2,
+      "description": "`( { name NaCl; solid halite; } { name NH4Cl; solid salammoniac; } )` -- per salt, the name the dataset uses (column `m_<name>_molkg`, and the `solid` label) and its solid phase (a `solidPhases` entry of the component record; the stoichiometry and K(T) are read there).",
+      "items": {
+        "type": "object", "required": ["name", "solid"],
+        "properties": {
+          "name": {"type": "string", "title": "Salt name in the dataset"},
+          "solid": {"type": "string", "title": "Solid phase"}
+        }
+      }
+    },
+    "dataset": {"type": "string", "title": "Dataset", "description": "A plain table: comment header, one line of column names, one row per measured saturation point. Columns read: `T_K`, one `m_<salt>_molkg` per salt (mol per kg of water), `solid` (the saturating salt's name; `A+B` at an invariant point)."},
+    "window": {
+      "type": "object", "title": "Temperature window",
+      "description": "`{ Tmin; Tmax; }` -- rows outside it are neither fitted nor graded.",
+      "properties": {
+        "Tmin": {"type": "number", "title": "Tmin", "unit": "K"},
+        "Tmax": {"type": "number", "title": "Tmax", "unit": "K"}
+      }
+    },
+    "free": {"type": "array", "items": {"type": "string", "enum": ["theta", "psi"]}, "minItems": 1, "maxItems": 2, "title": "Free terms", "description": "`( theta psi )`, `( theta )` or `( psi )`; a term not listed keeps its record value."},
+    "heldOut": {
+      "type": "array", "title": "Held-out rows",
+      "description": "A list of rules; a row matching one is never handed to the fitter: `{ column <name>; equals <value>; }` (one co-salt level), `{ Tmin; Tmax; }` (a temperature band), `{ dataset \"<file>\"; }` (a whole table, e.g. the invariant points).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "column": {"type": "string", "title": "Column"},
+          "equals": {"type": "number", "title": "Equals"},
+          "Tmin": {"type": "number", "title": "Tmin", "unit": "K"},
+          "Tmax": {"type": "number", "title": "Tmax", "unit": "K"},
+          "dataset": {"type": "string", "title": "Dataset"}
+        }
+      }
+    },
+    "grade": {
+      "type": "object", "title": "Grade",
+      "description": "`{ limits_pct ( c w s ); maxCondition <n>; }` -- upper limits, in per cent, of clean, warning and severe for the in-sample maximum relative solubility error; a condition number above `maxCondition`, or two fields that disagree, give `refused`.",
+      "properties": {
+        "limits_pct": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "title": "Limits", "unit": "%"},
+        "maxCondition": {"type": "number", "title": "Largest accepted condition number", "unit": "-"}
+      }
+    },
+    "source": {"type": "string", "title": "Source of the measurements", "description": "The citation written into the proposal's `source`; required when a proposal is written."},
+    "fittedInCase": {"type": "string", "title": "Case named in the proposal's provenance", "description": "Defaults to the case directory's name."},
+    "gradeCaps": {"type": "array", "items": {"type": "string"}, "title": "Grade caps", "description": "Words copied into the proposal's `fitGradeCap ( ... )`, e.g. `( singleLaboratory )`: what the case declares about its evidence."},
+    "proposal": {
+      "type": "object", "title": "Proposal files",
+      "description": "`{ theta \"<file>\"; psi \"<file>\"; }` -- one case-local record per fitted term (recordType electrolyteMixingParameter, with validity and provenance).",
+      "properties": {
+        "theta": {"type": "string", "title": "theta proposal file"},
+        "psi": {"type": "string", "title": "psi proposal file"}
+      }
+    },
+    "planted": {
+      "type": "object", "title": "Planted-parameter self-test",
+      "description": "`{ theta <v>; psi <v>; }` -- every measured saturation molality is REPLACED by the engine's own under these values and the fit must return them. Refuses to run beside `proposal`.",
+      "properties": {
+        "theta": {"type": "number", "title": "Planted theta", "unit": "kg/mol"},
+        "psi": {"type": "number", "title": "Planted psi", "unit": "kg^2/mol^2"}
+      }
+    }
+  }
+}

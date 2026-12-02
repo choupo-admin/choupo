@@ -12,7 +12,15 @@
     reader no second number to compare.  Declaring the phase is what the
     author plainly meant, and it restores this case's own shipped duties.   */
 
-T     389 K;
+/*  C559 S2 (2026-11-30).  Luyben's table says 389 K, which is saturated vapour
+    in HIS thermodynamics.  In this case's package the mixture is entirely
+    LIQUID at 389 K and 2.6 atm (bubble ~391 K, dew 393.97 K), so `phase gas;`
+    named a state the package says does not exist and the engine now refuses
+    it.  The declaration is the reading the paper means (a vapour feed), so T
+    moves to 394 K, the package's own dew point at this P rounded up to the
+    next kelvin (V/F = 1.000000 there, measured); the 5 K are the price of the
+    package's dew point sitting above the paper's table.                       */
+T     394 K;
 P     2.6 atm;
 phase gas;
 

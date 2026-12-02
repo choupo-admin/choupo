@@ -50,18 +50,15 @@ import {
   interiorIndices, isReaderError, isRefusal, readThermoML, ThermoMLRefusal,
   type BubblePRecord, type BubbleTRecord, type ThermoMLCompound, type ThermoMLFile,
 } from "../../case/thermomlReader.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import {
   CASE_NAME, FIT_RULE, capOf, gradeOf, kindOf, maxErrorOf, outliersOf, pairFitCaseFiles,
   pipelineIssues, readParity, temperaturesOf, type FitKind, type Grade, type PairFitInput,
   type ParityRow,
 } from "./databaseToParametersFit.js";
 import { CATALOGUE_COMMIT, CATALOGUE_DATE, COUNTS, DP_LIMITS, DP_QUIZ, DP_STEPS, EXAMPLE_RECORD, MAP, RECORD_LINES } from "./databaseToParametersLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
 import { setActiveMethodTool, type MethodToolId } from "./registry.js";
-
-const step = lessonStepper(DP_STEPS, { foldSymbols: true });
 
 /** The name of the example file, said wherever the example is used. */
 export const EXAMPLE_NAME = "binary-bubble-fixture.xml (synthetic, invented numbers)";
@@ -369,17 +366,18 @@ export function DatabaseToParametersTool(): JSX.Element {
     setNames([null, null]);
   };
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>From a database to binary parameters</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            You have a ThermoML file for your pair: what NRTL parameters does
-            it give, and how good are they?
-          </Text>
-        </Box>
+  const lead = (
+    <>
+      The question: I have a measured data file for my pair, so what binary parameters does it
+      give, and how far can I trust them? The one idea: a fit is only as good as the evidence
+      behind it, so every parameter is graded and capped by what it was measured on. The first
+      number: of the {COUNTS.nrtl} NRTL pairs the catalogue carries, {COUNTS.oneArticle} cite a
+      single article and {COUNTS.heldOutNone} held no data out, so their grade is in-sample.
+    </>
+  );
 
+  const tryNode = (
+    <Stack gap="md">
         <Box px="sm" py={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }} data-loader="">
           <Group gap="sm" wrap="wrap">
             <Button component="label" size="xs">
@@ -468,17 +466,11 @@ export function DatabaseToParametersTool(): JSX.Element {
         )}
 
         {outcome && names[0] && names[1] && <FitResult o={outcome} names={[names[0], names[1]]} />}
+    </Stack>
+  );
 
-        <Title order={4}>How the curated pairs were made</Title>
-        {step(1)}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        {step(5)}
-        {step(6)}
-        {step(7)}
-        {step(8)}
-
+  const whyNode = (
+    <Stack gap="md">
         <Box>
           <Title order={5}>A curated record, read line by line</Title>
           <OriginMark of="reference" note={`quoted from ${EXAMPLE_RECORD}; the number is the line`} />
@@ -538,11 +530,6 @@ export function DatabaseToParametersTool(): JSX.Element {
           </PanTable>
         </Box>
 
-        <LessonQuiz title="Check your understanding" questions={DP_QUIZ}
-          lesson={DP_STEPS} />
-
-        <LessonLimits limits={DP_LIMITS} />
-
         <Text size="sm">
           Before:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("least-squares")}>
@@ -554,10 +541,23 @@ export function DatabaseToParametersTool(): JSX.Element {
           </Anchor>.
         </Text>
 
-        <LessonReferences tool="database-to-parameters" />
-      </Stack>
-    </Box>
+    </Stack>
   );
+
+  const doc: LessonDoc = {
+    title: "From a database to binary parameters",
+    lead,
+    question: "You have a ThermoML file for your pair: what NRTL parameters does "
+      + "it give, and how good are they?",
+    steps: DP_STEPS, quiz: DP_QUIZ, limits: DP_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }, { kind: "step", n: 2 }],
+      try: [{ kind: "bench", node: tryNode }],
+      see: [3, 4, 5, 6, 7, 8].map((n) => ({ kind: "step" as const, n })),
+      why: [{ kind: "bench", node: whyNode }],
+    },
+  };
+  return <LessonDocument tool="database-to-parameters" doc={doc} />;
 }
 
 export default DatabaseToParametersTool;

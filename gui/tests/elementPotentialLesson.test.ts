@@ -248,7 +248,7 @@ function citations(): { file: string; lo: number; hi: number }[] {
   const src = readFileSync(join(ROOT, "gui/src/ui/methods/elementPotentialLesson.ts"), "utf-8");
   const out: { file: string; lo: number; hi: number }[] = [];
   let last = "";
-  for (const m of src.matchAll(/([A-Za-z]+\.(?:H|cpp))?:(\d+)(?:–(\d+))?/g)) {
+  for (const m of src.matchAll(/([A-Za-z]+\.(?:H|cpp))?:(\d+)(?:[–-](\d+))?/g)) {
     if (m[1]) last = m[1];
     else if (m.index! > 0 && /[\w.]/.test(src[m.index! - 1]!)) continue;
     if (!last) continue;
@@ -286,11 +286,11 @@ const ANCHORS: readonly [string, number, string][] = [
   ["GibbsMethod.cpp", 316, "NO clamp"],
   ["GibbsMethod.cpp", 413, "GibbsPrimalSeed gibbsPrimalSeed("],
   ["GibbsMethod.cpp", 523, "scalar lambda = (big > 2.0)"],
-  ["NewtonND.cpp", 769, "fdJacobian(F, x, Fx"],
-  ["NewtonND.cpp", 771, "gaussSolve(J, minusFx)"],
-  ["NewtonND.cpp", 774, "Singular Jacobian"],
-  ["NewtonND.cpp", 798, "Backtracking line search"],
-  ["NewtonND.cpp", 936, "if (normFNew < normF) break"],
+  ["NewtonND.cpp", 675, "fdJacobian(Fcount, x, Fx"],
+  ["NewtonND.cpp", 905, "gaussSolve(J, minusFx)"],
+  ["NewtonND.cpp", 908, "Singular Jacobian"],
+  ["NewtonND.cpp", 932, "Backtracking line search"],
+  ["NewtonND.cpp", 1070, "if (normFNew < normF) break"],
   ["ElementPotential.cpp", 63, "if (y_i * P > Psat)"],
   ["ElementPotential.cpp", 71, "if (nSuper > 1) { eq.supersaturatedNotCondensed"],
   ["ElementPotential.cpp", 79, "const scalar sat_y = PsatC / P"],

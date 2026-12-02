@@ -408,10 +408,12 @@ int FitParameters::run(const DictPtr& dict,
 
     // -- residual block ----------------------------------------------------
     auto resDict = dict->subDict("residual");
-    const std::string kind = resDict->lookupWord("kind");
-    if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE)
+    const std::string kind = resDict->lookupWord("kind"); if (kind == "composite") { std::vector<std::string> cPath; sVector cV, cLo, cHi; for (const auto& ps : params) { cPath.push_back(ps.path); cV.push_back(ps.value); cLo.push_back(ps.lo); cHi.push_back(ps.hi); } return runCompositeFit(dict, fitSource, cPath, cV, cLo, cHi, evalMode, replay, verbosity); }
+    if (kind != "T_bubble" && kind != "P_bubble" && kind != lle::kindMixed && kind != lle::kindHE && kind != lle::kindTern)
         throw std::runtime_error("fitParameters: kind must be T_bubble,"
-                                 " P_bubble, T_bubble+LLE or T_bubble+HE  (got '" + kind + "')");
+                                 " P_bubble, T_bubble+LLE, T_bubble+HE or T_bubble+ternaryLLE  (got '" + kind + "').  If the case was written for a newer"
+                                 " engine, declare `minEngine <YYMM>;` in its controlDict so an older engine"
+                                 " refuses by version");
     //  THE TWO BUBBLE-POINT KINDS ARE ONE ENGINE WITH THE ROLES SWAPPED
     //  (P_bubble since 2026-10-21, DEV.md 4c C123).  A binary bubble point is
     //  (x, P, T); the experimenter fixes one coordinate and measures the
@@ -555,7 +557,10 @@ int FitParameters::run(const DictPtr& dict,
             pExp.push_back(pt.z);
             if (pt.hasZ()) ++nWithP;
         }
-        if (xExp.empty())
+        //  A tie-line-only fit (a nearly immiscible pair has no usable bubble
+        //  series): the mixed kind with no bubble rows is allowed when the fit
+        //  carries tie lines; the tie-line rows are appended below.
+        if (xExp.empty() && !(lleMode && !lle::lleSets(part.fit()).empty()))
             throw std::runtime_error("fitParameters: the fit evidence loaded "
                 "ZERO points -- check the declared column names (x1 and T) "
                 "and units in the datasets carrying `role fit`.");
@@ -662,7 +667,7 @@ int FitParameters::run(const DictPtr& dict,
            << " .. " << (pHi/1.0e5) << " bar";
         return os.str();
     };
-    lle::Rows lleFit, lleVal; if (lleMode && lle::isHE(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+HE): needs the `evidence ( )` form (excess-enthalpy datasets are routed by their `property`)."); lle::refuseHEValidation(*partPtr); lleFit.first = xExp.size(); lleFit.sigmaHE = lle::readSigmaHE(resDict); lle::loadHE(lleFit, lle::heSets(partPtr->fit()), comp1Name, "fitParameters(T_bubble+HE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+HE): no `role fit` dataset carries `property binaryHE.excessEnthalpy;` -- without heats of mixing this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+LLE): needs the `evidence ( )` form (tie-line datasets are routed by their `property`)."); const scalar sg = lle::readSigma(resDict, objSpec.binodalRelative); lleFit = lle::load(lle::lleSets(partPtr->fit()), comp1Name, sg, xExp.size(), "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+LLE): no `role fit` dataset carries `property binaryLLE.binodal;` -- without tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lleVal = lle::load(lle::lleSets(partPtr->validation()), comp1Name, sg, 0, "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); lle::requireBands(*partPtr, !lle::vleSets(partPtr->validation(), true).empty(), lleVal.active()); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); }
+    lle::Rows lleFit, lleVal; if (lleMode && lle::isTern(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+ternaryLLE): needs the `evidence ( )` form (ternary tie-line datasets are routed by their `property`)."); lle::refuseTernValidation(*partPtr); lleFit.first = xExp.size(); const auto ternComps = lle::readTernComponents(resDict); lleFit.sigmaTern = lle::readSigmaTern(resDict); lle::loadTern(lleFit, lle::ternSets(partPtr->fit()), ternComps, "fitParameters(T_bubble+ternaryLLE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+ternaryLLE): no `role fit` dataset carries `property ternaryLLE.tieLines;` -- without ternary tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode && lle::isHE(kind)) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+HE): needs the `evidence ( )` form (excess-enthalpy datasets are routed by their `property`)."); lle::refuseHEValidation(*partPtr); lleFit.first = xExp.size(); lleFit.sigmaHE = lle::readSigmaHE(resDict); lle::loadHE(lleFit, lle::heSets(partPtr->fit()), comp1Name, "fitParameters(T_bubble+HE)"); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+HE): no `role fit` dataset carries `property binaryHE.excessEnthalpy;` -- without heats of mixing this is a plain T_bubble fit; declare `kind T_bubble;`."); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); } else if (lleMode) { if (!partPtr) throw std::runtime_error("fitParameters(T_bubble+LLE): needs the `evidence ( )` form (tie-line datasets are routed by their `property`)."); const scalar sg = lle::readSigma(resDict, objSpec.binodalRelative); lleFit = lle::load(lle::lleSets(partPtr->fit()), comp1Name, sg, xExp.size(), "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); if (!lleFit.active()) throw std::runtime_error("fitParameters(T_bubble+LLE): no `role fit` dataset carries `property binaryLLE.binodal;` -- without tie lines this is a plain T_bubble fit; declare `kind T_bubble;`."); lleVal = lle::load(lle::lleSets(partPtr->validation()), comp1Name, sg, 0, "fitParameters(T_bubble+LLE)", objSpec.binodalRelative); lle::requireBands(*partPtr, !lle::vleSets(partPtr->validation(), true).empty(), lleVal.active()); lle::append(lleFit, xExp, tExp, pExp); N = xExp.size(); }
     // -- options -----------------------------------------------------------
     int    maxIter = objSpec.runsLeastSquares() ? 40 : 0;
     scalar tol     = 1.0e-4;
@@ -968,9 +973,11 @@ int FitParameters::run(const DictPtr& dict,
     AdvisoryFrame search("fitParameters: Levenberg-Marquardt parameter search"); lle::Scope lleScope(&lleFit);
     sVector r_curr;
     ThermoPackage thermo = buildThermo(params);
-    const auto [iF1, iF2] = pairIdx(thermo);
+    const auto pairF = pairIdx(thermo);
+    const auto iF1 = pairF.first;
+    const auto iF2 = pairF.second;
     scalar chi2 = computeResiduals(thermo, pExp, xExp, tExp, r_curr,
-                                   nullptr, iF1, iF2, wPtr); lle::requireSplitAtStart(lleFit, r_curr);
+                                   nullptr, iF1, iF2, wPtr); { sVector sv, slo, shi; std::vector<std::string> sp; std::vector<std::size_t> sw; for (const auto& q : params) { sw.push_back(sp.size()); sp.push_back(q.path); sv.push_back(q.value); slo.push_back(q.lo); shi.push_back(q.hi); } if (lle::startThatSplits(lleFit, r_curr, sp, sw, slo, shi, sv, [&](const sVector& v) { auto pp = params; for (std::size_t q = 0; q < pp.size(); ++q) pp[q].value = v[q]; ThermoPackage th = buildThermo(pp); sVector rr; computeResiduals(th, pExp, xExp, tExp, rr, nullptr, iF1, iF2, wPtr); return rr; }, std::cout)) { for (std::size_t q = 0; q < params.size(); ++q) params[q].value = sv[q]; thermo = buildThermo(params); chi2 = computeResiduals(thermo, pExp, xExp, tExp, r_curr, nullptr, iF1, iF2, wPtr); } }
 
     auto logIter = [&](int iter)
     {
@@ -1085,7 +1092,7 @@ int FitParameters::run(const DictPtr& dict,
     //  a slice that moves them breaks a lesson for no gain to the engine.
     tables_.clear();
     tables_.push_back(bubbleFitPoints(thermo, fitalpha::cut(lle::head(xExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(pExp, lleFit), fitalpha::fitRows), fitalpha::cut(lle::head(tExp, lleFit), fitalpha::fitRows), iF1, iF2,
-                                      kindP, parityPath)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2));
+                                      kindP, parityPath)); if (!kindP) tables_.push_back(bubbleFitCurve(thermo, fitalpha::cut(lle::head(pExp, lleFit), fitalpha::fitRows), iF1, iF2)); if (!lleFit.ties.empty()) tables_.push_back(lle::fitPointsTable(thermo, lleFit, iF1, iF2)); if (!lleFit.he.empty()) tables_.push_back(lle::fitPointsTableHE(thermo, lleFit, iF1, iF2)); if (!lleFit.tern.empty()) tables_.push_back(lle::fitPointsTableTern(thermo, lleFit));
     //  The parameters' PATHS, so the default parameter table names
     //  fit.<i>.value by what it varied (diagnosticLabel); recorded here,
     //  beside the points, so the two descriptions of one fit are taken in
@@ -1623,7 +1630,7 @@ int FitParameters::run(const DictPtr& dict,
                 std::cout << "    none declared BEFORE the fit.\n";
 
             const std::string& verdict = curationVerdict;   // taken once, above
-            std::cout << "\n  VERDICT\n    " << verdict << "\n";
+            std::cout << "\n  VERDICT\n    " << verdict << "\n" << verdictCaveats(thermo);
             if (verdict == "validationRefused")
                 std::cout << "    VALIDATION REFUSED: no independent"
                              " experimental evidence remains after fitting.\n"
@@ -3148,6 +3155,7 @@ std::string FitParameters::diagnosticLabel(const std::string& key) const
 //  reviewer reads first; the parity, residuals and parameters come generically.
 std::string FitParameters::defaultViews(const std::string& op) const
 {
+    if (!compositeViews_.empty()) { std::string s = compositeViews_; for (std::size_t q; (q = s.find("@OP@")) != std::string::npos; ) s.replace(q, 4, op); return s; }
     //  THE MEMBRANE FIT ITSELF (C149): every measured quantity of every
     //  dataset against the permeate flux -- the data as markers and the
     //  fitted law at the same points as a line, fit and held-out sets alike
@@ -3182,7 +3190,7 @@ std::string FitParameters::defaultViews(const std::string& op) const
             }
         return s + "); }\n";
     }
-    if (isoTemperatures_.empty()) return {};
+    if (isoTemperatures_.empty()) return bubbleCurveViews(op);
     std::string s = "{ name isotherm; type series; title \"" + op + ": loading against pressure"
                     " -- the data (markers) and the fitted isotherm (lines), every temperature\";"
                     " xAxis { label \"pressure p\"; } yAxis { label \"loading q\"; } series ( ";
@@ -3283,6 +3291,92 @@ void FitParameters::appendHeldOutPoints(std::vector<PublishedTable>& tables,
         tab.rows.push_back(std::move(r));
     }
     tab.description += "; heldOut = 1 marks a point the fit never saw (predicted, not fitted)";
+}
+
+//  THE FITTED CURVE beside the points (proof 3, R2): the model's bubble line
+//  T(x) and dew line T(y) at each distinct fitted pressure (at most three),
+//  from the SAME package the points were priced on.
+PublishedTable FitParameters::bubbleFitCurve(const ThermoPackage& thermo, const sVector& pFit,
+                                             std::size_t iF1, std::size_t iF2)
+{
+    PublishedTable tab;
+    tab.name = "fitCurve";
+    tab.description = "the fitted model's bubble line T(x1) and its vapour y1 at each fitted pressure: T-x-y and y-x curves";
+    tab.columns.push_back({ "P_Pa", "Pa" });
+    tab.columns.push_back({ "x_1", "-" });
+    tab.columns.push_back({ "T_K", "K" });
+    tab.columns.push_back({ "y_1", "-" });
+    std::vector<scalar> Ps;
+    for (const scalar P : pFit)
+    {
+        bool seen = false;
+        for (const scalar q : Ps) seen = seen || std::fabs(q - P) <= 1e-6 * std::fabs(P);
+        if (!seen && std::isfinite(P) && Ps.size() < 3) Ps.push_back(P);
+    }
+    const int nPts = 41;
+    for (const scalar P : Ps)
+        for (int k = 0; k <= nPts; ++k)
+        {
+            sVector x(thermo.n(), 0.0);
+            x[iF1] = static_cast<scalar>(k) / nPts; x[iF2] = 1.0 - x[iF1];
+            const auto br = BubblePoint::compute(thermo, x, P);
+            if (!br.converged) continue;
+            tab.rows.push_back(std::vector<scalar>{ P, x[iF1], br.T, br.y.size() > iF1 ? br.y[iF1] : std::nan("") });
+        }
+    return tab;
+}
+
+//  The figures: T-x-y (markers = measured, bubble and dew lines = the fitted
+//  model) and y-x, one group per fitted pressure.
+std::string FitParameters::bubbleCurveViews(const std::string& op) const
+{
+    if (tables_.size() < 2 || tables_[1].name != "fitCurve" || tables_[1].rows.empty()) return {};
+    std::vector<scalar> Ps;
+    for (const auto& r : tables_[1].rows)
+    {
+        bool seen = false;
+        for (const scalar q : Ps) seen = seen || q == r[0];
+        if (!seen) Ps.push_back(r[0]);
+    }
+    bool held = false;
+    for (const auto& c : tables_[0].columns) held = held || c.name == "heldOut";
+    std::string s = "{ name txy; type series; title \"" + op + ": T-x-y -- measured bubble points (markers), the fitted model's bubble line"
+                    " and dew line (lines)\"; xAxis { label \"mole fraction x1, y1\"; } yAxis { label \"T [K]\"; } series ( ";
+    std::string yx = "{ name yx; type series; title \"" + op + ": y-x of the fitted model\"; xAxis { label \"x1\"; } yAxis { label \"y1\"; } series ( ";
+    for (std::size_t i = 0; i < Ps.size(); ++i)
+    {
+        std::ostringstream P, lab; P << std::setprecision(12) << Ps[i]; lab << std::fixed << std::setprecision(1) << Ps[i] / 1000.0;
+        const std::string g = "P" + std::to_string(i + 1), sel = "select { P_Pa " + P.str() + "; }";
+        s += "{ name data" + g + "; label \"measured, " + lab.str() + " kPa\"; op " + op + "; table fitPoints; "
+           + (held ? "select { P_Pa " + P.str() + "; heldOut 0; }" : sel) + " x x_1; y measured; style markers; group " + g + "; } ";
+        s += "{ name bub" + g + "; label \"fitted bubble line, " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x x_1; y T_K; style lines; group " + g + "b; } ";
+        s += "{ name dew" + g + "; label \"fitted dew line, " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x y_1; y T_K; style lines; group " + g + "d; } ";
+        yx += "{ name yx" + g + "; label \"y(x), " + lab.str() + " kPa\"; op " + op + "; table fitCurve; " + sel + " x x_1; y y_1; style lines; group " + g + "; } ";
+    }
+    //  The held-out points may sit at another pressure than the fitted ones: one series, no pressure select.
+    if (held)
+        s += "{ name held; label \"held out (predicted, never fitted)\"; op " + op
+           + "; table fitPoints; select { heldOut 1; } x x_1; y measured; style markers; group held; } ";
+    return s + "); }\n" + yx + "); }\n";
+}
+
+//  A fit is only as good as the vapour pressures under it: the fitted pair
+//  absorbs any error in them.  Said in the verdict when a constituent's
+//  vapour pressure is an estimate, and the y the fit does NOT judge is said
+//  every time (R3, R5).
+std::string FitParameters::verdictCaveats(const ThermoPackage& thermo)
+{
+    std::string out;
+    for (std::size_t i = 0; i < thermo.n(); ++i)
+    {
+        const std::string src = thermo.comp(i).lawSource("vaporPressure", "");
+        if (src.find("origin predictive") != std::string::npos || src.find("origin estimated") != std::string::npos)
+            out += "    CAUTION: the vapour pressure of " + thermo.comp(i).name() + " is an ESTIMATE (" + src
+                 + "); the fitted pair ABSORBS its error -- fix the vapour pressure first (props operation `vaporPressureFit` on measured data).\n";
+    }
+    out += "    Judged on the bubble temperature only: any vapour composition y in the data is NOT scored by this fit"
+           " (compare the fitted y-x curve with it in the app).\n";
+    return out;
 }
 
 } // namespace Choupo

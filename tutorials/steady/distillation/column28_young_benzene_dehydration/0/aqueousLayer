@@ -1,0 +1,9 @@
+/*--- Choupo stream state.  Guess (the run overwrites it in converged/): the decanter's water-rich layer. ---*/
+componentMolarFlows
+{
+    ethanol  1.07 kmol/h;
+    water    1.10 kmol/h;
+    benzene  0.45 kmol/h;
+}
+T               298.15 K;
+P               101325 Pa;

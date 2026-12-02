@@ -2193,6 +2193,14 @@ REFUSES by name when the declaration is materially false.  The fullMESH keeps
 its dense solve (its structure is BORDERED).  Gate: `check_block_tridiagonal`.
 Record: [`docs/design/block-tridiagonal-mesh.md`](docs/design/block-tridiagonal-mesh.md).
 
+**Amendment, 2026-11-30, measured:** the tail-free fullMESH (no D unknown,
+extents, decanter, reaction or Murphree) is exactly block-tridiagonal (max
+|J| outside the bands = 0 on column06, 07, 08, 24, c3splitter01/02, 29b,
+23); its Jacobian is now built by coloured finite differences, verified on
+the first iteration; the linear solve stays dense (block-Thomas pivots only
+inside a block and would change round-off).  The BORDERED statement above
+applies to the columns that carry a tail.
+
 ### A BUBBLE POINT IS (x, P, T), AND THE FIT NOW READS ALL THREE (2026-08-25)
 
 **A BUBBLE POINT IS (x, P, T), AND THE FIT NOW READS ALL THREE (2026-08-25).**

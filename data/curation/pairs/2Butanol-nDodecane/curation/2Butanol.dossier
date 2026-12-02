@@ -211,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Butanol-nDodecane.A_ij  2750;   // +/- 670 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Butanol-nDodecane.A_ji  4200;   // +/- 2800 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-nDodecane.A_ij  7300;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-nDodecane.A_ji  64;   // +/- 98 (1 sigma, from the fit)
     }
 
     evidence

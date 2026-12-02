@@ -52,7 +52,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "same at every section, because the Reynolds number G D/\\(\\mu\\) "
       + "has the mass flux G, which cannot change in a pipe of constant "
       + "area, and a viscosity that depends on temperature only "
-      + "(Pipe.cpp:857, Pipe.cpp:859).  Integrating the differential "
+      + "(Pipe.cpp:879, Pipe.cpp:881).  Integrating the differential "
       + "balance gives one equation, implicit in the outlet pressure.  "
       + "The page solves it by inverting it at each position x, to draw "
       + "the whole profile.",
@@ -62,7 +62,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       { sym: "P_2", means: "The pressure at the outlet of the line (the "
         + "unknown).", unit: "Pa" },
       { sym: "c", means: "The ratio of pressure to density, the same all "
-        + "along an isothermal line (Pipe.cpp:857); its square root is the "
+        + "along an isothermal line (Pipe.cpp:879); its square root is the "
         + "isothermal speed of sound.", unit: "m2/s2" },
       { sym: "G", means: "The mass flux, the mass flow over the pipe's "
         + "cross-section: constant along a pipe of constant area.",
@@ -74,7 +74,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       { sym: "D", means: "The internal diameter of the pipe.", unit: "m" },
       { sym: "\\rho_1", means: "The gas density at the inlet.", unit: "kg/m3" },
       { sym: "Z", means: "The compressibility factor at the inlet, held "
-        + "constant along the line (Pipe.cpp:942); 1 for the ideal gas.",
+        + "constant along the line (Pipe.cpp:964); 1 for the ideal gas.",
         unit: "-" },
       { sym: "R", means: "The universal gas constant.", unit: "J/(mol K)" },
       { sym: "T", means: "The temperature, held constant along the line.",
@@ -103,15 +103,15 @@ export const GAS_STEPS: readonly LessonStep[] = [
     title: "Why the mean-density shortcut fails",
     body: "A common shortcut treats the gas as a liquid of the arithmetic-"
       + "mean density.  Written out, it is the exact equation with the "
-      + "logarithm dropped (Pipe.cpp:904).  The logarithm is small while the "
+      + "logarithm dropped (Pipe.cpp:926).  The logarithm is small while the "
       + "pressure falls by only a little, and the shortcut is then good.  "
       + "As the line lengthens the pressure falls further, the gas "
       + "accelerates more, and the term the shortcut ignores grows; its "
       + "error grows without bound as the line nears the limit of step 3.  "
       + "The engine prints both outlet pressures and the error of the "
-      + "shortcut (Pipe.cpp:925), so a student sees where it stops "
+      + "shortcut (Pipe.cpp:947), so a student sees where it stops "
       + "being safe.  The engine also raises a flag when the pressure falls "
-      + "by more than 40 % of the inlet pressure (Pipe.cpp:928).  That "
+      + "by more than 40 % of the inlet pressure (Pipe.cpp:950).  That "
       + "level is the engine's own choice of where the isothermal assumption "
       + "starts to look weak, not a bound derived from the equations; the "
       + "page marks it as such.",
@@ -120,7 +120,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       { sym: "P_{2,m}", means: "The outlet pressure by the mean-density "
         + "shortcut.", unit: "Pa" },
       { sym: "\\varepsilon_P", means: "The relative error of the shortcut's "
-        + "outlet pressure against the exact one (Pipe.cpp:925); positive "
+        + "outlet pressure against the exact one (Pipe.cpp:947); positive "
         + "when the shortcut gives a pressure that is too high.", unit: "-" },
     ],
     note: "The error of the pressure drop is a different number from the "
@@ -135,15 +135,15 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "factor P/c - G squared over P in its denominator, which vanishes "
       + "at P equal to G times the square root of c.  The gradient grows "
       + "without limit there: that pressure is the choking pressure "
-      + "(Pipe.cpp:884).  At it, the speed equals the square root of c, so "
+      + "(Pipe.cpp:906).  At it, the speed equals the square root of c, so "
       + "the isothermal Mach number, the speed over the root of c, is 1.  "
       + "A subsonic isothermal flow cannot cross that pressure.  Setting the "
       + "outlet at it in the exact equation gives the longest line the inlet "
-      + "state can carry (Pipe.cpp:891-892).  The engine stops a line longer "
+      + "state can carry (Pipe.cpp:913-914).  The engine stops a line longer "
       + "than that, and says so by name, with the advice to shorten the "
-      + "line, enlarge the diameter or lower the flow (Pipe.cpp:893-897); "
+      + "line, enlarge the diameter or lower the flow (Pipe.cpp:915-919); "
       + "an inlet already at the limit is stopped the same way "
-      + "(Pipe.cpp:886-888).  The isothermal limit is not the adiabatic "
+      + "(Pipe.cpp:908-910).  The isothermal limit is not the adiabatic "
       + "one: the speed of sound of an adiabatic gas is larger by the "
       + "square root of the heat-capacity ratio, so the isothermal Mach "
       + "number 1 is the adiabatic Mach number 1 over the root of that ratio "
@@ -152,7 +152,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
     formula: String.raw`P_\mathrm{ch} = G\sqrt{c} \qquad \mathrm{Ma}_T = \frac{u}{\sqrt{c}} = \frac{P_\mathrm{ch}}{P} \qquad \left(\frac{f\,L}{D}\right)_\mathrm{max} = \frac{P_1^2 - P_\mathrm{ch}^2}{c\,G^2} - 2\ln\frac{P_1}{P_\mathrm{ch}}`,
     where: [
       { sym: "P_\\mathrm{ch}", means: "The choking pressure: the pressure "
-        + "at which the isothermal Mach number is 1 (Pipe.cpp:884).",
+        + "at which the isothermal Mach number is 1 (Pipe.cpp:906).",
         unit: "Pa" },
       { sym: "\\mathrm{Ma}_T", means: "The isothermal Mach number, the "
         + "speed over the square root of c; 1 at the choking pressure.",
@@ -171,7 +171,7 @@ export const GAS_LIMITS: readonly { id: string; title: string; body: string }[] 
     title: "Isothermal, by assumption.",
     body: "The engine holds the temperature at the inlet value along the whole "
       + "line, as the engine's own result block says: \"adiabatic and "
-      + "Joule-Thomson effects are not modelled\" (Pipe.cpp:942).  A real "
+      + "Joule-Thomson effects are not modelled\" (Pipe.cpp:964).  A real "
       + "gas that expands cools, and a real wall supplies only part of "
       + "the heat that would hold T.  The faster the gas, the weaker the "
       + "assumption, which is what the 40 % flag stands for.",
@@ -179,16 +179,16 @@ export const GAS_LIMITS: readonly { id: string; title: string; body: string }[] 
   {
     id: "flag-level",
     title: "The 40 % flag is the engine's choice.",
-    body: "Pipe.cpp:928 raises the advisory when the pressure falls by more "
+    body: "Pipe.cpp:950 raises the advisory when the pressure falls by more "
       + "than 0.4 of the inlet pressure.  The source comment calls it a "
-      + "flag level and not a derived bound (Pipe.cpp:927).  The page draws "
+      + "flag level and not a derived bound (Pipe.cpp:949).  The page draws "
       + "it where the engine prints it, and claims nothing for it.",
   },
   {
     id: "compressibility-held",
     title: "Z is held at its inlet value.",
     body: "c is the inlet ratio P/\\(\\rho\\) and is used all along the line "
-      + "(Pipe.cpp:857, 942).  For a gas near its ideal-gas range that "
+      + "(Pipe.cpp:879, 942).  For a gas near its ideal-gas range that "
       + "is a good model; at a high pressure Z varies along the line and "
       + "the page does not follow it.  The page also holds the gas viscosity "
       + "at the case's value, which is the engine's own for this "
@@ -197,10 +197,10 @@ export const GAS_LIMITS: readonly { id: string; title: string; body: string }[] 
   {
     id: "horizontal",
     title: "A horizontal line.",
-    body: "The engine stops a sloped line by name (Pipe.cpp:835-836): the "
+    body: "The engine stops a sloped line by name (Pipe.cpp:857-858): the "
       + "elevation head of a gas of varying density is not in the equation.  "
       + "The same goes for a gas with no viscosity data in the property "
-      + "dictionary (Pipe.cpp:839-840): Re needs one, and it is never typed "
+      + "dictionary (Pipe.cpp:861-862): Re needs one, and it is never typed "
       + "into the pipe.",
   },
   {
@@ -209,7 +209,7 @@ export const GAS_LIMITS: readonly { id: string; title: string; body: string }[] 
     body: "The page fixes the case's nitrogen, pressure, temperature, "
       + "diameter and roughness and moves only the flow and the length.  "
       + "The engine adds the loss coefficients of fittings to f L/D "
-      + "(Pipe.cpp:893-894); the page has none.  A change in diameter "
+      + "(Pipe.cpp:915-916); the page has none.  A change in diameter "
       + "along the line, a branch or a compressor is another unit.",
   },
   {

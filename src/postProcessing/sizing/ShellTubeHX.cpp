@@ -38,8 +38,11 @@ License
 #include "unitOperations/heatTransfer/htc/HeatTransferCorrelation.H"
 #include "unitOperations/heatTransfer/htc/ShellTubeDesign.H"
 #include "unitOperations/heatTransfer/htc/PhaseChangeHTC.H"
+#include "unitOperations/heatTransfer/htc/Thermosiphon.H"
+#include "thermo/SaturationCurves.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 
+#include <functional>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -640,8 +643,44 @@ using shellTubeDesign::ShellSideState;
 //      and the exchanger is not a reboiler any more, so a design there is
 //      REFUSED, not announced.  In-tube boiling is flow boiling, a different
 //      correlation, and is refused by name.
+//    * BOILING, THE REDUCED-PRESSURE ROUTE (C565 slice 1): `model Mostinski;`
+//      or `model Cooper;` (`htc/Mostinski`, `htc/Cooper`) need no C_sf --
+//      only Pc, P and (Cooper) M and a roughness.  Both are h_nb = a q^n on
+//      ONE plain tube, so the kettle's coefficient is built on them as
+//      Palen (1988) does (Serth & Lestina 2014 eqs. 9.17-9.20, 9.24):
+//
+//          h_b = h_nb F_c F_b + h_nc          q = h_b dT_e
+//
+//      F_b the bundle convection factor (eq. 9.20), h_nc the DECLARED
+//      liquid natural-convection coefficient, F_c the mixture factor of a
+//      wide-boiling pool (Palen's F_m, eq. 9.17b, or Thome & Shakir's,
+//      eq. 9.16), both functions of q -- so q is the root of one scalar
+//      equation at each dT_e (`boilingFluxAt`).  The ceiling is Zuber's
+//      times Palen's bundle factor phi_b (eq. 9.24), and the kettle's shell
+//      is sized for vapour disengagement (`kettleVapourSpace`).  Rohsenow's
+//      route above is untouched by any of it.
 struct PcFilm
 {
+    //  ---- the reduced-pressure route (C565); `reduced` false = Rohsenow ----
+    bool         reduced = false;
+    std::string  modelName;
+    scalar       Pc = 0.0;              // [Pa] pseudo-critical (sum z_i Pc_i)
+    scalar       M = 0.0;               // [kg/kmol] mean molar mass
+    scalar       Rp = 1.0;              // [um] Cooper's roughness
+    bool         bundlePalen = false;   // F_b, h_nc and phi_b credited
+    scalar       hnc = 0.0;             // [W/m2/K] declared natural convection
+    std::string  mixture = "none";      // none | Palen | ThomeShakir
+    scalar       BR = 0.0;              // [K] boiling range T_dew - T_bubble
+    std::string  BRsource;              // "computed" | "declared"
+    scalar       froth = 0.0;           // [m] froth allowance above the bundle
+
+    //  ---- the vertical thermosiphon (C565 slice 2): Chen INSIDE the tubes ---
+    bool         flow = false;
+    scalar       mu_v = 0.0;            // [Pa.s] saturated vapour
+    scalar       dTdPsat = 0.0;         // [K/Pa] slope of the bubble line
+    scalar       Din = 0.0, Lin = 0.0;  // [m] inlet line ID, equivalent length
+    scalar       Dex = 0.0, Lex = 0.0;  // [m] return line
+
     bool                             boiling = false;
     std::unique_ptr<PhaseChangeHTC>  model;          // NusseltFilm | Rohsenow
     std::unique_ptr<PhaseChangeHTC>  chf;            // ZuberCHF (boiling)
@@ -670,6 +709,20 @@ struct PcState
     int               rows = 1;      // tubes per vertical tier (horizontal)
     SideFluid         liq;           // the liquid properties used
     PhaseChangeResult r;
+    //  the reduced-pressure boiling route (C565): h = h_nb F_c F_b + h_nc
+    scalar            h_nb = 0.0;    // [W/m2/K] single tube, pure (ideal) fluid
+    scalar            F_b = 1.0;     // bundle convection factor
+    scalar            F_c = 1.0;     // mixture correction factor
+    //  the vertical thermosiphon (C565 slice 2): the loop and Chen's film
+    thermosiphon::LoopResult loop;
+    flowBoiling::ChenResult  chen;
+    scalar            T_C = 0.0;         // [K] where boiling starts
+    scalar            P_C = 0.0;         // [Pa] the pressure there
+    scalar            dTmBoiling = 0.0;  // [K] driving force, boiling zone
+    scalar            U_boiling = 0.0;   // [W/m2/K] outside area
+    scalar            q_outside = 0.0;   // [W/m2] U_boiling dTmBoiling
+    scalar            L_required = 0.0;  // [m] boiling length the duty needs
+    scalar            Qdelivered = 0.0;  // [W] sensible + boiling zones
 };
 
 //  One side of the bundle: either a FILM the kernel computes from a fluid
@@ -682,6 +735,10 @@ struct Side
     std::string  name;                 // "process", "utility <name>", stream
     bool         declaredFilm = false;
     scalar       hDeclared = 0.0;
+    //  a CONDENSING UTILITY's film COMPUTED (C539): `declaredFilm` stays true
+    //  for the search (no single-phase correlation, no pressure drop) and
+    //  `hDeclared` is then the Nusselt film's own answer, not a typed number
+    bool         utilityFilmComputed = false;
     SideFluid    film;                 // the state the film is evaluated on
     SideFluid    hydraulic;            // the state the dP is evaluated on
     scalar       Tprops = 0.0;         // the film state's temperature [K]
@@ -693,8 +750,50 @@ struct Side
 //  change): the sides that have a correlation, a velocity and a dP.
 bool singlePhase(const Side& s) { return !s.declaredFilm && !s.pc; }
 
+//  PALEN'S BUNDLE CONVECTION FACTOR (Palen 1988; Serth & Lestina 2014
+//  eq. 9.20): F_b = 1 + 0.1 [0.785 D_b / (C_1 (P_T/D_o)^2 D_o) - 1]^0.75,
+//  C_1 = 1 square, 0.866 triangular.  A bundle so thin that the bracket
+//  is not positive is credited nothing: F_b = 1.
+scalar palenBundleFactor(const TubeBundle& b, scalar Db)
+{
+    const scalar C1 = b.triangular ? 0.866 : 1.0;
+    const scalar pr = b.pitch / b.tubeOD;
+    const scalar x = 0.785 * Db / (C1 * pr * pr * b.tubeOD) - 1.0;
+    return x > 0.0 ? 1.0 + 0.1 * std::pow(x, 0.75) : 1.0;
+}
+
+//  THE MIXTURE FACTOR F_c of a wide-boiling pool at a flux q, on the ideal
+//  coefficient h_id = a q^n (Serth & Lestina 2014 sec. 9.2.2):
+//    Palen       F_m = 1 / (1 + 0.023 q^0.15 BR^0.75)              (9.17b)
+//    ThomeShakir 1 / {1 + (BR h_id / q) [1 - exp(-q/(rho_l h_fg beta))]},
+//                beta = 0.0003 m/s                                  (9.16)
+scalar mixtureFactor(const PcFilm& f, scalar q, scalar h_id)
+{
+    if (f.mixture == "none" || !(f.BR > 0.0)) return 1.0;
+    if (f.mixture == "Palen")
+        return 1.0 / (1.0 + 0.023 * std::pow(q, 0.15) * std::pow(f.BR, 0.75));
+    const scalar beta = 0.0003;                                   // m/s
+    return 1.0 / (1.0 + (f.BR * h_id / q)
+                        * (1.0 - std::exp(-q / (f.sat.rho * f.hfg * beta))));
+}
+
+//  The boiling flux of the reduced-pressure route at one wall superheat:
+//  the root of q = dT (a q^n F_c(q) F_b + h_nc).  The right side grows
+//  slower than q (n < 1, F_c falling), so the root is unique; bracketed.
+void boilingFluxAt(const PcFilm& f, scalar Fb, PcState& s)
+{
+    const scalar a = s.r.a_q, n = s.r.n_q, dT = s.dT;
+    s.q = nucleateFlux::root(a, n, dT, Fb, f.hnc,
+        [&](scalar q, scalar h_id) { return mixtureFactor(f, q, h_id); });
+    s.h_nb = a * std::pow(s.q, n);
+    s.F_c = mixtureFactor(f, s.q, s.h_nb);
+    s.F_b = Fb;
+    s.h = s.q / dT;
+}
+
 //  The phase-change film at one dT, on its own surface.
-PcState phaseChangeAt(const PcFilm& f, const TubeBundle& b, int rows, scalar dT)
+PcState phaseChangeAt(const PcFilm& f, const TubeBundle& b, int rows, scalar dT,
+                      scalar Fb = 1.0)
 {
     PcState s;
     s.dT = dT;
@@ -710,6 +809,14 @@ PcState phaseChangeAt(const PcFilm& f, const TubeBundle& b, int rows, scalar dT)
         c.rho_l = f.sat.rho;  c.mu_l = f.sat.mu;  c.lambda_l = f.sat.lambda;
         c.cp_l = f.sat.cp;    c.sigma = f.sigma;
         c.dT_excess = dT;     c.C_sf = f.Csf;   c.n_exp = f.sExp;
+        if (f.reduced)
+        {
+            c.P = f.P;  c.Pc = f.Pc;  c.molarMass = f.M;  c.roughness = f.Rp;
+            c.wideBoilingFP = (f.mixture == "Palen" && f.BR > 0.0);
+            s.r = f.model->evaluate(c);
+            boilingFluxAt(f, Fb, s);
+            return s;
+        }
         s.r = f.model->evaluate(c);
         s.q = s.r.q_flux;
         s.h = s.q / dT;
@@ -743,15 +850,189 @@ PcState solvePhaseChange(const PcFilm& f, const TubeBundle& b, bool inTubes,
         rows = std::max(1, static_cast<int>(std::lround(Db / pv)));
     }
     const scalar ratio = inTubes ? b.tubeOD / b.tubeID : 1.0;   // A_o / A_film
+    const scalar Fb = (f.boiling && f.bundlePalen)
+        ? palenBundleFactor(b, shellID - shellTubeDesign::shellClearance) : 1.0;
     auto g = [&](scalar dT)
-    { return phaseChangeAt(f, b, rows, dT).q / ratio - (dTm - dT) * Urest; };
+    { return phaseChangeAt(f, b, rows, dT, Fb).q / ratio - (dTm - dT) * Urest; };
     scalar lo = 0.0, hi = dTm;
     for (int it = 0; it < 200 && hi - lo > 1.0e-12 * dTm; ++it)
     {
         const scalar mid = 0.5 * (lo + hi);
         (g(mid) > 0.0 ? hi : lo) = mid;
     }
-    return phaseChangeAt(f, b, rows, 0.5 * (lo + hi));
+    return phaseChangeAt(f, b, rows, 0.5 * (lo + hi), Fb);
+}
+
+//  THE VERTICAL THERMOSIPHON at one tube count (C565 slice 2; `htc/
+//  Thermosiphon.H`, Serth & Lestina 2014 sec. 10.5): the circulation loop
+//  closed for its exit vapour fraction, then ONE boiling zone at the mean
+//  vapour fraction x_e/2 -- Chen's coefficient at the one wall superheat
+//  where its flux equals what the other resistances pass -- and the duty the
+//  tube delivers: the sensible zone's (set by eq. 10.20) plus U dT_m on the
+//  boiling length.  `Qdelivered` stays 0 when the loop does not circulate.
+PcState thermosiphonAt(const PcFilm& f, const TubeBundle& b, int N, scalar Qw,
+                       scalar dTm, const std::function<scalar(scalar)>& U_of)
+{
+    const scalar pi = 3.14159265358979323846;
+    PcState s;
+    s.Tfilm = f.Tsat;
+    s.liq = f.sat;
+    thermosiphon::LoopInput in;
+    in.rhoL = f.sat.rho;  in.rhoV = f.rho_v;  in.muL = f.sat.mu;
+    in.muV = f.mu_v;      in.cpL = f.sat.cp;  in.kL = f.sat.lambda;
+    in.Dt = b.tubeID;  in.Do = b.tubeOD;  in.L = b.tubeLength;  in.nt = N;
+    in.Din = f.Din;  in.Lin = f.Lin;  in.Dex = f.Dex;  in.Lex = f.Lex;
+    in.mV = Qw / f.hfg;
+    in.dTdPsat = f.dTdPsat;
+    in.dTmSensible = dTm;
+    in.U_of = U_of;
+    s.loop = thermosiphon::solveLoop(in);
+    if (!s.loop.circulates) return s;
+    s.T_C = f.Tsat + s.loop.dT_BC;
+    s.P_C = f.P + s.loop.dT_BC / f.dTdPsat;
+    s.dTmBoiling = dTm - s.loop.dT_BC;
+    if (!(s.dTmBoiling > 0.0)) return s;
+
+    flowBoiling::ChenInput c;
+    c.G = s.loop.Gt;  c.x = 0.5 * s.loop.xe;  c.D = b.tubeID;
+    c.rhoL = in.rhoL;  c.rhoV = in.rhoV;  c.muL = in.muL;  c.muV = in.muV;
+    c.cpL = in.cpL;  c.kL = in.kL;  c.sigma = f.sigma;  c.hfg = f.hfg;
+    //  A MIXTURE on `mixtureCorrection Palen;`: Mostinski's flux-form
+    //  coefficient with Palen's F_P and F_m replaces Forster-Zuber inside
+    //  Chen (Serth & Lestina 2014 pp. 342-343; `htc/Thermosiphon.H` 2b), the
+    //  factor from the kettle's own `mixtureFactor`.
+    const bool palen = (f.mixture == "Palen");
+    const scalar FP = palen
+        ? Mostinski::FP(s.P_C / f.Pc, true, f.BR > 0.0) : 0.0;
+    const scalar aM = palen ? Mostinski::prefactor(f.Pc, FP) : 0.0;
+    scalar qIn = 0.0, hnb = 0.0, Fc = 1.0;
+    auto at = [&](scalar dT)
+    {
+        c.dTe = dT;  c.dPsat = dT / f.dTdPsat;
+        if (!palen) return flowBoiling::chen(c);
+        return flowBoiling::chenOnFlux(c, aM, 0.7,
+            [&](scalar q, scalar h_id) { return mixtureFactor(f, q, h_id); },
+            qIn, hnb, Fc);
+    };
+    const scalar ratio = b.tubeOD / b.tubeID;               // A_o / A_film
+    const scalar Urest = U_of(1.0e300);
+    scalar lo = 0.0, hi = s.dTmBoiling;
+    for (int it = 0; it < 200 && hi - lo > 1.0e-12 * s.dTmBoiling; ++it)
+    {
+        const scalar mid = 0.5 * (lo + hi);
+        (at(mid).h * mid / ratio - (s.dTmBoiling - mid) * Urest > 0.0
+            ? hi : lo) = mid;
+    }
+    s.dT = 0.5 * (lo + hi);
+    s.chen = at(s.dT);
+    s.h_nb = hnb;  s.F_c = Fc;  s.r.F_P = FP;
+    s.h = s.chen.h;
+    s.q = s.h * s.dT;
+    s.U_boiling = U_of(s.h);
+    s.q_outside = s.U_boiling * s.dTmBoiling;
+    const scalar perLength = N * pi * b.tubeOD * s.q_outside;      // W/m
+    s.L_required = (Qw - s.loop.q_BC) / perLength;
+    s.Qdelivered = s.loop.q_BC + perLength * s.loop.LCD;
+    return s;
+}
+
+//  THE DEW POINT of the pool's composition at the pool pressure, for the
+//  boiling range BR = T_dew - T_bubble of the mixture factor: the lowest T
+//  at which the composition's own equilibrium is all vapour, bisected
+//  between the bubble point and the highest pure boiling point present.
+scalar dewTemperature(const ThermoPackage& tp, const sVector& z, scalar P,
+                      scalar Tbub, const std::string& who)
+{
+    auto allVapour = [&](scalar T)
+    {
+        auto fs = flashState::equilibriumAt(T, P, z, false, 0.5, tp, who,
+                                            "design");
+        if (!fs) throw std::runtime_error("no equilibrium at "
+                                          + std::to_string(T) + " K");
+        return fs->V_over_F >= 1.0 - 1.0e-9;
+    };
+    scalar hi = Tbub;
+    for (std::size_t i = 0; i < tp.n() && i < z.size(); ++i)
+        if (z[i] > 1.0e-6)
+            hi = std::max(hi, pureSaturationTemperature(tp, i, P));
+    hi += 1.0;
+    for (int k = 0; k < 40 && !allVapour(hi); ++k) hi += 5.0;
+    if (!allVapour(hi)) throw std::runtime_error("no dew point found below "
+                                                 + std::to_string(hi) + " K");
+    scalar lo = Tbub;
+    for (int it = 0; it < 60 && hi - lo > 1.0e-6; ++it)
+    {
+        const scalar mid = 0.5 * (lo + hi);
+        (allVapour(mid) ? hi : lo) = mid;
+    }
+    return 0.5 * (lo + hi);
+}
+
+//  THE KETTLE'S VAPOUR SPACE (C565 slice 1; Serth & Lestina 2014 sec.
+//  10.3.5, eqs. 10.2-10.3, after Palen & Small 1964).  The allowable VAPOUR
+//  LOADING -- vapour mass flow per volume of vapour space -- that lets
+//  entrained drops settle is, in SI,
+//
+//      VL = 80.5 rho_v [sigma / (rho_l - rho_v)]^0.5       [kg/(s m3)]
+//
+//  (the source's 2290 rho_v [sigma/(rho_l - rho_v)]^0.5 lbm/(h ft3), rho in
+//  lbm/ft3, sigma in dyn/cm).  The DOME SEGMENT -- the circular segment of
+//  the kettle shell above the liquid surface -- must have an area
+//  SA >= m_v / (L VL).  The liquid stands at the bundle's top (D_b + the
+//  bundle clearance) plus a DECLARED froth allowance; the source's rule of
+//  thumb -- the top tube at least 0.4 D below the top of the shell -- is the
+//  floor.  The kettle diameter is the smallest that satisfies both.
+struct KettleSpace
+{
+    scalar VL_allow = 0.0;      // [kg/s/m3]
+    scalar SA_req = 0.0;        // [m2]
+    scalar hLiquid = 0.0;       // [m] liquid surface above the shell bottom
+    scalar D = 0.0;             // [m] kettle shell inside diameter
+    scalar SA = 0.0;            // [m2] dome segment at D
+    scalar VL = 0.0;            // [kg/s/m3] actual loading at D
+    scalar chord = 0.0;         // [m] width of the liquid surface
+    scalar u_surface = 0.0;     // [m/s] vapour velocity leaving the surface
+    bool   ruleGoverns = false; // the 0.4 D rule set D, not the loading
+};
+
+scalar domeSegmentArea(scalar D, scalar hLiquid)
+{
+    const scalar R = 0.5 * D, hd = D - hLiquid;       // dome height
+    if (!(hd > 0.0)) return 0.0;
+    if (hd >= D) return M_PI * R * R;
+    return R * R * std::acos((R - hd) / R)
+         - (R - hd) * std::sqrt(std::max(0.0, 2.0 * R * hd - hd * hd));
+}
+
+KettleSpace kettleVapourSpace(scalar mdot_v, scalar L, scalar bundleShellID,
+                              scalar froth, scalar rho_v, scalar rho_l,
+                              scalar sigma)
+{
+    KettleSpace k;
+    k.VL_allow = 80.5 * rho_v * std::sqrt(sigma / (rho_l - rho_v));
+    k.SA_req = mdot_v / (L * k.VL_allow);
+    k.hLiquid = bundleShellID + froth;
+    const scalar Dmin = bundleShellID / 0.6;          // the 0.4 D rule
+    scalar lo = std::max(Dmin, k.hLiquid * (1.0 + 1.0e-9)), hi = lo;
+    if (domeSegmentArea(lo, k.hLiquid) >= k.SA_req)
+        k.ruleGoverns = true;
+    else
+    {
+        for (int it = 0; it < 60 && domeSegmentArea(hi, k.hLiquid) < k.SA_req; ++it)
+            hi *= 1.5;
+        for (int it = 0; it < 200 && hi - lo > 1.0e-10 * hi; ++it)
+        {
+            const scalar mid = 0.5 * (lo + hi);
+            (domeSegmentArea(mid, k.hLiquid) >= k.SA_req ? hi : lo) = mid;
+        }
+    }
+    k.D = k.ruleGoverns ? lo : hi;
+    k.SA = domeSegmentArea(k.D, k.hLiquid);
+    k.VL = mdot_v / (L * k.SA);
+    const scalar hd = k.D - k.hLiquid;
+    k.chord = 2.0 * std::sqrt(std::max(0.0, hd * (k.D - hd)));
+    k.u_surface = mdot_v / (rho_v * k.chord * L);
+    return k;
 }
 
 std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
@@ -879,6 +1160,10 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     scalar mdotUtility = -1.0;      // < 0: no utility (two process streams)
     std::string uName;
     bool condensing = false;
+    //  a condensing utility's computed film (C539): its fluid, its film
+    std::shared_ptr<const ThermoPackage> steamPkg;
+    std::unique_ptr<PcFilm>              steamFilm;
+    std::string                          steamSource;
     std::string ratedNote;
     scalar A_rated = -1.0, U_rated = -1.0;
 
@@ -905,12 +1190,18 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         const bool boil = pcp->boiling;
         const char* block = boil ? "boiling" : "condensation";
         refusePhaseChangeCorr(inTubes ? "tubeSide" : "shellSide");
-        if (boil && inTubes)
+        const bool flow = boil && inTubes;
+        const std::string thermosiphonGrammar =
+            "`boiling { model Chen; thermosiphon { inletLine { diameter <m>;"
+            " equivalentLength <m>; } returnLine { diameter <m>;"
+            " equivalentLength <m>; } } }`";
+        if (flow && !dg->found(block))
             throw std::runtime_error(who + ": `processSide tube;` on a"
-                " reboiler -- boiling INSIDE tubes is flow boiling (two-phase"
-                " convection), which this route does not model.  A kettle"
-                " boils its pool on the OUTSIDE of the bundle: declare"
-                " `processSide shell;`.");
+                " reboiler is a VERTICAL THERMOSIPHON -- boiling inside the"
+                " tubes is flow boiling, circulated by the loop's own"
+                " hydraulics -- and `design {}` declares no "
+                + thermosiphonGrammar + ".  (A kettle boils its pool on the"
+                " OUTSIDE of the bundle: `processSide shell;`.)");
         if (!dg->found(block))
             throw std::runtime_error(who + ": the process side "
                 + std::string(boil ? "BOILS" : "CONDENSES") + ", and `design {}`"
@@ -921,21 +1212,278 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                   " and is not defaulted.");
         auto bd = dg->subDict(block);
         const std::string model = bd->lookupWord("model");
-        const std::string accepted = boil ? "Rohsenow" : "NusseltFilm";
-        if (model != accepted)
+        if (flow && model != "Chen")
+            throw std::runtime_error(who + ": `processSide tube;` on a"
+                " reboiler is a VERTICAL THERMOSIPHON -- boiling inside the"
+                " tubes is flow boiling -- and `boiling { model " + model
+                + "; }` is not a flow-boiling model.  Declare "
+                + thermosiphonGrammar + ", or `processSide shell;` for a"
+                  " kettle.");
+        if (boil && !inTubes && model == "Chen")
+            throw std::runtime_error(who + ": `boiling { model Chen; }` is"
+                " flow boiling INSIDE vertical tubes (a thermosiphon) and the"
+                " process side is the shell.  Declare `processSide tube;`, or"
+                " a pool model (Rohsenow, Mostinski, Cooper) for a kettle.");
+        const std::vector<std::string> accepted = boil
+            ? std::vector<std::string>{"Rohsenow", "Mostinski", "Cooper", "Chen"}
+            : std::vector<std::string>{"NusseltFilm"};
+        if (std::find(accepted.begin(), accepted.end(), model) == accepted.end())
             throw std::runtime_error(who + ": " + registryRefusal::message(
                 std::string(boil ? "nucleate-boiling" : "film-condensation")
-                + " model", model, {accepted}, "Accepted"));
+                + " model", model, accepted, "Accepted"));
+        const bool reduced = boil && !flow && model != "Rohsenow";
         PhaseChangeHTC::registerBuiltins();     // idempotent
         auto f = std::make_unique<PcFilm>();
         f->boiling = boil;
-        f->model = PhaseChangeHTC::New(model);
-        f->model->readParameters(bd);
+        if (!flow)
+        {
+            f->model = PhaseChangeHTC::New(model);
+            f->model->readParameters(bd);
+        }
+        f->flow = flow;
         f->tp = &tp;
         f->who = who;
         f->P = pcp->P;
         f->z = pcp->z;
-        if (boil)
+        f->modelName = model;
+        f->reduced = reduced;
+        //  THE BOILING RANGE BR = T_dew - T_bubble of a mixture factor:
+        //  declared, or the package's own dew point of the boiling liquid.
+        //  ONE reader for the kettle's pool and the thermosiphon's tubes.
+        auto readBoilingRange = [&]()
+        {
+            if (bd->found("boilingRange"))
+            {
+                f->BR = bd->lookupScalar("boilingRange");
+                f->BRsource = "declared";
+            }
+            else
+            {
+                try
+                {
+                    f->BR = dewTemperature(tp, pcp->z, pcp->P,
+                                           pcp->T_in, who) - pcp->T_in;
+                }
+                catch (const std::exception& ex)
+                {
+                    throw std::runtime_error(who + ": the pool's dew"
+                        " point could not be found (" + ex.what()
+                        + "), so its boiling range is unknown.  Declare"
+                          " it: `boilingRange <K>;` in `boiling {}`.");
+                }
+                f->BRsource = "computed";
+            }
+            if (!(f->BR >= 0.0)) f->BR = 0.0;
+        };
+        if (reduced)
+        {
+            //  THE REDUCED-PRESSURE ROUTE (C565): what the designer chooses is
+            //  declared, never defaulted -- the pressure function (Mostinski),
+            //  whether the bundle is credited, and how a mixture is treated.
+            for (const char* k : {"Csf", "s"})
+                if (bd->found(k))
+                    throw std::runtime_error(who + ": `boiling { " + k + " }`"
+                        " is Rohsenow's surface-fluid data; `model " + model
+                        + ";` is a reduced-pressure correlation and reads none."
+                          "  Delete it.");
+            if (model == "Mostinski" && !bd->found("pressureFactor"))
+                throw std::runtime_error(who + ": `boiling { model Mostinski; }`"
+                    " declares no `pressureFactor`.  `pressureFactor Mostinski;`"
+                    " is the original F_P = 1.8 P_r^0.17 + 4 P_r^1.2 + 10"
+                    " P_r^10; `pressureFactor Palen;` is the lower one Palen"
+                    " recommends for design.  Not defaulted.");
+            if (model == "Cooper")
+            {
+                if (bd->found("pressureFactor"))
+                    throw std::runtime_error(who + ": `pressureFactor` belongs"
+                        " to `model Mostinski;`; Cooper's pressure function is"
+                        " its own.  Delete it.");
+                if (bd->found("roughness"))
+                    f->Rp = bd->lookupScalar("roughness");   // [um]
+                if (!(f->Rp > 0.0))
+                    throw std::runtime_error(who + ": `boiling { roughness }`"
+                        " (Cooper's R_p, micrometres) must be > 0.");
+            }
+            if (!bd->found("bundleCorrection"))
+                throw std::runtime_error(who + ": `boiling {}` declares no"
+                    " `bundleCorrection`.  " + model + " is a SINGLE-TUBE"
+                    " correlation; `bundleCorrection Palen;` credits the"
+                    " bundle's circulation (h_b = h_nb F_b + h_nc, with"
+                    " `naturalConvection <W/m2/K>;`) and derates the critical"
+                    " heat flux by the bundle factor; `bundleCorrection none;`"
+                    " designs every tube as if it were alone.  Not defaulted.");
+            const std::string bw = bd->lookupWord("bundleCorrection");
+            if (bw != "Palen" && bw != "none")
+                throw std::runtime_error(who + ": " + registryRefusal::message(
+                    "bundle-boiling correction", bw, {"Palen", "none"},
+                    "Accepted"));
+            f->bundlePalen = (bw == "Palen");
+            if (f->bundlePalen)
+            {
+                if (!bd->found("naturalConvection"))
+                    throw std::runtime_error(who + ": `bundleCorrection"
+                        " Palen;` needs `naturalConvection <W/m2/K>;`, the"
+                        " liquid's natural-convection coefficient h_nc in h_b ="
+                        " h_nb F_b + h_nc.  Palen's rough values are 250 W/m2/K"
+                        " for hydrocarbons and 1000 W/m2/K for water and"
+                        " aqueous solutions (Serth & Lestina 2014 sec. 9.3.3)."
+                        "  Not defaulted.");
+                f->hnc = bd->lookupScalar("naturalConvection",
+                                          Dims::heatTransfer_h);
+                if (!(f->hnc >= 0.0))
+                    throw std::runtime_error(who + ": `naturalConvection` must"
+                                             " be >= 0.");
+            }
+            else if (bd->found("naturalConvection"))
+                throw std::runtime_error(who + ": `naturalConvection` is read"
+                    " only with `bundleCorrection Palen;`.  Delete it.");
+            f->froth = bd->found("frothAllowance")
+                ? bd->lookupScalar("frothAllowance", Dims::length) : 0.0;
+            if (!(f->froth >= 0.0))
+                throw std::runtime_error(who + ": `frothAllowance` must be >= 0.");
+            f->M = meanMolarMass(tp, pcp->z);
+            int nComp = 0;
+            for (std::size_t i = 0; i < tp.n() && i < pcp->z.size(); ++i)
+                if (pcp->z[i] > 0.0)
+                {
+                    f->Pc += pcp->z[i] * tp.comp(i).Pc() * 1.0e5;      // Pa
+                    if (pcp->z[i] > 1.0e-6) ++nComp;
+                }
+            if (!(f->Pc > pcp->P))
+                throw std::runtime_error(who + ": the pool's (pseudo-)critical"
+                    " pressure " + std::to_string(f->Pc) + " Pa is not above"
+                    " its pressure -- " + model + " has no reduced pressure to"
+                    " work with.");
+            if (nComp > 1)
+            {
+                if (!bd->found("mixtureCorrection"))
+                    throw std::runtime_error(who + ": the boiling pool is a"
+                        " MIXTURE and `boiling {}` declares no"
+                        " `mixtureCorrection`.  `mixtureCorrection Palen;`"
+                        " (Mostinski only) multiplies h_nb by F_m = 1/(1 +"
+                        " 0.023 q^0.15 BR^0.75); `mixtureCorrection"
+                        " ThomeShakir;` by 1/{1 + (BR h_id/q)[1 - exp(-q/("
+                        "rho_l h_fg 0.0003))]}; `mixtureCorrection none;`"
+                        " credits nothing and is NOT on the safe side.  BR is"
+                        " the pool's boiling range T_dew - T_bubble.  Not"
+                        " defaulted.");
+                f->mixture = bd->lookupWord("mixtureCorrection");
+                if (f->mixture != "Palen" && f->mixture != "ThomeShakir"
+                    && f->mixture != "none")
+                    throw std::runtime_error(who + ": "
+                        + registryRefusal::message("mixture-boiling correction",
+                            f->mixture, {"Palen", "ThomeShakir", "none"},
+                            "Accepted"));
+                if (f->mixture == "Palen" && model != "Mostinski")
+                    throw std::runtime_error(who + ": `mixtureCorrection"
+                        " Palen;` is calibrated on the Mostinski correlation"
+                        " and is not conservative on any other (Serth & Lestina"
+                        " 2014 sec. 9.2.2, Example 9.2 c).  With `model "
+                        + model + ";` use `mixtureCorrection ThomeShakir;`.");
+                if (f->mixture != "none") readBoilingRange();
+            }
+            else if (bd->found("mixtureCorrection"))
+                throw std::runtime_error(who + ": `mixtureCorrection` is"
+                    " declared but the pool is one component -- nothing to"
+                    " correct.  Delete it.");
+            f->chf = PhaseChangeHTC::New("ZuberCHF");
+        }
+        else if (flow)
+        {
+            //  THE VERTICAL THERMOSIPHON (C565 slice 2).  What the designer
+            //  declares is the PIPING: the loop's hydraulics set the
+            //  circulation, so the two lines are part of the exchanger.
+            for (const char* k : {"Csf", "s", "citation", "pressureFactor",
+                                  "roughness", "bundleCorrection",
+                                  "naturalConvection", "frothAllowance"})
+                if (bd->found(k))
+                    throw std::runtime_error(who + ": `boiling { " + k + " }`"
+                        " belongs to a kettle's pool-boiling models; `model"
+                        " Chen;` (flow boiling in a thermosiphon's tubes)"
+                        " does not read it.  Delete it.");
+            if (b.passes != 1)
+                throw std::runtime_error(who + ": a vertical thermosiphon has"
+                    " ONE tube pass (the two-phase mixture leaves at the top"
+                    " tubesheet); `tubePasses " + std::to_string(b.passes)
+                    + ";` is declared.  Declare `tubePasses 1;`.");
+            if (nShells != 1)
+                throw std::runtime_error(who + ": a vertical thermosiphon is"
+                    " designed as ONE shell on one circulation loop;"
+                    " `shellsInSeries " + std::to_string(nShells) + ";` is"
+                    " declared.");
+            if (!bd->found("thermosiphon"))
+                throw std::runtime_error(who + ": `boiling { model Chen; }`"
+                    " declares no `thermosiphon {}` block.  The circulation"
+                    " rate is the result of the loop's pressure balance, so"
+                    " the two lines must be declared: " + thermosiphonGrammar
+                    + " (equivalent lengths include fittings, entrance and"
+                      " exit).  Not defaulted.");
+            const DictPtr td = bd->subDict("thermosiphon");
+            auto line = [&](const char* name, scalar& D, scalar& L)
+            {
+                if (!td->found(name))
+                    throw std::runtime_error(who + ": `thermosiphon {}`"
+                        " declares no `" + std::string(name) + " { diameter"
+                        " <m>; equivalentLength <m>; }`.");
+                const DictPtr ld = td->subDict(name);
+                for (const char* k : {"diameter", "equivalentLength"})
+                    if (!ld->found(k))
+                        throw std::runtime_error(who + ": `thermosiphon { "
+                            + std::string(name) + " {} }` declares no `" + k
+                            + "`.");
+                D = ld->lookupScalar("diameter");
+                L = ld->lookupScalar("equivalentLength");
+                if (!(D > b.tubeID) || !(L > 0.0))
+                    throw std::runtime_error(who + ": `thermosiphon { "
+                        + std::string(name) + " {} }`: the line's inside"
+                        " diameter must exceed one tube's and its equivalent"
+                        " length must be > 0.");
+            };
+            line("inletLine",  f->Din, f->Lin);
+            line("returnLine", f->Dex, f->Lex);
+            for (std::size_t i = 0; i < tp.n() && i < pcp->z.size(); ++i)
+                if (pcp->z[i] > 0.0)
+                    f->Pc += pcp->z[i] * tp.comp(i).Pc() * 1.0e5;      // Pa
+            f->M = meanMolarMass(tp, pcp->z);
+            if (!(f->Pc > pcp->P))
+                throw std::runtime_error(who + ": the liquid's (pseudo-)"
+                    "critical pressure " + std::to_string(f->Pc) + " Pa is not"
+                    " above its pressure -- there is no boiling to design.");
+            //  A MIXTURE (E58): `mixtureCorrection Palen;` puts Mostinski's
+            //  coefficient with Palen's F_P and F_m in place of Forster-Zuber
+            //  (`htc/Thermosiphon.H` 2b).  Not declared = the case as it ran
+            //  before the key existed: Forster-Zuber, and the run WARNS.
+            int nComp = 0;
+            for (std::size_t i = 0; i < tp.n() && i < pcp->z.size(); ++i)
+                if (pcp->z[i] > 1.0e-6) ++nComp;
+            if (bd->found("mixtureCorrection"))
+            {
+                if (nComp < 2)
+                    throw std::runtime_error(who + ": `mixtureCorrection` is"
+                        " declared but the boiling liquid is one component --"
+                        " nothing to correct.  Delete it.");
+                f->mixture = bd->lookupWord("mixtureCorrection");
+                if (f->mixture == "ThomeShakir")
+                    throw std::runtime_error(who + ": `mixtureCorrection"
+                        " ThomeShakir;` is a POOL-boiling factor (a kettle's);"
+                        " no source read here prescribes it on Chen's nucleate"
+                        " term.  In a thermosiphon's tubes declare"
+                        " `mixtureCorrection Palen;` (Mostinski's coefficient"
+                        " with Palen's mixture factor in place of"
+                        " Forster-Zuber: Serth & Lestina 2014 pp. 342-343) or"
+                        " `mixtureCorrection none;`.");
+                if (f->mixture != "Palen" && f->mixture != "none")
+                    throw std::runtime_error(who + ": "
+                        + registryRefusal::message("mixture-boiling correction",
+                            f->mixture, {"Palen", "none"}, "Accepted"));
+                if (f->mixture != "none") readBoilingRange();
+            }
+            else if (bd->found("boilingRange"))
+                throw std::runtime_error(who + ": `boilingRange` is read only"
+                    " with `mixtureCorrection Palen;`.  Delete it, or declare"
+                    " the correction.");
+        }
+        else if (boil)
         {
             for (const char* k : {"Csf", "s", "citation"})
                 if (!bd->found(k))
@@ -1005,19 +1553,152 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
             if (!std::isfinite(f->sigma) || !(f->sigma > 0.0))
                 throw std::runtime_error(who + ": the package's surface tension"
                     " at " + std::to_string(f->Tsat) + " K is not positive.");
+            if (flow)
+            {
+                //  the saturated vapour's viscosity (X_tt) and the slope of
+                //  the liquid's own bubble line (the sensible zone, and
+                //  Forster-Zuber's dP_sat = dT_e / (dT/dP)_sat)
+                //  (dilute-gas viscosity at the liquid's composition; the
+                //  package refuses by name when it declares no vapour model)
+                f->mu_v = tp.viscosityGas(f->Tsat, pcp->z);
+                const scalar dP = 0.02 * pcp->P;
+                const scalar T1 = bubbleT(tp, pcp->z, pcp->P, f->Tsat);
+                const scalar T2 = bubbleT(tp, pcp->z, pcp->P + dP, f->Tsat);
+                f->dTdPsat = (T2 - T1) / dP;
+                if (!std::isfinite(f->dTdPsat) || !(f->dTdPsat > 0.0)
+                    || !std::isfinite(f->mu_v) || !(f->mu_v > 0.0))
+                    throw std::runtime_error(who + ": the package gives no"
+                        " positive vapour viscosity or bubble-line slope at "
+                        + std::to_string(f->Tsat) + " K -- the thermosiphon's"
+                        " loop cannot be closed without them.");
+            }
         }
         P.film.mdot = Qw / f->hfg;           // the mass that changes phase
         P.Tprops = f->Tsat;
         //  NOT the C48 word `condensing`, which means a PARTIAL condenser
         //  designed on the gas film of the vapour that leaves -- a reader
         //  keyed on it (the GUI datasheet is) would draw this film as that.
-        XP.regime = boil ? "nucleateBoiling" : "filmCondensation";
+        XP.regime = flow ? "flowBoiling"
+                  : boil ? "nucleateBoiling" : "filmCondensation";
         XP.film = "computed";
         XP.correlation = model;
 
         //  the sentence the basis carries
-        char nb[2048];
-        if (boil)
+        char nb[2800];
+        if (flow)
+        {
+            scalar hChen = 0.0;
+            thermosiphon::LoopResult lv;
+            const scalar devChen = flowBoiling::verifyChen(hChen);
+            const scalar devLoop = thermosiphon::verifyLoop(lv);
+            if (devChen > 0.01 || devLoop > 0.02)
+                throw std::runtime_error(who + ": the thermosiphon kernel no"
+                    " longer reproduces its two textbook anchors (Chen "
+                    + std::to_string(devChen) + ", loop "
+                    + std::to_string(devLoop) + ") -- refusing to design.");
+            char mx[640] = "";
+            if (f->mixture == "Palen")
+            {
+                scalar hCM = 0.0;
+                const scalar devCM = flowBoiling::verifyChenMostinski(hCM);
+                if (devCM > 0.01)
+                    throw std::runtime_error(who + ": Chen on Mostinski's"
+                        " nucleate term no longer reproduces its textbook"
+                        " anchor (" + std::to_string(devCM)
+                        + ") -- refusing to design.");
+                std::snprintf(mx, sizeof(mx),
+                    "; MIXTURE CORRECTION APPLIED (`mixtureCorrection Palen;`):"
+                    " Forster-Zuber is REPLACED in h_mic = S h_nb F_m by"
+                    " Mostinski's h_nb = 0.00417 Pc^0.69 q^0.7 F_P with Palen's"
+                    " pressure factor and his mixture factor F_m = 1/(1 +"
+                    " 0.023 q^0.15 BR^0.75) on the boiling range %.3f K (%s),"
+                    " q = h dT_e the total flux at the wall (Serth & Lestina"
+                    " 2014 pp. 342-343, eqs. 9.2b, 9.17b); conservative for"
+                    " the nucleate term only -- Chen's F and S stay a"
+                    " pure-fluid fit; anchor %.4g vs 2829 W/m2/K (Example"
+                    " 9.7 b)",
+                    static_cast<double>(f->BR), f->BRsource.c_str(),
+                    static_cast<double>(hCM));
+            }
+            std::snprintf(nb, sizeof(nb),
+                "process side (%s) BOILS INSIDE the tubes of a VERTICAL"
+                " THERMOSIPHON: the circulation rate is the root of the loop's"
+                " pressure balance (Fair's method as printed by Serth & Lestina"
+                " 2014 sec. 10.5: liquid leg against the two-phase static head"
+                " at x_e/3, Mueller-Steinhagen & Heck friction at 2 x_e/3,"
+                " acceleration, inlet line %.4g m x %.4g m and return line"
+                " %.4g m x %.4g m equivalent, sump level at the upper"
+                " tubesheet), the exit vapour fraction x_e its RESULT; a"
+                " sensible zone to the point where the liquid saturates, then"
+                " ONE boiling zone at x_e/2 on Chen's (1966) h = h_mic + h_mac"
+                " with the later curve fits of his F and S figures and"
+                " Forster-Zuber's dP_sat taken on the bubble line's slope"
+                " %.4g K/Pa; all properties at the sump's %.2f K; the smallest"
+                " N whose sensible + boiling zones deliver |Q|, so A_required"
+                " = A |Q|/Q_delivered and U is the BOILING zone's; held under"
+                " Fair's mist-flow mass flux and Palen's critical heat flux;"
+                " h_fg %.5g J/kg, %.4g kg/s vaporised = |Q|/h_fg; kernel"
+                " anchors: Chen %.4g vs 3784 W/m2/K (Example 9.7 a),"
+                " circulation %.4g vs 14.340 kg/s at x_e %.4f vs 0.132"
+                " (Example 10.4, whose printed iteration stops 0.3 %% from its"
+                " own root)%s; %s",
+                pcp->label.c_str(), static_cast<double>(f->Din),
+                static_cast<double>(f->Lin), static_cast<double>(f->Dex),
+                static_cast<double>(f->Lex), static_cast<double>(f->dTdPsat),
+                static_cast<double>(f->Tsat), static_cast<double>(f->hfg),
+                static_cast<double>(P.film.mdot), static_cast<double>(hChen),
+                static_cast<double>(lv.mi), static_cast<double>(lv.xe),
+                mx, pcp->source.c_str());
+        }
+        else if (reduced)
+        {
+            char mx[256] = "a one-component pool, F_c = 1";
+            if (f->mixture != "none")
+                std::snprintf(mx, sizeof(mx), "mixture factor F_c of %s on the"
+                    " boiling range %.3f K (%s)",
+                    f->mixture == "Palen" ? "Palen" : "Thome & Shakir",
+                    static_cast<double>(f->BR), f->BRsource.c_str());
+            else if (f->BR == 0.0 && bd->found("mixtureCorrection"))
+                std::snprintf(mx, sizeof(mx), "a MIXTURE pool with"
+                    " `mixtureCorrection none;`: F_c = 1, not on the safe side");
+            char pf[96] = "";
+            if (model == "Mostinski")
+                std::snprintf(pf, sizeof(pf), ", pressureFactor %s",
+                              bd->lookupWord("pressureFactor").c_str());
+            else
+                std::snprintf(pf, sizeof(pf), ", R_p %.3g um",
+                              static_cast<double>(f->Rp));
+            std::snprintf(nb, sizeof(nb),
+                "process side (%s) BOILS as a POOL on the outside of the bundle"
+                " (a kettle) at %.2f K: %s reduced-pressure nucleate"
+                " coefficient h_nb = a q^n on one plain tube (P_r %.4f on the"
+                " pseudo-critical pressure %.5g Pa, M %.4g kg/kmol%s); %s; %s;"
+                " h_b = h_nb F_c F_b + h_nc and q = h_b dT_excess, at the one"
+                " wall superheat where q equals U_rest (F LMTD - dT_excess);"
+                " held under the Zuber critical heat flux%s; h_fg %.5g J/kg"
+                " the package's vapour-minus-liquid enthalpy at the pool's T"
+                " and composition, %.4g kg/s boiled = |Q|/h_fg; the kettle"
+                " shell is SIZED for vapour disengagement (allowable vapour"
+                " loading, Palen & Small 1964) with a froth allowance of %.3g"
+                " m, and is NOT what is costed (the cost is the bundle"
+                " shell's); %s",
+                pcp->label.c_str(), static_cast<double>(f->Tsat),
+                model.c_str(), static_cast<double>(pcp->P / f->Pc),
+                static_cast<double>(f->Pc), static_cast<double>(f->M), pf,
+                f->bundlePalen
+                    ? "Palen's bundle convection factor F_b and the declared"
+                      " natural-convection h_nc"
+                    : "`bundleCorrection none;`: every tube as if alone (F_b ="
+                      " 1, h_nc = 0)",
+                mx,
+                f->bundlePalen ? " times Palen's bundle factor phi_b"
+                               : " of a flat plate (a bundle's is lower and"
+                                 " `bundleCorrection none;` does not derate it)",
+                static_cast<double>(f->hfg),
+                static_cast<double>(P.film.mdot),
+                static_cast<double>(f->froth), pcp->source.c_str());
+        }
+        else if (boil)
             std::snprintf(nb, sizeof(nb),
                 "process side (%s) BOILS as a POOL on the outside of the bundle"
                 " (a kettle) at %.2f K: Rohsenow nucleate flux with C_sf %.4g,"
@@ -1116,7 +1797,38 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         P.name = "process";
         ExchangerSide& XP = processInTubes ? xTube : xShell;
         XP.role   = "process";
-        if (pcp)
+        if (pcp && pcp->sensible)
+        {
+            //  A SUBCOOLING ZONE (C539): the column's condensate, one liquid
+            //  cooled with no phase change -- a single-phase film by the
+            //  declared correlation, as a flowsheet cooler's.
+            if (!(pcp->mdot > 0.0))
+                throw std::runtime_error(who + ": the subcooling zone carries"
+                    " no condensate flow.");
+            FluidState fs;
+            fs.label  = pcp->label;
+            fs.T      = 0.5 * (Tpi + Tpo);
+            fs.P      = pcp->P;
+            fs.z      = pcp->z;
+            fs.mdot   = pcp->mdot;
+            fs.vapour = false;
+            P.film = P.hydraulic = price(tp, fs, !cooling, who);
+            P.Tprops = fs.T;
+            requireCorr(P, processInTubes ? "tubeSide" : "shellSide");
+            XP.regime = "liquid";
+            char nb[700];
+            std::snprintf(nb, sizeof(nb),
+                "process side (%s) is a LIQUID cooled %.2f -> %.2f K with no"
+                " phase change, %.4g kg/s, priced at the mean %.2f K as ONE"
+                " liquid at the condensate's overall composition (a condensate"
+                " that has split in two layers is NOT priced layer by layer);"
+                " %s",
+                pcp->label.c_str(), static_cast<double>(Tpi),
+                static_cast<double>(Tpo), static_cast<double>(pcp->mdot),
+                static_cast<double>(fs.T), pcp->source.c_str());
+            notes.push_back(nb);
+        }
+        else if (pcp)
             phaseChangeSide(P, XP, processInTubes);
         else
         {
@@ -1205,21 +1917,101 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         }
         else if (ut.mechanism == "evaporation" || ut.mechanism == "condensation")
         {
-            if (!dg->found("utilitySideFilm"))
+            //  A CONDENSING UTILITY OUTSIDE THE TUBES IS COMPUTED (C539):
+            //  Nusselt's laminar film on the tubes' outside, as the column's
+            //  condenser computes its own.  A typed `utilitySideFilm` is then
+            //  an OVERRIDE, announced.  Inside the tubes (a kettle's steam)
+            //  and for a boiling utility the coefficient stays declared.
+            const bool computable = ut.mechanism == "condensation"
+                                 && processInTubes;
+            if (!dg->found("utilitySideFilm") && !computable)
                 throw std::runtime_error(who + ": utility '" + uName + "' "
                     + (ut.mechanism == "evaporation" ? "BOILS" : "CONDENSES")
-                    + " (mechanism " + ut.mechanism + "), and a single-phase"
-                      " film correlation does not describe it.  Declare the"
-                      " coefficient you design on: `utilitySideFilm <h>"
+                    + " (mechanism " + ut.mechanism + ")"
+                    + (ut.mechanism == "evaporation" ? ""
+                        : " INSIDE the tubes, a stratified or annular"
+                          " two-phase flow that Nusselt's film does not"
+                          " describe")
+                    + ", and no correlation here computes its film.  Declare"
+                      " the coefficient you design on: `utilitySideFilm <h>"
                       " W/m2/K;` in `design {}` -- an author-set value, said"
-                      " on the sheet.");
+                      " on the sheet.  (A condensing utility OUTSIDE the"
+                      " tubes, `processSide tube;`, is computed.)");
             refuseUnusedCorr(ublock);
             Uside.declaredFilm = true;
+            Uside.Tprops = ut.T_in;
+            if (!dg->found("utilitySideFilm"))
+            {
+                DictPtr sys = ut.thermophysicalSystem;
+                std::string sysSource = "the system its own record declares";
+                if (!sys)
+                {
+                    if (ut.componentsList.size() != 1
+                        || ut.componentsList.front() != ThermoPackage::defaultAqueousSolvent())
+                        throw std::runtime_error(who + ": utility '" + uName
+                            + "' condenses outside the tubes and its record"
+                              " declares no `thermophysicalSystem {}`, so its"
+                              " condensate film cannot be priced.  Declare"
+                              " `utilitySideFilm <h> W/m2/K;` in `design {}`"
+                              " (an author-set override, said on the sheet).");
+                    sys = Dictionary::fromString(
+                        "recordType thermophysicalPropertySystem;"
+                        " schemaVersion 1; components ( water );"
+                        " equilibrium { formulation gammaPhi;"
+                        " liquid { activityModel ideal; standardState"
+                        " pureLiquid; } vapour { fugacityModel idealGas; } }"
+                        " pureFluids { water { method IF97; } }",
+                        "<condensing steam: water by IF97>");
+                    sysSource = "water by IF97 (its record declares"
+                                " `components ( water )` and no system)";
+                }
+                if (!result.thermoForSystem)
+                    throw std::runtime_error(who + ": this run cannot build the"
+                        " utility's fluid (only choupoSolve can).");
+                try { steamPkg = result.thermoForSystem(sys); }
+                catch (const std::exception& e)
+                {
+                    rethrowHardRefusal();
+                    throw std::runtime_error(who + ": the fluid of utility '"
+                        + uName + "' could not be built: " + e.what());
+                }
+                if (!steamPkg || steamPkg->n() != 1)
+                    throw std::runtime_error(who + ": utility '" + uName
+                        + "' must be ONE component for its film to be computed.");
+                PhaseChangeHTC::registerBuiltins();     // idempotent
+                steamFilm = std::make_unique<PcFilm>();
+                steamFilm->boiling = false;
+                steamFilm->model = PhaseChangeHTC::New("NusseltFilm");
+                steamFilm->modelName = "NusseltFilm";
+                steamFilm->tp = steamPkg.get();
+                steamFilm->who = who;
+                steamFilm->P = ut.P;
+                steamFilm->z = sVector(1, 1.0);
+                //  a vertical thermosiphon's shell holds vertical tubes;
+                //  every other bundle here is horizontal
+                steamFilm->orientation = (pcp && pcp->boiling)
+                    ? "verticalTube" : "horizontalTube";
+                steamFilm->Tsat = ut.T_in;
+                steamFilm->hfg = ut.dutyPerKg;
+                steamFilm->rho_v = ut.P * steamPkg->comp(0).MW() / 1000.0
+                                 / (constant::R * ut.T_in);
+                steamSource = sysSource;
+                Uside.utilityFilmComputed = true;
+                Uside.hDeclared = 0.0;      // the search sets it (evaluate)
+            }
+            else
+            {
             Uside.hDeclared = dg->lookupScalar("utilitySideFilm",
                                                Dims::heatTransfer_h);
             if (!(Uside.hDeclared > 0.0))
                 throw std::runtime_error(who + ": `utilitySideFilm` must be > 0.");
-            Uside.Tprops = ut.T_in;
+            if (computable)
+                std::cout << "  [design] shellTubeHX '" << (equipmentTag.empty()
+                        ? unitName : unitName + "/" + equipmentTag)
+                    << "': `utilitySideFilm` is DECLARED and OVERRIDES the"
+                       " Nusselt film this route computes for utility '"
+                    << uName << "' condensing outside the tubes -- delete the"
+                       " key to have it computed.\n";
             char nb[240];
             std::snprintf(nb, sizeof(nb),
                 "utility %s %s at %.2f K, %.4g kg/s = |Q|/dutyPerKg; its film"
@@ -1230,17 +2022,22 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 static_cast<double>(ut.T_in), static_cast<double>(mdotUtility),
                 static_cast<double>(Uside.hDeclared));
             notes.push_back(nb);
+            }
         }
         else
             throw std::runtime_error(who + ": utility '" + uName + "' has"
                 " mechanism '" + ut.mechanism + "', which no exchanger film"
                 " describes.");
         basisFluids = pcp
-          ? "process on the " + where + " side, a PHASE-CHANGE film whose"
+          ? (pcp->sensible
+            ? "process on the " + where + " side, a LIQUID priced by the case's"
+              " package (density, viscosity and conductivity on its liquid"
+              " routes, heat capacity the derivative of its liquid enthalpy)"
+            : "process on the " + where + " side, a PHASE-CHANGE film whose"
             " liquid is priced by the case's package (density on its liquid"
             " route, heat capacity the derivative of its liquid enthalpy,"
             " viscosity and conductivity from its declared LIQUID transport"
-            " models)"
+            " models)")
           : "process on the " + where + " side, priced by the case's"
             " package (density on its phase route, heat capacity the"
             " derivative of its enthalpy, DILUTE-gas viscosity and"
@@ -1352,8 +2149,9 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         ShellSideState s;
         Resistances    r;
         PcState        pc;           // the phase-change film, when one (C124)
+        PcState        steam;        // a condensing utility's film (C539)
     };
-    auto evaluate = [&](int N) -> Eval
+    auto evaluateOnce = [&](int N) -> Eval
     {
         Eval e;
         e.N  = N;
@@ -1373,7 +2171,16 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
             e.s = shellTubeDesign::shellSide(b, e.Ds, e.B, shell.film, *shell.corr);
             e.h_s = e.s.film.h;
         }
-        if (tube.pc || shell.pc)
+        if (tube.pc && tube.pc->flow)
+        {
+            //  the vertical thermosiphon: its loop, then its film (C565)
+            const scalar hs = e.h_s;
+            e.pc = thermosiphonAt(*tube.pc, b, N, Qw, F * LMTD,
+                [&](scalar h)
+                { return shellTubeDesign::overall(b, h, hs, RfTube, RfShell).U; });
+            e.h_t = e.pc.h > 0.0 ? e.pc.h : 1.0e-30;
+        }
+        else if (tube.pc || shell.pc)
         {
             //  everything but the phase-change film, then its root (C124)
             const scalar inf = 1.0e300;
@@ -1388,9 +2195,45 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         e.A = nShells * shellTubeDesign::outsideArea(b, N);   // all shells
         return e;
     };
+    //  A CONDENSING UTILITY'S FILM (C539) depends on its own film
+    //  temperature difference, dT = q / h on the tubes' outside, and q is
+    //  what the bundle transfers with that h: a fixed point (h goes as
+    //  dT^-1/4, so direct substitution contracts).
+    auto evaluate = [&](int N) -> Eval
+    {
+        if (!steamFilm) return evaluateOnce(N);
+        const scalar dTm = F * LMTD;
+        int rows = 1;
+        if (steamFilm->orientation == "horizontalTube")
+        {
+            const scalar Db = shellTubeDesign::shellFromTubes(b, N)
+                            - shellTubeDesign::shellClearance;
+            const scalar pv = b.triangular ? std::sqrt(3.0) * b.pitch : b.pitch;
+            rows = std::max(1, static_cast<int>(std::lround(Db / pv)));
+        }
+        scalar dT = 0.1 * dTm;
+        Eval e;
+        PcState st;
+        for (int it = 0; it < 100; ++it)
+        {
+            st = phaseChangeAt(*steamFilm, b, rows, dT);
+            shell.hDeclared = st.h;
+            e = evaluateOnce(N);
+            const scalar q = (tube.pc && tube.pc->flow)
+                ? e.pc.Qdelivered / e.A : e.r.U * dTm;        // W/m2 outside
+            const scalar dTn = std::min(dTm, std::max(1.0e-6 * dTm, q / st.h));
+            const bool done = std::abs(dTn - dT) <= 1.0e-10 * dTm;
+            dT = dTn;
+            if (done) break;
+        }
+        e.steam = st;
+        return e;
+    };
+    const bool thermosiphonDesign = tube.pc && tube.pc->flow;
     auto delivered = [&](int perPass) -> scalar
     {
         const Eval e = evaluate(perPass * b.passes);
+        if (thermosiphonDesign) return e.pc.Qdelivered;          // W
         return e.r.U * F * LMTD * e.A;                           // W
     };
     //  ---- C503: FROM THE CALCULATED TO THE BOUGHT (opt-in) ---------------
@@ -1463,12 +2306,22 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
 
     //  the CALCULATED design: the smallest bundle that just delivers the duty
     const int perPass0 = shellTubeDesign::smallestCount(delivered, Qw);
+    if (thermosiphonDesign && !(delivered(perPass0) >= Qw))
+        throw std::runtime_error(who + ": the thermosiphon's loop delivers the"
+            " duty at NO tube count up to "
+            + std::to_string(perPass0 * b.passes) + " -- either the pressure"
+            " balance has no root below an exit vapour fraction of 0.98 (the"
+            " inlet or the return line cannot carry the circulation that the"
+            " vapour rate |Q|/h_fg needs: enlarge it), or the sensible zone"
+            " takes the whole driving force (a hotter utility, or shorter"
+            " tubes).");
     if (!(delivered(perPass0) >= Qw))
         throw std::runtime_error(who + ": no bundle of up to "
             + std::to_string(perPass0 * b.passes) + " tubes delivers the duty"
               " -- the declared geometry cannot serve it.");
     const Eval e0 = evaluate(perPass0 * b.passes);
-    const scalar A_calculated = Qw / (e0.r.U * F * LMTD);
+    const scalar A_calculated = thermosiphonDesign
+        ? e0.A * Qw / e0.pc.Qdelivered : Qw / (e0.r.U * F * LMTD);
     const scalar L_declared = b.tubeLength;
 
     //  the REQUIRED design: the duty times (1 + margin), on each stock length
@@ -1502,7 +2355,9 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     }
     const Eval e = evaluate(perPass * b.passes);
     const scalar U = e.r.U;
-    const scalar A_required = bought ? A_calculated : Qw / (U * F * LMTD);
+    const scalar A_required = bought ? A_calculated
+        : thermosiphonDesign ? e.A * Qw / e.pc.Qdelivered
+        : Qw / (U * F * LMTD);
     const scalar overdesign = e.A / A_required - 1.0;
     scalar shellBought = 0.0;
     if (!stockShells.empty())
@@ -1579,14 +2434,35 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                  " 0.2-1.0 range", baffleRatio));
     //  ---- the phase-change film: its window, and the reboiler's ceiling ----
     const PcFilm* pcf = tube.pc ? tube.pc.get() : shell.pc.get();
-    scalar qCHF = 0.0;
+    scalar qCHF = 0.0, qCHFtube = 0.0, phiB = 1.0;
+    KettleSpace kettle;
     if (pcf)
     {
         int nComp = 0;
         for (scalar zi : pcf->z) if (zi > 1.0e-6) ++nComp;
         if (!pcf->boiling && !e.pc.r.valid)
             warn("condensing film: " + e.pc.r.validityNote);
-        if (nComp > 1)
+        if (pcf->flow)
+        {
+            if (nComp > 1 && pcf->mixture == "none")
+                warn(fmt("the boiling liquid is a MIXTURE (%.0f components"
+                         " above 1e-6): Forster-Zuber's nucleate term is a"
+                         " pure-fluid correlation and a mixture's is LOWER --"
+                         " not credited, so this design is NOT on the safe"
+                         " side", nComp)
+                     + "; `mixtureCorrection Palen;` in `boiling {}` applies"
+                       " Palen's mixture factor on Mostinski's coefficient"
+                       " in its place");
+        }
+        else if (nComp > 1 && pcf->boiling && pcf->reduced)
+        {
+            if (pcf->mixture == "none")
+                warn(fmt("the boiling pool is a MIXTURE (%.0f components above"
+                         " 1e-6) and `mixtureCorrection none;` credits no"
+                         " mixture effect: a mixture's nucleate coefficient is"
+                         " LOWER, so this design is NOT on the safe side", nComp));
+        }
+        else if (nComp > 1)
             warn(std::string(pcf->boiling
                 ? "the boiling pool is a MIXTURE: Rohsenow is a pure-fluid"
                   " correlation, and a mixture's nucleate flux is LOWER"
@@ -1596,12 +2472,80 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                   " resistance (sensible cooling and diffusion) is not"
                   " credited, so this design is NOT on the safe side")
                 + fmt(" (%.0f components above 1e-6)", nComp));
-        if (pcf->boiling)
+        if (pcf->flow)
+        {
+            const thermosiphon::LoopResult& lp = e.pc.loop;
+            qCHF = qCHFtube = thermosiphon::palenCriticalFlux(b.tubeID,
+                b.tubeLength, pcf->Pc, e.pc.P_C);
+            if (!(lp.Re_t >= 3000.0))
+                throw std::runtime_error(who + fmt(": the all-liquid Reynolds"
+                    " number in the tubes is %.0f", lp.Re_t) + ", below the"
+                    " 3000 at which the tube friction factor of the loop's"
+                    " pressure balance starts (and Chen's convective term is"
+                    " turbulent) -- the circulation is too slow for this"
+                    " method.  Fewer or narrower tubes, or larger lines.");
+            if (!(lp.Gt < lp.G_mist))
+                throw std::runtime_error(who + fmt(": the tube mass flux %.4g"
+                    " kg/s/m2", lp.Gt) + fmt(" is at or above Fair's mist-flow"
+                    " limit %.4g kg/s/m2", lp.G_mist) + fmt(" (2.44e3 X_tt at"
+                    " the exit vapour fraction %.3f)", lp.xe) + " -- the wall"
+                    " dries out.  Lower the exit vapour fraction: larger"
+                    " lines, or shorter tubes.");
+            if (!(e.pc.q_outside < qCHF))
+                throw std::runtime_error(who + fmt(": the design flux %.4g"
+                    " W/m2", e.pc.q_outside) + fmt(" is at or above Palen's"
+                    " critical heat flux of a vertical thermosiphon %.4g W/m2",
+                    qCHF) + " -- name a colder heating utility.");
+            if (lp.xe > 0.30)
+                warn(fmt("exit vapour fraction %.3f is above the 0.25-0.30"
+                         " recommended for organic liquids (0.10 for water) in"
+                         " a thermosiphon", lp.xe));
+            if (e.pc.chen.ReTwoPhase > 4.0e5)
+                warn(fmt("Chen's two-phase Reynolds number %.3g is beyond the"
+                         " range where the fit of his suppression-factor"
+                         " figure follows the curve (it falls below it)",
+                         e.pc.chen.ReTwoPhase));
+            AdvisoryLog::instance().add("design", "info",
+                "sizing '" + unitName + "/" + equipmentTag + "'",
+                "the thermosiphon is designed on ONE boiling zone with"
+                " constant properties and Fair's average vapour fractions (a"
+                " hand method); a zone-by-zone integration would differ");
+        }
+        else if (pcf->boiling)
         {
             PhaseChangeContext c;
             c.h_fg = pcf->hfg;  c.rho_v = pcf->rho_v;  c.rho_l = pcf->sat.rho;
             c.sigma = pcf->sigma;  c.gravity = 9.81;
-            qCHF = pcf->chf->evaluate(c).q_CHF;
+            qCHF = qCHFtube = pcf->chf->evaluate(c).q_CHF;
+            if (pcf->reduced)
+            {
+                //  PALEN'S BUNDLE CRITICAL FLUX (Serth & Lestina 2014 eq.
+                //  9.24): q_c,bundle = q_c,tube phi_b, phi_b = min(1, 3.1
+                //  psi_b), psi_b = pi D_b L / A = D_b / (N d_o).
+                if (pcf->bundlePalen)
+                {
+                    const scalar psi = (e.Ds - shellTubeDesign::shellClearance)
+                                     / (e.N * b.tubeOD);
+                    phiB = std::min(1.0, 3.1 * psi);
+                    qCHF = qCHFtube * phiB;
+                    if (phiB < 0.1 && e.pc.q > 0.5 * qCHF)
+                        warn(fmt("bundle factor phi_b %.3f is below 0.1 and"
+                                 " the flux is above half the bundle's critical"
+                                 " heat flux: vapour release lanes are"
+                                 " recommended (Palen 1988)", phiB));
+                }
+                if (!e.pc.r.valid)
+                    warn("boiling film: " + e.pc.r.validityNote);
+                kettle = kettleVapourSpace(shell.film.mdot / nShells,
+                    b.tubeLength, e.Ds, pcf->froth, pcf->rho_v, pcf->sat.rho,
+                    pcf->sigma);
+                AdvisoryLog::instance().add("design", "info",
+                    "sizing '" + unitName + "/" + equipmentTag + "'",
+                    "the reboiler's nucleate coefficient is " + pcf->modelName
+                    + "'s, a reduced-pressure correlation with no surface"
+                      " data: INDICATIVE (" + e.pc.r.validityNote + ")");
+            }
+            else
             AdvisoryLog::instance().add("design", "info",
                 "sizing '" + unitName + "/" + equipmentTag + "'",
                 "the reboiler's nucleate flux is Rohsenow's, INDICATIVE"
@@ -1610,8 +2554,10 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 " flux");
             if (!(e.pc.q < qCHF))
                 throw std::runtime_error(who + fmt(": the design flux"
-                    " %.4g W/m2", e.pc.q) + fmt(" is at or above the Zuber"
-                    " critical heat flux %.4g W/m2", qCHF)
+                    " %.4g W/m2", e.pc.q) + " is at or above the"
+                    + std::string(phiB < 1.0 ? " bundle's (Zuber x phi_b)"
+                                             : " Zuber")
+                    + fmt(" critical heat flux %.4g W/m2", qCHF)
                     + fmt(" (%.3f x)", e.pc.q / qCHF) + " -- BURNOUT: above it"
                     " the surface blankets in vapour, the wall temperature jumps"
                     " and the kettle is not a reboiler.  The flux is U F LMTD,"
@@ -1629,7 +2575,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     //  ---- the record ---------------------------------------------------------
     auto filmWord = [](const Side& s)
     {
-        return s.pc ? s.pc->model->type()
+        return s.pc ? (s.pc->flow ? std::string("Chen") : s.pc->model->type())
+             : s.utilityFilmComputed ? std::string("NusseltFilm")
              : s.declaredFilm ? std::string("DECLARED") : s.corr->type();
     };
     std::ostringstream basis;
@@ -1651,6 +2598,26 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
           << (pcf ? " mm; the Kern pressure drop of the single-phase side"
                     " only (a two-phase pressure drop is not modelled); "
                   : " mm; Kern pressure drops; ") << basisFluids;
+    if (steamFilm)
+    {
+        char nb[900];
+        std::snprintf(nb, sizeof(nb),
+            "utility %s condenses at %.2f K OUTSIDE the tubes, %.4g kg/s ="
+            " |Q|/dutyPerKg; its film %.0f W/m2/K is COMPUTED: Nusselt's"
+            " laminar film on %s, at the film temperature difference %.3f K"
+            " where q/h on the tubes' outside equals what the bundle"
+            " transfers, condensate priced at T_sat - dT/2 by %s, h_fg its"
+            " record's dutyPerKg, vapour density ideal-gas; waves and"
+            " turbulence in the film are NOT credited (the safe side), and no"
+            " utility-side pressure drop is computed",
+            uName.c_str(), static_cast<double>(steamFilm->Tsat),
+            static_cast<double>(mdotUtility), static_cast<double>(e.steam.h),
+            steamFilm->orientation == "verticalTube"
+                ? "vertical tubes (height = tubeLength)"
+                : "horizontal tubes (a vertical tier of N_rows as h_1 N^-1/4)",
+            static_cast<double>(e.steam.dT), steamSource.c_str());
+        notes.push_back(nb);
+    }
     for (const auto& n : notes) basis << "; " << n;
     if (A_rated > 0.0)
         basis << "; COSTED on the DESIGNED area A, not on the unit's own rated"
@@ -1763,12 +2730,114 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         if (pcf->boiling)
         {
             d.set("dT_excess",   e.pc.dT,          "K");
-            d.set("T_wall",      pcf->Tsat + e.pc.dT, "K");
+            d.set("T_wall",      (pcf->flow ? e.pc.T_C : pcf->Tsat) + e.pc.dT, "K");
             d.set("sigma",       pcf->sigma,       "N/m");
-            d.set("Csf",         pcf->Csf,         "-");
-            d.set("s_Prandtl",   pcf->sExp,        "-");
+            if (pcf->flow)
+            {
+                //  every intermediate of the loop and of Chen's film (C565)
+                const thermosiphon::LoopResult& lp = e.pc.loop;
+                const flowBoiling::ChenResult&  ch = e.pc.chen;
+                d.set("inletLineID",        pcf->Din,   "m");
+                d.set("inletLineLength",    pcf->Lin,   "m");
+                d.set("returnLineID",       pcf->Dex,   "m");
+                d.set("returnLineLength",   pcf->Lex,   "m");
+                d.set("mu_v",               pcf->mu_v,  "Pa.s");
+                d.set("dTdP_sat",           pcf->dTdPsat, "K/Pa");
+                d.set("circulationRate",    lp.mi,      "kg/s");
+                d.set("exitVapourFraction", lp.xe,      "-");
+                d.set("G_tube",             lp.Gt,      "kg/s/m2");
+                d.set("Re_tube_liquidOnly", lp.Re_t,    "-");
+                d.set("f_tube",             lp.f_t,     "-");
+                d.set("f_inletLine",        lp.f_in,    "-");
+                d.set("f_returnLine",       lp.f_ex,    "-");
+                d.set("h_liquidOnly",       lp.hLO,     "W/m2/K");
+                d.set("U_sensible",         lp.U_sensible, "W/m2/K");
+                d.set("sensibleFraction",   lp.sensibleFraction, "-");
+                d.set("L_sensible",         lp.LBC,     "m");
+                d.set("L_boiling",          lp.LCD,     "m");
+                d.set("L_boiling_required", e.pc.L_required, "m");
+                d.set("Q_sensible",         lp.q_BC / 1000.0, "kW");
+                d.set("Q_delivered",        e.pc.Qdelivered / 1000.0, "kW");
+                d.set("T_boilingZone",      e.pc.T_C,   "K");
+                d.set("P_boilingZone",      e.pc.P_C,   "Pa");
+                d.set("dT_m_boiling",       e.pc.dTmBoiling, "K");
+                d.set("rho_twoPhase",       lp.rho_tp,  "kg/m3");
+                d.set("phi2_LO",            lp.phi2,    "-");
+                d.set("phi2_LO_returnLine", lp.phi2_ex, "-");
+                d.set("voidFraction_exit",  lp.void_e,  "-");
+                d.set("gamma_acceleration", lp.gamma,   "-");
+                d.set("dP_liquidLeg",          lp.dP_liquidLeg / 1000.0,        "kPa");
+                d.set("dP_static_twoPhase",    lp.dP_staticTwoPhase / 1000.0,   "kPa");
+                d.set("dP_acceleration",       lp.dP_acceleration / 1000.0,     "kPa");
+                d.set("dP_friction_inletLine", lp.dP_frictionInlet / 1000.0,    "kPa");
+                d.set("dP_friction_sensible",  lp.dP_frictionSensible / 1000.0, "kPa");
+                d.set("dP_friction_boiling",   lp.dP_frictionBoiling / 1000.0,  "kPa");
+                d.set("dP_friction_returnLine", lp.dP_frictionReturn / 1000.0,  "kPa");
+                d.set("X_tt_exit",          lp.Xtt_e,   "-");
+                d.set("G_mist",             lp.G_mist,  "kg/s/m2");
+                d.set("massFluxOverMist",   lp.Gt / lp.G_mist, "-");
+                d.set("x_boilingZone",      0.5 * lp.xe, "-");
+                d.set("Re_L",               ch.ReL,     "-");
+                d.set("Pr_L",               ch.PrL,     "-");
+                d.set("h_L",                ch.hL,      "W/m2/K");
+                d.set("X_tt",               ch.Xtt,     "-");
+                d.set("F_Chen",             ch.F,       "-");
+                d.set("Re_twoPhase",        ch.ReTwoPhase, "-");
+                d.set("S_Chen",             ch.S,       "-");
+                d.set("dP_sat",             e.pc.dT / pcf->dTdPsat, "Pa");
+                d.set("h_ForsterZuber",     ch.hFZ,     "W/m2/K");
+                if (pcf->mixture == "Palen")
+                {
+                    //  what replaced Forster-Zuber in h_mic = S h_nb F_m
+                    d.set("F_P",            e.pc.r.F_P, "-");
+                    d.set("h_nb_Mostinski", e.pc.h_nb,  "W/m2/K");
+                    d.set("F_m",            e.pc.F_c,   "-");
+                    d.set("boilingRange",   pcf->BR,    "K");
+                }
+                d.set("h_mic",              ch.h_mic,   "W/m2/K");
+                d.set("h_mac",              ch.h_mac,   "W/m2/K");
+                d.set("h_boiling",          ch.h,       "W/m2/K");
+                d.set("U_boiling",          e.pc.U_boiling, "W/m2/K");
+                d.set("q_flux_outside",     e.pc.q_outside, "W/m2");
+                d.set("Pc_pseudo",          pcf->Pc,    "Pa");
+                d.set("P_reduced",          e.pc.P_C / pcf->Pc, "-");
+            }
+            else if (pcf->reduced)
+            {
+                //  every intermediate of h_b = h_nb F_c F_b + h_nc (C565)
+                d.set("Pc_pseudo",   pcf->Pc,          "Pa");
+                d.set("P_reduced",   e.pc.r.P_r,       "-");
+                d.set("molarMass",   pcf->M,           "kg/kmol");
+                d.set("F_P",         e.pc.r.F_P,       "-");
+                if (pcf->modelName == "Cooper")
+                    d.set("roughness_um", pcf->Rp,     "-");
+                d.set("h_nb",        e.pc.h_nb,        "W/m2/K");
+                d.set("F_b",         e.pc.F_b,         "-");
+                d.set("F_c",         e.pc.F_c,         "-");
+                d.set("h_nc",        pcf->hnc,         "W/m2/K");
+                d.set("h_boiling",   e.pc.h,           "W/m2/K");
+                if (pcf->mixture != "none")
+                    d.set("boilingRange", pcf->BR,     "K");
+                d.set("q_CHF_tube",  qCHFtube,         "W/m2");
+                d.set("phi_b",       phiB,             "-");
+                //  the kettle's vapour space
+                d.set("frothAllowance",          pcf->froth,       "m");
+                d.set("vapourLoadingAllowable",  kettle.VL_allow,  "kg/s/m3");
+                d.set("domeSegmentAreaRequired", kettle.SA_req,    "m2");
+                d.set("kettleShellID",           kettle.D,         "m");
+                d.set("domeSegmentArea",         kettle.SA,        "m2");
+                d.set("vapourLoading",           kettle.VL,        "kg/s/m3");
+                d.set("vapourLoadingOverAllowable",
+                      kettle.VL / kettle.VL_allow, "-");
+                d.set("u_vapour_surface",        kettle.u_surface, "m/s");
+            }
+            else
+            {
+                d.set("Csf",         pcf->Csf,         "-");
+                d.set("s_Prandtl",   pcf->sExp,        "-");
+            }
             d.set("q_CHF",       qCHF,             "W/m2");
-            d.set("fluxOverCHF", e.pc.q / qCHF,    "-");
+            d.set("fluxOverCHF", (pcf->flow ? e.pc.q_outside : e.pc.q) / qCHF, "-");
         }
         else
         {
@@ -1785,7 +2854,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
     //  so a datasheet draws them instead of parsing the basis.
     auto filmOf = [](ExchangerSide& x, const Side& s)
     {
-        x.film = s.declaredFilm ? "declared" : "computed";
+        x.film = (s.declaredFilm && !s.utilityFilmComputed) ? "declared" : "computed";
+        if (s.utilityFilmComputed) x.correlation = "NusseltFilm";
         if (!s.declaredFilm && s.corr) x.correlation = s.corr->type();
     };
     filmOf(xTube, tube);
@@ -1801,8 +2871,34 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         d.exchanger.declared.push_back("shellsInSeries");
     if (haveMargin) d.exchanger.declared.push_back("designMargin");
     if (tube.declaredFilm)  d.exchanger.declared.push_back("h_tube");
-    if (shell.declaredFilm) d.exchanger.declared.push_back("h_shell");
-    if (pcf && pcf->boiling)
+    if (shell.declaredFilm && !shell.utilityFilmComputed)
+        d.exchanger.declared.push_back("h_shell");
+    if (pcf && pcf->flow)
+    {
+        for (const char* k : {"inletLineID", "inletLineLength", "returnLineID",
+                              "returnLineLength"})
+            d.exchanger.declared.push_back(k);
+        if (pcf->BRsource == "declared")
+            d.exchanger.declared.push_back("boilingRange");
+    }
+    else if (pcf && pcf->boiling && pcf->reduced)
+    {
+        if (pcf->bundlePalen) d.exchanger.declared.push_back("h_nc");
+        d.exchanger.declared.push_back("frothAllowance");
+        if (pcf->BRsource == "declared")
+            d.exchanger.declared.push_back("boilingRange");
+    }
+    else if (pcp)
+    {
+        d.set("T_process_in",  pcp->T_in,       "K");
+        d.set("T_process_out", pcp->T_out,      "K");
+    }
+    if (steamFilm)
+    {
+        d.set("dT_film_utility", e.steam.dT,    "K");
+        d.set("T_film_utility",  e.steam.Tfilm, "K");
+    }
+    else if (pcf && pcf->boiling)
     {
         d.exchanger.declared.push_back("Csf");
         d.exchanger.declared.push_back("s_Prandtl");

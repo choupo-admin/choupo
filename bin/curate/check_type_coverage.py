@@ -57,6 +57,13 @@ REGISTRIES = [
      "propsDict"),
 ]
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curation_roots  # noqa: E402  (the second case root: ONE home)
+
+#  What this gate walks, declared for bin/integrate --plan (check_scan_roots).
+SCAN_ROOTS = ("tutorials", "data/curation", "src")
+
 fails = []
 
 
@@ -68,7 +75,8 @@ def fail(msg):
 def declared_types(dict_name):
     """Every `type <word>;` written in a case dict of this kind."""
     used = collections.defaultdict(set)
-    for base, _dirs, files in os.walk(os.path.join(ROOT, "tutorials")):
+    roots = [os.path.join(ROOT, "tutorials"), str(curation_roots.CURATION)]
+    for base, _dirs, files in (w for r in roots for w in os.walk(r)):
         if dict_name not in files:
             continue
         body = open(os.path.join(base, dict_name), errors="replace").read()

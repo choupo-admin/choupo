@@ -13,6 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "ColumnSize.H"
+#include "core/DictAudit.H"
 
 #include "DesignDefaults.H"
 #include "ShellTubeHX.H"
@@ -20,6 +21,11 @@
 #include "MaterialLimits.H"
 #include "core/Advisory.H"
 #include "core/Constants.H"
+#include "core/RegistryRefusal.H"
+#include "thermo/PropertyDomainError.H"
+#include "thermo/SaturationCurves.H"
+#include "thermo/ThermoPackage.H"
+#include "thermo/utility/UtilityCatalogue.H"
 
 #include <algorithm>
 #include <cmath>
@@ -27,6 +33,7 @@
 #include <iostream>
 #include <map>
 #include <sstream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -51,6 +58,7 @@ void itemNotBuilt(const std::string& unitName,
         "the " + item + " of column '" + unitName + "' was NOT sized: " + why
         + "  Nothing was substituted -- an assumed value here would be priced"
           " into the capital cost as though it were the author's.";
+    dictAudit::noteRefusedItem(unitName, m);
     if (AdvisoryLog::instance().add("sizing", "warning",
                                     "distillationColumn '" + unitName + "'", m))
         std::cout << "  [not sized] " << m << "\n";
@@ -129,6 +137,38 @@ ShellTubeHX::PhaseChangeProcess columnProcessSide(const std::string& unitName,
         p.label = "the overhead vapour";
         p.T_in  = tIt->second;
         p.T_out = s.T;
+        //  A PARTIAL CONDENSER (C589 S1): stage 1 IS the condenser and the
+        //  distillate leaves it as a saturated VAPOUR at T_1 (= T_top), so
+        //  T_in = T_out = T_top would size an isothermal exchanger.  What
+        //  enters is the vapour rising from stage 2, at stage 2's
+        //  temperature (profile row 2); what leaves is the distillate vapour
+        //  plus the reflux, both at T_1 (the stream's T).
+        bool partial = false;
+        if (k.count("condenserPartial"))   // the DECLARED kind, published by the column
+        {
+            auto pIt = result.profiles.find(unitName);
+            if (pIt != result.profiles.end())
+            {
+                auto tc = pIt->second.columns.find("T");
+                if (tc != pIt->second.columns.end() && tc->second.size() >= 2
+                    && tc->second[1] > p.T_out)
+                {
+                    p.T_in = tc->second[1];
+                    partial = true;
+                }
+            }
+        }
+        if (partial)
+        {
+            std::snprintf(b, sizeof(b), "PARTIAL condenser (stage 1): T_in is"
+                " the vapour rising from stage 2 (%.2f K, profile row 2),"
+                " T_out the distillate vapour's and reflux's T_1 (%.2f K),"
+                " P and composition the distillate's ('%s')",
+                static_cast<double>(p.T_in), static_cast<double>(p.T_out),
+                sName.c_str());
+            p.source = b;
+            return p;
+        }
         std::snprintf(b, sizeof(b), "T_in is the column's T_top KPI (%.2f K,"
             " the top tray: the overhead's dew point), T_out its distillate"
             " stream '%s' (%.2f K, its bubble point), P and composition the"
@@ -139,7 +179,298 @@ ShellTubeHX::PhaseChangeProcess columnProcessSide(const std::string& unitName,
     return p;
 }
 
+//  THE CONDENSER IN ZONES (C539).  `condenser { zones ( {...} {...} ); }`
+//  declares the condenser as exchangers IN SERIES along the column's own
+//  condensing curve, each on its own utility:
+//
+//      zones
+//      (
+//          { name condense; to saturatedLiquid; utility coolingWater;
+//            pressureDesign 6 bar; design { ... } }
+//          { name subcool;  to outlet;          utility chilledWater;
+//            pressureDesign 6 bar; design { ... } }
+//      );
+//
+//  `to` is WHERE THE ZONE ENDS on the curve, a closed set: `saturatedLiquid`
+//  (the overhead's bubble point) or `outlet` (what leaves the condenser: the
+//  decanter's temperature, else the distillate's).  The last zone ends at
+//  `outlet`; one zone alone is the plain `condenser {}` block.  The curve is
+//  the COLUMN's: the overhead vapour at the top tray's temperature (its dew
+//  point), its bubble point at the column pressure, the outlet.  Nobody types
+//  a duty: the column's Q_condenser is SPLIT in the ratio of the package's
+//  own enthalpy steps along that curve,
+//
+//      Q_subcool / Q = [h_L(T_bub) - h_L(T_out)] / [h_V(T_dew) - h_L(T_out)]
+//
+//  so the zones sum to the column's duty exactly.  Each zone is then the
+//  SAME design route (`ShellTubeHX::designPhaseChange`): a condensing film
+//  for the first, a single-phase liquid film for the subcooler.
+struct CondenserZone
+{
+    std::string                     name;
+    std::string                     to;
+    std::string                     utility;
+    DictPtr                         rules;      // utility, pressureDesign, design {}
+    scalar                          Q_kW = 0.0; // signed, as the column's
+    ShellTubeHX::PhaseChangeProcess proc;
+};
+
+std::vector<CondenserZone> condenserZones(const std::string& unitName,
+    const SimulationResult& result, const std::map<std::string, scalar>& k,
+    const DictPtr& cond)
+{
+    const std::string who = "column '" + unitName + "' condenser zones";
+    for (const char* key : { "utility", "design", "U", "LMTD", "pressureDesign" })
+        if (cond->found(key))
+            throw std::runtime_error(who + ": `" + key + "` is declared beside"
+                " `zones ( ... )` -- with zones each zone carries its own"
+                " `utility`, `pressureDesign` and `design {}`; delete the key"
+                " at the `condenser {}` level.");
+    const auto list = cond->lookupDictList("zones");
+    if (list.empty() || list.size() > 2)
+        throw std::runtime_error(who + ": `zones ( ... )` lists "
+            + std::to_string(list.size()) + " zone(s); the condensing curve"
+              " has two -- condensation to the saturated liquid and"
+              " subcooling to the outlet -- so one or two are accepted.");
+    std::vector<CondenserZone> zs;
+    for (const DictPtr& zd : list)
+    {
+        const std::string miss = missingKeys(zd,
+            { "name", "to", "utility", "pressureDesign", "design" });
+        if (!miss.empty())
+            throw std::runtime_error(who + ": a zone declares no " + miss
+                + ".  Each is `{ name <word>; to saturatedLiquid|outlet;"
+                  " utility <name>; pressureDesign <P>; design { ... } }`.");
+        CondenserZone z;
+        z.name = zd->lookupWord("name");
+        z.to = zd->lookupWord("to");
+        z.utility = zd->lookupWord("utility");
+        z.rules = zd;
+        if (z.to != "saturatedLiquid" && z.to != "outlet")
+            throw std::runtime_error(who + ": " + registryRefusal::message(
+                "zone end (`to`)", z.to, {"saturatedLiquid", "outlet"},
+                "Accepted"));
+        for (const auto& o : zs)
+            if (o.name == z.name)
+                throw std::runtime_error(who + ": two zones are named '"
+                    + z.name + "'.");
+        zs.push_back(std::move(z));
+    }
+    if (zs.back().to != "outlet"
+        || (zs.size() == 2 && zs.front().to != "saturatedLiquid"))
+        throw std::runtime_error(who + ": the zones follow the condensing"
+            " curve in order -- with two, the first ends `to saturatedLiquid;`"
+            " and the last `to outlet;`; one alone ends `to outlet;`.");
+
+    auto qIt = k.find("Q_condenser_kW");
+    if (qIt == k.end())
+        throw std::runtime_error(who + ": the column publishes no"
+            " 'Q_condenser_kW' KPI, so there is no duty to split.");
+    const scalar Q = qIt->second;
+
+    //  the whole curve, as the plain block reads it
+    ShellTubeHX::PhaseChangeProcess whole =
+        columnProcessSide(unitName, "condenser", result, k);
+    scalar Tout = whole.T_out;
+    std::string outletIs = "the distillate's temperature";
+    sVector z = whole.z;
+    std::string zIs = "the distillate's";
+    if (!result.thermoForPost)
+        throw std::runtime_error(who + ": this run carries no thermophysical"
+            " package for its post-processing passes (only choupoSolve"
+            " attaches one).");
+    const std::shared_ptr<const ThermoPackage> pkg = result.thermoForPost();
+    if (!pkg)
+        throw std::runtime_error(who + ": the case's package could not be"
+            " built for post-processing.");
+    const ThermoPackage& tp = *pkg;
+    //  A DECANTER: the overhead vapour is NOT the drawn layer.  The parts
+    //  (C589) hold the condenser's outlet (`condensate`, at the decanter
+    //  temperature) and the overhead vapour's composition: ONE home, read here
+    //  and never re-derived from KPIs.
+    const auto cpIt = result.columnParts.find(unitName);
+    const ColumnPart* condPart = cpIt != result.columnParts.end()
+        ? cpIt->second.byKind("condenser") : nullptr;
+    if (condPart && condPart->variant == "decanter")
+    {
+        const auto& cps = cpIt->second.streams;
+        const auto ov = cps.find("overhead"), co = cps.find("condensate");
+        if (ov == cps.end() || co == cps.end())
+            throw std::runtime_error(who + ": the column's parts publish no"
+                " `overhead` / `condensate` stream, so the decanter's outlet"
+                " temperature and the overhead vapour's composition are unknown.");
+        Tout = co->second.T;
+        outletIs = "the decanter temperature (the parts' `condensate`)";
+        scalar sum = 0.0;
+        for (std::size_t i = 0; i < tp.n() && i < ov->second.z.size(); ++i)
+        {
+            z[i] = ov->second.z[i];
+            sum += z[i];
+        }
+        if (!(sum > 0.0))
+            throw std::runtime_error(who + ": the overhead composition the"
+                " column published sums to zero.");
+        for (auto& zi : z) zi /= sum;
+        zIs = "the column's overhead vapour (the parts' `overhead`)";
+    }
+    whole.T_out = Tout;
+    whole.z = z;
+    const scalar Tdew = whole.T_in, P = whole.P;
+
+    if (zs.size() == 1)
+    {
+        zs[0].Q_kW = Q;
+        zs[0].proc = whole;
+        char b[400];
+        std::snprintf(b, sizeof(b), "ONE zone, the whole duty: T_in the"
+            " column's T_top (%.2f K), T_out %s (%.2f K), composition %s",
+            static_cast<double>(Tdew), outletIs.c_str(),
+            static_cast<double>(Tout), zIs.c_str());
+        zs[0].proc.source = b;
+        return zs;
+    }
+
+    scalar Tbub = 0.0;
+    try { Tbub = bubbleT(tp, z, P, Tdew); }
+    catch (const std::exception& e)
+    {
+        rethrowHardRefusal();
+        throw std::runtime_error(who + ": the overhead's bubble point at "
+            + std::to_string(P) + " Pa could not be found: " + e.what());
+    }
+    std::string bubNote;
+    if (!std::isfinite(Tbub))
+        throw std::runtime_error(who + ": the overhead's bubble point is not"
+            " a number.");
+    if (Tbub > Tdew)
+    {
+        //  the package's one-liquid bubble point above the column's top-tray
+        //  temperature: the overhead condenses at one temperature (an
+        //  azeotrope, or a top tray solved on another liquid model)
+        bubNote = " (the package's bubble point, "
+                + std::to_string(Tbub) + " K, is ABOVE T_top: the zone is"
+                  " taken to condense at T_top)";
+        Tbub = Tdew;
+    }
+    if (!(Tbub > Tout + 0.01))
+        throw std::runtime_error(who + ": the outlet (" + std::to_string(Tout)
+            + " K, " + outletIs + ") is not below the overhead's bubble point ("
+            + std::to_string(Tbub) + " K): there is no subcooling zone to"
+              " design.  Declare ONE zone `to outlet;`, or the plain"
+              " `condenser { utility ...; design { ... } }` block.");
+    const scalar hV  = tp.H_stream_formation(Tdew, P, 1.0, z);   // J/mol
+    const scalar hLb = tp.H_stream_formation(Tbub, P, 0.0, z);
+    const scalar hLo = tp.H_stream_formation(Tout, P, 0.0, z);
+    if (!std::isfinite(hV) || !std::isfinite(hLb) || !std::isfinite(hLo)
+        || !(hV > hLb) || !(hLb > hLo))
+        throw std::runtime_error(who + ": the package's enthalpies along the"
+            " condensing curve are not ordered (vapour at the dew point >"
+            " liquid at the bubble point > liquid at the outlet), so the duty"
+            " cannot be split.");
+    const scalar fSub = (hLb - hLo) / (hV - hLo);
+    scalar M = 0.0;                                             // kg/mol
+    for (std::size_t i = 0; i < tp.n(); ++i) M += z[i] * tp.comp(i).MW() / 1000.0;
+    const scalar Qsub = fSub * Q;                               // kW, signed
+    const scalar mdot = std::abs(Q) * 1000.0 / ((hV - hLo) / M); // kg/s
+    std::string flowNote;
+    auto cIt = k.find("decanterCondensate_kmol_h");
+    if (cIt != k.end())
+    {
+        char fb[160];
+        std::snprintf(fb, sizeof(fb), " (the column's own condensate,"
+            " decanterCondensate_kmol_h, is %.4g kg/s)",
+            static_cast<double>(cIt->second / 3600.0 * 1000.0 * M));
+        flowNote = fb;
+    }
+
+    char b[900];
+    zs[0].Q_kW = Q - Qsub;
+    zs[0].proc = whole;
+    zs[0].proc.T_out = Tbub;
+    std::snprintf(b, sizeof(b), "zone '%s' of %zu: the overhead condenses"
+        " from the column's T_top (%.2f K, its dew point) to its bubble point"
+        " at the column pressure (%.2f K)%s; composition %s; its duty %.6g kW"
+        " is the column's Q_condenser (%.6g kW) less the subcooling zone's",
+        zs[0].name.c_str(), zs.size(), static_cast<double>(Tdew),
+        static_cast<double>(Tbub), bubNote.c_str(), zIs.c_str(),
+        static_cast<double>(zs[0].Q_kW), static_cast<double>(Q));
+    zs[0].proc.source = b;
+
+    zs[1].Q_kW = Qsub;
+    zs[1].proc = whole;
+    zs[1].proc.sensible = true;
+    zs[1].proc.label = "the condensate";
+    zs[1].proc.T_in = Tbub;
+    zs[1].proc.T_out = Tout;
+    zs[1].proc.mdot = mdot;
+    std::snprintf(b, sizeof(b), "zone '%s' of %zu: the condensate is cooled"
+        " from its bubble point (%.2f K) to %s (%.2f K); its duty %.6g kW is"
+        " the fraction %.5f = [h_L(T_bub) - h_L(T_out)] / [h_V(T_dew) -"
+        " h_L(T_out)] of the column's Q_condenser (%.6g kW), on the case's"
+        " package at the overhead's composition; flow |Q| / [h_V(T_dew) -"
+        " h_L(T_out)] = %.4g kg/s%s",
+        zs[1].name.c_str(), zs.size(), static_cast<double>(Tbub),
+        outletIs.c_str(), static_cast<double>(Tout),
+        static_cast<double>(Qsub), static_cast<double>(fSub),
+        static_cast<double>(Q), static_cast<double>(mdot), flowNote.c_str());
+    zs[1].proc.source = b;
+    return zs;
+}
+
 } // namespace
+
+
+//  WHAT EACH ZONE BUYS (C539): one allocation row per zone, on the utility
+//  the zone DECLARES, held to the zone's own terminal temperatures.  A
+//  utility whose temperatures cross the zone's is REFUSED by name -- the row
+//  stays unallocated and says why -- never priced.
+std::vector<UtilityAllocation> ColumnSize::condenserZoneServices(
+    const std::string& unitName, const SimulationResult& result,
+    const DictPtr& designRules)
+{
+    std::vector<UtilityAllocation> rows;
+    if (!designRules || !designRules->found("condenser")) return rows;
+    const DictPtr cond = designRules->subDict("condenser");
+    if (!cond->hasDictList("zones")) return rows;
+    auto kIt = result.kpis.find(unitName);
+    if (kIt == result.kpis.end()) return rows;
+    for (const auto& z : condenserZones(unitName, result, kIt->second, cond))
+    {
+        UtilityAllocation r;
+        r.unit = unitName;
+        r.port = "condenser";
+        r.zone = z.name;
+        r.tier = "cooling";
+        r.duty_kW = z.Q_kW;
+        r.T = z.proc.T_in;
+        const Utility& u = UtilityCatalogue::byName(z.utility);
+        const scalar dT1 = z.proc.T_in - u.T_out, dT2 = z.proc.T_out - u.T_in;
+        char b[400];
+        if (u.tier != "cooling" || !(u.dutyPerKg > 0.0))
+            r.utility = "(refused: " + z.utility + " is not a cooling utility"
+                        " with a dutyPerKg)";
+        else if (dT1 <= 0.0 || dT2 <= 0.0)
+        {
+            std::snprintf(b, sizeof(b), "(refused: %s %.2f -> %.2f K crosses"
+                " zone '%s' %.2f -> %.2f K)", z.utility.c_str(),
+                static_cast<double>(u.T_in), static_cast<double>(u.T_out),
+                z.name.c_str(), static_cast<double>(z.proc.T_in),
+                static_cast<double>(z.proc.T_out));
+            r.utility = b;
+        }
+        else
+        {
+            const scalar Qw = std::abs(z.Q_kW) * 1000.0;
+            r.allocated = true;
+            r.utility = u.name;
+            r.kg_s = Qw / u.dutyPerKg;
+            r.MW = Qw / 1.0e6;
+            r.eur_h = (Qw * 3600.0 / 1.0e9) * u.cost;
+        }
+        rows.push_back(std::move(r));
+    }
+    return rows;
+}
 
 
 std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
@@ -350,12 +681,19 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     //  `ShellTubeHX::sizeFromDuty` -- with the duty this column published and
     //  the U and LMTD the author declared.  Writing A = Q/(U*LMTD) again here
     //  would be a second home for the correlation AND for its five units.
-    struct Exchanger { const char* tag; const char* kpi; const char* block; };
-    const Exchanger exchangers[] =
-    {
-        { "condenser", "Q_condenser_kW", "condenser" },
-        { "reboiler",  "Q_reboiler_kW",  "reboiler"  },
-    };
+    //  WHICH EXCHANGERS A COLUMN HAS, AND WHICH KPI IS EACH ONE'S DUTY, is the
+    //  column's own statement (`ColumnParts`, C589): one home, no table here.
+    const auto cpIt = result.columnParts.find(unitName);
+    if (cpIt == result.columnParts.end())
+        throw std::runtime_error("ColumnSize: unit '" + unitName
+            + "' published no parts (`columnParts`), so it is not known which"
+              " pieces of equipment this column has.");
+    const ColumnParts& colParts = cpIt->second;
+    struct Exchanger { std::string tag; std::string kpi; std::string block; };
+    std::vector<Exchanger> exchangers;
+    for (const auto& pt : colParts.parts)
+        if ((pt.kind == "condenser" || pt.kind == "reboiler") && !pt.dutyKpi.empty())
+            exchangers.push_back({ pt.tag, pt.dutyKpi, pt.kind });
     for (const auto& e : exchangers)
     {
         const scalar* Q = have(e.kpi);
@@ -376,6 +714,43 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
             continue;
         }
         auto sub = designRules->subDict(e.block);
+
+        //  THE CONDENSER IN ZONES (C539): exchangers in series along the
+        //  column's condensing curve, each the same design route on its own
+        //  duty and utility.  See `condenserZones` above.
+        if (sub->hasDictList("zones"))
+        {
+            if (std::string(e.tag) != "condenser")
+            {
+                itemNotBuilt(unitName, e.tag, "`zones ( ... )` is the"
+                    " CONDENSER's grammar (condensation, then subcooling); a"
+                    " reboiler is one pool at one temperature.");
+                continue;
+            }
+            std::vector<CondenserZone> zs;
+            try { zs = condenserZones(unitName, result, k, sub); }
+            catch (const std::exception& ex)
+            {
+                itemNotBuilt(unitName, e.tag, ex.what());
+                continue;
+            }
+            for (const auto& z : zs)
+            {
+                const std::string tag = "condenser-" + z.name;
+                std::cout << "  [condenser zone] column '" << unitName << "' "
+                          << z.proc.source << "\n";
+                try
+                {
+                    items.push_back(ShellTubeHX::designPhaseChange(unitName,
+                        z.Q_kW, z.proc, result, material, z.rules, tag));
+                }
+                catch (const std::exception& ex)
+                {
+                    itemNotBuilt(unitName, tag, ex.what());
+                }
+            }
+            continue;
+        }
 
         //  THE DETAILED DESIGN (C124): the SAME route 4 a flowsheet exchanger
         //  reaches, its process side read off this column and priced by a
@@ -423,8 +798,28 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
         items.push_back(std::move(hx));
     }
 
+    //  ---- THE DECANTER (C574; the vessel itself is backlog C571) -------
+    //  A column whose condenser is a decanter has no reflux drum: the
+    //  condensate settles as two layers.  A settler is sized on the
+    //  dispersed drops' settling velocity and each layer's residence time,
+    //  which this sizer does not carry yet -- said by name, never sized as a
+    //  drum (a single-liquid hold-up volume would be a wrong vessel).
+    if (colParts.byKind("decanter"))
+    {
+        itemNotBuilt(unitName, "decanter vessel",
+            "this column's condenser is a DECANTER (two liquid layers settled"
+            " at its declared temperature), and a liquid-liquid settler is not"
+            " sizeable yet (backlog C571: the dispersed phase's settling"
+            " velocity and each layer's residence time)."
+            + std::string(designRules->found("refluxDrum")
+                ? "  The `refluxDrum {}` block was NOT read: a reflux drum's"
+                  " single-liquid hold-up is not a settler."
+                : "  The condenser above is the cooling duty only."));
+        return items;
+    }
+
     //  ---- THE REFLUX DRUM ----------------------------------------------
-    if (designRules->found("refluxDrum"))
+    if (colParts.byKind("refluxDrum") && designRules->found("refluxDrum"))
     {
         auto sub = designRules->subDict("refluxDrum");
         const std::string missing =

@@ -825,11 +825,59 @@ reboiler
 {
     utility steamLP;  pressureDesign 4.0;
     design { method Kern;  processSide shell;  /* a kettle: the pool outside */
-             utilitySideFilm 8000 W/m2/K;                        // condensing steam
+             utilitySideFilm 8000 W/m2/K;                        // steam INSIDE the tubes: declared (see below)
              boiling { model Rohsenow;  Csf 0.0101;  s 1.7;  citation "..."; }
              fouling { tubeSide 0.0001 m2.K/W;  shellSide 0.0002 m2.K/W; } }
 }
 ```
+
+**A CONDENSING UTILITY'S FILM IS COMPUTED WHEN IT IS OUTSIDE THE TUBES
+(C539).**  With `processSide tube;` (a vertical thermosiphon, a heater with
+the process in the tubes) steam condenses on the tubes' outside and its film
+is Nusselt's, computed at its own film temperature difference from water by
+IF97: do NOT type `utilitySideFilm` there (a typed value is an override, and
+the run announces it).  It stays REQUIRED when the utility condenses INSIDE
+the tubes (a kettle, `processSide shell;`) or boils.
+
+**A CONDENSER THAT MUST DELIVER COLD LIQUID IS DECLARED IN ZONES (C539).**  A
+decanter at 25 degC cannot be served by cooling water alone (it enters at
+25 degC: the temperatures cross), so the standard pair is a condensing
+exchanger on cooling water and a subcooler on chilled water:
+
+```
+condenser
+{
+    zones                       // in order along the condensing curve
+    (
+        { name condense;  to saturatedLiquid;      // dew point -> bubble point
+          utility coolingWater;  pressureDesign 6.0;
+          design { method Kern;  processSide shell;  /* bundle */
+                   tubeSide { model Gnielinski; }
+                   condensation { model NusseltFilm; orientation horizontalTube; }
+                   fouling { tubeSide 0.00018 m2.K/W;  shellSide 0.00009 m2.K/W; } } }
+        { name subcool;   to outlet;               // bubble point -> decanter T
+          utility chilledWater;  pressureDesign 6.0;
+          design { method Kern;  processSide shell;  /* bundle */
+                   tubeSide { model Gnielinski; }
+                   shellSide { model Kern; }       // a LIQUID film: no `condensation {}`
+                   fouling { tubeSide 0.00018 m2.K/W;  shellSide 0.00009 m2.K/W; } } }
+    );
+}
+```
+
+`to` is a closed set: `saturatedLiquid` (the overhead's bubble point) or
+`outlet` (the decanter temperature, else the distillate's); the last zone ends
+`to outlet;`, one zone alone is the plain block, and `utility`/`design`/`U`
+beside `zones` are refused.  NOBODY TYPES A DUTY: the column's `Q_condenser`
+is split by the package's own enthalpies along its condensing curve (top-tray
+dew point -> bubble point -> outlet; for a decanter the overhead composition
+is the column's own), the zones sum to it exactly, and each zone gets its own
+LMTD, U, tube count, sheet (`<unit>/condenser-<name>`) and cost.  The utility
+allocation then carries one row per zone (`"zone": "<name>"`), on the zone's
+utility; a utility whose temperatures cross a zone's is refused by name.
+Without zones a decanter column's condenser is allocated whole to a utility
+supplied BELOW the decanter temperature (the run says which warmer one could
+not reach the outlet).
 
 Nusselt condenses on the outside of horizontal tubes (a tier of N tubes as
 h_1 N^-1/4 at the bundle's deepest tier) or on vertical tubes; condensing
@@ -841,6 +889,64 @@ does not lower it).  The package must declare liquid `viscosity` and
 `thermalConductivity` and, for the reboiler, a `surfaceTension` in its
 `transport {}`, or the item refuses by name.  Worked case:
 `tutorials/steady/distillation/column17_exchanger_design`.
+
+**The reboiler's boiling side without surface data (C565).**  `boiling {}`
+also accepts two reduced-pressure nucleate correlations that need no `Csf`:
+
+```
+boiling { model Mostinski;  pressureFactor Palen;      // or: pressureFactor Mostinski;
+          bundleCorrection Palen;  naturalConvection 250 W/m2/K;   // or: bundleCorrection none;
+          mixtureCorrection Palen;                     // a mixture pool only: Palen | ThomeShakir | none
+          frothAllowance 0.1 m; }                      // optional, default 0
+boiling { model Cooper;  roughness 1.0;                // R_p in micrometres, optional (default 1)
+          bundleCorrection Palen;  naturalConvection 250 W/m2/K;
+          mixtureCorrection ThomeShakir; }
+```
+
+`h_b = h_nb F_c F_b + h_nc` on the pseudo-critical pressure and mean molar
+mass of the pool.  `pressureFactor` (Mostinski), `bundleCorrection` and, for a
+pool of more than one component, `mixtureCorrection` are NOT defaulted;
+`mixtureCorrection Palen;` is refused with Cooper (it is calibrated on
+Mostinski); the boiling range is computed from the package (dew minus bubble
+point) unless `boilingRange <K>;` declares it.  The critical heat flux is
+Zuber's times Palen's bundle factor `phi_b`, and the sheet sizes the kettle's
+shell for vapour disengagement (`vapourLoading` against
+`vapourLoadingAllowable`, `kettleShellID`, `u_vapour_surface`).  The three
+correlations differ by up to a factor of ten in `h_nb`; all are indicative.
+Runnable case: `tutorials/steady/distillation/column32_kettle_reboiler_boiling`.
+
+**A VERTICAL THERMOSIPHON REBOILER (C565 slice 2).**  The same `reboiler {
+design {} }` with `processSide tube;` and `tubePasses 1;` boils the bottoms
+INSIDE vertical tubes:
+
+```
+boiling
+{
+    model           Chen;       // flow boiling: h = h_mic + h_mac
+    thermosiphon
+    {
+        inletLine   { diameter 0.1541 m; equivalentLength 30.48 m; }
+        returnLine  { diameter 0.2545 m; equivalentLength 15.24 m; }
+    }
+}
+```
+
+Both lines are required (inside diameter, equivalent length with fittings);
+nothing is defaulted.  The circulation rate and the exit vapour fraction are
+RESULTS of the loop's pressure balance (`circulationRate`,
+`exitVapourFraction`, seven `dP_` rows that balance); the sheet also prints
+`sensibleFraction`, `X_tt`, `F_Chen`, `S_Chen`, `h_mic`, `h_mac`,
+`L_boiling` against `L_boiling_required`, `G_tube` against `G_mist` and
+`q_flux_outside` against `q_CHF`.  `A_required` is `A |Q| / Q_delivered`
+(sensible plus boiling zone), not `|Q|/(U F LMTD)`; `U` is the boiling
+zone's.  A MIXTURE boiling liquid: add `mixtureCorrection Palen;` to `boiling {}` (optionally `boilingRange <K>;`, else T_dew - T_bubble from the package).  It replaces Forster-Zuber inside Chen by Mostinski's coefficient with Palen's pressure and mixture factors, `h = S h_nb F_m + F h_L`, `F_m = 1/(1 + 0.023 q^0.15 BR^0.75)` (Serth & Lestina 2014 pp. 342-343); the basis states it and the sheet adds `F_P`, `h_nb_Mostinski`, `F_m`, `boilingRange`.  Conservative for the nucleate term only.  Without the key (or with `none`) the run WARNS `the boiling liquid is a MIXTURE ... NOT on the safe side` and the area is optimistic.  `ThomeShakir` is a kettle's pool factor and is refused in the tubes.  The vapour-side pressure drop is not computed, and the sheet `design/<column>/reboiler` lists the column's inlets/outlets, not the reboiler's own streams.  Refused by name: `processSide tube;` with a pool model, `model
+Chen;` on the shell side, a kettle key (`Csf`, `pressureFactor`,
+`bundleCorrection`, ...), `mixtureCorrection` on a one-component liquid, more than one tube pass or shell, a mass flux at or
+above the mist-flow limit, a flux at or above the critical heat flux, an
+all-liquid Reynolds number under 3000.  The package must declare `transport {
+vapour { viscosity { model ...; } } }`.  A one-zone hand method with constant
+properties; indicative.
+Runnable case: `tutorials/steady/distillation/column32b_thermosiphon_reboiler`.
 
 **A DESIGN MARGIN AND A STOCK LIST (C503, 2026-11-25; opt-in).**  Inside the same
 `design {}`: `margin { area 0.10; reason "..."; }` (the duty times 1 + area, the
@@ -1153,7 +1259,8 @@ designRules
         tubeSide  { model Gnielinski; }            // REQUIRED: no default correlation
         shellSide { model Kern; }
         fouling { tubeSide 0.0002 m2.K/W;  shellSide 0.00035 m2.K/W; }   // REQUIRED; 0 = clean, said
-        // utilitySideFilm 2500 W/m2/K;            // REQUIRED for a boiling/condensing utility
+        // utilitySideFilm 2500 W/m2/K;            // REQUIRED for a boiling utility, or one condensing INSIDE the tubes;
+        //                                         // a utility condensing OUTSIDE the tubes is computed (Nusselt)
     }
 }
 ```

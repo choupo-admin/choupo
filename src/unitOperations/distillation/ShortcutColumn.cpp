@@ -29,6 +29,7 @@ License
 #include "ShortcutColumn.H"
 #include "core/ProblemDivergence.H"
 #include "unitOperations/saturation/BubblePoint.H"
+#include "unitOperations/saturation/DewPoint.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 
 #include <cmath>
@@ -333,9 +334,48 @@ int ShortcutColumn::solve(const DictPtr& dict,
     // ---- Streams -------------------------------------------------------
     produced_.clear();
     ProcessStream dist; dist.name = "distillate";
-    dist.F = D; dist.T = Tref; dist.P = P; dist.z = xD; dist.vf = 0.0;
+    //  Products leave at their OWN bubble points (the condenser's liquid and
+    //  the reboiler's liquid), not at the feed's: publishing the feed
+    //  temperature on both made the energy ledger price a column that
+    //  separates at constant T (shortcut01 printed 365.27 K on both).
+    const auto bubD = BubblePoint::compute(thermo, xD, P, Tref);
+    const auto bubB = BubblePoint::compute(thermo, xB, P, Tref);
+    if (!bubD.converged || !bubB.converged)
+        throw std::runtime_error("ShortcutColumn: the DISTILLATE or BOTTOMS"
+            " bubble point did not converge at P = " + std::to_string(P)
+            + " Pa; the product temperatures are not published from the feed's.");
+    dist.F = D; dist.T = bubD.T; dist.P = P; dist.z = xD; dist.vf = 0.0;
+    //  PARTIAL CONDENSER: a distillate carrying a component whose critical
+    //  temperature lies below its own bubble point (H2, CH4 at 35 bar) cannot
+    //  be a total-condenser liquid; the bubble point is not a physical state.
+    //  The distillate then leaves as saturated VAPOUR at its dew point, the
+    //  vapour product of a partial condenser.  Announced, never silent.
+    bool partialCondenser = false;
+    std::string supercritical;
+    for (std::size_t i = 0; i < xD.size(); ++i)
+        if (xD[i] > 1.0e-9 && thermo.comp(i).Tc() > 0.0
+            && thermo.comp(i).Tc() < bubD.T)
+        {
+            partialCondenser = true;
+            supercritical += (supercritical.empty() ? "" : ", ")
+                           + thermo.comp(i).name();
+        }
+    if (partialCondenser)
+    {
+        const auto dewD = DewPoint::compute(thermo, xD, P, bubD.T);
+        if (!dewD.converged)
+            throw std::runtime_error("ShortcutColumn: the distillate carries "
+                + supercritical + " (above its critical temperature at the"
+                " bubble point) and its dew point did not converge at P = "
+                + std::to_string(P) + " Pa; no product temperature is invented.");
+        dist.T = dewD.T; dist.vf = 1.0;
+        std::cout << "  [ShortcutColumn] distillate carries " << supercritical
+                  << ": no total-condenser liquid exists at " << P
+                  << " Pa; PARTIAL CONDENSER, the distillate leaves as saturated"
+                     " vapour at its dew point T = " << dewD.T << " K.\n";
+    }
     ProcessStream bot;  bot.name = "bottoms";
-    bot.F = B;  bot.T = Tref; bot.P = P; bot.z = xB; bot.vf = 0.0;
+    bot.F = B;  bot.T = bubB.T; bot.P = P; bot.z = xB; bot.vf = 0.0;
     produced_.push_back(dist);
     produced_.push_back(bot);
 
@@ -347,11 +387,34 @@ int ShortcutColumn::solve(const DictPtr& dict,
     kpis_["R"]            = R;
     if (feedStageAvailable) kpis_["feed_stage"] = feedStage;
     kpis_["alpha_LK_HK"]  = aLK;
+    kpis_["T_alpha_K"]    = Tref;   // the temperature (feed bubble point) at which alpha, N_min, R_min are evaluated
     kpis_["theta"]        = theta;
     kpis_["D"]            = D;
     kpis_["B"]            = B;
     kpis_["x_D_LK"]       = xD[iLK];
     kpis_["x_B_HK"]       = xB[iHK];
+
+    //  DUTIES, so the first law closes now that the products leave at their
+    //  own bubble points.  Condenser: total condensation of V = (R+1) D at
+    //  the distillate's bubble point (latent heat of the distillate).
+    //  Reboiler: the remainder of the column's enthalpy balance (the same
+    //  contract as the CMO columns: the reboiler duty is a remainder).
+    {
+        const scalar Td = dist.T;
+        const scalar lambdaD = thermo.H_stream_formation(Td, P, 1.0, xD)
+                             - thermo.H_stream_formation(Td, P, 0.0, xD);
+        //  Partial condenser: the reflux R D is liquid at the dew point and the
+        //  distillate is the vapour there: Q = R D (H_liq - H_vap).
+        const scalar Q_cond = partialCondenser
+            ? R * D * (thermo.H_stream_formation(Td, P, 0.0, xD)
+                     - thermo.H_stream_formation(Td, P, 1.0, xD))
+            : -(R + 1.0) * D * lambdaD;                           // kW (kmol/s x J/mol)
+        const scalar dH = D * thermo.H_stream_formation(dist.T, P, dist.vf, xD)
+                        + B * thermo.H_stream_formation(bot.T, P, 0.0, xB)
+                        - F * thermo.H_stream_formation(Tf, P, vf, z);
+        kpis_["Q_condenser_kW"] = Q_cond;
+        kpis_["Q_reboiler_kW"]  = dH - Q_cond;
+    }
 
     // ---- Report --------------------------------------------------------
     if (verbosity >= 2)

@@ -55,6 +55,8 @@ describe("C329 column selectables -> theory sections", () => {
     ["operation.packing.model", "RochaBravoFair", "sec:packing-rbf"],
     ["operation.packing.model", "Delft", "sec:packing-delft"],
     ["operation.packing.model", "BilletSchultes", "sec:billetSchultes"],
+    ["operation.seed", "thermodynamic", "sec:column-thermo-seed"],
+    ["operation.seed", "default", "sec:column-practice-converge"],   // C546: the User Guide's practice chapter
   ];
   for (const [path, token, want] of cases) {
     it(`${path} ${token} -> ${want}`, () => {
@@ -62,6 +64,11 @@ describe("C329 column selectables -> theory sections", () => {
       expect(dest(unitSlotTheoryLink("column", path, token))).toBe(want);
     });
   }
+
+  it("seed default opens the USER guide, seed thermodynamic the theory (C546)", () => {
+    expect(unitSlotTheoryLink("distillationColumn", "operation.seed", "default")).toContain("g=userGuide");
+    expect(unitSlotTheoryLink("distillationColumn", "operation.seed", "thermodynamic")).toContain("g=theoryGuide");
+  });
 
   it("a word with no section of its own falls back to the unit's chapter", () => {
     expect(dest(unitSlotTheoryLink("distillationColumn", "model", "WangHenke"))).toBe("ch:distillation");

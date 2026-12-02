@@ -66,12 +66,12 @@ const html = (page: number): string => renderToStaticMarkup(createElement(Mantin
 //  there (bin/curate/repoint_lesson_citations.py keeps these current when the
 //  engine file moves; the test below reads every one back).
 const CLAIMS: { [key: string]: string } = {
-  "src/thermo/activityCoefficient/NRTL.cpp:114": "tau_ij = a_ij + b_ij / T",
+  "src/thermo/activityCoefficient/NRTL.cpp:115": "tau_ij = a_ij + b_ij / T",
   "src/propertyOps/EvidencePartition.cpp:386": "the ONE independence",
   "src/propertyOps/EvidencePartition.cpp:428": "Canonical, order-independent fingerprint",
   "src/propertyOps/EvidencePartition.cpp:466": "agreement with measured data",
   "src/propertyOps/EvidencePartition.cpp:590": "ANNOUNCED, never adjudicated",
-  "src/propertyOps/FitParameters.cpp:1545": "std::fabs(rV[k]) / tVal[k]",
+  "src/propertyOps/FitParameters.cpp:1552": "std::fabs(rV[k]) / tVal[k]",
 };
 
 describe("sentence-to-decision: every claim about Choupo has a line", () => {

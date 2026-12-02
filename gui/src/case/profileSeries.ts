@@ -88,7 +88,9 @@ const RULES: Rule[] = [
     match: (k) => k === "T" || k === "T_K" || k === "T_hot" || k === "T_cold",
     label: (k) => SIDE_LABEL[k] ?? k },
   { id: "liquid", title: "Liquid mole fraction x (-)", chip: "Liquid x", weight: 1.3,
-    match: (k) => k.startsWith("x_"), label: strip("x_") },
+    match: (k) => k.startsWith("x_") || k.startsWith("xI_") || k.startsWith("xII_"),
+    label: (k) => (k.startsWith("xII_") ? `${k.slice(4)} (L2)`
+                   : k.startsWith("xI_") ? `${k.slice(3)} (L1)` : k.slice(2)) },
   { id: "vapour", title: "Vapour mole fraction y (-)", chip: "Vapour y", weight: 1.0,
     match: (k) => k.startsWith("y_"), label: strip("y_") },
   { id: "massFraction", title: "Mass fraction (-)", chip: "Mass fraction", weight: 1.0,
@@ -155,7 +157,8 @@ export function initiallyDrawn(
   group: ProfileGroup, columns: { [name: string]: number[] },
 ): Set<string> {
   if (group.id !== "liquid") return new Set(group.keys);
-  const big = group.keys.filter(
+  //  xI_ (liquid 1 of a two-liquid stage) opens off: x_ is the overall liquid.
+  const big = group.keys.filter((k) => !k.startsWith("xI_")).filter(
     (k) => Math.max(...(columns[k] ?? [0]).map((v) => (Number.isFinite(v) ? v : 0))) > LIQUID_SHARE_MIN,
   );
   //  A column whose every component is small must still draw something.
@@ -190,4 +193,35 @@ export function profileXAxisTitle(key: string, values: ReadonlyArray<number>): s
   const m = /^(.*)_micron$/.exec(key);
   if (m) return `${m[1]!.replace(/_/g, " ")} (\u00b5m)`;
   return key;
+}
+
+/** The decanter's own point of a column profile (stage 0), from the numbers the
+ *  column PUBLISHED in its KPIs (`decanterT_K`, `decanterXorg_<c>`,
+ *  `decanterXaq_<c>`, `decanterY1_<c>`).  Nothing is computed: a unit that
+ *  published no decanter returns the profile unchanged; a series the decanter
+ *  has no value for is NaN (a gap), never a made-up number. */
+export const DECANTER_STAGE = 0;
+export function withDecanterStage<P extends { xAxis: string; columns: { [k: string]: number[] };
+                                              markers?: Array<{ x: number; label: string }> }>(
+  profile: P, kpis: { [k: string]: number } | undefined,
+): P {
+  if (!kpis || !Number.isFinite(kpis["decanterT_K"])) return profile;
+  const stage = profile.columns[profile.xAxis];
+  if (!stage || stage.length === 0 || stage[0] === DECANTER_STAGE) return profile;
+  const comps = Object.keys(kpis).filter((k) => k.startsWith("decanterXorg_")).map((k) => k.slice(13));
+  const own: { [k: string]: number } = { T: kpis["decanterT_K"]! };
+  for (const c of comps) {
+    own[`x_${c}`] = kpis[`decanterXorg_${c}`]!;     // liquid 1: the organic layer
+    own[`xI_${c}`] = kpis[`decanterXorg_${c}`]!;
+    own[`xII_${c}`] = kpis[`decanterXaq_${c}`]!;    // liquid 2: the aqueous layer
+    if (kpis[`decanterY1_${c}`] !== undefined) own[`y_${c}`] = kpis[`decanterY1_${c}`]!;
+  }
+  const columns: { [k: string]: number[] } = {};
+  for (const [k, v] of Object.entries(profile.columns))
+    columns[k] = [k === profile.xAxis ? DECANTER_STAGE : (own[k] ?? NaN), ...v];
+  //  the two-liquid columns exist only where a tray split: add them for the decanter
+  for (const c of comps) for (const k of [`xI_${c}`, `xII_${c}`])
+    if (!columns[k]) columns[k] = [own[k]!, ...stage.map(() => NaN)];
+  return { ...profile, columns,
+           markers: [{ x: DECANTER_STAGE, label: "decanter" }, ...(profile.markers ?? [])] };
 }

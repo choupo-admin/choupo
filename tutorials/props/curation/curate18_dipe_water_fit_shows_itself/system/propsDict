@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  curate18_dipe_water_fit_shows_itself -- A FIT THAT SHOWS ITSELF (C581).
+
+  WHAT THIS IS.  The diisopropyl ether + water NRTL pair fitted to its
+  measured mutual solubility (Hwang, Park & Choi 2008, Fluid Phase Equilib.
+  269, 1-5, doi:10.1016/j.fluid.2008.04.010); the ternary tie lines of the same
+  article (isopropanol the third component; four of the eight, the others
+  being held back) and the isopropanol + water bubble line (Zhang et al. 2016,
+  Fluid Phase Equilib., doi:10.1016/j.fluid.2015.11.034) are JUDGED, never
+  fitted (judgeOnly).  Each file under constant/experiments/ names its source,
+  DOI and uncertainty.
+
+  WHAT IT PINS (C581).
+    * START SCAN: fitA starts from b_ij = b_ji = 0 (ideal mixing: one liquid at
+      every tie line); the run announces START SCAN and takes the grid point
+      that splits the liquids.
+    * ACCEPTANCE: fitA's band is tight (maxLLE 0.005, maxLnD 0.15) and its
+      verdict is notValidated; fitB starts from 1000/1000 with a wide band
+      (maxLLE 0.08, maxLnD 1.5) and its verdict is validated.  The bands are
+      this case's own, origin said in each: a verdict is what a band says.
+    * output { proposal auto }: the freed pair and the verdict are written to
+      constant/parameters/NRTL/<operation>.fit-proposal.dat; the reader decides.
+    * a judged bubble block beside a judged tieLine block, neither moving the
+      fit.
+  The fit's own tables and default views appear with no declaration.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fitA;
+        type        fitParameters;
+        parameters
+        (
+            { path equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-water.b_ij; initial 0; min -3000; max 3000; }
+            { path equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-water.b_ji; initial 0; min -3000; max 3000; }
+        );
+        objective { method leastSquares; }
+        acceptance { maxLLE 0.005; maxLnD 0.15; origin "this case: a tight band, so the verdict shows the notValidated branch"; }
+        residual { kind composite; blocks
+        (
+                { kind LLE; pair ( diisopropylEther water ); dataset "constant/experiments/diisopropylEther-water-binodal-hwang2008.dat"; scale absolute; liquidLiquid { sigma 0.002; origin "record"; } }
+                { kind tieLine; judgeOnly true; dataset "constant/experiments/DIPE-water-IPA-tielines-hwang2008-judge.dat"; tieLine { components ( diisopropylEther water isopropanol ); distributed isopropanol; sigmaX 0.003; sigmaLnD 0.10; sigmaStability 0.001; origin "o"; } }
+                { kind T_bubble; judgeOnly true; pair ( isopropanol water ); dataset "constant/experiments/isopropanol-water-bubble-j.fluid.2015.11.034.dat"; sigma 0.2; origin "o"; }
+        ); }
+        options { maxIter 120; tolerance 1.0e-8; fdStep 1.0e-5; lambda0 1.0e-3; }
+        output  { proposal auto; }
+    }
+    {
+        name        fitB;
+        type        fitParameters;
+        parameters
+        (
+            { path equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-water.b_ij; initial 1000; min -3000; max 3000; }
+            { path equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-water.b_ji; initial 1000; min -3000; max 3000; }
+        );
+        objective { method leastSquares; }
+        acceptance { maxLLE 0.08; maxLnD 1.5; origin "this case: a wide band, so the verdict shows the validated branch"; }
+        residual { kind composite; blocks
+        (
+                { kind LLE; pair ( diisopropylEther water ); dataset "constant/experiments/diisopropylEther-water-binodal-hwang2008.dat"; scale absolute; liquidLiquid { sigma 0.002; origin "record"; } }
+                { kind tieLine; judgeOnly true; dataset "constant/experiments/DIPE-water-IPA-tielines-hwang2008-judge.dat"; tieLine { components ( diisopropylEther water isopropanol ); distributed isopropanol; sigmaX 0.003; sigmaLnD 0.10; sigmaStability 0.001; origin "o"; } }
+                { kind T_bubble; judgeOnly true; pair ( isopropanol water ); dataset "constant/experiments/isopropanol-water-bubble-j.fluid.2015.11.034.dat"; sigma 0.2; origin "o"; }
+        ); }
+        options { maxIter 120; tolerance 1.0e-8; fdStep 1.0e-5; lambda0 1.0e-3; }
+        output  { proposal auto; }
+    }
+);

@@ -440,7 +440,19 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
         //  shorter list.  (Scoped to this adapter: `formulation gammaPhi`
         //  reads the whole list through aq.solidPhases and is unaffected --
         //  the four two-solid scaling tutorials all take that path.)
-        if (salts.size() > 1)
+        //  C570 S6b: THE ONE EXCEPTION, declared.  A crystalliser run with
+        //  `operation { saturation speciated; }` saturates one product salt
+        //  against all the ions through the package's speciator (HMW) and
+        //  checks every other admitted solid, so its case must admit several
+        //  phases.  The order of the list still decides nothing: the case
+        //  names the adapter's phase (`singleSaltPhase <phase>;`, same
+        //  dictionary), and the single-salt saturation of such a package is
+        //  refused in crystSaturation -- only the speciated route may read
+        //  it.  `Pitzer` only: the speciator of an eNRTL (or Olsson) package
+        //  cannot serve the route (ThermoPackage::speciator()).
+        const bool namedAdapterPhase = salts.size() > 1 && !isENRTL
+            && !isOlsson && !chem->singleSaltPhase.empty();
+        if (salts.size() > 1 && !namedAdapterPhase)
         {
             std::string all;
             for (const auto& s : salts) all += (all.empty() ? "" : ", ") + s;
@@ -450,9 +462,12 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                 " exactly ONE.  Honouring the first and ignoring the rest"
                 " would let the ORDER of the list decide the answer -- so it"
                 " refuses.  Remedy: declare one solid phase here, or move to"
-                " the multi-salt op (eNRTL) which represents them together.");
+                " the multi-salt op (eNRTL) which represents them together."
+                "  (A `Pitzer` package feeding a crystalliser with `saturation"
+                " speciated;` names the adapter's phase instead:"
+                " `singleSaltPhase <phase>;` beside the list.)");
         }
-        phaseName = salts.front();
+        phaseName = namedAdapterPhase ? chem->singleSaltPhase : salts.front();
     }
 
     // (b1) THE ACTIVE SALT IS DECLARED, NEVER POSITIONAL (2026-09-27).
@@ -2232,12 +2247,15 @@ bool ThermoPackageBuilder::v2NativeFormulation(const DictPtr& v2)
         if (v2->found("phases")) return false;
         return eq->subDict("liquid")->found("activityModel");
     }
-    // diluteSolution carries the transport wiring (C48, 2026-10-07) but no
-    // pureFluids; the other formulations carry neither yet -- a system
-    // declaring them lands on the dispatch's named refusal.
+    // diluteSolution carries the transport wiring (C48, 2026-10-07) and
+    // gammaGamma since C574 (each named liquid priced at its own
+    // composition by the caller, through liquidProperty::evaluate); neither
+    // carries pureFluids, and the other formulations carry neither yet -- a
+    // system declaring them lands on the dispatch's named refusal.
     if (v2->found("pureFluids"))
         return false;
-    if (v2->found("transport") && form != "diluteSolution")
+    if (v2->found("transport") && form != "diluteSolution"
+        && form != "gammaGamma")
         return false;
     if (form == "phiPhi") return true;
     if (form == "gammaGamma") return true;   // both pair forms wired natively
@@ -2398,16 +2416,21 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
         // An unknown key here would be a silently-dropped declaration
         // -- refuse.
         for (const auto& k : am->keys())
-            if (k != "model" && k != "source" && k != "binaryParameters")
+            if (k != "model" && k != "source" && k != "binaryParameters"
+                && k != "ternaryTerms")
                 throw std::runtime_error("thermophysicalPropertySystem:"
                     " activityModel key '" + k + "' is not part of the"
-                    " grammar (have: model / source / binaryParameters"
+                    " grammar (have: model / source / binaryParameters / ternaryTerms"
                     + std::string(k == "pairs"
                         ? "; pairs are declared as binaryParameters"
                           " { <i>-<j> {...} }"
                         : "") + ").");
         if (am->found("source"))
             activityDict->insert("source", am->entryValue("source"));
+        //  The extended NRTL's case-carried ternary terms (Delta g_ijk), passed
+        //  verbatim to the model, which alone reads them.
+        if (am->found("ternaryTerms"))
+            activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
         if (am->found("binaryParameters"))
         {
             const fs::path repoRoot =
@@ -2608,6 +2631,8 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
     {
         auto activityDict = std::make_shared<Dictionary>("activity");
         activityDict->insert("model", am->lookupWord("model"));
+        if (am->found("ternaryTerms"))
+            activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
         if (!am->found("binaryParameters")) return activityDict;
         auto bp = am->subDict("binaryParameters");
         std::vector<DictPtr> pairDicts;
@@ -2754,9 +2779,15 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                 std::cout << "[v2 native] equilibrium gammaGamma, UNIFORM "
                              "phases list: " << phaseNames
                           << " -- ONE Gibbs surface per phase (C3 grammar).\n";
+            //  Transport rides the same mapping as gammaPhi's (C574).
+            DictPtr transportDictU = v2TransportDict(v2);
+            if (transportDictU && thermoAnnounce())
+                std::cout << "[v2 native] gammaGamma: per-property transport"
+                             " (T13); each liquid phase is priced at its own"
+                             " composition.\n";
             ThermoPackage out;
             out.assembleNamedPhases(v2->lookupWordList("components"),
-                                    phaseConfigs, db);
+                                    phaseConfigs, db, transportDictU);
             return out;
         }
         for (const auto& ph : eq->lookupDictList("liquidPhases"))
@@ -2805,9 +2836,16 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                       << " -- ONE Gibbs surface per phase, split by direct"
                          " minimisation.  Assembled NATIVELY from the v2"
                          " grammar (no translated intermediate).\n";
+        //  Transport rides the same mapping as gammaPhi's (C574); absent,
+        //  the call is the one this branch always made.
+        DictPtr transportDict = v2TransportDict(v2);
+        if (transportDict && thermoAnnounce())
+            std::cout << "[v2 native] gammaGamma: per-property transport"
+                         " (T13); each liquid phase is priced at its own"
+                         " composition.\n";
         ThermoPackage out;
         out.assembleNamedPhases(v2->lookupWordList("components"),
-                                phaseConfigs, db);
+                                phaseConfigs, db, transportDict);
         return out;
     }
 

@@ -35,8 +35,9 @@
     * `src/unitOperations/rotating/Pump.cpp` -- the machine side.  It is an
       INCOMPRESSIBLE closed form, dP = eta W_shaft / Q, with eta a declared
       CONSTANT.  There is no speed, no impeller diameter, no efficiency
-      curve, no suction geometry, and a repository-wide search for NPSH or
-      cavitation returns nothing at all.
+      curve and no suction geometry on the typed-efficiency path this page
+      draws; its opt-in `selection` / `curve` path (C441, Pump.cpp, the selection block)
+      does compute NPSH available and NPSH3, which this page does not use.
 
   So steps 4 and 5 -- throttling versus speed, and NPSH -- are written as
   what the diagram does NOT decide, with the classical relations stated and
@@ -299,9 +300,9 @@ export const PUMP_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{NPSH}_a",
         means: "Net positive suction head available — how much "
         + "head the liquid arrives with above its own vapour pressure, "
-        + "falling as flow rises.  Not computed by this engine: no unit "
-        + "publishes an NPSH of either kind and the pump carries no suction "
-        + "geometry.", unit: "m" },
+        + "falling as flow rises.  Not computed on this page: the typed-efficiency pump "
+        + "it draws publishes no NPSH and carries no suction geometry (the "
+        + "pump unit's opt-in selection, Pump.cpp, the selection block, does compute it).", unit: "m" },
       { sym: "\\mathrm{NPSH}_r",
         means: "Net positive suction head required — the "
         + "pump's own property, measured by its maker, rising with flow over "
@@ -344,7 +345,7 @@ export const PUMP_STEPS: readonly LessonStep[] = [
         + "way to cavitate a pump that is otherwise sized correctly.",
         unit: "m" },
     ],
-    note: "Choupo computes none of this, and the page will not pretend "
+    note: "This page computes none of this, and will not pretend "
       + "otherwise: this diagram's pump (typed efficiency) publishes no NPSH -- the pump unit's opt-in `selection` or `curve`, C441, does -- "
       + "the pump model carries no suction geometry, and it never checks its "
       + "inlet against the liquid's vapour pressure.  The lines above are a "
@@ -369,7 +370,7 @@ export const PUMP_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "no-npsh",
-    title: "No NPSH, no cavitation check, anywhere in the engine.",
+    title: "No NPSH and no cavitation check on this diagram's pump.",
     body: "Neither NPSH available nor NPSH required is computed or "
       + "published by this diagram's pump (the pump unit's opt-in selection, C441, does). The pump model has no suction geometry and "
       + "never compares its inlet pressure with the liquid's vapour "

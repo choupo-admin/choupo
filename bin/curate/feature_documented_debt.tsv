@@ -19,11 +19,9 @@ HeatTransferCorrelation	DittusBoelter	guide
 IsothermModel	langmuir	guide+catalogue
 ODEIntegrator	EulerSI	guide+catalogue
 PhaseChangeHTC	NusseltFilm	guide
-PhaseChangeHTC	Rohsenow	guide
 PhaseChangeHTC	ZuberCHF	guide+catalogue
 Report	energyStreams	catalogue
 Report	profiles	catalogue
 Signal	prbs	catalogue
 SizeDistribution	tabular	guide+catalogue
 TransportModel	constantRejection	guide
-UnitOperation	tsaTwinBed	guide

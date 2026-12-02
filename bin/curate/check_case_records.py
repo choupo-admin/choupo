@@ -53,6 +53,30 @@ SUBS = ("components", "species", "chemistry", "parameters", "assets",
 _canon = {}
 
 
+_tracked = None
+
+
+def tracked(f):
+    """True when `f` is a record the case SHIPS: tracked in git's index.  A run
+    writes `record "constant/<sub>/X.dat"` products and a tool may leave files
+    under constant/ while this gate reads the tree, so a half-written product
+    would be judged as if it were a shipped record (the real defect: the gate
+    read the working tree, not the committed inputs).  A path outside ROOT (a
+    selftest fixture) or a tree with no git index is judged as it stands."""
+    global _tracked
+    if _tracked is None:
+        r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
+                           capture_output=True)
+        _tracked = set(r.stdout.decode(errors="replace").split("\0")) \
+            if r.returncode == 0 else set()
+        _tracked.discard("")
+    try:
+        rel = Path(f).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return True
+    return not _tracked or rel in _tracked
+
+
 def canon(p):
     k = str(p)
     if k not in _canon:
@@ -91,6 +115,8 @@ def judge(case, root=ROOT):
         if not base.is_dir():
             continue
         for f in sorted(base.rglob("*.dat")):
+            if not tracked(f):
+                continue                          # a run's product, not a shipped record
             rel = str(f.relative_to(case / "constant"))
             cat = std / rel
             if not cat.is_file():

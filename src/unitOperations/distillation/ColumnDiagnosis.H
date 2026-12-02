@@ -50,6 +50,8 @@ Description
           by inverse iteration) and the weakest equation and unknown are
           NAMED, with the physics that usually produces them (a component
           absent from a stage, a stage whose flow vanishes);
+      (A2) a NEAR-SINGULAR specification, named as a suspect beside the verdict: D (or B) within 5 % of one component's
+          feed, named with the way out (a rate a few percent away, or a purity spec);
       (D) an IMPLEMENTATION fault -- the residual or its Jacobian is not
           finite at the best iterate, or an equation involves no unknown /
           an unknown appears in no equation.
@@ -108,6 +110,8 @@ struct Facts
     double distillate = 0.0;            // D (the seed's, or the declared one)
     double reflux = 0.0;                // R = L/D
     bool   rateIsUnknown = false;       // D is solved for (boil-up spec)
+    bool   refluxDeclared = true;       // R is a declared spec (false: R is a result, its value is not the user's)
+    bool   decanterCondenser = false;   // the condenser is a decanter (the draw is one layer, not the column's purity)
     std::vector<double> feedComponent;  // total feed of each component (kmol/s)
     //- The Newton's own account (NDResult), copied so this file does not
     //  include NewtonND.H.

@@ -160,8 +160,17 @@ def main():
             #  absent component, undeclared hot air resolves as the vapour it
             #  is -- arm (f0) below holds that -- and the refusal is probed
             #  with air DECLARED liquid, a reading the dryer must refuse.
+            #  C559 S2 (2026-11-30): air at 420 K declared `phase liquid;` is
+            #  now refused BEFORE any unit runs (its package says entirely
+            #  vapour: the declaration is the other single phase), so that
+            #  probe no longer reached the dryer.  The dryer's own refusal is
+            #  probed where a declared liquid is still ADMITTED: the same air
+            #  at 280 K, where its 2 % of water is above saturation, the
+            #  package's equilibrium is two-phase and the declaration is kept
+            #  as a metastable reading (announced).  The dryer must refuse it.
             ("air declared liquid", "0/hotAir",
-             air0.replace("phase           gas;\n", "phase           liquid;\n"),
+             air0.replace("phase           gas;\n", "phase           liquid;\n")
+                 .replace("T               420 K;", "T               280 K;"),
              "declare `phase gas;`"),
             ("unknown flow word", "system/flowsheetDict",
              fs0.replace("flow              cocurrent;", "flow              parallel;"),

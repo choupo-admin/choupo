@@ -48,11 +48,10 @@ License
   ZERO PHYSICS IN TYPESCRIPT: nothing is computed on this page.
 \*---------------------------------------------------------------------------*/
 
-import { Alert, Box, Code, Stack, Text, Title } from "@mantine/core";
+import { Alert, Box, Code, Text, Title } from "@mantine/core";
 import type { QuizQuestion } from "./lessonQuiz.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
-import { LessonReferences } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -101,7 +100,7 @@ export const LC_STEPS = [
     assumes: "The energy of a neighbourhood is the sum of independent "
       + "pairwise contributions, and the Boltzmann factor uses the same T "
       + "for all pairs.",
-    cites: "Wilson.cpp:271 · NRTL.cpp:386 · UNIQUAC.cpp:257 — each of the "
+    cites: "Wilson.cpp:271 · NRTL.cpp:405 · UNIQUAC.cpp:257 — each of the "
       + "three exponentials below is this factor, differently dressed",
   },
   {
@@ -178,31 +177,15 @@ export const LC_STEPS = [
   },
 ] as const;
 
-export function LocalCompositionTool(): JSX.Element {
-  return (
-    //  THE SCROLL CONTAINER, and it is not decoration.  A tool renders
-    //  into a FLEX parent, so without `flex: 1` + `minHeight: 0` +
-    //  `overflowY: auto` the content overflows and everything below the
-    //  fold is unreachable -- the page looks finished and is unusable.
-    //  `minHeight: 0` is the load-bearing half: a flex child refuses to
-    //  shrink below its content without it, so the inner scroll never
-    //  engages.  Reported by the owner on the COSMO-SAC page, 2026-08-31.
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap={14}>
-      <Box>
-        <Title order={3}>Local composition, derived</Title>
-        <Text size="sm" mt={4}>
-          Wilson, NRTL and UNIQUAC are not three ideas.  They are{" "}
-          <strong>one</strong> idea — that a molecule's neighbourhood is not
-          the bulk composition — carried three distances, and each one exists
-          because of something the previous one could not do.  Derived here in
-          that order, with every equation cited to the line of the engine that
-          runs it.
-        </Text>
-      </Box>
+/** The size-only Wilson pair of the "no parameters" card, worked from step 3's equation:
+ *  equimolar binary, V2 = 2 V1, A_ij = 0 so that Lambda_12 = V2/V1 and Lambda_21 = V1/V2. */
+const WILSON_SIZE_ONLY = (() => {
+  const x1 = 0.5, x2 = 0.5, L12 = 2, L21 = 0.5;
+  return { lnGamma1: 1 - Math.log(x1 + L12 * x2) - (x1 / (x1 + L12 * x2) + L21 * x2 / (L21 * x1 + x2)) };
+})();
 
-      {LC_STEPS.map((s) => (
-        <Box key={s.n}>
+const stepNode = (s: (typeof LC_STEPS)[number]): JSX.Element => (
+    <Box key={s.n} data-step={s.n}>
           <Title order={5}>{s.n} · {s.title}</Title>
           <Text size="sm" mt={4}>{s.body}</Text>
           {"eq" in s && s.eq && (
@@ -221,8 +204,21 @@ export function LocalCompositionTool(): JSX.Element {
             <Code style={{ fontSize: 11 }}>{s.cites}</Code>
           </Text>
         </Box>
-      ))}
+);
 
+export function LocalCompositionTool(): JSX.Element {
+  const lead = (
+    <>
+      The question: Wilson, NRTL and UNIQUAC all price a liquid pair from fitted numbers, so why
+      three models, and what does each one add? The one idea: a molecule&apos;s neighbourhood is
+      not the bulk composition, and each model carries that one idea a further distance. The first
+      number: with no energy at all, only a size ratio V2 = 2 V1 in an equimolar binary, Wilson
+      already gives ln γ1 = {WILSON_SIZE_ONLY.lnGamma1.toFixed(4)} (γ1 ≈{" "}
+      {Math.exp(WILSON_SIZE_ONLY.lnGamma1).toFixed(3)}), not zero.
+    </>
+  );
+
+  const alertNode = (
       <Alert variant="light" color="orange"
         title="What happens when a pair has no parameters — and why no textbook tells you">
         <OriginMark of="page" note="the two γ values are worked out by hand here from Wilson's equation" />
@@ -269,7 +265,9 @@ export function LocalCompositionTool(): JSX.Element {
           thermo/ApproximationAuthorisation</Code>
         </Text>
       </Alert>
+  );
 
+  const tailNode = (
       <Box>
         <Title order={5}>Which one, and the honest answer</Title>
         <Text size="sm" mt={4}>
@@ -285,14 +283,24 @@ export function LocalCompositionTool(): JSX.Element {
           each of which buys reach at a price shown on the comparison page.
         </Text>
       </Box>
-
-      <LessonQuiz title="Check your understanding" questions={LC_QUIZ}
-        lesson={LC_STEPS} />
-
-      <LessonReferences tool="local-composition" />
-    </Stack>
-    </Box>
   );
+
+  const doc: LessonDoc = {
+    title: "Local composition, derived",
+    lead,
+    question: "Wilson, NRTL and UNIQUAC are not three ideas.  They are one idea — that a "
+      + "molecule's neighbourhood is not the bulk composition — carried three distances, "
+      + "and each one exists because of something the previous one could not do.  Derived "
+      + "here in that order, with every equation cited to the line of the engine that runs it.",
+    steps: LC_STEPS, quiz: LC_QUIZ, limits: [],
+    sections: {
+      question: LC_STEPS.slice(0, 2).map((s) => ({ kind: "bench" as const, node: stepNode(s) })),
+      try: [],
+      see: LC_STEPS.slice(2).map((s) => ({ kind: "bench" as const, node: stepNode(s) })),
+      why: [{ kind: "bench", node: alertNode }, { kind: "bench", node: tailNode }],
+    },
+  };
+  return <LessonDocument tool="local-composition" doc={doc} />;
 }
 
 /** The questions at the foot of the page (DEV.md 4c C158): drafts for

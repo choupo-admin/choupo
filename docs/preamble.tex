@@ -47,12 +47,15 @@
 \usepackage{listings}
 \usepackage{xcolor}
 
-% Sober palette --- almost monochrome, one accent reserved for links
-\definecolor{rulegray}{HTML}{888888}
-\definecolor{lightgray}{HTML}{f4f4f4}
-\definecolor{mediumgray}{HTML}{cccccc}
-\definecolor{darkgray}{HTML}{555555}
-\definecolor{accent}{HTML}{1c3a5a}
+% Sober palette: ONE fixed palette (Original Choupo, light) generated from
+% gui/src/theme/tokens.json by bin/curate/gen_theme.py (C579); the guide's
+% historic names are kept and defined from it.
+\input{colors.generated.tex}
+\colorlet{rulegray}{themeBorder}
+\colorlet{lightgray}{themePanel}
+\colorlet{mediumgray}{themeBorder}
+\colorlet{darkgray}{themeTextDim}
+\colorlet{accent}{themeAccent}
 
 \lstdefinelanguage{dict}{
   morecomment=[l]{//},

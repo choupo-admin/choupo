@@ -5,7 +5,7 @@
   "catalogue": {
     "components": 656,
     "aqueousSpecies": 250,
-    "nrtlPairs": 793,
+    "nrtlPairs": 794,
     "wilsonPairs": 790,
     "uniquacPairs": 374,
     "henryPairs": 486,
@@ -21,25 +21,26 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 708,
-    "regressionChecks": 681,
+    "runnableCases": 757,
+    "regressionChecks": 723,
     "byTier": {
-      "witness": 636,
-      "tutorial": 56,
+      "witness": 671,
+      "tutorial": 70,
       "showcase": 16
     }
   },
   "curationTraces": {
-    "cases": 1026,
-    "regressionChecks": 1025,
+    "cases": 1033,
+    "regressionChecks": 1028,
     "byOrigin": {
-      "pairs": 850,
+      "pairs": 854,
       "components": 103,
       "batches": 6,
-      "electrolytes": 67
+      "electrolytes": 67,
+      "mixing": 3
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2590
+    "mixtureParameterRecords": 2591
   }
 }

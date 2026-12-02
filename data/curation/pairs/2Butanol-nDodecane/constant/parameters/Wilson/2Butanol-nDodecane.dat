@@ -20,8 +20,11 @@
   Fitted on EVERY laboratory with the NRTL fit's own kept points (C294), so
   the `validation {}` block says, truthfully, that nothing was held out;
   the acceptance is the `curation {}` block.
-  NOT PROMOTABLE: fit grade refused -- max |dP|/P 48.671 % over the 23
-  kept points
+  Accepted at grade clean: max |dP|/P 3.713 % (mean 2.458 %) over the 24
+  kept points; one temperature and one laboratory (single-evidence cap).
+  An earlier record of this pair was a failed fit (chi2 1e6); replaced
+  2026-12-01 by the converged fit (chi2 0.017, cond(J^T J) 1.1, max |corr|
+  0.72, the second start agrees), authorised by Vitor.
 
   REPRODUCE: run data/curation/pairs/2Butanol-nDodecane (after `bin/choupo-curate fetch` on it); its fit_wilson
   writes 2Butanol-nDodecane.Wilson.proposal.dat, which bin/curate/check_regressed_pairs.py holds
@@ -40,8 +43,8 @@ parameters
 {
     i           2Butanol;
     j           nDodecane;
-    A_ij        2746.39558066;   // J/mol
-    A_ji        4153.90365329;   // J/mol
+    A_ij        7296.46421086;   // J/mol
+    A_ji        63.99914617;   // J/mol
 }
 
 provenance
@@ -72,11 +75,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          1000000.54717379;
-    rms_rel       204.12420108;
+    chi2          0.01734738;
+    rms_rel       0.02688508;
     nDataPoints   24;
     identifiable  true;
-    maxAbsCorr    0.86089942;
+    maxAbsCorr    0.72388715;
 
     validity
     {
@@ -107,17 +110,17 @@ curation
     residualScale   relative;   // (P_model - P)/P at each point's stated T
     outlierLimit_pct 20;   // the NRTL least-squares stage's, reused
     outliersDropped 0;
-    pointsKept      23;
-    noBubblePoint   1;
-    maxRelError_pct 48.6713;
-    meanRelError_pct 9.8016;
+    pointsKept      24;
+    noBubblePoint   0;
+    maxRelError_pct 3.713;
+    meanRelError_pct 2.458;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
-    grade           refused;
+    grade           clean;
     oneLiquid       true;   // arm (f) on this model's own equation over the validity span
     temperatures    1;   // distinct stated temperatures in the kept evidence
     laboratories    1;   // distinct articles in the kept evidence
     singleTemperature true;
     singleLaboratory  true;
-    verdict         notAccepted;
+    verdict         accepted;
 }

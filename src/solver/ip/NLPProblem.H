@@ -127,6 +127,14 @@ public:
     virtual bool hessianLagrangian(const sVector& x, scalar sigma, const sVector& lambda,
                                    DenseMatrix& W) const;
     virtual bool hasExactHessian() const { return false; }
+    //- How the Hessian is formed, as the run header prints it.  A problem
+    //  that supplies an APPROXIMATION of its own (the process optimiser's
+    //  damped BFGS) overrides it, so the header never calls it analytic.
+    virtual std::string hessianKind() const
+    {
+        return hasExactHessian() ? "analytic"
+                                 : "finite differences of the analytic gradient (2n gradient evaluations)";
+    }
 
     virtual std::string variableName(std::size_t i) const { return "x" + std::to_string(i + 1); }
     virtual std::string constraintName(std::size_t j) const { return "c" + std::to_string(j + 1); }

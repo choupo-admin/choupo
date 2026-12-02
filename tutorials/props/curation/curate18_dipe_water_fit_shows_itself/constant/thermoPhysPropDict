@@ -1,0 +1,29 @@
+// Two fits of the same data (system/propsDict): each operation frees DIPE-water b_ij, b_ji and starts from its own `initial`; the values below are the common start (a start that splits two liquids, 1000 K: a numerical aid, not a datum).
+// diisopropylEther-water starts at ZERO in fitA (ideal mixing), never a guessed "typical" value (pack properties sec. 3).
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( diisopropylEther  water  isopropanol );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters
+            {
+                // alpha 0.20: a CHOICE, not a datum -- the value Renon & Prausnitz (1968,
+                // AIChE J. 14, 135) propose for partially miscible mixtures; the student
+                // may change it (to confirm against the paper's own table).
+                diisopropylEther-water { i diisopropylEther; j water; a_ij 0; b_ij 1000; a_ji 0; b_ji 1000; alpha 0.20; }
+                isopropanol-water { }   // the catalogue pair, sealed into this case (held: no fit frees it)
+                diisopropylEther-isopropanol { }   // the catalogue pair, sealed into this case (held: no fit frees it)
+            }
+        }
+    }
+    liquidPhases ( { name liquid1; } { name liquid2; } );
+    vapour { fugacityModel idealGas; }
+}

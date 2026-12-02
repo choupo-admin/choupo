@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column32_kettle_reboiler_boiling  --  column17_exchanger_design's column,
+  unchanged, with its REBOILER's boiling side designed WITHOUT surface data.
+
+  The flowsheet below is column17's (which is column09's) to the last key.
+  What changes is the reboiler's `boiling {}` block in system/postDict.  Read
+  column17_exchanger_design first; this case is the next question.
+
+  column17 prices the kettle's boiling film with Rohsenow, which needs the
+  surface-fluid constant C_sf -- laboratory data for ONE surface finish, there
+  borrowed from another fluid on another metal.  This case uses a
+  REDUCED-PRESSURE correlation instead (Mostinski): the fluid enters through
+  its critical pressure alone.  That correlation is for ONE plain tube and a
+  PURE fluid, and a kettle is neither, so three more things are declared and
+  printed:
+
+    * the BUNDLE: Palen's convection factor F_b and a natural-convection
+      term, h_b = h_nb F_c F_b + h_nc;
+    * the MIXTURE: the pool is toluene with a little benzene, and a mixture
+      boils worse than its components -- Palen's factor F_c on the pool's
+      boiling range (dew point minus bubble point, computed);
+    * the CEILING of a bundle, lower than a single tube's: Zuber's critical
+      heat flux times Palen's bundle factor phi_b;
+
+  and the kettle's SHELL is sized for the vapour to leave the liquid without
+  carrying drops (the allowable vapour loading).  Open
+  design/column25/reboiler after a run: every one of those intermediates is
+  a row.  Theory Guide, "The kettle reboiler's boiling side".
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column25;
+        type        distillationColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50;     // m
+                weirHeight             0.050;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                orificeCoefficient     0.84;     // C_o -- read off the Liebson chart
+                floodFraction          0.80;     // design target
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

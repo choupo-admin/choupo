@@ -666,11 +666,11 @@ KNOWN_OPEN = {
 #  extractor with no excess-enthalpy model has H(out) = H(in) once its material
 #  closes, so the residual was the cascade's 1e-4 tolerated mass imbalance
 #  priced at the formation datum; the cascade now closes to 1e-8.  PAID.
+#  shortcut01 PAID (2026-12-01): the shortcut column now publishes products at their own bubble points and the two duties, so the first law closes (was -1.0804 kW).
 KNOWN_OPEN_KW = {
     "tutorials/steady/absorption/absorber01_NH3_water": -27.9838,
     "tutorials/steady/absorption/acetone05_luyben_absorber": 3.1179,
     "tutorials/steady/absorption/stripper01_NH3_water": 19.8710,
-    "tutorials/steady/distillation/shortcut01_benzene_toluene": -1.0804,
     #  42.8610 -> 54.7522 on 2026-11-16 (IAPWS water Psat): the case compares an
     #  NRTL flash with a PC-SAFT flash on one feed; only the NRTL side reads
     #  water's Psat, and the gap between them -- the open debt -- GREW by

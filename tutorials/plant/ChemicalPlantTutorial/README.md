@@ -49,3 +49,6 @@ drying/          SD (spray dryer) → BD (extra solid drying) → CY (cyclone)
   and `sprayDryer` already exist)
 
 We build toward this, one piece at a time.
+
+
+**Steam state (C559 S2, 2026-11-30).**  C559 S2 (2026-11-30): T was 400.3 K, which is SUBCOOLED liquid in this case's own package at 250 kPa while the stream declares `phase gas;`; the engine now refuses a declared phase its package places entirely on the other side, so T is the package's own saturation temperature at this P, 400.562 K (the evaporator reads it: T_boil = T_steam - dT, so its KPIs moved by that shift).

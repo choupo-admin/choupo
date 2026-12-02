@@ -1,0 +1,81 @@
+/*--------------------------------------------------------------------------*\
+  NaCl + KCl + H2O -- the two crystallisation fields at fixed co-salt content, in mol/kg
+  DERIVED from the transcription NaCl-KCl-water-Farelo1993-T3.dat (NaCl field) and -T4.dat (KCl field) (C570 S5): the published g of salt per kg
+  of water converted to mol per kg of water, m = (g/kg) / MW, with MW(NaCl) = 58.44
+  and MW(KCl) = 74.551 g/mol (the catalogue's, data/standards/components/).  No other
+  change: temperatures, solids and row order are the transcription's.
+  source       F. Farelo, G. von Brachel, H. Offermann, Can. J. Chem. Eng. 71 (1993)
+               141-146, Tables 3 and 4, p. 143.  Visual polythermal method (Potter & Clynne).
+  doi          unrecorded in the transcription this file derives from
+  reviewStatus transcribed (the conversion is arithmetic, re-run by anyone from the source file)
+\*--------------------------------------------------------------------------*/
+
+    T_K     m_NaCl_molkg     m_KCl_molkg  solid  level_gkgw
+  293.7          5.79073         0.67068  NaCl          50
+  298.4          5.81092         0.67068  NaCl          50
+  303.1          5.83333         0.67068  NaCl          50
+  308.4          5.86054         0.67068  NaCl          50
+  314.3          5.89339         0.67068  NaCl          50
+  319.6          5.92402         0.67068  NaCl          50
+  324.1          5.95175         0.67068  NaCl          50
+  327.9          5.97707         0.67068  NaCl          50
+  333.7          6.01591         0.67068  NaCl          50
+  338.2          6.04654         0.67068  NaCl          50
+  343.4          6.08282         0.67068  NaCl          50
+  294.3          5.47467         1.34136  NaCl         100
+  298.2          5.49093         1.34136  NaCl         100
+  303.3          5.51454         1.34136  NaCl         100
+  309.2          5.54552         1.34136  NaCl         100
+  314.0          5.57187         1.34136  NaCl         100
+  318.5          5.59651         1.34136  NaCl         100
+  323.3          5.62714         1.34136  NaCl         100
+  328.1          5.65657         1.34136  NaCl         100
+  333.3          5.69131         1.34136  NaCl         100
+  339.4          5.73460         1.34136  NaCl         100
+  343.2          5.76164         1.34136  NaCl         100
+  294.8          5.15537         2.01205  NaCl         150
+  298.3          5.17060         2.01205  NaCl         150
+  303.1          5.19268         2.01205  NaCl         150
+  308.0          5.22040         2.01205  NaCl         150
+  313.2          5.24846         2.01205  NaCl         150
+  318.7          5.27806         2.01205  NaCl         150
+  324.2          5.31348         2.01205  NaCl         150
+  330.8          5.35609         2.01205  NaCl         150
+  333.4          5.37303         2.01205  NaCl         150
+  339.1          5.41290         2.01205  NaCl         150
+  343.6          5.44524         2.01205  NaCl         150
+  298.0          0.85558         4.24783  KCl           50
+  299.2          0.85558         4.28338  KCl           50
+  307.8          0.85558         4.61349  KCl           50
+  311.9          0.85558         4.77901  KCl           50
+  318.0          0.85558         5.00449  KCl           50
+  321.8          0.85558         5.15057  KCl           50
+  328.5          0.85558         5.40207  KCl           50
+  336.4          0.85558         5.69047  KCl           50
+  340.7          0.85558         5.84821  KCl           50
+  298.2          1.71116         3.75260  KCl          100
+  298.9          1.71116         3.77285  KCl          100
+  303.1          1.71116         3.92537  KCl          100
+  305.8          1.71116         4.02543  KCl          100
+  307.8          1.71116         4.08204  KCl          100
+  313.6          1.71116         4.30028  KCl          100
+  317.7          1.71116         4.46419  KCl          100
+  323.3          1.71116         4.66017  KCl          100
+  324.5          1.71116         4.70939  KCl          100
+  332.0          1.71116         4.99054  KCl          100
+  332.9          1.71116         5.00664  KCl          100
+  338.6          1.71116         5.22273  KCl          100
+  298.1          2.56674         3.28071  KCl          150
+  301.3          2.56674         3.38118  KCl          150
+  303.2          2.56674         3.43859  KCl          150
+  303.5          2.56674         3.44502  KCl          150
+  308.2          2.56674         3.62034  KCl          150
+  311.1          2.56674         3.72926  KCl          150
+  313.2          2.56674         3.79512  KCl          150
+  317.5          2.56674         3.94871  KCl          150
+  318.3          2.56674         3.96909  KCl          150
+  319.4          2.56674         4.01457  KCl          150
+  324.4          2.56674         4.19807  KCl          150
+  333.0          2.56674         4.51691  KCl          150
+  337.7          2.56674         4.67693  KCl          150
+  342.4          2.56674         4.84487  KCl          150

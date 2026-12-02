@@ -1,0 +1,140 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column32_kettle_reboiler_boiling -- post-processing chain:
+  column17_exchanger_design's five items, the REBOILER's boiling side on a
+  reduced-pressure correlation with the bundle, the mixture and the vapour
+  space accounted for.  Everything but the reboiler's `boiling {}` block is
+  column17's, and is explained there.
+
+  THE REBOILER'S `boiling {}` BLOCK, KEY BY KEY.
+    * `model Mostinski;`  h_nb = 0.00417 Pc^0.69 q^0.7 F_P (Pc in kPa): the
+      nucleate coefficient of one plain tube from the critical pressure
+      alone.  No C_sf.  (`model Cooper;` is the other reduced-pressure
+      choice; in the textbook example both are checked against, it gives a
+      coefficient TEN times Mostinski's -- pool boiling without surface data
+      is known that badly.  Try it here, with `mixtureCorrection
+      ThomeShakir;`: h_nb goes from 858 to 2405 W/m2/K and the bundle from
+      116 tubes to 76.  The choice of correlation IS the design margin.)
+    * `pressureFactor Palen;`  the pressure function Palen recommends for
+      DESIGN, lower than Mostinski's own.
+    * `bundleCorrection Palen;` with `naturalConvection 250 W/m2/K;`  the
+      bundle's circulation, F_b, and Palen's rough natural-convection value
+      for hydrocarbons.  It also derates the critical heat flux by phi_b.
+    * `mixtureCorrection Palen;`  F_c = 1/(1 + 0.023 q^0.15 BR^0.75), BR the
+      pool's boiling range, computed from this case's package.  The bottoms
+      are nearly pure toluene, so BR is small and F_c close to 1: the row is
+      there to be read, and to grow when the pool is a wide-boiling one.
+    * `frothAllowance 0.1 m;`  the liquid surface is taken that far above
+      the bundle when the kettle's shell is sized.
+
+  WHAT TO READ ON THE SHEET.  h_nb, F_c, F_b, h_nc and h_boiling (their
+  combination); q_flux against q_CHF_tube, phi_b and q_CHF (the bundle's);
+  vapourLoading against vapourLoadingAllowable, kettleShellID against
+  shellID (the bundle's shell), and u_vapour_surface.
+
+  WHAT THIS FILE DECLARES THAT IS NOT A DESIGN CHOICE, AND WHERE IT IS FROM.
+    * Every equation of the block: Serth & Lestina, Process Heat Transfer,
+      2nd ed. (2014), secs. 9.2, 9.3 and 10.3.5 (read); the primaries
+      (Mostinski 1963, Palen 1988, Palen & Small 1964) were not read.
+    * `naturalConvection 250 W/m2/K` is Palen's rough value for hydrocarbons
+      as quoted in that book's sec. 9.3.3; 0.1 m of froth is inside the
+      3-5 in the book quotes (sec. 10.3.5).
+    * The steam film and the fouling allowances: as in column17.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column25;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing     0.50;       // m -- the hydraulics' own
+                pressureDesign  2.0;        // bar (atmospheric column, x2 margin)
+                corrosionAllow  0.003;      // m
+                jointEfficiency 1.0;
+                trayMaterial    carbonSteel;
+
+                condenser
+                {
+                    utility         coolingWater;   // 25 -> 35 C, its record
+                    pressureDesign  2.0;            // bar
+                    design
+                    {
+                        method          Kern;
+                        processSide     shell;              // the vapour condenses outside the tubes
+                        tubeOD          19.05 mm;           // 3/4 in
+                        tubeID          15.75 mm;           // 1.65 mm wall
+                        tubeLength      4.877 m;            // 16 ft
+                        tubePitch       23.81 mm;           // 1.25 x OD
+                        tubePattern     triangular;
+                        tubePasses      2;
+                        baffleSpacingRatio 1.0;             // tube supports: the shell film is a condensate film
+                        tubeSide        { model Gnielinski; }   // the cooling water
+                        condensation    { model NusseltFilm; orientation horizontalTube; }
+                        fouling         { tubeSide 0.00035 m2.K/W;     // treated tower water
+                                          shellSide 0.0001 m2.K/W; }   // a clean organic vapour
+                    }
+                }
+
+                reboiler
+                {
+                    utility         steamLP;        // 2.5 bar, 127 C, condensing
+                    pressureDesign  4.0;            // bar -- the steam side sets it
+                    design
+                    {
+                        method          Kern;
+                        processSide     shell;              // a kettle: the pool around the bundle
+                        tubeOD          25.4 mm;            // 1 in
+                        tubeID          21.18 mm;           // 2.11 mm wall
+                        tubeLength      4.877 m;            // 16 ft
+                        tubePitch       31.75 mm;           // 1.25 x OD
+                        tubePattern     square;             // lanes for the vapour to leave
+                        tubePasses      2;                  // U-tubes
+                        baffleSpacingRatio 1.0;             // tube supports only
+                        utilitySideFilm 8000 W/m2/K;        // condensing steam -- AUTHOR-SET, see column17_exchanger_design's header
+                        boiling
+                        {
+                            model             Mostinski;        // reduced-pressure, one plain tube
+                            pressureFactor    Palen;            // Palen's design F_P
+                            bundleCorrection  Palen;            // F_b, h_nc and the bundle's critical flux
+                            naturalConvection 250 W/m2/K;       // Palen's rough value for hydrocarbons
+                            mixtureCorrection Palen;            // F_c on the pool's boiling range
+                            frothAllowance    0.1 m;            // liquid surface above the bundle
+                        }
+                        fouling         { tubeSide 0.0001 m2.K/W;      // steam condensate
+                                          shellSide 0.0002 m2.K/W; }   // an organic bottoms
+                    }
+                }
+
+                refluxDrum
+                {
+                    residenceTime   300.0;      // s -- 5 minutes of condensate
+                    pressureDesign  2.0;        // bar
+                    L_over_D        3.0;
+                    corrosionAllow  0.003;      // m
+                    jointEfficiency 1.0;
+                }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;        // target-year CEPCI
+    cepci2001   397;        // Turton base-year basis
+    usdToEur    0.92;
+}

@@ -40,7 +40,7 @@ License
 import { compositeMembers } from "../case/toGraph.js";
 import { readEdges } from "../case/toGraph.js";
 import { zeroStateText } from "../case/toGraph.js";
-import { ActionIcon, Badge, Group, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Badge, Group, Text, Tooltip } from "@mantine/core";
 import { RunButton } from "./RunButton.js";
 import { editsBesideRunWrites } from "../case/caseWrites.js";
 import { notifications } from "@mantine/notifications";
@@ -68,12 +68,39 @@ import { useCaseMode } from "../state/useCaseMode.js";
 import { binaryForMode, MODE_LABEL } from "../case/caseModes.js";
 import { UnitsMenu } from "./UnitsMenu.js";
 import { ColoursMenu } from "./ColoursMenu.js";
-import { ColorSchemeToggle } from "./ColorSchemeToggle.js";
+import { ThemeModeToggle } from "./ThemeModeToggle.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
 import { CompleteZeroDialog, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 import { parseIncomplete0 } from "../case/completeZero.js";
 import { CaseSwitcher } from "./CaseSwitcher.js";
 import { tabChromeFor } from "./tabChrome.js";
+import type { ReactNode } from "react";
+
+/*  THE WAY BACK TO THE SITE (2026-12-01, visual review section 4).  The app
+ *  held no link to www.choupo.org: the lockup goes to the app's OWN welcome
+ *  screen (and must keep doing so -- inside a case that is the home a student
+ *  needs), so a visitor who arrived from the site had no way back but the
+ *  browser's arrow.  One explicit TEXT link, not a fifth icon (a house would
+ *  read as the welcome screen), at the right end of the bar; Help carries the
+ *  same destination as its last item.  Same tab: the site is where they came
+ *  from, not a page beside the case. */
+export const SITE_URL = "https://www.choupo.org/";
+export const SITE_LINK_LABEL = "choupo.org \u2197";
+
+/** The site link itself: 13 px, dimmed, underlined on hover, 28 px hit area.
+ *  Rendered at the right end of the top bar, or -- when the header is stacked
+ *  on a narrow screen -- by the shell at the right end of the menu line, level
+ *  with Help (the top line has no room for it beside the lockup and icons). */
+export function SiteLink() {
+  return (
+    <Anchor href={SITE_URL} data-site-link="" fz={13} fw={500} c="dimmed" underline="hover"
+      title="Choupo website (www.choupo.org)"
+      style={{ display: "inline-flex", alignItems: "center", height: 28, padding: "0 8px",
+        whiteSpace: "nowrap", textUnderlineOffset: 3, flexShrink: 0 }}>
+      {SITE_LINK_LABEL}
+    </Anchor>
+  );
+}
 
 /** The case bar's state badges at the one minimum text size (DEV.md 4c C168
  *  slice 2: Mantine's xs badge is 9 px), and a light badge's word in an ink
@@ -82,7 +109,7 @@ const BADGE_11 = { root: { fontSize: 11, height: 18 } } as const;
 const BADGE_11_INK = (c: string) => ({ root: { fontSize: 11, height: 18,
   color: `light-dark(var(--mantine-color-${c}-9), var(--mantine-color-${c}-3))` } });
 
-export function TopBar({ onMinWidth }: {
+export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
   /* THE WIDTH THIS BAR MUST KEEP, measured and handed to the shell.
    *
    * The header is one line shared with the navigation, and something has to
@@ -102,6 +129,18 @@ export function TopBar({ onMinWidth }: {
    * Absent (a TopBar mounted outside the shell) nothing is reported and
    * nothing depends on it. */
   onMinWidth?: (px: number) => void;
+  /* THE NAVIGATION, WHEN IT SHARES THIS LINE.  On a one-line header the shell
+   * hands the menu row in here so it sits AFTER the lockup: the mark at the
+   * far left is the place a visitor looks for the way out, and it was at
+   * x = 252, after "Tool" and "Help" (measured 2026-12-01).  It is not part
+   * of the measured minimum above: the shell adds the menu's own width.  On a
+   * stacked header the shell keeps the menu on its own second line. */
+  menu?: ReactNode;
+  /* False when the shell draws the site link on the menu line instead (a
+   * stacked header).  Its width still counts in the minimum reported above
+   * -- the last width measured here, so whether the header stacks does not
+   * flip with where the link happens to be drawn. */
+  siteLinkHere?: boolean;
 } = {}) {
   const status = useStore((s) => s.runStatus);
   const startRun = useStore((s) => s.startRun);
@@ -414,16 +453,26 @@ export function TopBar({ onMinWidth }: {
   const rowRef = useRef<HTMLDivElement | null>(null);
   const brandRef = useRef<HTMLDivElement | null>(null);
   const iconsRef = useRef<HTMLDivElement | null>(null);
+  const siteRef = useRef<HTMLDivElement | null>(null);
+  /* The site link's width as last measured in this bar (divider included);
+   * 120 px until it has been drawn once (13 px "| choupo.org ↗" measured
+   * 2026-12-01 at 113 px with its gap). */
+  const sitePxRef = useRef(120);
   useLayoutEffect(() => {
     if (!onMinWidth) return;
     const read = () => {
+      if (siteRef.current) {
+        const w = siteRef.current.getBoundingClientRect().width;
+        if (w > 0) sitePxRef.current = Math.ceil(w + (parseFloat(getComputedStyle(iconsRef.current ?? siteRef.current).columnGap) || 0));
+      }
       const row = rowRef.current, brand = brandRef.current, icons = iconsRef.current;
       if (!row || !brand || !icons) return;
       const cs = getComputedStyle(row);
       const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
       const gap = parseFloat(cs.columnGap) || 0;
       const px = Math.ceil(brand.getBoundingClientRect().width
-                         + icons.getBoundingClientRect().width + pad + gap);
+                         + icons.getBoundingClientRect().width + pad + gap
+                         + (siteRef.current ? 0 : sitePxRef.current));
       if (px > 0) onMinWidth(px);
     };
     read();
@@ -432,7 +481,7 @@ export function TopBar({ onMinWidth }: {
     if (brandRef.current) ro.observe(brandRef.current);
     if (iconsRef.current) ro.observe(iconsRef.current);
     return () => ro.disconnect();
-  }, [onMinWidth]);
+  }, [onMinWidth, siteLinkHere]);
 
   return (
     <>
@@ -456,6 +505,12 @@ export function TopBar({ onMinWidth }: {
             <span style={{ color: "light-dark(var(--mantine-color-accent-7), var(--mantine-color-accent-4))" }}>C</span>HOUPO<sup style={{ fontSize: "0.55em", fontWeight: 600, verticalAlign: "super", letterSpacing: 0 }}>®</sup>
           </Text>
         </Group>
+        {menu && (
+          <>
+            <Text c="dimmed" aria-hidden>|</Text>
+            {menu}
+          </>
+        )}
         {caseChrome && (
           <>
             {/* The separator belongs to the slot it separates: without the
@@ -556,7 +611,7 @@ export function TopBar({ onMinWidth }: {
         )}
         <UnitsMenu />
         <ColoursMenu />
-        <ColorSchemeToggle />
+        <ThemeModeToggle />
         <Tooltip label="Ask your own claude.ai — copy the case+guide, paste the reply back (any OS, no install)" withArrow>
           <ActionIcon
             variant="subtle" size="sm" color="gray"
@@ -578,6 +633,12 @@ export function TopBar({ onMinWidth }: {
               <IconRobot size={15} />
             </ActionIcon>
           </Tooltip>
+        )}
+        {siteLinkHere && (
+          <Group ref={siteRef} gap="xs" wrap="nowrap" align="center">
+            <Text c="dimmed" aria-hidden>|</Text>
+            <SiteLink />
+          </Group>
         )}
       </Group>
     </Group>

@@ -1,0 +1,8 @@
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI. ---*/
+componentMolarFlows
+{
+    water       50 kmol/h;
+    nButanol    50 kmol/h;
+}
+T               340 K;
+P               101325 Pa;

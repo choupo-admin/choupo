@@ -127,6 +127,22 @@ public:
     // reach into a specific kernel.
     virtual scalar p_sat(scalar T_K) const = 0;
 
+    // The sign of  p - factor * p_sat(T):  +1, -1, or 0 on equality -- the
+    // question pureFluidPhaseState asks of the line.  The default evaluates
+    // p_sat.  A kernel whose p_sat is an iterative solve may answer from a
+    // cheaper exact criterion wherever that DECIDES the sign, and must fall
+    // back on this default wherever it does not (the Helmholtz kernel: the
+    // sign of g_L - g_V at p / factor; C545).  Inside the saturation window.
+    virtual int compareToSaturation(scalar T_K, scalar p_Pa, scalar factor) const;
+
+    // d ln p_sat / dT [1/K] at T, on the kernel's own saturation line (C545
+    // step 3).  A kernel overrides it with its closed form (IF97: the
+    // derivative of the region-4 equation; a Helmholtz fluid: the Clapeyron
+    // slope of its own Maxwell solution).  The default differences `p_sat`
+    // (central, fourth order, one-sided at a window edge): a documented
+    // local fallback, exact to ~1e-9 on a smooth line.
+    virtual scalar dlnp_sat_dT(scalar T_K) const;
+
     // Saturation TEMPERATURE [K] at p -- the inverse of p_sat.  The dome-
     // crossing phaseChanger needs Tsat(P) directly (the superheat / subcool /
     // saturated-state targets are anchored to it).  Default implementation
@@ -282,5 +298,15 @@ PureFluidPhaseState pureFluidPhaseState(const PureFluidModel& m, scalar T_K,
 //  0 < vf < 1 is not handled here (the callers' split).
 scalar pureFluidStreamPressure(const PureFluidModel& m, scalar T_K,
                                scalar p_Pa, scalar vapFrac);
+
+//  The same for a phase that carries a trace of another species (`share` is
+//  the fluid's mole fraction in the phase, < 1): a vapour above the band by
+//  total pressure but not by its partial pressure is priced as the vapour it
+//  is.  The mirror holds for a liquid carrying a LESS volatile trace: stable
+//  for P above share*psat (Raoult), it is priced on the liquid branch inside
+//  the window psat(1 - band) > P > share*psat.  Equal to
+//  pureFluidStreamPressure for every other state.
+scalar pureFluidPhasePressure(const PureFluidModel& m, scalar T_K,
+                              scalar p_Pa, scalar vapFrac, scalar share);
 
 } // namespace Choupo

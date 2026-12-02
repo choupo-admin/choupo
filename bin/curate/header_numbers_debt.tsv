@@ -2,10 +2,6 @@
 # count per case (bin/curate/header_numbers.py).  A ratchet: it may only
 # shrink; mark a number with <!--golden: ...--> or fix the header, then
 # re-pin with check_header_numbers.py --write.  DEV.md 4c C520.
-# 2026-11-25: six cases of a batch built before this ratchet existed are pinned
-# at their first count (hand numbers of the header: C512, C521, C527).
-# 2026-11-25 (batch 1125f): batch02, batch04, batch06 and ed03 gained one each though no header moved: the tool reads the
-# digits of propertyManifest hashes as inputs, and a re-pin changed them (C520).  optim09 is a new case.
 tutorials/batch/adsorber/batch09_adsorber_co2	4
 tutorials/batch/adsorber/batch10_adsorber_co2_n2	6
 tutorials/batch/adsorber/batch11_adsorber_henry	7
@@ -110,7 +106,7 @@ tutorials/steady/crystallisation/crystalliser09_KHT_KCl_series	1
 tutorials/steady/crystallisation/crystalliser11_kcl_antisolvent_ethanol	2
 tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent	2
 tutorials/steady/distillation/acetone06_luyben_column_C1	12
-tutorials/steady/distillation/acetone07_luyben_column_C2	8
+tutorials/steady/distillation/acetone07_luyben_column_C2	6
 tutorials/steady/distillation/c3splitter01_propylene_propane	8
 tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij	1
 tutorials/steady/distillation/column03_azeotrope_mesh	8
@@ -123,6 +119,10 @@ tutorials/steady/distillation/column15_klemola_ideal_trays	16
 tutorials/steady/distillation/column18_partial_condenser	1
 tutorials/steady/distillation/column21_design_curve_ethanol_water	1
 tutorials/steady/distillation/column22_wide_boiling_retry	2
+tutorials/steady/distillation/column23_extractive_ethanol_water_glycol	11
+tutorials/steady/distillation/column26b_butanol_water_decanter_split	1
+tutorials/steady/distillation/column28_young_benzene_dehydration	2
+tutorials/steady/distillation/column31_heteroazeo_muller_marquardt	3
 tutorials/steady/distillation/packing03_schulz_delft_0p10bar	1
 tutorials/steady/distillation/packing04_schulz_delft_0p02bar	1
 tutorials/steady/distillation/stripper01_sour_water	4
@@ -159,7 +159,7 @@ tutorials/steady/electrodialysis/ed08_wine_kht_model_solution	13
 tutorials/steady/electrodialysis/ed09_wine_multiionic	12
 tutorials/steady/electrodialysis/ed10_passthrough_benzene	1
 tutorials/steady/evaporation/evaporator01_brine	11
-tutorials/steady/evaporation/evaporator02_triple_effect_sugar	5
+tutorials/steady/evaporation/evaporator02_triple_effect_sugar	4
 tutorials/steady/evaporation/evaporator03_co_current	1
 tutorials/steady/evaporation/evaporator04_orange_juice_simple	3
 tutorials/steady/evaporation/evaporator05_counter_current	1
@@ -183,6 +183,7 @@ tutorials/steady/flash/flash13_acetic_ethanol_vacuum_flash	7
 tutorials/steady/flash/flash17_two_liquids_reactive	5
 tutorials/steady/flash/flash20_ethanol_water_pcsaft	10
 tutorials/steady/flash/flash21_brine_co2_pitzer	1
+tutorials/steady/flash/flash24_methanol_water_calibration	1
 tutorials/steady/flash/flash_polymer_devolatilisation	1
 tutorials/steady/flash/marcilla02_lls_ternary_invariant	4
 tutorials/steady/flash/vlle01_waterButanol	3
@@ -256,6 +257,7 @@ tutorials/steady/optimisation/optim04_membrane_recovery_scaling	1
 tutorials/steady/optimisation/optim05_reactor_npv	5
 tutorials/steady/optimisation/optim08_bayesian_membrane	1
 tutorials/steady/optimisation/optim09_sqp_fdmode_auto	5
+tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal	20
 tutorials/steady/reactors/acetone02_luyben_reactor	5
 tutorials/steady/reactors/ammonia03_quench_converter	30
 tutorials/steady/reactors/ammoniaReactor04_kineticSizing	2

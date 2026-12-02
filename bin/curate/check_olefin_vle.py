@@ -416,7 +416,7 @@ def main():
             for name, h, e in zip(("N_min", "R_min", "R", "N"), hand, eng):
                 if abs(h / e - 1.0) > 0.005:
                     failures.append(f"shortcut {name}: engine {e:.3f} against the textbook arithmetic on its own alpha {h:.3f}")
-            T_K = js["streams"]["distillate"]["T"]   # the shortcut's reference T: the feed's bubble point
+            T_K = kp["T_alpha_K"]   # published by the shortcut: the temperature at which it evaluates alpha
             a_meas = laurance_alpha_at(T_K, 0.7)
             hm = fug(a_meas, 0.7, 0.99, 0.0116, 1.2)
             dN = 100.0 * (eng[3] / hm[3] - 1.0)
@@ -508,7 +508,7 @@ def main():
         for name, h, e in zip(("N_min", "R_min", "R", "N"), hand, eng):
             if abs(h / e - 1.0) > 0.005:
                 failures.append(f"PR+kij shortcut {name}: engine {e:.3f} against the textbook arithmetic on its own alpha {h:.3f}")
-        a_meas = laurance_alpha_at(js["streams"]["distillate"]["T"], 0.7)
+        a_meas = laurance_alpha_at(kp["T_alpha_K"], 0.7)
         hm = fug(a_meas, 0.7, 0.99, 0.0116, 1.2)
         dN, dR = 100.0 * (eng[3] / hm[3] - 1.0), 100.0 * (eng[2] / hm[2] - 1.0)
         numbers["splitter_pr_kij"] = {"alpha_engine": a_eng, "alpha_measured": a_meas, "N_engine": eng[3], "N_measured": hm[3],

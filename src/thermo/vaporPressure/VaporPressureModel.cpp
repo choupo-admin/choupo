@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "VaporPressureModel.H"
+#include <mutex>
 #include "Antoine.H"
 #include "AmbroseWalton.H"
 #include "Wagner.H"
@@ -90,7 +91,7 @@ static std::string trimNum(scalar v)
 
 void VaporPressureModel::noteRange(scalar T_K) const
 {
-    if (announcedOutside_ && announcedTrial_) return;   // two bool tests, hot path
+    if (announcedOutside_.get() && announcedTrial_.get()) return;   // two bool tests, hot path
 
     const auto [lo, hi] = range();
     if (lo == 0.0 && hi == 0.0) return;            // no window declared
@@ -107,8 +108,7 @@ void VaporPressureModel::noteRange(scalar T_K) const
     //  is taken only past the window test, so a state inside the window pays
     //  nothing for it.
     const bool trialNow = AdvisoryLog::instance().anyTrialFrameOpen();
-    if (trialNow ? announcedTrial_ : announcedOutside_) return;
-    if (trialNow) announcedTrial_ = true; else announcedOutside_ = true;
+    if ((trialNow ? announcedTrial_ : announcedOutside_).exchange()) return;
     const std::string who =
         owner_.empty() ? modelName() + " vapour pressure"
                        : "component '" + owner_ + "'";
@@ -279,8 +279,27 @@ void VaporPressureModel::buildContinuation() const
     //  inject a NaN into a solver.
     if (!c.hasLo) c.lo = -inf;
     if (!c.hasHi) c.hi = inf;
-    c.ready = true;
+    //  built outside the lock (a pure function of the model); the first thread
+    //  to arrive publishes it, `ready` last, so a reader that sees it sees all.
+    static std::mutex buildMutex;
+    std::lock_guard<std::mutex> lk(buildMutex);
+    if (cont_.ready.get()) return;
     cont_ = c;
+    cont_.ready.set();
+}
+
+void VaporPressureModel::runFirstUse() const
+{
+    std::function<void(const VaporPressureModel&)> f;
+    {
+        static std::mutex m;
+        std::lock_guard<std::mutex> lk(m);
+        if (!firstUsePending_.get()) return;
+        f = std::move(onFirstUse_);
+        onFirstUse_ = nullptr;
+        firstUsePending_.set(false);
+    }
+    if (f) f(*this);        // outside the lock: the callback may query the model
 }
 
 scalar VaporPressureModel::continuedPsat(scalar T_K) const
@@ -289,10 +308,9 @@ scalar VaporPressureModel::continuedPsat(scalar T_K) const
     const bool above = (T_K > cont_.hi);
     if (!above && !(T_K > 0.0)) return 0.0;        // the limit as T -> 0
 
-    bool& announced = above ? cont_.announcedHi : cont_.announcedLo;
-    if (!announced)
+    CacheFlag& announced = above ? cont_.announcedHi : cont_.announcedLo;
+    if (!announced.exchange())
     {
-        announced = true;
         const scalar Te = above ? cont_.hi : cont_.lo;
         const std::string who =
             owner_.empty() ? modelName() + " vapour pressure"
@@ -325,6 +343,53 @@ scalar VaporPressureModel::continuedPsat(scalar T_K) const
 bool VaporPressureModel::hasModel(const std::string& name)
 {
     return registry().count(name) > 0;
+}
+
+// ---------------------------------------------------------------------------
+//  d ln Psat / dT of the surface `Psat_Pa` returns (C545 step 3; the header
+//  says what and why).  Appended after every pre-existing function: the GUI's
+//  run-log citations read the lines above by number.
+// ---------------------------------------------------------------------------
+scalar VaporPressureModel::dlnPsat_dT(scalar T_K) const
+{
+    if (!(T_K == T_K)) return T_K;                 // NaN in, NaN out
+    if (!cont_.ready.get()) buildContinuation();
+    if (T_K < cont_.lo || T_K > cont_.hi)
+    {
+        //  ln Psat = ln P_e + s_e (1/T - 1/T_e)  =>  d ln Psat/dT = -s_e / T^2
+        if (!(T_K > 0.0)) return 0.0;              // Psat is held at its T -> 0 limit
+        const scalar sE = (T_K > cont_.hi) ? cont_.sHi : cont_.sLo;
+        return -sE / (T_K * T_K);
+    }
+    const scalar d = computeDlnPsatDT(T_K);
+    if (std::isfinite(d)) return d;
+
+    //  NO CLOSED DERIVATIVE at this T (a model that declares none, or a
+    //  fractional-power term exactly at its reducing temperature): the
+    //  documented local fallback, a fourth-order central difference of
+    //  ln computePsat with a relative step 1e-4 (truncation ~ h^4, round-off
+    //  ~ eps/h: about 1e-10 relative on a smooth curve), stepped INWARD at a
+    //  window edge.  Announced once per model instance and component.
+    if (!announcedFdSlope_.exchange())
+    {
+        const std::string who =
+            owner_.empty() ? modelName() + " vapour pressure"
+                           : "component '" + owner_ + "'";
+        const std::string msg = "d ln Psat/dT of " + modelName() + " has no"
+            " closed form at T = " + trimNum(T_K) + " K: it is taken by a"
+            " fourth-order central difference of the correlation itself"
+            " (relative step 1e-4), not analytically";
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "psatSlopeFD:" + owner_ + ":" + modelName(), "solver", "info",
+                who, msg))
+            std::cerr << "[psatSlopeFD] " << who << ": " << msg << ".\n";
+    }
+    auto lnP = [this](scalar T) { return std::log(computePsat(T)); };
+    const scalar h = 1.0e-4 * T_K;
+    if (T_K - 2.0 * h < cont_.lo) return edgeSlope(lnP, T_K, +1);
+    if (T_K + 2.0 * h > cont_.hi) return edgeSlope(lnP, T_K, -1);
+    return (lnP(T_K - 2.0 * h) - 8.0 * lnP(T_K - h)
+            + 8.0 * lnP(T_K + h) - lnP(T_K + 2.0 * h)) / (12.0 * h);
 }
 
 } // namespace Choupo

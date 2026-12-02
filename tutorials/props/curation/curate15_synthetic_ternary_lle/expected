@@ -1,0 +1,32 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_ternary            bubble_aad_fit   2.00669717287e-08 1e-4
+diag    fit_ternary            bubble_max_fit   3.84174541068e-08 1e-4
+diag    fit_ternary            chi2             4.93350524314e-12 1e-4
+diag    fit_ternary            chi2_in_sample   4.93350524314e-12 1e-4
+diag    fit_ternary            chi2_reduced     1.54172038848e-13 1e-4
+diag    fit_ternary            cond_JtJ         5.95418042984    1e-4
+diag    fit_ternary            converged        1                1e-4
+diag    fit_ternary            corr_computed    1                1e-4
+diag    fit_ternary            dof              32               1e-4
+diag    fit_ternary            identifiable     1                1e-4
+diag    fit_ternary            invertible       1                1e-4
+diag    fit_ternary            iter             5                1e-4
+diag    fit_ternary            max_abs_corr     0.906733753785   1e-4
+diag    fit_ternary            max_abs_resid    3.84174541068e-08 1e-4
+diag    fit_ternary            n_data           34               1e-4
+diag    fit_ternary            n_heldout        0                1e-4
+diag    fit_ternary            n_params         2                1e-4
+diag    fit_ternary            objective_binodal_relative 1                1e-4
+diag    fit_ternary            objective_method 0                1e-4
+diag    fit_ternary            params_at_bound  0                1e-4
+diag    fit_ternary            penalised_points 0                1e-4
+diag    fit_ternary            rms              2.27147095136e-08 1e-4
+diag    fit_ternary            t_crit95         1.96             1e-4
+diag    fit_ternary            tern_aad_lna     1.68176774448e-08 1e-4
+diag    fit_ternary            tern_max_lna     5.03950561281e-08 1e-4
+diag    fit_ternary            tern_n_ties      8                1e-4
+diag    fit_ternary            weighted         1                1e-4
+diag    fit_ternary            well_conditioned 1                1e-4
+verdict fit_ternary            verdict          validationRefused exact

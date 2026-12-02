@@ -396,11 +396,20 @@ def cmd_cross(argv):
 
 
 def cmd_view(argv):
-    """The golden as bin/runTests compares it: untouched in strict mode, passed
+    """The golden as bin/runTests compares it: in strict mode only the count and condition classes (4g), passed
     through the class table in cross mode (the file is never written).  In cross
     mode the path is appended to $CHOUPO_GB_LOG, so the run can count them."""
     text = Path(argv[0]).read_text()
     m, _ = mode_for(text)
+    if m != "cross":
+        #  ARISTOTLE'S RULE (CLAUDE.md 4g): a WORK COUNTER (iterations, evaluations)
+        #  and a CONDITION NUMBER are judged against their own uncertainty on EVERY
+        #  platform, the recording one included: the counter is chaotic in the last
+        #  digits of a 1e-6 stopping test, and a 1e-5 shift of a vapour pressure moved
+        #  270 goldens' counters and conditioning with no parameter changed beyond its
+        #  sigma.  Only those two classes (rel 2.0, never tighter than the file's own
+        #  band); parameters and objectives stay as written locally.
+        text, _, _ = apply_text(text, None, ("platform",), only={"count", "condition"})
     if m == "cross":
         text, _, _ = apply_text(text, None, ("platform",))
         log = os.environ.get("CHOUPO_GB_LOG")

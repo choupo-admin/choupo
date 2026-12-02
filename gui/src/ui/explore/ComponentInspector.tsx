@@ -104,6 +104,10 @@ export function ComponentInspector({ record, onClose }: {
 }) {
   const [rawOpen, setRawOpen] = useState(false);
   const [ownOpen, setOwnOpen] = useState(false);
+  //  THE WALL OF FIT TEXT COLLAPSES (walk-through 2026-12-01: benzene opened on
+  //  a block of orange recipe prose).  A warning keeps its first sentence on
+  //  one line; the rest sits behind "details".
+  const [marksOpen, setMarksOpen] = useState(false);
   //  Every dossier the CORPUS carries for this component, and how many it
   //  carries in total -- so the empty case can say "nobody curated this"
   //  rather than "the reader found nothing anywhere", which are different
@@ -126,9 +130,17 @@ export function ComponentInspector({ record, onClose }: {
           {record.marks.map((m) => (
             <Group key={m.kind + m.text} gap={6} wrap="nowrap" align="flex-start">
               {m.tone === "warn" && <IconAlertTriangle size={14} style={{ marginTop: 2, flexShrink: 0 }} />}
-              <Text size="xs" c={m.tone === "warn" ? "orange.6" : "dimmed"}>{m.text}</Text>
+              <Text size="xs" c={m.tone === "warn" ? "orange.6" : "dimmed"}
+                lineClamp={m.text.length > 110 && !marksOpen ? 1 : undefined}
+                data-testid="record-mark">{m.text}</Text>
             </Group>
           ))}
+          {record.marks.some((m) => m.text.length > 110) && (
+            <Button size="compact-xs" variant="subtle" color="gray" w="fit-content"
+              onClick={() => setMarksOpen((o) => !o)} data-testid="record-marks-details">
+              {marksOpen ? "hide details" : "details"}
+            </Button>
+          )}
         </Stack>
       )}
 

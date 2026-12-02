@@ -55,6 +55,8 @@ From `tutorials/steady/heat/phasechange01_partial_condenser`. Exactly one of `Q`
 
 ## 6. Utilities: allocate by default, carry when wired
 
+Levels and override: steamLP 2.5 bar / 127.1 C, steamMP 11 bar / 184.0 C, steamHP 41 bar / 251.9 C (condensing; a design needs `utilitySideFilm`), coolingWater 25 -> 35 C, chilledWater 7 -> 12 C (below 25 C process T use it; it designs like coolingWater), refrigerationPG 0 -> 5 C (no `thermophysicalSystem`: design refused by name). A case picks one by name (`utility <name>;`); it has NO inline T/P override. To change a level, copy the record into the case's `constant/utilities/<name>.dat` with the same `utility` name and edit it: the case-local record wins over the standards one (`UtilityCatalogue::loadFrom`). Detail: `design-cost.md` section 1.
+
 Add to `controlDict`: `reports { utilityAllocation { dTmin 10; } }`. Each unit's duty is matched to the lowest-grade catalogue utility that works (steamLP/MP/HP, coolingWater, chilledWater, dowthermA, hitecSalt, refrigerationPG, electricity; `data/standards/utilities/`) and turned into a flow, a load and EUR/h. A utility as a STREAM into an exchanger is carried, not allocated. A condenser duty can drive another unit with `energyInputs ( { from column01.condenser; kind heat; target Q; } )` on the consumer: `tutorials/steady/heat/heatlink01_condenser_to_heater`; feeding the column's own feed is an energy tear, handled with no `tearStreams`: `tutorials/steady/heat/heatlink02_condenser_feed_preheat`. A hot-oil utility stream (`category dowthermA;` in its `0/` file) and the `utilities {}` report: `tutorials/steady/utilities/utility01_dowtherm_preheat`; more: `utility02_hitec_csp_heater`, `utility03_glycol_brine_chiller`.
 
 ## 7. Pinch targets

@@ -1,0 +1,7 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|        |     O ptimization  |  Licence:  GPL-3.0-or-later                   |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "The record's vapour pressure of propane scanned from 300 K to 360 K, across the upper edge (320.7 K) of its declared Trange: the run announces the excursion once.";
+verbosity     2;

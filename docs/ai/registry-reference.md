@@ -9,7 +9,7 @@ LOOK UP, never read end to end.  Prose, reasons and worked examples: [`unit-ops.
 
 Key line: `name[*] type [unit] bounds {enum} =default`; `*` required; `=x` the key's description says the engine defaults to x, `ui=x` only the GUI editor starts at x (the engine may still REQUIRE the key); type n number, i integer, s string, b boolean, o object, a<t> array; bounds `>=` `>` `<=` `<`; `a.b` is a key inside object `a`, `a[].b` inside its list items.  Keys are the unit's `operation { }` block (a props operation: its own keys).  `x = y` heading: the same unit under two registered names, identical keys.  A key with no unit is dimensionless or not a quantity.  The bracketed path after a description is the implementing class; in the registries block `Class <source under src/>: words`.
 
-Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 57 property operations.
+Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 59 property operations.
 
 ## Registries (the `model` / `type` words each factory accepts)
 
@@ -49,7 +49,7 @@ OsmoticModel <unitOperations/membrane/osmotic/OsmoticModel>: vanHoff Pitzer
 OuterDriver <outerDriver/OuterDriver>: sweep gridSweep fitBinaryPair(retired) paretoSweep optimization designSpec
 PartitionCurve <unitOperations/solids/classifierModel/PartitionCurves>: whiten rosinRammler tabulated
 Phase <thermo/phase/Phase>: vapor liquid solid
-PhaseChangeHTC <unitOperations/heatTransfer/htc/PhaseChangeHTC>: NusseltFilm ZuberCHF Rohsenow
+PhaseChangeHTC <unitOperations/heatTransfer/htc/PhaseChangeHTC>: NusseltFilm ZuberCHF Rohsenow Mostinski Cooper
 PostProcessor <postProcessing/PostProcessor>: sizing costing economics batchPlan cleanUtilities pinchPass
 PressureDropModel <unitOperations/membrane/pressureDrop/PressureDropModel>: SchockMiquel
 PureFluidModel <thermo/pureFluid/PureFluidModel>: IF97 Helmholtz
@@ -191,6 +191,7 @@ Crystalliser, in one of three model depths selected by the unit's `model` slot: 
 operatingTemperature* n [K] >0
 volume n [m3] >0
 solute s
+saturation s {singleSalt|speciated}
 solidsRecovery n >=0 <=1
 cakeMoisture n >=0 <=1
 bins i >=2
@@ -247,6 +248,7 @@ distillateRecovery.tolerance n >0 ui=1e-06
 distillateRecovery.maxIter i >=1 ui=40
 P n [Pa] >0
 newton s {bounded|legacy} =bounded
+liquidPhases s {one|two} =one
 seed s {default|thermodynamic} =default
 feedQuality n >=0 <=1 ui=1.0
 method s {WangHenke|simultaneous}
@@ -836,6 +838,7 @@ Gas-phase turbine (expander) [`src/unitOperations/rotating/Turbine.H`]
 ```
 W_shaft* n [W] <0
 eta* n >0 <=1
+maxExhaustMoisture n >0 <1 =0.12
 ```
 
 ### valve
@@ -1096,6 +1099,40 @@ proposal.file s
 objective o
 ```
 
+### electrolyteMixingFit
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite... [`src/propertyOps/ElectrolyteMixingFit.H`]
+```
+ions* o
+ions.like* a<s>
+ions.common* s
+salts* a<o>
+salts[].name* s
+salts[].solid* s
+dataset* s
+window o
+window.Tmin n [K]
+window.Tmax n [K]
+free* a<s>
+heldOut a<o>
+heldOut[].column s
+heldOut[].equals n
+heldOut[].Tmin n [K]
+heldOut[].Tmax n [K]
+heldOut[].dataset s
+grade o
+grade.limits_pct a<n> [%]
+grade.maxCondition n
+source s
+fittedInCase s
+gradeCaps a<s>
+proposal o
+proposal.theta s
+proposal.psi s
+planted o
+planted.theta n [kg/mol]
+planted.psi n [kg^2/mol^2]
+```
+
 ### elementalComposition
 Glass-box surface of the ONE shared formula parser (src/thermo/ElementComposition) that every balance... [`src/propertyOps/ElementCompositionOp.H`]
 ```
@@ -1238,6 +1275,11 @@ residual.dataset s
 residual.data a<n>
 residual.membrane s
 residual.rejection s {intrinsic|observed}
+residual.blocks a<o>
+residual.ternaryLLE o
+residual.ternaryLLE.components a<s>
+residual.ternaryLLE.sigma n
+residual.ternaryLLE.origin s
 residual.excessEnthalpy o
 residual.excessEnthalpy.sigma n
 residual.excessEnthalpy.origin s
@@ -1507,6 +1549,20 @@ output o
 output.file s
 ```
 
+### minimumReflux
+Minimum reflux by the boundary value method (Doherty & Malone 2001, Secs [`src/propertyOps/MinimumRefluxOp.H`]
+```
+state o
+feed* o
+distillate* o
+bottoms* o
+refluxFactor* n
+relativeVolatility o
+scan o
+tolerance o
+maxStages n
+```
+
 ### mixingRules
 The van der Waals ONE-FLUID DECOMPOSITION of a cubic EoS's mixture parameters at one state: every pure a_i(T)... [`src/propertyOps/MixingRules.H`]
 ```
@@ -1745,6 +1801,10 @@ relativeHumidity a<n> [%]
 wetBulb a<n> [degC]
 output o
 output.file* s
+state o
+state.T n [degC]
+state.RH n [%] >0 <=100
+state.Y n [kg/kg] >=0
 ```
 
 ### purePhaseDiagram

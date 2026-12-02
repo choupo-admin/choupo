@@ -1,0 +1,3 @@
+application   choupoProps;
+description   "DIPE + water NRTL fitted to Hwang 2008 solubility; start scan, acceptance verdicts (notValidated and validated), proposal, judged tie-line and bubble blocks";
+verbosity     2;

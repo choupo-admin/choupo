@@ -62,6 +62,7 @@ Description
 #include "core/Types.H"
 #include "streams/ProcessStream.H"
 #include "thermo/SaturationCurves.H"
+#include "result/ColumnParts.H"      // the column's parts (C589)
 #include "result/UnitProfile.H"      // profiles only -- never the unit-op
                                     //   hierarchy (build hygiene).  Moved out
                                     //   of `unitOperations/` with this header:
@@ -163,6 +164,7 @@ struct SimulationResult
     std::map<std::string, RecycleLoop>                             recycleLoops;
     std::map<std::string, std::vector<scalar>>                     convergence;
     std::map<std::string, UnitProfile>                             profiles;
+    std::map<std::string, ColumnParts>                             columnParts;   // C589: a column's parts, never streams
     std::map<std::string, EquipmentSizing>                         sizings;
 
     //  DID A SIZING PASS RUN AT ALL?  `sizings` being empty means two very

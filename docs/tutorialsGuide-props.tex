@@ -185,7 +185,7 @@ WHAT MAKES THIS A CLEANER TEST THAN acetone01. Both components are CURATED: acet
 
 WHAT LUYBEN GIVES, and it is less than for the IPA binary: acetone's normal boiling point 329.4 K, and the qualitative statement that acetone/water has NO azeotrope but a pinch at the high-acetone end. A qualitative claim is still falsifiable -- a model that invents an azeotrope here would be wrong in a way no AAD would show.
 
-NOTE THE WATER LEG IS KNOWN TO BE 0.70 K LOW before it is measured again here: Choupo's curated water record puts the normal boiling point at 372.4536 K against the definition's 373.15 K, because its Antoine set is being used at the very top of its own declared window (see acetone01\_ipa\_water\_azeotrope/CLAUDE.md). It is repeated in this case rather than assumed, because a number quoted from another case is a number with two homes.
+NOTE ON THE WATER LEG. Until 2026-11-16 the curated water record put the normal boiling point 0.70 K low (372.4536 K against the definition's 373.15 K), because its Antoine set was used at the very top of its own declared window. The record's law is now the IAPWS equation and the water leg reads 373.1243 K (pinned in `expected`, bp\_water T\_bubble); the 0.70 K survives only in the older prose of acetone01\_ipa\_water\_azeotrope. The leg is repeated in this case rather than assumed, because a number quoted from another case is a number with two homes.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -473,7 +473,7 @@ THE EVIDENCE. constant/experiments/methanol-water-bubble-je200341c.dat: Yang, Ma
 
 THE THREE CANDIDATES. The catalogue NRTL pair (regressed by Choupo in curate04 on ANOTHER study, so this set is a validation of it), UNIFAC (predictive, from the components' groups) and ideal mixing. What the curate04 case found holds here to the digit: UNIFAC is closer than the fitted pair on this set, and the fitted pair is `validated` -- inside its declared band, never better than every alternative.
 
-WHAT IS NOT CLAIMED. Nothing is fitted here. Part of every residual is the catalogue water Antoine record's own 0.70 K at 101.32 kPa, which no pair can remove. This is the engine witness of the Property Explorer's Evidence view, which synthesises exactly these operations (one choupoProps run per candidate) and only subtracts.
+WHAT IS NOT CLAIMED. Nothing is fitted here. Part of every residual is the catalogue water record's own deviation at 101.32 kPa (0.70 K low while it was an Antoine fit; the record's law has been the IAPWS equation since 2026-11-16, and the `expected` file pins the current figures), which no pair can remove. This is the engine witness of the Property Explorer's Evidence view, which synthesises exactly these operations (one choupoProps run per candidate) and only subtracts.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -618,6 +618,128 @@ NOT IN THE READING. The all-binary row of Table 15-8 (water / MIBK mutual solubi
 \goldrow{aad}{perry\_table15\_8}{tie\_unifac.wE\_aceticAcid.aadAbs}{0.0310105107019}
 \goldrow{aad}{perry\_table15\_8}{tie\_unifac.wE\_water.aadAbs}{0.0432948894869}
 \goldrow{aad}{perry\_table15\_8}{tie\_unifac.wE\_methylIsobutylKetone.aadAbs}{0.0561117991127}
+\end{tutgolden}
+
+\clearpage
+\tutentry{minReflux01\_benzene\_toluene}{tutorials/props/compare/minReflux01\_benzene\_toluene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{benzene\_toluene}\\[-1pt]{\tiny minimumReflux}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{book\_fig4\_16}\\[-1pt]{\tiny minimumReflux}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Minimum reflux, binary: boundary value method against the closed form and the book's 0.968}
+\begin{tutnarrative}
+WHAT IT IS. The minimum reflux of a BINARY by the boundary value method (`minimumReflux`; Theory Guide sec:minimum-reflux; Doherty \& Malone, Conceptual Design of Distillation Systems, 2001, Secs. 4.2-4.3), held to the two closed forms a binary has. The method marches the liquid profile of each section from its product to its pinch under constant molar overflow; the separation is feasible when the two profiles overlap, and r\_min is where they first do. For a binary with a saturated-liquid feed that is the feed pinch, and Eq. 4.59 (p. 141) gives it in one line:
+
+r\_min = (x\_D - y$\ast$(z\_F)) / (y$\ast$(z\_F) - z\_F)
+
+`benzene\_toluene` the mixture and products of tutorials/steady/distillation/shortcut01\_benzene\_toluene (50/50, saturated liquid, 1 atm, 99 \% of the benzene overhead and 1 \% of the toluene: x\_D = 0.99, x\_B = 0.01) on the case's own K-values (Raoult). TARGET (logic): the bisection's r\_min equals the closed form with the same y$\ast$ to the bisection's tolerance (1e-4): 1.2943 against 1.2942, difference 2.9e-5. Underwood's value in shortcut01 holds alpha constant at the feed bubble point and is NOT an identity with this. At 1.3 r\_min: 20 theoretical stages (reboiler included), feed on stage 10 from the top.
+
+`book\_fig4\_16` the book's own binary of Figs. 4.16-4.17 (pp. 144-146): hexane / heptane at a constant relative volatility 2.37, x\_F = 0.5, x\_D = 0.9, x\_B = 0.01, q = 1. No property is read (`relativeVolatility`). TARGET (check value): the book prints r\_min = 0.968 and (V\_B/F)\_min = 1.084 (p. 146); by hand (0.9 - 0.70326)/(0.70326 - 0.5) = 0.9679. The run gives 0.9679 and 1.0834.
+
+WHAT TO LOOK AT. The default figure is the y-x diagram with the two marches at r\_min (they meet at the feed composition) and at the operating reflux (they overlap: any stage in the overlap can take the feed, and the one that gives the fewest stages is reported). The `scan` figure is the book's Fig. 4.17: the distance between the two pinches against r/(r+1), reaching zero at r\_min.
+
+NOT IN IT. No energy balance (constant molar overflow); the stage count is a first estimate for a rigorous column, not a replacement for it.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{benzene\_toluene}{B\_F}{0.5}
+\goldrow{diag}{benzene\_toluene}{D\_F}{0.5}
+\goldrow{diag}{benzene\_toluene}{N\_rect}{9.97740588887}
+\goldrow{diag}{benzene\_toluene}{N\_strip}{10}
+\goldrow{diag}{benzene\_toluene}{N\_total}{20}
+\goldrow{diag}{benzene\_toluene}{VB\_F\_min}{1.14712471994}
+\goldrow{diag}{benzene\_toluene}{controllingPinch}{0}
+\goldrow{diag}{benzene\_toluene}{feasible}{1}
+\goldrow{diag}{benzene\_toluene}{feasibleWindows}{1}
+\goldrow{diag}{benzene\_toluene}{feedStage}{10}
+\goldrow{diag}{benzene\_toluene}{marchesNotEnded}{0}
+\goldrow{diag}{benzene\_toluene}{r}{1.68252427184}
+\goldrow{diag}{benzene\_toluene}{r\_min}{1.29424943988}
+\goldrow{diag}{benzene\_toluene}{r\_min\_closedForm}{1.29422007141}
+\goldmore{22}
+\end{tutgolden}
+
+\clearpage
+\tutentry{minReflux03\_benzene\_toluene\_xylene}{tutorials/props/compare/minReflux03\_benzene\_toluene\_xylene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fig4\_18}\\[-1pt]{\tiny minimumReflux}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Minimum reflux, benzene / toluene / xylene (Raoult): boundary value method against the book's 1.518}
+\begin{tutnarrative}
+WHAT IT IS. The TERNARY anchor of `minimumReflux` (boundary value method; Theory Guide sec:minimum-reflux): the direct split of Doherty \& Malone, Conceptual Design of Distillation Systems (2001), Fig. 4.18, p. 147, whose whole specification is printed with the figure:
+
+feed distillate bottoms benzene 0.3000 0.9900 1.0e-5 toluene 0.3000 0.0100 0.4261 xylene 0.4000 1.0e-10 0.5739 1 atm, q = 1, Raoult's law
+
+The run declares the feed, the distillate and the bottoms' benzene; the balance returns 0.4261 and 0.5739.
+
+TARGET (p. 146 and Fig. 4.19): r\_min = 1.518 and (V\_B/F)\_min = 0.763. The book finds them by the zero-area alignment of three pinches (Eq. 4.72), exact at constant relative volatility; this run finds the reflux at which the stripping profile first ENDS on the rectifying one. Band declared before the run: 3 \% (the book does not say which xylene, nor print its vapour pressures; m-xylene and the catalogue's own are used here).
+
+WHAT THE RUN GIVES. r\_min = 1.538 (+1.3 \%), (V\_B/F)\_min = 0.769 (+0.8 \%): inside the band. As information, run by hand: o-xylene 1.506, p-xylene 1.545. At 1.3 r\_min: 43 theoretical stages, feed on stage 21 from the top (the book prints no stage count for this example).
+
+WHAT TO LOOK AT. The default figure: at r\_min the stripping profile stops on the rectifying profile, which has turned at its saddle on the benzene-toluene edge, as in Fig. 4.18(b).
+
+NOT IN IT. No energy balance (constant molar overflow).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fig4\_18}{B\_F}{0.696976737139}
+\goldrow{diag}{fig4\_18}{D\_F}{0.303023262861}
+\goldrow{diag}{fig4\_18}{N\_rect}{20.6292874869}
+\goldrow{diag}{fig4\_18}{N\_strip}{21.6774216261}
+\goldrow{diag}{fig4\_18}{N\_total}{43}
+\goldrow{diag}{fig4\_18}{VB\_F\_min}{0.763}
+\goldrow{diag}{fig4\_18}{controllingPinch}{1}
+\goldrow{diag}{fig4\_18}{crossings}{1}
+\goldrow{diag}{fig4\_18}{feasible}{1}
+\goldrow{diag}{fig4\_18}{feasibleWindows}{1}
+\goldrow{diag}{fig4\_18}{feedStage}{21}
+\goldrow{diag}{fig4\_18}{marchesNotEnded}{0}
+\goldrow{diag}{fig4\_18}{r}{1.99967776584}
+\goldrow{diag}{fig4\_18}{r\_min}{1.518}
+\goldmore{4}
+\end{tutgolden}
+
+\clearpage
+\tutentry{minReflux04\_acetone\_water\_unifac}{tutorials/props/compare/minReflux04\_acetone\_water\_unifac}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{d970}\\[-1pt]{\tiny minimumReflux}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{d990}\\[-1pt]{\tiny minimumReflux}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Minimum reflux, acetone + water on UNIFAC: 97 \% gives r\_min (closed form), 99 \% is infeasible as the model's azeotrope}
+\begin{tutnarrative}
+WHAT IT IS. The minimum reflux of a NON-IDEAL binary by the boundary value method (`minimumReflux`; Theory Guide sec:minimum-reflux), on the package's own K-values: acetone + water, UNIFAC liquid, ideal vapour, 1 atm, a dilute saturated-liquid feed (x\_F = 0.0056, bottoms 0.0003 acetone). Two distillate specifications on the SAME feed:
+
+`d970` x\_D(acetone) = 0.97. TARGET (logic): the bisection's r\_min equals the binary closed form (Eq. 4.59 at the feed pinch, with y$\ast$ from the package's bubble point) to the bisection's tolerance: 4.3133 against 4.3132. Every march ends at a pinch, one feasible window, no stalled reflux.
+
+`d990` x\_D = 0.99. TARGET (the MODEL's prediction): INFEASIBLE. UNIFAC predicts an acetone + water azeotrope at x about 0.978 at 1 atm; a distillate beyond it cannot be reached from the dilute side at any reflux, however tall the column. The verdict is the model's. MEASURED acetone + water data show NO azeotrope (the system is a pinched, non- azeotropic one), so this refusal is a UNIFAC artefact to be read as such, not as a property of the real mixture; compare a fitted model (NRTL) before trusting a high-purity acetone design.
+
+WHAT TO LOOK AT. The log's `scan`: every march ends (marchesNotEnded 0), a single feasible window for `d970`, none for `d990`. A march that stops before its pinch is reported "stalled", never feasible or infeasible.
+
+NOT IN IT. No energy balance (constant molar overflow); the stage count is a first estimate for a rigorous column.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{d970}{B\_F}{0.99453439208}
+\goldrow{diag}{d970}{D\_F}{0.00546560791998}
+\goldrow{diag}{d970}{N\_rect}{14.964750739}
+\goldrow{diag}{d970}{N\_strip}{6}
+\goldrow{diag}{d970}{N\_total}{21}
+\goldrow{diag}{d970}{VB\_F\_min}{0.0290402517061}
+\goldrow{diag}{d970}{controllingPinch}{0}
+\goldrow{diag}{d970}{feasible}{1}
+\goldrow{diag}{d970}{feasibleWindows}{1}
+\goldrow{diag}{d970}{feedStage}{15}
+\goldrow{diag}{d970}{marchesNotEnded}{0}
+\goldrow{diag}{d970}{r}{5.60725126476}
+\goldrow{diag}{d970}{r\_min}{4.31327020366}
+\goldrow{diag}{d970}{r\_min\_closedForm}{4.31321438732}
+\goldmore{11}
 \end{tutgolden}
 
 \clearpage
@@ -1039,7 +1161,7 @@ THE FIT. NRTL with a\_ij = a\_ji = 0 and alpha = 0.30 fixed: TWO parameters (b\_
 
 REFITTED 2026-11-16. Water's catalogue vapour pressure moved from an Antoine fit to the IAPWS equation, and this pair was fitted again on the new curve; the b\_ij, b\_ji, rms and held-out AAD below are the new run's. Figures that are not restated (the overlay's UNIFAC and ideal columns, the water record's boiling-point error) are the earlier run's and are SUPERSEDED by the `expected` file, which pins the current ones.
 
-WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 146.4 K, b\_ji = 61.4 K, in-sample rms 0.50 K over 54 points on six isobars. fit\_nrtl\_start2, from (800, -400), lands on the same pair to 0.01 K -- one minimum, not a start point's choice. HELD OUT (101.32 kPa, another laboratory): AAD 0.57 K (0.160 \%) against a band of 0.33 \% declared before the fit $\to$ `validated`, and the pair is the catalogue record NRTL/methanol-water.dat. fit\_nrtl\_ab frees a\_ij and a\_ji too: the run says `NOT individually identifiable` (a and b trade off, max|corr| 0.996) and its held-out AAD is WORSE (0.64 K). Six isobars over 15-95 kPa do not pay for a second temperature coefficient -- which is why the record carries two. THE OVERLAY SAYS SOMETHING THE VERDICT DOES NOT: on the held-out set UNIFAC (0.36 K) is closer than the fitted pair (0.53 K). The pair was regressed below atmospheric pressure and is validated, not best; `validated` means inside the declared band, never better than every alternative. Ideal mixing misses by 2.8 K. Part of every residual here is not the pair's: the catalogue water Antoine record boils 0.70 K low at 101.32 kPa (measured at this set's own pure endpoint), and no pair can remove that.
+WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 146.4 K, b\_ji = 61.4 K, in-sample rms 0.50 K over 54 points on six isobars. fit\_nrtl\_start2, from (800, -400), lands on the same pair to 0.01 K -- one minimum, not a start point's choice. HELD OUT (101.32 kPa, another laboratory): AAD 0.57 K (0.160 \%) against a band of 0.33 \% declared before the fit $\to$ `validated`, and the pair is the catalogue record NRTL/methanol-water.dat. fit\_nrtl\_ab frees a\_ij and a\_ji too: the run says `NOT individually identifiable` (a and b trade off, max|corr| 0.996) and its held-out AAD is WORSE (0.64 K). Six isobars over 15-95 kPa do not pay for a second temperature coefficient -- which is why the record carries two. THE OVERLAY SAYS SOMETHING THE VERDICT DOES NOT: on the held-out set UNIFAC (0.36 K) is closer than the fitted pair (0.53 K). The pair was regressed below atmospheric pressure and is validated, not best; `validated` means inside the declared band, never better than every alternative. Ideal mixing misses by 2.8 K. Part of every residual here is not the pair's: the catalogue water record's own deviation at 101.32 kPa (0.70 K low while it was an Antoine fit, measured at this set's own pure endpoint; the law has been the IAPWS equation since 2026-11-16), and no pair can remove that.
 
 WHAT IS NOT CLAIMED. The pair is correct at these pressures and in this frame (ideal-gas vapour, the catalogue's Antoine records); nothing here tests it at high pressure, against LLE, or with another vapour model.
 
@@ -1533,21 +1655,166 @@ WHAT IS NOT CLAIMED. The pair lives in this frame: ideal-gas vapour, the catalog
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484496587317}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132477465634}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354096906963}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484496587317}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492798374221}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623597734929}
-\goldrow{diag}{fit\_binodal}{chi2}{209.846056268}
-\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056268}
-\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.39384225073}
-\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.556001186}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484484275108}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132474099067}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354084599501}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484484275108}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492780076242}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623579427455}
+\goldrow{diag}{fit\_binodal}{chi2}{209.846056152}
+\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056152}
+\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.39384224609}
+\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.561265659}
 \goldrow{diag}{fit\_binodal}{converged}{1}
 \goldrow{diag}{fit\_binodal}{corr\_computed}{1}
 \goldrow{diag}{fit\_binodal}{dof}{25}
 \goldrow{diag}{fit\_binodal}{identifiable}{1}
 \goldmore{162}
+\end{tutgolden}
+
+\clearpage
+\tutentry{curate15\_synthetic\_ternary\_lle}{tutorials/props/curation/curate15\_synthetic\_ternary\_lle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_ternary}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{SYNTHETIC ethanol/water/benzene: ONE NRTL pair (ethanol-benzene) recovered from engine-generated bubble temperatures AND ternary tie lines in one fit, the other two pairs held}
+\begin{tutnarrative}
+ONE PAIR FITTED TO TERNARY TIE LINES, the other two held.
+
+WHAT THIS IS. A SYNTHETIC witness, labelled as such wherever it can be: the two datasets under constant/experiments/ were GENERATED by running Choupo's own engine (propertyPoint T\_bubble, propertyScanTernary mode lle) on an ethanol/water/benzene NRTL package of KNOWN parameters. No laboratory value is involved, so the case shows that the machinery recovers what it was given and nothing about the real system.
+
+WHY. Three pairs fitted to binary evidence can predict a ternary two-liquid region far too small (benzene-ethanol fitted to VLE only has never been asked where the liquid splits). `kind T\_bubble+ternaryLLE` fits ONE pair (here ethanol-benzene, parameters b\_ij and b\_ji) to the pair's own bubble temperatures AND to measured ternary tie lines. A tie line is three rows, the iso-activity differences ln(gamma\_i x\_i)\textasciicircum{}I - ln(gamma\_i x\_i)\textasciicircum{}II over the declared sigma, with gamma from the FULL three-pair package (the other two pairs read from the case and held). See Theory Guide sec:fit-ternary-lle-residual.
+
+WHAT THE RUN SHOWS (pinned in `expected`). The fit recovers b\_ij = 300 K and b\_ji = 250 K of the generating pair; that is arithmetic, not evidence about ethanol/water/benzene. Fit-only evidence: no held-out ternary verdict is built.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fit\_ternary}{bubble\_aad\_fit}{2.00669717287e-08}
+\goldrow{diag}{fit\_ternary}{bubble\_max\_fit}{3.84174541068e-08}
+\goldrow{diag}{fit\_ternary}{chi2}{4.93350524314e-12}
+\goldrow{diag}{fit\_ternary}{chi2\_in\_sample}{4.93350524314e-12}
+\goldrow{diag}{fit\_ternary}{chi2\_reduced}{1.54172038848e-13}
+\goldrow{diag}{fit\_ternary}{cond\_JtJ}{5.95418042984}
+\goldrow{diag}{fit\_ternary}{converged}{1}
+\goldrow{diag}{fit\_ternary}{corr\_computed}{1}
+\goldrow{diag}{fit\_ternary}{dof}{32}
+\goldrow{diag}{fit\_ternary}{identifiable}{1}
+\goldrow{diag}{fit\_ternary}{invertible}{1}
+\goldrow{diag}{fit\_ternary}{iter}{5}
+\goldrow{diag}{fit\_ternary}{max\_abs\_corr}{0.906733753785}
+\goldrow{diag}{fit\_ternary}{max\_abs\_resid}{3.84174541068e-08}
+\goldmore{15}
+\end{tutgolden}
+
+\clearpage
+\tutentry{curate16\_synthetic\_composite\_fit}{tutorials/props/curation/curate16\_synthetic\_composite\_fit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_composite}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{SYNTHETIC ethanol/water/benzene: TWO NRTL pairs (ethanol-benzene, ethanol-water) recovered together from engine-generated bubble temperatures AND ternary tie lines in one composite fit, the third pair held}
+\begin{tutnarrative}
+A COMPOSITE FIT: TWO PAIRS FREE AT ONCE, the third held, ONE least-squares problem over evidence of three kinds.
+
+WHAT THIS IS. A SYNTHETIC witness, labelled as such wherever it can be: the three datasets under constant/experiments/ were GENERATED by running Choupo's own engine (propertyPoint T\_bubble, propertyScanTernary mode lle) on an ethanol/water/benzene NRTL package of KNOWN parameters. No laboratory value is involved, so the case shows that the machinery recovers what it was given and nothing about the real system.
+
+WHY. Benzene + ethanol + water has bubble temperatures on two binaries and tie lines on a ternary that depends on all three pairs. The single kinds of fitParameters are exclusive and their bubble rows read one pair, so the two free pairs could only be fitted jointly outside the engine. `kind composite` takes `blocks`: each block is a pair (or the ternary), a dataset and its OWN sigma with its origin; the free parameters are the union of the parameters listed below, the held pair (benzene-water) is read from its record. See Theory Guide sec:fit-composite.
+
+WHAT THE RUN SHOWS (pinned in `expected`). Both pairs are recovered from the wrong start: ethanol-benzene b\_ij = 300 K, b\_ji = 250 K and ethanol-water b\_ij = -60 K, b\_ji = 450 K (the generating values); that is arithmetic, not evidence about the real system. The report lists each block's rows, AAD and maximum, and for each pair the parameters and their correlation matrix.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fit\_composite}{chi2}{3.27962537849e-11}
+\goldrow{diag}{fit\_composite}{chi2\_reduced}{8.19906344623e-13}
+\goldrow{diag}{fit\_composite}{cond}{26.3449874902}
+\goldrow{diag}{fit\_composite}{converged}{1}
+\goldrow{diag}{fit\_composite}{dof}{40}
+\goldrow{diag}{fit\_composite}{identifiable}{1}
+\goldrow{diag}{fit\_composite}{iter}{5}
+\goldrow{diag}{fit\_composite}{maxAbsCorr}{0.950735786479}
+\goldrow{diag}{fit\_composite}{n\_blocks}{3}
+\goldrow{diag}{fit\_composite}{n\_data}{44}
+\goldrow{diag}{fit\_composite}{n\_params}{4}
+\goldrow{diag}{fit\_composite}{params\_at\_bound}{0}
+\goldrow{diag}{fit\_composite}{penalised\_points}{0}
+\goldrow{diag}{fit\_composite}{rms}{8.63347788671e-07}
+\goldmore{7}
+\end{tutgolden}
+
+\clearpage
+\tutentry{curate17\_synthetic\_tieline\_fit}{tutorials/props/curation/curate17\_synthetic\_tieline\_fit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_tieline}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{SYNTHETIC ethanol/water/benzene: two NRTL pairs recovered in one composite fit whose ternary rows are the engine's own flashed tie lines (layer compositions, ln D of ethanol, tangent-plane distance); four tie lines fitted, four judged only}
+\begin{tutnarrative}
+A COMPOSITE FIT WHOSE TERNARY ROWS ARE THE ENGINE'S OWN FLASHED TIE LINES (block kind `tieLine`).
+
+WHAT THIS IS. A SYNTHETIC witness, labelled as such wherever it can be: the three datasets under constant/experiments/ are those of curate16\_synthetic\_composite\_fit, GENERATED by running Choupo's own engine on an ethanol/water/benzene NRTL package of KNOWN parameters. No laboratory value is involved, so the case shows that the machinery recovers what it was given and nothing about the real system.
+
+WHY. curate16 holds the ternary tie lines by iso-activity rows evaluated AT the measured compositions. Those rows are zero when the model's tie line passes through the data, but they do not say where the model's own tie line lies when it does not, nor whether the two liquids it finds are stable; on the real system, with ternary terms free, that objective ran to a set whose flashed layers were far from the data. A `tieLine` block asks the engine's liquid-liquid flash for the two layers of each tie line's midpoint and holds SIX rows per tie line: four layer compositions (over sigmaX), ln D of the distributed component (over sigmaLnD), and the tangent-plane distance of the flashed liquids (over sigmaStability; zero when both are stable). See Theory Guide sec:fit-tieline-residual.
+
+THE TWO TIE-LINE BLOCKS. The eight tie lines are split by hand into two files of four: the first is FITTED, the second is `judgeOnly true;` -- its rows are computed with the fitted parameters and reported, and enter neither the objective nor the degrees of freedom.
+
+WHAT THE RUN SHOWS (pinned in `expected`). Both pairs are recovered from the wrong start: ethanol-benzene b\_ij = 300 K, b\_ji = 250 K and ethanol-water b\_ij = -60 K, b\_ji = 450 K (the generating values); the judged tie lines are then reproduced too, and no flashed liquid is unstable. That is arithmetic, not evidence about the real system.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fit\_tieline}{chi2}{2.92228639924e-11}
+\goldrow{diag}{fit\_tieline}{chi2\_reduced}{7.3057159981e-13}
+\goldrow{diag}{fit\_tieline}{cond}{66.1689791061}
+\goldrow{diag}{fit\_tieline}{converged}{1}
+\goldrow{diag}{fit\_tieline}{dof}{40}
+\goldrow{diag}{fit\_tieline}{identifiable}{1}
+\goldrow{diag}{fit\_tieline}{iter}{7}
+\goldrow{diag}{fit\_tieline}{maxAbsCorr}{0.976812330528}
+\goldrow{diag}{fit\_tieline}{n\_blocks}{4}
+\goldrow{diag}{fit\_tieline}{n\_data}{68}
+\goldrow{diag}{fit\_tieline}{n\_params}{4}
+\goldrow{diag}{fit\_tieline}{params\_at\_bound}{0}
+\goldrow{diag}{fit\_tieline}{penalised\_points}{0}
+\goldrow{diag}{fit\_tieline}{rms}{8.14957667507e-07}
+\goldmore{10}
+\end{tutgolden}
+
+\clearpage
+\tutentry{curate18\_dipe\_water\_fit\_shows\_itself}{tutorials/props/curation/curate18\_dipe\_water\_fit\_shows\_itself}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fitA}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fitB}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{DIPE + water NRTL fitted to Hwang 2008 solubility; start scan, acceptance verdicts (notValidated and validated), proposal, judged tie-line and bubble blocks}
+\begin{tutnarrative}
+A FIT THAT SHOWS ITSELF (C581).
+
+WHAT THIS IS. The diisopropyl ether + water NRTL pair fitted to its measured mutual solubility (Hwang, Park \& Choi 2008, Fluid Phase Equilib. 269, 1-5, doi:10.1016/j.fluid.2008.04.010); the ternary tie lines of the same article (isopropanol the third component; four of the eight, the others being held back) and the isopropanol + water bubble line (Zhang et al. 2016, Fluid Phase Equilib., doi:10.1016/j.fluid.2015.11.034) are JUDGED, never fitted (judgeOnly). Each file under constant/experiments/ names its source, DOI and uncertainty.
+
+WHAT IT PINS (C581). START SCAN: fitA starts from b\_ij = b\_ji = 0 (ideal mixing: one liquid at every tie line); the run announces START SCAN and takes the grid point that splits the liquids. ACCEPTANCE: fitA's band is tight (maxLLE 0.005, maxLnD 0.15) and its verdict is notValidated; fitB starts from 1000/1000 with a wide band (maxLLE 0.08, maxLnD 1.5) and its verdict is validated. The bands are this case's own, origin said in each: a verdict is what a band says. output \{ proposal auto \}: the freed pair and the verdict are written to constant/parameters/NRTL/<operation>.fit-proposal.dat; the reader decides. a judged bubble block beside a judged tieLine block, neither moving the fit. The fit's own tables and default views appear with no declaration.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{fitA}{chi2}{68.9469737505}
+\goldrow{diag}{fitA}{chi2\_reduced}{4.92478383932}
+\goldrow{diag}{fitA}{cond}{105.892891418}
+\goldrow{diag}{fitA}{converged}{1}
+\goldrow{diag}{fitA}{dof}{14}
+\goldrow{diag}{fitA}{identifiable}{1}
+\goldrow{diag}{fitA}{iter}{5}
+\goldrow{diag}{fitA}{maxAbsCorr}{0.552328032851}
+\goldrow{diag}{fitA}{n\_blocks}{3}
+\goldrow{diag}{fitA}{n\_data}{54}
+\goldrow{diag}{fitA}{n\_params}{2}
+\goldrow{diag}{fitA}{params\_at\_bound}{0}
+\goldrow{diag}{fitA}{penalised\_points}{0}
+\goldrow{diag}{fitA}{rms}{2.07585786108}
+\goldmore{24}
 \end{tutgolden}
 
 \subsection{electrolyte}
@@ -3816,7 +4083,7 @@ What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciit
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{airWater}{Lewis\_last}{0.850543}
+\goldrow{diag}{airWater}{Lewis\_last}{0.850543035475}
 \goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.014672507579}
 \goldrow{diag}{airWater}{Y\_sat\_first}{0.00377519384732}
 \goldrow{diag}{airWater}{Y\_sat\_last}{0.152481323977}
@@ -3824,6 +4091,13 @@ What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciit
 \goldrow{diag}{airWater}{nRhCurves}{4}
 \goldrow{diag}{airWater}{nSaturationPoints}{61}
 \goldrow{diag}{airWater}{nTrueWetBulbCurves}{3}
+\goldrow{diag}{airWater}{state\_RH\_pct}{50}
+\goldrow{diag}{airWater}{state\_T\_C}{30}
+\goldrow{diag}{airWater}{state\_Y}{0.0133156193521}
+\goldrow{diag}{airWater}{state\_adiabaticSat\_C}{21.9774369961}
+\goldrow{diag}{airWater}{state\_dewPoint\_C}{18.4474699364}
+\goldrow{diag}{airWater}{state\_enthalpy\_kJperKgDry}{64.6274932191}
+\goldmore{1}
 \end{tutgolden}
 
 \clearpage
@@ -5397,6 +5671,45 @@ THE EXERCISE. (1) The SRK liquid volume is too large, by a percentage that grows
 \goldmore{178}
 \end{tutgolden}
 
+\clearpage
+\tutentry{zRoots01\_propane\_pr}{tutorials/props/molecular/zRoots01\_propane\_pr}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{p12bar}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{p30bar\_one\_real\_root}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Both labelled compressibility roots of Peng-Robinson propane at 320 K: Z\_vapour and Z\_liquid across the two-root region, and one state with a single real root.}
+\begin{tutnarrative}
+THE TWO LABELLED ROOTS OF ONE CUBIC.
+
+`Z` (and its explicit name `Z\_vapour`) is the vapour-label root of the equation of state; `Z\_liquid` is the liquid-label root of the SAME cubic at the same T, P and composition. Propane, Peng-Robinson, 320 K:
+
+12 bar -- two real roots (Psat(320 K) is about 16 bar, so 12 bar is a superheated vapour and the liquid root is metastable): both labels carry a genuine root. 30 bar -- above the saturation pressure the only real root is the liquid's: the vapour label has no root of its own, the EoS returns its PSEUDO-root (the vapour spinodal volume, Z 0.5529) and announces it, once. Z\_vapour there is an extrapolation.
+
+\end{tutnarrative}
+\tutreadme{runCase tutorials/props/molecular/zRoots01\_propane\_pr (under choupoProps)}
+\tutreadme{A cubic equation of state has up to three real volume roots at one (T, P). Z (and its explicit name Z\_vapour) is the compressibility of the vapour-label root; Z\_liquid is the liquid-label root of the SAME cubic at the same T, P and composition.}
+\tutreadme{At 30 bar the run prints the EoS's pseudo-root advisory: Z\_vapour there is the vapour spinodal's value, an extrapolation, not a state of that phase.}
+\tutreadme{Exercise: check Z\_liquid = P v\_molar\_liq / (R T) from the printed v\_molar\_liq.}
+\begin{tutgolden}
+\goldrow{diag}{p12bar}{Cp\_ig}{78.6048512}
+\goldrow{diag}{p12bar}{H\_R}{-1402.29465598}
+\goldrow{diag}{p12bar}{H\_ig}{-103034.174736}
+\goldrow{diag}{p12bar}{H\_real}{-104436.469392}
+\goldrow{diag}{p12bar}{P}{1200000}
+\goldrow{diag}{p12bar}{S\_R}{-2.95346039919}
+\goldrow{diag}{p12bar}{S\_ig}{255.029314362}
+\goldrow{diag}{p12bar}{S\_real}{252.075853963}
+\goldrow{diag}{p12bar}{T}{320}
+\goldrow{diag}{p12bar}{Z}{0.815737828054}
+\goldrow{diag}{p12bar}{Z\_liquid}{0.043558834839}
+\goldrow{diag}{p12bar}{Z\_vapour}{0.815737828054}
+\goldrow{diag}{p12bar}{gamma}{1.11828733324}
+\goldrow{diag}{p12bar}{v\_molar}{0.00180864578065}
+\goldmore{16}
+\end{tutgolden}
+
 \subsection{powder}
 \grouptheory{powder}
 \clearpage
@@ -5812,6 +6125,85 @@ Run-only + KPI golden; see README.md for the provenance of every number and for 
 \end{tutgolden}
 
 \clearpage
+\tutentry{nrtl\_ternary\_ethanol\_water\_benzene}{tutorials/props/scan/nrtl\_ternary\_ethanol\_water\_benzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{eb\_bubble}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{b01}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{b06}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{b12}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{v01}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{v09}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{lle298}\\[-1pt]{\tiny propertyScanTernary}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{lle335}\\[-1pt]{\tiny propertyScanTernary}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Extended NRTL (ternary term), ethanol/water/benzene: the public set fitted to flashed tie lines at 25 C, its bubble curve, five tie lines and two two-liquid maps}
+\begin{tutnarrative}
+the PUBLIC extended-NRTL set of ethanol / water / benzene at work (Theory Guide sec:pairs-benzene-joint).
+
+The set (constant/thermoPhysPropDict): ethanol-water from the catalogue, the named set `ternaryEWB` of the two benzene pair records, six ternary terms carried by this case. It was fitted OUTSIDE the engine to flashed tie lines (bin/curate/fit\_ternary\_tielines.py) and VERIFIED by the engine (data/curation/pairs/ethanol-water-benzene/curation/engine\_verify.py); this case pins what the engine computes with it.
+
+eb\_bubble bubble temperature of ethanol + benzene at 101.33 kPa, 21 points (the ternary terms vanish on a binary edge: this is the pair's set `ternaryEWB` alone). Measured: Wang et al. 2016, doi:10.1016/j.fluid.2015.09.030, minimum 341.15 K near x\_ethanol 0.37-0.43; the engine's AAD against its 19 points is 0.33 K, max 0.57 K. b01 b06 b12 liquid-liquid flash at the midpoint of three tie lines of Bancroft \& Hubard 1942, Table IV (FITTED), 25 C. v01 v09 the same for two tie lines of Varteressian \& Fenske 1936, Table I (NOT fitted). v01 is the most dilute line, where the two articles disagree by 20-25 \% in the ethanol distribution. lle298 the two-liquid map at 298.15 K, grid 1/20. lle335 the same at 335 K, a decanter temperature: one two-liquid region, no third liquid (the full test, grid 1/40 at nine temperatures, is the curation case's). Measured layers (mole fraction ethanol / water / benzene), for the reader: b01 aqueous 0.0382 0.9613 0.0005 organic 0.0101 0.0043 0.9856 b06 aqueous 0.2407 0.7482 0.0111 organic 0.1334 0.0397 0.8269 b12 aqueous 0.4177 0.3718 0.2105 organic 0.3309 0.1661 0.5030 v01 aqueous 0.0469 0.9528 0.0003 organic 0.0101 0.0022 0.9877 v09 aqueous 0.3411 0.5691 0.0898 organic 0.2097 0.0346 0.7557 (see README)
+
+\end{tutnarrative}
+\tutreadme{The public extended-NRTL set of ethanol / water / benzene (Theory Guide, sec:pairs-benzene-joint; the model form is sec:nrtl-ternary).}
+\tutreadme{$\ast$ The set. ethanol-water is the catalogue record; the two benzene pairs are the named set ternaryEWB of data/standards/parameters/NRTL/benzene-ethanol.dat and benzene-water.dat; the six ternary terms are carried by the case (constant/thermoPhysPropDict). The three parts are one fit: none is used without the others. $\ast$ Where it comes from. A least squares outside the engine on the flashed layer compositions and on the ethanol distribution (bin/curate/fit\_ternary\_tielines.py), fitted to the 12 tie lines at 25 C of Bancroft \& Hubard, $\ast$J. Am. Chem. Soc.$\ast$ 64 (1942) 347, Table IV; to the benzene + water solubility of Jou \& Mather (doi:10.1021/je034033g); and to the ethanol + benzene bubble temperatures of Wang et al. (doi:10.1016/j.fluid.2015.09.030). The 13 tie lines and the plait point of Varteressian \& Fenske, $\ast$Ind. Eng. Chem.$\ast$ 28 (1936) 928, Table I, were not fitted and judge it. $\ast$ What the engine found (data/curation/pairs/ethanol-water-benzene, curation/engine\_verify.py, 2026-11-30): bubble temperature AAD 0.33 K, max 0.57 K; ethanol distribution (organic over aqueous) within -24 to +7 \% on the fitted lines and 0 to +30.0 \% on the lines not fitted (band 30 \%; the most dilute line of Varteressian \& Fenske sits at +29.99 \%, and the two articles differ from each other by 20-25 \% there); no third liquid and no two-liquid island on a grid of 1/40 at nine temperatures from 298.15 to 345 K. $\ast$ What this case pins. The bubble curve of ethanol + benzene at 101.33 kPa, five tie-line flashes (b01, b06, b12 fitted; v01, v09 not fitted) and the two-liquid maps at 298.15 K and 335 K. $\ast$ Limits. Tie lines were fitted and judged at 25 C only: the width of the two-liquid region at a decanter temperature (the map at 335 K) is the model's extrapolation, held by no measurement. The engine's liquid-liquid flash returns one liquid for feeds whose layers would differ by less than about 0.2 in mole fraction, so the plait point itself is not resolved by a flash; the shortest tie line the engine finds has its midpoint at 0.396 / 0.295 / 0.309 (ethanol / water / benzene) against the measured plait point 0.393 / 0.285 / 0.322. On the ethanol + benzene binary alone the set binary of the pair record is better (AAD 0.14 K).}
+\begin{tutgolden}
+\goldrow{diag}{eb\_bubble}{n\_emptyCurves}{0}
+\goldrow{diag}{eb\_bubble}{n\_failures}{0}
+\goldrow{diag}{eb\_bubble}{n\_points}{21}
+\goldrow{diag}{b01}{first\_L1}{298.15}
+\goldrow{diag}{b01}{first\_L2}{298.15}
+\goldrow{diag}{b01}{last\_L1}{298.16}
+\goldrow{diag}{b01}{last\_L2}{298.16}
+\goldrow{diag}{b01}{n\_announcements}{0}
+\goldrow{diag}{b01}{n\_events}{0}
+\goldrow{diag}{b01}{n\_points}{2}
+\goldrow{diag}{b01}{n\_refused}{0}
+\goldrow{diag}{b01}{n\_solved}{2}
+\goldrow{diag}{b01}{points\_L1}{2}
+\goldrow{diag}{b01}{points\_L2}{2}
+\goldmore{58}
+\end{tutgolden}
+
+\clearpage
+\tutentry{nrtl\_ternary\_mueller1997}{tutorials/props/scan/nrtl\_ternary\_mueller1997}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{ec\_binary}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{ew\_binary}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{feed\_point}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{feed\_point\_binaryOnly}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{lle}\\[-1pt]{\tiny propertyScanTernary}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Extended NRTL (ternary term), ethanol/water/cyclohexane: VLE at 333.15 K (Table 4) and LLE at 298.15 K (Table 3)}
+\begin{tutnarrative}
+Extended NRTL witness (Mueller \& Marquardt 1997, Tables 3 and 4). ec\_binary x\_ethanol 0 $\to$ 1 on the ethanol/cyclohexane edge, 333.15 K: bubble pressure and vapour of the extended model (Table 4). ew\_binary the ethanol/water edge (no cyclohexane: every ternary term vanishes, only the Table 4 binary pair acts). feed\_point the paper's feed (0.823/0.107/0.070, Table 1) at 333.15 K: bubble pressure and vapour WITH the ternary term; feed\_point\_binaryOnly the same point with `ternaryTerms` dropped through a `thermo \{\}` override: the term's effect (the two P\_bubble differ); lle the ternary liquid-liquid map at 298.15 K with Table 3 (plain NRTL, no ternary term), the decanter's model. No number of the paper's model is printed in its text (Fig. 2 is graphical only); the analytic ln gamma is proven by test/nrtl\_ternary\_check.cpp.
+
+\end{tutnarrative}
+\tutreadme{The extended NRTL (ternary term) of M?ller \& Marquardt, $\ast$Ind. Eng. Chem. Res.$\ast$ 36 (1997) 5410-5418, Appendix: ethanol (1) / water (2) / cyclohexane (3).}
+\tutreadme{$\ast$ Form (p. 5418, eq. 4): tau'\_ij = (g\_ij - g\_jj + sum\_k x\_k dg\_ijk) / RT inside the ordinary NRTL G\textasciicircum{}E/RT sum (eq. 1) with G\_ij = exp(-alpha\_ij tau'\_ij). Choupo derives ln gamma as the exact derivative of n G\textasciicircum{}E / RT (Theory Guide, section sec:nrtl-ternary). $\ast$ Table 4 (p. 5418), VLE at 333.1 K (Keil et al. 1994), J/mol: g12-g22 241.824, g21-g11 4634.91, alpha12 0.34750; g13-g33 3663.26, g31-g11 5966.76, alpha13 0.46261; g23-g33 36767.0, g32-g22 14036.3, alpha23 0.21159; dg123 5789.98, dg132 2573.26, dg231 17804.3, dg213 -9645.53, dg312 -6122.53, dg321 151.907. Binary parts: set vle333 of the three records in constant/parameters/NRTL/; the dg are the case's ternaryTerms (constant/thermoPhysPropDict). $\ast$ Table 3 (p. 5418), plain NRTL fitted to LLE at 298.15 K (Moriyoshi et al. 1991), J/mol: g12-g22 -10618.9, g21-g11 5987.95, alpha12 0.35; g13-g33 3234.23, g31-g11 4567.51, alpha13 0.47; g23-g33 14213.9, g32-g22 2023.23, alpha23 0.21: set lle298, selected by the lle operation. $\ast$ Both tables were transcribed twice (the PDF text layer and the page image) and agree. b\_ij = (g\_ij - g\_jj) / R in kelvin, R = 8.314462618 J/(mol K). $\ast$ The paper prints no numeric result of its own model (its Fig. 2, the residue curve map, is graphical), so no printed value is reproduced here. What is proven: test/nrtl\_ternary\_check.cpp (analytic ln gamma against the finite difference of n G\textasciicircum{}E / RT, Gibbs-Duhem, dg = 0 equals plain NRTL).}
+\begin{tutgolden}
+\goldrow{diag}{ec\_binary}{n\_emptyCurves}{0}
+\goldrow{diag}{ec\_binary}{n\_failures}{0}
+\goldrow{diag}{ec\_binary}{n\_points}{21}
+\goldrow{diag}{ew\_binary}{n\_emptyCurves}{0}
+\goldrow{diag}{ew\_binary}{n\_failures}{0}
+\goldrow{diag}{ew\_binary}{n\_points}{21}
+\goldrow{diag}{lle}{failures}{0}
+\goldrow{diag}{lle}{n\_ll}{89}
+\goldrow{diag}{lle}{n\_nodes}{105}
+\goldrow{diag}{lle}{n\_onephase}{16}
+\goldrow{diag}{lle}{n\_tielines}{23}
+\goldrow{diag}{lle}{n\_vl}{0}
+\goldrow{diag}{lle}{n\_vlle}{0}
+\goldrow{diag}{feed\_point}{Cp\_ig}{70.7205681843}
+\goldmore{31}
+\end{tutgolden}
+
+\clearpage
 \tutentry{phase01\_water\_full}{tutorials/props/scan/phase01\_water\_full}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -5827,6 +6219,37 @@ Complete pure-compound P-T phase diagram of water: liquid-vapour saturation (to 
 \goldrow{diag}{pd}{Pc\_bar}{220.64}
 \goldrow{diag}{pd}{Tc}{647.14}
 \goldrow{diag}{pd}{has\_solid}{1}
+\end{tutgolden}
+
+\clearpage
+\tutentry{psatWindow01\_propane\_outside\_trange}{tutorials/props/scan/psatWindow01\_propane\_outside\_trange}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{propane\_psat\_scan}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{propane\_psat\_340K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The record's vapour pressure of propane scanned from 300 K to 360 K, across the upper edge (320.7 K) of its declared Trange: the run announces the excursion once.}
+\begin{tutnarrative}
+psatWindow01 -- a vapour pressure outside its record's window is announced. propane.dat: Antoine, Trange (230.6 320.7). Points 340 and 360 K are outside it: Psat\_propane is still returned (extrapolation is a legitimate choice) but the run says, once, that it is no longer covered by the fit.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{propane\_psat\_scan}{n\_emptyCurves}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_failures}{0}
+\goldrow{diag}{propane\_psat\_scan}{n\_points}{4}
+\goldrow{diag}{propane\_psat\_340K}{Cp\_ig}{82.8474636}
+\goldrow{diag}{propane\_psat\_340K}{H\_R}{-1006.07639696}
+\goldrow{diag}{propane\_psat\_340K}{H\_ig}{-101419.48256}
+\goldrow{diag}{propane\_psat\_340K}{H\_real}{-102425.558957}
+\goldrow{diag}{propane\_psat\_340K}{P}{1000000}
+\goldrow{diag}{propane\_psat\_340K}{Psat\_propane}{2436605.53946}
+\goldrow{diag}{propane\_psat\_340K}{S\_R}{-1.97837273914}
+\goldrow{diag}{propane\_psat\_340K}{S\_ig}{261.438425861}
+\goldrow{diag}{propane\_psat\_340K}{S\_real}{259.460053122}
+\goldrow{diag}{propane\_psat\_340K}{T}{340}
+\goldrow{diag}{propane\_psat\_340K}{Z}{0.877330567106}
+\goldmore{4}
 \end{tutgolden}
 
 \clearpage
@@ -6682,7 +7105,7 @@ DOWTHERM A IS ABSENT AND THAT IS A FINDING, not an oversight. The hot-oil fluid 
 \tutreadme{At the temperature each substance's record calls its normal boiling point, what does its vapour-pressure correlation say the pressure is?}
 \tutreadme{It should be one atmosphere --- that is what a normal boiling point $\ast$means$\ast$. How close it lands measures the record, and the answer is published rather than assumed.}
 \tutreadme{The substance every engineer trusts most is the worst rung on the ladder.}
-\tutreadme{Water's Antoine fit declares Trange (273 373). Its normal boiling point is 373.15 K. The fit stops 0.15 K before the temperature everybody uses it at, and evaluated there it returns 1.026 atm instead of 1.000 --- 2.6 \% out, on the one substance whose boiling point every reader could recite.}
+\tutreadme{Water's vapour pressure used to be an Antoine fit declaring Trange (273 373) against a normal boiling point of 373.15 K. The fit stopped 0.15 K before the temperature everybody uses it at, and evaluated there it returned 1.026 atm instead of 1.000 --- 2.6 \% out, on the one substance whose boiling point every reader could recite. The record's law has been the IAPWS equation since 2026-11-16 and the water rung now reads 1.0009 atm (pinned in expected); the story is kept because the check that found it is the lesson.}
 \tutreadme{Seven cryogens the reader has no intuition for land inside 1.4 \%. The familiar one does not. Familiarity is not accuracy, and a declared validity range is worth more than a feeling.}
 \begin{tutgolden}
 \goldrow{diag}{rung\_H2}{Cp\_ig}{27.3234201316}

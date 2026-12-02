@@ -1,0 +1,33 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record; the exhaust
+# quality row was added by hand).  A condensing IF97 turbine, 10 MPa / 773.15 K,
+# eta 0.85, exhausting INSIDE the dome: quality 0.8735 at Tsat(0.098 bar) = 318.55 K.
+# Steam-table hand check: README.md.  Exhaust moisture 12.7 % > 12 % default.
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  superheatedSteam       F                0.001              1e-4
+stream  superheatedSteam       T                773.15             1e-4
+stream  wetExhaust             F                0.001              1e-4
+stream  wetExhaust             vf               0.87348474694      1e-6
+stream  wetExhaust             T                318.55466276       1e-4
+kpi     steamTurbine           F                0.001              1e-4
+kpi     steamTurbine           P_in             10000000           1e-4
+kpi     steamTurbine           P_out            9795.83480971      1e-4
+kpi     steamTurbine           T_in             773.15             1e-4
+kpi     steamTurbine           T_out            318.55466276       1e-4
+kpi     steamTurbine           T_out_isen       318.55466276       1e-4
+kpi     steamTurbine           W_gen_kW         19.72              1e-4
+kpi     steamTurbine           W_generated      19720              1e-4
+kpi     steamTurbine           W_shaft          -19720             1e-4
+kpi     steamTurbine           W_shaft_kW       -19.72             1e-4
+kpi     steamTurbine           dS_gen           10.9244126153      1e-4
+kpi     steamTurbine           dT               -454.59533724      1e-4
+kpi     steamTurbine           dT_isen          -454.59533724      1e-4
+kpi     steamTurbine           eta_isen         0.85               1e-4
+kpi     steamTurbine           ratio            1020.84204095      1e-4
+boundary global               H_feeds_kW       60.8016778299      1e-4
+boundary global               Q_boundary_kW    -19.72             1e-4
+boundary global               H_products_kW    41.0816778299      1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 19.72              1e-4
+boundary global               W_shaft_kW       -19.72             1e-4

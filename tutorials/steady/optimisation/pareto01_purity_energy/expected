@@ -34,3 +34,7 @@ stream  bottoms                T                383.4896836      1e-4
 stream  distillate             T                353.373064315    1e-4
 stream  feed                   T                370              1e-4
 kpi     column01               Q_reboiler_ownEnvelope_kW 1953.65504021    1e-4
+kpi     column01               stagesUnstable   0                1e-4
+kpi     column01               tpdMin           0                1e-4
+kpi     column01               tpdMinStage      1                1e-4
+kpi     column01               tpdTested        1                1e-4

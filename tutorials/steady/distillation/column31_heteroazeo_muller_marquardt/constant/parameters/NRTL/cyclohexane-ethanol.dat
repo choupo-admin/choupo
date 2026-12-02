@@ -1,0 +1,67 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethanol + cyclohexane, the CASE'S OWN record
+  for column31_heteroazeo_muller_marquardt: the two sets the paper prints,
+  typed from its Appendix (J/mol) and divided by R = 8.314462618 J/(mol K);
+  tau_ij = b_ij / T, no temperature dependence in the paper.
+
+    column    Table 4 (p. 5418), the BINARY part of the "extended NRTL" of
+              Keil et al. (1994) fitted to VLLE at 333.1 K.  The paper's model
+              also carries six ternary terms Dg_ijk that this case does not
+              declare (see constant/thermoPhysPropDict); this set is therefore
+              NOT the paper's full model.
+    decanter  Table 3 (p. 5417), the original NRTL fitted to the liquid-liquid
+              equilibrium at 298.15 K; the paper's decanter set.
+
+  Second reading: tutorials/props/scan/nrtl_ternary_mueller1997 carries the
+  same two tables, read independently; the values agree digit for digit.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+components  ( ethanol  cyclohexane );
+model       NRTL;
+
+pair { i ethanol; j cyclohexane; }
+
+preferred   column;
+
+sets
+{
+    column
+    {
+        parameters
+        {
+            i      ethanol;
+            j      cyclohexane;
+            b_ij   440.588907;   // K = 3663.26 J/mol / R  (g_ij - g_jj)
+            b_ji   717.636277;   // K = 5966.76 J/mol / R  (g_ji - g_ii)
+            alpha  0.46261;
+        }
+        provenance
+        {
+            origin    literature;
+            citation  "D. Mueller, W. Marquardt, Ind. Eng. Chem. Res. 36 (1997) 5410-5418, doi 10.1021/ie970283c, Appendix Table 4, p. 5418 (binary part of the extended NRTL of Keil et al. 1994, VLLE at 333.1 K)";
+            notes     "The six ternary terms Dg_ijk of the same table are not representable and are not used.";
+        }
+        fittedTo  vlle;
+    }
+    decanter
+    {
+        parameters
+        {
+            i      ethanol;
+            j      cyclohexane;
+            b_ij   388.988459;   // K = 3234.23 J/mol / R  (g_ij - g_jj)
+            b_ji   549.345184;   // K = 4567.51 J/mol / R  (g_ji - g_ii)
+            alpha  0.47;
+        }
+        provenance
+        {
+            origin    literature;
+            citation  "D. Mueller, W. Marquardt, Ind. Eng. Chem. Res. 36 (1997) 5410-5418, doi 10.1021/ie970283c, Appendix Table 3, p. 5417 (original NRTL, LLE at 298.15 K)";
+            notes     "A liquid-liquid fit: used by the decanter only.";
+        }
+        fittedTo  lle;
+    }
+}

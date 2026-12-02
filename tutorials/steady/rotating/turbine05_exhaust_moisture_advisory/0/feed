@@ -1,0 +1,8 @@
+componentMolarFlows
+{
+    ethanol  0.3 mol/s;
+    water    0.7 mol/s;
+}
+
+T   460 K;
+P   8 bar;

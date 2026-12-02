@@ -86,6 +86,9 @@ import { arrowMarker, CanvasBackground, CanvasKeyHint, CANVAS_BG, SelectionCard,
 import { FLOWSHEET_FIT_ANIMATED, FLOWSHEET_MIN_ZOOM, flowsheetFitFor } from "./flowsheetViewport.js";
 import { selectionLeafLabel } from "./panelFold.js";
 import { PropertyPanel } from "./PropertyPanel.js";
+import { DecanterNode } from "./DecanterNode.js";
+import { ColumnPartNode } from "./ColumnPartNode.js";
+import { columnTopView, topWirePhase } from "../case/columnPartsView.js";
 import { StreamTerminal } from "./StreamTerminal.js";
 import { RunSummaryStrip } from "./RunSummaryStrip.js";
 import { TearEdge } from "./TearEdge.js";
@@ -124,6 +127,7 @@ import { notifications } from "@mantine/notifications";
 const HKEY = "\u0000";
 import type { StreamResult } from "../adapters/SolverAdapter.js";
 
+import { PHASE_SCHEMES } from "../theme/tokens.generated";
 // Phase classification derived from AUTHORITATIVE solver outputs ---
 // vf (vapour fraction) and F_solid_mass --- never from heuristics over
 // T or composition.  The C++ engine writes both into the JSON; the
@@ -146,9 +150,11 @@ interface PhaseStyle {
  *  a phase hue.  The old fallback was the accent cyan, which read as LIQUID
  *  on every wire drawn before a run (C168 slice 1's finding, closed in
  *  slice 2).  Grey holds 4.2:1 on the light canvas and 5.3:1 on the dark. */
-const NEUTRAL_WIRE: Record<UiScheme, string> = { light: "#6c757d", dark: "#868e96" };
+const NEUTRAL_WIRE: Record<UiScheme, string> = { light: PHASE_SCHEMES.default.light.empty, dark: PHASE_SCHEMES.default.dark.empty };
 
 const NODE_TYPES = {
+  decanterNode: DecanterNode,
+  columnPartNode: ColumnPartNode,
   unitNode: UnitNode,
   streamTerminal: StreamTerminal,
 };
@@ -1231,6 +1237,19 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           && returnWireDrawn(e);
         const isDuty   = (e.data as { kind?: string } | undefined)?.kind === "duty";
         const isRecipe = (e.data as { kind?: string } | undefined)?.kind === "recipe";
+        //  The decanter's own wires (overhead vapour up, returned layer down): they carry
+        //  no stream name, so toGraph says which PHASE each is and the colour is that phase's.
+        //  The phase of a part-wire is the PUBLISHED one of the engine's internal stream
+        //  (`columnParts`, via columnPartsView) when the run has it; else toGraph's default.
+        const decData = (e.data as { kind?: string; phase?: PhaseKind; partStream?: "overhead" | "condensate" | "reflux"; owner?: string } | undefined);
+        const decPhase = decData?.kind === "decanter" && decData.phase
+          ? (decData.partStream && decData.owner
+              ? topWirePhase(columnTopView(runResult?.columnParts?.[decData.owner]), decData.partStream, decData.phase)
+              : decData.phase)
+          : undefined;
+        //  The decanter's DRAWN layer is a material stream like any other: its colour
+        //  is the solver's phase of that stream (one liquid), from the ONE classifier
+        //  (palette.ts classifyPhase, C555); no layer-specific phase kind exists.
         //  ONE evaluation of what this wire IS: it paints the stroke below
         //  AND travels on `data` so the legend decodes the same answer.
         //  Deriving the legend by reading dasharrays back off the edges would
@@ -1267,7 +1286,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  A fixed ink (heat, work, duty, recipe) in the scheme's own shade
         //  (palette.ts `inkFor`); a wire with nothing to say is NEUTRAL --
         //  never the accent cyan, which reads as liquid (C168 slice 2).
-        const color = stubRun
+        const color = decPhase
+          ? phaseColorFor(decPhase, colorScheme, uiScheme)
+          : stubRun
           ? inkFor(DUTY_TIER_COLOUR[stubRun.tier], uiScheme)
           : (isEnergy || isDuty || isRecipe)
           ? inkFor((e.style as { stroke?: string } | undefined)?.stroke ?? NEUTRAL_WIRE.dark, uiScheme)
@@ -1277,7 +1298,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         //  no phase before a run; nothing on a wire with no phase to say,
         //  nor while the wires are coloured by a field (the colour then
         //  means the field, and the legend says so).
-        const material0 = !isEnergy && !isDuty && !isRecipe;
+        const material0 = !isEnergy && !isDuty && !isRecipe && !decPhase;
         const wirePhase: PhaseKind | undefined = material0
           ? (ps && !ps.undeclared ? ps.phase : ovPhase?.phase) : undefined;
         const wireGlyph = !material0 || colourField ? undefined

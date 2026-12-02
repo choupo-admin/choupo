@@ -86,11 +86,13 @@ export type MethodToolId =
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
-  | "column-design"
+  | "column-design" | "column-network" | "feed-stage"
+  | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
-  | "how-many-phases";
+  | "how-many-phases"
+  | "two-roots";
 
 /** WHAT KIND OF TOOL THIS IS, and the field exists to keep a boundary legible
  *  rather than to switch behaviour.
@@ -356,7 +358,34 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
       { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
       { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
+      { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
       { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
+      { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+    ],
+  },
+  {
+    //  C551 (2026-11-30): the student's path through an activity model, from
+    //  what kinds exist to where a fitted one may be trusted.  The first four
+    //  chapters are pages that existed; they are not yet on the family skeleton
+    //  (lessonDocument.tsx).  Limits is.
+    id: "mixtures",
+    title: "Mixtures",
+    intro: "From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.",
+    steps: [
+      { tool: "four-ways-mixture", label: "Models", why: "Four ways to price one mixture, by what each knew beforehand." },
+      { tool: "local-composition", label: "Derive", why: "Wilson, NRTL and UNIQUAC as one idea carried three distances." },
+      { tool: "unifac-theory", label: "Predict", why: "A pair nobody measured, from its groups." },
+      { tool: "database-to-parameters", label: "Fit", why: "Measured data become an NRTL pair, graded." },
+      { tool: "fitted-model-limits", label: "Limits", why: "Where a fitted model may be trusted, and where it stops." },
+    ],
+  },
+  {
+    id: "phase-equilibrium",
+    title: "Phase equilibrium",
+    intro: "From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.",
+    steps: [
+      { tool: "two-roots", label: "Roots", why: "One fluid: the loop of a cubic, its spinodals, its vapour pressure, and the root the engine takes." },
+      { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
     ],
   },
 ];
@@ -489,7 +518,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "calibration and its assumptions, and decimal places are not "
       + "uncertainty.  The entropy definition, K vs T90 and pyrometry are "
       + "an optional third part.",
-    theory: "ch:criticals",
+    theory: "sec:its90",
   },
   {
     //  ONE page, ONE mental model (the temperature page's ruling, applied to
@@ -512,7 +541,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "ideal-gas separation (T times the mixing line) with its conditions, "
       + "how an adiabatic machine GENERATES entropy (dS_gen), and which "
       + "lines cancel when two states are compared.",
-    theory: "ch:criticals",
+    theory: "sec:integral-entropy",
   },
   {
     //  THE SEQUEL the entropy ledger buys: exergy is the PRICE TAG -- what
@@ -536,7 +565,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "datum-independent but NOT model-independent, and Gouy-Stodola: "
       + "every dS_gen an adiabatic machine publishes costs T0 times itself "
       + "in exergy destroyed.",
-    theory: "ch:criticals",
+    theory: "sec:exergy",
   },
   {
     //  THE DEEP DIVE behind the page above, for the reader who wants the
@@ -550,13 +579,13 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "That a thermometer is never right by itself -- it is right the "
       + "way a witness is credible: agreeing with itself (Regnault's "
       + "comparability), agreeing with others (convergence), and being "
-      + "cross-examined by something that does not share its errors.  "
+      + "cross-examined by something that does not share its errors. "
       + "The gas thermometer solved live by the engine (and why its "
       + "idealised reading is Z times T), ITS-90's own fixed points and the "
       + "instruments that DEFINE the scale (not the only ones that measure "
       + "on it), what a quoted platinum melting point is worth, and Hasok "
       + "Chang's four circles, labelled as his interpretation.",
-    theory: "ch:criticals",
+    theory: "sec:its90",
   },
   {
     //  THE STEP BEFORE the trust page: before a reader can judge whether a
@@ -577,7 +606,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "which groups at what typical error.  The anatomy of a .dat file by "
       + "what CONSUMES each field, and the standing rule that estimation is "
       + "a curation-time act, never a runtime one.",
-    theory: "ch:criticals",
+    theory: "sec:data-provenance-questions",
   },
   {
     //  WHERE TO FIND A NUMBER, AND WHETHER IT MAY BE PUBLISHED (2026-11-12,
@@ -604,7 +633,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "estimated values and the held-out deviation; cite the primary, "
       + "never the compiler; a real NRTL record's provenance read line by "
       + "line; and an exercise deciding whether six data may be published.",
-    theory: "ch:criticals",
+    theory: "sec:data-provenance-questions",
   },
   {
     //  FROM A MOLECULE TO A PROPERTY, WITH OPEN PROGRAMS (2026-11-22).  A
@@ -667,11 +696,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
     teaches: "Never trust a thermophysical record merely because it exists: "
-      + "test its internal consistency and read its declared validity.  "
+      + "test its internal consistency and read its declared validity. "
       + "Thirteen records cross-examined against themselves, live -- water's "
       + "own file disagrees with itself by 0.70 K, and a predictive glycerol "
       + "correlation that asked to be validated misses by a factor of 19.",
-    theory: "ch:criticals",
+    theory: "ch:fitted-model-limits",
   },
   {
     //  FROM A DATABASE TO A BINARY PAIR (2026-11-12, DEV.md 4c C332 item 3,
@@ -694,7 +723,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "one-liquid check, and what a record does not prove; a map of which "
       + "measurement constrains which parameter; and a live fit of your own "
       + "ThermoML file by the engine.",
-    theory: "ch:criticals",
+    theory: "ch:fittable",
   },
   {
     //  FROM A SENTENCE TO A DECISION (2026-11-22, DEV.md 4c C127; Vitor,
@@ -761,7 +790,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "the quantum charge surface, the σ-profile, the misfit and "
       + "hydrogen-bond exchange energy, the IMPLICIT segment activity "
       + "coefficient solved as a damped fixed point, the residual as a "
-      + "move between environments, and Staverman-Guggenheim for size.  "
+      + "move between environments, and Staverman-Guggenheim for size. "
       + "Every equation cited to the line of CosmoSac.cpp that runs it, "
       + "every constant quoted with its units, every assumption named "
       + "where it is made — and the licence honesty that the shipped "
@@ -980,6 +1009,29 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "list is this step repeated, moved to other axes, or integrated.",
     theory: "ch:flash",
   },
+  //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
+  //  the Mixtures family.  Engine cards are recorded choupoProps runs
+  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
+  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
+  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
+  {
+    id: "fitted-model-limits", level: "core", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
+    label: "What a fitted model knows, and where it stops",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:fitted-model-limits",
+    teaches: "That a fitted activity model is a summary of its data: the "
+      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
+      + "any fit (the engine's consistency operation on a shipped measured set); "
+      + "the ladder of extrapolation from safest to riskiest, inside the data, "
+      + "in composition, in temperature (the excess enthalpy is the slope), from "
+      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
+      + "not predict a liquid-liquid partition, which is a ratio of two "
+      + "infinite-dilution activity coefficients; and one worked mixture, "
+      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
+      + "against a fitted and a held-out set of tie lines, the plait point, and "
+      + "the spread of the data as the floor.",
+  },
   {
     //  THE OWNER ASKED FOR THIS ONE BY NAME, and for a reason that is the
     //  tool's whole subject: speciation against pH in a single-family
@@ -1047,7 +1099,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "single-salt Pitzer parameters already predict for NaCl + KCl + "
       + "water, and how the two mixing parameters theta and psi are read "
       + "off a measured solubility curve by a linear least-squares fit -- "
-      + "in-sample at the temperature fitted, held out at the others.  "
+      + "in-sample at the temperature fitted, held out at the others. "
       + "Also: a solubility product from a record's van't Hoff enthalpy "
       + "against one anchored on the measured binary, the eutonic point, "
       + "six ternary chloride systems and where charge makes mixing "
@@ -1255,20 +1307,13 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Which dryer for which product",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The nine dryer types that do most of the drying (spray, rotary, fluidised "
-      + "bed, tray, belt, drum, freeze, flash, agitated vacuum), each drawn as a schematic; a selection tree "
-      + "from the feed form, the heat sensitivity, the scale and the batch or continuous "
-      + "mode to one or two types with the reason and the page of Mujumdar, Perry or van "
-      + "'t Land or Towler it was read from; a comparison table of residence time, energy "
-      + "per kg of water and typical products with \"not cited\" where the books are "
-      + "silent; the habitual tables transcribed at their pages (Mujumdar's feed-form "
-      + "table with its eleven columns, ha and temperature differences and vendor "
-      + "checklist, van 't Land's lists, Towler's Table 10.7, the drum dryer in Perry "
-      + "and Mujumdar); the tutorial cases of the types the engine models; and co-current, "
-      + "counter-current and cross-flow, each drawn, with the moisture, humidity and gas "
-      + "temperature along the dryer and the three outlets read from the engine's own run "
-      + "of the three convective-dryer cases, and where each is used with the page of Perry, "
-      + "van 't Land and Mujumdar that says so.",
+    teaches: "The nine dryer types that do most of the drying, each drawn as a "
+      + "schematic, and a selection tree from feed form, heat sensitivity, "
+      + "scale and mode to one or two types, with the page of Mujumdar, "
+      + "Perry, van 't Land or Towler it was read from. A comparison table "
+      + "marked \"not cited\" where the books are silent, the tutorial cases "
+      + "of the modelled types, and co-current, counter-current and "
+      + "cross-flow dryers read from the engine's own runs.",
     theory: "ch:drying",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C464), Vitor's own story: a home
@@ -1577,6 +1622,46 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "asymptotes; the cost optimum of stages against energy and how the "
       + "price of heat moves it; and the shortcut set beside the rigorous "
       + "result, agreeing on the ideal mixture and parting near the azeotrope.",
+  },
+  //  "Where to feed" (C560, slice A): the feed stage of a column with N stages
+  //  and a fixed specification.  Four cards: the U of reboiler duty against
+  //  feed stage (a RECORDED engine sweep, a designSpec per stage), why a
+  //  misplaced feed costs steam (the engine's stage profile), Kirkbride's
+  //  estimate against the rigorous optimum, and how the optimum moves.
+  //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
+  //  bin/curate/c560_feed_stage_table.py.
+  {
+    id: "feed-stage", level: "core", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
+    label: "Where to feed (feed stage)",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:feed-stage",
+    teaches: "The feed stage of a column with a fixed number of stages and a fixed "
+      + "specification: the U of reboiler duty against the feed stage, with its flat "
+      + "floor and steep walls; why a misplaced feed costs steam (the feed is mixed "
+      + "into a liquid of another composition and leaves a pinched block of stages); "
+      + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
+      + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
+      + "with the specification, the mixture and the stage count.",
+  },
+  //  C560 (2026-11-30): a PLANT of columns with a recycle, from the products
+  //  inwards.  Two shipped cases (the extractive plant and the pressure-swing
+  //  pair) as RECORDED engine runs; the solvent rate of the extractive plant is
+  //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
+  //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
+  {
+    id: "column-network", level: "advanced", blurb: "Several columns and a recycle, designed from the products inwards.",
+    label: "A network of columns",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    theory: "ch:column-network",
+    teaches: "Designing a plant of columns from the products inwards: the network "
+      + "balance that fixes every column's job and every recycle; what each column "
+      + "can make across azeotropes; the shortcut where it holds and the rigorous "
+      + "curve where it does not; feed stages by sweep; the variables only the "
+      + "network has (the solvent circulation of an extractive plant, the "
+      + "pressure of a pressure-swing pair); and how the recycle is closed, on two "
+      + "shipped plants.",
   },
   {
     id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
@@ -2029,7 +2114,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "propertyScanTernary `mode lle` (x1,x2,x3,region,kind,tieline_id) from "
       + "tutorials/props/scan/ternary03_lle_water_ethanol_benzene, and the "
       + "extractor's stage profile (xE_<comp>/xR_<comp>) plus its terminal-flow "
-      + "KPIs from tutorials/steady/absorption/extract01_ethanol_water_benzene.  "
+      + "KPIs from tutorials/steady/absorption/extract01_ethanol_water_benzene. "
       + "What is missing is the host dispatch in MethodsWorkspace.tsx (see the "
       + "comment above this entry), not an engine output.",
   },
@@ -2209,7 +2294,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "A recycle is a fixed-point problem, and direct substitution "
       + "converges only when the loop gain is below 1 in magnitude.  Take "
       + "only a fraction w of each step and the slope becomes 1 - w + w a: "
-      + "a small w tames an oscillating loop, and NO w rescues a runaway one.  "
+      + "a small w tames an oscillating loop, and NO w rescues a runaway one. "
       + "Drag the gain and the factor on four live figures -- the cobweb, "
       + "the error per pass for direct, relaxed, Wegstein and Newton, the "
       + "(a, w) map -- then watch the real process03_recycle solved under "
@@ -2239,7 +2324,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The hard part of a constrained quadratic is not the algebra -- "
-      + "it is guessing which constraints the answer is pressed against.  "
+      + "it is guessing which constraints the answer is pressed against. "
       + "Watch the working set change: a constraint ADDED when a step runs "
       + "into it, DROPPED when its multiplier goes negative, on the very "
       + "problem Choupo asserts to 1e-9 before every constrained "
@@ -2334,7 +2419,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "unknowns however many species, with every species' stationarity "
       + "built into the change of variables -- so no amount can ever go "
       + "negative.  Watch the engine's own Newton, iterate by iterate: its "
-      + "first step cut to 1/64 by the line search, then the digits doubling.  "
+      + "first step cut to 1/64 by the line search, then the digits doubling. "
       + "Check by hand that each species' chemical potential is the sum of "
       + "its atoms' potentials, which puts every reaction at equilibrium at "
       + "once.  See a liquid and a solid added not by a bigger Newton but by "
@@ -2384,7 +2469,7 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "convergence verdict in five numbers, a recycle whose units stay "
       + "quiet until the tear converges, the balances, and the two blocks at "
       + "the end.  Every line is coloured by the marker the engine printed "
-      + "it with, and a click names the line of the engine that printed it.  "
+      + "it with, and a click names the line of the engine that printed it. "
       + "And the three messages a student must tell apart -- an advisory, a "
       + "divergence, a refusal -- with the exit codes 0, 1 and 2 and what "
       + "each asks you to do.",
@@ -2432,22 +2517,15 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process safety", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Why every protective layer is itself a system that can fail "
-      + "(Gall, a paediatrician, beside Kletz, a chemist: 'what you don't "
-      + "have, can't leak'), read through the Flixborough Court of Inquiry "
-      + "and the Bhopal protection that was out of service; Stoessel's "
-      + "cooling-failure scenario run by the engine on a reaction that is "
-      + "fictitious by declaration -- the accumulation, the MTSR with the "
-      + "dosed reactor's mass correction, the worst instant right after a "
-      + "dose, the class of one scenario against the class of the process, "
-      + "the margin to the reaction mass's bubble point along the run and an "
-      + "assumed T_D24 -- on a batch, the same reaction dosed, and a dosing "
-      + "vessel sized so that its whole content cannot take the reactor past "
-      + "its limits (a pump limits the rate, not the total); and a 50 bar "
-      + "ammonia loop that converts less per pass, passes about four times "
-      + "the volume of gas, carries about four times as much ammonia in the "
-      + "recycle stream, and earns less, so that the engine cannot call it "
-      + "safer from the inventory it can compute (converter gas and separator liquid) without the pipes, the exchangers and the release scenarios.",
+    teaches: "Why every protective layer is itself a system that can fail (Gall "
+      + "beside Kletz), read through Flixborough and Bhopal. Stoessel's "
+      + "cooling-failure scenario run by the engine on a fictitious "
+      + "reaction: accumulation, MTSR, the class of the scenario against "
+      + "the class of the process, the margin to the bubble point, on a "
+      + "batch and dosed, with a dosing vessel sized so its whole content "
+      + "cannot take the reactor past its limits. A 50 bar ammonia loop that "
+      + "carries about four times as much ammonia in the recycle stream, which the "
+      + "engine cannot call safer from its inventory alone.",
     theory: "ch:batch-adiabatic",
   },
   //  COMMISSIONED 2026-10-11 (DEV.md 4c C61): "E depois outro sobre design
@@ -2566,24 +2644,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process safety", kind: "construction",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Why a chemical plant is designed to limit the consequences when "
-      + "something goes wrong: the bund as a passive barrier and its place "
-      + "among the layers of protection (it does not prevent the failure, it "
-      + "stops its propagation); every cubic metre of a spill accounted for "
-      + "-- in the tank, in the bund, over the wall, through the drain; the "
-      + "geometric capacity kept apart from the net volume Choupo's layout "
-      + "check computes and from the useful capacity, in which the failing "
-      + "tank's own footprint is free; the volume the tanks displace, a "
-      + "sloped floor, a freeboard and rain; the 110 % / 25 % rule as a "
-      + "teaching example traced to HSE guidance and an English regulation, "
-      + "with their limits, never as a universal obligation; a rupture, a "
-      + "leak, rain first and a drain left open, integrated in time and "
-      + "drawn in section until the bund overtops; low and wide against high "
-      + "and narrow, and how a badly conceived bund raises some risks; the "
-      + "pool a flammable liquid makes, qualitatively; local or remote "
-      + "containment; construction, linings and compatibility without an "
-      + "invented table; and an exercise on three tanks of 20, 15 and 10 m3, "
-      + "dry and after rain.",
+    teaches: "Why a plant limits the consequences of a failure: the bund as a "
+      + "passive barrier among the layers of protection. Every cubic metre "
+      + "of a spill accounted for (tank, bund, over the wall, drain); "
+      + "geometric, net and useful capacity; displacement, slope, freeboard "
+      + "and rain. The 110 % / 25 % rule as a teaching example traced to "
+      + "HSE guidance, never a universal obligation. A rupture, a leak and "
+      + "a drain left open, integrated in time, and an exercise on three "
+      + "tanks.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-17 (DEV.md 4c C75, slice 2): "Podes fazer um
@@ -2634,24 +2702,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "construction",
     status: "live",
     origins: ["engine", "assumption"],
-    teaches: "That a pharmaceutical plant is laid out inside a building: the "
-      + "cleanliness grades of EU GMP Annex 1 and how this example declares "
-      + "its oral-solid-dose rooms grade D by analogy or controlled not "
-      + "classified (a declared choice, not a universal requirement); the "
-      + "pressure cascade (air from clean to less clean with the doors "
-      + "closed, the case's declared step -- a control, not a proof that "
-      + "nothing crosses); "
-      + "cascade, bubble and sink airlocks, and why a contained room's airlock "
-      + "is a sink; gowning for the grade one enters; containment of a potent "
-      + "ingredient (negative pressure, the exposure band Choupo does not "
-      + "know); the personnel, material and waste flows, one way each and "
-      + "kept apart as this example organises them; the solvent suite as a "
-      + "DECLARED ATEX zone checked geometrically against ignition rooms (a "
-      + "classification needs the sources, their grade and the ventilation); "
-      + "and escape as reachability (a lift is not an exit) -- each as an exercise on "
-      + "a teaching building the engine checks in the browser, a broken rule "
-      + "announced and an impossible building refused; and what the model "
-      + "does not do (air changes, doors, travel distances).",
+    teaches: "That a pharmaceutical plant is laid out inside a building: EU GMP "
+      + "Annex 1 cleanliness grades as this example declares its "
+      + "oral-solid-dose rooms, the pressure cascade, cascade, bubble and "
+      + "sink airlocks, gowning, containment of a potent ingredient, and "
+      + "one-way personnel, material and waste flows. The solvent suite as "
+      + "a declared ATEX zone and escape as reachability, each an exercise "
+      + "on a teaching building the engine checks in the browser. Air "
+      + "changes, doors and travel distances are not modelled.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-17 (DEV.md 4c C84): "Temos algum EduTools sobre
@@ -2771,29 +2829,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Patent or trade secret as a decision you take -- can it be "
-      + "reverse-engineered, can infringement be detected, how long it lasts "
-      + "against the 20-year term, what filing costs, whether the secret "
-      + "survives staff turnover -- and why a catalyst recipe and a new "
-      + "molecule land on opposite sides; the clock a filing starts "
-      + "(priority year, publication at 18 months, the PCT's 30 months, "
-      + "divisionals); intellectual property as a weapon (blocking and "
-      + "fencing, thickets, decoys, continuations, evergreening, utility "
-      + "models), defensive publication as the end of novelty for everyone, "
-      + "prior-user rights and dated deposits, and the counter-moves "
-      + "(freedom-to-operate searches, third-party observations, "
-      + "opposition); the Unified Patent Court (Unitary and European "
-      + "patents, the opt-out, one decision for many states, central "
-      + "revocation, what stays national); cross-licences, pools, standard-essential patents and "
-      + "assertion entities; employee inventions; the limits (sham "
-      + "litigation, abuse of dominance, inequitable conduct, "
-      + "misappropriation); worked cases on a process patent whose recipe "
-      + "does not work, a turbine whose blades melt, Whittle's turbojet "
-      + "patent and the Wright and Watt patents; a case study of the "
-      + "reverse-osmosis membrane, from Loeb and Sourirajan's cellulose "
-      + "acetate to Cadotte's composite and the FilmTec litigation, told "
-      + "from the patents and the Federal Circuit opinions; and an exercise "
-      + "against a rival who reads your filings.  Not legal advice.",
+    teaches: "Patent or trade secret as a decision: can it be "
+      + "reverse-engineered, can infringement be detected, how long it "
+      + "lasts against the 20-year term, what filing costs. The clock a "
+      + "filing starts (priority year, 18-month publication, the PCT's 30 "
+      + "months), IP as a weapon and its counter-moves, the Unified Patent "
+      + "Court, employee inventions, and the limits. Worked cases from "
+      + "Whittle to the reverse-osmosis membrane patents of Loeb and "
+      + "Sourirajan and Cadotte. Not legal advice.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-31 (DEV.md 4c C191 A); the graph it draws is the
@@ -3093,6 +3136,27 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "a trial composition, negative somewhere when a phase is absent.  Every curve is the engine's own "
       + "run of a propertyScanBinary case; the page adds the lever rule and the tangent algebra.",
     theory: "sec:tangent-plane",
+  },
+  //  C547 (2026-11-30): the pure-fluid chapter of the Phase equilibrium family.
+  //  The whole loop is the page's live algebra on the Peng-Robinson cubic with
+  //  the engine's constants (gui/src/case/twoRoots.ts); the engine's part is a
+  //  RECORDED choupoProps scan of pure propane (vapour-label Z along six
+  //  isotherms, the cubic's own saturation pressure, the pseudo-root advisory),
+  //  written by bin/curate/c547_two_roots_table.py.
+  {
+    id: "two-roots", level: "core", blurb: "See why a cubic gives two roots, and which the engine takes.",
+    label: "Why does a fluid have two roots? The loop, the spinodals, equal areas",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "Why a cubic equation of state returns three volumes at one temperature and pressure and what "
+      + "each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two "
+      + "spinodals where the slope of the isotherm changes sign and the unstable stretch between them, "
+      + "Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the "
+      + "metastable superheated liquid and subcooled vapour between saturation and spinodal, and the "
+      + "engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the "
+      + "spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's "
+      + "constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
+    theory: "sec:cubic-two-roots",
   },
 ];
 

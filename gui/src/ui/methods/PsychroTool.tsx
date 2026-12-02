@@ -30,8 +30,8 @@ import { metaByName, type ComponentMeta } from "../../case/catalogue.js";
 import type { ExploreSpec } from "../../case/exploreSynth.js";
 import { psychroSpec } from "../../case/methodFeeds.js";
 import {
-  kToDisplay, paToDisplay, parsePressure, parseTemperature,
-  pressureLabel, temperatureLabel,
+  paToDisplay, parsePressure, parseTemperature,
+  pressureLabel,
 } from "../../state/displayUnits.js";
 import { useStore } from "../../state/store.js";
 import { PsychroPlot } from "../plotting/PsychroPlot.js";
@@ -51,11 +51,19 @@ export function PsychroTool({ catalogue, componentFiles }: {
   componentFiles: Record<string, string>;
 }): JSX.Element {
   const prefs = useStore((s) => s.displayPrefs);
-  const Tu = prefs.temperature, Pu = prefs.pressure;
-  const [carrier, setCarrier] = useState("N2");
-  const [condensable, setCondensable] = useState("water");
-  const [tFrom, setTFrom] = useState(290);    // K
-  const [tTo, setTTo] = useState(380);        // K
+  const Pu = prefs.pressure;
+  //  AIR IS THE DEFAULT CARRIER (walk-through 2026-12-01: a student wants the
+  //  chart of air, and nitrogen reads 3.4 % high); nitrogen only when picked.
+  //  Seeded from the Explorer's set (`?carrier=&condensable=`) when it brought one.
+  const seed = useMemo(() => { try { return new URLSearchParams(window.location.search); } catch { return new URLSearchParams(); } }, []);
+  const [carrier, setCarrier] = useState(seed.get("carrier") ?? "air");
+  const [condensable, setCondensable] = useState(seed.get("condensable") ?? "water");
+  //  THE CHART WORKS IN DEGREES CELSIUS whatever the units menu says: the
+  //  engine's chart is in degC, and a student reads a dew point in degC.
+  const [tFrom, setTFrom] = useState(273.15);    // K (shown as 0 degC)
+  const [tTo, setTTo] = useState(373.15);        // K (shown as 100 degC)
+  const [stTC, setStTC] = useState(30);          // state point: dry bulb, degC
+  const [stRH, setStRH] = useState(50);          // state point: RH, %
   const [P, setP] = useState(101325);         // Pa
   const [rhFrom, setRhFrom] = useState(10);
   const [rhTo, setRhTo] = useState(90);
@@ -77,10 +85,11 @@ export function PsychroTool({ catalogue, componentFiles }: {
         pair: [carrier, condensable], catalogue, P,
         TminK: tFrom, TmaxK: tTo, gridN: 60,
         rhFrom, rhTo, rhStep, wbStepC: wbStep,
+        state: { TC: stTC, RHpct: stRH },
         componentFiles: Object.keys(componentFiles).length > 0 ? componentFiles : undefined,
       })
     : null,
-  [pairOk, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, componentFiles]);
+  [pairOk, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, stTC, stRH, componentFiles]);
 
   const { csv, err, busy, advisories, diags } = useEngineCsv(spec);
 
@@ -100,12 +109,39 @@ export function PsychroTool({ catalogue, componentFiles }: {
     return Number.isFinite(n) ? n : fallback;
   };
 
+  //  THE STATE-POINT READOUT: every number is the engine's (psychrometricChart
+  //  `state` diagnostics: p_v = RH Psat, dew point by bisection of Psat, the
+  //  adiabatic-saturation / true wet bulb, h on the 0 degC liquid datum).  The
+  //  page only prints them.
+  const stateReadout = diags && Number.isFinite(diags["state_dewPoint_C"] ?? NaN) ? (
+    <Box data-testid="psychro-state-readout" p="xs"
+      style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 }}>
+      <Text size="xs" fw={600}>
+        At {diags["state_T_C"]!.toFixed(1)} °C, {diags["state_RH_pct"]!.toFixed(0)} % RH
+      </Text>
+      <Text size="sm" ff="monospace">Y = {diags["state_Y"]!.toFixed(5)} kg/kg dry gas</Text>
+      <Text size="sm" ff="monospace" data-testid="psychro-dew">
+        dew point = {diags["state_dewPoint_C"]!.toFixed(1)} °C</Text>
+      {Number.isFinite(diags["state_wetBulb_C"] ?? NaN) && (
+        <Text size="sm" ff="monospace">wet bulb = {diags["state_wetBulb_C"]!.toFixed(1)} °C
+          {Number.isFinite(diags["state_adiabaticSat_C"] ?? NaN)
+            && ` (adiabatic saturation ${diags["state_adiabaticSat_C"]!.toFixed(1)} °C)`}</Text>
+      )}
+      {Number.isFinite(diags["state_enthalpy_kJperKgDry"] ?? NaN) && (
+        <Text size="sm" ff="monospace">h = {diags["state_enthalpy_kJperKgDry"]!.toFixed(1)} kJ/kg dry gas
+          <Text span size="xs" c="dimmed"> (0 °C liquid datum)</Text></Text>
+      )}
+    </Box>
+  ) : (
+    <Text size="xs" c="dimmed">State point: the engine reading appears here once the chart is computed.</Text>
+  );
+
   // ONE plot pane, wherever the page puts it — the layout moves chrome around
   // the chart, never a second copy of it.
   const plotPane = (
     <Box style={{ minWidth: 0, height: 520, position: "relative" }}>
       {csv ? (
-        <PsychroPlot csv={csv} yMax={yMax} />
+        <PsychroPlot csv={csv} yMax={yMax} unit="degC" />
       ) : (
         <Box style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {busy
@@ -129,12 +165,12 @@ export function PsychroTool({ catalogue, componentFiles }: {
           <Select size="xs" searchable data={condensableNames} value={condensable} w="100%"
             onChange={(v) => setCondensable(v ?? condensable)} allowDeselect={false} />
         </KnobField>
-        <KnobNumber label={`T from (${temperatureLabel(Tu)})`} step={5}
-          value={Number(kToDisplay(tFrom, Tu).toFixed(1))}
-          onChange={(v) => setTFrom(parseTemperature(v, Tu))} />
-        <KnobNumber label={`T to (${temperatureLabel(Tu)})`} step={5}
-          value={Number(kToDisplay(tTo, Tu).toFixed(1))}
-          onChange={(v) => setTTo(parseTemperature(v, Tu))} />
+        <KnobNumber label="T from (°C)" step={5}
+          value={Number((tFrom - 273.15).toFixed(1))}
+          onChange={(v) => setTFrom(parseTemperature(v, "degC"))} />
+        <KnobNumber label="T to (°C)" step={5}
+          value={Number((tTo - 273.15).toFixed(1))}
+          onChange={(v) => setTTo(parseTemperature(v, "degC"))} />
         <KnobNumber label={`P (${pressureLabel(Pu)})`} value={paToDisplay(P, Pu)}
           onChange={(v) => setP(parsePressure(v, Pu))} />
         <KnobField label="RH % — from / to / step">
@@ -145,6 +181,16 @@ export function PsychroTool({ catalogue, componentFiles }: {
               onChange={(v) => setRhTo(num(v, rhTo))} />
             <NumberInput size="xs" value={rhStep} min={1} max={50} style={{ flex: 1, minWidth: 0 }}
               onChange={(v) => setRhStep(num(v, rhStep))} />
+          </Group>
+        </KnobField>
+        <KnobField label="YOUR STATE POINT — dry bulb (°C) / RH (%)">
+          <Group gap={4} wrap="nowrap" data-testid="psychro-state-inputs">
+            <NumberInput size="xs" value={stTC} style={{ flex: 1, minWidth: 0 }}
+              aria-label="state point dry bulb (°C)"
+              onChange={(v) => setStTC(num(v, stTC))} />
+            <NumberInput size="xs" value={stRH} min={1} max={99} style={{ flex: 1, minWidth: 0 }}
+              aria-label="state point relative humidity (%)"
+              onChange={(v) => setStRH(num(v, stRH))} />
           </Group>
         </KnobField>
         <KnobNumber label="ΔT between saturation anchor lines (°C)" value={wbStep}
@@ -256,6 +302,7 @@ export function PsychroTool({ catalogue, componentFiles }: {
           <Box style={{ minWidth: 0 }}>
             <OriginMark of="engine"
               note="every line of the chart, and Le, is a choupoProps run in this browser" />
+            {stateReadout}
             {plotPane}
           </Box>
         </Box>

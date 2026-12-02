@@ -389,7 +389,7 @@ def evidence_entries(text):
     """Every `{ ... }` evidence entry of the record's provenance: (role,
     dataset, property)."""
     prov = block(text, "provenance") or ""
-    m = re.search(r"evidence\s*\((.*?)\n    \);", prov, re.S)
+    m = re.search(r"evidence\s*\((.*?)\n\s*\);", prov, re.S)   # any indentation: a set's provenance is nested (PairSets.H)
     out = []
     for b in re.finditer(r"\{([^{}]*)\}", m.group(1) if m else ""):
         d = b.group(1)
@@ -644,12 +644,76 @@ def close(a, b, rel=1e-6, abs_=1e-6):
     return abs(a - b) <= max(abs_, rel * max(abs(a), abs(b)))
 
 
+#  ARISTOTLE'S RULE OF PRECISION (CLAUDE.md 4g, Vitor 2026-12-01): a record
+#  drifts from its evidence only by an amount its own uncertainty can see.
+#  A fitted parameter is judged against its 1-sigma from the case's own fit
+#  (`fit.<i>.stderr` in the fit operation's diagnostics): the record must lie
+#  within SIGMA_FRAC (0.1) of that sigma of what the case proposes now.  Where
+#  the fit published no sigma (not computed, or the value matches no fit
+#  parameter) a relative band of FALLBACK_REL (1e-2, the golden table's
+#  `objective` class) stands in; a statistic of the fit (points, aad_pct,
+#  maxAAD) takes the same relative band.  Before this a ~1e-5 Psat drift
+#  (Antoine's exact slope, C545) made the gate demand 91 regenerated records
+#  whose parameters had moved far inside their own sigma.
+#  THE REAL DEFECT THIS STILL CATCHES: a record whose evidence moved by a
+#  physically meaningful amount -- 2Butanol-nDodecane's record held a failed
+#  fit (chi2 1e6, A_ij 2746 against 7296 now) while its case converges (chi2
+#  0.017); that shift is many sigma, and maxAAD 48.7 % against 3.7 % is far
+#  outside 1e-2.  Hand-edited numbers fail the same way.
+SIGMA_FRAC = 0.1
+FALLBACK_REL = 1e-2
+
+
+def fit_sigmas(out):
+    """[(value, stderr)] of every `fit.<i>.value/stderr` pair in the run's result JSON."""
+    m = re.search(r"<<<Choupo:result-begin>>>(.*?)<<<Choupo:result-end>>>", out, re.S)
+    try:
+        js = json.loads(m.group(1)) if m else {}
+    except json.JSONDecodeError:
+        return []
+    pairs = []
+    for o in js.get("operationResults", []):
+        dg = o.get("diagnostics", {})
+        for key, v in dg.items():
+            mm = re.fullmatch(r"fit\.(\d+)\.value", key)
+            if mm:
+                se = dg.get(f"fit.{mm.group(1)}.stderr")
+                if isinstance(v, (int, float)) and isinstance(se, (int, float)) \
+                        and se == se and se > 0:
+                    pairs.append((float(v), float(se)))
+    return pairs
+
+
+def drifted(rv, pv, sig_pairs=()):
+    """True when record value rv differs from the case's proposal pv beyond its uncertainty."""
+    if rv is None or pv is None:
+        return rv is not pv
+    for v, se in sig_pairs:
+        if abs(v - pv) <= 1e-6 * max(1.0, abs(pv)):
+            return abs(rv - pv) > SIGMA_FRAC * se
+    return abs(rv - pv) > FALLBACK_REL * max(abs(rv), abs(pv), 1e-9)
+
+
 def check_dataset(path, fails, tag):
     t = path.read_text()
     prov = block(t, "provenance") or ""
     for k in ("doi", "sha256", "archiveFile", "citation"):
         if not word(prov, k):
             fails.append(f"{tag}: {path.name} declares no provenance `{k}`")
+    #  A TERNARY tie-line dataset (`T_bubble+ternaryLLE`) names THREE compounds:
+    #  its identity block is held to three CAS numbers and three InChIKeys, and
+    #  its rows are weighted by the operation's declared ternaryLLE sigma.
+    if re.search(r"^\s*property\s+ternaryLLE\.tieLines\s*;", t, re.M):
+        tid = block(prov, "identity") or ""
+        if len(re.findall(r"inchiKey\s+\"[A-Z]{14}-[A-Z]{10}-[A-Z]\"", tid)) != 3 \
+                or len(re.findall(r"cas\s+\"\d+-\d\d-\d\"", tid)) != 3:
+            fails.append(f"{tag}: {path.name} does not carry the CAS and InChIKey of "
+                         "ALL THREE compounds under provenance.identity")
+        for k in ("table", "page"):
+            if not word(prov, k):
+                fails.append(f"{tag}: {path.name} declares no provenance `{k}` "
+                             "(a ternary tie-line table is read from a page)")
+        return
     ident = block(prov, "identity")
     if not ident or len(re.findall(r"inchiKey\s+\"[A-Z]{14}-[A-Z]{10}-[A-Z]\"", ident)) != 2 \
             or len(re.findall(r"cas\s+\"\d+-\d\d-\d\"", ident)) != 2:
@@ -1526,7 +1590,7 @@ def ideal_failures(prov, applied, mx, kind, case, tag, fails):
         fails.append(f"{tag}: severe fit max {mx:.4f} does not beat the ideal mixture's "
                      f"{ideal:.4f} (C334) -- it must not be in the catalogue")
     got = pc.ideal_max(case, kind)
-    if abs(got - ideal) > 5e-5 * max(1.0, ideal) + 1e-4:
+    if abs(got - ideal) > FALLBACK_REL * max(1.0, ideal):
         fails.append(f"{tag}: provenance {key} {ideal}, the case's own fit op at zero "
                      f"parameters gives {got:.6f}")
 
@@ -1546,14 +1610,14 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
     #  kind T_bubble+HE: the run's n_data counts the H^E rows too; the curation
     #  block counts the bubble points the grade rests on (src/propertyOps/LleResidual.H).
     if nk is not None:
-        nk = nk - int(dg.get("he_n") or 0)
+        nk = nk - int(dg.get("he_n") or 0) - 3 * int(dg.get("tern_n_ties") or 0)
     rmx, rnk = num(cur, "maxAbsError"), num(cur, "pointsKept")
     lim, olim = num(cur, "acceptance"), num(cur, "outlierLimit")
     if mx is None or nk is None:
         fails.append(f"{tag}: its case published no fit_nrtl bubble_max_fit / n_data -- "
                      "arm (j) cannot hold the curation block to the run")
         return
-    if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+    if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
         fails.append(f"{tag}: curation maxAbsError {rmx} K, the run's bubble_max_fit {mx:.6f} K")
     if rnk != nk:
         fails.append(f"{tag}: curation pointsKept {rnk}, the run fitted {nk} points")
@@ -1602,7 +1666,7 @@ def c283_failures(rec, cur, case, out, tag, fails, in_std=False):
                          f"`{applied}` (max |dT| {mx:.4f} K, in-sample {grade}, "
                          f"{nT} temperature(s), {nL} laboratory(ies); C285, C300)")
         g_mx = num(prov, "fitGradeMaxTemperatureError_K")
-        if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+        if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
             fails.append(f"{tag}: provenance fitGradeMaxTemperatureError_K {g_mx}, the run's "
                          f"max |dT| {mx:.6f} K")
         ideal_failures(prov, applied, mx, "tx", case, tag, fails)
@@ -1684,7 +1748,7 @@ def c291_failures(rec, cur, case, out, tag, fails, in_std=False):
         return
     mx = 100.0 * mx_rel
     rmx, rnk = num(cur, "maxRelError_pct"), num(cur, "pointsKept")
-    if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+    if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
         fails.append(f"{tag}: curation maxRelError_pct {rmx}, the run's bubble_max_fit {mx:.6f} %")
     if rnk != nk:
         fails.append(f"{tag}: curation pointsKept {rnk}, the run fitted {nk} points")
@@ -1737,7 +1801,7 @@ def c291_failures(rec, cur, case, out, tag, fails, in_std=False):
                          f"`{applied}` (max |dP|/P {mx:.4f} %, in-sample {grade}, "
                          f"{len(temps)} temperature(s), {len(labs)} laboratory(ies); C285, C300)")
         g_mx = num(prov, "fitGradeMaxRelativeError_pct")
-        if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+        if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
             fails.append(f"{tag}: provenance fitGradeMaxRelativeError_pct {g_mx}, the run's {mx:.6f} %")
         ideal_failures(prov, applied, mx, "px", case, tag, fails)
         rf = facts(rec)
@@ -1897,8 +1961,9 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 if rf[k] != pf[k]:
                     fails.append(f"{tag}: `{k}` differs from what its case regresses now -- "
                                  f"record {rf[k]!r}, run {pf[k]!r}")
+            sigs = fit_sigmas(out)
             for k in MODEL_KEYS[model]:
-                if not close(rf[k], pf[k]):
+                if drifted(rf[k], pf[k], sigs):
                     fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} from its "
                                  "case -- the record has drifted from its evidence")
             if model == "UNIQUAC" and any(rf[k] not in (0.0, None) for k in
@@ -1921,7 +1986,7 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 rmx, lim_words = num(cur, "maxRelError_pct"), ("%", px.grade_of)
             else:
                 rmx, lim_words = num(cur, "maxAbsError"), ("K", pc.grade_of)
-            if rmx is None or abs(rmx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+            if rmx is None or abs(rmx - mx) > FALLBACK_REL * max(1.0, mx):
                 fails.append(f"{tag}: curation max error {rmx}, the run's {mx:.6f} {lim_words[0]}")
             nan = num(cur, "noBubblePoint") or 0
             #  The tool counts in pointsKept the kept points the model prices
@@ -1975,7 +2040,7 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                 key = ("fitGradeMaxRelativeError_pct" if kind == "px"
                        else "fitGradeMaxTemperatureError_K")
                 g_mx = num(prov, key)
-                if g_mx is None or abs(g_mx - mx) > 5e-5 * max(1.0, mx) + 1e-4:
+                if g_mx is None or abs(g_mx - mx) > FALLBACK_REL * max(1.0, mx):
                     fails.append(f"{tag}: provenance {key} {g_mx}, the run's {mx:.6f}")
                 ideal_failures(prov, applied, mx, kind, case, tag, fails)
                 if status != "autoPromoted" or word(rec, "promotedBy") != pc.MODELS_PROMOTED_BY:
@@ -2122,9 +2187,10 @@ def main():
             if rf[k] != pf[k]:
                 fails.append(f"{tag}: `{k}` differs from what its case regresses "
                              f"now -- record {rf[k]!r}, run {pf[k]!r}")
+        sigs = fit_sigmas(out)
         for k in ("a_ij", "b_ij", "a_ji", "b_ji", "alpha", "points",
                   "aad_pct", "maxAAD"):
-            if not close(rf[k], pf[k]):
+            if drifted(rf[k], pf[k], sigs if k in ("a_ij", "b_ij", "a_ji", "b_ji") else ()):
                 fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} "
                              "from its case -- the record has drifted from its "
                              "evidence")

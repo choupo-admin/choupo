@@ -383,3 +383,11 @@ License
   transition: border-color 120ms, box-shadow 120ms;
 }
 .choupo-edu-card:hover { border-color: var(--sec); box-shadow: 0 0 0 1px var(--sec); }
+
+/* The menu/popover dropdown is a focus target, not a control: no ring on its frame
+   (it drew a bar across the top edge of the preferences panel). */
+.mantine-Menu-dropdown:focus-visible,
+.mantine-Menu-dropdown > div:focus-visible,
+.mantine-Popover-dropdown:focus-visible {
+  outline: none !important;
+}

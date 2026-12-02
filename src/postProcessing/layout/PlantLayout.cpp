@@ -1124,19 +1124,35 @@ void routePipes(const Dictionary& d, const SimulationResult& r,
             }
             if (k == 0)
             {
-                const LayoutItem* drum = itemByTag(unit, "refluxDrum");
-                const LayoutItem* cond = itemByTag(unit, "condenser");
-                if (drum)
+                //  THE DISTILLATE'S PORT is read from the column's parts
+                //  (`ColumnParts::portChain`, C589): the part that produces it,
+                //  then every part upstream, the first one that is PLACED.  The
+                //  rule used to be written here as "drum, else condenser, else
+                //  head", which named no decanter.
+                const auto cpIt = r.columnParts.find(unit);
+                const std::vector<std::string> chain = cpIt == r.columnParts.end()
+                    ? std::vector<std::string>{}    // no parts: the head of the shell
+                    : cpIt->second.portChain("distillate");
+                const LayoutItem* at = nullptr;
+                std::string atTag;
+                for (const auto& tag : chain)
+                    if (const LayoutItem* it = itemByTag(unit, tag))
+                    { at = it; atTag = tag; break; }
+                const bool ownerPlaced = at && !chain.empty() && atTag == chain.front();
+                if (at && (atTag == "refluxDrum"))
                 {
-                    q.item = drum; q.port = "distillate"; q.face = "bottom";
-                    q.axial = isVertical(*drum) ? 0.0 : 0.3;
+                    q.item = at; q.port = "distillate"; q.face = "bottom";
+                    q.axial = isVertical(*at) ? 0.0 : 0.3;
                     q.role = "distillate leaves the reflux drum at its bottom";
                 }
-                else if (cond)
+                else if (at && atTag == "condenser")
                 {
-                    q.item = cond; q.port = "distillate";
-                    q.face = endFace(*cond, true); q.frac = 0.5;
-                    q.role = "distillate leaves the condenser at its outlet end";
+                    q.item = at; q.port = "distillate";
+                    q.face = endFace(*at, true); q.frac = 0.5;
+                    q.role = ownerPlaced
+                        ? "distillate leaves the condenser at its outlet end"
+                        : "distillate leaves the " + chain.front()
+                          + ", which is not placed; it is drawn at the condenser's outlet end";
                 }
                 else
                 {

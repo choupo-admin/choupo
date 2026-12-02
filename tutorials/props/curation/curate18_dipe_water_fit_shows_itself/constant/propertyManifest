@@ -1,0 +1,83 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-01";
+    importerVersion    "3";
+    records
+    {
+        "components/diisopropylEther.dat"
+        {
+            type          imported;
+            sha256        "ae3c74d9d795811dcd4e19703c5b7ac7c10ef2459e6d80e725416484a5e4e61d";
+            computationalSha256 "d18201689bec62d841499e76575a88c2af5639cfb7be1e17a7446e5b0a8b5e55";
+            origin        "data/standards/components/diisopropylEther.dat";
+            originSha256  "0495e49fcd7b55130c404ca5264fe789e44cfc2d9556e1fe8b3da2c9012ce5d3";
+            release       Choupo-2608;
+        }
+        "components/isopropanol.dat"
+        {
+            type          imported;
+            sha256        "d5eda01d5992fbc4dc80a8bbf316bdbd9eed2c626c28da082909f40cd14eb8f8";
+            computationalSha256 "98bd3d2c1d7b3a76a417f2842c80994f2b2bb216ad589408994ab03a7d2028e8";
+            origin        "data/standards/components/isopropanol.dat";
+            originSha256  "7b635c9821283cd701eaae1ca8aee19095b4619ba9d9116adae98d4e5d7bdc6e";
+            release       Choupo-2608;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
+            origin        "data/standards/components/water.dat";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/diisopropylEther-isopropanol.dat"
+        {
+            type          imported;
+            sha256        "1dab524f701fcb2a063f9c8e341bb1a0a032e7a9ca3da5ecc9be00239e51c85a";
+            computationalSha256 "023fa73a8dd8879dedc9fea8f87b2c7c576f637260c11cd44991fe230a4b7a75";
+            origin        "data/standards/parameters/NRTL/diisopropylEther-isopropanol.dat";
+            originSha256  "ef6cc196042226f7150b6a319499296f0298631239bbeedc426e2d5c366c29f5";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/isopropanol-water.dat"
+        {
+            type          imported;
+            sha256        "54e8c701ddd3a67f1652d26632717c8f71635ff97e601ad0eb9122aa97e8cbcf";
+            computationalSha256 "3e03a684d6b51c3a844d410058ee087542d7879787861b81fc2bb4c7ef63666e";
+            origin        "data/standards/parameters/NRTL/isopropanol-water.dat";
+            originSha256  "7ca9f8fd3d4cc6f5fe277958f9ff1ee81612d653bf5ddce4d684251e287c500a";
+            release       Choupo-2608;
+        }
+    }
+}

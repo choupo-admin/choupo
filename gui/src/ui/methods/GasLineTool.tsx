@@ -144,9 +144,9 @@ export function GasLineTool(): JSX.Element {
   const rows = useMemo(() => TABLE_L.map((L) => ({ L, g: gasLine(PIPE09, flow, L) })), [flow]);
 
   const verdictText = line.verdict === "inletChoked"
-    ? `The inlet is already at or beyond the isothermal sonic limit: P_in = ${g4(PIPE09.P1)} Pa is not above G sqrt(c) = ${g4(st.Pch)} Pa (Pipe.cpp:886-888).  The engine stops the run at the entrance; lower the flow.`
+    ? `The inlet is already at or beyond the isothermal sonic limit: P_in = ${g4(PIPE09.P1)} Pa is not above G sqrt(c) = ${g4(st.Pch)} Pa (Pipe.cpp:908-910).  The engine stops the run at the entrance; lower the flow.`
     : line.verdict === "choked"
-      ? `The line is choked.  f L/D = ${g4(line.K)} exceeds the ${g4(st.Kmax)} that brings the outlet to the sonic limit, so L = ${g4(len)} m is longer than L_max = ${g4(st.Lmax)} m at this flow.  The engine stops here (Pipe.cpp:893-897: "shorten the line, enlarge D or lower the flow"); the chart ends at L_max.`
+      ? `The line is choked.  f L/D = ${g4(line.K)} exceeds the ${g4(st.Kmax)} that brings the outlet to the sonic limit, so L = ${g4(len)} m is longer than L_max = ${g4(st.Lmax)} m at this flow.  The engine stops here (Pipe.cpp:915-919: "shorten the line, enlarge D or lower the flow"); the chart ends at L_max.`
       : null;
 
   return (
@@ -229,7 +229,7 @@ export function GasLineTool(): JSX.Element {
             The grey line is where the pressure has fallen by 40 % of the inlet pressure
             {L40 !== null ? ` (L = ${g4(L40)} m at this flow)` : ""}: the level at which the engine prints an
             advisory.  It is the engine&apos;s own flag level, not a bound derived from the equations
-            (Pipe.cpp:928).  The shortcut has already failed visibly before it.
+            (Pipe.cpp:950).  The shortcut has already failed visibly before it.
           </Text>
           <Box style={SCROLL} mt={6}>
             <Table withTableBorder withColumnBorders fz="xs" data-error-table="">
@@ -293,22 +293,22 @@ export function GasLineTool(): JSX.Element {
               <Table.Tbody>
                 <Table.Tr><Table.Td>adiabatic and Joule-Thomson effects</Table.Td>
                   <Table.Td>holds T at the inlet value; the result block says so</Table.Td>
-                  <Table.Td>Pipe.cpp:942</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:964</Table.Td></Table.Tr>
                 <Table.Tr><Table.Td>a varying compressibility Z</Table.Td>
                   <Table.Td>holds Z at its inlet value, c = P_1/rho_1 all along</Table.Td>
-                  <Table.Td>Pipe.cpp:857</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:879</Table.Td></Table.Tr>
                 <Table.Tr><Table.Td>a slope</Table.Td>
                   <Table.Td>stops a line with dz other than 0, by name</Table.Td>
-                  <Table.Td>Pipe.cpp:835-836</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:857-858</Table.Td></Table.Tr>
                 <Table.Tr><Table.Td>a gas with no viscosity data</Table.Td>
                   <Table.Td>stops, by name: Re needs it</Table.Td>
-                  <Table.Td>Pipe.cpp:839-840</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:861-862</Table.Td></Table.Tr>
                 <Table.Tr><Table.Td>a line longer than L_max</Table.Td>
                   <Table.Td>stops, by name, and prints L_max</Table.Td>
-                  <Table.Td>Pipe.cpp:893-897</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:915-919</Table.Td></Table.Tr>
                 <Table.Tr><Table.Td>a weakening isothermal assumption</Table.Td>
                   <Table.Td>raises an advisory above a 40 % drop</Table.Td>
-                  <Table.Td>Pipe.cpp:928-932</Table.Td></Table.Tr>
+                  <Table.Td>Pipe.cpp:950-954</Table.Td></Table.Tr>
               </Table.Tbody>
             </Table>
           </Box>

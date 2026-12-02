@@ -28,11 +28,11 @@ propertyManifest
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
         "components/O2.dat"  "27e9c81dbbc53cf3a3cdbd7bbe1dbad0dc2292fb93a397f065ac5eec815e7656";
         "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
-        "components/biphenyl.dat"  "15fcde50e9a138fcdea9375638e6941322756da31fe10889008c5381e0ee7258";
+        "components/biphenyl.dat"  "da28090367bbfe734559e49b4c7c795721d5c499ee7a57f8d840f0806b0ed285";
         "components/ethylene.dat"  "aa9b77f1a729c01e3770e6416ef5650338b0e1e84090cb908239a2f78ed0b20c";
-        "components/ethyleneGlycol.dat"  "d062431aacb8cdf8d2335e6cfef7a7381abef8c28669f587157278c8ef5b6cb7";
+        "components/ethyleneGlycol.dat"  "3905f4bd47106f7f009e87f0668c099e91f85e5a621472cd1a14c21f5835b4d4";
         "components/glycerol.dat"  "30dc4f0a83c3c50f46bcb2bf104772842aa931a45b0319c0280d76f54ef682d9";
-        "components/naphthalene.dat"  "7597b4c9bc3445d01423d24a79108dfd6a3e67bd51f5fd2a51b87d3cdab934bf";
+        "components/naphthalene.dat"  "ebefe0f426ba3bb3188c0412fd803e8294d0a8693bde00fd5a53752031b7b201";
         "components/neon.dat"  "d21db22653b7d611b517bd621b94db3ed0342570b28987bdb7200b02c48888de";
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:b68928f53e6a06a5e597eb84b2687a1d4138b38802dfbd7d329af1da69b05a4a";

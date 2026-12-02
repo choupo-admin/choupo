@@ -21,9 +21,9 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/2Butanol.dat"  "42eddfbd4c0717f6be5628bb94a55ed1e5ceb23ae3b2f30826048fe0ee966e43";
-        "components/2Methyl1Propanol.dat"  "c01b1d86f71c990ded09f6ce0adfc7e5c98e75a514fd645b2ac479e677ea28a3";
-        "components/2Methyl2Propanol.dat"  "df0ed21b2fada807934d00ba8831c810825cce82ee8b524010a6c89dbf90a659";
+        "components/2Butanol.dat"  "9732687be0b24f3aa1a6c13e251b4a7c0e98925a2281bcf1e5e74219aacc9915";
+        "components/2Methyl1Propanol.dat"  "72f05d595239e51827e662c587c9df1f37d7f8d1ef6ee8468c14365eec699788";
+        "components/2Methyl2Propanol.dat"  "fef530c86359888e7a31c8e5ce1f86e21edad5fd9c17dd292c3a2f0840f38e3a";
         "components/nButanol.dat"  "799cc80894744dd5cfcf45140a6c1101b27e9608a8c4a42f53537979bb8684d5";
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:725cdac517a63ef3e32aef46b462b9bc4c684efb3ab74760f370988979b48762";

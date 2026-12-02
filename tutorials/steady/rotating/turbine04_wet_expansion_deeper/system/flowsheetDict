@@ -1,0 +1,17 @@
+/*---------------------------------------------------------------------------*\
+  turbine04_wet_expansion_deeper -- turbine03's feed with 5 kW extracted
+  instead of 4: the discharge stays two-phase, found by the one
+  state-inversion door (P, S) / (P, H).  This case used to be a refusal
+  witness; its "fully condensed" liquid was the T(S) Newton's defect, not
+  physics (see the README).
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        turbine;
+        type        turbine;
+        in          feed;
+        outputs     ( exhaust );
+        operation   { W_shaft -5.0 kW;  eta 1.0; }
+    }
+);

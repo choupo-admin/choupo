@@ -50,7 +50,7 @@ K).  *Reading* results back uses a different, dotted RESULT path:
 
 ```
 <unitName>.<kpiName>        // e.g. flash01.V_over_F  (any KPI the unit reports)
-<streamName>.<field>        // field ∈ F, T, P, vf  (+ F_mass in designSpec only)
+<streamName>.<field>        // field ∈ F, F_mass, T, P, vf  (F_mass in every driver)
 ```
 
 KPI names are whatever the unit op publishes (run the case once at
@@ -69,6 +69,8 @@ parameter
     target    units[0].operation.T;        // any scalar dict path
     range     ( 360.0  385.0 );            // (min max), raw SI of the target
     nPoints   26;                          // >= 2, evenly spaced
+    // or an explicit list, run in the order written (replaces range+nPoints;
+    // also per axis of gridSweep):   values ( 6.9 7.0 7.15 7.3 7.5 );
 }
 
 responses                                  // word list of result paths
@@ -87,9 +89,28 @@ report
 
 Runs the simulator `nPoints` times; the CSV gets one row per point
 (`point, <target>, <response>...`).  A point that fails to converge is
-reported and written as `nan` — the sweep continues (exit code 1 if any
-point failed).  Sweep responses accept stream fields `F, T, P, vf` only
-(no `F_mass`, no compositions — use a unit KPI for those).
+reported and written as `nan` — the sweep continues (a completed sweep exits 0: failed
+points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf` and, read from the stream's
+publication, a composition per component: `x_<c>` (mole fraction), `w_<c>` (mass fraction),
+`m_<c>` (kg/s), `wpct_<c>` (wt %, the unit is in the publication, never in the CSV header).  Every CSV row is written as it is
+computed (a killed run keeps the rows done) and ends with `status`
+(`converged` / `failed`) and `reason` (the solver's refusal class, one token); failed
+rows are kept.  The summary also says `Response X does not depend on knob Y` when X is
+identical to 6 figures along a knob that moves another response (e.g. a purity fixed by a
+balance, not by stages).  The run ends with a summary: points converged/failed, the
+contiguous failed holes, and any knob no response changed along.
+
+A point that cannot converge is bounded by a COUNT, never a clock: Newton on the
+tears stops after `recycleTrialFailureBudget` (default 40) trial iterates on
+which a unit failed, and the row's `reason` is `budget_exhausted`.  The sweep
+also draws itself: one figure per response against the knob (a cross marks each
+failed point), or the case's own `views` in `system/postDict`, which name
+`op sweep; table points;` (columns `knob`, each response, `<response>_failed`).  A `gridSweep` draws the same way: one figure per response,
+one curve per value of knob A against knob B (table `points`: `knob` = B, columns
+`<response>_A<i>` and `<response>_A<i>_failed`).
+A recorded witness of why a hole is a hole (the IPA/DIPE grid, E44): the holes
+are not a continuation problem the driver can mend here; each carries its
+refusal class in `reason`.
 
 ## 2. `type designSpec;` — meet N specs with N knobs
 
@@ -215,6 +236,13 @@ report  { file optimization_history.csv; }
   unconstrained: give it a penalty term in the objective, or switch to sqp
   or mads).
 
+### Optimisation and the recycle tear (C561)
+
+Every `type optimization` run (any method) solves with `recycleTol` 1e-10, or
+`optimisationRecycleTol` from system/solverDict, when that is tighter than the case's `recycleTol`; announced once
+(`optimisation: recycle tear tolerance ...`). Reason: process05's FD gradient error 2.4e-2 at 1e-5, 1.2e-4 at 1e-10.
+Sweeps and plain solves are unchanged.
+
 ### `method sqp;` — `options { fdMode forward|central|auto; }` (C496)
 
 `fdMode forward` (default, step `fdStep`, n+1 runs per iteration) and `central` are as before.
@@ -246,6 +274,10 @@ the same problem without it and converges).  `fdStep` is ignored.
     RESOLVED` when the bar exceeds the value, `error bar unavailable` when it cannot be
     defended, `inactive: exactly 0` for an inactive row.  It omits the displacement of the
     optimum, correlations between responses and the active-set uncertainty.
+  - Rounding is the floor of the certificate (C561): if every response's measured noise is the rounding floor,
+    a stationarity tolerance below the gradient's 3-sd rounding bar is raised to that bar, and the run prints it.
+    The multiplier bars do NOT include the stopping error of the units' solvers (a bias: optim09's size-cap
+    shadow price is off by 180 EUR/m3 against a bar of 0.13); the printed legend says so.
   - It also relaxes the Armijo test by the merit's noise (our simplified form, not the paper's
     eq. 2.19), restarts once (B = I, central) after a failed line search, reuses the BFGS
     gradients, and runs the QP in robust mode (a robust QP that fails is solved again by the
@@ -277,6 +309,17 @@ what was read and every deviation).  Same `variables`, `objective` and
   `docs/audits/2026-11-24-optimizer-comparison.md`); choose it for what `sqp` cannot take.
 * Witness: `tutorials/steady/optimisation/optim07_mads_mixed_column` (stages integer +
   reflux continuous + purity constraint, one run, against `optim06`'s enumeration).
+* A COMPLETE `system/outerDict` (integer feed stage + continuous reflux + one constraint), run and read:
+  ```
+  type    optimization;
+  method  mads;
+  variables ( { path units[0].operation.feedStage;   integer true; min 5; max 12; initial 8; }
+              { path units[0].operation.refluxRatio; min 1.2; max 4.0; initial 2.0; } );
+  objective   { kind kpi; path column01.Q_reboiler_kW; sense minimise; }
+  constraints ( { kpi column01.x_D_LK; atLeast 0.98; } );
+  options { maxEvaluations 300; tolX 1e-3; seed 0; }
+  ```
+  A `views` block in `system/postDict` is welcome under `optimization`: the views are drawn ONCE, on the final (optimal) pass, announced `[views] drawn once ...`.  Under a `sweep` only views of `op sweep; table points;` are drawn; a view naming a unit operation is announced once and the sweep's default figures are drawn instead.
 
 ### `method bayesian;` (C499) — an expensive simulation, few runs
 
@@ -300,6 +343,36 @@ feasibility; the budget counts SIMULATIONS.  Same `variables`, `objective` and `
   failed.  It is the WRONG tool where part of the box does not converge.
   `docs/audits/2026-11-24-c499-results.md`.
 * Witness: `tutorials/steady/optimisation/optim08_bayesian_membrane`.
+
+### `method interiorPoint;` — the interior-point optimizer on the process problem (opt-in)
+
+```
+type    optimization;
+method  interiorPoint;
+options { maxIter 40; fdStep 1e-3; fdMode central; ipTol 1e-5; }
+```
+
+* Same `variables`, `objective` and `constraints` blocks as `method sqp;` (`atMost`, `atLeast`,
+  `equals`).  The problem is handed to Choupo-IP (Wachter & Biegler 2006, Algorithm A): bounds
+  are a logarithmic barrier, inequalities get slacks, no iterate leaves the box.
+* Gradients and the constraint Jacobian: the SQP back-end's fixed-step finite differences (one
+  routine, `solver::fdResponseGradients`); `fdMode forward` (default) or `central`; `fdMode auto`
+  is REFUSED.  Next to a bound the outside side is not simulated (one-sided, announced).  Every
+  evaluation passes the closure guard; a failed simulation is never a number.
+* Hessian: damped BFGS of the Lagrangian from those gradients (no extra simulation); zero in the
+  restoration phase.  Convergence is superlinear at best.
+* `ipTol` (default 1e-5): tolerance on the optimizer's scaled KKT error.
+* Prints: the optimizer's header and per-iteration trace, then status with the named stop,
+  iterations, simulator runs, barrier parameter and KKT error at exit, BFGS updates, the optimum,
+  ACTIVE BOUNDS with shadow prices, constraint multipliers (an inactive row keeps a residue of
+  order mu/slack), and the caveat "the optimum is only as valid as the model at that point" (the
+  replay at the optimum reports any validity window left).  Not converged: exit 1.
+* MEASURED on optim04's problem: recovery 0.3974483 in 28 iterations and 125 simulations, against
+  0.3974514 in 2 iterations and 25 simulations for `sqp`; same active constraint and multiplier
+  (1.1808).  The iterate stops about mu/z inside an active bound.  Use it for many bounds and
+  inequalities with an unknown active set, not for a small problem `sqp` solves in two steps.
+* Theory Guide `sec:outer-interior-point`.  Witness:
+  `tutorials/steady/optimisation/optim10_interior_point_membrane`.
 
 ## 4. Parameter estimation
 

@@ -773,8 +773,9 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
             os << (firstA ? " " : ", ");
             firstA = false;
             os << "{ \"unit\": " << esc(a.unit)
-               << ", \"port\": " << esc(a.port)
-               << ", \"tier\": " << esc(a.tier)
+               << ", \"port\": " << esc(a.port);
+            if (!a.zone.empty()) os << ", \"zone\": " << esc(a.zone);
+            os << ", \"tier\": " << esc(a.tier)
                << ", \"utility\": " << esc(a.utility)
                << ", \"duty_kW\": " << num(a.duty_kW)
                << ", \"T\": " << num(a.T)
@@ -1104,6 +1105,94 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
                 }
                 os << "]";
             }
+            os << "\n    }";
+        }
+        os << "\n  }";
+    }
+
+    // ---- the parts of each column (C589) -----------------------------------
+    //  Additive: no existing key moves.  The internal streams are NOT in
+    //  `streams`; each is written once, with the fields below only.  A part's
+    //  `product:<role>` is resolved here, from the topology, to the flowsheet
+    //  stream's own name (never copied).
+    if (!r.columnParts.empty())
+    {
+        const auto& cn = r.componentNames;
+        auto vec = [&](const sVector& v)
+        {
+            os << "{";
+            bool f = true;
+            for (std::size_t i = 0; i < cn.size() && i < v.size(); ++i)
+            {
+                os << (f ? "" : ", ") << esc(cn[i]) << ": " << num(v[i]);
+                f = false;
+            }
+            os << "}";
+        };
+        os << ",\n  \"columnParts\": {";
+        bool firstU = true;
+        for (const auto& [unitName, cp] : r.columnParts)
+        {
+            os << (firstU ? "\n" : ",\n");
+            firstU = false;
+            const FlatUnit* fu = nullptr;
+            for (const auto& u : r.topology) if (u.name == unitName) { fu = &u; break; }
+            os << "    " << esc(unitName) << ": {\n      \"parts\": [";
+            for (std::size_t i = 0; i < cp.parts.size(); ++i)
+            {
+                const auto& p = cp.parts[i];
+                os << (i ? ",\n        " : "\n        ") << "{ \"kind\": " << esc(p.kind)
+                   << ", \"tag\": " << esc(p.tag)
+                   << ", \"variant\": " << esc(p.variant)
+                   << ", \"dutyKpi\": " << esc(p.dutyKpi);
+                for (int io = 0; io < 2; ++io)
+                {
+                    const auto& names = io == 0 ? p.in : p.out;
+                    os << ", " << (io == 0 ? "\"in\": [" : "\"out\": [");
+                    for (std::size_t j = 0; j < names.size(); ++j)
+                    {
+                        std::string nm = names[j];
+                        if (fu && nm.rfind("product:", 0) == 0)
+                        {
+                            const std::string role = nm.substr(8);
+                            const std::size_t at = role == "distillate" ? 0 : 1;
+                            if (at < fu->outs.size()) nm = "product:" + role + "=" + fu->outs[at];
+                        }
+                        os << (j ? ", " : "") << esc(nm);
+                    }
+                    os << "]";
+                }
+                os << " }";
+            }
+            os << "\n      ],\n      \"streams\": {";
+            bool firstS2 = true;
+            for (const auto& [sn, s] : cp.streams)
+            {
+                os << (firstS2 ? "\n" : ",\n");
+                firstS2 = false;
+                os << "        " << esc(sn) << ": { \"F\": " << num(s.F)
+                   << ", \"T\": " << num(s.T) << ", \"P\": " << num(s.P)
+                   << ", \"vf\": " << num(s.vf) << ", \"composition\": ";
+                vec(s.z);
+                if (s.organicLiquid && !s.organicLiquid->empty())
+                {
+                    os << ", \"organicLiquid\": ";
+                    vec(*s.organicLiquid);
+                }
+                os << " }";
+            }
+            os << "\n      }";
+            if (cp.returnHeater)
+            {
+                const auto& h = *cp.returnHeater;
+                os << ",\n      \"refluxHeated\": { \"F\": " << num(h.F)
+                   << ", \"wholeShare\": " << num(h.aW)
+                   << ", \"T_whole\": " << num(h.T_whole)
+                   << ", \"T_split\": " << num(h.T_split)
+                   << ", \"Q_kW\": " << num(h.Q_kW) << " }";
+            }
+            if (cp.reboilerEnvelope_kW)
+                os << ",\n      \"reboilerEnvelope_kW\": " << num(*cp.reboilerEnvelope_kW);
             os << "\n    }";
         }
         os << "\n  }";

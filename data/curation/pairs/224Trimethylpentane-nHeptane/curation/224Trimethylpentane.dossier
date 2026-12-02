@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ij  0;   // +/- 100000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ji  0;   // +/- 91000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ij  0;   // +/- 55000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ji  0;   // +/- 49000 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,8 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ij  0;   // +/- 81000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ji  0;   // +/- 72000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ij  0;   // +/- 62000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.b_ji  0;   // +/- 55000 (1 sigma, from the fit)
     }
 
     evidence
@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.a_ij  0;   // +/- 1900 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.a_ji  0;   // +/- 1800 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.a_ij  0;   // +/- 2500 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nHeptane.a_ji  0;   // +/- 2400 (1 sigma, from the fit)
     }
 
     evidence

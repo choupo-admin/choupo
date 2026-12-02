@@ -35,3 +35,15 @@ cost        6.0;                       // €/GJ rejected
 costYear    2022;
 costSource  "assumption: an indicative figure written into the catalogue at its creation (v0.0.40, commit 77211e8795, 2026-05-28); the header names Sinnott & Towler 6th ed. (2022) section 6.5.3 as its context, but the number was not traced to a table or page of it, so it is NOT claimed as published; EUR/GJ, price year 2022";
 description "Propylene-glycol-30 refrigeration brine (0 -> 5 C)";
+
+//  EXCHANGER DESIGN ON THIS UTILITY IS REFUSED, BY NAME (no thermophysicalSystem).
+//  A `design {}` on a sensible utility prices its film and pressure drop from
+//  the utility's own fluid (density, viscosity, conductivity, heat capacity).
+//  The catalogue's `propyleneGlycol30` pseudo-component carries a heat
+//  capacity only (a Mokon datasheet fit); it has no density, viscosity or
+//  conductivity record, and no water-glycol mixture route exists.  So this
+//  record declares NO thermophysicalSystem on purpose: the design route
+//  refuses it with "declares no `thermophysicalSystem {}`" rather than
+//  inventing numbers.  Allocation and costing (`utilityAllocation`) do not
+//  need the block and work.  To design on it, add density, viscosity and
+//  conductivity records to the brine first, then the block.

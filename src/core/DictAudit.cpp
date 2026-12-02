@@ -14,9 +14,11 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "core/DictAudit.H"
+#include <cctype>
 
 #include <set>
 
+#include <map>
 #include <algorithm>
 #include <iostream>
 #include <vector>
@@ -121,6 +123,38 @@ std::vector<Finding> auditTree(const Dictionary& d, const std::string& where)
     return out;
 }
 
+namespace {
+std::map<std::string, std::string>& refusedItems()
+{
+    static std::map<std::string, std::string> r;
+    return r;
+}
+
+//  The refusal (lower-cased text) of an item whose block holds this finding: `designRules
+//  <item> ...` names the item kind (condenser, reboiler, ...) and the refusal names it.
+std::string refusalFor(const std::string& where)
+{
+    for (const char* kind : {"condenser", "reboiler", "shell"})
+    {
+        if (where.find(std::string("designRules ") + kind) == std::string::npos) continue;
+        for (const auto& kv : refusedItems())
+        {
+            std::string t = kv.second;
+            for (auto& c : t) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+            if (t.find(kind) != std::string::npos) return kv.first;
+        }
+    }
+    return {};
+}
+} // namespace
+
+void setRefusedItems(const std::map<std::string, std::string>& refusals)
+{
+    for (const auto& kv : refusals) refusedItems()[kv.first] = kv.second;
+}
+
+void noteRefusedItem(const std::string& unit, const std::string& refusal) { refusedItems()[unit] = refusal; }
+
 int report(const std::vector<Finding>& findings, int verbosity)
 {
     if (findings.empty() || verbosity < 1) return static_cast<int>(findings.size());
@@ -131,8 +165,12 @@ int report(const std::vector<Finding>& findings, int verbosity)
                  " run:\n";
     for (const auto& f : findings)
     {
+        const std::string refusedUnit = refusalFor(f.where);
         std::cerr << "[dict]   " << f.where << ": `" << f.key << "`";
-        if (!f.suggestion.empty())
+        if (!refusedUnit.empty())
+            std::cerr << "  -- not read because the item was REFUSED by its sizer (unit '" << refusedUnit
+                      << "', see the sizing refusal above), not because the key is wrong";
+        else if (!f.suggestion.empty())
             std::cerr << "  -- did you mean `" << f.suggestion << "`?  (the"
                          " model looked for that one and did not find it)";
         std::cerr << "\n";
@@ -140,7 +178,7 @@ int report(const std::vector<Finding>& findings, int verbosity)
         //  Once per BLOCK, not once per key: the menu is a property of the
         //  block's reader, and repeating it per finding would be the same
         //  fact stored twice on screen.
-        if (f.suggestion.empty() && !f.lookedFor.empty()
+        if (refusedUnit.empty() && f.suggestion.empty() && !f.lookedFor.empty()
             && f.where != menuPrinted)
         {
             menuPrinted = f.where;

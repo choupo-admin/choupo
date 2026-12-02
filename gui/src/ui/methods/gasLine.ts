@@ -19,14 +19,14 @@
   (src/unitOperations/hydraulics/Pipe.cpp) solves, for an all-vapour inlet,
   the steady isothermal horizontal constant-area flow of a gas:
 
-      c    = P1 / rho1 = Z R T / M                        Pipe.cpp:857
+      c    = P1 / rho1 = Z R T / M                        Pipe.cpp:879
       G    = mdot / (pi D^2 / 4)
-      Re   = G D / mu   (the same at every section)       Pipe.cpp:859
+      Re   = G D / mu   (the same at every section)       Pipe.cpp:881
       P1^2 - P2^2 = c G^2 [ f L/D + SUM K + 2 ln(P1/P2) ] (the exact form)
-      P2^2 = P1^2 - c G^2 [ f L/D + SUM K ]               Pipe.cpp:904
-      P_choke = G sqrt(c)                                 Pipe.cpp:884
+      P2^2 = P1^2 - c G^2 [ f L/D + SUM K ]               Pipe.cpp:926
+      P_choke = G sqrt(c)                                 Pipe.cpp:906
       (f L/D + SUM K)_max = (P1^2 - Pch^2)/(c G^2) - 2 ln(P1/Pch)
-                                                          Pipe.cpp:891-892
+                                                          Pipe.cpp:913-914
 
   WHAT THIS FILE ADDS is the same algebra as functions of the two numbers
   the page lets the reader move (the flow and the length), the profile P(x)
@@ -78,7 +78,7 @@ export const PIPE09_FLOW_KMOLH = 45;
 export const PIPE09_L_M = 300;
 
 /** The engine's flag level for the pressure drop, as a fraction of P1
- *  (Pipe.cpp:928).  A flag, not a derived bound. */
+ *  (Pipe.cpp:950).  A flag, not a derived bound. */
 export const ADVISORY_DROP = 0.4;
 
 /** Churchill (1977) as FrictionFactorCorrelation.cpp:288-290 and FrictionFactorCorrelation.cpp:315-317. */
@@ -103,7 +103,7 @@ export interface GasState {
   /** (f L/D)_max, the exact form at P2 = Pch (no fittings). */
   Kmax: number;
   Lmax: number;    // m
-  /** The inlet is at or beyond the isothermal sonic limit: Pipe.cpp:886-888. */
+  /** The inlet is at or beyond the isothermal sonic limit: Pipe.cpp:908-910. */
   inletChoked: boolean;
 }
 
@@ -135,7 +135,7 @@ export function pExact(p: GasLineFixed, s: GasState, K: number): number {
   return 0.5 * (lo + hi);
 }
 
-/** The mean-density shortcut, P2^2 = P1^2 - c G^2 K (Pipe.cpp:904). */
+/** The mean-density shortcut, P2^2 = P1^2 - c G^2 K (Pipe.cpp:926). */
 export const pMean = (p: GasLineFixed, s: GasState, K: number): number =>
   Math.sqrt(p.P1 * p.P1 - s.c * s.G * s.G * K);
 
@@ -147,7 +147,7 @@ export interface GasLine extends GasState {
   K: number;
   P2: number; P2mean: number;
   dP: number; dPmean: number;
-  /** (P2mean - P2) / P2, the engine's `meanDensityError_P_out` (Pipe.cpp:925). */
+  /** (P2mean - P2) / P2, the engine's `meanDensityError_P_out` (Pipe.cpp:947). */
   errP2: number;
   /** (dPmean - dP) / dP, the figure the engine prints as "dP error". */
   errDP: number;
@@ -156,7 +156,7 @@ export interface GasLine extends GasState {
 }
 
 /** The whole line at one flow and one length.  When the engine would refuse
- *  (Pipe.cpp:886-888 or 893-897) the outlet fields are NaN and `verdict` says why. */
+ *  (Pipe.cpp:908-910 or 893-897) the outlet fields are NaN and `verdict` says why. */
 export function gasLine(p: GasLineFixed, flowKmolH: number, L: number): GasLine {
   const s = gasState(p, flowKmolH);
   const K = s.f * L / p.D;

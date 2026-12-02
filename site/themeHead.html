@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="/theme.css">
+<script>
+/* C579: the public site has ONE fixed palette (Vitor, 12-01): the ORIGINAL Choupo look; the dark band stays, the lower sections follow the system colour scheme.  Only the simulator app lets the user change colours.
+   No selector, no localStorage.  The pair is stamped here, the ONE place; the browser-chrome colour is its generated --theme-color (site/theme.css). */
+(function () {
+  var d = document.documentElement;
+  d.setAttribute("data-palette", "original-choupo");
+  d.setAttribute("data-mode", "auto");  /* light roles; the dark ones under prefers-color-scheme (generated) */
+  var mt = document.querySelector('meta[name="theme-color"]');
+  if (!mt) { mt = document.createElement("meta"); mt.name = "theme-color"; document.head.appendChild(mt); }
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  mt.content = getComputedStyle(d).getPropertyValue(dark ? "--theme-color-dark" : "--theme-color").trim();
+})();
+</script>

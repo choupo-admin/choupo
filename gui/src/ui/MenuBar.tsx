@@ -135,6 +135,7 @@ import { buildSpecTargets, buildVariableRows } from "../case/variables.js";
 import { useLiteratureMirror } from "../state/useLiteratureMirror.js";
 import { guideUrl, openGuide } from "../help/guideLinks.js";
 import { GUIDES } from "../help/guides.generated.js";
+import { SITE_URL } from "./TopBar.js";
 import { caseTabSearch, openAppTab } from "./openInTab.js";
 import { fitsRow, useIntrinsicWidth } from "./methods/methodsChrome.js";
 
@@ -756,11 +757,11 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           >
             Browse help topics…
           </Menu.Item>
-          {/* THE THREE PROMPTS for the student's own AI assistant (DEV.md 4c
+          {/* THE ONE PROMPT (one sentence, C580) for the student's own AI assistant (DEV.md 4c
               C252): a viewer in a pop-out tab, text generated from
               docs/ai/prompts.md -- no new panel. */}
           <Menu.Item onClick={() => popOutPrompts()} data-menu-prompts="">
-            Prompts for your AI assistant…
+            The prompt for your AI assistant…
           </Menu.Item>
           <Menu.Divider />
           {/* EVERY manual docs/Makefile publishes, in ITS order.
@@ -810,6 +811,21 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
               </Menu.Item>
             </>
           )}
+          {/* THE WAY BACK TO THE SITE, last (2026-12-01): the same
+              destination as the top bar's "choupo.org" link, for a reader who
+              looks for it where the guides are.  Same tab. */}
+          <Menu.Divider />
+          {/* THE WAY TO A CASE, from a tool tab or the Explorer (usability
+              walk-through 2026-12-01, S1 task 5): the hub stays open in its
+              own tab, so this opens it in a NEW tab and says so. */}
+          <Menu.Item onClick={() => openAppTab("")} data-menu-hub=""
+            rightSection={<Text size="xs" c="dimmed">new tab {"\u2197"}</Text>}>
+            Open a case or tutorial
+          </Menu.Item>
+          <Menu.Item component="a" href={SITE_URL} data-menu-site=""
+            rightSection={<Text size="xs" c="dimmed">{"\u2197"}</Text>}>
+            Choupo website (choupo.org)
+          </Menu.Item>
         </TopMenu>
     </>
   );

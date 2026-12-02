@@ -287,10 +287,10 @@ describe("the lesson", () => {
     };
     const CLAIMS: Record<string, string | RegExp> = {
       "DesignSpec.cpp:375": "solver::newtonND(residual, x0, opts)",
-      "DistillationColumn.cpp:661-662": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
-      "DistillationColumn.cpp:5148": "kpis_[\"Q_reboiler_kW\"]  = dH - Q_cond;",
-      "ShortcutColumn.cpp:136": "alpha[i] = K[i] / Khk;",
-      "ShortcutColumn.cpp:306": "Gilliland (Molokanov)",
+      "DistillationColumn.cpp:726-727": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
+      "DistillationColumn.cpp:7544": "kpis_[\"Q_reboiler_kW\"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;",
+      "ShortcutColumn.cpp:137": "alpha[i] = K[i] / Khk;",
+      "ShortcutColumn.cpp:307": "Gilliland (Molokanov)",
     };
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
     for (const [c, want] of Object.entries(CLAIMS)) {

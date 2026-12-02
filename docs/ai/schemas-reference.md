@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*126 of 126 registered operations carry a schema and are documented below.*
+*128 of 128 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -234,6 +234,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |
 | `method` |   | string | — | WangHenke (sequential bubble-point, the default, fine for ideal systems) or simultaneous (rigorous MESH Newton, stable through an azeotro… |
@@ -340,6 +341,7 @@ Crystalliser, in one of three model depths selected by the unit's `model` slot: 
 | `operatingTemperature` | ✓ | number | K | Vessel temperature. With the solubility curve it fixes the supersaturation and therefore the yield. |
 | `volume` |   | number | m3 | Required by the `msmpr` and population-balance models (it sets the residence time); not read by the `equilibrium` model. |
 | `solute` |   | string | — | Which component crystallises, when the mixture holds more than one candidate. Naming it removes the ambiguity rather than letting the eng… |
+| `saturation` |   | string | — | `singleSalt` (default): the saturation of the one salt the package's electrolyte model represents, or the solute's own solubility curve. … |
 | `solidsRecovery` |   | number | - | Fraction of the formed crystals that leaves in the cake; the remainder returns with the mother liquor. Defaults to 1.0 (a perfect separat… |
 | `cakeMoisture` |   | number | - | Mass fraction of mother liquor retained in the cake; defaults to 0.10. It carries dissolved solute with it, so it changes the recovered p… |
 | `bins` |   | integer | - | Population-balance model only: number of size classes; defaults to 64. |
@@ -414,6 +416,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |
 | `method` |   | string | — | WangHenke (sequential bubble-point, the default, fine for ideal systems) or simultaneous (rigorous MESH Newton, stable through an azeotro… |
@@ -507,6 +510,25 @@ Regresses the parameters of ONE fully dissociated salt in water against its mean
 | `grade` |   | object | — | `{ limits_pct ( c w s ); }` -- upper limits, in per cent, of clean, warning and severe for the in-sample maximum relative error of gamma_… |
 | `proposal` |   | object | — |  |
 | `objective` |   | object | — | Only `method leastSquares;` is built for this op. |
+
+## `electrolyteMixingFit`  (electrolyteMixingFit operation)
+
+Regresses the Pitzer (HMW) mixing terms theta(M,N) and psi(M,N,X) of two like-sign ions sharing the opposite ion against measured solubilities in the ternary salt + salt + water system. Per measured saturation point the residual is ln IAP - ln K(T) of the saturating solid, with the ions speciated by the engine's own solver on PitzerHMW and the trial values applied through PitzerHMW::ScopedMixingOverride; the residual is linear in theta and psi, so the search is one weighted linear least-squares step (weight 1 / (d residual / d ln m_sat): the objective is the relative solubility error). Held fixed and announced: both single-salt pair records, and logK25 and K(T) of each solid exactly as the records have them. Reports each row's re-solved saturation molality against the measurement, grades the in-sample maximum relative solubility error, grades held-out rows (a column value, a temperature band, a whole dataset) by the same limits, prints standard errors, correlation, condition number and the fit repeated on each solid's field alone, and writes one case-local proposal record per fitted term. `planted { theta; psi; }` is the fitter's self-test (DEV.md 4c C570).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `ions` | ✓ | object | — | `{ like ( M N ); common X; }` -- the two like-sign ions whose mixing terms are fitted and the opposite ion they share; charges come from … |
+| `salts` | ✓ | array[object] | — | `( { name NaCl; solid halite; } { name NH4Cl; solid salammoniac; } )` -- per salt, the name the dataset uses (column `m_<name>_molkg`, an… |
+| `dataset` | ✓ | string | — | A plain table: comment header, one line of column names, one row per measured saturation point. Columns read: `T_K`, one `m_<salt>_molkg`… |
+| `window` |   | object | — | `{ Tmin; Tmax; }` -- rows outside it are neither fitted nor graded. |
+| `free` | ✓ | array[string] | — | `( theta psi )`, `( theta )` or `( psi )`; a term not listed keeps its record value. |
+| `heldOut` |   | array[object] | — | A list of rules; a row matching one is never handed to the fitter: `{ column <name>; equals <value>; }` (one co-salt level), `{ Tmin; Tma… |
+| `grade` |   | object | — | `{ limits_pct ( c w s ); maxCondition <n>; }` -- upper limits, in per cent, of clean, warning and severe for the in-sample maximum relati… |
+| `source` |   | string | — | The citation written into the proposal's `source`; required when a proposal is written. |
+| `fittedInCase` |   | string | — | Defaults to the case directory's name. |
+| `gradeCaps` |   | array[string] | — | Words copied into the proposal's `fitGradeCap ( ... )`, e.g. `( singleLaboratory )`: what the case declares about its evidence. |
+| `proposal` |   | object | — | `{ theta "<file>"; psi "<file>"; }` -- one case-local record per fitted term (recordType electrolyteMixingParameter, with validity and pr… |
+| `planted` |   | object | — | `{ theta <v>; psi <v>; }` -- every measured saturation molality is REPLACED by the engine's own under these values and the fit must retur… |
 
 ## `elementalComposition`  (elementalComposition operation)
 
@@ -965,6 +987,22 @@ Size reduction as a breakage population balance on the case's size grid (`sizeGr
 | `breakage` | ✓ | object | — | B(u) = phi u^gamma + (1 - phi) u^beta, u = x/y (King 2001 eq. 5.78). |
 | `bond` |   | object | — | W = 10 Wi (1/sqrt(P80) - 1/sqrt(F80)) on the run's own F80 and P80, printed beside the population-balance energy with their ratio and the… |
 
+## `minimumReflux`  (minimumReflux operation)
+
+Minimum reflux by the boundary value method (Doherty & Malone 2001, Secs. 4.2, 4.3, 5.5) for a homogeneous binary or ternary at a DECLARED product pair, under constant molar overflow, on the case's own K-values: the liquid profile of each section is marched stage by stage from its product to its pinch; the separation is feasible when the two profiles intersect. A scan of tau = r/(r+1) and a bisection give r_min (or the verdict that no reflux makes the products); at `refluxFactor` times r_min the crossing gives the stage count and the feed stage. Publishes the scan and both section profiles as tables with `X`, `Y` columns (the triangle, or y-x for a binary). A first estimate for a rigorous column, not a replacement for it: no energy balance, one liquid per stage (not tested).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `state` |   | object | — | `{ P 1 atm; }` — the pressure of every stage. Not read with `relativeVolatility`. |
+| `feed` | ✓ | object | — | `composition { <component> <mole fraction>; ... }` summing to 1, and `q`, the feed's liquid fraction (1 saturated liquid, 0 saturated vap… |
+| `distillate` | ✓ | object | — | Mole fractions of nComponents - 1 components; the last is the difference to 1. The trace of the heaviest component matters and is a decla… |
+| `bottoms` | ✓ | object | — | Exactly ONE mole fraction; the others follow from the overall balance (the products and the feed are collinear). |
+| `refluxFactor` | ✓ | number | — | The operating reflux as a multiple of r_min (>= 1) at which stages and the feed stage are counted. No default: it is a design choice. |
+| `relativeVolatility` |   | object | — | `{ <name> <alpha>; ... }` — replaces the package by y_i = alpha_i x_i / sum(alpha x) on the names listed (2 or 3). No property is read. |
+| `scan` |   | object | — | `{ n 60; }` — the number of equal steps of tau = r/(r+1) from 0 (default 60, r up to 59). |
+| `tolerance` |   | object | — | `{ r 1e-4; pinch 1e-9; }` — the bisection's bracket on r (relative above 1) and the stage-to-stage change that ends a march at a pinch. |
+| `maxStages` |   | number | — | Stages marched per section before a march is stopped without a pinch (default 400); such points are marked in the `scan` table. |
+
 ## `mixer`  (mixer operation)
 
 Adiabatic stream mixer. Sums the inlet component flows and closes the energy balance Sum H_in = H_out (Newton-1D in T_out) for the outlet temperature. No operating parameters.
@@ -1170,7 +1208,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `state` | ✓ | object | — | The (T, P, composition) at which properties are evaluated. |
-| `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_tension, thermal_cond… |
+| `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_t… |
 
 ## `propertyScan1D`  (propertyScan1D operation)
 
@@ -1251,6 +1289,7 @@ Psychrometric chart for ANY carrier + condensable pair, generated from the packa
 | `relativeHumidity` |   | array[number] | % | Which constant-RH curves to draw, in PERCENT (20 means 20 % relative humidity; the engine divides by 100).  Default 10 20 ... 90.  A frac… |
 | `wetBulb` |   | array[number] | degC | Which adiabatic-saturation / wet-bulb temperature lines to draw, in degrees Celsius.  Decimals are kept (20.1 and 20.9 are two curves). |
 | `output` |   | object | — | `{ file <name>.csv; }` — where the per-row results are written, relative to the case directory. |
+| `state` |   | object | — | Optional `{ T <degC>; RH <percent>; }` (or `Y` in place of `RH`).  Adds the diagnostics state_Y, state_dewPoint_C, state_wetBulb_C, state… |
 
 ## `pump`  (pump operation)
 
@@ -1576,6 +1615,7 @@ Gas-phase turbine (expander). Given the shaft power (negative, work extracted) a
 |---|:-:|---|---|---|
 | `W_shaft` | ✓ | number | W | Mechanical power extracted from the gas (negative). |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
+| `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 
 ## `valve`  (valve operation)
 

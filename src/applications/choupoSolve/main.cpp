@@ -84,7 +84,9 @@ Description
 #include "postProcessing/layout/NozzleSchedule.H"
 #include "io/InternalStateIO.H"
 #include "postProcessing/PostProcessor.H"
+#include "postProcessing/views/Calibration.H"
 #include "postProcessing/views/RunPublications.H"
+#include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
@@ -150,6 +152,8 @@ namespace fs = std::filesystem;
 // or macro magic.  See bin/buildCode and CLAUDE.md §"case-local code".
 void registerUserTypes();
 
+namespace Choupo { extern bool g_trialFailureBudgetActive; }
+using Choupo::g_trialFailureBudgetActive;
 static fs::path g_restartCase;   // --restart-tears, a single direct pass only (io/RestartTears.H)
 // --------------------------------------------------------------------------
 //   One simulator pass: load thermo + run flowsheet → SimulationResult.
@@ -328,7 +332,7 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
         r.convergence["Mass balance (global)"] = flowsheet.globalMassResiduals();
     if (!flowsheet.globalEnergyResiduals().empty())
         r.convergence["Energy balance (global)"] = flowsheet.globalEnergyResiduals();
-    r.profiles    = flowsheet.unitProfiles();  r.closuresByConstruction = flowsheet.closuresInTopologyOrder();   // C174
+    r.profiles    = flowsheet.unitProfiles();  r.columnParts = flowsheet.unitParts();  r.closuresByConstruction = flowsheet.closuresInTopologyOrder();   // C174
     r.converged   = (rc == 0);
     if (flowsheet.tearRestartApplied())
     {
@@ -844,14 +848,44 @@ try
     //  held to the run when the views are resolved, after the post chain.  A
     //  case that declares none builds nothing and writes nothing.
     std::unique_ptr<views::Reader> viewReader;
-    if (postDict && (postDict->found("views") || postDict->found("references")))
+    std::vector<views::calibration::Request> calibrationRequests;   // C541
+    std::vector<views::ternary::Request> ternaryRequests;           // C542
+    //  E42 (C585): a `sweep` driver draws its OWN table (`op sweep; table
+    //  points;`, SweepDriver.cpp), so `views` and `references` are read there.
+    const bool sweepReadsViews = outerDict && postDict
+        && outerDict->lookupWordOrDefault("type", "") == "sweep"
+        && !postDict->found("calibration") && !postDict->found("ternary");
+    //  Q1 (proof2): an `optimization` driver ends on ONE representative pass
+    //  (the replay at the optimum), so the views are drawn on THAT pass, once,
+    //  announced (below, after the driver).  Any other outer driver refuses.
+    const bool optimiserReadsViews = outerDict && postDict
+        && outerDict->lookupWordOrDefault("type", "") == "optimization"
+        && !postDict->found("calibration") && !postDict->found("ternary");
+    if (postDict && !sweepReadsViews
+        && (postDict->found("views") || postDict->found("references")
+                     || postDict->found("calibration") || postDict->found("ternary")))
     {
-        if (fs::exists("system/outerDict"))
+        if (fs::exists("system/outerDict") && !optimiserReadsViews)
             throw std::runtime_error("system/postDict declares `views`, and the case"
                 " runs under an outerDict: a view draws ONE solved pass, an outer"
                 " driver makes many.  Declare the views in a case without an outerDict.");
         viewReader = std::make_unique<views::Reader>(postDict, std::vector<std::string>{},
                                                      "postDict", true);
+        //  C541: the `calibration` request expands into ordinary views, parsed
+        //  here with the rest (a missing dataset costs no run).
+        if (postDict->found("calibration"))
+        {
+            calibrationRequests = views::calibration::parse(postDict);
+            viewReader->addViews(views::calibration::expandedViews(calibrationRequests),
+                                 "postDict calibration");
+        }
+        //  C542: the `ternary` request expands into ordinary views the same way.
+        if (postDict->found("ternary"))
+        {
+            ternaryRequests = views::ternary::parse(postDict);
+            viewReader->addViews(views::ternary::expandedViews(ternaryRequests),
+                                 "postDict ternary");
+        }
         views::clearStale();
     }
 
@@ -980,6 +1014,7 @@ try
     //  handed over in the outerDict branch below, exactly as before.
     std::unique_ptr<OuterDriver> driver;
     if (outerDict) driver = OuterDriver::New(outerDict);
+    g_trialFailureBudgetActive = (outerDict != nullptr);
 
     std::cout << "Application:       " << application << "\n";
     if (!description.empty())
@@ -1429,6 +1464,39 @@ try
         // PARAMETERS between passes are a separate feature (they will
         // deepCopy the manifest and rebuild per evaluation, same semantics).
         //  `driver` was constructed above the run header (see there).
+        //  C561 slice a: THE OPTIMISER'S FINITE-DIFFERENCE GRADIENT IS THE
+        //  RECYCLE TEAR'S NOISE unless the tear is tight (process05: relative
+        //  gradient error 2.4e-2 at the shipped recycleTol 1e-5, 1.2e-4 at
+        //  1e-10, same wall time).  Inside an optimisation run every pass
+        //  uses `optimisationRecycleTol` (solverDict; default 1e-10) when
+        //  that is tighter than the case's own value, and the run SAYS so.
+        //  A sweep or a plain solve is untouched.
+        if (driver->type() == "optimization")
+        {
+            const scalar caseTol =
+                (solverDict && solverDict->found("recycleTol"))
+                ? solverDict->lookupScalar("recycleTol")
+                : flowsheetDict->lookupScalarOrDefault("recycleTol", 1.0e-5);
+            const scalar optTol =
+                (solverDict && solverDict->found("optimisationRecycleTol"))
+                ? solverDict->lookupScalar("optimisationRecycleTol") : 1.0e-10;
+            if (optTol < caseTol)
+            {
+                if (!solverDict)
+                    solverDict = Dictionary::fromString("recycleTol 1e-10;",
+                                                        "<optimisation>");
+                if (solverDict->found("recycleTol"))
+                    solverDict->setScalarAtPath("recycleTol", optTol);
+                else
+                    solverDict->insert("recycleTol", optTol, Dimensions{});
+                std::cout << "optimisation: recycle tear tolerance " << optTol
+                          << " (case " << caseTol << ") so the finite-difference"
+                             " gradient is not the tear's noise; applies only"
+                             " where the flowsheet has a recycle"
+                             " (`optimisationRecycleTol` in system/solverDict"
+                             " sets it)\n";
+            }
+        }
         driver->setSimulator     (simulate);
         driver->setFlowsheetDict (flowsheetDict);
         driver->setPostDict      (postDict);   // may be null; drivers that don't need it ignore
@@ -1444,6 +1512,13 @@ try
         if (driver->hasFinalResult())
         {
             SimulationResult& r = representative;  r = driver->finalResult();
+            if (viewReader && optimiserReadsViews)
+            {
+                std::cout << "[views] drawn once, on the optimiser's final"
+                             " (optimal) pass -- not on each evaluation\n";
+                auto runPubs = views::publicationsOfRun(r);
+                r.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
+            }
             applyLayout(r);
             if (r.layout.present() && driver->emitsRepresentativeJson())
                 std::cout << "[layout] checked on the representative pass; the"
@@ -1625,6 +1700,7 @@ try
         //  accumulate on these objects and one audit at the end sees them all
         //  -- where auditing inside buildChain would repeat itself per sweep
         //  point.
+        dictAudit::setRefusedItems(result.sizingRefusals);
         if (postDict)
             dictAudit::report(dictAudit::auditTree(*postDict, "postDict"),
                               verbosity);
@@ -1633,8 +1709,12 @@ try
         //  (units and streams), after the post chain so that anything it wrote
         //  is on disk, and carried on the result as its `postProcessing` block.
         if (viewReader)
-            result.postProcessingBlock =
-                viewReader->evaluate(views::publicationsOfRun(result), verbosity);
+        {
+            auto runPubs = views::publicationsOfRun(result);
+            views::calibration::publish(calibrationRequests, result, runPubs, verbosity);
+            views::ternary::publish(ternaryRequests, result, runPubs, verbosity);
+            result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
+        }
 
         //  solverDict AND outerDict GET THE SAME AUDIT, and the corpus was
         //  MEASURED before the wiring shipped -- the method the DictAudit

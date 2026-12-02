@@ -110,21 +110,21 @@ THE TANKS (DEV.md 4c C87). The methanol is BOUGHT and held in a feed tank before
 \tutreadme{$\ast$ Reactor: the Gibbs reactor of rung 1 --- equilibrium at 460 K, 30 bar, 10 K approach. No catalyst, no rate. Its liquid is ideal by construction (elementPotential: gas plus one ideal condensable); the 10 K barely moves the main product (see rung 1). $\ast$ Separations: UNIFAC, which is predictive --- the catalogue has no regressed pair for most of this system. Every activity coefficient is an estimate from structure. $\ast$ Vapour: ideal gas. Acetic acid is largely dimerised in real vapour. The engine models that dimer only on its REACTIVE-equilibrium path (a vapourDimerisation block on the acid's gas-liquid chemistry record; see tutorials/steady/flash/flash12\_nh3\_acetic\_ethanol\_reactive and flash13); a gamma-phi package like this one (UNIFAC liquid, ideal-gas vapour) has no vapour-association fugacity model, so this case does not use it and the condenser and degasser splits are indicative. $\ast$ CO has no UNIFAC group, so it sits outside the activity model (approximations block, announced as a $\ast$substitution$\ast$ on every run). $\ast$ Battery limits: the methanol arrives as a liquid at 1 atm into its feed tank, and methanolPump (efficiency 0.65, assumed) lifts it to 30 bar. The CO arrives by pipeline, declared at 30 bar; no CO compressor is modelled. $\ast$ M1 is a mixer AND a heat exchanger in one box. It merges a liquid (the pumped methanol) with two gases at a DECLARED 320 K, because a gas + liquid merge has no well-posed adiabatic temperature, and it publishes the duty that temperature implies (Q\_kW, priced like every other duty; about +81 kW, allocated to LP steam). Without that duty the plant's first law was open by about 80 kW (DEV.md 4c C71, C74). The mixer does not flash: its outlet carries the dominant label (vapour), and the energy report says on every run that mixedFeed cannot hold that label at 320 K and 30 bar (the methanol's partial pressure is far above its vapour pressure there). That label decides how the methanol's latent heat is SHARED between M1 and the preheater; the plant's total heat does not depend on it, the utility bill does. An exercise: put an isothermal flash after M1 and see where the duty goes. $\ast$ The pump's own energy balance closes. The liquid enthalpy of this package carries the pressure term v (1 - alpha T) dP from the reference pressure (C390), so the 3.29 kW of useful work v$\cdot$dP the pump puts into the liquid (5.06 kW of shaft work at eta = 0.65) shows in the outlet enthalpy as well as the 1.44 K temperature rise that is the dissipation. Before that leg the 3.28 kW was invisible to the energy report and the plant's first-law residual was 3.40 kW instead of the 0.12 kW above. tutorials/steady/rotating/pump01\_water is the same lesson on one pump. $\ast$ Data: dimethyl ether is reviewStatus interim with a Joback formation enthalpy (see rung 1); it is nil in every stream here. $\ast$ Antoine ranges are exceeded at 460 K (dozens of announcements per run) and the column prints [distillate] WARNING lines (47 in the base case): the distillate's bubble point does not converge because CO and dimethyl ether have no real saturation curve at those temperatures, so the distillate temperature is reported at the top tray. Neither changes a flow.}
 \tutreadme{Decision variables (all in system/flowsheetDict unless noted):}
 \begin{tutgolden}
-\goldrow{stream}{acidProduct}{F}{0.0272425626008}
-\goldrow{stream}{acidProduct}{T}{404.208807112}
-\goldrow{stream}{coGas}{F}{0.0241418872548}
+\goldrow{stream}{acidProduct}{F}{0.02724255699}
+\goldrow{stream}{acidProduct}{T}{404.208832666}
+\goldrow{stream}{coGas}{F}{0.0241435316329}
 \goldrow{stream}{coGas}{T}{330}
-\goldrow{stream}{coRecycle}{F}{0.022934792892}
+\goldrow{stream}{coRecycle}{F}{0.0229363550512}
 \goldrow{stream}{coRecycle}{T}{330}
-\goldrow{stream}{columnFeed}{F}{0.0275203403786}
+\goldrow{stream}{columnFeed}{F}{0.0275203347677}
 \goldrow{stream}{columnFeed}{T}{380}
-\goldrow{stream}{condensate}{F}{0.00606359465894}
+\goldrow{stream}{condensate}{F}{0.00606264476123}
 \goldrow{stream}{condensate}{T}{330}
-\goldrow{stream}{crudeAcid}{F}{0.0279721681365}
-\goldrow{stream}{crudeAcid}{T}{432.276957225}
+\goldrow{stream}{crudeAcid}{F}{0.0279720830739}
+\goldrow{stream}{crudeAcid}{T}{432.281229352}
 \goldrow{stream}{freshCO}{F}{0.0291666666667}
 \goldrow{stream}{freshCO}{T}{300}
-\goldmore{758}
+\goldmore{762}
 \end{tutgolden}
 
 \clearpage
@@ -191,24 +191,24 @@ DEPARTURES FROM HIS FIGURE 1, each argued rather than absorbed
 \tutreadme{Everything on the first path so far arrives here at once --- an equilibrium, a model choice, a many-stage unit, a method that has to be chosen, a reaction, a graph, a recycle. And one thing more, which is why this case is last.}
 \tutreadme{It does not reproduce Luyben's stream table, and that is the deliverable. Seven sibling cases (acetone01 to acetone07) each measured ONE unit on Luyben's own published inlet $\ast$before$\ast$ this plant existed, so every difference below was predicted rather than discovered. Nothing was tuned to close a gap.}
 \tutreadme{That first row is 85 \% of his acetone, and the case's own CLAUDE.md records the product at 0.9725 mole fraction acetone against his 0.999 spec.}
-\tutreadme{1. The error has an address, and it was written down first. UNIFAC invents an acetone/water azeotrope at x 0.978 where Luyben's UNIQUAC has none (acetone04), which caps C1; UNIFAC also misplaces the real isopropanol/water azeotrope at x 0.590 against 0.673 (acetone01), which caps C2. Both ceilings were measured on isolated units before either column was built, and the golden shows them arriving: C2 x\_D\_LK is 0.504407565576, and a wetter recycle carries less isopropanol, which makes less acetone, which is the production figure in the table. A plant whose disagreement you can name unit by unit is worth more than one that agrees for reasons nobody checked. 2. Two thermodynamic worlds, and the boundary is priced. Handed the plant's global UNIFAC package the absorber REFUSES by name: it solves Kremser, Kremser reads Henry's law, and an activity model carries no answer it can use. So that unit alone selects its own named variant (thermo henryAbsorber;) --- water the solvent on the pure-liquid rung, acetone the solute on the Henry rung --- declared where the model boundary is and announced when the run crosses it. The block is inline in system/flowsheetDict rather than in a file of its own for exactly that reason. The model-boundary ledger then prices the crossing independently and writes its verdict to reports/balances/energyBalance\_byUnit.csv: raw imbalance -11.2496 kW, declared boundary step 0.0000 kW, remaining -11.2496 kW, and in the report's own words $\ast$the step is NOT credited$\ast$. Read the report for it, not the expected file: that row is held by check\_model\_boundary\_ledger, and this case's golden carries no row kind that can read it. Changing the liquid activity model changes K-values, not the enthalpy datum, so there is nothing to credit at this boundary --- and the residual that remains belongs to the absorber's own lumped-Cp energy model, which the case's CLAUDE.md traces and does not excuse. 3. A declared approximation was not locally contained. constant/thermoPhysPropDict authorises hydrogen to run at gamma = 1, by name and with its reason: no UNIFAC group for hydrogen exists, and inventing one would be fabrication. The stated stake was small --- a liquid mole fraction of 2e-4. Three units downstream that residue diverges the rigorous MESH in C1, which is why there is a vent flash in this flowsheet that is not in his Figure 1. It is an explicit unit, not a deletion, so what leaves with the hydrogen is computed: the golden pins vent V\_over\_F at 0.00460083514983. This is the clearest thing the plant has to teach. 4. The tear seed is a guess, and the plant walks away from it. 0/ here is authored and committed, one file per stream, and 0/ipaRecycle is seeded with Luyben's own published recycle composition --- 3.822 kmol/h isopropanol, 0.004116 acetone, 2.053884 water in 5.88 kmol/h, which is x 0.650 and 0.0007 exactly as his table reports. The converged answer is x 0.5044. The seed is the author's, visible, and owned; the solver moved off it and said so. (Where a case ships no 0/, bin/choupo-init0 materialises one from the authored inlets and the tear seed.) 5. A specification that survives a recycle is not the same as a rate. C1 asks for distillateRecovery \{ component acetone; fraction 0.97; \} rather than Luyben's 32.25 kmol/h, because the acetone reaching C1 shrinks on every turn of the loop: a rate that is feasible on the first pass is infeasible on the third, and the flowsheet would then fail on arithmetic instead of physics. The golden confirms the spec was met --- C1 recovery\_acetone 0.96999999255 --- in three outer searches. C2 keeps his rate, because its feed is not starved the same way. 6. The plant still closes. Global mass closure at 100 \%, and the plant-boundary first law pinned at H\_feeds\_kW -5862.46655892, Q\_boundary\_kW 637.089763638, H\_products\_kW -5236.55642561, a residual of 11.1796303326 kW (6.57 kW in the earlier state of this page; the figure is the run's, and check\_energy\_closure is the gate that holds its size). A disagreement with a paper and a violation of conservation are different things, and this case is careful to be only the first.}
+\tutreadme{1. The error has an address, and it was written down first. UNIFAC invents an acetone/water azeotrope at x 0.978 where Luyben's UNIQUAC has none (acetone04), which caps C1; UNIFAC also misplaces the real isopropanol/water azeotrope at x 0.590 against 0.673 (acetone01), which caps C2. Both ceilings were measured on isolated units before either column was built, and the golden shows them arriving: C2 x\_D\_LK is 0.504426274246, and a wetter recycle carries less isopropanol, which makes less acetone, which is the production figure in the table. A plant whose disagreement you can name unit by unit is worth more than one that agrees for reasons nobody checked. 2. Two thermodynamic worlds, and the boundary is priced. Handed the plant's global UNIFAC package the absorber REFUSES by name: it solves Kremser, Kremser reads Henry's law, and an activity model carries no answer it can use. So that unit alone selects its own named variant (thermo henryAbsorber;) --- water the solvent on the pure-liquid rung, acetone the solute on the Henry rung --- declared where the model boundary is and announced when the run crosses it. The block is inline in system/flowsheetDict rather than in a file of its own for exactly that reason. The model-boundary ledger then prices the crossing independently and writes its verdict to reports/balances/energyBalance\_byUnit.csv: raw imbalance -11.2496 kW, declared boundary step 0.0000 kW, remaining -11.2496 kW, and in the report's own words $\ast$the step is NOT credited$\ast$. Read the report for it, not the expected file: that row is held by check\_model\_boundary\_ledger, and this case's golden carries no row kind that can read it. Changing the liquid activity model changes K-values, not the enthalpy datum, so there is nothing to credit at this boundary --- and the residual that remains belongs to the absorber's own lumped-Cp energy model, which the case's CLAUDE.md traces and does not excuse. 3. A declared approximation was not locally contained. constant/thermoPhysPropDict authorises hydrogen to run at gamma = 1, by name and with its reason: no UNIFAC group for hydrogen exists, and inventing one would be fabrication. The stated stake was small --- a liquid mole fraction of 2e-4. Three units downstream that residue diverges the rigorous MESH in C1, which is why there is a vent flash in this flowsheet that is not in his Figure 1. It is an explicit unit, not a deletion, so what leaves with the hydrogen is computed: the golden pins vent V\_over\_F at 0.00460151133565. This is the clearest thing the plant has to teach. 4. The tear seed is a guess, and the plant walks away from it. 0/ here is authored and committed, one file per stream, and 0/ipaRecycle is seeded with Luyben's own published recycle composition --- 3.822 kmol/h isopropanol, 0.004116 acetone, 2.053884 water in 5.88 kmol/h, which is x 0.650 and 0.0007 exactly as his table reports. The converged answer is x 0.5044. The seed is the author's, visible, and owned; the solver moved off it and said so. (Where a case ships no 0/, bin/choupo-init0 materialises one from the authored inlets and the tear seed.) 5. A specification that survives a recycle is not the same as a rate. C1 asks for distillateRecovery \{ component acetone; fraction 0.97; \} rather than Luyben's 32.25 kmol/h, because the acetone reaching C1 shrinks on every turn of the loop: a rate that is feasible on the first pass is infeasible on the third, and the flowsheet would then fail on arithmetic instead of physics. The golden confirms the spec was met --- C1 recovery\_acetone 0.96999999255 --- in three outer searches. C2 keeps his rate, because its feed is not starved the same way. 6. Mass closes; the first law is open, and the opening is located in the absorber. Global mass closure at 100 \%. The plant-boundary first law is NOT closed: it is pinned at H\_feeds\_kW -5862.46655892, Q\_boundary\_kW 637.155201228, H\_products\_kW -5236.4722309, a residual of 11.1608732067 kW (6.57 kW in the earlier state of this page; the figure is the run's, and check\_energy\_closure is the gate that holds its size). The residual is 0.23 \% of a 4800 kW denominator and belongs to the absorber (item 2 above). A disagreement with a paper and a violation of conservation are different things; this case closes mass and says where its energy residual lives.}
 \tutreadme{Read the case's own CLAUDE.md first: it carries the full comparison against Luyben's Figure 1, the five traced sources of error, and a $\ast$Pending$\ast$ list that names the one change which would move every row --- fitted UNIQUAC or NRTL pairs for the three binaries, which is the honest way to close the gap and is a curation job rather than a code job. The build history is docs/design/acetone-plant-closure-state.md; the programme is docs/design/acetone-ipa-reference-case.md.}
 \begin{tutgolden}
-\goldrow{stream}{B1}{F}{0.0118844450395}
-\goldrow{stream}{F1}{F}{0.0195897021967}
+\goldrow{stream}{B1}{F}{0.0118843121197}
+\goldrow{stream}{F1}{F}{0.019587768848}
 \goldrow{stream}{Rin}{F}{0.0160666666667}
-\goldrow{stream}{Rout}{F}{0.0255114457881}
-\goldrow{stream}{absBottoms}{F}{0.00608465803123}
-\goldrow{stream}{acetoneProduct}{F}{0.00761512816677}
-\goldrow{stream}{columnFeed}{F}{0.0194995732063}
-\goldrow{stream}{flashGas}{F}{0.0120064016226}
-\goldrow{stream}{flashLiquid}{F}{0.0135050441655}
+\goldrow{stream}{Rout}{F}{0.0255114732899}
+\goldrow{stream}{absBottoms}{F}{0.00608440474812}
+\goldrow{stream}{acetoneProduct}{F}{0.00761332338788}
+\goldrow{stream}{columnFeed}{F}{0.0194976355076}
+\goldrow{stream}{flashGas}{F}{0.01200810919}
+\goldrow{stream}{flashLiquid}{F}{0.0135033640999}
 \goldrow{stream}{freshFeed}{F}{0.0144333333333}
 \goldrow{stream}{ipaRecycle}{F}{0.00163333333333}
 \goldrow{stream}{mixedFeed}{F}{0.0160666666667}
-\goldrow{stream}{offgas}{F}{0.0114772991469}
-\goldrow{stream}{ventGas}{F}{9.01289904414e-05}
-\goldmore{183}
+\goldrow{stream}{offgas}{F}{0.0114792599975}
+\goldrow{stream}{ventGas}{F}{9.01333403941e-05}
+\goldmore{191}
 \end{tutgolden}
 
 \clearpage
@@ -534,21 +534,21 @@ The stream names are the plant's, unchanged: the sector's inlet is the FEHE's pr
 \end{tutscheme}
 \tutwhat{HDA plant -- toluene + H2 $\to$ benzene + CH4. A single FLAT flowsheet with two plant-level recycles (an H2 gas loop and an unreacted-toluene liquid loop); cross-sector tears are unsupported, so it has no sectors. Furnace lumped into the isothermal reactor; the plant runs on SRK (phi-phi, kij = 0) because H2 and CH4 are above their critical temperatures, where a Raoult K has no vapour pressure to read; the shortcut column alone keeps the ideal package (see the flowsheetDict).}
 \begin{tutgolden}
-\goldrow{stream}{Benzene}{F}{0.030793350886}
+\goldrow{stream}{Benzene}{F}{0.0307933508884}
 \goldrow{stream}{Effluent}{F}{0.590273919104}
 \goldrow{stream}{H2Makeup}{F}{0.0305555555556}
-\goldrow{stream}{H2Recycle}{F}{0.523259666499}
-\goldrow{stream}{Purge}{F}{0.0275399824473}
+\goldrow{stream}{H2Recycle}{F}{0.523259666496}
+\goldrow{stream}{Purge}{F}{0.0275399824472}
 \goldrow{stream}{TolueneFeed}{F}{0.0277777777778}
-\goldrow{stream}{TolueneRecycle}{F}{0.00868091927214}
-\goldrow{stream}{hpLiquid}{F}{0.0394742701582}
-\goldrow{stream}{hpVapor}{F}{0.550799648946}
+\goldrow{stream}{TolueneRecycle}{F}{0.00868091927222}
+\goldrow{stream}{hpLiquid}{F}{0.0394742701606}
+\goldrow{stream}{hpVapor}{F}{0.550799648943}
 \goldrow{stream}{mixed}{F}{0.590273919104}
-\goldrow{kpi}{Column}{B}{0.00868091927214}
-\goldrow{kpi}{Column}{D}{0.030793350886}
-\goldrow{kpi}{Column}{N\_min}{8.39334243715}
-\goldrow{kpi}{Column}{N\_theoretical}{20.2028013954}
-\goldmore{63}
+\goldrow{kpi}{Column}{B}{0.00868091927222}
+\goldrow{kpi}{Column}{D}{0.0307933508884}
+\goldrow{kpi}{Column}{N\_min}{8.39334243566}
+\goldrow{kpi}{Column}{N\_theoretical}{20.2028013929}
+\goldmore{67}
 \end{tutgolden}
 
 \clearpage

@@ -56,6 +56,7 @@ License
 #include "LleTieLines.H"
 #include "CatalogueLookup.H"
 #include "ExtractionShortcutOp.H"
+#include "MinimumRefluxOp.H"
 #include "PropertyScanBinary.H"
 #include "PhaseEnvelope.H"
 #include "PhaseSplitScan.H"
@@ -73,6 +74,7 @@ License
 #include "ENRTLMixedSolventOp.H"
 #include "ENRTLMultiSaltOp.H"
 #include "ElectrolyteFit.H"
+#include "ElectrolyteMixingFit.H"
 #include "GibbsMapOp.H"
 #include "ReactionGibbs.H"
 #include "Ppr78Kij.H"
@@ -220,6 +222,7 @@ void PropertyOperation::registerBuiltins()
     reg("pairLookup",      []{ return std::make_unique<PairLookup>();      });
     reg("componentLookup", []{ return std::make_unique<ComponentLookup>(); });
     reg("extractionShortcut", []{ return std::make_unique<ExtractionShortcutOp>(); });
+    reg("minimumReflux", []{ return std::make_unique<MinimumRefluxOp>(); });
     reg("propertyScanBinary",  []{ return std::make_unique<PropertyScanBinary>(); });
     //  THE ENTHALPY-CONCENTRATION LOCUS -- the first surface in the engine
     //  that publishes SATURATED-PHASE ENTHALPY against composition, with the
@@ -245,6 +248,7 @@ void PropertyOperation::registerBuiltins()
     // The salt-by-salt regression of Pitzer / eNRTL parameters against
     // gamma_pm and phi (DEV.md 4c C311).
     reg("electrolyteFit", []{ return std::make_unique<ElectrolyteFit>(); });
+    reg("electrolyteMixingFit", []{ return std::make_unique<ElectrolyteMixingFit>(); });
     reg("gibbsMap", []{ return std::make_unique<GibbsMapOp>(); });
     reg("reactionGibbs", []{ return std::make_unique<ReactionGibbs>(); });
     reg("ppr78Kij",      []{ return std::make_unique<Ppr78Kij>();      });

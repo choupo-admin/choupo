@@ -90,8 +90,11 @@ License
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 #include "thermo/liquidProperty/ExperimentsFile.H"
+#include "thermo/henrysLaw/HenrysLawRegistry.H"
 
 namespace Choupo {
+
+bool g_trialFailureBudgetActive = false;   // E43: set by choupoSolve under an outer driver
 
 namespace {
 
@@ -1134,6 +1137,8 @@ std::optional<std::string> outletInadmissible(const ProcessStream& s,
 //  Trial sweeps (quiet: a Newton probe or a Wegstein iterate) that met a
 //  NEGATIVE outlet pressure and handled it as before; reset when a recycle
 //  solve starts, announced when it ends.
+//  E43: the tear Newton's trial-failure budget is ACTIVE only under an outer
+//  driver (set by choupoSolve); a plain run is byte-identical to before.
 std::size_t g_trialPressureClamps = 0;
 std::string g_trialPressureFirst;
 
@@ -1146,7 +1151,8 @@ void runUnit(const DictPtr&                                          udict,
              std::map<std::string,std::map<std::string,scalar>>&      unitKpis,
              std::map<std::string,std::map<std::string,std::string>>& unitKpiUnits,
              std::map<std::string,std::vector<scalar>>&               unitResiduals,
-             std::map<std::string,UnitProfile>&                       unitProfiles, std::map<std::string,std::vector<ClosureVariable>>& unitClosures,
+             std::map<std::string,UnitProfile>&                       unitProfiles, std::map<std::string,ColumnParts>& unitParts, std::map<std::string,std::vector<ClosureVariable>>& unitClosures,
+             std::map<std::string,std::shared_ptr<solver::JacobianAuditLedger>>& unitJacobianAudits,
              const std::map<std::string,
                             std::map<std::string,UnitProfile>>&       declaredInteriors,
              const ThermoPackage&                                     thermo,
@@ -1157,7 +1163,8 @@ void runUnit(const DictPtr&                                          udict,
              const DictPtr&                                           sizeGridDict,
              int                                                      verbosity,
              int                                                      unitIdx,
-             bool                                                     quiet)
+             bool                                                     quiet,
+             const std::vector<Flowsheet::CompanionWorld>*            companions = nullptr)
 {
     const std::string uname  = udict->lookupWord("name");
     const std::string utype  = udict->lookupWord("type");
@@ -1257,6 +1264,28 @@ void runUnit(const DictPtr&                                          udict,
     {
         auto di = declaredInteriors.find(uname);
         if (di != declaredInteriors.end()) unit->setDeclaredInterior(di->second);
+    }
+    //  THE PARTS OF THIS UNIT ON THEIR OWN PROPERTY VARIANT (a column's
+    //  decanter), built before the solve by selectNamedVariants: the one door.
+    if (companions)
+        for (const auto& c : *companions) unit->setCompanion(c.block, *c.package, c.variant, uname);
+    //  THE PROFILE THIS UNIT CONVERGED TO ON THE PREVIOUS RECYCLE PASS of this
+    //  run (`unitProfiles` is emptied when a solve begins and written only
+    //  after a unit returned converged).  The unit decides whether to start
+    //  from it, and announces it when it does; on a first or single pass
+    //  there is none.
+    {
+        auto pp = unitProfiles.find(uname);
+        if (pp != unitProfiles.end()) unit->setPreviousPassProfile(pp->second);
+    }
+    //  THE UNIT'S JACOBIAN AUDITS OF THIS RUN: one ledger per unit, made on
+    //  its first pass and handed to every later one, so a structure or an
+    //  analytic Jacobian is measured against the dense finite differences
+    //  once per unit per run (the unit announces a verdict it only read).
+    {
+        auto& led = unitJacobianAudits[uname];
+        if (!led) led = std::make_shared<solver::JacobianAuditLedger>();
+        unit->setJacobianAuditLedger(led);
     }
 
     // Silence inner logs during outer Wegstein iterations except the last one
@@ -1394,6 +1423,30 @@ void runUnit(const DictPtr&                                          udict,
                 + "): outlet stream '" + outputs[k] + "' " + *why
                 + " -- the unit published a state that does not exist, so the"
                 + " run is refused rather than reported as converged.");
+        }
+        //  C559 S2, the OUTLET arm of the declared-phase verdict: an outlet a
+        //  producer publishes with a pinned single phase gets the question an
+        //  authored inlet gets (`declaredPhaseVerdict`).  ANNOUNCED, once per
+        //  stream and run, never refused: measured over the shipped steam
+        //  cases, six publish a chest condensate pinned liquid at the
+        //  steam's own T (on the saturation line to 4e-4 K in the settled
+        //  runs, up to 0.1 K off in an iterate), so a refusal would reject
+        //  shipped cases for rounding at the line.
+        if (!quiet && s.phasePinned && s.F > 0.0
+            && (s.vf <= 0.0 || s.vf >= 1.0))
+        {
+            static std::set<std::string> announcedOutlets;
+            const std::string key = uname + "/" + outputs[k];
+            if (announcedOutlets.insert(key).second)
+            {
+                const auto v = flashState::declaredPhaseVerdict(outputs[k],
+                    "outlet of unit '" + uname + "'", s, thermo);
+                if (v.kind != flashState::DeclaredPhaseVerdict::Kind::match)
+                    AdvisoryLog::instance().add("model", "warning",
+                        "stream '" + outputs[k] + "'",
+                        "OUTLET " + v.message + "  (Announced, not refused: "
+                        "a producer's published pin, C559 S2.)");
+            }
         }
         if (s.P <= 0.0) s.P = P_inherit;
         s.producedBy      = uname;                       // TD-17: who, and
@@ -1636,6 +1689,8 @@ void runUnit(const DictPtr&                                          udict,
     // Same overwrite-on-each-pass policy as residuals.
     if (auto p = unit->profile(); p.has_value())
         unitProfiles[uname] = *p;
+    if (auto cp = unit->columnParts(); cp.has_value())
+        unitParts[uname] = *cp;        // C589: same overwrite-per-pass rule
 
     // Demand-driven input writeback.  If the unit op reported
     // how much it consumed of each input (e.g. evaporator's heating-
@@ -2228,8 +2283,20 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
     const bool hasThermo  = hasThermoBlock
                             && declaresWorld(udict->subDict("thermo"));
     const bool hasContext = udict->found("propertyContextBase");
-    if ((!hasThermo && !hasContext) || !db_)
+    if (!hasThermo && !hasContext)
         return global;
+    if (!db_)
+    {
+        //  NO PROPERTY DATABASE WAS HANDED TO THIS FLOWSHEET, so the world the
+        //  unit declares cannot be built: it runs on the system's package, and
+        //  the run says so (once per unit) instead of letting the declaration
+        //  read as honoured.
+        if (announceOnce("thermoFor:noDatabase:" + uname))
+            std::cerr << "[thermo] unit '" << uname << "' declares its own property world (a variant or"
+                         " a sector dictionary), and this flowsheet holds no property database to build"
+                         " it from: the unit runs on the SYSTEM's package.\n";
+        return global;
+    }
 
     auto it = unitThermo_.find(uname);
     if (it != unitThermo_.end()) return *it->second;
@@ -2262,9 +2329,8 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
             const std::string base = hasContext
                 ? udict->lookupWord("propertyContextBase")
                 : std::string("constant");
-            const auto sfx = base.rfind("/constant");
-            if (sfx != std::string::npos && sfx + 9 == base.size())
-                mergedV2->insert("binaryPairsBase", base.substr(0, sfx));
+            if (const auto nodeDir = flowsheetVariants::nodeDirOf(base))
+                mergedV2->insert("binaryPairsBase", *nodeDir);
             ChemistrySystem nodeChem = resolveChemistryContext(base);
             auto tpn = std::make_unique<ThermoPackage>(
                 ThermoPackageBuilder::build(mergedV2, *db_,
@@ -2294,9 +2360,8 @@ const ThermoPackage& Flowsheet::thermoFor(const std::string&   uname,
                 gnames.push_back(global.comp(i).name());
             pkg->insert("components", EntryValue(gnames));
             const std::string pcb = udict->lookupWord("propertyContextBase");
-            const auto sfx = pcb.rfind("/constant");
-            if (sfx != std::string::npos && sfx + 9 == pcb.size())
-                pkg->insert("binaryPairsBase", pcb.substr(0, sfx));
+            if (const auto nodeDir = flowsheetVariants::nodeDirOf(pcb))
+                pkg->insert("binaryPairsBase", *nodeDir);
             ChemistrySystem nodeChem = resolveChemistryContext(pcb);
             auto tpn = std::make_unique<ThermoPackage>(
                 ThermoPackageBuilder::build(pkg, *db_,
@@ -2335,7 +2400,7 @@ int Flowsheet::solve(const DictPtr& dict,
     unitResiduals_.clear();
     globalMassResiduals_.clear();
     globalEnergyResiduals_.clear();
-    unitProfiles_.clear();  unitClosures_.clear();
+    unitProfiles_.clear();  unitParts_.clear();  unitClosures_.clear();  unitJacobianAudits_.clear();
 
     //  ---- A solverDict key nobody reads is refused (DEV.md 4c C246 (3)) ----
     //  The steady binary reads exactly these top-level entries of
@@ -2347,7 +2412,7 @@ int Flowsheet::solve(const DictPtr& dict,
     if (solverDict_)
     {
         static const std::set<std::string> recycleKeys = {
-            "tearStreams", "recycleSolver", "recycleTol", "recycleMaxIter",
+            "tearStreams", "recycleSolver", "recycleTol", "optimisationRecycleTol", "recycleMaxIter",
             "recycleWegsteinQmin", "recycleWegsteinQmax",
             "recycleDELambdaMax", "recycleDEMinCosine", "recycleDELambdaTol",
             "recycleDEDamping", "recycleRelaxation", "recycleMaxStep",
@@ -2954,9 +3019,14 @@ int Flowsheet::solve(const DictPtr& dict,
                     " incomplete snapshot restarts half the plant from the"
                     " answer and re-invents the other half in code:\n";
                 for (const auto& m : missing) msg += m + "\n";
-                msg += "Materialise the missing ones with `bin/choupo-init0` "
-                       "(it writes each unit's OWN seed), or copy them from "
-                       "converged/internalStates/ after a run of this case.  "
+                msg += "Materialise the missing ones: copy them from "
+                       "converged/internalStates/ after a run of this case "
+                       "(`bin/choupo-init0` writes the seed of a unit that "
+                       "publishes one -- the extractor -- and names the units "
+                       "that read an interior and publish none, such as the "
+                       "distillation column: for those, copy or hand-write "
+                       "a `stageProfile` block, see docs/ai/stream-state.md "
+                       "section 7).  "
                        "Removing the whole 0/internalStates/ tree is also "
                        "valid: every unit then seeds itself and announces it.";
                 throw std::runtime_error(msg);
@@ -3228,12 +3298,20 @@ int Flowsheet::solve(const DictPtr& dict,
         for (const auto& [nm, s] : streams_)
         {
             if (isPinnedInlet(nm, s))
+            {
                 if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                         nm, "0/" + statePathOf(nm), s, thermo))
                 {
                     contradicted.push_back(*why);
                     refusedGlobally.insert(nm);
                 }
+                else if (auto opp = flashState::judgeDeclaredPhase(
+                        nm, "0/" + statePathOf(nm), s, thermo))
+                {
+                    contradicted.push_back(*opp);
+                    refusedGlobally.insert(nm);
+                }
+            }
             if (!isCandidate(nm, s)) continue;
             if (auto why = flashState::undeterminedSaturationRefusal(
                     nm, "0/" + statePathOf(nm), s.T, s.P, s.z, thermo))
@@ -3271,6 +3349,9 @@ int Flowsheet::solve(const DictPtr& dict,
                     if (auto why = flashState::declaredPhaseBeyondBandRefusal(
                             in, "0/" + statePathOf(in), s, world))
                         contradicted.push_back(*why + own);
+                    else if (auto opp = flashState::judgeDeclaredPhase(
+                            in, "0/" + statePathOf(in), s, world, own))
+                        contradicted.push_back(*opp);
                 }
                 else if (auto why = flashState::undeterminedSaturationRefusal(
                         in, "0/" + statePathOf(in), s.T, s.P, s.z, world))
@@ -3408,11 +3489,12 @@ int Flowsheet::solve(const DictPtr& dict,
         {
             auto wires = resolveEnergyInputs(udict, units, unitKpis_);
             for (auto& w : wires) energyWires_.push_back(std::move(w));
-            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_,
+            runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
                     declaredInteriors_,
                     thermoFor(udict->lookupWord("name"), udict, thermo),
                     solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
-                    sizeGridDict_, verbosity, unitIdx++, /*quiet=*/false);
+                    sizeGridDict_, verbosity, unitIdx++, /*quiet=*/false,
+                    companionsOf(udict->lookupWord("name")));
         }
         // Solution-directory tap for a TEAR-FREE flowsheet: there is no recycle
         // loop, so the single pass IS the converged answer --- emit it as the
@@ -3527,11 +3609,12 @@ int Flowsheet::solve(const DictPtr& dict,
             {
                 auto wires = resolveEnergyInputs(udict, units, unitKpis_);
                 for (auto& w : wires) energyWires_.push_back(std::move(w));
-                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitClosures_,
+                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
                         declaredInteriors_,
                         thermoFor(udict->lookupWord("name"), udict, thermo),
                         solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
-                        sizeGridDict_, verbosity, unitIdx++, quiet);
+                        sizeGridDict_, verbosity, unitIdx++, quiet,
+                        companionsOf(udict->lookupWord("name")));
             }
         };
 
@@ -4007,17 +4090,49 @@ int Flowsheet::solve(const DictPtr& dict,
                       << " tear stream(s), " << x0.size() << " variables):\n"
                       << "   it    |r|2 (relative)  alpha\n"
                          "  ----  -----------  -----\n";
-            auto residual = [&](const sVector& x) -> sVector {
+            //  E43 (C585): a BOUNDED effort.  A trial iterate on which a unit
+            //  fails is counted; past the budget the solve stops, by name, so
+            //  one hopeless point cannot occupy a sweep for minutes.  A count,
+            //  never a clock: the same point stops at the same trial on any
+            //  machine.  Key `recycleTrialFailureBudget` (default 40).
+            const std::size_t trialFailureBudget = static_cast<std::size_t>(
+                recScalar("recycleTrialFailureBudget", g_trialFailureBudgetActive ? 40.0 : 1.0e18));
+            std::size_t trialFailures = 0;
+            std::string lastTrialCause;
+            auto budgetStop = [&]() {
+                if (trialFailures > trialFailureBudget)
+                    throw std::runtime_error(
+                        "budget_exhausted: the recycle Newton met "
+                        + std::to_string(trialFailures) + " trial tear iterates on which a"
+                        " unit failed (budget " + std::to_string(trialFailureBudget)
+                        + ", key recycleTrialFailureBudget); last cause: " + lastTrialCause);
+            };
+            //  FROZEN-AT-ZERO COMPONENTS (proof584 P5).  Empty until a first
+            //  Newton fails to probe a zero-seeded component (see the catch
+            //  below); then the components the seed holds at exactly zero and
+            //  the units cannot carry are held at zero (identity row r = x).
+            std::vector<char> frozen;
+            auto residual = [&](const sVector& xin) -> sVector {
+                sVector x = xin;
+                for (std::size_t i = 0; i < frozen.size(); ++i)
+                    if (frozen[i]) x[i] = 0.0;
                 unpackFlow(x, /*announce=*/false, /*trial=*/true);
                 //  A unit that throws on a TRIAL iterate is an infeasible
                 //  trial: the Newton shortens the step.  Nothing is swallowed
                 //  -- the reason travels in the exception and the final,
                 //  accepted sweep below still raises its own error visibly.
+                //  Past the budget no unit is run: every further trial is
+                //  refused at once (cheap), the Newton ends, and the stop is
+                //  reported below by name.
+                if (trialFailures > trialFailureBudget)
+                    throw InfeasibleTrial("recycle trial-failure budget spent");
                 try { sweep(/*quiet=*/true); }
-                catch (const InfeasibleTrial&) { throw; }
+                catch (const InfeasibleTrial& e)
+                { ++trialFailures; lastTrialCause = e.what(); throw; }
                 catch (const std::exception& e)
                 {
                     rethrowHardRefusal();   // C398 TG-01: a hard refusal is never a number
+                    ++trialFailures; lastTrialCause = e.what();
                     throw InfeasibleTrial(std::string("a unit failed on a"
                         " trial tear iterate: ") + e.what());
                 }
@@ -4025,6 +4140,8 @@ int Flowsheet::solve(const DictPtr& dict,
                 sVector r(x.size());
                 for (std::size_t i = 0; i < x.size(); ++i)
                     r[i] = (gx[i] - x[i]) / scale[i];   // relative residual
+                for (std::size_t i = 0; i < frozen.size(); ++i)
+                    if (frozen[i]) r[i] = xin[i] / scale[i];   // identity row
                 return r;
             };
             solver::NDOptions ndo;
@@ -4127,8 +4244,35 @@ int Flowsheet::solve(const DictPtr& dict,
             };
             solver::NDResult res;
             try { res = solver::newtonND(residual, x0, ndo); }
-            catch (const InfeasibleTrial& e)
+            catch (const InfeasibleTrial& e0)
             {
+              bool retried = false;
+              try
+              {
+                //  A component the seed holds at exactly zero cannot be
+                //  perturbed upward when a unit refuses it (an absorber's
+                //  liquid takes no N2): the Newton then has no probe for that
+                //  variable.  It is held at zero, ANNOUNCED, and the Newton is
+                //  run again; a seed that omits a component the loop cannot
+                //  carry is the right seed (docs/ai/packs/recycles.md 3).
+                frozen.assign(x0.size(), 0);
+                std::string names;
+                for (std::size_t t = 0; t < tears.size(); ++t)
+                    for (std::size_t i = 0; i < nc; ++i)
+                        if (x0[t * (nc + 2) + i] == 0.0)
+                        { frozen[t * (nc + 2) + i] = 1;
+                          names += " " + thermo.comp(i).name(); }
+                if (names.empty()) { frozen.clear(); throw; }
+                std::cout << "  [aid] recycle Newton: a probe of a zero-seeded"
+                             " component was refused by a unit; held at zero:"
+                          << names << "  (the seed names what the loop carries)\n";
+                retried = true;
+                res = solver::newtonND(residual, x0, ndo);
+              }
+              catch (const InfeasibleTrial& e)
+              {
+                (void) e0; (void) retried;
+                budgetStop();
                 //  The seed (or every probe around it) is infeasible: refuse
                 //  by name.  An ACCEPTED pass from the seed names a negative
                 //  pressure in full when that is the reason.
@@ -4138,7 +4282,9 @@ int Flowsheet::solve(const DictPtr& dict,
                     std::string("Flowsheet: the recycle Newton cannot start:"
                                 " the seed tear has no feasible neighbourhood: ")
                     + e.what());
+              }
             }
+            budgetStop();
             unpackFlow(res.x, /*announce=*/true);   // accepted solution: clips here are real
             std::cout << "  ----  -----------\n";
             if (res.converged)
@@ -5005,6 +5151,47 @@ int Flowsheet::runInit0(const std::vector<DictPtr>&     units,
                 //  this propagation, so without this the files init0 writes
                 //  are exactly the ones the screen never reached.
                 screenPermanentGas(est, thermo);
+                //  UNIT-AWARE COMPOSITION (proof584 P6).  The mix above is
+                //  unit-agnostic; an absorber cascade holds the solvent and
+                //  the Henry solutes in the liquid and every other component
+                //  in the gas (KremserAcceptance), so a seed that carries N2
+                //  in the rich liquid is one the unit REFUSES.  Its outlets
+                //  (gas, liquid) are re-composed from that rule, announced.
+                if (u->lookupWordOrDefault("type", "") == "absorber"
+                    && ins.size() == 2 && outs.size() == 2)
+                {
+                    const ThermoPackage& ut = thermoFor(
+                        u->lookupWordOrDefault("name", "unit"), u, thermo);
+                    const std::string& solv = ut.solventName();
+                    if (!solv.empty())
+                    {
+                        const bool isLiquidOut = (so == outs[1]);
+                        sVector fl(thermo.n(), 0.0);
+                        for (const auto& si : ins)
+                        {
+                            const auto& st = streams_.at(si);
+                            for (std::size_t i = 0; i < fl.size() && i < st.z.size(); ++i)
+                            {
+                                const bool liq = ut.comp(i).name() == solv
+                                    || (ut.comp(i).role() == "solute"
+                                        && HenrysLawRegistry::has(ut.comp(i).name(), solv));
+                                if (liq == isLiquidOut) fl[i] += st.F * st.z[i];
+                            }
+                        }
+                        scalar tot = 0.0;
+                        for (auto f : fl) tot += f;
+                        if (tot > 0.0)
+                        {
+                            est.F = tot;
+                            for (std::size_t i = 0; i < fl.size(); ++i) est.z[i] = fl[i] / tot;
+                            std::cout << "  [init0] " << so
+                                      << ": composed for absorber '"
+                                      << u->lookupWordOrDefault("name", "unit")
+                                      << "' (liquid = solvent + Henry solutes, gas = the rest;"
+                                         " an estimate, not a result)\n";
+                        }
+                    }
+                }
                 streams_[so] = est;
                 known.insert(so);
                 generated.insert(so);
@@ -5652,6 +5839,35 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         if (propertyVariants::selectsByName(u))
             flowsheetVariants::resolve(u, authoredV2_, u->lookupWordOrDefault("name", "?"));
 
+    //  A SUB-BLOCK of a unit's operation that selects a variant (a column's
+    //  decanter: VariantSelection.H, subBlockSelectors).  Asked of the unit's
+    //  CLASS first: a sub-block no unit reads a package for is refused by name
+    //  before anything is resolved or built (UnitOperation::acceptsCompanion).
+    //  Then the name resolves against the unit's NODE dictionary (the case
+    //  system, or the sector's own), by the same resolve() as the unit itself.
+    companions_.clear();
+    for (const auto& u : units)
+        for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
+        {
+            const std::string uname = u->lookupWordOrDefault("name", "?");
+            const std::string utype = u->lookupWordOrDefault("type", "");
+            if (!UnitOperation::New(utype)->acceptsCompanion(bname))
+                throw std::runtime_error(UnitOperation::companionRefusal(utype, uname, bname));
+            if (!db_)
+                throw std::runtime_error("unit '" + uname + "', `" + bname + " { thermo ...; }`: this"
+                    " flowsheet holds no property database, so the variant's package cannot be built;"
+                    " the sub-block would silently run on the unit's own package.");
+            DictPtr sys = authoredV2_;
+            if (u->found("propertyContextBase"))
+            {
+                const std::string pcb = u->lookupWord("propertyContextBase");
+                sys = flowsheetVariants::nodeSystem(
+                    flowsheetVariants::nodeDirOf(pcb).value_or(pcb), authoredV2_);
+            }
+            propertyVariants::refuseInlineFragment(b, "unit '" + uname + "', `" + bname + " { }`");   // C402
+            flowsheetVariants::resolve(b, sys, uname + "." + bname);
+        }
+
     //  Which units use each sector dictionary (no world of their own): the
     //  sector's view names them (SA-04).
     contextSelectors_.clear();
@@ -5670,6 +5886,7 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
 
     //  Who selects which variant -- the view names them all.
     variantSelectors_.clear();
+    unitSelectedVariants_.clear();
     std::vector<DictPtr> selecting;
     for (const auto& u : units)
     {
@@ -5682,8 +5899,27 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         if (!named) continue;
         variantSelectors_[th->lookupWord(propertyVariants::selectedKey())]
             .push_back("unit '" + u->lookupWordOrDefault("name", "?") + "'");
+        unitSelectedVariants_.insert(th->lookupWord(propertyVariants::selectedKey()));
         selecting.push_back(u);
     }
+    //  A SUB-BLOCK ON ITS OWN VARIANT: counted among the variant's selectors
+    //  here, built below by the same thermoFor.
+    struct SubSelecting { std::string unit, block; DictPtr holder; };
+    std::vector<SubSelecting> subSelecting;
+    for (const auto& u : units)
+        for (const auto& [bname, b] : flowsheetVariants::subBlockSelectors(u))
+        {
+            const std::string uname = u->lookupWordOrDefault("name", "?");
+            const DictPtr th = b->subDict("thermo");
+            variantSelectors_[th->lookupWord(propertyVariants::selectedKey())]
+                .push_back("`" + bname + " { }` of unit '" + uname + "'");
+            auto holder = std::make_shared<Dictionary>(uname + "." + bname);
+            holder->insert("name", uname + "." + bname);
+            holder->insert("thermo", EntryValue(th));
+            if (u->found("propertyContextBase"))
+                holder->insert("propertyContextBase", u->entryValue("propertyContextBase"));
+            subSelecting.push_back({ uname, bname, holder });
+        }
     //  EVERY VARIANT THE RUN USES IS RESOLVED COMPLETE BEFORE ANY CALCULATION
     //  (ruling point 1): each selecting unit's package is built now, by the
     //  one builder, and cached for the solve.
@@ -5710,6 +5946,13 @@ void Flowsheet::selectNamedVariants(std::vector<DictPtr>& units,
         else
             printFragmentView(uname, th, authoredV2_, pkg, "constant");
     }
+    //  The sub-blocks' packages: built by the same thermoFor (cached in
+    //  unitThermo_ for the run under "<unit>.<sub-block>") and kept per unit;
+    //  runUnit hands them to the unit instance of each pass (setCompanion).
+    for (const auto& s : subSelecting)
+        companions_[s.unit].push_back({ s.block,
+            &thermoFor(s.unit + "." + s.block, s.holder, global),
+            s.holder->subDict("thermo")->lookupWord(propertyVariants::selectedKey()) });
 }
 
 void Flowsheet::printFragmentView(const std::string& uname, const DictPtr& fragment,
@@ -5733,6 +5976,8 @@ void Flowsheet::printFragmentView(const std::string& uname, const DictPtr& fragm
     c.variant  = vname.empty() ? "inline thermo{} of unit '" + uname + "'"
                                : "variants." + vname + " (" + file + ")";
     c.fragment = fragment;
+    //  A variant only parts of units selected prices no stream: no boundary.
+    c.partOfUnitOnly = !vname.empty() && unitSelectedVariants_.count(vname) == 0;
     //  A SECTOR BASE that `inherits` its parent (review row SA-02): a block
     //  the sector file does not declare came from the parent, and the view
     //  says so -- the same reading printContextView gives the sector itself.

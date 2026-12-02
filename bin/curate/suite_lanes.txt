@@ -262,12 +262,15 @@ PRE  | PAR    | bin/curate/check_way_in.py                             | merged 
 PRE  | ISO      | bin/curate/check_gibbs_duhem.py                    | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/linux64Gcc/gdProbe
 PRE  | ISO    | bin/curate/check_gibbs_solid_phase.py              | ISO (private slot tree; measured: writes tutorials/steady/gibbs/gibbs02_steam_reforming/converged (+23 more))
 PRE  | ISO      | bin/curate/check_ion_gibbs_duhem.py                | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/linux64Gcc/ionGdProbe
+PRE  | PAR    | bin/curate/check_pitzer_mixing_override.py         | C570 S1: the probe is built and the case copied under unique /tmp names (tempfile, gatekit.probe_copy); reads build/linux64Gcc/libchoupo.so, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_electrolyte_mixing_fit.py         | C570 S2: a private copy of a props case (gatekit.probe_copy) run three times with choupoProps; writes nothing in the tree
 PRE  | ISO    | bin/curate/check_psat_range.py                     | ISO (private slot tree; measured: writes tutorials/steady/flash/flash01_benzene_toluene/converged (+37 more))
 PRE  | PAR    | bin/curate/check_logk_crosscheck.py                | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_decision_index.py                 | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_seal_schema.py                    | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO    | bin/curate/check_temporal_utilities.py             | ISO (private slot tree; measured: writes reports (+4 more))
 PRE  | ISO      | bin/curate/check_pcsaft_association.py             | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: builds the gibbsAuditProbe into build/ (gibbs_audit_probe.py) -- caught by the leak scan in the 2026-11-16b sw...
+PRE  | ISO      | bin/curate/check_pcsaft_root_label.py              | C545: builds the gibbsAuditProbe into build/ like its neighbour (check_pcsaft_association); writes only under the probe's temp dir
 PRE  | PAR    | bin/curate/check_doc_references.py                 | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_future_dates.py                   | reads tracked files through git; writes nothing; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/gen_tutorials_guide.py --check          | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
@@ -319,6 +322,15 @@ PRE  | PAR    | bin/curate/check_composite_limits.py               | traced: wri
 PRE  | PAR    | bin/curate/check_resolver_coherence.py             | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_sealed_corpus.py                  | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO      | bin/curate/check_basis_rank.py                     | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes tutorials/steady/flash/flash14_calcite_carbonate_basis/converged (+12 more)
+PRE  | PAR    | bin/curate/check_column_liquid_stability.py        | C538 slice A: runs two cases from a scratch copy, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_pseudo_transient.py               | C538 P1: builds test/pseudo_transient_check.cpp in a mkdtemp and runs five small column cases from scratch copies, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_column_two_liquid.py                | C538 P3a: builds test/column_stage_split_check.cpp in a mkdtemp and runs column29b (both models) and three stable columns from scratch copies, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_column_analytic_jacobian.py         | analytic MESH Jacobian of the two-liquid and decanter columns: runs nine small column solves on private copies of shipped cases, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_murphree_mesh.py                    | C538 Murphree: runs about thirty small column solves on private copies of shipped cases, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_activity_derivatives.py           | C545: builds test/nrtl_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_phi_derivatives.py                | C545: builds bin/curate/_phiDerivativeProbe.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_activity_model_derivatives.py     | C545: builds test/activity_model_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_psat_derivatives.py               | C545 step 3: builds test/psat_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
 PRE  | ISO    | bin/curate/check_two_liquids.py                    | ISO (private slot tree; measured: writes tutorials/steady/flash/flash17_two_liquids_reactive/converged (+13 more))
 PRE  | ISO    | bin/curate/check_stream_basis.py                   | ISO (private slot tree; measured: writes tutorials/steady/flash/flash18_water_analysis_basis/converged (+12 more))
 PRE  | ISO    | bin/curate/check_aqueous_reconciliation.py         | ISO (private slot tree; measured: writes tutorials/steady/flash/analysis02_weighted_least_squares/converged (+12 more))
@@ -473,6 +485,7 @@ POST | PAR    | bin/curate/check_golden_comparator.py              | pure: runs 
 POST | SERIAL | bin/curate/check_impossible_phase_pins.py      | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate
 POST | SERIAL | bin/curate/check_mass_closure.py               | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate
 POST | SERIAL | bin/curate/check_campaign_closure.py           | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate
+POST | SERIAL | bin/curate/check_column_parts.py             | runs every shipped column case through the cached stdout or live; writes nothing in the tree (C589)
 POST | SERIAL | bin/curate/check_energy_closure.py             | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate
 POST | SERIAL | bin/curate/check_element_closure.py            | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate
 POST | SERIAL | bin/curate/check_utility_tag_symmetry.py       | back to SERIAL 2026-11-21: in the slot copy the walk's plant reports are absent (mass-closure failed in two pooled sweeps, "17 plants ... this pass did NOT write"), so the closure was not held; slice 5 reverted for this gate

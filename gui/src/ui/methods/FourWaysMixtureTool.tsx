@@ -52,21 +52,15 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo } from "react";
-import { Alert, Box, Group, Loader, Stack, Text, Title }
-  from "@mantine/core";
+import { Alert, Box, Group, Loader, Text } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import type { AadRecord } from "../../adapters/SolverAdapter.js";
 import { OriginMark } from "./origin.js";
-import { LessonReferences, LessonStepView } from "./lessonStep.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { FOUR_WAYS_QUIZ, FOUR_WAYS_STEPS } from "./fourWaysMixtureLesson.js";
 
 export { FOUR_WAYS_QUIZ, FOUR_WAYS_STEPS };
-
-/** Step `n` of the lesson, by its own number. */
-const STEP = (n: number): (typeof FOUR_WAYS_STEPS)[number] =>
-  FOUR_WAYS_STEPS.find((s) => s.n === n)!;
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -93,7 +87,7 @@ export const MODEL_LADDER = [
     line: "γ_i = 1",
     cite: "src/thermo/activityCoefficient/ · the ideal baseline",
     note: "The honest floor.  On ethanol/water it misses the bubble curve "
-      + "by 5.35 K on average and cannot make an azeotrope at all — an "
+      + "by 5.50 K on average and cannot make an azeotrope at all — an "
       + "azeotrope IS non-ideality.  Every other rung is paid for by what "
       + "it fixes here.",
   },
@@ -116,8 +110,9 @@ export const MODEL_LADDER = [
     line: "γ from group interactions",
     cite: "src/thermo/activityCoefficient/UNIFAC.cpp",
     note: "Predictive: the pair may never have been measured.  On this "
-      + "well-studied binary it lands 0.41 K — close behind the fitted "
-      + "models, which is the method working exactly as advertised on "
+      + "well-studied binary it lands 0.23 K on T_bubble (about twice "
+      + "the fitted NRTL's 0.11 K) and level with the fitted pair models on "
+      + "the vapour composition, which is the method working as advertised on "
       + "chemistry its group table has seen a thousand times.  Trust it "
       + "less the stranger your molecule.",
   },
@@ -213,7 +208,8 @@ function AadTable({ aad }: { aad: AadRecord[] }) {
         deviation).  Another dataset, property or metric could order the
         models differently.  Note what the table actually says: on a binary
         this well studied, the predictive
-        UNIFAC sits close behind the fitted pair models — and the ideal
+        UNIFAC sits close to the fitted pair models (behind them on T_bubble,
+        level with them on y_ethanol) — and the ideal
         baseline is off by an order of magnitude more than any of them.
       </Text>
     </Box>
@@ -233,100 +229,123 @@ export function FourWaysMixtureTool(): JSX.Element {
     return [block?.aad ?? null, cons ?? null] as const;
   }, [run.result]);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 760, margin: "0 auto" }}>
+  const aadOf = (op: string, prop: string): number | null => {
+    const r = aad?.find((x) => x.model === op && x.property === prop);
+    return r && r.status === "ok" && r.aadAbs !== null ? r.aadAbs : null;
+  };
+  const idealT = aadOf("txy_ideal", "T_bubble");
+  const nrtlT = aadOf("txy_nrtl", "T_bubble");
+  const lead = (
+    <>
+      The question: I have a binary and no time to fit it, so which model do I price it with, and
+      what does each one cost me in accuracy? The one idea: a mixture model is graded by what it
+      knew about the pair before it answered, nothing, its own measured data, its groups, its
+      charge surface. The first number:{" "}
+      {idealT !== null && nrtlT !== null
+        ? <>on ethanol and water at 1 atm the ideal model, which knew nothing, is off by{" "}
+          {idealT.toFixed(3)} in bubble temperature (average absolute deviation against the
+          measured points), and NRTL fitted to this pair by {nrtlT.toFixed(3)}; the table below
+          is the engine&apos;s own.</>
+        : <>the average absolute deviation of each model against the measured ethanol and water
+          points, which the engine&apos;s own validation block fills in below when its run
+          finishes.</>}
+    </>
+  );
 
-        <Box>
-          <Title order={3}>Four ways to price a mixture</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Ethanol and water do not mix indifferently — they azeotrope,
-            and a model that misses that will design you a column that
-            cannot exist.  Four activity models will now price the same
-            binary against one measured dataset, and two more rungs —
-            COSMO-SAC and PC-SAFT — are shown from their own witnesses, not
-            on that table.  The ladder below has five rungs, not six:
-            Wilson and NRTL share one, because both knew the same thing.
-            By the end of this page each one should come with a reflex
-            question attached: <strong>what did it know about this pair
-            before it answered?</strong>
-          </Text>
-        </Box>
-
-        <Box>
-          <LessonStepView step={STEP(1)} />
-          {herington && typeof herington["herington_D"] === "number" && (
-            <Text size="sm" mt={4}>
-              Live from your browser’s run: D = {
-                (herington["herington_D"] as number).toFixed(1)}, J = {
-                (herington["herington_J"] as number).toFixed(1)},
-              |D − J| &lt; 10 — <strong>the dataset passes</strong>.
-            </Text>
-          )}
-        </Box>
-
-        <Box>
-          <LessonStepView step={STEP(2)} />
-          <Box my={8}>
-            {MODEL_LADDER.map((m) => (
-              <Box key={m.name} px="sm" py={6}
-                style={{ borderLeft: `3px solid ${GRID}`, marginBottom: 6 }}>
-                <Group justify="space-between">
-                  <Text size="sm" fw={700}>{m.name}</Text>
-                  <Text size="xs" ff="monospace" c={INK}>{m.line}</Text>
-                </Group>
-                <Text size="xs" mt={2} fw={600} c={INK}>
-                  knows: {m.knows}
-                </Text>
-                <Text size="xs" mt={2}>{m.note}</Text>
-                <Text size="xs" c={INK} ff="monospace" mt={2}>{m.cite}</Text>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-
-        <Box>
-          <LessonStepView step={STEP(3)} />
-          <OriginMark of={["engine", "reference"]} note="the AAD is the engine's validation block, run in this browser, against measured points the witness cites" />
-          {run.busy && (
-            <Group gap={8} my={8}><Loader size="xs" />
-              <Text size="sm" c="dimmed">
-                pricing ethanol/water four ways in your browser…
-              </Text></Group>
-          )}
-          {run.err && (
-            <Alert color="yellow" my={8}>
-              The witness could not run here ({run.err}) — the table below
-              needs the WASM build.  The case is
-              tutorials/{MIXTURE_WITNESS}; run it with runCase to see the
-              same numbers.
-            </Alert>
-          )}
-          {aad && <AadTable aad={aad} />}
-        </Box>
-
-        <Box>
-          <LessonStepView step={STEP(4)} />
-          <Box my={8} px="sm" py={8} style={{ borderLeft: `3px solid ${ACCENT}` }}>
-            {MIXTURE_INTERROGATION.map((q) => (
-              <Text size="sm" key={q} mb={4}>· {q}</Text>
-            ))}
-          </Box>
-          <Text size="xs" c={INK} mt={6}>
-            The mixing-rules side of the same story — how a cubic prices a
-            multicomponent mixture through a_mix and b_mix, pair by pair,
-            declared kij beside the defaulted ones — is the mixingRules
-            bench op (tutorials/props/molecular/mixrules01_natural_gas).
-            And “When a property database lies to you” is the page to
-            read before trusting any of these models’ inputs.
-          </Text>
-        </Box>
-
-        <LessonQuiz title="Check your understanding" questions={FOUR_WAYS_QUIZ}
-          lesson={FOUR_WAYS_STEPS} />
-
-        <LessonReferences tool="four-ways-mixture" />
-      </Stack>
+  const herCard = (
+    <Box>
+      {herington && typeof herington["herington_D"] === "number" && (
+        <Text size="sm" mt={4}>
+          Live from your browser’s run: D = {
+            (herington["herington_D"] as number).toFixed(1)}, J = {
+            (herington["herington_J"] as number).toFixed(1)},
+          |D − J| &lt; 10 — <strong>the dataset passes</strong>.
+        </Text>
+      )}
     </Box>
   );
+
+  const ladderCard = (
+    <Box my={8}>
+      {MODEL_LADDER.map((m) => (
+        <Box key={m.name} px="sm" py={6}
+          style={{ borderLeft: `3px solid ${GRID}`, marginBottom: 6 }}>
+          <Group justify="space-between">
+            <Text size="sm" fw={700}>{m.name}</Text>
+            <Text size="xs" ff="monospace" c={INK}>{m.line}</Text>
+          </Group>
+          <Text size="xs" mt={2} fw={600} c={INK}>
+            knows: {m.knows}
+          </Text>
+          <Text size="xs" mt={2}>{m.note}</Text>
+          <Text size="xs" c={INK} ff="monospace" mt={2}>{m.cite}</Text>
+        </Box>
+      ))}
+    </Box>
+  );
+
+  const aadCard = (
+    <Box>
+      <OriginMark of={["engine", "reference"]} note="the AAD is the engine's validation block, run in this browser, against measured points the witness cites" />
+      {run.busy && (
+        <Group gap={8} my={8}><Loader size="xs" />
+          <Text size="sm" c="dimmed">
+            pricing ethanol/water four ways in your browser…
+          </Text></Group>
+      )}
+      {run.err && (
+        <Alert color="yellow" my={8}>
+          The witness could not run here ({run.err}) — the table below
+          needs the WASM build.  The case is
+          tutorials/{MIXTURE_WITNESS}; run it with runCase to see the
+          same numbers.
+        </Alert>
+      )}
+      {aad && <AadTable aad={aad} />}
+    </Box>
+  );
+
+  const askCard = (
+    <Box>
+      <Box my={8} px="sm" py={8} style={{ borderLeft: `3px solid ${ACCENT}` }}>
+        {MIXTURE_INTERROGATION.map((q) => (
+          <Text size="sm" key={q} mb={4}>· {q}</Text>
+        ))}
+      </Box>
+      <Text size="xs" c={INK} mt={6}>
+        The mixing-rules side of the same story — how a cubic prices a
+        multicomponent mixture through a_mix and b_mix, pair by pair,
+        declared kij beside the defaulted ones — is the mixingRules
+        bench op (tutorials/props/molecular/mixrules01_natural_gas).
+        And “When a property database lies to you” is the page to
+        read before trusting any of these models’ inputs.
+      </Text>
+    </Box>
+  );
+
+  const doc: LessonDoc = {
+    title: "Four ways to price a mixture",
+    lead,
+    question: "Ethanol and water do not mix indifferently — they azeotrope, "
+      + "and a model that misses that will design you a column that "
+      + "cannot exist.  Four activity models will now price the same "
+      + "binary against one measured dataset, and two more rungs — "
+      + "COSMO-SAC and PC-SAFT — are shown from their own witnesses, not "
+      + "on that table.  The ladder below has five rungs, not six: "
+      + "Wilson and NRTL share one, because both knew the same thing. "
+      + "By the end of this page each one should come with a reflex "
+      + "question attached: what did it know about this pair "
+      + "before it answered?",
+    steps: FOUR_WAYS_STEPS, quiz: FOUR_WAYS_QUIZ, limits: [],
+    sections: {
+      question: [
+        { kind: "step", n: 1 }, { kind: "bench", node: herCard },
+        { kind: "step", n: 2 }, { kind: "bench", node: ladderCard },
+      ],
+      try: [],
+      see: [{ kind: "step", n: 3 }, { kind: "bench", node: aadCard }],
+      why: [{ kind: "step", n: 4 }, { kind: "bench", node: askCard }],
+    },
+  };
+  return <LessonDocument tool="four-ways-mixture" doc={doc} />;
 }

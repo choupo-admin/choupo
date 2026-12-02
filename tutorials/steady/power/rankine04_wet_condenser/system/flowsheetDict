@@ -1,0 +1,47 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  rankine04_wet_condenser  --  the wet exhaust of a steam turbine, condensed
+
+     [steamTurbine] ──► wetExhaust ──► [condenser] ──► condensate
+       10 MPa, 500 degC   x = 0.8735      saturated liquid, same P
+
+  rankine03_wet_exhaust's turbine, followed by a phaseChanger that takes the
+  exhaust to saturated liquid at its own pressure.  The exhaust is a PURE
+  fluid INSIDE the dome: (T, P) name one condition for every quality, so the
+  condenser prices its inlet at the vapour fraction the stream CARRIES
+  (flashState::declaredInletEnthalpy -> pinnedPureQuality), never by a
+  (T, P) flash that names one side of the plateau.  Its duty is
+  Q = m (h_exhaust - h_f) = m x h_fg (README.md).  Until 2026-11-29 the
+  condenser flashed (T, P), took the dew side, and declared a larger duty, of the wrong sign, than
+  the 37.66 kW<!--golden: kpi condenser Q_kW *-1--> the stream gives up: an energy closure of 87.3 % (= x).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        steamTurbine;
+        type        turbine;
+        in          superheatedSteam;
+        outputs     ( wetExhaust );
+
+        operation
+        {
+            W_shaft  -19.72 kW;      // lands near 0.1 bar, quality about 0.87
+            eta       0.85;
+        }
+    }
+    {
+        name        condenser;
+        type        phaseChanger;
+        in          wetExhaust;
+        outputs     ( condensate );
+        operation   { outletState saturatedLiquid; }
+    }
+);

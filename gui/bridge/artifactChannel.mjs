@@ -30,7 +30,7 @@ License
   artifactChannel -- the bridge's CSV-artifact side channel.
 
   The live-reload watch DELIBERATELY skips .csv files (anti reload-loop --
-  see isCaseSourceFile in claudeBridge.mjs), so a sweep CSV the in-case agent
+  see watchCaseTree in claudeBridge.mjs), so a sweep CSV the in-case agent
   writes (e.g. an outerDict sweep's `sweep_results.csv`) was invisible to the
   GUI.  This module watches the open case for *.csv changes on a SEPARATE
   channel and serves their text on request, so the Assistant console can offer

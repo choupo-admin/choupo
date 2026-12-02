@@ -139,7 +139,7 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
     csv << "T_C,Y,curve\n";
     csv << std::fixed << std::setprecision(6);
     carrier_ = carrierN; condensable_ = condensableN; P_Pa_ = P;
-    tables_.clear(); curves_.clear();
+    tables_.clear(); curves_.clear(); diag_.clear();
     PublishedTable tab;
     tab.name = "chart";
     tab.description = "one row per point of every curve: dry-bulb T_C, humidity ratio Y, and the curve as family (0 saturation, 1 relative humidity, 2 adiabatic-saturation, 3 true wet-bulb) and param (phi in per cent, or the anchor temperature in degC)";
@@ -338,6 +338,106 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
     }
 
     diag_["nTrueWetBulbCurves"] = static_cast<double>(nTrueWetBulbDrawn);
+
+    // -- ONE STATE POINT (optional `state { T 30; RH 50; }` or `{ T; Y; }`) ----
+    //  A student asks "what is the dew point of air at 30 C and 50 % RH?".  The
+    //  chart answered with curves only, and the reading was done by hand.  The
+    //  point is computed HERE, from the same psat / latent-heat / humid-heat
+    //  relations the curves use, so the GUI only draws it:
+    //    Y        from p_v = RH * Psat(T)   (or given directly)
+    //    dew      T at which Psat(T) = p_v  (bisection)
+    //    wet bulb T_as on the adiabatic-saturation line through (T, Y); when the
+    //             package can form Le, also the true wet bulb (slope * Le^(2/3))
+    //    h        kJ per kg DRY carrier, datum: liquid condensable and carrier at
+    //             0 C:  h = cp_c T + Y (lambda(0 C) + cp_v T)
+    //  Published only when `state` is declared: a chart without it is unchanged.
+    if (dict->found("state"))
+    {
+        auto st = dict->subDict("state");
+        const double Tst = readCelsius(*st, "T", 25.0);
+        const double Tst_K = Tst + 273.15;
+        const double ps = psat(Tst_K);
+        double pv = -1.0;
+        if (st->found("Y"))
+        {
+            const double Yg = st->lookupScalar("Y");
+            pv = P * Yg / (ratio + Yg);
+        }
+        else
+            pv = st->lookupScalarOrDefault("RH", 50.0) / 100.0 * ps;
+        if (ps <= 0.0 || pv <= 0.0 || pv >= PV_CAP)
+            throw std::runtime_error("psychrometricChart: state point has no valid vapour pressure"
+                " (T past the vapour-pressure range, or the vapour fraction beyond the chart's cap)");
+        const double Yst = ratio * pv / (P - pv);
+        //  dew point: bisection of Psat(T) = pv on [-60 C, T]
+        double lo = -60.0, hi = Tst;
+        for (int it = 0; it < 80; ++it)
+        {
+            const double mid = 0.5 * (lo + hi);
+            const double pm = psat(mid + 273.15);
+            if (pm > 0.0 && pm < pv) lo = mid; else hi = mid;
+        }
+        const double Tdew = 0.5 * (lo + hi);
+        auto lamAt = [&](double T_K) { return cond->Hvap_latent(T_K) / Mv * 1000.0; };   // J/kg
+        double Tas = std::nan(""), Twb = std::nan(""), Le_st = std::nan("");
+        if (canWB)
+        {
+            auto solveWb = [&](double kScale)
+            {
+                double a = Tdew, b = Tst;
+                for (int it = 0; it < 80; ++it)
+                {
+                    const double m = 0.5 * (a + b);
+                    const double Tm = m + 273.15;
+                    const double Ym = Ysat(Tm), lm = lamAt(Tm);
+                    if (Ym < 0.0 || lm <= 0.0) { b = m; continue; }
+                    const double cs = cpMass(*carrier, Tm) + Ym * cpMass(*cond, Tm);
+                    const double F = Ym - kScale * cs * (Tst - m) / lm - Yst;
+                    if (F < 0.0) a = m; else b = m;
+                }
+                return 0.5 * (a + b);
+            };
+            Tas = solveWb(1.0);
+            Twb = Tas;
+            if (transportAvailable)
+            {
+                std::size_t iC = 0, iV = 0;
+                for (std::size_t i = 0; i < thermo.n(); ++i)
+                {
+                    if (&thermo.comp(i) == carrier) iC = i;
+                    if (&thermo.comp(i) == cond)    iV = i;
+                }
+                sVector yC(thermo.n(), 0.0); yC[iC] = 1.0;
+                try
+                {
+                    constexpr double Rg = 8.314462618;
+                    const double Dab = thermo.diffusivityGas(Tst_K, P, iV, iC);
+                    const double kg  = thermo.thermalConductivityGas(Tst_K, yC);
+                    const double rho = P * (Mc / 1000.0) / (Rg * Tst_K);
+                    const double alpha = kg / (rho * cpMass(*carrier, Tst_K));
+                    if (Dab > 0.0 && alpha > 0.0)
+                    {
+                        Le_st = alpha / Dab;
+                        Twb = solveWb(std::pow(Le_st, 2.0 / 3.0));
+                    }
+                }
+                catch (const std::exception&) { rethrowHardRefusal(); }
+            }
+        }
+        diag_["state_T_C"] = Tst;
+        diag_["state_Y"] = Yst;
+        diag_["state_RH_pct"] = 100.0 * pv / ps;
+        diag_["state_dewPoint_C"] = Tdew;
+        if (canWB)
+        {
+            diag_["state_adiabaticSat_C"] = Tas;
+            diag_["state_wetBulb_C"] = Twb;
+            diag_["state_enthalpy_kJperKgDry"] =
+                (cpMass(*carrier, Tst_K) * Tst
+                 + Yst * (lamAt(273.15) + cpMass(*cond, Tst_K) * Tst)) / 1000.0;
+        }
+        csv << Tst << "," << Yst << ",state\n";
+    }
     tables_.push_back(std::move(tab));
     if (!wbList.empty() && nTrueWetBulbDrawn == 0)
     {
@@ -378,6 +478,11 @@ std::string PsychrometricChart::diagnosticUnit(const std::string& key) const
 {
     if (key == "Y_sat_first" || key == "Y_sat_last" || key == "Y_adiabatic_last") return "kg/kg";
     if (key == "Lewis_last") return "-";
+    if (key == "state_Y") return "kg/kg";
+    if (key == "state_T_C" || key == "state_dewPoint_C" || key == "state_adiabaticSat_C"
+        || key == "state_wetBulb_C") return "degC";
+    if (key == "state_RH_pct") return "%";
+    if (key == "state_enthalpy_kJperKgDry") return "kJ/kg";
     if (key == "nRhCurves" || key == "nSaturationPoints" || key == "nAdiabaticCurves"
         || key == "nTrueWetBulbCurves") return "-";
     return {};

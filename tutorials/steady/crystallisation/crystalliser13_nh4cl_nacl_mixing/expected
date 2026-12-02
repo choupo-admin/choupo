@@ -1,0 +1,40 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  crystals               F                0.000599630585147  1e-4
+stream  crystals               T                299.4              1e-4
+stream  liquor                 F                0.0174549444444    1e-4
+stream  liquor                 T                299.4              1e-4
+stream  motherLiquor           F                0.0175680916371    1e-4
+stream  motherLiquor           T                299.4              1e-4
+stream  salt                   F                0.000712777777778  1e-4
+stream  salt                   T                299.4              1e-4
+kpi     cryst                  Q_kW             -7.17087592894     1e-4
+kpi     cryst                  Q_removed        7170.87592894      1e-4
+kpi     cryst                  SI_halite        -0.515516333001    1e-4
+kpi     cryst                  T_op             299.4              1e-4
+kpi     cryst                  c_sat            0.298569661044     1e-4
+kpi     cryst                  cakeLiquidFlow   0.000114127814061  1e-4
+kpi     cryst                  cakeMoisture     0.1                1e-4
+kpi     cryst                  cakeWetness_pct  9.09090909091      1e-4
+kpi     cryst                  crystal_flow     0.0259700287282    1e-4
+kpi     cryst                  crystal_mol      0.000485502771086  1e-4
+kpi     cryst                  ionicStrength    8.14766262357      1e-4
+kpi     cryst                  liquorFlow       0.0176822194511    1e-4
+kpi     cryst                  logK_product     1.24481783889      1e-4
+kpi     cryst                  m_feed           7.32951854763      1e-4
+# m_sat is an ANCHOR: the MEASURED saturation of NH4Cl at 299.4 K and 2.5660 mol/kg NaCl,
+# Farelo, Fernandes & Avelino, J. Chem. Eng. Data 50 (2005) 1470, Table 1, p. 1471 -- a row the
+# fit of theta and psi held out.  The run gives 5.5817 (-0.27 %); the band is 1 %.
+kpi     cryst                  m_sat            5.5967             1e-2    anchor
+kpi     cryst                  m_sat_noMixing   5.25389622656      1e-4
+kpi     cryst                  m_sat_singleSalt 7.46751708781      1e-4
+kpi     cryst                  solidsRecovery   1                  1e-4
+kpi     cryst                  soluteInCake_mass 0.000535292147937  1e-4
+kpi     cryst                  solute_dissolved 0.0829346755496    1e-4
+kpi     cryst                  solute_in        0.108904704278     1e-4
+kpi     cryst                  yield            0.238465628279     1e-4
+utility cryst                  cooling.chilledWater.duty_kW -7.17087592894     1e-4
+utility cryst                  cooling.chilledWater.T 299.4              1e-4
+utility cryst                  cooling.chilledWater.kg_s 0.341470282331     1e-4
+utility cryst                  cooling.chilledWater.eur_h 0.103260613377     1e-4

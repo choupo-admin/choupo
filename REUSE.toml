@@ -13,6 +13,16 @@
 # repository is REUSE-compliant.
 version = 1
 
+# One third-party file IS annotated, because it ships on the public site and a
+# font cannot carry its notice inside it: the landing's self-hosted Inter
+# variable (Latin and Latin Extended subsets, from the npm package
+# @fontsource-variable/inter 5.3.0, unmodified).  SIL Open Font License 1.1,
+# verbatim in LICENSES/OFL-1.1.txt with the Inter Project's copyright line.
+[[annotations]]
+path = ["site/fonts/*.woff2"]
+SPDX-FileCopyrightText = "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)"
+SPDX-License-Identifier = "OFL-1.1"
+
 # Files that cannot hold a comment: NOTICE -- "Source code, cases, tests, and
 # machine-readable examples are licensed under GNU GPL-3.0-or-later".
 [[annotations]]
@@ -24,6 +34,10 @@ path = [
   "gui/src/case/methaneAssemblyChain.json",
   "gui/src/case/methaneAssemblyPoints.json",
   "gui/src/case/columnDesignRecorded.json",
+  "gui/src/case/feedStageRecorded.json",
+  "gui/src/case/fittedModelLimitsRecorded.json",
+  "gui/src/case/columnNetworkRecorded.json",
+  "gui/src/case/twoRootsRecorded.json",
   "gui/src/case/interiorPointRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",
@@ -57,6 +71,9 @@ path = [
   "bin/curate/property_source_witnesses.tsv",
   "bin/curate/property_source_words.tsv",
   "bin/curate/vliq_datum_debt.tsv",
+  "bin/curate/gui_hex_debt.tsv",
+  "gui/src/theme/contrastFixture.generated.json",
+  "gui/src/theme/tokens.json",
 ]
 SPDX-FileCopyrightText = "Copyright (C) 2026 Vítor Geraldes"
 SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -165,7 +165,12 @@ function parseSweepCsv(file: string, text: string): PumpSystemSweep | null {
   for (const line of lines.slice(1)) {
     const f = line.split(",");
     if (f.length !== header.length) continue; // skip a malformed row, never misread it
-    const nums = f.map(Number);
+    // The driver's `status` / `reason` columns are words, not numbers: a point
+    // that did not converge is skipped (never misread), the words are not parsed.
+    const si = header.indexOf("status");
+    if (si >= 0 && f[si] !== "converged") continue;
+    const word = (h: string) => h === "status" || h === "reason";
+    const nums = f.map((x, i) => (word(header[i]!) ? 0 : Number(x)));
     if (nums.some((v) => !Number.isFinite(v))) continue;
     header.forEach((h, i) => columns[h]!.push(nums[i]!));
   }

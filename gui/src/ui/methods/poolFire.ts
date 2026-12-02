@@ -25,7 +25,7 @@
   ideal-gas formation enthalpy.  Nothing about a fuel is typed here.  Two
   closed forms are applied to those numbers and both are the ENGINE'S OWN:
   the Watson latent heat (src/thermo/Component.cpp:1474-1480) and the
-  gas-to-liquid crossing at 298.15 K (Component.cpp:1321-1322); the test
+  gas-to-liquid crossing at 298.15 K (Component.cpp:1323-1324); the test
   holds the first to a number the engine prints in a pinned golden.  What
   this file computes beyond that is the pool-fire PROCEDURE -- the burning
   rate, the flame, the emissive power, the view factor -- which is a
@@ -254,7 +254,7 @@ export function watsonHvap(f: Pick<FuelRecord, "Tb" | "Tc" | "HvapTb">, T: numbe
 
 /** Lower heating value of the LIQUID at 298.15 K [J/mol]: the vapour's,
  *  less the latent heat at 298.15 K -- the crossing the engine takes when
- *  it prices a gas-datum species as a liquid (Component.cpp:1321-1322). */
+ *  it prices a gas-datum species as a liquid (Component.cpp:1323-1324). */
 export function lhvLiquid(f: FuelRecord, p: Products): number {
   return lhvVapour(f, p) - watsonHvap(f, AMBIENT_T_K);
 }

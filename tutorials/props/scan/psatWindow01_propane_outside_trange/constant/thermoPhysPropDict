@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|        |     O ptimization  |  Licence:  GPL-3.0-or-later                   |
+\*-----------------------------------------------------------------------------*/
+/*  Propane, Peng-Robinson.  The record's vapour-pressure law (Antoine) is
+    declared for 230.6-320.7 K; the scan of system/propsDict leaves it.      */
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( propane );
+
+equilibrium
+{
+    formulation phiPhi;
+    equationOfState { model PengRobinson; }
+    liquid { fugacityRoute equationOfState; root liquid; }
+    vapour { fugacityRoute equationOfState; root vapour; }
+}

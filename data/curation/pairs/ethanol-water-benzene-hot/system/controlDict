@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  ethanol-water-benzene-hot: the ENGINE's verdict on the named set `hotVLE`
+    of the two benzene pairs (boiling stages at 1 atm, 330-355 K).
+    See system/propsDict for the whole story.  */
+
+application   choupoProps;
+description   "ethanol/water/benzene at the boil: the binary-only NRTL set hotVLE of the two benzene pairs, fitted OUTSIDE the engine to Young's 1902 ternary heteroazeotrope, hot mutual solubilities and ethanol + benzene bubble temperatures, verified by the engine (three-phase scans, two-liquid maps, third-liquid test); ethanol-water held at the catalogue record";
+verbosity     2;

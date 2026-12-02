@@ -52,10 +52,15 @@ WHAT THIS GATE CHECKS.
       `!(normFNew < normF)` before advancing and returns the best iterate on
       every unconverged exit.
 
-NOT COVERED, stated so the green line cannot imply it: whether a CMO-failed
-seed that the full MESH then CONVERTS exists in the corpus (none was found
-in about sixty perturbed variants of column03/06 and acetone06 -- the CMO
-phase is robust); the singular-Jacobian diagnostic naming a stage and an
+  (b2) SINCE C557 the CMO phase climbs the retry ladder and the 10 K interior
+      is rescued, so (b) and (b2) hold the phase with declared step caps
+      (solverDict maxStepT 1e-6, maxStepX 1e-9): (b) from the 10 K interior
+      (the full MESH fails too: exit non-zero, its residual published), (b2)
+      from the default seed (the full MESH CONVERTS the announced seed: exit
+      0, converged -- the verdict is never the bootstrap's).
+
+NOT COVERED, stated so the green line cannot imply it: a CMO-failed seed
+with NO declared aid in the corpus (the ladder rescues every one tried); the singular-Jacobian diagnostic naming a stage and an
 equation (C184 P0, not built); the default allowance of 25 floor-damped steps
 (it is a bound, not a theorem).
 
@@ -150,6 +155,34 @@ def arm_probe(tmp):
     return v
 
 
+STEP_CAPS = ("distillationColumn\n{\n    maxStepT 1e-6;\n"
+             "    maxStepX 1e-9;\n}\n")
+
+
+def arm_seed_converted(tmp):
+    """(b2) the SAME held CMO phase from the DEFAULT seed: the full MESH then
+    converges from the announced, unconverged iterate.  The verdict must be
+    the full MESH's (exit 0, converged), with the seed still announced --
+    the case arm (b) could not show while the CMO phase was unbreakable."""
+    conv = copy_case(COL + "column06_fullMESH", tmp / "converted")
+    (conv / "system" / "solverDict").write_text(STEP_CAPS)
+    rc, out = run(conv)
+    if "seeds the full MESH did NOT converge (15 stages" not in out \
+            or "ANNOUNCED seed" not in out:
+        fails.append("(b2) a CMO phase held by declared step caps seeded the "
+                     "full MESH without the announcement:\n" + out[-600:])
+        return
+    fm = re.search(r"full-MESH \(Naphtali-Sandholm\): converged in \d+ iters",
+                   out)
+    cv = re.search(r"Converged:\s+yes", out)
+    if rc != 0 or not fm or not cv:
+        fails.append(f"(b2) the full MESH started from an announced, "
+                     f"unconverged seed: exit {rc}, full MESH converged "
+                     f"{bool(fm)}, published verdict converged {bool(cv)} -- "
+                     "the verdict must be the full MESH's own (the "
+                     "bootstrap's flag may not veto a converged full MESH)")
+
+
 def arm_seed(tmp):
     # shipped column06: no announcement, converges
     ok = copy_case(COL + "column06_fullMESH", tmp / "ok")
@@ -169,6 +202,17 @@ def arm_seed(tmp):
                  flags=re.S)
     (bad / "0" / "internalStates").mkdir(parents=True, exist_ok=True)
     (bad / "0" / "internalStates" / "column06").write_text(src)
+    #  C557 (2026-11-30): the CMO phase of a fullMESH column now climbs the
+    #  retry ladder (thermodynamic profile, pseudo-transient rungs 2 and 3),
+    #  and the ladder RESCUES the 10 K interior (measured: also 5000 K and
+    #  1e-3 K): exit 0, converged, no announcement to read.  The engine is
+    #  right; the fixture no longer produced the state this arm guards.  The
+    #  CMO phase is therefore also HELD by the student's own declared step
+    #  caps (system/solverDict maxStepT, maxStepX), under which no rung can
+    #  travel: the phase ends unconverged on every rung, the first attempt's
+    #  iterate is kept, and the announcement path runs.  The full MESH has
+    #  its own box and does not read the caps.
+    (bad / "system" / "solverDict").write_text(STEP_CAPS)
     rc, out = run(bad)
     m = re.search(r"phase that seeds the full MESH did NOT converge \((\d+) "
                   r"stages, (\d+) iterations, \|F\| = ([0-9.e+-]+) against "
@@ -243,6 +287,7 @@ def main():
         tmp = Path(td)
         v = arm_probe(tmp)
         seed = arm_seed(tmp)
+        arm_seed_converted(tmp)
         n06 = arm_corpus(tmp)
         arm_source()
     if fails:
@@ -257,8 +302,8 @@ def main():
           f"did not converge ({seed[0]} stages, {seed[1]} iterations, |F| = "
           f"{seed[2]}) seeds the full MESH only as an ANNOUNCED seed and the "
           f"verdict is the full MESH's own; acetone06 still converges through "
-          f"{n06} floor-damped step(s) (all announced; 0 under the Armijo contract).  NOT covered: a seed the "
-          "full MESH converts (none found in the corpus), the singular-"
+          f"{n06} floor-damped step(s) (all announced; 0 under the Armijo contract).  a held CMO phase the full MESH CONVERTS exits 0 on the full MESH's verdict, announced (b2).  NOT covered: a CMO-failed seed "
+          "with no declared aid (the ladder rescues every one tried), the singular-"
           "Jacobian stage/equation diagnostic (C184 P0), the allowance's "
           "default of 25.")
     return 0

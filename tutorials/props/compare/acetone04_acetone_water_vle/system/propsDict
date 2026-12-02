@@ -25,13 +25,14 @@
   still falsifiable -- a model that invents an azeotrope here would be wrong
   in a way no AAD would show.
 
-  NOTE THE WATER LEG IS KNOWN TO BE 0.70 K LOW before it is measured again
-  here: Choupo's curated water record puts the normal boiling point at
-  372.4536 K against the definition's 373.15 K, because its Antoine set is
-  being used at the very top of its own declared window (see
-  acetone01_ipa_water_azeotrope/CLAUDE.md).  It is repeated in this case
-  rather than assumed, because a number quoted from another case is a number
-  with two homes.
+  NOTE ON THE WATER LEG.  Until 2026-11-16 the curated water record put the
+  normal boiling point 0.70 K low (372.4536 K against the definition's
+  373.15 K), because its Antoine set was used at the very top of its own
+  declared window.  The record's law is now the IAPWS equation and the
+  water leg reads 373.1243 K (pinned in `expected`, bp_water T_bubble); the
+  0.70 K survives only in the older prose of acetone01_ipa_water_azeotrope.
+  The leg is repeated in this case rather than assumed, because a number
+  quoted from another case is a number with two homes.
 \*---------------------------------------------------------------------------*/
 
 operations

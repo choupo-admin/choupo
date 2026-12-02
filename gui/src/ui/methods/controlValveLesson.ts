@@ -209,8 +209,8 @@ export const CV_STEPS: readonly LessonStep[] = [
     body: "A controller does not see the valve's curve; it sees how much the flow moves when it moves the stem, the slope of the installed curve. That "
       + "slope is the valve's contribution to the loop gain, and a loop tuned where the gain is small is too aggressive where it is large. The page "
       + "prints the largest and smallest slope over the working range (openings from the minimum to full travel) and their ratio: the ratio is the "
-      + "number to read, and the page ranks no shape. The ratio changes with the authority and in opposite senses for different shapes. In a line that holds most "
-      + "of the pressure (authority near one) the linear valve gives the flattest gain; equal percentage is the one that rescues a line which takes most of the drop. "
+      + "number to read, and the page ranks no shape. The ratio changes with the authority and in opposite senses for different shapes. In a line where the valve takes most "
+      + "of the pressure drop (authority near one) the linear valve gives the flattest gain; equal percentage is the one that rescues a line which takes most of the drop. "
       + "Misconception this breaks: choose equal percentage by default. A loop that is stable at the opening of lowest gain has its gain margin divided by "
       + "that ratio at the opening of highest gain, a question for the Bode page.",
     formula: String.raw`K_v(x) = \frac{a\,\mathrm{d}f/\mathrm{d}x}{\big(a+(1-a)f^2\big)^{3/2}}`,

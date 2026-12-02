@@ -28,11 +28,17 @@ License
 
 #include "SweepDriver.H"
 #include "ResponseExtractor.H"
+#include "SweepPublication.H"
 #include "result/ResultEmitter.H"
 #include "postProcessing/PostProcessor.H"
 #include "streams/StreamOverrides.H"
+#include "postProcessing/views/Views.H"
 
 #include "thermo/RecordResolver.H"
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <memory>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -48,14 +54,31 @@ SweepDriver::SweepDriver(const DictPtr& dict)
     targetPath_  = pdict->lookupWord("target");
     if (pdict->found("linkedTargets"))
         linkedTargets_ = pdict->lookupWordList("linkedTargets");
-    auto rng     = pdict->lookupList("range");
-    if (rng.size() != 2)
-        throw std::runtime_error("SweepDriver: 'range' needs (min max)");
-    rangeMin_    = rng[0];
-    rangeMax_    = rng[1];
-    nPoints_     = static_cast<std::size_t>(pdict->lookupScalar("nPoints"));
-    if (nPoints_ < 2)
-        throw std::runtime_error("SweepDriver: nPoints must be >= 2");
+    if (pdict->found("values"))
+    {
+        //  C585 S1b (E40): an explicit list, run in the order written.
+        if (pdict->found("range") || pdict->found("nPoints"))
+            throw std::runtime_error("SweepDriver: 'values' replaces 'range'"
+                " and 'nPoints'; declare one or the other");
+        grid_ = pdict->lookupList("values");
+        if (grid_.size() < 2)
+            throw std::runtime_error("SweepDriver: 'values' needs >= 2 entries");
+    }
+    else
+    {
+        auto rng     = pdict->lookupList("range");
+        if (rng.size() != 2)
+            throw std::runtime_error("SweepDriver: 'range' needs (min max)");
+        const auto n = static_cast<std::size_t>(pdict->lookupScalar("nPoints"));
+        if (n < 2)
+            throw std::runtime_error("SweepDriver: nPoints must be >= 2");
+        for (std::size_t k = 0; k < n; ++k)
+            grid_.push_back(rng[0] + (rng[1] - rng[0])
+                * static_cast<scalar>(k) / static_cast<scalar>(n - 1));
+    }
+    rangeMin_ = *std::min_element(grid_.begin(), grid_.end());
+    rangeMax_ = *std::max_element(grid_.begin(), grid_.end());
+    nPoints_  = grid_.size();
 
     responses_   = dict->lookupWordList("responses");
     constraints_ = parseConstraints(dict, "SweepDriver");
@@ -100,7 +123,9 @@ int SweepDriver::run()
             << "," << c.path << "_residual"
             << "," << c.path << "_satisfied";
     if (!constraints_.empty()) csv << ",feasible";
-    csv << "\n";
+    //  C585 S1a: status and reason are APPENDED, never inserted, so every
+    //  existing column keeps its name and place.  No units in the header.
+    csv << ",status,reason\n" << std::flush;
 
     // Echo same header to stdout (formatted)
     std::cout << "\n  " << std::setw(6) << "pt"
@@ -121,12 +146,12 @@ int SweepDriver::run()
     const std::size_t midK    = (nPoints_ > 0) ? (nPoints_ - 1) / 2 : 0;
 
     int failures = 0;
+    std::vector<bool> okRow(nPoints_, false);
+    std::vector<std::vector<scalar>> valRow(nPoints_);
     std::size_t nFeasible = 0, nInfeasible = 0;
     for (std::size_t k = 0; k < nPoints_; ++k)
     {
-        const scalar val =
-            rangeMin_ + (rangeMax_ - rangeMin_)
-            * static_cast<scalar>(k) / static_cast<scalar>(nPoints_ - 1);
+        const scalar val = grid_[k];
 
         // Clone the flowsheetDict via re-parse from its source.  The
         // current Dictionary class does not have a deep-copy operator,
@@ -177,7 +202,10 @@ int SweepDriver::run()
                 csv << ",nan,nan,nan,0";
             if (!constraints_.empty()) csv << ",0";
             ++nInfeasible;
-            csv << "\n";
+            csv << ",failed," << sweepFailureReason(pointFailure) << "\n"
+                << std::flush;
+            valRow[k].assign(responses_.size(),
+                             std::numeric_limits<scalar>::quiet_NaN());
             continue;
         }
 
@@ -248,6 +276,7 @@ int SweepDriver::run()
                   << "  " << std::fixed << std::setprecision(6)
                   << std::setw(14) << val;
         csv << k << "," << val;
+        okRow[k] = true;
         for (const auto& key : responses_)
         {
             scalar v = std::numeric_limits<scalar>::quiet_NaN();
@@ -259,6 +288,7 @@ int SweepDriver::run()
             std::cout << "  " << std::scientific << std::setprecision(5)
                       << std::setw(20) << v;
             csv << "," << v;
+            valRow[k].push_back(v);
         }
         // Feasibility map: evaluate + MARK every constraint on this row.
         bool rowFeasible = !constraints_.empty();
@@ -279,7 +309,7 @@ int SweepDriver::run()
             if (rowFeasible) ++nFeasible; else ++nInfeasible;
         }
         std::cout << "\n";
-        csv << "\n";
+        csv << ",converged,\n" << std::flush;   // row on disk before the next point
     }
 
     csv.close();
@@ -292,10 +322,68 @@ int SweepDriver::run()
               << "/" << nPoints_ << " points converged.\n"
               << "  CSV written to: " << reportFile_ << "\n\n";
 
+    printSweepSummary(std::cout, {targetPath_}, nPoints_, 1, okRow,
+                      responses_, valRow);
+    std::cout << "\n";
+
     if (!constraints_.empty())
         std::cout << "  Feasibility map: " << nFeasible << " feasible / "
                   << nInfeasible << " infeasible of " << nPoints_
                   << " points (ALL rows in the CSV -- nothing filtered).\n\n";
+
+    //  E42: the sweep's figures (a default per response, or the case's own
+    //  `views` in postDict, which name `op sweep; table points;`).
+    if (haveRep)
+    {
+        try
+        {
+            const bool declared = postDict_ && (postDict_->found("views")
+                                                || postDict_->found("references"));
+            views::clearStale();
+            std::unique_ptr<views::Reader> rd;
+            if (declared)
+                rd = std::make_unique<views::Reader>(
+                    postDict_, std::vector<std::string>{"sweep"}, "postDict");
+            else
+            {
+                auto empty = Dictionary::fromString("views ( );", "sweep views");
+                rd = std::make_unique<views::Reader>(
+                    empty, std::vector<std::string>{"sweep"}, "postDict");
+            }
+            representative.postProcessingBlock = rd->evaluate(
+                {sweepPublication(responses_, grid_, okRow, valRow, targetPath_, !declared)},
+                1);
+        }
+        catch (const std::exception& e)
+        {
+            //  Q1 (proof2): a `views` entry that names a unit operation draws ONE
+            //  solved pass, which a sweep does not have.  Said once; the sweep's
+            //  own default figures are drawn instead and the block is no longer
+            //  reported as unread (the same declaration drives the optimiser,
+            //  which draws it on its optimal pass).
+            std::cout << "[sweep] the case's `views` were NOT drawn (" << e.what()
+                      << ").  A view that names a unit operation draws one pass; a"
+                         " sweep draws `op sweep; table points;` views.  Its own"
+                         " default figures are drawn instead.\n";
+            if (postDict_)
+            {
+                postDict_->noteForeignBlock("views");
+                postDict_->noteForeignBlock("references");
+            }
+            try
+            {
+                views::clearStale();
+                auto empty = Dictionary::fromString("views ( );", "sweep views");
+                views::Reader rd2(empty, std::vector<std::string>{"sweep"}, "postDict");
+                representative.postProcessingBlock = rd2.evaluate(
+                    {sweepPublication(responses_, grid_, okRow, valRow, targetPath_, true)}, 1);
+            }
+            catch (const std::exception& e2)
+            {
+                std::cerr << "[sweep] the figures were not drawn: " << e2.what() << "\n";
+            }
+        }
+    }
 
     // Emit the representative point's structured result so downstream
     // consumers (the GUI) have a stream table to draw the flowsheet with.
@@ -311,7 +399,9 @@ int SweepDriver::run()
         emitResultJson(std::cout, representative);
     }
 
-    return (failures == 0) ? 0 : 1;
+    //  A sweep that COMPLETED has produced its result: failed points are data
+    //  in the table and the summary.  (Every point failing throws above.)
+    return 0;
 }
 
 } // namespace Choupo

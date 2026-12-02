@@ -186,6 +186,10 @@ FALSE_POSITIVES = [
      "the kJ -> J factor of a unit-string parser"),
     ("literal", re.compile(r"\b(sigma|sigmaHE)\s*=\s*1\.0\s*;"),
      "a statistical weight (fit residual; sigmaHE is the divisor of an excess-enthalpy row, J/mol), not a surface tension"),
+    ("literal", re.compile(r"\b(sigmaTern|sigmaX|sigmaLnD|sigmaStability)\s*=\s*1\.0\b"),
+     "statistical weights of the fit's residual rows (ln-activity, mole-fraction, stability units), not a surface tension (LleResidual.H, C-fit slice)"),
+    ("literal", re.compile(r"\bdecRhom\s*=\s*8\.0\s*;"),
+     "R-hom: the reflux ratio of the homogeneous (total-condenser) rung of the decanter continuation; the 'Rho' is a reflux ratio, not a density"),
     ("conversion", re.compile(r'kp\(""\)\s*\*\s*1000\.0\s*\*\s*kp\(""\)'),
      "kmol/s -> mol/s times the pump's own published molar volume, which is the pump's door density (C421 slice E)"),
     ("literal", re.compile(r"\bwaterRefDensity\s*=\s*999\.0107539518483"),
@@ -201,6 +205,8 @@ FALSE_POSITIVES = [
 ]
 #  C421: a keyRead site that must stay, declared with its reason (a statement-level exemption).
 KEYREAD_EXEMPT = [
+    (re.compile(r"\b(found\(\s*\"sigma\"\s*\)|\bs\s*=\s*bd->lookupScalar\(\s*\"sigma\"\s*\))"),
+     "FitComposite::readOwnSigma reads the STATISTICAL weight `sigma <K>` of a fit row beside its `origin`; it is not a surface tension"),
     (re.compile(r"\bf\.rho\s*=\s*d->lookupScalar\(\s*\"rho\""),
      "C421 door slice A: bellDelaware::readFluid() is read ONLY by the props bench (BellDelawareBench, which reproduces"
      " Hewitt, Shires & Bott Example 6.2 and Serth Example 6.1 from the BOOK's own fluid properties: the case header says"
@@ -213,6 +219,10 @@ KEYREAD_EXEMPT = [
 #  the reason; it is NOT pinned debt, and a new class in one of these files still
 #  fails.  (file, class) -> reason.
 DECLARED_EXCEPTIONS = {
+    ("src/unitOperations/heatTransfer/htc/Thermosiphon.H", "literal"):
+        "C565: verifyChen() and verifyLoop() reproduce Serth & Lestina Examples 9.7 and 10.4 from the BOOK's own"
+        " fluid properties (the bench is the textbook's inputs, not a package's, as bellDelaware::readFluid); the"
+        " unit's chen() and loop() take every liquid property from their caller, which asks the door",
     ("src/propertyOps/PropertyEvaluator.cpp", "direct"):
         "the props bench's evaluator IS the property layer: it asks the package for each property the case names"
         " at the scan state, to print what the package answers (a unit would ask the door)",

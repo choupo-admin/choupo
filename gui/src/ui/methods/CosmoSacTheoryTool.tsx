@@ -278,8 +278,10 @@ export function CosmoSacTheoryTool(): JSX.Element {
       <Alert variant="light" color="orange"
         title="Read this before you trust a number on this page">
         <Text size="sm">
-          The public tree ships <strong>synthetic teaching surrogates</strong>
-          {" "}for the σ-profiles: the VT-2005 profile set (published in 2006, four years after
+          For the 2002 route the public tree ships <strong>synthetic teaching
+          surrogates</strong>{" "}for the σ-profiles (water and ethanol among
+          them); only the LVPP-HFTZVP-2018 profiles of 352 catalogue
+          components are real, open (MIT) profiles.  The VT-2005 profile set (published in 2006, four years after
           this 2002 model, and normally used with it)
           cannot be redistributed here.  The mechanism below
           is exact and the code is the real one; the numbers the witness
@@ -291,7 +293,7 @@ export function CosmoSacTheoryTool(): JSX.Element {
       </Alert>
 
       <Box>
-        <Title order={5}>The eight constants, with their units</Title>
+        <Title order={5}>The eight constants (2002 set), with their units</Title>
         <OriginMark of="reference" note="quoted from CosmoSac.cpp, where the engine declares them (Lin and Sandler 2002); not computed here" />
         <Box mt={6} style={{ overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse", width: "100%",
@@ -386,11 +388,14 @@ export function CosmoSacTheoryTool(): JSX.Element {
         <Text size="sm" mt={4}>
           It does not generate a σ-profile: that needs a quantum-chemistry
           calculation, which is outside this simulator by a settled decision
-          and always will be.  It covers the <strong>2002</strong> variant
-          only — the one the engine implements — and a profile carrying
-          another variant's label is refused rather than run against these
-          constants, because a profile and its constants are one fitted
-          object.  And it makes no accuracy claim: for that, go to the
+          and always will be.  It covers the same equations under two fitted
+          constant sets: the <strong>2002</strong> set (tabled above, used
+          with VT-2005 profiles) and <strong>LVPP-HFTZVP-2018</strong>
+          (Ferrarini et al. 2018, used with the open LVPP profiles that ship
+          with the catalogue).  A profile carrying the other variant's label
+          is refused rather than run against these constants, and a mixture
+          uses one variant throughout, because a profile and its constants
+          are one fitted object.  And it makes no accuracy claim: for that, go to the
           comparison page, where four models are graded against the same
           measured dataset.
         </Text>

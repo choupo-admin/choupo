@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Minimum reflux of a binary by the boundary value method, held to its two
+    closed forms: the feed-pinch formula on the case's own K-values, and the
+    printed check value of Doherty & Malone (2001), p. 146.  See
+    system/propsDict. */
+application   choupoProps;
+description   "Minimum reflux, binary: boundary value method against the closed form and the book's 0.968";
+verbosity     2;

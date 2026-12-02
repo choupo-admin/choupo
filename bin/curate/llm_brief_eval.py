@@ -20,9 +20,19 @@ USAGE
     Default briefs: core (bin/llmctx --core) and bridge (the GUI clipboard guide).
     --rescore re-reads existing reply.txt files and calls NO model.
     Brief `llm` = docs/ai/brief.md + every docs/ai/packs/*.md (what a student's assistant reads).
-    Brief `prompts` = the THREE-PROMPT PATH of docs/ai/prompts.md (C252): prompt A's reading list
-    (start-here, brief, capabilities, whole, in that order) + the ONE pack prompt B would name for
-    the problem (PROMPT_PACK below; a problem a student would not send to a pack gets none).
+    Brief `prompts` = THE ONE-SENTENCE PATH (C580): the student's first message is the one sentence
+    of docs/ai/prompts.md, read from its one home; then what start-here.md tells the assistant to
+    read (start-here, brief, the capability INDEX, whole, in that order), the served catalogue.md
+    it is told to look names up in, and the pack(s) the brief's index names for the problem
+    (PROMPT_PACK below).  The instruction block is then STAGED_INSTRUCTIONS: the problem text is the
+    student's answer to the assistant's opening questions, and the reply is scored as what the
+    documents say is delivered at that point of the conversation (stage 1).
+
+PLAIN PROBLEMS WITH CHECKS (C580).  A problem with no `start:` may still open with `check:` lines
+(and `note:` lines, for maintainers, never sent to the model); they are read from the case the
+reply wrote.  Two more forms, valid in every problem:
+    check: <file> missing              the reply must NOT have written this file (a stage kept)
+    check: <file> present /<regex>/    the file's raw text must match (case-insensitive, dot matches newline)
 
 REVISION MODE (DEV.md 4c C200; the brief's section 10).  A problem file whose first lines
 declare  `start: <case path under tutorials/>`  and  `feedback: <text>`  is a REVISION
@@ -142,6 +152,21 @@ ITEM_PATTERNS = [
     ("7 leaves out", r"leaves? out|left out|not modell?ed|omit|neglect|out of scope|simplif|assum"),
 ]
 
+STAGED_INSTRUCTIONS = """\
+The conversation so far.  The student pasted the one sentence above.  You read the documents above.
+You came back, asked your opening questions and proposed a route, and the student accepted it.
+The student's answers are below.
+
+In this turn you cannot read files, run commands or ask a further question.  Deliver what the documents
+say you deliver at THIS point of the conversation.  Reply ONLY with files, in exactly this format, and no
+prose outside the files:
+
+=== FILE: <relative path inside the case> ===
+<file content>
+
+The FIRST file must be DESIGN.md.  Paths are relative to the case root (for example system/controlDict).
+"""
+
 # ----------------------------------------------------------------- briefs
 def brief_core():
     r = subprocess.run([str(ROOT / "bin" / "llmctx"), "--core"], capture_output=True, text=True, check=True)
@@ -168,21 +193,22 @@ PROMPT_PACK = {
     "p08": "pressure", "p09": "pressure", "p11": "batch-plant", "p12": "batch-plant",
     "p13": "layout", "p-pharma-1": "pharmaceutical", "p-pharma-2": "pharmaceutical",
     "p-pharma-3": "pharmaceutical",
+    "p18": ("separations", "properties", "design-cost"),
 }
 
 def brief_prompts(pid):
-    """Prompt A's three documents, whole and in order, then the pack of prompt B (if any)."""
+    """The one sentence, the documents start-here.md names (whole, in order), the catalogue, the pack(s)."""
     sys.path.insert(0, str(ROOT / "bin" / "curate"))
     import prompts_home
     ai = ROOT / "docs" / "ai"
     # the student's first message (prompt A, read from its one home), then the three
     # documents it names, which the assistant would have fetched
-    out = ("# The student's first message (docs/ai/prompts.md, prompt A)\n\n"
+    out = ("# The student's first message (docs/ai/prompts.md)\n\n"
            + prompts_home.load()["sections"][0]["prompt"])
-    for name in ("start-here", "brief", "capabilities"):
+    for name in ("start-here", "brief", "capabilities", "catalogue"):
         out += f"\n\n<!-- docs/ai/{name}.md -->\n{(ai / (name + '.md')).read_text()}"
-    pack = PROMPT_PACK.get(pid)
-    if pack:
+    packs = PROMPT_PACK.get(pid) or ()
+    for pack in ((packs,) if isinstance(packs, str) else packs):
         pf = ai / "packs" / f"{pack}.md"
         if not pf.is_file():
             sys.exit(f"PROMPT_PACK names pack {pack!r} for {pid}: docs/ai/packs/{pack}.md does not exist")
@@ -443,14 +469,16 @@ def similarity(root):
 
 # ----------------------------------------------------------------- revision mode
 import shutil
-HEAD_RE = re.compile(r"^(start|feedback|allowed|check|expect|touch|omit):\s*(.*)$")
+HEAD_RE = re.compile(r"^(start|feedback|allowed|check|expect|touch|omit|note):\s*(.*)$")
 UNSUPPORTED_RE = re.compile(r"cannot|can ?not|not (supported|available|implemented|modell?ed)|no (packing|packed)|"
                             r"does not (have|support|model|exist)|n[aã]o (suporta|existe|consegue|[ée] poss)|"
                             r"unsupported|not in choupo|no such", re.I)
 OUTPUT_SKIP = ("converged", "reports", "expected", "README.md", "log.choupo")
 
 def parse_problem(text):
-    """(meta, body). meta has start/feedback/allowed/checks/expect when the file declares a revision."""
+    """(meta, body). meta has start/feedback/allowed/checks/expect when the file declares a revision;
+    a PLAIN problem that opens with `check:` lines returns a meta WITHOUT `start` (C580); a problem
+    with no header line returns None, and is scored exactly as before."""
     meta = {"checks": [], "touch": []}
     lines = text.split("\n")
     i = 0
@@ -462,7 +490,7 @@ def parse_problem(text):
         elif k == "touch": meta["touch"].append(v.strip())
         else: meta[k] = v.strip()
         i += 1
-    return (meta if "start" in meta else None), "\n".join(lines[i:]).strip()
+    return (meta if ("start" in meta or meta["checks"]) else None), "\n".join(lines[i:]).strip()
 
 def copy_start(start_rel, dst):
     src = ROOT / start_rel
@@ -562,6 +590,16 @@ def lookup(d, path):
 
 def run_check(root, line):
     """-> (ok, text). Smallest honest checker: see the module docstring."""
+    m = re.match(r"(\S+)\s+missing\s*$", line)
+    if m:
+        there = (root / m.group(1)).exists()
+        return (not there), f"{line}  -> " + ("WRITTEN" if there else "not written")
+    m = re.match(r"(\S+)\s+present\s+/(.*)/\s*$", line)
+    if m:
+        f = root / m.group(1)
+        if not f.exists(): return False, f"{line}  -> {m.group(1)} missing"
+        hit = re.search(m.group(2), f.read_text(), re.I | re.S)
+        return bool(hit), f"{line}  -> " + ("found" if hit else "NOT found")
     m = re.match(r"(\S+)\s+absent\s+/(.*)/\s*$", line)
     if m:
         f = root / m.group(1)
@@ -756,8 +794,11 @@ def main():
         for p in probs:
             pid = p.stem.split("_")[0]
             rmeta, rbody = parse_problem(p.read_text())
+            pmeta = rmeta if (rmeta and "start" not in rmeta) else None   # a PLAIN problem with checks
+            if pmeta: rmeta = None
             if bname == "prompts":
                 btxt = brief_prompts(pid)
+            instr = STAGED_INSTRUCTIONS if bname == "prompts" else INSTRUCTIONS
             rd = out / bname / pid; rd.mkdir(parents=True, exist_ok=True)
             reply_f = rd / "reply.txt"; raw_f = rd / "raw.json"
             tokens = {"in": 0, "in_net": 0, "out": 0}
@@ -765,7 +806,7 @@ def main():
             if reply_f.exists() and (a.rescore or raw_f.exists()):
                 j = json.loads(raw_f.read_text()) if raw_f.exists() else None
             else:
-                prompt = f"{btxt}\n\n---\n\n{INSTRUCTIONS}\n---\n\n{p.read_text()}"
+                prompt = f"{btxt}\n\n---\n\n{instr}\n---\n\n{rbody if pmeta else p.read_text()}"
                 if rmeta:
                     st = rd / "_start"
                     if st.exists(): shutil.rmtree(st)
@@ -804,6 +845,9 @@ def main():
             else:
                 files, refused = write_case(parse_reply(reply_f.read_text()), case_dir)
                 sc = score_run(case_dir, rd)
+                if pmeta:
+                    root = find_case_root(case_dir) or case_dir
+                    sc["checks"] = [dict(zip(("ok", "check"), run_check(root, c))) for c in pmeta["checks"]]
             sc["files"] = files; sc["refused_paths"] = refused
             (rd / "score.json").write_text(json.dumps(sc, indent=1))
             rows.append({"brief": bname, "problem": pid, "tokens": tokens, "score": sc})
@@ -816,6 +860,10 @@ def main():
     (out / "summary.json").write_text(json.dumps({"meta": meta, "rows": rows}, indent=1))
     plain = [r for r in rows if "revision" not in r["score"]]
     md = table(plain, [n for n, _ in briefs]) if plain else ""
+    chk = [(r["brief"], r["problem"], c) for r in rows for c in r["score"].get("checks", [])]
+    if chk:
+        md += "\n\nCHECKS of plain problems (stage kept, nothing invented, nothing typed that Choupo computes):\n\n"
+        md += "\n".join(f"- {b}/{pid}: {'ok  ' if c['ok'] else 'FAIL'} {c['check']}" for b, pid, c in chk)
     rt = rev_table(rows)
     if rt.count("\n") > 1: md += ("\n\n" if md else "") + "REVISION problems:\n\n" + rt + "\n" + rev_summary(rows, [n for n, _ in briefs])
     (out / "summary.md").write_text(md + "\n")

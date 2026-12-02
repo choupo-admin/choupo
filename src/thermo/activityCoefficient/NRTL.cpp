@@ -28,6 +28,7 @@ License
 
 #include "NRTL.H"
 #include "core/Advisory.H"
+#include "core/Constants.H"
 #include "thermo/ApproximationAuthorisation.H"
 #include "core/ProblemDivergence.H"
 #include "core/Origin.H"
@@ -181,6 +182,22 @@ NRTL::NRTL(const DictPtr& dict, const std::vector<std::string>& names)
                            ni + "-" + nj, r);
         recordPair(std::move(r));
     };
+
+    // ---- Ternary terms (case-carried; absent = plain NRTL) ----
+    if (dict->found("ternaryTerms"))
+    {
+        dgMat_.assign(n_*n_*n_, 0.0);
+        for (const auto& t : dict->lookupDictList("ternaryTerms"))
+        {
+            const std::size_t i = findIndex(names, t->lookupWord("i"));
+            const std::size_t j = findIndex(names, t->lookupWord("j"));
+            const std::size_t k = findIndex(names, t->lookupWord("k"));
+            if (i == j || i == k || j == k)
+                throw std::runtime_error("NRTL ternaryTerms: i, j, k must be"
+                    " three distinct components");
+            dgMat_[(i*n_ + j)*n_ + k] = t->lookupScalar("dg");   // J/mol
+        }
+    }
 
     // ---- Phase 1: inline `pairs (... )` in the thermoPackage dict ----
     if (dict->found("pairs"))
@@ -376,6 +393,8 @@ sVector NRTL::gamma(scalar T, const sVector& x) const
     // ANNOUNCED (thermo/PairAudit.H, PairSpanGuard); no number changes.
     spanGuard_.check(T, x);
 
+    if (!dgMat_.empty()) return gammaTernary(T, x);
+
     // τ and G at this T
     std::vector<scalar> tau(n_*n_, 0.0);
     std::vector<scalar> G  (n_*n_, 1.0);
@@ -428,6 +447,183 @@ sVector NRTL::gamma(scalar T, const sVector& x) const
     sVector gam(n_);
     for (std::size_t i = 0; i < n_; ++i) gam[i] = std::exp(lnGamma[i]);
     return gam;
+}
+
+//  ---- Analytic derivatives of ln gamma (C545) ------------------------------
+//  With  S_j = sum_k G_kj x_k,  T_j = sum_k tau_kj G_kj x_k,  c_j = T_j / S_j:
+//      ln gamma_i = c_i + sum_j x_j G_ij (tau_ij - c_j) / S_j
+//  dc_j/dx_m = G_mj (tau_mj - c_j) / S_j, so, every x_m independent (ln gamma is
+//  degree 0 in x, hence the mole-number form M_im = N d ln gamma_i/d n_m equals D_im;
+//  the row mean sum_m x_m D_im, zero by Euler, is subtracted to make M exact),
+//      D_im = G_im (tau_im - c_m)/S_m + G_mi (tau_mi - c_i)/S_i
+//             - sum_j x_j G_ij G_mj / S_j^2 [ (tau_ij - c_j) + (tau_mj - c_j) ].
+//  Temperature (tau' = -b/T^2, G' = -alpha tau' G, primes are d/dT):
+//      S_j' = sum_k G'_kj x_k,  T_j' = sum_k (tau' G + tau G')_kj x_k,
+//      c_j' = (T_j' - c_j S_j') / S_j
+//      d ln gamma_i/dT = c_i' + sum_j x_j { (G'_ij/S_j - G_ij S_j'/S_j^2)
+//                                           (tau_ij - c_j)
+//                                         + G_ij (tau'_ij - c_j')/S_j }.
+void NRTL::lnGammaDerivatives(scalar T, const sVector& x,
+                              sVector& dlng_dn, sVector& dlng_dT) const
+{
+    if (x.size() != n_)
+        throw std::runtime_error("NRTL::lnGammaDerivatives: x.size() != n_components");
+    //  The ternary term (extended NRTL) makes tau composition dependent; the analytic
+    //  form below is the binary-pair NRTL only, so the ternary set takes the announced
+    //  finite-difference derivatives of the base class.
+    if (!dgMat_.empty())
+    {
+        ActivityModel::lnGammaDerivatives(T, x, dlng_dn, dlng_dT);
+        return;
+    }
+    spanGuard_.check(T, x);
+    const std::size_t n = n_;
+    std::vector<scalar> tau(n*n, 0.0), G(n*n, 1.0), dtau(n*n, 0.0), dG(n*n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (i == j) continue;
+            const scalar t = a(i,j) + b(i,j) / T;
+            tau [i*n+j] = t;
+            G   [i*n+j] = std::exp(-alpha(i,j) * t);
+            dtau[i*n+j] = -b(i,j) / (T * T);
+            dG  [i*n+j] = -alpha(i,j) * dtau[i*n+j] * G[i*n+j];
+        }
+    sVector S(n, 0.0), Tj(n, 0.0), c(n, 0.0), dS(n, 0.0), dT(n, 0.0), dc(n, 0.0);
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            const std::size_t kj = k*n + j;
+            S [j] += G[kj] * x[k];
+            Tj[j] += tau[kj] * G[kj] * x[k];
+            dS[j] += dG[kj] * x[k];
+            dT[j] += (dtau[kj] * G[kj] + tau[kj] * dG[kj]) * x[k];
+        }
+        if (S[j] > 0.0)
+        {
+            c [j] = Tj[j] / S[j];
+            dc[j] = (dT[j] - c[j] * dS[j]) / S[j];
+        }
+    }
+    dlng_dn.assign(n*n, 0.0);
+    dlng_dT.assign(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        for (std::size_t m = 0; m < n; ++m)
+        {
+            scalar d = 0.0;
+            if (S[m] > 0.0) d += G[i*n+m] * (tau[i*n+m] - c[m]) / S[m];
+            if (S[i] > 0.0) d += G[m*n+i] * (tau[m*n+i] - c[i]) / S[i];
+            for (std::size_t j = 0; j < n; ++j)
+            {
+                if (S[j] <= 0.0) continue;
+                d -= x[j] * G[i*n+j] * G[m*n+j] / (S[j] * S[j])
+                   * ((tau[i*n+j] - c[j]) + (tau[m*n+j] - c[j]));
+            }
+            dlng_dn[i*n+m] = d;
+        }
+        {
+            scalar mean = 0.0;
+            for (std::size_t m = 0; m < n; ++m) mean += x[m] * dlng_dn[i*n+m];
+            for (std::size_t m = 0; m < n; ++m) dlng_dn[i*n+m] -= mean;
+        }
+        scalar d = dc[i];
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (S[j] <= 0.0) continue;
+            const std::size_t ij = i*n + j;
+            d += x[j] * ( (dG[ij] / S[j] - G[ij] * dS[j] / (S[j] * S[j]))
+                          * (tau[ij] - c[j])
+                        + G[ij] * (dtau[ij] - dc[j]) / S[j] );
+        }
+        dlng_dT[i] = d;
+    }
+}
+
+//  EXTENDED NRTL (ternary term).  With mole numbers n_m, N = sum n_m,
+//      tau'_ji = tau_ji + (1/RT) sum_m n_m dg_jim / N,   G_ji = exp(-alpha tau'_ji)
+//      n G^E/RT = sum_i n_i A_i,   A_i = S_i / D_i,
+//      S_i = sum_j tau'_ji G_ji n_j,   D_i = sum_k G_ki n_k      (N = 1: x = n)
+//  and ln gamma_l = d(n G^E/RT)/dn_l at N = 1:
+//      ln gamma_l = A_l + sum_i n_i (S_i' D_i - S_i D_i') / D_i^2,
+//      dtau'_ji/dn_l = (dg_jil - sum_m x_m dg_jim) / RT      (N = 1)
+//      S_i' = tau'_li G_li + sum_j n_j G_ji (1 - alpha_ji tau'_ji) dtau'_ji/dn_l
+//      D_i' = G_li - sum_k n_k alpha_ki G_ki dtau'_ki/dn_l.
+//  (dg_jii = 0 and diagonal terms vanish: tau'_ii = 0 with G_ii = 1.)
+sVector NRTL::gammaTernary(scalar T, const sVector& x) const
+{
+    const scalar RT = constant::R * T;
+    const std::size_t n = n_;
+    std::vector<scalar> tau(n*n, 0.0), G(n*n, 1.0), dt(n*n*n, 0.0);
+    for (std::size_t j = 0; j < n; ++j)
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (i == j) continue;
+            scalar mean = 0.0;
+            for (std::size_t m = 0; m < n; ++m) mean += x[m] * dgMat_[(j*n + i)*n + m];
+            tau[j*n + i] = a(j,i) + b(j,i)/T + mean/RT;
+            G  [j*n + i] = std::exp(-alpha(j,i) * tau[j*n + i]);
+            for (std::size_t l = 0; l < n; ++l)
+                dt[(j*n + i)*n + l] = (dgMat_[(j*n + i)*n + l] - mean) / RT;
+        }
+    sVector S(n, 0.0), D(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            S[i] += tau[j*n + i] * G[j*n + i] * x[j];
+            D[i] += G[j*n + i] * x[j];
+        }
+    sVector lg(n, 0.0);
+    for (std::size_t l = 0; l < n; ++l)
+    {
+        scalar v = S[l] / D[l];
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            scalar dS = tau[l*n + i] * G[l*n + i];
+            scalar dD = G[l*n + i];
+            for (std::size_t j = 0; j < n; ++j)
+            {
+                const scalar d = dt[(j*n + i)*n + l];
+                dS += x[j] * G[j*n + i] * (1.0 - alpha(j,i) * tau[j*n + i]) * d;
+                dD -= x[j] * alpha(j,i) * G[j*n + i] * d;
+            }
+            v += x[i] * (dS * D[i] - S[i] * dD) / (D[i] * D[i]);
+        }
+        lg[l] = v;
+    }
+    sVector gam(n);
+    for (std::size_t i = 0; i < n; ++i) gam[i] = std::exp(lg[i]);
+    return gam;
+}
+
+scalar NRTL::nGE_RT(scalar T, const sVector& nm) const
+{
+    const scalar RT = constant::R * T;
+    scalar N = 0.0;
+    for (scalar v : nm) N += v;
+    scalar g = 0.0;
+    for (std::size_t i = 0; i < n_; ++i)
+    {
+        scalar S = 0.0, D = 0.0;
+        for (std::size_t j = 0; j < n_; ++j)
+        {
+            scalar t = 0.0, Gji = 1.0;
+            if (j != i)
+            {
+                scalar mean = 0.0;
+                if (!dgMat_.empty())
+                    for (std::size_t m = 0; m < n_; ++m)
+                        mean += nm[m] / N * dgMat_[(j*n_ + i)*n_ + m];
+                t = a(j,i) + b(j,i)/T + mean/RT;
+                Gji = std::exp(-alpha(j,i) * t);
+            }
+            S += t * Gji * nm[j];
+            D += Gji * nm[j];
+        }
+        g += nm[i] * S / D;
+    }
+    return g;
 }
 
 } // namespace Choupo

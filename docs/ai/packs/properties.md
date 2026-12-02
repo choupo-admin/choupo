@@ -1,6 +1,6 @@
 # Pack: properties -- a component or a binary pair Choupo does not have
 
-budget: 1500 words (~2400 tokens)
+budget: 1700 words (~2700 tokens)
 
 Read this pack when the design needs a component, a binary pair or a vapour
 pressure that the catalogue lacks, or when the student gives you measured
@@ -68,7 +68,8 @@ in the file: the operation declares it.
 binaryParameters { A-B { i A; j B; a_ij 0; b_ij 0; a_ji 0; b_ji 0; alpha 0.30; } } }
 standardState pureLiquid; } vapour { fugacityModel idealGas; } }`), exactly as in
 curate04. Starting values: ZERO (ideal mixing) or a stated placeholder, never a
-guessed "typical" value. (A flash run on a typed guess prints `[unreviewed] pair`:
+guessed "typical" value. For a pair with TWO LIQUIDS still write zero: the
+engine scans for a start that splits and announces it (`START SCAN`), an aid, not a datum. (A flash run on a typed guess prints `[unreviewed] pair`:
 the engine announces every pair no one reviewed.)
 
 `system/propsDict`, skeleton:
@@ -102,7 +103,29 @@ operations
   temperatures over a modest range identify. Freeing four makes the engine say
   `NOT individually identifiable`: read that line to the student.
 * The `acceptance` band is chosen BEFORE running, with its reason; do not tune it
-  after the verdict. Ask the student, or state your rule.
+  after the verdict. Ask the student, or state your rule. Bands: `maxAAD <x> percent;`
+  (bubble points), `maxLLE <mole fraction>;` (tie lines); composite: also `maxLnD`, `maxHE`.
+
+* CHECK THE VAPOUR PRESSURES FIRST: the pair absorbs their error. The run's
+  `vapour-pressure laws` lines name each source (`origin literature` = a record;
+  `predictive` = an estimate, and the VERDICT then prints CAUTION). Fix an estimate
+  (`vaporPressureFit`) before fitting.
+* The fit judges the bubble temperature only, never a vapour y in the data (the verdict
+  says so); compare y against the fitted y-x curve.
+* Compare with the catalogue pair (`pairLookup` gives its values): a second
+  `fitParameters` pinned there scores it on the SAME data: `initial` = the pair's value,
+  `min`/`max` = it +-1e-7 for each `b_ij`, `b_ji`, with the equilibrium block carrying the same
+  values. (diisopropylEther-isopropanol: held-out AAD 0.152 % catalogue, 0.070 % refitted.)
+
+ONE CASE IS A NOTEBOOK: several operations in one `operations ( ... )` over ONE copy of
+the datasets; never one case per fit. A FIT SHOWS ITSELF: after Run, with no `views`
+declared, the app draws the measured points and the fitted curve per dataset (T-x-y and
+y-x for a bubble-T fit, binodal, tie lines and partition D), the residuals and the verdict.
+Open the props case in the app (File, Open Case) to see them; the CLI writes the same
+figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). Show them and ASK
+the student whether the fit is reasonable for its use: that decision is theirs, not
+yours. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
+section 4.
 
 RESULT: the run prints the fitted values and a VERDICT; the fitted pair is written as a
 `proposal` record, at the path named in `proposal` inside the case (`proposal auto;`
@@ -111,8 +134,7 @@ into the project's own `binaryParameters` (the flash then announces
 `[unreviewed] pair`: that is correct, a human has not reviewed it) and keep the
 dataset citation in DESIGN.md. The engine refuses to write under `data/standards/`.
 
-The student opens the fitting case in the app (File, Open Case from .zip) and runs it;
-you cannot run it for them. If you could not run it, say what you expect to see.
+The student opens the case in the app (File, Open Case from .zip) and runs it. If you could not run it, say what you expect to see.
 
 ## 4. What the verdict means (one line each)
 
@@ -137,17 +159,28 @@ you cannot run it for them. If you could not run it, say what you expect to see.
   phase-split scan (`type phaseSplitScan;`, example
   `tutorials/props/thermo/phaseSplit01_freeze_water_ethanol`) or an LLE flash, and
   if the system is partially miscible, ask for LLE data (tie lines) and fit with
-  `kind T_bubble+LLE` (patterns.md section 4; witness
+  `kind T_bubble+LLE` (the fit frees only the keys listed under `parameters ( { path ...; } )`: `alpha` stays at its typed value unless you list `...alpha` too, so say which you freed; patterns.md section 4; witness
   `tutorials/props/curation/curate13_synthetic_lle_butanol_water`).
   When the temperature dependence of an NRTL pair matters (heat duties, H^E), the bubble
   temperatures leave it non-identifiable: add measured heats of mixing with
   `kind T_bubble+HE` (`bin/choupo-thermoml extract-he`; witness `data/curation/pairs/ethanol-water`).
+  Two coexisting liquids measured in an archive article (binodal T, x1, x2; ternary tie lines) are written by
+  `bin/choupo-thermoml extract-lle <article.xml> --into <dir>` (`binaryLLE.binodal`, `ternaryLLE.tieLines`, third
+  mole fraction by difference, DOI and sha256 in `provenance`; the archive is local under `thirdParty/thermoml` (found under `$CHOUPO_HOME` too, or set `CHOUPO_THERMOML_HOME`; `choupo-thermoml sync` fetches it),
+  the browser engine does not carry it: ask the student to run the tool or paste the table).
+  A case that uses a grammar newer than the app declares `minEngine <YYMM>;` in `controlDict`; an older engine
+  refuses with "this case needs engine >= YYMM".
+  When a ternary two-liquid region matters and one pair was fitted to VLE only, refit that pair to
+  measured ternary tie lines with `kind T_bubble+ternaryLLE` (patterns.md; witness
+  `tutorials/props/curation/curate15_synthetic_ternary_lle`).
+  When two or more pairs of a ternary carry evidence together, fit them jointly with `kind composite`
+  (patterns.md; witness `tutorials/props/curation/curate16_synthetic_composite_fit`).
+  Measured example that MISSED its band and was not promoted: `data/curation/pairs/ethanol-water-benzene`
+  (check a fitted ternary for a spurious third liquid; the fit does not).
 
 ## 6. Other fits
 
-`vaporPressureFit` (a pure component's vapour pressure from measured points) and
-`heatCapacityFit` follow the same evidence and verdict grammar; see
-`tutorials/props/curation` and patterns.md section 13.
+`vaporPressureFit` and `heatCapacityFit` follow the same grammar (`tutorials/props/curation`, patterns.md section 13). Kinetic constants, adsorption isotherms, membrane parameters, plant data and what Choupo cannot fit: `optimise-and-fit.md` section 2.
 
 ## 7. The archive, on a computer with the repository
 

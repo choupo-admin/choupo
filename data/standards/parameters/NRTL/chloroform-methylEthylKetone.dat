@@ -19,7 +19,7 @@
   its fitting pipeline (every laboratory fitted to the bubble pressure, outliers beyond
   20 % discarded by name, max |P_model - P|/P over the kept points GRADED
   clean / warning / severe at 5 / 10 / 20 % -- DEV.md 4c C283 amended, C285, C291;
-  THIS fit: clean, 2.0248 %; one liquid across its validity span), and NO
+  THIS fit: clean, 1.9059 %; one liquid across its validity span), and NO
   HUMAN HAS REVIEWED IT.  The engine says so on every run that reads it, and
   voices a warning or a severe grade beside it.
   CAUTION: this record rests on ONE temperature and ONE laboratory.
@@ -46,9 +46,9 @@ parameters
     i           chloroform;
     j           methylEthylKetone;
     a_ij        0.00000000;
-    b_ij        80.88438966;
+    b_ij        124.52871298;
     a_ji        0.00000000;
-    b_ji        -356.52913850;
+    b_ji        -385.58372252;
     alpha       0.30000000;
 }
 
@@ -63,7 +63,7 @@ provenance
     fitGrade      warning;   // DEV.md 4c C285 (C291): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
     fitGradeCap   ( singleTemperature singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxRelativeError_pct 2.0248;
+    fitGradeMaxRelativeError_pct 1.9059;
     promotedBy    "bin/curate/pairs_px.py promote";
     promotedDate  "2026-11-10";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
@@ -87,11 +87,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.00334871;
-    rms_rel       0.01293968;
+    chi2          0.00285541;
+    rms_rel       0.01194866;
     nDataPoints   20;
     identifiable  true;
-    maxAbsCorr    0.99453716;
+    maxAbsCorr    0.99546183;
 
     validity
     {
@@ -122,7 +122,7 @@ curation
     outliersDropped 0;
     pointsKept      20;
     noBubblePoint   0;
-    maxRelError_pct 2.0248;
+    maxRelError_pct 1.9059;
     meanRelError_pct 1.1634;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused

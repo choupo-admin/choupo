@@ -31,6 +31,7 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "solver/NewtonRaphson.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
+#include "unitOperations/flash/SpecifiedFlash.H"
 
 #include "core/Advisory.H"
 
@@ -47,9 +48,9 @@ namespace {
 
 //  The equilibrium split of the discharge state, or nullopt when it is dry
 //  (single phase) or the working fluid is a pure-fluid package.
-std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
-                                         scalar T, scalar P_Pa,
-                                         const sVector& y)
+std::optional<FlashSolution> outletEquilibrium(const ThermoPackage& thermo,
+                                               scalar T, scalar P_Pa,
+                                               const sVector& y)
 {
     std::size_t dom = 0;
     for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom]) dom = i;
@@ -107,9 +108,48 @@ std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
         }
     }
     std::string deferred;     // advisories belong to the converged state
-    return flashState::twoPhaseSplit(T, P_Pa, y, /*pinned=*/false,
+    return flashState::equilibriumAt(T, P_Pa, y, /*pinned=*/false,
                                      /*vfCarried=*/1.0, thermo,
                                      "rotating outlet", "model", &deferred);
+}
+
+//  The two-phase split of the discharge (nullopt: dry, pure fluid, or all
+//  liquid -- the last is refused at the converged state, see
+//  `refuseFullyCondensed`).
+std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
+                                         scalar T, scalar P_Pa,
+                                         const sVector& y)
+{
+    auto fs = outletEquilibrium(thermo, T, P_Pa, y);
+    if (fs && flashState::isSplit(*fs)) return fs;
+    return std::nullopt;
+}
+
+//  True when the flash says the discharge state is entirely liquid (V/F = 0,
+//  no vapour, not a two-liquid or three-phase split).
+bool outletFullyLiquid(const ThermoPackage& thermo, scalar T, scalar P_Pa,
+                       const sVector& y)
+{
+    auto fs = outletEquilibrium(thermo, T, P_Pa, y);
+    return fs && !flashState::isSplit(*fs) && !fs->threePhase
+        && !fs->liquidLiquid && fs->V_over_F <= 1.0e-9;
+}
+
+void refuseFullyCondensed(const char* machine, scalar T, scalar P_Pa,
+                          const char* which)
+{
+    std::ostringstream m;
+    m << "rotating: the " << which << " discharge would be fully condensed ("
+      << "subcooled liquid at " << std::fixed << std::setprecision(2) << T
+      << " K, " << std::setprecision(4) << (P_Pa / 1.0e5) << " bar): a "
+      << machine << " prices a vapour or a vapour-liquid discharge and "
+         "does not model a liquid outlet (it would be published as dry "
+         "vapour at exit 0).  Declare a "
+      << (std::string(machine) == "turbine"
+              ? "smaller shaft work or a higher outlet pressure"
+              : "smaller shaft work or a lower outlet pressure (a machine "
+                "that moves liquid is a pump)");
+    throw std::runtime_error(m.str());
 }
 
 } // namespace
@@ -260,7 +300,68 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
 
     scalar T_isen_warm = std::max(T_isen_guess0, 120.0);
 
+    //  A PURE-FLUID EXPANSION is resolved on the saturation plateau by the one
+    //  door (see DischargeResult): (P_out, S_in) for the isentropic discharge,
+    //  (P_out, H_out) for the real one.  Before, T(S) was Newton-searched on
+    //  the (T, P) surface, which has no state on the plateau: a wet exhaust
+    //  (every condensing steam turbine) drove the search below the IF97 box.
+    bool pureDoor = false;
+    if (expansion)
+    {
+        std::size_t dom = 0;
+        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom]) dom = i;
+        pureDoor = thermo.hasPureFluid(dom)
+                && ThermoPackage::isEffectivelyPure(y, dom);
+    }
+    //  EVERY EXPANSION (pure or mixture) takes its isentropic and real states
+    //  through the same door.  On a mixture, S(T) at fixed P has a kink at the
+    //  dew point (measured: 21 against 0.15 J/(mol K) per K) and the root can
+    //  sit in the sliver of two-phase states just below it, where a Newton on
+    //  T with a central difference straddling the kink 2-cycles to its limit.
+    //  The door never differentiates across it.  A compressor is dry and
+    //  smooth: it keeps the T(S) and T(H) searches.
+    //  A single-component fluid that is not a pure-fluid package keeps its
+    //  (T, P) search: smooth, no two-phase sliver, and the door would price it
+    //  on another surface.
+    bool singleComponent = false;
+    {
+        std::size_t dom1 = 0;
+        for (std::size_t i = 1; i < y.size(); ++i) if (y[i] > y[dom1]) dom1 = i;
+        singleComponent = ThermoPackage::isEffectivelyPure(y, dom1);
+    }
+    const bool mixDoor = expansion && !singleComponent;
+    const bool door    = pureDoor || mixDoor;
+    auto doorState = [&](flashState::SpecPair pair, scalar P_out, scalar target,
+                         scalar seedT)
+    {
+        flashState::FlashSpecification spec;
+        spec.pair   = pair;
+        spec.P      = P_out;
+        spec.target = target;
+        spec.seed   = seedT;
+        if (mixDoor)
+        {
+            //  A mixture's isentropic machine must close S_out = S_in to far
+            //  below the report's digits: the door's own tolerance argument,
+            //  tightened (PH in J/mol, PS in J/(mol K)).
+            spec.controls = flashState::FlashSpecification::defaultControls(pair);
+            spec.controls.tolerance = (pair == flashState::SpecPair::PH)
+                                    ? 1.0e-9 : 1.0e-10;
+            spec.controls.maxIter   = 200;
+            spec.controlsDeclared   = true;
+        }
+        return flashState::specifiedFlash(thermo, y, spec, 0,
+                                          /*wantS=*/true);
+    };
+
     auto outerResidual = [&](scalar P_out) {
+        if (door)
+        {
+            const auto st = doorState(flashState::SpecPair::PS, P_out, s_in,
+                                      T_isen_warm);
+            T_isen_warm = st.T;
+            return st.H - h_out_isen_target;
+        }
         T_isen_warm = solveT_for_S(thermo, s_in, P_out, y, T_isen_warm);
         return outletH(thermo, T_isen_warm, P_out, y) - h_out_isen_target;
     };
@@ -271,7 +372,10 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     };
 
     solver::NROptions oo;
-    oo.tolerance = 1.0;            // J/mol
+    //  The door answers to ~1e-9, so a mixture expansion is matched to 1e-6
+    //  J/mol: an isentropic machine then reports dS_gen ~ 0, not the 0.2 J/mol
+    //  (4e-4 J/(mol K)) the coarse stop could leave.  A pure fluid keeps 1.
+    oo.tolerance = mixDoor ? 1.0e-9 : 1.0;   // J/mol
     oo.maxIter   = 60;
     oo.bracket   = true;
     if (expansion)
@@ -311,6 +415,45 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     if (!r.converged) return res;     // converged stays false
 
     res.P_out      = r.x;
+    if (mixDoor)
+    {
+        //  A mixture: the states come from the door, the published stream is
+        //  re-priced by the caller on (T, P, y) as before.
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        res.T_out_isen = iso.T;
+        res.T_out      = rl.T;
+        if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out, res.P_out, "real");
+        if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+            refuseFullyCondensed("turbine", res.T_out_isen, res.P_out,
+                                 "isentropic");
+        res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
+        res.converged  = true;
+        return res;
+    }
+    if (pureDoor)
+    {
+        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+                                   T_isen_warm);
+        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+                                   h_out_real_target, iso.T);
+        //  A fully liquid discharge is outside the model, refused by name.
+        if (iso.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", iso.T, res.P_out, "isentropic");
+        if (rl.vaporFraction <= 1.0e-9)
+            refuseFullyCondensed("turbine", rl.T, res.P_out, "real");
+        res.T_out_isen    = iso.T;
+        res.T_out         = rl.T;
+        res.vf            = rl.vaporFraction;
+        res.wet           = rl.vaporFraction < 1.0 - 1.0e-12;
+        res.s_out         = rl.S;
+        res.pureFluidState = true;
+        res.converged     = true;
+        return res;
+    }
     //  T_isen_warm holds the root at the LAST pressure the outer Newton
     //  evaluated, which is a finite-difference neighbour of P_out (the
     //  derivative's P +- dP), not P_out itself: published as is it satisfied
@@ -319,6 +462,14 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     res.T_out_isen = T_isen_warm;
     res.T_out      = solveT_for_H(thermo, h_out_real_target, res.P_out, y,
                                   T_isen_warm);
+    //  A fully condensed discharge (real or isentropic) is outside the model:
+    //  refuse it by name rather than price it as dry vapour.
+    if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out, res.P_out, "real");
+    if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
+        refuseFullyCondensed(expansion ? "turbine" : "compressor",
+                             res.T_out_isen, res.P_out, "isentropic");
     res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
     res.converged  = true;
     return res;

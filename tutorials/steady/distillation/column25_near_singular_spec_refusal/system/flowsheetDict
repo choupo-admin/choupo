@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column25_near_singular_spec_refusal
+  ===================================
+
+  column22's split (toluene from n-hexadecane, 100 kmol/h, 50/50, 1 atm,
+  `model simultaneous;`) on 12 stages at reflux 3, with the DISTILLATE RATE
+  DECLARED EQUAL TO THE TOLUENE FED (50 kmol/h).
+
+  Pedagogical point: A SPECIFICATION CAN BE NEAR-SINGULAR, AND THE RUN NAMES
+  IT.  With D = F(toluene) and a relative volatility near 270 both products
+  are nearly pure; the key recoveries sit on the boundary of the feasible set
+  and the position of the composition front is fixed only by trace
+  impurities, so the Newton has no direction to follow.  The run stops, exit
+  non-zero, and the failure diagnosis (Theory Guide `sec:column-near-singular`)
+  says which specification pair does it, why, and what to declare instead:
+  a distillate rate a few percent away from the key feed (it
+  converges), or a purity or recovery specification.  `.expect-refusal`
+  pins the printed text.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column25;
+        type        distillationColumn;
+        model       simultaneous;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        12;
+            feedStage      6;
+            refluxRatio    3.0;
+            distillateRate 50.0 kmol/h;
+            // feedQuality deleted (C169): the CMO q is the stream's, from its
+            // enthalpy -- a declared 1.0 contradicted this subcooled feed.
+            P              1.01325 bar;
+        }
+    }
+);

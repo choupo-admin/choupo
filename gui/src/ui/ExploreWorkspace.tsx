@@ -56,9 +56,11 @@ License
   home, no drift).
 \*---------------------------------------------------------------------------*/
 
+import type { ReactNode } from "react";
 import { Children, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { openAppTab, toolsTabSearch } from "./openInTab.js";
 import {
-  ActionIcon, Alert, Badge, Box, Button, Chip, Code, Collapse, CopyButton, Group, Loader, NumberInput,
+  ActionIcon, Alert, Anchor, Badge, Box, Button, Chip, Code, Collapse, CopyButton, Group, Loader, NumberInput,
   Popover, SegmentedControl, Select, Stack, Switch, Text, Tooltip,
 } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
@@ -661,6 +663,37 @@ export function ExploreWorkspace() {
       return "+ a dissolved salt (e.g. NaCl) → RO-scaling audit";
     return null;
   }, [selected, catalogue, currentViews]);
+
+  //  THE PSYCHROMETRIC CHART IS ONE CLICK AWAY for a gas + water set (walk-through
+  //  2026-12-01: the Explorer said "no vapour pressure in the record ... nitrogen"
+  //  and never mentioned that the chart lives in EduTools).  The chart, the state
+  //  point and its dew point / wet bulb / enthalpy are the ENGINE's
+  //  (psychrometricChart op); this only opens that tool on the student's pair,
+  //  in a NEW tab, and says so.
+  //  THE RECORD PANEL DOES NOT FOLLOW A STUDENT INTO THE PLOT (walk-through
+  //  2026-12-01: after "Plot 1 compound" the last record stayed open at 460 px
+  //  and clipped the toolbar).  Entering the surfaces closes it; a double click
+  //  there still opens one on purpose.
+  useEffect(() => { if (view === "surfaces") setInspecting(null); }, [view]);
+  const psychroPair = useMemo<{ carrier: string; condensable: string } | null>(() => {
+    const gas = selected.find((c) => metaByName(c, catalogue)?.isPermanentGas);
+    const vap = selected.find((c) => c === "water")
+      ?? selected.find((c) => { const m = metaByName(c, catalogue); return !!m && m.vleAble && !m.isPermanentGas; });
+    return gas && vap && selected.length === 2 ? { carrier: gas, condensable: vap } : null;
+  }, [selected, catalogue]);
+  const railLine = useMemo<ReactNode>(() => (
+    <>
+      {unlockLine}
+      {psychroPair && (
+        <Box mt={unlockLine ? 4 : 0}>
+          <Anchor component="button" type="button" size="xs" data-testid="open-psychro"
+            onClick={() => openAppTab(`${toolsTabSearch("psychro")}&carrier=${encodeURIComponent(psychroPair.carrier)}&condensable=${encodeURIComponent(psychroPair.condensable)}`)}>
+            Psychrometric chart for {psychroPair.carrier} + {psychroPair.condensable} (dew point, wet bulb, enthalpy) — opens a new tab {"\u2197"}
+          </Anchor>
+        </Box>
+      )}
+    </>
+  ), [unlockLine, psychroPair]);
 
   const spec = useMemo<ExploreSpec>(() => {
     const composition: { [c: string]: number } = {};
@@ -1455,7 +1488,7 @@ export function ExploreWorkspace() {
         ) : (
           <>
             <LeftRail selected={selected} onAdd={addAndRead} onRemove={removeComp} caseComponents={caseList}
-              onEstimate={openEstimate} onInspect={openInspector} rail={catRail} title="CATALOGUE" setFirst={false} />
+              onEstimate={openEstimate} onInspect={openInspector} rail={catRail} title="CATALOGUE" setFirst={false} unlockLine={railLine} />
             <PanelResizeHandle panel={catRail} />
             {catRail.collapsed && <PanelReopenStrip panel={catRail} scent={`CATALOGUE · ${selected.length}`} />}
           </>
@@ -1479,7 +1512,7 @@ export function ExploreWorkspace() {
               <Tooltip label="Measured data for this pair against every candidate model" withArrow>
                 <Button size="compact-sm" variant="subtle" color="accent"
                   onClick={() => { setPlotType("evidence"); setView("surfaces"); }}>
-                  Evidence for this pair
+                  Compare with measured data
                 </Button>
               </Tooltip>
             )}
@@ -1531,7 +1564,7 @@ export function ExploreWorkspace() {
   if (selected.length === 0) {
     return (
       <Box ref={host.ref} style={{ position: "absolute", inset: 0, display: "flex", minHeight: 0 }}>
-        <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={unlockLine} />
+        <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={railLine} />
         <PanelResizeHandle panel={rail} />
         {rail.collapsed && <PanelReopenStrip panel={rail} scent={`SET · ${selected.length}`} />}
         <EstimateForm opened={estimateOpen} onClose={() => setEstimateOpen(false)} prefillName={estimatePrefill} />
@@ -1571,7 +1604,7 @@ export function ExploreWorkspace() {
 
   return (
     <Box ref={host.ref} style={{ position: "absolute", inset: 0, display: "flex", minHeight: 0 }}>
-      <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={unlockLine} />
+      <LeftRail selected={selected} onAdd={addComp} onRemove={removeComp} vleContext={isVle || isTernary} caseComponents={caseList} onEstimate={openEstimate} onInspect={openInspector} rail={rail} unlockLine={railLine} />
       <PanelResizeHandle panel={rail} />
       {rail.collapsed && <PanelReopenStrip panel={rail} scent={`SET · ${selected.length}`} />}
       <EstimateForm opened={estimateOpen} onClose={() => setEstimateOpen(false)} prefillName={estimatePrefill} />
@@ -1646,6 +1679,15 @@ export function ExploreWorkspace() {
               would force a second row -- fold it into a popover -- is applied
               to the whole lineup at once.  The desk renders them inline,
               unchanged.  (Not re-indented, to keep this change readable.) */}
+          {/* THE WAY TO THE MEASURED POINTS, FROM THE EQUILIBRIUM VIEWS (walk-through
+              2026-12-01: T-x-y drew the model only and nothing said the data
+              were one lens away).  Same lens as the strip's "measured data". */}
+          {currentViews.has("evidence") && (plotType === "txy" || plotType === "pxy" || plotType === "yx" || plotType === "gamma") && (
+            <Button size="compact-sm" variant="light" color="accent" data-testid="to-measured"
+              onClick={() => setPlotType("evidence")}>
+              Compare with measured data
+            </Button>
+          )}
           <ToolbarFold fold={narrow}>
           {plotType === "scan" && (
             <>
@@ -2549,7 +2591,7 @@ function LeftRail({
   onEstimate: (name: string) => void;
   onInspect: (name: string) => void;
   rail: PanelHandle;
-  unlockLine?: string | null;
+  unlockLine?: ReactNode;
   /** The rail's heading: `SET` on the surfaces (its subject is the set being
    *  plotted), `CATALOGUE` on the catalogue view (its subject is the tree). */
   title?: string;
@@ -2648,7 +2690,7 @@ function InspectorPanel({ record, name, onClose, wide = false }: {
     <Box style={wide
       ? { flex: 1, minHeight: 0, minWidth: 0, padding: 16, overflow: "auto" }
       : {
-      width: 460, flexShrink: 0, height: "100%", padding: 12, overflow: "hidden",
+      width: "min(460px, 34%)", flexShrink: 0, height: "100%", padding: 12, overflow: "hidden",
       borderLeft: "1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))",
       order: 3,
     }}>
