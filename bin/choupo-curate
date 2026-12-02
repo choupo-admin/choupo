@@ -718,7 +718,7 @@ def props_text(pl, case_name, stem, unifac):
             f"{len(fit['isobars'])} isobars {min(fit['isobars']):g}-{max(fit['isobars']):g} kPa")
     hdr = f"""/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|      \\\\|//   H eat-transfer |  Version:  Choupo-2612                        |
 |     \\\\\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\\\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \\|/    P roperties    |  Tutorial case file -- part of Choupo         |
@@ -1678,7 +1678,7 @@ def vp_props_text(pl, case_name, earlier=None, window=None):
 """ for st in pl["studies"])
     return f"""/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|      \\\\|//   H eat-transfer |  Version:  Choupo-2612                        |
 |     \\\\\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\\\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \\|/    P roperties    |  Tutorial case file -- part of Choupo         |

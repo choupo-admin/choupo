@@ -872,7 +872,7 @@ https://www.choupo.org/app/
         <article class="resource"><h3>Where Choupo fits</h3><p>What it is for, what it is not, and when a breadth-first simulator is the better tool.</p><a class="text-link" href="/compare/">Read the comparison</a></article>
         <article class="resource"><h3>Source and issue tracker</h3><p>Inspect every implementation or report a reproducible problem.</p><a class="text-link" href="https://github.com/choupo-admin/choupo" target="_blank" rel="noopener">Open GitHub</a></article>
       </div>
-      <p class="release-line">Current stable release <strong><span data-inv="release">Choupo-2608</span></strong>, released <span data-inv="releasedAt">2026-09-02</span>, GPL-3.0-or-later: <a class="text-link" href="/releases/">releases, development line and release notes</a>. The guides above track the development line; documentation matching the stable release is the tag's own: <a class="text-link" href="https://github.com/choupo-admin/choupo/tree/v2608/docs" target="_blank" rel="noopener">docs at v2608</a>.</p>
+      <p class="release-line">Current stable release <strong><span data-inv="release">Choupo-2612</span></strong>, released <span data-inv="releasedAt">2026-12-02</span>, GPL-3.0-or-later: <a class="text-link" href="/releases/">releases, development line and release notes</a>. The guides above track the development line; documentation matching the stable release is the tag's own: <a class="text-link" href="https://github.com/choupo-admin/choupo/tree/v2612/docs" target="_blank" rel="noopener">docs at v2608</a>.</p>
       <!--  THE SIZE LINE (DEV.md 4c C46; moved here from the hero by C537).
             Every number is COUNTED when the site is built
             (bin/curate/line_count.py, injected by bin/buildSite); nothing here
@@ -883,8 +883,8 @@ https://www.choupo.org/app/
       <h3 class="cite-head" id="cite">Cite Choupo: make the exact software part of the record.</h3>
       <div class="citation">
         <div>
-          <p><code id="citationText"><span data-inv="citationRendered">Geraldes, V. (2026). Choupo — Open-source Chemical Process Simulator (version 2608) [Computer software]. https://www.choupo.org/</span></code></p>
-          <div class="citation-links"><a class="text-link" href="https://github.com/choupo-admin/choupo/blob/v2608/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a><a class="text-link" href="https://github.com/choupo-admin/choupo/releases" target="_blank" rel="noopener">Versioned releases</a></div>
+          <p><code id="citationText"><span data-inv="citationRendered">Geraldes, V. (2026). Choupo — Open-source Chemical Process Simulator (version 2612) [Computer software]. https://www.choupo.org/</span></code></p>
+          <div class="citation-links"><a class="text-link" href="https://github.com/choupo-admin/choupo/blob/v2612/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a><a class="text-link" href="https://github.com/choupo-admin/choupo/releases" target="_blank" rel="noopener">Versioned releases</a></div>
         </div>
         <button class="button light" id="copyCitation" type="button">Copy citation</button>
       </div>
@@ -907,7 +907,7 @@ https://www.choupo.org/app/
 
 <footer>
   <div class="wrap footer-grid">
-    <div><span data-inv="release">Choupo-2608</span> · GPL-3.0-or-later · <a href="https://github.com/choupo-admin/choupo" target="_blank" rel="noopener">Corresponding source</a> · <a href="https://github.com/choupo-admin/choupo/blob/main/LICENSE" target="_blank" rel="noopener">Licence and no warranty</a></div>
+    <div><span data-inv="release">Choupo-2612</span> · GPL-3.0-or-later · <a href="https://github.com/choupo-admin/choupo" target="_blank" rel="noopener">Corresponding source</a> · <a href="https://github.com/choupo-admin/choupo/blob/main/LICENSE" target="_blank" rel="noopener">Licence and no warranty</a></div>
     <div>CHOUPO&reg; is a registered trademark of TalentGround Lda. (INPI PT 769805 MNA, classes 9 and 42).</div>
     <div>This site is operated by TalentGround Lda. Choupo is an educational tool, provided without warranty of any kind (GPL-3.0-or-later, sections 15 and 16): verify any result independently before relying on it for design, safety or commercial decisions.</div>
     <div>Privacy: a case you open or run is computed in your browser and never leaves your machine. This site sets no cookies and runs no visitor analytics; it is served by GitHub Pages, whose servers log requests as any web host does.</div>
@@ -918,7 +918,7 @@ https://www.choupo.org/app/
   // Fill every [data-inv] element from the generated release inventory -- the
   // SINGLE SOURCE OF TRUTH.  No release number is hand-written in this page.
   (function () {
-    fetch("/releases/v2608.json", { cache: "no-cache" })
+    fetch("/releases/v2612.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (inv) {
         if (!inv) return;

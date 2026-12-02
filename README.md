@@ -7,9 +7,9 @@
 directories, modular thermo, file-based component database, browser GUI
 (WASM).
 
-> **Choupo-dev** — five binaries, one per problem class (the maintained
-> release, Choupo-2608, shipped four; `choupoSemiContinuous` arrived
-> 2026-09-20).
+> **Choupo-dev** — five binaries, one per problem class; the maintained
+> release is Choupo-2612 (Choupo-2608, the first public version, is
+> historical).
 > `main` is the development line, `Choupo-dev`; a release is an immutable tag
 > `vYYMM` (public name `Choupo-YYMM`).  Cite the
 > exact version you used — see [`CITATION.cff`](CITATION.cff) and the

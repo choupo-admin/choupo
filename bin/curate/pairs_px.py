@@ -430,7 +430,7 @@ def props_text(pl, case_name, stem, discards=None, outlier_txt=None):
     outl = outlier_txt or "not yet run."
     hdr = f"""/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|      \\\\|//   H eat-transfer |  Version:  Choupo-2612                        |
 |     \\\\\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\\\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \\|/    P roperties    |  Tutorial case file -- part of Choupo         |

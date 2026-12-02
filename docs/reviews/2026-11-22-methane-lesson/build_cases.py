@@ -31,7 +31,7 @@ R = 8314.462618  # J/(kmol K)
 
 HEADER = """/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
-|      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|      \\\\|//   H eat-transfer |  Version:  Choupo-2612                        |
 |     \\\\\\|///  O perations    |  Website:  https://choupo.org                 |
 |      \\\\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
 |       \\|/    P roperties    |  Tutorial case file -- part of Choupo         |
