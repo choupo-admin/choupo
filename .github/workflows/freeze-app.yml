@@ -156,7 +156,8 @@ jobs:
           cat_rel=$(sed -n 's/.*release[[:space:]]\+\(Choupo-[0-9A-Za-z.-]*\);.*/\1/p' \
                     data/standards/CATALOGUE.dat | head -1)
           echo "engine must state: $want; catalogue declares: ${cat_rel:-<none>}"
-          found=$(grep -oaE 'Choupo-[0-9A-Za-z.]+' "$d/wasm/choupoSolve.wasm" | sort -u)
+          found=$(grep -oaE 'Choupo-([0-9]{4}|dev)([^0-9A-Za-z]|$)' "$d/wasm/choupoSolve.wasm" | grep -oaE 'Choupo-([0-9]{4}|dev)' | sort -u)
+          #  only RELEASE names (Choupo-YYMM, Choupo-dev): 'Choupo-IP' is the interior-point method's name, not a release (2026-12-02 freeze of v2612 refused on it)
           if ! printf '%s\n' "$found" | grep -qx "$want"; then
             echo "REFUSED: the WASM does not carry '$want' -- this is not the"
             echo "engine of $TAG.  It carries:"; printf '  %s\n' $found
