@@ -1235,6 +1235,12 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None):
     the order of `gates`, whatever the finishing order.  N = `jobs`, else
     CHOUPO_GATE_JOBS, else 4; N = 1 is the plain serial loop."""
     claim_mod = curate_module(wt, "gate_claim")
+    #  Some gates evaluate the GUI's TypeScript (check_method_tools exits 2,
+    #  CANNOT RUN, without gui/node_modules).  A fresh worktree has none unless
+    #  gui/ moved, so install it before any gate runs (2026-12-02: a site-only
+    #  branch failed on exactly this).
+    if gates and not (wt / "gui" / "node_modules").is_dir():
+        npm_ci(wt, logdir)
     ds = None
     if (wt / "bin" / "curate" / "destructive_session.py").is_file():
         ds = curate_module(wt, "destructive_session")
