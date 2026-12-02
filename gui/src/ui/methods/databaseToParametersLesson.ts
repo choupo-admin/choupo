@@ -151,7 +151,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "names repeat, and two substances can share a formula.  The pipeline "
       + "joins each compound to a catalogue component through an InChIKey "
       + "bridge, and refuses a pair it cannot join.",
-    note: "bin/choupo-thermoml:1046 (no CAS in the archive); bin/curate/pairs_c283.py:436 "
+    note: "bin/choupo-thermoml:1057 (no CAS in the archive); bin/curate/pairs_c283.py:436 "
       + "(the refusal).  On this page you make the join yourself.",
   },
   {
@@ -162,7 +162,7 @@ export const DP_STEPS: readonly LessonStep[] = [
       + "uncertainty on every point and at least five interior points.  The "
       + "pure endpoints are set aside.  A vapour composition with no liquid "
       + "one, a varying temperature or a repeated row is refused.",
-    note: "The refusals: bin/choupo-thermoml:1803, :1870, :642.  The rules: "
+    note: "The refusals: bin/choupo-thermoml:1814, :1881, :653.  The rules: "
       + "bin/curate/pairs_c283.py:469.",
   },
   {
