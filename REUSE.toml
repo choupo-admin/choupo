@@ -27,6 +27,7 @@ SPDX-License-Identifier = "OFL-1.1"
 # machine-readable examples are licensed under GNU GPL-3.0-or-later".
 [[annotations]]
 path = [
+  "site/column14-run.png",
   "gui/package.json",
   "gui/tsconfig.json",
   "gui/schemas/**",
