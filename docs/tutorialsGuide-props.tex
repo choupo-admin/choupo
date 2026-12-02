@@ -4081,11 +4081,9 @@ THE TEXTBOOK CHART: dry AIR as the carrier, not a stand-in. Twin of psychro01\_n
 
 What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and Lewis = 0.851, the handbook air/water value the Le\textasciicircum{}(2/3) wet-bulb family exists to teach.
 
-It also declares a state point, \code{state \{ T 30; RH 50; \}}: the engine returns the dew point (18.4 C, the printed-table value), the wet bulb (21.7 C), the humidity ratio and the enthalpy, pinned in the golden so the Explorer's readout cannot drift.
-
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{airWater}{Lewis\_last}{0.850543}
+\goldrow{diag}{airWater}{Lewis\_last}{0.850543035475}
 \goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.014672507579}
 \goldrow{diag}{airWater}{Y\_sat\_first}{0.00377519384732}
 \goldrow{diag}{airWater}{Y\_sat\_last}{0.152481323977}
@@ -4093,6 +4091,13 @@ It also declares a state point, \code{state \{ T 30; RH 50; \}}: the engine retu
 \goldrow{diag}{airWater}{nRhCurves}{4}
 \goldrow{diag}{airWater}{nSaturationPoints}{61}
 \goldrow{diag}{airWater}{nTrueWetBulbCurves}{3}
+\goldrow{diag}{airWater}{state\_RH\_pct}{50}
+\goldrow{diag}{airWater}{state\_T\_C}{30}
+\goldrow{diag}{airWater}{state\_Y}{0.0133156193521}
+\goldrow{diag}{airWater}{state\_adiabaticSat\_C}{21.9774369961}
+\goldrow{diag}{airWater}{state\_dewPoint\_C}{18.4474699364}
+\goldrow{diag}{airWater}{state\_enthalpy\_kJperKgDry}{64.6274932191}
+\goldmore{1}
 \end{tutgolden}
 
 \clearpage

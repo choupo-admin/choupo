@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2024,
+  "cases": 2025,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 40
@@ -23296,6 +23296,20 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/compare/minReflux04_acetone_water_unifac": {
+   "application": "choupoProps",
+   "ops": [
+    "minimumReflux"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/compare/n2ch4_kij_fit_stryjek1974_149K": {
    "application": "choupoProps",
    "ops": [
@@ -33780,6 +33794,7 @@
     "tutorials/props/compare/lle01_acetic_mibk_perry",
     "tutorials/props/compare/minReflux01_benzene_toluene",
     "tutorials/props/compare/minReflux03_benzene_toluene_xylene",
+    "tutorials/props/compare/minReflux04_acetone_water_unifac",
     "tutorials/props/compare/n2ch4_kij_fit_stryjek1974_149K",
     "tutorials/props/compare/olefins01_propane_propene_laurance1972",
     "tutorials/props/compare/olefins02_ethane_ethylene_fredenslund1976",
@@ -36302,6 +36317,7 @@
     "tutorials/props/compare/acetone01_ipa_water_azeotrope",
     "tutorials/props/compare/acetone04_acetone_water_vle",
     "tutorials/props/compare/lle01_acetic_mibk_perry",
+    "tutorials/props/compare/minReflux04_acetone_water_unifac",
     "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure",
     "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity",
     "tutorials/props/molecular/envelope04_water_benzene_two_liquids",
@@ -39207,7 +39223,8 @@
    ],
    "minimumReflux": [
     "tutorials/props/compare/minReflux01_benzene_toluene",
-    "tutorials/props/compare/minReflux03_benzene_toluene_xylene"
+    "tutorials/props/compare/minReflux03_benzene_toluene_xylene",
+    "tutorials/props/compare/minReflux04_acetone_water_unifac"
    ],
    "mixingRules": [
     "tutorials/props/molecular/mixrules01_natural_gas"

@@ -14906,7 +14906,8 @@
    "src/unitOperations/flash/IsothermalFlash.H",
    "src/unitOperations/flash/PureSaturationPlateau.H",
    "src/unitOperations/flash/StreamEquilibrium.H",
-   "src/unitOperations/saturation/BubblePoint.H"
+   "src/unitOperations/saturation/BubblePoint.H",
+   "src/unitOperations/saturation/DewPoint.H"
   ],
   "src/unitOperations/distillation/TrayEfficiency.cpp": [
    "src/core/Constants.H",
@@ -15499,6 +15500,8 @@
    "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/equationOfState/EquationOfState.H",
    "src/thermo/heatCapacity/HeatCapacityModel.H",
+   "src/thermo/henrysLaw/HenrysLaw.H",
+   "src/thermo/henrysLaw/HenrysLawRegistry.H",
    "src/thermo/liquidProperty/ExperimentsFile.H",
    "src/thermo/pureFluid/PureFluidModel.H",
    "src/thermo/reaction/KineticsLibrary.H",
@@ -30158,6 +30161,7 @@
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/henrysLaw/HenrysLaw.cpp",
    "src/thermo/henrysLaw/HenrysLawRegistry.cpp",
+   "src/unitOperations/flowsheet/Flowsheet.cpp",
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/KremserAcceptance.cpp",
    "src/unitOperations/separation/Stripper.cpp"
@@ -30169,6 +30173,7 @@
    "src/thermo/ResolvedView.cpp",
    "src/thermo/ThermoPackage.cpp",
    "src/thermo/henrysLaw/HenrysLawRegistry.cpp",
+   "src/unitOperations/flowsheet/Flowsheet.cpp",
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/KremserAcceptance.cpp",
    "src/unitOperations/separation/Stripper.cpp"
@@ -32827,6 +32832,7 @@
    "src/unitOperations/UnitOperation.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/distillation/MinimumReflux.cpp",
+   "src/unitOperations/distillation/ShortcutColumn.cpp",
    "src/unitOperations/heatTransfer/PhaseChanger.cpp",
    "src/unitOperations/saturation/DewPoint.cpp"
   ],
