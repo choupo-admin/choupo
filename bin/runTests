@@ -9841,7 +9841,7 @@ check_case_replay() {
 #                                          run PASSED is stored under the key taken
 #                                          before the walk.
 #  Any other case is checked by check_case_body.
-check_case() {
+check_case_inner() {
     local _d="$1" _k="${CASE_KEY[$1]:-}" _l
     if [ -n "${CASE_REUSE[$_d]:-}" ]; then
         while IFS= read -r _l; do
@@ -9864,15 +9864,25 @@ check_case() {
         && printf "[reuse] REFIT %s: %s\n" "${_d#"$ROOT"/}" "${CASE_WHY[$_d]}"
     local _p0=$pass _f0=$fail _kb0=$known_broken _ef0=$expected_fail
     PASSED_LABELS=()
-    #  A run rewrites the case's tracked curation dossier; its printed digits
-    #  (a fit's last rounded digit, a held-out AAD at five figures) flip inside
-    #  the fit's own uncertainty from one platform or run to the next (rule 4g:
-    #  that is noise, not a result), and a sweep left the tree dirty
-    #  (diNButylEther-*, curate14, 2026-12-01).  The dossier is not a golden:
-    #  the suite keeps the committed text and puts it back after the walk.
-    #  A dossier already edited (uncommitted) is left alone.
-    #  CHOUPO_KEEP_DOSSIERS=1 keeps what the run wrote.
-    local _snap="" _f
+    check_case_body "$_d"
+    if [ -n "$_k" ] && [ "$fail" -eq "$_f0" ] && [ "$known_broken" -eq "$_kb0" ] \
+       && [ "$expected_fail" -eq "$_ef0" ] && [ "$pass" -gt "$_p0" ] \
+       && [ "${#PASSED_LABELS[@]}" -eq $((pass - _p0)) ]; then
+        store_case_verdict "$_d" "$_k"
+    fi
+}
+
+#  check_case <case_dir> -- every way of checking a case (reuse, REPLAY, REFIT,
+#  live) runs inside ONE dossier guard: a run rewrites the case's tracked
+#  curation dossier, whose printed digits flip inside the fit's own
+#  uncertainty (rule 4g: noise, not a result), and the suite left the tree
+#  dirty (diNButylEther-*, R32-*, 2026-12-01: the REPLAY path returned before
+#  the restore that only the REFIT path had).  The dossier is not a golden:
+#  the suite keeps the committed text and puts it back.  A dossier already
+#  edited (uncommitted) is left alone.  CHOUPO_KEEP_DOSSIERS=1 keeps what the
+#  run wrote.
+check_case() {
+    local _d="$1" _snap="" _f
     if [ -z "${CHOUPO_KEEP_DOSSIERS:-}" ] && [ -d "$_d/curation" ]; then
         _snap=$(mktemp -d)
         while IFS= read -r _f; do
@@ -9881,17 +9891,13 @@ check_case() {
                 && (cd "$ROOT" && cp --parents -p "$_f" "$_snap/")
         done < <(git -C "$ROOT" ls-files -- "${_d#"$ROOT"/}/curation" 2>/dev/null | grep '\.dossier$')
     fi
-    check_case_body "$_d"
+    check_case_inner "$_d"
     if [ -n "$_snap" ]; then
         cp -a "$_snap/." "$ROOT/" 2>/dev/null
         rm -rf "$_snap"
     fi
-    if [ -n "$_k" ] && [ "$fail" -eq "$_f0" ] && [ "$known_broken" -eq "$_kb0" ] \
-       && [ "$expected_fail" -eq "$_ef0" ] && [ "$pass" -gt "$_p0" ] \
-       && [ "${#PASSED_LABELS[@]}" -eq $((pass - _p0)) ]; then
-        store_case_verdict "$_d" "$_k"
-    fi
 }
+
 
 #  The curation fits' plan (C394): one python call keys every case before the
 #  walk, so neither the walk nor the pool computes a hash.
