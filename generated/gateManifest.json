@@ -323,8 +323,8 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 310 external references (no values shipped), 458 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (9112 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
-      "seconds": 4.6
+      "claim": "cosmo-scrub: OK -- 310 external references (no values shipped), 458 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (9071 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "seconds": 0.5
     },
     "check_cost_provenance": {
       "exit": 0,
@@ -743,8 +743,8 @@
     },
     "check_future_dates": {
       "exit": 0,
-      "claim": "check_future_dates: OK -- 64712 files, no date after 2026-12-02 outside the 11 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
-      "seconds": 1.1
+      "claim": "check_future_dates: OK -- 64713 files, no date after 2026-12-02 outside the 11 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
+      "seconds": 0.9
     },
     "check_gas_only": {
       "exit": 0,
@@ -798,8 +798,8 @@
     },
     "check_glossary_bans": {
       "exit": 0,
-      "claim": "check_glossary_bans: OK -- 59201 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 64160 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
-      "seconds": 20.6
+      "claim": "check_glossary_bans: OK -- 59201 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 64161 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
+      "seconds": 16.5
     },
     "check_gmp_layout": {
       "exit": 0,
@@ -1513,8 +1513,8 @@
     },
     "check_release_identity": {
       "exit": 0,
-      "claim": "check_release_identity: OK -- v2608.json each records the commit its tag resolves to, survives a fresh recount from a worktree of that tag, and carries a citation equal to a fresh render of the tag's own CITATION.cff through the generator's parser (imported, not copied).  Every data-inv fallback literal in 3 site source pages equals its artefact value, and no bare hand count sits beside 'runnable tutorials' in prose.  Every 1 published artefact(s) naming a release name the newest one.  Every frozen-app link is declared in site/frozenApps.txt (1 declared), so a link to an archive that was never uploaded is refused by name.  The reference and Teach cards carry no bare figure (every one is a data-ref hook).  NOT CHECKED, said plainly: the PRODUCTION HOST (this gate reads repo sources; choupo.org may differ) -- and that is exactly what the declaration cannot prove either: it records that somebody SAYS the copy was uploaded, not that it is being served.",
-      "seconds": 2.1
+      "claim": "check_release_identity: OK -- v2608.json, v2612.json each records the commit its tag resolves to, survives a fresh recount from a worktree of that tag, and carries a citation equal to a fresh render of the tag's own CITATION.cff through the generator's parser (imported, not copied).  Every data-inv fallback literal in 3 site source pages equals its artefact value, and no bare hand count sits beside 'runnable tutorials' in prose.  Every 1 published artefact(s) naming a release name the newest one.  Every frozen-app link is declared in site/frozenApps.txt (1 declared), so a link to an archive that was never uploaded is refused by name.  The reference and Teach cards carry no bare figure (every one is a data-ref hook).  NOT CHECKED, said plainly: the PRODUCTION HOST (this gate reads repo sources; choupo.org may differ) -- and that is exactly what the declaration cannot prove either: it records that somebody SAYS the copy was uploaded, not that it is being served.",
+      "seconds": 6.0
     },
     "check_relief_valve": {
       "exit": 0,
