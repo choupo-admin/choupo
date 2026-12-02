@@ -22,7 +22,7 @@
   `Flowsheet::validateSequentialPlan`
   (src/unitOperations/flowsheet/Flowsheet.cpp:5341) validates that order
   against the declared tears after 0/ is seeded and before any unit is solved
-  (called at src/unitOperations/flowsheet/Flowsheet.cpp:2842).  It DETECTS every material
+  (called at src/unitOperations/flowsheet/Flowsheet.cpp:2843).  It DETECTS every material
   cycle, names the chain it found, and refuses SEVEN ways by name — MISSING
   TEAR, INVALID ORDER, FORWARD TEAR, OFF-CYCLE TEAR, INLET TEAR, UNKNOWN TEAR,
   UNCONSUMED TEAR (src/unitOperations/flowsheet/Flowsheet.cpp:5432-5549) — and
@@ -274,8 +274,8 @@ export interface PlanVerdict {
   valid: boolean;
   /** Tear VARIABLES this plan costs, per solver.  Wegstein packs
    *  (F, z_1..z_Nc, T, P) per torn stream
-   *  (src/unitOperations/flowsheet/Flowsheet.cpp:1995-2028) and Newton packs
-   *  (F_1..F_Nc, T, P) (src/unitOperations/flowsheet/Flowsheet.cpp:4003-4012):
+   *  (src/unitOperations/flowsheet/Flowsheet.cpp:1996-2029) and Newton packs
+   *  (F_1..F_Nc, T, P) (src/unitOperations/flowsheet/Flowsheet.cpp:4004-4013):
    *  the pressure has been a tear variable since DEV.md 4c C186 (5). */
   variablesWegstein: number;
   variablesNewton: number;

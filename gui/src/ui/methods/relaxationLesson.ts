@@ -251,11 +251,11 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "fall enough (Armijo's rule), so the damping adapts to each "
       + "iterate. Choupo's Newton uses it "
       + "(src/solver/NewtonND.cpp:619, enabled for the tear loop at "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:4145). What a user "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:4156). What a user "
       + "may legitimately tune is a step cap: no unknown moves more than a "
       + "stated amount in one step, which limits damage without slowing "
       + "the good steps -- `recycleMaxStep` for the tear "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:4147-4165).",
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:4158-4176).",
     derivation: [
       { step: "Newton's step for the tear residual r(x) = G(x) - x, whose "
           + "slope is a - 1 on the toy.",
@@ -339,7 +339,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "slope. Choupo's tear Newton builds its Jacobian that way, with "
       + "h of order the square root of machine precision times the "
       + "unknown's scale (NewtonND.cpp:163, called at NewtonND.cpp:675, "
-      + "for the tear at Flowsheet.cpp:4235). An inner solve left loose "
+      + "for the tear at Flowsheet.cpp:4246). An inner solve left loose "
       + "is therefore safe on a step that only advances but spoils a step "
       + "that measures the Jacobian: the inner tolerance must be well "
       + "below h there. Wegstein and direct substitution form no "
@@ -423,7 +423,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "takes an optional `recycleMaxStep`. A declared value is "
       + "announced in the run log (a non-default Wegstein clamp too); a value outside its range, a "
       + "clamp with `recycleWegsteinQmin` above `recycleWegsteinQmax` "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3737-3748), or a "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3738-3749), or a "
       + "relaxation factor beside a solver that has none, is refused by "
       + "name (src/unitOperations/flowsheet/Flowsheet.cpp:3578-3596). The "
       + "fourth figure runs the real process03_recycle case under "
@@ -431,7 +431,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "own tear mass imbalance per pass: the same fixed point, three "
       + "different paths to it.",
     note: "The relaxed update the engine applies is "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:3901-3906.",
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:3902-3907.",
   },
 ];
 

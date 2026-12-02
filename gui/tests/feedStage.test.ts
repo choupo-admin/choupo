@@ -321,9 +321,9 @@ describe("the lesson", () => {
       "DesignSpec.cpp:375": "solver::newtonND(residual, x0, opts)",
       "DistillationColumn.cpp:726-727": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
       "DistillationColumn.cpp:7544": "kpis_[\"Q_reboiler_kW\"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;",
-      "ShortcutColumn.cpp:306": "Gilliland (Molokanov)",
-      "ShortcutColumn.cpp:313": "N_R/N_S = [ (z_HK/z_LK)",
-      "ShortcutColumn.cpp:328": "std::pow(std::max(inside, 1.0e-12), 0.206)",
+      "ShortcutColumn.cpp:307": "Gilliland (Molokanov)",
+      "ShortcutColumn.cpp:314": "N_R/N_S = [ (z_HK/z_LK)",
+      "ShortcutColumn.cpp:329": "std::pow(std::max(inside, 1.0e-12), 0.206)",
     };
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
     for (const [c, want] of Object.entries(CLAIMS)) {

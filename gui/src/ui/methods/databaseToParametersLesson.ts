@@ -254,11 +254,11 @@ export const DP_LIMITS: readonly LessonLimit[] = [
 
 export const CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
-  { file: "bin/choupo-thermoml", line: 1046, contains: "NO CAS number" },
+  { file: "bin/choupo-thermoml", line: 1057, contains: "NO CAS number" },
   { file: "bin/curate/pairs_c283.py", line: 436, contains: "does not join the archive by InChIKey" },
-  { file: "bin/choupo-thermoml", line: 1803, contains: "REPORTS y BUT NO x" },
-  { file: "bin/choupo-thermoml", line: 1870, contains: "THE TEMPERATURE VARIES ACROSS" },
-  { file: "bin/choupo-thermoml", line: 642, contains: "A REPEATED OBSERVATION IS REFUSED" },
+  { file: "bin/choupo-thermoml", line: 1814, contains: "REPORTS y BUT NO x" },
+  { file: "bin/choupo-thermoml", line: 1881, contains: "THE TEMPERATURE VARIES ACROSS" },
+  { file: "bin/choupo-thermoml", line: 653, contains: "A REPEATED OBSERVATION IS REFUSED" },
   { file: "bin/curate/pairs_c283.py", line: 469, contains: "uncertaintyDeclared" },
   { file: "docs/design/binary-pairs-from-open-measurements.md", line: 733, contains: "than they claim" },
   { file: "src/propertyOps/FitObjective.H", line: 50, contains: "`twoStage`" },
@@ -273,7 +273,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/propertyOps/FitParameters.cpp", line: 412, contains: "\"P_bubble\"" },
   { file: "src/propertyOps/LleResidual.H", line: 102, contains: "T_bubble+LLE" },
   { file: "data/standards/parameters/NRTL/nButanol-water.dat", line: 26, contains: "tie lines" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 3238, contains: "residual_rel" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 3240, contains: "residual_rel" },
 ];
 
 /** The questions at the foot of the page (DEV.md 4c C158): drafts for
