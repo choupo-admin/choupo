@@ -75,7 +75,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{COP}_\\mathrm{ideal}", means: "The coefficient of performance of a reversible refrigerator: cold removed per unit of work.", unit: "-" },
       { sym: "T_c", means: "The absolute temperature at which the cold is delivered (the refrigerated stream).", unit: "K" },
       { sym: "T_0", means: "The ambient temperature the heat is rejected to (as in step 1).", unit: "K" },
-      { sym: "w", means: "The work per unit of cold for a machine reaching the fraction \\varphi of the ideal COP.", unit: "kW per kW of cold" },
+      { sym: "w", means: "The work per unit of cold for a machine reaching the fraction φ of the ideal COP.", unit: "kW per kW of cold" },
       { sym: "\\varphi", means: "The fraction of the ideal COP the machine reaches.  Your input; a real machine's value is a measurement.", unit: "-" },
     ],
   },
