@@ -5,3 +5,7 @@
 *.out
 *.toc
 paper.pdf
+
+# Journal manuscripts are kept private, outside the public repository (2026-12-03).
+cace/
+joss/
