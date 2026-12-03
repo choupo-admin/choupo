@@ -1,7 +1,7 @@
 # paper/ — the JOSS submission draft
 
 > **Superseded for submission (2026-10-21, DEV.md 4c C126):** the JOSS paper
-> is now `paper/joss/paper.md` + `paper/joss/paper.bib`, adapted from the
+> (kept privately, outside this repository, since 2026-12-03) is adapted from the
 > white paper `paper/whitepaper/whitepaper.tex` to the current JOSS format
 > (750–1750 words; Summary, Statement of need, State of the field, Software
 > design, Research impact statement, AI usage disclosure).  The files below
