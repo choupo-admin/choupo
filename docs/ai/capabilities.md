@@ -60,6 +60,7 @@ Section file: `docs/ai/capabilities/heat-pressure.md` (https://www.choupo.org/ll
 - Which compressor, and how far can I turn it down (duty as an actual inlet ...)
 - A calculated size turned into a bought one (a declared design margin and a declared ...)
 - From the calculated to the bought, as a lesson (margin as a decision about an ...)
+- Why utilities far from ambient cost more, why hot heat is worth more, how far ...
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 

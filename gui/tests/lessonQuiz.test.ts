@@ -309,6 +309,8 @@ import { OperatorPanelsTool } from "../src/ui/methods/OperatorPanelsTool.js";
 import { OVERPRESSURE_QUIZ, OVERPRESSURE_STEPS } from "../src/ui/methods/overpressureLesson.js";
 import { PCSAFT_QUIZ, PCSAFT_STEPS, PcSaftTheoryTool } from "../src/ui/methods/PcSaftTheoryTool.js";
 import { PINCH_QUIZ, PINCH_STEPS } from "../src/ui/methods/pinchLesson.js";
+import { UTILITIES_QUIZ, UTILITIES_STEPS } from "../src/ui/methods/utilitiesHeatLesson.js";
+import { UtilitiesHeatQualityTool } from "../src/ui/methods/UtilitiesHeatQualityTool.js";
 import { PLANT_LAYOUT_QUIZ, PLANT_LAYOUT_STEPS } from "../src/ui/methods/plantLayoutLesson.js";
 import { PONCHON_QUIZ, PONCHON_STEPS } from "../src/ui/methods/ponchonLesson.js";
 
@@ -812,6 +814,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "pinch-composite": {
     quiz: PINCH_QUIZ, quizName: "PINCH_QUIZ", lesson: PINCH_STEPS, lessonName: "PINCH_STEPS",
     file: "src/ui/methods/PinchCompositeTool.tsx",
+  },
+  "utilities-heat-quality": {
+    quiz: UTILITIES_QUIZ, quizName: "UTILITIES_QUIZ", lesson: UTILITIES_STEPS, lessonName: "UTILITIES_STEPS",
+    file: "src/ui/methods/UtilitiesHeatQualityTool.tsx", tool: UtilitiesHeatQualityTool,
   },
   "plant-layout": {
     quiz: PLANT_LAYOUT_QUIZ, quizName: "PLANT_LAYOUT_QUIZ", lesson: PLANT_LAYOUT_STEPS, lessonName: "PLANT_LAYOUT_STEPS",

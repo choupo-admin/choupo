@@ -4406,6 +4406,48 @@
           }
         }
       ]
+    },
+    "utilities-heat-quality": {
+      "references": [
+        {
+          "text": "Kemp, I. C. (2007). Pinch Analysis and Process Integration: A User Guide on Process Integration for the Efficient Use of Energy, 2nd ed. Butterworth-Heinemann. ISBN 9780750682602.",
+          "note": "Pinch analysis and the utility targets: why heat is recovered before a utility is bought.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780750682602: title, 2nd ed., Ian C. Kemp, 2007 (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Smith, R. (2016). Chemical Process Design and Integration, 2nd ed. Wiley. ISBN 9781119990130.",
+          "note": "Heat integration, utilities and steam systems in a design textbook.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781119990130 (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Linnhoff, B.; Hindmarsh, E. (1983). The pinch design method for heat exchanger networks. Chem. Eng. Sci. 38(5), 745–763.",
+          "doi": "10.1016/0009-2509(83)80185-7",
+          "note": "The pinch design method: the step after the target.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(83)80185-7: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
+          "doi": "10.1063/1.1461829",
+          "note": "The critical point of water and the saturation-pressure equation (Eq. 2.5) the engine's water record carries.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson)",
+            "date": "2026-12-03"
+          }
+        }
+      ]
     }
   }
 }

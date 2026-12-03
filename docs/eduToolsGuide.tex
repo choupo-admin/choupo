@@ -3955,6 +3955,54 @@ of the Mixtures family are pages that existed before the family and are not yet 
 its skeleton.
 \declaredanchor{ch:fitted-model-limits}
 
+\subsection{Utilities and the quality of heat}\label{sec:edu-utilities-heat-quality}
+
+\noindent\textit{\small Tool:} \code{tool=utilities-heat-quality}.
+\textit{\small Cases it reads:} none; every number is the page's own closed-form
+arithmetic, except the steam saturation temperatures, which come from the Wagner
+vapour-pressure equation of the engine's water record.
+
+\subsubsection*{The question}
+
+\emph{Why are utilities far from ambient expensive, why is heat at high temperature
+worth more, how far does it pay to recover heat before the cooling water, and how
+do steam systems up to supercritical recover heat and why do they need ultra-pure
+water?}
+
+Five steps and five cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
+work a kilojoule of heat could yield at 500, 150 and 50\,\textdegree C and at a
+temperature you slide, against an ambient you set.  \textbf{Card~2:} the ideal work
+per kilowatt of cold from ambient down to $-100$\,\textdegree C, and the same at a
+fraction of the ideal COP that you supply (default 0.5, a placeholder).
+\textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
+choose, with the saturation temperature computed, and thermal oil, fired heater and
+two refrigeration levels at temperatures you type, each ranked by relative exergy
+per kilowatt, never money.  \textbf{Card~4:} one counter-current exchanger between a
+hot and a cold stream, with the heat recovered, the heat left for cooling water, the
+log-mean difference and the area $Q=UA\Delta T_{lm}$ over a sweep of the minimum
+approach ($U$ is yours).  \textbf{Card~5:} the critical point of water, whether your
+boiler pressure is sub- or supercritical, and the Carnot limit at your steam
+temperature and 100\,K above it.  The page links \emph{What is exergy?} and
+\emph{Pinch composite curves} instead of repeating them.
+
+\subsubsection*{Where the numbers come from}
+
+Closed-form formulas in \file{gui/src/ui/methods/utilitiesHeatMath.ts}, each
+pinned by hand values in \file{gui/tests/utilitiesHeatQuality.test.ts}; the steam
+temperature is checked against the 101\,325\,Pa anchor of IAPWS SR1-86 and the
+critical point.
+
+\subsubsection*{What this tool does not carry}
+
+No price, no catalogue temperature for oil or fired heaters, no real COP and no
+heat-transfer coefficient: each is an input.  The recovery card is one exchanger,
+not a network; heat pumps, absorption chillers and organic Rankine cycles are only
+named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
+demineralisation, deaeration, blowdown) are text without a source on the page and
+without limit values.  References: Kemp 2007, R.~Smith 2016, Linnhoff and
+Hindmarsh 1983, Wagner and Pru\ss{} 2002.
+\declaredanchor{ch:pinch}
+
 \section{Constructions not yet documented here}\label{sec:edu-stubs}
 
 %  No count here.  This sentence used to say "Six live tools", against a

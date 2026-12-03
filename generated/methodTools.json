@@ -537,8 +537,8 @@
       ]
     }
   ],
-  "liveTools": 116,
-  "registryTools": 116,
+  "liveTools": 117,
+  "registryTools": 117,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -985,6 +985,19 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=one-flux-many-units"
+    },
+    {
+      "id": "utilities-heat-quality",
+      "label": "Utilities and the quality of heat",
+      "blurb": "See why heat far from ambient costs more, and where recovery stops.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Why heat at T is worth the Carnot factor 1 - T0/T in work and cold below ambient costs (T0 - Tc)/Tc per unit of cold (the fraction of the ideal COP a real machine reaches is YOUR input); the utility ladder ranked by that worth, with steam temperatures computed from the engine's water vapour-pressure equation and every other rung yours; the trade of exchanger area against utility as the minimum approach shrinks (U is yours); and steam systems from subcritical to supercritical, with why they need ultra-pure feedwater, as text.  Relative exergy, never money.",
+      "origins": [
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=utilities-heat-quality"
     },
     {
       "id": "pinch-composite",

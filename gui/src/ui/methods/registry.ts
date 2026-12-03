@@ -65,7 +65,7 @@ export type MethodToolId =
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry"
   | "what-is-entropy"
-  | "what-is-exergy" | "property-origins" | "four-ways-mixture"
+  | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
@@ -1251,6 +1251,13 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "enhancement factor of a reaction in the liquid film; and six worked exercises -- each formula read in a "
       + "filed textbook or compilation at its equation number, all of it the page's own arithmetic.",
     theory: "sec:rateBasedSegment",
+  },
+  {
+    id: "utilities-heat-quality", level: "core", blurb: "See why heat far from ambient costs more, and where recovery stops.", label: "Utilities and the quality of heat",
+    discipline: "Heat transfer & energy", kind: "notes", status: "live",
+    origins: ["page", "assumption"],
+    teaches: "Why heat at T is worth the Carnot factor 1 - T0/T in work and cold below ambient costs (T0 - Tc)/Tc per unit of cold (the fraction of the ideal COP a real machine reaches is YOUR input); the utility ladder ranked by that worth, with steam temperatures computed from the engine's water vapour-pressure equation and every other rung yours; the trade of exchanger area against utility as the minimum approach shrinks (U is yours); and steam systems from subcritical to supercritical, with why they need ultra-pure feedwater, as text.  Relative exergy, never money.",
+    theory: "ch:pinch",
   },
   {
     id: "pinch-composite", level: "core", blurb: "Find the pinch and the minimum hot and cold utility.", label: "Pinch composite curves",

@@ -141,6 +141,15 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "UtilitiesHeatQualityTool.tsx", "tC", -273.15, None,
+     "the Carnot factor 1 - T0/T needs an absolute temperature above zero (the knob is in degrees C and runs "
+     "30 to 900, the page's own choice around the ranges of process heat)", False),
+    (M + "UtilitiesHeatQualityTool.tsx", "tcC", -273.15, None,
+     "the ideal refrigerator needs Tc above absolute zero (the knob runs -100 to 20 degrees C and the page "
+     "holds it one kelvin under the ambient it is paired with)", False),
+    (M + "UtilitiesHeatQualityTool.tsx", "dt", 0.0, None,
+     "a minimum approach temperature is positive (the knob runs 2 to 60 K, the page's own choice; the "
+     "exchanger refuses an approach that leaves no driving force)", False),
     (M + "PsychroTool.tsx", "stRH", 0.0, 100.0,
      "relative humidity of the state-point knob is a percentage of saturation, 0 to 100 (the box runs 1 to 99, "
      "so the point never sits on the saturation line the engine reports as fog)", False),
