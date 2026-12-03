@@ -222,6 +222,9 @@ const WhatIsTemperatureTool = lazy(() =>
 const WhatIsEntropyTool = lazy(() =>
   import("./methods/WhatIsEntropyTool.js")
     .then((m) => ({ default: m.WhatIsEntropyTool })));
+const UtilitiesHeatQualityTool = lazy(() =>
+  import("./methods/UtilitiesHeatQualityTool.js")
+    .then((m) => ({ default: m.UtilitiesHeatQualityTool })));
 const WhatIsExergyTool = lazy(() =>
   import("./methods/WhatIsExergyTool.js")
     .then((m) => ({ default: m.WhatIsExergyTool })));
@@ -630,6 +633,7 @@ export function MethodsWorkspace() {
             : tool === "what-is-temperature" ? <WhatIsTemperatureTool />
             : tool === "what-is-entropy" ? <WhatIsEntropyTool />
             : tool === "what-is-exergy" ? <WhatIsExergyTool />
+            : tool === "utilities-heat-quality" ? <UtilitiesHeatQualityTool />
             : tool === "thermometer-trust" ? <ThermometerTrustTool />
             : tool === "property-trust" ? <PropertyTrustTool />
             : tool === "property-origins" ? <PropertyOriginsTool />
