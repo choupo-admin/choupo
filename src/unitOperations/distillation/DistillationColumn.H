@@ -311,6 +311,11 @@ private:
     scalar                         decanterRnew_ = 0.0;
     bool                           decanterOneLiquid_ = false;
     int                            subcoolPass_ = 0;
+    //  The converged Wang-Henke interior of the previous subcooled-reflux pass:
+    //  the next pass starts from it (phi moves by well under 1 %), instead of
+    //  from the linear seed again.  Cleared when the passes settle.
+    sVector                        subcoolWarmT_;
+    std::vector<sVector>           subcoolWarmX_;
     UnitProfile                    profile_;
     ColumnParts                    parts_;       // C589; reset at the head of solve()
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):
