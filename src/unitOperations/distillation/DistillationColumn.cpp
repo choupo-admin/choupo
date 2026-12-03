@@ -1905,6 +1905,21 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     //  declared one replaces T and x wholesale and refuses a declaration that
     //  does not describe this column.
     seedFromDeclaredInterior(N, thermo, T, x, verbosity, "WangHenke");
+    //  A LATER SUBCOOLED-REFLUX PASS starts from the interior the previous
+    //  pass converged to: only the internal traffic moved (phi), so the
+    //  answer is near it, and the linear seed would cost the whole cascade's
+    //  iterations again (the Klemola splitter: 762 + 597 + 597 outer passes).
+    //  The stop is still decided by the balances, so the answer is unchanged.
+    if (subcoolPass_ > 0 && subcoolWarmT_.size() == N && subcoolWarmX_.size() == N
+        && !subcoolWarmX_.empty() && subcoolWarmX_[0].size() == z.size())
+    {
+        T = subcoolWarmT_;
+        x = subcoolWarmX_;
+        if (verbosity >= 2)
+            std::cout << "  [seed] subcooled-reflux pass " << (subcoolPass_ + 1)
+                      << ": the interior starts from the previous pass's converged"
+                         " profile (only the internal traffic moved)\n";
+    }
     if (verbosity >= 1)
         std::cout << cmoModelLine(dict->name());
 
@@ -2303,12 +2318,16 @@ int DistillationColumn::solveModel(const DictPtr& dict,
                       << "; solving the column again on that traffic.\n";
             subcoolPhi_ = phiNew;
             ++subcoolPass_;
+            subcoolWarmT_ = T;
+            subcoolWarmX_ = x;
             return solveModel(dict, thermo, verbosity);
         }
         if (std::abs(phiNew - subcoolPhi_) > 1.0e-7)
             throw std::runtime_error("DistillationColumn '" + dict->name()
                 + "': the subcooled-reflux traffic did not settle in 12 passes.");
         subcoolPass_ = 0;
+        subcoolWarmT_.clear();
+        subcoolWarmX_.clear();
         subcooling_K = T_bub - T_reflux;
         //  The reflux and the distillate leave the same drum: the distillate
         //  is that subcooled liquid too, and the condenser removes its
