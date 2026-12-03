@@ -21,6 +21,88 @@ as they ship; the section is renamed to `## [Choupo-YYMM] — <date>` on the
 day it is cut, which is the form `bin/curate/release_inventory.py` reads to
 decide what the storefront announces as the latest release.
 
+**Choupo-2612 summary** (growth since Choupo-2608, from the generated
+inventory: unit operations 50 -> 61, binaries 4 -> 5, components 603 -> 656,
+aqueous species 53 -> 250, mixture-parameter records 268 -> 2591).  The
+bullets below this summary are the earlier, dated entries of the line; this
+block groups the rest by area, one line per item, backlog number in brackets.
+
+### Engine
+
+* Distillation with two liquid phases on stages: warns when a stage splits,
+  then solves three-phase stages in the MESH core; one residual per stage
+  assembled from contributions [C538, C566]; decanter as its own flowsheet
+  node with its streams [C572]; return policy per liquid layer; a held
+  liquid pressure leg on its own grid (column23 fullMESH 24 s -> 1.5 s).
+* Analytic Jacobian of the MESH from every thermodynamic model (ln gamma,
+  ln phi, h; UNIFAC, UNIFAC-Dortmund, UNIQUAC, Wilson, MHV, cubic, PC-SAFT)
+  and coloured finite differences on the fullMESH [C545].
+* Column as equipment: condenser by zones (two-zone condenser), reflux drum,
+  reboiler (kettle and thermosiphon), pumps linked by streams; steam film and
+  chilled water utilities; Palen exchanger correlation [C539, C565, C589].
+* Minimum reflux of azeotropic columns by boundary value [C582]; shortcut
+  column product temperatures and partial condenser.
+* Admissibility: a declared phase the (T, P) contradicts is refused by name
+  [C559]; a steady run with a broken mass or element balance fails (exit 1)
+  [C498]; `converged=true` only after the final state is checked [C467].
+* Flash LL near the critical point (marginal tangent-plane band, announced)
+  [C553]; two-root cubic EoS handling [C547]; liquid-enthalpy pressure term
+  [C390]; transport properties (surface tension, viscosity, liquid density)
+  through one door [C574].
+* Optimisation: recycle tear tightened for optimisation runs, Bayesian and
+  MADS methods (opt-in), house interior-point method (Choupo-IP), adaptive
+  SQP [C496, C499, C522].
+* Time-integrated units: restartable `<t>/`, stiff-chemistry integrators
+  (Rodas4, seulex, sparse Jacobian), gas-phase reaction library and printed
+  mechanisms [C458, C471, C474].
+* New: fixed-bed adsorber dispersion/film correlations, PFR variable volumetric
+  flow, spray-dryer fines, kettle reboiler, compressible gas line, five
+  external-review fixes [C450, C461, C506, C512, C527-C531].
+* Aristotle's precision rule: results are printed to the precision the inputs
+  carry (rounding floor with witness) [C561].
+
+### AI
+
+* One-sentence prompt and AI instructions for every use; one "Create a case
+  with AI" door on the welcome screen [C576, C580, C583].
+* AI briefs, packs and capability index; the separations pack gains
+  "design an azeotropic column" (ternary map, balances on the diagram).
+
+### GUI and site
+
+* User-chosen colour themes, semantic tokens in one home [C579]; own colour
+  for two-liquid and three-phase streams [C555].
+* A fit shows itself: measured points and the fitted curve, published with
+  the fit [C581]; linear/log axis in one click [C486]; cases declare their
+  figures (`views`) [C443, C480, C487].
+* Column study utility: from converged column to ternary map with top and
+  bottom, sweeps and options [C585]; Explorer never dead-ends [C530]; ternary
+  trajectory of the column [C542]; psychrometric state point.
+* Save a changed value into the case through the engine's one writer
+  [C590]; full reading of the program, EduTools included, before the cut
+  [C595].
+* Site: first-screen landing and a way back from the app to choupo.org
+  [C537, C567, C592]; about 100 EduTool lessons on one skeleton.
+
+### Data
+
+* Public ethanol-water-benzene ternary and Young's dehydration column
+  (column28) on fullMESH [C564]; Pitzer mixing parameters and ethanol-water
+  binaries from the literature [C570]; hot-stage benzene pair sets.
+* Kinetics library by equation and source; gas-phase NASA table [C339, C458];
+  prices revised from public sources [C389]; UNIFAC groups for 447 components.
+
+### Validation
+
+* Every mass, element and energy closure of every shipped case is gated;
+  `--record` refuses a closure above tolerance [C258].
+* Golden bands by class of number (CI runner); column23 golden re-recorded
+  on the held-liquid grid; model5_nrtl_flash zero duty judged absolutely.
+* Proofs harvest on the steady cases (no mass lost, no impossible stream)
+  [C492]; independent external reviews closed [C431, C527-C531].
+
+### Earlier entries of the line
+
 * **The time-integrated cases adopt the ratified state layout, and write
   their time directories by default (2026-09-30, commission C28, #186).**
   choupoBatch, choupoCtrl and choupoSemiContinuous read `0/<stream>` (one
