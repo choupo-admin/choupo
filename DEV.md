@@ -25351,6 +25351,8 @@ defect — look for what else went with it.
 
 > **C611. THE PEQ FAMILY EVALUATED AS A CONVENTIONAL AMMONIA PLANT (fossil hydrogen) (Vitor, 2026-12-05).**  Status PARTIAL (running 12-05), size M.  "Change the process to conventional ammonia; green only works subsidised."  The loop buys H2 and N2; the base H2 price becomes the public, cited cost of natural-gas H2, the renewable one (ACER 8.0, 7-10) stays as a cited comparison and the run prints the break-even H2 price.  Then the JOSS paper rewritten with the new numbers.  A general on branch peq-fossil-h2.  Why: the paper and the colleagues see a plant that pays at the market price; green appears as a comparison.
 
+> **C612. REACTIVE PACKAGE ENTROPY IGNORES THE NRTL GAMMA (2026-12-05).**  Found by C532 slice 2: the reactive package's caloric base is assembled with activity model `ideal` (src/thermo/ThermoPackageBuilder.cpp:2069-2072) while the flash equilibrates with NRTL, so the second-law ledger reports S_gen < 0 on flash13 (-6.4 W/K; -7.0 with ammonia removed) and on stripper01/02.  Fix: the entropy leg takes S^E = -R sum x ln gamma from the reactive engine, or refuses by name.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
