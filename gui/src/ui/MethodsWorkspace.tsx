@@ -545,10 +545,10 @@ export function MethodsWorkspace() {
     // THE STUDENT'S WORDS (C535 S3): the origin marks below speak the
     // student's words on the families of STUDENT_WORDS_FAMILIES (Drying
     // only); every other tool keeps the kind names.  A context, no DOM.
+    //   The active tool gets the WHOLE WIDTH of the workspace: the chooser is
+    // one row above it, never a band beside it.  One column, no rail, no
+    // reopen strip.
     <OriginWordsProvider value={originWordsMode(familyOf(tool)?.id)}>
-      // The active tool gets the WHOLE WIDTH of the workspace: the chooser is one
-      // row above it, never a band beside it.  One column, no rail, no reopen
-      // strip.
       <Box style={{ position: "absolute", inset: 0, display: "flex",
         flexDirection: "column", minWidth: 0, minHeight: 0, overflow: "hidden" }}>
         {/* THE GUIDED SEQUENCE BAR (DEV.md 4c C221, C251): one compact row, only while a sequence is walked, on
