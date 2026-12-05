@@ -1231,6 +1231,14 @@ try
     printProblemDivergence(ProblemDivergence::instance().entries());
     printAdvisorySummary(AdvisoryLog::instance().entries());
 
+    //  C413: the end check of a case that pins the catalogue (a no-op for every
+    //  other case); throws under strict, which exits 1 below.  BEFORE the
+    //  result block (C613): its `[pins]` lines go to stderr, and the browser's
+    //  log merges stderr into stdout line by line, so a line printed while the
+    //  JSON was open split it and the Studies tab read "no result".
+    //  choupoSolve's emitter does the same (ResultEmitter.cpp).
+    records::finalizePins();
+
     std::cout << "\n<<<Choupo:result-begin>>>\n{\n";
     std::cout << "  \"binary\": \"choupoProps\",\n";
     //  How to cite this run (DEV.md 4c C171 B): the ONE emitter both result
@@ -1508,9 +1516,6 @@ try
     if (!postProcessingBlock.empty())
         std::cout << ",\n  \"postProcessing\": " << postProcessingBlock;
 
-    //  C413: the end check of a case that pins the catalogue (a no-op for every
-    //  other case); throws under strict, which exits 1 below.
-    records::finalizePins();
     std::cout << "\n}\n<<<Choupo:result-end>>>\n";
 
     //  THE CURATION DOSSIER -- written last, so it records the run that

@@ -531,13 +531,27 @@ export function extractStructured(log: string,
   while (cutStart > 0 && log[cutStart - 1] === "\n") cutStart--;
   let cutEnd = endIdx + END_MARK.length;
   while (cutEnd < log.length && log[cutEnd] === "\n") cutEnd++;
-  const displayLog = log.slice(0, cutStart) + log.slice(cutEnd);
+  let displayLog = log.slice(0, cutStart) + log.slice(cutEnd);
 
   let parsed: ResultPayload | null = null;
   try {
     parsed = JSON.parse(jsonText) as ResultPayload;
   } catch {
-    return { displayLog, streams: [], convergence: [], profiles: [], kpis: {} };
+    //  C613: the worker merges stderr into the log line by line
+    //  (`[stderr] ` prefix), so a diagnostic the engine printed while its
+    //  result block was open (a `[pins]` line, once) sits INSIDE the JSON and
+    //  the whole result was lost -- the Studies tab read "no result" beside
+    //  rc=0.  Take those lines out of the block, keep them in the displayed
+    //  log, and parse what is left; a block still broken is empty as before.
+    const kept: string[] = []; const moved: string[] = [];
+    for (const ln of jsonText.split("\n")) (ln.startsWith("[stderr] ") ? moved : kept).push(ln);
+    try {
+      if (moved.length === 0) throw new Error("no stderr line inside the block");
+      parsed = JSON.parse(kept.join("\n")) as ResultPayload;
+      displayLog = log.slice(0, cutStart) + "\n" + moved.join("\n") + "\n" + log.slice(cutEnd);
+    } catch {
+      return { displayLog, streams: [], convergence: [], profiles: [], kpis: {} };
+    }
   }
 
   const streams = shapeStreams(parsed, caseFiles);
