@@ -9655,7 +9655,11 @@ for case_dir in "$1"; do
     #  cached, so cache-present implies ran-clean.
     if [ -n "$SUITE_OUT_DIR" ] && [ "$rc" -eq 0 ] && [ "$exp_file" = "$case_dir/expected" ]; then
         rel_key="${case_dir#"$ROOT"/}"; rel_key="${rel_key//\//__}"
-        printf '%s\n' "$out" > "$SUITE_OUT_DIR/$rel_key.out"
+        #  Published atomically (C607, external review 05-12): written to a
+        #  temporary name and renamed, so an interrupted run can never leave
+        #  a partial .out that a reader would take for a complete one.
+        printf '%s\n' "$out" > "$SUITE_OUT_DIR/$rel_key.out.part.$$" \
+            && mv -f "$SUITE_OUT_DIR/$rel_key.out.part.$$" "$SUITE_OUT_DIR/$rel_key.out"
     fi
 
     # (0) exit-code guard -- a non-zero exit (a crashed / aborted run) is a FAIL.
