@@ -257,6 +257,10 @@ standards.  Detail: [`docs/engine-capabilities.md`](docs/engine-capabilities.md)
   goes through: the full sweep, alone, with its written reason.  Evidence is
   reused while it describes what enters `main`, retaken when `main` moved in
   code.  A batch of slices gets ONE suite at the end.
+* **Between sessions** (Vítor, 2026-12-05): gates run only with Vítor's yes;
+  sessions consolidate and hand branches over; Gates integrates them as ONE
+  batch (one full sweep for all), returns a culprit, never fixes it.  Protocol:
+  `docs/design/integrating-a-branch-is-mechanical.md`, last section.
 * **Integration hygiene** (`bin/integrate <branch>`; `--plan` shows the
   reach): structured files in conflict merge by UNION; line citations are
   re-pointed before integrating; clean-up comes after the last validation;
