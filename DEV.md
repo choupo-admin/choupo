@@ -25353,6 +25353,16 @@ defect — look for what else went with it.
 
 > **C612. REACTIVE PACKAGE ENTROPY IGNORES THE NRTL GAMMA (2026-12-05).**  Found by C532 slice 2: the reactive package's caloric base is assembled with activity model `ideal` (src/thermo/ThermoPackageBuilder.cpp:2069-2072) while the flash equilibrates with NRTL, so the second-law ledger reports S_gen < 0 on flash13 (-6.4 W/K; -7.0 with ammonia removed) and on stripper01/02.  Fix: the entropy leg takes S^E = -R sum x ln gamma from the reactive engine, or refuses by name.  Status: BACKLOG.tsv.
 
+> **C613. NANOFILTRAN RESULTS LOST BETWEEN THE ENGINE AND THE STUDIES PANEL (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
+
+> **C614. THE PROPERTY-ESTIMATOR CONTRACT: CHECKED INPUT, PER-PROPERTY OUTPUT, ADMISSIBILITY BETWEEN STAGES (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
+
+> **C615. SOURCE HONESTY ON THE SITE AND INTERNAL MARKERS VISIBLE IN LESSONS (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
+
+> **C616. FIRST EXPERIENCE AND SMALL INTERFACE DEFECTS (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
+
+> **C617. THE AI PATH IN THE BROWSER: WHERE TO PASTE THE ANSWER (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
