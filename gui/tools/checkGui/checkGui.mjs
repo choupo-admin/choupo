@@ -242,6 +242,13 @@ const SAVE_ALL_SHOTS = args.includes("--screenshots");
 const KEEP_SERVER = args.includes("--keep-server");
 const GATE_PHONE = args.includes("--gate-phone");
 const DESK_ONLY = args.includes("--desk-only");
+/* `--only <id,id,...>`: walk only these EduTools (the pages a slice touched),
+ * with the shell pages as usual.  A full walk is about a minute per page per
+ * viewport, so 118 tools at two viewports outlive a working session; a slice
+ * that moved five pages checks those five.  A name the registry does not hold
+ * is a REFUSAL, never an empty walk that exits 0. */
+const ONLY_AT = args.indexOf("--only");
+const ONLY = ONLY_AT >= 0 ? (args[ONLY_AT + 1] || "").split(",").map((s) => s.trim()).filter(Boolean) : null;
 /* The exposure arm's own sabotage, kept in the tool rather than in a note
  * about a thing someone once did by hand: it empties the region the sabotage
  * feeds on and the refusal must fire.  A proof that has to be re-performed
@@ -491,7 +498,18 @@ async function main() {
   }
   log(`[browser] ${chromium}`);
 
-  const tools = discoverTools();
+  const discovered = discoverTools();
+  if (ONLY !== null) {
+    const unknown = ONLY.filter((id) => !discovered.some((t) => t.id === id));
+    if (ONLY.length === 0 || unknown.length > 0) {
+      throw new Refusal(
+        ONLY.length === 0 ? "--only names no tool" : `--only names tool(s) the registry does not hold: ${unknown.join(", ")}`,
+        "pass live tool ids from gui/src/ui/methods/registry.ts, comma-separated (--only psychro,drying).",
+      );
+    }
+  }
+  const tools = ONLY === null ? discovered : discovered.filter((t) => ONLY.includes(t.id));
+  if (ONLY !== null) log(`[only] ${tools.length} of ${discovered.length} live EduTools walked (--only)`);
   log(`[registry] ${tools.length} live EduTools discovered from gui/src/ui/methods/registry.ts:`);
   log(`           ${tools.map((t) => t.id).join(", ")}`);
   log("");

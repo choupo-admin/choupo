@@ -40,6 +40,7 @@
 #      bin/checkGui                 # walk the EduTools workspace at 1400x900
 #      bin/checkGui --screenshots   # also save a PNG per page (gitignored)
 #      bin/checkGui --keep-server   # leave a dev server this run started up
+#      bin/checkGui --only psychro,drying   # walk only these EduTools (and the shell pages)
 #
 #  Exit codes:
 #      0   no covered control found
