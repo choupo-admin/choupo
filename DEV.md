@@ -25369,6 +25369,8 @@ defect — look for what else went with it.
 
 > **C620. THE AI PROMPT POINTS AT THE REPOSITORY (2026-12-05).**  Gemini could not open the site copy; Vitor: point at the repository, the source every assistant can read.  Status: BACKLOG.tsv.
 
+> **C621. AI MANUALS SIZED FOR FREE ASSISTANTS (2026-12-05).**  Measured on a free assistant: links only if typed by the user, a fetched page cut at about 13 KB, a pasted message cut at about 32 KB.  start-here <= 12 KB; every student-path file <= 30 KB; a page with one Copy button per file.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
