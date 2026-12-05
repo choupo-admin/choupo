@@ -269,12 +269,9 @@ export function WhichTowelTool({ recorded }: { recorded?: RecordedDecision | nul
   const doc: LessonDoc = {
     title: "Which towel dries first?",
     lead: { orient: "Two wet towels and one question about the air.  You predict, the engine "
-      + "dries two trays, and you find out what the air did with the water.  Short of time: "
-      + "the answer is under What the air carried away.", conclusionAt: "carried" },
-    question: "Two equally wet towels hang at the same temperature with the same air moving "
-      + "past them, one in a dry room and one in a steamy bathroom.  Towels lie outside the "
-      + "engine's catalogue, so two trays of wet sugar in two warm air streams stand in for "
-      + "them.  Commit to your answers before the engine shows anything.",
+      + "dries two trays, and you find out what the air did with the water.", conclusionAt: "carried" },
+    question: "One towel in a dry room, one in a steamy bathroom: which dries first, and does "
+      + "the second ever get as dry?  Commit to your answers before the engine shows anything.",
     steps: TOWEL_STEPS,
     quiz: TOWEL_QUIZ,
     limits: TOWEL_LIMITS,

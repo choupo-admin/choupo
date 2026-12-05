@@ -1259,7 +1259,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Which towel dries first?",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Why the water already in the air decides how fast a wet surface dries and how dry it can get: two equally wet trays in two warm air streams, the rate while the surface is wet as the room the air has left (the humidity ratio of the air at the surface less that of the air arriving), and a floor, the moisture the solid holds in balance with the air, that time cannot pass.  The student commits to a prediction before the engine runs anything.",
+    teaches: "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
     theory: "sec:drying-two-rooms",
   },
   {
