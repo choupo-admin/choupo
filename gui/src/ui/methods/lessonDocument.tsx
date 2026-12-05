@@ -148,7 +148,9 @@ export function LessonLead({ lead, shortcut }: { lead: ReactNode; shortcut?: { i
       {shortcut && (
         <Text size="xs" mt={4} data-lesson-shortcut={shortcut.id}>
           Short of time? The answer is under{" "}
-          <Anchor href={`#${blockDomId(shortcut.id)}`} size="xs"
+          {/* inline-block: the title wraps inside its own box, never across two lines of the sentence, so its centre is
+              the link (checkGui at 390 px, 2026-12-05: a link split across two lines was tapped through at its centre) */}
+          <Anchor href={`#${blockDomId(shortcut.id)}`} size="xs" style={{ display: "inline-block" }}
             onClick={(e) => {
               e.preventDefault();
               try { document.getElementById(blockDomId(shortcut.id))?.scrollIntoView({ behavior: "smooth" }); }

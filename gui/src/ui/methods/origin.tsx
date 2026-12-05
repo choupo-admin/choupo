@@ -189,7 +189,7 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
       })}
       {detail.length > 0 && (
         <Text size="xs" c="dimmed" data-origin-run={run?.mode}
-          style={{ whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.3, minWidth: 0 }}>
+          style={{ whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.3, minWidth: 0, flexBasis: "100%" }}>
           {detail.join(" \u00B7 ")}
         </Text>
       )}
