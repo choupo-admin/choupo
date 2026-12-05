@@ -96,6 +96,7 @@ NIGHTLY | - | bin/curate/check_exported_case_runs_alone.py | exports one case pe
 NIGHTLY | - | bin/curate/check_proofs.py              | the six proofs of nine (feeds x2, component order, unit writing, closures recomputed outside, admissibility, no-op restart) over every steady and plant case, held to a ledger that only shrinks; one engine run per case per proof, about 9 minutes on three processes (measured 2026-11-25)
 NIGHTLY | - | bin/curate/check_gate_selftest.py       | tests the gates by sabotage (a gate that tests gates); minutes of builds
 NIGHTLY | - | bin/curate/check_gates_judge_tracked.py | re-proves that the gates read the tracked tree, not the disk; the claim does not move with a case or a record
+NIGHTLY | - | bin/curate/check_tutorial_bundle_probes.py | plants one file per negative pattern of the tutorial glob under tutorials/ and requires the vitest bundle and Vite's glob to drop it (writes under tutorials/, so never in the day path; the default arm of the same test holds the pattern list by hash)
 
 # ---- CASE -----------------------------------------------------------------------
 CASE | SERIAL | tutorials/props/adsorption/isotherm02_fit_jaschik | writes data/local/adsorption/equilibria/zeolite13X/CO2.dat (its promotable fit), outside its own directory

@@ -109,7 +109,9 @@ source edit, a rebuild, this gate, the restore), 2026-10-12:
   S10 the bisection's bracket update inverted (it walks to the lower end).
       Caught by (g), both the recomputation and the wider run (0.1 m).
 """
+import contextlib
 import json
+import os
 import math
 import re
 import shutil
@@ -268,7 +270,21 @@ def two_beds(td, outer):
     return dst
 
 
+_KEPT = []   # the witness copy's directory, removed when the gate ends
+_EXEC = []   # the pool, shut down on every exit path
+
+
 def main() -> int:
+    try:
+        return _main()
+    finally:
+        for x in _EXEC:
+            x.shutdown(wait=True, cancel_futures=True)
+        for d in _KEPT:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _main() -> int:
     fails, claims = [], []
     if not SOLVE.exists():
         print("check_converter_shell: CANNOT RUN -- no native build at " + str(SOLVE))
@@ -278,9 +294,112 @@ def main() -> int:
               " carries the converterShell entry this gate edits")
         return 1
 
-    with tempfile.TemporaryDirectory() as td:
-        case = copy(td)
-        rc, out, js = run(case)
+    #  Width of the pool: CHOUPO_GATE_JOBS (default 4, as before; 1 = the
+    #  sequential walk in the old order, witness first, then the probes).  The
+    #  witness is the pool's first task, so it overlaps the probes.
+    try:
+        width = max(1, int(os.environ.get("CHOUPO_GATE_JOBS", "") or 4))
+    except ValueError:
+        width = 4
+
+    def witness():
+        wtd = tempfile.mkdtemp()
+        _KEPT.append(wtd)
+        wcase = copy(wtd)
+        return (wcase,) + tuple(run(wcase))
+
+    probes = [
+        ("a D in the shell's designRules",
+         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;",
+                                                  "pressureDesign  166;  D 3.0 m;")),
+         "second home for the converter's diameter"),
+        ("an H smaller than the stack",
+         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;",
+                                                  "pressureDesign  166;  H 5 m;")),
+         "SMALLER than its members"),
+        ("the entry before its members",
+         lambda t: t.replace(ENTRY, "").replace(
+             "        { unitName CONVERTER.Bed1;", ENTRY + "        { unitName CONVERTER.Bed1;"),
+         "AFTER every member's own entry"),
+        ("a name that is no sector",
+         lambda t: t.replace(ENTRY, ENTRY.replace("unitName CONVERTER;", "unitName REACTOR;")),
+         "REACTOR"),
+        ("a shell rated below a member",
+         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;", "pressureDesign  150;")),
+         "rated below what it contains"),
+        ("a bed at its own L_over_D",
+         ("CONVERTER/Bed2/system/flowsheetDict",
+          lambda t: t.replace("diameter     $D_converter;", "L_over_D     1.5;")),
+         "diameter is its OWN"),
+        ("two beds, two diameters",
+         ("CONVERTER/Bed2/system/flowsheetDict",
+          lambda t: t.replace("diameter     $D_converter;", "diameter     2.5 m;")),
+         "TWO diameters"),
+    ]
+    #  (g) end to end: the witness at another diameter, one pass each, and
+    #  an allowable no diameter in the bracket can meet.
+    def at_diameter(factor):
+        def edit(t):
+            return re.sub(r"(D_converter\s+)([0-9.]+)( m;)",
+                          lambda m: m.group(1) + repr(float(m.group(2)) * factor)
+                          + m.group(3), t, count=1)
+        return ("system/flowsheetDict", edit)
+    diameter_runs = [("wider", at_diameter(1.05)), ("narrower", at_diameter(0.97))]
+    probes.append(("an allowable no diameter in the bracket meets",
+                   ("CONVERTER/Bed1/system/flowsheetDict",
+                    lambda t: t.replace("allowable 1 bar;", "allowable 0.00001 bar;")),
+                   "NO diameter in the bracket [0.1, 10] m"))
+
+    #  The probes are independent runs: in parallel, so the gate costs one
+    #  run's wall clock and not five (the faster-gates rule, never fewer arms).
+    def probe(args):
+        label, edit, expect = args
+        with tempfile.TemporaryDirectory() as td:
+            rc, out, js = run(copy(td, edit))
+        return label, expect, out, js
+
+    def diameter_probe(args):
+        label, edit = args
+        with tempfile.TemporaryDirectory() as td:
+            rc, out, js = run(copy(td, edit))
+        return label, rc, out, js
+
+    def fixture(tol):
+        with tempfile.TemporaryDirectory() as td:
+            case = two_beds(td, OUTER % tol)
+            if tol != "1.0e-6":
+                #  The tie: two EQUAL beds, whose drops differ only by the
+                #  second one's slightly lower pressure (~1 %), inside a 5 % tol.
+                fs = case / "system/flowsheetDict"
+                fs.write_text(fs.read_text().replace("V_R           3.0e-3;",
+                                                     "V_R           1.0e-3;"))
+            return tol, run(case)
+
+    fixture_refusals = [
+        ("largestOf with one quantity",
+         OUTER.replace("bed1.dP_over_allowable  bed2", "bed2") % "1.0e-6",
+         "needs at least two quantities"),
+        ("largestOf beside path",
+         OUTER.replace("value 1.0;", "path bed1.dP_bed_bar;  value 1.0;") % "1.0e-6",
+         "Keep one form"),
+    ]
+
+    def fixture_refusal(args):
+        label, outer, expect = args
+        with tempfile.TemporaryDirectory() as td:
+            rc, out, js = run(two_beds(td, outer))
+        return label, expect, rc, out
+
+    ex = ThreadPoolExecutor(max_workers=width)
+    f_wit = ex.submit(witness)
+    f_results = [ex.submit(probe, a) for a in probes]
+    f_diam = [ex.submit(diameter_probe, a) for a in diameter_runs]
+    f_fix = [ex.submit(fixture, a) for a in ["1.0e-6", "0.05"]]
+    f_fixref = [ex.submit(fixture_refusal, a) for a in fixture_refusals]
+    _EXEC.append(ex)
+
+    with contextlib.nullcontext():
+        case, rc, out, js = f_wit.result()
         if rc != 0 or js is None:
             print("check_converter_shell: FAIL -- the witness did not run (exit %d):\n%s"
                   % (rc, out[-1500:]))
@@ -411,97 +530,11 @@ def main() -> int:
             fails.append("(d) design/CONVERTER/CONVERTER/ exists -- the sector named twice")
         claims.append("(d) the shell's sheets at the sector's own level")
 
-    probes = [
-        ("a D in the shell's designRules",
-         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;",
-                                                  "pressureDesign  166;  D 3.0 m;")),
-         "second home for the converter's diameter"),
-        ("an H smaller than the stack",
-         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;",
-                                                  "pressureDesign  166;  H 5 m;")),
-         "SMALLER than its members"),
-        ("the entry before its members",
-         lambda t: t.replace(ENTRY, "").replace(
-             "        { unitName CONVERTER.Bed1;", ENTRY + "        { unitName CONVERTER.Bed1;"),
-         "AFTER every member's own entry"),
-        ("a name that is no sector",
-         lambda t: t.replace(ENTRY, ENTRY.replace("unitName CONVERTER;", "unitName REACTOR;")),
-         "REACTOR"),
-        ("a shell rated below a member",
-         lambda t: t.replace(ENTRY, ENTRY.replace("pressureDesign  166;", "pressureDesign  150;")),
-         "rated below what it contains"),
-        ("a bed at its own L_over_D",
-         ("CONVERTER/Bed2/system/flowsheetDict",
-          lambda t: t.replace("diameter     $D_converter;", "L_over_D     1.5;")),
-         "diameter is its OWN"),
-        ("two beds, two diameters",
-         ("CONVERTER/Bed2/system/flowsheetDict",
-          lambda t: t.replace("diameter     $D_converter;", "diameter     2.5 m;")),
-         "TWO diameters"),
-    ]
-    #  (g) end to end: the witness at another diameter, one pass each, and
-    #  an allowable no diameter in the bracket can meet.
-    def at_diameter(factor):
-        def edit(t):
-            return re.sub(r"(D_converter\s+)([0-9.]+)( m;)",
-                          lambda m: m.group(1) + repr(float(m.group(2)) * factor)
-                          + m.group(3), t, count=1)
-        return ("system/flowsheetDict", edit)
-    diameter_runs = [("wider", at_diameter(1.05)), ("narrower", at_diameter(0.97))]
-    probes.append(("an allowable no diameter in the bracket meets",
-                   ("CONVERTER/Bed1/system/flowsheetDict",
-                    lambda t: t.replace("allowable 1 bar;", "allowable 0.00001 bar;")),
-                   "NO diameter in the bracket [0.1, 10] m"))
-
-    #  The probes are independent runs: in parallel, so the gate costs one
-    #  run's wall clock and not five (the faster-gates rule, never fewer arms).
-    def probe(args):
-        label, edit, expect = args
-        with tempfile.TemporaryDirectory() as td:
-            rc, out, js = run(copy(td, edit))
-        return label, expect, out, js
-
-    def diameter_probe(args):
-        label, edit = args
-        with tempfile.TemporaryDirectory() as td:
-            rc, out, js = run(copy(td, edit))
-        return label, rc, out, js
-
-    def fixture(tol):
-        with tempfile.TemporaryDirectory() as td:
-            case = two_beds(td, OUTER % tol)
-            if tol != "1.0e-6":
-                #  The tie: two EQUAL beds, whose drops differ only by the
-                #  second one's slightly lower pressure (~1 %), inside a 5 % tol.
-                fs = case / "system/flowsheetDict"
-                fs.write_text(fs.read_text().replace("V_R           3.0e-3;",
-                                                     "V_R           1.0e-3;"))
-            return tol, run(case)
-
-    fixture_refusals = [
-        ("largestOf with one quantity",
-         OUTER.replace("bed1.dP_over_allowable  bed2", "bed2") % "1.0e-6",
-         "needs at least two quantities"),
-        ("largestOf beside path",
-         OUTER.replace("value 1.0;", "path bed1.dP_bed_bar;  value 1.0;") % "1.0e-6",
-         "Keep one form"),
-    ]
-
-    def fixture_refusal(args):
-        label, outer, expect = args
-        with tempfile.TemporaryDirectory() as td:
-            rc, out, js = run(two_beds(td, outer))
-        return label, expect, rc, out
-
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        f_results = ex.map(probe, probes)
-        f_diam = ex.map(diameter_probe, diameter_runs)
-        f_fix = ex.map(fixture, ["1.0e-6", "0.05"])
-        f_fixref = ex.map(fixture_refusal, fixture_refusals)
-        results = list(f_results)
-        diam = list(f_diam)
-        fix = list(f_fix)
-        fixref = list(f_fixref)
+    results = [f.result() for f in f_results]
+    diam = [f.result() for f in f_diam]
+    fix = [f.result() for f in f_fix]
+    fixref = [f.result() for f in f_fixref]
+    ex.shutdown(wait=True)
 
     for label, rc, out, js in diam:
         if rc != 0 or js is None:

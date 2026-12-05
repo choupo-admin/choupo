@@ -2265,6 +2265,26 @@ sweep, \code{--fast}, \code{--scope}, \code{--gui}, \code{--witnesses},
 branch's head.  A refusal names each file and the remedy,
 \code{chmod +x} and \code{git update-index --chmod=+x}.
 
+\paragraph{\code{bin/integrate} runs no check twice on one tree.}
+Three repeats were measured in the 2612 integration (C607).  (1)~The manifest
+step sent every wanted gate to \code{gate\_manifest.py --only} (an hour and a half) because a \code{--gui} tier had run, although every one of them had
+already been observed on that tree by the gate step; the tree now counts as
+changed only when HEAD moved or \code{git status --porcelain} is non-empty (the one step that
+edits, \code{repoint\_citations}, commits), and otherwise the observations are
+written with \code{--record}.  (2)~\code{bin/runTests --gui} re-ran the gates the
+gate step had just passed; \code{bin/integrate} now names them in a file,
+\code{CHOUPO\_GUI\_REUSED\_GATES} (line~1 the tree hash, then one gate per
+line), and \code{--gui} prints each \code{REUSED} and counts it in the tally
+only while that hash is the current tree and \code{git status --porcelain} is empty;
+run alone, \code{--gui} behaves as before.  (3)~When the diff reaches the full
+sweep, \code{bin/integrate} no longer runs scope and gates and then stops at
+exit~3 for a second validation: it prints the plan's reasons as the sweep's
+written reason and runs \code{bin/runTests} once instead of scope, gates,
+\code{--fast} and \code{--gui} (the sweep contains the GUI tests and the
+typecheck), exiting 0 on FAIL~0; the sweep's gate observations are not
+collected, so the manifest step uses \code{--only} and the verdict says so.
+\code{--no-full} restores the old stop at exit~3.
+
 
 % Source: bin/runTests:507-518 (the flag and its contract), :833-842 (the
 % not-recordable markers; a case with no golden is skipped), :845-849 and

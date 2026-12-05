@@ -479,6 +479,7 @@ import subprocess
 import tempfile
 import threading
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1908,6 +1909,43 @@ def _run_copy(src: Path, edit, keep_layout=True):
 
 
 def check_catalyst_bed(problems, notes):
+    """(n) -- see `_check_catalyst_bed` (the arm's body and its sabotages)."""
+    #  PARALLEL PROBES (C607 S6): the witness and the two probe copies are
+    #  three independent solves of the same plant (the copies ignore the
+    #  witness's design/, reports/, converged/), about 147 s each.  With
+    #  CHOUPO_GATE_PROBES >= 2 (default 3) they run side by side, still
+    #  under the `_slots` semaphore, and their results are consumed in the
+    #  fixed order below, so the verdict is the sequential walk's byte for
+    #  byte.  CHOUPO_GATE_PROBES=1 is today's order (probes only after a
+    #  witness that passed its checks).
+    src = ROOT / KINETIC
+    probe_edits = (
+        lambda t: re.sub(r'\bcatalystPrice\s+[^;]*;', '', t),
+        lambda t: re.sub(r'\bcatalystBulkDensity\s+[^;]*;', '', t))
+    try:
+        width = int(os.environ.get("CHOUPO_GATE_PROBES", "3"))
+    except ValueError:
+        width = 3
+    futs = None
+    if width >= 2:
+        pool = ThreadPoolExecutor(max_workers=min(width, 3))
+        f_w = pool.submit(run_case, KINETIC)
+        futs = [pool.submit(_run_copy, src, e) for e in probe_edits]
+        pool.shutdown(wait=False)
+
+    try:
+        _check_catalyst_bed(problems, notes, futs, f_w if futs else None)
+    finally:
+        #  A probe the body never consumed (the witness failed early) is
+        #  waited for and its temp copy removed; a consumed one is gone.
+        for f in futs or ():
+            try:
+                shutil.rmtree(f.result()[0].parent, ignore_errors=True)
+            except Exception:
+                pass
+
+
+def _check_catalyst_bed(problems, notes, futs, f_w):
     """(n) -- see the module docstring.  The RECOMPUTATIONS are the point: a
     golden pins what the run PRINTS, and only a recomputation from the
     DECLARATION (the postDict's density and price) and from the unit's OWN
@@ -1940,7 +1978,7 @@ def check_catalyst_bed(problems, notes):
     closing braces, so the copy refused the RUN with a parse error and the
     arm reported the engine broken -- the probe removes the STATEMENT now.
     """
-    rc, out, err = run_case(KINETIC)
+    rc, out, err = f_w.result() if futs else run_case(KINETIC)
     if rc != 0:
         problems.append("check_design_sheet(n): %s failed (rc=%d).\n    %s"
                         % (KINETIC, rc, err.strip()[:300]))
@@ -2062,8 +2100,8 @@ def check_catalyst_bed(problems, notes):
     #  the whole line, and with it the entry's closing braces, so the copy
     #  refused the RUN with a parse error -- the probe broken, not the engine.
     src = ROOT / KINETIC
-    dst, rc2, out2, err2 = _run_copy(
-        src, lambda t: re.sub(r'\bcatalystPrice\s+[^;]*;', '', t))
+    dst, rc2, out2, err2 = (futs[0].result() if futs else _run_copy(
+        src, lambda t: re.sub(r'\bcatalystPrice\s+[^;]*;', '', t)))
     if rc2 != 0:
         problems.append("check_design_sheet(n): the copy without catalystPrice "
                         "failed (rc=%d) -- a missing price must refuse the "
@@ -2092,8 +2130,8 @@ def check_catalyst_bed(problems, notes):
     shutil.rmtree(dst.parent, ignore_errors=True)
 
     #  ---- WITHOUT a density: no mass, said in the basis, refused at cost --
-    dst, rc3, out3, err3 = _run_copy(
-        src, lambda t: re.sub(r'\bcatalystBulkDensity\s+[^;]*;', '', t))
+    dst, rc3, out3, err3 = (futs[1].result() if futs else _run_copy(
+        src, lambda t: re.sub(r'\bcatalystBulkDensity\s+[^;]*;', '', t)))
     if rc3 != 0:
         problems.append("check_design_sheet(n): the copy without "
                         "catalystBulkDensity failed (rc=%d).\n    %s"

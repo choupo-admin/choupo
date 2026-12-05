@@ -149,6 +149,11 @@ it alone, touching nothing).
 * **The gate manifest is never regenerated whole** (an hour); the gates the
   branch re-observed, the gates new to the tree and the gates whose claim
   moved in the validation run are re-observed with `--only`.
+  (C607: a gate the gate step observed on the same tree -- HEAD unmoved,
+  `git status --porcelain` empty -- is recorded with `--record`, not re-run; the
+  `--gui` tier skips, as REUSED, the gates already passed on that tree; a
+  shared path runs the full sweep once instead of scope + gates, `--no-full`
+  keeps the old exit 3.  See the developer guide.)
 * **The PDF read-back asks one question it can answer:** does each case the
   merge ADDS appear in a rebuilt guide's text (the Tutorials Guide lists every
   case).  *Rejected:* comparing rebuilt PDFs byte for byte with the committed

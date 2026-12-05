@@ -66,7 +66,7 @@ import ALIASES_RAW from "../../../tutorials/ALIASES?raw";
 // leaving logs / reports / per-case binaries in would bloat the bundle and
 // (worse) bake stale content into it --- e.g. an old `log.*` carrying the
 // project's former name and absolute paths.  Inputs only.
-const CASE_FILES = import.meta.glob(
+export const CASE_FILES = import.meta.glob(
   [
     "../../../tutorials/*/*/**/*",
     "!../../../tutorials/**/reports/**",
