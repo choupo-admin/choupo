@@ -25371,6 +25371,10 @@ defect — look for what else went with it.
 
 > **C621. AI MANUALS SIZED FOR FREE ASSISTANTS (2026-12-05).**  Measured on a free assistant: links only if typed by the user, a fetched page cut at about 13 KB, a pasted message cut at about 32 KB.  start-here <= 12 KB; every student-path file <= 30 KB; a page with one Copy button per file.  Status: BACKLOG.tsv.
 
+> **C622. SPECIATION: WHAT A FREE ASSISTANT LACKED TO GET IT RIGHT FIRST TIME (2026-12-05).**  The electrolytes pack does not cite wineAcids01; the master-ion refusal does not suggest the species; speciate defaults temperature to 298.15 K silently.  Status: BACKLOG.tsv.
+
+> **C623. GENERIC MODULE RECORDS DECLARE NO FLOW LIMITS (2026-12-05).**  A concentrate below the class minimum passes unannounced.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
