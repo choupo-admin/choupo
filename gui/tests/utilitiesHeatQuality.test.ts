@@ -24,7 +24,8 @@ import { describe, expect, it } from "vitest";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
   KELVIN, WATER_CRITICAL, carnotFactor, exchanger, idealCop, idealWorkPerCold,
-  lmtd, realWorkPerCold, tsatWater,
+  lmtd, realWorkPerCold, tsatWater, coldPrice, cycleCarnotCop, heatPumpPrice,
+  REFRIGERANTS, canCondenseAt, coldestEvaporator,
 } from "../src/ui/methods/utilitiesHeatMath.js";
 import {
   UTILITIES_LIMITS, UTILITIES_QUIZ, UTILITIES_STEPS,
@@ -116,5 +117,51 @@ describe("the lesson", () => {
     const all = UTILITIES_STEPS.map((s) => s.body).join(" ");
     expect(all).toContain("YOUR");
     expect(all.toLowerCase()).not.toContain("eur/");
+  });
+});
+
+describe("the price of cold: evaporate below, condense above", () => {
+  it("Tc 8 C, 5 K, condensing 35 C: Carnot 276.15/32, 4.3148 at 0.5, 0.2317 kW/kW", () => {
+    const p = coldPrice(8 + KELVIN, 5, 35 + KELVIN, 0.5)!;
+    expect(p.tEvap).toBeCloseTo(276.15, 9);
+    expect(p.carnotCop).toBeCloseTo(276.15 / 32, 9);
+    expect(p.cop).toBeCloseTo(4.3148, 3);
+    expect(p.electricityPerCold).toBeCloseTo(0.2317, 3);
+  });
+  it("the ammonia record's own point: 239.82 K to 308.15 K at 0.5 gives its COP 1.75", () => {
+    const p = coldPrice(239.82 + 5, 5, 308.15, 0.5)!;
+    expect(p.carnotCop).toBeCloseTo(3.5097, 4);
+    expect(p.cop).toBeCloseTo(1.755, 3);
+  });
+  it("no silent clamp: an evaporator at or above the condenser has no price", () => {
+    expect(coldPrice(40 + KELVIN, 5, 35 + KELVIN, 0.5)).toBeNull();
+    expect(cycleCarnotCop(308.15, 308.15)).toBeNull();
+  });
+});
+
+describe("the heat pump that raises heat", () => {
+  it("20 C to 80 C, 5 K each side: 288.15 K, 358.15 K, Carnot 5.116, 2.56 at 0.5; heat = cold + work", () => {
+    const h = heatPumpPrice(20 + KELVIN, 80 + KELVIN, 5, 5, 0.5)!;
+    expect(h.tEvap).toBeCloseTo(288.15, 9);
+    expect(h.tCond).toBeCloseTo(358.15, 9);
+    expect(h.carnotCop).toBeCloseTo(358.15 / 70, 9);
+    expect(h.carnotCop).toBeCloseTo(5.116, 3);
+    expect(h.heatPerWork).toBeCloseTo(2.558, 3);
+    expect(h.heatPerWork).toBeCloseTo(h.coldPerWork + 1, 12);
+  });
+  it("is undefined when the source is hotter than the delivery", () => {
+    expect(heatPumpPrice(100 + KELVIN, 80 + KELVIN, 5, 5, 0.5)).toBeNull();
+  });
+});
+
+describe("the refrigerant ladder (catalogue Tb and Tc)", () => {
+  it("falls in boiling point, and the two rules follow", () => {
+    const tb = REFRIGERANTS.map((r) => r.tb);
+    expect([...tb].sort((a, b) => b - a)).toEqual(tb);
+    const by = (n: string) => REFRIGERANTS.find((r) => r.name === n)!;
+    expect(coldestEvaporator(by("ammonia"))).toBeCloseTo(239.82, 2);
+    expect(canCondenseAt(by("ammonia"), 308.15)).toBe(true);
+    expect(canCondenseAt(by("ethane"), 308.15)).toBe(false); // Tc 305.32 K
+    expect(canCondenseAt(by("propane"), 308.15)).toBe(true);
   });
 });
