@@ -409,6 +409,11 @@ propertyManifest
   -- under `<case>/data/standards/<rel>`, the cwd's `data/` the engine looks at
   first, so the unzipped folder runs from itself and its pins still verify
   (`pinned`).  A case already sealed is downloaded as it is.
+* A case reaches the browser app by three doors that meet in one funnel: File,
+  Open Case folder; File, Open Case from .zip; File, Open Case from AI answer
+  (the assistant's `=== FILE: <path> ===` reply pasted whole, `docs/ai/brief.md`
+  section 2).  Each finds the one folder holding `system/controlDict`; the
+  missing `0/` files are completed by the engine at Run, announced.
 * A run hashes every pin at start (`changed`, `vanished`) and compares the files
   it parsed with the pins at the end (`unpinned`); the result's `seal.verdict` is
   `pinned` or `drifted` with each record tagged.  Announced by default; REFUSED

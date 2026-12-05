@@ -13,7 +13,7 @@ export const PROMPTS = {
       "heading": "The prompt",
       "prompt": "I want to work with Choupo (https://www.choupo.org): learn it first from https://www.choupo.org/llm/start-here.md (if you cannot open that page, tell me and I will paste it; never work from memory of Choupo), then ask me, in my language, what I want to do.",
       "notes": [
-        "Have at hand: the product, the rate, the purity, where the feed comes from and any measured data you hold. Run each case the assistant gives you in the app at https://www.choupo.org/app (File, Open Case from .zip, or paste its reply; File, Complete 0/; Run) and tell it what you saw."
+        "Have at hand: the product, the rate, the purity, where the feed comes from and any measured data you hold. Run each case the assistant gives you in the app at https://www.choupo.org/app (File, Open Case from AI answer… and paste its reply, or File, Open Case from .zip…; then Run) and tell it what you saw."
       ]
     }
   ]

@@ -122,6 +122,7 @@ import {
 import { openEduToolsFind } from "./methods/EduToolsFind.js";
 import { OpenTutorialModal } from "./OpenTutorialModal.js";
 import { NewCaseModal } from "./NewCaseModal.js";
+import { OpenFromAnswerDialog, EV_OPEN_ANSWER, OPEN_ANSWER_LABEL } from "./OpenFromAnswerDialog.js";
 import { DuplicateCaseModal } from "./DuplicateCaseModal.js";
 import { readCaseAt, importCase, slugifyCaseName } from "../cases/workspace.js";
 import { localCaseDir } from "../case/caseName.js";
@@ -342,6 +343,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
   }, []);
   const [openTutorialOpen, openTutorialCtl] = useDisclosure(false);
   const [newCaseOpen, newCaseCtl] = useDisclosure(false);
+  const [answerOpen, answerCtl] = useDisclosure(false);
   const [dupOpen, dupCtl] = useDisclosure(false);
   // Duplicate acts on the OPEN case -> only a local case can be duplicated
   // (a bundled tutorial is read-only; copy it via "Open Local" after New).
@@ -359,8 +361,11 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
   // importCase throws the "bridge not reachable" sentinel and we fall back to the
   // memory-only viewer (loadExternalCase) -- where the 🤖 is hidden anyway.  The
   // student never sees a path, a folder, or the word "workspace".
-  const openConverging = (picked: OpenedCase | null) => {
+  const openConverging = (picked: OpenedCase | null, fromAnswer = false) => {
     if (!picked) return;                       // dialog cancelled
+    if (fromAnswer)
+      notifications.show({ title: "Opened from your assistant's answer",
+        message: `${Object.keys(picked.raw).length} files.`, color: "teal", autoClose: 4000 });
     // What a .zip held that is not in the case (a PDF in the folder, a README
     // beside it) is SAID, never dropped in silence (DEV.md 4c C107).
     for (const n of picked.notices ?? [])
@@ -381,6 +386,9 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
         const msg = (e as Error).message;
         if (/bridge not reachable/i.test(msg)) {
           loadExternalCase(picked.name, picked.files);  // hosted fallback (no bridge, console hidden)
+          if (fromAnswer)
+            notifications.show({ title: "Nothing is saved on this site",
+              message: "File, Download case (.zip) keeps it.", color: "yellow", autoClose: 7000 });
         } else {
           notifications.show({ title: "Could not open the case", message: msg, color: "red" });
         }
@@ -412,17 +420,20 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
     const onTut = () => openTutorialCtl.open();
     const onZip = () => openZipCase();
     const onFolder = () => openFolderCase();
+    const onAnswer = () => answerCtl.open();
+    window.addEventListener(EV_OPEN_ANSWER, onAnswer);
     window.addEventListener("choupo:welcome:new-case", onNew);
     window.addEventListener("choupo:welcome:open-tutorial", onTut);
     window.addEventListener("choupo:welcome:open-zip", onZip);
     window.addEventListener("choupo:welcome:open-folder", onFolder);
     return () => {
+      window.removeEventListener(EV_OPEN_ANSWER, onAnswer);
       window.removeEventListener("choupo:welcome:new-case", onNew);
       window.removeEventListener("choupo:welcome:open-tutorial", onTut);
       window.removeEventListener("choupo:welcome:open-zip", onZip);
       window.removeEventListener("choupo:welcome:open-folder", onFolder);
     };
-  }, [newCaseCtl, openTutorialCtl]);
+  }, [newCaseCtl, openTutorialCtl, answerCtl]);
 
   const reloadCase = () => {
     const dir = localCaseDir(tutorialName);
@@ -607,6 +618,9 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           </Menu.Item>
           <Menu.Item onClick={openZipCase}>
             Open Case from .zip…
+          </Menu.Item>
+          <Menu.Item onClick={answerCtl.open}>
+            {OPEN_ANSWER_LABEL}
           </Menu.Item>
           {reopenLabel && (
             <Menu.Item onClick={() => void reopenLastCase()}>
@@ -973,6 +987,8 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
       />
 
       <NewCaseModal opened={newCaseOpen} onClose={newCaseCtl.close} />
+      <OpenFromAnswerDialog opened={answerOpen} onClose={answerCtl.close}
+        onOpenCase={(p) => openConverging(p, true)} />
       <DuplicateCaseModal opened={dupOpen} onClose={dupCtl.close} />
     </>
   );
