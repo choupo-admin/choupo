@@ -214,11 +214,14 @@ run against the whole gate with the engine rebuilt, then restored + `make all`:
 
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -231,8 +234,25 @@ ECON = ROOT / "tutorials/steady/economics/economics01_esterification_dcf"
 ENV = {"CHOUPO_HOME": str(ROOT), "PATH": "/usr/bin:/bin", "CHOUPO_SUITE_TIMED": "1"}
 REL = 1e-6
 
-fails = []
-claims = []
+class _Sink(list):
+    """fails / claims: appended in the arms' order.  When the arms run side by
+    side each one appends to its OWN buffer (thread-local) and the buffers are
+    joined in the arms' declared order, so the output is the sequential one."""
+
+    def __init__(self):
+        super().__init__()
+        self._tl = threading.local()
+
+    def append(self, x):
+        buf = getattr(self._tl, "buf", None)
+        (buf if buf is not None else super()).append(x)
+
+    def capture(self, buf):
+        self._tl.buf = buf
+
+
+fails = _Sink()
+claims = _Sink()
 
 
 def fail(msg):
@@ -1865,6 +1885,56 @@ def arm_multi_golden(work):
                   " its productStage row")
 
 
+#  The arms are independent (each works in its own directories of `work`).
+#  CHOUPO_GATE_JOBS = how many run side by side (default min(4, cpus); 1 = the
+#  old sequential walk, arm after arm).  The two arms that start a nested
+#  bin/runTests run one after the other inside ONE task, so no two nested
+#  suites ever overlap.  Findings and claims are joined in the arms' order.
+ARM_ORDER = [arm_witness, arm_announcements, arm_rules, arm_refusals, arm_absent,
+             arm_golden, arm_multiproduct, arm_one_product, arm_multi_refusals,
+             arm_multi_golden, arm_dosage, arm_product_clean]
+NESTED_RUNTESTS = (arm_golden, arm_multi_golden)
+
+
+def _jobs():
+    try:
+        n = int(os.environ.get("CHOUPO_GATE_JOBS", "") or 0)
+    except ValueError:
+        n = 0
+    return n if n > 0 else min(4, os.cpu_count() or 1)
+
+
+def run_arms(work):
+    if _jobs() == 1:
+        for arm in ARM_ORDER:
+            arm(work)
+        return
+    bufs = {arm: ([], []) for arm in ARM_ORDER}
+    errs = {}
+
+    def task(group):
+        for arm in group:
+            fails.capture(bufs[arm][0])
+            claims.capture(bufs[arm][1])
+            try:
+                arm(work)
+            except BaseException as e:   # re-raised in the arms' order below
+                errs[arm] = e
+            finally:
+                fails.capture(None)
+                claims.capture(None)
+
+    groups = [[a] for a in ARM_ORDER if a not in NESTED_RUNTESTS]
+    groups.insert(0, list(NESTED_RUNTESTS))
+    with ThreadPoolExecutor(max_workers=_jobs()) as ex:
+        list(ex.map(task, groups))
+    for arm in ARM_ORDER:
+        list.extend(fails, bufs[arm][0])
+        list.extend(claims, bufs[arm][1])
+        if arm in errs:
+            raise errs[arm]
+
+
 def main():
     argv = sys.argv[1:]
     keep = Path(argv[argv.index("--keep") + 1]).resolve() if "--keep" in argv else None
@@ -1877,18 +1947,7 @@ def main():
     work = keep or Path(tempfile.mkdtemp(prefix="batchplan."))
     work.mkdir(parents=True, exist_ok=True)
     try:
-        arm_witness(work)
-        arm_announcements(work)
-        arm_rules(work)
-        arm_refusals(work)
-        arm_absent(work)
-        arm_golden(work)
-        arm_multiproduct(work)
-        arm_one_product(work)
-        arm_multi_refusals(work)
-        arm_multi_golden(work)
-        arm_dosage(work)
-        arm_product_clean(work)
+        run_arms(work)
     finally:
         if not keep:
             shutil.rmtree(work, ignore_errors=True)
