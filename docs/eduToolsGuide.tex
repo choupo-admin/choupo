@@ -3969,12 +3969,28 @@ worth more, how far does it pay to recover heat before the cooling water, and ho
 do steam systems up to supercritical recover heat and why do they need ultra-pure
 water?}
 
-Five steps and five cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
+Five steps, seven cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
 work a kilojoule of heat could yield at 500, 150 and 50\,\textdegree C and at a
-temperature you slide, against an ambient you set.  \textbf{Card~2:} the ideal work
-per kilowatt of cold from ambient down to $-100$\,\textdegree C, and the same at a
-fraction of the ideal COP that you supply (default 0.5, a placeholder).
-\textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
+temperature you slide, against an ambient you set.  \textbf{Card~2:} electricity
+per kilowatt of cold.  The machine evaporates below the cold it serves (an
+evaporator difference, default 5\,K) and condenses above its heat sink (default
+35\,\textdegree C, the value the catalogue ammonia record uses); the card shows the
+evaporating temperature, the Carnot COP $T_{evap}/(T_{cond}-T_{evap})$, the COP at
+a fraction of Carnot that you supply (default 0.50, the ammonia record's
+assumption) and the kilowatts of electricity per kilowatt of cold.  When the
+evaporator is not below the condenser it says that cooling water or air does the
+job and shows no number (no silent clamp).  \textbf{Card~2b:} the refrigerant ladder
+by two rules, (a) an evaporator held above 1\,atm cannot go below the normal
+boiling point and (b) a fluid cannot condense above its critical temperature, so
+a fluid critical below the cooling water needs a warmer stage (a cascade), with
+the boiling and critical points of ammonia, propane, propylene, ethane, ethylene,
+methane and nitrogen read from the catalogue's component records; the secondary
+coolants chilled water and propylene-glycol brine; of all these only chilledWater,
+refrigerationPG and refrigerationNH3 are priced utilities today.
+\textbf{Card~2c:} a heat pump that raises heat, $COP_{heating}=T_{cond}/(T_{cond}-T_{evap})$
+with an exchanger difference at each side, the heat delivered equal to the cold
+taken plus the work (20\,\textdegree C to 80\,\textdegree C, 5\,K each side: 5.12
+Carnot, 2.56 kW of heat per kW of electricity at half of Carnot).  \textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
 choose, with the saturation temperature computed, and thermal oil, fired heater and
 two refrigeration levels at temperatures you type, each ranked by relative exergy
 per kilowatt, never money.  \textbf{Card~4:} one counter-current exchanger between a
@@ -3995,9 +4011,9 @@ critical point.
 \subsubsection*{What this tool does not carry}
 
 No price, no catalogue temperature for oil or fired heaters, no real COP and no
-heat-transfer coefficient: each is an input.  The recovery card is one exchanger,
-not a network; heat pumps, absorption chillers and organic Rankine cycles are only
-named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
+heat-transfer coefficient: each is an input (the fraction of Carnot included).  The
+recovery card is one exchanger, not a network; absorption chillers and organic
+Rankine cycles are only named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
 demineralisation, deaeration, blowdown) are text without a source on the page and
 without limit values.  References: Kemp 2007, R.~Smith 2016, Linnhoff and
 Hindmarsh 1983, Wagner and Pru\ss{} 2002.
