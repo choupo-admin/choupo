@@ -27,15 +27,15 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  clipboardContext -- the "clipboard bridge" between the Choupo GUI and the
-  student's OWN claude.ai (their subscription).  No install, any OS, no backend.
+  clipboardContext -- the copy/paste path between the Choupo GUI and the
+  student's OWN AI assistant (their subscription).  No install, any OS, no backend.
 
   buildClaudeContext(): assembles a paste-ready package -- a preamble (role +
   the rules), the bundled docs/ai authoring guide (knowledge in the tool), the
   open case's files, the user's request, and a strict RETURN FORMAT so the reply
   can be parsed back.  The student pastes it into claude.ai.
 
-  parseClaudeReply() / applyEdits(): take Claude's reply, pull out the edited
+  parseAiAnswer() / applyEdits(): take the assistant's answer, pull out the edited
   files, validate the dict ones, and update the in-memory case (the GUI reflects
   the change; persist via download -- dicts on disk stay the source of truth).
 \*---------------------------------------------------------------------------*/
@@ -45,9 +45,8 @@ import { authoringGuide } from "./authoringGuide.js";
 import { parse } from "../dict/parser.js";
 import { toJson } from "../dict/json.js";
 
-// Delimiter the agent must use so we can parse edits back (NOT markdown fences
-// -- those nest badly inside dict comments).
-const FILE_RE = /=== FILE: (.+?) ===\r?\n([\s\S]*?)\r?\n=== END FILE ===/g;
+// Delimiters the assistant must use so its answer can be parsed back (NOT
+// markdown fences -- those nest badly inside dict comments): see parseAiAnswer.
 
 const PREAMBLE = `You are helping AUTHOR a Choupo case (plain-text "dicts").  Choupo is an
 educational glass-box chemical-process simulator; the dicts on disk are the
@@ -107,14 +106,135 @@ export function buildRequestContext(
 
 export interface ClaudeEdit { path: string; content: string; }
 
-export function parseClaudeReply(text: string): ClaudeEdit[] {
-  const out: ClaudeEdit[] = [];
-  let m: RegExpExecArray | null;
-  FILE_RE.lastIndex = 0;
-  while ((m = FILE_RE.exec(text)) !== null) {
-    out.push({ path: m[1]!.trim(), content: m[2]! });
+/** One file found in an assistant's answer. */
+export interface AnswerFile {
+  path: string;
+  content: string;
+  /** false only for the LAST block when the text ends before its closer. */
+  closed: boolean;
+}
+
+/** What a pasted answer is, read once.  `refusal` is a message the student can
+ *  paste back to the assistant; when it is set nothing may be opened. */
+export interface AiAnswer {
+  files: AnswerFile[];
+  /** How many blocks had a markdown fence line around them removed. */
+  fenceFiles: number;
+  /** The last block's path when the answer stops inside it. */
+  cutOff: string | null;
+  refusal: string | null;
+}
+
+/** A pasted answer larger than this is refused ("ask for a .zip"). */
+export const ANSWER_LIMIT_CHARS = 2 * 1024 * 1024;
+
+const HEADER_RE = /^=== FILE: (.+?) ===\s*$/;
+const CLOSER_RE = /^=== END FILE ===\s*$/;
+const FENCE_RE = /^\s*```/;
+
+/** Not a path inside the case: empty, absolute, drive letter, or with `..`. */
+export function badAnswerPath(p: string): boolean {
+  if (p.trim() === "") return true;
+  if (/^[/\\]/.test(p) || /^[A-Za-z]:/.test(p)) return true;
+  return p.split(/[/\\]/).some((seg) => seg === "..");
+}
+
+/** Parse an assistant's reply (brief.md section 2) -- ONE home, pure.
+ *  A block opens at `=== FILE: <path> ===` and closes at `=== END FILE ===`
+ *  or at the next header (assistants forget the closer between files); the
+ *  LAST block must carry its closer, else the answer is cut off and refused.
+ *  A markdown fence line right after a header / before a closer is dropped.
+ *  Text outside blocks is ignored. */
+export function parseAiAnswer(text: string): AiAnswer {
+  const out: AiAnswer = { files: [], fenceFiles: 0, cutOff: null, refusal: null };
+  if (text.length > ANSWER_LIMIT_CHARS) {
+    out.refusal = "Too large for a pasted answer; ask for a .zip.";
+    return out;
+  }
+  let cur: { path: string; lines: string[] } | null = null;
+  const finish = (closed: boolean) => {
+    if (!cur) return;
+    let lines = cur.lines;
+    let fenced = false;
+    if (lines.length > 0 && FENCE_RE.test(lines[0]!)) { lines = lines.slice(1); fenced = true; }
+    // the closing fence may be followed by blank lines before the closer
+    let k = lines.length;
+    while (k > 0 && lines[k - 1]!.trim() === "") k--;
+    if (k > 0 && /^\s*```\s*$/.test(lines[k - 1]!)) {
+      lines = lines.slice(0, k - 1); fenced = true;
+    }
+    if (fenced) out.fenceFiles++;
+    out.files.push({ path: cur.path, content: lines.join("\n"), closed });
+    cur = null;
+  };
+  for (const line of text.split(/\r?\n/)) {
+    const h = HEADER_RE.exec(line);
+    if (h) { finish(true); cur = { path: h[1]!.trim(), lines: [] }; continue; }
+    if (cur && CLOSER_RE.test(line)) { finish(true); continue; }
+    if (cur) cur.lines.push(line);
+  }
+  if (cur) {
+    const last: string = (cur as { path: string }).path;
+    finish(false);
+    out.cutOff = last;
+  }
+  if (out.files.length === 0) {
+    out.refusal = "No `=== FILE: … ===` block in this text.  Ask your assistant to send "
+      + "the case in the reply format of brief.md section 2.";
+    return out;
+  }
+  if (out.cutOff !== null) {
+    out.refusal = `The answer stops inside \`${out.cutOff}\`: it was cut off.  Ask the `
+      + `assistant to send \`${out.cutOff}\` again, ending with \`=== END FILE ===\`.`;
+    return out;
+  }
+  const seen = new Set<string>();
+  for (const f of out.files) {
+    if (badAnswerPath(f.path)) {
+      out.refusal = `\`${f.path}\` is not a path inside the case.`;
+      return out;
+    }
+    if (seen.has(f.path)) {
+      out.refusal = `\`${f.path}\` appears twice; which one is meant?`;
+      return out;
+    }
+    seen.add(f.path);
   }
   return out;
+}
+
+/** True when the answer carries the case's `system/controlDict` (under at
+ *  most one leading folder): it is a COMPLETE case, not changes to one. */
+export function answerHasControlDict(a: AiAnswer): boolean {
+  return a.files.some((f) => /^([^/]+\/)?system\/controlDict$/.test(f.path));
+}
+
+/** What the dialog does with a read answer: open it as a complete case, apply
+ *  it as changes to the open case of the student's (an `external:` or `local:`
+ *  case, never a bundled tutorial), or refuse it. */
+export function answerMode(a: AiAnswer, tutorialName: string): "case" | "changes" | "refused" {
+  if (a.refusal) return "refused";
+  if (answerHasControlDict(a)) return "case";
+  return tutorialName.startsWith("external:") || tutorialName.startsWith("local:")
+    ? "changes" : "refused";
+}
+
+/** The case name an answer proposes: the `# title` of its DESIGN.md, slugged,
+ *  else `ai-case`. */
+export function answerCaseName(a: AiAnswer): string {
+  const d = a.files.find((f) => /(^|\/)DESIGN\.md$/.test(f.path));
+  const m = d ? /^#\s+(.+)$/m.exec(d.content) : null;
+  const slug = (m?.[1] ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+  return slug || "ai-case";
+}
+
+/** The grammar message of one file of the answer, or null when it reads (or is
+ *  not a dict the GUI parses).  The message carries the parser's own line. */
+export function answerFileGrammar(f: AnswerFile): string | null {
+  const key = Object.keys(DICT_FIELD).find((k) => f.path === k || f.path.endsWith("/" + k));
+  if (!key) return null;
+  try { parse(f.content, { sourceName: f.path }); return null; }
+  catch (e) { return (e as Error).message; }
 }
 
 // Map a relative path to the CaseFiles dict field it parses into (else raw).

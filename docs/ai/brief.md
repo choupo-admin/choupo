@@ -70,9 +70,10 @@ A reply that carries files starts with `DESIGN.md`.  Every file as:
 ```
 
 Paths relative to the case folder.  The student pastes the reply into the
-app (clipboard bridge) or saves the files as a `.zip` and uses
-*Open case .zip*.  **Close every block with `=== END FILE ===`**: the
-clipboard bridge parses only closed blocks; the zip route ignores the line.
+app (File, Open Case from AI answer…) or saves the files as a `.zip` and uses
+File, Open Case from .zip….  **Close every block with `=== END FILE ===`**: the
+app refuses an answer whose last block is unclosed as cut off; the zip route
+ignores the line.  Do not wrap a block in a markdown code fence.
 No prose between files; explanations go in `DESIGN.md` or in `//` comments.
 Asked for a `.zip`: `DESIGN.md` goes inside it; your message carries the
 decisions and the student's next step.

@@ -24,9 +24,9 @@ A gate (`bin/curate/check_doc_references.py`) holds each `file:line` to the tree
   unit operation keys .. each unit's own .cpp under src/unitOperations/ (unit-ops.md is NOT authoritative)
   phaseChanger mixture . src/unitOperations/heatTransfer/PhaseChanger.cpp (C202 item 1)
   feedStage ranges ..... src/unitOperations/distillation/DistillationColumn.cpp:1382,1351,2373
-  §10 apply a reply .... gui/src/agent/clipboardContext.ts:57 (FILE_RE needs END FILE), :138-166 (applyEdits:
+  §10 apply a reply .... gui/src/agent/clipboardContext.ts:148 (parseAiAnswer: a block closes at END FILE or the next header, an unclosed last block refuses), :248-276 (applyEdits:
                          replace or add into rawFiles/extraFiles, parse-validated dicts, no delete);
-                         gui/src/ui/ClipboardBridge.tsx:80-93 (changed files applied, then Complete 0/ hint)
+                         gui/src/ui/OpenFromAnswerDialog.tsx:123-134 (changed files applied, then Complete 0/ hint)
   §10 ORPHAN / MISSING . src/unitOperations/flowsheet/Flowsheet.cpp:2413-2442,2464 (0/ completeness refusal)
   §10 init0 no overwrite src/applications/choupoSolve/main.cpp:537-538; gui/src/case/completeZero.ts:48-56
 ```
