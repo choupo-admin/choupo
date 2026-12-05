@@ -34,6 +34,9 @@ export interface Prediction {
   options: readonly string[];
   /** Which option the engine's numbers support; null while the run is pending. */
   observed?: number | null;
+  /** The engine's own message when the run behind `observed` failed or was refused;
+   *  with `observed` null it replaces "The engine is running ...". */
+  failed?: string | null;
   /** Drawn beside "You said / The engine shows". */
   why?: string;
 }
@@ -106,7 +109,9 @@ export function LessonPredict({ prediction, children }: { prediction: Prediction
               You said: <b>{prediction.options[committed!]}</b>
               {observed !== null
                 ? <> · The engine shows: <b>{prediction.options[observed]}</b></>
-                : <> · The engine is running ...</>}
+                : prediction.failed
+                  ? <> · <span data-lesson-predict-failed="">The engine's run did not finish: {prediction.failed}</span></>
+                  : <> · The engine is running ...</>}
             </Text>
             {observed !== null && prediction.why && <Text size="xs" c="dimmed" mt={2}>{prediction.why}</Text>}
           </Box>

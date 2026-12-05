@@ -100,6 +100,17 @@ describe("lessonAnchors (b) the predict gate", () => {
     expect(predictAt).toBeGreaterThanOrEqual(0);
     expect(predictAt).toBeLessThanOrEqual(blocks.findIndex(hasMark));
   });
+  it("says a failed run failed (no \"running\"), and keeps \"running\" when nothing failed", () => {
+    commitPrediction("p1", 0);
+    const pred = (extra: object) => ({ ...anchorDoc, predictions: [{ ...anchorDoc.predictions![0]!, observed: null, ...extra }] });
+    const failed = draw(pred({ failed: "choupoBatch did not finish." }));
+    expect(failed).toContain("data-lesson-predict-failed");
+    expect(failed).toContain("choupoBatch did not finish.");
+    expect(failed).not.toContain("running");
+    const pending = draw(pred({}));
+    expect(pending).toContain("The engine is running");
+    expect(pending).not.toContain("data-lesson-predict-failed");
+  });
   it("waits for a pick before the commit button works (no result before a guess)", () => {
     expect(draw(anchorDoc)).toContain("Commit my prediction");
   });

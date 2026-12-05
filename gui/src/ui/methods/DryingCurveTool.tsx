@@ -1314,6 +1314,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
     blocks,
     predictions: DRYING_PREDICTIONS.map((pr) => ({
       id: pr.id, q: pr.q, options: pr.options, why: pr.why, observed,
+      failed: busy ? null : err ?? null,
     })),
   };
   //  Nothing of the checks (or the stored decision) is drawn before the commit.

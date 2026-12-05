@@ -169,7 +169,7 @@ export function LoadingCollapseCard({ loading, endTime, overridesAt, baseKey }: 
           declared curve, not a mechanism, so a drying test on the real loading is what settles it.
         </Text>
       </Alert>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -414,7 +414,7 @@ export function TrayDayCard(): JSX.Element {
           changes it, and the loading card above shows how.  The arithmetic is the page&apos;s.
         </Text>
       </Alert>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -502,7 +502,7 @@ export function HotProductCard(): JSX.Element {
           interpolation and names the column so.
         </Text>
       </Alert>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -621,7 +621,7 @@ export function SprayChamberCard(): JSX.Element {
           witness, and the other flow gives another residence time.
         </Text>
       </Alert>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }

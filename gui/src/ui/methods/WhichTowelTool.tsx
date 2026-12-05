@@ -94,7 +94,7 @@ function DryThem({ facts, busy, yHumid, errs }: {
           aria="Water left on each of two trays against time, one tray per air stream" xZero yZero />
         {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">integrating two trays</Text></Group>}
       </Box>
-      {errs.filter((e): e is string => !!e).map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {errs.filter((e): e is string => !!e).map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -279,6 +279,7 @@ export function WhichTowelTool({ recorded }: { recorded?: RecordedDecision | nul
     predictions: TOWEL_PREDICTIONS.map((p, i) => ({
       id: p.id, q: p.q, options: p.options, why: p.why,
       observed: i === 0 ? first : floor,
+      failed: sweep.busy ? null : sweep.errs.find((e): e is string => !!e) ?? null,
     })),
   };
   // Nothing of the checks (or the stored decision) is drawn before the commit.
