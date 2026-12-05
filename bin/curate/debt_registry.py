@@ -1202,7 +1202,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/CaseAssemblyTool.tsx": 12,
     "gui/src/ui/methods/ClausGibbsTool.tsx": 9,
     "gui/src/ui/methods/ColumnControlTool.tsx": 5,
-    "gui/src/ui/methods/CompressionTool.tsx": 2,
+    "gui/src/ui/methods/CompressionTool.tsx": 1,
     "gui/src/ui/methods/CorrelationSimplicityTool.tsx": 1,
     "gui/src/ui/methods/CosmoSacTheoryTool.tsx": 3,
     "gui/src/ui/methods/DatabaseToParametersTool.tsx": 5,
