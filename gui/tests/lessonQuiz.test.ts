@@ -127,6 +127,7 @@ import { ADS_SEL_QUIZ, ADS_SEL_STEPS } from "../src/ui/methods/adsorbentSelectio
 import { FOUR_WAYS_QUIZ, FOUR_WAYS_STEPS, FourWaysMixtureTool } from "../src/ui/methods/FourWaysMixtureTool.js";
 import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
+import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
 import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesson.js";
 import { FilterPressTool } from "../src/ui/methods/FilterPressTool.js";
@@ -334,6 +335,13 @@ interface QuizEntry {
 
 /** THE COVERAGE REQUIREMENT: the tools that must end with a quiz. */
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
+  //  C535 S5: no `tool` here (check (d)): the chapter draws nothing of its quiz before the
+  //  student commits the two predictions (tests/whichTowel.test.ts renders it after).
+  "which-towel-dries-first": {
+    quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
+    lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
+    file: "src/ui/methods/WhichTowelTool.tsx",
+  },
   "why-did-it-not-dry": {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",

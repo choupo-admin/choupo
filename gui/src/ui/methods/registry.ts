@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry"
+  | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry" | "which-towel-dries-first"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -327,8 +327,9 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "From the humidity chart that defines the basics, to the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+    intro: "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
     steps: [
+      { tool: "which-towel-dries-first", label: "Start", why: "Predict which of two wet things dries first, then watch the engine dry two trays." },
       { tool: "psychro", label: "Chart", why: "The air's state on the psychrometric chart." },
       { tool: "drying", label: "Curve", why: "How the moisture falls with time." },
       { tool: "dryer-selection", label: "Choose", why: "Which dryer suits the product." },
@@ -432,6 +433,12 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     ],
   },
 ];
+
+/** THE HOME'S ONE DOOR (C535 S5; docs/design/c535-drying-pilot.md 2.4): a
+ *  single chapter the EduTools home offers under its sentence as "Start from
+ *  the beginning", or null for no door.  It is one chapter, not a sequence:
+ *  the family bar does the rest (credo, the 2026-11-09 no-sequence ruling). */
+export const HOME_START: MethodToolId | null = "which-towel-dries-first";
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>
   METHOD_FAMILIES.find((f) => f.id === id) ?? null;
@@ -1238,6 +1245,22 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "at different rates, azeotropic boundaries, reactive absorption), "
       + "gathered in a decision table that names the origin of every row.",
     theory: "ch:ratebased",
+  },
+  //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
+  //  student predicts which of two equally wet towels dries first, then the
+  //  engine dries two trays of wet sugar in two air streams (the interim of
+  //  the case dryer04_two_rooms, docs/design/c535-drying-pilot.md 2.2).  The
+  //  humidity ratio Y is named for a purpose, and the floor (water activity)
+  //  is taught here, first.  Discipline is psychro's, so the family card
+  //  stays on the same shelf.
+  {
+    id: "which-towel-dries-first", level: "intro",
+    blurb: "Predict which of two wet things dries first, then watch why.",
+    label: "Which towel dries first?",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Why the water already in the air decides how fast a wet surface dries and how dry it can get: two equally wet trays in two warm air streams, the rate while the surface is wet as the room the air has left (the humidity ratio of the air at the surface less that of the air arriving), and a floor, the moisture the solid holds in balance with the air, that time cannot pass.  The student commits to a prediction before the engine runs anything.",
+    theory: "sec:drying-two-rooms",
   },
   {
     id: "psychro", level: "core", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",
