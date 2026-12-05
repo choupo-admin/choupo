@@ -15,15 +15,15 @@ import recorded from "../src/ui/methods/merkelHotDayRecorded.json";
 import { MERKEL_STEPS } from "../src/ui/methods/merkelLesson.js";
 
 type Row = { dryBulb_C: number; Twb_C?: number; coldWater_C?: number;
-  approach_K?: number; Q_kW?: number; refused?: boolean; why?: string };
+  approach_K?: number; Q_kW?: number; unsolved?: boolean; why?: string };
 const rows = recorded.rows as Row[];
-const ok = rows.filter((r) => !r.refused);
+const ok = rows.filter((r) => !r.unsolved);
 
 describe("merkel hot-day record", () => {
-  it("names the engine commit and the case, and keeps refusals visible", () => {
+  it("names the engine commit and the case, and keeps unsolved points visible", () => {
     expect(recorded.engineCommit).toMatch(/^[0-9a-f]{7,40}$/);
     expect(recorded.case).toBe("tutorials/steady/heat/coolingTower01_merkel");
-    for (const r of rows.filter((x) => x.refused)) expect(r.why!.length).toBeGreaterThan(0);
+    for (const r of rows.filter((x) => x.unsolved)) expect(r.why!.length).toBeGreaterThan(0);
     expect(ok.length).toBeGreaterThan(5);
   });
 

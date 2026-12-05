@@ -714,12 +714,12 @@ function MerkelDiagram({ active, busyOverlay }: {
 
 interface HotDayRow {
   dryBulb_C: number; Twb_C?: number; coldWater_C?: number; approach_K?: number;
-  range_K?: number; Q_kW?: number; refused?: boolean; why?: string;
+  range_K?: number; Q_kW?: number; unsolved?: boolean; why?: string;
 }
 
 /** The recorded engine sweep behind step 6: the tower fixed, the weather
  *  moved.  Every number is the engine's own, copied by
- *  bin/curate/c570_merkel_hotday_table.py; a refused point is shown refused. */
+ *  bin/curate/c570_merkel_hotday_table.py; a point the engine could not solve is shown with its message. */
 export function HotDayTable(): JSX.Element {
   const rows = hotDay.rows as HotDayRow[];
   const pct = Math.round(hotDay.airSweep.relativeHumidity * 100);
@@ -740,10 +740,10 @@ export function HotDayTable(): JSX.Element {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => r.refused ? (
+            {rows.map((r) => r.unsolved ? (
               <tr key={r.dryBulb_C}>
                 <td style={{ textAlign: "right", padding: "2px 10px" }}>{r.dryBulb_C}</td>
-                <td colSpan={5} style={{ padding: "2px 10px" }}>refused by the engine: {r.why}</td>
+                <td colSpan={5} style={{ padding: "2px 10px" }}>no solution, the engine said: {r.why}</td>
               </tr>
             ) : (
               <tr key={r.dryBulb_C}>

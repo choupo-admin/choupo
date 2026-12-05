@@ -15,8 +15,8 @@ each dry bulb on the witness's N2 carrier of 65 kmol/h at 101325 Pa, with the
 saturation pressure of water from the Magnus formula (6.1094 mbar
 exp(17.625 t / (243.04 + t)); an INPUT convention only: the wet bulb, the cold
 water and the duty recorded are the engine's own, copied from its KPIs).
-Nothing in the JSON is computed here beyond that input.  A point the engine
-refuses is recorded as refused with its message.
+Nothing in the JSON is computed here beyond that input.  A point the engine does not solve
+is recorded as unsolved with the engine message.
 
 Writes gui/src/ui/methods/merkelHotDayRecorded.json, with the engine commit.
 """
@@ -68,13 +68,13 @@ def run(tdb_c, tmp):
     p = subprocess.run([SOLVE, dst], capture_output=True, text=True, env=env)
     row = {"dryBulb_C": tdb_c, "RH": RH, "airWater_kmolh": round(water, 5)}
     if "<<<Choupo:result-begin>>>" not in p.stdout:
-        row["refused"] = True
+        row["unsolved"] = True
         row["why"] = (p.stdout + p.stderr)[-400:].strip()
         return row
     body = p.stdout.split("<<<Choupo:result-begin>>>")[1].split("<<<Choupo:result-end>>>")[0]
     res = json.loads(body)
     if not res.get("converged"):
-        row["refused"] = True
+        row["unsolved"] = True
         row["why"] = "not converged"
         return row
     k = res["kpis"]["tower01"]
