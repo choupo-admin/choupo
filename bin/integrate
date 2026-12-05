@@ -48,6 +48,8 @@ OPTIONS
     --discard         allow the reset of a reused worktree that holds
                       UNCOMMITTED changes (what a STOPPED run leaves).  A
                       mid-merge tree and a foreign commit are still refused.
+    --no-full         when the diff reaches the full sweep, do NOT run it:
+                      scope + gates + tiers, then exit 3 (BLOCKED).
     --plan            print the validation the diff REACHES (cases, gates,
                       tiers) and touch nothing: no worktree, no merge, no
                       build.  Reads this checkout's generated maps.
@@ -103,14 +105,25 @@ a human, leaving the worktree where it stopped:
       --gui   when gui/ moved, or when lines moved in a src/ file an EduTool
               lesson cites by file:line;
       --fast  when a factory REGISTRATION or the build system moved;
-      FULL    never launched.  When the diff reaches a SHARED path (a binary's
-              main, a TU that registers no type, a data record more than 150
-              cases name), the verdict says so with the reason and stops at
-              "needs Vítor's authorisation" (CLAUDE.md 0.4).
+      FULL    when the diff reaches a SHARED path (a binary's main, a TU that
+              registers no type, a data record more than 150 cases name) the
+              plan's reasons are printed as the sweep's written reason
+              (CLAUDE.md 0.4) and `bin/runTests` (default mode, reuse on) runs
+              ONCE INSTEAD of scope + gates + --fast + --gui (it contains
+              them, gui-tests and gui-typecheck included).  Exit 0 on FAIL 0.
+              Its gate observations are not collected, so step 7 re-runs the
+              wanted gates with --only, and the verdict says so.  `--no-full`
+              restores the old behaviour: scope + gates, then exit 3.
  7. GATE MANIFEST.  Every gate the branch changed, or whose claim moved in
     the validation run, is written to the manifest: from the claim run_gates already observed
     (`gate_manifest.py --record`, no second run), else re-observed with
-    `--only` -- never a full regeneration.
+    `--only` -- never a full regeneration.  "Same tree" means HEAD has not
+    moved since the gates ran AND no tracked file is modified (C607: a
+    passing --gui tier no longer forces every gate back through --only; only
+    repoint_citations, which commits, does).  The --gui tier itself is told,
+    through CHOUPO_GUI_REUSED_GATES (a file: line 1 the tree hash, then the
+    gates PASSed on it), which gates run_gates already ran on this very tree;
+    `runTests --gui` prints them REUSED instead of running them again.
  8. VERDICT.  What was merged, regenerated, rebuilt, which checks ran with
     their claims, the golden rows that MOVED (listed, never re-recorded: the
     decision is Vítor's), and either `ready: fast-forward main with ...` or
@@ -120,7 +133,7 @@ WHAT IT NEVER DOES: push anything, re-record a golden, hand-merge a file,
 launch a full regression, or touch a worktree holding work it did not make.
 
 Exit: 0 ready, 1 a failure or a refusal, 3 blocked on a decision that is
-Vítor's (a full sweep).  Logs: <the worktree's git dir>/integrate/.
+Vítor's (a full sweep reached AND --no-full).  Logs: <the worktree's git dir>/integrate/.
 Record: docs/design/integrating-a-branch-is-mechanical.md.
 """
 
@@ -1115,8 +1128,9 @@ def print_plan(plan):
     say(f"  --gui:  {'YES -- ' + plan['gui'][0] if plan['gui'] else 'no'}")
     say(f"  --fast: {'YES -- ' + plan['fast'][0] if plan['fast'] else 'no'}")
     if plan["full"]:
-        say("  FULL SWEEP REACHED (not launched -- needs Vítor's "
-            "authorisation):")
+        say("  FULL SWEEP REACHED (a validation run launches it INSTEAD of "
+            "scope + gates + --fast + --gui; --no-full keeps the old stop at "
+            "exit 3):")
         for w in plan["full"]:
             say(f"    {w}")
 
@@ -1363,11 +1377,55 @@ def repoint_citations(wt, gui_out, logdir, results):
                       if not (r[0] == "runTests --gui" and r[1] is False)]
 
 
+def run_full(wt, logdir, results):
+    """The full sweep, `bin/runTests` in its default mode (reuse on)."""
+    say(f"[{stamp()}] bin/runTests (full sweep)")
+    rc, out = run([str(wt / "bin" / "runTests")], wt, env=tree_env(wt),
+                  timeout=GATE_TIMEOUT * 4, log=logdir / "runTests-full.log")
+    tally = re.findall(r"^PASS (\d+) / FAIL (\d+)", out, re.M)
+    if not tally:
+        results.append(("runTests (full sweep)", None, "COULD NOT RUN -- no "
+                        "verdict:\n" + tail(out, 12)))
+        return
+    p, f = map(int, tally[-1])
+    fails = [ln.strip() for ln in out.splitlines()
+             if ln.startswith(("FAIL ", "REFUSED "))]
+    results.append(("runTests (full sweep)", f == 0 and rc == 0,
+                    f"PASS {p} / FAIL {f}" + ("" if f == 0 else "\n" + "\n".join(
+                        "    " + x for x in fails[:20]))))
+
+
+def tree_is_clean(wt):
+    """True when no TRACKED file of the worktree is modified or staged."""
+    rc, out = run(["git", "-C", str(wt), "status", "--porcelain",
+                   "--untracked-files=no"], wt)
+    return rc == 0 and not out.strip()
+
+
+def gui_reused_file(wt, logdir, results):
+    """C607: write the gates run_gates saw PASS on THIS tree (line 1: its tree
+    hash) so `runTests --gui` prints them REUSED instead of running them
+    again.  None when the tree is not clean or nothing passed."""
+    if not tree_is_clean(wt):
+        return None
+    names = sorted(n for n, ok, _ in results
+                   if ok is True and re.fullmatch(r"check_\w+", n))
+    if not names:
+        return None
+    p = logdir / "gui-reused-gates.txt"
+    p.write_text("\n".join([git(wt, "rev-parse", "HEAD^{tree}")] + names) + "\n")
+    return p
+
+
 def run_tier(wt, flag, logdir, results):
     if flag == "--gui" and not (wt / "gui" / "node_modules").is_dir():
         npm_ci(wt, logdir)
     say(f"[{stamp()}] bin/runTests {flag}")
-    rc, out = run([str(wt / "bin" / "runTests"), flag], wt, env=tree_env(wt),
+    env = tree_env(wt)
+    reused = gui_reused_file(wt, logdir, results) if flag == "--gui" else None
+    if reused:
+        env = dict(env, CHOUPO_GUI_REUSED_GATES=str(reused))
+    rc, out = run([str(wt / "bin" / "runTests"), flag], wt, env=env,
                   log=logdir / f"runTests{flag}.log")
     tally = re.findall(r"^PASS (\d+) / FAIL (\d+)", out, re.M)
     if not tally:
@@ -1491,7 +1549,7 @@ def changed_paths(wt):
 
 def parse(argv):
     opts = dict(branch=None, base="origin/main", worktree=None, jobs=2,
-                validate=True, plan=False, discard=False)
+                validate=True, plan=False, discard=False, full=True)
     it = iter(argv)
     for a in it:
         if a in ("-h", "--help"):
@@ -1509,6 +1567,8 @@ def parse(argv):
             opts["plan"] = True
         elif a == "--discard":
             opts["discard"] = True
+        elif a == "--no-full":
+            opts["full"] = False
         elif a.startswith("-"):
             print(f"bin/integrate: unknown option {a!r} -- nothing was done "
                   "(see --help)")
@@ -1635,25 +1695,40 @@ def main(argv):
                 "file(s) differ from the base):")
             print_plan(plan)
             observed = {}
-            if plan["cases"]:
-                run_scope(wt, plan["cases"], logdir, verdict["results"],
-                          verdict["moved"])
-            gates = sorted(set(plan["gates"]) | {"check_doc_references"})
-            run_gates(wt, gates, logdir, verdict["results"], observed)
-            head_gates = git(wt, "rev-parse", "HEAD")
+            sweep = bool(plan["full"]) and o["full"]
+            if sweep:
+                #  C607: a shared path reaches the full sweep.  It CONTAINS
+                #  scope, gates, --fast and the gui tests, so it runs INSTEAD
+                #  of them, once, with the plan's reasons as its written one.
+                say(f"[{stamp()}] FULL SWEEP, written reason (CLAUDE.md 0.4):")
+                for w in plan["full"]:
+                    say(f"    {w}")
+                run_full(wt, logdir, verdict["results"])
+                head_gates = git(wt, "rev-parse", "HEAD")
+                verdict["notes"].append(
+                    "full sweep ran INSTEAD of scope + gates + --fast + --gui; "
+                    "its gate observations are not collected, so the manifest "
+                    "step re-runs the wanted gates with --only")
+            else:
+                if plan["cases"]:
+                    run_scope(wt, plan["cases"], logdir, verdict["results"],
+                              verdict["moved"])
+                gates = sorted(set(plan["gates"]) | {"check_doc_references"})
+                run_gates(wt, gates, logdir, verdict["results"], observed)
+                head_gates = git(wt, "rev-parse", "HEAD")
             rc, out = run([sys.executable,
                            "bin/curate/generated_artefacts.py", "--check"],
                           wt, env=tree_env(wt))
             verdict["results"].append(("generated_artefacts --check",
                                        rc == 0, out.strip()[:300]))
-            if plan["gui"]:
+            if plan["gui"] and not sweep:
                 run_tier(wt, "--gui", logdir, verdict["results"])
-            if plan["fast"]:
+            if plan["fast"] and not sweep:
                 run_tier(wt, "--fast", logdir, verdict["results"])
             verdict["manifest"] = refresh_manifest(
                 wt, base_sha, br_sha, observed, logdir, verdict["results"],
-                tree_changed=bool(plan["gui"])
-                or git(wt, "rev-parse", "HEAD") != head_gates)
+                tree_changed=git(wt, "rev-parse", "HEAD") != head_gates
+                or not tree_is_clean(wt))
             sha = commit(wt, ["generated/gateManifest.json"]
                          if verdict["manifest"] else [],
                          f"integrate {label}: gate-manifest claims "
@@ -1662,7 +1737,7 @@ def main(argv):
                 verdict["commits"].append(sha)
             if any(ok is not True for _, ok, _ in verdict["results"]):
                 code = 1
-            elif plan["full"]:
+            elif plan["full"] and not sweep:
                 code = 3
         if verdict["movedEngine"] and code != 1:
             code = 1
@@ -1731,7 +1806,7 @@ def print_verdict(o, label, br_sha, base_sha, wt, v, code):
                      "re-recorded; the decision is Vítor's:")
         lines += ["    " + m for m in v["moved"]]
     plan = v.get("plan")
-    if plan and plan["full"]:
+    if plan and plan["full"] and not o.get("full", True):
         lines.append("FULL SWEEP REACHED -- not launched (CLAUDE.md 0.4: a "
                      "written reason and Vítor's authorisation):")
         lines += ["    " + w for w in plan["full"]]

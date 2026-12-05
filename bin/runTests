@@ -1916,9 +1916,30 @@ if [ "${1:-}" = "--gui" ]; then
         for n in "${gui_batch[@]}"; do gui_report "$n" "$(cat "$pf/$n.rc")" "$pf/$n.out"; done
         gui_batch=()
     }
+    #  C607: bin/integrate has already run most of these gates on THIS tree in
+    #  its gate step.  It names them in a file (CHOUPO_GUI_REUSED_GATES: line 1
+    #  the tree hash, then one gate per line).  They are printed REUSED and not
+    #  run ONLY while the file's tree hash equals this HEAD's tree and no
+    #  tracked file is modified; any other case runs every gate, as before.
+    #  Counted as a pass in the tally (and named apart in the REUSED count).
+    gui_reused=""
+    if [ -n "${CHOUPO_GUI_REUSED_GATES:-}" ] && [ -f "$CHOUPO_GUI_REUSED_GATES" ]; then
+        _rt=$(git -C "$ROOT" rev-parse 'HEAD^{tree}' 2>/dev/null || echo none)
+        if [ "$(head -1 "$CHOUPO_GUI_REUSED_GATES")" = "$_rt" ] \
+           && [ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
+            gui_reused=$(tail -n +2 "$CHOUPO_GUI_REUSED_GATES")
+        else
+            echo "[gui path] CHOUPO_GUI_REUSED_GATES ignored: the tree is not the one bin/integrate's gates ran on"
+        fi
+    fi
+    greused=0
     for g in $gates; do
         name=$(basename "$g" .py)
         if nightly_defer "$name"; then continue; fi
+        if [ -n "$gui_reused" ] && printf '%s\n' "$gui_reused" | grep -qx "$name"; then
+            printf "REUSED %-40s  (PASS on this tree in bin/integrate's gate step)\n" "$name"
+            gpass=$((gpass+1)); greused=$((greused+1)); continue
+        fi
         if [ "$JOBS" -gt 1 ] && [ -n "$(gate_lane_of "bin/curate/$name.py")" ]; then
             gui_batch+=("$name"); continue
         fi
@@ -1931,7 +1952,10 @@ if [ "${1:-}" = "--gui" ]; then
     python3 "$ROOT/bin/curate/gate_pool.py" clean --root "$ROOT" || true
 
     echo
-    if [ "$deferred" -gt 0 ]; then echo "PASS $gpass / FAIL $gfail / DEFERRED $deferred"; else echo "PASS $gpass / FAIL $gfail"; fi
+    _gt="PASS $gpass / FAIL $gfail"
+    [ "${greused:-0}" -gt 0 ] && _gt="$_gt / REUSED $greused"
+    [ "$deferred" -gt 0 ] && _gt="$_gt / DEFERRED $deferred"
+    echo "$_gt"
     echo "  ^ the gui/-ONLY path.  It says nothing about the solver: no corpus"
     echo "    case was CHECKED (four witnesses ran only to generate the files the"
     echo "    GUI tests read) and no C++ was compiled.  If this commit also touches"
