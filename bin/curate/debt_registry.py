@@ -1211,7 +1211,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/EconomicsErrorsTool.tsx": 5,
     "gui/src/ui/methods/ElectrolyteModelsTool.tsx": 2,
     "gui/src/ui/methods/ElementPotentialTool.tsx": 5,
-    "gui/src/ui/methods/EpsilonNtuTool.tsx": 2,
+    "gui/src/ui/methods/EpsilonNtuTool.tsx": 1,
     "gui/src/ui/methods/EquilibriumLandscapesTool.tsx": 1,
     "gui/src/ui/methods/FastSlowTool.tsx": 1,
     "gui/src/ui/methods/FlashOperatingLineTool.tsx": 3,
