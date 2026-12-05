@@ -304,16 +304,17 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect(plot).toBeGreaterThan(0);
     expect(SRC.indexOf("{lessonStep(1)}"), "step 1 is after the plot")
       .toBeLessThan(plot);
-    //  C535: the plot is a "try" bench; steps 2-4 are "see", 5-8 are "why".
-    //  Cards follow the step that explains them, inside whatever section.
-    expect(SRC).toMatch(/see: \[[^\]]*n: 2[\s\S]*?n: 4[\s\S]*?<HotProductCard/);
-    const why = SRC.slice(SRC.indexOf("why: ["));
-    for (const [a, b] of [["n: 5", "n: 6"], ["n: 6", "<LoadingCollapseCard"],
-      ["<LoadingCollapseCard", "n: 7"], ["n: 7", "<LastPercentCard"],
-      ["<LastPercentCard", "<TrayDayCard"], ["<TrayDayCard", "n: 8"],
-      ["n: 8", "<SprayChamberCard"]] as const)
-      expect(why.indexOf(a), `${a} before ${b}`).toBeLessThan(why.indexOf(b));
-    expect(SRC).toContain("question: [{ kind: \"step\", n: 1 }]");
+    //  C535 S6: blocks.  The plot is in the "read" block after the prediction; steps 1-4 and the
+    //  hot-product card explain it; step 5 is the diagnose block; the loading card and steps 6-8 follow.
+    expect(SRC).toMatch(/id: "periods"[\s\S]*?n: 2[\s\S]*?n: 4[\s\S]*?<HotProductCard/);
+    const order = ['id: "read", anchor: "act"', 'id: "periods"', 'id: "sizing", anchor: "diagnose"',
+      'id: "loading"', '{ kind: "step", n: 6 }', '{ kind: "step", n: 7 }', "<LastPercentCard",
+      "<TrayDayCard", '{ kind: "step", n: 8 }', "<SprayChamberCard"];
+    const blk = SRC.slice(SRC.indexOf("const allBlocks"));
+    for (let n = 1; n < order.length; ++n)
+      expect(blk.indexOf(order[n - 1]!), `${order[n - 1]} before ${order[n]}`)
+        .toBeLessThan(blk.indexOf(order[n]!));
+    expect(blk.indexOf('id: "predict"')).toBeLessThan(blk.indexOf('id: "read"'));
     expect(plot).toBeGreaterThan(0);
     //  The limits are the renderer's (LessonLimits), fed from DRYING_LIMITS.
     expect(SRC).toContain("limits: DRYING_LIMITS");

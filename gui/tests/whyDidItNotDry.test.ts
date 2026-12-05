@@ -293,6 +293,7 @@ describe("the pages", () => {
     expect(h).not.toMatch(/T_particle|particle temperature [=:]/);
   });
   it("the drying page shows the three new cards after the original five steps", () => {
+    commitPrediction("drying-pace", 1);   // the page draws its steps and cards after the prediction (C535 S6)
     const h = html(DryingCurveTool);
     expect(h).toContain("The drying curve, and what decides the time");
     expect(h).toContain("6 · To dry faster, load less");

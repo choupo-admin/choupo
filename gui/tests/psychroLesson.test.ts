@@ -156,8 +156,8 @@ describe("the lesson runs end to end", () => {
     //  must not describe lines the reader cannot trace.
     const en = PSYCHRO_LIMITS.find((l) => l.id === "no-enthalpy-lines")!;
     expect(prose(en.body)).toContain("four families");
-    //  Y scales with the carrier's molar mass, and the default carrier is
-    //  not air -- a gap in the data, said out loud.
+    //  Y scales with the carrier's molar mass; air is the default carrier and
+    //  nitrogen, one pick away, reads high -- said out loud.
     const air = PSYCHRO_LIMITS.find((l) => l.id === "carrier-is-not-air")!;
     expect(prose(air.body)).toContain("28.013");
     expect(prose(air.body)).toContain("28.96");
@@ -176,22 +176,26 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect(doc).toContain("maxWidth: 940");
   });
 
-  it("renders step 1 before the chart and the other steps after", () => {
-    //  The interactive is EARNED by the paragraphs above it: step 1 is in the
-    //  question section, the chart in "try", steps 2-4 in "see", step 5 in "why".
+  it("renders step 1 before the chart and the other steps after (C535 S6: as anchored blocks)", () => {
+    //  The interactive is EARNED by the paragraphs above it and by the prediction: step 1 is
+    //  the question block, the prediction the next, the chart after it, steps 2-4 explain it,
+    //  step 5 is the one failure worth a block (the altitude trap), the checks come last.
     const fn = psychroSlice();
     expect((fn.match(/<PsychroPlot/g) ?? []).length,
       "the chart is drawn more than once").toBe(1);
     const at = (s: string): number => fn.indexOf(s);
-    expect(at("lead:")).toBeGreaterThan(0);
-    expect(at("lead:")).toBeLessThan(at("{ kind: \"step\", n: 1 }"));
-    expect(at("{ kind: \"step\", n: 1 }")).toBeLessThan(at("try:"));
-    expect(at("question:")).toBeLessThan(at("try:"));
-    expect(at("try:")).toBeLessThan(at("see:"));
-    expect(at("see:")).toBeLessThan(at("why:"));
+    expect(at("lead: {")).toBeGreaterThan(0);
+    expect(at("lead: {")).toBeLessThan(at("steps: PSYCHRO_STEPS"));
+    const order = ['id: "water", anchor: "question"', 'id: "predict", anchor: "act"',
+      'id: "read", anchor: "act"', 'id: "made", anchor: "explain"',
+      'id: "pressure", anchor: "diagnose"', 'id: "check", anchor: "check"',
+      'id: "decide", anchor: "check"'];
+    for (let n = 1; n < order.length; ++n)
+      expect(at(order[n - 1]!), `${order[n - 1]} before ${order[n]}`).toBeLessThan(at(order[n]!));
+    expect(at("{ kind: \"step\", n: 1 }")).toBeLessThan(at('id: "predict"'));
     //  The Lewis-number card sits right after step 3, the step that defines Le.
-    expect(fn).toMatch(/see: \[\{ kind: "step", n: 2 \}, \{ kind: "step", n: 3 \},\s*\{ kind: "bench", node: leCard \}, \{ kind: "step", n: 4 \}\]/);
-    expect(fn).toMatch(/why: \[\{ kind: "step", n: 5 \}\]/);
+    expect(fn).toMatch(/\{ kind: "step", n: 2 \}, \{ kind: "step", n: 3 \},\s*\{ kind: "bench", node: leCard \}, \{ kind: "step", n: 4 \}/);
+    expect(fn).toMatch(/pieces: gate\(\[\{ kind: "step", n: 5 \}\]\)/);
   });
 
   it("keeps the alerts and the hand-off the instrument panel had", () => {

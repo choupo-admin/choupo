@@ -1,0 +1,44 @@
+{
+ "about": "Recorded engine runs for the decision of the Chart chapter; written by bin/curate/c535_chart_decision.py; the only input found by the script is the relative humidity that holds the humidity ratio constant on heating.",
+ "case": "props/heat/psychro02_air_water",
+ "engineCommit": "6c679874a6",
+ "dryerT_C": 80.0,
+ "days": [
+  {
+   "id": "A",
+   "label": "the hot muggy day",
+   "intake": {
+    "T_C": 35,
+    "RH_pct": 60,
+    "Y": 0.0214500836597,
+    "dewPoint_C": 26.0684277361,
+    "wetBulb_C": 27.9956725539
+   },
+   "heated": {
+    "T_C": 80,
+    "RH_pct": 7.12301713888,
+    "Y": 0.0214500836538,
+    "dewPoint_C": 26.0684277316,
+    "wetBulb_C": 36.0119093093
+   }
+  },
+  {
+   "id": "B",
+   "label": "the cool misty day",
+   "intake": {
+    "T_C": 10,
+    "RH_pct": 80,
+    "Y": 0.00609086203837,
+    "dewPoint_C": 6.71342893077,
+    "wetBulb_C": 8.18801694131
+   },
+   "heated": {
+    "T_C": 80,
+    "RH_pct": 2.07207312005,
+    "Y": 0.00609086203679,
+    "dewPoint_C": 6.71342892704,
+    "wetBulb_C": 28.986343215
+   }
+  }
+ ]
+}

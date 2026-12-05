@@ -315,6 +315,7 @@ import { UTILITIES_QUIZ, UTILITIES_STEPS } from "../src/ui/methods/utilitiesHeat
 import { UtilitiesHeatQualityTool } from "../src/ui/methods/UtilitiesHeatQualityTool.js";
 import { PLANT_LAYOUT_QUIZ, PLANT_LAYOUT_STEPS } from "../src/ui/methods/plantLayoutLesson.js";
 import { PONCHON_QUIZ, PONCHON_STEPS } from "../src/ui/methods/ponchonLesson.js";
+import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 
 const GUI = new URL("../", import.meta.url);
 const read = (rel: string): string => readFileSync(new URL(rel, GUI), "utf-8");
@@ -896,8 +897,9 @@ describe.each(quizzed.map((t) => [t.id, t] as const))("%s: its quiz", (id, t) =>
   });
   if (e.tool) {
     it("(d) the rendered tool shows every question", () => {
-      // the Drying chapters on blocks draw their checks after the student's prediction (C535)
+      //  C535 pilot pages draw nothing of their checks before the prediction is committed.
       commitPrediction("why-time", 1);
+      for (const id of ["chart-more-water", "drying-pace"]) commitPrediction(id, 0);
       const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(e.tool!)));
       expect(html).toContain("data-lesson-quiz");
       for (const q of e.quiz) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);
