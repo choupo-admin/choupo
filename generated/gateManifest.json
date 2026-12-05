@@ -2110,6 +2110,11 @@
       "exit": 0,
       "claim": "check_tutorial_bundle_probes: OK -- the probe arm of tutorialBundleEquivalence.test.ts passed: 20 negative probes dropped by both sides, 3 positives kept",
       "seconds": 177.1
+    },
+    "check_suite_cache_one_home": {
+      "exit": 0,
+      "claim": "check_suite_cache_one_home: OK -- the cache is read through bin/curate/suite_cache.py alone, a stale or missing STAMP is printed and refused (hard when scoped, live otherwise), a stamp of this tree is read.",
+      "seconds": 0.5
     }
   }
 }
