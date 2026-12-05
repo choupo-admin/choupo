@@ -4090,6 +4090,18 @@ witnesses under \file{tutorials/props/solvents/}; the theory and the
 approximations are in the Theory Guide's section on $R_a$ and RED.
 \declaredanchor{ch:hansen-mixture}
 
+\subsection*{Which towel dries first? \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
+The first chapter of the Drying family, \emph{Start}, built for a student who has never dried anything.  Two equally wet towels hang in a dry
+room and in a steamy bathroom: which dries first, and, left all day, does the bathroom's get as dry?  The student commits to both answers
+before the engine shows anything; only then does the page dry two trays of wet sugar in two warm air streams (the engine's \code{batchDryer},
+run twice on \code{batch/drying/dryer01\_sucrose\_tray}, one run per air) and set the prediction beside what the runs show.  Then the water that
+left each tray, and the room the air had left, are read from the runs and named: this is where the humidity ratio $Y$ is first met, for a
+purpose.  A slider makes the humid air wetter and both trays run again, and the floor, the moisture the solid holds in balance with its air,
+rises; the page teaches \emph{water activity} and \emph{floor} here, first.  Four checks carry a hint and a second try, and a last decision
+(a stored engine run, disabled until it is recorded) asks the student to justify the choice by naming the numbers that decided it.  Towels are
+not in the engine, so trays of sugar stand in for them, and the first line of the Limits says so.  Theory: Section~\ref{sec:drying-two-rooms}.
+\declaredanchor{sec:drying-two-rooms}
+
 \subsection*{Psychrometric chart \quad(\code{tool=psychro})}
 The humid-gas state map: saturation, relative-humidity lines,
 adiabatic-saturation and true wet-bulb lines, over any carrier gas and
