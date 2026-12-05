@@ -2298,9 +2298,10 @@ only while that hash is the current tree and \code{git status --porcelain} is em
 run alone, \code{--gui} behaves as before.  (3)~When the diff reaches the full
 sweep, \code{bin/integrate} no longer runs scope and gates and then stops at
 exit~3 for a second validation: it prints the plan's reasons as the sweep's
-written reason and runs \code{bin/runTests} once instead of scope, gates,
-\code{--fast} and \code{--gui} (the sweep contains the GUI tests and the
-typecheck), exiting 0 on FAIL~0; the sweep's gate observations are not
+written reason, runs \code{bin/runTests --fast} first (the sweep refuses to
+start without a \code{--fast} PASS on the same tree), then \code{bin/runTests}
+once instead of scope, gates and \code{--gui} (the sweep contains the GUI tests
+and the typecheck), exiting 0 on FAIL~0; the sweep's gate observations are not
 collected, so the manifest step uses \code{--only} and the verdict says so.
 \code{--no-full} restores the old stop at exit~3.
 

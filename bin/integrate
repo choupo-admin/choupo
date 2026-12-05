@@ -108,9 +108,11 @@ a human, leaving the worktree where it stopped:
       FULL    when the diff reaches a SHARED path (a binary's main, a TU that
               registers no type, a data record more than 150 cases name) the
               plan's reasons are printed as the sweep's written reason
-              (CLAUDE.md 0.4) and `bin/runTests` (default mode, reuse on) runs
-              ONCE INSTEAD of scope + gates + --fast + --gui (it contains
-              them, gui-tests and gui-typecheck included).  Exit 0 on FAIL 0.
+              (CLAUDE.md 0.4); `bin/runTests --fast` runs first (the sweep
+              refuses to start without a --fast PASS on the same tree, C394),
+              then `bin/runTests` (default mode, reuse on) ONCE INSTEAD of
+              scope + gates + --gui (it contains them, gui-tests and
+              gui-typecheck included).  Exit 0 on FAIL 0.
               Its gate observations are not collected, so step 7 re-runs the
               wanted gates with --only, and the verdict says so.  `--no-full`
               restores the old behaviour: scope + gates, then exit 3.
@@ -1088,7 +1090,17 @@ def repoint_citations(wt, gui_out, logdir, results):
 
 
 def run_full(wt, logdir, results):
-    """The full sweep, `bin/runTests` in its default mode (reuse on)."""
+    """The full sweep, `bin/runTests` in its default mode (reuse on).
+
+    The sweep starts only after `bin/runTests --fast` passed on this same tree
+    (DEV.md 4c C394, decision 2: it refuses otherwise), so the --fast tier runs
+    FIRST, and a red --fast stops here: a sweep is never launched on a tree
+    whose fast tier failed.  Measured 2026-12-05 on c608-ph-seed: without this
+    the sweep aborted at once ("NO --fast PASS is recorded")."""
+    run_tier(wt, "--fast", logdir, results)
+    if results and results[-1][0] == "runTests --fast" and results[-1][1] is not True:
+        say(f"[{stamp()}] --fast did not pass: the full sweep is not launched")
+        return
     say(f"[{stamp()}] bin/runTests (full sweep)")
     rc, out = run([str(wt / "bin" / "runTests")], wt, env=tree_env(wt),
                   timeout=GATE_TIMEOUT * 4, log=logdir / "runTests-full.log")
@@ -1416,7 +1428,7 @@ def main(argv):
                 run_full(wt, logdir, verdict["results"])
                 head_gates = git(wt, "rev-parse", "HEAD")
                 verdict["notes"].append(
-                    "full sweep ran INSTEAD of scope + gates + --fast + --gui; "
+                    "--fast then the full sweep ran INSTEAD of scope + gates + --gui; "
                     "its gate observations are not collected, so the manifest "
                     "step re-runs the wanted gates with --only")
             else:
