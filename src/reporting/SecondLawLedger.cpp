@@ -1,0 +1,506 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+-------------------------------------------------------------------------------
+\*---------------------------------------------------------------------------*/
+
+#include "SecondLawLedger.H"
+#include "BalanceMath.H"
+#include "core/Banner.H"
+#include "result/EnergyItems.H"
+#include "unitOperations/flash/StreamEquilibrium.H"
+
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+
+namespace Choupo {
+namespace reporting {
+
+namespace {
+
+const scalar kR = 8.31446261815324;   // kJ/(kmol K)
+
+struct Row
+{
+    std::string outcome = "NOT_JUDGED";
+    std::string reason;          // the name
+    std::string detail;          // the sentence
+    std::string heatBasis = "none";
+    bool   priced = false;       // S_in, S_out, H_in, H_out known
+    bool   nothingToJudge = false;   // no matter transformed: never blocks a group
+    scalar Sin = 0.0, Sout = 0.0;        // kW/K
+    scalar Hin = 0.0, Hout = 0.0;        // kW
+    scalar SQ = 0.0;                     // kW/K, sum Q/T
+    scalar Q = 0.0, W = 0.0;             // kW
+    scalar Tsrc = 0.0, Tsink = 0.0;      // K
+    scalar Sgen = 0.0, SgenNoImplied = 0.0, tol = 0.0;   // kW/K
+};
+
+std::string clean(std::string s)
+{
+    for (char& c : s)
+    {
+        if (c == ',') c = ';';
+        else if (c == '\n' || c == '\t' || c == '"') c = ' ';
+    }
+    return s.substr(0, 200);
+}
+
+std::string num(scalar v, int p = 6)
+{
+    std::ostringstream o;
+    o << std::scientific << std::setprecision(p) << v;
+    return o.str();
+}
+
+} // namespace
+
+SecondLawCounts writeSecondLaw(const ReportContext& ctx,
+                               const std::filesystem::path& balancesDir,
+                               const std::vector<SecondLawUnit>& units,
+                               scalar T0)
+{
+    SecondLawCounts n;
+
+    //  One entropy per stream, priced once; a refusal is kept as its text.
+    struct SVal
+    {
+        bool ok = false;
+        scalar S = 0.0, H = 0.0;
+        std::string name, why;
+    };
+    std::map<const ProcessStream*, SVal> cache;
+    const auto price = [&](const ProcessStream& s) -> const SVal&
+    {
+        auto it = cache.find(&s);
+        if (it != cache.end()) return it->second;
+        SVal v;
+        if (s.F <= 0.0) { v.ok = true; return cache[&s] = v; }
+        bool solid = false;
+        for (const scalar x : s.s) if (x > 0.0) solid = true;
+        if (solid)
+        {
+            v.name = "SOLID_NO_ENTROPY_RUNG";
+            v.why  = "stream '" + s.name + "' carries a precipitated solid"
+                     " and the crystal has no entropy rung";
+            return cache[&s] = v;
+        }
+        try
+        {
+            if (auto sp = streamSplit(s, ctx.thermo))
+                v.S = s.F * flashState::sOfState(*sp, s.T, s.P, s.z, ctx.thermo);
+            else
+                v.S = s.F * ctx.thermo.S_stream_formation(s.T, s.P, s.vf, s.z);
+            v.H = streamH_elements(s, ctx.thermo);
+            if (!std::isfinite(v.S) || !std::isfinite(v.H))
+                throw std::runtime_error("non-finite entropy or enthalpy");
+            v.ok = true;
+        }
+        catch (const std::exception& ex)
+        {
+            v.name = "PACKAGE_REFUSES_ENTROPY";
+            v.why  = "stream '" + s.name + "': " + ex.what();
+        }
+        return cache[&s] = v;
+    };
+
+    std::vector<Row> rows(units.size());
+    for (std::size_t i = 0; i < units.size(); ++i)
+    {
+        const SecondLawUnit& u = units[i];
+        Row& r = rows[i];
+        if (u.kind == 1)
+        {
+            r.reason = "NO_ELEMENTS_DATUM_ENTHALPY";
+            r.detail = "a species of this unit has no elements-datum enthalpy (curation gap)";
+            continue;
+        }
+        if (u.kind == 2)
+        {
+            r.reason = "NO_PROCESS_STREAM";
+            r.nothingToJudge = true;
+            r.detail = "pure energy node: no process stream to price";
+            continue;
+        }
+        bool anyOut = false;
+        for (const ProcessStream* sp : u.outs) if (sp) anyOut = true;
+        if (!anyOut)
+        {
+            r.reason = "NO_MATERIAL_OUTLET";
+            r.nothingToJudge = true;
+            r.detail = "observation unit: it transforms no matter";
+            continue;
+        }
+        if (!u.boundaryStatus.empty() && u.boundaryStatus != "none")
+        {
+            r.reason = "MODEL_BOUNDARY";
+            r.detail = "the unit prices in its own thermo world ("
+                     + u.boundaryStatus + "); the report's package cannot judge it";
+            continue;
+        }
+
+        scalar scale = 0.0, Fsum = 0.0, Tmax = 0.0, Tmin = 1.0e30;
+        bool refused = false;
+        for (int side = 0; side < 2 && !refused; ++side)
+            for (const ProcessStream* sp : (side ? u.outs : u.ins))
+            {
+                if (!sp || sp->F <= 0.0) continue;
+                const SVal& v = price(*sp);
+                if (!v.ok) { r.reason = v.name; r.detail = v.why; refused = true; break; }
+                (side ? r.Sout : r.Sin) += v.S;
+                (side ? r.Hout : r.Hin) += v.H;
+                scale += std::abs(v.S);
+                Fsum  += sp->F;
+                Tmax = std::max(Tmax, sp->T);
+                Tmin = std::min(Tmin, sp->T);
+            }
+        if (refused) continue;
+        if (Fsum <= 0.0)
+        {
+            r.reason = "NO_FLOW";
+            r.nothingToJudge = true;
+            r.detail = "every stream of the unit has zero flow";
+            continue;
+        }
+        r.priced = true;
+        r.Tsrc = Tmax;  r.Tsink = Tmin;
+
+        bool anyHeat = false;
+        auto it = ctx.result.kpis.find(u.name);
+        if (it != ctx.result.kpis.end())
+            for (const auto& [k, v] : it->second)
+            {
+                if (!isEnergyItemKpi(k)) continue;
+                if (isWorkItemKpi(k)) { r.W += v; continue; }
+                if (isInternalMediumDutyKpi(k) || u.internalExchanger) continue;
+                anyHeat = true;
+                r.Q  += v;
+                r.SQ += v > 0.0 ? v / Tmax : v / Tmin;
+            }
+        const scalar dS = r.Sout - r.Sin;
+        r.tol = kSecondLawRelTol * (scale + kR * Fsum);
+        r.SgenNoImplied = dS - r.SQ;
+        if (anyHeat)
+            r.heatBasis = "declared duty at the unit's stream temperature"
+                          " (hottest for a heat received; coldest for a heat rejected)";
+        else if (u.internalExchanger)
+            r.heatBasis = "none (process-to-process exchanger)";
+        else if (u.type.find("olumn") != std::string::npos)
+        {
+            r.reason = "COLUMN_PUBLISHES_NO_DUTY";
+            r.detail = "the column publishes no condenser or reboiler duty: two heats"
+                       " at two temperatures cannot be read from one net number";
+            continue;
+        }
+        else
+        {
+            const scalar q = (r.Hout - r.Hin) - r.W;
+            const scalar hScale = std::abs(r.Hin) + std::abs(r.Hout)
+                                + kR * Fsum * Tmax;
+            if (std::abs(q) > 1.0e-9 * hScale)
+            {
+                r.Q  = q;
+                r.SQ = q > 0.0 ? q / Tmax : q / Tmin;
+                r.heatBasis = "UNDECLARED heat implied by the first law (dH - W)"
+                              " at the unit's stream temperature";
+            }
+        }
+        r.Sgen = dS - r.SQ;
+        r.outcome = r.Sgen >= -r.tol ? "HOLDS" : "VIOLATES";
+    }
+
+    for (const Row& r : rows)
+    {
+        if (r.outcome == "HOLDS") ++n.holds;
+        else if (r.outcome == "VIOLATES") ++n.violates;
+        else ++n.notJudged;
+    }
+
+    //  Groups: each declared sector, then the plant.  S_gen is the SUM of the
+    //  members' rows; S_in / S_out are the streams that cross the group's
+    //  boundary (an inlet of a member that no member produces, and the
+    //  converse).  A group with a member not judged is not judged, and its
+    //  partial sum says how many members it covers.
+    struct Group { std::string label; std::vector<std::size_t> members; };
+    std::vector<Group> groups;
+    {
+        std::vector<std::string> order;
+        std::map<std::string, std::vector<std::size_t>> by;
+        for (std::size_t i = 0; i < units.size(); ++i)
+            if (!units[i].sector.empty())
+            {
+                if (!by.count(units[i].sector)) order.push_back(units[i].sector);
+                by[units[i].sector].push_back(i);
+            }
+        for (const auto& s : order) groups.push_back({"SECTOR:" + s, by[s]});
+        Group plant;
+        plant.label = "PLANT";
+        for (std::size_t i = 0; i < units.size(); ++i) plant.members.push_back(i);
+        groups.push_back(std::move(plant));
+    }
+    struct GroupRow { Row r; int judged = 0, total = 0; bool boundaryPriced = true; };
+    std::vector<GroupRow> grows;
+    for (const Group& g : groups)
+    {
+        GroupRow gr;
+        std::set<std::string> inN, outN;
+        std::map<std::string, const ProcessStream*> ptr;
+        bool anyViol = false;
+        for (std::size_t i : g.members)
+        {
+            const Row& r = rows[i];
+            if (!r.nothingToJudge) ++gr.total;
+            if (r.outcome != "NOT_JUDGED")
+            {
+                ++gr.judged;
+                gr.r.Sgen += r.Sgen;  gr.r.SQ += r.SQ;  gr.r.tol += r.tol;
+                gr.r.Q += r.Q;        gr.r.W += r.W;
+                if (r.outcome == "VIOLATES") anyViol = true;
+            }
+            for (std::size_t k = 0; k < units[i].ins.size(); ++k)
+            {
+                inN.insert(units[i].inNames[k]);
+                ptr[units[i].inNames[k]] = units[i].ins[k];
+            }
+            for (std::size_t k = 0; k < units[i].outs.size(); ++k)
+            {
+                outN.insert(units[i].outNames[k]);
+                ptr[units[i].outNames[k]] = units[i].outs[k];
+            }
+        }
+        for (int side = 0; side < 2; ++side)
+            for (const auto& nm : (side ? outN : inN))
+            {
+                if ((side ? inN : outN).count(nm)) continue;     // internal
+                const ProcessStream* sp = ptr[nm];
+                if (!sp || sp->F <= 0.0) continue;
+                const SVal& v = price(*sp);
+                if (!v.ok) { gr.boundaryPriced = false; continue; }
+                (side ? gr.r.Sout : gr.r.Sin) += v.S;
+                (side ? gr.r.Hout : gr.r.Hin) += v.H;
+            }
+        if (gr.total == 0)
+        {
+            gr.r.outcome = "NOT_JUDGED";
+            gr.r.reason  = "NOTHING_TO_JUDGE";
+            gr.r.detail  = "no member transforms matter";
+        }
+        else if (gr.judged < gr.total)
+        {
+            gr.r.outcome = "NOT_JUDGED";
+            gr.r.reason  = "MEMBERS_NOT_JUDGED";
+            gr.r.detail  = std::to_string(gr.total - gr.judged) + " of "
+                         + std::to_string(gr.total)
+                         + " units not judged; S_gen is the sum over the judged ones";
+        }
+        else
+            gr.r.outcome = gr.r.Sgen >= -gr.r.tol ? "HOLDS" : "VIOLATES";
+        gr.r.heatBasis = anyViol ? "sum of unit rows (a member violates)"
+                                 : "sum of unit rows";
+        grows.push_back(std::move(gr));
+    }
+
+    // ---- balances/entropyBalance_byUnit.csv --------------------------------
+    {
+        std::ofstream f(balancesDir / "entropyBalance_byUnit.csv");
+        f << "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,"
+             "tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,"
+             "S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\n";
+        const auto line = [&](const std::string& name, const std::string& type,
+                              const Row& r, bool priced, bool judgedNumbers)
+        {
+            f << name << "," << type << ",";
+            if (priced) f << num(1e3 * r.Sin) << "," << num(1e3 * r.Sout) << ",";
+            else        f << ",,";
+            if (judgedNumbers)
+                f << num(1e3 * r.SQ) << "," << num(1e3 * r.Sgen) << ","
+                  << num(1e3 * r.tol) << "," << num(r.Q) << ",";
+            else f << ",,,,";
+            if (judgedNumbers && r.Tsrc > 0.0)
+            {
+                std::ostringstream t;
+                t << std::fixed << std::setprecision(3) << r.Tsrc << "," << r.Tsink;
+                f << t.str() << "," << num(1e3 * r.SgenNoImplied) << ",";
+            }
+            else f << ",,,";
+            f << r.outcome << "," << r.reason << "," << clean(r.detail) << ","
+              << clean(r.heatBasis) << "\n";
+        };
+        for (std::size_t i = 0; i < units.size(); ++i)
+            line(units[i].name, units[i].type, rows[i], rows[i].priced,
+                 rows[i].outcome != "NOT_JUDGED");
+        for (std::size_t g = 0; g < groups.size(); ++g)
+            line(groups[g].label, "", grows[g].r, grows[g].boundaryPriced,
+                 grows[g].judged > 0);
+
+        std::ofstream m(balancesDir / "entropyBalance.meta");
+        m << "key,value\n"
+          << "engine," << CHOUPO_VERSION << "\n"
+          << "law,\"S_gen = S_out - S_in - sum(Q/T) >= -tolerance\"\n"
+          << "severity,ALARM\n"
+          << "relativeTolerance," << kSecondLawRelTol << "\n"
+          << "toleranceScale,\"sum|F s| + R sum F over the unit's streams\"\n"
+          << "entropySource,\"the run's package on the formation datum; each phase"
+             " of a two-phase stream at its own composition\"\n"
+          << "heatTemperature,\"no case declares a source temperature for a bare"
+             " duty: a heat received is taken at the unit's hottest stream; a heat"
+             " rejected at its coldest; S_gen is therefore a lower bound\"\n"
+          << "utilityStreams,\"counted as material: their entropy is in S_in and"
+             " S_out; not in sum(Q/T)\"\n"
+          << "groups,\"SECTOR and PLANT rows: S_gen summed over members; S_in and"
+             " S_out over the streams crossing the group boundary\"\n"
+          << "holds," << n.holds << "\nviolates," << n.violates
+          << "\nnotJudged," << n.notJudged << "\n";
+    }
+
+    // ---- balances/exergyBalance_byUnit.csv ---------------------------------
+    {
+        std::ofstream f(balancesDir / "exergyBalance_byUnit.csv");
+        f << "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,"
+             "efficiency,outcome,reason\n";
+        const auto line = [&](const std::string& name, const std::string& type,
+                              const Row& r, bool priced, bool judgedNumbers)
+        {
+            f << name << "," << type << ",";
+            if (priced)
+                f << num(r.Hin - T0 * r.Sin) << "," << num(r.Hout - T0 * r.Sout) << ",";
+            else
+                f << ",,";
+            if (judgedNumbers)
+            {
+                const scalar exQ  = r.Q - T0 * r.SQ;
+                const scalar dest = T0 * r.Sgen;
+                f << num(r.W) << "," << num(exQ) << "," << num(dest) << ",";
+                //  Efficiency only where a driving exergy is named: work or
+                //  heat exergy SUPPLIED (1 - destroyed/supplied), else work
+                //  DELIVERED (delivered / (delivered + destroyed)).
+                const scalar fuel = std::max(r.W, 0.0) + std::max(exQ, 0.0);
+                scalar eta = -1.0;
+                if (fuel > 0.0)                    eta = 1.0 - dest / fuel;
+                else if (r.W < 0.0 && dest >= 0.0) eta = -r.W / (-r.W + dest);
+                if (eta >= 0.0 && eta <= 1.0)
+                {
+                    std::ostringstream e;
+                    e << std::fixed << std::setprecision(4) << eta;
+                    f << e.str();
+                }
+                f << ",";
+            }
+            else f << ",,,,";
+            f << r.outcome << "," << r.reason << "\n";
+        };
+        for (std::size_t i = 0; i < units.size(); ++i)
+            line(units[i].name, units[i].type, rows[i], rows[i].priced,
+                 rows[i].outcome != "NOT_JUDGED");
+        for (std::size_t g = 0; g < groups.size(); ++g)
+            line(groups[g].label, "", grows[g].r, grows[g].boundaryPriced,
+                 grows[g].judged == grows[g].total && grows[g].total > 0);
+
+        std::ostringstream t0;
+        t0 << std::fixed << std::setprecision(2) << T0;
+        std::ofstream m(balancesDir / "exergyBalance.meta");
+        m << "key,value\n"
+          << "engine," << CHOUPO_VERSION << "\n"
+          << "T0_K," << t0.str() << "\n"
+          << "exergyOfAStream,\"H - T0 S on the elements datum (no dead-state"
+             " composition): only differences across a unit are meaningful\"\n"
+          << "exergyOfHeat,\"Q (1 - T0/T) at the temperature the entropy balance used\"\n"
+          << "destroyed,\"T0 S_gen (Gouy-Stodola); S_gen from entropyBalance_byUnit.csv\"\n"
+          << "efficiency,\"1 - destroyed/(work + heat exergy supplied) where one is"
+             " supplied; else work delivered/(work delivered + destroyed); empty"
+             " where neither is defined or the value leaves [0;1]\"\n"
+          << "severity,ALARM\n";
+    }
+
+    // ---- laws/units.csv and laws/summary.csv -------------------------------
+    {
+        const std::filesystem::path lawsDir = ctx.outDir("laws", "laws");
+        std::filesystem::create_directories(lawsDir);
+        std::ofstream f(lawsDir / "units.csv");
+        f << "unit,law,value,units,tolerance,outcome,reason,detail\n";
+        for (std::size_t i = 0; i < units.size(); ++i)
+        {
+            const Row& r = rows[i];
+            f << units[i].name << ",secondLaw,";
+            if (r.outcome != "NOT_JUDGED")
+                f << num(1e3 * r.Sgen) << ",W/K," << num(1e3 * r.tol) << ",";
+            else
+                f << ",W/K,,";
+            f << r.outcome << "," << r.reason << "," << clean(r.detail) << "\n";
+        }
+        std::ofstream s(lawsDir / "summary.csv");
+        const std::string verdict = n.violates > 0 ? "VIOLATES"
+                                  : n.notJudged > 0 ? "NOT_JUDGED" : "HOLDS";
+        s << "law,severity,holds,violates,notJudged,verdict,numbers\n"
+          << "mass,GROSS,,,,,balances/massBalance_byUnit.csv\n"
+          << "elements,GROSS,,,,,balances/elementBalance.csv\n"
+          << "energy,ALARM,,,,,balances/energyBalance_byUnit.csv\n"
+          << "secondLaw,ALARM," << n.holds << "," << n.violates << ","
+          << n.notJudged << "," << verdict
+          << ",balances/entropyBalance_byUnit.csv\n"
+          << "exergy,ALARM," << n.holds << "," << n.violates << ","
+          << n.notJudged << "," << verdict
+          << ",balances/exergyBalance_byUnit.csv\n";
+    }
+
+    // ---- the log: once, with the count -------------------------------------
+    if (n.violates > 0)
+    {
+        std::cout << "  [laws] SECOND LAW ALARM: " << n.violates
+                  << " unit(s) destroy entropy beyond tolerance (S_gen < -"
+                  << num(kSecondLawRelTol, 0)
+                  << " of the unit's entropy throughput):";
+        int shown = 0;
+        for (std::size_t i = 0; i < units.size(); ++i)
+            if (rows[i].outcome == "VIOLATES")
+            {
+                if (shown++ == 6) { std::cout << " ..."; break; }
+                std::cout << " " << units[i].name << " ("
+                          << num(1e3 * rows[i].Sgen, 3) << " W/K)";
+            }
+        std::cout << ".  The run's exit code is unchanged (an alarm).\n";
+    }
+    if (ctx.verbosity >= 2)
+    {
+        std::ostringstream t0;
+        t0 << std::fixed << std::setprecision(2) << T0;
+        std::cout << "  [laws] second law (alarm): " << n.holds << " hold, "
+                  << n.violates << " violate, " << n.notJudged
+                  << " not judged (each with its reason); T0 = " << t0.str()
+                  << " K -> reports/laws/summary.csv\n";
+    }
+    return n;
+}
+
+} // namespace reporting
+} // namespace Choupo
