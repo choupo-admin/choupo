@@ -461,16 +461,22 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
         std::ofstream s(lawsDir / "summary.csv");
         const std::string verdict = n.violates > 0 ? "VIOLATES"
                                   : n.notJudged > 0 ? "NOT_JUDGED" : "HOLDS";
-        s << "law,severity,holds,violates,notJudged,verdict,numbers\n"
-          << "mass,GROSS,,,,,balances/massBalance_byUnit.csv\n"
-          << "elements,GROSS,,,,,balances/elementBalance.csv\n"
-          << "energy,ALARM,,,,,balances/energyBalance_byUnit.csv\n"
+        //  A NOT_JUDGED verdict always names its reason: here the units'
+        //  own reasons, one row each in units.csv.
+        const std::string why = verdict == "NOT_JUDGED"
+            ? ",UNITS_NOT_JUDGED," + std::to_string(n.notJudged)
+              + " unit(s) not judged; each reason by name in laws/units.csv"
+            : ",,";
+        s << "law,severity,holds,violates,notJudged,verdict,numbers,reason,detail\n"
+          << "mass,GROSS,,,,,balances/massBalance_byUnit.csv,,\n"
+          << "elements,GROSS,,,,,balances/elementBalance.csv,,\n"
+          << "energy,ALARM,,,,,balances/energyBalance_byUnit.csv,,\n"
           << "secondLaw,ALARM," << n.holds << "," << n.violates << ","
           << n.notJudged << "," << verdict
-          << ",balances/entropyBalance_byUnit.csv\n"
+          << ",balances/entropyBalance_byUnit.csv" << why << "\n"
           << "exergy,ALARM," << n.holds << "," << n.violates << ","
           << n.notJudged << "," << verdict
-          << ",balances/exergyBalance_byUnit.csv\n";
+          << ",balances/exergyBalance_byUnit.csv" << why << "\n";
     }
 
     // ---- the log: once, with the count -------------------------------------
@@ -500,6 +506,46 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                   << " K -> reports/laws/summary.csv\n";
     }
     return n;
+}
+
+std::filesystem::path lawsDirFor(const std::filesystem::path& caseDir,
+                                 bool postProcessingLayout, int instant)
+{
+    if (postProcessingLayout)
+        return caseDir / "postProcessing" / "laws" / std::to_string(instant);
+    return caseDir / "reports" / "laws";
+}
+
+void writeLawsNotJudged(const std::filesystem::path& lawsDir,
+                        const std::string& reason,
+                        const std::string& detail,
+                        int verbosity)
+{
+    try
+    {
+        std::filesystem::create_directories(lawsDir);
+        //  A units.csv left by an earlier pass would describe another run.
+        std::error_code ec;
+        std::filesystem::remove(lawsDir / "units.csv", ec);
+        std::ofstream s(lawsDir / "summary.csv");
+        const std::string tail = ",,,,NOT_JUDGED,," + reason + "," + clean(detail) + "\n";
+        s << "law,severity,holds,violates,notJudged,verdict,numbers,reason,detail\n"
+          << "mass,GROSS"     << tail
+          << "elements,GROSS" << tail
+          << "energy,ALARM"   << tail
+          << "secondLaw,ALARM" << tail
+          << "exergy,ALARM"   << tail;
+        if (verbosity >= 1)
+            std::cout << "  [laws] NOT JUDGED for this run (" << reason << "): "
+                      << detail << "  -> " << (lawsDir / "summary.csv").string()
+                      << "\n";
+    }
+    catch (const std::exception& ex)
+    {
+        std::cout << "  [laws] NOT JUDGED for this run (" << reason
+                  << "), and the verdict file could not be written: "
+                  << ex.what() << "\n";
+    }
 }
 
 } // namespace reporting

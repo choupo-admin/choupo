@@ -88,6 +88,7 @@ Description
 #include "postProcessing/views/RunPublications.H"
 #include "postProcessing/views/Ternary.H"
 #include "reporting/Report.H"
+#include "reporting/SecondLawLedger.H"
 #include "reporting/UtilityAllocationReport.H"
 #include "thermo/PropertyContext.H"
 #include "io/SolutionWriter.H"
@@ -788,6 +789,14 @@ try
           "  simulate.  Curate the per-sector properties first (choupoProps);\n"
           "  add the `connections` to assemble the plant, then simulate.\n"
           "================================================================\n\n";
+        //  A law that cannot be judged says so (C532): nothing was solved.
+        reporting::writeLawsNotJudged(
+            reporting::lawsDirFor(fs::current_path(),
+                controlDict->lookupWordOrDefault("reportsLayout", "reports")
+                    == "postProcessing", 0),
+            "NOTHING_TO_SIMULATE",
+            "curation phase: the sectors are not wired (no connections); no"
+            " pass ran", verbosity);
         return 0;
     }
 
@@ -1129,8 +1138,44 @@ try
     // Chemical-engineering report objects writing the per-domain tree +
     //.ods into reports/.  Runs on the direct pass AND on an outer
     // driver's representative pass (the replay at the optimum).
+    //  The solved instant <n> of the postProcessing/<report>/<n>/ tree: the
+    //  highest-numbered instant dir at the case root (the converged
+    //  pseudo-time), or 0 when solutionControl wrote no instants.
+    auto solvedInstant = [&]() -> int {
+        int instant = 0;
+        if (reportsLayout != "postProcessing") return instant;
+        std::error_code ec;
+        for (const auto& e : fs::directory_iterator(fs::current_path(), ec))
+        {
+            if (!e.is_directory()) continue;
+            const std::string nm = e.path().filename().string();
+            if (nm.empty() || !std::all_of(nm.begin(), nm.end(),
+                    [](char c){ return std::isdigit(static_cast<unsigned char>(c)); }))
+                continue;
+            if (!fs::exists(e.path() / "streamFaces")) continue;
+            try { instant = std::max(instant, std::stoi(nm)); }
+            catch (const std::exception&) {}
+        }
+        return instant;
+    };
+    //  A LAW THAT CANNOT BE JUDGED SAYS SO, NEVER SILENTLY (C532 slice 2):
+    //  every path of a steady run that does not reach the second-law ledger
+    //  writes laws/summary.csv with the reason by name.
+    auto lawsNotJudged = [&](const std::string& reason, const std::string& detail) {
+        reporting::writeLawsNotJudged(
+            reporting::lawsDirFor(fs::current_path(),
+                reportsLayout == "postProcessing", solvedInstant()),
+            reason, detail, verbosity);
+    };
+
     auto runReports = [&](SimulationResult& result) {
-        if (!result.converged) return;
+        if (!result.converged)
+        {
+            lawsNotJudged("RUN_NOT_CONVERGED",
+                "the pass did not converge: no report ran and no balance of it"
+                " is a balance");
+            return;
+        }
         // THE THREE BALANCES ARE DEFAULT DIAGNOSTICS of every converged
         // steady run -- conservation is the curriculum, so none of them may
         // depend on each case discovering an opt-in block.  elementBalance
@@ -1163,22 +1208,12 @@ try
         // The solved instant <n> for the postProcessing/<report>/<n>/ tree:
         // the highest-numbered instant dir at the case root (the converged
         // pseudo-time), or 0 when solutionControl wrote no instants.
-        int instant = 0;
-        if (postProc)
-        {
-            std::error_code ec;
-            for (const auto& e : fs::directory_iterator(fs::current_path(), ec))
-            {
-                if (!e.is_directory()) continue;
-                const std::string nm = e.path().filename().string();
-                if (nm.empty() || !std::all_of(nm.begin(), nm.end(),
-                        [](char c){ return std::isdigit(static_cast<unsigned char>(c)); }))
-                    continue;
-                if (!fs::exists(e.path() / "streamFaces")) continue;
-                try { instant = std::max(instant, std::stoi(nm)); }
-                catch (const std::exception&) {}
-            }
-        }
+        const int instant = solvedInstant();
+        //  The laws' verdict of THIS pass: an older one is removed first, so
+        //  what stands after the chain was written by it (C532 slice 2).
+        const fs::path lawsDir =
+            reporting::lawsDirFor(fs::current_path(), postProc, instant);
+        { std::error_code ec; fs::remove(lawsDir / "summary.csv", ec); }
         //  The last four members are the model-boundary auditor's own reach
         //  into the DECLARED thermo (Report.H): the record home, the authored
         //  system a per-unit `thermo {}` fragment merges onto, the active
@@ -1238,6 +1273,16 @@ try
             AdvisoryLog::instance().add("reporting", "warning", "report chain",
                 std::to_string(reportFailures.size()) +
                 " report(s) failed and produced no artefact");
+        }
+        if (!fs::exists(lawsDir / "summary.csv"))
+        {
+            const bool failed = std::find(reportFailures.begin(),
+                reportFailures.end(), "energyBalance") != reportFailures.end();
+            lawsNotJudged("NO_ENERGY_BALANCE", failed
+                ? "the energyBalance report failed before the second-law ledger"
+                  " (its error is in the log)"
+                : "the energyBalance report did not run (`enabled false;` in"
+                  " controlDict reports); the ledger is written by it");
         }
     };
 
@@ -1570,6 +1615,12 @@ try
 
         if (!haveRepresentative)
         {
+            //  No single pass stands for the run, so no law is judged on it;
+            //  the driver's own table carries each point's convergence flag.
+            lawsNotJudged("NO_REPRESENTATIVE_PASS",
+                "the `" + driver->type() + "` outer driver made many passes and"
+                " none represents the run: no report ran (run one point as a"
+                " plain case to judge its laws)");
             //  No representative pass: the sinks are cleared at the top of
             //  every pass, so what they hold now is the LAST pass the driver
             //  made.  That is what gets reported, and the header below says

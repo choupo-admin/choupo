@@ -376,7 +376,13 @@ an ALARM (one `[laws] SECOND LAW ALARM` line; exit code unchanged).  A
 specification that forces it (an isothermal drum colder than its feed with no
 duty, a split that unmixes for free) is the case's to declare.
 `exergyBalance_byUnit.csv` is the same balance at `T0` (298.15 K; set `T0`
-in the `energyBalance` report).
+in the `energyBalance` report).  A run with no judged pass still writes
+`reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
+`NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
+one point as a plain case), `RUN_NOT_CONVERGED`, `NOTHING_TO_SIMULATE`,
+`NO_ENERGY_BALANCE`, `LEDGER_FAILED`.  A fixed conversion past equilibrium or
+an irreversible rate law run uphill in Gibbs energy shows as a violation of
+the reactor: read `T * S_gen` as the `-dG` the specification demands.
 
 ### A closure that passes by DILUTION
 `closure_pct` is a RATIO, so a stream far larger than the process swamps it.

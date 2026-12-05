@@ -6150,6 +6150,33 @@ that a unit converged to $10^{-6}$ leaves in a difference of entropy
 flows.  A sector or plant row sums its members; it is not judged while
 one of its members is not.
 
+\paragraph{A run that cannot be judged says so.}  The ledger is written
+by the energy balance of one converged pass.  A steady run that has no
+such pass still writes \code{reports/laws/summary.csv}, every law
+\code{NOT\_JUDGED}, with the reason in the \code{reason} column and one
+sentence in \code{detail}:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item \code{NO\_REPRESENTATIVE\_PASS}: an outer driver that makes many
+  passes and designates none (a sweep, a grid, a Pareto front, a fit).
+  No point is judged, the base point included: a verdict on one point
+  would read as the verdict of the run.  A driver that replays one pass
+  (an optimum, a design specification met) is judged on that pass.
+\item \code{RUN\_NOT\_CONVERGED}: the pass did not converge, so no
+  report ran on it.
+\item \code{NOTHING\_TO\_SIMULATE}: a plant whose sectors are not yet
+  wired (the curation phase).
+\item \code{NO\_ENERGY\_BALANCE}: the \code{energyBalance} report was
+  switched off (\code{enabled false;}) or failed before the ledger.
+\item \code{LEDGER\_FAILED}: the ledger itself raised an error, quoted
+  in \code{detail}.
+\end{itemize}
+When the ledger does run and the verdict of the run is
+\code{NOT\_JUDGED}, the reason is \code{UNITS\_NOT\_JUDGED} and each
+unit's own reason is its row of \code{units.csv}.  Under
+\code{reportsLayout postProcessing;} the same files are
+\code{postProcessing/laws/<instant>/}.  A run that is refused before it
+starts (exit code 2) writes no verdict: its refusal is the message.
+
 \paragraph{Exergy.}  \code{exergyBalance\_byUnit.csv} is the same
 balance read at the dead-state temperature $T_0$ (298.15~K unless the
 \code{energyBalance} report declares \code{T0}; printed in

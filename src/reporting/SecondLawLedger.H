@@ -58,6 +58,9 @@ Description
       reports/balances/entropyBalance_byUnit.csv (+ entropyBalance.meta)
       reports/balances/exergyBalance_byUnit.csv  (+ exergyBalance.meta)
       reports/laws/summary.csv, reports/laws/units.csv
+
+    A run the ledger cannot reach writes summary.csv all the same, every
+    law NOT_JUDGED with the run-level reason (`writeLawsNotJudged`).
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -99,6 +102,23 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                                const std::filesystem::path& balancesDir,
                                const std::vector<SecondLawUnit>& units,
                                scalar T0_K);
+
+//  A LAW THAT CANNOT BE JUDGED SAYS SO (C532 slice 2).  A run in which the
+//  ledger above never ran -- a sweep with no representative pass, a pass
+//  that did not converge, a case with nothing to simulate, an energy
+//  balance that is disabled or failed -- still writes
+//  `<reportsDir>/laws/summary.csv`: every law NOT_JUDGED, with the reason
+//  by name and one sentence of detail.  Never throws.
+//
+//  `lawsDirFor` is the one rule for where that file lives (the same answer
+//  ReportContext::outDir("laws", "laws") gives a report).
+std::filesystem::path lawsDirFor(const std::filesystem::path& caseDir,
+                                 bool postProcessingLayout, int instant);
+
+void writeLawsNotJudged(const std::filesystem::path& lawsDir,
+                        const std::string& reason,
+                        const std::string& detail,
+                        int verbosity = 2);
 
 } // namespace reporting
 } // namespace Choupo

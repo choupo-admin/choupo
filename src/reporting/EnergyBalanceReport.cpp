@@ -830,8 +830,8 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
     }
     catch (const std::exception& ex)
     {
-        std::cout << "  [laws] second law NOT JUDGED for this run: "
-                  << ex.what() << "\n";
+        reporting::writeLawsNotJudged(ctx.outDir("laws", "laws"),
+            "LEDGER_FAILED", ex.what(), ctx.verbosity);
     }
 
     //  The ledger itself, with everything a reader needs to check the claim:
