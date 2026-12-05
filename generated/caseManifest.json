@@ -14,6 +14,9 @@
  "cases": {
   "data/curation/batches/henry_sander": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2830,6 +2833,9 @@
   },
   "data/curation/henry/13Butadiene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2843,6 +2849,9 @@
   },
   "data/curation/henry/13Butadiene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2856,6 +2865,9 @@
   },
   "data/curation/henry/13Butadiene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2869,6 +2881,9 @@
   },
   "data/curation/henry/13Butadiene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2882,6 +2897,9 @@
   },
   "data/curation/henry/13Butadiene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2895,6 +2913,9 @@
   },
   "data/curation/henry/13Butadiene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2908,6 +2929,9 @@
   },
   "data/curation/henry/13Butadiene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2921,6 +2945,9 @@
   },
   "data/curation/henry/13Butadiene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2934,6 +2961,9 @@
   },
   "data/curation/henry/13Butadiene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2947,6 +2977,9 @@
   },
   "data/curation/henry/13Butadiene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2960,6 +2993,9 @@
   },
   "data/curation/henry/13Butadiene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2973,6 +3009,9 @@
   },
   "data/curation/henry/13Butadiene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2986,6 +3025,9 @@
   },
   "data/curation/henry/13Butadiene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -2999,6 +3041,9 @@
   },
   "data/curation/henry/13Butadiene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3012,6 +3057,9 @@
   },
   "data/curation/henry/13Butadiene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3025,6 +3073,9 @@
   },
   "data/curation/henry/13Butadiene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3038,6 +3089,9 @@
   },
   "data/curation/henry/13Butadiene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3051,6 +3105,9 @@
   },
   "data/curation/henry/13Butadiene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3064,6 +3121,9 @@
   },
   "data/curation/henry/13Butadiene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3077,6 +3137,9 @@
   },
   "data/curation/henry/1Butene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3090,6 +3153,9 @@
   },
   "data/curation/henry/1Butene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3103,6 +3169,9 @@
   },
   "data/curation/henry/1Butene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3116,6 +3185,9 @@
   },
   "data/curation/henry/1Butene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3129,6 +3201,9 @@
   },
   "data/curation/henry/1Butene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3142,6 +3217,9 @@
   },
   "data/curation/henry/1Butene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3155,6 +3233,9 @@
   },
   "data/curation/henry/1Butene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3168,6 +3249,9 @@
   },
   "data/curation/henry/1Butene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3181,6 +3265,9 @@
   },
   "data/curation/henry/1Butene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3194,6 +3281,9 @@
   },
   "data/curation/henry/1Butene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3207,6 +3297,9 @@
   },
   "data/curation/henry/1Butene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3220,6 +3313,9 @@
   },
   "data/curation/henry/1Butene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3233,6 +3329,9 @@
   },
   "data/curation/henry/1Butene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3246,6 +3345,9 @@
   },
   "data/curation/henry/1Butene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3259,6 +3361,9 @@
   },
   "data/curation/henry/1Butene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3272,6 +3377,9 @@
   },
   "data/curation/henry/1Butene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3285,6 +3393,9 @@
   },
   "data/curation/henry/1Butene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3298,6 +3409,9 @@
   },
   "data/curation/henry/1Butene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3311,6 +3425,9 @@
   },
   "data/curation/henry/1Butene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3324,6 +3441,9 @@
   },
   "data/curation/henry/Ar-methylChloride": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3337,6 +3457,9 @@
   },
   "data/curation/henry/CH4-methylDiEthanolAmine": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3350,6 +3473,9 @@
   },
   "data/curation/henry/CO2-cyclohexanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3363,6 +3489,9 @@
   },
   "data/curation/henry/CO2-methylChloride": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3376,6 +3505,9 @@
   },
   "data/curation/henry/He-methylChloride": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3389,6 +3521,9 @@
   },
   "data/curation/henry/N2-methylChloride": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3402,6 +3537,9 @@
   },
   "data/curation/henry/NH3-ethanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3415,6 +3553,9 @@
   },
   "data/curation/henry/O2-acetonitrile": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3428,6 +3569,9 @@
   },
   "data/curation/henry/O2-cyclohexanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3441,6 +3585,9 @@
   },
   "data/curation/henry/O2-methylChloride": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3454,6 +3601,9 @@
   },
   "data/curation/henry/R32-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3467,6 +3617,9 @@
   },
   "data/curation/henry/R32-ethanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3480,6 +3633,9 @@
   },
   "data/curation/henry/R32-methanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3493,6 +3649,9 @@
   },
   "data/curation/henry/R32-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3506,6 +3665,9 @@
   },
   "data/curation/henry/cis2Butene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3519,6 +3681,9 @@
   },
   "data/curation/henry/cis2Butene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3532,6 +3697,9 @@
   },
   "data/curation/henry/cis2Butene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3545,6 +3713,9 @@
   },
   "data/curation/henry/cis2Butene-2Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3558,6 +3729,9 @@
   },
   "data/curation/henry/cis2Butene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3571,6 +3745,9 @@
   },
   "data/curation/henry/cis2Butene-2Methyl2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3584,6 +3761,9 @@
   },
   "data/curation/henry/cis2Butene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3597,6 +3777,9 @@
   },
   "data/curation/henry/cis2Butene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3610,6 +3793,9 @@
   },
   "data/curation/henry/cis2Butene-3Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3623,6 +3809,9 @@
   },
   "data/curation/henry/cis2Butene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3636,6 +3825,9 @@
   },
   "data/curation/henry/cis2Butene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3649,6 +3841,9 @@
   },
   "data/curation/henry/cis2Butene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3662,6 +3857,9 @@
   },
   "data/curation/henry/cis2Butene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3675,6 +3873,9 @@
   },
   "data/curation/henry/cis2Butene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3688,6 +3889,9 @@
   },
   "data/curation/henry/cis2Butene-methanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3701,6 +3905,9 @@
   },
   "data/curation/henry/cis2Butene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3714,6 +3921,9 @@
   },
   "data/curation/henry/cis2Butene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3727,6 +3937,9 @@
   },
   "data/curation/henry/cis2Butene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3740,6 +3953,9 @@
   },
   "data/curation/henry/cis2Butene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3753,6 +3969,9 @@
   },
   "data/curation/henry/cis2Butene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3766,6 +3985,9 @@
   },
   "data/curation/henry/cis2Butene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3779,6 +4001,9 @@
   },
   "data/curation/henry/cis2Butene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3792,6 +4017,9 @@
   },
   "data/curation/henry/cis2Butene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3805,6 +4033,9 @@
   },
   "data/curation/henry/dimethylEther-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3818,6 +4049,9 @@
   },
   "data/curation/henry/dimethylEther-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3831,6 +4065,9 @@
   },
   "data/curation/henry/dimethylEther-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3844,6 +4081,9 @@
   },
   "data/curation/henry/dimethylEther-2Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3857,6 +4097,9 @@
   },
   "data/curation/henry/dimethylEther-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3870,6 +4113,9 @@
   },
   "data/curation/henry/dimethylEther-2Methyl2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3883,6 +4129,9 @@
   },
   "data/curation/henry/dimethylEther-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3896,6 +4145,9 @@
   },
   "data/curation/henry/dimethylEther-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3909,6 +4161,9 @@
   },
   "data/curation/henry/dimethylEther-3Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3922,6 +4177,9 @@
   },
   "data/curation/henry/dimethylEther-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3935,6 +4193,9 @@
   },
   "data/curation/henry/dimethylEther-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3948,6 +4209,9 @@
   },
   "data/curation/henry/dimethylEther-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3961,6 +4225,9 @@
   },
   "data/curation/henry/dimethylEther-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3974,6 +4241,9 @@
   },
   "data/curation/henry/dimethylEther-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -3987,6 +4257,9 @@
   },
   "data/curation/henry/dimethylEther-methanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4000,6 +4273,9 @@
   },
   "data/curation/henry/dimethylEther-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4013,6 +4289,9 @@
   },
   "data/curation/henry/dimethylEther-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4026,6 +4305,9 @@
   },
   "data/curation/henry/dimethylEther-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4039,6 +4321,9 @@
   },
   "data/curation/henry/dimethylEther-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4052,6 +4337,9 @@
   },
   "data/curation/henry/dimethylEther-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4065,6 +4353,9 @@
   },
   "data/curation/henry/dimethylEther-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4078,6 +4369,9 @@
   },
   "data/curation/henry/dimethylEther-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4091,6 +4385,9 @@
   },
   "data/curation/henry/dimethylEther-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4104,6 +4401,9 @@
   },
   "data/curation/henry/ethylChloride-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4117,6 +4417,9 @@
   },
   "data/curation/henry/ethylChloride-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4130,6 +4433,9 @@
   },
   "data/curation/henry/ethylChloride-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4143,6 +4449,9 @@
   },
   "data/curation/henry/ethylChloride-2Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4156,6 +4465,9 @@
   },
   "data/curation/henry/ethylChloride-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4169,6 +4481,9 @@
   },
   "data/curation/henry/ethylChloride-2Methyl2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4182,6 +4497,9 @@
   },
   "data/curation/henry/ethylChloride-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4195,6 +4513,9 @@
   },
   "data/curation/henry/ethylChloride-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4208,6 +4529,9 @@
   },
   "data/curation/henry/ethylChloride-3Methyl1Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4221,6 +4545,9 @@
   },
   "data/curation/henry/ethylChloride-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4234,6 +4561,9 @@
   },
   "data/curation/henry/ethylChloride-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4247,6 +4577,9 @@
   },
   "data/curation/henry/ethylChloride-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4260,6 +4593,9 @@
   },
   "data/curation/henry/ethylChloride-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4273,6 +4609,9 @@
   },
   "data/curation/henry/ethylChloride-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4286,6 +4625,9 @@
   },
   "data/curation/henry/ethylChloride-methanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4299,6 +4641,9 @@
   },
   "data/curation/henry/ethylChloride-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4312,6 +4657,9 @@
   },
   "data/curation/henry/ethylChloride-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4325,6 +4673,9 @@
   },
   "data/curation/henry/ethylChloride-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4338,6 +4689,9 @@
   },
   "data/curation/henry/ethylChloride-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4351,6 +4705,9 @@
   },
   "data/curation/henry/ethylChloride-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4364,6 +4721,9 @@
   },
   "data/curation/henry/ethylChloride-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4377,6 +4737,9 @@
   },
   "data/curation/henry/ethylChloride-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4390,6 +4753,9 @@
   },
   "data/curation/henry/ethylChloride-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4403,6 +4769,9 @@
   },
   "data/curation/henry/isoButane-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4416,6 +4785,9 @@
   },
   "data/curation/henry/isoButane-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4429,6 +4801,9 @@
   },
   "data/curation/henry/isoButane-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4442,6 +4817,9 @@
   },
   "data/curation/henry/isoButane-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4455,6 +4833,9 @@
   },
   "data/curation/henry/isoButane-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4468,6 +4849,9 @@
   },
   "data/curation/henry/isoButane-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4481,6 +4865,9 @@
   },
   "data/curation/henry/isoButane-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4494,6 +4881,9 @@
   },
   "data/curation/henry/isoButane-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4507,6 +4897,9 @@
   },
   "data/curation/henry/isoButane-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4520,6 +4913,9 @@
   },
   "data/curation/henry/isoButane-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4533,6 +4929,9 @@
   },
   "data/curation/henry/isoButane-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4546,6 +4945,9 @@
   },
   "data/curation/henry/isoButane-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4559,6 +4961,9 @@
   },
   "data/curation/henry/isoButane-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4572,6 +4977,9 @@
   },
   "data/curation/henry/isoButane-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4585,6 +4993,9 @@
   },
   "data/curation/henry/isoButane-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4598,6 +5009,9 @@
   },
   "data/curation/henry/isoButane-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4611,6 +5025,9 @@
   },
   "data/curation/henry/isoButane-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4624,6 +5041,9 @@
   },
   "data/curation/henry/isoButane-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4637,6 +5057,9 @@
   },
   "data/curation/henry/isoButane-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4650,6 +5073,9 @@
   },
   "data/curation/henry/isoButene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4663,6 +5089,9 @@
   },
   "data/curation/henry/isoButene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4676,6 +5105,9 @@
   },
   "data/curation/henry/isoButene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4689,6 +5121,9 @@
   },
   "data/curation/henry/isoButene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4702,6 +5137,9 @@
   },
   "data/curation/henry/isoButene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4715,6 +5153,9 @@
   },
   "data/curation/henry/isoButene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4728,6 +5169,9 @@
   },
   "data/curation/henry/isoButene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4741,6 +5185,9 @@
   },
   "data/curation/henry/isoButene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4754,6 +5201,9 @@
   },
   "data/curation/henry/isoButene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4767,6 +5217,9 @@
   },
   "data/curation/henry/isoButene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4780,6 +5233,9 @@
   },
   "data/curation/henry/isoButene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4793,6 +5249,9 @@
   },
   "data/curation/henry/isoButene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4806,6 +5265,9 @@
   },
   "data/curation/henry/isoButene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4819,6 +5281,9 @@
   },
   "data/curation/henry/isoButene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4832,6 +5297,9 @@
   },
   "data/curation/henry/isoButene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4845,6 +5313,9 @@
   },
   "data/curation/henry/isoButene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4858,6 +5329,9 @@
   },
   "data/curation/henry/isoButene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4871,6 +5345,9 @@
   },
   "data/curation/henry/isoButene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4884,6 +5361,9 @@
   },
   "data/curation/henry/isoButene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4897,6 +5377,9 @@
   },
   "data/curation/henry/nButane-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4910,6 +5393,9 @@
   },
   "data/curation/henry/nButane-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4923,6 +5409,9 @@
   },
   "data/curation/henry/nButane-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4936,6 +5425,9 @@
   },
   "data/curation/henry/nButane-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4949,6 +5441,9 @@
   },
   "data/curation/henry/nButane-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4962,6 +5457,9 @@
   },
   "data/curation/henry/nButane-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4975,6 +5473,9 @@
   },
   "data/curation/henry/nButane-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -4988,6 +5489,9 @@
   },
   "data/curation/henry/nButane-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5001,6 +5505,9 @@
   },
   "data/curation/henry/nButane-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5014,6 +5521,9 @@
   },
   "data/curation/henry/nButane-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5027,6 +5537,9 @@
   },
   "data/curation/henry/nButane-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5040,6 +5553,9 @@
   },
   "data/curation/henry/nButane-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5053,6 +5569,9 @@
   },
   "data/curation/henry/nButane-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5066,6 +5585,9 @@
   },
   "data/curation/henry/nButane-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5079,6 +5601,9 @@
   },
   "data/curation/henry/nButane-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5092,6 +5617,9 @@
   },
   "data/curation/henry/nButane-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5105,6 +5633,9 @@
   },
   "data/curation/henry/nButane-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5118,6 +5649,9 @@
   },
   "data/curation/henry/nButane-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5131,6 +5665,9 @@
   },
   "data/curation/henry/nButane-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5144,6 +5681,9 @@
   },
   "data/curation/henry/propane-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5157,6 +5697,9 @@
   },
   "data/curation/henry/propane-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5170,6 +5713,9 @@
   },
   "data/curation/henry/propane-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5183,6 +5729,9 @@
   },
   "data/curation/henry/propane-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5196,6 +5745,9 @@
   },
   "data/curation/henry/propane-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5209,6 +5761,9 @@
   },
   "data/curation/henry/propane-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5222,6 +5777,9 @@
   },
   "data/curation/henry/propane-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5235,6 +5793,9 @@
   },
   "data/curation/henry/propane-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5248,6 +5809,9 @@
   },
   "data/curation/henry/propane-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5261,6 +5825,9 @@
   },
   "data/curation/henry/propane-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5274,6 +5841,9 @@
   },
   "data/curation/henry/propane-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5287,6 +5857,9 @@
   },
   "data/curation/henry/propane-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5300,6 +5873,9 @@
   },
   "data/curation/henry/propane-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5313,6 +5889,9 @@
   },
   "data/curation/henry/propane-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5326,6 +5905,9 @@
   },
   "data/curation/henry/propane-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5339,6 +5921,9 @@
   },
   "data/curation/henry/propane-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5352,6 +5937,9 @@
   },
   "data/curation/henry/propane-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5365,6 +5953,9 @@
   },
   "data/curation/henry/propane-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5378,6 +5969,9 @@
   },
   "data/curation/henry/propane-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5391,6 +5985,9 @@
   },
   "data/curation/henry/propylene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5404,6 +6001,9 @@
   },
   "data/curation/henry/propylene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5417,6 +6017,9 @@
   },
   "data/curation/henry/propylene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5430,6 +6033,9 @@
   },
   "data/curation/henry/propylene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5443,6 +6049,9 @@
   },
   "data/curation/henry/propylene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5456,6 +6065,9 @@
   },
   "data/curation/henry/propylene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5469,6 +6081,9 @@
   },
   "data/curation/henry/propylene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5482,6 +6097,9 @@
   },
   "data/curation/henry/propylene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5495,6 +6113,9 @@
   },
   "data/curation/henry/propylene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5508,6 +6129,9 @@
   },
   "data/curation/henry/propylene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5521,6 +6145,9 @@
   },
   "data/curation/henry/propylene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5534,6 +6161,9 @@
   },
   "data/curation/henry/propylene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5547,6 +6177,9 @@
   },
   "data/curation/henry/propylene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5560,6 +6193,9 @@
   },
   "data/curation/henry/propylene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5573,6 +6209,9 @@
   },
   "data/curation/henry/propylene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5586,6 +6225,9 @@
   },
   "data/curation/henry/propylene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5599,6 +6241,9 @@
   },
   "data/curation/henry/propylene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5612,6 +6257,9 @@
   },
   "data/curation/henry/propylene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5625,6 +6273,9 @@
   },
   "data/curation/henry/propylene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5638,6 +6289,9 @@
   },
   "data/curation/henry/trans2Butene-1Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5651,6 +6305,9 @@
   },
   "data/curation/henry/trans2Butene-1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5664,6 +6321,9 @@
   },
   "data/curation/henry/trans2Butene-2Butanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5677,6 +6337,9 @@
   },
   "data/curation/henry/trans2Butene-2Methyl1Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5690,6 +6353,9 @@
   },
   "data/curation/henry/trans2Butene-2Methyl2Propanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5703,6 +6369,9 @@
   },
   "data/curation/henry/trans2Butene-2Pentanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5716,6 +6385,9 @@
   },
   "data/curation/henry/trans2Butene-allylAlcohol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5729,6 +6401,9 @@
   },
   "data/curation/henry/trans2Butene-benzene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5742,6 +6417,9 @@
   },
   "data/curation/henry/trans2Butene-isopropanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5755,6 +6433,9 @@
   },
   "data/curation/henry/trans2Butene-mCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5768,6 +6449,9 @@
   },
   "data/curation/henry/trans2Butene-mXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5781,6 +6465,9 @@
   },
   "data/curation/henry/trans2Butene-nButanol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5794,6 +6481,9 @@
   },
   "data/curation/henry/trans2Butene-oCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5807,6 +6497,9 @@
   },
   "data/curation/henry/trans2Butene-oXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5820,6 +6513,9 @@
   },
   "data/curation/henry/trans2Butene-pCresol": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5833,6 +6529,9 @@
   },
   "data/curation/henry/trans2Butene-pXylene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5846,6 +6545,9 @@
   },
   "data/curation/henry/trans2Butene-styrene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5859,6 +6561,9 @@
   },
   "data/curation/henry/trans2Butene-tetrahydropyran": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -5872,6 +6577,9 @@
   },
   "data/curation/henry/trans2Butene-toluene": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -21460,6 +22168,10 @@
    "unitTypes": [
     "fixedBedAdsorber"
    ],
+   "unitModels": [
+    "EdwardsRichardson",
+    "WakaoFunazkri"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -21858,6 +22570,9 @@
    "unitTypes": [
     "batchElectrodialysis"
    ],
+   "unitModels": [
+    "saltFluxPlateau"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -21889,6 +22604,9 @@
    "application": "choupoBatch",
    "unitTypes": [
     "batchElectrodialysis"
+   ],
+   "unitModels": [
+    "none"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -22861,6 +23579,15 @@
   },
   "tutorials/plant/ammonia02_full_plant": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "gibbsReactor",
+    "heatExchanger",
+    "isothermalFlash",
+    "mixer",
+    "splitter",
+    "storageTank"
+   ],
    "thermo": {
     "formulation": "diluteSolution"
    },
@@ -22901,6 +23628,13 @@
   },
   "tutorials/plant/hda": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "conversionReactor",
+    "isothermalFlash",
+    "mixer",
+    "shortcutColumn",
+    "splitter"
+   ],
    "thermo": {
     "formulation": "phiPhi",
     "activityModels": [
@@ -22996,6 +23730,10 @@
   },
   "tutorials/plant/tartaricAcid": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "conversionReactor",
+    "mixer"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -23125,6 +23863,9 @@
   },
   "tutorials/props/compare/compare_kinetics_order": {
    "application": "choupoProps",
+   "ops": [
+    "kinetics1D"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -23663,6 +24404,9 @@
   },
   "tutorials/props/electrolyte/aminoBuffers01_tris_glycine": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -23689,6 +24433,9 @@
   },
   "tutorials/props/electrolyte/bjerrum01_carbonate_pH": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [],
    "hasGolden": true
   },
@@ -23704,6 +24451,9 @@
   },
   "tutorials/props/electrolyte/citricAcid01_speciation": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -23714,11 +24464,17 @@
   },
   "tutorials/props/electrolyte/composition01_nacl": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [],
    "hasGolden": true
   },
   "tutorials/props/electrolyte/davies01_band_edge": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies",
@@ -23839,11 +24595,17 @@
   },
   "tutorials/props/electrolyte/farelo_licl_range": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [],
    "hasGolden": true
   },
   "tutorials/props/electrolyte/farelo_nacl_nh4cl": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [],
    "hasGolden": true
   },
@@ -23865,6 +24627,9 @@
   },
   "tutorials/props/electrolyte/goodsBuffers01_hepes_mes": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -23875,6 +24640,9 @@
   },
   "tutorials/props/electrolyte/inorganicLadders01_goldberg": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -23911,6 +24679,9 @@
   },
   "tutorials/props/electrolyte/overlay01_nacl_ksp": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "roles": [],
    "hasGolden": true
   },
@@ -24088,6 +24859,9 @@
   },
   "tutorials/props/electrolyte/tartaricAcid_acidulation": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies",
@@ -24099,6 +24873,9 @@
   },
   "tutorials/props/electrolyte/volatileAcids01_acetic_formic": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -24109,6 +24886,9 @@
   },
   "tutorials/props/electrolyte/wineAcids01_tartaric_malic": {
    "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
    "thermo": {
     "activityModels": [
      "davies"
@@ -24262,7 +25042,8 @@
   "tutorials/props/gibbs/landscape01_ammonia_synthesis": {
    "application": "choupoProps",
    "ops": [
-    "gibbsMap"
+    "gibbsMap",
+    "moleFraction"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -24276,6 +25057,7 @@
   "tutorials/props/gibbs/landscape02_water_gas_shift": {
    "application": "choupoProps",
    "ops": [
+    "elementYield",
     "gibbsMap"
    ],
    "thermo": {
@@ -24290,6 +25072,7 @@
   "tutorials/props/gibbs/landscape03_steam_reforming": {
    "application": "choupoProps",
    "ops": [
+    "elementYield",
     "gibbsMap"
    ],
    "thermo": {
@@ -24304,6 +25087,7 @@
   "tutorials/props/gibbs/landscape04_methane_combustion": {
    "application": "choupoProps",
    "ops": [
+    "elementYield",
     "gibbsMap"
    ],
    "thermo": {
@@ -24318,7 +25102,8 @@
   "tutorials/props/gibbs/landscape05_thermal_no": {
    "application": "choupoProps",
    "ops": [
-    "gibbsMap"
+    "gibbsMap",
+    "moleFraction"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -24346,7 +25131,9 @@
   "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways": {
    "application": "choupoProps",
    "ops": [
-    "gibbsMap"
+    "elementYield",
+    "gibbsMap",
+    "moleFraction"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -24360,7 +25147,8 @@
   "tutorials/props/gibbs/nh3_equilibrium_map": {
    "application": "choupoProps",
    "ops": [
-    "gibbsMap"
+    "gibbsMap",
+    "moleFraction"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -24684,6 +25472,9 @@
   },
   "tutorials/props/molecular/componentLookup01_catalogue_ladder": {
    "application": "choupoProps",
+   "ops": [
+    "componentLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -24695,6 +25486,9 @@
   },
   "tutorials/props/molecular/cosmoSAC01_water_ethanol": {
    "application": "choupoProps",
+   "ops": [
+    "propertyScan1D"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -24706,6 +25500,9 @@
   },
   "tutorials/props/molecular/cosmoSAC02_lvpp_selection_lin2002": {
    "application": "choupoProps",
+   "ops": [
+    "propertyScan1D"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -24718,7 +25515,8 @@
   "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive": {
    "application": "choupoProps",
    "ops": [
-    "fitParameters"
+    "fitParameters",
+    "propertyScan1D"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -24921,6 +25719,9 @@
   },
   "tutorials/props/molecular/pairLookup01_catalogue_ladder": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -24932,6 +25733,9 @@
   },
   "tutorials/props/molecular/pairLookup03_provenance_stale_seal": {
    "application": "choupoProps",
+   "ops": [
+    "pairLookup"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -25147,7 +25951,8 @@
   "tutorials/props/scan/binary04_tangent_plane_water_nbutanol": {
    "application": "choupoProps",
    "ops": [
-    "propertyScanBinary"
+    "propertyScanBinary",
+    "series"
    ],
    "thermo": {
     "formulation": "gammaGamma",
@@ -25417,6 +26222,9 @@
   },
   "tutorials/props/thermo/flashSpec02_window_edges": {
    "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -25428,6 +26236,9 @@
   },
   "tutorials/props/thermo/flashSpec03_vapour_fraction_edges": {
    "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -25495,6 +26306,9 @@
   },
   "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP": {
    "application": "choupoProps",
+   "ops": [
+    "propertyPoint"
+   ],
    "thermo": {
     "formulation": "phiPhi"
    },
@@ -26382,7 +27196,8 @@
   "tutorials/steady/distillation/column18_partial_condenser": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "partial"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -26396,7 +27211,8 @@
   "tutorials/steady/distillation/column19_mtbe_reactive_mesh": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "partial"
    ],
    "unitModels": [
     "fullMESH"
@@ -26413,7 +27229,8 @@
   "tutorials/steady/distillation/column20_mtbe_kinetic_mesh": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "partial"
    ],
    "unitModels": [
     "expression",
@@ -26630,7 +27447,8 @@
   "tutorials/steady/distillation/column29b_two_liquid_stages": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "partial"
    ],
    "unitModels": [
     "fullMESH"
@@ -26667,6 +27485,7 @@
     "distillationColumn",
     "isothermalFlash",
     "mixer",
+    "partial",
     "phaseChanger",
     "splitter"
    ],
@@ -26715,7 +27534,8 @@
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "RochaBravoFair",
@@ -26733,7 +27553,8 @@
   "tutorials/steady/distillation/packing02_schulz_0p02bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "RochaBravoFair",
@@ -26751,7 +27572,8 @@
   "tutorials/steady/distillation/packing03_schulz_delft_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "Delft",
@@ -26769,7 +27591,8 @@
   "tutorials/steady/distillation/packing04_schulz_delft_0p02bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "Delft",
@@ -26787,7 +27610,8 @@
   "tutorials/steady/distillation/packing05_schulz_record_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "RochaBravoFair",
@@ -26805,7 +27629,8 @@
   "tutorials/steady/distillation/ratebased01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "RochaBravoFair",
@@ -26823,7 +27648,8 @@
   "tutorials/steady/distillation/ratebased02_schulz_0p02bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "RochaBravoFair",
@@ -26841,7 +27667,8 @@
   "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "Delft",
@@ -26859,7 +27686,8 @@
   "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "Delft",
@@ -26877,7 +27705,8 @@
   "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "BilletSchultes",
@@ -26945,7 +27774,8 @@
   "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "totalReflux"
@@ -26962,7 +27792,8 @@
   "tutorials/steady/distillation/trayEfficiency01_yanagi14": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "AIChE",
@@ -26980,7 +27811,8 @@
   "tutorials/steady/distillation/trayEfficiency02_yanagi08": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "AIChE",
@@ -26998,7 +27830,8 @@
   "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "AIChE",
@@ -27016,7 +27849,8 @@
   "tutorials/steady/distillation/trayEfficiency04_yanagi08_165kPa": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "AIChE",
@@ -27034,7 +27868,8 @@
   "tutorials/steady/distillation/trayEfficiency05_chanFair_yanagi14": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "ChanFair",
@@ -27052,7 +27887,8 @@
   "tutorials/steady/distillation/trayEfficiency06_syedaChuang_yanagi14": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "SyedaChuang",
@@ -27070,7 +27906,8 @@
   "tutorials/steady/distillation/trayEfficiency07_syedaChuang_yanagi08": {
    "application": "choupoSolve",
    "unitTypes": [
-    "distillationColumn"
+    "distillationColumn",
+    "total"
    ],
    "unitModels": [
     "SyedaChuang",
@@ -27339,6 +28176,15 @@
   },
   "tutorials/steady/economics/economics03_startup_years": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "gibbsReactor",
+    "heatExchanger",
+    "isothermalFlash",
+    "mixer",
+    "splitter",
+    "storageTank"
+   ],
    "thermo": {
     "formulation": "diluteSolution"
    },
@@ -27761,7 +28607,8 @@
   "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor": {
    "application": "choupoSolve",
    "unitTypes": [
-    "adiabaticFlash"
+    "adiabaticFlash",
+    "compressor"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -28826,11 +29673,17 @@
   },
   "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_R": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "stoichReactor"
+   ],
    "roles": [],
    "hasGolden": false
   },
   "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_S": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "sharpSplitColumn"
+   ],
    "roles": [],
    "hasGolden": false
   },
@@ -29314,6 +30167,8 @@
     "heatExchanger"
    ],
    "unitModels": [
+    "Gnielinski",
+    "Kern",
     "geometry"
    ],
    "thermo": {
@@ -29346,7 +30201,8 @@
     "heatExchanger"
    ],
    "unitModels": [
-    "BellDelaware"
+    "BellDelaware",
+    "Gnielinski"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -29363,7 +30219,8 @@
     "heatExchanger"
    ],
    "unitModels": [
-    "BellDelaware"
+    "BellDelaware",
+    "Gnielinski"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -29376,6 +30233,9 @@
   },
   "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "heater"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -29387,6 +30247,9 @@
   },
   "tutorials/steady/heat/heater03_wet_water_1atm_overspecified": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "heater"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -29477,6 +30340,8 @@
     "heatExchanger"
    ],
    "unitModels": [
+    "Gnielinski",
+    "Kern",
     "design"
    ],
    "thermo": {
@@ -29494,6 +30359,8 @@
     "heatExchanger"
    ],
    "unitModels": [
+    "Gnielinski",
+    "Kern",
     "geometry"
    ],
    "thermo": {
@@ -29799,6 +30666,12 @@
   },
   "tutorials/steady/hydraulics/pipe10_wet_steam_refusal": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "pipe"
+   ],
+   "unitModels": [
+    "Churchill"
+   ],
    "thermo": {
     "formulation": "gammaPhi",
     "activityModels": [
@@ -30722,6 +31595,15 @@
   },
   "tutorials/steady/reactors/ammonia03_quench_converter": {
    "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "gibbsReactor",
+    "heatExchanger",
+    "isothermalFlash",
+    "mixer",
+    "splitter",
+    "storageTank"
+   ],
    "thermo": {
     "formulation": "diluteSolution"
    },
@@ -31238,6 +32120,10 @@
    "application": "choupoSolve",
    "unitTypes": [
     "pfr"
+   ],
+   "unitModels": [
+    "Ergun",
+    "LiFinlayson"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -31871,6 +32757,7 @@
   "tutorials/steady/solids/pneumaticConveyor02_bends": {
    "application": "choupoSolve",
    "unitTypes": [
+    "longRadius",
     "pneumaticConveyor"
    ],
    "thermo": {
@@ -34609,8 +35496,12 @@
    ],
    "compressor": [
     "tutorials/batch/plant/apalutamide01_tablets",
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/steady/economics/economics03_startup_years",
+    "tutorials/steady/flash/adiabaticFlash05_if97_trace_compressor",
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/rotating/compressor01_air",
     "tutorials/steady/rotating/compressor02_designspec_pout",
     "tutorials/steady/rotating/compressor03_staged_design",
@@ -34628,6 +35519,8 @@
    ],
    "conversionReactor": [
     "tutorials/plant/acetonePlant",
+    "tutorials/plant/hda",
+    "tutorials/plant/tartaricAcid",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
@@ -34903,6 +35796,8 @@
    ],
    "gibbsReactor": [
     "tutorials/plant/aceticAcid02_plant",
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/gibbs/claus01_thermal_stage",
@@ -34925,6 +35820,7 @@
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
     "tutorials/steady/reactors/equil02_methanol_declared_pathways",
@@ -34934,6 +35830,8 @@
     "tutorials/steady/reactors/screen01_methanol_routes"
    ],
    "heatExchanger": [
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/heat/heatExchanger01_water_water",
     "tutorials/steady/heat/heatExchanger02_geometry_U",
@@ -34945,6 +35843,7 @@
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/utilities/utility01_dowtherm_preheat",
     "tutorials/steady/utilities/utility02_hitec_csp_heater",
     "tutorials/steady/utilities/utility03_glycol_brine_chiller"
@@ -34958,6 +35857,8 @@
     "tutorials/steady/flowsheets/process02_reactor_hx_flash",
     "tutorials/steady/flowsheets/process02_with_design",
     "tutorials/steady/heat/heatExchanger03_pure_water_plateau",
+    "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
+    "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hx01_heater",
@@ -34983,6 +35884,8 @@
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/hda",
     "tutorials/plant/line01_pumped_drum",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/steady/absorption/absorption01_CO2_water",
@@ -34990,6 +35893,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/economics/economics01_esterification_dcf",
     "tutorials/steady/economics/economics02_irr_sweep",
+    "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/flash/analysis01_water_analysis_inlet",
     "tutorials/steady/flash/analysis02_weighted_least_squares",
     "tutorials/steady/flash/flash01_benzene_toluene",
@@ -35048,6 +35952,7 @@
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
@@ -35058,6 +35963,9 @@
     "tutorials/steady/thermo/basis01_two_unit_chain",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
+   ],
+   "longRadius": [
+    "tutorials/steady/solids/pneumaticConveyor02_bends"
    ],
    "mill": [
     "tutorials/steady/solids/circuit01_herbstFuerstenau_closedCircuit",
@@ -35071,13 +35979,17 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/plant/aceticAcid02_plant",
     "tutorials/plant/acetonePlant",
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/hda",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
+    "tutorials/plant/tartaricAcid",
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
+    "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
@@ -35091,6 +36003,7 @@
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
@@ -35102,6 +36015,13 @@
    ],
    "multiStreamHX": [
     "tutorials/steady/heat/mheatx01_two_hot_one_cold"
+   ],
+   "partial": [
+    "tutorials/steady/distillation/column18_partial_condenser",
+    "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
+    "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
+    "tutorials/steady/distillation/column29b_two_liquid_stages",
+    "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt"
    ],
    "pfr": [
     "tutorials/plant/polycaprolactonePlant",
@@ -35149,6 +36069,7 @@
     "tutorials/steady/hydraulics/pipe07_turbulent_refused",
     "tutorials/steady/hydraulics/pipe08_flowcurve_uncorrected_refused",
     "tutorials/steady/hydraulics/pipe09_isothermal_gas_line",
+    "tutorials/steady/hydraulics/pipe10_wet_steam_refusal",
     "tutorials/steady/hydraulics/pumpSystem01_operating_point",
     "tutorials/steady/thermo/variants01_ethanol_water_line"
    ],
@@ -35206,7 +36127,11 @@
     "tutorials/steady/solids/centrifuge01_tubularBowl_geankoplis",
     "tutorials/steady/solids/centrifuge02_discStack_sigmaIdentity"
    ],
+   "sharpSplitColumn": [
+    "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_S"
+   ],
    "shortcutColumn": [
+    "tutorials/plant/hda",
     "tutorials/steady/distillation/c3splitter01_propylene_propane",
     "tutorials/steady/distillation/c3splitter02_propylene_propane_pr_kij",
     "tutorials/steady/distillation/shortcut01_benzene_toluene"
@@ -35265,10 +36190,13 @@
     "tutorials/batch/plant/donepezil02_two_strengths",
     "tutorials/batch/plant/tabletPress01_dwell_and_force",
     "tutorials/plant/aceticAcid02_plant",
+    "tutorials/plant/ammonia02_full_plant",
+    "tutorials/plant/hda",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/drying/convDryer01_sugar_curve",
+    "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
@@ -35277,6 +36205,7 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
@@ -35312,10 +36241,16 @@
     "tutorials/ctrl/ctrl21_tank_level_control",
     "tutorials/ctrl/ctrl22_reactor_level_and_temperature"
    ],
+   "stoichReactor": [
+    "tutorials/steady/flowsheets/twoSectorDemo/SECTOR_R"
+   ],
    "storageTank": [
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/plant/aceticAcid02_plant",
+    "tutorials/plant/ammonia02_full_plant",
     "tutorials/plant/swro01_campoDalias",
+    "tutorials/steady/economics/economics03_startup_years",
+    "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/unsteady/unsteady08_fast_tank_reduced"
    ],
    "stripper": [
@@ -35323,6 +36258,26 @@
    ],
    "thickener": [
     "tutorials/steady/solids/thickener01_settlingTest_talmageFitch"
+   ],
+   "total": [
+    "tutorials/steady/distillation/packing01_schulz_0p10bar",
+    "tutorials/steady/distillation/packing02_schulz_0p02bar",
+    "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
+    "tutorials/steady/distillation/packing04_schulz_delft_0p02bar",
+    "tutorials/steady/distillation/packing05_schulz_record_0p10bar",
+    "tutorials/steady/distillation/ratebased01_schulz_0p10bar",
+    "tutorials/steady/distillation/ratebased02_schulz_0p02bar",
+    "tutorials/steady/distillation/ratebased03_schulz_delft_0p10bar",
+    "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
+    "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
+    "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
+    "tutorials/steady/distillation/trayEfficiency01_yanagi14",
+    "tutorials/steady/distillation/trayEfficiency02_yanagi08",
+    "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
+    "tutorials/steady/distillation/trayEfficiency04_yanagi08_165kPa",
+    "tutorials/steady/distillation/trayEfficiency05_chanFair_yanagi14",
+    "tutorials/steady/distillation/trayEfficiency06_syedaChuang_yanagi14",
+    "tutorials/steady/distillation/trayEfficiency07_syedaChuang_yanagi08"
    ],
    "tsaTwinBed": [
     "tutorials/steady/separation/tsa01_co2_twin_bed",
@@ -38166,6 +39121,9 @@
     "tutorials/props/powder/compaction01_mcc",
     "tutorials/props/powder/compaction02_dcpd_brittle"
    ],
+   "componentLookup": [
+    "tutorials/props/molecular/componentLookup01_catalogue_ladder"
+   ],
    "dataReconciliation": [
     "tutorials/props/reconciliation/reconcile01_recycle_loop"
    ],
@@ -38248,6 +39206,12 @@
     "data/curation/mixing/K-NH4-Cl",
     "data/curation/mixing/K-Na-Cl",
     "data/curation/mixing/NH4-Na-Cl"
+   ],
+   "elementYield": [
+    "tutorials/props/gibbs/landscape02_water_gas_shift",
+    "tutorials/props/gibbs/landscape03_steam_reforming",
+    "tutorials/props/gibbs/landscape04_methane_combustion",
+    "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways"
    ],
    "elementalComposition": [
     "data/curation/batches/species_c320",
@@ -39173,7 +40137,9 @@
    "flashSpec": [
     "tutorials/props/heat/table02_water_liquid_cp_points",
     "tutorials/props/heat/table03_trial_state_refused",
-    "tutorials/props/thermo/flashSpec01_wet_steam_expansion"
+    "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
+    "tutorials/props/thermo/flashSpec02_window_edges",
+    "tutorials/props/thermo/flashSpec03_vapour_fraction_edges"
    ],
    "freezingPoint": [
     "tutorials/props/electrolyte/fpd01_nacl_freezing"
@@ -39210,6 +40176,7 @@
     "tutorials/props/adsorption/isotherm01_eval_13x_co2"
    ],
    "kinetics1D": [
+    "tutorials/props/compare/compare_kinetics_order",
     "tutorials/props/kinetics/rate01_arrhenius_recovery"
    ],
    "linearTbEstimate": [
@@ -39228,6 +40195,252 @@
    ],
    "mixingRules": [
     "tutorials/props/molecular/mixrules01_natural_gas"
+   ],
+   "moleFraction": [
+    "tutorials/props/gibbs/landscape01_ammonia_synthesis",
+    "tutorials/props/gibbs/landscape05_thermal_no",
+    "tutorials/props/gibbs/landscape07_sugar_nitrogen_all_pathways",
+    "tutorials/props/gibbs/nh3_equilibrium_map"
+   ],
+   "pairLookup": [
+    "data/curation/batches/henry_sander",
+    "data/curation/henry/13Butadiene-1Pentanol",
+    "data/curation/henry/13Butadiene-1Propanol",
+    "data/curation/henry/13Butadiene-2Butanol",
+    "data/curation/henry/13Butadiene-2Methyl1Propanol",
+    "data/curation/henry/13Butadiene-2Methyl2Propanol",
+    "data/curation/henry/13Butadiene-2Pentanol",
+    "data/curation/henry/13Butadiene-allylAlcohol",
+    "data/curation/henry/13Butadiene-benzene",
+    "data/curation/henry/13Butadiene-isopropanol",
+    "data/curation/henry/13Butadiene-mCresol",
+    "data/curation/henry/13Butadiene-mXylene",
+    "data/curation/henry/13Butadiene-nButanol",
+    "data/curation/henry/13Butadiene-oCresol",
+    "data/curation/henry/13Butadiene-oXylene",
+    "data/curation/henry/13Butadiene-pCresol",
+    "data/curation/henry/13Butadiene-pXylene",
+    "data/curation/henry/13Butadiene-styrene",
+    "data/curation/henry/13Butadiene-tetrahydropyran",
+    "data/curation/henry/13Butadiene-toluene",
+    "data/curation/henry/1Butene-1Pentanol",
+    "data/curation/henry/1Butene-1Propanol",
+    "data/curation/henry/1Butene-2Butanol",
+    "data/curation/henry/1Butene-2Methyl1Propanol",
+    "data/curation/henry/1Butene-2Methyl2Propanol",
+    "data/curation/henry/1Butene-2Pentanol",
+    "data/curation/henry/1Butene-allylAlcohol",
+    "data/curation/henry/1Butene-benzene",
+    "data/curation/henry/1Butene-isopropanol",
+    "data/curation/henry/1Butene-mCresol",
+    "data/curation/henry/1Butene-mXylene",
+    "data/curation/henry/1Butene-nButanol",
+    "data/curation/henry/1Butene-oCresol",
+    "data/curation/henry/1Butene-oXylene",
+    "data/curation/henry/1Butene-pCresol",
+    "data/curation/henry/1Butene-pXylene",
+    "data/curation/henry/1Butene-styrene",
+    "data/curation/henry/1Butene-tetrahydropyran",
+    "data/curation/henry/1Butene-toluene",
+    "data/curation/henry/Ar-methylChloride",
+    "data/curation/henry/CH4-methylDiEthanolAmine",
+    "data/curation/henry/CO2-cyclohexanol",
+    "data/curation/henry/CO2-methylChloride",
+    "data/curation/henry/He-methylChloride",
+    "data/curation/henry/N2-methylChloride",
+    "data/curation/henry/NH3-ethanol",
+    "data/curation/henry/O2-acetonitrile",
+    "data/curation/henry/O2-cyclohexanol",
+    "data/curation/henry/O2-methylChloride",
+    "data/curation/henry/R32-1Propanol",
+    "data/curation/henry/R32-ethanol",
+    "data/curation/henry/R32-methanol",
+    "data/curation/henry/R32-nButanol",
+    "data/curation/henry/cis2Butene-1Pentanol",
+    "data/curation/henry/cis2Butene-1Propanol",
+    "data/curation/henry/cis2Butene-2Butanol",
+    "data/curation/henry/cis2Butene-2Methyl1Butanol",
+    "data/curation/henry/cis2Butene-2Methyl1Propanol",
+    "data/curation/henry/cis2Butene-2Methyl2Butanol",
+    "data/curation/henry/cis2Butene-2Methyl2Propanol",
+    "data/curation/henry/cis2Butene-2Pentanol",
+    "data/curation/henry/cis2Butene-3Methyl1Butanol",
+    "data/curation/henry/cis2Butene-allylAlcohol",
+    "data/curation/henry/cis2Butene-benzene",
+    "data/curation/henry/cis2Butene-isopropanol",
+    "data/curation/henry/cis2Butene-mCresol",
+    "data/curation/henry/cis2Butene-mXylene",
+    "data/curation/henry/cis2Butene-methanol",
+    "data/curation/henry/cis2Butene-nButanol",
+    "data/curation/henry/cis2Butene-oCresol",
+    "data/curation/henry/cis2Butene-oXylene",
+    "data/curation/henry/cis2Butene-pCresol",
+    "data/curation/henry/cis2Butene-pXylene",
+    "data/curation/henry/cis2Butene-styrene",
+    "data/curation/henry/cis2Butene-tetrahydropyran",
+    "data/curation/henry/cis2Butene-toluene",
+    "data/curation/henry/dimethylEther-1Pentanol",
+    "data/curation/henry/dimethylEther-1Propanol",
+    "data/curation/henry/dimethylEther-2Butanol",
+    "data/curation/henry/dimethylEther-2Methyl1Butanol",
+    "data/curation/henry/dimethylEther-2Methyl1Propanol",
+    "data/curation/henry/dimethylEther-2Methyl2Butanol",
+    "data/curation/henry/dimethylEther-2Methyl2Propanol",
+    "data/curation/henry/dimethylEther-2Pentanol",
+    "data/curation/henry/dimethylEther-3Methyl1Butanol",
+    "data/curation/henry/dimethylEther-allylAlcohol",
+    "data/curation/henry/dimethylEther-benzene",
+    "data/curation/henry/dimethylEther-isopropanol",
+    "data/curation/henry/dimethylEther-mCresol",
+    "data/curation/henry/dimethylEther-mXylene",
+    "data/curation/henry/dimethylEther-methanol",
+    "data/curation/henry/dimethylEther-nButanol",
+    "data/curation/henry/dimethylEther-oCresol",
+    "data/curation/henry/dimethylEther-oXylene",
+    "data/curation/henry/dimethylEther-pCresol",
+    "data/curation/henry/dimethylEther-pXylene",
+    "data/curation/henry/dimethylEther-styrene",
+    "data/curation/henry/dimethylEther-tetrahydropyran",
+    "data/curation/henry/dimethylEther-toluene",
+    "data/curation/henry/ethylChloride-1Pentanol",
+    "data/curation/henry/ethylChloride-1Propanol",
+    "data/curation/henry/ethylChloride-2Butanol",
+    "data/curation/henry/ethylChloride-2Methyl1Butanol",
+    "data/curation/henry/ethylChloride-2Methyl1Propanol",
+    "data/curation/henry/ethylChloride-2Methyl2Butanol",
+    "data/curation/henry/ethylChloride-2Methyl2Propanol",
+    "data/curation/henry/ethylChloride-2Pentanol",
+    "data/curation/henry/ethylChloride-3Methyl1Butanol",
+    "data/curation/henry/ethylChloride-allylAlcohol",
+    "data/curation/henry/ethylChloride-benzene",
+    "data/curation/henry/ethylChloride-isopropanol",
+    "data/curation/henry/ethylChloride-mCresol",
+    "data/curation/henry/ethylChloride-mXylene",
+    "data/curation/henry/ethylChloride-methanol",
+    "data/curation/henry/ethylChloride-nButanol",
+    "data/curation/henry/ethylChloride-oCresol",
+    "data/curation/henry/ethylChloride-oXylene",
+    "data/curation/henry/ethylChloride-pCresol",
+    "data/curation/henry/ethylChloride-pXylene",
+    "data/curation/henry/ethylChloride-styrene",
+    "data/curation/henry/ethylChloride-tetrahydropyran",
+    "data/curation/henry/ethylChloride-toluene",
+    "data/curation/henry/isoButane-1Pentanol",
+    "data/curation/henry/isoButane-1Propanol",
+    "data/curation/henry/isoButane-2Butanol",
+    "data/curation/henry/isoButane-2Methyl1Propanol",
+    "data/curation/henry/isoButane-2Methyl2Propanol",
+    "data/curation/henry/isoButane-2Pentanol",
+    "data/curation/henry/isoButane-allylAlcohol",
+    "data/curation/henry/isoButane-benzene",
+    "data/curation/henry/isoButane-isopropanol",
+    "data/curation/henry/isoButane-mCresol",
+    "data/curation/henry/isoButane-mXylene",
+    "data/curation/henry/isoButane-nButanol",
+    "data/curation/henry/isoButane-oCresol",
+    "data/curation/henry/isoButane-oXylene",
+    "data/curation/henry/isoButane-pCresol",
+    "data/curation/henry/isoButane-pXylene",
+    "data/curation/henry/isoButane-styrene",
+    "data/curation/henry/isoButane-tetrahydropyran",
+    "data/curation/henry/isoButane-toluene",
+    "data/curation/henry/isoButene-1Pentanol",
+    "data/curation/henry/isoButene-1Propanol",
+    "data/curation/henry/isoButene-2Butanol",
+    "data/curation/henry/isoButene-2Methyl1Propanol",
+    "data/curation/henry/isoButene-2Methyl2Propanol",
+    "data/curation/henry/isoButene-2Pentanol",
+    "data/curation/henry/isoButene-allylAlcohol",
+    "data/curation/henry/isoButene-benzene",
+    "data/curation/henry/isoButene-isopropanol",
+    "data/curation/henry/isoButene-mCresol",
+    "data/curation/henry/isoButene-mXylene",
+    "data/curation/henry/isoButene-nButanol",
+    "data/curation/henry/isoButene-oCresol",
+    "data/curation/henry/isoButene-oXylene",
+    "data/curation/henry/isoButene-pCresol",
+    "data/curation/henry/isoButene-pXylene",
+    "data/curation/henry/isoButene-styrene",
+    "data/curation/henry/isoButene-tetrahydropyran",
+    "data/curation/henry/isoButene-toluene",
+    "data/curation/henry/nButane-1Pentanol",
+    "data/curation/henry/nButane-1Propanol",
+    "data/curation/henry/nButane-2Butanol",
+    "data/curation/henry/nButane-2Methyl1Propanol",
+    "data/curation/henry/nButane-2Methyl2Propanol",
+    "data/curation/henry/nButane-2Pentanol",
+    "data/curation/henry/nButane-allylAlcohol",
+    "data/curation/henry/nButane-benzene",
+    "data/curation/henry/nButane-isopropanol",
+    "data/curation/henry/nButane-mCresol",
+    "data/curation/henry/nButane-mXylene",
+    "data/curation/henry/nButane-nButanol",
+    "data/curation/henry/nButane-oCresol",
+    "data/curation/henry/nButane-oXylene",
+    "data/curation/henry/nButane-pCresol",
+    "data/curation/henry/nButane-pXylene",
+    "data/curation/henry/nButane-styrene",
+    "data/curation/henry/nButane-tetrahydropyran",
+    "data/curation/henry/nButane-toluene",
+    "data/curation/henry/propane-1Pentanol",
+    "data/curation/henry/propane-1Propanol",
+    "data/curation/henry/propane-2Butanol",
+    "data/curation/henry/propane-2Methyl1Propanol",
+    "data/curation/henry/propane-2Methyl2Propanol",
+    "data/curation/henry/propane-2Pentanol",
+    "data/curation/henry/propane-allylAlcohol",
+    "data/curation/henry/propane-benzene",
+    "data/curation/henry/propane-isopropanol",
+    "data/curation/henry/propane-mCresol",
+    "data/curation/henry/propane-mXylene",
+    "data/curation/henry/propane-nButanol",
+    "data/curation/henry/propane-oCresol",
+    "data/curation/henry/propane-oXylene",
+    "data/curation/henry/propane-pCresol",
+    "data/curation/henry/propane-pXylene",
+    "data/curation/henry/propane-styrene",
+    "data/curation/henry/propane-tetrahydropyran",
+    "data/curation/henry/propane-toluene",
+    "data/curation/henry/propylene-1Pentanol",
+    "data/curation/henry/propylene-1Propanol",
+    "data/curation/henry/propylene-2Butanol",
+    "data/curation/henry/propylene-2Methyl1Propanol",
+    "data/curation/henry/propylene-2Methyl2Propanol",
+    "data/curation/henry/propylene-2Pentanol",
+    "data/curation/henry/propylene-allylAlcohol",
+    "data/curation/henry/propylene-benzene",
+    "data/curation/henry/propylene-isopropanol",
+    "data/curation/henry/propylene-mCresol",
+    "data/curation/henry/propylene-mXylene",
+    "data/curation/henry/propylene-nButanol",
+    "data/curation/henry/propylene-oCresol",
+    "data/curation/henry/propylene-oXylene",
+    "data/curation/henry/propylene-pCresol",
+    "data/curation/henry/propylene-pXylene",
+    "data/curation/henry/propylene-styrene",
+    "data/curation/henry/propylene-tetrahydropyran",
+    "data/curation/henry/propylene-toluene",
+    "data/curation/henry/trans2Butene-1Pentanol",
+    "data/curation/henry/trans2Butene-1Propanol",
+    "data/curation/henry/trans2Butene-2Butanol",
+    "data/curation/henry/trans2Butene-2Methyl1Propanol",
+    "data/curation/henry/trans2Butene-2Methyl2Propanol",
+    "data/curation/henry/trans2Butene-2Pentanol",
+    "data/curation/henry/trans2Butene-allylAlcohol",
+    "data/curation/henry/trans2Butene-benzene",
+    "data/curation/henry/trans2Butene-isopropanol",
+    "data/curation/henry/trans2Butene-mCresol",
+    "data/curation/henry/trans2Butene-mXylene",
+    "data/curation/henry/trans2Butene-nButanol",
+    "data/curation/henry/trans2Butene-oCresol",
+    "data/curation/henry/trans2Butene-oXylene",
+    "data/curation/henry/trans2Butene-pCresol",
+    "data/curation/henry/trans2Butene-pXylene",
+    "data/curation/henry/trans2Butene-styrene",
+    "data/curation/henry/trans2Butene-tetrahydropyran",
+    "data/curation/henry/trans2Butene-toluene",
+    "tutorials/props/molecular/pairLookup01_catalogue_ladder",
+    "tutorials/props/molecular/pairLookup03_provenance_stale_seal"
    ],
    "parity": [
     "tutorials/props/curation/curate02_vle_heldout_ethanol_water"
@@ -39298,6 +40511,7 @@
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
+    "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -40192,6 +41406,9 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/heat/table02_water_liquid_cp_points",
     "tutorials/props/molecular/alpha01_water_methanol_psat",
+    "tutorials/props/molecular/cosmoSAC01_water_ethanol",
+    "tutorials/props/molecular/cosmoSAC02_lvpp_selection_lin2002",
+    "tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive",
     "tutorials/props/molecular/entropy01_air_ledger",
     "tutorials/props/molecular/envelope04_water_benzene_two_liquids",
     "tutorials/props/molecular/flash01_operating_line",
@@ -40257,17 +41474,28 @@
     "tutorials/props/membrane/dspmde02_lab_characterisation_template",
     "tutorials/props/membrane/nanofiltran_geraldesAlves2008",
     "tutorials/props/membrane/polarisation01_geraldes_afonso_table1",
+    "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/props/steam/steam01_if97_verification"
    ],
    "solubilityParameter": [
     "tutorials/props/molecular/solubility01_hildebrand_ladder"
    ],
    "speciate": [
+    "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
+    "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
     "tutorials/props/electrolyte/borate01_felmyWeare",
+    "tutorials/props/electrolyte/citricAcid01_speciation",
+    "tutorials/props/electrolyte/composition01_nacl",
+    "tutorials/props/electrolyte/davies01_band_edge",
     "tutorials/props/electrolyte/edwards01_sour_water_activity",
     "tutorials/props/electrolyte/edwards02_table7_vle",
     "tutorials/props/electrolyte/edwards03_table8_vle",
+    "tutorials/props/electrolyte/farelo_licl_range",
+    "tutorials/props/electrolyte/farelo_nacl_nh4cl",
+    "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
+    "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
+    "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_hmw_hot_agreement",
@@ -40275,6 +41503,9 @@
     "tutorials/props/electrolyte/precipitation_ro_brackish",
     "tutorials/props/electrolyte/rainwater_air",
     "tutorials/props/electrolyte/scaling_ro_brackish",
+    "tutorials/props/electrolyte/tartaricAcid_acidulation",
+    "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
+    "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/thermoTest/model4_speciation_scaling"
    ],
    "steamTables": [

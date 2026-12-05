@@ -2265,6 +2265,25 @@ sweep, \code{--fast}, \code{--scope}, \code{--gui}, \code{--witnesses},
 branch's head.  A refusal names each file and the remedy,
 \code{chmod +x} and \code{git update-index --chmod=+x}.
 
+\paragraph{The reach of a diff lives in \file{bin/curate/reach.py}, and a
+case is found by its text as well as by its index (C609).}
+\code{bin/integrate} no longer holds the calculation of which cases, gates and
+tiers a diff reaches; \file{bin/curate/reach.py} does, so that
+\file{bin/curate/check_reach.py} (a default-tier gate that writes nothing) runs
+the same function on synthetic diffs of today's tree and holds named pins and
+recounted invariants.  Two under-reaches were closed.  The case index
+(\file{generated/caseManifest.json}) matched \code{type} and \code{model} only
+at the start of a line, so a flowsheet written one unit per line
+(\code{\{ name converter; type gibbsReactor; \ldots\}}) had no unit types and a
+change to \code{GibbsReactor.cpp} did not run \code{ammonia02\_full\_plant};
+the anchor is gone (291 case--type pairs were missing).  And a factory key is no
+longer answered by the index alone: the cases of a key are the index
+\emph{union} the cases whose \code{system/} and \code{constant/} text, read
+recursively (a nested sector case or a \code{constant/parameters/} record
+counts) and with comments removed where the engine's tokenizer sees one, names
+it.  A key the index does not carry is still matched on the raw text, as
+before.  The change only adds reach.
+
 \paragraph{\code{bin/integrate} runs no check twice on one tree.}
 Three repeats were measured in the 2612 integration (C607).  (1)~The manifest
 step sent every wanted gate to \code{gate\_manifest.py --only} (an hour and a half) because a \code{--gui} tier had run, although every one of them had

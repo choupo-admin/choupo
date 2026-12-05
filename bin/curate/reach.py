@@ -60,27 +60,61 @@ def changed_lines_move(root: Path, base: str, rel: str, git=_git) -> bool:
 
 
 class CaseTexts:
-    """Every case's own dict text (system/ and constant/ top level), read
-    once -- the scan behind a factory key no manifest index carries and
-    behind a data record's name.  Generous by design: presence is evidence,
-    absence weak, exactly as case_manifest.py says of its own scan."""
+    """Every case's own dict text (system/ and constant/, RECURSIVELY -- a
+    nested sector case's files and `constant/parameters/` records count), read
+    once -- the scan behind a factory key and behind a data record's name.
+    Two views: `raw` (every byte, as before) and `stripped` (comments removed
+    where the engine's tokenizer sees one, `suite_reuse.normalise_dictionary`,
+    dictionary files only; tables and prose stay raw).  Generous by design:
+    presence is evidence, absence weak, exactly as case_manifest.py says of
+    its own scan."""
 
-    def __init__(self, root: Path, cases):
-        self.texts = {}
+    NOT_DICT = {".csv", ".tsv", ".txt", ".json", ".py", ".md", ".cho",
+                ".dossier", ".gitignore"}
+
+    def __init__(self, root: Path, cases, normalise=None):
+        self.raw, self._files, self._stripped = {}, {}, {}
+        self.normalise = normalise
         for c in cases:
-            parts = []
+            fs = []
             for sub in ("system", "constant"):
                 d = root / c / sub
-                if d.is_dir():
-                    for f in sorted(d.iterdir()):
-                        if f.is_file() and f.stat().st_size < 400_000:
-                            parts.append(f.read_text(errors="ignore"))
-            self.texts[c] = "\n".join(parts)
+                if not d.is_dir():
+                    continue
+                for f in sorted(d.rglob("*")):
+                    if f.is_file() and f.stat().st_size < 400_000:
+                        fs.append((f.suffix.lower(),
+                                   f.read_text(errors="ignore")))
+            self._files[c] = fs
+            self.raw[c] = "\n".join(t for _, t in fs)
 
-    def naming(self, *words):
+    @property
+    def texts(self):                       # the old name: the raw view
+        return self.raw
+
+    def stripped(self, c):
+        """Comments removed per dictionary file, computed on demand (the
+        tokenizer-faithful pass is slow; only a case whose raw text names the
+        word needs it)."""
+        if c not in self._stripped:
+            parts = []
+            for ext, t in self._files[c]:
+                if self.normalise and ext not in self.NOT_DICT:
+                    try:
+                        t = self.normalise(t)
+                    except Exception:
+                        pass
+                parts.append(t)
+            self._stripped[c] = "\n".join(parts)
+        return self._stripped[c]
+
+    def naming(self, *words, stripped=False):
         pats = [re.compile(r"\b" + re.escape(w) + r"\b") for w in words]
-        return {c for c, t in self.texts.items()
-                if all(p.search(t) for p in pats)}
+        out = {c for c, t in self.raw.items() if all(p.search(t) for p in pats)}
+        if stripped:
+            out = {c for c in out
+                   if all(p.search(self.stripped(c)) for p in pats)}
+        return out
 
 
 def reach(root: Path, base: str, files, git=None, curate_module=None,
@@ -110,13 +144,26 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     all_cases = list(man["cases"])
     texts = None
 
-    def cases_for_key(k):
+    def case_texts():
         nonlocal texts
-        if k in index:
-            return set(index[k])
         if texts is None:
-            texts = CaseTexts(root, all_cases)
-        return texts.naming(k)
+            try:
+                norm = curate_module(root, "suite_reuse").normalise_dictionary
+            except Exception:
+                norm = None
+            texts = CaseTexts(root, all_cases, norm)
+        return texts
+
+    def cases_for_key(k):
+        #  C609 slice 2: the index is no longer trusted ALONE (it was blind to a
+        #  type written after other text on its line, and to a key spelled
+        #  only in a nested file).  A key the index carries: index UNION the
+        #  comment-stripped text that names it.  A key it does not carry: the
+        #  raw text, as before (narrowing to the stripped view waits for the
+        #  slice that removes MAX_CASES).
+        if k in index:
+            return set(index[k]) | case_texts().naming(k, stripped=True)
+        return case_texts().naming(k)
 
     def keys_of_tu(tu):
         stem = tu[:-len(".cpp")] if tu.endswith(".cpp") else tu[:-2]
@@ -229,9 +276,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                 why.append(f"{f} -> {len(pinned)} case(s) PIN it (manifest "
                            "`pins`: exact reach)")
             words = [w for w in p.stem.split("-") if w]
-            if texts is None:
-                texts = CaseTexts(root, all_cases)
-            got = texts.naming(*words)
+            got = case_texts().naming(*words)
             if len(got) > max_cases:
                 full.append(f"{f} is named by {len(got)} cases (> "
                             f"{max_cases}): a shared record")

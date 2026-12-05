@@ -15,15 +15,28 @@ and holds (1) PINS: named diffs and what they must reach, each naming the real
 defect it would have caught; (2) INVARIANTS, recounted every run, never a stored
 number.
 
+Invariants (recounted each run)
+  I1  every unit type or op a case declares (`type X;` in the comment-stripped
+      flowsheetDict / propsDict, X a registered factory key) is in the case
+      manifest's index for that case.  Defect: the same line-anchored regex,
+      268 cases invisible.
+
 Reads only (git, the generated maps, case dictionaries); writes nothing.
 
 Pins
   P1  a diff of GibbsReactor.cpp reaches the cases that write `type gibbsReactor;`
       at the start of a line.  Defect: a refactor of reach() that dropped the
       index and left every registered-type diff with no case.
+  P3  a diff of GibbsReactor.cpp reaches ammonia02_full_plant.  Defect (C609
+      slice 2): the case writes its units one per line (`{ name converter;
+      type gibbsReactor; ...`), the index regex wanted `type` at the start of
+      the line, the case had no `unitTypes`, and a change to the Gibbs reactor
+      did not run the plant.
   P2  a diff of one case's controlDict reaches exactly that case and no gate-free
       FULL.  Defect: case_of() losing the tutorials/ branch.
 """
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -58,19 +71,48 @@ def pins():
            f"(got {r['cases']}, full {r['full']})")
 
 
+    r = plan(["src/unitOperations/reactor/GibbsReactor.cpp"])
+    expect("tutorials/plant/ammonia02_full_plant" in r["cases"],
+           "P3: GibbsReactor.cpp must reach ammonia02_full_plant "
+           "(its units are written one per line)")
+
+
 def invariants():
-    pass
+    cm = json.loads((ROOT / "generated" / "codeMap.json").read_text())
+    man = json.loads((ROOT / "generated" / "caseManifest.json").read_text())
+    keys = {e["key"] for es in cm["factories"].values() for e in es}
+    norm = reach_mod._curate_module(ROOT, "suite_reuse").normalise_dictionary
+    indexed = {}
+    for idx in man["indices"].values():
+        for k, cs in idx.items():
+            for c in cs:
+                indexed.setdefault(c, set()).add(k)
+    tok = re.compile(r"(?<![\w])type\s+(\w+)\s*;")
+    missing = []
+    for c in man["cases"]:
+        got = set()
+        for n in ("flowsheetDict", "propsDict"):
+            f = ROOT / c / "system" / n
+            if f.is_file():
+                got |= set(tok.findall(norm(f.read_text(errors="ignore"))))
+        for k in sorted((got & keys) - indexed.get(c, set())):
+            missing.append((c, k))
+    expect(not missing,
+           f"I1: {len(missing)} (case, type) pair(s) a case declares are not "
+           f"in the case index, e.g. {missing[:3]} -- regenerate "
+           "generated/caseManifest.json (bin/curate/case_manifest.py)")
+    return len(man["cases"])
 
 
 def main():
     pins()
-    invariants()
+    n = invariants()
     if FAILS:
         print("check_reach: FAIL")
         for f in FAILS:
             print("  " + f)
         return 1
-    print("check_reach: OK -- 2 pin(s) held on synthetic diffs; invariants: none yet")
+    print(f"check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over {n} case(s)")
     return 0
 
 
