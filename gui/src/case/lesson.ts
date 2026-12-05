@@ -95,12 +95,51 @@ export class LessonSyntaxError extends Error {
   }
 }
 
+// ---- internal markers -------------------------------------------------------
+
+/** HTML comments (`<!--golden: kpi TC1 PV_final-->`) are the curation gates'
+ *  markers, read from the SOURCE by bin/curate/check_header_numbers.py.  They
+ *  are never text for a student (C615: they showed as literal text, because
+ *  the raw-HTML refusal tests `<` + a letter and `<!` is not one).  Stripped
+ *  at render, never from the source.  Code spans are literal and kept. */
+export function stripHtmlComments(s: string): string {
+  return s
+    .split(/(`[^`]*`)/)
+    .map((part) => (part.startsWith("`") && part.endsWith("`") && part.length > 1)
+      ? part : part.replace(/<!--.*?-->/g, ""))
+    .join("");
+}
+
+/** The same, for a whole document: fenced code is kept verbatim and a comment
+ *  that spans lines is blanked line by line, so every line number survives. */
+function stripCommentsKeepLines(md: string): string {
+  const lines = md.replace(/\r\n?/g, "\n").split("\n");
+  let fenced = false;
+  let open = false;
+  return lines.map((ln) => {
+    if (!open && /^\s*```/.test(ln)) { fenced = !fenced; return ln; }
+    if (fenced) return ln;
+    let t = ln;
+    if (open) {
+      const e = t.indexOf("-->");
+      if (e < 0) return "";
+      t = t.slice(e + 3);
+      open = false;
+    }
+    t = stripHtmlComments(t);
+    const b = t.indexOf("<!--");
+    if (b >= 0) { open = true; t = t.slice(0, b); }
+    return t;
+  }).join("\n");
+}
+
 // ---- inline ----------------------------------------------------------------
 
 /** Bold, italic and code; everything else is literal text.  A lone `*`
  *  between characters (`0.9995*n`) stays a star: italic needs a non-space
  *  right after the opener and a closer on the same line. */
-export function parseInline(s: string, line: number): Inline[] {
+export function parseInline(s0: string, line: number): Inline[] {
+  const s = stripHtmlComments(s0);
   // A code span is LITERAL: `design/<unit>/` or `a[i](x)` between backticks
   // is code, not HTML or a link.  So the refusals read the line with its
   // code spans set aside (C264: the whole line used to be tested, and one
@@ -181,7 +220,7 @@ function splitRow(s: string): string[] {
 }
 
 export function parseLesson(md: string): Block[] {
-  const lines = md.replace(/\r\n?/g, "\n").split("\n");
+  const lines = stripCommentsKeepLines(md).split("\n");
   const blocks: Block[] = [];
   let i = 0;
   const n = lines.length;
