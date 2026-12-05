@@ -14,7 +14,10 @@ of it only when a question needs it).  Nothing else yet.  `docs/ai/<path>` is
 served at `https://www.choupo.org/llm/<path>`: `brief.md`, `capabilities.md`,
 `capabilities/<section>.md`, `catalogue.md`, `packs/<name>.md`, and the long
 references under `reference/<name>.md`.  If you cannot fetch a page, say so
-and ask the student to paste it; do not work from memory of Choupo.
+and ask the student to paste that exact address into the conversation (some
+assistants open only addresses the user wrote) or the file itself; do not work
+from memory of Choupo.  If you came from `start-bundle.md`, this page, `brief.md`
+and `capabilities.md` are already in it: read on there.
 
 ### 2. Come back and ask
 

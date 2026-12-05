@@ -18,6 +18,7 @@ DERIVED, NEVER HAND-KEPT.  The files served are the files that exist:
     docs/ai/capabilities.md     -> /llm/capabilities.md       ("does Choupo do X?": the INDEX, C580)
     docs/ai/capabilities/*.md   -> /llm/capabilities/<name>.md (its section files, read one at a time)
     docs/ai/catalogue.md        -> /llm/catalogue.md          (GENERATED: component names, binary pairs)
+    docs/ai/start-bundle.md     -> /llm/start-bundle.md       (GENERATED: start-here + brief + capabilities, ONE address, C620)
     docs/ai/prompts.md          -> /llm/prompts.md            (the ONE student prompt, C257)
     docs/ai/brief.md            -> /llm/brief.md              ("design a process")
     docs/ai/packs/*.md          -> /llm/packs/<name>.md
@@ -242,7 +243,7 @@ def sources():
     return brief, packs, refs
 
 
-SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md", "catalogue.md")
+SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md", "catalogue.md", "start-bundle.md")
 
 
 def capability_sections():
