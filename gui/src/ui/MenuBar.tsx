@@ -860,7 +860,13 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           `overflow: hidden` so a ghost mid-measurement can never paint or
           widen the header even for the frame it exists. */}
       <Box component="nav" aria-label="Case views"
-        style={{ position: "relative", height: "100%", minWidth: 0, overflow: "hidden" }}>
+        style={{ position: "relative", height: "100%", minWidth: 0, overflow: "hidden",
+          //  The EXPANDED row was measured to fit (fitsRow), so it must not
+          //  be squeezed by the case name beside it: the name's own ellipsis
+          //  gives way first.  Only the collapsed chooser may shrink (its
+          //  tool label ellipses).  C616: Flowsheet, Streams, Log, Case,
+          //  Reports, Help were cut at 1363 px.
+          flexShrink: collapsed ? 1 : 0 }}>
         {/* `wrap="nowrap"`, like the ghost that measures this row.  It was
             missing here and only here: Mantine's Group wraps by default, so on
             a tool tab at 390 px -- where "Tool: Property origins" is wider

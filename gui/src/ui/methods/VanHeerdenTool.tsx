@@ -693,6 +693,12 @@ function VanHeerdenSvg(
                   stability not evaluated (middle of three roots)
                 </text>
               )}
+              {s.unstable && (
+                <text x={spot.x} y={spot.y + 23} textAnchor={spot.anchor}
+                  fontSize={9} fill={color}>
+                  slopes shown on the plot; stability not computed
+                </text>
+              )}
             </g>
           );
         })}
