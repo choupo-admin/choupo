@@ -25363,6 +25363,10 @@ defect — look for what else went with it.
 
 > **C617. THE AI PATH IN THE BROWSER: WHERE TO PASTE THE ANSWER (2026-12-05).**  From the GPT Astra student test of the public site and kernel (main 69e8e8a, binary 3a7bf28c6).  Status: BACKLOG.tsv.
 
+> **C618. AN EDUTOOL CATALOGUE FOR THE AI (/llm/edutools.md) AND THE "I WANT TO LEARN X" RULE (2026-12-05).**  From a ChatGPT test of the AI prompt: start-here sends "learn a method" to capabilities.md, where McCabe has zero hits.  Status: BACKLOG.tsv.
+
+> **C619. A BENCH OF PLANTED WRONG RESULTS TO EVALUATE THE AI (2026-12-05).**  The fifth star: the agent recognises a believable but physically wrong result and locates its cause.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
