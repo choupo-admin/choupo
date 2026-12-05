@@ -36,6 +36,7 @@ License
 #include "thermo/iapws/IF97.H"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <functional>
 #include <iomanip>
@@ -381,6 +382,22 @@ SpecifiedState stateAtTP(const ThermoPackage& thermo, const sVector& z,
 //  stream carries: the intersection of what each pure-fluid model DECLARES
 //  (`PureFluidModel::temperatureDomain`; IF97 water [273.15, 1073.15] K,
 //  region 5 not implemented); a model that declares nothing is unbounded.
+namespace {
+std::atomic<long> statCallsPH{0}, statSeeded{0}, statConfirmed{0},
+                  statFallbacks{0}, statFlashesPH{0};
+}
+
+SeedStatistics seedStatistics()
+{
+    SeedStatistics s;
+    s.callsPH   = statCallsPH.load();
+    s.seeded    = statSeeded.load();
+    s.confirmed = statConfirmed.load();
+    s.fallbacks = statFallbacks.load();
+    s.flashesPH = statFlashesPH.load();
+    return s;
+}
+
 static std::pair<scalar, scalar> packageTemperatureDomain(
     const ThermoPackage& thermo, const sVector& z)
 {
@@ -520,7 +537,106 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
             else if (target < legs.hLiquid) { wHi = *Tsat; legL = legs.hLiquid; }
             else                            { wLo = *Tsat; legV = legs.hVapour; }
         }
-        if (!haveAnswer)
+        //  THE PHASE-SEEDED ROUTE (C608, 2026-12-05; SpecifiedFlash.H,
+        //  `vfSeed`).  A caller that marches a stream (a bed's RK stages)
+        //  asks for thousands of states one step from the last; while the
+        //  stream stays in one phase the residual of the general search
+        //  below IS that phase's rung, so the same bracket and the same
+        //  Newton are run on the rung (no trial flash) and the answer is
+        //  confirmed by ONE flash.  Not confirmed = the general search, said.
+        bool seededAnswer = false;
+        const bool seedable = pair == SpecPair::PH && !haveAnswer && !sole
+            && std::isfinite(spec.seed) && std::isfinite(spec.vfSeed)
+            && (spec.vfSeed <= 1.0e-9 || spec.vfSeed >= 1.0 - 1.0e-9);
+        if (pair == SpecPair::PH) ++statCallsPH;
+        if (seedable)
+        {
+            ++statSeeded;
+            const scalar vfR = (spec.vfSeed >= 0.5) ? 1.0 : 0.0;
+            std::string why;
+            try
+            {
+                auto fR = [&](scalar Tq) -> scalar
+                { return thermo.H_stream_formation(Tq, P, vfR, z) - target; };
+                const scalar seedT = std::clamp(spec.seed, wLo, wHi);
+                const scalar raw0  = fR(seedT);
+                const Bracket b = bracketIncreasing(fR, seedT, 10.0, wLo, wHi);
+                if (!b.found)
+                    why = "the seeded phase's enthalpy does not reach the target"
+                          " inside the window";
+                else
+                {
+                    const scalar x0 = (b.fhi - b.flo != 0.0)
+                        ? b.lo + (b.hi - b.lo) * (-b.flo) / (b.fhi - b.flo) : b.lo;
+                    auto dfR = [&](scalar Tq)
+                    {
+                        const scalar h = std::max(1.0e-5, 1.0e-7 * Tq);
+                        if (Tq + h > wHi) return (fR(Tq) - fR(Tq - h)) / h;
+                        if (Tq - h < wLo) return (fR(Tq + h) - fR(Tq)) / h;
+                        return (fR(Tq + h) - fR(Tq - h)) / (2.0 * h);
+                    };
+                    solver::NROptions o;
+                    o.tolerance = ctl.tolerance; o.maxIter = ctl.maxIter;
+                    o.lower = b.lo; o.upper = b.hi; o.bracket = true;
+                    o.monotoneIncreasing = true;
+                    o.onIter = [&](const solver::NRTrace& tr)
+                    { trace(tr.iteration, tr.x, tr.f); };
+                    const auto r = solver::newton1D(fR, dfR, x0, o);
+                    if (!r.converged)
+                        why = "Newton on the seeded phase's rung did not meet"
+                              " the tolerance";
+                    else
+                    {
+                        const FlashSolution fs = srch.flashAt(r.x, P);
+                        bool crystals = false;
+                        for (const scalar s_i : fs.solidFlows)
+                            if (s_i > 0.0) crystals = true;
+                        if (isSplit(fs) || crystals
+                            || vapourFractionOf(fs) != vfR)
+                            why = "the state at the rung's answer T = " + num(r.x)
+                                + " K is not the seeded single phase (it resolves"
+                                  " to vapour fraction "
+                                + num(vapourFractionOf(fs), 6) + ")";
+                        else if (!(std::fabs(hOfState(fs, r.x, P, z, thermo)
+                                             - target) <= ctl.tolerance))
+                            why = "the confirmed state does not carry the target"
+                                  " within the tolerance";
+                        else
+                        {
+                            T = r.x;
+                            answer = fs;
+                            seededAnswer = true;
+                            rawInitial = raw0;
+                            iterations = r.iterations;
+                            st.seededRung = true;
+                            st.route = std::string("phase-seeded: bracketed Newton"
+                                " in T on the ") + (vfR >= 0.5 ? "vapour" : "liquid")
+                                + " rung, confirmed by one isothermal flash at the"
+                                  " answer";
+                            ++statConfirmed;
+                        }
+                    }
+                }
+            }
+            catch (const std::exception& e)
+            {
+                rethrowHardRefusal();
+                why = std::string("a trial of the seeded search was refused (")
+                    + e.what() + ")";
+            }
+            if (!seededAnswer)
+            {
+                ++statFallbacks;
+                st.seedFallback = true;
+                st.seedFallbackReason = why;
+                st.notes.push_back(std::string("specifiedFlash PH: the"
+                    " phase-seeded search (") + (vfR >= 0.5 ? "vapour" : "liquid")
+                    + " rung, seed T = " + num(spec.seed) + " K) was not"
+                      " confirmed -- " + why + "; the general search over the"
+                      " isothermal flash answered instead.");
+            }
+        }
+        if (!haveAnswer && !seededAnswer)
         {
             //  f(T) = Phi(T) - target, increasing.  On a pure stream's single-
             //  phase side the window ends at Tsat and the end is the LEG (a
@@ -869,7 +985,7 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
     walk.close();     // the search is over; what follows is the answer
 
     // ---- the answer, priced in full -------------------------------------
-    if (!haveAnswer) answer = srch.flashAt(T, P);
+    if (!haveAnswer && !st.seededRung) answer = srch.flashAt(T, P);
     st.phases = answer;
     st.T = T;
     st.P = P;
@@ -896,6 +1012,7 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
         if (needS) st.S = optionalS([&] { return sOfState(answer, T, P, z, thermo); });
     }
     st.flashes = srch.flashes;
+    if (pair == SpecPair::PH) statFlashesPH += srch.flashes;
 
     const scalar phi = (pair == SpecPair::PH) ? st.H
                      : (pair == SpecPair::PS) ? st.S

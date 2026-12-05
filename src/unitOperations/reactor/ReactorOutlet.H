@@ -180,6 +180,12 @@ struct EnthalpyInversion
     scalar T  = 0.0;
     scalar vf = 0.0;
     scalar unmatched_J_per_mol = 0.0;   //  0 unless a pure fluid's jump
+    //  C608: the caller's single-phase guess (`Tguess`, `vfGuess`) was given
+    //  to the (P, H) home as its phase seed and was NOT confirmed there, so
+    //  the general search over the isothermal flash answered.  The caller
+    //  counts and announces it (the home's reason is carried).
+    bool        seedFallback = false;
+    std::string seedFallbackReason;
 };
 //
 //  `solids` / `F` (2026-10-24, the adiabatic mixer -- its second caller):
