@@ -400,6 +400,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
     blocks,
     predictions: PSYCHRO_PREDICTIONS.map((pr) => ({
       id: pr.id, q: pr.q, options: pr.options, why: pr.why, observed,
+      failed: stA.busy || stB.busy ? null : stA.err ?? stB.err ?? null,
     })),
   };
   //  Nothing of the checks (or the stored decision) is drawn before the commit.

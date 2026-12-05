@@ -553,7 +553,8 @@ export function WhyDidItNotDryTool({ recorded }: { recorded?: RecordedDiagnose |
       humid: <CardHumid spec={spec} onSpec={setSpec} sweep={humid} />,
       decision,
     }),
-    predictions: WHY_PREDICTIONS.map((p) => ({ id: p.id, q: p.q, options: p.options, why: p.why, observed })),
+    predictions: WHY_PREDICTIONS.map((p) => ({ id: p.id, q: p.q, options: p.options, why: p.why, observed,
+      failed: runs.some((r) => r.busy) ? null : runs.map((r) => r.err).find((e): e is string => !!e) ?? null })),
   };
   // Nothing of the checks (or the stored decision) is drawn before the commit.
   const shown: LessonDoc = ready ? { ...doc, quiz: built ? [...WHY_QUIZ, built] : WHY_QUIZ } : { ...doc, quiz: [] };
