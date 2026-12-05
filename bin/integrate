@@ -118,7 +118,7 @@ a human, leaving the worktree where it stopped:
     the validation run, is written to the manifest: from the claim run_gates already observed
     (`gate_manifest.py --record`, no second run), else re-observed with
     `--only` -- never a full regeneration.  "Same tree" means HEAD has not
-    moved since the gates ran AND no tracked file is modified (C607: a
+    moved since the gates ran AND `git status --porcelain` is empty (C607: a
     passing --gui tier no longer forces every gate back through --only; only
     repoint_citations, which commits, does).  The --gui tier itself is told,
     through CHOUPO_GUI_REUSED_GATES (a file: line 1 the tree hash, then the
@@ -1396,9 +1396,9 @@ def run_full(wt, logdir, results):
 
 
 def tree_is_clean(wt):
-    """True when no TRACKED file of the worktree is modified or staged."""
-    rc, out = run(["git", "-C", str(wt), "status", "--porcelain",
-                   "--untracked-files=no"], wt)
+    """True when `git status --porcelain` is empty: nothing modified, staged
+    or untracked (ignored files do not count)."""
+    rc, out = run(["git", "-C", str(wt), "status", "--porcelain"], wt)
     return rc == 0 and not out.strip()
 
 

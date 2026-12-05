@@ -1926,7 +1926,7 @@ if [ "${1:-}" = "--gui" ]; then
     if [ -n "${CHOUPO_GUI_REUSED_GATES:-}" ] && [ -f "$CHOUPO_GUI_REUSED_GATES" ]; then
         _rt=$(git -C "$ROOT" rev-parse 'HEAD^{tree}' 2>/dev/null || echo none)
         if [ "$(head -1 "$CHOUPO_GUI_REUSED_GATES")" = "$_rt" ] \
-           && [ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
+           && [ -z "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ]; then
             gui_reused=$(tail -n +2 "$CHOUPO_GUI_REUSED_GATES")
         else
             echo "[gui path] CHOUPO_GUI_REUSED_GATES ignored: the tree is not the one bin/integrate's gates ran on"
