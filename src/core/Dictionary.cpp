@@ -1079,6 +1079,26 @@ scalar Dictionary::lookupScalar(const std::string& key,
     return v;
 }
 
+int Dictionary::lookupCount(const std::string& key) const
+{
+    const scalar v = lookupScalar(key);
+    if (hasDimensions(key) && dimensionsOf(key) != Dims::dimensionless)
+        throw std::runtime_error("`" + key + "` is a count and carries a unit; remove the unit");
+    if (!std::isfinite(v) || v != std::floor(v) || v < 1.0 || v > 1.0e6)
+    {
+        std::ostringstream os;
+        os << "`" << key << " " << v << "`: a count is a positive integer (got " << v << ")";
+        if (v == 0.0) os << ": remove the line";
+        throw std::runtime_error(os.str());
+    }
+    return static_cast<int>(v);
+}
+
+int Dictionary::lookupCountOrDefault(const std::string& key, int def) const
+{
+    return found(key) ? lookupCount(key) : def;
+}
+
 scalar Dictionary::lookupScalarOrDefault(const std::string& key,
                                          scalar             def,
                                          const Dimensions&  expectedDims) const
