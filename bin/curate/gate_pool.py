@@ -218,6 +218,7 @@ def run_pool(root, out, jobs, threads):
                     env["CHOUPO_THREADS"] = str(threads)
             else:
                 gate_root = root
+            env["CHOUPO_REAL_ROOT"] = root.rstrip("/")   # the cache STAMP is checked against the real tree (C607 S2)
             env["ROOT"] = gate_root
             env["CHOUPO_HOME"] = gate_root
             env["PATH"] = gate_root + ":" + os.path.join(gate_root, "bin") + ":" + env.get("PATH", "")

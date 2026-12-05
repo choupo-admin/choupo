@@ -125,7 +125,8 @@ UNIT_CPP = ROOT / "src" / "unitOperations" / "rotating" / "PressureExchanger.cpp
 GUI_TS = ROOT / "gui" / "src" / "case" / "equipmentSchematic.ts"
 GUI_TEST = ROOT / "gui" / "tests" / "pressureExchangerSchematic.test.ts"
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 fails = []
 #  THE TOLERANCE IS THE CHANNEL'S, not the arithmetic's: the result JSON
@@ -143,12 +144,10 @@ def rel(a, b):
 
 def run_case(case: Path):
     """stdout of a run, exit code; the suite's cached output where present."""
-    if _CACHE and case == CASE:
-        f = Path(_CACHE) / (case.relative_to(ROOT).as_posix().replace("/", "__") + ".out")
-        try:
-            return f.read_text(errors="replace"), 0
-        except OSError:
-            pass
+    t = suite_cache.cached_text(case.relative_to(ROOT).as_posix()) \
+        if case == CASE else None
+    if t is not None:
+        return t, 0
     r = subprocess.run([str(ROOT / "choupoSolve"), str(case)],
                        capture_output=True, text=True, env=ENV)
     return r.stdout + r.stderr, r.returncode

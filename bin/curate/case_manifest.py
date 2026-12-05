@@ -105,16 +105,19 @@ def scan_case(case_dir, wmap):
         entry["modes"] = ["process", "props"]
         entry["defaultMode"] = "props" if entry["application"] == "choupoProps" else "process"
 
+    #  C609: `type`/`model` are matched WITHOUT the line anchor -- a flowsheet
+    #  written one unit per line (`{ name x;  type gibbsReactor;  in ... }`)
+    #  was invisible, and cases_for_key trusts the index (268 cases).
     fsd = strip_comments(read(os.path.join(sysd, "flowsheetDict")))
-    unit_types = sorted(set(re.findall(r"^\s*type\s+(\w+)\s*;", fsd, re.M)))
+    unit_types = sorted(set(re.findall(r"(?<![\w])type\s+(\w+)\s*;", fsd)))
     if unit_types:
         entry["unitTypes"] = unit_types
-    models = sorted(set(re.findall(r"^\s*model\s+(\w+)\s*;", fsd, re.M)))
+    models = sorted(set(re.findall(r"(?<![\w])model\s+(\w+)\s*;", fsd)))
     if models:
         entry["unitModels"] = models
 
     props = strip_comments(read(os.path.join(sysd, "propsDict")))
-    ops = sorted(set(re.findall(r"^\s*type\s+(\w+)\s*;", props, re.M)))
+    ops = sorted(set(re.findall(r"(?<![\w])type\s+(\w+)\s*;", props)))
     if ops:
         entry["ops"] = ops
 

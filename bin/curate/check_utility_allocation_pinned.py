@@ -60,18 +60,12 @@ ROOT = Path(__file__).resolve().parents[2]
 #  by the very run that invokes us).  Standalone invocations see no env var
 #  and run live, exactly as before; a case absent from the cache (run-only
 #  plant showcases, non-zero exits) is run live, never silently skipped.
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 
 def cached_stdout(case: Path):
-    if not _CACHE:
-        return None
-    rel = case.resolve().relative_to(ROOT).as_posix().replace("/", "__")
-    f = Path(_CACHE) / (rel + ".out")
-    try:
-        return f.read_text(errors="replace")
-    except OSError:
-        return None
+    return suite_cache.cached_text(case.resolve().relative_to(ROOT).as_posix())
 
 
 def candidates():
