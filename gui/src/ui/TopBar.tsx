@@ -70,7 +70,7 @@ import { UnitsMenu } from "./UnitsMenu.js";
 import { ColoursMenu } from "./ColoursMenu.js";
 import { ThemeModeToggle } from "./ThemeModeToggle.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
-import { CompleteZeroDialog, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
+import { CompleteZeroDialog, EV_AUTO_COMPLETE_ZERO, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 import { parseIncomplete0 } from "../case/completeZero.js";
 import { CaseSwitcher } from "./CaseSwitcher.js";
 import { tabChromeFor } from "./tabChrome.js";
@@ -208,6 +208,8 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
   const scratchCount = Object.keys(scratchEdits).length;
 
   const abortRef = useRef<AbortController | null>(null);
+  //  One automatic Complete 0/ per refusal: a second refusal is offered.
+  const autoZeroTried = useRef(false);
 
   const currentEntry = useMemo(
     () => TUTORIALS.find((t) => t.name === tutorialName) ?? null,
@@ -358,8 +360,17 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
       //  refusal it matches.
       if (result.status !== "done") {
         const inc = parseIncomplete0(result.log);
-        if (inc) window.dispatchEvent(new CustomEvent(EV_OFFER_COMPLETE_ZERO, { detail: inc }));
-      }
+        //  Only graph streams missing, nothing else reported, and not already
+        //  tried on this run: complete it, announced, and run again.  Any
+        //  other shape (orphans, a second refusal) is still OFFERED.
+        if (inc && inc.other.length === 0 && !autoZeroTried.current) {
+          autoZeroTried.current = true;
+          window.dispatchEvent(new CustomEvent(EV_AUTO_COMPLETE_ZERO));
+        } else {
+          if (inc) window.dispatchEvent(new CustomEvent(EV_OFFER_COMPLETE_ZERO, { detail: inc }));
+          autoZeroTried.current = false;
+        }
+      } else autoZeroTried.current = false;
       // CURATION-PHASE: a composite case (sectors) whose streams are not wired
       // (children but empty connections) is still in curation -- choupoSolve
       // emits the curation message and there is NOTHING simulated.  The GUI must
