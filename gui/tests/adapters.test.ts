@@ -254,6 +254,22 @@ describe("extractStructured", () => {
     expect(b.kpis).toEqual({});
   });
 
+  //  C613: the worker prefixes stderr lines "[stderr] " and merges them into
+  //  the log line by line, so a `[pins]` diagnostic printed while the result
+  //  block was open sat inside the JSON; the whole result was dropped and the
+  //  Studies tab read "no result" beside rc=0 (nanofiltran_geraldesAlves2008).
+  it("survives a stderr line inside the JSON block and keeps it in the displayLog", () => {
+    const pins = "[stderr] [pins] 3 pinned record(s) were not consumed by this run (not a drift): a b c";
+    const log = [
+      "before", BEGIN_MARK, "{", '  "binary": "choupoProps",', '  "operationResults": [',
+      '      { "name": "op1", "type": "poreTransport", "diagnostics": { "x": 1 } }', "  ],", '  "postProcessing": { "items": [', '    ] }', pins, "", "}", END_MARK, "after", "",
+    ].join("\n");
+    const out = extractStructured(log, emptyCase);
+    expect(out.operationResults?.map((o) => o.name)).toEqual(["op1"]);
+    expect(out.displayLog).toContain(pins);
+    expect(out.displayLog).not.toContain(BEGIN_MARK);
+  });
+
   it("returns the original log when END appears BEFORE BEGIN (malformed)", () => {
     const log = `${END_MARK}\n{}\n${BEGIN_MARK}\n`;
     const out = extractStructured(log, emptyCase);
