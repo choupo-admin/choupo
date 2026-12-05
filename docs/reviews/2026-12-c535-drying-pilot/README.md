@@ -6,8 +6,12 @@ Curve, Choose, Diagnose.  The owner judges it in the browser first; students
 come only after the owner's yes.  Portuguese copies for printing:
 `checklist-pt.md` (owner) and `student-sheet-pt.md` (students).
 
-Base URL of the app: `https://www.choupo.org/app/` (local dev server: the same
-query strings).  Tick a box when the item holds; write a line when it does not.
+The pilot is NOT on the published site yet: it lives on the branch
+`claude/choupo-simulator-new-session-s494v2` until the owner's yes, and the
+site publishes only what is integrated into `main`.  Open it on the laptop
+with `bin/runGui` on that branch; the base URL is then `http://127.0.0.1:5173/`
+and every path below is written after it (`/app/` on the site becomes `/`
+locally).  Tick a box when the item holds; write a line when it does not.
 
 ## The five chapters
 
@@ -31,7 +35,7 @@ The family opens at its first chapter with `/app/?workspace=methods&family=dryin
 - [ ] 6. Start: a deliberately wrong answer gives a hint pointing at a place on the page, shows no answer, allows a second try; the second wrong answer reveals as before.
 - [ ] 7. Start: the decision asks for the right room, then the justification.  Does it make you name the numbers?
 - [ ] 8. Chart (`tool=psychro`), Curve (`tool=drying`), Choose (`tool=dryer-selection`), Diagnose (`tool=why-did-it-not-dry`): each starts with a prediction; its lead gives no number; the anchor tags read as one rhythm across the five; `diagnose` shows only on Chart (altitude), Curve (sizing on R_c) and Diagnose.
-- [ ] 9. On any Drying page open "what these mean": the four meanings are unchanged.  Then open any non-Drying page (for example `/app/?workspace=methods&tool=merkel`): it is exactly as before (the kind words).
+- [ ] 9. On any Drying page open "what the origins mean" (above the page): the four meanings are unchanged.  Then open any non-Drying page (for example `/app/?workspace=methods&tool=merkel`): it is exactly as before (the kind words).
 - [ ] 10. The old Drying at `/v2612/app/?workspace=methods&tool=psychro` (section 2 below): is it the page you remember?
 
 ## 2. The old Drying, frozen (design 6.3)
