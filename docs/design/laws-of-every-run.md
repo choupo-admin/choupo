@@ -48,6 +48,43 @@ the run prints it as a declared violation of a benchmark; no unit is excused in 
 relative, recombine mixer, undeclared residuals): the tolerance is stated from the throughput, the mixer fixed.
 The opt-in ledger of 3063ad718a is the starting point; it was to land with C492 and did not.
 
+## 5b. Where the numbers and the verdicts live (decided 2026-12-05, with Vitor)
+
+One home per number.  A BALANCE is a number and lives in `reports/balances/`, beside the mass, element and energy
+balances that every run already writes there (CSV plus `.meta`: engine version, date, tolerances, T0):
+
+- `entropyBalance_byUnit.csv`: per unit, sector and plant, S in, S out (both from the package), each heat's Q/T at
+  its own source temperature, and S_gen from S_in - S_out + sum Q/T + S_gen = 0;
+- `exergyBalance_byUnit.csv`: exergy in, exergy out, work, exergy destroyed T0 S_gen, efficiency.
+
+A VERDICT lives in `reports/laws/` and reads the numbers from `balances/`; it never stores a second copy of them:
+
+| file | one row per | content |
+|---|---|---|
+| `summary.csv` | law | HOLDS / VIOLATES / NOT JUDGED counts, severity, the run's verdict; points at `balances/` for the closures |
+| `units.csv` | unit x law | value, tolerance, outcome, the reason by name when not judged |
+| `sectors.csv` | sector x law | the same, summed by sector |
+| `plant.csv` | law | the plant: in and out, minimum work, efficiency |
+| `temperatures.csv` | unit | T_out against the bounds its inlets, utilities, work and reaction allow |
+| `phases.csv` | unit with a phase change | the duty against what that phase holds |
+| `specifications.csv` | declared specification | the value asked in `flowsheetDict` against the value published |
+| `profiles.csv` | profile segment | the energy balance of each segment, on both sides |
+| `proofs.csv` | transformation T1-T6 | written only by `bin/curate/proofs.py` (each proof re-runs the case), stamped with the tree it ran on so a stale verdict never reads as current |
+
+First slice: `summary.csv`, `units.csv` and the two balance files, second law as ALARM, and the 2026-11-24 count of
+22 violations retaken on current main.
+
+## 5c. The element-balance view in the GUI (decided 2026-12-05)
+
+The task: "does the balance close, and if not, where?".  At the top, large, the plant's element closure ("Elements:
+closes at 99.998 %"), green or red against the tolerance.  Below, one horizontal bar per element: the SIGNED residual
+in % of that element's own flow, with the tolerance band drawn in grey; an element outside the band is red.  Hover:
+in, out, residual in kmol/h and the unit that carries the largest share of it.  A pie chart was considered and
+rejected: residuals carry a sign (greenAmmoniaPEQ_baseCase: H +2.8e-4, N -6.2e-5 kmol/h), shares of the throughput
+hide the small elements where a broken balance shows first (Ar 0.147 kmol/h beside H 8820), and angles compare
+worse than aligned lengths.  A composition pie belongs to the stream composition view, where slices are parts of a
+whole.
+
 ## 6. What is NOT claimed
 
 No accuracy of any number; a closed second law does not prove a design is right; a law on a published profile checks
