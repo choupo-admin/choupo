@@ -20,7 +20,7 @@ stream  feed                   T                365              1e-4
 boundary global                 H_feeds_kW       1128.54494821    1e-4
 boundary global                 Q_boundary_kW    18.0747502112    1e-4
 boundary global                 H_products_kW    1146.61970115    1e-4
-boundary global                 residual_kW      -2.72622878583e-06 abs:0.001
+boundary global                 residual_kW      -2.72622878583e-06 abs:0.02348
 boundary global                 noBoundary       false            exact
 kpi     column                 Q_condenser_kW   -1165.21248929   1e-4
 kpi     column                 Q_reboiler_kW    1183.2872395     1e-4

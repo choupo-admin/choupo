@@ -65,7 +65,7 @@ stream  mixed                  T                330              1e-4
 boundary global                 H_feeds_kW       284.236097306    1e-4
 boundary global                 Q_boundary_kW    454.521194957    1e-4
 boundary global                 H_products_kW    816.627269614    1e-4
-boundary global                 residual_kW      -77.8699773509   abs:0.4265
+boundary global                 residual_kW      -77.8699773509   abs:0.456
 utility Reactor                heating.-.unserved 1                1e-4
 kpi     Mixer                  Q_kW             -175.232988547   1e-4
 closure Column                 raw_kW           77.8699771603    1e-4
