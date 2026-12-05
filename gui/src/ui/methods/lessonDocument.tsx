@@ -28,7 +28,7 @@
 import type { ReactNode } from "react";
 import { Box, Paper, Stack, Text, Title } from "@mantine/core";
 
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
+import { LessonQuiz, type QuizQuestion, type QuizStepRef } from "./lessonQuiz.js";
 import {
   LessonLimits, LessonReferences, LessonStepView, type LessonLimit, type LessonStep,
 } from "./lessonStep.js";
@@ -46,7 +46,9 @@ export interface LessonDoc {
   question: string;
   /** The ten-minute lead (the question, the one idea, one worked number); optional. */
   lead?: ReactNode;
-  steps: readonly LessonStep[];
+  /** Full steps, or (a chapter of numbered cards it draws itself) just the
+   *  number and title the quiz points back to. */
+  steps: readonly (LessonStep | QuizStepRef)[];
   quiz: readonly QuizQuestion[];
   limits: readonly LessonLimit[];
   sections: Readonly<Record<SectionId, readonly Piece[]>>;
@@ -65,7 +67,7 @@ function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   if (p.kind === "bench") return <Box key={`b${i}`}>{p.node}</Box>;
   const st = doc.steps.find((s) => s.n === p.n);
   // A step the chapter does not have loses a paragraph, never the page.
-  return st ? <LessonStepView key={`s${p.n}`} step={st} /> : null;
+  return st && "body" in st ? <LessonStepView key={`s${p.n}`} step={st} /> : null;
 }
 
 export function LessonDocument(

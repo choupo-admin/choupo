@@ -328,27 +328,30 @@ describe("the limits carry the absences, each one checked against the engine", (
 
 describe("the tool renders it as a scrolling lesson", () => {
   it("scrolls, is centred, and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain("maxWidth: 940");
+    //  The scroll container and the centred column are lessonDocument's now.
+    const DOC = readFileSync(new URL("../src/ui/methods/lessonDocument.tsx", import.meta.url), "utf8");
+    expect(DOC).toContain('overflowY: "auto"');
+    expect(DOC).toContain("maxWidth: 940");
+    expect(SRC).toContain("<LessonDocument");
     //  Comments are not code: a header describing chrome the file no longer
     //  uses would otherwise read as the chrome itself.
     const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
     expect(code).not.toContain("MethodSetupRail");
   });
 
-  it("has ONE lesson renderer, used by BOTH branches", () => {
+  it("has ONE lesson document builder, used by BOTH branches", () => {
     //  The no-data branch is exactly where a reader has nothing else to read,
     //  so the explanation must survive there.  A second copy would be the
     //  same page maintained twice.
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
+    expect((SRC.match(/const buildDoc = /g) ?? []).length).toBe(1);
     const guard = SRC.indexOf('if (mode === "current" && !active) {');
     expect(guard).toBeGreaterThan(0);
-    expect(SRC.indexOf("const lessonStep = "),
-      "the renderer is defined inside a branch").toBeLessThan(guard);
+    expect(SRC.indexOf("const buildDoc = "),
+      "the builder is defined inside a branch").toBeLessThan(guard);
     const empty = SRC.slice(guard, SRC.indexOf("const nPoints = active"));
-    expect(empty, "the empty state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5, 6].map(lessonStep)");
-    expect(empty, "the empty state drops the limits").toContain("{lessonLimits}");
+    expect(empty, "the empty state shows no lesson").toContain("buildDoc(");
+    expect(empty).toContain("[2, 3, 4].map");
+    expect(empty).toContain("[5, 6].map");
   });
 
   it("renders the definitions BEFORE the diagram and the consequences AFTER", () => {
@@ -358,15 +361,15 @@ describe("the tool renders it as a scrolling lesson", () => {
     expect(plot).toBeGreaterThan(0);
     //  DEV.md 4c C277: the figure comes second -- step 1 opens the page and
     //  steps 2-5 explain what the student has just watched.
-    expect(SRC.indexOf("{lessonStep(1)}"), "step 1 is after the diagram")
+    expect(SRC.indexOf('{ kind: "step", n: 1 }'), "step 1 is after the diagram")
       .toBeLessThan(plot);
     for (const n of [2, 3, 4])
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is before the diagram`)
+      expect(SRC.indexOf(`{ kind: "step", n: ${n} }`), `step ${n} is before the diagram`)
         .toBeGreaterThan(plot);
-    expect(SRC.indexOf("{lessonStep(5)}"),
+    expect(SRC.indexOf('{ kind: "step", n: 5 }'),
       "the assumptions step is before the diagram").toBeGreaterThan(plot);
-    expect(SRC.lastIndexOf("{lessonLimits}"),
-      "the limits are before the diagram").toBeGreaterThan(plot);
+    //  The limits are drawn by lessonDocument, last, from doc.limits.
+    expect(SRC).toContain("limits: MERKEL_LIMITS");
   });
 
   it("keeps the knobs beside the diagram, in a two-column grid", () => {
@@ -389,7 +392,7 @@ describe("the tool renders it as a scrolling lesson", () => {
   });
 
   it("renders the limits list from the data, not a second copy", () => {
-    expect(SRC).toContain("MERKEL_LIMITS.map");
-    expect((SRC.match(/MERKEL_LIMITS/g) ?? []).length).toBe(2);   // import + map
+    expect(SRC).not.toContain("MERKEL_LIMITS.map");
+    expect((SRC.match(/MERKEL_LIMITS/g) ?? []).length).toBe(2);   // import + doc.limits
   });
 });

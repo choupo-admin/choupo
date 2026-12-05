@@ -388,6 +388,22 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
     ],
   },
+  {
+    //  C535 (2026-12-05): one question across five pages, where a plant's heat
+    //  comes from, what it is worth, how much can be recovered and where the
+    //  rest goes.  what-is-exergy and merkel are on the family skeleton
+    //  (lessonDocument.tsx); the other three are pages that existed.
+    id: "heat",
+    title: "Heat",
+    intro: "From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.",
+    steps: [
+      { tool: "what-is-exergy", label: "Quality", why: "What heat is worth in work, against the environment it ends in." },
+      { tool: "utilities-heat-quality", label: "Utilities", why: "Why heat far from ambient costs more, and where recovery stops paying." },
+      { tool: "entu", label: "Exchanger", why: "How much heat one exchanger recovers, and when more area stops paying." },
+      { tool: "pinch-composite", label: "Pinch", why: "The least hot and cold utility a whole network can need." },
+      { tool: "merkel", label: "Tower", why: "Where the rest goes: rejected by evaporation, down to a floor the weather sets." },
+    ],
+  },
 ];
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>

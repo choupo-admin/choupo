@@ -1227,7 +1227,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/LocalCompositionTool.tsx": 4,
     "gui/src/ui/methods/LubScaleupTool.tsx": 7,
     "gui/src/ui/methods/MaterialsTool.tsx": 3,
-    "gui/src/ui/methods/MerkelTool.tsx": 4,
+    "gui/src/ui/methods/MerkelTool.tsx": 3,
     "gui/src/ui/methods/OneFluxManyUnitsTool.tsx": 14,
     "gui/src/ui/methods/OverpressureTool.tsx": 1,
     "gui/src/ui/methods/PcSaftTheoryTool.tsx": 5,
