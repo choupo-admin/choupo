@@ -25375,6 +25375,8 @@ defect — look for what else went with it.
 
 > **C623. GENERIC MODULE RECORDS DECLARE NO FLOW LIMITS (2026-12-05).**  A concentrate below the class minimum passes unannounced.  Status: BACKLOG.tsv.
 
+> **C624. SPECIATION INSIDE THE FLOWSHEET: A MEMBRANE THAT REJECTS BY SPECIES AT A KOH-ADJUSTED pH (2026-12-05).**  Speciation runs only in choupoProps; flowsheet units and sweeps see apparent components.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
