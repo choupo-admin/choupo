@@ -76,6 +76,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 }));
 
 
+import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
 import { METHOD_TOOLS, type MethodToolId } from "../src/ui/methods/registry.js";
 import { STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS } from "../src/ui/methods/standardStateLesson.js";
@@ -895,6 +896,8 @@ describe.each(quizzed.map((t) => [t.id, t] as const))("%s: its quiz", (id, t) =>
   });
   if (e.tool) {
     it("(d) the rendered tool shows every question", () => {
+      // the Drying chapters on blocks draw their checks after the student's prediction (C535)
+      commitPrediction("why-time", 1);
       const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(e.tool!)));
       expect(html).toContain("data-lesson-quiz");
       for (const q of e.quiz) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);

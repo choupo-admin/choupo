@@ -28,6 +28,7 @@ import { MantineProvider } from "@mantine/core";
 import { METHOD_FAMILIES } from "../src/ui/methods/registry.js";
 import { LessonDocument, type LessonDoc } from "../src/ui/methods/lessonDocument.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 
 const wrap = (c: () => JSX.Element): string =>
@@ -36,18 +37,22 @@ const h4s = (html: string): string[] =>
   [...html.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => m[1]!);
 
 describe("LessonDocument on the diagnose chapter", () => {
+  commitPrediction("why-time", 1);   // C535 S7: the chapter is blocks, drawn after the prediction
   const html = wrap(WhyDidItNotDryTool);
 
-  it("draws the h4 titles in the fixed order", () => {
-    expect(h4s(html)).toEqual([
-      "The question", "Try it with the engine", "What you see", "Why it goes wrong",
-      "Check yourself", "Limits and sources",
+  it("draws the h4 titles in the blocks' order, the foot last", () => {
+    const strip = (s: string): string => s.replace(/<[^>]+>/g, "");
+    expect(h4s(html).map(strip)).toEqual([
+      "QuestionTen percent of what?", "Your turnPredict first", "Your turnTry the two bases",
+      "CheckCheck the bases", "What happened, and whyThree limits", "Your turnWhich limit stopped each dryer",
+      "CheckCheck the limits", "What can go wrongThe humid day: a floor that time cannot pass",
+      "CheckCheck the floor", "CheckDecide", "Limits and sources",
     ]);
   });
 
   it("numbers the steps in ascending order", () => {
     const ns = [...html.matchAll(/<h5[^>]*>(\d+) · /g)].map((m) => Number(m[1]));
-    expect(ns).toEqual([1, 2, 3, 4]);
+    expect(ns).toEqual([1, 2, 3, 4]);   // step 1 sits in the question block and step 4 in the diagnose block
   });
 
   it("places the quiz, the limits and the references", () => {
