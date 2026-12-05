@@ -1622,6 +1622,20 @@
         }
       ]
     },
+    "control-valve": {
+      "references": [
+        {
+          "text": "Fisher Controls International (Emerson) (2023). Control Valve Handbook, 6th ed. Emerson Flow Controls, Marshalltown, Iowa (D101881X012).",
+          "url": "https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf",
+          "note": "The definitions and the advice the page uses: the inherent characteristic, measured with a constant drop across the valve, and the installed one, where the drop is left to change (pp. 26, 30); rangeability, the ratio of the largest to the smallest flow coefficient within which the stated characteristic holds (p. 27); linear and equal percentage (pp. 29, 31; these terms are taken there from ISA 51.1); the installed gain as the slope of the installed curve, and a loop gain kept within 4:1 (section 2.1.4, pp. 44-45); linear for a constant drop, and equal percentage where the system absorbs a large share of the drop and only a small share is left at the valve (sections 5.4.1-5.4.2, p. 109). The book does not use the word authority; the page's authority is that share. The installed-flow formula is the page's own algebra, the square-root quick-opening curve is the page's drawing, and the two pieces of advice of step 5 are not from this book.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "downloaded from emerson.com (document 3661206; title page: Sixth Edition, D101881X012 / Aug 2023, (c) 2005, 2019, 2023 Fisher Controls International) and the pages named in the note read in its text (cloud EduTools session, task 11)",
+            "date": "2026-12-05"
+          }
+        }
+      ]
+    },
     "bund": {
       "pageSources": "Sources, what kind of authority each is, and how each was reached",
       "references": [
