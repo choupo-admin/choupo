@@ -409,9 +409,21 @@ def build(A, B, C, sfA, sfC, salA, salC):
           "the space-velocity rule was optimistic")
     claim(U(uC, "hitecSalt", 0) == 0.0 and U(uA, "hitecSalt", 0) > 0.0,
           "only the feasibility case buys feed heating")
-    for d, nm in ((A, "feasibility"), (C, "basic design")):
-        claim(all(r["afterTaxProfit"] < 0 for r in d["economics"]["cashFlow"] if r["year"] >= 1),
-              f"the {nm} plant loses money in every operating year")
+    #  2026-12-05 (hydrogen at the cost of CONVENTIONAL hydrogen, 2.0 EUR/kg): the feasibility plant
+    #  still loses in every operating year; the basic design loses only while it depreciates and
+    #  earns after, and its variable margin R - 1.23 (C_RM + C_UT) is positive.  The prose below is
+    #  written for THAT state and held to it: a price set that changes any of these fails here.
+    opA = [r for r in A["economics"]["cashFlow"] if r["year"] >= 1]
+    opC = [r for r in C["economics"]["cashFlow"] if r["year"] >= 1]
+    lossC = sum(1 for r in opC if r["afterTaxProfit"] < 0)
+    vmA = xA["R"] - 1.23 * (xA["C_RM"] + xA["C_UT"])
+    vmC = xC["R"] - 1.23 * (xC["C_RM"] + xC["C_UT"])
+    claim(all(r["afterTaxProfit"] < 0 for r in opA),
+          "the feasibility plant loses money in every operating year")
+    claim(0 < lossC < len(opC) and ecC["IRR"] is None and npvC < 0,
+          "the basic design loses money in some operating years, earns in the others, and never repays its capital")
+    claim(vmA < 0 < vmC,
+          "the sales exceed the variable cost at the basic design and not at the feasibility plant")
     claim(xA["R"] - xA["COM_d"] < xC["R"] - xC["COM_d"],
           "the feasibility plant loses more per year")
     claim(xC["FCI"] > xA["FCI"], "the basic design has the larger FCI")
@@ -661,8 +673,9 @@ def build(A, B, C, sfA, sfC, salA, salC):
     w(f"| NPV at 10 %, M EUR | {f(M(npvA))} | {f(M(npvC))} | {dlt(M(npvA), M(npvC))} | Decomposed below. |")
     irr = lambda e: "not defined (NPV(i) has no sign change)" if e["IRR"] is None else f"{e['IRR'] * 100:.2f} %"
     pb = lambda e: "never within the project life" if e["discountedPayback"] is None else f"{e['discountedPayback']:.2f} yr"
-    w(f"| IRR | {irr(ecA)} | {irr(ecC)} | — | The plant loses money in every operating year at these "
-      "prices, in both. |")
+    w(f"| IRR | {irr(ecA)} | {irr(ecC)} | — | At these prices the feasibility plant loses money in every "
+      f"operating year; the basic design loses in {lossC} of its {len(opC)} (while it depreciates) and "
+      "what it earns after never repays the capital. |")
     w(f"| discounted payback | {pb(ecA)} | {pb(ecC)} | — | As IRR. |")
     w(f"| estimate class (declared) | {ecA['estimateClass']} ({ecA['accLo']:g} / +{ecA['accHi']:g} %) | "
       f"{ecC['estimateClass']} ({ecC['accLo']:g} / +{ecC['accHi']:g} %) | — | The author's statement "
@@ -767,10 +780,11 @@ def build(A, B, C, sfA, sfC, salA, salC):
       f"matter.** On the feasibility plant (engine run) they move the NPV by {dlt(M(npvA), M(npvB))} "
       f"M EUR; on the basic-design plant by {dlt(M(npvD), M(npvC))} M EUR (this one computed with this "
       "script's transcription of the cash-flow rule, which reproduced the engine's three NPVs — not "
-      "an engine run). Two parts of the timeline scale with the plant and pull opposite ways: both "
-      "plants lose money in every operating year at these prices, so the ramp-up (producing "
-      f"{' % and '.join(f'{v * 100:g}' for v in tC['rampUp'])} % in the first years) loses LESS, and "
-      "gains more on the plant that loses more per year — the feasibility one; while the capital "
+      "an engine run). Two parts of the timeline scale with the plant: the ramp-up (producing "
+      f"{' % and '.join(f'{v * 100:g}' for v in tC['rampUp'])} % in the first years) scales the sales "
+      "and the variable cost, so it HELPS the feasibility plant, whose sales do not cover its variable "
+      f"cost (R − 1.23 (C_RM + C_UT) = {f(M(vmA))} M EUR/yr: producing less loses less), and HURTS the "
+      f"basic design, whose sales do ({dlt(0.0, M(vmC))} M EUR/yr); and the capital "
       "compounded over the construction years and the start-up cost weigh more on the plant with the "
       "larger FCI — the basic design. Taken in that other order — the plant first, at the "
       f"feasibility's one-year timeline — the plant differences are worth {dlt(M(npvA), M(npvD))} "

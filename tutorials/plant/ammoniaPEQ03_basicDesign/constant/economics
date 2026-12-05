@@ -5,7 +5,19 @@
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   constant/economics -- the prices this appraisal is priced at (DEV.md 4c C44,
-  slice 4; the three prices replaced by CITED public figures on 2026-11-13).
+  slice 4; the three prices replaced by CITED public figures on 2026-11-13;
+  the hydrogen price moved from the cost of renewable hydrogen to the cost of
+  conventional hydrogen on 2026-12-05).
+
+  WHAT THIS APPRAISAL IS: a CONVENTIONAL ammonia plant that BUYS its hydrogen
+  and its nitrogen.  The synthesis loop is route-agnostic; the base hydrogen
+  price is the cost of hydrogen made from natural gas (steam methane
+  reforming, no carbon capture).  The cost of renewable (RFNBO) hydrogen,
+  around 8 EUR/kg (7-10) in the same report, is kept as a NAMED COMPARISON in
+  the hydrogen price's provenance, and the run prints the hydrogen price at
+  which the NPV reaches zero (`breakEven_price_H2Feed`, where system/postDict
+  declares a `breakEven`): the distance from that price to 8 EUR/kg is the
+  support per kg a renewable feed would need.
   Currency: EUR per kg of the stream named.
 
   EVERY PRICE BELOW IS A PUBLIC, DATED, CITED FIGURE, read from the document
@@ -16,14 +28,16 @@
       (a customs value at the EU border), used here as the market price of
       CONVENTIONAL (fossil) ammonia; not a price at the gate, not a contract
       price.  No transaction or contract price of renewable
-      ammonia could be read, so none is assumed: the premium this plant needs
+      ammonia could be read, so none is assumed: the price this plant needs
       is not an input, it is what the engine's break-even prints
-      (`breakEven_price_ProductNH3` in system/postDict);
+      (`breakEven_price_ProductNH3`, where system/postDict declares it);
     * H2Feed is the regulator's own statement of the average COST of
-      renewable (RFNBO) hydrogen in the EU, with its range -- a production
-      cost estimate current in October 2025.  The source states no delivered
-      price and no pressure: that the plant pays this cost at its fence is
-      THE CASE'S READING, not the source's;
+      CONVENTIONAL hydrogen (from natural gas, SMR, no carbon capture) in the
+      EU in 2025, 'a bit higher than 2 EUR/kg' (ACER, p. 40), read as 2.0 --
+      a production cost estimate for January to October 2025, at that
+      period's natural-gas prices.  The source states no delivered price and
+      no pressure: that the plant pays this cost at its fence is THE CASE'S
+      READING, not the source's;
     * N2Feed is a MODELLED nitrogen PRODUCTION COST (a paper's table), not a
       merchant price.  It is about 1 % of the raw-material bill here.
   The ranges the sources span (low and high, each cited) feed the
@@ -31,10 +45,10 @@
   provenance `method` of each price below.
 
   WHAT IS PRICED HERE AND WHAT IS NOT.
-    * the two RAW MATERIALS that cross the battery limit: electrolytic
-      hydrogen (H2Feed) and ASU nitrogen (N2Feed).  The electrolyser and the
-      ASU are outside this battery limit, so their electricity and capital
-      are inside these two prices, not in this plant's utility bill;
+    * the two RAW MATERIALS that cross the battery limit: hydrogen
+      (H2Feed) and ASU nitrogen (N2Feed).  The hydrogen plant and the ASU
+      are outside this battery limit, so their natural gas, electricity and
+      capital are inside these two prices, not in this plant's utility bill;
     * the PRODUCT, liquid ammonia (ProductNH3);
     * operating labour.
     The UTILITIES (the compressors' electricity, cooling water, the ammonia
@@ -47,10 +61,13 @@
     price: their hydrogen is lost, which the H2 price already charges, and
     no credit is taken for them as fuel.
 
-  AT THESE PRICES THE PLANT LOSES MONEY, and that is the finding, not a
-  defect: hydrogen at 8 EUR/kg alone costs 0.1803 x 8 = 1.44 EUR per kg of
-  ammonia made, against a market price of 0.53.  The labour rate below is
-  still the one figure in this file that is an assumption (see it).
+  WHAT THE HYDROGEN COSTS PER KG OF AMMONIA: at 2.0 EUR/kg (conventional,
+  from natural gas) 0.1803 x 2.0 = 0.36 EUR per kg of ammonia made, against
+  a market price of 0.53; at 8 EUR/kg (renewable) the hydrogen alone would
+  cost 0.1803 x 8 = 1.44 EUR per kg of ammonia.  Whether the plant pays at
+  the base prices is a RESULT of the run (README), not stated here.  The
+  labour rate below is still the one figure in this file that is an
+  assumption (see it).
 \*---------------------------------------------------------------------------*/
 products
 (
@@ -69,14 +86,14 @@ products
 rawMaterials
 (
     {
-        stream    H2Feed;             // renewable (RFNBO) electrolytic H2 at 30 bar
-        price     8.0;                // EUR/kg H2 -- ACER, average COST of RFNBO hydrogen in the EU, October 2025
+        stream    H2Feed;             // hydrogen at 30 bar -- ACER, average cost of CONVENTIONAL (SMR) hydrogen, 2025
+        price     2.0;                // EUR/kg H2 -- ACER p. 40 para 78: "a bit higher than 2 EUR/kg", read as 2.0
         costYear  2025;
         provenance
         {
             kind    published;
-            origin  "ACER (EU Agency for the Cooperation of Energy Regulators), 'European hydrogen markets, 2025 Monitoring Report', 2 December 2025, pdf p. 40 (para 78): 'Notably, the average cost of RFNBO hydrogen remains significantly higher at around 8 EUR/kg, ranging between 7-10 EUR/kg (purple area in the graph), depending on the country of origin' (an estimate current in October 2025, which the report bases on cost estimates of a commercial data provider, S&P Global Commodity Insights); the same figure is key finding 5, p. 5: 'At around 8 EUR/kgH2, the average cost of RFNBO hydrogen in the EU'; https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2025-European-hydrogen-markets.pdf, retrieved 2026-11-13";
-            method  "taken as published, in EUR/kg, no conversion.  The source states a COST, and no delivered price and no pressure; THIS CASE reads that cost as what the plant pays at its fence for hydrogen at 30 bar -- the case's reading, not the source's: compression to 30 bar and a supplier's margin are not in the source's figure.  RANGE READ (the sensitivity ends): the source's own range of the same quantity, the report's cost of RFNBO hydrogen by country of origin, p. 40: low 7.0 EUR/kg, high 10.0 EUR/kg.  SUPPORT FOR READING THE COST AS A PRICE: the same report, p. 41 (para 79), gives a market-based index, the HYDRIX65 index issued by the European Energy Exchange for renewable hydrogen, 'averaging approximately 8.2 EUR/kg' in 2025 (7.8 in 2023).  CONTEXT, NOT PART OF THE RANGE: 4.95 EUR/kg, p. 26, is the average offtake price the report calculated for ammonia producers from the bids of the second European Hydrogen Bank auction ('Average offtake prices calculated by sector', 'Based on the information submitted among all the bids'), a subsidised auction.  CROSS-CHECKS READ: 6.17 EUR/kg (European Hydrogen Observatory, 'European average for renewable hydrogen in 2025', https://observatory.clean-hydrogen.europa.eu/, page undated) and about 6 EUR/kg (MIBGAS IBHYX index, January-October 2025, as quoted by ACER p. 41)";
+            origin  "ACER (EU Agency for the Cooperation of Energy Regulators), 'European hydrogen markets, 2025 Monitoring Report', 2 December 2025, pdf p. 40 (para 78): 'in 2025 (January to October), the average cost of conventional hydrogen produced via SMR was a bit higher than 2 EUR/kg, following the price trend of natural gas' (a cost estimate that the report bases on a commercial data provider, S&P Global Commodity Insights, Figure 15); the same report's key finding 5, p. 5, says 'just over 2 EUR/kg' for the same quantity; https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2025-European-hydrogen-markets.pdf, read 2026-12-05 (the text of the pdf and the image of p. 40; the report's p. 2: 'Reproduction is authorised provided the source is acknowledged')";
+            method  "HOW THE NUMBER WAS READ: the source prints no figure, only 'a bit higher than 2 EUR/kg' (p. 40) and 'just over 2 EUR/kg' (p. 5); this case takes 2.0 EUR/kg, the figure those words are anchored on, with no uplift for 'a bit', which makes the plant's hydrogen bill, if anything, slightly low.  The source states a COST of hydrogen made from natural gas by steam methane reforming without carbon capture, and no delivered price and no pressure: that the plant pays this cost at its fence, at 30 bar, is THE CASE'S READING, not the source's.  WHAT THE SOURCE DOES NOT STATE: the natural-gas price behind the estimate (only its period, January to October 2025, and that the cost follows the gas price), and whether the price of CO2 emission allowances is inside it (p. 39, footnote 61: at 60-85 EUR/t CO2 and 9 kg CO2 per kg H2 the allowances are worth 0.54-0.77 EUR/kg H2).  RANGE READ (the sensitivity ends), FROM THE SAME REPORT: p. 50 (para 99), 'IEA's hydrogen tracker estimates the full LCOH of methane-based hydrogen at 1.7-3.9 EUR/kg without CCS': low 1.7 EUR/kg, high 3.9 EUR/kg.  That range is another estimator's (the International Energy Agency's, as quoted by ACER, no year and no gas price given there), not the range of the 2.0 itself, for which the report prints none.  THE NAMED COMPARISON, NOT AN END: renewable (RFNBO) hydrogen 'around 8 EUR/kg, ranging between 7-10 EUR/kg (purple area in the graph), depending on the country of origin' (p. 40, para 78, an estimate current in October 2025; key finding 5, p. 5: 'four times higher than that of conventional hydrogen from natural gas'); this was the base price of this case until 2026-12-05.  CONTEXT: 2.8 EUR/kg, SMR with carbon capture, excluding CO2 transport and storage (p. 40); 4.95 EUR/kg, the average offtake price the report calculated for ammonia producers from the bids of a subsidised auction (p. 26)";
         }
     }
     {
