@@ -1888,8 +1888,8 @@ def arm_multi_golden(work):
 #  The arms are independent (each works in its own directories of `work`).
 #  CHOUPO_GATE_JOBS = how many run side by side (default min(4, cpus); 1 = the
 #  old sequential walk, arm after arm).  The two arms that start a nested
-#  bin/runTests run one after the other inside ONE task, so no two nested
-#  suites ever overlap.  Findings and claims are joined in the arms' order.
+#  bin/runTests are submitted first (they are the longest).  Findings and
+#  claims are joined in the arms' order.
 ARM_ORDER = [arm_witness, arm_announcements, arm_rules, arm_refusals, arm_absent,
              arm_golden, arm_multiproduct, arm_one_product, arm_multi_refusals,
              arm_multi_golden, arm_dosage, arm_product_clean]
@@ -1924,8 +1924,8 @@ def run_arms(work):
                 fails.capture(None)
                 claims.capture(None)
 
-    groups = [[a] for a in ARM_ORDER if a not in NESTED_RUNTESTS]
-    groups.insert(0, list(NESTED_RUNTESTS))
+    groups = [[a] for a in ARM_ORDER]   # the nested-runTests arms are submitted first
+    groups.sort(key=lambda g: g[0] not in NESTED_RUNTESTS)
     with ThreadPoolExecutor(max_workers=_jobs()) as ex:
         list(ex.map(task, groups))
     for arm in ARM_ORDER:
