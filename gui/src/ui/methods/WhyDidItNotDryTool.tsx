@@ -480,7 +480,7 @@ export function whyBlocks(
       This part draws once your prediction is committed.</Text> }];
   const built = parts.decision ? buildDiagnoseDecision(parts.decision) : null;
   return [
-    { id: "question", anchor: "question", title: "Ten percent of what?", pieces: [{ kind: "step", n: 1 }] },
+    { id: "question", anchor: "question", title: "The question: ten percent of what?", pieces: [{ kind: "step", n: 1 }] },
     { id: "predict", anchor: "act", title: "Predict first", pieces: [
       { kind: "predict", id: WHY_PREDICTIONS[0].id, children: null },
     ] },

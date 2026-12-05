@@ -34,7 +34,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { isValidElement, type ReactNode } from "react";
-import { Anchor, Box, Paper, Stack, Text, Title } from "@mantine/core";
+import { Anchor, Box, Group, Paper, Stack, Text, Title } from "@mantine/core";
 
 import { LessonQuiz, type QuizQuestion, type QuizStepRef } from "./lessonQuiz.js";
 import {
@@ -113,8 +113,10 @@ const SECTION_TITLES: readonly { id: SectionId; title: string }[] = [
 ];
 
 /** The one place a quiz is drawn, from `doc.quiz` (the doc passed is the subset to draw). */
-function QuizOf({ doc }: { doc: LessonDoc }): JSX.Element {
-  return <LessonQuiz title="Check your understanding" questions={doc.quiz} lesson={doc.steps} />;
+function QuizOf({ doc, inBlock = false }: { doc: LessonDoc; inBlock?: boolean }): JSX.Element {
+  // Inside a check block the block's own title heads the questions; a second
+  // "Check your understanding" under it would repeat on every check block.
+  return <LessonQuiz title={inBlock ? undefined : "Check your understanding"} questions={doc.quiz} lesson={doc.steps} />;
 }
 
 function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
@@ -125,7 +127,7 @@ function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   if (p.kind === "decision") return <Box key={`d${i}`} data-lesson-decision={p.id} />;
   if (p.kind === "check") {
     const qs = doc.quiz.filter((q) => p.ids.includes(q.id));
-    return qs.length === 0 ? null : <QuizOf key={`c${i}`} doc={{ ...doc, quiz: qs }} />;
+    return qs.length === 0 ? null : <QuizOf key={`c${i}`} doc={{ ...doc, quiz: qs }} inBlock />;
   }
   if (p.kind === "heading") return <Title key={`h${i}`} order={5}>{p.title}</Title>;
   if (p.kind === "bench") return <Box key={`b${i}`}>{p.node}</Box>;
@@ -174,17 +176,22 @@ export function leadProblems(doc: LessonDoc, text: string): string[] {
   return out;
 }
 
-function drawBlock(doc: LessonDoc, b: LessonBlock): ReactNode {
+function drawBlock(doc: LessonDoc, b: LessonBlock, firstCheck = false): ReactNode {
   const section = BLOCK_SECTION[b.anchor];
   return (
     <Stack key={b.id} gap="md" id={blockDomId(b.id)} data-lesson-anchor={b.anchor}
-      {...(section ? { "data-lesson-section": section } : {})}>
-      <Title order={4}>
-        <Text span size="xs" fw={700} tt="uppercase" c="blue" mr={8} data-lesson-anchor-tag="">
+      {...(section ? { "data-lesson-section": section } : {})}
+      // A link written to the old one-quiz page (#check-your-understanding)
+      // opens the first check block (chapters.ts resolves data-chapter-anchor).
+      {...(firstCheck ? { "data-chapter-anchor": "check-your-understanding" } : {})}>
+      {/* The anchor tag sits BESIDE the h4, not in it: the chapter key is read
+          from the h4's text (chapters.ts) and must be the block's title alone. */}
+      <Group gap={8} align="baseline" wrap="nowrap">
+        <Text span size="xs" fw={700} tt="uppercase" c="blue" data-lesson-anchor-tag="">
           {ANCHOR_TAGS[b.anchor]}
         </Text>
-        {b.title}
-      </Title>
+        {b.title && <Title order={4}>{b.title}</Title>}
+      </Group>
       {b.pieces.map((p, i) => drawPiece(doc, p, i))}
     </Stack>
   );
@@ -197,6 +204,7 @@ export function LessonDocument(
   const placed = new Set<string>();
   for (const b of doc.blocks ?? []) for (const p of b.pieces) if (p.kind === "check") p.ids.forEach((i) => placed.add(i));
   const foot = doc.quiz.filter((q) => !placed.has(q.id));
+  const firstCheckId = (doc.blocks ?? []).find((b) => b.anchor === "check")?.id;
   return (
     <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
@@ -211,7 +219,7 @@ export function LessonDocument(
             : <LessonLead lead={doc.lead} />)}
         </Box>
         {alerts}
-        {doc.blocks && doc.blocks.map((b) => drawBlock(doc, b))}
+        {doc.blocks && doc.blocks.map((b) => drawBlock(doc, b, b.id === firstCheckId))}
         {!doc.blocks && doc.sections && SECTION_TITLES.map(({ id, title }) => {
           const pieces = doc.sections![id];
           if (pieces.length === 0) return null;

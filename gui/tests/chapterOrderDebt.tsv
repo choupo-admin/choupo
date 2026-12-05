@@ -1,2 +1,1 @@
 # tool	rule	why it fails today (a rename, not a reordering; the row goes when the page is fixed)
-dryer-selection	R2	C535 S7: each check block draws the shared quiz under the same h5 "Check your understanding" (lessonDocument.tsx QuizOf, S1); the key repeats until the quiz title carries the block title

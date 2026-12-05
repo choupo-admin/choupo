@@ -284,7 +284,8 @@ export function QuizQuestionView({ qq, index, tries, justTries, lesson, numbered
 }
 
 export function LessonQuiz({ title, questions, lesson, numbered = true }: {
-  title: string;
+  /** The h5 above the questions; omitted inside a check block, which carries its own title. */
+  title?: string;
   questions: readonly QuizQuestion[];
   /** The lesson's steps (or sections), in which `steps` are looked up. */
   lesson: readonly QuizStepRef[];
@@ -296,7 +297,7 @@ export function LessonQuiz({ title, questions, lesson, numbered = true }: {
   const [justTries, setJustTries] = useState<{ [id: string]: number[] }>({});
   return (
     <Box data-lesson-quiz="">
-      <Title order={5}>{title}</Title>
+      {title && <Title order={5}>{title}</Title>}
       <Stack gap="sm" mt={6}>
         {questions.map((qq, i) => (
           <QuizQuestionView key={qq.id} qq={qq} index={i}

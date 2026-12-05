@@ -73,14 +73,14 @@ const html = renderToStaticMarkup(createElement(MantineProvider, null, createEle
 const heads = headingsOf(html);
 const keys = new Set(heads.map((h) => chapterSlug(h.title)));
 
-//  C535 S7: the page is blocks, not six fixed sections.  A block's h4 reads its anchor tag
-//  and its own title; the foot is "Limits and sources".  Each step sits in the block that holds it.
+//  C535 S7: the page is blocks, not six fixed sections.  A block's h4 is its own title (the
+//  anchor tag sits beside it since the integration); the foot is "Limits and sources".  Each step sits in the block that holds it.
 const BLOCKS = [
-  "QuestionWhat the feed allows", "Your turnPredict, then ask the tree", "CheckCheck the first screen",
-  "What happened, and whyNine types, side by side", "What happened, and whyWhich way the gas meets the solid",
-  "CheckCheck the arrangements", "What happened, and whyThe same dryer, run three ways",
-  "CheckCheck the runs", "What happened, and whyWhat the sale does not show",
-  "CheckCheck the energy", "Limits and sources",
+  "What the feed allows", "Predict, then ask the tree", "Check the first screen",
+  "Nine types, side by side", "Gas against solid: three arrangements",
+  "Check the arrangements", "The same dryer, run three ways",
+  "Check the runs", "Before you buy: what the sale leaves out",
+  "Check the energy", "Limits and sources",
 ];
 
 describe("dryer-selection: eleven blocks, steps numbered in reading order", () => {
@@ -119,7 +119,10 @@ describe("dryer-selection: every link to a chapter of the old page still opens o
       const alias = CHAPTER_ALIASES[k];
       const target = alias ? alias.key : k;
       if (alias) expect(alias.tool, k).toBe("dryer-selection");
-      expect(keys.has(target) || target === "references" || target === "what-this-does-not-show",
+      // a heading, the two foot keys, or an element anchored with the key (chapters.ts
+      // resolveChapter: the first check block carries "check-your-understanding")
+      expect(keys.has(target) || target === "references" || target === "what-this-does-not-show"
+        || html.includes(`data-chapter-anchor="${target}"`),
         `${k} -> ${target}`).toBe(true);
     }
   });

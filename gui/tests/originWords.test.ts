@@ -165,7 +165,7 @@ describe("origin words: source scans", () => {
   });
   // ENABLED BY S7: S3 owns the machinery, S6 and S7 add `run=` to the Drying
   // pages' engine marks.  Until then the pilot rule cannot hold.
-  it.skip("every engine mark in the Drying files carries run=", () => {
+  it("every engine mark in the Drying files carries run=", () => {
     const files = ["PsychroTool", "DryingCurveTool", "DryingCards", "DryerSelectionTool",
       "DryerArrangements", "DryerTestsCard", "WhyDidItNotDryTool"];
     const bad: string[] = [];

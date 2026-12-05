@@ -315,7 +315,6 @@ import { UTILITIES_QUIZ, UTILITIES_STEPS } from "../src/ui/methods/utilitiesHeat
 import { UtilitiesHeatQualityTool } from "../src/ui/methods/UtilitiesHeatQualityTool.js";
 import { PLANT_LAYOUT_QUIZ, PLANT_LAYOUT_STEPS } from "../src/ui/methods/plantLayoutLesson.js";
 import { PONCHON_QUIZ, PONCHON_STEPS } from "../src/ui/methods/ponchonLesson.js";
-import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 
 const GUI = new URL("../", import.meta.url);
 const read = (rel: string): string => readFileSync(new URL(rel, GUI), "utf-8");

@@ -638,7 +638,7 @@ export function chooseBlocks(): LessonBlock[] {
       st(4), b(<TypeCards />),
       { kind: "heading", title: "The nine side by side" }, b(<ComparisonTable />),
     ] },
-    { id: "gas", anchor: "explain", title: "Which way the gas meets the solid", pieces: [
+    { id: "gas", anchor: "explain", title: "Gas against solid: three arrangements", pieces: [
       { kind: "heading", title: "Which way the gas meets the solid" },
       st(5), b(<ArrangementCards />), b(<Box><DrawingLegend /></Box>), st(6),
     ] },
@@ -651,7 +651,7 @@ export function chooseBlocks(): LessonBlock[] {
     ] },
     { id: "runs-check", anchor: "check", title: "Check the runs", pieces: [
       { kind: "check", ids: ["pick-arrangement"] }] },
-    { id: "sale", anchor: "explain", title: "What the sale does not show", pieces: [
+    { id: "sale", anchor: "explain", title: "Before you buy: what the sale leaves out", pieces: [
       { kind: "heading", title: "What the sale does not show" },
       st(10), b(<EnergyBench />), st(11), b(<HabitualTables />), st(12),
       b(<Checklist />), b(<DryerTestsCard />), b(<AroundCard />),
