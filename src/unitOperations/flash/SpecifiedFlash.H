@@ -111,6 +111,21 @@ struct FlashSpecification
     //  hidden in code.
     scalar seed = std::numeric_limits<scalar>::quiet_NaN();
 
+    //  (P, H) only.  The PHASE the caller's previous state resolved to, when
+    //  it was a single one: 0 (liquid) or 1 (vapour); NaN = not given.  With
+    //  it and a `seed` T the home first searches on that phase's own rung
+    //  (`H_stream_formation` at the seeded phase: no trial flash) and
+    //  CONFIRMS the answer with one flash at it.  The answer is published
+    //  only when that flash resolves to the same single phase, where the
+    //  rung IS the surface `hOfState` prices -- the same residual, the same
+    //  verdict.  Anything else (the rung has no root in the window, its
+    //  Newton does not meet the tolerance, the answer splits or changes
+    //  phase) FALLS BACK to the general search over the isothermal flash:
+    //  the fallback is counted (`seedStatistics`), flagged on the state
+    //  (`seedFallback`) and written to its `notes`.  A pure stream never
+    //  takes this route (its plateau is the home's closed form).
+    scalar vfSeed = std::numeric_limits<scalar>::quiet_NaN();
+
     //  The window the unknown is searched in.  A target the window cannot
     //  reach is REFUSED naming both ends and their values.
     scalar Tmin = 50.0,   Tmax = 1500.0;       // [K]
@@ -152,6 +167,9 @@ struct SpecifiedState
     std::string   route;         // which branch answered, for the log
     bool          onSaturationPlateau = false;  // a pure fluid's two-phase state
     int           flashes = 0;   // trial flashes the search cost
+    bool          seededRung   = false;  // answered on the seeded phase's rung, confirmed by one flash
+    bool          seedFallback = false;  // a phase seed was given and NOT confirmed: the general search answered
+    std::string   seedFallbackReason;    // why (empty unless seedFallback)
     solver::ResidualReport report;
     std::vector<std::string> notes;   // said once, at the answer
 };
@@ -165,6 +183,16 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                               const FlashSpecification& spec,
                               int                       verbosity = 0,
                               bool                      wantS     = true);
+
+//  What the (P, H) home cost this process, for a run's log and for a
+//  measurement: its calls on pair PH, how many carried a usable phase seed,
+//  how many of those were confirmed, how many fell back to the general
+//  search, and the trial flashes of all PH calls.
+struct SeedStatistics
+{
+    long callsPH = 0, seeded = 0, confirmed = 0, fallbacks = 0, flashesPH = 0;
+};
+SeedStatistics seedStatistics();
 
 //  The equilibrium state at (T, P, z) priced on the same surface -- the
 //  isothermal question, answered by the same machinery, so a reference state

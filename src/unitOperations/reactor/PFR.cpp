@@ -1030,6 +1030,8 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     bool   phaseAdvisoryGiven = false;             // C461 S3 (a): once per run
     scalar V_phase_now = 0.0;                      // the step's end volume, for that advisory
     scalar unmatched_last = 0.0;                   // J/mol, a pure fluid's jump only
+    long   nInversions = 0, nSeedFallbacks = 0;    // C608: the (P, H) home's seed fallbacks
+    std::string firstSeedFallback;                 //  the first one's reason
     auto T_from_h = [&](scalar hMarch, const sVector& zz, scalar Tguess,
                         scalar Pk) -> scalar
     {
@@ -1048,6 +1050,12 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
         {
             rethrowHardRefusal();
             throw PfrOutletRefused(e.what());
+        }
+        ++nInversions;
+        if (inv.seedFallback)
+        {
+            if (nSeedFallbacks == 0) firstSeedFallback = inv.seedFallbackReason;
+            ++nSeedFallbacks;
         }
         vf_lastGuess   = inv.vf;
         unmatched_last = inv.unmatched_J_per_mol;
@@ -1347,6 +1355,21 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     y = march(y, true);
     for (std::size_t i = 0; i < n; ++i) F_i[i] = y[i];
     const scalar T_out = T_of(y);
+    if (nSeedFallbacks > 0)
+    {
+        //  C608: no silent crutch.  The temperature of a point is first
+        //  sought on the phase the previous point resolved to; where that
+        //  is not confirmed the general (P, H) search answers, and the run
+        //  says how often and why.
+        std::ostringstream os;
+        os << nSeedFallbacks << " of " << nInversions << " temperature"
+              " inversions along the bed left the phase-seeded (P,H) search"
+              " and were answered by the general search over the isothermal"
+              " flash (slower, same verdict); the first: " << firstSeedFallback;
+        AdvisoryLog::instance().add("solver", "info",
+            "pfr (P,H) seed fallback", os.str());
+        if (verbosity >= 1) std::cout << "  [pfr] " << os.str() << "\n";
+    }
     const scalar unmatched_out = isoT ? 0.0 : unmatched_last;   // J/mol (C77)
     const scalar P_out = hyd.ergun ? y[n + 1] : P;
 

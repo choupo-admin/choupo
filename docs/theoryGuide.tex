@@ -21658,6 +21658,23 @@ path that converged by Newton is unchanged, and the rescue announces itself
 \code{tutorials/steady/flash/adiabaticFlash07\_bubble\_point\_stall}.
 Implemented in \code{flashState::specifiedFlash}.
 
+\emph{A phase seed.}  A caller that asks for many $(P,H)$ states one small
+step apart (the \code{pfr} march, one per Runge--Kutta stage) may give, with
+its seed temperature, the single phase its previous state resolved to.  The
+same bracket and the same Newton are then run on that phase's own enthalpy
+$H^{\text{phase}}(T,P,\mathbf{z})$, with no trial flash, and the answer is
+confirmed by \emph{one} isothermal flash at it: it is published only if that
+flash resolves to the seeded single phase, where $H^{\text{phase}}$ is the
+surface the state is priced on, so the residual and the verdict are those of
+the general search.  If the seeded phase has no root in the window, its
+Newton does not meet the tolerance, or the answer splits or changes phase,
+the general search over the isothermal flash answers instead; that fallback
+is counted, and the \code{pfr} prints how many of its inversions took it and
+the reason of the first (solver advisory ``pfr (P,H) seed fallback'').  A
+pure stream never takes the seeded route.  On the reference ammonia plant
+(three adiabatic beds in a recycle) this is $1.003$ flashes per inversion
+instead of $8.57$, with every printed number unchanged.
+
 \emph{Edges of the search.}  The search window is first cut to the
 temperature domain of the package (IAPWS-IF97 water: $273.15$--$1073.15$\,K),
 so no trial state is priced where the package refuses; a root that falls

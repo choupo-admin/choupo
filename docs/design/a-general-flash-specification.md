@@ -120,6 +120,21 @@ P is increasing in T (Cp > 0; dS/dT = Cp/T).
 2. Otherwise a bracket is found by stepping from the seed (10 K, doubling)
    until Φ − Φ* changes sign; then `solver::newton1D` with a central
    difference slope and bisection fall-back inside it.
+   **Phase seed (C608, 2026-12-05; PH only, `FlashSpecification::vfSeed`).**
+   A caller that gives, with its seed T, the single phase its previous state
+   resolved to (0 or 1) gets the SAME bracket and Newton run on that phase's
+   rung (`H_stream_formation` at the seeded phase, no trial flash), confirmed
+   by ONE flash at the answer.  It is published only when that flash resolves
+   to the seeded single phase (there the rung is the surface `hOfState`
+   prices: same residual, same verdict).  Otherwise the general search
+   answers: the fallback is counted (`seedStatistics`), flagged
+   (`SpecifiedState::seedFallback`, with its reason) and noted; the `pfr`
+   prints the count and the first reason.  A pure stream never takes it.
+   Measured on `ammoniaPEQ_baseCase`: 792 660 PH calls from the three beds'
+   march, 8.57 flashes per call before (6 791 640), 1.003 after (795 036),
+   0 fallbacks, 61.8 s -> 16.9 s, the log identical.  Why it was needed: the
+   migration of 2026-11-28 priced every trial T of the march by a full flash
+   where the private search it replaced had run on the rung.
 3. A target the window [Tmin, Tmax] cannot reach REFUSES naming both ends
    and their values.  A trial the package cannot answer REFUSES naming the
    trial T and the package's sentence — no high-side rule is assumed here
