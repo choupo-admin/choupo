@@ -2304,6 +2304,10 @@ once instead of scope, gates and \code{--gui} (the sweep contains the GUI tests
 and the typecheck), exiting 0 on FAIL~0; the sweep's gate observations are not
 collected, so the manifest step uses \code{--only} and the verdict says so.
 \code{--no-full} restores the old stop at exit~3.
+A targeted plan whose gates are estimated (their last recorded seconds, the
+pooled ones four wide) to take longer than the measured full sweep runs the
+sweep instead, with that sentence as its written reason: the sweep contains
+them and is the shorter road.
 
 \paragraph{The suite's output cache carries a stamp, and \code{bin/integrate} hands its own scope pass to the gates.}
 \code{bin/runTests} saves each clean case run's text in \code{build/suiteOutputs/}

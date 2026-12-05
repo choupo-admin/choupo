@@ -161,6 +161,10 @@ TRAILER = "Integrated-by: bin/integrate"
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
 GATE_TIMEOUT = 3600
+#  The full sweep's measured wall clock (2026-12-05, 10 cores: 51.8 min).  A
+#  targeted plan whose gates are ESTIMATED to take longer than this runs the
+#  sweep instead: it contains them, and it is the shorter road (C607).
+FULL_SWEEP_SECONDS = 3100
 #  Paths the build keeps across a reused worktree's reset (all gitignored).
 KEEP = ["/build/", "/gui/node_modules/", "/choupoSolve", "/choupoBatch",
         "/choupoCtrl", "/choupoProps", "/choupoSemiContinuous"]
@@ -1089,6 +1093,26 @@ def repoint_citations(wt, gui_out, logdir, results):
                       if not (r[0] == "runTests --gui" and r[1] is False)]
 
 
+def targeted_seconds(wt, plan):
+    """Estimated wall seconds of the targeted gate step: each planned gate's
+    last recorded seconds (generated/gateManifest.json), the pooled ones
+    4-wide, the others one after another.  0 when nothing is recorded."""
+    try:
+        have = json.loads((wt / "generated" / "gateManifest.json")
+                          .read_text()).get("gates", {})
+    except (OSError, json.JSONDecodeError):
+        return 0.0
+    lanes = gate_lanes(wt)
+    pooled = alone = 0.0
+    for g in plan["gates"]:
+        sec = float((have.get(g) or {}).get("seconds") or 0.0)
+        if g in lanes:
+            pooled += sec
+        else:
+            alone += sec
+    return alone + pooled / 4.0
+
+
 def run_full(wt, logdir, results):
     """The full sweep, `bin/runTests` in its default mode (reuse on).
 
@@ -1417,6 +1441,14 @@ def main(argv):
                 "file(s) differ from the base):")
             print_plan(plan)
             observed = {}
+            est = targeted_seconds(wt, plan)
+            if not plan["full"] and est > FULL_SWEEP_SECONDS:
+                plan["full"].append(
+                    f"the targeted gates are estimated at {est / 60:.0f} min "
+                    f"(their last recorded seconds; pooled ones 4-wide), "
+                    f"longer than the full sweep's {FULL_SWEEP_SECONDS / 60:.0f} "
+                    "min: the sweep contains them and is the shorter road")
+                say(f"[{stamp()}] {plan['full'][-1]}")
             sweep = bool(plan["full"]) and o["full"]
             if sweep:
                 #  C607: a shared path reaches the full sweep.  It CONTAINS
