@@ -2276,7 +2276,7 @@ recounted invariants.  Two under-reaches were closed.  The case index
 at the start of a line, so a flowsheet written one unit per line
 (\code{\{ name converter; type gibbsReactor; \ldots\}}) had no unit types and a
 change to \code{GibbsReactor.cpp} did not run \code{ammonia02\_full\_plant};
-the anchor is gone (291 case--type pairs were missing).  And a factory key is no
+the anchor is gone (it missed every case whose \code{type} entry does not open a line).  And a factory key is no
 longer answered by the index alone: the cases of a key are the index
 \emph{union} the cases whose \code{system/} and \code{constant/} text, read
 recursively (a nested sector case or a \code{constant/parameters/} record
