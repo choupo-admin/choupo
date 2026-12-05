@@ -89,14 +89,16 @@ def landing_html(doc=None):
                    % (html.escape(s["prompt"], quote=False)))
         out.append('<button type="button" class="button light prompt-copy" '
                    'data-copy="prompt">Copy the prompt for your AI</button>')
-        #  THE MANUAL ITSELF, FOR AN ASSISTANT THAT CANNOT READ IT (C620): some
-        #  assistants open only addresses the user typed, or cut a page at about
-        #  13 KB; the student pastes the generated start bundle instead.
+        #  THE MANUAL ITSELF, FOR AN ASSISTANT THAT CANNOT READ IT (C620, C621): a free assistant
+        #  opens only addresses the user typed, cuts a fetched page at about 13 KB and a pasted
+        #  message at about 30 KB.  The first conversation needs only start-here.md (under 12 KB);
+        #  every other file has its own Copy button on the page /llm/ (bin/curate/llm_site.py).
         out.append('<button type="button" class="button light manual-copy" '
-                   'data-src="/llm/start-bundle.md">Copy the manual too</button>')
+                   'data-src="/llm/start-here.md">Copy the manual too</button>')
         out.append('<p class="prompt-note">If your assistant says it cannot open or '
-                   'finish the instructions, paste the manual into the conversation '
-                   '(<a class="text-link" href="/llm/start-bundle.md">read it here</a>).</p>')
+                   'finish the instructions, paste the manual into the conversation; if it later '
+                   'asks for another file, every file has a Copy button on '
+                   '<a class="text-link" href="/llm/">Manual for your assistant</a>.</p>')
         for n in s["notes"]:
             out.append('<p class="prompt-note">%s</p>' % inline(n))
         out.append('</div>')

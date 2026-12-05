@@ -169,7 +169,9 @@ ENTRIES = [
        note="only the regions between BEGIN/END GENERATED unit-acceptance "
             "markers; the rest of the catalogue is hand-written.  Runs both "
             "binaries' --describe-units (DEV.md 4c C188 slice C)"),
-    _e("llmCatalogue", ["docs/ai/catalogue.md"],
+    _e("llmCatalogue", ["docs/ai/catalogue.md", "docs/ai/catalogue-components.md", "docs/ai/catalogue-nrtl.md",
+       "docs/ai/catalogue-wilson.md", "docs/ai/catalogue-uniquac.md", "docs/ai/catalogue-henry.md",
+       "docs/ai/catalogue-electrolytes.md", "docs/ai/catalogue-eos.md"],
        [PY, "bin/curate/gen_llm_catalogue.py"],
        [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
        note="C580: the served list of component names and binary pairs, from "
