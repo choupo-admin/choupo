@@ -875,6 +875,15 @@ function TeachesLine({ tool, pageRef }: {
    * survive — so a declared breakpoint is the right instrument and it is
    * stated as a judgement rather than dressed as a measurement. */
   const narrow = useNarrowViewport();
+  //  C535 Drying pilot: on a family in the pilot (STUDENT_WORDS_FAMILIES) the
+  //  chapter asks for a PREDICTION, and the tool's `teaches` sentence states the
+  //  answer above it (the external review, point 3).  There the line reads the
+  //  family and the chapter's one-line `why` instead; `teaches` still serves
+  //  the catalogue, the home and Find.
+  const fam = familyOf(tool.id);
+  const pilotWhy = fam && originWordsMode(fam.id) === "words"
+    ? fam.steps.find((s) => s.tool === tool.id)?.why : undefined;
+  const caption = pilotWhy !== undefined ? `${fam!.title}: ${pilotWhy}` : tool.teaches;
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>
@@ -882,7 +891,7 @@ function TeachesLine({ tool, pageRef }: {
         {...(narrow
           ? { lineClamp: 2 as const }
           : { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } })}>
-        {tool.teaches}
+        {caption}
       </Text>
       {/*  THE CURATOR, NAMED WHERE THE STUDENT IS.  Vitor, 2026-09-24: the
           person who curates an EduTool should be mentioned on it, not only
