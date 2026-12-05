@@ -28,7 +28,6 @@ License
 
 #include "EstimateComponent.H"
 #include "EvidencePartition.H"
-#include "EvidencePartition.H"
 #include "ConstantEstimator.H"
 #include "thermo/DerivedClosures.H"
 
@@ -110,10 +109,40 @@ std::string isoDateUtc()
 }
 
 
+//  The op's own `groups ( {group G; count n;} ... )` list (C614 slice 1).  A
+//  count goes through Dictionary::lookupCount (a positive integer, never
+//  truncated), and a refusal names the entry and the group.
+std::vector<ConstantEstimator::GroupSpec> readGroups(const DictPtr& dict)
+{
+    std::vector<ConstantEstimator::GroupSpec> specs;
+    int i = 0;
+    for (const auto& e : dict->lookupDictList("groups"))
+    {
+        ++i;
+        const std::string g = e->lookupWord("group");
+        try { specs.push_back({ g, e->lookupCountOrDefault("count", 1) }); }
+        catch (const std::exception& ex)
+        { throw std::runtime_error("groups[" + std::to_string(i) + "] group " + g
+                                   + " " + ex.what()); }
+    }
+    return specs;
+}
+
+//  A reference value in SI, its declared dimension checked against what the
+//  key IS (C614 slice 1): a temperature, a molar mass, a pure number.  Vc and
+//  Vliq have no registered molar-volume dimension and are read as before.
+double referenceSI(const DictPtr& ref, const std::string& key)
+{
+    if (key == "Tb" || key == "Tc") return ref->lookupScalar(key, Dims::temperature);
+    if (key == "MW")                return ref->lookupScalar(key, Dims::molarMass);
+    if (key == "omega")             return ref->lookupScalar(key, Dims::dimensionless);
+    return ref->lookupScalar(key);
+}
+
 } // namespace
 
 int EstimateComponent::run(const DictPtr& dict,
-                           const ThermoPackage& /*thermo*/,
+                           const ThermoPackage& thermo,
                            int verbosity)
 {
     diag_.clear();
@@ -128,15 +157,22 @@ int EstimateComponent::run(const DictPtr& dict,
         "computes the constants from molecular GROUPS and compares them"
         " against optional reference values");
 
-    //  R5, at the ONE entry every estimate mode passes through (scalar and
-    //  polymer both dispatch from here), so the refusal cannot be reached by
-    //  one route and missed by the other -- the check_ebullioscopic lesson.
-    //  An estimate is computed FROM GROUPS, never regressed against data, so
-    //  no dataset can have been held out of it.
-    EvidencePartition::refuseOnNonFittingOp(dict, "estimateComponent",
-        "computes the constants from molecular GROUPS and compares them"
-        " against optional reference values");
+    //  C614 slice 1: an input refusal (a count that is not a positive
+    //  integer, a dimension that does not match, a packing <= 0) marks THIS
+    //  operation (rc 1) and the file's other operations still run; a throw
+    //  reaching the driver's fatal catch would drop them.
+    try { return runImpl(dict, thermo, comp, verbosity); }
+    catch (const std::exception& ex)
+    {
+        std::cerr << "estimateComponent '" << comp << "': " << ex.what() << "\n";
+        return 1;
+    }
+}
 
+int EstimateComponent::runImpl(const DictPtr& dict,
+                               const ThermoPackage& /*thermo*/,
+                               const std::string& comp, int verbosity)
+{
     // The estimation METHOD is a registered ConstantEstimator (default Joback);
     // a new method is a new registered sub-model, never an inline branch here.
     const std::string model = dict->lookupWordOrDefault("model", "Joback");
@@ -168,11 +204,7 @@ int EstimateComponent::run(const DictPtr& dict,
     // curation act).
     std::vector<ConstantEstimator::GroupSpec> specs;
     if (dict->found("groups"))
-    {
-        for (const auto& e : dict->lookupDictList("groups"))
-            specs.push_back({ e->lookupWord("group"),
-                              static_cast<int>(e->lookupScalarOrDefault("count", 1.0)) });
-    }
+        specs = readGroups(dict);
     else
     {
         // No groups in the op: read the COMPONENT'S OWN `jobackGroups {}`
@@ -559,7 +591,7 @@ int EstimateComponent::run(const DictPtr& dict,
             //  declared one mean the same thing (DEV.md 4c C454).
             const auto bu = bareUnit ? units::lookupUnit(bareUnit) : std::nullopt;
             const double rv = bu ? ref->lookupScalarIn(refKey, bu->dims, bareUnit) * bu->factor
-                                 : ref->lookupScalar(refKey);     // SI for dim'd keys
+                                 : referenceSI(ref, refKey);     // SI for dim'd keys
             const double dev = (valForRef - rv) / (std::abs(rv) > 1e-30 ? rv : 1.0) * 100.0;
             std::cout << std::right << "  ref " << std::setw(9) << std::setprecision(3)
                       << (rv / refScale)
@@ -635,8 +667,8 @@ int EstimateComponent::runScalar(const DictPtr& dict, const std::string& comp,
     std::map<std::string, double> anchors;
     // Tb is a temperature (carries units -> canonical SI Kelvin); SG is
     // dimensionless.  lookupScalar applies the units cross-check.
-    if (an->found("Tb")) anchors["Tb"] = an->lookupScalar("Tb");
-    if (an->found("SG")) anchors["SG"] = an->lookupScalarOrDefault("SG", 0.0);
+    if (an->found("Tb")) anchors["Tb"] = an->lookupScalar("Tb", Dims::temperature);
+    if (an->found("SG")) anchors["SG"] = an->lookupScalar("SG", Dims::dimensionless);
 
     bool ok = true; std::string err;
     const ConstantEstimate est = estimator.estimateFromScalars(anchors, ok, err);
@@ -784,7 +816,7 @@ int EstimateComponent::runScalar(const DictPtr& dict, const std::string& comp,
             //  declared one mean the same thing (DEV.md 4c C454).
             const auto bu = bareUnit ? units::lookupUnit(bareUnit) : std::nullopt;
             const double rv = bu ? ref->lookupScalarIn(refKey, bu->dims, bareUnit) * bu->factor
-                                 : ref->lookupScalar(refKey);     // SI for dim'd keys
+                                 : referenceSI(ref, refKey);     // SI for dim'd keys
             const double dev = (valForRef - rv) / (std::abs(rv) > 1e-30 ? rv : 1.0) * 100.0;
             std::cout << std::right << "  ref " << std::setw(9) << std::setprecision(3)
                       << (rv / refScale)
@@ -837,10 +869,7 @@ int EstimateComponent::runPolymer(const DictPtr& dict, const std::string& comp,
                      " list.\n";
         return 1;
     }
-    std::vector<ConstantEstimator::GroupSpec> specs;
-    for (const auto& e : dict->lookupDictList("groups"))
-        specs.push_back({ e->lookupWord("group"),
-                          static_cast<int>(e->lookupScalarOrDefault("count", 1.0)) });
+    const std::vector<ConstantEstimator::GroupSpec> specs = readGroups(dict);
 
     // The packing factor k (V = k*Vw).  Default 1.60 (amorphous/glassy);
     // ~1.43 crystalline.  ANNOUNCED, never hidden (no-silent-crutch credo).
@@ -849,7 +878,10 @@ int EstimateComponent::runPolymer(const DictPtr& dict, const std::string& comp,
     if (dict->found("polymer"))
     {
         auto pm = dict->subDict("polymer");
-        k = pm->lookupScalarOrDefault("packing", k);
+        k = pm->lookupScalarOrDefault("packing", k, Dims::dimensionless);
+        if (!(k > 0.0))
+            throw std::runtime_error("polymer.packing " + std::to_string(k)
+                + ": the packing factor V/Vw must be > 0 (1.60 amorphous, about 1.43 crystalline)");
         state = pm->lookupWordOrDefault("state", state);
     }
 
@@ -966,7 +998,7 @@ int EstimateComponent::runPolymer(const DictPtr& dict, const std::string& comp,
                   << "  Tg(inf)= Yg(inf)*1e3 / M0        = " << est.Tg << " K";
         if (ref && ref->found("Tg"))
         {
-            const double rv = ref->lookupScalar("Tg");
+            const double rv = ref->lookupScalar("Tg", Dims::temperature);
             const double dev = (est.Tg - rv) / (std::abs(rv) > 1e-30 ? rv : 1.0) * 100.0;
             std::cout << "   [exp " << rv << " K, " << (dev >= 0 ? "+" : "") << dev << "%]";
         }
@@ -1002,7 +1034,9 @@ int EstimateComponent::runPolymer(const DictPtr& dict, const std::string& comp,
                   << "  rho = M0 / V                   = " << est.rho << " g/cm3";
         if (ref && ref->found("density"))
         {
-            const double rv = ref->lookupScalar("density");
+            //  g/cm3, the unit the estimate is printed in: a bare number is
+            //  g/cm3 (the legacy meaning), `1050 kg/m3` is converted.
+            const double rv = ref->lookupScalarIn("density", Dims::density, "g/cm3");
             const double dev = (est.rho - rv) / (std::abs(rv) > 1e-30 ? rv : 1.0) * 100.0;
             std::cout << "   [exp " << rv << ", " << (dev >= 0 ? "+" : "") << dev << "%]";
         }

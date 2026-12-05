@@ -1255,6 +1255,24 @@ yields \emph{no} Antoine / vapour-pressure parameters --- those need a fit
 estimate is a starting point you then anchor to data, never a final answer.
 \end{intuition}
 
+\subsection{What the estimator accepts}\label{sec:estimate-input}
+
+The operation refuses an input it cannot read as written, naming the key and the
+value, instead of computing from a guess.  A group \code{count} is a positive
+integer with no unit: \code{count 2.9}, \code{count -1}, \code{count 0} and
+\code{count 2 K} are refused (they were once truncated or summed).  The
+\code{Tb} anchor of the Riazi--Daubert route is read as a temperature and
+\code{SG} as a pure number; a \code{reference} value is read with its dimension
+too (\code{Tb}, \code{Tc}, \code{Tg} as temperatures, \code{MW} as a molar mass,
+\code{omega} as a pure number), so \code{Tb 447.3 Pa} is an error, not a boiling
+point.  On the Van Krevelen polymer route a reference \code{density} is
+compared in the unit the estimate prints (g/cm$^3$): a bare number is g/cm$^3$,
+\code{1050 kg/m3} and \code{1.05 g/cm3} give the same deviation, and
+\code{polymer \{ packing k; \}} must be $>0$ ($V = k\,V_w$ would be zero or
+negative).  A refusal marks that operation (exit 1) and the other operations of
+the same file still run.  Witness: the probe group
+\code{bin/curate/refusal\_probes/estimate\_contract.probes}.
+
 \begin{tutoriallink}
 \file{tutorials/props/estimate/estimate\_acetone} --- the example above, groups in,
 validated estimate out.

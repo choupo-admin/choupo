@@ -1,0 +1,99 @@
+# The estimators' INPUT contract (C614 slice 1).  estimateComponent read a group
+# count as a double and truncated it (`count 2.9` -> 2, `count -1` accepted), read
+# the anchors Tb and SG without their dimension (`Tb 447.3 Pa`, `SG 0.73 kg`
+# accepted), compared a Van Krevelen reference density across units
+# (`density 1050 kg/m3` printed -99.9 %, the true deviation is -1.36 %) and
+# published density 0 for `packing 0`.  Each refusal is rc 1 for THAT operation,
+# so the other operations of the file still run (probe 8 shows it on two).
+# The runner reads the exit code and stdout+stderr only (review B4).
+# NOT checked here: a count in a component record's own `groups { joback (...) }`
+# (Component.cpp, UNIFAC loaders: a separate item).
+group      estimate-input-contract
+row        estimate-input-contract
+binary     choupoProps
+base       tutorials/props/estimate/estimate_acetone
+strip      constant/propertyManifest expected constant/components
+ok_head    "check_estimate_input_contract: OK -- "
+fail_head  "check_estimate_input_contract: FAILED"
+bullet     plain
+ok_tail    .  NOT checked: a count in a component record's own groups (a separate item)
+
+
+probe      count_fraction (count 2.9)
+  edit     system/propsDict	{ group CH3;     count 2; }	{ group CH3;     count 2.9; }
+  match    group CH3 `count 2\.9`: a count is a positive integer \(got 2\.9\)
+  match    groups\[1\]
+  ok       count_fraction (count 2.9)
+
+probe      count_negative (count -1)
+  edit     system/propsDict	{ group CH3;     count 2; }	{ group CH3;     count -1; }
+  match    `count -1`: a count is a positive integer \(got -1\)
+  ok       count_negative (count -1)
+
+probe      count_zero (count 0)
+  edit     system/propsDict	{ group CH3;     count 2; }	{ group CH3;     count 0; }
+  match    \(got 0\): remove the line
+  ok       count_zero (count 0)
+
+probe      anchor_Tb_pressure (Tb 447.3 Pa)
+  base     tutorials/props/estimate/estimate_petroleum_cut
+  edit     system/propsDict	Tb   447.3 K;	Tb   447.3 Pa;
+  match    Tb
+  match    (?i)dimension
+  ok       anchor_Tb_pressure (Tb 447.3 Pa)
+
+probe      anchor_SG_dimensioned (SG 0.73 kg)
+  base     tutorials/props/estimate/estimate_petroleum_cut
+  edit     system/propsDict	SG   0.730;	SG   0.73 kg;
+  match    SG
+  match    (?i)dimension
+  ok       anchor_SG_dimensioned (SG 0.73 kg)
+
+probe      packing_zero (packing 0)
+  base     tutorials/props/estimate/vanKrevelen01_polystyrene_density
+  edit     system/propsDict	packing  1.60;	packing  0;
+  match    packing factor V/Vw must be > 0
+  nomatch  density_g_cm3
+  ok       packing_zero (packing 0)
+
+probe      ref_density_wrong_dim (density 1050 Pa)
+  base     tutorials/props/estimate/vanKrevelen01_polystyrene_density
+  edit     system/propsDict	density  1.05;	density  1050 Pa;
+  match    density
+  match    (?i)dimension
+  ok       ref_density_wrong_dim (density 1050 Pa)
+
+probe      ref_Tb_wrong_dim (reference Tb 329.2 bar)
+  edit     system/propsDict	Tb      329.2 K;	Tb      329.2 bar;
+  match    Tb
+  match    (?i)dimension
+  ok       ref_Tb_wrong_dim (reference Tb 329.2 bar)
+
+probe      one_refusal_keeps_other_operation (ethanol count 1.5, benzene still runs)
+  base     tutorials/props/estimate/estimate_ethanol_benzene
+  edit     system/propsDict	{ group CH3; count 1; }	{ group CH3; count 1.5; }
+  match    estimateComponent 'ethanol': .*count is a positive integer
+  match    estimate_benzene|benzene
+  ok       one_refusal_keeps_other_operation (ethanol count 1.5, benzene still runs)
+
+
+control      control_acetone (unedited)
+  match    Tb \(normal boiling\)
+  ok       control_acetone (unedited)
+
+control      control_ref_density_units (density 1050 kg/m3)
+  base     tutorials/props/estimate/vanKrevelen01_polystyrene_density
+  edit     system/propsDict	density  1.05;	density  1050 kg/m3;
+  match    -1\.36%
+  ok       control_ref_density_units (density 1050 kg/m3)
+
+control      control_ref_density_g_cm3 (density 1.05 g/cm3)
+  base     tutorials/props/estimate/vanKrevelen01_polystyrene_density
+  edit     system/propsDict	density  1.05;	density  1.05 g/cm3;
+  match    -1\.36%
+  ok       control_ref_density_g_cm3 (density 1.05 g/cm3)
+
+control      control_ref_density_bare (density 1.05)
+  base     tutorials/props/estimate/vanKrevelen01_polystyrene_density
+  match    -1\.36%
+  ok       control_ref_density_bare (density 1.05)
