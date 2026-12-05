@@ -2105,6 +2105,11 @@
       "exit": 0,
       "claim": "check_set_value: OK -- bin/choupo-set changes one token and keeps every other byte; 11 refusals leave the files alone",
       "seconds": 0.1
+    },
+    "check_tutorial_bundle_probes": {
+      "exit": 0,
+      "claim": "check_tutorial_bundle_probes: OK -- the probe arm of tutorialBundleEquivalence.test.ts passed: 20 negative probes dropped by both sides, 3 positives kept",
+      "seconds": 177.1
     }
   }
 }
