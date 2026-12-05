@@ -25367,6 +25367,8 @@ defect — look for what else went with it.
 
 > **C619. A BENCH OF PLANTED WRONG RESULTS TO EVALUATE THE AI (2026-12-05).**  The fifth star: the agent recognises a believable but physically wrong result and locates its cause.  Status: BACKLOG.tsv.
 
+> **C620. THE AI PROMPT POINTS AT THE REPOSITORY (2026-12-05).**  Gemini could not open the site copy; Vitor: point at the repository, the source every assistant can read.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
