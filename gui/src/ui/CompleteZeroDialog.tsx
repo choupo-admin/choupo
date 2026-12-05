@@ -35,12 +35,15 @@ License
  *    choupo:offer-complete-zero   also sent by the clipboard bridge after an
  *                                 applied reply that probably leaves 0/ short
  *                                 (detail: { hint: string[] })
+ *    choupo:auto-complete-zero  a run refused ONLY for missing graph-stream
+ *                                 files: complete, announce, run again
  *  The action never runs silently: the dialog lists every file generated and
  *  the engine's own `[init0]` lines, and the Log keeps the same record.  The
  *  materialisation is the engine's (case/completeZero.ts); this file only
  *  asks for it and shows what came back. */
 
 import { useCallback, useEffect, useState } from "react";
+import { notifications } from "@mantine/notifications";
 import { Alert, Badge, Button, Code, Group, Modal, ScrollArea, Stack, Text } from "@mantine/core";
 import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
 
@@ -57,13 +60,18 @@ type Phase =
 
 export const EV_COMPLETE_ZERO = "choupo:complete-zero";
 export const EV_OFFER_COMPLETE_ZERO = "choupo:offer-complete-zero";
+/** A run refused ONLY for missing graph-stream state files: complete 0/ with
+ *  the engine's -init0, announce it, and run again (2026-12-05: the offer cost
+ *  a failed run and two clicks on every new case).  Missing INLETS, a recycle
+ *  without a seed, or orphan files still go to the offer. */
+export const EV_AUTO_COMPLETE_ZERO = "choupo:auto-complete-zero";
 export type OfferDetail = Partial<Incomplete0> & { hint?: string[] };
 
 export function CompleteZeroDialog() {
   const [phase, setPhase] = useState<Phase | null>(null);
 
-  const run = useCallback(async () => {
-    setPhase({ kind: "running" });
+  const run = useCallback(async (auto = false) => {
+    if (!auto) setPhase({ kind: "running" });
     const st = useStore.getState();
     const resolved = await resolveAdapter("wasm");
     if (resolved.kind !== "wasm") {
@@ -86,6 +94,18 @@ export function CompleteZeroDialog() {
     if (!ok) logLines.push("[case] Complete 0/: the engine refused -init0 -- its message:",
       ...log.split("\n").filter((l) => /ERROR|refus|RECYCLE|seed/i.test(l)).map((l) => "  " + l));
     useStore.getState().appendLog("\n" + logLines.join("\n") + "\n");
+    //  AUTO (a run refused ONLY for missing graph-stream files): announce what
+    //  was written and run again; the modal opens only when -init0 failed.
+    if (auto && ok && h.generated.length > 0) {
+      notifications.show({
+        color: "yellow", autoClose: 9000,
+        title: `0/ completed for ${h.generated.length} stream${h.generated.length === 1 ? "" : "s"}`,
+        message: "Initial estimates from your inlets, not results (the engine's -init0; "
+          + "no file you wrote was touched). Running again -- the Log lists every file.",
+      });
+      window.dispatchEvent(new CustomEvent("choupo:run"));
+      return;
+    }
     setPhase({ kind: "done", generated: h.generated, kept: h.kept, lines, ok,
       ...(ok ? {} : { note: log.split("\n").filter((l) => /ERROR|refus|RECYCLE|seed/i.test(l)).join("\n")
         || "choupoSolve -init0 exited with an error; the Log has the engine's message." }) });
@@ -93,6 +113,7 @@ export function CompleteZeroDialog() {
 
   useEffect(() => {
     const onRun = () => { void run(); };
+    const onAuto = () => { void run(true); };
     const onOffer = (e: Event) => {
       const d = ((e as CustomEvent).detail ?? {}) as OfferDetail;
       const missing = d.missing ?? d.hint ?? [];
@@ -101,9 +122,11 @@ export function CompleteZeroDialog() {
                        : "0/ probably lacks a state file for these graph streams." });
     };
     window.addEventListener(EV_COMPLETE_ZERO, onRun);
+    window.addEventListener(EV_AUTO_COMPLETE_ZERO, onAuto);
     window.addEventListener(EV_OFFER_COMPLETE_ZERO, onOffer);
     return () => {
       window.removeEventListener(EV_COMPLETE_ZERO, onRun);
+      window.removeEventListener(EV_AUTO_COMPLETE_ZERO, onAuto);
       window.removeEventListener(EV_OFFER_COMPLETE_ZERO, onOffer);
     };
   }, [run]);
