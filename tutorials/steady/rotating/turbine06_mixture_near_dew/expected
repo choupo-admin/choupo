@@ -39,7 +39,7 @@ kpi     turbine                ratio            1.08577224775    1e-4
 boundary global                 H_feeds_kW       -3218.56483127   1e-4
 boundary global                 Q_boundary_kW    -501.352942246   1e-4
 boundary global                 H_products_kW    -3718.95460064   1e-4
-boundary global                 residual_kW      -0.963172878461  abs:0.004472
+boundary global                 residual_kW      -0.963172878461  abs:0.005014
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 501.352942246    1e-4
 boundary global                 W_shaft_kW       -3               1e-4

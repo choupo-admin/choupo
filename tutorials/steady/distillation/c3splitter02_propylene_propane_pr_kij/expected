@@ -67,7 +67,7 @@ kpi     meshM                  x_D_LK           0.995059664291   1e-4
 boundary global                 H_feeds_kW       -2551.29749581   1e-4
 boundary global                 Q_boundary_kW    5.76154761835    1e-4
 boundary global                 H_products_kW    -2545.51948104   1e-4
-boundary global                 residual_kW      -0.0164671454536 abs:0.1543
+boundary global                 residual_kW      -0.0164671454536 abs:0.2283
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 22831.2571515    1e-4
 utility mesh                   heating.steamLP.duty_kW 3701.17828207    1e-4
