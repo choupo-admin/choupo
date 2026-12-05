@@ -2105,6 +2105,11 @@
       "exit": 0,
       "claim": "check_set_value: OK -- bin/choupo-set changes one token and keeps every other byte; 11 refusals leave the files alone",
       "seconds": 0.1
+    },
+    "check_reach": {
+      "exit": 0,
+      "claim": "check_reach: OK -- 2 pin(s) held on synthetic diffs; invariants: none yet",
+      "seconds": 34.1
     }
   }
 }

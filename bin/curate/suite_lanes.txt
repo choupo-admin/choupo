@@ -182,6 +182,7 @@ PRE  | PAR    | bin/curate/check_species_citation.py               | traced: wri
 PRE  | PAR    | bin/curate/check_layering.py                       | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_debt_registry.py                  | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_scan_roots.py                     | read: parses the gates' syntax trees and debt_registry; writes nothing, no make, no node, no pool (C394)
+PRE  | PAR    | bin/curate/check_reach.py                          | read: runs reach() on synthetic diffs of the tree; writes nothing, no make, no node, no pool (C609)
 PRE  | ISO    | bin/curate/check_caveat_surface.py                 | ISO (private slot tree; measured: writes designspec_history.csv (+45 more))
 PRE  | ISO      | bin/curate/check_advisory_attribution.py           | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: writes build/advisoryPromotionProbe (+38 more)
 PRE  | PAR    | bin/curate/check_bjerrum_prose.py                  | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
