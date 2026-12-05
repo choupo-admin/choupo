@@ -229,15 +229,26 @@ def git_env():
     return env
 
 
-def tree_env(wt: Path):
+def tree_env(wt: Path, cache=None):
     """The environment every check runs in: THIS worktree, and no scope
     variable inherited from whoever launched the tool -- a stale
     CHOUPO_SUITE_SCOPE is how the conservation gates swept the corpus for
-    twenty minutes each on 2026-10-20."""
+    twenty minutes each on 2026-10-20.
+
+    `cache` is the ONE exception (C607 S3): the directory of THIS invocation's
+    own `runTests --scope` pass (see take_scope_cache), handed to the gates as a
+    shortcut -- UNSCOPED, so a case it lacks is run live and every gate still
+    judges its whole subject.  Each gate reads it only when the STAMP in it
+    proves the same tree (clean), the same binaries and the same flags
+    (bin/curate/suite_cache.py); otherwise it says so and runs live."""
     env = dict(os.environ)
     for k in ("CHOUPO_SUITE_OUTPUTS", "CHOUPO_SUITE_SCOPE", "CHOUPO_SUITE_TIMED",
-              "CHOUPO_WORKSPACE"):
+              "CHOUPO_WORKSPACE", "CHOUPO_SUITE_HANDOVER",
+              "CHOUPO_SUITE_STAMP_LEVEL"):
         env.pop(k, None)
+    if cache is not None:
+        env["CHOUPO_SUITE_OUTPUTS"] = str(cache)
+        env["CHOUPO_SUITE_HANDOVER"] = "1"
     env["CHOUPO_HOME"] = str(wt)
     env["PATH"] = f"{wt / 'bin'}:{env.get('PATH', '')}:{wt}"
     return env
@@ -1139,7 +1150,30 @@ def print_plan(plan):
 #  6b. running the validation
 # --------------------------------------------------------------------------
 
+def take_scope_cache(wt, logdir, started):
+    """The directory of the scope pass THIS invocation just ran, moved out of
+    `build/` (the later --fast tier clears the original), or None.  Handed over
+    only when: runTests wrote it after `started` (never an old one of another
+    commit in a reused worktree), it carries its STAMP, and the tree is clean
+    now -- a dirty tree is not what the stamp's `tree` field names."""
+    src = wt / "build" / "suiteOutputs"
+    st = src / "STAMP"
+    if not st.is_file() or st.stat().st_mtime < started:
+        return None
+    if git(wt, "status", "--porcelain", check=False):
+        say(f"[{stamp()}] scope cache NOT handed to the gates: the tree is dirty")
+        return None
+    dst = logdir / "suite-outputs"
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.move(str(src), str(dst))
+    say(f"[{stamp()}] scope pass cache handed to the gates: {dst} "
+        f"({sum(1 for _ in dst.glob('*.out'))} case output(s), stamped)")
+    return dst
+
+
 def run_scope(wt, cases, logdir, results, moved):
+    """-> the handed-over cache directory, or None."""
+    started = time.time()
     say(f"[{stamp()}] bin/runTests --scope ({len(cases)} case(s))")
     rc, out = run([str(wt / "bin" / "runTests"), "--scope"] +
                   [str(wt / c) for c in cases], wt, env=tree_env(wt),
@@ -1152,7 +1186,7 @@ def run_scope(wt, cases, logdir, results, moved):
                         "COULD NOT RUN -- no scoped verdict printed (does "
                         "this tree's bin/runTests know --scope?); see "
                         "runTests-scope.log:\n" + tail(out, 12)))
-        return
+        return None
     p, f = map(int, tally[-1])
     #  Golden rows that moved: listed, never re-recorded.
     cur = None
@@ -1197,6 +1231,7 @@ def run_scope(wt, cases, logdir, results, moved):
         if m and m.group(2) not in nosubject:
             results.append((f"  scoped {m.group(2)}", m.group(1) == "PASS",
                             m.group(3)[:300]))
+    return take_scope_cache(wt, logdir, started)
 
 
 OBSERVED_SECS = {}   # gate -> seconds of its passing run_gates run
@@ -1242,7 +1277,7 @@ def _gate_result(g, rc, out, secs, claim_mod, observed):
     return (g, False, f"exit {rc}  [{secs:.1f}s]\n" + tail(out, 15))
 
 
-def run_gates(wt, gates, logdir, results, observed, jobs=None):
+def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None):
     """Run the gates; PAR/ISO ones N-wide through bin/curate/gate_pool.py (the
     ONE home of how gates run side by side, the lanes of suite_lanes.txt), the
     SERIAL and unlisted ones alone AFTER the pool.  Verdicts are appended in
@@ -1287,7 +1322,7 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None):
         r = subprocess.run([sys.executable, str(pool_py), "run", "--root",
                             str(wt), "--out", str(pf), "--jobs", str(jobs)],
                            input=spec, text=True, cwd=str(wt),
-                           env=tree_env(wt), capture_output=True)
+                           env=tree_env(wt, cache), capture_output=True)
         for g in pooled:
             try:
                 rc = int((pf / f"{g}.rc").read_text())
@@ -1322,7 +1357,7 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None):
                 return
         t = time.monotonic()
         rc, out = run([sys.executable, f"bin/curate/{g}.py"], wt,
-                      env=tree_env(wt), timeout=GATE_TIMEOUT,
+                      env=tree_env(wt, cache), timeout=GATE_TIMEOUT,
                       log=logdir / f"gate-{g}.log")
         results.append(_gate_result(g, rc, out, time.monotonic() - t,
                                     claim_mod, observed))
@@ -1710,11 +1745,13 @@ def main(argv):
                     "its gate observations are not collected, so the manifest "
                     "step re-runs the wanted gates with --only")
             else:
+                cache = None
                 if plan["cases"]:
-                    run_scope(wt, plan["cases"], logdir, verdict["results"],
-                              verdict["moved"])
+                    cache = run_scope(wt, plan["cases"], logdir,
+                                      verdict["results"], verdict["moved"])
                 gates = sorted(set(plan["gates"]) | {"check_doc_references"})
-                run_gates(wt, gates, logdir, verdict["results"], observed)
+                run_gates(wt, gates, logdir, verdict["results"], observed,
+                          cache=cache)
                 head_gates = git(wt, "rev-parse", "HEAD")
             rc, out = run([sys.executable,
                            "bin/curate/generated_artefacts.py", "--check"],
