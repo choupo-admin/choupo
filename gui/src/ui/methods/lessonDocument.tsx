@@ -112,6 +112,11 @@ const SECTION_TITLES: readonly { id: SectionId; title: string }[] = [
   { id: "why", title: "Why it goes wrong" },
 ];
 
+/** The one place a quiz is drawn, from `doc.quiz` (the doc passed is the subset to draw). */
+function QuizOf({ doc }: { doc: LessonDoc }): JSX.Element {
+  return <LessonQuiz title="Check your understanding" questions={doc.quiz} lesson={doc.steps} />;
+}
+
 function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   if (p.kind === "predict") {
     const pr = doc.predictions?.find((x) => x.id === p.id);
@@ -120,9 +125,7 @@ function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   if (p.kind === "decision") return <Box key={`d${i}`} data-lesson-decision={p.id} />;
   if (p.kind === "check") {
     const qs = doc.quiz.filter((q) => p.ids.includes(q.id));
-    return qs.length === 0 ? null : (
-      <LessonQuiz key={`c${i}`} title="Check your understanding" questions={qs} lesson={doc.steps} />
-    );
+    return qs.length === 0 ? null : <QuizOf key={`c${i}`} doc={{ ...doc, quiz: qs }} />;
   }
   if (p.kind === "heading") return <Title key={`h${i}`} order={5}>{p.title}</Title>;
   if (p.kind === "bench") return <Box key={`b${i}`}>{p.node}</Box>;
@@ -222,7 +225,7 @@ export function LessonDocument(
         {foot.length > 0 && (
           <Stack gap="md" data-lesson-section="check" {...(doc.blocks ? { "data-lesson-anchor": "check" } : {})}>
             <Title order={4}>Check yourself</Title>
-            <LessonQuiz title="Check your understanding" questions={foot} lesson={doc.steps} />
+            <QuizOf doc={{ ...doc, quiz: foot }} />
           </Stack>
         )}
         <Stack gap="md" data-lesson-section="limits" {...(doc.blocks ? { "data-lesson-anchor": "limits" } : {})}>
