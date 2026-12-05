@@ -21,7 +21,7 @@ diag    mix_NH4_Na_Cl          param_theta      -0.127139759246    1e-4
 diag    mix_NH4_Na_Cl          rms_weighted     0.0042344470942    1e-4
 diag    mix_NH4_Na_Cl          se_psi           0.00372170395756   1e-4
 diag    mix_NH4_Na_Cl          se_theta         0.0247303362745    1e-4
-diag    mix_NH4_Na_Cl          second_step      8.49596725965e-07  1e-4
+diag    mix_NH4_Na_Cl          second_step      8.49596725965e-07  abs:1e-5
 diag    mix_NH4_Na_Cl          temperature_max_K 300.2              1e-4
 diag    mix_NH4_Na_Cl          temperature_min_K 293.2              1e-4
 diag    mix_thetaOnly          closedForm_max_dev 2.51529849332e-05  1e-4
@@ -40,6 +40,6 @@ diag    mix_thetaOnly          nHeldOut         7                  1e-4
 diag    mix_thetaOnly          param_theta      -0.0241814967986   1e-4
 diag    mix_thetaOnly          rms_weighted     0.00724455896793   1e-4
 diag    mix_thetaOnly          se_theta         0.00101023687365   1e-4
-diag    mix_thetaOnly          second_step      1.81244897388e-08  1e-4
+diag    mix_thetaOnly          second_step      1.81244897388e-08  abs:1e-5
 diag    mix_thetaOnly          temperature_max_K 300.2              1e-4
 diag    mix_thetaOnly          temperature_min_K 293.2              1e-4

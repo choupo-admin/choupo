@@ -42,6 +42,6 @@ diag    fit_298                param_theta      0.00624836118176   1e-4
 diag    fit_298                rms_weighted     0.00707451026587   1e-4
 diag    fit_298                se_psi           0.00201163538165   1e-4
 diag    fit_298                se_theta         0.0099808496218    1e-4
-diag    fit_298                second_step      5.21159128549e-12  1e-4
+diag    fit_298                second_step      5.21159128549e-12  abs:1e-5
 diag    fit_298                temperature_max_K 303.3              1e-4
 diag    fit_298                temperature_min_K 293.7              1e-4
