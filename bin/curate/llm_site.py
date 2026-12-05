@@ -19,6 +19,7 @@ DERIVED, NEVER HAND-KEPT.  The files served are the files that exist:
     docs/ai/capabilities/*.md   -> /llm/capabilities/<name>.md (its section files, read one at a time)
     docs/ai/catalogue.md        -> /llm/catalogue.md          (GENERATED: component names, binary pairs)
     docs/ai/start-bundle.md     -> /llm/start-bundle.md       (GENERATED: start-here + brief + capabilities, ONE address, C620)
+    docs/ai/edutools.md         -> /llm/edutools.md           (GENERATED: the EduTool catalogue, C618)
     docs/ai/prompts.md          -> /llm/prompts.md            (the ONE student prompt, C257)
     docs/ai/brief.md            -> /llm/brief.md              ("design a process")
     docs/ai/packs/*.md          -> /llm/packs/<name>.md
@@ -248,7 +249,8 @@ def is_catalogue_part(name):
     return name.startswith("catalogue-") and name.endswith(".md")
 
 
-SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md", "catalogue.md", "start-bundle.md")
+SPECIAL = ("brief.md", "capabilities.md", "start-here.md", "prompts.md", "catalogue.md", "start-bundle.md",
+           "edutools.md")
 
 
 def capability_sections():
@@ -264,7 +266,8 @@ def published_urls():
     names is real).  Paths only, no host: '/llm/brief.md'."""
     brief, packs, refs = sources()
     urls = {"/llm/start-here.md", "/llm/capabilities.md", "/llm/prompts.md",
-            "/llm/brief.md", "/llm/models.md", "/llm/catalogue.md", "/llm/index.html", "/llm/"}
+            "/llm/brief.md", "/llm/models.md", "/llm/catalogue.md", "/llm/index.html", "/llm/",
+            "/llm/edutools.md"}
     urls |= {"/llm/" + n for n in os.listdir(AI) if is_catalogue_part(n)}
     if os.path.isfile(os.path.join(AI, "start-bundle.md")):
         urls.add("/llm/start-bundle.md")
@@ -343,6 +346,11 @@ def build(dist):
         return fail("docs/ai/catalogue.md is missing or empty (run "
                     "bin/curate/gen_llm_catalogue.py) -- an assistant could not "
                     "check a component name or a pair; refusing to assemble /llm")
+    edutools = os.path.join(AI, "edutools.md")
+    if not os.path.isfile(edutools) or os.path.getsize(edutools) == 0:
+        return fail("docs/ai/edutools.md is missing or empty (run "
+                    "bin/curate/gen_ai_edutools.py) -- an assistant could not "
+                    "find an EduTool by name; refusing to assemble /llm")
     for need in (INVENTORY, CATALOGUE):
         if not os.path.isfile(need):
             return fail("%s is missing -- the version line or the model "
@@ -371,6 +379,7 @@ def build(dist):
     bundle = os.path.join(AI, "start-bundle.md")
     if os.path.isfile(bundle):
         copy_versioned(bundle, os.path.join(out, "start-bundle.md"), note)
+    copy_versioned(edutools, os.path.join(out, "edutools.md"), note)
     copy_versioned(brief, os.path.join(out, "brief.md"), note)
     prompts = os.path.join(AI, "prompts.md")
     if not os.path.isfile(prompts) or os.path.getsize(prompts) == 0:
@@ -402,6 +411,8 @@ def build(dist):
              "## Is this component or binary pair in Choupo?", "",
              entry("/llm/catalogue.md", catalogue)]
     lines += [entry("/llm/" + n, os.path.join(AI, n)) for n in parts]
+    lines += ["", "## Learn a method (which EduTool teaches it?)", "",
+             entry("/llm/edutools.md", edutools)]
     lines += ["",
              "## Design a process: start here", "",
              entry("/llm/brief.md", brief), "",
@@ -495,6 +506,10 @@ def verify(dist):
             elif not os.path.isfile(os.path.join(dist, u.lstrip("/"))):
                 print("llm_site: ERROR: the manual page names %s, which is not served" % u, file=sys.stderr)
                 bad += 1
+    if "/llm/edutools.md" not in links:
+        print("llm_site: ERROR: llms.txt does not list /llm/edutools.md",
+              file=sys.stderr)
+        bad += 1
     if "/llm/models.md" not in links:
         print("llm_site: ERROR: llms.txt does not list /llm/models.md",
               file=sys.stderr)
