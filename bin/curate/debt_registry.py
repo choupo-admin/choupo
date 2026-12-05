@@ -1236,7 +1236,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/PoolFireTool.tsx": 1,
     "gui/src/ui/methods/ProcessSafetyTool.tsx": 1,
     "gui/src/ui/methods/PropertyTrustTool.tsx": 1,
-    "gui/src/ui/methods/PumpSystemTool.tsx": 2,
+    "gui/src/ui/methods/PumpSystemTool.tsx": 1,
     "gui/src/ui/methods/RayleighTool.tsx": 5,
     "gui/src/ui/methods/RelaxationFigures.tsx": 2,
     "gui/src/ui/methods/RelaxationTool.tsx": 1,
