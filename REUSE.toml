@@ -37,6 +37,8 @@ path = [
   "gui/src/case/columnDesignRecorded.json",
   "gui/src/case/feedStageRecorded.json",
   "gui/src/ui/methods/merkelHotDayRecorded.json",
+  "gui/src/ui/methods/chartDecisionRecorded.json",
+  "gui/src/ui/methods/curveDecisionRecorded.json",
   "gui/src/case/fittedModelLimitsRecorded.json",
   "gui/src/case/columnNetworkRecorded.json",
   "gui/src/case/twoRootsRecorded.json",

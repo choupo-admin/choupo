@@ -121,6 +121,9 @@ export function LoadingCollapseCard({ loading, endTime, overridesAt, baseKey }: 
     <Box px="sm" py={8} style={BOX} data-card="loading">
       <Title order={5}>Loading: what the time of the curve is proportional to</Title>
       <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "live", case: "batch/drying/dryer01_sucrose_tray", busy: sweep.busy,
+          responds: ["the loading, run horizon and air knobs of the page above"], runKey: `${baseKey}|${endTime}|${loading}` }}
+        set={["the knobs of the page above"]}
         note="three runs of dryer01_sucrose_tray at 2, 4 and 8 kg of dry solid per m2, every other knob as set above; the division by L is the page's" />
       <Text size="sm" mt={4}>
         Three trays, three loadings, the engine run on each.  Drawn against the time over the
@@ -208,6 +211,8 @@ export function LastPercentCard({ run }: { run: TrayRun }): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="last-percent">
       <Title order={5}>The last percent</Title>
       <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "live", case: "batch/drying/dryer01_sucrose_tray", responds: ["the knobs of the page above"] }}
+        set={["the knobs of the page above"]}
         note="read off the X(t) column of the run above; the free-moisture levels are the page's definition, the times are the engine's" />
       <Text size="sm" mt={4}>
         Turn the curve over and ask how long each moisture takes.  The curve climbs without bound as
@@ -347,6 +352,8 @@ export function TrayDayCard(): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="tray-day">
       <Title order={5}>The day of a tray dryer</Title>
       <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "live", case: "batch/drying/dryer01_sucrose_tray", busy: sweep.busy, responds: ["the three handling times you set"] }}
+        set={["the loading, unloading and cleaning times"]}
         note="the drying time is read off the X(t) column of one run of dryer01_sucrose_tray; the loading, unloading and cleaning times are YOURS; the cycle and the output are the page's arithmetic on those numbers" />
       <Text size="sm" mt={4}>
         A batch dryer does not dry all day: the tray is loaded, dried, unloaded and cleaned, and only
@@ -469,6 +476,7 @@ export function HotProductCard(): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="hot-product">
       <Title order={5}>Where is the product hot?</Title>
       <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "live", case: HOT_WITNESS, busy: sweep.busy }}
         note="one run of dryer03_solid_temperature (choupoBatch, solidTemperature integrated); the temperature, the wet bulb, the critical time and the energy ledger are the engine's, the 1 K that calls the solid warm is the page's" />
       <Text size="sm" mt={4}>
         While water covers the surface the product sits at the wet bulb, however hot the air is.
@@ -550,6 +558,7 @@ export function SprayChamberCard(): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="spray-chamber">
       <Title order={5}>The spray-dryer chamber: height and spray against the clock</Title>
       <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "live", case: W_SPRAY_BASE, busy: sweep.busy, responds: ["the chamber height and wheel speed"] }}
         note="eight runs of sprayDryer01_sugar (choupoSolve), chamber height and wheel speed moved; the bars scale the engine's three times, the ratios are the page's" />
       <Text size="sm" mt={4}>
         A droplet falls for the residence time.  The engine publishes two droplet times: the
