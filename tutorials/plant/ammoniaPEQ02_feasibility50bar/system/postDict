@@ -176,6 +176,19 @@ economics
         minimumCash       15 day;
     }
 
+    //  THE BREAK-EVEN IN PRICE: at what price of the product does the NPV
+    //  reach zero (the minimum selling price of ammonia), and what is the
+    //  highest price of hydrogen the plant can bear, every other price held.
+    //  The base hydrogen price is the cost of CONVENTIONAL hydrogen, from
+    //  natural gas (2.0 EUR/kg, constant/economics).  The second number is
+    //  also the measure of a renewable feed: the cited cost of renewable
+    //  hydrogen (around 8 EUR/kg, same report) minus `breakEven_price_H2Feed`
+    //  is the support per kg of hydrogen such a feed would need here.
+    breakEven
+    {
+        price ( ProductNH3 H2Feed );
+    }
+
     //  THE SENSITIVITY OF THIS STAGE (DEV.md 4c C68): each input below is
     //  moved ALONE to its two ends and the plant is priced again by the same
     //  cash flow, on the same converged run -- a tornado, printed sorted by
@@ -188,8 +201,11 @@ economics
     //  carries the document, page and arithmetic), given as `absolute` values
     //  of EUR/kg.  Ammonia 0.380 to 0.692: the lowest and highest MONTHLY EU
     //  import unit value of 2025 in the same Eurostat dataset as the 0.530
-    //  base (June and November 2025); hydrogen 7.0 to 10.0: ACER's own 7-10
-    //  EUR/kg range of the cost of renewable hydrogen by country of origin;
+    //  base (June and November 2025); hydrogen 1.7 to 3.9: the range of the cost
+    //  of hydrogen from natural gas WITHOUT carbon capture that the same ACER
+    //  report quotes from the IEA's hydrogen tracker (p. 50, para 99), around
+    //  the 2.0 base; the cost of RENEWABLE hydrogen (around 8, 7-10 EUR/kg,
+    //  p. 40) is no longer an end: it is read against the break-even above;
     //  nitrogen 0.01594 to 0.01754 (the OIES paper's Table 2, 'Present'
     //  values, 17.25 and 18.98 USD/t at 1.08238 USD per EUR).  Figures of
     //  another kind (a US FOB estimate, a nine-month value of 2026, an
@@ -209,7 +225,7 @@ economics
     {
         FCI                       { relative accuracyBand; }
         price.ProductNH3          { absolute ( 0.380 0.692 ); }
-        price.H2Feed              { absolute ( 7.0 10.0 ); }
+        price.H2Feed              { absolute ( 1.7 3.9 ); }
         price.N2Feed              { absolute ( 0.01594 0.01754 ); }
         utility.electricity       { relative ( -0.20 0.20 ); }
         utility.dowthermA         { relative ( -0.20 0.20 ); }

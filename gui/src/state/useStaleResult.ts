@@ -37,7 +37,7 @@ License
 
 import { useMemo } from "react";
 
-import { changedParts, declaredInputsOf, stalenessOf, type Staleness } from "../case/staleness.js";
+import { changedParts, declaredInputsOf, editStatusOf, stalenessOf, type Staleness } from "../case/staleness.js";
 import { useStore } from "./store.js";
 import { useCaseMode } from "./useCaseMode.js";
 
@@ -75,4 +75,13 @@ export function useStaleParts(): Staleness & { changed: string[] | null } {
     const now = declaredInputsOf(caseFiles, scratchEdits);
     return { ...stalenessOf(now, runInputs, !!runResult), changed: changedParts(now, runInputs) };
   }, [caseFiles, scratchEdits, runInputs, runResult]);
+}
+
+/** How many what-if edits the drawn run already used, and how many it did
+ *  not (case/staleness.ts `editStatusOf`). */
+export function useEditStatus(): { applied: number; pending: number } {
+  const scratchEdits = useStore((s) => s.scratchEdits);
+  const { result: runResult, inputs: runInputs } = useDrawnRun();
+  return useMemo(() => editStatusOf(scratchEdits, runInputs, !!runResult),
+    [scratchEdits, runInputs, runResult]);
 }

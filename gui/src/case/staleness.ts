@@ -214,3 +214,20 @@ export function stalenessOf(current: RunInputs,
     if (current.edits[k] !== ran.edits[k]) pendingEdits++;
   return { stale: true, pendingEdits };
 }
+
+/** Where each scratch (what-if) edit stands against the drawn run: APPLIED
+ *  (the run was given this very value; it is still not on disk) or PENDING
+ *  (the run was not given it).  Both are "not saved to the case" -- a run does
+ *  not save -- so the wording keeps the two facts apart (C616 item 3). */
+export function editStatusOf(current: ScratchEdits,
+                             ran: RunInputs | null | undefined,
+                             hasResult: boolean): { applied: number; pending: number } {
+  let applied = 0;
+  let pending = 0;
+  for (const [path, e] of Object.entries(current)) {
+    const v = `${e.value}${e.unit ? ` ${e.unit}` : ""}`;
+    if (hasResult && ran && ran.edits[path] === v) applied++;
+    else pending++;
+  }
+  return { applied, pending };
+}

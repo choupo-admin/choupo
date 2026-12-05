@@ -366,6 +366,24 @@ Check `reports/balances/massBalance.csv`: if `closure_pct` ≠ 100%
 for a species, the reaction is at fault.  (Declare
 `reports { massBalance { enabled false; } }` only to opt out.)
 
+**Second law (every steady run).**  `reports/balances/entropyBalance_byUnit.csv`
+gives `S_gen = S_out - S_in - sum(Q/T)` per unit, sector and plant, and
+`reports/laws/units.csv` its verdict: `HOLDS`, `VIOLATES`, or `NOT_JUDGED`
+with the reason by name (never a silent pass).  A bare duty has no declared
+source temperature, so a heat received is taken at the unit's hottest stream
+and a heat rejected at its coldest: `S_gen` is a lower bound.  A violation is
+an ALARM (one `[laws] SECOND LAW ALARM` line; exit code unchanged).  A
+specification that forces it (an isothermal drum colder than its feed with no
+duty, a split that unmixes for free) is the case's to declare.
+`exergyBalance_byUnit.csv` is the same balance at `T0` (298.15 K; set `T0`
+in the `energyBalance` report).  A run with no judged pass still writes
+`reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
+`NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
+one point as a plain case), `RUN_NOT_CONVERGED`, `NOTHING_TO_SIMULATE`,
+`NO_ENERGY_BALANCE`, `LEDGER_FAILED`, `RUN_REFUSED` (exit 2).  A fixed conversion past equilibrium or
+an irreversible rate law run uphill in Gibbs energy shows as a violation of
+the reactor: read `T * S_gen` as the `-dG` the specification demands.
+
 ### A closure that passes by DILUTION
 `closure_pct` is a RATIO, so a stream far larger than the process swamps it.
 A plant that models its cooling water as ordinary process streams can carry

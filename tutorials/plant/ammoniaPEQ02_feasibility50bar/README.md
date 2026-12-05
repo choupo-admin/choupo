@@ -93,21 +93,22 @@ The consequences the run shows, in order:
 | M EUR/yr | 150 bar | **50 bar** |
 |---|---|---|
 | revenue R (ammonia at 0.530 EUR/kg) | 206.09 | 206.09 |
-| raw materials C_RM (H₂ at 8.0, N₂ at 0.0175 EUR/kg) | 566.43 | 566.43 |
-| **R − C_RM** | **−360.33** | **−360.34** |
+| raw materials C_RM (H₂ at 2.0, N₂ at 0.0175 EUR/kg) | 145.87 | 145.87 |
+| **R − C_RM** | **60.23** | **60.22** |
 | electricity | 11.35 | 5.44 |
 | heating the converter feed | 26.40 | 23.75 |
 | ammonia refrigeration | 9.41 | 14.15 |
 | cooling water and LP steam | 0.95 | 1.21 |
 | HP steam raised (credit) | −15.69 | −11.22 |
 | C_UT | 32.42 | 33.32 |
-| **R − C_RM − C_UT** | **−392.75** | **−393.65** |
+| **R − C_RM − C_UT** | **27.82** | **26.91** |
 
 R − C_RM does not move: the products and the raw materials are the same
 molecules. What moves is the energy, and at the cited prices the
 compression saved is paid back by refrigeration and lost steam: the
 unintegrated margin is 0.9 M EUR/yr **lower** at 50 bar (both margins are
-negative: see the 150 bar case). Both margins are
+positive with hydrogen at the 2.0 EUR/kg cost of conventional hydrogen, and
+neither plant pays: see the 150 bar case). Both margins are
 upper bounds for the same reason (the `StorageFlash`'s −35 °C duty, which
 no catalogue utility serves).
 
@@ -123,8 +124,8 @@ not this one.
 The fixed capital, sized on assumed U values and costed by Turton, is
 35.9 M EUR against 42.1 M EUR at 150 bar (a 55 bar g design pressure, one
 compressor fewer, carbon steel wherever the 700 K rule allows; the run's
-equipment table itemises it); the NPV is −3 319 M EUR
-against −3 325 M EUR. Class 4 is −30 % / +50 %: those two capitals are inside
+equipment table itemises it); the NPV is −195.8 M EUR
+against −201.5 M EUR. Class 4 is −30 % / +50 %: those two capitals are inside
 each other's band, so at this stage they **cannot** decide between the two
 pressures — the point the *Front-End Loading* EduTool draws.
 
@@ -132,23 +133,25 @@ pressures — the point the *Front-End Loading* EduTool draws.
 with the same `sensitivity {}` block as the 150 bar case (DEV.md 4c C68;
 the FCI's ends are the declared accuracy band, the three prices' ends
 are cited, as in the 150 bar case — ammonia 0.380 / 0.692 (monthly EU import
-unit values of 2025), hydrogen 7.0 / 10.0 (ACER's range), nitrogen 0.0159 /
+unit values of 2025), hydrogen 1.7 / 3.9 (the range of the cost of hydrogen
+from natural gas without carbon capture that the ACER report quotes, around
+the 2.0 base), nitrogen 0.0159 /
 0.0175 EUR/kg; the three utility bills ±20 %, discount
 rate 8 % / 12 % and stream factor 0.85 / 0.95 are round figures). Its tornado
-(`reports/economics/sensitivity.csv`), M EUR, base NPV −3 319.20, beside the
+(`reports/economics/sensitivity.csv`), M EUR, base NPV −195.75, beside the
 150 bar swings:
 
 | input (low / high end) | NPV at low | NPV at high | swing | swing at 150 bar |
 |---|---|---|---|---|
-| H₂ price (7.0 / 10.0 EUR/kg) | −2 798.64 | −4 360.31 | 1 561.67 | 1 561.66 |
-| discount rate (8 % / 12 %) | −3 722.57 | −2 982.45 | 740.12 | 740.10 |
-| NH₃ price (0.380 / 0.692 EUR/kg) | −3 666.03 | −2 944.62 | 721.41 | 721.42 |
-| stream factor (0.85 / 0.95) | −3 141.74 | −3 496.66 | 354.92 | 354.18 |
-| hot-oil bill, `dowthermA` (×0.8 / ×1.2) | −3 283.63 | −3 354.77 | 71.13 | 79.09 (molten salt) |
-| **FCI, the accuracy band** (25.14 / 53.88 M EUR) | −3 298.06 | −3 354.43 | 56.37 | 66.00 |
-| HP-steam credit (×0.8 / ×1.2) | −3 336.00 | −3 302.40 | 33.61 | 47.01 |
-| electricity bill (×0.8 / ×1.2) | −3 311.05 | −3 327.35 | 16.29 | 34.01 |
-| N₂ price (0.0159 / 0.0175 EUR/kg) | −3 315.44 | −3 319.30 | 3.86 | 3.86 |
+| H₂ price (1.7 / 3.9 EUR/kg) | −39.59 | −1 184.81 | 1 145.22 | 1 145.22 |
+| NH₃ price (0.380 / 0.692 EUR/kg) | −542.58 | **+178.82** | 721.41 | 721.42 |
+| hot-oil bill, `dowthermA` (×0.8 / ×1.2) | −160.19 | −231.32 | 71.13 | 79.09 (molten salt) |
+| **FCI, the accuracy band** (25.13 / 53.85 M EUR) | −174.63 | −230.96 | 56.34 | 65.96 |
+| HP-steam credit (×0.8 / ×1.2) | −212.56 | −178.95 | 33.61 | 47.01 |
+| discount rate (8 % / 12 %) | −211.00 | −182.86 | 28.14 | 28.11 |
+| electricity bill (×0.8 / ×1.2) | −187.61 | −203.90 | 16.29 | 34.01 |
+| stream factor (0.85 / 0.95) | −190.42 | −201.09 | 10.68 | 9.92 |
+| N₂ price (0.0159 / 0.0175 EUR/kg) | −191.99 | −195.85 | 3.86 | 3.86 |
 
 The two alternatives differ in NPV by **5.7 M EUR** — less than every bar
 of either tornado but the nitrogen price's (3.86 M EUR) — and the inputs that
@@ -157,12 +160,21 @@ same amount to within 0.02 M EUR, because the same molecules are bought and
 sold. So nothing a price does can rank the two pressures; what differs is
 only what each loop buys: half the electricity swing (less compression), a
 smaller steam credit (−11.22 against −15.69 M EUR/yr in the margin table
-above), and a capital band whose own swing (56.4 M EUR) is ten times the
-difference. As at 150 bar, no single input flips the NPV's sign (hydrogen at
-7.0 EUR/kg leaves −2 799 M EUR, no IRR), and the discount-rate and
-stream-factor bars point the "wrong" way because the plant loses money on
-every hour it runs. The NPV includes the engine's assumed tax credit on
-losses (869.0 M EUR here). A sensitivity, not an uncertainty analysis: no probability is attached to
+above), and a capital band whose own swing (56.3 M EUR) is ten times the
+difference. As at 150 bar, one input flips the NPV's sign, the ammonia price
+(+179 M EUR at 0.692 EUR/kg, IRR 45.3 %); the low end of the hydrogen range
+does not (−40 M EUR at 1.7 EUR/kg), and the discount-rate and
+stream-factor bars point the "wrong" way because the cost of manufacture
+exceeds the sales on every hour the plant runs.
+
+**The break-even** (`breakEven { price ( ProductNH3 H2Feed ); }`): the NPV
+reaches zero with ammonia at 0.615 EUR/kg (0.617 at 150 bar) or with
+hydrogen at 1.624 EUR/kg (1.613 at 150 bar), every other price held. Against
+ACER's cost of renewable hydrogen, around 8 EUR/kg, a renewable feed would
+need about 6.4 EUR of support per kg of hydrogen at either pressure.
+
+The NPV includes the engine's assumed tax credit on
+losses (42.7 M EUR here). A sensitivity, not an uncertainty analysis: no probability is attached to
 any end.
 
 ## What this case does NOT claim
