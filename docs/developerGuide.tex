@@ -2285,6 +2285,28 @@ typecheck), exiting 0 on FAIL~0; the sweep's gate observations are not
 collected, so the manifest step uses \code{--only} and the verdict says so.
 \code{--no-full} restores the old stop at exit~3.
 
+\paragraph{The suite's output cache carries a stamp, and \code{bin/integrate} hands its own scope pass to the gates.}
+\code{bin/runTests} saves each clean case run's text in \code{build/suiteOutputs/}
+and writes a \code{STAMP} beside it: the tree hash (\code{HEAD\^{}\{tree\}}), a digest of the
+working-tree state (tracked diff, \code{git status --porcelain}, the content of
+untracked files that are not ignored), a digest of \code{data/local/}, the hash of
+every engine binary and of \code{libchoupo.so}, the engine's own environment
+variables, and the walk's command line.  The cache has ONE reader,
+\code{bin/curate/suite\_cache.py}; \code{check\_suite\_cache\_one\_home} fails when another
+file reads the variable.  A gate reads the cache only when the stamp describes the tree it
+runs on (in a pool slot, the real tree, \code{CHOUPO\_REAL\_ROOT}); otherwise the mismatch is
+printed, a scoped gate fails hard (``out of scope'' is never what a stale cache looks like) and an
+unscoped gate discards the cache and runs live, so a stale cache can only cost time.
+A run's own gates check the binaries and flags only (freshness there is by construction);
+the hand-over check is the full one.  \code{bin/integrate} moves the
+directory of its OWN \code{--scope} pass out of \code{build/} (only when that pass ran in this
+invocation and the tree is clean) and hands it to the gates, unscoped, so a case the pass did not
+run is run live and every gate still judges its whole subject;
+\code{CHOUPO\_SUITE\_HITLOG=<file>} records each lookup as a hit or a miss.
+\code{check\_property\_sources\_pinned} keeps its set (the \code{--fast} set) and runs a miss live,
+printing the split on a \code{[scope]} line; \code{check\_golden\_bands}, whose claim counts
+what the cache carried, ignores the hand-over.
+
 
 % Source: bin/runTests:507-518 (the flag and its contract), :833-842 (the
 % not-recordable markers; a case with no golden is skipped), :845-849 and

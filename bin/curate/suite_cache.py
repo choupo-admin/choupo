@@ -33,8 +33,129 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-#  The cache directory, or None when this gate was invoked standalone.
-DIR = os.environ.get("CHOUPO_SUITE_OUTPUTS") or None
+#  THE STAMP (2026-12-05, C607 S2).  A cache is read only when its STAMP
+#  proves it describes THIS tree, THESE binaries and THESE flags.  The stamp
+#  is written by `bin/runTests` when it creates the directory (CLI below) and
+#  holds: HEAD^{tree}; a digest of the working-tree state (tracked diff, the
+#  porcelain list, the content of untracked non-ignored files); a digest of
+#  data/local/ (gitignored, read by the engine by precedence); the sha256 of
+#  every engine binary and libchoupo.so; the engine-relevant CHOUPO_*
+#  variables; and the walk's command line (information).
+#  Two levels, chosen by who hands the cache over:
+#    full      (default; what `bin/integrate` hands over) every field above.
+#    binaries  (`bin/runTests` handing its OWN pass to its own gates, set in
+#              CHOUPO_SUITE_STAMP_LEVEL): binaries and flags only, because the
+#              gates of one invocation may legitimately touch the tree
+#              (sabotages restored) and freshness there is by construction.
+#  A MISMATCH IS PRINTED (stderr).  Scoped, it is a hard failure (exit 1):
+#  "out of scope" must never be what a stale cache looks like.  Unscoped it
+#  discards the cache, so the gate runs live exactly as it does standalone --
+#  a stale cache can only cost time.  In a gate-pool slot the gate's ROOT is
+#  the private copy; the pool exports CHOUPO_REAL_ROOT and the stamp is
+#  checked against that.
+import hashlib
+import subprocess
+import sys
+
+REAL_ROOT = Path(os.environ.get("CHOUPO_REAL_ROOT") or ROOT)
+ENGINE_FILES = ("choupoSolve", "choupoBatch", "choupoSemiContinuous",
+                "choupoCtrl", "choupoProps", "libchoupo.so")
+#  The environment variables the ENGINE reads (grep getenv src/), apart from
+#  CHOUPO_HOME (the tree) and CHOUPO_THREADS (not a result).  A tool's own
+#  bookkeeping variables are not flags of the run.
+ENGINE_FLAGS = ("CHOUPO_COLUMN_STABILITY", "CHOUPO_ODE_STATS", "CHOUPO_RECORD_LEDGER",
+                "CHOUPO_PINS", "CHOUPO_PARALLEL_MIN_MS", "CHOUPO_LAW_TRACE",
+                "CHOUPO_FIT_REPLAY", "CHOUPO_COLUMN_LNQ_AUDIT",
+                "CHOUPO_COLUMN_JACOBIAN_SABOTAGE")
+
+
+def _sha_file(p):
+    h = hashlib.sha256()
+    try:
+        with open(p, "rb") as f:
+            for blk in iter(lambda: f.read(1 << 20), b""):
+                h.update(blk)
+    except OSError:
+        return "absent"
+    return h.hexdigest()
+
+
+def _git_out(root, *args):
+    r = subprocess.run(["git", "-C", str(root)] + list(args),
+                       capture_output=True)
+    return r.stdout if r.returncode == 0 else b"?"
+
+
+def _env_flags():
+    items = sorted("%s=%s" % (k, os.environ[k]) for k in ENGINE_FLAGS
+                   if k in os.environ)
+    return hashlib.sha256("\n".join(items).encode()).hexdigest()
+
+
+def compute_stamp(root, level="full"):
+    root = Path(root)
+    st = {"bin": hashlib.sha256("".join(
+              n + _sha_file(root / n) for n in ENGINE_FILES).encode()).hexdigest(),
+          "flags": _env_flags()}
+    if level == "full":
+        st["tree"] = _git_out(root, "rev-parse", "HEAD^{tree}").decode().strip()
+        h = hashlib.sha256()
+        h.update(_git_out(root, "diff", "HEAD"))
+        h.update(_git_out(root, "status", "--porcelain", "--untracked-files=all"))
+        for rel in _git_out(root, "ls-files", "-o", "--exclude-standard",
+                            "-z").split(b"\0"):
+            if rel:
+                h.update(rel + b"\0" + _sha_file(root / rel.decode()).encode())
+        st["worktree"] = h.hexdigest()
+        h = hashlib.sha256()
+        loc = root / "data" / "local"
+        for f in (sorted(loc.rglob("*")) if loc.is_dir() else []):
+            if f.is_file():
+                h.update(f.relative_to(loc).as_posix().encode()
+                         + _sha_file(f).encode())
+        st["local"] = h.hexdigest()
+    return st
+
+
+def write_stamp(directory, cmdline=""):
+    st = compute_stamp(REAL_ROOT, "full")
+    st["cmdline"] = cmdline
+    (Path(directory) / "STAMP").write_text(
+        "".join("%s %s\n" % (k, v) for k, v in st.items()))
+
+
+def stamp_problems(directory, level=None):
+    """The reasons `directory` does not describe this tree ([] = it does)."""
+    level = level or os.environ.get("CHOUPO_SUITE_STAMP_LEVEL") or "full"
+    try:
+        have = dict(ln.split(" ", 1) for ln in
+                    (Path(directory) / "STAMP").read_text().splitlines()
+                    if " " in ln)
+    except OSError:
+        return ["no STAMP file: an unstamped cache is not trusted"]
+    want = compute_stamp(REAL_ROOT, level)
+    return ["%s differs (cache %s, tree %s)" % (k, have.get(k, "-")[:12], v[:12])
+            for k, v in want.items() if have.get(k) != v]
+
+
+#  The cache directory as HANDED (RAW_DIR), and as TRUSTED (DIR; None when the
+#  gate runs standalone or the stamp does not describe this tree).
+RAW_DIR = os.environ.get("CHOUPO_SUITE_OUTPUTS") or None
+DIR = RAW_DIR
+if RAW_DIR is not None:
+    _problems = stamp_problems(RAW_DIR)
+    if _problems:
+        _scoped_asked = os.environ.get("CHOUPO_SUITE_SCOPE") == "1"
+        print("[suite_cache] STAMP MISMATCH -- the handed cache %s is NOT this "
+              "tree's: %s.  %s" % (
+                  RAW_DIR, "; ".join(_problems),
+                  "SCOPED: a stale cache is a hard failure, not 'out of scope'."
+                  if _scoped_asked else
+                  "Cache discarded: this gate runs its cases LIVE."),
+              file=sys.stderr)
+        if _scoped_asked:
+            sys.exit(1)
+        DIR = None
 
 #  True only when a cache was handed over AND the caller declared it to be the
 #  scope.  The full sweep never sets this: it runs the whole corpus, so a case
@@ -91,6 +212,27 @@ def no_subject(gate: str, what: str):
 
 
 
+def cached_text(rel: str):
+    """THE one lookup: the cached run text of the case at `rel` (a path
+    relative to the tree root, '/'-separated), or None.  Every reader of the
+    cache goes through here (check_suite_cache_one_home keeps it so)."""
+    if DIR is None:
+        return None
+    try:
+        txt = (Path(DIR) / (rel.replace("/", "__") + ".out")).read_text(
+            errors="replace")
+    except OSError:
+        txt = None
+    #  CHOUPO_SUITE_HITLOG=<file>: one line per lookup, for the evidence that a
+    #  hand-over was READ (hits > 0), never only that outputs agree.
+    log = os.environ.get("CHOUPO_SUITE_HITLOG")
+    if log:
+        with open(log, "a") as f:
+            f.write("%s %s %s\n" % ("hit" if txt is not None else "miss",
+                                    Path(sys.argv[0]).name, rel))
+    return txt
+
+
 def stdout_of(case: Path):
     """The cached stdout of `case`, or None when the cache does not hold it.
 
@@ -102,11 +244,7 @@ def stdout_of(case: Path):
     """
     if DIR is None:
         return None
-    rel = case.resolve().relative_to(ROOT).as_posix().replace("/", "__")
-    try:
-        return (Path(DIR) / (rel + ".out")).read_text(errors="replace")
-    except OSError:
-        return None
+    return cached_text(Path(case).resolve().relative_to(ROOT).as_posix())
 
 
 def scope_sentence(considered: int, skipped: int) -> str:
@@ -119,3 +257,11 @@ def scope_sentence(considered: int, skipped: int) -> str:
             "NOT RUN by this invocation and so were not judged -- this claim "
             "covers that pass alone, never the corpus."
             % (considered, considered + skipped, skipped))
+
+
+if __name__ == "__main__":
+    #  python3 bin/curate/suite_cache.py stamp <dir> [walk command line ...]
+    if len(sys.argv) >= 3 and sys.argv[1] == "stamp":
+        write_stamp(sys.argv[2], " ".join(sys.argv[3:]))
+    else:
+        sys.exit("usage: suite_cache.py stamp <dir> [command line]")

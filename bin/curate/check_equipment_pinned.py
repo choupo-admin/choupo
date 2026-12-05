@@ -54,7 +54,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 
 def is_sweep(case: Path) -> bool:
@@ -78,12 +79,9 @@ def sizing_cases():
 
 def stdout_of(case: Path):
     rel = case.relative_to(ROOT).as_posix()
-    if _CACHE:
-        f = Path(_CACHE) / (rel.replace("/", "__") + ".out")
-        try:
-            return f.read_text(errors="replace")
-        except OSError:
-            pass
+    t = suite_cache.cached_text(rel)
+    if t is not None:
+        return t
     proc = subprocess.run([str(ROOT / "choupoSolve"), str(case)],
                           capture_output=True, text=True)
     return proc.stdout if proc.returncode == 0 else None

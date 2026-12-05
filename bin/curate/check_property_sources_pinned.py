@@ -89,13 +89,20 @@ def live(case: Path):
 
 
 def main() -> int:
-    if DIR is None:
+    #  A HANDED-OVER cache (bin/integrate's own scope pass, CHOUPO_SUITE_HANDOVER)
+    #  is a SHORTCUT, not a change of subject: the gate keeps judging the set it
+    #  judges without one -- the --fast set -- reading a case from the cache when
+    #  the cache holds it and running it LIVE when not.  A miss is never a skip
+    #  here (C607 review F2).
+    handover = bool(os.environ.get("CHOUPO_SUITE_HANDOVER")) and not SCOPED
+    from_cache = from_live = 0
+    if DIR is None or handover:
         cases = []
         for line in (ROOT / "tutorials" / "FASTSET").read_text().splitlines():
             line = line.split("#")[0].strip()
             if line:
                 cases.append(ROOT / line.split()[0])
-        where = "the --fast set, run live (no suite cache)"
+        where = "the --fast set"
     else:
         cases = sorted(p.parent for p in (ROOT / "tutorials").rglob("expected") if p.is_file())
         where = "the suite's cached outputs"
@@ -105,8 +112,13 @@ def main() -> int:
         exp = case / "expected"
         if not exp.is_file():
             continue
-        text = stdout_of(case) if DIR is not None else live(case)
-        if text is None:
+        text = stdout_of(case) if DIR is not None else None
+        if text is not None:
+            from_cache += 1
+        elif DIR is None or handover:
+            text = live(case)
+            from_live += 1
+        else:
             skipped += 1
             continue
         pub = published(text)
@@ -139,6 +151,12 @@ def main() -> int:
     print(f"{NAME}: OK -- {judged} case(s) publishing liquid-property sources, every "
           f"(unit, property) pinned by a `source` row ({where})."
           + scope_sentence(judged, skipped))
+    #  The SCOPE of this verdict, on its own line so the claim above stays the
+    #  same whether a cache was handed over or not (C607 review F2, F9).
+    if DIR is not None or handover:
+        print(f"[scope] {from_cache} case(s) read from the handed cache, "
+              f"{from_live} run live, {skipped} skipped (scoped) of "
+              f"{judged + skipped} considered.")
     return 0
 
 

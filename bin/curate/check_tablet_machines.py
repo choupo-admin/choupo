@@ -178,7 +178,8 @@ import case_records  # noqa: E402  (C420: the probe copy has one home)
 
 ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "choupoSolve"
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 CASES = [ROOT / "tutorials" / "batch" / "plant" / n
          for n in ("apalutamide01_tablets", "donepezil01_tablets",
@@ -299,12 +300,9 @@ def val(d, key):
 # ------------------------------------------------------------ running ---
 def run_case(case):
     rel_ = case.relative_to(ROOT).as_posix()
-    if _CACHE:
-        f = Path(_CACHE) / (rel_.replace("/", "__") + ".out")
-        try:
-            return f.read_text(errors="replace"), ""
-        except OSError:
-            pass
+    t = suite_cache.cached_text(rel_)
+    if t is not None:
+        return t, ""
     p = subprocess.run([str(BIN), str(case)], capture_output=True, text=True,
                        env=ENV, cwd=str(case))
     return p.stdout, p.stderr

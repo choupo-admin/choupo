@@ -226,6 +226,7 @@
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+RUNTESTS_ARGS="$*"   # the walk's command line, for the cache STAMP (C607 S2)
 
 # --- THE SUITE TESTS ITS OWN TREE (2026-10-31) ------------------------------
 #  A worktree's suite read the PRIMARY checkout's engine and data: the shell
@@ -2093,6 +2094,12 @@ SUITE_OUT_DIR=""
 if { [ "$#" -eq 0 ] || [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; } && [ -z "$RECORD" ]; then
     SUITE_OUT_DIR="$ROOT/build/suiteOutputs"
     rm -rf "$SUITE_OUT_DIR"; mkdir -p "$SUITE_OUT_DIR"
+    #  THE STAMP (C607 S2): what makes this directory readable by a later hand-over.
+    #  Written HERE, from the tree and binaries the run starts on, and the walk's
+    #  own command line; python3 -I because the module is the one home.
+    python3 -I "$ROOT/bin/curate/suite_cache.py" stamp "$SUITE_OUT_DIR" \
+        "bin/runTests ${RUNTESTS_ARGS:-$*} (cases run with CHOUPO_PINS=refuse, stdout+stderr merged)" \
+        || echo "[suite_cache] could not write the STAMP: no later hand-over will trust this cache" >&2
 fi
 
 # --- auto-generate an expected from a run (steady cases only) -------------
@@ -6535,6 +6542,19 @@ PYEOF
     fi
     rm -f /tmp/setvalue.$$
 
+    # suite-cache one-home gate (C607 S2).  The suite's output cache has ONE
+    # reader (bin/curate/suite_cache.py) and a STAMP it checks; a stale or
+    # unstamped cache is printed and refused.
+    if gate_exec "$ROOT/bin/curate/check_suite_cache_one_home.py" > /tmp/cacheone.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "suite-cache-one-home-gate" "$(head -1 /tmp/cacheone.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_suite_cache_one_home.py)\n" "suite-cache-one-home-gate"
+        cat /tmp/cacheone.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cacheone.$$
+
     # Billet-Schultes packing gate (2026-11-25, C513).  The law is ~30 equations and
     # six per-packing constants typed from a scan; an exponent off by a digit or a
     # constant in the wrong column of Table 2 crashes nothing, trips no balance, and
@@ -9985,7 +10005,7 @@ if [ "$#" -eq 0 ]; then
     #  re-run the corpus for its sweep.  They now read the single-pass cache
     #  written by the loop above; anything the cache lacks they run live.
     #  Their witness and sabotage arms are untouched -- always live.
-    [ -n "$SUITE_OUT_DIR" ] && export CHOUPO_SUITE_OUTPUTS="$SUITE_OUT_DIR"
+    [ -n "$SUITE_OUT_DIR" ] && export CHOUPO_SUITE_STAMP_LEVEL=binaries && export CHOUPO_SUITE_OUTPUTS="$SUITE_OUT_DIR"
     gate_prefetch POST
     # property-sources-pinned gate (2026-11-12, DEV.md 4c C378 slice 0).  Every (unit, property) a case publishes in `propertySources` -- where its liquid density, viscosity, surface tension or diffusivity came from -- is pinned by a `source` row of its golden (published => pinned).
     if gate_exec "$ROOT/bin/curate/check_property_sources_pinned.py" > /tmp/srcpin.$$ 2>&1; then
@@ -10877,7 +10897,7 @@ fi
 #  One home for both rules: bin/curate/suite_cache.py.  `--scope` hands over
 #  its own case pass the same way (see its header above).
 if [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; then
-    [ -n "$SUITE_OUT_DIR" ] && export CHOUPO_SUITE_OUTPUTS="$SUITE_OUT_DIR" \
+    [ -n "$SUITE_OUT_DIR" ] && export CHOUPO_SUITE_STAMP_LEVEL=binaries && export CHOUPO_SUITE_OUTPUTS="$SUITE_OUT_DIR" \
                             && export CHOUPO_SUITE_SCOPE=1
     #  WHO DECLARED THE SCOPE (suite_cache.SCOPE_KIND): under --scope a gate
     #  whose subject the named cases do not reach answers NO SUBJECT (exit 3),

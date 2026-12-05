@@ -59,18 +59,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import golden_bands as gb  # noqa: E402
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 ROOT = gb.ROOT
 NAME = "check_golden_bands"
 
 
 def cache_block(golden):
-    d = os.environ.get("CHOUPO_SUITE_OUTPUTS")
-    if not d or golden.name != "expected":
+    #  The claim below counts the rows held on form alone, which depends on
+    #  whether a cached output carried the term: under bin/integrate's
+    #  hand-over the gate reads none, so its claim is the same as ever.
+    if golden.name != "expected" or os.environ.get("CHOUPO_SUITE_HANDOVER"):
         return None
-    key = str(golden.parent.relative_to(ROOT)).replace("/", "__") + ".out"
-    f = Path(d) / key
-    return f.read_text(errors="replace") if f.is_file() else None
+    return suite_cache.cached_text(golden.parent.relative_to(ROOT).as_posix())
 
 
 def check_text(text, label, block=None):
