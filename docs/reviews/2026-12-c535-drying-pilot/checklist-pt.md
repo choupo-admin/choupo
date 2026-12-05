@@ -1,7 +1,7 @@
 # Piloto da Secagem: lista para o professor
 
-O piloto ainda NÃO está no site publicado: está no ramo `claude/choupo-simulator-new-session-s494v2` até dizeres que sim.
-Abre-o no portátil com `bin/runGui` nesse ramo; o endereço base é então http://127.0.0.1:5173/ e cada caminho abaixo vem a seguir a ele.
+O site só publica o que entra no `main`. Enquanto o ramo `claude/choupo-simulator-new-session-s494v2` não for integrado, abre o piloto no portátil com `bin/runGui` nesse ramo; o endereço base é então http://127.0.0.1:5173/ e cada caminho abaixo vem a seguir a ele.
+Depois de integrado, está no site em https://www.choupo.org/app/.
 (escreve um X na caixa se estiver bem; uma linha se não estiver)
 
 - [ ] 1. `?workspace=methods`: o cartão da Secagem abre o primeiro capítulo, e a porta "Começar do princípio" abre o mesmo. Manténs a porta?

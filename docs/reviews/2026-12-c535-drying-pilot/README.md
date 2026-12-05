@@ -6,12 +6,13 @@ Curve, Choose, Diagnose.  The owner judges it in the browser first; students
 come only after the owner's yes.  Portuguese copies for printing:
 `checklist-pt.md` (owner) and `student-sheet-pt.md` (students).
 
-The pilot is NOT on the published site yet: it lives on the branch
-`claude/choupo-simulator-new-session-s494v2` until the owner's yes, and the
-site publishes only what is integrated into `main`.  Open it on the laptop
-with `bin/runGui` on that branch; the base URL is then `http://127.0.0.1:5173/`
-and every path below is written after it (`/app/` on the site becomes `/`
-locally).  Tick a box when the item holds; write a line when it does not.
+The site publishes only what is integrated into `main`.  Until the branch
+`claude/choupo-simulator-new-session-s494v2` is integrated, open the pilot on
+the laptop with `bin/runGui` on that branch: the base URL is then
+`http://127.0.0.1:5173/` and every path below is written after it (`/app/` on
+the site becomes `/` locally).  Once integrated, the published site serves it
+at `https://www.choupo.org/app/`.  Tick a box when the item holds; write a
+line when it does not.
 
 ## The five chapters
 
