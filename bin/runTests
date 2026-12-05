@@ -5063,6 +5063,18 @@ PYEOF
     fi
     rm -f /tmp/scanroots.$$
 
+    # reach gate (C609): bin/integrate's reach() held on synthetic diffs of the
+    # tree (pins and recounted invariants), so an under-reach is caught here.
+    if gate_exec "$ROOT/bin/curate/check_reach.py" > /tmp/reachgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "reach-gate" "$(head -1 /tmp/reachgate.$$ | cut -c1-200)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_reach.py)\n" "reach-gate"
+        cat /tmp/reachgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/reachgate.$$
+
     # column-parts gate (C589 S2): the internal streams a column publishes
     # for its top close in mass (overhead = condensate = reflux + draw).
     if gate_exec "$ROOT/bin/curate/check_column_parts.py" > /tmp/colparts.$$ 2>&1; then
