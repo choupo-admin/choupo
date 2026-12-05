@@ -346,7 +346,7 @@ function CardCeilings({ runs, live, flow, onFlow, sweep }: {
           </Table.Tbody>
         </Table>
       </Box>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -438,7 +438,7 @@ function CardHumid({ spec, onSpec, sweep }: {
         not a prediction, and the record is a fit: below the lowest water activity it was fitted over
         it is extrapolating.
       </Text>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
