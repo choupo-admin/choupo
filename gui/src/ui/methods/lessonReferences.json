@@ -1240,6 +1240,16 @@
             "evidence": "api.crossref.org/works/10.1007/978-3-540-77877-6_107: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit); chapter text not read",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "ASHRAE (2017). 2017 ASHRAE Handbook: Fundamentals, chapter 14, Climatic Design Information. ASHRAE, Atlanta.",
+          "url": "https://handbook.ashrae.org/Handbooks/F17/IP/f17_ch14/f17_ch14_ip.aspx",
+          "note": "The chapter that tabulates annual design values by exceedance percentage; its percentages differ between editions, so the page quotes 0.4 % only as an example and does the hours arithmetic itself.",
+          "verified": {
+            "method": "web",
+            "evidence": "the chapter's existence, title and its design values at cumulative-frequency percentages (0.4 % among them) read in a web search result 2026-12-05; the chapter page itself returned HTTP 503 and was NOT read, so which exact percentages the 2017 edition prints (0.4/1/2 %) is not verified and is not claimed on the page",
+            "date": "2026-12-05"
+          }
         }
       ]
     },

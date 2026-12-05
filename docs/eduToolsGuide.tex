@@ -4531,7 +4531,19 @@ the dynamic reactor chapter whose controller contract the runs use.
 The saturated-air enthalpy curve above, the operating line below, and the
 gap between them shaded --- that gap is the driving force the packing has
 to buy.  A chip holds the four-point Chebyshev hand method against the
-engine's converged integral.
+engine's converged integral.  A sixth card, \emph{the hot day}, answers what a
+heat wave does to a tower sized for a design wet bulb read from a climate
+record as a percentile (a value exceeded only a small fraction of the hours of
+a year; the ASHRAE climatic design tables are the cited source, whose
+percentages differ between editions, and the page quotes only the hours
+arithmetic).  A table of \emph{recorded} engine runs holds the tower fixed
+(rating mode) and raises the incoming air at constant relative humidity: the
+cold water follows the wet bulb up by less than a kelvin per kelvin, the
+approach narrows, and the duty the same tower takes falls.  It is a record
+(\code{bin/curate/c570\_merkel\_hotday\_table.py}), not a live run, and the
+live knobs above reproduce any row.  The consequence for the plant, warmer
+cooling water at every condenser, is argued from it and pointed at the cold
+card of \code{tool=utilities-heat-quality}.
 \declaredanchor{ch:coolingTower}
 
 \subsection*{Batch still, Rayleigh \quad(\code{tool=rayleigh})}

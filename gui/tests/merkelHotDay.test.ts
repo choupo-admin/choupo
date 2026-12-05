@@ -1,0 +1,72 @@
+/*---------------------------------------------------------------------------*\
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Copyright (C) 2026 Vítor Geraldes
+\*---------------------------------------------------------------------------*/
+
+/*  Step 6 of the merkel lesson ("the hot day") is held to its RECORD: the
+ *  sweep in merkelHotDayRecorded.json, written by
+ *  bin/curate/c570_merkel_hotday_table.py from engine runs.  The prose
+ *  claims (cold water follows the wet bulb, by less than 1 K per K; the
+ *  approach narrows; the duty falls) are asserted on those recorded numbers. */
+
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import recorded from "../src/ui/methods/merkelHotDayRecorded.json";
+import { MERKEL_STEPS } from "../src/ui/methods/merkelLesson.js";
+
+type Row = { dryBulb_C: number; Twb_C?: number; coldWater_C?: number;
+  approach_K?: number; Q_kW?: number; refused?: boolean; why?: string };
+const rows = recorded.rows as Row[];
+const ok = rows.filter((r) => !r.refused);
+
+describe("merkel hot-day record", () => {
+  it("names the engine commit and the case, and keeps refusals visible", () => {
+    expect(recorded.engineCommit).toMatch(/^[0-9a-f]{7,40}$/);
+    expect(recorded.case).toBe("tutorials/steady/heat/coolingTower01_merkel");
+    for (const r of rows.filter((x) => x.refused)) expect(r.why!.length).toBeGreaterThan(0);
+    expect(ok.length).toBeGreaterThan(5);
+  });
+
+  it("spans a wet bulb from below 15 C to above 28 C", () => {
+    expect(Math.min(...ok.map((r) => r.Twb_C!))).toBeLessThan(15);
+    expect(Math.max(...ok.map((r) => r.Twb_C!))).toBeGreaterThan(28);
+  });
+
+  it("cold water rises with the wet bulb, by less than 1 K per K, above it", () => {
+    for (let i = 1; i < ok.length; i++) {
+      const a = ok[i - 1]!, b = ok[i]!;
+      expect(b.Twb_C!).toBeGreaterThan(a.Twb_C!);
+      expect(b.coldWater_C!).toBeGreaterThan(a.coldWater_C!);
+      expect(b.coldWater_C! - a.coldWater_C!).toBeLessThan(b.Twb_C! - a.Twb_C!);
+    }
+    for (const r of ok) {
+      expect(r.approach_K!).toBeGreaterThan(0);
+      expect(r.coldWater_C! - r.Twb_C!).toBeCloseTo(r.approach_K!, 6);
+    }
+  });
+
+  it("the approach narrows and the duty the fixed tower takes falls", () => {
+    for (let i = 1; i < ok.length; i++) {
+      expect(ok[i]!.approach_K!).toBeLessThan(ok[i - 1]!.approach_K!);
+      expect(ok[i]!.Q_kW!).toBeLessThan(ok[i - 1]!.Q_kW!);
+    }
+  });
+});
+
+describe("merkel lesson step 6", () => {
+  const s6 = MERKEL_STEPS.find((s) => s.n === 6)!;
+  it("cites no number of the record in prose (the table owns them)", () => {
+    const text = s6.body + (s6.note ?? "");
+    for (const r of ok) expect(text).not.toContain(r.Q_kW!.toFixed(2));
+  });
+  it("points at the utilities tool and at the live knobs", () => {
+    expect(s6.note).toContain("utilities-heat-quality");
+    expect(s6.note).toContain("air in T");
+    expect(s6.note).toContain("air moisture");
+  });
+  it("the tool renders it after step 5, with the table", () => {
+    const SRC = readFileSync("src/ui/methods/MerkelTool.tsx", "utf8");
+    expect(SRC.indexOf("{lessonStep(6)}")).toBeGreaterThan(SRC.indexOf("{lessonStep(5)}"));
+    expect(SRC).toContain("<HotDayTable />");
+  });
+});

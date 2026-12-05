@@ -97,6 +97,7 @@ import { useStore } from "../../state/store.js";
 import { MERKEL_LIMITS, MERKEL_QUIZ, MERKEL_STEPS } from "./merkelLesson.js";
 import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
+import hotDay from "./merkelHotDayRecorded.json";
 
 // ---- Detection: which units feed the tool -----------------------------------
 
@@ -420,7 +421,7 @@ export function MerkelTool(): JSX.Element {
       <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
         <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
           {lessonHead}
-          {[1, 2, 3, 4, 5].map(lessonStep)}
+          {[1, 2, 3, 4, 5, 6].map(lessonStep)}
           <Box style={{ maxWidth: 280 }}>{controls}</Box>
           <Text size="sm" c="dimmed" maw={620}>
             No cooling-tower profile in this run.  The Merkel diagram activates
@@ -536,6 +537,9 @@ export function MerkelTool(): JSX.Element {
         {lessonStep(4)}
 
         {lessonStep(5)}
+
+        {lessonStep(6)}
+        <HotDayTable />
 
         <LessonQuiz title="Check your understanding" questions={MERKEL_QUIZ} lesson={MERKEL_STEPS} />
 
@@ -701,6 +705,57 @@ function MerkelDiagram({ active, busyOverlay }: {
             )}
           </svg>
         </Box>
+      </Box>
+    </Box>
+  );
+}
+
+// ---- The hot-day record (step 6) -------------------------------------------
+
+interface HotDayRow {
+  dryBulb_C: number; Twb_C?: number; coldWater_C?: number; approach_K?: number;
+  range_K?: number; Q_kW?: number; refused?: boolean; why?: string;
+}
+
+/** The recorded engine sweep behind step 6: the tower fixed, the weather
+ *  moved.  Every number is the engine's own, copied by
+ *  bin/curate/c570_merkel_hotday_table.py; a refused point is shown refused. */
+export function HotDayTable(): JSX.Element {
+  const rows = hotDay.rows as HotDayRow[];
+  const pct = Math.round(hotDay.airSweep.relativeHumidity * 100);
+  return (
+    <Box>
+      <Text size="xs" c="dimmed" mb={4}>
+        Recorded engine runs ({hotDay.case}, engine commit {hotDay.engineCommit}):
+        Merkel number {hotDay.fixed.merkelNumber}, hot water {hotDay.fixed.hotWater_C} °C,
+        water {hotDay.fixed.water_kmolh} kmol/h, air at {pct} % relative humidity.
+      </Text>
+      <Box style={{ overflowX: "auto" }}>
+        <table style={{ borderCollapse: "collapse", fontSize: 12, minWidth: 420 }}>
+          <thead>
+            <tr>
+              {["air dry bulb °C", "T_wb °C", "cold water °C", "approach K", "range K", "duty Q kW"].map((h) => (
+                <th key={h} style={{ textAlign: "right", padding: "2px 10px", fontWeight: 600 }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => r.refused ? (
+              <tr key={r.dryBulb_C}>
+                <td style={{ textAlign: "right", padding: "2px 10px" }}>{r.dryBulb_C}</td>
+                <td colSpan={5} style={{ padding: "2px 10px" }}>refused by the engine: {r.why}</td>
+              </tr>
+            ) : (
+              <tr key={r.dryBulb_C}>
+                {[r.dryBulb_C, r.Twb_C, r.coldWater_C, r.approach_K, r.range_K, r.Q_kW].map((v, i) => (
+                  <td key={i} style={{ textAlign: "right", padding: "2px 10px" }}>
+                    {v === undefined ? "—" : i === 0 ? v : v.toFixed(2)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Box>
     </Box>
   );

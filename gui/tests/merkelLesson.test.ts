@@ -67,9 +67,9 @@ function golden(key: string): number {
 }
 
 describe("the lesson is complete and numbered", () => {
-  it("has five steps, numbered without a gap", () => {
-    expect(MERKEL_STEPS).toHaveLength(5);
-    expect(MERKEL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("has six steps, numbered without a gap", () => {
+    expect(MERKEL_STEPS).toHaveLength(6);
+    expect(MERKEL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("gives every step a title and a body of real length", () => {
@@ -347,7 +347,7 @@ describe("the tool renders it as a scrolling lesson", () => {
       "the renderer is defined inside a branch").toBeLessThan(guard);
     const empty = SRC.slice(guard, SRC.indexOf("const nPoints = active"));
     expect(empty, "the empty state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5].map(lessonStep)");
+      .toContain("[1, 2, 3, 4, 5, 6].map(lessonStep)");
     expect(empty, "the empty state drops the limits").toContain("{lessonLimits}");
   });
 
