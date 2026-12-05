@@ -1237,7 +1237,10 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const observed = busy || view === null || k === null || k.R_constant === null
     ? null : observedPace(view.R, k.R_constant);
 
-  const blocks: LessonBlock[] = [
+  //  Until the commit the page is ONE block, the question with its prediction: nothing else is
+  //  announced before the student has guessed (and the chapter rule R4, at most two parts before
+  //  the first numbered step, holds: tests/chapterOrder.test.ts).
+  const allBlocks: LessonBlock[] = [
     { id: "tray", anchor: "question", title: "How does a wet tray dry?", pieces: [bench(
       <Text size="sm">
         A tray of wet sugar stands in warm air.  The water left in it is counted as X, kilograms of
@@ -1287,6 +1290,10 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
         : [bench(<Text size="sm" c="dimmed" data-decision-disabled="">
             This decision waits for its recorded run, which has not been recorded yet.</Text>)] },
   ];
+
+  const blocks: LessonBlock[] = ready ? allBlocks : [{
+    ...allBlocks[0]!, pieces: [...allBlocks[0]!.pieces, ...allBlocks[1]!.pieces, ...waits],
+  }];
 
   const doc: LessonDoc = {
     title: "The drying curve, and what decides the time",

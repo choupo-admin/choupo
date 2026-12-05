@@ -81,8 +81,9 @@ describe("the predict gate", () => {
     expect(h).not.toContain("The saturation curve is the ceiling");
     expect(h).not.toContain("data-quiz-question=");
   });
-  it("Curve: no engine mark, no check and no formula before the commit", () => {
+  it("Curve: no engine mark, no check and no formula before the commit, and only two parts (chapter rule R4)", () => {
     const h = drawCurve(null);
+    expect((h.match(/<h4/g) ?? []).length).toBe(2);   // the question block and the limits
     expect(h).toContain("Commit my prediction");
     expect(h).toContain("data-waits-for-prediction");
     expect(h).not.toContain("data-origin=");
@@ -111,6 +112,7 @@ describe("leads and questions give no answer", () => {
     expect(leadProblems({ title: "", question: "", steps: PSYCHRO_STEPS, quiz: PSYCHRO_QUIZ, limits: PSYCHRO_LIMITS }, chartLead)).toEqual([]);
     expect(leadProblems({ title: "", question: "", steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS }, curveLead)).toEqual([]);
     expect(drawChart(null)).toContain("Short of time?");
+    commitPrediction(DRYING_PREDICTIONS[0].id, 1);
     expect(drawCurve(null)).toContain("Short of time?");
   });
   it("the Chart question no longer says relative humidity falls; the Curve question no longer says it does not", () => {

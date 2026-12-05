@@ -310,7 +310,7 @@ describe("the tool renders it as a scrolling lesson", () => {
     const order = ['id: "read", anchor: "act"', 'id: "periods"', 'id: "sizing", anchor: "diagnose"',
       'id: "loading"', '{ kind: "step", n: 6 }', '{ kind: "step", n: 7 }', "<LastPercentCard",
       "<TrayDayCard", '{ kind: "step", n: 8 }', "<SprayChamberCard"];
-    const blk = SRC.slice(SRC.indexOf("const blocks"));
+    const blk = SRC.slice(SRC.indexOf("const allBlocks"));
     for (let n = 1; n < order.length; ++n)
       expect(blk.indexOf(order[n - 1]!), `${order[n - 1]} before ${order[n]}`)
         .toBeLessThan(blk.indexOf(order[n]!));
