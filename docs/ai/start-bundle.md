@@ -31,7 +31,10 @@ references under `reference/<name>.md`.  If you cannot fetch a page, say so
 and ask the student to paste that exact address into the conversation (some
 assistants open only addresses the user wrote) or the file itself; do not work
 from memory of Choupo.  If you came from `start-bundle.md`, this page, `brief.md`
-and `capabilities.md` are already in it: read on there.
+and `capabilities.md` are already in it: read on there.  If your reading tool CUTS a file (some stop
+at about 13 KB), say which file was cut and ask the student to press "Copy the
+manual too" under the prompt at https://www.choupo.org/#assistant and paste it
+here; never continue on the part you did not read.
 
 ### 2. Come back and ask
 
