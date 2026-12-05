@@ -315,7 +315,10 @@ R(T) &= F c_p (T - T_\mathrm{in}) + \mathrm{UA}\,(T - T_\mathrm{coolant})
       + "that), but the open-loop plant cannot. "
       + " \"The solver converged\" and \"the plant can run there\" are "
       + "different claims, and this is the cleanest place in the corpus to see "
-      + "that the second does not follow from the first.",
+      + "that the second does not follow from the first.  The tool itself "
+      + "only marks the middle crossing of three, by ordering: the slopes are "
+      + "drawn for you to compare, and the tool does not compute dynamic "
+      + "stability.",
   },
   {
     n: 4,

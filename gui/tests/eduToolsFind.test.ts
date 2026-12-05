@@ -213,3 +213,23 @@ describe("loaded lazily", () => {
     expect(src("../src/ui/methods/eduToolsIndex.ts")).not.toMatch(/from\s+"[^"]*Tool(\.js)?"/);
   });
 });
+
+describe("Portuguese bridge (C616): destilação finds what distillation finds", () => {
+  const idx = eduToolsIndex();
+  const tools = (q: string) => new Set(searchEduTools(idx, q).filter((h) => h.doc.kind === "tool").map((h) => h.doc.tool));
+  it("destilação, destilacao and DESTILAÇÃO are the same query and are not empty", () => {
+    const en = tools("distillation");
+    expect(en.size).toBeGreaterThan(0);
+    for (const q of ["destilação", "destilacao", "DESTILAÇÃO"]) {
+      const pt = tools(q);
+      for (const t of en) expect(pt.has(t)).toBe(true);
+    }
+  });
+  it("the other families answer in Portuguese too", () => {
+    for (const q of ["adsorção", "secagem", "membranas", "reatores", "permutador", "cristalização"])
+      expect(searchEduTools(idx, q).length, q).toBeGreaterThan(0);
+  });
+  it("an unrelated word does not fire the bridge", () => {
+    expect(searchEduTools(idx, "zzxq").length).toBe(0);
+  });
+});
