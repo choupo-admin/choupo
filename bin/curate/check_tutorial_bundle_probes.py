@@ -33,7 +33,7 @@ def main() -> int:
         print(out[-3000:])
         print("check_tutorial_bundle_probes: FAIL (probe arm of tutorialBundleEquivalence.test.ts)")
         return 1
-    print("check_tutorial_bundle_probes: PASS (20 negative probes dropped by both sides, 3 positives kept)")
+    print("check_tutorial_bundle_probes: OK -- the probe arm of tutorialBundleEquivalence.test.ts passed: 20 negative probes dropped by both sides, 3 positives kept")
     return 0
 
 

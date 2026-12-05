@@ -108,7 +108,7 @@ afterAll(() => {
 });
 
 const negativesOf = (): string[] =>
-  [...SOURCE.matchAll(/^\s*"(!\.\.\/\.\.\/\.\.\/tutorials\/[^"]+)",/gm)].map((m) => m[1]);
+  [...SOURCE.matchAll(/^\s*"(!\.\.\/\.\.\/\.\.\/tutorials\/[^"]+)",/gm)].map((m) => m[1] as string);
 
 describe("tutorial bundle equivalence (C607 S11), real tree", () => {
   it("the negative patterns of tutorials.ts are the ones the probes were last run against", () => {
