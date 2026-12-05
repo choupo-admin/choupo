@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Write docs/ai/edutools.md: the EduTool catalogue an assistant can search.
+
+    bin/curate/gen_ai_edutools.py            write docs/ai/edutools.md
+    bin/curate/gen_ai_edutools.py --check    exit 1 when that file is stale
+
+Design record: DEV.md 4c C618.  start-here.md sends an assistant to "find the
+EduTool by name"; until 2026-12-05 the only list was the site's /edutools/
+page, drawn by JavaScript, so a fetching assistant found "McCabe" nowhere.
+This page is that list, SERVED (/llm/edutools.md, bin/curate/llm_site.py) and
+GENERATED from generated/methodTools.json, which bin/curate/method_tools.mjs
+derives from the array the application itself renders (gui/src/ui/methods/
+registry.ts); check_method_tools holds that JSON fresh, this script holds the
+page fresh against the JSON.  No count is typed by hand.  Pure standard
+library."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "generated" / "methodTools.json"
+OUT = Path("docs/ai/edutools.md")
+SITE = "https://www.choupo.org"
+
+
+def render():
+    d = json.loads(SRC.read_text(encoding="utf-8"))
+    tools = d["tools"]
+    levels = {l["id"]: l["label"] for l in d["levels"]}
+    by_id = {t["id"]: t for t in tools}
+    o = ["# Choupo EduTools: the catalogue of teaching tools", "",
+         "GENERATED from `generated/methodTools.json` (the registry the app renders) by "
+         "`bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a "
+         "student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, "
+         "a fit...).  For \"can the engine compute X?\" read `capabilities.md` instead.", "",
+         "An EduTool explains one method on worked examples and sets the method's answer "
+         "beside the engine's.  You explain; the tool computes: quote no number of your "
+         "own.  The student opens a tool in the app's EduTools tab, or from "
+         "`%s/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the "
+         "browsable list is %s/edutools/.  There are %d live tools." % (SITE, SITE, len(tools)), ""]
+    o += ["## Tools by subject", ""]
+    for disc in d["disciplines"]:
+        ts = [t for t in tools if t["discipline"] == disc]
+        if not ts:
+            continue
+        o += ["### " + disc, ""]
+        for t in ts:
+            o.append("- **%s** (`%s`, %s): %s" % (
+                t["label"], t["id"], levels.get(t["level"], t["level"]).lower(),
+                " ".join(t["blurb"].split())))
+        o.append("")
+    o += ["## Guided sequences (one subject, several tools in order)", ""]
+    for f in d["families"]:
+        steps = "; ".join("%s (`%s`)" % (s["label"], s["tool"]) for s in f["steps"]
+                          if s["tool"] in by_id)
+        o.append("- **%s** (`%s`): %s  Steps: %s." % (
+            f["title"], f["id"], " ".join(f["intro"].split()), steps))
+    return "\n".join(o) + "\n"
+
+
+def main(argv):
+    text = render()
+    dest = ROOT / OUT
+    if "--check" in argv:
+        if not dest.is_file() or dest.read_text(encoding="utf-8") != text:
+            print("%s is stale against %s -- run bin/curate/gen_ai_edutools.py"
+                  % (OUT, SRC.relative_to(ROOT)), file=sys.stderr)
+            return 1
+        return 0
+    dest.write_text(text, encoding="utf-8")
+    print("wrote %s (%d bytes)" % (OUT, len(text)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

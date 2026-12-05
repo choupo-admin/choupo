@@ -174,6 +174,11 @@ ENTRIES = [
        [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
        note="C580: the served list of component names and binary pairs, from "
             "data/standards/; check_capability_index holds it fresh in the suite"),
+    _e("aiEduTools", ["docs/ai/edutools.md"],
+       [PY, "bin/curate/gen_ai_edutools.py"],
+       [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",
+       note="C618: the served EduTool catalogue, from generated/methodTools.json "
+            "(itself held by check_method_tools)"),
     _e("capabilityIndex", ["docs/ai/capabilities.md"],
        [PY, "bin/curate/capability_index.py"],
        [PY, "bin/curate/capability_index.py", "--check"], "pre",

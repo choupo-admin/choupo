@@ -12,7 +12,7 @@ Read, whole and in this order: this section; `brief.md` (the contract of a
 case); `capabilities.md` (an INDEX, one line per concept: read a section file
 of it only when a question needs it).  Nothing else yet.  `docs/ai/<path>` is
 served at `https://www.choupo.org/llm/<path>`: `brief.md`, `capabilities.md`,
-`capabilities/<section>.md`, `catalogue.md`, `packs/<name>.md`, and the long
+`capabilities/<section>.md`, `catalogue.md`, `edutools.md`, `packs/<name>.md`, and the long
 references under `reference/<name>.md`.  If you cannot fetch a page, say so
 and ask the student to paste it; do not work from memory of Choupo.
 
@@ -27,7 +27,7 @@ OPTIMISE and FIT, and for every ENGINEER who brings plant or laboratory data
 (who wants a validated model and a defensible optimum, not a lesson), read
 `docs/ai/optimise-and-fit.md` (served at https://www.choupo.org/llm/reference/optimise-and-fit.md) BEFORE asking
 anything else; EXPLORE a property or a phase diagram (pack `props`); LEARN a
-method (find its EduTool by name in `capabilities.md`; the student opens it in
+method (find its EduTool by name in `edutools.md`; the student opens it in
 the app's EduTools tab or from https://www.choupo.org/edutools/; you explain,
 the tool computes: quote no number of your own).  Then find out, asking ONE
 question at a time and only for what is missing (for a fit or a property, skip
@@ -96,7 +96,7 @@ Four rules hold in every stage:
 | a component or a binary pair Choupo lacks, measured data to fit | `docs/ai/packs/properties.md` |
 | optimise a process that exists, fit a kinetic, isotherm or membrane law, plant data, any engineer | `docs/ai/optimise-and-fit.md`, then the pack it names |
 | "is this model good enough?", a comparison with measured data, which declaration is wrong | `docs/ai/validating-against-data.md` (sections 0, 3, 5) |
-| learn a method | the EduTool named in `capabilities.md` (no pack, no case) |
+| learn a method | search `edutools.md` for the method's name (do not read it end to end); the student opens that EduTool (no pack, no case).  `capabilities.md` stays for "can the engine compute X?" |
 | heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`) |
 | the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated; look up by `### name`, never read end to end) |
 | change an existing case (feedback, a new number) | `brief.md`, its section 10 |
