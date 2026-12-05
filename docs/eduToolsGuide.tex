@@ -4106,6 +4106,12 @@ not in the engine, so trays of sugar stand in for them, and the first line of th
 The humid-gas state map: saturation, relative-humidity lines,
 adiabatic-saturation and true wet-bulb lines, over any carrier gas and
 condensable pair the catalogue can serve.  Every line is engine-computed.
+The page is the \emph{Chart} chapter of the Drying family, on the five anchors (question, your turn, what happened and why, check, limits):
+the student first predicts which of two airs, one warm and one cold and misty, carries more water in each kilogram of dry air, and only then does the
+engine read both states and draw the chart; the lead names no number.  The steps, the Lewis-number card and the altitude trap follow, each
+engine panel marked as computed now in the browser, and the four checks carry a hint and a second try.  A last decision, a stored engine run
+of \code{psychro02\_air\_water} (two intake days heated to the same temperature, the script \code{c535\_chart\_decision.py}), asks which intake
+leaves more room for water and why, by naming the engine numbers.  The default carrier is air.
 \declaredanchor{ch:drying}
 
 \subsection*{Why did it not dry? \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
@@ -4218,6 +4224,12 @@ A fourth card, \emph{the day of a tray dryer}, puts the engine's drying time of 
 inside a cycle of load, dry, unload and clean, whose three handling times you declare (assumptions, marked): it prints the cycle, the batches
 and the dry solid per day, and the share of the cycle in which nothing dries, to show that halving the drying time does not double the output.
 Theory: Section~\ref{sec:drying-tray-day}.
+The page is the \emph{Curve} chapter of the Drying family, on the five anchors: the student predicts whether a wet tray loses water at one
+steady pace until it is dry before the engine integrates it, the lead names no number, and the question no longer states what the curve shows.
+Each engine panel says whether it is computed now in the browser or a stored run; the seven checks carry a hint and a second try, and a last
+decision, a stored engine run of \code{dryer01\_sucrose\_tray} (the script \code{c535\_curve\_decision.py}), asks whether to halve the loading or heat
+the air to reach a specification by a deadline, and which engine numbers explain the winner.  Water activity and the Lewis number are
+pointed back to the Start and Chart chapters, where they are first taught.
 \declaredanchor{ch:drying}
 
 \subsection*{Which dryer for which product \quad(\code{tool=dryer-selection})}\label{sec:edu-dryer-selection}
