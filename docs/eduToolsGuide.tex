@@ -116,6 +116,24 @@ same order, because a lesson is more portable than a description:
         finding from a tool should end up.
 \end{itemize}
 
+\subsection*{The chapter skeleton and its five anchors}
+
+Every chapter is drawn by one renderer.  Its original path is a fixed order of
+sections: the question, try it with the engine, what you see, why it goes
+wrong, check yourself, limits and sources.  A chapter may instead be written
+as a sequence of \emph{blocks}, each carrying one of five anchors
+(\emph{question}, \emph{your turn}, \emph{what happened, and why},
+\emph{check}, \emph{limits and sources}; \emph{what can go wrong} is added only
+where a failure is worth a section).  The order is free and anchors repeat, so
+a chapter can ask, let the student act, explain, act again and check, while the
+reader still recognises each part by its small tag.  Two further pieces belong
+to this path.  A \emph{prediction} hides everything the engine computes until
+the student commits a guess; afterwards the page shows what the student said
+beside what the engine shows (an ordering of the engine's numbers, never a
+claim about physics).  A \emph{lead} may orient the student and name the block
+that holds the conclusion, with a ``short of time'' link to it, but it gives no
+number.  Chapters that do not use blocks are drawn exactly as before.
+
 % =====================================================================
 \section{How a tool feeds itself}\label{sec:edu-feeding}
 
