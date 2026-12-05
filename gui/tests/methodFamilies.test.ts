@@ -59,6 +59,8 @@ describe("method families", () => {
       expect(familyOf(id)?.id).toBe("phase-equilibrium");
     for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "database-to-parameters", "fitted-model-limits"] as const)
       expect(familyOf(id)?.id).toBe("mixtures");
+    for (const id of ["what-is-exergy", "utilities-heat-quality", "entu", "pinch-composite", "merkel"] as const)
+      expect(familyOf(id)?.id).toBe("heat");
   });
   it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
     const g = globalThis as { window?: unknown };

@@ -66,7 +66,7 @@ describe("merkel lesson step 6", () => {
   });
   it("the tool renders it after step 5, with the table", () => {
     const SRC = readFileSync("src/ui/methods/MerkelTool.tsx", "utf8");
-    expect(SRC.indexOf("{lessonStep(6)}")).toBeGreaterThan(SRC.indexOf("{lessonStep(5)}"));
+    expect(SRC.indexOf('{ kind: "step", n: 6 }')).toBeGreaterThan(SRC.indexOf('{ kind: "step", n: 5 }'));
     expect(SRC).toContain("<HotDayTable />");
   });
 });
