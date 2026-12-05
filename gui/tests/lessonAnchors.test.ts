@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   lessonAnchors -- the five anchors, the predict gate and the lead spec of the
   chapter renderer (C535 S1), and the identity that a `sections` doc still draws
-  the string recorded before the slice (tests/fixtures/...baseline.html).
+  the string recorded before the slice (tests/fixtures/...baseline.json).
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect, beforeEach } from "vitest";
@@ -136,7 +136,7 @@ describe("lessonAnchors (d) a sections doc draws the string recorded before the 
         see: [{ kind: "step", n: 3 }], why: [{ kind: "step", n: 4 }],
       },
     };
-    const want = readFileSync(join(__dirname, "fixtures/lessonDocumentSections.baseline.html"), "utf8");
+    const want = (JSON.parse(readFileSync(join(__dirname, "fixtures/lessonDocumentSections.baseline.json"), "utf8")) as { html: string }).html;
     expect(draw(doc)).toBe(want);
   });
 });
