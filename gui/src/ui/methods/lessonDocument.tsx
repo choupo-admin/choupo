@@ -70,6 +70,19 @@ function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   return st && "body" in st ? <LessonStepView key={`s${p.n}`} step={st} /> : null;
 }
 
+/** The ten-minute lead box, the same on every chapter: LessonDocument draws
+ *  it under the question, and a chapter that keeps its own sequence (the
+ *  pinch page's three moments) draws it at its head. */
+export function LessonLead({ lead }: { lead: ReactNode }): JSX.Element {
+  return (
+    <Paper withBorder p="sm" radius="sm" mt="xs" data-lesson-lead
+      style={{ borderLeft: "4px solid var(--mantine-color-blue-6)" }}>
+      <Text size="xs" fw={700} tt="uppercase" c="blue">In ten minutes</Text>
+      <Box fz="sm" fw={500} mt={4}>{lead}</Box>
+    </Paper>
+  );
+}
+
 export function LessonDocument(
   { tool, doc, alerts }: { tool: MethodToolId; doc: LessonDoc; alerts?: ReactNode },
 ): JSX.Element {
@@ -79,13 +92,7 @@ export function LessonDocument(
         <Box>
           <Title order={3}>{doc.title}</Title>
           <Text size="sm" c="dimmed" mt="xs">{doc.question}</Text>
-          {doc.lead && (
-            <Paper withBorder p="sm" radius="sm" mt="xs" data-lesson-lead
-              style={{ borderLeft: "4px solid var(--mantine-color-blue-6)" }}>
-              <Text size="xs" fw={700} tt="uppercase" c="blue">In ten minutes</Text>
-              <Box fz="sm" fw={500} mt={4}>{doc.lead}</Box>
-            </Paper>
-          )}
+          {doc.lead && <LessonLead lead={doc.lead} />}
         </Box>
         {alerts}
         {SECTION_TITLES.map(({ id, title }) => {

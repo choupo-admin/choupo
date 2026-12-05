@@ -404,6 +404,33 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "merkel", label: "Tower", why: "Where the rest goes: rejected by evaporation, down to a floor the weather sets." },
     ],
   },
+  {
+    //  2026-12-05 (C535, the cloud's EduTools): the five chapters are moved
+    //  pages; control-valve joins when a source for the installed
+    //  characteristic and the authority has been read (its lesson cites none).
+    id: "pressure-and-flow",
+    title: "Pressure and flow",
+    intro: "From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.",
+    steps: [
+      { tool: "pump-system", label: "Pump", why: "The pump does not set the flow: its curve and the line's curve cross, and the crossing is the flow." },
+      { tool: "gas-line", label: "Gas line", why: "A gas speeds up as it loses pressure, so a long line chokes, and the mean-density shortcut fails first." },
+      { tool: "compression", label: "Compress", why: "Why one stage cannot do it: staged work, discharge temperature and the real gas." },
+      { tool: "compressor-choice", label: "Choose", why: "A machine chosen from volume and ratio, then the price of turn-down and anti-surge." },
+      { tool: "letdown", label: "Letdown", why: "What a large pressure drop does to a stream: choking, cavitation, flashing and noise." },
+    ],
+  },
+  {
+    //  2026-12-05 (C535, the cloud's EduTools): four moved pages.
+    id: "absorption-extraction",
+    title: "Absorption and extraction",
+    intro: "How many stages, or how tall a column, moving a solute from one phase to another needs.",
+    steps: [
+      { tool: "kremser", label: "Stages", why: "Stages and the absorption factor first: straight lines give a closed form." },
+      { tool: "transfer-unit", label: "Height", why: "The stage count becomes a packed height, Z = H_OG N_OG." },
+      { tool: "one-flux-many-units", label: "Units", why: "The coefficients and Henry forms behind H_OG, and a reaction in the film." },
+      { tool: "hunter-nash", label: "Extraction", why: "The same staircase leaves the x-y plane: a difference point replaces the operating line." },
+    ],
+  },
 ];
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>

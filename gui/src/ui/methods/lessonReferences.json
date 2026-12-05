@@ -4458,6 +4458,43 @@
           }
         }
       ]
+    },
+    "compressor-choice": {
+      "references": [
+        {
+          "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
+          "note": "The machine chart the page draws (the type map by inlet volume flow and pressure), Fig. 1-2, p. 3, as the engine's design sheet reads it.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "The library copy Books/brown-compressors-selection-sizing-3ed.pdf whose authors, title, edition, publisher and ISBN were read for the compression lesson (C442, 2026-11-19); the figure is the one the engine's design sheet cites; p. 3 not re-read for this entry",
+            "date": "2026-11-19"
+          }
+        }
+      ]
+    },
+    "what-is-exergy": {
+      "references": [
+        {
+          "text": "Kotas, T. J. (1985). Basic exergy concepts. In: The Exergy Method of Thermal Plant Analysis, pp. 29–56. Elsevier. ISBN 978-0-408-01350-5.",
+          "doi": "10.1016/b978-0-408-01350-5.50009-x",
+          "note": "A book chapter on the basic concepts of exergy; cited as the place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/b978-0-408-01350-5.50009-x: author, chapter title, book title, publisher, year, pages and ISBN matched; chapter text not read",
+            "date": "2026-12-05"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "A graduate textbook on exergy (availability) and entropy generation; cited as the place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read",
+            "date": "2026-12-05"
+          }
+        }
+      ]
     }
   }
 }

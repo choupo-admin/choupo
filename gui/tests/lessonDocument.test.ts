@@ -82,7 +82,7 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
   const dir = join(__dirname, "../src/ui/methods");
   const declaresLead = (f: string): boolean =>
-    /^\s+lead[:,]/m.test(readFileSync(join(dir, f), "utf8"));
+    /^\s+lead[:,]|<LessonLead\b/m.test(readFileSync(join(dir, f), "utf8"));
 
   it("renders the lead once, titled, after the question text and before the first step", () => {
     const html = draw({ ...base, lead: "LEAD-TEXT" });
