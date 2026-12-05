@@ -514,6 +514,7 @@ WHAT THIS DOES NOT CHECK, said plainly:
     (`ThermoPackage::Kvec` dereferenced a null EoS handle); the refusal that
     replaced the crash is not fired by this gate.
 """
+import os
 import pathlib
 import re
 import shutil
@@ -521,6 +522,7 @@ import case_records  # noqa: E402
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 IDENTITY = [
@@ -653,6 +655,63 @@ def run(case: pathlib.Path):
     return r.returncode, (log.read_text() if log.is_file() else "") + r.stdout + r.stderr
 
 
+#  The runs that copy a shipped case, edit nothing but a file or two and run it
+#  are independent of one another: they are prefetched side by side.
+#  CHOUPO_GATE_JOBS = their width (default min(4, cpus); 1 = each runs at the
+#  site that reads it, in the old order).  A key's job runs once; ammonia02
+#  serves both the phase-pass arm and the (o2) arm.
+_JOBS = {}
+_FUT = {}
+
+
+def _width() -> int:
+    try:
+        n = int(os.environ.get("CHOUPO_GATE_JOBS", "") or 0)
+    except ValueError:
+        n = 0
+    return n if n > 0 else min(4, os.cpu_count() or 1)
+
+
+def prefetch(dest: pathlib.Path, src, prep=None):
+    """Declare `dest` = a copy of `src`, `prep(dest)` applied (it returns False
+    when the fixture no longer matches), then run.  Starts at once when a pool
+    exists; otherwise at `collect`."""
+    def job():
+        case_records.copytree(ROOT / src, dest)
+        if prep is not None and prep(dest) is False:
+            return None
+        return run(dest)
+    _JOBS[dest] = job
+
+
+def collect(dest: pathlib.Path):
+    f = _FUT.get(dest)
+    if f is None:
+        _FUT[dest] = f = _Done(_JOBS[dest]())
+    return f.result()
+
+
+def start_pool(order):
+    """Submit the declared jobs in `order` when the width allows."""
+    w = _width()
+    if w == 1:
+        return None
+    ex = ThreadPoolExecutor(max_workers=w)
+    for d in order:
+        _FUT[d] = ex.submit(_JOBS[d])
+    return ex
+
+
+class _Done:
+    """an already-computed result with the future's interface"""
+
+    def __init__(self, v):
+        self._v = v
+
+    def result(self):
+        return self._v
+
+
 def duties(log: str):
     return [float(m) for m in re.findall(r'"Q_kW":\s*([-0-9.eE+]+)', log)]
 
@@ -738,9 +797,8 @@ def arm_o(tmp: pathlib.Path, fail: list) -> str:
                     "own (`Kvec(T, P, x, y)`) beside the one home")
 
     # (o2) OUTPUT: the C92 witness's let-down liquid and its own bubble P
-    plant = tmp / "ammonia02_incipient"
-    case_records.copytree(ROOT / LETDOWN_SRC, plant)
-    rc, log = run(plant)
+    plant = tmp / "ammonia02"   # the same unmodified run the phase pass reads
+    rc, log = collect(plant)
     m = re.search(r'"P_bubble":\s*([-0-9.eE+]+)', log)
     liq = plant / "converged" / LETDOWN_LIQUID
     if rc != 0 or not m or not liq.is_file():
@@ -902,16 +960,12 @@ def arm_q(tmp: pathlib.Path, fail: list) -> str:
     said = []
     for T, shape in (("80", "two-phase"), ("70", "all liquid")):
         case = tmp / ("compressor_suction_" + T)
-        case_records.copytree(ROOT / COMPRESSOR_CASE, case)
-        feed = case / "0" / "feed"
-        text, n = re.subn(r"(?m)^T\s+298\.15 K;", "T               %s K;" % T,
-                          feed.read_text())
-        if n != 1:
+        got = collect(case)
+        if got is None:
             fail.append("(q2) could not set compressor01's feed to %s K -- "
                         "the fixture no longer matches the case" % T)
             continue
-        feed.write_text(text)
-        rc, log = run(case)
+        rc, log = got
         if rc == 0:
             fail.append("(q2) compressor01 with its feed at %s K (%s) ran to "
                         "exit 0 -- liquid in a compressor's suction must "
@@ -924,8 +978,7 @@ def arm_q(tmp: pathlib.Path, fail: list) -> str:
         m = re.search(r"vapour fraction ([0-9.eE+-]+)", log)
         said.append("%s K V/F = %s, exit %d" % (T, m.group(1) if m else "?", rc))
     case = tmp / "compressor_suction_shipped"
-    case_records.copytree(ROOT / COMPRESSOR_CASE, case)
-    rc, _ = run(case)
+    rc, _ = collect(case)
     if rc != 0:
         fail.append("(q2) compressor01 as shipped (a vapour at 298.15 K) "
                     "failed (exit %d) -- the refusal accuses a vapour" % rc)
@@ -937,11 +990,39 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
 
+        def pin_phase(d):
+            feed = d / "0" / "feed"
+            feed.write_text(feed.read_text().rstrip() + "\nphase           liquid;\n")
+            man = d / "constant" / "propertyManifest"
+            if man.exists():
+                man.write_text(re.sub(r"sealed\s+true;", "sealed false;",
+                                      man.read_text()))
+                case_records.declare_homonyms(d)   # unsealed: its local records are declared homonyms
+        _jobs = [(tmp / "ammoniaReactor04", SUPERCRITICAL, None),
+                 (tmp / "ammonia02", LETDOWN_SRC, None)]
+        _jobs += [(tmp / pathlib.Path(rel).name, rel, None) for rel in IDENTITY]
+        _jobs += [(tmp / "flash19_pinned",
+                   "tutorials/steady/flash/flash19_organic_and_precipitate", pin_phase),
+                  (tmp / "inletState01", WITNESS, None),
+                  (tmp / "flash13", CONTROL, None),
+                  (tmp / "compressor_suction_shipped", COMPRESSOR_CASE, None)]
+        for T in ("80", "70"):
+            def set_T(d, T=T):
+                feed = d / "0" / "feed"
+                text, n = re.subn(r"(?m)^T\s+298\.15 K;", "T               %s K;" % T,
+                                  feed.read_text())
+                if n != 1:
+                    return False
+                feed.write_text(text)
+            _jobs.append((tmp / ("compressor_suction_" + T), COMPRESSOR_CASE, set_T))
+        for d, src, prep in _jobs:
+            prefetch(d, src, prep)
+        pool = start_pool([d for d, _, _ in _jobs])
+
         # (a) + (c) the identity claim, on three cases
         for rel in IDENTITY:
             case = tmp / pathlib.Path(rel).name
-            case_records.copytree(ROOT / rel, case)
-            rc, log = run(case)
+            rc, log = collect(case)
             if rc != 0:
                 fail.append(f"{rel}: run failed (rc={rc})")
                 continue
@@ -966,16 +1047,7 @@ def main() -> int:
 
         # (d) the pin is honoured AND announced
         pinned = tmp / "flash19_pinned"
-        case_records.copytree(ROOT / "tutorials/steady/flash/flash19_organic_and_precipitate",
-                        pinned)
-        feed = pinned / "0" / "feed"
-        feed.write_text(feed.read_text().rstrip() + "\nphase           liquid;\n")
-        man = pinned / "constant" / "propertyManifest"
-        if man.exists():
-            man.write_text(re.sub(r"sealed\s+true;", "sealed false;",
-                                  man.read_text()))
-            case_records.declare_homonyms(pinned)   # unsealed: its local records are declared homonyms
-        rc, log = run(pinned)
+        rc, log = collect(pinned)
         if rc != 0:
             fail.append(f"the pinned copy did not run (rc={rc}) -- `phase "
                         "liquid;` is legal grammar and must be honoured")
@@ -1009,9 +1081,7 @@ def main() -> int:
 
         # (f2) + (g) the phase pass, on the case that proved it disarmed.
         am = tmp / "ammonia02"
-        case_records.copytree(
-            ROOT / "tutorials/plant/ammonia02_full_plant", am)
-        rc, log = run(am)
+        rc, log = collect(am)
         if rc != 0:
             fail.append("ammonia02 did not run -- arms (f)/(g) cannot judge")
         else:
@@ -1089,8 +1159,7 @@ def main() -> int:
 
         # (h2)-(h4) the supercritical witness, run fresh
         sc = tmp / "ammoniaReactor04"
-        case_records.copytree(ROOT / SUPERCRITICAL, sc)
-        rc, log = run(sc)
+        rc, log = collect(sc)
         if rc != 0:
             fail.append("(h) ammoniaReactor04_kineticSizing did not run -- the "
                         "supercritical-feed arm cannot judge")
@@ -1203,8 +1272,7 @@ def main() -> int:
         # (i2) OUTPUT: the witness, whose three undeclared superheated feeds
         #  must reach the valve, the mixer and the splitter as vapours.
         w = tmp / "inletState01"
-        case_records.copytree(ROOT / WITNESS, w)
-        rc, wlog = run(w)
+        rc, wlog = collect(w)
         if rc != 0:
             fail.append(f"(i2) {WITNESS} did not run (rc={rc})")
         else:
@@ -1804,8 +1872,7 @@ def main() -> int:
 
         # (e) the negative control: a real pressure-drop duty survives
         ctrl = tmp / "flash13"
-        case_records.copytree(ROOT / CONTROL, ctrl)
-        rc, log = run(ctrl)
+        rc, log = collect(ctrl)
         qs = duties(log)
         if rc != 0 or not qs:
             fail.append("flash13 (the negative control) did not run")
