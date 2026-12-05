@@ -155,6 +155,9 @@ void registerUserTypes();
 
 namespace Choupo { extern bool g_trialFailureBudgetActive; }
 using Choupo::g_trialFailureBudgetActive;
+//  Where a REFUSED run (exit 2) writes its laws verdict (C532 slice 2); empty
+//  until the case is entered as a run (not init0, lint or manifest).
+static fs::path g_refusedLawsDir;
 static fs::path g_restartCase;   // --restart-tears, a single direct pass only (io/RestartTears.H)
 // --------------------------------------------------------------------------
 //   One simulator pass: load thermo + run flowsheet → SimulationResult.
@@ -695,6 +698,10 @@ try
     //  transient time-solver keys belong to choupoBatch/choupoCtrl's
     //  controlDict grammar, and the steady binary never reads them -- so
     //  their presence here means every value in them did nothing.
+    if (!init0Mode && !lintMode && !manifestMode)
+        g_refusedLawsDir = reporting::lawsDirFor(fs::current_path(),
+            controlDict->lookupWordOrDefault("reportsLayout", "reports")
+                == "postProcessing", 0);
     //  Announced, never refused -- the unread-keys posture.
     for (const char* k : { "timeStepping", "timeSteppingControl" })
         if (verbosity >= 1 && controlDict->found(k))
@@ -1842,5 +1849,13 @@ catch (const std::exception& e)
     //  run's own [sle] lines died in the buffer while the ERROR printed).
     std::cout.flush();
     std::cerr << "\nERROR: " << e.what() << "\n";
+    //  A refused run judges no law, and says so (never silent): the
+    //  refusal's first line is the detail.
+    if (!g_refusedLawsDir.empty())
+    {
+        std::string first = e.what();
+        first = first.substr(0, first.find('\n'));
+        reporting::writeLawsNotJudged(g_refusedLawsDir, "RUN_REFUSED", first);
+    }
     return 2;
 }

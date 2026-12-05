@@ -6174,8 +6174,9 @@ When the ledger does run and the verdict of the run is
 \code{NOT\_JUDGED}, the reason is \code{UNITS\_NOT\_JUDGED} and each
 unit's own reason is its row of \code{units.csv}.  Under
 \code{reportsLayout postProcessing;} the same files are
-\code{postProcessing/laws/<instant>/}.  A run that is refused before it
-starts (exit code 2) writes no verdict: its refusal is the message.
+\code{postProcessing/laws/<instant>/}.  A run that is refused (exit
+code 2) writes the same file with \code{RUN\_REFUSED} and the first line
+of the refusal as \code{detail}.
 
 \paragraph{Exergy.}  \code{exergyBalance\_byUnit.csv} is the same
 balance read at the dead-state temperature $T_0$ (298.15~K unless the

@@ -380,7 +380,7 @@ in the `energyBalance` report).  A run with no judged pass still writes
 `reports/laws/summary.csv`, every law `NOT_JUDGED` with a run-level `reason`:
 `NO_REPRESENTATIVE_PASS` (sweep, grid, Pareto, fit: no point is judged, run
 one point as a plain case), `RUN_NOT_CONVERGED`, `NOTHING_TO_SIMULATE`,
-`NO_ENERGY_BALANCE`, `LEDGER_FAILED`.  A fixed conversion past equilibrium or
+`NO_ENERGY_BALANCE`, `LEDGER_FAILED`, `RUN_REFUSED` (exit 2).  A fixed conversion past equilibrium or
 an irreversible rate law run uphill in Gibbs energy shows as a violation of
 the reactor: read `T * S_gen` as the `-dG` the specification demands.
 
