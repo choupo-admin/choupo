@@ -27,60 +27,75 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  oneFluxManyUnitsLesson — the lesson text of the `one-flux-many-units`
-  EduTool (DEV.md 4c C401): one interfacial flux, and the many forms in which
-  its film coefficients, its Henry's-law constant and its overall coefficient
-  are written; then a reaction in the liquid film.
+  oneFluxManyUnitsLesson — the text of the `one-flux-many-units` EduTool as a
+  handbook chapter (DEV.md 4c C401; form C535): the interfacial flux as a
+  coefficient times a driving force, the forms of the film coefficients and
+  of Henry's-law constants, the overall coefficient from two films, a
+  reaction in the liquid film, and the flux laws of the engine's own units.
 
   EVERY EQUATION WAS READ IN A FILED SOURCE, and each says where: Treybal
   (1980), Seader et al. (2016), Sander (2015), Taylor and Kooijman (2014) and
   Missen et al. (1999), with the equation numbers and printed pages.  Every
   number the page shows is its own arithmetic (gui/src/case/
-  oneFluxManyUnits.ts); the engine is cited by file:line where it uses one of
-  these forms, and gui/tests/oneFluxManyUnits.test.ts holds each cited line to
-  the text this lesson claims for it.
+  oneFluxManyUnits.ts); the engine is cited by source file where it forms one
+  of these relations, and gui/tests/oneFluxManyUnits.test.ts holds each cited
+  file to the expression this lesson claims for it.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-/** The student's task, one sentence, written first (CLAUDE.md §10: design a
- *  screen from the user's task). */
-export const OFMU_TASK = "I have a film coefficient from a correlation, a Henry's-law constant from a table and a "
-  + "flux to compute: which form is each one in, how do I get the form my equation needs, and what changes "
-  + "when the gas reacts in the liquid?";
-
-/** What Choupo's engine does with these forms, each claim at its line. */
-export const OFMU_ENGINE_SCOPE = "The engine computes none of the numbers on this page; every one is the page's own "
-  + "arithmetic, from the formula printed beside it.  Where the engine uses one of these forms it is cited.  "
-  + "The rate-based packed segment (model rateBased) takes its film coefficients from the packing correlation in "
-  + "velocity units: the gas coefficient k_G in m/s (PackingRBF.cpp:127), the liquid one k_L in m/s "
-  + "(PackingRBF.cpp:129), and the effective area a_e in m²/m³ (PackingRBF.cpp:133).  It multiplies each by its "
-  + "phase's molar density (RateBasedSegment.cpp:517), which is the conversion to the mole-fraction form k_y = "
-  + "c_G k_c of step 1, then by a_e and the segment's volume A_T Δz, and divides by a reference boil-up V_ref: "
-  + "its β_V = c_G k_G a_e A_T Δz/V_ref is k_y a times the segment's volume, made dimensionless by V_ref "
-  + "(RateBasedSegment.cpp:518; β_L the same for the liquid, RateBasedSegment.cpp:519).  The Henry records store "
-  + "a pressure (HenrysLaw.cpp:50) that is p/x, and a Henry solute's K-value is that pressure over the total "
-  + "pressure (ThermoPackage.cpp:1359): the slope m of step 3.";
+/** The chapter's opening paragraph: its summary (handbook form). */
+export const OFMU_OPENING = "The flux of a solute across a gas-liquid interface is written as a coefficient times a driving force, \\(N_\\mathrm{A} = k\\,\\Delta\\), and the coefficient takes the units of the driving force chosen: a difference of mole fractions (\\(k_y\\), \\(k_x\\), in mol/(m² s)), of molar concentrations (\\(k_c\\), \\(k_L\\), in m/s) or of partial pressures (\\(k_p\\), in mol/(m² s Pa)). The forms are related by the molar density of the phase and the total pressure, \\(k_y = k_c\\,P/(R\\,T) = k_p\\,P\\) and \\(k_x = k_L\\,c\\). In the two-film model the gas film and the liquid film are resistances in series with equilibrium at the interface; with a straight equilibrium line \\(y = m\\,x\\) they add to an overall coefficient, \\(1/K_y = 1/k_y + m/k_x\\), and the slope \\(m\\) is a Henry's-law constant in one of its several forms. A reaction in the liquid film multiplies the liquid coefficient by an enhancement factor \\(E\\), a function of the Hatta number. The chapter gives each relation with its units and validity, the notation of five sources, six worked examples and the flux laws of the engine's unit operations. The figure below is the two-film construction on the x-y diagram for SO₂ absorbed into water (Seader et al., Example 3.18).";
 
 export const OFMU_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "One flux, five coefficients",
-    body: "A solute A crosses a gas film into a liquid.  Its flux N_A, in moles per unit of interface area per unit "
-      + "of time, is ONE number.  What changes from book to book, and from correlation to correlation, is the "
-      + "driving force the flux is divided by: a difference of mole fractions, of molar concentrations or of partial "
-      + "pressures.  Each choice gives a coefficient with its own units, and each is the same flux.  In the gas, "
-      + "N_A = k_y Δy = k_c Δc = k_p Δp; in the liquid, N_A = k_x Δx = k_L Δc (Seader et al., Eqs. 3-180, 3-181, "
-      + "3-193 and Table 3.12, pp. 76-78; Treybal, Eqs. 3.3-3.6, p. 48).  Because the flux is the same, the "
-      + "coefficients are tied by the factor that turns one driving force into another: the gas molar density c_G "
-      + "for a concentration, the total pressure P for a partial pressure, the liquid's total molar concentration c "
-      + "for a liquid concentration.  A coefficient per unit VOLUME of contactor, k a, is the same coefficient times "
-      + "the interfacial area per volume a; packed-bed correlations often give k a, or k and a separately.  The "
-      + "coefficients defined here are the LOW-FLUX (equimolar) ones: the form a correlation measured at small "
-      + "transfer rates gives (Taylor and Kooijman, Eq. 3.44 and its discussion, p. 111, where k has the units of a "
-      + "velocity).  Step 2 corrects them for a film that only one component crosses.  Use the converter below: "
-      + "type a coefficient in any form and unit, and the state that fixes the factors, and read every other form.",
+    title: "Two-film model of the interfacial flux",
+    body: "The two-film model places the whole resistance to transfer between a gas and a liquid in two "
+      + "stagnant films, one on each side of the interface, and takes the two phases to be in equilibrium at "
+      + "the interface. At steady state the flux of the solute A through the gas film equals its flux through "
+      + "the liquid film, N_A = k_y (y_b − y_i) = k_x (x_i − x_b) (Treybal, Eqs. 5.1-5.9, pp. 108-110). On "
+      + "the x-y diagram the bulk compositions are one point, (x_b, y_b), and the interface is a point of the "
+      + "equilibrium curve. Dividing the two expressions of the flux gives (y_b − y_i)/(x_b − x_i) = "
+      + "−k_x/k_y: the interface is the intersection of the equilibrium curve with the line of slope −k_x/k_y "
+      + "through the bulk point. Two further points of the curve serve the overall coefficients: x*, the "
+      + "liquid in equilibrium with the bulk gas, and y*, the gas in equilibrium with the bulk liquid; "
+      + "neither composition exists in the equipment. The figure draws these points for the absorption of SO₂ "
+      + "into water at 50 °C and 2 atm, with the equilibrium curve, the film coefficients and the bulk "
+      + "compositions of Seader et al., Example 3.18 (pp. 79-80). Its control multiplies the gas film "
+      + "coefficient k_y; the interface, the flux and the two chords of the curve are recomputed for each "
+      + "value.",
+    formula: String.raw`N_\mathrm{A} = k_y\,(y_b - y_i) = k_x\,(x_i - x_b), \qquad y_i = y^\mathrm{eq}(x_i), \qquad \frac{y_b - y_i}{x_b - x_i} = -\frac{k_x}{k_y}`,
+    where: [
+      { sym: "N_\\mathrm{A}", means: "molar flux of the solute A across the interface", unit: "mol/(m² s)" },
+      { sym: "k_y", means: "gas film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "y_b", means: "mole fraction of A in the bulk gas" },
+      { sym: "y_i", means: "mole fraction of A in the gas at the interface" },
+      { sym: "k_x", means: "liquid film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "x_i", means: "mole fraction of A in the liquid at the interface" },
+      { sym: "x_b", means: "mole fraction of A in the bulk liquid" },
+      { sym: "y^\\mathrm{eq}", means: "equilibrium gas mole fraction over a liquid of given composition: the equilibrium curve" },
+    ],
+    note: "The interface is found by bisection on the two film equations and the fitted curve. The figure uses "
+      + "the low-flux coefficients, as parts (a) and (b) of Seader's example do.",
+  },
+  {
+    n: 2,
+    title: "Film coefficients and their driving forces",
+    body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
+      + "coefficient is that flux divided by a driving force, and the driving force is written as a "
+      + "difference of mole fractions, of molar concentrations or of partial pressures. In the gas, N_A = k_y "
+      + "Δy = k_c Δc = k_p Δp; in the liquid, N_A = k_x Δx = k_L Δc (Seader et al., Eqs. 3-180, 3-181, 3-193 "
+      + "and Table 3.12, pp. 76-78; Treybal, Eqs. 3.3-3.6, p. 48). The coefficients are related by the factor "
+      + "that converts one driving force into another: the gas molar density c_G for a concentration, the "
+      + "total pressure P for a partial pressure, the total molar concentration of the liquid c for a liquid "
+      + "concentration. The volumetric coefficient k a, per unit volume of contactor, is the coefficient "
+      + "times the interfacial area per volume a; packed-bed correlations give k a, or k and a separately. "
+      + "The coefficients of this section are the low-flux (equimolar) ones, the form a correlation measured "
+      + "at small transfer rates gives (Taylor and Kooijman, Eq. 3.44 and its discussion, p. 111, where k has "
+      + "the units of a velocity). The converter takes a coefficient in any form and unit, with the state "
+      + "that fixes the factors, and returns every other form.",
     derivation: [
       { step: "The gas is ideal, so its molar density is c_G = P/(R T); a mole-fraction difference is a "
           + "concentration difference over c_G and, by Dalton's law, a partial-pressure difference over P:",
@@ -115,26 +130,27 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "M_L", means: "molar mass of the liquid", unit: "kg/mol" },
       { sym: "a", means: "interfacial area per unit volume of contactor", unit: "m²/m³" },
     ],
-    note: "The names are the trap, not the arithmetic.  Seader writes k_c for the liquid coefficient per "
-      + "concentration (Eq. 3-181) and k_c again for the gas one (Eq. 3-201); Treybal calls the liquid one k_L; "
-      + "Missen calls the two films k_Ag (per pressure) and k_Al (per concentration).  The table under the "
-      + "converter lists who calls what.",
+    note: "Notation differs between sources and within one source. Seader writes k_c for the liquid coefficient "
+      + "per concentration (Eq. 3-181) and k_c again for the gas one (Eq. 3-201); Treybal calls the liquid "
+      + "one k_L; Missen calls the two films k_Ag (per pressure) and k_Al (per concentration). The table "
+      + "after the converter lists the names by source. The driving force of a coefficient is read from the "
+      + "equation that defines it, since the letter alone does not identify it.",
   },
   {
-    n: 2,
-    title: "A film only one component crosses: the drift factor",
-    body: "In distillation the two components cross the interface in roughly equal and opposite amounts, and the "
-      + "low-flux coefficient of step 1 applies.  In absorption the carrier gas B does not dissolve: only A "
-      + "crosses, and A rides on the bulk flow it creates itself.  Taylor and Kooijman write the flux as diffusion "
-      + "plus that bulk flow (their Eq. 3.8) and solve the film model when B stands still: their Eq. 3.82, a "
-      + "logarithm (p. 117).  Rewritten over the ordinary driving force, the logarithm becomes the low-flux "
-      + "coefficient divided by the LOG MEAN of the mole fraction of B across the film, (y_B)_LM.  So the "
-      + "coefficient for A through stagnant B is k/(y_B)_LM; Seader writes it k′ (Eqs. 3-202, 3-203, p. 78), "
-      + "Treybal writes it k_y, with F in Table 3.1 the coefficient that carries no such factor.  The two books "
-      + "put the PRIME on opposite coefficients: in Treybal k′ is the equimolar one (Eqs. 3.5, 3.6, p. 48); in "
-      + "Seader k′ is the one corrected for the stagnant film.  This page writes k^s for the stagnant film and no "
-      + "mark for the low-flux coefficient.  For a dilute gas (y_B)_LM is close to 1 and the correction is small; at "
-      + "8.5 % SO₂ it is 1/0.915 = 1.09 (Seader Example 3.18 (c), p. 80).",
+    n: 3,
+    title: "Diffusion through a stagnant component",
+    body: "In distillation the two components cross the interface in nearly equal and opposite amounts, and the "
+      + "low-flux coefficient applies as it stands. In absorption the carrier gas B does not dissolve: only A "
+      + "crosses, the total flux N_t equals N_A, and the flux of A is its diffusion flux plus the convective "
+      + "term y_A N_t (Taylor and Kooijman, Eq. 3.8). The film model with B stagnant gives a logarithm (their "
+      + "Eq. 3.82, p. 117). Written over the ordinary driving force, the logarithm is the low-flux "
+      + "coefficient divided by the log mean of the mole fraction of B across the film, (y_B)_LM, the drift "
+      + "factor. The coefficient for A through stagnant B is therefore k/(y_B)_LM. Seader writes it k′ (Eqs. "
+      + "3-202, 3-203, p. 78); Treybal writes it k_y, and the F of his Table 3.1 is the coefficient without "
+      + "the factor. The two books put the prime on opposite coefficients: in Treybal k′ is the equimolar one "
+      + "(Eqs. 3.5, 3.6, p. 48); in Seader k′ is the one corrected for the stagnant film. This chapter writes "
+      + "k^s for the stagnant film and no mark for the low-flux coefficient. For a dilute gas (y_B)_LM is "
+      + "close to 1; at 8.5 % SO₂ the correction is 1/0.915 = 1.09 (Seader, Example 3.18 (c), p. 80).",
     derivation: [
       { step: "The flux of A is its diffusion flux plus its share of the total flux N_t (Taylor and Kooijman Eq. 3.8); "
           + "the low-flux coefficient k, a velocity, sets the diffusion flux (their Eq. 3.44):",
@@ -160,28 +176,33 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "k_x^\\mathrm{s}", means: "liquid coefficient for A through stagnant B", unit: "mol/(m² s)" },
       { sym: "x_\\mathrm{B,LM}", means: "log mean of the mole fraction of B across the liquid film" },
     ],
-    note: "Choupo's rate-based segment uses the low-flux coefficient and writes the bulk-flow term explicitly, with "
-      + "the film-average composition (RateBasedSegment.cpp:653 for the vapour film, RateBasedSegment.cpp:654 for "
-      + "the liquid): the same split as the first line of the derivation, with no high-flux correction.",
+    note: "The engine differs from the textbook form here. Its rate-based segment "
+      + "(src/unitOperations/distillation/RateBasedSegment.cpp) uses the low-flux coefficient and writes the "
+      + "convective term explicitly, with the arithmetic mean of the compositions at the two faces of the "
+      + "film, in the vapour film and in the liquid film: the split of the first line of the derivation. With "
+      + "B stagnant that expression is the low-flux coefficient divided by the arithmetic mean of y_B, where "
+      + "the film model gives the log mean; the two means differ by a term of second order in the composition "
+      + "difference across the film. The engine applies no further high-flux correction.",
   },
   {
-    n: 3,
-    title: "Henry's law: seven constants for one straight line",
-    body: "A Henry's-law constant relates the gas-phase and the aqueous-phase amounts of a dissolved gas at "
-      + "equilibrium, at infinite dilution.  Sander's compilation sorts every variant into two fundamental types: a "
-      + "SOLUBILITY, aqueous over gas (H), and a VOLATILITY, gas over aqueous (K_H), the inverse; \"statements like "
-      + "'a large Henry's law constant' are meaningless unless the type is specified\" (Sander, Sect. 2.1, p. 4401).  "
-      + "Each type is then written with a choice of composition variables, which the two superscripts of Sander's "
-      + "notation name, numerator first: H^cp is a concentration over a pressure, K_H^px a pressure over a mole "
-      + "fraction.  The dimensionless forms are the most error-prone, because their type cannot be read from their "
-      + "unit (p. 4401).  The books use their own letters: Seader's H_A is a solubility c/p in chapter 3 (Eq. 3-182, "
-      + "p. 76, with a footnote listing three other forms) and his H′ is a volatility p/c in chapter 6 (Eq. 6-128, "
-      + "p. 181); Missen's H_A is a volatility p/c (Eq. 9.2-8, p. 241).  Choupo's Henry records store p/x in Pa and "
-      + "call it H_xp (data/standards/parameters/Henry/README.md); in Sander's notation that is K_H^px, while "
-      + "Sander's own H^xp is its inverse, x/p.  The engine reads the stored value as a pressure "
-      + "(HenrysLaw.cpp:50), carries it in temperature with van 't Hoff's form (HenrysLaw.cpp:163), and divides it "
-      + "by the total pressure to get the solute's K-value (ThermoPackage.cpp:1359).  Use the converter below with "
-      + "Sander's value for oxygen, and compare with Choupo's oxygen record.",
+    n: 4,
+    title: "Henry's law constants",
+    body: "A Henry's-law constant relates the amounts of a dissolved gas in the gas phase and in the aqueous "
+      + "phase at equilibrium, at infinite dilution. Sander's compilation sorts the variants into two types: "
+      + "a solubility, aqueous over gas (H), and a volatility, gas over aqueous (K_H), its inverse; "
+      + "\"statements like 'a large Henry's law constant' are meaningless unless the type is specified\" "
+      + "(Sander, Sect. 2.1, p. 4401). Each type is written with a choice of composition variables, named by "
+      + "the two superscripts of Sander's notation, numerator first: H^cp is a concentration over a pressure, "
+      + "K_H^px a pressure over a mole fraction. The type of a dimensionless form cannot be read from its "
+      + "unit (p. 4401). The books use their own letters: Seader's H_A is a solubility c/p in chapter 3 (Eq. "
+      + "3-182, p. 76, with a footnote listing three other forms) and his H′ is a volatility p/c in chapter 6 "
+      + "(Eq. 6-128, p. 181); Missen's H_A is a volatility p/c (Eq. 9.2-8, p. 241). The engine's Henry "
+      + "records store p/x in Pa under the name H_xp (data/standards/parameters/Henry/README.md); in Sander's "
+      + "notation that quantity is K_H^px, and Sander's own H^xp is its inverse, x/p. The engine reads the "
+      + "stored value as a pressure and carries it in temperature with van 't Hoff's form "
+      + "(src/thermo/henrysLaw/HenrysLaw.cpp), and divides it by the total pressure to obtain the K-value of "
+      + "the solute (src/thermo/ThermoPackage.cpp). The converter is preset to Sander's value for oxygen and "
+      + "sets it beside the engine's oxygen record.",
     derivation: [
       { step: "Sander's definitions (Eqs. 1, 2, 4, 14, 15, 16, pp. 4401-4403); the volatilities are the inverses of "
           + "the solubilities:",
@@ -194,8 +215,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { step: "With Dalton's law y = p/P, the volatility per mole fraction is the slope of the equilibrium line in "
           + "y = m x; it is Seader's K-value K_A = y/x (Eq. 3-194, p. 78):",
         eq: String.raw`y = \frac{p}{P} = \frac{K_\mathrm{H}^{px}}{P}\,x = m\,x` },
-      { step: "The temperature dependence Choupo applies to the stored volatility, van 't Hoff's form with the "
-          + "enthalpy of dissolution (HenrysLaw.cpp:163; Sander Eq. 19 writes the same for a solubility, with the "
+      { step: "The temperature dependence the engine applies to the stored volatility, van 't Hoff's form with the "
+          + "enthalpy of dissolution (src/thermo/henrysLaw/HenrysLaw.cpp; Sander Eq. 19 writes the same for a solubility, with the "
           + "opposite sign in the exponent):",
         eq: String.raw`K_\mathrm{H}^{px}(T) = K_\mathrm{ref}\,\exp\left[\frac{\Delta H_\mathrm{sol}}{R}\left(\frac{1}{T} - \frac{1}{T_\mathrm{ref}}\right)\right]` },
     ],
@@ -206,7 +227,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "H^{xp}", means: "Henry solubility, aqueous mole fraction over partial pressure", unit: "1/Pa" },
       { sym: "H^{bp}", means: "Henry solubility, molality over partial pressure", unit: "mol/(kg Pa)" },
       { sym: "K_\\mathrm{H}^{pc}", means: "Henry volatility, partial pressure over aqueous concentration", unit: "Pa m³/mol" },
-      { sym: "K_\\mathrm{H}^{px}", means: "Henry volatility, partial pressure over aqueous mole fraction (what Choupo's records store)", unit: "Pa" },
+      { sym: "K_\\mathrm{H}^{px}", means: "Henry volatility, partial pressure over aqueous mole fraction (what the engine's records store)", unit: "Pa" },
       { sym: "K_\\mathrm{H}^{cc}", means: "dimensionless Henry volatility, gas over aqueous concentration" },
       { sym: "c_a", means: "concentration of the gas in the aqueous phase", unit: "mol/m³" },
       { sym: "c_g", means: "concentration of the gas in the gas phase", unit: "mol/m³" },
@@ -220,39 +241,41 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta H_\\mathrm{sol}", means: "molar enthalpy of dissolution (negative when dissolving releases heat)", unit: "J/mol" },
       { sym: "T_\\mathrm{ref}", means: "reference temperature of the record, 298.15", unit: "K" },
     ],
-    note: "The slope m of a sparingly soluble gas is large (oxygen at 1 atm: about 4×10⁴): a little dissolved gas "
-      + "stands against a lot of gas.  Sander's conversion factors (Tables 1-3, p. 4400) are printed for 298.15 K "
-      + "and ρ_w = 997 kg/m³; the converter uses those values unless you change them.",
+    note: "The slope m of a sparingly soluble gas is large (oxygen at 1 atm: about 4×10⁴). Sander's conversion "
+      + "factors (Tables 1-3, p. 4400) are printed for 298.15 K and ρ_w = 997 kg/m³, which are the "
+      + "converter's defaults.",
   },
   {
-    n: 4,
-    title: "Two films in series: the overall coefficient",
-    body: "Nobody can sample the interface, so a measured or designed flux is written on the BULK compositions, "
-      + "with an overall coefficient.  The trick is a fictitious composition: y*, the gas that would be in "
-      + "equilibrium with the bulk liquid, or x*, the liquid in equilibrium with the bulk gas.  Treybal writes the "
-      + "overall driving force y_b − y* as the drop across the gas film plus the drop across the liquid film "
-      + "mapped onto gas mole fractions by the slope of the equilibrium line, and dividing by the flux gives "
-      + "resistances that ADD (Eqs. 5.1-5.9, pp. 108-110).  The shares of the total resistance (Eqs. 5.10, 5.11) "
-      + "say which film CONTROLS: a very soluble gas (small m) puts the resistance in the gas film; a sparingly "
-      + "soluble one (large m) in the liquid film, and then the overall coefficient is nearly the liquid's (Treybal "
-      + "Eqs. 5.12-5.15, pp. 110-111; Seader Eqs. 3-188, 3-192).  The same sum is written with concentrations and "
-      + "a Henry solubility (Seader Eqs. 3-187, 3-191), with partial pressures and a volatility (Missen Eqs. 9.2-13, "
-      + "9.2-14, p. 241), and with velocity coefficients and the ratio of the two molar densities (Taylor and "
-      + "Kooijman Eq. 3.68, p. 115).  Choupo's rate-based segment does NOT use an overall coefficient: it solves "
-      + "both films with the interface compositions as unknowns, and the interface in equilibrium "
-      + "(RateBasedSegment.cpp:635), except in the limit mode that checks it against the transfer-unit bed, where the "
-      + "interface equation is linearised about the bulk liquid with one slope m (RateBasedSegment.cpp:647).  The sum is used as the first guess of the profile, "
-      + "1/(1/β_V + m/β_L) on the segment's own coefficients (RateBasedSegment.cpp:739; again at RateBasedSegment.cpp:750), and its HEIGHT form "
-      + "H_OG = H_G + λ H_L is evaluated on every segment (RateBasedSegment.cpp:521 and RateBasedSegment.cpp:925), where the liquid-film share "
-      + "m(V/L)H_L/H_OG is exactly this step's share; it is published as the profile column HOG (RateBasedSegment.cpp:957), "
-      + "as a diagnostic: the solution itself never uses it.",
+    n: 5,
+    title: "Overall coefficients",
+    body: "The interface compositions are not measurable, so a measured or designed flux is written on the bulk "
+      + "compositions with an overall coefficient. The overall driving force uses a fictitious composition: "
+      + "y*, the gas in equilibrium with the bulk liquid, or x*, the liquid in equilibrium with the bulk gas. "
+      + "Treybal writes y_b − y* as the drop across the gas film plus the drop across the liquid film mapped "
+      + "onto gas mole fractions by the slope of the equilibrium line; dividing by the flux gives resistances "
+      + "that add (Eqs. 5.1-5.9, pp. 108-110). The shares of the total resistance (Eqs. 5.10, 5.11) identify "
+      + "the controlling film: for a very soluble gas (small m) the resistance lies in the gas film; for a "
+      + "sparingly soluble one (large m) it lies in the liquid film, and the overall coefficient is nearly "
+      + "the liquid's (Treybal, Eqs. 5.12-5.15, pp. 110-111; Seader, Eqs. 3-188, 3-192). The same sum is "
+      + "written with concentrations and a Henry solubility (Seader, Eqs. 3-187, 3-191), with partial "
+      + "pressures and a volatility (Missen, Eqs. 9.2-13, 9.2-14, p. 241), and with velocity coefficients and "
+      + "the ratio of the two molar densities (Taylor and Kooijman, Eq. 3.68, p. 115). The engine differs "
+      + "from this textbook practice: its rate-based segment "
+      + "(src/unitOperations/distillation/RateBasedSegment.cpp) forms no overall coefficient in its solution; "
+      + "it solves both films with the interface compositions as unknowns and the interface in equilibrium. "
+      + "The sum of resistances appears in that file as the first guess of the profile, 1/(1/β_V + m/β_L) on "
+      + "the segment's own coefficients; in the limit mode kept for comparison with the transfer-unit bed, "
+      + "where the interface equation is linearised about the bulk liquid with one slope m; and in the height "
+      + "form H_OG = H_G + (m V/L) H_L, evaluated on every segment and published as the profile column HOG. "
+      + "That column is a diagnostic: the liquid-film share (m V/L) H_L/H_OG is the share defined in this "
+      + "section, and the solution does not use it.",
     derivation: [
       { step: "Steady state: the flux through the gas film equals the flux through the liquid film (Treybal Eq. 5.1):",
         eq: String.raw`N_\mathrm{A} = k_y\,(y_b - y_i) = k_x\,(x_i - x_b)` },
       { step: "Define the overall coefficient on the gas side with y*, the gas in equilibrium with the bulk liquid "
           + "(Eq. 5.4):",
         eq: String.raw`N_\mathrm{A} = K_y\,(y_b - y^{*})` },
-      { step: "Split the overall difference at the interface; on a STRAIGHT equilibrium line both pieces of the "
+      { step: "Split the overall difference at the interface; on a straight equilibrium line both pieces of the "
           + "liquid side scale with the one slope m (Eq. 5.5 with m′ = m):",
         eq: String.raw`y_b - y^{*} = (y_b - y_i) + (y_i - y^{*}) = (y_b - y_i) + m\,(x_i - x_b)` },
       { step: "Replace each difference by the flux over its coefficient and divide by N_A (Eqs. 5.7 and, on the "
@@ -265,41 +288,39 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\frac{1/k_y}{1/K_y} + \frac{m/k_x}{1/K_y} = 1`,
     where: [
-      { sym: "y_b", means: "mole fraction of A in the bulk gas" },
-      { sym: "y_i", means: "mole fraction of A in the gas at the interface" },
-      { sym: "x_i", means: "mole fraction of A in the liquid at the interface" },
-      { sym: "x_b", means: "mole fraction of A in the bulk liquid" },
       { sym: "K_y", means: "overall coefficient on the gas side, per mole fraction", unit: "mol/(m² s)" },
       { sym: "y^{*}", means: "gas mole fraction in equilibrium with the bulk liquid (fictitious)" },
       { sym: "K_x", means: "overall coefficient on the liquid side, per mole fraction", unit: "mol/(m² s)" },
       { sym: "K_G", means: "overall coefficient per partial pressure (Seader's K_G)", unit: "mol/(m² s Pa)" },
       { sym: "K_L", means: "overall coefficient per liquid concentration (Seader's K_L)", unit: "m/s" },
       { sym: "K_\\mathrm{OV}", means: "overall vapour-side coefficient in velocity units (Taylor and Kooijman)", unit: "m/s" },
-      { sym: "k_V", means: "vapour film coefficient in velocity units (Taylor and Kooijman's k_V; this page's k_c)", unit: "m/s" },
+      { sym: "k_V", means: "vapour film coefficient in velocity units (Taylor and Kooijman's k_V; this chapter's k_c)", unit: "m/s" },
       { sym: "c_t^{V}", means: "total molar density of the vapour (c_t^V; the superscript names the phase)", unit: "mol/m³" },
       { sym: "c_t^{L}", means: "total molar density of the liquid", unit: "mol/m³" },
     ],
-    note: "\"Controlling\" on this page means a film holding 90 % or more of the resistance; that line is the "
-      + "page's own, and the books draw none.  Treybal's warning about the films themselves (p. 113): the "
+    note: "\"Controlling\" in this chapter means a film with 90 % or more of the resistance; the threshold is the "
+      + "chapter's own, and the sources state none. Treybal's caution on the films themselves (p. 113): the "
       + "individual coefficients come from correlations measured in other conditions, and interfacial "
       + "turbulence or surfactants can make the rates differ from what the sum predicts.",
   },
   {
-    n: 5,
-    title: "When the overall coefficient fails: a curved equilibrium line",
-    body: "The sum of resistances in step 4 used ONE slope for two different chords of the equilibrium curve: the "
-      + "chord from the bulk liquid to the interface (Treybal's m′) and the chord from the interface to the liquid in "
-      + "equilibrium with the bulk gas (his m″).  On a straight line they are equal.  On a curved line they are "
-      + "not, and Treybal says plainly that an AVERAGE overall coefficient \"will have meaning only when m′ = m″ = "
-      + "const, in other words, for cases of straight-line equilibrium-distribution curves\" (p. 114).  Seader's "
-      + "Example 3.18 (pp. 79-80) works this on a measured curve: SO₂ into water at 50 °C and 2 atm, with the curve "
-      + "fitted by y = 29.74 x + 6733 x² (his Eq. (1)).  The panel below solves the interface exactly for his data, "
-      + "and sets beside it three overall coefficients built from three choices of slope: his average chord, his "
-      + "local slope at x*, and the straight Henry line through the origin at the dilute slope 29.74.  The first two "
-      + "land within a percent of the exact flux, because the liquid film holds almost all the resistance, so the "
-      + "interface sits close to equilibrium with the bulk GAS (x_i is within 2 % of x*, and the slope at x* is nearly the right one).  The straight line is wrong by more than 80 %: it misplaces x* "
-      + "itself, the end of the driving force.  Weaken the gas film with the slider and watch the slope choices "
-      + "drift apart as the interface moves along the curve.",
+    n: 6,
+    title: "Overall coefficient on a curved equilibrium line",
+    body: "The sum of resistances uses one slope for two different chords of the equilibrium curve: the chord "
+      + "from the bulk-liquid point to the interface (Treybal's m′) and the chord from the interface to the "
+      + "point in equilibrium with the bulk gas (his m″). On a straight line the two are equal. On a curved "
+      + "line they are not, and an average overall coefficient \"will have meaning only when m′ = m″ = const, "
+      + "in other words, for cases of straight-line equilibrium-distribution curves\" (Treybal, p. 114). "
+      + "Seader's Example 3.18 (pp. 79-80) is worked on a measured curve: SO₂ into water at 50 °C and 2 atm, "
+      + "fitted by y = 29.74 x + 6733 x² (his Eq. (1)). The table sets the exact flux, from the interface "
+      + "solved on the curve at the gas coefficient chosen in the figure of the two-film model, beside three "
+      + "overall coefficients built on three slopes: the average chord of Seader's part (a), the local slope "
+      + "at x* of his part (b), and a straight Henry line through the origin at the dilute slope 29.74. At "
+      + "Seader's coefficients the first two are within a percent of the exact flux: the liquid film holds "
+      + "almost all the resistance, so the interface lies close to equilibrium with the bulk gas (x_i is "
+      + "within 2 % of x*) and the slope at x* is nearly m″. The straight line is wrong by more than 80 %, "
+      + "because it misplaces x*, one end of the driving force. With a weaker gas film the interface moves "
+      + "along the curve and the three estimates separate.",
     derivation: [
       { step: "With the two chords kept apart, the gas-side and liquid-side overall coefficients are exact (Treybal "
           + "Eqs. 5.7, 5.9 and 5.18; Seader Eqs. 3-213 to 3-216 write m_x and m_y):",
@@ -313,29 +334,29 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "m''", means: "slope of the chord from the interface to the point in equilibrium with the bulk gas (Treybal's m″)" },
       { sym: "x^{*}", means: "liquid mole fraction in equilibrium with the bulk gas (fictitious)" },
     ],
-    note: "The demonstration ignores the bulk-flow correction of step 2, as Seader's parts (a) and (b) do; his part "
-      + "(c) adds it and moves K_x from 9.69 to 9.71 kmol/(h m²).  The page solves the interface by bisection on the "
-      + "two film equations and the fitted curve, and prints the residual nowhere because the bracket halves to "
-      + "machine precision.",
+    note: "The table ignores the bulk-flow correction of the stagnant film, as Seader's parts (a) and (b) do; "
+      + "his part (c) adds it and moves K_x from 9.69 to 9.71 kmol/(h m²).",
   },
   {
-    n: 6,
-    title: "A reaction in the liquid film: the Hatta number and the enhancement factor",
-    body: "If A reacts with a reagent B dissolved in the liquid, the reaction consumes A on its way across the "
-      + "liquid film, keeps the concentration gradient at the interface steep, and the flux rises above the physical "
-      + "one.  Missen et al. treat it on the same two-film model (Sect. 9.2.3, pp. 242-255).  The ENHANCEMENT FACTOR "
-      + "E is the flux with reaction over the flux the liquid film would carry without it at the same interface "
-      + "concentration (Eq. 9.2-26).  The HATTA NUMBER compares the fastest reaction the film can hold with the "
-      + "fastest transport through it: Ha is defined by Eq. 9.2-40 for a first-order reaction and Eq. 9.2-54 for a second-order one, and its square is that ratio (Eq. 9.2-55; read in Missen's text).  Missen's criterion (p. 253): with Ha "
-      + "above about 3 the reaction happens in the liquid film only; below about 0.1 it happens in the bulk liquid, "
-      + "and the film carries A as if there were no reaction.  For a first-order or pseudo-first-order reaction "
-      + "(B in excess, its concentration the same everywhere) the film equation solves exactly and E = Ha/tanh Ha "
-      + "(Eq. 9.2-49): E → 1 as Ha → 0 and E → Ha when Ha is large.  When the reaction is fast enough that B runs "
-      + "out near the interface, the rate is set by how fast B can diffuse to meet A: the INSTANTANEOUS limit E_i "
-      + "(Eq. 9.2-53).  Between the two, for a second-order reaction, van Krevelen and Hoftijzer's approximation is "
-      + "an implicit equation for E (Eqs. 9.2-51 and 9.2-52), which Missen draws as his Figure 9.8 and Seader as his "
-      + "Figure 6.45 (p. 182); the page solves it by bisection and draws it below.  Seader adds the reaction to the "
-      + "resistances in series by dividing the liquid film's resistance by E (Eq. 6-130, p. 181).",
+    n: 7,
+    title: "Reaction in the liquid film",
+    body: "If A reacts with a reagent B dissolved in the liquid, the reaction consumes A within the liquid "
+      + "film, steepens the concentration gradient at the interface, and raises the flux above the physical "
+      + "one. Missen et al. treat it on the two-film model (Sect. 9.2.3, pp. 242-255). The enhancement factor "
+      + "E is the flux with reaction over the flux the liquid film would carry without it at the same "
+      + "interface concentration (Eq. 9.2-26). The Hatta number Ha is defined by Eq. 9.2-40 for a first-order "
+      + "reaction and by Eq. 9.2-54 for a second-order one; its square is the ratio of the largest rate of "
+      + "reaction in the film to the largest rate of transport through it (Eq. 9.2-55). Missen's criterion "
+      + "(p. 253): with Ha above about 3 the reaction takes place in the liquid film only; below about 0.1 it "
+      + "takes place in the bulk liquid, and the film carries A as if there were no reaction. For a "
+      + "first-order or pseudo-first-order reaction (B in excess, at the same concentration everywhere) the "
+      + "film equation has the exact solution E = Ha/tanh Ha (Eq. 9.2-49): E → 1 as Ha → 0 and E → Ha when Ha "
+      + "is large. When the reaction is fast enough to exhaust B near the interface, the rate is set by the "
+      + "diffusion of B towards A: the instantaneous limit E_i (Eq. 9.2-53). Between the two, for a "
+      + "second-order reaction, van Krevelen and Hoftijzer's approximation is an implicit equation for E "
+      + "(Eqs. 9.2-51 and 9.2-52), drawn by Missen as his Figure 9.8 and by Seader as his Figure 6.45 (p. "
+      + "182); the page solves it by bisection and plots it. Seader adds the reaction to the resistances in "
+      + "series by dividing the resistance of the liquid film by E (Eq. 6-130, p. 181).",
     derivation: [
       { step: "A balance on a slice of the liquid film, first-order reaction, in Missen's dimensionless form (Eq. "
           + "9.2-39), with λ the concentration of A over its interface value and z the distance from the interface "
@@ -365,7 +386,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "c_{\\mathrm{A}i}", means: "concentration of A in the liquid at the interface", unit: "mol/m³" },
       { sym: "E", means: "enhancement factor: the flux with reaction over the physical flux k_L c_Ai" },
       { sym: "p_\\mathrm{A}", means: "partial pressure of A in the bulk gas", unit: "Pa" },
-      { sym: "k_{\\mathrm{A}g}", means: "gas film coefficient per partial pressure (Missen's k_Ag; this page's k_p)", unit: "mol/(m² s Pa)" },
+      { sym: "k_{\\mathrm{A}g}", means: "gas film coefficient per partial pressure (Missen's k_Ag; this chapter's k_p)", unit: "mol/(m² s Pa)" },
       { sym: "H_\\mathrm{A}", means: "Henry volatility p/c (Missen's H_A; Sander's K_H^pc)", unit: "Pa m³/mol" },
       { sym: "k_2", means: "second-order rate constant", unit: "m³/(mol s)" },
       { sym: "c_\\mathrm{B}", means: "concentration of the reagent B in the bulk liquid", unit: "mol/m³" },
@@ -374,31 +395,162 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "b", means: "moles of B consumed per mole of A" },
       { sym: "\\psi", means: "van Krevelen and Hoftijzer's modified Hatta number" },
     ],
-    note: "The film model is a model: δ_L is never measured, and only k_L = D_A/δ_L is.  The penetration and "
-      + "surface-renewal models give other E(Ha) curves; the filed sources this page was written from do not print "
-      + "them for a reacting film, so they are not drawn.  Missen's Example 9-6 (pp. 253-255) is exercises 5 and 6.",
+    note: "The film thickness δ_L is a model length and is not measured; k_L = D_A/δ_L is. The penetration and "
+      + "surface-renewal models give other E(Ha) curves; the sources this chapter was written from do not "
+      + "print them for a reacting film, so they are not drawn. Examples 5 and 6 are Missen's Example 9-6 "
+      + "(pp. 253-255).",
   },
   {
-    n: 7,
-    title: "What Choupo does with these forms, and where to go next",
-    body: "The engine's one mass-transfer column model that uses film coefficients, the rate-based packed "
-      + "segment, takes k_G and k_L from the packing correlation as velocities, turns them into the mole-fraction "
-      + "form with each phase's molar density, multiplies by the effective area and the segment's volume, and divides "
-      + "by a reference boil-up V_ref, so its β_V and β_L are k_y a and k_x a times the segment's volume made "
-      + "dimensionless (RateBasedSegment.cpp:518, RateBasedSegment.cpp:519).  It solves the two films with the "
-      + "interface as an unknown, in equilibrium at the interface's own K-values (RateBasedSegment.cpp:635), so it "
-      + "needs no overall coefficient and is not hurt by a curved equilibrium line (step 5); only its limit mode, "
-      + "kept to compare with the transfer-unit bed, linearises the interface about the bulk liquid with one slope "
-      + "(RateBasedSegment.cpp:647), which is step 4's straight line.  It "
-      + "carries the bulk flow explicitly with low-flux coefficients (step 2).  It has no reaction in the film: the "
-      + "rate-based segment is a binary at total reflux, and the engine's absorbers are equilibrium stages with "
-      + "Henry's law.  The Theory Guide section on the rate-based segment writes its film equations in full.",
+    n: 8,
+    title: "Flux laws of the engine's unit operations",
+    body: "The engine computes none of the numbers of this chapter: each is the page's arithmetic on the "
+      + "relation printed beside it. Several of the engine's unit operations form a transfer rate as a "
+      + "coefficient times a driving force, each with its own driving force and basis; the table lists them "
+      + "with the source file of each. The rate-based packed segment (model rateBased) is the one that "
+      + "carries the two film coefficients of this chapter. It takes k_G and k_L from the packing correlation "
+      + "as velocities in m/s and the effective area a_e in m²/m³ "
+      + "(src/unitOperations/distillation/PackingRBF.cpp), multiplies each coefficient by the molar density "
+      + "of its phase, c = ρ/M, which is the conversion to the mole-fraction form k_y = c_G k_c, then by a_e "
+      + "and by the volume of the segment A_T Δz, and divides by a reference boil-up V_ref: β_V = c_G k_G a_e "
+      + "A_T Δz/V_ref is k_y a times the volume of the segment, made dimensionless by V_ref, and β_L likewise "
+      + "for the liquid (src/unitOperations/distillation/RateBasedSegment.cpp). The segment solves the two "
+      + "films with the interface as an unknown, in equilibrium at the K-values of the interface, so its "
+      + "solution needs no overall coefficient and is not restricted to a straight equilibrium line; only its "
+      + "limit mode linearises the interface about the bulk liquid with one slope. It has no reaction in the "
+      + "film: the rate-based segment is a binary at total reflux, and the engine's absorbers are equilibrium "
+      + "stages with Henry's law. The other units of the table keep the structure and change the driving "
+      + "force: numbers of transfer units on a tray, an enthalpy difference in the cooling tower, a pressure "
+      + "difference less the osmotic pressure difference across a membrane, a difference of loading in an "
+      + "adsorbent particle. The Theory Guide section on the rate-based segment writes its film equations in "
+      + "full.",
+    derivation: [
+      { step: "Rate-based packed segment (src/unitOperations/distillation/RateBasedSegment.cpp): the coefficient of "
+          + "the vapour film, and the two film equations of the light key, each a diffusive term plus the total "
+          + "transfer rate times the arithmetic mean of the film's two face compositions; the rates are in units "
+          + "of V_ref:",
+        eq: String.raw`\beta_V = \frac{c_G\,k_G\,a_e\,A_T\,\Delta z}{V_\mathrm{ref}}, \qquad w = \beta_V\,(y_i - y_b) + \tfrac{1}{2}(y_i + y_b)\,w_t = \beta_L\,(x_b - x_i) + \tfrac{1}{2}(x_i + x_b)\,w_t` },
+      { step: "Tray point efficiency (src/unitOperations/distillation/TrayEfficiency.cpp): the two films as numbers "
+          + "of transfer units, summed with the ratio m G/L; this is the sum of resistances written in transfer units:",
+        eq: String.raw`\frac{1}{N_\mathrm{OG}} = \frac{1}{N_G} + \frac{m\,G/L}{N_L}, \qquad E_\mathrm{OG} = 1 - \exp(-N_\mathrm{OG})` },
+      { step: "Cooling tower (src/unitOperations/heatTransfer/CoolingTower.cpp): Merkel's enthalpy driving force, "
+          + "with a Lewis number of 1 and the water flow held constant, integrated by Simpson's rule on 200 "
+          + "intervals along the operating line of the air:",
+        eq: String.raw`\mathrm{Me} = \frac{K_h\,a\,V_p}{L_w} = c_{pL}\int_{T_\mathrm{out}}^{T_\mathrm{in}} \frac{\mathrm{d}T_w}{h^{*}(T_w) - h(T_w)}` },
+      { step: "Spiral-wound membrane, solution-diffusion "
+          + "(src/unitOperations/membrane/transport/SolutionDiffusion.cpp): water on a pressure driving force, "
+          + "with the osmotic pressure difference taken between the membrane wall and the permeate, and each "
+          + "solute on the concentration difference between the same two points. The feed-side film enters "
+          + "through the wall concentration, which the film model with its convective term places above the bulk "
+          + "by the factor exp(J_w/k) before the solute passage is counted; it is not added as a resistance in "
+          + "series:",
+        eq: String.raw`J_w = A_w\,(\Delta P - \Delta\pi), \qquad J_s = B_s\,(c_m - c_p)` },
+      { step: "Fixed-bed adsorber (src/unitOperations/batch/FixedBedAdsorber.cpp, basis solidFilm): a linear "
+          + "driving force on the loading. Its constant is declared, or built as three resistances in series, "
+          + "external film, macropore and micropore (src/unitOperations/batch/BedTransportCorrelations.cpp; the "
+          + "factor 15 is Glueckauf's, as that file cites it):",
+        eq: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k_\mathrm{LDF}\,(q^{*} - q), \qquad \frac{1}{k_\mathrm{LDF}} = \frac{K_p\,R_p}{3\,k_f} + \frac{K_p\,R_p^2}{15\,\varepsilon_p\,D_p} + \frac{r_c^2}{15\,D_c}` },
+    ],
+    formula: String.raw`\text{transfer rate} = \text{coefficient} \times \text{driving force}`,
+    where: [
+      { sym: "\\beta_V", means: "vapour-film coefficient of a segment, k_y a times the segment's volume over V_ref" },
+      { sym: "k_G", means: "gas film coefficient of the packing correlation, a velocity (this chapter's k_c)", unit: "m/s" },
+      { sym: "a_e", means: "effective interfacial area per volume of packing", unit: "m²/m³" },
+      { sym: "A_T", means: "cross-section of the column", unit: "m²" },
+      { sym: "\\Delta z", means: "height of a segment", unit: "m" },
+      { sym: "V_\\mathrm{ref}", means: "reference boil-up that makes the segment's rates dimensionless", unit: "kmol/s" },
+      { sym: "w", means: "transfer rate of the light key from the liquid to the vapour in a segment, over V_ref" },
+      { sym: "\\beta_L", means: "liquid-film coefficient of a segment, k_x a times the segment's volume over V_ref" },
+      { sym: "w_t", means: "total transfer rate in a segment, over V_ref" },
+      { sym: "N_\\mathrm{OG}", means: "overall number of gas-phase transfer units of a tray" },
+      { sym: "N_G", means: "number of gas-film transfer units" },
+      { sym: "G", means: "molar flow of the gas", unit: "mol/s" },
+      { sym: "L", means: "molar flow of the liquid", unit: "mol/s" },
+      { sym: "N_L", means: "number of liquid-film transfer units" },
+      { sym: "E_\\mathrm{OG}", means: "point efficiency of a tray" },
+      { sym: "\\mathrm{Me}", means: "Merkel number of a cooling tower" },
+      { sym: "K_h", means: "mass-transfer coefficient of the tower on the humidity difference (the K of the engine's KaV/L)", unit: "kg/(m² s)" },
+      { sym: "V_p", means: "volume of the tower packing", unit: "m³" },
+      { sym: "L_w", means: "mass flow of water through the tower", unit: "kg/s" },
+      { sym: "c_{pL}", means: "specific heat capacity of liquid water", unit: "J/(kg K)" },
+      { sym: "T_\\mathrm{out}", means: "temperature of the water leaving the tower", unit: "K" },
+      { sym: "T_\\mathrm{in}", means: "temperature of the water entering the tower", unit: "K" },
+      { sym: "T_w", means: "water temperature along the tower", unit: "K" },
+      { sym: "h^{*}", means: "enthalpy of saturated air at the water temperature", unit: "J/kg dry air" },
+      { sym: "h", means: "enthalpy of the bulk air on the operating line", unit: "J/kg dry air" },
+      { sym: "J_w", means: "volumetric water flux through the membrane", unit: "m/s" },
+      { sym: "A_w", means: "water permeability of the membrane", unit: "m/(s Pa)" },
+      { sym: "\\Delta P", means: "pressure difference across the membrane", unit: "Pa" },
+      { sym: "\\Delta\\pi", means: "osmotic pressure difference between the membrane wall and the permeate", unit: "Pa" },
+      { sym: "J_s", means: "molar flux of a solute through the membrane", unit: "mol/(m² s)" },
+      { sym: "B_s", means: "solute permeability of the membrane", unit: "m/s" },
+      { sym: "c_m", means: "solute concentration at the membrane wall, feed side", unit: "mol/m³" },
+      { sym: "c_p", means: "solute concentration in the permeate", unit: "mol/m³" },
+      { sym: "q", means: "loading of the adsorbent" },
+      { sym: "t", means: "time", unit: "s" },
+      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force constant", unit: "1/s" },
+      { sym: "q^{*}", means: "loading in equilibrium with the local fluid" },
+      { sym: "K_p", means: "dimensionless equilibrium slope of the particle (the engine's K)" },
+      { sym: "R_p", means: "particle radius", unit: "m" },
+      { sym: "k_f", means: "external film coefficient of the particle", unit: "m/s" },
+      { sym: "\\varepsilon_p", means: "particle (macropore) porosity" },
+      { sym: "D_p", means: "pore diffusivity (the engine's Dp)", unit: "m²/s" },
+      { sym: "r_c", means: "crystal (micropore) radius", unit: "m" },
+      { sym: "D_c", means: "micropore diffusivity; the engine takes the group D_c/r_c² in 1/s", unit: "m²/s" },
+    ],
     leadsTo: {
       tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium stages or rate-based?",
       stepTitle: "One number per tray: the Murphree efficiency",
-      body: "The same films, summed over a column: when one efficiency per tray is enough, and when the film "
-        + "coefficients must be carried into the column model itself.",
+      body: "The two films summed over a column: the conditions under which one efficiency per tray is sufficient, "
+        + "and those under which the film coefficients enter the column model itself.",
     },
+  },
+];
+
+/** WHERE THE ENGINE FORMS A FLUX: one row per unit operation, each read in the
+ *  source file it names (gui/tests/oneFluxManyUnits.test.ts holds the expressions). */
+export interface FluxHome {
+  unit: string;
+  drivingForce: string;
+  coefficient: string;
+  relation: string;
+  file: string;
+}
+
+export const FLUX_HOMES: readonly FluxHome[] = [
+  {
+    unit: "packed segment, model rateBased",
+    drivingForce: "mole-fraction difference across each film: y_i − y_b in the vapour, x_b − x_i in the liquid",
+    coefficient: "β_V, β_L, dimensionless: c k a_e A_T Δz/V_ref, from k_G and k_L in m/s and a_e in m²/m³",
+    relation: "w = β Δ + (arithmetic mean composition) w_t in each film; interface in equilibrium, y_i = K x_i",
+    file: "src/unitOperations/distillation/PackingRBF.cpp; src/unitOperations/distillation/RateBasedSegment.cpp",
+  },
+  {
+    unit: "tray, point efficiency",
+    drivingForce: "gas mole fraction, counted in transfer units",
+    coefficient: "N_G, N_L, dimensionless numbers of transfer units",
+    relation: "1/N_OG = 1/N_G + (m G/L)/N_L; E_OG = 1 − exp(−N_OG)",
+    file: "src/unitOperations/distillation/TrayEfficiency.cpp",
+  },
+  {
+    unit: "cooling tower, Merkel",
+    drivingForce: "enthalpy of saturated air at the water temperature less the enthalpy of the bulk air",
+    coefficient: "Me = K a V/L, dimensionless",
+    relation: "Me = c_pL ∫ dT/(h* − h), Simpson's rule on 200 intervals; Lewis number 1, water flow constant",
+    file: "src/unitOperations/heatTransfer/CoolingTower.cpp",
+  },
+  {
+    unit: "spiral-wound membrane, solution-diffusion",
+    drivingForce: "water: ΔP − Δπ, in Pa, wall to permeate; solute: c_m − c_p",
+    coefficient: "A_w in m/(s Pa); B_s in m/s; the feed-side film coefficient k in m/s inside exp(J_w/k)",
+    relation: "J_w = A_w (ΔP − Δπ); J_s = B_s (c_m − c_p); c_p = B_s c_m/(J_w + B_s)",
+    file: "src/unitOperations/membrane/transport/SolutionDiffusion.cpp",
+  },
+  {
+    unit: "fixed-bed adsorber, basis solidFilm",
+    drivingForce: "loading: q* − q",
+    coefficient: "k_LDF in 1/s",
+    relation: "dq/dt = k_LDF (q* − q); 1/k_LDF = K R_p/(3 k_f) + K R_p²/(15 ε_p D_p) + r_c²/(15 D_c)",
+    file: "src/unitOperations/batch/FixedBedAdsorber.cpp; src/unitOperations/batch/BedTransportCorrelations.cpp",
   },
 ];
 
@@ -426,35 +578,35 @@ export const NOTATION_ROWS: readonly NotationRow[] = [
     page: "k_y", treybal: "k_y (stagnant B), k′_y (equimolar) = F; Eqs. 3.3, 3.5, Table 3.1",
     seader: "k_y (equimolar), k′_y (stagnant B); Eqs. 3-193, 3-203",
     missen: "—", taylorKooijman: "c_t k (Eq. 3.44)",
-    choupo: "c_G k_G, inside β_V (RateBasedSegment.cpp:518)",
+    choupo: "c_G k_G, inside β_V (RateBasedSegment.cpp)",
   },
   {
     quantity: "gas film, per concentration (m/s)",
     page: "k_c", treybal: "k_c (stagnant B), k′_c (equimolar); Eqs. 3.3, 3.5",
     seader: "k_c, or (k_c)_g (Eq. 3-201); k_G in Table 3.12's last line",
     missen: "—", taylorKooijman: "k, k_V (Eqs. 3.44, 3.68)",
-    choupo: "k_G (PackingRBF.cpp:127)",
+    choupo: "k_G (PackingRBF.cpp)",
   },
   {
     quantity: "liquid film, per concentration (m/s)",
     page: "k_L", treybal: "k_L (stagnant B), k′_L (equimolar); Eqs. 3.4, 3.6",
     seader: "k_c (Eq. 3-181); k_L in Table 3.12's last line",
     missen: "k_Al (Eq. 9.2-6)", taylorKooijman: "k, k_L (Eqs. 3.44, 3.68)",
-    choupo: "k_L (PackingRBF.cpp:129)",
+    choupo: "k_L (PackingRBF.cpp)",
   },
   {
     quantity: "liquid film, per mole fraction",
     page: "k_x", treybal: "k_x (stagnant B), k′_x (equimolar) = F; Eqs. 3.4, 3.6, Table 3.1",
     seader: "k_x (equimolar), k′_x (stagnant B); Eqs. 3-193, 3-202",
     missen: "—", taylorKooijman: "c_t k (Eq. 3.44)",
-    choupo: "c_L k_L, inside β_L (RateBasedSegment.cpp:519)",
+    choupo: "c_L k_L, inside β_L (RateBasedSegment.cpp)",
   },
   {
     quantity: "Henry's-law constant",
     page: "Sander's seven names", treybal: "m, the equilibrium slope dy*/dx (chapter 8 notation, p. 334)",
     seader: "H_A = c/p (Eq. 3-182); H′ = p/c (Eq. 6-128); K_A = y/x (Eq. 3-194)",
     missen: "H_A = p/c (Eq. 9.2-8)", taylorKooijman: "K = y/x, M = dy*/dx (Eqs. 3.58, 3.59)",
-    choupo: "H_ref = p/x in Pa, called H_xp (HenrysLaw.cpp:50); Sander's K_H^px",
+    choupo: "H_ref = p/x in Pa, called H_xp (HenrysLaw.cpp); Sander's K_H^px",
   },
   {
     quantity: "what a prime means",
@@ -468,43 +620,45 @@ export const NOTATION_ROWS: readonly NotationRow[] = [
 export const OFMU_LIMITS: readonly LessonLimit[] = [
   {
     id: "binary-film",
-    title: "One solute, one film model.",
-    body: "Every relation on the page is for one transferring solute through a film (a binary, or a solute and a "
+    title: "One transferring solute",
+    body: "Every relation of the chapter is for one transferring solute through a film (a binary, or a solute and a "
       + "carrier).  Multicomponent films need matrices of coefficients (Taylor and Kooijman, Sect. 3.5.2), which "
-      + "the page does not treat.",
+      + "the chapter does not treat.",
   },
   {
     id: "low-flux",
-    title: "Low flux, except for the drift factor.",
-    body: "The coefficients are the low-flux ones, corrected only for the stagnant film of step 2.  The general "
-      + "finite-flux correction of the film model (Taylor and Kooijman Eq. 3.78) is not applied anywhere.",
+    title: "Low-flux coefficients",
+    body: "The coefficients are the low-flux ones, corrected only for the stagnant film.  The general finite-flux "
+      + "correction of the film model (Taylor and Kooijman Eq. 3.78) is not applied anywhere.",
   },
   {
     id: "dilute-henry",
-    title: "Henry's law is a dilute-solution law.",
+    title: "Dilute solutions and an ideal gas",
     body: "The conversions between Henry variants use Sander's dilute approximations (his Eqs. 5, 6, 10, 11) and an "
       + "ideal gas (Eq. 3).  A gas that dissociates or reacts in water (ammonia, SO₂, CO₂) has an effective solubility "
-      + "that depends on the pH; the page uses the physical constant only.",
+      + "that depends on the pH; the chapter uses the physical constant only.",
   },
   {
     id: "film-reaction",
-    title: "The film model of a reacting liquid.",
+    title: "Film model of a reacting liquid",
     body: "E(Ha) is the film-model result, irreversible reaction, isothermal film.  Reversible reactions, the heat "
       + "of reaction at the interface, the penetration and surface-renewal versions of E, and the reaction of a "
       + "dissolved gas in the bulk (Missen's Sect. 9.2.3.2) are named and not computed.",
   },
   {
     id: "not-engine",
-    title: "The page's arithmetic, not the engine's.",
-    body: "Choupo's engine computes no number on this page.  Its rate-based segment uses the step-1 forms at the "
-      + "lines cited; it has no reaction in a film and no overall coefficient.",
+    title: "Origin of the numbers",
+    body: "The engine computes no number of this chapter; every number is the page's arithmetic.  The engine's "
+      + "rate-based segment uses the forms of the film coefficients in the files cited; it has no reaction in a film "
+      + "and forms no overall coefficient in its solution.  The relations of the other unit operations are quoted "
+      + "from their source files and are not evaluated here.",
   },
 ];
 
-/** Four questions that close the lesson (DEV.md 4c C158). */
+/** The chapter's problems, optional and last (DEV.md 4c C158; ids kept). */
 export const OFMU_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "drift-factor", steps: [2],
+    id: "drift-factor", steps: [3],
     q: "In absorption only the solute crosses the gas film and the carrier gas stands still.  How does the coefficient for the solute change from the low-flux coefficient k?",
     options: [
       "It is multiplied by the log-mean mole fraction of the carrier",
@@ -513,10 +667,10 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "It is replaced by the Henry constant",
     ],
     correct: 2,
-    feedback: "The solute rides on the bulk flow it creates itself, so the coefficient becomes k divided by the log mean of y_B across the film.  For a dilute gas that factor is near 1 and the correction is small (step 2).",
+    feedback: "The flux of the solute includes the convective term of the total flux it sets up, so the coefficient becomes k divided by the log mean of y_B across the film.  For a dilute gas that factor is near 1 and the correction is small.",
   },
   {
-    id: "henry-type", steps: [3],
+    id: "henry-type", steps: [4],
     q: "A source quotes 'a large Henry's law constant' for a gas without saying more.  What must be stated for the statement to mean anything?",
     options: [
       "Only the temperature",
@@ -525,10 +679,10 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "The molar mass of the gas",
     ],
     correct: 1,
-    feedback: "Henry's constants come in two inverse types, a solubility and a volatility, each with its own choice of composition variables.  The same word 'large' means opposite things for the two, so the type must be stated (step 3).",
+    feedback: "Henry's constants come in two inverse types, a solubility and a volatility, each with its own choice of composition variables.  The same word 'large' means opposite things for the two, so the type must be stated.",
   },
   {
-    id: "overall-straight", steps: [4, 5],
+    id: "overall-straight", steps: [5, 6],
     q: "When does a single average overall coefficient stay meaningful along a whole absorber?",
     options: [
       "Whenever both film coefficients are known",
@@ -537,11 +691,11 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "Only when the equilibrium line is straight, so one slope serves both chords of the curve",
     ],
     correct: 3,
-    feedback: "The sum of resistances uses one slope m for two different chords of the equilibrium curve.  On a straight line they are equal; on a curved line they are not, and the average coefficient loses its meaning (steps 4 and 5).",
+    feedback: "The sum of resistances uses one slope m for two different chords of the equilibrium curve.  On a straight line they are equal; on a curved line they are not, and the average coefficient loses its meaning.",
   },
   {
-    id: "hatta", steps: [6],
-    q: "A reaction consumes the solute inside the liquid film and the Hatta number is large.  What happens?",
+    id: "hatta", steps: [7],
+    q: "A reaction consumes the solute inside the liquid film and the Hatta number is large.  Where does the reaction take place, and how does the flux compare with physical absorption?",
     options: [
       "The reaction occurs in the liquid film and the flux rises above the physical-absorption flux",
       "The reaction occurs only in the bulk liquid and the flux is unchanged",
@@ -549,6 +703,6 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "The reaction no longer matters, because the gas film then controls",
     ],
     correct: 0,
-    feedback: "The Hatta number compares the fastest reaction the film can hold with the fastest transport through it.  When it is large the reaction is confined to the film, the gradient at the interface stays steep, and the enhancement factor exceeds 1 (step 6).",
+    feedback: "The square of the Hatta number is the ratio of the largest rate of reaction in the film to the largest rate of transport through it.  When it is large the reaction is confined to the film, the gradient at the interface stays steep, and the enhancement factor exceeds 1.",
   },
 ];
