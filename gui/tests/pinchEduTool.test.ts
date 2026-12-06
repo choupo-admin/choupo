@@ -27,17 +27,18 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  C305: the Pinch EduTool in three moments, rendered.  The page is drawn the
-  way the app draws it (renderToStaticMarkup inside MantineProvider), with
-  the classroom engine run replaced by pinch01's verbatim output (native
-  choupoSolve, 2026-11-11) and the 20 K / 10 K sweep of prediction 1 by the
-  same witness at both approaches.
+  The chapter "Pinch analysis: composite curves and energy targets" (tool
+  pinch-composite; C535, docs/design/c535-handbook-chapter.md), rendered.  The
+  page is drawn the way the app draws it (renderToStaticMarkup inside
+  MantineProvider), with the classroom engine run replaced by pinch01's
+  verbatim output (native choupoSolve, 2026-11-11) and the 20 K / 10 K sweep
+  of the example on the approach by the same case at both approaches.
 
   Hand check of the 10 K row: shifted intervals 418.15 / 403.15 / 378.15 /
   358.15 / 328.15 / 303.15 / 298.15 K give dH = +30, -12.5, -70, +135,
   -137.5, -12.5 kW; the cascade's lowest value is -67.5, so Q_H,min = 67.5
   and the corrected cascade ends at 0: Q_C,min = 0, a threshold problem.
-  Both targets fall by 40 kW, as step 3's identity says they must.
+  Both targets fall by 40 kW, as the enthalpy balance says they must.
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect, vi } from "vitest";
@@ -46,7 +47,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 
 import { DEFAULT_PREFS } from "../src/state/displayUnits.js";
-import { PINCH_ECONOMIC_STEP, PINCH_PREDICTIONS, PINCH_STEPS } from "../src/ui/methods/pinchLesson.js";
+import { PINCH_STEPS } from "../src/ui/methods/pinchLesson.js";
 import {
   COMPOSITE_CURVES_CSV_PATH, CANDIDATE_MATCHES_CSV_PATH, PinchCompositeTool,
 } from "../src/ui/methods/PinchCompositeTool.js";
@@ -110,59 +111,72 @@ function caseTab(): string {
 
 const H = edu();
 const T = text(H);
-const at = (s: string) => {
-  const i = T.indexOf(s);
-  expect(i, `"${s}" is not on the page`).toBeGreaterThanOrEqual(0);
+
+
+const SECTIONS = [
+  "Hot and cold composite curves",
+  "Stream data",
+  "Temperature-enthalpy diagram",
+  "Minimum approach temperature",
+  "Problem table and heat cascade",
+  "Minimum utility targets",
+  "The pinch",
+  "The three pinch rules",
+  "Feasible matches and the CP rule",
+  "Grand composite curve and the placement of utilities",
+  "Engine files and source",
+  "Problems",
+  "Limits and sources",
+];
+const h4At = (title: string) => {
+  const i = H.indexOf(`>${title}</h4>`);
+  expect(i, `no section "${title}"`).toBeGreaterThanOrEqual(0);
   return i;
 };
+/** The rendered text of one section: from its heading to the next section's. */
+const sectionText = (title: string) => {
+  const k = SECTIONS.indexOf(title);
+  const a = h4At(title), b = k + 1 < SECTIONS.length ? h4At(SECTIONS[k + 1]!) : H.length;
+  return text(H.slice(a, b));
+};
 
-describe("C305 1 -- three moments, in order", () => {
-  it("Understand, Experiment, Verify are the page's parts (<h4>), in that order", () => {
+describe("the chapter's index is its table of contents", () => {
+  it("one <h4> per quantity or method, then Problems, then Limits and sources", () => {
     const h4 = [...H.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => text(m[1]!).trim());
-    expect(h4).toEqual([
-      "A · Understand · the physical problem",
-      "B · Experiment · the knobs",
-      "C · Verify · every number, its file and its assumptions",
-    ]);
-    for (const id of ["understand", "experiment", "verify"])
-      expect(H).toContain(`data-moment="${id}"`);
-    expect(H).toContain("data-moments-nav");
+    expect(h4).toEqual(SECTIONS);
   });
 
-  it("step 1, then the figure, then steps 2-5 (C277), all inside Understand", () => {
+  it("is a handbook chapter: the opening paragraph, no lead box, no anchor tag, nothing that waits", () => {
+    expect(H).toContain("data-handbook-opening");
+    expect(T).toContain("Pinch analysis: composite curves and energy targets");
+    expect(T).toContain("the least hot utility");
+    for (const gone of ["data-lesson-lead", "data-lesson-anchor-tag", "data-waits-for-prediction",
+      "data-prediction=", "data-moment=", "data-moments-nav"]) expect(H, gone).not.toContain(gone);
+    for (const gone of ["In ten minutes", "your prediction", "Prediction 1", "Choose rise, fall or stay",
+      "Understand · the physical problem"]) expect(T, gone).not.toContain(gone);
+    //  no step number in front of a section's heading
+    for (const m of H.matchAll(/<h[45][^>]*>([\s\S]*?)<\/h[45]>/g)) expect(text(m[1]!)).not.toMatch(/^\s*\d+ · /);
+  });
+
+  it("the opening number is the engine's, with its origin mark", () => {
+    const o = H.slice(H.indexOf("data-opening-number"), h4At(SECTIONS[0]!));
+    expect(text(o)).toContain("Q_H,min = 108 kW, Q_C,min = 40 kW, Q_rec,max = 380 kW at ΔT_min = 20 K; pinch at T* = 353 K.");
+    expect(o).toContain('aria-label="origin: engine"');
+  });
+
+  it("the figure and its controls stand in the first section, before its text", () => {
     const fig = H.indexOf('aria-label="hot and cold composite curves');
-    expect(fig).toBeGreaterThan(0);
-    const title = (n: number) => H.indexOf(`${n} · ${PINCH_STEPS[n - 1]!.title}`);
-    expect(title(1)).toBeGreaterThan(H.indexOf('data-moment="understand"'));
-    expect(title(1)).toBeLessThan(fig);
-    for (const n of [2, 3, 4, 5]) {
-      expect(title(n), `step ${n}`).toBeGreaterThan(fig);
-      expect(title(n), `step ${n}`).toBeLessThan(H.indexOf('data-moment="experiment"'));
-    }
-  });
-
-  it("the knobs are in Experiment, beside a second drawing of the figure", () => {
-    const ex = H.indexOf('data-moment="experiment"'), ve = H.indexOf('data-moment="verify"');
+    expect(fig).toBeGreaterThan(h4At("Hot and cold composite curves"));
+    expect(fig).toBeLessThan(h4At("Stream data"));
     const knob = H.indexOf("H1 supply T");
-    expect(knob).toBeGreaterThan(ex);
-    expect(knob).toBeLessThan(ve);
-    expect(H.indexOf('aria-label="hot and cold composite curves', ex)).toBeLessThan(ve);
-  });
-
-  it("the file names live in Verify, not in Understand", () => {
-    const u0 = T.indexOf("A · Understand · the"), e0 = T.indexOf("B · Experiment · the knobs"), v0 = T.indexOf("C · Verify · every");
-    expect(T.slice(u0, e0)).not.toContain("reports/pinch/");
-    const verify = T.slice(v0);
-    for (const p of [POPULATION_CSV_PATH, PROBLEM_TABLE_CSV_PATH, SUMMARY_CSV_PATH,
-      COMPOSITE_CURVES_CSV_PATH, CANDIDATE_MATCHES_CSV_PATH])
-      expect(verify, p).toContain(p);
-    expect(verify).toContain("src/postProcessing/PinchPass.H");
-    expect(verify).toContain("tutorials/steady/heat/pinch01_four_stream_classic");
-    expect(verify).toContain("gui/src/case/pinchViolations.ts");
-    //  The engine's tables, the assumptions and the references close the page.
-    expect(verify).toContain("The worked cascade");
-    expect(verify).toContain("What this does not model");
-    expect(verify).toContain("References");
+    expect(knob).toBeGreaterThan(h4At("Hot and cold composite curves"));
+    expect(knob).toBeLessThan(fig);
+    //  the section's text comes after the figure
+    expect(H.indexOf("A composite curve is the temperature")).toBeGreaterThan(fig);
+    //  drawn once as composites; the grand composite is drawn in its own section
+    expect((H.match(/aria-label="hot and cold composite curves/g) ?? []).length).toBe(1);
+    expect(H.indexOf('aria-label="grand composite curve"'))
+      .toBeGreaterThan(h4At("Grand composite curve and the placement of utilities"));
   });
 
   it("no equation failed to render", () => {
@@ -170,76 +184,80 @@ describe("C305 1 -- three moments, in order", () => {
   });
 });
 
-describe("C305 2 -- symbol definitions fold under each equation, every word kept", () => {
-  it("each step with an equation has one folded Symbols panel (5 lesson steps + economic)", () => {
-    expect((H.match(/<details[^>]*data-symbols-panel/g) ?? []).length).toBe(6);
-    expect(T).toContain("Symbols (4) — click to open their definitions");
-  });
-  it("every previous definition text is still on the page", () => {
+describe("every definition and every limit is on the page", () => {
+  it("each section's symbols stand under its relation, unfolded", () => {
+    expect(H).not.toContain("data-symbols-panel");
     for (const s of PINCH_STEPS)
       for (const g of s.where ?? [])
-        expect(T, `step ${s.n} ${g.sym}`).toContain(prose(g.means));
+        expect(T, `${s.title} ${g.sym}`).toContain(prose(g.means));
   });
-  it("and so is every limit", () => {
-    expect(T).toContain("A target says what is achievable, never that anything achieves it.");
+  it("and so is every limit, under Limits and sources", () => {
+    const l = sectionText("Limits and sources");
+    expect(l).toContain("The targets are bounds on energy; they are not a network.");
+    expect(l).toContain("Two total duties; no selection of utility levels.");
+    expect(l).toContain("References");
+  });
+  it("the four problems are optional and come after the sections", () => {
+    const p = H.slice(h4At("Problems"), h4At("Limits and sources"));
+    for (const id of ["cp", "overhangs", "dtmin", "cross-pinch"])
+      expect(p, id).toContain(`data-quiz-question="${id}"`);
   });
 });
 
-describe("C305 3 -- a prediction before each run, the engine's answer beside it", () => {
-  it("the three prompts are on the page, inside Experiment", () => {
-    const ex = T.indexOf("B · Experiment · the knobs"), ve = T.indexOf("C · Verify · every");
-    for (const p of PINCH_PREDICTIONS) {
-      const i = at(p.title);
-      expect(i).toBeGreaterThan(ex);
-      expect(i).toBeLessThan(ve);
-      expect(T).toContain(prose(p.prompt));
+describe("the worked examples stand where their quantity is defined, on the engine's numbers", () => {
+  const where: [number, string][] = [
+    [1, "Stream data"], [2, "Temperature-enthalpy diagram"], [3, "Minimum approach temperature"],
+    [4, "Problem table and heat cascade"], [5, "Minimum utility targets"], [6, "The pinch"],
+    [7, "The three pinch rules"], [8, "The three pinch rules"],
+    [9, "Grand composite curve and the placement of utilities"],
+  ];
+  it("nine examples, numbered in the order the chapter meets them, each in its section", () => {
+    const ns = [...H.matchAll(/data-example="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(ns).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (const [n, title] of where) expect(sectionText(title), `example ${n}`).toContain(`Example ${n}. `);
+  });
+  it("each example carries the origin of its numbers", () => {
+    for (const [n] of where) {
+      const a = H.indexOf(`data-example="${n}"`);
+      expect(H.slice(a, a + 2500), `example ${n}`).toContain('aria-label="origin: engine"');
     }
-    expect(T).toContain("Reduce ΔT_min from 20 K to 10 K");
-    expect(T).toContain("reports no interior pinch");
   });
-  it("the network prompt is labelled a design exercise the tool does not build", () => {
-    expect(T).toContain("DESIGN EXERCISE — the tool does not build networks");
-    expect(T).toContain("This tool does not build networks.");
+  it("example 1: CP of a stream by division, beside the engine's CP", () => {
+    expect(T).toContain("The engine extracted the segment coolerH1 (hot) between 423 and 333 K with |Q| = 180 kW.");
+    expect(T).toContain("|Q| / |T_out − T_in| = 2 kW/K; the engine publishes 2 kW/K");
   });
-  it("the run waits for a guess", () => {
-    expect(T).toContain("Choose rise, fall or stay first");
+  it("example 2: the slope of the hot composite is the sum of the CP present", () => {
+    expect(T).toContain("Between its two highest, 363 and 423 K, H rises by 120 kW, so ΔH/ΔT = 2 kW/K.");
+    expect(T).toContain("are coolerH1, and the sum of their CP in the stream table is 2 kW/K.");
   });
-  it("prediction 2 prints the engine's class at the knob values", () => {
-    expect(T).toContain("interiorPinch");
-    expect(T).toContain("none — the witness as shipped");
-  });
-  it("prediction 1 prints both targets at 20 K and 10 K side by side, no grade", () => {
+  it("example 3: both targets at 20 K and at 10 K, run without being asked", () => {
     const t = text(edu([{ kpis: { pinch: P01_KPIS } }, { kpis: { pinch: P01_AT10 } }]));
-    expect(t).toContain("your prediction the engine");
-    expect(t).toContain("Q_H,min, 20 K → 10 K");
-    expect(t).toContain("107.5 → 67.5 kW: fall by 40.0 kW");
-    expect(t).toContain("40.0 → 0.0 kW: fall by 40.0 kW");
+    expect(t).toContain("Q_H,min (kW) 107.5 67.5 falls by 40.0");
+    expect(t).toContain("Q_C,min (kW) 40.0 0.0 falls by 40.0");
+    expect(t).toContain("Q_H,min − Q_C,min (kW) 67.5 67.5 fixed by the streams");
+    expect(t).toContain("pinch, T* 353 K no interior pinch");
     for (const w of ["correct", "wrong", "score", "grade"])
       expect(t.toLowerCase()).not.toContain(` ${w} `);
   });
-});
-
-describe("C305 4 -- is it economic?", () => {
-  it("the step says the target is not the cheapest plant and that area is not priced", () => {
-    const i = at("6 · Is it economic?");
-    expect(i).toBeGreaterThan(T.indexOf("B · Experiment · the knobs"));
-    expect(i).toBeLessThan(T.indexOf("C · Verify · every"));
-    expect(T).toContain("They are not the cheapest plant.");
-    expect(T).toContain("its pinch pass prices no area");
-    expect(T).toContain("The data I would need");
-    //  The list sits folded behind the student's own answer.
-    expect(H).toMatch(/<details[^>]*>\s*<summary[^>]*>[\s\S]*?Compare with a list/);
-    expect(T).toContain(prose(PINCH_ECONOMIC_STEP.note!));
+  it("example 4: one row of the engine's table and the targets read from the cascade", () => {
+    expect(T).toContain("Interval 3 of the engine's table lies between T* = 383 and 353 K");
+    expect(T).toContain("(2 − 5.5) × 30 = -105 kW; the engine's ΔH for the row is -105.0 kW.");
+    expect(T).toContain("at -107.5 kW, so Q_H,min = 107.5 kW.");
+    expect(T).toContain("with Q_C,min = 40.0 kW.");
   });
-});
-
-describe("C305 5 -- the witness network shows the term the utility-only network hides", () => {
-  it("is in Understand, after step 5", () => {
-    const i = at("The rule in numbers: one exchanger across the pinch");
-    expect(i).toBeGreaterThan(T.indexOf(`5 · ${PINCH_STEPS[4]!.title}`));
-    expect(i).toBeLessThan(T.indexOf("B · Experiment · the knobs"));
+  it("example 5: the enthalpy balance of the targets and the duties in use", () => {
+    expect(T).toContain("the recovery is 420.0 − 40.0 = 380.0 and 487.5 − 107.5 = 380.0 kW; the engine publishes Q_rec,max = 380.0 kW.");
+    expect(T).toContain("Q_H,min − Q_C,min = 67.5 = 487.5 − 420.0 kW.");
+    expect(T).toContain("380.0 and 380.0 kW above the targets");
+    //  the engine's chips stand in the same section
+    expect(sectionText("Minimum utility targets")).toContain("engine targets · Q_H,min");
   });
-  it("names the crossing exchanger, its approaches and the two identity lines", () => {
+  it("example 6: the class the engine publishes at the controls", () => {
+    expect(T).toContain("controls changed from the case as shipped none");
+    expect(T).toContain("class published by the engine interiorPinch");
+    expect(T).toContain("pinch, T* (hot / cold) 353 (363 / 343) K");
+  });
+  it("example 7: one exchanger across the pinch, its approaches and the two identity lines", () => {
     expect(T).toContain("coolerH1 gives 100 kW to heaterC1");
     expect(T).toContain("Its approaches are 90 and 80 K");
     expect(T).toContain("utilities only (what the case declares): Q_H − Q_H,min = 488 − 108 = 380 kW"
@@ -247,25 +265,51 @@ describe("C305 5 -- the witness network shows the term the utility-only network 
     expect(T).toContain("with coolerH1 → heaterC1: Q_H − Q_H,min = 387.5 − 107.5 = 280.0 kW"
       + " = 100.0 cross-pinch + 160.0 heating below + 20.0 cooling above");
     expect(T).toContain("below Q_H,min + 100 = 208 kW");
-  });
-  it("its item table is sortable (SortableTable)", () => {
-    const w = H.slice(H.indexOf("data-witness-network"), H.indexOf('data-moment="experiment"'));
+    const w = H.slice(H.indexOf("data-witness-network"), H.indexOf('data-example="8"'));
     expect((w.match(/data-sortable="/g) ?? []).length).toBe(5);
+  });
+  it("example 8: a network entered by the reader is checked, not built", () => {
+    expect(T).toContain("Q_H of the network (kW)");
+    expect(T).toContain("the engine builds no network");
+  });
+  it("example 9: the ends of the grand composite are the two targets", () => {
+    expect(T).toContain("At the top of the range, T* = 413 K, the curve is at 108 kW, the hot-utility target");
+    expect(T).toContain("at the bottom, T* = 303 K, at 40 kW, the cold-utility target");
+  });
+});
+
+describe("the engine's tables and files are named where they are used", () => {
+  it("the stream table and the problem table stand in their sections", () => {
+    expect(sectionText("Stream data")).toContain(POPULATION_CSV_PATH);
+    expect(sectionText("Problem table and heat cascade")).toContain(PROBLEM_TABLE_CSV_PATH);
+  });
+  it("Engine files and source lists every file, the source and the case", () => {
+    const s = sectionText("Engine files and source");
+    for (const p of [POPULATION_CSV_PATH, PROBLEM_TABLE_CSV_PATH, SUMMARY_CSV_PATH,
+      COMPOSITE_CURVES_CSV_PATH, CANDIDATE_MATCHES_CSV_PATH]) expect(s, p).toContain(p);
+    expect(s).toContain("src/postProcessing/PinchPass.H");
+    expect(s).toContain("tutorials/steady/heat/pinch01_four_stream_classic");
+    expect(s).toContain("gui/src/case/pinchViolations.ts");
   });
 });
 
 describe("the case's own Pinch tab keeps the instrument layout", () => {
   const c = caseTab();
-  it("no moments, no predictions, no witness network, no economic step", () => {
-    expect(c).not.toContain("data-moment=");
-    expect(c).not.toContain("data-prediction=");
+  it("no chapter: no opening, no examples, no problems", () => {
+    expect(c).not.toContain("data-handbook-opening");
+    expect(c).not.toContain("data-example=");
     expect(c).not.toContain("data-witness-network");
-    expect(c).not.toContain("Is it economic?");
+    expect(c).not.toContain("data-lesson-quiz");
+    expect(c).not.toContain("Total annual cost");
   });
-  it("still opens on the plant's figure, with steps 4 and 5 after it", () => {
+  it("opens on the plant's targets and figure, with the approach and the three rules after it", () => {
     const fig = c.indexOf('aria-label="hot and cold composite curves');
     expect(fig).toBeGreaterThan(0);
-    expect(c.indexOf(PINCH_STEPS[3]!.title)).toBeGreaterThan(fig);
-    expect(c).not.toContain(PINCH_STEPS[0]!.title);
+    expect(c.indexOf("data-pinch-targets")).toBeLessThan(fig);
+    expect(c.indexOf("Minimum approach temperature")).toBeGreaterThan(fig);
+    expect(c.indexOf("The three pinch rules")).toBeGreaterThan(c.indexOf("Minimum approach temperature"));
+    expect(c).not.toContain("Stream data");
+    //  its symbols stay folded there
+    expect((c.match(/<details[^>]*data-symbols-panel/g) ?? []).length).toBe(2);
   });
 });
