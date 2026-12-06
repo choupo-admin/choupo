@@ -26,35 +26,36 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  StandardStateTool -- enthalpy, the standard state and equilibrium: what
-  the degree sign really means (registry id `standard-state`; DEV.md 4c, C32).
+  StandardStateTool -- the chapter "Enthalpy, standard state and equilibrium"
+  as a handbook chapter with a live engine (registry id `standard-state`;
+  C535, DEV.md 4c, C32).
 
   ZERO PHYSICS IN THE PANEL.  Every enthalpy drawn is read from a live
   `choupoProps` run of the witness (42 `propertyPoint` ops on SRK, one per
   node of the grid), through each op's own diagnostics: H_ig, H_R and
   H_real in J/mol on the engine's elements datum.  The REFERENCE points are
   read from the witness's shipped CSV (Leachman 2009 through CoolProp,
-  re-computed by bin/curate/reference_h2_enthalpy.py).  What the panel
+  re-computed by bin/curate/reference_h2_enthalpy.py).  What the page
   computes: a subtraction (both sets shifted to h(300 K, 1 bar) = 0), the
-  reader's zero shift (one constant added to every value -- step 6's lesson),
-  two-point differences, and the deviation between the two residuals.
+  zero shift set by the control (one constant added to every value), and
+  differences between two states.  The worked examples read these values;
+  the text is in standardStateLesson.ts.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Switch,
-  Text, Title,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Slider, Stack, Switch,
+  Table, Text, Title,
 } from "@mantine/core";
 
 import { methodCase, useMethodRun } from "../../case/methodRun.js";
-import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import { KnobField, PanelNote } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  STANDARD_STATE_LIMITS, STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS,
+  STANDARD_STATE_LIMITS, STANDARD_STATE_OPENING, STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS,
 } from "./standardStateLesson.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -101,7 +102,7 @@ export function parseReference(csv: string): Map<string, { h: number; hr: number
 }
 
 function fmt(v: number | null | undefined, d: number): string {
-  return v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "—";
+  return v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d).replace("-", "\u2212") : "\u2026";
 }
 
 const SERIES_COLOURS = [
@@ -111,8 +112,25 @@ const SERIES_COLOURS = [
   "var(--mantine-color-yellow-7)", "var(--mantine-color-orange-6)",
 ];
 
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">The example is evaluated once the engine's run has arrived.</Text>
+);
+
 export function StandardStateTool(): JSX.Element {
   const run = useMethodRun(STANDARD_STATE_WITNESS, [], "grid", "choupoProps");
+  const live: EngineRun = { mode: "live", case: STANDARD_STATE_WITNESS, busy: run.busy, runKey: "grid" };
   const [axis, setAxis] = useState<"T" | "P">("T");
   const [zero, setZero] = useState(0);              // kJ/mol added to every value
   const [showRef, setShowRef] = useState(true);
@@ -120,7 +138,6 @@ export function StandardStateTool(): JSX.Element {
   const [fixed, setFixed] = useState<string>("1");   // the held variable's value
   const [a, setA] = useState<string>("300");
   const [b, setB] = useState<string>("1000");
-  const step = lessonStepper(STANDARD_STATE_STEPS);
 
   //  The engine's nodes, by (T, P).
   const engine = useMemo(() => {
@@ -153,7 +170,7 @@ export function StandardStateTool(): JSX.Element {
 
   const h0 = engine.grid.get(refKey(300, 1))?.hreal ?? null;
   const r0 = reference?.get(refKey(300, 1))?.h ?? null;
-  /** Drawn value, kJ/mol: engine, shifted to the common zero plus the slider. */
+  /** Drawn value, kJ/mol: engine, shifted to the common zero plus the control. */
   const hEng = (T: number, P: number): number | null => {
     const p = engine.grid.get(refKey(T, P));
     return p && h0 !== null ? (p.hreal - h0) / 1000 + zero : null;
@@ -162,8 +179,17 @@ export function StandardStateTool(): JSX.Element {
     const r = reference?.get(refKey(T, P));
     return r && r0 !== null ? (r.h - r0) / 1000 + zero : null;
   };
+  /** Difference between two grid states, kJ/mol (the zero cancels). */
+  const dE = (T1: number, P1: number, T2: number, P2: number): number | null => {
+    const x = engine.grid.get(refKey(T1, P1)), y = engine.grid.get(refKey(T2, P2));
+    return engine.complete && x && y ? (y.hreal - x.hreal) / 1000 : null;
+  };
+  const dR = (T1: number, P1: number, T2: number, P2: number): number | null => {
+    const x = reference?.get(refKey(T1, P1)), y = reference?.get(refKey(T2, P2));
+    return x && y ? (y.h - x.h) / 1000 : null;
+  };
 
-  //  The two-point comparison.
+  //  The two-point comparison of the figure.
   const held = Number(fixed), va = Number(a), vb = Number(b);
   const at = (f: (T: number, P: number) => number | null, v: number) =>
     axis === "T" ? f(v, held) : f(held, v);
@@ -230,8 +256,7 @@ export function StandardStateTool(): JSX.Element {
           const colour = SERIES_COLOURS[i % SERIES_COLOURS.length];
           //  The legend is a stacked column in the right margin, never a label
           //  at each line's end: the isobars lie within a kilojoule of one
-          //  another at 1000 K, and five end-labels there overprint (seen on
-          //  the live page, 2026-10-03).
+          //  another at 1000 K, and five end-labels there overprint.
           const legendY = Tp + 10 + 11 * i;
           return (
             <g key={s}>
@@ -278,163 +303,293 @@ export function StandardStateTool(): JSX.Element {
   const convRef = reference?.get(refKey(CONVERTER.T, CONVERTER.P))?.hr ?? null;
   const convShown = conv ? (withResidual ? conv.hreal : conv.hig) / 1000 : null;
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>Enthalpy, the standard state and equilibrium: what does the ° mean?</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            First the behaviour, then the reference, only then the symbol. How much
-            the enthalpy of a real gas moves with temperature against pressure —
-            priced by the engine — and what that makes of the degree sign, the
-            zero of enthalpy, a process at 150 bar, and the three derivatives that
-            all carry a 1/T².
-          </Text>
-        </Box>
+  const alerts = run.err ? (
+    <Alert color="red" variant="light" title="The engine stopped the run">
+      <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{run.err}</Text>
+    </Alert>
+  ) : null;
 
-        <Box>
-          <Title order={5}>How much does the enthalpy of hydrogen really change?</Title>
-          <Text size="sm" mt={4}>
-            Filled points and lines: the engine (SRK) at 40 nodes, straight
-            segments between them. Hollow rings: the reference equation of state
-            (Leachman 2009, through CoolProp). Both shifted so that 300 K and
-            1 bar is zero. Pick two states and read their difference; then move
-            the zero and watch the difference stay.
-          </Text>
-          {run.err && (
-            <Alert color="red" variant="light" mt={8} title="The engine did not finish">
-              <Text size="sm">{run.err}</Text>
-            </Alert>
-          )}
-          <Box mt={10} style={{
-            display: "grid", gap: 14,
-            gridTemplateColumns: "minmax(220px, 270px) 1fr",
-          }}>
-            <Stack gap={8}>
-              <OriginMark of="assumption" note="the states, the axis and the zero you choose" />
-              <SegmentedControl size="xs" fullWidth value={axis} onChange={switchAxis}
-                data={[{ value: "T", label: "vary T, hold P" }, { value: "P", label: "vary P, hold T" }]} />
-              <Select size="xs" label={axis === "T" ? "pressure held [bar]" : "temperature held [K]"}
-                data={heldOptions} value={fixed} onChange={(v) => v && setFixed(v)} allowDeselect={false} />
-              <Group grow gap="xs">
-                <Select size="xs" label={`state A [${axis === "T" ? "K" : "bar"}]`}
-                  data={varyOptions} value={a} onChange={(v) => v && setA(v)} allowDeselect={false} />
-                <Select size="xs" label={`state B [${axis === "T" ? "K" : "bar"}]`}
-                  data={varyOptions} value={b} onChange={(v) => v && setB(v)} allowDeselect={false} />
-              </Group>
-              <KnobSlider
-                knob={{ id: "zero",
-                  label: "zero of the enthalpy: constant added to every value [kJ/mol]",
-                  min: -10, max: 10, step: 0.5, unit: "",
-                  why: "Step 6: the zero is a convention.  Every curve moves by "
-                    + "this constant; no difference between two states does." }}
-                value={zero} onChange={setZero} showWhy />
-              <Switch size="xs" checked={showRef} onChange={(e) => setShowRef(e.currentTarget.checked)}
-                label="show the reference equation of state (hollow rings)" />
-              <PanelNote>
-                Runs <code>tutorials/{STANDARD_STATE_WITNESS}</code> in your browser,
-                on the WASM build of <code>choupoProps</code>: 42{" "}
-                <code>propertyPoint</code> operations on SRK. Only the subtraction,
-                the zero shift and the differences are computed here.
-              </PanelNote>
-            </Stack>
-            <Box style={{ minWidth: 0 }}>
-              <OriginMark of={["engine", "page", "reference"]} note="filled points: SRK in the engine, run in this browser; hollow rings: the reference equation of state the witness ships; the zero shift and the differences: this page" />
-              {run.busy && (
-                <Group gap="sm" mb={6}><Loader size="xs" />
-                  <Text size="xs" c="dimmed">one property run — seconds</Text>
-                </Group>
-              )}
-              {chart}
-              <Group gap="xs" wrap="wrap" mt={6}>
-                <Badge variant="light" color="blue" tt="none">
-                  Δh(A→B) engine: {fmt(dEng, 3)} kJ/mol
-                </Badge>
-                <Badge variant="light" color="gray" tt="none">
-                  Δh(A→B) reference: {fmt(dRef, 3)} kJ/mol
-                </Badge>
-                <Badge variant="light" color="orange" tt="none">
-                  zero shifted by {fmt(zero, 1)} kJ/mol — differences unchanged
-                </Badge>
-              </Group>
-              {worst && (
-                <Text size="xs" c="dimmed" mt={6}>
-                  Where the two residuals disagree most: {worst.T} K, {worst.P} bar —
-                  engine {fmt(worst.eng / 1000, 3)} against reference{" "}
-                  {fmt(worst.ref / 1000, 3)} kJ/mol. The ideal-gas part agrees to a
-                  few joules per mole everywhere; the residual is where SRK is a
-                  model of hydrogen rather than hydrogen.
-                </Text>
-              )}
-            </Box>
-          </Box>
-        </Box>
-
-        {step(1)}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-
-        <Box>
-          <Title order={5}>The process is at 150 bar — the converter&apos;s hydrogen</Title>
-          <OriginMark of={["engine", "page", "reference"]} note="the engine's SRK at the converter's state, beside the shipped reference; the percentage is computed on this page" />
-          <Text size="sm" mt={4}>
-            The witness evaluates hydrogen at the green-ammonia converter&apos;s state,
-            {" "}{CONVERTER.T} K and {CONVERTER.P} bar, as the two halves of step 5.
-            Switch the residual off to price the state as an ideal gas and read
-            the error.
-          </Text>
-          <Group gap="md" mt={8} align="flex-start" wrap="wrap">
-            <Switch size="xs" checked={withResidual}
-              onChange={(e) => setWithResidual(e.currentTarget.checked)}
-              label="add the SRK residual at 150 bar" />
-            <Group gap="xs" wrap="wrap">
-              <Badge variant="light" color="blue" tt="none">
-                ideal-gas rise from 298.15 K: {fmt(conv ? conv.hig / 1000 : null, 3)} kJ/mol
-              </Badge>
-              <Badge variant="light" color={withResidual ? "teal" : "red"} tt="none">
-                h at the converter: {fmt(convShown, 3)} kJ/mol
-                {withResidual ? "" : " (residual dropped)"}
-              </Badge>
-              <Badge variant="light" color="gray" tt="none">
-                residual: engine {fmt(conv ? conv.hr / 1000 : null, 3)}, reference{" "}
-                {fmt(convRef !== null ? convRef / 1000 : null, 3)} kJ/mol
-              </Badge>
-            </Group>
+  // ---- the figure and its controls: first on the page ---------------------------
+  const figureBench = (
+    <Stack gap="xs" data-card="standard-state-figure">
+      <Text size="xs" c={INK}>
+        Molar enthalpy of hydrogen against temperature and pressure.  Filled points and lines: the engine (SRK)
+        at the 40 nodes of the grid, straight segments between them.  Hollow rings: the reference equation of
+        state (Leachman 2009, through CoolProp).  Both sets are measured from the state 300 K and 1 bar.  Red
+        rings: the two states A and B of the difference.
+      </Text>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(220px, 270px) 1fr" }}>
+        <Stack gap={8}>
+          <OriginMark of="assumption" set={["the states, the axis and the zero of the enthalpy"]} />
+          <SegmentedControl size="xs" fullWidth value={axis} onChange={switchAxis}
+            data={[{ value: "T", label: "vary T, hold P" }, { value: "P", label: "vary P, hold T" }]} />
+          <Select size="xs" label={axis === "T" ? "pressure held [bar]" : "temperature held [K]"}
+            data={heldOptions} value={fixed} onChange={(v) => v && setFixed(v)} allowDeselect={false} />
+          <Group grow gap="xs">
+            <Select size="xs" label={`state A [${axis === "T" ? "K" : "bar"}]`}
+              data={varyOptions} value={a} onChange={(v) => v && setA(v)} allowDeselect={false} />
+            <Select size="xs" label={`state B [${axis === "T" ? "K" : "bar"}]`}
+              data={varyOptions} value={b} onChange={(v) => v && setB(v)} allowDeselect={false} />
           </Group>
-          {conv && (
-            <Text size="sm" mt={6}>
-              Pricing the gas as ideal at 150 bar leaves out{" "}
-              <b>{fmt(conv.hr / 1000, 3)} kJ/mol</b>, which is{" "}
-              <b>{fmt(100 * conv.hr / conv.hig, 1)} %</b> of the ideal-gas enthalpy
-              rise from 298.15 K to {CONVERTER.T} K. At 1 bar and the same
-              temperature the residual is {fmt(conv1 ? conv1.hr : null, 1)} J/mol: the
-              real gas at the standard pressure is a hair from the ideal one, and
-              still not the same definition (step 3).
+          <KnobField label={`zero of the enthalpy: constant added to every value = ${fmt(zero, 1)} kJ/mol`}>
+            <Slider min={-10} max={10} step={0.5} value={zero} onChange={setZero} label={null} />
+          </KnobField>
+          <Switch size="xs" checked={showRef} onChange={(e) => setShowRef(e.currentTarget.checked)}
+            label="reference equation of state shown (hollow rings)" />
+          <PanelNote>
+            The case <code>tutorials/{STANDARD_STATE_WITNESS}</code> runs in the browser, on the WASM build of{" "}
+            <code>choupoProps</code>: 42 <code>propertyPoint</code> operations on SRK.  The page computes only
+            the subtraction, the zero shift and the differences.
+          </PanelNote>
+        </Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of={["engine", "page", "reference"]} run={live}
+            note="filled points: SRK in the engine; hollow rings: the reference equation of state the witness ships; the zero shift and the differences: this page" />
+          {run.busy && (
+            <Group gap="sm" mb={6}><Loader size="xs" />
+              <Text size="xs" c="dimmed">one property run</Text>
+            </Group>
+          )}
+          {chart ?? (
+            <Text size="sm" c={INK}>
+              {run.busy ? "computing the 42 states…" : "the engine's values have yet to arrive"}
             </Text>
           )}
-          <PanelNote>
-            Hydrogen is an element, so on the engine&apos;s elements datum its
-            ideal-gas enthalpy is zero at 298.15 K and the number above is the
-            sensible rise. The percentage divides one well-identified difference by
-            another; no percentage of a zero-dependent value appears on this page.
-          </PanelNote>
+          <Group gap="xs" wrap="wrap" mt={6}>
+            <Badge variant="light" color="blue" tt="none">
+              Δh(A→B) engine: {fmt(dEng, 3)} kJ/mol
+            </Badge>
+            <Badge variant="light" color="gray" tt="none">
+              Δh(A→B) reference: {fmt(dRef, 3)} kJ/mol
+            </Badge>
+            <Badge variant="light" color="orange" tt="none">
+              zero shifted by {fmt(zero, 1)} kJ/mol: differences unchanged
+            </Badge>
+          </Group>
+          {worst && (
+            <Text size="xs" c="dimmed" mt={6}>
+              Largest disagreement of the two residuals: {worst.T} K, {worst.P} bar, engine{" "}
+              {fmt(worst.eng / 1000, 3)} against reference {fmt(worst.ref / 1000, 3)} kJ/mol.  The ideal-gas
+              parts agree to a few joules per mole everywhere; the residual is where SRK differs from the
+              measurements the reference equation is fitted to.
+            </Text>
+          )}
         </Box>
-
-        {step(5)}
-        {step(6)}
-        {step(7)}
-        {step(8)}
-        {step(9)}
-        {step(10)}
-
-        <LessonQuiz title="Six questions" questions={STANDARD_STATE_QUIZ}
-          lesson={STANDARD_STATE_STEPS} />
-
-        <LessonLimits limits={STANDARD_STATE_LIMITS} />
-
-        <LessonReferences tool="standard-state" />
-      </Stack>
-    </Box>
+      </Box>
+    </Stack>
   );
+
+  // ---- Example 1: differences between states -----------------------------------
+  const diffRow = (label: string, T1: number, P1: number, T2: number, P2: number): JSX.Element => {
+    const e = dE(T1, P1, T2, P2), r = dR(T1, P1, T2, P2);
+    return (
+      <Table.Tr key={label}>
+        <Table.Td>{label}</Table.Td>
+        <Table.Td>{fmt(e, 2)}</Table.Td><Table.Td>{fmt(r, 2)}</Table.Td>
+        <Table.Td>{fmt(e !== null && r !== null ? e - r : null, 2)}</Table.Td>
+      </Table.Tr>
+    );
+  };
+  const example1 = (
+    <Example n={1} title="Enthalpy differences of hydrogen between two states">
+      <OriginMark of={["engine", "reference"]} run={live}
+        note="the engine's H_real at two nodes of the grid and the shipped reference table at the same two states" />
+      <OriginMark of="page" arithmetic="Δh = [H_real(T2, P2) − H_real(T1, P1)] / 1000, in kJ/mol; the difference column is engine minus reference" />
+      {engine.complete && reference ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-differences="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>change of state</Table.Th><Table.Th>engine, kJ/mol</Table.Th>
+              <Table.Th>reference, kJ/mol</Table.Th><Table.Th>engine − reference, kJ/mol</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {diffRow("300 K to 1000 K at 1 bar", 300, 1, 1000, 1)}
+              {diffRow("1 bar to 1000 bar at 300 K", 300, 1, 300, 1000)}
+              {diffRow("1 bar to 1000 bar at 1000 K", 1000, 1, 1000, 1000)}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        Over this range the enthalpy of hydrogen changes far more with temperature than with pressure.  The
+        pressure contribution is not zero and occurs without any change of temperature.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: the pressure correction --------------------------------------
+  const corrP = [100, 300, 600, 1000];
+  const corrT = [300, 600, 1000];
+  const example2 = (
+    <Example n={2} title="Pressure correction of the enthalpy along three isotherms">
+      <OriginMark of={["engine", "reference"]} run={live}
+        note="H_real of the engine and the shipped reference table, at the nodes of the grid" />
+      <OriginMark of="page" arithmetic="bracket = [H_real(T, P) − H_real(T, 1 bar)] / 1000 in kJ/mol, the second term of h(T, P) = h(T, 1 bar) + bracket" />
+      {engine.complete && reference ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-correction="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>T, K</Table.Th>
+              {corrP.map((P) => <Table.Th key={P}>P = {P} bar: engine / reference, kJ/mol</Table.Th>)}
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {corrT.map((T) => (
+                <Table.Tr key={T}>
+                  <Table.Td>{T}</Table.Td>
+                  {corrP.map((P) => (
+                    <Table.Td key={P}>{fmt(dE(T, 1, T, P), 3)} / {fmt(dR(T, 1, T, P), 3)}</Table.Td>
+                  ))}
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The bracket is positive along every isotherm shown and grows with pressure, as the sign of
+        v(1 − Tα_P) requires for hydrogen at these temperatures.  Against the enthalpy rise with temperature
+        it is the smaller term at every pressure of the table.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: the real gas at 1 bar is not the standard state ---------------
+  const example3 = (
+    <Example n={3} title="Real gas and ideal gas at 1 bar">
+      <OriginMark of="engine" run={live}
+        note="H_R of the engine at 1 bar, from the operation's own diagnostics" />
+      {engine.complete && conv1 ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-onebar="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>state</Table.Th><Table.Th>H_R (real minus ideal gas), J/mol</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>300 K, 1 bar</Table.Td>
+                <Table.Td>{fmt(engine.grid.get(refKey(300, 1))!.hr, 2)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>{CONVERTER.T} K, 1 bar</Table.Td>
+                <Table.Td>{fmt(conv1.hr, 2)}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The real gas at the standard pressure differs from the standard state by a small amount, which is not
+        zero: the first is a state the gas can be in, the second is the rule the tables are built on.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: the converter's hydrogen --------------------------------------
+  const example4 = (
+    <Example n={4} title={`Enthalpy of hydrogen at ${CONVERTER.T} K and ${CONVERTER.P} bar`}>
+      <OriginMark of={["engine", "reference"]} run={live}
+        note="the engine's SRK at the green-ammonia converter's state, beside the shipped reference residual" />
+      <OriginMark of="page" arithmetic="residual share = H_R / H_ig, both from the engine, in %; H_ig is the ideal-gas rise from 298.15 K because hydrogen is an element and its ideal-gas enthalpy is zero at 298.15 K on the elements datum" />
+      <Switch size="xs" checked={withResidual}
+        onChange={(e) => setWithResidual(e.currentTarget.checked)}
+        label="SRK residual included" />
+      {conv ? (
+        <>
+          <Group gap="xs" wrap="wrap">
+            <Badge variant="light" color="blue" tt="none">
+              ideal-gas rise from 298.15 K, H_ig: {fmt(conv.hig / 1000, 3)} kJ/mol
+            </Badge>
+            <Badge variant="light" color={withResidual ? "teal" : "red"} tt="none">
+              h at the converter: {fmt(convShown, 3)} kJ/mol{withResidual ? "" : " (residual dropped)"}
+            </Badge>
+            <Badge variant="light" color="gray" tt="none">
+              residual H_R: engine {fmt(conv.hr / 1000, 3)}, reference{" "}
+              {fmt(convRef !== null ? convRef / 1000 : null, 3)} kJ/mol
+            </Badge>
+          </Group>
+          <Text size="sm">
+            The ideal-gas pricing of the state omits {fmt(conv.hr / 1000, 3)} kJ/mol, which is{" "}
+            {fmt(100 * conv.hr / conv.hig, 1)} % of the ideal-gas enthalpy rise from 298.15 K to {CONVERTER.T} K.
+            The three terms of the enthalpy datum below reduce, for hydrogen, to H_ig + H_R, since the
+            formation enthalpy of an element in its reference state is zero.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- Example 5: the zero moves, the differences stay --------------------------
+  const zeroRow = (T: number, P: number): JSX.Element => (
+    <Table.Tr key={`${T}-${P}`}>
+      <Table.Td>{T} K, {P} bar</Table.Td>
+      <Table.Td>{fmt(hEng(T, P), 3)}</Table.Td>
+      <Table.Td>{fmt(hEng(T, P) !== null ? (hEng(T, P) as number) - zero : null, 3)}</Table.Td>
+    </Table.Tr>
+  );
+  const example5 = (
+    <Example n={5} title="Shift of the zero and the differences between states">
+      <OriginMark of="engine" run={live} note="H_real of the engine at the states listed, measured from 300 K and 1 bar" />
+      <OriginMark of="assumption" set={["the zero of the enthalpy"]} />
+      <OriginMark of="page" arithmetic="shown = [H_real(T, P) − H_real(300 K, 1 bar)] / 1000 + zero, in kJ/mol; the difference is shown minus shown" />
+      {engine.complete ? (
+        <>
+          <Table.ScrollContainer minWidth={420}>
+            <Table withTableBorder withColumnBorders fz="xs" data-example-zero="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>state</Table.Th><Table.Th>h with the zero set by the control, kJ/mol</Table.Th>
+                <Table.Th>h measured from 300 K and 1 bar, kJ/mol</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {zeroRow(300, 1)}{zeroRow(1000, 1)}{zeroRow(300, 1000)}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Text size="sm">
+            Difference between the states 300 K, 1 bar and 1000 K, 1 bar: {fmt((hEng(1000, 1) ?? NaN) - (hEng(300, 1) ?? NaN), 3)} kJ/mol
+            with the zero at {fmt(zero, 1)} kJ/mol, and {fmt(dE(300, 1, 1000, 1), 3)} kJ/mol with the zero at
+            the state 300 K, 1 bar.  The two are one number.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity, titled by it ----------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: STANDARD_STATE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "enthalpy-against-t-p", title: STANDARD_STATE_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(example1)] },
+    section("pressure-correction", 2, bench(example2)),
+    section("standard-state", 3, bench(example3)),
+    section("standard-properties", 4),
+    section("real-state", 5, bench(example4)),
+    section("zero-of-enthalpy", 6, bench(example5)),
+    section("engine-datum", 7),
+    section("reaction-enthalpy-temperature", 8),
+    section("gibbs-equilibrium", 9),
+    section("equilibrium-constant", 10),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Enthalpy, standard state and equilibrium",
+    question: STANDARD_STATE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Hydrogen, SRK: h(1000 K, 1 bar) − h(300 K, 1 bar) = {fmt(dE(300, 1, 1000, 1), 2)} kJ/mol;
+          h(300 K, 1000 bar) − h(300 K, 1 bar) = {fmt(dE(300, 1, 300, 1000), 2)} kJ/mol.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ),
+    steps: STANDARD_STATE_STEPS, quiz: STANDARD_STATE_QUIZ, limits: STANDARD_STATE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="standard-state" doc={doc} alerts={alerts} />;
 }
+
+export default StandardStateTool;
+
+export {
+  STANDARD_STATE_LIMITS, STANDARD_STATE_OPENING, STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS,
+};

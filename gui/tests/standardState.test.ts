@@ -45,7 +45,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
-  STANDARD_STATE_LIMITS, STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS,
+  STANDARD_STATE_LIMITS, STANDARD_STATE_OPENING, STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS,
 } from "../src/ui/methods/standardStateLesson.js";
 import {
   CONVERTER, GRID_P, GRID_T, REFERENCE_PATH, STANDARD_STATE_WITNESS,
@@ -100,66 +100,75 @@ describe("the reference CSV", () => {
 });
 
 describe("the lesson", () => {
-  it("has ten steps, numbered without a gap", () => {
+  it("has ten steps, numbered without a gap, and a summary as its first paragraph", () => {
     expect(STANDARD_STATE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(STANDARD_STATE_OPENING).toContain("standard state");
+    expect(STANDARD_STATE_OPENING).toContain("zero of enthalpy");
   });
 
-  it("quotes step 1's four differences from the golden and the reference", () => {
-    const s = all(1);
-    expect(s).toContain(dEng(300, 1, 1000, 1).toFixed(2));          // 20.64
-    expect(s).toContain(dEng(300, 1, 300, 1000).toFixed(2));        // 1.29
-    expect(s).toContain(dRef(300, 1, 300, 1000).toFixed(2));        // 1.38
-    expect(s).toContain(dEng(1000, 1, 1000, 1000).toFixed(2));      // 1.69
-    expect(s).toContain(dRef(1000, 1, 1000, 1000).toFixed(2));      // 1.73
+  it("types no engine number: the golden's rounded values do not appear in the prose", () => {
+    //  The figure and the examples read the run; the text carries relations only.
+    const text = prose(STANDARD_STATE_STEPS.map((s) => all(s.n)).join(" ") + " " + limits);
+    const typed = [
+      dEng(300, 1, 1000, 1), dEng(300, 1, 300, 1000), dRef(300, 1, 300, 1000),
+      dEng(1000, 1, 1000, 1000), dRef(1000, 1, 1000, 1000),
+      kJ(golden(CONVERTER.key, "H_ig")), kJ(golden(CONVERTER.key, "H_R")),
+    ].map((v) => v.toFixed(2));
+    for (const t of typed) expect(text, t).not.toContain(t);
+    expect(text).not.toContain("J/mol at 300 K");
   });
 
-  it("quotes the real-gas-at-1-bar residuals of step 3's note in J/mol", () => {
-    expect(all(3)).toContain(eng(300, 1, "H_R").toFixed(1) + " J/mol at 300 K");
-    expect(all(3)).toContain(golden(CONVERTER.key1bar, "H_R").toFixed(1) + " J/mol at 733 K");
+  it("reads the example's claims from the files: the pressure bracket is positive and the smaller term", () => {
+    //  Example 1 says temperature moves h far more than pressure; Example 2 says
+    //  the bracket is positive and grows with pressure along 300, 600, 1000 K.
+    expect(dEng(300, 1, 1000, 1)).toBeGreaterThan(5 * dEng(300, 1, 300, 1000));
+    for (const T of [300, 600, 1000]) {
+      let prev = 0;
+      for (const P of [100, 300, 600, 1000]) {
+        const e = dEng(T, 1, T, P), r = dRef(T, 1, T, P);
+        expect(e).toBeGreaterThan(prev);
+        expect(r).toBeGreaterThan(0);
+        prev = e;
+      }
+    }
   });
 
-  it("quotes the converter's two halves and their ratio in step 5", () => {
-    const hig = kJ(golden(CONVERTER.key, "H_ig"));
-    const hr = kJ(golden(CONVERTER.key, "H_R"));
-    const hrRef = kJ(REF.get(refKey(CONVERTER.T, CONVERTER.P))!.hr);
-    const s = all(5);
-    expect(s).toContain(`${hig.toFixed(2)} kJ/mol`);
-    expect(s).toContain(`adds ${hr.toFixed(2)} kJ/mol (reference ${hrRef.toFixed(2)})`);
-    expect(s).toContain(`${(100 * hr / hig).toFixed(1)} % of that rise`);
-  });
-
-  it("repeats step 1's two differences in step 6, where the zero moves", () => {
-    const s = all(6);
-    expect(s).toContain(dEng(300, 1, 1000, 1).toFixed(2));
-    expect(s).toContain(dEng(300, 1, 300, 1000).toFixed(2));
-  });
-
-  it("cites the engine where it prices the three terms", () => {
+  it("cites the engine where it prices the three terms, by file and function", () => {
     const s = all(7);
-    expect(s).toContain("src/thermo/Component.cpp:1775");
-    expect(s).toContain("src/thermo/ThermoPackage.cpp:1645");
-    expect(s).toContain("src/propertyOps/PropertyPoint.cpp:101");
-    //  C259: the two line numbers had drifted (1554, 1393) after the
-    //  2026-11 merges and nothing held them; the cited lines are now read
-    //  back, so the next drift fails here instead of on a reader.
-    const line = (rel: string, n: number) =>
-      readFileSync(new URL(`../../${rel}`, import.meta.url), "utf-8").split("\n")[n - 1] ?? "";
-    expect(line("src/thermo/Component.cpp", 1775))
+    expect(s).toContain("src/thermo/Component.cpp");
+    expect(s).toContain("Component::h_pure_ig");
+    expect(s).toContain("src/thermo/ThermoPackage.cpp");
+    expect(s).toContain("ThermoPackage::H_real");
+    expect(s).toContain("src/propertyOps/PropertyPoint.cpp");
+    //  Without a line number in prose, the named functions are read back from the sources.
+    const src = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf-8");
+    expect(src("src/thermo/Component.cpp")).toContain("scalar Component::h_pure_ig(");
+    expect(src("src/thermo/Component.cpp"))
       .toContain("ONE implementation of the standard-state enthalpy, not two");
-    expect(line("src/thermo/ThermoPackage.cpp", 1645))
-      .toContain("scalar ThermoPackage::H_real(");
-    expect(line("src/propertyOps/PropertyPoint.cpp", 101)).toContain("H_real");
+    expect(src("src/thermo/ThermoPackage.cpp")).toContain("scalar ThermoPackage::H_real(");
+    expect(src("src/propertyOps/PropertyPoint.cpp")).toContain("H_real");
+    expect(/\.cpp:\d+/.test(all(7))).toBe(false);
   });
 
-  it("states the SRK-against-reference gap in its limits, from the files", () => {
-    const pct = (T: number, P: number) =>
-      Math.round(100 * (1 - eng(T, P, "H_R") / REF.get(refKey(T, P))!.hr));
-    expect(limits).toContain(`${pct(300, 1000)} % below the reference at 300 K and 1000 bar`);
-    expect(pct(300, 100)).toBeGreaterThanOrEqual(30);   // "a third below"
-    expect(pct(300, 100)).toBeLessThanOrEqual(36);
-    const conv = Math.round(100 * (1 - golden(CONVERTER.key, "H_R")
-      / REF.get(refKey(CONVERTER.T, CONVERTER.P))!.hr));
-    expect(limits).toContain(`${conv} % below at the converter`);
+  it("states the SRK residual gap as a figure of the page, not in the limits' prose", () => {
+    //  The page names the largest disagreement of the residuals; the limits carry no percentage.
+    expect(limits).not.toMatch(/\d+ % below/);
+    let worst = 0;
+    for (const T of GRID_T) for (const P of GRID_P) {
+      const e = eng(T, P, "H_R"), r = REF.get(refKey(T, P))!.hr;
+      worst = Math.max(worst, Math.abs(e - r));
+    }
+    expect(worst).toBeGreaterThan(0);
+  });
+
+  it("writes no second person in the chapter's strings", () => {
+    const strings = [
+      STANDARD_STATE_OPENING, limits,
+      ...STANDARD_STATE_STEPS.map((s) => all(s.n)),
+      ...STANDARD_STATE_QUIZ.map((q) => q.q + " " + q.feedback + " " + q.options.join(" ")),
+    ].join(" ");
+    expect(/\b(you|your|yours|yourself)\b/i.test(strings)).toBe(false);
+    expect(strings).not.toMatch(/\b(try|notice|imagine|watch)\b/i);
   });
 
   //  No arm here checks that the page names no commercial simulator: that
@@ -176,14 +185,16 @@ describe("the lesson", () => {
       expect(q.correct).toBeLessThan(q.options.length);
       expect(q.feedback.length).toBeGreaterThan(40);
     }
-    //  The brief's six answers: yes, no, can affect, no, no, no.
+    //  The six answers: yes, no, can affect, no, no, no.
     expect(STANDARD_STATE_QUIZ.map((q) => q.options[q.correct]))
       .toEqual(["Yes", "No", "No — it can change it", "No", "No", "No"]);
   });
 
-  it("names its four limits", () => {
+  it("names its four limits by a noun phrase, ids unchanged", () => {
     expect(STANDARD_STATE_LIMITS.map((l) => l.id)).toEqual(
       ["one-substance-one-phase", "srk-is-a-model", "reference-is-an-implementation", "no-study"]);
+    expect(STANDARD_STATE_LIMITS.map((l) => l.title)).toEqual(
+      ["One pure gas, one phase", "SRK against the reference equation", "Reference values", "Scope of the chapter"]);
   });
 });
 
@@ -199,6 +210,7 @@ describe("the panel", () => {
     const e = METHOD_TOOLS.find((t) => t.id === "standard-state")!;
     expect(e.status).toBe("live");
     expect(e.kind).toBe("notes");
+    expect(e.origins).toEqual(["engine", "page", "reference", "assumption"]);
     expect(e.discipline).toBe("Thermodynamics");
     expect(e.theory).toBe("sec:elements-reference");
   });
@@ -352,8 +364,8 @@ describe("C112 point 13: the formation datum is the ideal gas's -- nothing is su
     const hr1 = d.get("ref_1bar")!["H_R"]!;
     expect(hr1).toBeLessThan(-10);
     expect(d.get("ref_1bar")!["H_real"]! - CH4_DHF).toBeCloseTo(hr1, 6);
-    //  The figure step 7's note quotes is this run's, rounded.
-    expect(all(7)).toContain(`about −${Math.abs(Math.round(hr1))} J/mol`);
+    //  The note of step 7 states the term is small and not zero, without typing it.
+    expect(all(7)).toContain("small and not zero");
     //  The convention that would SUBTRACT h_R(298.15 K, 1 bar) is the one for
     //  a datum tabulated on the REAL gas at 1 bar.  Applied here it moves
     //  the ideal-gas limit off the tabulated value by exactly that amount --
@@ -365,6 +377,6 @@ describe("C112 point 13: the formation datum is the ideal gas's -- nothing is su
   it("step 7 says what this test confirms", () => {
     const s = all(7);
     expect(s).toContain("the ideal gas's");
-    expect(s).toContain("no residual is subtracted at the reference");
+    expect(s).toContain("No residual is subtracted at the reference");
   });
 });
