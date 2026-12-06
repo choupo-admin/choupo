@@ -27,31 +27,27 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  DATA RECONCILIATION, AND HOW BAYES HELPS (DEV.md 4c C121) -- four pages:
-  why the measurements do not close a balance; reconciliation read as
-  weighted least squares AND as the Bayesian posterior mode; gross errors,
-  the global and the measurement test; a prior that is not flat, and the
-  posterior covariance.
+  DATA RECONCILIATION, AND HOW BAYES HELPS (DEV.md 4c C121; handbook chapter,
+  C535): the measurement model, the balances and their residuals, weighted
+  least squares read as the Bayesian posterior mode, the posterior
+  distribution and covariance, gross errors with the global and the
+  measurement test, the elimination of an unmeasured flow, an informative
+  prior, and the three answers compared.
 
   WHERE EVERY NUMBER COMES FROM.  The witness
-  `props/reconciliation/reconcile01_recycle_loop` runs in the reader's
-  browser (the WASM build of choupoProps) and writes three CSVs per
-  operation -- the streams, the balances, the covariance -- beside a result
-  JSON carrying the tests.  Every number on every table is read from those;
-  NO reconciliation is computed here.  Page 3's knobs plant the gross error
+  `props/reconciliation/reconcile01_recycle_loop` runs in the browser (the
+  WASM build of choupoProps) and writes three CSVs per operation -- the
+  streams, the balances, the covariance -- beside a result JSON carrying the
+  tests.  Every number on every table is read from those; NO reconciliation
+  is computed here.  The controls of the gross-error example plant the error
   on another meter by overriding two words and two numbers of the witness's
   own propsDict, and the engine runs again.  The only curves drawn from a
-  formula are the bell curves of pages 2, 4 and 5, each a Gaussian whose
-  centre and width are numbers the engine published; the interval charts
-  draw those same centres and widths as bars.
-
-  BAYES VISIBLE AND CENTRAL (DEV.md 4c C137).  The idea the page is built
-  on (CENTRAL_IDEA, Vitor's sentence in English) heads the tool beside the
-  three ingredients; page 2 draws the posterior NARROWING (one stream's
-  likelihood against its posterior, then all seven as intervals); page 5
-  sets three answers side by side -- classical, Bayes with a flat prior,
-  Bayes with yesterday's prior -- all three read from two operations the
-  witness already runs (threeAnswers in dataReconciliationRun.ts).
+  formula are the bell curves, each a Gaussian whose centre and width are
+  numbers the engine published; the interval charts draw those same centres
+  and widths as bars.  The three answers of the last example (classical,
+  Bayes with a flat prior, Bayes with yesterday's prior) are all read from
+  two operations the witness already runs (threeAnswers in
+  dataReconciliationRun.ts).
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -61,10 +57,10 @@ import {
 
 import { useMethodRun, type MethodRunState } from "../../case/methodRun.js";
 import type { OperationResult } from "../../adapters/SolverAdapter.js";
-import { LessonLimits, lessonStepper, LessonReferences, Tex } from "./lessonStep.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  CENTRAL_IDEA, DR_LIMITS, DR_QUIZ, DR_STEPS, THREE_INGREDIENTS,
+  CENTRAL_IDEA, DR_LIMITS, DR_OPENING, DR_QUIZ, DR_STEPS, THREE_INGREDIENTS,
 } from "./dataReconciliationLesson.js";
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
 import {
@@ -75,7 +71,7 @@ import {
   type BalanceRow, type Covariance, type DrOp, type StreamRow, type StreamTable,
   type ThreeAnswers,
 } from "./dataReconciliationRun.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const BORDER = "var(--mantine-color-default-border)";
 const INK = "var(--mantine-color-dimmed)";
@@ -87,17 +83,6 @@ const ACCENT = "var(--mantine-color-blue-6)";
 const C_READING = INK;
 const C_PRIOR = "var(--mantine-color-orange-6)";
 const C_POSTERIOR = "var(--mantine-color-teal-7)";
-
-type PageId = "why" | "bayes" | "gross" | "prior" | "three";
-const PAGES: { value: PageId; label: string }[] = [
-  { value: "why", label: "1 · Why balances do not close" },
-  { value: "bayes", label: "2 · Reconciliation = Bayes" },
-  { value: "gross", label: "3 · Gross errors" },
-  { value: "prior", label: "4 · Priors and precision" },
-  { value: "three", label: "5 · Three answers, side by side" },
-];
-
-const step = lessonStepper(DR_STEPS);
 
 // ---- what one run of the witness published ------------------------------------
 
@@ -136,7 +121,7 @@ function RunGate({ run, children }: { run: MethodRunState; children: () => JSX.E
     return (
       <Group gap={8}>
         <Loader size="xs" />
-        <Text size="sm" c="dimmed">running {DR_WITNESS} with choupoProps in your browser…</Text>
+        <Text size="sm" c="dimmed">Running {DR_WITNESS} with choupoProps.</Text>
       </Group>
     );
   }
@@ -213,7 +198,7 @@ function PlantDiagram({ rows, label, flagged }: {
 
 // ---- tables ------------------------------------------------------------------
 
-function BalanceTable({ rows, after }: { rows: BalanceRow[]; after?: boolean }): JSX.Element {
+export function BalanceTable({ rows, after }: { rows: BalanceRow[]; after?: boolean }): JSX.Element {
   return (
     <Box style={{ overflowX: "auto" }}>
       <Table striped withTableBorder fz="xs" miw={560}>
@@ -269,7 +254,7 @@ function GlobalTest({ diag, title }: { diag: { [k: string]: number }; title: str
       </Text>
       <Text size="xs" c="dimmed" mt={4} fs="italic">
         frequentist tests: p is how often noise alone, every meter healthy, would give a γ this
-        large — not the probability that a meter is faulty (step 14)
+        large — not the probability that a meter is faulty (see the section on fault questions)
       </Text>
     </Box>
   );
@@ -416,13 +401,13 @@ function IntervalPlot<T extends Row>({ rows, series, aria }: {
 
 const L_READING = "reading m ± meter σ (the likelihood of one meter alone)";
 const L_FLAT = "posterior, flat prior: x̂ ± σ(x̂)";
-/** Page 2's two series, on the honest operation's own rows. */
+/** The two series of the narrowing example, on the honest operation's own rows. */
 const PAGE2_SERIES: Series<StreamRow>[] = [
   { label: L_READING, color: C_READING, of: (r) => ({ c: r.reading, h: r.sigma }) },
   { label: L_FLAT, color: C_POSTERIOR, of: (r) => ({ c: r.reconciled, h: r.sigmaReconciled }) },
 ];
 const C_INFORMATIVE = "var(--mantine-color-grape-6)";
-/** Page 5's four series: the reading, then the three answers. */
+/** The four series of the comparison: the reading, then the three answers. */
 const PAGE5_SERIES: Series<ThreeAnswers>[] = [
   { label: L_READING, color: C_READING, of: (r) => ({ c: r.reading, h: r.sigma }) },
   { label: "classical: x̂, a point (no width claimed)", color: TEXT,
@@ -432,54 +417,16 @@ const PAGE5_SERIES: Series<ThreeAnswers>[] = [
     of: (r) => ({ c: r.informative, h: r.informativeSigma }) },
 ];
 
-// ---- page 1 ------------------------------------------------------------------
+const METERS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"];
+const SIZE_KNOB: PanelKnob = {
+  id: "size", label: "Planted gross error", min: DRIFT_MIN, max: DRIFT_MAX, step: 1,
+  unit: DR_UNIT, why: "added to the chosen meter's reading before anything else",
+};
 
-export function WhyPage({ honest }: { honest: OpResult }): JSX.Element {
-  const rows = honest.streams!.rows;
-  return (
-    <Stack gap="md">
-      {step(1)}
-      {/* The plant comes second (DEV.md 4c C277): the question, the plant with
-          its readings, then step 2 naming what the student has just seen. */}
-      <PlantDiagram rows={rows} label={(r) => `${fmt(r.reading, 1)} ± ${fmt(r.sigma, 1)}`} />
-      <Box style={{ overflowX: "auto" }}>
-        <Table striped withTableBorder fz="xs" miw={480}>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>stream</Table.Th>
-              <Table.Th ta="right">reading m [{DR_UNIT}]</Table.Th>
-              <Table.Th ta="right">meter σ [{DR_UNIT}]</Table.Th>
-              <Table.Th ta="right">true x (synthetic) [{DR_UNIT}]</Table.Th>
-              <Table.Th ta="right">error in σ</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {rows.map((r) => (
-              <Table.Tr key={r.stream}>
-                <Table.Td>{r.stream}</Table.Td>
-                <Table.Td ta="right">{fmt(r.reading, 1)}</Table.Td>
-                <Table.Td ta="right">{fmt(r.sigma, 1)}</Table.Td>
-                <Table.Td ta="right">{fmt(r.truth, 1)}</Table.Td>
-                <Table.Td ta="right">
-                  {r.reading !== null && r.truth !== null && r.sigma
-                    ? fmtSigned((r.reading - r.truth) / r.sigma, 2) : "—"}
-                </Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </Box>
-      {step(2)}
-      {step(3)}
-      {step(4)}
-      <BalanceTable rows={honest.balances!} />
-    </Stack>
-  );
-}
 
-// ---- page 2 ------------------------------------------------------------------
+// ---- reconciliation table and posterior narrowing ------------------------------------------------------------------
 
-function ReconciliationTable({ t, showTruth = true }: { t: StreamTable; showTruth?: boolean }): JSX.Element {
+export function ReconciliationTable({ t, showTruth = true }: { t: StreamTable; showTruth?: boolean }): JSX.Element {
   return (
     <Box style={{ overflowX: "auto" }}>
       <Table striped withTableBorder fz="xs" miw={720}>
@@ -527,7 +474,7 @@ function ReconciliationTable({ t, showTruth = true }: { t: StreamTable; showTrut
   );
 }
 
-/** Page 2's picture of the posterior narrowing, for one stream: the
+/** The picture of the posterior narrowing, for one stream: the
  *  likelihood of its meter alone against the posterior after the balances.
  *  Both curves are numbers the engine wrote; the truth is the synthetic one. */
 export function PosteriorNarrowing({ rows, nBalances }: {
@@ -564,175 +511,199 @@ export function PosteriorNarrowing({ rows, nBalances }: {
   );
 }
 
-export function BayesPage({ honest }: { honest: OpResult }): JSX.Element {
-  const t = honest.streams!;
-  const d = honest.diag;
+
+// ---- the chapter's figures and examples ------------------------------------------
+
+const CARD = { border: `1px solid ${BORDER}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap="xs" mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** The recycle-loop plant with its readings, and the readings tabulated. */
+export function PlantFigure({ honest }: { honest: OpResult }): JSX.Element {
+  const rows = honest.streams!.rows;
   return (
     <Stack gap="md">
-      {step(5)}
-      <PlantDiagram rows={t.rows} label={(r) => `${fmt(r.reconciled, 2)}  (read ${fmt(r.reading, 1)})`} />
-      <Text size="sm">
-        The engine's answer on the honest snapshot: the objective at the answer is{" "}
-        <b>{fmt(d.objective, 3)}</b>, and every balance now closes (the column &ldquo;after&rdquo;).
-        The &ldquo;by&rdquo; columns split each adjustment, in meter sigmas, into the part each
-        balance caused; they add up to <Tex mode="inline" src={String.raw`\frac{\hat{x} - m}{\sigma}`} /> on every row.
-      </Text>
-      <ReconciliationTable t={t} />
-      {step(6)}
-      {step(7)}
+      <PlantDiagram rows={rows} label={(r) => `${fmt(r.reading, 1)} ± ${fmt(r.sigma, 1)}`} />
+      <Box style={{ overflowX: "auto" }}>
+        <Table striped withTableBorder fz="xs" miw={480}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>stream</Table.Th>
+              <Table.Th ta="right">reading m [{DR_UNIT}]</Table.Th>
+              <Table.Th ta="right">meter σ [{DR_UNIT}]</Table.Th>
+              <Table.Th ta="right">true x (synthetic) [{DR_UNIT}]</Table.Th>
+              <Table.Th ta="right">error in σ</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => (
+              <Table.Tr key={r.stream}>
+                <Table.Td>{r.stream}</Table.Td>
+                <Table.Td ta="right">{fmt(r.reading, 1)}</Table.Td>
+                <Table.Td ta="right">{fmt(r.sigma, 1)}</Table.Td>
+                <Table.Td ta="right">{fmt(r.truth, 1)}</Table.Td>
+                <Table.Td ta="right">
+                  {r.reading !== null && r.truth !== null && r.sigma
+                    ? fmtSigned((r.reading - r.truth) / r.sigma, 2) : "—"}
+                </Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Stack>
+  );
+}
+
+/** The posterior of one stream narrowing, then every stream as intervals. */
+export function NarrowingFigure({ honest }: { honest: OpResult }): JSX.Element {
+  const t = honest.streams!;
+  return (
+    <Stack gap="md">
       <PosteriorNarrowing rows={t.rows} nBalances={t.balances.length} />
       <IntervalPlot rows={t.rows} series={PAGE2_SERIES}
         aria="every stream: the reading with its meter's sigma, and the posterior with its own" />
       <Text size="xs" c="dimmed">
-        Each pair of bars is one stream, drawn against its true flow (the plant is invented, so the
-        truth is known): grey what the meter alone says, teal what is believed after the balances.
-        Every teal bar is the shorter of its pair.
-      </Text>
-      {step(8)}
-      <BalanceTable rows={honest.balances!} after />
-      {step(9)}
-      <Text size="sm">
-        On this snapshot: rms error of the readings <b>{fmt(d.rmsErrorReadingSigma, 3)}</b> meter
-        sigmas, of the reconciled flows <b>{fmt(d.rmsErrorReconciledSigma, 3)}</b>.
+        Each pair of bars is one stream, drawn against its true flow (the plant is synthetic, so the
+        truth is known): grey is the meter alone, teal the posterior after the balances.  Every teal
+        bar is the shorter of its pair.
       </Text>
     </Stack>
   );
 }
 
-// ---- page 3 ------------------------------------------------------------------
-
-const METERS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"];
-const SIZE_KNOB: PanelKnob = {
-  id: "size", label: "Planted gross error", min: DRIFT_MIN, max: DRIFT_MAX, step: 1,
-  unit: DR_UNIT, why: "added to the chosen meter's reading before anything else",
-};
-
-export function GrossPage({ run, meter, size, setMeter, setSize }: {
-  run: MethodRunState; meter: string; size: number;
-  setMeter: (m: string) => void; setSize: (v: number) => void;
+/** The meter and the size of the planted error, and what the engine ran for them. */
+export function GrossControls({ meter, size, setMeter, setSize, busy }: {
+  meter: string; size: number; setMeter: (m: string) => void; setSize: (v: number) => void;
+  busy: boolean;
 }): JSX.Element {
-  const kept = opOf(run, "drifted", "drifted");
-  const without = opOf(run, "driftedWithout", "driftedWithout");
+  return (
+    <Box px="sm" py={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
+      <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={6}>Planted gross error</Text>
+      <Group align="flex-end" gap="lg" wrap="wrap">
+        <Box>
+          <Text size="xs" mb={4}>meter</Text>
+          <SegmentedControl size="xs" value={meter} onChange={setMeter} data={METERS} />
+        </Box>
+        <Box style={{ minWidth: 240, flex: 1 }}>
+          <KnobSlider knob={SIZE_KNOB} value={size} onChange={setSize} />
+        </Box>
+      </Group>
+      <Text size="xs" c="dimmed" mt={6}>
+        The engine runs the witness with <code>syntheticDrift {"{"} meter {meter}; size {size} t/h; {"}"}</code>{" "}
+        in both drifted operations and <code>exclude {meter};</code> in the second.{busy ? "  Re-running." : ""}
+      </Text>
+    </Box>
+  );
+}
+
+/** The two drifted operations of one run, read once. */
+export function grossOf(run: MethodRunState): { kept: OpResult; without: OpResult } {
+  return { kept: opOf(run, "drifted", "drifted"), without: opOf(run, "driftedWithout", "driftedWithout") };
+}
+
+function GrossGate({ run, children }: {
+  run: MethodRunState; children: (g: { kept: OpResult; without: OpResult }) => JSX.Element;
+}): JSX.Element {
+  return (
+    <RunGate run={run}>{() => {
+      const g = grossOf(run);
+      if (g.kept.why || g.without.why)
+        return <Alert color="red" variant="light" title="the run did not publish what this section reads">
+          <Text size="sm">{g.kept.why ?? g.without.why}</Text></Alert>;
+      return children(g);
+    }}</RunGate>
+  );
+}
+
+/** The plant with the flagged meter, and the balance residuals of the drifted snapshot. */
+export function GrossFigure({ kept }: { kept: OpResult }): JSX.Element {
+  const flagged = new Set(kept.streams!.rows.filter((r) => r.flagged).map((r) => r.stream));
   return (
     <Stack gap="md">
-      {step(10)}
-      <Box px="sm" py={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
-        <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={6}>plant a gross error</Text>
-        <Group align="flex-end" gap="lg" wrap="wrap">
-          <Box>
-            <Text size="xs" mb={4}>meter</Text>
-            <SegmentedControl size="xs" value={meter} onChange={setMeter} data={METERS} />
-          </Box>
-          <Box style={{ minWidth: 240, flex: 1 }}>
-            <KnobSlider knob={SIZE_KNOB} value={size} onChange={setSize} />
-          </Box>
-        </Group>
-        <Text size="xs" c="dimmed" mt={6}>
-          The engine runs the witness again with <code>syntheticDrift {"{"} meter {meter}; size{" "}
-          {size} t/h; {"}"}</code> in both drifted operations and <code>exclude {meter};</code> in the
-          second.  {run.busy ? "re-running…" : ""}
-        </Text>
-      </Box>
-      <RunGate run={run}>{() => {
-        if (kept.why || without.why)
-          return <Alert color="red" variant="light" title="the run did not publish what this page reads">
-            <Text size="sm">{kept.why ?? without.why}</Text></Alert>;
-        const flagged = new Set(kept.streams!.rows.filter((r) => r.flagged).map((r) => r.stream));
-        const ex = without.streams!.rows.find((r) => r.excluded);
-        return (
-          <Stack gap="md">
-            <PlantDiagram rows={kept.streams!.rows} flagged={flagged}
-              label={(r) => `${fmt(r.reading, 1)}  z ${fmtSigned(r.measurementTest, 2)}`} />
-            <BalanceTable rows={kept.balances!} />
-            {step(11)}
-            {step(12)}
-            <Group gap="md" align="stretch" wrap="wrap">
-              <GlobalTest diag={kept.diag} title={`${meter} left in`} />
-              <GlobalTest diag={without.diag} title={`${meter} out of service`} />
-            </Group>
-            {step(13)}
-            <Box style={{ overflowX: "auto" }}>
-              <Table striped withTableBorder fz="xs" miw={640}>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>stream</Table.Th>
-                    <Table.Th ta="right">reading</Table.Th>
-                    <Table.Th ta="right">z, left in</Table.Th>
-                    <Table.Th ta="right">x̂, left in</Table.Th>
-                    <Table.Th ta="right">x̂, {meter} removed</Table.Th>
-                    <Table.Th ta="right">σ(x̂), removed</Table.Th>
-                    <Table.Th ta="right">true (synthetic)</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {kept.streams!.rows.map((r) => {
-                    const w = without.streams!.rows.find((q) => q.stream === r.stream);
-                    return (
-                      <Table.Tr key={r.stream}>
-                        <Table.Td fw={r.flagged ? 700 : 400} c={r.flagged ? "red" : undefined}>
-                          {r.stream}{r.flagged ? " (flagged)" : ""}
-                        </Table.Td>
-                        <Table.Td ta="right">{fmt(r.reading, 1)}</Table.Td>
-                        <Table.Td ta="right">{fmtSigned(r.measurementTest, 2)}</Table.Td>
-                        <Table.Td ta="right">{fmt(r.reconciled, 2)}</Table.Td>
-                        <Table.Td ta="right" fw={w?.excluded ? 700 : 400}>
-                          {fmt(w?.reconciled, 2)}{w?.excluded ? " (from the balances)" : ""}
-                        </Table.Td>
-                        <Table.Td ta="right">{fmt(w?.sigmaReconciled, 2)}</Table.Td>
-                        <Table.Td ta="right">{fmt(r.truth, 1)}</Table.Td>
-                      </Table.Tr>
-                    );
-                  })}
-                </Table.Tbody>
-              </Table>
-            </Box>
-            <BalanceTable rows={without.balances!} />
-            {ex && (
-              <Text size="sm">
-                With {ex.stream} out of service the rest of the plant says {ex.stream} ={" "}
-                <b>{fmt(ex.reconciled, 2)} ± {fmt(ex.sigmaReconciled, 2)}</b> {DR_UNIT}; the meter read{" "}
-                {fmt(ex.reading, 1)}, so it reads <b>{fmtSigned(ex.offset, 2)}</b> {DR_UNIT} off —{" "}
-                <b>{fmtSigned(ex.offsetTest, 3)}</b> standard deviations.  Its measurement test while
-                in service was <b>{fmtSigned(kept.streams!.rows.find((r) => r.stream === ex.stream)?.measurementTest, 3)}</b>.
-              </Text>
-            )}
-          </Stack>
-        );
-      }}</RunGate>
-      {step(14)}
+      <PlantDiagram rows={kept.streams!.rows} flagged={flagged}
+        label={(r) => `${fmt(r.reading, 1)}  z ${fmtSigned(r.measurementTest, 2)}`} />
+      <BalanceTable rows={kept.balances!} />
     </Stack>
   );
 }
 
-// ---- page 4 ------------------------------------------------------------------
-
-/** Three bell curves for one flow -- the reading, the prior, and the
- *  precision-weighted combination -- and the posterior after the balances.
- *  Every centre and width is a number the engine published; the curve is
- *  the Gaussian density drawn through them. */
-function Bells({ r }: { r: StreamRow }): JSX.Element | null {
-  if (r.reading === null || r.sigma === null || r.prior === null || r.priorSigma === null
-    || r.combined === null || r.combinedSigma === null) return null;
-  const curves: Curve[] = [
-    { label: `reading ${fmt(r.reading, 1)} ± ${fmt(r.sigma, 2)}`, mu: r.reading, s: r.sigma, color: C_READING, dash: "4 3" },
-    { label: `prior ${fmt(r.prior, 1)} ± ${fmt(r.priorSigma, 2)}`, mu: r.prior, s: r.priorSigma, color: C_PRIOR, dash: "4 3" },
-    { label: `combined ${fmt(r.combined, 2)} ± ${fmt(r.combinedSigma, 2)}`, mu: r.combined, s: r.combinedSigma, color: ACCENT },
-    { label: `after the balances ${fmt(r.reconciled, 2)} ± ${fmt(r.sigmaReconciled, 2)}`, mu: r.reconciled, s: r.sigmaReconciled, color: C_POSTERIOR },
-  ];
+/** The measurement test of every meter, the plant read with the meter left in, and with it removed. */
+export function MeterTests({ kept, without, meter }: {
+  kept: OpResult; without: OpResult; meter: string;
+}): JSX.Element {
   return (
-    <GaussianPlot curves={curves} axis={`${r.stream} [${DR_UNIT}]`}
-      aria={`the reading, the prior and their combination for ${r.stream}`} />
+    <Box style={{ overflowX: "auto" }}>
+      <Table striped withTableBorder fz="xs" miw={640}>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>stream</Table.Th>
+            <Table.Th ta="right">reading</Table.Th>
+            <Table.Th ta="right">z, left in</Table.Th>
+            <Table.Th ta="right">x̂, left in</Table.Th>
+            <Table.Th ta="right">x̂, {meter} removed</Table.Th>
+            <Table.Th ta="right">σ(x̂), removed</Table.Th>
+            <Table.Th ta="right">true (synthetic)</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {kept.streams!.rows.map((r) => {
+            const w = without.streams!.rows.find((q) => q.stream === r.stream);
+            return (
+              <Table.Tr key={r.stream}>
+                <Table.Td fw={r.flagged ? 700 : 400} c={r.flagged ? "red" : undefined}>
+                  {r.stream}{r.flagged ? " (flagged)" : ""}
+                </Table.Td>
+                <Table.Td ta="right">{fmt(r.reading, 1)}</Table.Td>
+                <Table.Td ta="right">{fmtSigned(r.measurementTest, 2)}</Table.Td>
+                <Table.Td ta="right">{fmt(r.reconciled, 2)}</Table.Td>
+                <Table.Td ta="right" fw={w?.excluded ? 700 : 400}>
+                  {fmt(w?.reconciled, 2)}{w?.excluded ? " (from the balances)" : ""}
+                </Table.Td>
+                <Table.Td ta="right">{fmt(w?.sigmaReconciled, 2)}</Table.Td>
+                <Table.Td ta="right">{fmt(r.truth, 1)}</Table.Td>
+              </Table.Tr>
+            );
+          })}
+        </Table.Tbody>
+      </Table>
+    </Box>
   );
 }
 
-export function PriorPage({ honest, prior }: { honest: OpResult; prior: OpResult }): JSX.Element {
-  const [flow, setFlow] = useState("F2");
+/** The balances after the meter is removed, and what the rest of the plant says of it. */
+export function Elimination({ kept, without }: { kept: OpResult; without: OpResult }): JSX.Element {
+  const ex = without.streams!.rows.find((r) => r.excluded);
+  return (
+    <Stack gap="md">
+      <BalanceTable rows={without.balances!} />
+      {ex && (
+        <Text size="sm">
+          With {ex.stream} out of service the rest of the plant gives {ex.stream} ={" "}
+          <b>{fmt(ex.reconciled, 2)} ± {fmt(ex.sigmaReconciled, 2)}</b> {DR_UNIT}; the meter read{" "}
+          {fmt(ex.reading, 1)}, an offset of <b>{fmtSigned(ex.offset, 2)}</b> {DR_UNIT}, that is{" "}
+          <b>{fmtSigned(ex.offsetTest, 3)}</b> standard deviations.  Its measurement test while
+          in service was <b>{fmtSigned(kept.streams!.rows.find((r) => r.stream === ex.stream)?.measurementTest, 3)}</b>.
+        </Text>
+      )}
+    </Stack>
+  );
+}
+
+/** The precision of every flow before and after, and the posterior covariance matrix. */
+export function CovarianceFigure({ honest, prior }: { honest: OpResult; prior: OpResult }): JSX.Element {
   const h = honest.streams!.rows, p = prior.streams!.rows;
   const cov = honest.cov!;
-  const rowP = p.find((r) => r.stream === flow)!;
   return (
     <Stack gap="md">
-      {step(15)}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder fz="xs" miw={520}>
           <Table.Thead>
@@ -763,7 +734,7 @@ export function PriorPage({ honest, prior }: { honest: OpResult; prior: OpResult
         </Table>
       </Box>
       <Text size="sm">
-        The posterior covariance Σ of the honest reconciliation, in ({DR_UNIT})², as the engine wrote it:
+        Posterior covariance Σ of the reconciliation with a flat prior, in ({DR_UNIT})², as the engine wrote it:
       </Text>
       <Box style={{ overflowX: "auto" }}>
         <Table withTableBorder fz="xs" miw={520}>
@@ -786,19 +757,54 @@ export function PriorPage({ honest, prior }: { honest: OpResult; prior: OpResult
           </Table.Tbody>
         </Table>
       </Box>
-      {step(16)}
+    </Stack>
+  );
+}
+
+/** Three bell curves for one flow -- the reading, the prior, and the
+ *  precision-weighted combination -- and the posterior after the balances.
+ *  Every centre and width is a number the engine published; the curve is
+ *  the Gaussian density drawn through them. */
+function Bells({ r }: { r: StreamRow }): JSX.Element | null {
+  if (r.reading === null || r.sigma === null || r.prior === null || r.priorSigma === null
+    || r.combined === null || r.combinedSigma === null) return null;
+  const curves: Curve[] = [
+    { label: `reading ${fmt(r.reading, 1)} ± ${fmt(r.sigma, 2)}`, mu: r.reading, s: r.sigma, color: C_READING, dash: "4 3" },
+    { label: `prior ${fmt(r.prior, 1)} ± ${fmt(r.priorSigma, 2)}`, mu: r.prior, s: r.priorSigma, color: C_PRIOR, dash: "4 3" },
+    { label: `combined ${fmt(r.combined, 2)} ± ${fmt(r.combinedSigma, 2)}`, mu: r.combined, s: r.combinedSigma, color: ACCENT },
+    { label: `after the balances ${fmt(r.reconciled, 2)} ± ${fmt(r.sigmaReconciled, 2)}`, mu: r.reconciled, s: r.sigmaReconciled, color: C_POSTERIOR },
+  ];
+  return (
+    <GaussianPlot curves={curves} axis={`${r.stream} [${DR_UNIT}]`}
+      aria={`the reading, the prior and their combination for ${r.stream}`} />
+  );
+}
+
+/** The combination of a reading with a prior, one flow at a time. */
+export function PriorBells({ prior }: { prior: OpResult }): JSX.Element {
+  const [flow, setFlow] = useState("F2");
+  const p = prior.streams!.rows;
+  const rowP = p.find((r) => r.stream === flow) ?? p[0]!;
+  return (
+    <Stack gap="xs">
       <Box>
         <Text size="xs" mb={4}>flow</Text>
-        <SegmentedControl size="xs" value={flow} onChange={setFlow} data={p.map((r) => r.stream)} />
+        <SegmentedControl size="xs" value={rowP.stream} onChange={setFlow} data={p.map((r) => r.stream)} />
       </Box>
       <Bells r={rowP} />
       <Text size="xs" c="dimmed">
-        The dashed curves are the reading and the prior; the blue one is their precision-weighted
-        product (the engine's combined value and σ*); the green one is the same flow after the
-        balances have let the other six meters vouch for it.  The densities are drawn to their own
-        heights: a narrower curve stands taller.
+        Dashed curves: the reading and the prior.  Blue: their precision-weighted product (the engine's
+        combined value and σ*).  Green: the same flow after the balances.  Each density is drawn to its own
+        height, so a narrower curve is taller.
       </Text>
-      {step(17)}
+    </Stack>
+  );
+}
+
+/** The verdict on the run with yesterday's prior, the prior-data conflict, and the reconciliation. */
+export function YesterdayFigure({ prior }: { prior: OpResult }): JSX.Element {
+  return (
+    <Stack gap="md">
       <Group gap="md" align="stretch" wrap="wrap">
         <GlobalTest diag={prior.diag} title="with yesterday's prior" />
         <Box px="sm" py={6} style={{ border: `1px solid ${BORDER}`, borderRadius: 4, flex: 1, minWidth: 240 }}>
@@ -811,13 +817,9 @@ export function PriorPage({ honest, prior }: { honest: OpResult; prior: OpResult
         </Box>
       </Group>
       <ReconciliationTable t={prior.streams!} />
-      {step(18)}
-      {step(19)}
     </Stack>
   );
 }
-
-// ---- page 5 ------------------------------------------------------------------
 
 /** One of the three answers, for one stream, on the axis and height scale
  *  every panel shares: the same flow drawn three times, so that a narrower
@@ -836,7 +838,8 @@ function AnswerPanel({ title, sub, curves, marks, range, peak, stream }: {
   );
 }
 
-export function ThreeAnswersPage({ honest, prior }: { honest: OpResult; prior: OpResult }): JSX.Element {
+/** The three answers for one snapshot: classical, Bayes with a flat prior, Bayes with yesterday's. */
+export function ThreeAnswersFigure({ honest, prior }: { honest: OpResult; prior: OpResult }): JSX.Element {
   const [flow, setFlow] = useState("F1");
   const joined = threeAnswers(honest.streams!, prior.streams!);
   if (!joined.ok) {
@@ -869,7 +872,6 @@ export function ThreeAnswersPage({ honest, prior }: { honest: OpResult; prior: O
   const peak = Math.max(...all.map((c) => 1 / c.s));
   return (
     <Stack gap="md">
-      {step(20)}
       <Box>
         <Text size="xs" mb={4}>stream</Text>
         <SegmentedControl size="xs" value={r.stream} onChange={setFlow} data={rows.map((q) => q.stream)} />
@@ -880,7 +882,7 @@ export function ThreeAnswersPage({ honest, prior }: { honest: OpResult; prior: O
           curves={reading}
           marks={[{ label: `x̂ ${fmt(r.classical, 2)}`, at: r.classical, color: TEXT }, ...truth]} />
         <AnswerPanel title="2 · Bayes, flat prior" stream={r.stream} range={range} peak={peak}
-          sub={`${fmt(r.flat, 2)} ± ${fmt(r.flatSigma, 2)} ${DR_UNIT}: the same flow, now with its posterior width`}
+          sub={`${fmt(r.flat, 2)} ± ${fmt(r.flatSigma, 2)} ${DR_UNIT}: the same flow, with its posterior width`}
           curves={[...reading, flatCurve]} marks={truth} />
         <AnswerPanel title="3 · Bayes, yesterday's prior" stream={r.stream} range={range} peak={peak}
           sub={`${fmt(r.informative, 2)} ± ${fmt(r.informativeSigma, 2)} ${DR_UNIT}: the flow and its width both move`}
@@ -889,9 +891,9 @@ export function ThreeAnswersPage({ honest, prior }: { honest: OpResult; prior: O
             ...truth]} />
       </SimpleGrid>
       <Text size="xs" c="dimmed">
-        The three panels share one axis and one height scale, so a narrower belief stands taller.
-        The classical panel draws a point and claims no width; the second draws the same point with
-        its posterior; the third adds yesterday&apos;s prior (dashed orange) and moves both.
+        The three panels share one axis and one height scale, so a narrower belief is taller.  The
+        classical panel draws a point and claims no width; the second draws the same point with its
+        posterior; the third adds yesterday&apos;s prior (dashed orange) and moves both.
       </Text>
       <IntervalPlot rows={rows} series={PAGE5_SERIES}
         aria="every stream: the reading, the classical point, and the two posteriors" />
@@ -924,101 +926,219 @@ export function ThreeAnswersPage({ honest, prior }: { honest: OpResult; prior: O
         </Table>
       </Box>
       <Text size="sm">
-        The frequentist checks of page 3, for the two runs behind the panels: the first two answers are
-        one run, the third is the other.
+        The frequentist tests for the two runs behind the panels: answers 1 and 2 are one run, answer 3 the other.
       </Text>
       <Group gap="md" align="stretch" wrap="wrap">
-        <GlobalTest diag={honest.diag} title="answers 1 and 2 (the honest run)" />
+        <GlobalTest diag={honest.diag} title="answers 1 and 2 (flat prior)" />
         <GlobalTest diag={prior.diag} title="answer 3 (with yesterday's prior)" />
       </Group>
     </Stack>
   );
 }
 
-// ---- the tool ----------------------------------------------------------------
+/** The root-mean-square errors of the readings and of the reconciled flows. */
+export function ErrorSentence({ honest }: { honest: OpResult }): JSX.Element {
+  const d = honest.diag;
+  return (
+    <Text size="sm">
+      On this snapshot the root-mean-square error of the readings is <b>{fmt(d.rmsErrorReadingSigma, 3)}</b>{" "}
+      meter sigmas and that of the reconciled flows <b>{fmt(d.rmsErrorReconciledSigma, 3)}</b>; the objective at
+      the answer is <b>{fmt(d.objective, 3)}</b>.
+    </Text>
+  );
+}
 
-/** The idea the page is built on, and its three ingredients (DEV.md 4c C137). */
+/** Prior, likelihood and posterior: the idea the chapter rests on, and its three ingredients. */
 export function CentralIdea(): JSX.Element {
   return (
     <Box px="sm" py={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4,
       borderLeft: `3px solid ${C_POSTERIOR}` }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase">the idea this page is built on</Text>
-      <Text size="md" mt={4} fs="italic">{CENTRAL_IDEA}</Text>
+      <Text size="md" fs="italic">{CENTRAL_IDEA}</Text>
       <Group gap="lg" mt={6} wrap="wrap" align="flex-start">
         {THREE_INGREDIENTS.map((g) => (
           <Text key={g.word} size="xs" style={{ flex: 1, minWidth: 200 }}>
-            <b>{g.word}</b> — {g.means}
+            <b>{g.word}</b>: {g.means}
           </Text>
         ))}
       </Group>
       <Text size="xs" c="dimmed" mt={6}>
-        <Tex mode="inline" src={String.raw`\text{posterior} \propto \text{likelihood} \times \text{prior}`} />, always under the exact balances (page 1, step 1)
+        <Tex mode="inline" src={String.raw`\text{posterior} \propto \text{likelihood} \times \text{prior}`} />, with the balances exact
       </Text>
     </Box>
   );
 }
 
+// ---- the chapter -------------------------------------------------------------
+
 export function DataReconciliationTool(): JSX.Element {
-  const [page, setPage] = useState<PageId>("why");
   const [meter, setMeter] = useState(DRIFT_DEFAULT_METER);
   const [size, setSize] = useState(DRIFT_DEFAULT_SIZE);
-  //  The shipped run serves every page; page 3's knobs start a second run
+  //  The shipped run serves every section; the knobs start a second run
   //  only once they leave the case's own drift.
   const base = useMethodRun(DR_WITNESS, [], "", "choupoProps");
   const shipped = meter === DRIFT_DEFAULT_METER && size === DRIFT_DEFAULT_SIZE;
   const knobs = useMemo(() => driftOverrides(meter, size), [meter, size]);
-  const explore = useMethodRun(page === "gross" && !shipped ? DR_WITNESS : null, knobs,
-    `${meter}:${size}`, "choupoProps");
+  const explore = useMethodRun(!shipped ? DR_WITNESS : null, knobs, `${meter}:${size}`, "choupoProps");
   const honest = useMemo(() => opOf(base, "honest", "honest"), [base]);
   const prior = useMemo(() => opOf(base, "yesterday", "yesterday"), [base]);
+  const grossRun = shipped ? base : explore;
+
+  const live: EngineRun = { mode: "live", case: DR_WITNESS, busy: base.busy, runKey: "shipped" };
+  const liveGross: EngineRun = { mode: "live", case: DR_WITNESS, busy: grossRun.busy,
+    responds: ["Planted gross error"], runKey: `${meter}:${size}` };
 
   const ready = (o: OpResult, body: () => JSX.Element): JSX.Element => (
     <RunGate run={base}>{() => (o.why
-      ? <Alert color="red" variant="light" title="the run did not publish what this page reads">
+      ? <Alert color="red" variant="light" title="the run did not publish what this section reads">
           <Text size="sm">{o.why}</Text></Alert>
       : body())}</RunGate>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Data reconciliation, and how Bayes helps</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Plant meters are noisy, so their readings do not close the mass balances the true flows
-            obey.  Reconciliation finds the flows that do, moving each reading as little as its
-            meter allows — and read through Bayes, that answer is a distribution over the true
-            state: its most probable point and how well it is known.  Then: how to tell noise from
-            a meter that lies, what a prior that is not flat adds, and the three answers side by
-            side.
-          </Text>
-        </Box>
-        <CentralIdea />
-        <Alert color="gray" variant="light" title="Synthetic data, said plainly">
-          <Text size="sm">
-            The plant, its true flows, the meter uncertainties, the noise, the planted gross error
-            and yesterday&apos;s prior are all invented for the exercise; the case files say so line
-            by line.  Every number on the page is the engine&apos;s, from a run of{" "}
-            <code>{DR_WITNESS}</code> in your browser.
-          </Text>
-        </Alert>
-        <SegmentedControl fullWidth value={page} onChange={(v) => setPage(v as PageId)} data={PAGES} />
-        <OriginMark of={["engine", "assumption"]} note="every reconciled number, test and covariance is the witness run in this browser (choupoProps); the readings, their σ, the true flows, the planted error and the prior are invented for the exercise, and the knobs are yours; the bell curves are drawn from the engine's centres and widths" />
-        {page === "why" && ready(honest, () => <WhyPage honest={honest} />)}
-        {page === "bayes" && ready(honest, () => <BayesPage honest={honest} />)}
-        {page === "gross" && (
-          <GrossPage run={shipped ? base : explore} meter={meter} size={size}
-            setMeter={setMeter} setSize={setSize} />
-        )}
-        {page === "prior" && ready(prior, () => <PriorPage honest={honest} prior={prior} />)}
-        {page === "three" && ready(honest.why ? honest : prior,
-          () => <ThreeAnswersPage honest={honest} prior={prior} />)}
-        <LessonQuiz title="Check your understanding (all five pages)"
-          questions={DR_QUIZ} lesson={DR_STEPS} />
-        <LessonLimits limits={DR_LIMITS} />
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: DR_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
 
-        <LessonReferences tool="data-reconciliation" />
-      </Stack>
-    </Box>
+  //  ---- the figure: the plant with its readings, drawn at once -------------------
+  const figure = bench(ready(honest, () => <PlantFigure honest={honest} />));
+  const modelNote = bench(
+    <Group gap={8} wrap="nowrap" align="flex-start">
+      <Text size="sm" c="dimmed">
+        The plant, its true flows, the meter uncertainties, the noise, the planted gross error and
+        yesterday&apos;s prior are synthetic; the case files declare them line by line.  Every
+        reconciled number, test and covariance is the engine&apos;s, from a run of <code>{DR_WITNESS}</code>.
+      </Text>
+      <OriginMark of={["engine", "assumption"]} run={live} note="every reconciled number, test and covariance is the witness run with choupoProps; the readings, their sigma, the true flows, the planted error and the prior are synthetic inputs of the case" />
+    </Group>,
   );
+
+  const exResiduals = bench(
+    <Example n={1} title="Balance residuals at the readings">
+      {ready(honest, () => <BalanceTable rows={honest.balances!} />)}
+      <OriginMark of="engine" run={live} note="residual, standard deviation and ratio are the witness's balance table" />
+    </Example>,
+  );
+  const exReconciled = bench(
+    <Example n={2} title="Reconciled flows of the recycle loop">
+      {ready(honest, () => <ReconciliationTable t={honest.streams!} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="reconciled flows, adjustments and by-balance parts are the engine's; the true flows are the synthetic plant's" />
+    </Example>,
+  );
+  const exNarrowing = bench(
+    <Example n={3} title="Posterior width of each stream">
+      {ready(honest, () => <NarrowingFigure honest={honest} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; each bell curve is the Gaussian density through them; the true flows are synthetic" />
+    </Example>,
+  );
+  const exMultipliers = bench(
+    <Example n={4} title="Residuals after reconciliation and balance multipliers">
+      {ready(honest, () => <BalanceTable rows={honest.balances!} after />)}
+      <OriginMark of="engine" run={live} note="the balance table after reconciliation and the multiplier of each balance as the engine writes it" />
+    </Example>,
+  );
+  const exError = bench(
+    <Example n={5} title="Error against the true flows">
+      {ready(honest, () => <ErrorSentence honest={honest} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="the root-mean-square errors are the engine's; the true flows are the synthetic plant's" />
+    </Example>,
+  );
+  const exGross = bench(
+    <Example n={6} title="A gross error planted on one meter">
+      <GrossControls meter={meter} size={size} setMeter={setMeter} setSize={setSize} busy={grossRun.busy} />
+      <GrossGate run={grossRun}>{(g) => <GrossFigure kept={g.kept} />}</GrossGate>
+      <OriginMark of={["engine", "assumption"]} run={liveGross} set={["Planted gross error"]} note="balances, tests and flags are the engine's, for the planted error the controls set" />
+    </Example>,
+  );
+  const exGlobal = bench(
+    <Example n={7} title="Global test, meter left in and meter removed">
+      <GrossGate run={grossRun}>{(g) => (
+        <Group gap="md" align="stretch" wrap="wrap">
+          <GlobalTest diag={g.kept.diag} title={`${meter} left in`} />
+          <GlobalTest diag={g.without.diag} title={`${meter} out of service`} />
+        </Group>
+      )}</GrossGate>
+      <OriginMark of="engine" run={liveGross} note="the statistic, its critical value and the p-value are the engine's" />
+    </Example>,
+  );
+  const exMeter = bench(
+    <Example n={8} title="Measurement test of every meter">
+      <GrossGate run={grossRun}>{(g) => <MeterTests kept={g.kept} without={g.without} meter={meter} />}</GrossGate>
+      <OriginMark of={["engine", "assumption"]} run={liveGross} note="the scores and the reconciled flows are the engine's; the true flows are synthetic" />
+    </Example>,
+  );
+  const exElim = bench(
+    <Example n={9} title="The meter taken out of service">
+      <GrossGate run={grossRun}>{(g) => <Elimination kept={g.kept} without={g.without} />}</GrossGate>
+      <OriginMark of="engine" run={liveGross} note="the balances with the meter removed and the estimate read back from them are the engine's" />
+    </Example>,
+  );
+  const exCov = bench(
+    <Example n={10} title="Posterior covariance of the reconciled flows">
+      {ready(prior, () => <CovarianceFigure honest={honest} prior={prior} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="the widths and the covariance are the engine's; the prior is the case's synthetic yesterday" />
+    </Example>,
+  );
+  const exBells = bench(
+    <Example n={11} title="Reading, prior and their combination for one flow">
+      {ready(prior, () => <PriorBells prior={prior} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; the prior is the case's synthetic yesterday" />
+    </Example>,
+  );
+  const exYesterday = bench(
+    <Example n={12} title="Reconciliation with yesterday's estimate as the prior">
+      {ready(prior, () => <YesterdayFigure prior={prior} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="the tests and the reconciled flows are the engine's; the prior is the case's synthetic yesterday" />
+    </Example>,
+  );
+  const exThree = bench(
+    <Example n={13} title="Three answers for one snapshot">
+      {ready(honest.why ? honest : prior, () => <ThreeAnswersFigure honest={honest} prior={prior} />)}
+      <OriginMark of={["engine", "assumption"]} run={live} note="every answer is a number the engine published for the honest and the yesterday operations; the true flows and the prior are synthetic" />
+    </Example>,
+  );
+
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "measurement-model", title: DR_STEPS.find((s) => s.n === 2)!.title,
+      pieces: [figure, { kind: "step", n: 2 }, modelNote] },
+    section("balances", 3),
+    section("residuals", 4, exResiduals),
+    section("bayes", 1, bench(<CentralIdea />)),
+    section("wls", 5, exReconciled),
+    section("mode", 6),
+    section("posterior", 7, exNarrowing),
+    section("multipliers", 8, exMultipliers),
+    section("error", 9, exError),
+    section("gross", 10, exGross),
+    section("global", 11, exGlobal),
+    section("measurement-test", 12, exMeter),
+    section("elimination", 13, exElim),
+    section("fault", 14),
+    section("covariance", 15, exCov),
+    section("combination", 16, exBells),
+    section("yesterday", 17, exYesterday),
+    section("evolution", 18),
+    section("soft-sensors", 19),
+    section("comparison", 20, exThree),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Data reconciliation, and how Bayes helps",
+    question: DR_OPENING,
+    openingNumber: honest.streams && !honest.why ? (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Recycle loop, seven meters, four balances: F1 is read {fmt(honest.streams.rows[0]!.reading, 2)} ±{" "}
+          {fmt(honest.streams.rows[0]!.sigma, 2)} {DR_UNIT} and reconciles to{" "}
+          {fmt(honest.streams.rows[0]!.reconciled, 2)} ± {fmt(honest.streams.rows[0]!.sigmaReconciled, 2)} {DR_UNIT}.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ) : undefined,
+    steps: DR_STEPS,
+    quiz: DR_QUIZ,
+    limits: DR_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="data-reconciliation" doc={doc} />;
 }
