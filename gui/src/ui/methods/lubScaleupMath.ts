@@ -32,9 +32,10 @@
 
   THE ENGINE IS THE JUDGE, NOT THE SOURCE.  The fixed-bed unit publishes its
   OWN stoichiometric time (`t_stoichiometric_<i>`, analytic, announced
-  BEFORE the run -- src/unitOperations/batch/FixedBedAdsorber.cpp:873-874)
+  BEFORE the run -- src/unitOperations/batch/FixedBedAdsorber.cpp, where the
+  campaign's initial state is set)
   and its OWN retention factor (`retention_factor_<i>`, the isotherm's
-  q*(c_in) folded in -- FixedBedAdsorber.cpp:3295-3296).  The tool draws the
+  q*(c_in) folded in -- FixedBedAdsorber.cpp, kpis()).  The tool draws the
   hand method's numbers BESIDE those two, and a disagreement is a finding
   about the curve (a cut tail, a bed not at equilibrium, a coarse mesh),
   never a moved answer.  Nothing here reaches an isotherm, a rate law or a
@@ -156,7 +157,7 @@ export interface StoichiometricResult {
  * t_st = INTEGRAL(1 - c_out/c_in) dt, as the trapezoid rule over the samples
  * -- what a student does on the data, and exactly the quadrature the engine's
  * `integral_anchor_<i>` KPI runs on its own outlet
- * (FixedBedAdsorber.H:182-183).  Integrated from the FIRST sample to the
+ * (FixedBedAdsorber.cpp, the outlet sampler).  Integrated from the FIRST sample to the
  * LAST; the tail after the last sample is dropped and the result says so.
  */
 export function stoichiometricTime(
@@ -189,6 +190,24 @@ export function lubFromTimes(tB: number, tSt: number, lLab: number): LubResult {
   const fUsed = tB / tSt;
   const lub = lLab * (1 - fUsed);
   return { fUsed, lub, lMtz: 2 * lub };
+}
+
+/**
+ * The fraction of the bed's capacity taken up at the breakthrough time, by
+ * the area above the curve:
+ *
+ *     f_used = INTEGRAL_0^{t_b} (1 - c_out/c_in) dt / t_st
+ *
+ * `lubFromTimes` uses t_b/t_st, which is this ratio with the solute that
+ * leaked before t_b neglected; the two differ by INTEGRAL_0^{t_b} f dt / t_st.
+ * Same trapezoid rule, over the samples up to t_b with t_b interpolated in.
+ */
+export function usedFractionByArea(curve: Curve, tB: number, tSt: number): number {
+  const seg = curveSegment(curve, curve.t[0]!, tB);
+  let area = 0;
+  for (let k = 1; k < seg.t.length; k++)
+    area += 0.5 * (seg.t[k]! - seg.t[k - 1]!) * ((1 - seg.f[k - 1]!) + (1 - seg.f[k]!));
+  return area / tSt;
 }
 
 export interface ScaleUpInput {
@@ -240,7 +259,7 @@ export function loadingFromCurve(
 }
 
 /** q*(c_in) from the ENGINE's own retention factor, its definition
- *  R_f = eps + rho_b q*(c_in)/c_in (FixedBedAdsorber.cpp:1025-1027) solved for q*. */
+ *  R_f = eps + rho_b q*(c_in)/c_in (FixedBedAdsorber.cpp, kpis()) solved for q*. */
 export function loadingFromRetention(
   rF: number, eps: number, cIn: number, rhoB: number,
 ): number {
@@ -253,11 +272,11 @@ export interface LabColumn {
   /** The `units[]` entry whose name matched the KPI unit, if any. */
   unitFound: boolean;
   /** Bed length, superficial velocity, void fraction: operation.{L,u,eps}
-   *  (FixedBedAdsorber.cpp:209-212), converted to SI. */
+   *  (FixedBedAdsorber.cpp, the operation block), converted to SI. */
   L: number | null;
   u: number | null;
   eps: number | null;
-  /** The adsorbent record's `rho_bulk` (Adsorbent.cpp:42), read from the
+  /** The adsorbent record's `rho_bulk` (Adsorbent.cpp), read from the
    *  case's own vendored copy; null when the case vendors none. */
   rhoB: number | null;
   adsorbent: string | null;
@@ -340,7 +359,7 @@ export function readLabColumn(files: CaseFiles | null, unit: string): LabColumn 
   out.adsorbent = ads;
   // The engine's own order: the case-local `constant/adsorbents/<name>.dat`
   // overlay is read over the flat `constant/assets/` scan
-  // (AdsorbentRegistry.cpp:138-151).
+  // (AdsorbentRegistry.cpp).
   const raw = files?.rawFiles ?? files?.extraFiles ?? {};
   for (const rel of [`constant/adsorbents/${ads}.dat`, `constant/assets/${ads}.dat`]) {
     const body = raw[rel];
@@ -357,6 +376,26 @@ export function readLabColumn(files: CaseFiles | null, unit: string): LabColumn 
       + "engine reads its rho_bulk from data/standards/assets/ then, which "
       + "the run does not publish as a KPI)");
   return out;
+}
+
+/**
+ * The axial mesh the case declares for the unit (`operation.nCells`), or null
+ * when the unit or the key is absent or the value is not a whole number.
+ * Read so that a second bed can be run at the SAME cell size as the first.
+ */
+export function readDeclaredCells(files: CaseFiles | null, unit: string): number | null {
+  const leaf = unit.split(".").pop() ?? unit;
+  const units = files?.flowsheet?.["units"];
+  if (!Array.isArray(units)) return null;
+  for (const u of units) {
+    if (!isDict(u)) continue;
+    if (u["name"] !== unit && u["name"] !== leaf) continue;
+    const o = u["operation"];
+    if (!isDict(o) || o["nCells"] === undefined) return null;
+    const v = scalarToSI(o["nCells"]);
+    return Number.isInteger(v) && v > 0 ? v : null;
+  }
+  return null;
 }
 
 // ---- Curve helpers the plot uses -------------------------------------------

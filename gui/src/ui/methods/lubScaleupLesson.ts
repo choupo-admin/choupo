@@ -13,386 +13,378 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The LUB scale-up lesson, as DATA -- the design method that turns a measured
-  breakthrough curve from a laboratory column into a full-scale bed.
+  The chapter "Scale-up of a fixed-bed adsorber by the length of unused bed",
+  as DATA: the opening paragraph, one step per quantity or method, the limits
+  and the problems.  LubScaleupTool.tsx draws it as a handbook chapter
+  (lessonDocument.tsx, form "handbook") and places the worked examples, which
+  read the engine's run, inside the sections.
 
-  It is a DIFFERENT lesson from breakthroughLesson.ts and deliberately does
-  not repeat it.  That page teaches what the S-curve IS (a mass-transfer zone
-  going past the exit) and defines LUB in one step; this one starts from a
-  curve a student already has and asks the plant question: how long a bed,
-  at what diameter, for the service time the process needs.  The two share
-  their symbols on purpose -- a reader who has done that page meets nothing
-  renamed here.
+  The relations are written as the engine and the page evaluate them, read in
+  the code and not from memory:
 
-  Everything asserted was checked against the code and the witness before it
-  was written, never against memory:
+    the fixed-bed model, its mesh and scheme   src/unitOperations/batch/
+                                               FixedBedAdsorber.H (head)
+    the declared column L, area, eps, u, T, P  FixedBedAdsorber.cpp, the
+                                               operation block
+    rho_b                                      the adsorbent record's rho_bulk
+                                               (Adsorbent.cpp)
+    t_stoichiometric_<i> = (L/u) R_f           FixedBedAdsorber.cpp, where the
+                                               campaign's initial state is set;
+                                               no term for an initial loading
+    integral_anchor_<i>, the 5/50/95 % times   FixedBedAdsorber.cpp, the outlet
+                                               sampler (trapezoid and linear
+                                               interpolation over every
+                                               accepted step)
+    retention_factor_<i>, qbar_<i>_final       FixedBedAdsorber.cpp, kpis()
+    the page's own arithmetic                  lubScaleupMath.ts
+    the witness                                tutorials/batch/adsorber/
+                                               batch13_breakthrough_co2
 
-    what the engine solves            src/unitOperations/batch/FixedBedAdsorber.H:41
-    the declared lab column           system/flowsheetDict operation {L, area,
-                                      eps, u, T, P} -- FixedBedAdsorber.cpp:209-214
-    rho_b from the adsorbent record   Adsorbent.cpp:42 (`rho_bulk`),
-                                      FixedBedAdsorber.cpp:262
-    the pre-run t_st claim            FixedBedAdsorber.cpp:873-874, printed at
-                                      1025-1031
-    the engine's own trapezoid        FixedBedAdsorber.cpp:2040
-    the engine's own 5 % crossing     FixedBedAdsorber.cpp:2041-2048
-    the KPIs the tool reads           FixedBedAdsorber.cpp:3295-3303, 3341
-    the witness's numbers             tutorials/batch/adsorber/
-                                        batch13_breakthrough_co2/{system,expected}
+  The numbers of the witness are not typed here: the examples print them from
+  the run.  The symbols are those of breakthroughLesson.ts.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonLimit, LessonStep, SymbolGloss };
 
-/** The ten-minute lead: the question, the one idea, one number the page
- *  itself produces (hand arithmetic below, at the engine's sampled curve:
- *  t_b 2913 s, t_st 3040.7 s, L_lab 0.5 m, t_req 10000 s). */
-export const LUB_SCALEUP_LEAD: { question: string; idea: string; number: string } = {
-  question: "A short laboratory column has given you a breakthrough curve.  "
-    + "How long must the plant bed be to hold the outlet on specification "
-    + "for a required service time?",
-  idea: "Near the exit of the bed the solute sits in a travelling band (the "
-    + "mass-transfer zone, the stretch where the solid goes from clean to "
-    + "full; the Bed page draws it).  When you switch beds the band is "
-    + "still inside the column, so the last stretch of bed is unused: the "
-    + "length of unused bed, LUB.  If the band keeps its shape, LUB depends "
-    + "on the conditions (velocity, particle size, temperature, feed) and "
-    + "not on how long the bed is.  So the plant bed is the bed that would "
-    + "do the job if the front were perfectly sharp (the equilibrium "
-    + "section, from the stoichiometric time t_st) plus that same LUB, "
-    + "added once.",
-  number: "Classroom bed, 0.5 m, u = 0.05 m/s: t_b = 2913 s of t_st = 3041 s, "
-    + "so LUB = 0.5 (1 − 2913/3041) = 2.1 cm.  For t_req = 10 000 s at the "
-    + "same u: equilibrium section 0.5 × 10 000/3041 = 1.644 m, plus 2.1 cm, "
-    + "L_full = 1.665 m, of which 98.7 % does equilibrium work.",
-};
+/** The chapter's opening paragraph: its summary. */
+export const LUB_SCALEUP_OPENING =
+  "A fixed-bed adsorber is taken off stream at the breakthrough time \\(t_b\\), when "
+  + "the outlet concentration reaches a set fraction \\(f_b\\) of the feed. At that "
+  + "instant the mass-transfer zone is still inside the bed, so part of the capacity "
+  + "is not used. The stoichiometric time \\(t_\\mathrm{st}\\), the area above the "
+  + "breakthrough curve \\(c_\\mathrm{out}/c_\\mathrm{in}\\) against \\(t\\), is the "
+  + "time at which a front with no width would leave the bed, and the length of "
+  + "unused bed is \\(\\mathrm{LUB} = L_\\mathrm{lab}(1 - t_b/t_\\mathrm{st})\\), in m. "
+  + "On a favourable isotherm the zone reaches a constant pattern, and LUB then "
+  + "depends on the adsorbent, the particle size, the feed, the temperature and the "
+  + "superficial velocity \\(u\\), and not on the bed length. A bed for a service time "
+  + "\\(t_\\mathrm{req}\\) at the same \\(u\\) is therefore the equilibrium section "
+  + "\\(L_\\mathrm{es} = L_\\mathrm{lab}\\,t_\\mathrm{req}/t_\\mathrm{st}\\) plus the same "
+  + "LUB, \\(L_\\mathrm{full} = L_\\mathrm{es} + \\mathrm{LUB}\\), and its diameter "
+  + "follows from the design flow, \\(D = \\sqrt{4Q/(\\pi u)}\\). The figure is the "
+  + "engine's integration of a laboratory column; the page reads the two times off "
+  + "it, with the engine's own values beside each step.";
 
 export const LUB_SCALEUP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "What a laboratory run gives you, and what the plant asks for",
-    body: "A breakthrough experiment is cheap: pack a short column, feed it "
-      + "at a fixed superficial velocity, and log the outlet concentration "
-      + "against time until the column is spent.  What you hold afterwards "
-      + "is one curve, c_out/c_in against t, measured at a known column "
-      + "length, velocity, feed concentration, packing density, void "
-      + "fraction and temperature.  The plant question is different in kind: "
-      + "not what this column did, but how long a bed and what diameter will "
-      + "hold a required feed flow for a required service time before the "
-      + "outlet goes off specification.  The whole method rests on one "
-      + "premise, and it is stated here rather than discovered later: on a "
-      + "favourable isotherm (one that bends over, so the solid takes up "
-      + "the solute eagerly at low concentration and the front sharpens as "
-      + "it travels) the mass-transfer zone, the stretch of bed over which "
-      + "the solid goes from clean to full, once formed, travels down the "
-      + "bed without changing shape: a constant pattern.  Its length is then a property "
-      + "of the adsorbent, the feed, the velocity, the temperature and the "
-      + "particle size -- and not of the bed length.  That is what lets a "
-      + "half-metre column say anything about a three-metre bed.",
+    title: "Breakthrough curve and breakthrough time",
+    body: "A breakthrough experiment feeds a packed column at constant superficial "
+      + "velocity and composition and records the outlet concentration until it "
+      + "equals the feed. The record is the breakthrough curve, "
+      + "\\(f(t) = c_\\mathrm{out}/c_\\mathrm{in}\\), valid for the column length, "
+      + "velocity, feed concentration, temperature, pressure, adsorbent and particle "
+      + "size of the run. The curve drawn here is computed: the engine's fixed bed "
+      + "(FixedBedAdsorber) integrates a solute balance with axial dispersion and a "
+      + "linear-driving-force uptake, at constant declared \\(u\\), pressure and "
+      + "temperature, by finite volumes on a declared uniform mesh. The breakthrough "
+      + "time \\(t_b\\) is the first time the curve reaches the criterion \\(f_b\\). "
+      + "The criterion is a specification of the process downstream, not a property "
+      + "of the bed. The page finds \\(t_b\\) by linear interpolation between the two "
+      + "samples of the written trajectory that bracket \\(f_b\\).",
     formula: String.raw`\begin{aligned}
-\text{given}\quad & c_\mathrm{out}/c_\mathrm{in} \text{ against } t, \text{ at } L_\mathrm{lab},\ u,\ c_\mathrm{in},\ \rho_b,\ \varepsilon,\ T\\
-\text{wanted}\quad & L_\mathrm{full} \text{ and } D \text{ for a service time } t_\mathrm{req} \text{ at the same } u
+\varepsilon \frac{\partial c}{\partial t} + \rho_b \frac{\partial q}{\partial t} &= -u \frac{\partial c}{\partial z} + D_\mathrm{ax} \frac{\partial^2 c}{\partial z^2}\\[4pt]
+\frac{\partial q}{\partial t} &= k \left( q^* - q \right)\\[4pt]
+f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
 \end{aligned}`,
     where: [
-      { sym: "c_\\mathrm{out}",
-        means: "concentration leaving the column -- the "
-        + "logged signal", unit: "mol/m³" },
-      { sym: "c_\\mathrm{in}",
-        means: "the feed concentration, which the outlet "
-        + "climbs toward", unit: "mol/m³" },
-      { sym: "t", means: "time since the feed was switched onto the clean "
-        + "column", unit: "s" },
-      { sym: "L_\\mathrm{lab}",
-        means: "the laboratory column's packed length -- the "
-        + "one number the method is going to change", unit: "m" },
-      { sym: "u", means: "the superficial velocity, volumetric flow over "
-        + "the empty tube's cross-section.  Held constant across the "
-        + "scale-up, for a reason step 5 states", unit: "m/s" },
-      { sym: "\\rho_b", means: "the bulk density of the packing, kilograms of "
-        + "adsorbent per cubic metre of bed, voids included", unit: "kg/m³" },
-      { sym: "\\varepsilon",
-        means: "the interparticle void fraction of the bed" },
-      { sym: "T", means: "the bed temperature -- isothermal in the "
-        + "laboratory, and assumed the same at full scale", unit: "K" },
-      { sym: "L_\\mathrm{full}", means: "the full-scale bed length the method "
-        + "delivers", unit: "m" },
-      { sym: "D", means: "the full-scale bed diameter, set by the design "
-        + "feed flow at the same u", unit: "m" },
-      { sym: "t_\\mathrm{req}",
-        means: "the required service time: how long the plant "
-        + "needs the outlet on specification before the bed is switched",
-        unit: "s" },
+      { sym: "\\varepsilon", means: "interparticle void fraction of the bed" },
+      { sym: "c", means: "gas-phase concentration of the adsorbing species at "
+        + "axial position z", unit: "mol/m³" },
+      { sym: "t", means: "time since the feed was admitted to the bed", unit: "s" },
+      { sym: "\\rho_b", means: "bulk density of the packing, mass of adsorbent per "
+        + "volume of bed, voids included; the adsorbent record's rho_bulk",
+        unit: "kg/m³" },
+      { sym: "q", means: "loading of the solid at position z", unit: "mol/kg" },
+      { sym: "u", means: "superficial velocity, volumetric flow over the empty "
+        + "cross-section; a declared constant of the engine's model", unit: "m/s" },
+      { sym: "z", means: "axial position from the inlet", unit: "m" },
+      { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the "
+        + "superficial basis, declared in the case", unit: "m²/s" },
+      { sym: "k", means: "linear-driving-force coefficient, declared in the case "
+        + "as sample data", unit: "1/s" },
+      { sym: "q^*", means: "loading in equilibrium with the local gas, from the "
+        + "adsorbent's isotherm record", unit: "mol/kg" },
+      { sym: "f", means: "outlet concentration as a fraction of the feed" },
+      { sym: "c_\\mathrm{out}", means: "concentration leaving the bed", unit: "mol/m³" },
+      { sym: "c_\\mathrm{in}", means: "feed concentration", unit: "mol/m³" },
+      { sym: "t_b", means: "breakthrough time", unit: "s" },
+      { sym: "f_b", means: "breakthrough criterion, the value of f at which the "
+        + "bed is taken off stream; a specification" },
     ],
-    note: "When the premise fails, so does everything below.  On an "
-      + "unfavourable or linear isotherm the zone never settles: it spreads "
-      + "as it travels -- proportionally to √t on a linear isotherm, where "
-      + "only dispersion and mass-transfer resistance spread it, and to t on "
-      + "an unfavourable one, where the equilibrium itself pulls it apart -- "
-      + "so a length measured in a short column "
-      + "underestimates it in a long one.  A laboratory column shorter than "
-      + "the zone never lets it form, so the curve you measured is not the "
-      + "constant pattern at all.  And a plant bed run at a different "
-      + "velocity, temperature or particle size has a different zone: the "
-      + "number carried across is only valid at the conditions it was "
-      + "measured under.  The classroom witness is a Langmuir (favourable: loading q* = q_max b y/(1 + b y), which bends over) "
-      + "isotherm on a 0.5 m bed with a zone about 0.04 m long (the 5-95 % front, 231 s wide at u/R_f, is 0.038 m), so the "
-      + "premise holds there.  A real data set has to be checked against "
-      + "the premise by other means: step 3's equilibrium check catches a "
-      + "cut tail, not a spreading front (see the limits below).",
+    note: "Engine and textbook. The engine records its own crossing times at three "
+      + "fixed levels, 0.05, 0.50 and 0.95 (the KPIs t_breakthrough_5pct, t_50 and "
+      + "t_breakthrough_95pct), by the same linear interpolation applied to every "
+      + "accepted integration step. The page applies it to the written samples, one "
+      + "per writeInterval of the case, at any criterion. When the front is only a "
+      + "few samples wide the two differ, and the difference is sampling: Example 1 "
+      + "prints both. A measured curve has the same limitation at its own sampling "
+      + "interval.",
   },
   {
     n: 2,
-    title: "Two times read off the curve: breakthrough, and the stoichiometric "
-      + "front",
-    body: "The curve yields two times.  The breakthrough time t_b is where "
-      + "the outlet first reaches the fraction of the feed you have declared "
-      + "unacceptable -- 5 % by default here, and a knob, because it is a "
-      + "specification and not a property of the bed.  The stoichiometric "
-      + "time t_st is where the front would have arrived if it were "
-      + "infinitely sharp, and the curve gives it as an area: the solute that "
-      + "leaked out before t_st and the capacity still filling after it are "
-      + "equal, so the area above the curve, out to where it reaches the "
-      + "feed value, is t_st itself.  On data that area is a trapezoid sum "
-      + "over the samples.",
+    title: "Stoichiometric time",
+    body: "The stoichiometric time \\(t_\\mathrm{st}\\) is the time at which a front "
+      + "of zero width, carrying the same amount of solute, would reach the outlet. "
+      + "A solute balance on the bed between the start and saturation gives it as the "
+      + "area above the breakthrough curve. On sampled data the page evaluates that "
+      + "area by the trapezoidal rule, from the first sample to the last. For a bed "
+      + "that starts clean the same balance gives \\(t_\\mathrm{st}\\) from the "
+      + "isotherm alone, as the transit time of the empty tube multiplied by the "
+      + "retention factor \\(R_f\\); the engine computes this before it integrates "
+      + "and publishes it as the KPI t_stoichiometric.",
     formula: String.raw`\begin{aligned}
-t_b :\quad & c_\mathrm{out}/c_\mathrm{in} = f_b \qquad (f_b = 0.05 \text{ unless you choose otherwise})\\[4pt]
-t_\mathrm{st} &= \int_0^\infty \left( 1 - \frac{c_\mathrm{out}}{c_\mathrm{in}} \right) \mathrm{d}t\\[4pt]
-&\approx \sum_k \tfrac{1}{2} (t_{k+1} - t_k) \left[ (1 - f_k) + (1 - f_{k+1}) \right]
+t_\mathrm{st} &= \int_0^\infty \left( 1 - \frac{c_\mathrm{out}}{c_\mathrm{in}} \right) \mathrm{d}t
+ \;\approx\; \sum_k \tfrac{1}{2} (t_{k+1} - t_k) \left[ (1 - f_k) + (1 - f_{k+1}) \right]\\[4pt]
+t_\mathrm{st} &= \frac{L_\mathrm{lab}}{u} R_f \qquad R_f = \varepsilon + \rho_b \frac{q^*(c_\mathrm{in})}{c_\mathrm{in}}
 \end{aligned}`,
     where: [
-      { sym: "t_b", means: "the breakthrough time -- the first instant the "
-        + "outlet reaches the declared fraction f_b, found by linear "
-        + "interpolation between the two samples that bracket it, which is "
-        + "the engine's own rule for its 5 % crossing", unit: "s" },
-      { sym: "f_b", means: "the breakthrough criterion, c_out/c_in at which "
-        + "you switch beds -- a specification you declare (the knob), never "
-        + "a datum the curve carries" },
-      { sym: "t_\\mathrm{st}",
-        means: "the stoichiometric time: the area above the "
-        + "curve, and the arrival time of an ideal square front carrying the "
-        + "same total", unit: "s" },
-      { sym: "\\sum_k",
-        means: "a sum over every pair of consecutive samples k, "
-        + "k+1 of the logged curve" },
-      { sym: "t_k,\\ t_{k+1}", means: "the times of two consecutive samples",
-        unit: "s" },
-      { sym: "f_k,\\ f_{k+1}", means: "c_out/c_in at those two samples -- the "
-        + "trapezoid rule applied to the data, which is exactly the "
-        + "quadrature the engine runs on its own outlet" },
+      { sym: "t_\\mathrm{st}", means: "stoichiometric time", unit: "s" },
+      { sym: "\\sum_k", means: "sum over the pairs of consecutive samples k, k+1" },
+      { sym: "t_k,\\ t_{k+1}", means: "times of two consecutive samples", unit: "s" },
+      { sym: "f_k,\\ f_{k+1}", means: "values of f at those samples" },
+      { sym: "L_\\mathrm{lab}", means: "packed length of the laboratory column",
+        unit: "m" },
+      { sym: "R_f", means: "retention factor: the stoichiometric time in units of "
+        + "the empty-tube transit time; the KPI retention_factor" },
     ],
-    note: "The tail is handled honestly rather than extrapolated.  The sum "
-      + "runs to the last sample; whatever the curve would still have "
-      + "contributed after it is dropped, and the tool says what the outlet "
-      + "had reached there.  If the last sample has not reached "
-      + "c_out/c_in = 0.95 the data are incomplete and t_st is a lower bound.  "
-      + "That does not make every number below a lower bound: q*_curve and "
-      + "LUB inherit the underestimate, but L_es divides by t_st and so "
-      + "comes out too long, and so does L_full whenever the service time "
-      + "sought is longer than the laboratory breakthrough time (the usual "
-      + "case: L_full = L_lab [1 + (t_req − t_b)/t_st]) — a truncated curve "
-      + "makes the bed look worse than it is.  Do not size from it; extend the curve first.  "
-      + "The engine publishes its own t_st for the same "
-      + "curve -- the analytic (L/u)·R_f it announced before integrating "
-      + "(the t_stoichiometric_<i> KPI) -- and the "
-      + "tool prints it beside the trapezoid: two readings of one quantity, "
-      + "and the gap between them is the mesh plus the dropped tail, nothing "
-      + "else.  On the witness they agree to about four digits (3040.7 s against 3040.5 s): the tool integrates the samples the trajectory is written at, 100 s apart, and the engine its own steps.",
+    note: "Engine and textbook. (1) The engine's \\(t_\\mathrm{st} = (L_\\mathrm{lab}/u) R_f\\) "
+      + "omits the initial loading and the initial gas concentration: it is "
+      + "the value for a clean bed. On a bed that starts partly loaded the area "
+      + "above the curve is smaller than this KPI, and the area is the one to use. "
+      + "(2) Textbooks often drop the void term and write "
+      + "\\(t_\\mathrm{st} \\approx L_\\mathrm{lab}\\rho_b q^*/(u\\,c_\\mathrm{in})\\); the "
+      + "engine keeps \\(\\varepsilon\\), and Example 2 prints its share. (3) The engine "
+      + "also integrates the area itself, on every accepted step (the KPI "
+      + "integral_anchor); the page integrates the written samples. (4) The page's "
+      + "sum stops at the last sample. If \\(f\\) there is below 0.95 the page marks the "
+      + "data incomplete: \\(t_\\mathrm{st}\\) is then a lower bound, LUB and the "
+      + "loading of the next section are low, and \\(L_\\mathrm{es}\\), which divides by "
+      + "\\(t_\\mathrm{st}\\), is too long. (5) At 15 % solute the engine still holds "
+      + "\\(u\\) constant and supplies the carrier the uptake would otherwise remove, "
+      + "as a named stream of the run. In a real column the flow falls across the "
+      + "zone, and the area must be taken on molar flows, "
+      + "\\(1 - F_\\mathrm{out}y_\\mathrm{out}/(F_\\mathrm{in}y_\\mathrm{in})\\), not on "
+      + "concentrations.",
   },
   {
     n: 3,
-    title: "The capacity the curve implies, checked against the isotherm",
-    body: "Before scaling anything, check that the curve is the curve of a "
-      + "bed that reached equilibrium.  A solute balance over the column up "
-      + "to t_st says so: everything fed until then either sits on the solid "
-      + "at the equilibrium loading or fills the voids at the feed "
-      + "concentration.  Solve that for the loading and you have a capacity "
-      + "read purely from the curve.  The engine holds an independent "
-      + "reading of the same number -- its retention factor KPI folds the "
-      + "isotherm's q*(c_in) in, by its own definition, and solving that "
-      + "definition for q* gives the isotherm's answer.  The two must agree.",
+    title: "Equilibrium loading from the curve",
+    body: "The same balance, solved for the loading, gives the capacity of the "
+      + "adsorbent at the feed concentration from the curve alone: the solute fed up "
+      + "to \\(t_\\mathrm{st}\\), less what the voids hold at the feed concentration, "
+      + "per mass of packing. The isotherm gives the same quantity independently; the "
+      + "page recovers it from the engine's retention factor by inverting its "
+      + "definition. Agreement of the two shows that the curve was recorded to "
+      + "saturation and that \\(c_\\mathrm{in}\\), \\(\\rho_b\\), \\(u\\) and "
+      + "\\(L_\\mathrm{lab}\\) are those of the run. It does not show that the pattern "
+      + "is constant.",
     formula: String.raw`\begin{aligned}
 \rho_b\, q^*\, L_\mathrm{lab} &= u\, c_\mathrm{in}\, t_\mathrm{st} - \varepsilon\, c_\mathrm{in}\, L_\mathrm{lab}\\[4pt]
 q^*_\mathrm{curve} &= \frac{c_\mathrm{in} \left( u\, t_\mathrm{st} - \varepsilon\, L_\mathrm{lab} \right)}{\rho_b\, L_\mathrm{lab}}\\[4pt]
 q^*_\mathrm{isotherm} &= \frac{(R_f - \varepsilon)\, c_\mathrm{in}}{\rho_b}
- &\qquad R_f &= \varepsilon + \rho_b \frac{q^*(c_\mathrm{in})}{c_\mathrm{in}}
 \end{aligned}`,
     where: [
-      { sym: "q^*", means: "the equilibrium loading of the solid at the feed "
-        + "concentration -- moles held per kilogram of adsorbent when the "
-        + "solid has stopped taking anything up", unit: "mol/kg" },
-      { sym: "q^*_\\mathrm{curve}",
-        means: "that loading as the curve implies it: the "
-        + "solute fed to t_st, less what the voids hold, per kilogram of "
-        + "packing", unit: "mol/kg" },
-      { sym: "q^*_\\mathrm{isotherm}",
-        means: "the same loading as the isotherm gives "
-        + "it, recovered from the engine's own retention factor "
-        + "(the retention_factor_<i> KPI) by "
-        + "inverting the definition the engine prints", unit: "mol/kg" },
-      { sym: "R_f", means: "the retention factor, how many empty-tube "
-        + "transit times the front lags the gas -- defined by the "
-        + "engine exactly as written here" },
+      { sym: "q^*_\\mathrm{curve}", means: "equilibrium loading at the feed "
+        + "concentration, from the area above the curve", unit: "mol/kg" },
+      { sym: "q^*_\\mathrm{isotherm}", means: "the same loading from the isotherm, "
+        + "recovered from the engine's retention factor", unit: "mol/kg" },
     ],
-    note: "A disagreement is the diagnostic, and it points at the data, not "
-      + "at the isotherm.  If q*_curve falls short, the curve's tail was cut "
-      + "before the outlet reached the feed value, or the run was stopped "
-      + "before the bed was in equilibrium with its feed -- either way the "
-      + "area is too small: q*_curve and LUB come out low and the design "
-      + "lengths, which divide by t_st, come out long.  If it "
-      + "overshoots, the feed concentration or the packing density you "
-      + "recorded is not the one the column saw.  Neither is something to "
-      + "tune away; both are reasons to go back to the column.  The tool "
-      + "also prints the bed-average loading the run actually reached at "
-      + "its end (the qbar_<i>_final KPI), which equals "
-      + "q* only on a saturated bed.",
+    note: "A low \\(q^*_\\mathrm{curve}\\) indicates a curve stopped before saturation "
+      + "or a bed that did not start clean; a high one indicates a feed concentration, "
+      + "bulk density or flow different from those recorded. The engine also "
+      + "publishes the bed-average loading at the end of the run (the KPI "
+      + "qbar_final), which equals \\(q^*\\) only on a saturated bed. The feed "
+      + "concentration is not read from the case: it is the late plateau of the "
+      + "outlet divided by the engine's KPI c_out_over_cin_final.",
   },
   {
     n: 4,
-    title: "The unused bed",
-    body: "At the moment you switch, the zone is still inside the column.  "
-      + "Everything upstream of it is at equilibrium, everything downstream "
-      + "is clean, and the zone itself is half-loaded.  The fraction of the "
-      + "column's capacity you used is the ratio of the two times; the rest "
-      + "is a length of bed that did no work, and under the constant-pattern "
-      + "premise that length is the same in every bed run at these "
-      + "conditions, however long the bed.  That is the quantity carried to "
-      + "full scale.",
+    title: "Length of unused bed",
+    body: "At \\(t_b\\) the bed upstream of the zone is in equilibrium with the feed, "
+      + "the bed downstream is clean and the zone is partly loaded. The fraction of "
+      + "the capacity used is \\(f_\\mathrm{used}\\), and the remainder, expressed as a "
+      + "length of bed at full loading, is the length of unused bed. LUB is an "
+      + "equivalent length: the unused capacity lies inside the partly loaded zone, "
+      + "not in a clean slice at the outlet. For a front symmetric about "
+      + "\\(t_\\mathrm{st}\\) the zone between the criterion and its complement "
+      + "\\(1 - f_b\\) is twice the LUB.",
     formula: String.raw`\begin{aligned}
-f_\mathrm{used} &= \frac{t_b}{t_\mathrm{st}}\\[4pt]
+f_\mathrm{used} &= \frac{t_b}{t_\mathrm{st}} \qquad
+f_{\mathrm{used},A} = \frac{1}{t_\mathrm{st}} \int_0^{t_b} (1 - f)\, \mathrm{d}t\\[4pt]
 \mathrm{LUB} &= L_\mathrm{lab} \left( 1 - \frac{t_b}{t_\mathrm{st}} \right)\\[4pt]
-L_\mathrm{MTZ} &\approx 2\, \mathrm{LUB} \qquad \text{(a symmetric front only)}
+L_\mathrm{MTZ} &\approx 2\, \mathrm{LUB} \qquad \text{(symmetric front)}
 \end{aligned}`,
     where: [
-      { sym: "f_\\mathrm{used}", means: "the fraction of the laboratory bed's "
-        + "capacity used at breakthrough" },
-      { sym: "\\mathrm{LUB}",
-        means: "the length of unused bed -- the capacity left unused "
-        + "when the column was switched, as an equivalent length (it sits "
-        + "mostly inside the partly loaded zone, not in a clean slice at the "
-        + "outlet), which the constant pattern makes a property of the "
-        + "conditions rather than of the column", unit: "m" },
-      { sym: "L_\\mathrm{MTZ}", means: "the length of the mass-transfer zone, "
-        + "estimated as twice the unused length, the span between the 5 % and "
-        + "95 % points.  That equality holds only for a front symmetric "
-        + "about t_st (on the witness the engine's own 107 s from t_b to "
-        + "t_st is close to half of the 231 s width, not exactly); the "
-        + "sizing below uses LUB directly, which needs no symmetry", unit: "m" },
+      { sym: "f_\\mathrm{used}", means: "fraction of the bed's capacity used at "
+        + "breakthrough, as the ratio of the two times; the form the page sizes with" },
+      { sym: "f_{\\mathrm{used},A}", means: "the same fraction by the area above the "
+        + "curve up to the breakthrough time; it is smaller by the solute that "
+        + "left the bed before breakthrough" },
+      { sym: "\\mathrm{LUB}", means: "length of unused bed", unit: "m" },
+      { sym: "L_\\mathrm{MTZ}", means: "length of the mass-transfer zone", unit: "m" },
     ],
-    note: "The plot marks both areas: above the curve up to t_b is the "
-      + "capacity you used, between t_b and t_st is the capacity you paid "
-      + "for and switched away.  The two vertical lines are the two times "
-      + "of step 2.  On the engine's own KPIs (its fine internal steps), t_b(5 %) = 2934 s "
-      + "against t_st = 3041 s, so about 3.5 % of the half-metre column -- some "
-      + "1.75 cm -- is unused.  The tool works from the samples the trajectory "
-      + "is written at, 100 s apart across a front 231 s wide, and "
-      + "interpolates linearly between them: its t_b is about 2913 s and its "
-      + "LUB about 2.1 cm (measured natively on the witness's own trajectory), "
-      + "so the plotted numbers differ from the KPIs by the sampling, not by "
-      + "the physics; a finer writeInterval closes the gap.  Move the criterion knob and watch LUB move "
-      + "with it: a stricter specification switches earlier and wastes more "
-      + "bed, which is the trade the specification buys.",
+    note: "Engine and textbook. The two forms of the used fraction differ by "
+      + "\\(\\int_0^{t_b} f\\,\\mathrm{d}t / t_\\mathrm{st}\\), which is small when "
+      + "\\(f_b\\) is small; the time-ratio form is the usual one and is what the "
+      + "page uses, and Example 4 prints both. The engine publishes no LUB. The page "
+      + "computes it twice: from the two times read off the written samples, and "
+      + "from the engine's KPIs t_breakthrough_5pct and t_stoichiometric, which "
+      + "resolve the front on the integration steps and apply at \\(f_b = 0.05\\) "
+      + "only. A stricter criterion gives an earlier \\(t_b\\) and a larger LUB.",
   },
   {
     n: 5,
-    title: "Scale-up at the same velocity: length from the service time, "
-      + "diameter from the flow",
-    body: "The rule is to keep u.  LUB is a property of the velocity -- "
-      + "faster gas means a solid that cannot keep up and a wider zone -- so "
-      + "the only length you may carry across unchanged is one measured at "
-      + "the velocity the plant will run.  The bed then divides in two: an "
-      + "equilibrium section long enough that its stoichiometric front takes "
-      + "exactly the required service time to arrive, and the unused length "
-      + "added on top so that the zone is still inside the bed when that "
-      + "time comes.  Because the stoichiometric time is proportional to "
-      + "length at fixed u, the equilibrium section is the laboratory column "
-      + "scaled by the ratio of the two times.  The diameter is set by "
-      + "nothing but the design flow and the velocity you are keeping.",
+    title: "Constant pattern",
+    body: "On a favourable isotherm, one concave to the concentration axis, the "
+      + "high-concentration part of the front travels faster than the "
+      + "low-concentration part and the front sharpens, while dispersion and the "
+      + "resistance to mass transfer spread it. The two effects balance after a "
+      + "length of bed, and from there the zone travels at the velocity of the "
+      + "stoichiometric front, \\(u_\\mathrm{sh}\\), without change of shape: the "
+      + "constant pattern. LUB is then independent of the bed length, and the "
+      + "breakthrough time is linear in the bed length with LUB as the intercept on "
+      + "the length axis. This is the assumption on which the scale-up rests. One "
+      + "curve cannot verify it; two columns of different length at the same "
+      + "conditions can, and Example 5 runs the engine on a second bed of half the "
+      + "length for that purpose.",
     formula: String.raw`\begin{aligned}
-L_\mathrm{es} &= \frac{u\, c_\mathrm{in}\, t_\mathrm{req}}{\rho_b\, q^* + \varepsilon\, c_\mathrm{in}}
- \;=\; L_\mathrm{lab} \frac{t_\mathrm{req}}{t_\mathrm{st}}\\[4pt]
+\frac{\mathrm{d}^2 q^*}{\mathrm{d}c^2} &< 0 \qquad \text{(favourable isotherm)}\\[4pt]
+u_\mathrm{sh} &= \frac{u}{R_f} = \frac{L_\mathrm{lab}}{t_\mathrm{st}}\\[4pt]
+t_b &= \frac{L_\mathrm{lab} - \mathrm{LUB}}{u_\mathrm{sh}}
+\end{aligned}`,
+    where: [
+      { sym: "u_\\mathrm{sh}", means: "velocity of the stoichiometric front along "
+        + "the bed", unit: "m/s" },
+    ],
+    note: "Engine and textbook. The engine's mesh is declared (nCells) and its "
+      + "convection scheme adds a numerical spreading that grows with the cell size. "
+      + "The bed-length control changes \\(L_\\mathrm{lab}\\) at the declared number "
+      + "of cells, so the cells lengthen with the bed and the computed front "
+      + "widens: the LUB read from a longer bed on this page rises with length for "
+      + "a numerical reason, not a physical one. Example 5 removes the effect by "
+      + "running the half-length bed with half the cells, at the same cell size. A "
+      + "comparison of two real columns is free of that term, and requires only the "
+      + "same packing and conditions.",
+  },
+  {
+    n: 6,
+    title: "Scale-up at constant superficial velocity",
+    body: "The plant bed is run at the superficial velocity of the laboratory "
+      + "column, because LUB was measured at that velocity: the film coefficient, "
+      + "the axial dispersion and therefore the zone width depend on it. At fixed "
+      + "\\(u\\) the stoichiometric time is proportional to the bed length, so the "
+      + "equilibrium section whose stoichiometric front arrives at the required "
+      + "service time is the laboratory length multiplied by the ratio of the two "
+      + "times. LUB is added once. The diameter follows from the design flow at the "
+      + "same velocity, and the adsorbent mass from the bulk density.",
+    formula: String.raw`\begin{aligned}
+L_\mathrm{es} &= u_\mathrm{sh}\, t_\mathrm{req} = L_\mathrm{lab} \frac{t_\mathrm{req}}{t_\mathrm{st}}\\[4pt]
 L_\mathrm{full} &= L_\mathrm{es} + \mathrm{LUB}\\[4pt]
 \eta_\mathrm{bed} &= \frac{L_\mathrm{es}}{L_\mathrm{full}}\\[4pt]
 D &= \sqrt{\frac{4Q}{\pi u}}\\[4pt]
 m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
 \end{aligned}`,
     where: [
-      { sym: "L_\\mathrm{es}",
-        means: "the equilibrium-section length -- the bed that "
-        + "would suffice if the front were a square wave arriving at t_req",
-        unit: "m" },
-      { sym: "\\eta_\\mathrm{bed}",
-        means: "the bed utilisation at full scale: the share "
-        + "of the bed that is doing equilibrium work at switch" },
-      { sym: "Q", means: "the design feed volumetric flow the plant bed "
-        + "must take -- the second design requirement, beside t_req",
-        unit: "m³/s" },
-      { sym: "\\pi", means: "the circle constant, because the bed is a "
-        + "cylinder" },
-      { sym: "m_\\mathrm{ads}",
-        means: "the mass of adsorbent the full-scale bed "
-        + "holds, ρ_b times its volume", unit: "kg" },
+      { sym: "L_\\mathrm{es}", means: "length of the equilibrium section: the bed "
+        + "that would serve if the front had no width", unit: "m" },
+      { sym: "t_\\mathrm{req}", means: "required service time before the bed is "
+        + "taken off stream", unit: "s" },
+      { sym: "L_\\mathrm{full}", means: "length of the plant bed", unit: "m" },
+      { sym: "\\eta_\\mathrm{bed}", means: "bed utilisation: the fraction of the "
+        + "plant bed's capacity used at the end of the service time" },
+      { sym: "D", means: "diameter of the plant bed", unit: "m" },
+      { sym: "Q", means: "design volumetric feed flow at the conditions of the "
+        + "bed", unit: "m³/s" },
+      { sym: "\\pi", means: "ratio of a circle's circumference to its diameter" },
+      { sym: "m_\\mathrm{ads}", means: "mass of adsorbent in the plant bed",
+        unit: "kg" },
     ],
-    note: "The point of the lesson is in η_bed.  LUB is fixed by the conditions, "
-      + "so a longer bed wastes a smaller fraction: a half-metre laboratory "
-      + "column that throws away 3.5 % of itself looks poor, and a three-metre "
-      + "plant bed with the same 1.75 cm unused wastes under 1 %.  That is "
-      + "why laboratory columns look terrible and plant beds do not, and why "
-      + "a plant bed of length L_full holds the outlet on specification for "
-      + "longer than t_b L_full/L_lab: the unused length is added once, "
-      + "not scaled (the difference is (1 − t_b/t_st)(t_req − t_b) when "
-      + "t_req exceeds t_b).  Which knob re-runs the "
-      + "engine and which does not: the velocity, length, temperature, "
-      + "pressure and horizon knobs write the witness's dict and re-run the "
-      + "bed in your browser; the criterion, the service time and the "
-      + "design flow are post-processing and re-draw only, because none of "
-      + "them changes the curve the column produced.",
+    note: "Because LUB is added and not scaled, the unused fraction falls as the "
+      + "bed lengthens: \\(1 - \\eta_\\mathrm{bed} = \\mathrm{LUB}/L_\\mathrm{full}\\). "
+      + "Scaling the laboratory length by \\(t_\\mathrm{req}/t_b\\) instead "
+      + "over-sizes the bed by \\(\\mathrm{LUB}\\,(t_\\mathrm{req}/t_b - 1)\\). The "
+      + "criterion, the service time and the design flow are specifications: they "
+      + "change the sizing and not the curve, so the engine is not run again when "
+      + "they change. The velocity, length, temperature, pressure and horizon of the "
+      + "laboratory column are written into the case and the engine re-runs it. The "
+      + "method gives no pressure drop; it must be computed for the bed length, "
+      + "particle size and velocity obtained, and can exclude the design.",
   },
   {
-    n: 6,
-    title: "Beds work in pairs, and the service time bounds the regeneration",
-    body: "A single bed is a batch device, so a continuous plant runs two: "
-      + "one loads while the other is regenerated, and they swap at or "
-      + "before t_req.  The service time you just sized for is therefore an "
-      + "upper bound on the time the other bed has for its regeneration -- a "
-      + "hot purge, a pressure swing, a displacement -- which has to finish "
-      + "inside it, or a third bed is needed (each bed's full cycle, loading "
-      + "plus regeneration, is twice that step when the swap is "
-      + "symmetric).  Regeneration is its own subject, with its own "
-      + "cases in the corpus: batch21_tsa_hot_purge runs one "
-      + "temperature-swing half-cycle, batch23_tsa_cycles runs three cycles "
-      + "in one campaign, and batch24_blowdown_inert is the pressure-swing "
-      + "blowdown witness.  This page sizes the loading step of a clean bed "
-      + "and teaches none of that.",
+    n: 7,
+    title: "Cycle time and paired beds",
+    body: "A fixed bed is a batch device. Continuous service takes at least two "
+      + "beds, one on stream while the other is regenerated, exchanged at or before "
+      + "the service time. The service time sized above is therefore the upper "
+      + "bound on the time available for the regeneration of the other bed (heating "
+      + "and purge, depressurisation, displacement) and its return to service "
+      + "conditions; if the regeneration takes longer, a third bed is required. "
+      + "With a symmetric exchange the full cycle of each bed is twice the service "
+      + "time. Regeneration is not sized here. The cases batch21_tsa_hot_purge (one "
+      + "temperature-swing half-cycle), batch23_tsa_cycles (three cycles in one "
+      + "campaign) and batch24_blowdown_inert (pressure-swing blowdown) compute it. "
+      + "A regenerated bed is seldom clean: its residual loading shortens the "
+      + "stoichiometric time of the next service step, which the clean-bed "
+      + "expression of the engine omits.",
+  },
+  {
+    n: 8,
+    title: "Failure of the method",
+    body: "The method fails where LUB is not a constant of the conditions. On a "
+      + "linear isotherm nothing sharpens the front, its width grows with the square "
+      + "root of the distance travelled, and a LUB from a short column "
+      + "underestimates that of a long one. On an unfavourable isotherm the front "
+      + "is a proportionate pattern whose width grows in proportion to the "
+      + "distance, so LUB scales with the bed and adding it once is wrong; the same "
+      + "holds for the desorption front of a favourable isotherm. A column shorter "
+      + "than the length the pattern needs to form gives a curve that is not the "
+      + "constant pattern. A change of velocity, particle size, temperature, "
+      + "pressure, feed composition, adsorbent batch or initial loading changes the "
+      + "zone, and the LUB must be measured again. A bed that is not isothermal "
+      + "carries a thermal wave: the loaded zone is hotter, its capacity lower and "
+      + "the front broader than in a small, nearly isothermal laboratory column. "
+      + "With several adsorbing species each has its own zone and the weakly held "
+      + "one is displaced ahead of the others; the bed is sized on the first to "
+      + "reach its criterion.",
+    formula: String.raw`\begin{aligned}
+\mathrm{LUB} &\propto L_\mathrm{lab}^{1/2} \qquad \text{(linear isotherm)}\\[4pt]
+\mathrm{LUB} &\propto L_\mathrm{lab} \qquad \text{(unfavourable isotherm)}
+\end{aligned}`,
+    note: "None of these is detected by the arithmetic: a curve from a spreading "
+      + "front has two times and an area like any other, and the page sizes from "
+      + "it without a warning. The capacity check of the loading section detects an "
+      + "incomplete curve only. The witness has a Langmuir isotherm, which is "
+      + "favourable, at a declared constant temperature.",
   },
 ];
 
 export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   {
     id: "constant-pattern",
-    title: "Constant pattern is assumed, not checked by the tool.",
+    title: "Constant pattern",
     body: "Every length here rests on the zone travelling unchanged, which a "
-      + "favourable isotherm and a column longer than the zone buy.  The tool "
-      + "cannot tell from one curve whether the zone had settled; the "
-      + "equilibrium check of step 3 catches a cut tail, not a spreading "
-      + "front.  A linear or unfavourable isotherm, or a column shorter than "
-      + "its zone, gives a curve this method sizes from wrongly with no "
-      + "warning.",
+      + "favourable isotherm and a column longer than the formation length give.  "
+      + "One curve does not show whether the zone had settled; the capacity check "
+      + "detects a cut tail, not a spreading front.  A linear or unfavourable "
+      + "isotherm, or a column shorter than its zone, gives a curve this method "
+      + "sizes from wrongly with no warning.",
   },
   {
     id: "isothermal-lab-data",
-    title: "Isothermal laboratory data, carried to an isothermal plant bed.",
-    body: "The witness holds T at 298 K by declaration and the arithmetic "
+    title: "Isothermal bed",
+    body: "The witness holds T constant by declaration and the arithmetic "
       + "assumes the plant bed does too.  Adsorption is exothermic; a large "
       + "bed with a concentrated feed heats where it loads, the affinity "
       + "falls, the zone broadens and arrives early.  A thermal run "
-      + "(batch20, batch22) changes the curve the tool reads, but the "
+      + "(batch20, batch22) changes the curve the page reads, but the "
       + "scale-up still treats LUB as a constant of the conditions.",
   },
   {
     id: "same-conditions",
-    title: "Same velocity, temperature and particle size -- or the LUB is "
-      + "someone else's.",
+    title: "Identical conditions in laboratory and plant",
     body: "The unused length is transferred, never scaled.  Change u and the "
       + "zone width changes with the rate of uptake; change the particle "
       + "size and both the LDF coefficient and the dispersion change; change "
@@ -404,133 +396,129 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "no-pressure-drop",
-    title: "No pressure drop: the design is checked on length, not on ΔP.",
+    title: "Pressure drop",
     body: "D is set by the flow and the velocity alone, and L_full by the "
       + "service time.  The pressure drop across a bed that long, packed "
       + "with that particle size, at that velocity, is not computed here, "
-      + "and it can rule the design out — a shorter, wider bed at a lower "
+      + "and it can rule the design out; a shorter, wider bed at a lower "
       + "velocity is then the answer, with a LUB measured at that velocity.",
   },
   {
     id: "single-adsorbate",
-    title: "One adsorbate.",
+    title: "Single adsorbate",
     body: "The witness feeds one adsorbing species in an inert carrier and "
       + "the arithmetic sizes for one front.  A multi-component feed carries "
       + "one zone per species, the weakly held one displaced ahead of the "
       + "strongly held one, and the bed is sized on whichever breaks through "
-      + "first at its own criterion -- a decision this page does not make.",
+      + "first at its own criterion, a decision this page does not make.",
   },
   {
     id: "tail-cut",
-    title: "The tail is cut at the last sample.",
-    body: "The trapezoid stops where the data stop.  On the witness the "
-      + "outlet reaches 0.99999999 of the feed and the dropped tail is "
-      + "negligible; on a run or a measurement stopped early the reported "
-      + "t_st is a lower bound and the tool says so.  Extend the horizon "
-      + "knob (or the experiment) until the outlet is at the feed value "
-      + "before believing a length.",
+    title: "Truncation of the curve at the last sample",
+    body: "The trapezoid stops where the data stop.  On a run or a measurement "
+      + "stopped before the outlet reaches 0.95 of the feed the reported t_st is "
+      + "a lower bound and the page marks it.  The horizon of the run (or the "
+      + "experiment) must reach the feed value before a length is taken from it.",
+  },
+  {
+    id: "constant-velocity",
+    title: "Constant superficial velocity in a concentrated feed",
+    body: "The engine's model holds u, P and T constant along the bed.  At 15 % "
+      + "solute the uptake removes a significant part of the flow, and the model "
+      + "supplies the corresponding carrier as a named inlet stream of the run "
+      + "(KPIs carrier_fabricated_mol, carrier_makeup_rel).  The balance of the "
+      + "page is consistent with that model; a measured curve at this concentration "
+      + "must be integrated on molar flows.  The engine's flowModel ergun removes "
+      + "the assumption.",
   },
   {
     id: "engine-sources",
-    title: "Where in the engine each number is read.",
-    body: "The engine's declared laboratory column: the operation block "
-      + "(L, area, eps, u, T, P), FixedBedAdsorber.cpp:209-214; rho_b is the "
-      + "adsorbent record's rho_bulk, Adsorbent.cpp:42, used at "
-      + "FixedBedAdsorber.cpp:262.  Its pre-run stoichiometric claim "
-      + "t_stoichiometric_<i> = (L/u) R_f is computed at "
-      + "FixedBedAdsorber.cpp:873-874 and printed at 1025-1031, where R_f "
-      + "is defined exactly as step 3 writes it.  Its own trapezoid over "
-      + "the outlet is FixedBedAdsorber.cpp:2040 and its 5 % crossing, by "
-      + "linear interpolation, 2041-2048.  The KPIs the tool reads "
-      + "(retention_factor_<i>, qbar_<i>_final) are published at "
-      + "FixedBedAdsorber.cpp:3295-3303 and 3341.  The witness is "
-      + "tutorials/batch/adsorber/batch13_breakthrough_co2, whose header "
-      + "carries the numbers quoted here.",
+    title: "Engine sources of each number",
+    body: "The declared laboratory column is the operation block of the unit "
+      + "(L, area, eps, u, T, P) in system/flowsheetDict; rho_b is the adsorbent "
+      + "record's rho_bulk.  The engine's t_stoichiometric_<i> = (L/u) R_f, with "
+      + "R_f = eps + rho_b q*(c_in)/c_in, is computed in "
+      + "src/unitOperations/batch/FixedBedAdsorber.cpp before the integration; its "
+      + "trapezoid over the outlet (integral_anchor_<i>) and its crossings at 5, 50 "
+      + "and 95 %, by linear interpolation, are accumulated in the same file on "
+      + "every accepted step; retention_factor_<i> and qbar_<i>_final are published "
+      + "by its kpis().  The witness is batch/adsorber/batch13_breakthrough_co2.",
   },
   {
     id: "model-not-measurement",
-    title: "The engine's curve is a model, and the measured column is empty "
-      + "until a case brings one.",
-    body: "Everything on the plot by default is the engine's integration of "
-      + "the witness -- the same 1-D model the breakthrough tool draws, with a "
-      + "linear driving force (LDF: uptake rate proportional to the gap "
-      + "between the equilibrium loading and the actual one), on the "
-      + "engine's default second-order van Leer scheme, whose mesh adds "
-      + "about 5 % to the front's width at 100 cells (the first-order "
-      + "upwind scheme, if the case declares it, adds about 43 % and makes "
-      + "the unused length 2.5 cm instead of 1.75 cm).  A measurement "
-      + "enters through the open case: ship `constant/experimental/"
+    title: "Computed curve and measured curve",
+    body: "The curve drawn by default is the engine's integration of the witness: "
+      + "a one-dimensional model with a linear driving force, on the engine's "
+      + "default second-order van Leer scheme at the declared mesh.  The case's "
+      + "own header records what the mesh does to the front (width, unused length, "
+      + "and the first-order upwind scheme for comparison).  A measurement "
+      + "enters through the open case: `constant/experimental/"
       + "breakthrough.csv` (a `t_s,c_over_c0` header, `#` comments allowed, "
-      + "one row per sample, the same shape as the digitised figures under "
-      + "membrane12's constant/experimental/) and the tool draws it as "
-      + "markers beside the engine's curve and runs the same arithmetic on "
-      + "it, labelled measured.  No tutorial ships one today, and the tool "
-      + "says so rather than inventing a curve.",
+      + "one row per sample) is drawn as markers beside the engine's curve and "
+      + "put through the same arithmetic, labelled measured.  No tutorial "
+      + "ships one today.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter; optional.  The ids are kept. */
 export const LUB_SCALEUP_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "lab-to-plant", steps: [1],
-    q: "A laboratory breakthrough curve is cheap to measure.  What is the plant question that differs in kind?",
+    id: "lab-to-plant", steps: [6],
+    q: "A laboratory breakthrough curve is available at one bed length and one superficial velocity.  Which quantities does the scale-up deliver, and at what condition?",
     options: [
-      "Not what this column did, but how long a bed and what diameter hold the required feed flow for the required service time",
-      "How cold the lab was",
-      "Which detector to buy",
-      "How fast the pump runs",
+      "The plant bed length for a required service time and its diameter for the design flow, at the superficial velocity of the laboratory column",
+      "The plant bed length at any velocity, since LUB is a property of the adsorbent only",
+      "The isotherm of the adsorbent over the full concentration range",
+      "The pressure drop of the plant bed",
     ],
     correct: 0,
-    feedback: "The curve is one history at one length and velocity; the plant "
-      + "wants a bed sized for another flow and time, which only works under "
-      + "the page's premise of a settled, constant-pattern zone (step 1).",
+    feedback: "The curve fixes t_b, t_st and LUB at its own conditions; the length "
+      + "follows from the service time and the diameter from the flow, both at the "
+      + "same u.  One curve gives one point of the isotherm, and no pressure drop.",
   },
   {
-    id: "two-times", steps: [2],
-    q: "What are the two times read off the curve, and which one is a specification?",
+    id: "two-times", steps: [1, 2],
+    q: "Of the two times read from a breakthrough curve, which depends on a specification and which on the capacity of the bed?",
     options: [
-      "Breakthrough time t_b, set by the fraction of the feed you declare unacceptable, a specification; and stoichiometric time t_st, the arrival of an infinitely sharp front",
-      "Start-up time and shutdown time",
-      "Residence time and mixing time",
-      "t_b is a bed property and t_st is a specification",
+      "The breakthrough time depends on the criterion f_b, a specification; the stoichiometric time is the area above the curve and depends on the capacity",
+      "The stoichiometric time depends on the criterion; the breakthrough time is fixed by the capacity",
+      "Both depend only on the criterion",
+      "Both are fixed by the capacity and are independent of the criterion",
     ],
     correct: 0,
-    feedback: "t_b depends on the 5 % default, which is a knob because it is "
-      + "a specification, not a property of the bed; t_st follows from an "
-      + "area on the curve (step 2).",
+    feedback: "t_b moves with f_b; t_st = (L/u) R_f for a clean bed and does not.",
   },
   {
-    id: "unused-bed", steps: [4],
-    q: "What is the length of unused bed (LUB), and what happens to it under the constant-pattern premise?",
+    id: "unused-bed", steps: [4, 5],
+    q: "Under a constant pattern, how does the length of unused bed vary with the bed length at fixed conditions?",
     options: [
-      "The length that did no work when you switch, the same in every bed at these conditions however long",
-      "The length of the inlet distributor",
-      "A fraction that grows with the bed length",
-      "The length of bed already regenerated",
+      "It is independent of the bed length",
+      "It is proportional to the bed length",
+      "It is proportional to the square root of the bed length",
+      "It is inversely proportional to the bed length",
     ],
     correct: 0,
-    feedback: "At the switch the zone is half-loaded inside the column; the "
-      + "unused length is the quantity carried to full scale (step 4).",
+    feedback: "The zone travels unchanged, so the unused capacity at breakthrough "
+      + "is the same length in every bed.  Proportional to the square root is the "
+      + "linear isotherm; proportional to the length is the unfavourable one.",
   },
   {
-    id: "same-velocity", steps: [5],
-    q: "Why is the unused length carried across to the plant only at the same velocity?",
+    id: "same-velocity", steps: [6],
+    q: "Why is the superficial velocity held at the laboratory value in the scale-up?",
     options: [
-      "LUB is a property of the velocity: a faster gas leaves a solid that cannot keep up and a wider zone",
-      "The plant lacks a velocity",
-      "The unit system changes",
-      "Velocity cancels out",
+      "The zone width, and so LUB, depends on the velocity through the film coefficient and the axial dispersion",
+      "The equilibrium loading depends on the velocity",
+      "The stoichiometric time is independent of the velocity",
+      "The bulk density of the packing depends on the velocity",
     ],
     correct: 0,
-    feedback: "The bed divides into an equilibrium section whose "
-      + "stoichiometric front takes the service time to arrive, plus the "
-      + "unused length on top; a longer bed wastes a smaller fraction "
-      + "(step 5).",
+    feedback: "LUB is a rate quantity measured at one velocity.  The loading is an "
+      + "equilibrium quantity and does not depend on u; t_st is inversely "
+      + "proportional to u.",
   },
   {
-    id: "plant-length", steps: [5],
-    q: "A 0.5 m laboratory column has t_b = 2934 s and t_st = 3041 s.  The plant must hold the outlet for 10 000 s at the same velocity.  What bed length does the method give?",
+    id: "plant-length", steps: [6],
+    q: "A 0.5 m laboratory column has t_b = 2934 s and t_st = 3041 s.  The plant bed must hold the outlet for 10 000 s at the same velocity.  What bed length does the method give?",
     options: [
       "About 1.66 m: the equilibrium section 0.5 × 10 000/3041 plus the unused length 0.0175 m",
       "About 1.64 m: the equilibrium section alone",
@@ -539,20 +527,20 @@ export const LUB_SCALEUP_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "L_es = 0.5 × 10 000/3041 = 1.645 m; adding LUB = 0.5 (1 − 2934/3041) "
-      + "= 0.0175 m gives 1.662 m.  Scaling by t_b instead gives 1.704 m and "
-      + "ignores that the unused length is added once (step 5).",
+      + "= 0.0175 m gives 1.662 m.  Scaling by t_b instead gives 1.704 m: it "
+      + "scales the unused length, which is added once.",
   },
   {
-    id: "pairs", steps: [6],
-    q: "What does the service time you sized for bound in a two-bed plant?",
+    id: "pairs", steps: [7],
+    q: "In a two-bed plant, what does the service time of one bed bound?",
     options: [
-      "The time the other bed has to be regenerated, which must fit inside it or a third bed is needed",
-      "The pressure drop",
-      "The adsorbent price",
-      "The column diameter",
+      "The time available to regenerate the other bed and return it to service conditions",
+      "The pressure drop of the bed on stream",
+      "The equilibrium loading of the adsorbent",
+      "The diameter of the beds",
     ],
     correct: 0,
-    feedback: "One bed loads while the other is regenerated, and they swap at "
-      + "or before t_req (step 6).",
+    feedback: "One bed is on stream while the other is regenerated; if the "
+      + "regeneration does not fit in the service time a third bed is required.",
   },
 ];
