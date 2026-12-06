@@ -12,8 +12,8 @@
 
   The question: where does a boiling liquid of water + ethanol + benzene go
   as it evaporates at 1.01325 bar, when part of the triangle boils as TWO
-  liquids?  `ternary` draws, with the case's own package (NRTL, the three
-  catalogue pairs, two declared liquid phases, ideal-gas vapour):
+  liquids?  `ternary` draws, with the case's own package (NRTL, two declared
+  liquid phases, ideal-gas vapour):
 
     * the residue curves dx/dxi = x - y*, x the OVERALL liquid.  Where the
       liquid is unstable at its one-liquid bubble point (tangent-plane test)
@@ -23,20 +23,26 @@
       `tielines`); table `liquids` says, node by node, one liquid or two;
     * the singular points with their type.
 
-  TARGET (what the run prints; nothing here is held to a measurement): three
-  pure components, each a stable node; three binary azeotropes, each a saddle
-  (water/benzene is heterogeneous); one ternary azeotrope, the minimum-boiling
-  unstable node, inside a two-liquid region.  Three distillation regions.
+  THE PAIRS (constant/thermoPhysPropDict): ethanol-water as the catalogue
+  holds it; benzene-water and benzene-ethanol on their named set `hotVLE`,
+  Choupo's own fit for a BOILING liquid at 1 atm (Theory Guide
+  sec:pairs-benzene-hot; the same choice as column28_young_benzene_dehydration).
+  The default set `binary` of those two pairs is NOT used: on this map it
+  predicts a third liquid at 339 K, 22 of 325 nodes have no stable pair of
+  liquids and the ternary azeotrope lands on a spurious lobe.
 
-  WHAT THE PACKAGE DOES NOT GIVE.  The three pairs were fitted one binary at
-  a time (data/curation/pairs/); no ternary liquid-liquid datum constrains
-  them.  On part of the triangle the run finds liquids that are unstable as
-  one liquid and for which no stable PAIR exists (the WARNING line; table
-  `liquids`, liquids = 0): the signature of a three-liquid region of the
-  model, which the engine does not solve.  Those nodes are priced as one
-  liquid and the map is not physical on them.  The ternary azeotrope's
-  temperature and composition are a PREDICTION, uncompared with a primary
-  measurement (see also vlle07's README).
+  WHAT THE RUN PRINTS: 155 of 325 nodes boil as two liquids, none without a
+  stable pair; three pure components, each a stable node; three binary
+  azeotropes, each a saddle (water/ethanol 351.29 K; ethanol/benzene
+  341.21 K; water/benzene heterogeneous, 342.46 K, x_water 0.2988); one
+  ternary azeotrope, heterogeneous, the unstable node: 338.24 K,
+  0.2146 / 0.2340 / 0.5515 (water / ethanol / benzene).  36 of 36 curves run
+  from the unstable node to a stable one: three distillation regions.
+
+  HELD TO: the ternary azeotrope against Young (1902), 338.00 K and 0.233 /
+  0.228 / 0.539 as the record of the hotVLE sets cites it -- a FIT-CONSISTENCY
+  comparison (the sets were fitted to that point), not an independent anchor.
+  Nothing else on the map is held to a measurement.
 
   No column is named, so no path, lever line or closure is drawn.
   Theory Guide: sec:ternary-heterogeneous.

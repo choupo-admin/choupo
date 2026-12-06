@@ -12,8 +12,8 @@ equilibrium
         {
             model NRTL;
             binaryParameters {
-                benzene-water { }
-                benzene-ethanol { }
+                benzene-water { set hotVLE; }
+                benzene-ethanol { set hotVLE; }
                 ethanol-water { }
             }
         }

@@ -3,11 +3,12 @@
   of system/postDict (read that file first: it holds the case's question).
 
   A `ternary` view needs one solved choupoSolve pass and the case's package;
-  a feed and a flash suffice.  The flash here is the three-phase point of
-  vlle07_ethanol_benzene_water_azeotrope (45 / 10 / 45 mol % of water /
-  ethanol / benzene at 339.6 K, 1.01325 bar: a water-rich liquid, a
-  benzene-rich liquid and a vapour), kept so the map's two-liquid nodes can
-  be read beside a three-phase flash of the same package.
+  a feed and a flash suffice.  The flash here is a three-phase point of the
+  same package: 45 / 10 / 45 mol % of water / ethanol / benzene at 339.6 K,
+  1.01325 bar gives a water-rich liquid (0.925 / 0.073 / 0.003), a
+  benzene-rich liquid (0.020 / 0.050 / 0.930) and a vapour (0.247 / 0.141 /
+  0.612), vapour fraction 0.459.  Its vapour is NOT on its own tie line, so
+  this point is not the azeotrope: the azeotrope is the map's unstable node.
 \*---------------------------------------------------------------------------*/
 
 units

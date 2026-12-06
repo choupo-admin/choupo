@@ -44602,8 +44602,9 @@ search:
   tangent-plane test (\code{solver::michelsenTPD}, \S\ref{ch:lle-gibbs}) is run on
   $x^{o}$ at $T_0$, with one start per pure component, the perturbed feed and
   the binary midpoints; a stable liquid keeps $(T_0, y_0)$;
-\item an unstable (or marginal) liquid of a package that declares two liquid
-  phases is solved as the \emph{heterogeneous bubble point}: at a trial $T$ the
+\item an unstable liquid of a package that declares two liquid phases (a
+  \emph{marginal} verdict is one liquid within the test's resolution and is not
+  split) is solved as the \emph{heterogeneous bubble point}: at a trial $T$ the
   package's own liquid-liquid flash (\code{IsothermalFlash::solveCore},
   \code{phaseSet LL}: Gibbs minimisation and equal-activity polish, each trial
   warm-started from the last) splits $x^{o}$ into $x^{I}, x^{II}$ with lever
@@ -44629,13 +44630,18 @@ Published beside the map's other tables: \code{liquids} (per node: 1, 2, or 0
 for a node that is unstable as one liquid and for which the flash returned no
 stable pair; $\beta$, $x^{I}$, $x^{II}$), \code{binodal} (the two liquids of every
 two-liquid node, each at its own bubble temperature: the \emph{boiling}
-envelope, not an isothermal binodal; drawn as points) and \code{tielines} (nine
-of them).  The isothermal envelope at a chosen temperature is the property
-operation \code{propertyScanTernary} with \code{mode lle}.
+envelope, not an isothermal binodal; drawn as points, which are one ordered
+curve only when the model holds one family of tie lines), \code{tielines} (nine
+of them) and, when there is one, \code{nopair} (the nodes with no stable pair,
+a marker series of the map).  The isothermal envelope at a chosen temperature
+is the property operation \code{propertyScanTernary} with \code{mode lle}.
 
 Validity and limits.  (i) Two liquids at most: where the activity model
-predicts three, no pair is stable, the node is priced as one liquid and the run
-prints a WARNING with the count; the map is not physical on those nodes.
+predicts three, no pair is stable.  Such a node is \emph{left out of the
+field} (a one-liquid $y^{*}$ there made residue curves run down in temperature):
+a curve that meets it stops, the map marks it and the run prints a WARNING
+with the count, naming a third liquid as the likely cause.  A node whose
+stability test throws is priced as one liquid under its own WARNING.
 (ii) A package with one liquid phase is tested but not split: its unstable
 nodes are counted in a WARNING that names the remedy (\code{formulation
 gammaGamma} with two \code{liquidPhases}); its numbers are those of the
@@ -44644,10 +44650,15 @@ starts, not a proof of stability.  (iv) A two-liquid package walks the grid on
 one thread.  (v) The curves integrate the linear interpolant of $y^{*}$
 between nodes, so the kink of $y^{*}$ at the envelope is resolved to one grid
 cell.  Witness \file{tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
-(water, ethanol, benzene at 1.01325~bar from three independently fitted NRTL
-pairs: three stable nodes, three saddles, one heterogeneous unstable node at
-339.26~K; 22 of 325 nodes fall under limit (i); nothing in it is held to a
-measurement).
+(water, ethanol, benzene at 1.01325~bar; NRTL with the catalogue ethanol--water
+pair and the \code{hotVLE} sets of the two benzene pairs,
+Section~\ref{sec:pairs-benzene-hot}): 155 of 325 nodes boil as two liquids, none
+without a stable pair; three stable nodes, three saddles (water/benzene
+heterogeneous at 342.46~K) and one heterogeneous unstable node at 338.24~K,
+$(0.2146, 0.2340, 0.5515)$, against Young's 338.00~K to which those sets were
+fitted (fit consistency, not an anchor).  With the default \code{binary} sets
+of the benzene pairs the same request shows limit (i): 22 nodes without a
+stable pair and a ternary azeotrope on a spurious lobe at 339.26~K.
 
 \emph{Parallel evaluation (C544).}  The $(n+1)(n+2)/2$ grid nodes are independent
 bubble-temperature solves of a read-only package, and each residue-curve seed

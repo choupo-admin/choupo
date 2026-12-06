@@ -79,8 +79,11 @@ Description
     OVERALL liquid; the publication gains the tables `liquids`, `binodal`
     (the boiling envelope) and `tielines`, and a two-liquid singular point is
     typed by the eigenvalues (T is flat along a tie line).  A one-liquid
-    package with unstable nodes, and nodes for which no stable PAIR exists
-    (three liquids), are announced in a WARNING and priced as one liquid.
+    package with unstable nodes is announced in a WARNING and drawn as one
+    liquid.  A node of a two-liquid package for which no stable PAIR exists
+    (a third liquid, or a failed flash) is LEFT OUT of the field: curves stop
+    there, the map marks it (table `nopair`) and a WARNING counts it.  A
+    marginal tangent-plane verdict is one liquid.
     Theory Guide, sec:ternary-heterogeneous.
 
     SCOPE OF v1: the case-level package (a unit's own `thermo {}` is not read);
