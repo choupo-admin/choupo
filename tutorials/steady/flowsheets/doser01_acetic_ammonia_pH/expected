@@ -1,20 +1,22 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  acidFeed               F                0.277802777778     1e-4
-stream  acidFeed               T                298.15             1e-4
-stream  adjusted               F                0.282294195751     1e-4
-stream  adjusted               T                298.15             1e-4
-stream  ammoniaDose            F                0.00449141797346   1e-4
-stream  ammoniaDose            T                298.15             1e-4
-kpi     dose01                 dose_eq_h        85.3672387951      1e-4
-kpi     dose01                 dose_kg_h        291.202206872      1e-4
-kpi     dose01                 dose_per_kg_inlet 0.0161595819874    1e-4
-kpi     dose01                 eq_per_mol       0.99848424385      1e-4
-kpi     dose01                 pH_in            3.5418154571       1e-4
-kpi     dose01                 pH_out           6                  1e-4
-kpi     dose01                 pH_residual      2.17426077143e-12  1e-4
-boundary global               H_feeds_kW       -80848.8445714     1e-4
-boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    -80848.8445714     1e-4
-boundary global               noBoundary       false              exact
+stream  acidFeed               F                0.277802777778   1e-4
+stream  acidFeed               T                298.15           1e-4
+stream  adjusted               F                0.282294199699   1e-4
+stream  adjusted               T                298.208477918    1e-4
+stream  ammoniaDose            F                0.00449142192101 1e-4
+stream  ammoniaDose            T                298.15           1e-4
+kpi     dose01                 dose_eq_h        85.3671204199    1e-4
+kpi     dose01                 dose_kg_h        291.202462812    1e-4
+kpi     dose01                 dose_per_kg_inlet 0.0161595961902  1e-4
+kpi     dose01                 eq_per_mol       0.998481981719   1e-4
+kpi     dose01                 pH_in            3.5418154571     1e-4
+kpi     dose01                 pH_out           5.99999999999    1e-4
+kpi     dose01                 pH_residual      8.60467253005e-12 1e-4
+boundary global                 H_feeds_kW       -80848.8454713   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -80848.8454711   1e-4
+boundary global                 noBoundary       false            exact
+kpi     dose01                 T_out            298.208477918    1e-4
+kpi     dose01                 aqueousReactions_kW -1.24640431923   1e-4

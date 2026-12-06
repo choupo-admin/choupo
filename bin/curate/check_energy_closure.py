@@ -630,7 +630,12 @@ KNOWN_OPEN = {
     #  It carries v (1 - alpha T) dP now (ThermoPackage::liquidPressureLeg) and
     #  the pump solves the stream balance: all four close at 0.0000 % (residual
     #  below 1e-9 kW).  PAID, not waived.
-    "tutorials/steady/thermo/basis01_two_unit_chain": 7.4630,
+    #  basis01 RE-MEASURED 2026-12-06 (DEV.md 4c C631): 7.4630 -> 9.4490 %.  Its
+    #  open balance is the model-boundary step (a speciating flash hands its brine
+    #  to a unit on another thermo world); the reactive side now carries the heat
+    #  of the aqueous reactions in H, the other side does not, so the step grows by
+    #  that term.  The SAME open balance on the new curve; not paid.
+    "tutorials/steady/thermo/basis01_two_unit_chain": 9.4490,
 }
 
 

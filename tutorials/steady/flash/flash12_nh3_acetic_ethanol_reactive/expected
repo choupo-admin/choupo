@@ -22,6 +22,8 @@ kpi     flash01                phaseSet         0                1e-4
 stream  feed                   T                358.15           1e-4
 stream  liquid                 T                358.15           1e-4
 stream  vapor                  T                358.15           1e-4
-boundary global                 H_feeds_kW       -7873.63787062   1e-4
+boundary global                 H_feeds_kW       -7888.19799467   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -7873.63787062   1e-4
+boundary global                 H_products_kW    -7888.19799467   1e-4
+kpi     flash01                aqueousReactions_kW 0                1e-4
+boundary global                 noBoundary       false            exact

@@ -283,7 +283,7 @@ would price the same stream differently, every unit would need the term
 forgot it would close its balance on the wrong temperature with exit 0.
 It is also chemistry held by a unit, against `:240`.
 
-**(B) Price the liquid on TRUE species**: `H = n_w h_w + sum_j n_j h_j` with
+**(B) Price the liquid on its aqueous species**: `H = n_w h_w + sum_j n_j h_j` with
 every `h_j` from `hfAq`/`cpAq`.  REJECTED on three measured grounds.
 (i) Two homes for one fact: K(T) would say 56 359 J/mol for water's
 ionisation and H would say `hfAq(OH) - h_w`; the record's two forms already

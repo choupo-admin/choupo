@@ -16,6 +16,7 @@
 #include <cmath>
 #include <functional>
 #include <limits>
+#include <map>
 #include "core/Advisory.H"
 
 #include <iomanip>
