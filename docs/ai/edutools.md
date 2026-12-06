@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 117 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 118 live tools.
 
 ## Tools by subject
 
@@ -79,6 +79,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Heat transfer & energy
 
 - **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
+- **Which towel dries first?** (`which-towel-dries-first`, introductory): Predict which of two wet things dries first, then watch why.
 - **Psychrometric chart** (`psychro`, core): Locate humid-air states and drying paths on a psychrometric chart.
 - **Utilities and the quality of heat** (`utilities-heat-quality`, core): See why heat far from ambient costs more, and where recovery stops.
 - **Pinch composite curves** (`pinch-composite`, core): Find the pinch and the minimum hot and cold utility.
@@ -158,8 +159,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ## Guided sequences (one subject, several tools in order)
 
-- **Drying** (`drying`): From the humidity chart that defines the basics, to the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.  Steps: Chart (`psychro`); Curve (`drying`); Choose (`dryer-selection`); Diagnose (`why-did-it-not-dry`).
+- **Drying** (`drying`): From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.  Steps: Start (`which-towel-dries-first`); Chart (`psychro`); Curve (`drying`); Choose (`dryer-selection`); Diagnose (`why-did-it-not-dry`).
 - **Adsorption** (`adsorption`): From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Choose (`adsorbent-selection`).
 - **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
+- **Heat** (`heat`): From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.  Steps: Quality (`what-is-exergy`); Utilities (`utilities-heat-quality`); Exchanger (`entu`); Pinch (`pinch-composite`); Tower (`merkel`).
+- **Pressure and flow** (`pressure-and-flow`): From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Compress (`compression`); Choose (`compressor-choice`); Letdown (`letdown`).
+- **Absorption and extraction** (`absorption-extraction`): How many stages, or how tall a column, moving a solute from one phase to another needs.  Steps: Stages (`kremser`); Height (`transfer-unit`); Units (`one-flux-many-units`); Extraction (`hunter-nash`).
