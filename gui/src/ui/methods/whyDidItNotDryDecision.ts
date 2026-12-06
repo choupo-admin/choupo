@@ -13,49 +13,34 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  whyDidItNotDryDecision -- the prediction and the DECISION of the Diagnose
-  chapter (C535 S7, docs/design/c535-drying-pilot.md sections 3.3 and 5.3),
-  built from ENGINE numbers and nothing typed.
+  whyDidItNotDryDecision -- what the chapter "Diagnosis of an underperforming
+  dryer" builds from ENGINE numbers and nothing typed (C535,
+  docs/design/c535-handbook-chapter.md).
 
-  THE PREDICTION is answered by the four verdict chips of the page: its
-  observed option is an ORDERING of those verdicts (how many dryers are
-  time-limited), never physics.
+  `observedTime` orders the limits the page assigned to the four dryers (how
+  many are time-limited): the reading of Example 3, never physics.
 
-  THE DECISION is built from a RECORDED run: `whyDidItNotDryDecisionRecorded
-  .json`, written by bin/curate/c535_diagnose_decision.py from the case
-  steady/drying/convDryer01_sugar_curve.  Until that file exists the chapter
-  draws the decision disabled with one sentence.  THE SHAPE:
+  EXAMPLE 5 AND ITS PROBLEM are built from a RECORDED run:
+  `whyDidItNotDryDecisionRecorded.json`, written by
+  bin/curate/c535_diagnose_decision.py from the case
+  steady/drying/convDryer01_sugar_curve (never edited by hand).  THE SHAPE:
     { case, engineCommit, specification,
       options: [ { id, label, unit, moved, kpis{ X_final, X_equilibrium_inlet_air,
                     Y_air_in, Y_air_out, T_air_out } }, ... ] }
   The option "asIs" is the co-current dryer unchanged; the others each move
-  one input.  The right remedy is the one whose recorded X_final falls below
-  the specification (exactly one must, or nothing is asked); the two numbers
-  that explain it are an ordering of its recorded exhaust humidity and
-  exhaust temperature against the unchanged dryer's.
+  one input.  `remedyRows` is the table of the example (each remedy against
+  the specification and against the unchanged dryer); the problem asks which
+  remedy meets the specification (exactly one must, or nothing is asked) and
+  which two exhaust numbers account for it.
 \*---------------------------------------------------------------------------*/
 
 import type { Verdict } from "./dryingBalance.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-// ---- the prediction ------------------------------------------------------------
+// ---- the ordering of the four limits --------------------------------------------
 
-export const WHY_PREDICTIONS = [
-  {
-    id: "why-time",
-    q: "A dryer left its product wetter than the specification.  Will giving it twice the time fix it?",
-    options: [
-      "Yes: time dries any product as far as you like",
-      "Only for some dryers: it depends on which limit stopped them",
-      "No: time never changes how dry the product gets",
-    ],
-    why: "Ordered from the four chips of the card below: a dryer answers to time only where "
-      + "its chip says time-limited; the others stopped on room, heat or the floor of the isotherm.",
-  },
-] as const;
-
-/** Which option the four verdicts support: 0 when every classified dryer is
- *  time-limited, 2 when none is, 1 otherwise; null until all four are in. */
+/** How many of the classified dryers are time-limited: 0 when every one is,
+ *  2 when none is, 1 otherwise; null until all the limits are in. */
 export function observedTime(verdicts: readonly (Verdict | null)[]): number | null {
   if (verdicts.length === 0 || verdicts.some((v) => v === null)) return null;
   const classified = verdicts.filter((v) => v !== "not-classified");
@@ -132,7 +117,7 @@ export function buildDiagnoseDecision(rec: RecordedDiagnose): QuizQuestion | nul
     { label: `${base.label}: X_final`, value: `${g3(base.kpis.X_final)} kg/kg`, origin: "engine" as const, note: src },
     ...rem.map((o) => ({ label: `${o.label}: X_final`, value: `${g3(o.kpis.X_final)} kg/kg`,
       origin: "engine" as const, note: `${src}; moved: ${o.moved}` })),
-    { label: "floor X_eq of the air as fed", value: `${g3(base.kpis.X_equilibrium_inlet_air)} kg/kg`,
+    { label: "X_eq of the air as fed", value: `${g3(base.kpis.X_equilibrium_inlet_air)} kg/kg`,
       origin: "engine" as const, note: src },
     { label: `${base.label}: exhaust Y, T`, value: `${g3(base.kpis.Y_air_out)} kg/kg, ${g3(base.kpis.T_air_out)} K`,
       origin: "engine" as const, note: src },
@@ -140,19 +125,45 @@ export function buildDiagnoseDecision(rec: RecordedDiagnose): QuizQuestion | nul
       origin: "engine" as const, note: src },
   ];
   return {
-    id: "decide-remedy", steps: [2, 4],
-    q: `The co-current sugar dryer leaves X = ${g3(base.kpis.X_final)} kg/kg and the specification is X = ${g3(rec.specification)}.  The floor X_eq of its air is far below both.  Which remedy brings it below the specification?`,
+    id: "decide-remedy", steps: [3, 6],
+    q: `The co-current sugar dryer of Example 5 leaves X = ${g3(base.kpis.X_final)} kg/kg against a specification of X = ${g3(rec.specification)} kg/kg; the equilibrium moisture of its inlet air is below both.  Which remedy brings the product below the specification?`,
     options: [...rem.map((o) => o.label), NONE],
     correct: right,
     feedback: `${win.label} leaves X = ${g3(win.kpis.X_final)} against ${g3(rec.specification)}; the other remedies leave ${rem.filter((_, i) => i !== right).map((o) => `${g3(o.kpis.X_final)} (${o.label.toLowerCase()})`).join(", ")}: read from the stored runs.`,
-    hint: "Read each remedy's X_final in the table against the specification, and the floor X_eq beside them: which limit of step 2 is the dryer at?",
-    hintStep: 2,
+    hint: "Read the X_final of each remedy in the table of Example 5 against the specification, and the equilibrium moisture beside them.",
+    hintStep: 6,
     data,
     justify: {
-      q: `Which two engine numbers explain why ${win.label.toLowerCase()} works?  Compare its exhaust with the unchanged dryer's in the table above.`,
+      q: `Which two numbers of the exhaust account for the result of the remedy "${win.label}"?  Compare its exhaust with that of the unchanged dryer in the table above.`,
       options: justOptions, correct: justCorrect,
-      feedback: `${win.label} gives exhaust Y ${g3(win.kpis.Y_air_out)} against ${g3(base.kpis.Y_air_out)} kg/kg and T ${g3(win.kpis.T_air_out)} against ${g3(base.kpis.T_air_out)} K (${wetWord(d.wetter)}, and the gas ${heatWord(d.hotter)}): the same floor, a gas used further.`,
-      hint: "Look at the two exhaust rows of the table: how much water, and how hot.",
+      feedback: `${win.label} gives exhaust Y ${g3(win.kpis.Y_air_out)} against ${g3(base.kpis.Y_air_out)} kg/kg and T ${g3(win.kpis.T_air_out)} against ${g3(base.kpis.T_air_out)} K (${wetWord(d.wetter)}, and the gas ${heatWord(d.hotter)}): the same inlet gas, used further.`,
+      hint: "Compare the two exhaust rows of the table: the humidity and the temperature.",
     },
   };
+}
+
+// ---- Example 5: the table of the recorded remedies ---------------------------------
+
+export interface RemedyRow {
+  id: string; label: string; moved: string;
+  Xfinal: number; Xeq: number; Yout: number; Tout: number;
+  /** X_final over the unchanged dryer's (1 for the unchanged dryer itself). */
+  ratio: number;
+  /** Is the product below the specification? */
+  meets: boolean;
+}
+
+/** Every recorded option as a row: its numbers, its X_final as a fraction of the
+ *  unchanged dryer's, and whether it meets the specification.  Ratios and one
+ *  ordering of recorded engine numbers; null when the recording lacks "asIs". */
+export function remedyRows(rec: RecordedDiagnose): RemedyRow[] | null {
+  const base = asIsOf(rec);
+  if (!base || !(base.kpis.X_final > 0)) return null;
+  return rec.options.map((o) => ({
+    id: o.id, label: o.label, moved: o.moved,
+    Xfinal: o.kpis.X_final, Xeq: o.kpis.X_equilibrium_inlet_air,
+    Yout: o.kpis.Y_air_out, Tout: o.kpis.T_air_out,
+    ratio: o.kpis.X_final / base.kpis.X_final,
+    meets: o.kpis.X_final < rec.specification,
+  }));
 }
