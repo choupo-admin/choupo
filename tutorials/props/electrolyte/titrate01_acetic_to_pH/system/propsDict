@@ -1,0 +1,19 @@
+operations
+(
+    { name to_pH6;   type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 6.0;   titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_pH6.csv; } }
+    { name to_half;  type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 4.671; titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_half.csv; } }
+    { name to_pH8;   type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 8.0;   titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_pH8.csv; } }
+    { name back_to_pH5; type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; Na 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 5.0;   titrant { Acetate 1; }
+      diagSpecies ( HAc Acetate ); output { file back_to_pH5.csv; } }
+);

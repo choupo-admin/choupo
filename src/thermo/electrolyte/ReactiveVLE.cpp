@@ -250,6 +250,65 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
         /*narrate*/ false).aqueous;
 }
 
+DoseToPHResult
+ReactiveVLE::doseToPH(scalar T_K, const sVector& nApp, const sVector& nTitrant,
+                      scalar pHtarget, scalar maxMultiple,
+                      const std::string& caller, int verbosity) const
+{
+    auto waterOf = [&](const sVector& n)
+    {
+        return ((cfg_.solventIdx < n.size()) ? n[cfg_.solventIdx] : 0.0)
+             * cfg_.solventMW;
+    };
+    const scalar kgw = waterOf(nApp);
+    if (kgw <= num::kgwFloor)
+        throw std::runtime_error(caller + ": the material to dose carries no"
+            " solvent water -- there is no aqueous phase to bring to a pH.");
+
+    //  The input is built as speciateAsLiquid builds its own: each family's
+    //  apparent amount onto its masters through the declared bridge.
+    DoseToPHInput in;
+    in.base.T = T_K;
+    in.kgWaterBase    = kgw;
+    in.kgWaterPerUnit = waterOf(nTitrant);
+    for (const auto& fam : cfg_.families)
+    {
+        const scalar q = (fam.apparentIdx < nApp.size())
+                       ? std::max(nApp[fam.apparentIdx], 0.0) : 0.0;
+        const scalar qT = (fam.apparentIdx < nTitrant.size())
+                        ? std::max(nTitrant[fam.apparentIdx], 0.0) : 0.0;
+        for (const auto& [master, nu] : fam.mapping)
+        {
+            //  A family the material does not carry adds no row (a master
+            //  with zero total is not a total).
+            if (q > 0.0)  in.base.totals[master] += nu * q / kgw;
+            if (qT > 0.0) in.titrant[master]     += nu * qT;
+        }
+    }
+    in.pHtarget = pHtarget;
+    in.maxDose  = maxMultiple;
+    in.doseUnit = "units of titrant";
+    in.caller   = caller;
+
+    //  The speciation goes through the same door speciateAsLiquid uses.  An
+    //  admitted solid set keeps Q(x) well defined (a precipitation plateau
+    //  is a flat pH against dose), but the given-pH closure through the
+    //  solid service has NOT been exercised on a case yet: announced.
+    if (!cfg_.admittedSolids.empty() && verbosity >= 1)
+        std::cout << "  [doseToPH] the package admits solids: the dose law"
+                     " through a precipitating material is not yet verified"
+                     " with solids.\n";
+    const SpeciateFn speciate = [this](const SpeciationInput& s, int v)
+    {
+        if (cfg_.admittedSolids.empty()) return spec_->solve(s, v);
+        return solidEq::SolidEquilibriumService::equilibrateMinerals(
+            *spec_, s, cfg_.admittedSolids, v,
+            solidEq::SolidEquilibriumService::Route::coupled,
+            /*narrate*/ false).aqueous;
+    };
+    return electrolyte::doseToPH(in, speciate, verbosity);
+}
+
 std::vector<std::pair<std::string, scalar>>
 ReactiveVLE::masterComposition(const std::string& species) const
 {
