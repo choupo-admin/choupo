@@ -7789,6 +7789,7 @@
    "src/solver/Convergence.H",
    "src/solver/NewtonRaphson.H",
    "src/solver/ParallelFor.H",
+   "src/solver/StabilityTest.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/Component.H",
@@ -7801,9 +7802,14 @@
    "src/thermo/ThermoAnnounce.H",
    "src/thermo/ThermoPackage.H",
    "src/thermo/VapourAssociation.H",
+   "src/thermo/phase/Phase.H",
    "src/thermo/transport/FlowCurve.H",
    "src/thermo/transport/LiquidTransportDeclarations.H",
-   "src/thermo/transport/WilkeReduction.H"
+   "src/thermo/transport/WilkeReduction.H",
+   "src/unitOperations/UnitAcceptance.H",
+   "src/unitOperations/UnitOperation.H",
+   "src/unitOperations/distillation/ColumnStageSplit.H",
+   "src/unitOperations/flash/IsothermalFlash.H"
   ],
   "src/postProcessing/views/Views.cpp": [
    "src/core/Advisory.H",
@@ -25744,6 +25750,7 @@
    "src/unitOperations/batch/BatchReactor.cpp"
   ],
   "src/solver/StabilityTest.H": [
+   "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/HansenMixture.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/PropertyScanBinary.cpp",
@@ -30452,6 +30459,7 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/FreezingPoint.cpp",
    "src/propertyOps/HansenMixture.cpp",
    "src/propertyOps/LleResidual.cpp",
@@ -31857,6 +31865,7 @@
    "src/postProcessing/sizing/GasStoreSize.cpp",
    "src/postProcessing/sizing/ReliefValveSize.cpp",
    "src/postProcessing/sizing/ShellTubeHX.cpp",
+   "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
@@ -31964,6 +31973,7 @@
    "src/postProcessing/sizing/GasStoreSize.cpp",
    "src/postProcessing/sizing/ReliefValveSize.cpp",
    "src/postProcessing/sizing/ShellTubeHX.cpp",
+   "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/EnthalpyConcentration.cpp",
    "src/propertyOps/FitComposite.cpp",
    "src/propertyOps/FitParameters.cpp",
@@ -32164,6 +32174,7 @@
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnStageSplit.H": [
+   "src/postProcessing/views/Ternary.cpp",
    "src/unitOperations/distillation/ColumnStageSplit.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
@@ -32303,6 +32314,7 @@
   "src/unitOperations/flash/IsothermalFlash.H": [
    "src/dynamicDriver/DynamicDriver.cpp",
    "src/postProcessing/sizing/ShellTubeHX.cpp",
+   "src/postProcessing/views/Ternary.cpp",
    "src/propertyOps/FlashSpec.cpp",
    "src/propertyOps/LleResidual.cpp",
    "src/propertyOps/LleTieLines.cpp",

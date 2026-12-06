@@ -7475,6 +7475,23 @@ A `ternary` view needs one solved choupoSolve pass and the case's package; a fee
 \tutreadme{155 of 325 grid nodes boil as two liquids; every one has a stable pair. At the ternary azeotrope the liquids are 0.7633 / 0.2179 / 0.0188 and 0.1258 / 0.2366 / 0.6377, the second 0.8607 of the liquid. All 36 residue curves run from the ternary azeotrope to a pure component: three distillation regions.}
 \tutreadme{NRTL with the catalogue ethanol-water pair and the named set hotVLE of benzene-water and benzene-ethanol (Theory Guide sec:pairs-benzene-hot): Choupo's own fit for a boiling liquid at 1 atm, the choice of column28\_young\_benzene\_dehydration. With the default set binary of the two benzene pairs the same map has 22 nodes that are unstable as one liquid and have no stable pair of liquids (a third liquid of the model near 339 K), and its ternary azeotrope sits on a spurious two-liquid lobe at 339.26 K. The run would say so (a WARNING, the nodes left out of the field and marked on the map); it is not a map to teach from.}
 \tutreadme{The ternary azeotrope against Young (1902): 338.00 K, 0.233 / 0.228 / 0.539 as the record of the hotVLE sets cites it. The sets were fitted to that point, so this is fit consistency, not an independent anchor. Nothing else on the map is held to a measurement. The engine solves two liquids at most.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{organicRich}{F}{0.00503366669184}
+\goldrow{stream}{organicRich}{T}{339.6}
+\goldrow{stream}{vapor}{F}{0.0127419657006}
+\goldrow{stream}{vapor}{T}{339.6}
+\goldrow{stream}{waterRich}{F}{0.0100021453853}
+\goldrow{stream}{waterRich}{T}{339.6}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0100021453853}
+\goldrow{kpi}{decanter01}{F\_beta}{0.00503366669184}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{F\_vapor}{0.0127419657006}
+\goldrow{kpi}{decanter01}{K\_vapor\_alpha\_benzene}{240.285876779}
+\goldrow{kpi}{decanter01}{K\_vapor\_alpha\_ethanol}{1.93863218571}
+\goldmore{20}
+\end{tutgolden}
 
 \clearpage
 \tutentry{valve02\_wet\_letdown\_water}{tutorials/steady/flash/valve02\_wet\_letdown\_water}
