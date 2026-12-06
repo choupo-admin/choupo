@@ -159,6 +159,46 @@ export function commonTangent(d: PhasesData): {
   return { xa: A.x, xb: B.x, ga, gb, slope, intercept: ga - slope * A.x };
 }
 
+/** The spinodal compositions read on the grid: each interval of adjacent
+ *  nodes across which the second difference of g/RT changes sign (the
+ *  curvature of g is zero inside it).  A grid reading, to one interval; the
+ *  engine computes no curvature. */
+export interface SpinodalBracket {
+  /** The two nodes that bracket the zero of the curvature. */
+  readonly lo: number; readonly hi: number;
+  /** The second difference (g[k+1] - 2 g[k] + g[k-1]) / h^2 at each. */
+  readonly d2lo: number; readonly d2hi: number;
+}
+export function curvatureAt(d: PhasesData, k: number): number {
+  if (k < 1 || k > d.x.length - 2) return NaN;
+  const h = d.x[k + 1]! - d.x[k]!;
+  return (gOverRT(d, k + 1) - 2 * gOverRT(d, k) + gOverRT(d, k - 1)) / (h * h);
+}
+export function spinodalBrackets(d: PhasesData): SpinodalBracket[] {
+  const out: SpinodalBracket[] = [];
+  for (let k = 1; k + 2 < d.x.length; k++) {
+    const a = curvatureAt(d, k), b = curvatureAt(d, k + 1);
+    if (a * b < 0) out.push({ lo: d.x[k]!, hi: d.x[k + 1]!, d2lo: a, d2hi: b });
+  }
+  return out;
+}
+
+/** The class of a feed on the grid: between the spinodal brackets it is
+ *  unstable; between a binodal composition and the adjacent bracket,
+ *  metastable; outside the binodal pair, stable.  Null where the grid cannot
+ *  say (a feed inside a bracket, or a curve without two brackets). */
+export type FeedClass = "stable" | "metastable" | "unstable";
+export function feedClass(d: PhasesData, z: number): FeedClass | null {
+  if (d.binodal.length !== 2) return "stable";
+  const xa = d.binodal[0]!.x, xb = d.binodal[1]!.x;
+  if (z <= xa || z >= xb) return "stable";
+  const sp = spinodalBrackets(d);
+  if (sp.length !== 2) return null;
+  if (z <= sp[0]!.lo || z >= sp[1]!.hi) return "metastable";
+  if (z >= sp[0]!.hi && z <= sp[1]!.lo) return "unstable";
+  return null;
+}
+
 /** Solutions of the equal-activity conditions a1(x') = a1(x''), a2(x') = a2(x'')
  *  read off the activity table: pairs found on the sampled curves (a first
  *  estimate of the engine's binodal, to the grid's resolution).  The trivial
