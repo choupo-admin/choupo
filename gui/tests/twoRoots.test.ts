@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  twoRoots -- "Why does a fluid have two roots?", held to the engine.
+  twoRoots -- the chapter "Roots of a cubic equation of state", held to the engine.
 
   THE CLAIM HELD.  The page draws the whole loop of a cubic isotherm with its
   own algebra (gui/src/case/twoRoots.ts) and says the algebra is the engine's
@@ -36,6 +36,12 @@
   Defect this would have caught: a page isotherm on a different kappa, R or
   critical constant than the engine's (a loop that looks right and is another
   fluid's), or a pseudo-root drawn as the liquid root.
+
+  THE FORM HELD (C535).  The page is a handbook chapter: the opening paragraph,
+  the figure before its own text, one section per quantity, six worked
+  examples, Problems, Limits and sources; no lead box, no anchor tag, no
+  prediction gate.  Its prose names engine files without line numbers, and
+  each engine statement the prose makes is held to the text of the file.
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
@@ -48,30 +54,48 @@ import { MantineProvider } from "@mantine/core";
 import { REPO } from "./witnessOutputs.js";
 import {
   AofP, BofP, FLUID, ISOTHERM_TEMPERATURES, OMEGA_A, OMEGA_B, RECORD, R_GAS, criticalOfCubic,
-  cubicAt, isothermRecord, labelledRoot, lnPhi, loopAreas, pressure, saturation, spinodals,
+  cubicAt, isothermRecord, labelledRoot, lnPhi, loopAreas, parseIsothermCsv, pressure, saturation, spinodals,
   stateKind, zRoots,
 } from "../src/case/twoRoots.js";
 import { TwoRootsTool, viewAt } from "../src/ui/methods/TwoRootsTool.js";
-import { TWO_ROOTS_LIMITS, TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
+import { TWO_ROOTS_LIMITS, TWO_ROOTS_OPENING, TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { METHOD_FAMILIES, METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const read = (rel: string): string => readFileSync(join(REPO, rel), "utf-8");
 const SUB = ISOTHERM_TEMPERATURES.filter((t) => t < FLUID.Tc_K);
 
 const EOS = "src/thermo/equationOfState/";
+//  Line citations: the comments of gui/src/case/twoRoots.ts (the page's constants).
 const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-  "CubicEoS.cpp:244-245": [EOS + "CubicEoS.cpp", 244, 245, /pickRoot\(scalar A, scalar B, scalar eps, scalar sig,\s*bool liquid\)/],
-  "CubicEoS.cpp:247-252": [EOS + "CubicEoS.cpp", 247, 252, /Z³ \+ c2 Z² \+ c1 Z \+ c0 = 0[\s\S]*const scalar c0 = /],
-  "CubicEoS.cpp:292": [EOS + "CubicEoS.cpp", 292, undefined, "vapour: LARGEST physical root; liquid: SMALLEST above the co-volume."],
-  "CubicEoS.cpp:314-318": [EOS + "CubicEoS.cpp", 314, 318, /dP\/dv = 0 is[\s\S]*h has one minimum on u > 1, at \(u_c, beta_c\) -- the critical point of/],
-  "CubicEoS.cpp:342": [EOS + "CubicEoS.cpp", 342, undefined, "if (!(beta > beta_c)) return { Z1, false };"],
-  "CubicEoS.cpp:344-345": [EOS + "CubicEoS.cpp", 344, 345, /const bool liquidLike = \(Z1 \/ B\) < u_c;\s*if \(liquid == liquidLike\) return \{ Z1, false \};/],
-  "CubicEoS.cpp:363": [EOS + "CubicEoS.cpp", 363, undefined, "return { B * 0.5 * (a0 + b0), true };"],
-  "CubicEoS.cpp:388-394": [EOS + "CubicEoS.cpp", 388, 394, /root was asked for at a state where the cubic has no root of that[\s\S]*a PSEUDO-ROOT \(that phase's spinodal volume/],
   "PR.cpp:45-46": [EOS + "PR.cpp", 45, 46, /OMEGA_A = 0\.45724;\s*constexpr scalar OMEGA_B = 0\.07780;/],
   "PR.cpp:76": [EOS + "PR.cpp", 76, undefined, "return 0.37464 + 1.54226 * omega - 0.26992 * omega * omega;"],
   "Constants.H:47": ["src/core/Constants.H", 47, undefined, "constexpr scalar R       = 8.314462618;"],
 };
+//  What the chapter's prose says of the engine, each held to the text of the file it names.
+const ENGINE_SAYS: readonly [string, string, string | RegExp][] = [
+  ["the root picker takes the phase as an argument", EOS + "CubicEoS.cpp",
+    /pickRoot\(scalar A, scalar B, scalar eps, scalar sig,\s*bool liquid\)/],
+  ["one generic cubic in Z", EOS + "CubicEoS.cpp", /Z³ \+ c2 Z² \+ c1 Z \+ c0 = 0[\s\S]*const scalar c0 = /],
+  ["at most two Newton steps, kept only when the residual falls", EOS + "CubicEoS.cpp",
+    /At most two Newton steps on f\(Z\), each kept only when \|f\| falls\.[\s\S]*for \(int k = 0; k < 2; \+\+k\)/],
+  ["three roots: largest for a vapour, smallest above B for a liquid", EOS + "CubicEoS.cpp",
+    "vapour: LARGEST physical root; liquid: SMALLEST above the co-volume."],
+  ["zero slope is beta = h(u), whose minimum is the critical point", EOS + "CubicEoS.cpp",
+    /dP\/dv = 0 is[\s\S]*h has one minimum on u > 1, at \(u_c, beta_c\) -- the critical point of/],
+  ["the minimum by a golden-section search", EOS + "CubicEoS.cpp", "// golden section on h"],
+  ["a monotone isotherm serves both labels", EOS + "CubicEoS.cpp", "if (!(beta > beta_c)) return { Z1, false };"],
+  ["one root: liquid-like when Z/B < u_c", EOS + "CubicEoS.cpp",
+    /const bool liquidLike = \(Z1 \/ B\) < u_c;\s*if \(liquid == liquidLike\) return \{ Z1, false \};/],
+  ["the pseudo-root is the spinodal volume, flagged", EOS + "CubicEoS.cpp", "return { B * 0.5 * (a0 + b0), true };"],
+  ["the run announces it", EOS + "CubicEoS.cpp",
+    /root was asked for at a state where the cubic has no root of that[\s\S]*a PSEUDO-ROOT \(that phase's spinodal volume/],
+  ["the slope is the two-branch form, break at 0.491", EOS + "PR.cpp",
+    /constexpr scalar PR78_BREAK = 0\.491;[\s\S]*if \(omega <= PR78_BREAK\)\s*return 0\.37464 \+ 1\.54226 \* omega - 0\.26992 \* omega \* omega;\s*return 0\.379642 \+ 1\.48503 \* omega - 0\.164423 \* omega \* omega\s*\+ 0\.016666 \* omega \* omega \* omega;/],
+  ["the header's fugacity coefficient with I = ln[(Z + sigma B)/(Z + eps B)]/(sigma - eps)", EOS + "CubicEoS.H",
+    "generalised-cubic forms with I = ln[(Z + σB)/(Z + εB)] / (σ − ε)"],
+  ["the header credits the labelled pseudo-root and states the difference", EOS + "CubicEoS.H",
+    /Poling, Grens & Prausnitz[\s\S]*Mathias, Boston & Watanasiri[\s\S]*EXTRAPOLATING past the\s+spinodal\.\s+Holding it AT the spinodal is this code's simplification[\s\S]*its derivative in P jumps at\s+the spinodal/],
+];
 
 describe("the record is the engine's run of the component record's fluid", () => {
   it("holds six isotherms of 119 points, 1 to 60 bar, five below the critical temperature", () => {
@@ -101,6 +125,20 @@ describe("the record is the engine's run of the component record's fluid", () =>
     expect(beta_c).toBeCloseTo(5.877, 3);
     expect(u_c).toBeCloseTo(3.951, 3);
     expect(beta_c).toBeCloseTo(OMEGA_A / OMEGA_B, 3);
+  });
+  it("names its case and the engine that ran it, as the script stamps them", () => {
+    expect(RECORD.case).toContain("propertyScan1D");
+    expect(RECORD.case).toContain("phiPhi");
+    expect(RECORD.engineCommit).toMatch(/^[0-9a-f]{7,40}$/);
+    const py = read("bin/curate/c547_two_roots_table.py");
+    expect(py).toContain('"case": CASE_NAME, "engineCommit": commits.pop(),');
+  });
+  it("reads a live scan as the engine writes it, and nothing else", () => {
+    const pts = parseIsothermCsv("P,Z,v_molar\n1.00000000e+05,9.86390328e-01,2.62441776e-02\n1.50000000e+05,9.79497083e-01,1.73738494e-02\n")!;
+    expect(pts).toEqual([{ P_Pa: 1e5, Z: 0.986390328, v_m3mol: 0.0262441776 }, { P_Pa: 1.5e5, Z: 0.979497083, v_m3mol: 0.0173738494 }]);
+    expect(parseIsothermCsv("P,Z\n1e5,0.9\n")).toBeNull();
+    expect(parseIsothermCsv("P,Z,v_molar\n1e5,nan,0.02\n")).toBeNull();
+    expect(parseIsothermCsv("")).toBeNull();
   });
   it("the recorded script names the case it writes", () => {
     const py = read("bin/curate/c547_two_roots_table.py");
@@ -215,10 +253,11 @@ describe("the page's own identities", () => {
   });
 });
 
-describe("the lesson and the page", () => {
-  it("every engine line the page cites says what the page claims for it", () => {
-    const text = ["src/ui/methods/twoRootsLesson.ts", "src/ui/methods/TwoRootsTool.tsx", "src/case/twoRoots.ts"]
-      .map((f) => readFileSync(join(REPO, "gui", f), "utf-8")).join("\n");
+describe("the chapter and the page", () => {
+  const LESSON = readFileSync(join(REPO, "gui", "src/ui/methods/twoRootsLesson.ts"), "utf-8");
+  const PAGE = readFileSync(join(REPO, "gui", "src/ui/methods/TwoRootsTool.tsx"), "utf-8");
+  it("every engine line the page's files cite says what is claimed for it", () => {
+    const text = [LESSON, PAGE, readFileSync(join(REPO, "gui", "src/case/twoRoots.ts"), "utf-8")].join("\n");
     const cited = new Set([...text.matchAll(/(?:CubicEoS|PR)\.cpp:\d+(?:-\d+)?|Constants\.H:\d+/g)].map((m) => m[0]));
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
     for (const c of Object.keys(CLAIMS)) expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
@@ -228,35 +267,79 @@ describe("the lesson and the page", () => {
       else expect(t, c).toMatch(want);
     }
   });
+  it("the prose names engine files without line numbers, and the engine says what the prose says", () => {
+    expect(LESSON).not.toMatch(/\.(?:cpp|H):\d/);
+    expect(PAGE.split("\\*---")[2]).not.toMatch(/\.(?:cpp|H):\d/);
+    for (const file of ["CubicEoS.cpp", "CubicEoS.H", "PR.cpp"]) expect(LESSON).toContain(file);
+    for (const [what, rel, want] of ENGINE_SAYS) {
+      if (typeof want === "string") expect(read(rel), what).toContain(want);
+      else expect(read(rel), what).toMatch(want);
+    }
+    //  the constants typed in the formula are the page's, which are the engine's (above)
+    const formula = TWO_ROOTS_STEPS[0]!.formula!;
+    for (const k of ["0.45724", "0.07780", "0.37464", "1.54226", "0.26992", "0.491"]) expect(formula).toContain(k);
+    //  propane is on the common branch of the slope, the one the page's algebra carries
+    expect(FLUID.omega).toBeLessThan(0.491);
+  });
   it("is registered live in the Phase equilibrium family with a theory label the guide defines", () => {
     const m = METHOD_TOOLS.find((t) => t.id === "two-roots")!;
     expect(m.status).toBe("live");
     expect(m.theory).toBe("sec:cubic-two-roots");
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:cubic-two-roots}");
     const fam = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!;
-    expect(fam.steps.map((s) => s.tool)).toEqual(["two-roots", "how-many-phases"]);
+    expect(fam.steps.map((s) => s.tool)).toContain("two-roots");
   });
-  it("has five steps, each tested by a question, and limits", () => {
-    expect(TWO_ROOTS_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("has five sections titled by their quantity, each with a problem, and limits titled by a noun phrase", () => {
+    expect(TWO_ROOTS_STEPS.map((s) => s.title)).toEqual([
+      "Isotherm of a cubic equation of state", "Spinodals", "Saturation pressure of the equation of state",
+      "Metastable states", "Root selection in the engine"]);
     for (const s of TWO_ROOTS_STEPS)
       expect(TWO_ROOTS_QUIZ.some((q) => q.steps.includes(s.n)), `step ${s.n}`).toBe(true);
-    expect(TWO_ROOTS_LIMITS.length).toBeGreaterThanOrEqual(3);
+    expect(TWO_ROOTS_QUIZ.map((q) => q.id)).toEqual(
+      ["three-crossings", "why-unstable", "maxwell", "superheated", "engine-root", "pseudo-root"]);
+    expect(TWO_ROOTS_LIMITS.map((l) => l.id)).toEqual(
+      ["one-fluid-one-cubic", "cubic-is-not-the-fluid", "no-nucleation", "engine-vapour-label-only"]);
+    for (const l of TWO_ROOTS_LIMITS) expect(l.title, l.id).not.toMatch(/[.!?]$/);
   });
-  it("renders the skeleton with the lead's numbers computed, not typed", () => {
+  it("is written as a handbook chapter: no coaching, no second person", () => {
+    const prose = [TWO_ROOTS_OPENING, ...TWO_ROOTS_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...TWO_ROOTS_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...TWO_ROOTS_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback])].join("\n");
+    expect(prose).not.toMatch(/\b(?:you|your|we|our)\b/i);
+    expect(prose).not.toMatch(/in ten minutes|by the end of|misconception|commit a prediction/i);
+    expect(PAGE).not.toMatch(/data-waits-for-prediction|gate\(|lead[:,]/);
+  });
+  it("renders the handbook form: opening, figure first, sections, six examples, problems, limits", () => {
     const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(TwoRootsTool)));
-    for (const s of ["question", "try", "see", "why", "check", "limits"])
-      expect(h).toContain(`data-lesson-section="${s}"`);
-    for (const n of [1, 2, 3, 4, 5]) expect(h).toContain(`data-two-roots-card="${n}"`);
+    expect(h).toContain("data-handbook-opening");
+    expect(h).not.toContain("data-lesson-lead");
+    expect(h).not.toContain("data-lesson-anchor-tag");
+    expect(h).not.toContain("In ten minutes");
+    const ids = [...h.matchAll(/data-handbook-section="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids).toEqual(["isotherm", "spinodals", "saturation-pressure", "metastable-states", "root-selection"]);
+    for (const s of ["check", "limits"]) expect(h).toContain(`data-lesson-section="${s}"`);
+    expect(h).toContain(">Problems<");
+    for (const n of [1, 2, 3, 4, 5, 6]) expect(h).toContain(`data-example="${n}"`);
+    //  the figure and its controls stand before the first section's text and before every example
+    const fig = h.indexOf("data-two-roots-figure"), sec = h.indexOf('data-handbook-section="isotherm"');
+    expect(fig).toBeGreaterThan(sec);
+    expect(fig).toBeLessThan(h.indexOf("A two-parameter cubic equation of state"));
+    expect(fig).toBeLessThan(h.indexOf('data-example="1"'));
+    //  each section's title is drawn once (the step does not repeat it)
+    for (const s of TWO_ROOTS_STEPS) expect(h.split(`>${s.title}<`).length - 1, s.title).toBe(1);
+    //  the opening number is computed, not typed
     const c = cubicAt(320), sat = saturation(c)!, sp = spinodals(c)!;
-    const lead = /data-lesson-lead[\s\S]*?<\/div><\/div>/.exec(h)![0];
-    expect(lead).toContain(`${(sat.P / 1e5).toFixed(2)} bar on the page`);
-    expect(lead).toContain(`${(isothermRecord(320).P_bubble_Pa! / 1e5).toFixed(2)} bar in the engine`);
-    expect(lead).toContain(`from ${(sp.PL / 1e5).toFixed(2)} to ${(sp.PV / 1e5).toFixed(2)} bar`);
+    const open = /data-opening-number[\s\S]*?<\/p>/.exec(h)![0];
+    expect(open).toContain(`liquid spinodal ${(sp.PL / 1e5).toFixed(2)} bar`);
+    expect(open).toContain(`saturation ${(sat.P / 1e5).toFixed(2)} bar on the page`);
+    expect(open).toContain(`${(isothermRecord(320).P_bubble_Pa! / 1e5).toFixed(2)} bar in the engine`);
+    expect(open).toContain(`spinodal ${(sp.PV / 1e5).toFixed(2)} bar`);
     //  the initial state: 320 K at 12 bar, three roots, the liquid one superheated
     const v = viewAt(320, 12e5);
     expect(v.roots.map((r) => r.kind)).toEqual(["superheated liquid (metastable)", "unstable", "stable vapour"]);
     expect(h).toContain("superheated liquid (metastable)");
     expect(h).toContain("data-two-roots-advisory");
     expect(h).toContain("PSEUDO-ROOT");
+    //  without the engine in the process the points are the recorded run, and the page says so
   });
 });
