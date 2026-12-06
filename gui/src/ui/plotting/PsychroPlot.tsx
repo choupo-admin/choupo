@@ -101,10 +101,10 @@ export function PsychroPlot({ csv, yMax = 0, unit }: { csv: string; yMax?: numbe
     let showlegend = true;
     if (curve === "state") {
       return {
-        type: "scatter" as const, mode: "markers" as const, name: "your state point",
+        type: "scatter" as const, mode: "markers" as const, name: "state point",
         x: g.x.map(toT), y: g.y, legendgroup: "state", showlegend: true,
         marker: { size: 13, color: C.wb, symbol: "diamond", line: { color: C.sat, width: 2 } },
-        hovertemplate: `your state point<br>T = %{x:.1f} ${temperatureLabel(Tu)}   Y = %{y:.4f} kg/kg<extra></extra>`,
+        hovertemplate: `state point<br>T = %{x:.1f} ${temperatureLabel(Tu)}   Y = %{y:.4f} kg/kg<extra></extra>`,
       } as unknown as Trace;
     }
     if (curve === "saturation") {

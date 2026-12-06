@@ -90,6 +90,10 @@ describe("LessonDocument lead (the ten-minute box)", () => {
   const dir = join(__dirname, "../src/ui/methods");
   const declaresLead = (f: string): boolean =>
     /^\s+lead[:,]|<LessonLead\b/m.test(readFileSync(join(dir, f), "utf8"));
+  //  A handbook chapter (C535 pilot, docs/design/c535-handbook-chapter.md) has no lead box by
+  //  design: its first paragraph is its summary.  It is admitted BY ITS FORM, never by omission.
+  const isHandbook = (f: string): boolean =>
+    /^\s+form: "handbook"/m.test(readFileSync(join(dir, f), "utf8"));
 
   it("renders the lead once, titled, after the question text and before the first step", () => {
     const html = draw({ ...base, lead: "LEAD-TEXT" });
@@ -112,7 +116,10 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     const files = readdirSync(dir).filter((f) => f.endsWith("Tool.tsx"))
       .filter((f) => /<LessonDocument\b/.test(readFileSync(join(dir, f), "utf8")));
     expect(files.length).toBeGreaterThanOrEqual(9);
-    for (const f of files) expect(declaresLead(f), `${f} has no lead`).toBe(true);
+    for (const f of files) expect(declaresLead(f) || isHandbook(f), `${f} has no lead`).toBe(true);
+    // the pilot is one chapter: the form of the others is settled on it, not before
+    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx"]);
+    expect(declaresLead("PsychroTool.tsx")).toBe(false);
   });
 
   it("every tool of every family sits in a chapter that declares a lead", () => {
@@ -121,8 +128,76 @@ describe("LessonDocument lead (the ten-minute box)", () => {
       for (const s of fam.steps) {
         const m = new RegExp(`tool === "${s.tool}" \\? \\(?\\s*<(\\w+)`).exec(ws);
         expect(m, `no component found for ${s.tool}`).not.toBeNull();
-        expect(declaresLead(`${m![1]}.tsx`), `${m![1]} has no lead`).toBe(true);
+        expect(declaresLead(`${m![1]}.tsx`) || isHandbook(`${m![1]}.tsx`), `${m![1]} has no lead`).toBe(true);
       }
     }
+  });
+});
+
+describe("LessonDocument handbook form (C535 pilot, opt-in)", () => {
+  //  The defect this would have caught: the handbook form leaking coaching chrome (the lead
+  //  box, the anchor tags, "Check yourself", numbered steps) into a chapter that asked for none,
+  //  or the form changing a page that did not ask for it.
+  const doc: LessonDoc = {
+    form: "handbook", title: "T", question: "OPENING-TEXT", lead: "LEAD-TEXT",
+    openingNumber: "OPENING-NUMBER",
+    steps: WHY_STEPS, quiz: WHY_QUIZ, limits: WHY_LIMITS,
+    blocks: [
+      { id: "a", title: WHY_STEPS[0]!.title, pieces: [{ kind: "step", n: 1 }] },
+      { id: "b", title: "Section B", pieces: [{ kind: "step", n: 2 }] },
+    ],
+  };
+  const draw = (d: LessonDoc): string =>
+    wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc: d }));
+  const html = draw(doc);
+  const plain = draw({ ...doc, form: undefined });
+  const text = (s: string): string => s.replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  const h5s = (h: string): string[] => [...h.matchAll(/<h5[^>]*>([\s\S]*?)<\/h5>/g)].map((m) => text(m[1]!));
+
+  it("draws each block as a plain section under its own title, then Problems, then the limits", () => {
+    expect(h4s(html).map(text)).toEqual([WHY_STEPS[0]!.title, "Section B", "Problems", "Limits and sources"]);
+    expect(html).not.toContain("data-lesson-anchor");      // neither the tag nor the attribute
+    expect(html).not.toContain("Check yourself");
+    expect(html).not.toContain("Check your understanding");
+  });
+
+  it("draws the opening in normal ink, its number under it, and no lead box even when the doc carries a lead", () => {
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("LEAD-TEXT");
+    expect(html).not.toContain("In ten minutes");
+    const open = (h: string): string => h.slice(h.lastIndexOf("<p", h.indexOf("OPENING-TEXT")), h.indexOf("OPENING-TEXT"));
+    expect(open(html)).not.toContain("dimmed");
+    expect(open(plain)).toContain("dimmed");               // the control: today's question paragraph is dimmed
+    expect(html.indexOf("OPENING-TEXT")).toBeLessThan(html.indexOf("OPENING-NUMBER"));
+    expect(html.indexOf("OPENING-NUMBER")).toBeLessThan(html.indexOf("data-handbook-section"));
+    expect(plain).not.toContain("OPENING-NUMBER");
+  });
+
+  it("draws a step without its number, and without its title where the section's title says the same", () => {
+    expect(h5s(html).some((t) => /^\d+ · /.test(t))).toBe(false);
+    expect(h5s(html)).not.toContain(WHY_STEPS[0]!.title);   // the section's h4 carries it
+    expect(h5s(html)).toContain(WHY_STEPS[1]!.title);       // "Section B" is other words: the step keeps its title
+    expect(h5s(plain)).toContain(`1 · ${WHY_STEPS[0]!.title}`);
+    expect(h5s(plain)).toContain(`2 · ${WHY_STEPS[1]!.title}`);
+  });
+
+  it("places every question under Problems, after the sections and before the limits, pointing back by title", () => {
+    const at = (s: string): number => html.indexOf(s);
+    expect(at("data-handbook-section=\"b\"")).toBeLessThan(at(">Problems</h4>"));
+    for (const q of WHY_QUIZ) {
+      expect(at(`data-quiz-question="${q.id}"`), q.id).toBeGreaterThan(at(">Problems</h4>"));
+      expect(at(`data-quiz-question="${q.id}"`), q.id).toBeLessThan(at(">Limits and sources</h4>"));
+    }
+    // a link written to a one-quiz page still opens the problems
+    expect(html).toContain("data-chapter-anchor=\"check-your-understanding\"");
+  });
+
+  it("is opt-in: the same doc without the form draws the anchor tags and the foot quiz as before", () => {
+    expect(plain).toContain("data-lesson-anchor-tag");
+    expect(plain).toContain("Check yourself");
+    expect(plain).toContain("LEAD-TEXT");
+    expect(plain).not.toContain("data-handbook-section");
+    expect(plain).not.toContain(">Problems</h4>");
   });
 });

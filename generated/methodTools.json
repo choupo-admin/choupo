@@ -361,7 +361,7 @@
         {
           "tool": "psychro",
           "label": "Chart",
-          "why": "The air's state on the psychrometric chart.",
+          "why": "Humid-air properties and the psychrometric chart.",
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
@@ -1061,13 +1061,15 @@
     },
     {
       "id": "psychro",
-      "label": "Psychrometric chart",
-      "blurb": "Locate humid-air states and drying paths on a psychrometric chart.",
+      "label": "Psychrometrics",
+      "blurb": "Humid-gas properties and the psychrometric chart, computed at the pressure set.",
       "level": "core",
       "discipline": "Heat transfer & energy",
-      "teaches": "The humid-gas state map: saturation, relative-humidity and adiabatic-saturation / wet-bulb lines locate the common drying and conditioning paths.",
+      "teaches": "Humidity ratio, saturation and relative humidity, dew point, adiabatic-saturation and wet-bulb temperatures and the enthalpy of humid gas: each defined with its relation as the engine evaluates it and its validity, on the chart of any carrier gas and condensable at a set total pressure; heating, cooling below the dew point, adiabatic humidification and mixing as paths on the chart.",
       "origins": [
         "engine",
+        "page",
+        "reference",
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=psychro"

@@ -212,16 +212,22 @@ function glosses(where: readonly SymbolGloss[]): JSX.Element[] {
 }
 
 /** How a page wants its steps drawn.  `foldSymbols` puts each step's
- *  definitions in a folded "Symbols" panel under its equation (C305). */
-export interface LessonStepOptions { foldSymbols?: boolean }
+ *  definitions in a folded "Symbols" panel under its equation (C305).
+ *  `numbered: false` drops the "n ·" prefix of the title and `titled: false`
+ *  the title itself: the handbook form of LessonDocument, where a section is
+ *  named by its quantity and its own heading already carries that name.  Both
+ *  default to true, and the default draws exactly what was drawn before. */
+export interface LessonStepOptions { foldSymbols?: boolean; numbered?: boolean; titled?: boolean }
 
 /** Draw one step.  Every EduTool calls THIS; none of them draws its own. */
 export function LessonStepView(
-  { step, foldSymbols = false }: { step: LessonStep } & LessonStepOptions,
+  { step, foldSymbols = false, numbered = true, titled = true }: { step: LessonStep } & LessonStepOptions,
 ): JSX.Element {
   return (
     <Box>
-      <Title order={5}>{step.n} · {step.title}</Title>
+      {titled && (numbered
+        ? <Title order={5}>{step.n} · {step.title}</Title>
+        : <Title order={5}>{step.title}</Title>)}
       <Text size="sm" mt={4}><TexText text={step.body} /></Text>
       {step.derivation && step.derivation.length > 0 && (
         <Box my={8} px="sm" py={8}

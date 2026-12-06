@@ -80,7 +80,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
 - **Which towel dries first?** (`which-towel-dries-first`, introductory): Predict which of two wet things dries first, then watch why.
-- **Psychrometric chart** (`psychro`, core): Locate humid-air states and drying paths on a psychrometric chart.
+- **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - **Utilities and the quality of heat** (`utilities-heat-quality`, core): See why heat far from ambient costs more, and where recovery stops.
 - **Pinch composite curves** (`pinch-composite`, core): Find the pinch and the minimum hot and cold utility.
 - **Heat exchanger (ε-NTU)** (`entu`, core): See when more heat-exchanger area stops paying.

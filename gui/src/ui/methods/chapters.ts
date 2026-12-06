@@ -97,6 +97,20 @@ export const CHAPTER_ALIASES: Readonly<Record<string, { tool: string; key: strin
   // part titles that are no longer headings open the section that holds their content.
   "choose-which-dryers-stay-in-the-race": { tool: "dryer-selection", key: "what-the-feed-allows" },
   "what-to-ask-of-the-product": { tool: "dryer-selection", key: "what-the-sale-does-not-show" },
+  // psychro, 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
+  // prediction-first page became sections named by their quantity.
+  "every-point-is-a-state-of-moist-gas": { tool: "psychro", key: "humidity-ratio" },
+  "how-much-water-is-in-the-air": { tool: "psychro", key: "humidity-ratio" },
+  "the-saturation-curve-is-the-ceiling-relative-humidity-is-the-family-under-it":
+    { tool: "psychro", key: "saturation-and-relative-humidity" },
+  "what-the-chart-is-made-of": { tool: "psychro", key: "saturation-and-relative-humidity" },
+  "wet-bulb-is-a-balance-not-another-thermometer-reading": { tool: "psychro", key: "wet-bulb-temperature" },
+  "read-the-lewis-number-of-the-pair-on-the-chart":
+    { tool: "psychro", key: "example-3-wet-bulb-adiabatic-saturation-and-the-lewis-number-of-the-pair" },
+  "four-moves-and-the-common-humid-gas-processes-are-built-from-them":
+    { tool: "psychro", key: "processes-on-the-chart" },
+  "one-chart-one-pressure": { tool: "psychro", key: "effect-of-total-pressure" },
+  "read-both-off-the-chart": { tool: "psychro", key: "the-psychrometric-chart" },
 };
 
 /** The element a chapter key names inside `root`, or null when the page does
