@@ -7415,6 +7415,25 @@ Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 
 \end{tutgolden}
 
 \clearpage
+\tutentry{rcm01\_water\_ethanol\_benzene}{tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.34)$) -- ($(decanter01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapor};
+  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Residue-curve map of water + ethanol + benzene at 1.01325 bar on the HETEROGENEOUS bubble point (two liquids under one vapour), from the three catalogue NRTL pairs; a three-phase flash supplies the solved pass. See system/postDict.}
+\begin{tutnarrative}
+the solved pass under the residue-curve map of system/postDict (read that file first: it holds the case's question).
+
+A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is the three-phase point of vlle07\_ethanol\_benzene\_water\_azeotrope (45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar: a water-rich liquid, a benzene-rich liquid and a vapour), kept so the map's two-liquid nodes can be read beside a three-phase flash of the same package.
+
+\end{tutnarrative}
+
+\clearpage
 \tutentry{valve02\_wet\_letdown\_water}{tutorials/steady/flash/valve02\_wet\_letdown\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

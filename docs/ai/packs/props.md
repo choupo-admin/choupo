@@ -43,11 +43,27 @@ Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulatio
 
 ## 3. Which operation
 
+A residue-curve map is a `system/postDict` `ternary` view of a `choupoSolve` case, not a `choupoProps`
+operation: any three-component case with one solved pass will do (a feed stream and a flash suffice), and
+the map is drawn with that case's own package.  Minimal `system/postDict`:
+
+```
+ternary ( { name wEB; components ( water ethanol benzene ); pressure 1.01325 bar; residueCurves on; } );
+```
+
+With two `liquidPhases` in the case's `equilibrium` block the map is heterogeneous (two liquids under one
+vapour, the boiling envelope and tie lines published).  One home each: the liquid-liquid envelope at a
+FIXED temperature is `propertyScanTernary` with `mode lle`; the residue map (and its boiling envelope) is
+the postDict `ternary` view.  Details: `docs/ai/dict-syntax.md` (ternary), Theory Guide
+`sec:ternary-heterogeneous`.
+
 | The student wants | `type` | Witness (under `tutorials/props/`) |
 |---|---|---|
 | one state, any property | `propertyPoint` | `molecular/entropy01_air_ledger` |
 | every term of H or S, re-added and checked | `explainProperty` | `molecular/entropy01_air_ledger` |
 | a curve, a grid, a ternary diagram | `propertyScan1D`, `propertyScan2D`, `propertyScanTernary`, `propertyScanBinary` | `scan/pxy01_ethanol_water_70C`, `scan/scan2d01_co2_compressibility`, `scan/ternary01_audit_vlle` |
+| a ternary SOLUBILITY diagram (binodal and tie lines at one T) | `propertyScanTernary` with `mode lle` | `scan/ternary03_lle_water_ethanol_benzene` (298.15 K) |
+| a RESIDUE-CURVE map | not a property operation: the `ternary` view of a `choupoSolve` case (below) | `tutorials/steady/flash/rcm01_water_ethanol_benzene` |
 | P-T envelope of a feed, cricondentherm | `phaseEnvelope` | `molecular/envelope05_natural_gas_phiphi` |
 | a pure-fluid phase diagram, H-x-y | `purePhaseDiagram`, `enthalpyConcentration` | `scan/phase01_water_full`, `scan/hxy01_ethanol_water_1atm` |
 | phase split along T or P | `phaseSplitScan` | `thermo/phaseSplit01_freeze_water_ethanol` |

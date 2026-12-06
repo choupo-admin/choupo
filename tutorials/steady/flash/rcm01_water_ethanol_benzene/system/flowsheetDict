@@ -1,0 +1,33 @@
+/*---------------------------------------------------------------------------*\
+  rcm01_water_ethanol_benzene -- the solved pass under the residue-curve map
+  of system/postDict (read that file first: it holds the case's question).
+
+  A `ternary` view needs one solved choupoSolve pass and the case's package;
+  a feed and a flash suffice.  The flash here is the three-phase point of
+  vlle07_ethanol_benzene_water_azeotrope (45 / 10 / 45 mol % of water /
+  ethanol / benzene at 339.6 K, 1.01325 bar: a water-rich liquid, a
+  benzene-rich liquid and a vapour), kept so the map's two-liquid nodes can
+  be read beside a three-phase flash of the same package.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( vapor  waterRich  organicRich );
+
+        operation
+        {
+            T          339.6 K;
+            P          1.01325 bar;
+            phaseSet   VLLE;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);
