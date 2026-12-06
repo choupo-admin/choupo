@@ -88,6 +88,24 @@ const GUI = path.join(ROOT, "gui");
 const REGISTRY = path.join(GUI, "src", "ui", "methods", "registry.ts");
 const TSLIB = path.join(GUI, "node_modules", "typescript", "lib", "typescript.js");
 const OUT = path.join(ROOT, "generated", "methodTools.json");
+const ACCENTS = path.join(GUI, "src", "ui", "methods", "sectionAccents.ts");
+
+/** The discipline colours, READ from their one home (sectionAccents.ts) by
+ *  parsing its table -- never retyped here.  Returned in the order of
+ *  `disciplines`; a discipline the table lacks is a refusal, not a guess. */
+function readSections(disciplines)
+{
+    const src = fs.readFileSync(ACCENTS, "utf8");
+    const table = new Map();
+    const re = /^\s*"([^"]+)":\s*\{\s*light:\s*"([^"]+)",\s*dark:\s*"([^"]+)"\s*\}/gm;
+    for (const m of src.matchAll(re)) table.set(m[1], { light: m[2], dark: m[3] });
+    return disciplines.map((name) =>
+    {
+        const a = table.get(name);
+        if (!a) cannotRun(`sectionAccents.ts has no accent for the discipline "${name}"`);
+        return { name, light: a.light, dark: a.dark };
+    });
+}
 
 //  The transpiled copies live INSIDE gui/node_modules so that bare specifiers
 //  ("react") still resolve by the ordinary upward walk, and so that nothing
@@ -250,6 +268,9 @@ async function main()
         //  Shelf order is the registry's, carried verbatim -- the landing
         //  groups by it and must not invent its own (owner, 2026-08-30).
         disciplines: mod.METHOD_DISCIPLINES,
+        //  Each discipline's colour pair, from sectionAccents.ts (the one home);
+        //  the site's catalogue sets them on each shelf (C535 slice C).
+        sections: readSections(mod.METHOD_DISCIPLINES),
         //  The levels in reading order, each with the word a card prints --
         //  the registry's own, so no page spells "Introductory" itself.
         levels: (mod.METHOD_LEVELS ?? []).map((k) => ({
