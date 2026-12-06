@@ -402,6 +402,15 @@ export function ClausGibbsTool(): JSX.Element {
           from {fx(furnace?.T, 1)} K to {fx(boiler.T, 0)} K.
         </Text>
       )}
+      <Stack gap={4} data-example-recorded="">
+        <OriginMark of="engine" run={{ mode: "recorded", case: "steady/gibbs/claus01_thermal_stage", commit: "7e35907703" }}
+          note="the golden record of the case, at its own controls (air rate 1.00 of stoichiometric, boiler at 600 K)" />
+        <Text size="sm">
+          Stored result of the case at its own controls, for comparison with the table above at the same settings.
+          Furnace outlet: 1515.34 K; mole per cent S2 10.43, H2S 3.91, SO2 3.75, H2 2.85, CO 0.80, COS 0.037;
+          H2S:SO2 = 1.04.  Boiler outlet: mole per cent S8 3.44, S2 0.055, H2S 2.783, SO2 1.392; H2S:SO2 = 1.999270.
+        </Text>
+      </Stack>
     </Example>
   );
 

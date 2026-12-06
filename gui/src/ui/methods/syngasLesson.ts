@@ -149,8 +149,8 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "block, GibbsReactor.cpp:182; the duty, GibbsReactor.cpp:806.",
     leadsTo: {
       tool: "approach-to-equilibrium",
-      toolLabel: "Approach to equilibrium (Gibbs reactor)",
-      stepTitle: "how far from equilibrium a reformer leaves",
+      toolLabel: "Gibbs reactor and approach to equilibrium",
+      stepTitle: "Direction of the approach",
       body: "A real reformer outlet stops short of the equilibrium this page "
         + "computes; the approach temperature, its sign for an endothermic "
         + "reaction, and why the engine assigns it, are taught there.",
@@ -343,8 +343,8 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "pressure is read from the feed, EquilibriumReactor.cpp:63.",
     leadsTo: {
       tool: "declared-pathways",
-      toolLabel: "Declared pathways (equilibrium over the declared reactions)",
-      stepTitle: "why the shift reactor may not make methane",
+      toolLabel: "Equilibrium over declared reactions",
+      stepTitle: "A declared list as a constrained minimum",
       body: "Told every species, a Gibbs reactor at the low-temperature-shift "
         + "temperature would turn this gas into methane; the shift is the "
         + "equilibrium over the one reaction its catalyst allows.  That "

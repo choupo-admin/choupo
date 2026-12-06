@@ -77,6 +77,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
         + "standard Gibbs energy of the pure species plus RT ln(y_i P/P0), and for a real gas a fugacity "
         + "coefficient is added", unit: "J/mol" },
       { sym: "T", means: "temperature of the reactor and of the stream that leaves it", unit: "K" },
+      { sym: "R", means: "molar gas constant, 8.314462618", unit: "J/(mol K)" },
       { sym: "P", means: "reactor pressure", unit: "Pa" },
       { sym: "A", means: "atom matrix: one row per element, one column per species, each entry the number of "
         + "atoms of that element in a molecule of that species (the atoms list of the case)", unit: "atoms per molecule" },

@@ -612,106 +612,68 @@ curves, the candidate matches, the violation identity, and an explicit
 \emph{What this pass does not do}.}
 
 % ---------------------------------------------------------------------
-\subsection{Reactor sizing: the Levenspiel plot}\label{sec:edu-levenspiel}
-
+\subsection*{Reactor sizing: the Levenspiel plot \quad(\code{tool=levenspiel})}\label{sec:edu-levenspiel}
+The volume of a continuous reactor from the reciprocal rate, written as a handbook chapter with a live engine.  The opening paragraph is the
+summary: on a plot of $1/(-r_A)$ against conversion $X$ the plug-flow design $V = F_{A0}\int_0^X \mathrm{d}X/(-r_A)$ is the area under the curve
+and the perfectly mixed tank $V = F_{A0}X/(-r_A)_\mathrm{exit}$ is the rectangle at the outlet rate, valid when $-r_A$ is a function of $X$ alone.
+The figure and its controls follow at once and nothing waits for an answer: the engine's \code{pfr} and \code{cstr} units on the twin cases
+\code{pfr01\_first\_order} and \code{cstr01\_first\_order}, with the temperature, the two feed flows and the plug-flow volume as controls, and the
+area, the rectangle and their comparison with the declared volumes.  One section per quantity: reactor volume as an area, the perfectly mixed
+tank, the rate law and concentration basis, the two reactors at equal conversion with tanks in series, the autocatalytic reversal, and the tank
+followed by a tube.  Each relation is stated as the engine evaluates it: the plug-flow march by fourth-order Runge--Kutta in reactor volume, the
+tank's extent equation solved by a bracketed Newton iteration, the liquid concentration basis from the property kernel, and the effectiveness
+factor taken as 1.  Six worked examples stand where their quantity is defined: the plug-flow area, the tank rectangle, the first-order closed forms
+against the engine's conversions, the ratio of the two volumes and a staircase of tanks, an autocatalytic law declared as an assumption, and the
+least ordinate of the engine's curve.  Five problems, optional, come last, before the limits and the references.  Every number carries its origin mark.
 \declaredanchor{ch:pfr}
 
-\subsubsection*{The question}
+\subsection*{Gibbs reactor and approach to equilibrium \quad(\code{tool=approach-to-equilibrium})}\label{sec:edu-approach-to-equilibrium}
+The Gibbs reactor and its temperature approach, written as a handbook chapter with a live engine.  The opening paragraph is the
+chapter's summary: the reactor minimises $G(T,P,n)$ subject to the element balances $A\,n = b$, with one element potential $\pi_j$ per
+balance; a temperature approach $\Delta T$ evaluates the standard Gibbs energies at $T \pm \Delta T$ while the enthalpy, the saturation
+pressures and the energy balance remain at $T$; the case declares $\lvert\Delta T\rvert$ and the engine assigns the sign from the
+thermicity of the transformation.  The figure and its controls come next, drawn by the engine at once on two bundled cases, the
+water--gas shift and steam reforming.  Then one section per quantity or method: equilibrium by Gibbs-energy minimisation, the place of
+the Gibbs reactor among reactor models, the temperature approach, the direction of the approach, the restrictions of a single approach
+parameter, the fractional approach and the effectiveness factor, Gibbs beds in series, and published approach values.  Each relation is
+given as \file{ElementPotential.cpp} and \file{GibbsReactor.cpp} evaluate it; where the plant definition of the approach (from the
+measured outlet composition to a temperature) differs from the engine's (from a temperature to a composition), both are stated, and the
+duty of a declared approach is computed at the physical temperature with the shifted composition.  Four worked examples on the live
+runs stand where their quantity is defined.  Five problems, optional, come last, before the limits and the references.  Nothing waits
+for an answer, and every number carries its origin mark.
 
-\emph{The same reaction, the same feed, the same conversion --- which
-reactor is smaller, a plug-flow tube or a stirred tank, and by how much?}
+\subsection*{Equilibrium composition maps \quad(\code{tool=equilibrium-landscapes})}\label{sec:edu-equilibrium-landscapes}
+The equilibrium composition of a reacting mixture mapped over temperature and pressure, written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: the composition of minimum Gibbs energy under the element balances, the two signs that fix the shape of an ideal-gas landscape ($\Delta H_{\mathrm{rxn}}$ and $\Delta\nu$), and the temperature approach as a displacement of the chemistry to $T' = T + s|\Delta T|$ with the physical state at $T$. The figure and its controls come next, drawn by the engine at once: five reaction systems (ammonia synthesis, water-gas shift, steam reforming, methane combustion, thermal NO), each a \code{gibbsMap} operation with one Gibbs solve per cell, and the approach magnitude as the one control. Then one section per quantity, titled by it: Gibbs minimisation, temperature and pressure, the temperature approach, the local slope, the global direction of the approach and a minor product, and the standard Gibbs energy of three overall routes to ammonia. Where the engine's relation is not the textbook's both are given: the chemistry alone is evaluated at $T'$, the sign is assigned at every cell from the overall transformation, and one condensable species is condensed so that the cold end of a high-pressure curve is a vapour pressure. Seven worked examples read live engine runs, with the page's own arithmetic marked. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 
-\subsubsection*{What to vary, what to watch}
+\subsection*{Equilibrium over declared reactions \quad(\code{tool=declared-pathways})}\label{sec:edu-declared-pathways}
+Equilibrium specified by species against equilibrium specified by reactions, written as a handbook chapter with a live engine on one
+synthesis gas (70 H$_2$ : 25 CO : 5 CO$_2$, 50 bar).  The opening paragraph is the summary: the Gibbs reactor minimises $G$ subject to $A\,n=b$,
+the equilibrium reactor moves along the declared reactions, $n=n_0+\nu^{\top}\xi$, and drives each to $K_j(T)$; a complete declared set reproduces
+the Gibbs result and an omitted reaction gives a constrained minimum bounded by it.  The figure and its two controls (temperature, approach
+magnitude) come next, drawn by the engine at once: the outlet mole fractions of three reactors of the witness
+\code{equil02\_methanol\_declared\_pathways}.  Then five sections titled by quantity: species list and reaction list, independent reactions and
+the complete set, a declared list as a constrained minimum, approach temperature of a declared reaction, declared lists and the Gibbs bound.
+Each relation is given as \code{EquilibriumReactor.cpp} and \code{TemperatureApproach.H} evaluate it, with its validity; the approach sign is
+assigned per reaction from the probe solve and the enthalpy of reaction as it runs.  Three worked examples, all live, stand where their quantity is
+defined: the complete set against the Gibbs reactor, methanation omitted, and the temperature at which each $K$ was taken.  Five problems, optional,
+come last, before the limits (ammonia oxidation and steam-reforming carbon formation are further witnesses).  Nothing waits for an answer, and
+every number carries its origin mark.
 
-One chart carries $1/(-r_A)$ against conversion $X_A$, and on it two
-areas: the plug-flow reactor's integral $\int_0^{X_{\mathrm{out}}}
-\mathrm{d}X/(-r_A)$ under the curve, and the stirred tank's rectangle of
-height $1/(-r_A)$ \emph{at the outlet} and width $X_{\mathrm{out}}$.  Both
-witnesses are twins --- byte-identical feed, kinetics and thermodynamics
---- so the comparison is between reactors and never between chemistries.
-
-\begin{tryit}
-Raise the plug-flow reactor's volume so $X_{\mathrm{out}}$ climbs, and
-watch the rectangle and the area separate.  At low conversion they nearly
-coincide; at high conversion the rectangle towers over the area.  Then
-lower the temperature: the whole curve lifts (a slower rate is a larger
-ordinate) and both reactors grow --- but the \emph{ratio} between them is
-governed by the curve's shape, not its height.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Reactor temperature} --- through the Arrhenius constant.
-  \item \textbf{The two feed flows} --- the limiting reactant sets
-        $F_{A0}$ and the co-reactant changes what the rate law sees.
-  \item \textbf{The plug-flow volume} --- the knob that walks
-        $X_{\mathrm{out}}$ along the curve, which is the axis the whole
-        lesson lives on.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That the stirred tank needs more volume because it is somehow a
-worse reactor.}  Students reach for a hardware explanation --- poorer
-mixing, dead zones, short-circuiting.  The chart shows that the cause is
-the opposite and is purely geometric: a stirred tank is \emph{perfectly}
-mixed, so every molecule in it sits at the outlet composition and
-therefore at the outlet rate --- the \emph{lowest} rate anywhere in the
-duty.  The tube sees the whole range of rates from inlet to outlet.  The
-rectangle circumscribes the area because perfect mixing throws away every
-fast rate the reaction was willing to give.  \emph{Being well mixed is
-what costs the volume.}
-\end{pitfall}
-
-And immediately after that, the guard against over-learning it:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That ``a CSTR always needs more volume'' is a law.}  It
-        follows from the curve \emph{rising} with conversion, which is
-        what positive-order kinetics do.  Draw a rate law whose
-        $1/(-r_A)$ has a minimum --- autocatalysis, strong product
-        inhibition --- and the rectangle can be the smaller of the two
-        over part of the range, which is why real plants sometimes put a
-        tank first and a tube after it.  The construction is valuable
-        exactly because it is a picture and not a rule: it shows you how
-        to check, on any kinetics, rather than what to remember.
-  \item \textbf{That the smaller reactor is the cheaper one.}  Volume is
-        not price.  A large stirred tank can be considerably cheaper than
-        a small tubular reactor with the same duty once you count
-        fabrication, catalyst containment, cleaning and control.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{The comparison is isothermal.}  Both witnesses run at the
-        same declared temperature.  Nothing here shows the thermal
-        behaviour that makes the two reactors genuinely different animals
-        --- for that, go to \S\ref{sec:edu-vanheerden}.
-  \item \textbf{No residence-time distribution.}  Plug flow and perfect
-        mixing are the two ideal limits; every real reactor is between
-        them, and neither line on this chart is a real vessel.
-  \item \textbf{Reversible kinetics are clipped, and the clipping is
-        announced.}  Past equilibrium the engine's rate goes negative and
-        those points are excluded from the area, with the exclusion stated
-        in the chart annotation.  An integral run through them would be
-        arithmetic, not physics.
-  \item \textbf{The stirred tank's volume is not a knob here}, for a
-        recorded reason: the witness declares it inline, out of reach of
-        the override grammar the classroom knobs use.  It always runs its
-        authored value.  This is stated in the tool's own provenance line
-        rather than left to be discovered.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Plug-flow reactor} (\theorydest{ch:pfr})
---- the differential balance, the RK4 integration, and the first-order
-analytic check that gives the canonical comparison at $k\tau = 1$
-($X^{\mathrm{PFR}} = 1 - e^{-1} = 0.632$ against $X^{\mathrm{CSTR}} =
-1/(1+k\tau) = 0.500$), which is this construction in closed form for one
-special case.  The stirred tank's own extent formulation is in
-\emph{Continuous stirred-tank reactor} (\theorydest{ch:cstr}).}
+\subsection*{Gibbs equilibrium: the Claus thermal stage \quad(\code{tool=claus-gibbs})}\label{sec:edu-claus-gibbs}
+Equilibrium by Gibbs-energy minimisation under element balances, written as a handbook chapter with a live engine on the thermal
+stage of a Claus sulfur-recovery unit (\code{steady/gibbs/claus01\_thermal\_stage}: an adiabatic furnace and a waste-heat boiler,
+fourteen species).  The opening paragraph is the summary; the figure and its two controls (the air rate, 0.80 to 1.20 of
+stoichiometric, and the boiler temperature, 500 to 900~K) come next, each change re-running the engine.  Sections, each titled by
+its quantity: the Claus reactions; Gibbs-energy minimisation with element balances; element potentials,
+$n_i = \exp(\ln n_t - \ln(P/P^\circ) - g^\circ_i/RT + \sum_j \pi_j A_{ji})$; the standard-state Gibbs energy of a species, $g^\circ =
+h - Ts$ from the formation data and heat capacity of its record; the adiabatic furnace temperature as the root of $H_\mathrm{out} -
+H_\mathrm{in} - Q = 0$; the sulfur allotropes of the furnace and the boiler, with $y_8/y_2^4 = (P/P^\circ)^3 \exp(-\Delta g^\circ/RT)$
+for $4\,\mathrm{S}_2 = \mathrm{S}_8$; the ratio of hydrogen sulfide to sulfur dioxide against the air rate; species absent from the
+catalogue.  Where the engine is not the textbook both are given: the textbook writes chosen reactions with tabulated equilibrium
+constants, the engine minimises over element potentials with no reaction written.  Seven worked examples on the live runs (one main run
+and two nine-run sweeps), and the stored result of the case at its own controls for comparison.  Six problems, optional, come last,
+before the limits (equilibrium composition, gas phase only, ideal gas, heat-capacity validity windows, the boiler's energy report, the
+species list) and the references.  Nothing waits for an answer, and every number carries its origin mark.
 
 % ---------------------------------------------------------------------
 \subsection{Multiple steady states: the Van~Heerden diagram}\label{sec:edu-vanheerden}
@@ -1471,75 +1433,9 @@ isothermal reactors.  Next, named and not built: batch electrodialysis (the
 film against the emptying tank) and a cascade control loop.  The measured
 tables are in \file{docs/design/fast-and-slow.md}.
 
-\subsection{How do we know $k$?}\label{sec:edu-how-do-we-know-k}
-
+\subsection*{Measurement of rate constants \quad(\code{tool=how-do-we-know-k})}\label{sec:edu-how-do-we-know-k}
+The determination of a rate constant from a transient experiment, written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: a radical produced at $t=0$ in a closed isothermal cell, a signal proportional to its concentration, the pseudo-first-order relation $\ln c = \ln c_0 - k't$ with $k'=k\,c_{\mathrm{H}_2}$, the modified Arrhenius law with its apparent activation energy $E_a+bRT$, and fall-off between the Lindemann limits with Troe's broadening, with one engine number. The figure, the logarithm of the OH signal against time with its fitted line and the temperature, H$_2$ fraction and noise controls, is drawn by the engine on opening. Then one section per quantity or method: transient experiment and signal, pseudo-first-order decay, bimolecular rate constant from the excess series, temperature dependence (the modified Arrhenius law), pressure dependence (Lindemann and Troe fall-off), validity of the pseudo-first-order method. Each states the relation with its units as the batch reactor evaluates it (\file{Reaction.cpp}, \file{BatchReactor.cpp}); where the engine's relation is not the textbook's, both are given and named: the temperature exponent $b$ with the plain-Arrhenius branch at $b=0$, the CHEMKIN unit conversions on load, Troe's $F_\mathrm{cent}$ with its optional fourth number, and the efficiency-weighted third-body concentration. Five worked examples stand where their quantity is defined, each an engine run from \file{kinetics01\_oh\_decay} or \file{kinetics02\_h2o2\_falloff}: one decay and its fit, the excess series, the Arrhenius plot over seven temperatures, the fall-off at eight pressures, and the OH-seed series with the engine's rate-of-production table. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:gas-kinetics}
-
-\noindent\textit{\small Tool:} \code{tool=how-do-we-know-k}.  \textit{\small
-Cases it starts from:} \file{kinetics01\_oh\_decay} (a trace of OH in H$_2$/N$_2$)
-and \file{kinetics02\_h2o2\_falloff} (a trace of H$_2$O$_2$ in N$_2$), both in
-\file{tutorials/batch/combustion/}, with the whole \'O~Conaire 2004 mechanism
-loaded.
-
-\subsubsection*{The question}
-
-\emph{A rate constant in a mechanism is a number somebody measured.  How do you
-isolate one reaction among the dozens that happen in a flame and read its $k$,
-its activation energy and its pressure dependence from a signal?}
-
-The page does the measurement.  The engine's batch reactor is the cell of a
-flash-photolysis experiment: an isothermal closed vessel holding a bath and, at
-$t=0$, a trace of a radical; the amount of the radical against time is the
-signal.  With the partner in large excess the decay is first order,
-$\ln c_\mathrm{OH} = \ln c_{\mathrm{OH},0} - k' t$ with $k' = k\,c_{\mathrm{H}_2}$.  Five panels
-follow, each started by its own button: one decay and its fit over the first
-three lifetimes; $k'$ against five concentrations of H$_2$ (the slope is $k$,
-the intercept the loss that does not depend on H$_2$); the same experiment at
-seven temperatures as an Arrhenius plot, whose straight-line slope is the
-\emph{local} activation energy $E_a + bRT$ because the record has $b\neq0$;
-the decomposition of H$_2$O$_2$ at eight pressures between the Lindemann limits,
-with Troe's broadening drawn beside the points; and the two ways the method
-breaks, a small excess and secondary reactions, the second shown by the
-engine's own rate-of-production table.  Every recovered $k$ is compared with
-the law the engine announced when it loaded the reaction; the optional noise is
-seeded and labelled synthetic.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-Every signal is the engine's (\code{choupoBatch}, the Rosenbrock23 integrator).
-Before each measurement the page does what an experimenter does with a pilot
-run: it changes the observation window and reruns the cell until the signal
-falls by three $e$-folds inside it.  The page fits straight lines to the
-signals, evaluates the record's law with the units the engine announced in the
-\code{[kinetics]} lines of the run's log, and draws the Lindemann and Troe
-laws as labelled checks.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-At the defaults (1000\,K, $x_{\mathrm{H}_2}=0.01$, no noise) the recovered
-$k$ equals the engine's to 0.02\,\%.  Switch the noise to 10\,\% and watch the
-standard errors grow and the recovered $k$ move by a few percent.  In panel 3
-compare the apparent activation energy with the one the record implies at the
-middle of the range, and with the record's $E_a$ alone: the difference is
-$bRT$.  In panel 4 move the temperature and see the knee of the fall-off curve
-move to higher pressure.  In panel 5 watch the recovered $k$ climb as the
-excess falls.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a straight line on a log plot proves a single reaction.}  The line
-is straight when the loss is first order, not when the loss is one reaction:
-with a large radical seed the secondary reactions of the mechanism feed back
-and the fit still returns a number.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-The engine answers its own question (agreement with the record shows that the
-method recovers $k$, not that the record is right about a real gas); no
-instrument, transport or wall model; one bimolecular reaction and one
-fall-off; the Arrhenius panel takes one excess per temperature.
 
 \subsection{Assemble methane combustion}\label{sec:edu-methane-assembly}
 

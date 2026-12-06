@@ -245,7 +245,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "standard-state", why: "What the degree sign fixes, and what it leaves open." },
       { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
       { tool: "local-composition", why: "Wilson, NRTL and UNIQUAC: activity coefficients from a local-composition excess Gibbs energy." },
-      { tool: "equilibrium-landscapes", why: "What an equilibrium can reach, read from the thermicity and the mole change." },
+      { tool: "equilibrium-landscapes", why: "Composition against T and P by Gibbs minimisation, and the temperature approach." },
       { tool: "element-potential", why: "How the engine solves it: one potential per element instead of one unknown per species." },
     ],
   },
@@ -276,11 +276,11 @@ export const METHOD_PATHS: MethodPath[] = [
     steps: [
       { tool: "reaction-enthalpy", why: "The heat of reaction, and how it moves with temperature." },
       { tool: "reactor-ladder", why: "The order of questions: what the atoms allow, what thermodynamics allows, then what the rate delivers." },
-      { tool: "how-do-we-know-k", why: "Where the rate constant of that last rung comes from: a decay, a straight line, an Arrhenius plot and a fall-off." },
+      { tool: "how-do-we-know-k", why: "Where the rate constant of that last rung comes from: a transient decay, the excess series, an Arrhenius plot and fall-off." },
       { tool: "methane-assembly", why: "Many rate constants at once: assemble methane combustion from the reaction library, rung by rung, against a shock-tube measurement." },
       { tool: "limiting-reactant", why: "Feed ratios and the limiting reactant once a recycle closes the loop." },
-      { tool: "levenspiel", why: "Sizing: the PFR integral against the CSTR rectangle for the same conversion." },
-      { tool: "approach-to-equilibrium", why: "How close a reactor can get to equilibrium, and what a Gibbs reactor assumes." },
+      { tool: "levenspiel", why: "Reactor volume as an area: the PFR integral against the CSTR rectangle for the same conversion." },
+      { tool: "approach-to-equilibrium", why: "Equilibrium by Gibbs minimisation, the temperature approach and the sign the engine assigns." },
       { tool: "declared-pathways", why: "Equilibrium over the declared reactions, against every pathway the species permit." },
       { tool: "vanheerden", why: "The hazard: heat generated against heat removed gives three steady states and an ignition." },
     ],
@@ -900,25 +900,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  minimised twice, 900 K apart, and the sulfur allotrope flips.  A
     //  one-unit page could not show it, which is why it is not a method
     //  page with a worked example.
-    id: "claus-gibbs", level: "advanced", blurb: "Find the sulfur allotropes a Claus plant needs but nobody declared.",
-    label: "The allotrope nobody declared (a Claus plant)",
+    id: "claus-gibbs", level: "advanced", blurb: "Gibbs minimisation of a Claus furnace and boiler, run live.",
+    label: "Gibbs equilibrium: the Claus thermal stage",
     discipline: "Reaction engineering",
     kind: "notes", status: "live",
-    origins: ["engine"],
-    teaches: "That a Claus stoichiometry CANNOT be written by hand, because "
-      + "'3/x S_x' contains an unknown that is itself an equilibrium -- and "
-      + "that the way out is to stop specifying reactions: declare the "
-      + "atoms and the candidate species and minimise G subject to A n = b, "
-      + "which collapses N unknowns into one element potential per ELEMENT "
-      + "plus a total.  That an adiabatic temperature is a RESULT of the "
-      + "air rate, not a specification.  That the 2 : 1 H2S : SO2 a "
-      + "conventional Claus plant is controlled to is never entered as a "
-      + "ratio: the declared air rate forces it through the O and H "
-      + "balances, while the furnace's 1.04 is explained by the "
-      + "hydrogen the furnace also makes.  And that a species with no formation "
-      + "data has no Gibbs energy and cannot play at all -- which is why "
-      + "the case writes two components of its own, one new and one an "
-      + "overlay filling a gap the catalogue record honestly declares.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Equilibrium by Gibbs-energy minimisation under element balances: element potentials, the standard-state Gibbs energy of a species, an adiabatic temperature as the root of an enthalpy balance, the sulfur allotropes of a Claus furnace and boiler, and the H2S to SO2 ratio against the air rate, each worked on the bundled case claus01_thermal_stage.",
     theory: "ch:gibbs-reactor",
   },
   {
@@ -1399,22 +1386,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the cell of a flash-photolysis experiment, the O Conaire 2004 mechanism, a
   //  trace of OH or of H2O2) and the fits of case/knowK.ts on its signals.
   {
-    id: "how-do-we-know-k", level: "core", blurb: "Measure a rate constant on the engine: decay, slope, Arrhenius, fall-off.",
-    label: "How do we know k?",
+    id: "how-do-we-know-k", level: "core", blurb: "Rate constants from decays: pseudo-first order, Arrhenius, fall-off.",
+    label: "Measurement of rate constants",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How a rate constant is isolated and read from a signal: a radical made "
-      + "at t = 0 in a hot cell and followed in time, a large excess of its partner "
-      + "turning the decay into a straight line on a log plot, the slope of that "
-      + "line against the excess as k, the same experiment at several temperatures "
-      + "as an Arrhenius plot with its apparent activation energy, and a "
-      + "unimolecular reaction at growing pressure between the Lindemann limits "
-      + "with Troe's broadening.  The engine runs the cell (the O Conaire 2004 "
-      + "hydrogen mechanism, OH + H2 and the decomposition of H2O2), the page fits "
-      + "the signal as a laboratory would and compares each recovered k with the law "
-      + "the engine announced, and the last panel shows where the method breaks: a "
-      + "small excess and the secondary reactions the engine's own rates of "
-      + "production name.",
+    teaches: "Determination of a rate constant from a transient experiment: a radical produced at t = 0 in a closed isothermal cell and followed by a signal proportional to its concentration; pseudo-first-order decay under an excess of the partner; the slope of k' against the partner's concentration as the bimolecular constant; the Arrhenius plot of the modified law with its apparent activation energy Ea + bRT; and pressure fall-off between the Lindemann limits with Troe's broadening factor. The engine's batch reactor is the cell (hydrogen mechanism of O Conaire et al. 2004, OH + H2 and the decomposition of H2O2), the recovered constants are compared with the law the engine announced, and the validity of the method is examined against a small excess and the secondary reactions listed by the engine's rates of production.",
     theory: "ch:gas-kinetics",
   },
   //  COMMISSIONED 2026-11-22 (DEV.md 4c C458, remainder; scope approved 2026-11-22): the
@@ -1539,10 +1515,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
   },
   {
-    id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
+    id: "levenspiel", level: "core", blurb: "Reactor volume as an area: plug-flow integral against CSTR rectangle.", label: "Reactor sizing: the Levenspiel plot",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "One chart, two areas: the PFR's integral under 1/(−r) against the CSTR's rectangle at the outlet rate — why a CSTR needs more volume for the same conversion under positive-order kinetics.",
+    teaches: "The design equations of the plug-flow reactor and the perfectly mixed tank as the area under and the rectangle on one plot of 1/(−r_A) against conversion; the rate law and concentration basis as the engine evaluates them, with the plug-flow march and the tank's extent equation; the two reactors compared at equal conversion and tanks in series; the reversal of the order for a rate that rises with conversion (autocatalysis); the tank followed by a tube.",
     theory: "ch:pfr",
   },
   //  The reactor ladder (C23, 2026-09-28): one feed through the three rungs
@@ -1582,20 +1558,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  construction here.  It is a chapter you scroll with the engine running
   //  inside it, which is the shape `what-is-temperature` established.
   {
-    id: "approach-to-equilibrium", level: "core", blurb: "See how close a Gibbs reactor can get to equilibrium.",
-    label: "Approach to equilibrium (Gibbs reactor)",
+    id: "approach-to-equilibrium", level: "core", blurb: "The Gibbs reactor, the temperature approach and its sign.",
+    label: "Gibbs reactor and approach to equilibrium",
     discipline: "Reaction engineering", kind: "notes", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That a Gibbs reactor declares NO reactions — it minimises G "
-      + "subject to the element balances, which is its power and its trap in "
-      + "one sentence; that it sits early because nobody has the KINETICS "
-      + "yet, not because of the project stage; that the approach to "
-      + "equilibrium evaluates the CHEMISTRY at T + ΔT while enthalpy, Psat "
-      + "and the energy balance stay at the physical T; and THE SIGN — "
-      + "positive is conservative only for an EXOTHERMIC reaction, which is "
-      + "why the author declares a MAGNITUDE and the ENGINE assigns the "
-      + "direction from the reaction's thermicity and announces it: a "
-      + "reformer gets T − ΔT without anyone typing a minus.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Gibbs-energy minimisation with element balances and element potentials; the reactor models by the data available; the temperature approach, with chemistry evaluated at T plus or minus ΔT while enthalpy, saturation pressure and the energy balance stay at T; the sign assigned by the engine from the thermicity, plus for exothermic and minus for endothermic; the restrictions of one empirical, global parameter; the fractional approach and the effectiveness factor; Gibbs beds in series; published approach values; each relation as the engine's gibbsReactor evaluates it, with worked examples on two engine runs.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-10-02 (DEV.md 4c, C31): the tabulated reaction
@@ -1672,11 +1639,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  GLOBAL caveat drawn on thermal NO, and the enzyme-versus-converter
   //  contrast read off the ammonia witness's own anchor cells.
   {
-    id: "equilibrium-landscapes", level: "core", blurb: "Read what equilibrium can reach from thermicity and mole change.",
-    label: "Equilibrium landscapes (what an approach can reach)",
+    id: "equilibrium-landscapes", level: "core", blurb: "Equilibrium composition against T and P, and the approach temperature.",
+    label: "Equilibrium composition maps and the temperature approach",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That an ideal-gas equilibrium landscape is fixed by two signs read off the reaction — the thermicity (van 't Hoff) and the mole change (pressure) — and the engine draws the five cases of that table from the same Gibbs kernel; that a temperature approach is a HORIZONTAL move along the curve whose effect is the local slope, so one magnitude is a large shortfall on ammonia and nothing on a combustion plateau; that the sign is assigned per cell from the feed's OVERALL thermicity, so a minor endothermic product inside an exothermic feed (thermal NO) is moved BEYOND its equilibrium — the GLOBAL caveat as a curve; and that the three overall routes to fixed nitrogen — a sugar as the electron donor, water as the donor, hydrogen as the donor — price on ONE formation surface with every species on a declared standard state (`reactionGibbs`), the biological routes carrying no H₂ at all; the equilibrium limit and the extent bookkeeping transfer to an enzyme, the temperature approach does not.",
+    teaches: "The equilibrium composition of a reacting mixture as a Gibbs minimisation under the element balances, mapped over temperature and pressure: its shape follows from the sign of the reaction enthalpy and of the mole change. A temperature approach displaces the chemistry along the curve, its effect is the local slope times the magnitude, the engine assigns its sign at every cell from the overall thermicity, and a minor product of opposite thermicity is moved beyond equilibrium. The standard Gibbs energy of three overall routes to ammonia, the biological routes carrying no H₂ feed, closes the chapter; the temperature approach does not transfer to an enzyme.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-09-27 (C11), in the architect's words: "assume
@@ -1690,23 +1657,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  nothing, because nothing in the tree documents a catalyst's
   //  selectivity.
   {
-    id: "declared-pathways", level: "advanced", blurb: "Equilibrium over every pathway against the declared reactions.",
-    label: "Declared pathways (equilibrium over the declared reactions)",
+    id: "declared-pathways", level: "advanced", blurb: "Equilibrium along the declared reactions against every pathway the species permit.",
+    label: "Equilibrium over declared reactions",
     discipline: "Reaction engineering", kind: "notes", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That \"equilibrium\" answers two different questions: a "
-      + "Gibbs reactor is told SPECIES and opens every pathway they permit, "
-      + "an equilibrium reactor is told REACTIONS and moves only along them; "
-      + "that declaring every independent reaction (R = N − rank A) "
-      + "reproduces the Gibbs reactor, so leaving ONE off the list is a "
-      + "claim about the catalyst — on one syngas at 525 K and 50 bar, "
-      + "methane with every pathway open and methanol with methanation "
-      + "closed; that the declared answer is a constrained minimum of the "
-      + "same Gibbs energy, the Gibbs answer its bound; and that the "
-      + "approach temperature is the second knob, its sign assigned PER "
-      + "REACTION from the way each one runs — a shift running backward "
-      + "takes its K below T while the synthesis beside it takes its K "
-      + "above.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Equilibrium specified by species (the Gibbs reactor, every pathway the species permit open) against equilibrium specified by reactions (the equilibrium reactor, moving along the declared reactions only); that declaring every independent reaction (R = N − rank A) reproduces the Gibbs reactor, while omitting one is a statement about the catalyst and gives a constrained minimum of the same Gibbs energy, bounded below by the Gibbs result; and an approach temperature whose sign is assigned per reaction from the way each reaction runs: on one syngas at 525 K and 50 bar, a shift running backward takes its K below T while the synthesis beside it takes its K above.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-10-19 (DEV.md 4c C109), after Vitor asked why syngas

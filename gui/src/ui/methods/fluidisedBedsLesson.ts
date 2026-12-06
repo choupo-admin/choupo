@@ -259,8 +259,8 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "with the emulsion is an approximation of this page; the constants 0.711, 0.652, "
       + "0.347, 0.3, 4.5 and 5.85 are marked unchecked in the design record.",
     leadsTo: {
-      tool: "levenspiel", toolLabel: "Reactor sizing (Levenspiel)",
-      stepTitle: "The plot that turns a rate into a volume",
+      tool: "levenspiel", toolLabel: "Reactor sizing: the Levenspiel plot",
+      stepTitle: "Reactor volume as an area",
       body: "The plug-flow reactor a fluidised bed falls short of: how its volume follows "
         + "from the rate, and why mixing and bypassing cost conversion.",
     },

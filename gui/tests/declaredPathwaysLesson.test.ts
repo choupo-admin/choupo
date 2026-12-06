@@ -253,7 +253,7 @@ describe("the registry entry", () => {
     expect(e.status).toBe("live");
     expect(e.discipline).toBe("Reaction engineering");
     expect(e.kind).toBe("notes");
-    expect(prose(e.teaches)).toContain("PER REACTION");
+    expect(prose(e.teaches)).toContain("per reaction");
     expect(prose(e.teaches)).toContain("constrained minimum");
   });
 });

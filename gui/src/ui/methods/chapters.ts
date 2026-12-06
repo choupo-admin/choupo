@@ -761,6 +761,74 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-you-see": "extrapolation-in-composition",
     "why-it-goes-wrong": "ternary-terms-and-the-spread-of-the-measurements",
   },
+  "declared-pathways": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "close-one-pathway-the-premise-is-yours-the-consequence-is-the-engine-s": "a-declared-list-as-a-constrained-minimum",
+    "declare-every-independent-reaction-and-you-have-the-gibbs-reactor": "independent-reactions-and-the-complete-set",
+    "now-run-it": "species-list-and-reaction-list",
+    "the-second-knob-an-approach-temperature-read-reaction-by-reaction": "approach-temperature-of-a-declared-reaction",
+    "two-questions-that-both-answer-to-the-word-equilibrium": "species-list-and-reaction-list",
+  },
+  "how-do-we-know-k": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "arrhenius-the-same-experiment-at-several-temperatures": "temperature-dependence-the-modified-arrhenius-law",
+    "fall-off-a-unimolecular-reaction-between-two-limits": "pressure-dependence-lindemann-and-troe-fall-off",
+    "fall-off-h2o2-decomposition-against-pressure": "example-4-fall-off-of-the-h2o2-decomposition-against-pressure",
+    "k-against-the-excess-the-slope-is-k": "example-2-bimolecular-rate-constant-from-the-excess-series",
+    "k-from-the-slope-of-k-against-the-excess": "bimolecular-rate-constant-from-the-excess-series",
+    "one-decay-ln-of-the-signal-against-time": "example-1-rate-constant-from-one-decay",
+    "pseudo-first-order-a-large-excess-makes-the-decay-a-straight-line": "pseudo-first-order-decay",
+    "the-cell": "transient-experiment-and-signal",
+    "the-experiment-make-the-radical-at-t-0-then-watch-it-go": "transient-experiment-and-signal",
+    "where-it-breaks-a-small-excess-and-secondary-reactions": "example-5-error-of-the-pseudo-first-order-method-at-a-small-excess",
+    "where-the-method-breaks": "validity-of-the-pseudo-first-order-method",
+  },
+  "levenspiel": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "now-read-the-two-reactors-the-engine-solved": "reactor-volume-as-an-area",
+    "ordinary-kinetics-the-rectangle-swallows-the-area": "comparison-of-the-two-reactors-at-equal-conversion",
+    "the-cstr-is-a-rectangle-because-it-is-all-one-point": "perfectly-mixed-tank",
+    "the-plot-that-turns-a-rate-into-a-volume": "reactor-volume-as-an-area",
+    "the-surprise-when-the-curve-falls-the-cstr-wins": "rate-that-rises-with-conversion-autocatalysis",
+    "two-reactors-beat-one-and-the-picture-says-which-two": "tank-and-tube-in-series",
+  },
+  "approach-to-equilibrium": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-reactor-that-is-told-no-reactions-at-all": "equilibrium-by-gibbs-energy-minimisation",
+    "check-your-understanding": "problems",
+    "now-move-it": "equilibrium-by-gibbs-energy-minimisation",
+    "the-sign-which-is-the-engine-s-to-assign": "direction-of-the-approach",
+    "the-three-caveats-the-engine-prints-on-its-own": "restrictions-of-a-single-approach-parameter",
+    "three-gibbs-beds-in-series-are-one-gibbs-reactor": "gibbs-beds-in-series",
+    "what-approach-practice-uses-and-where-each-number-comes-from": "published-approach-values",
+    "why-it-turns-up-early-and-the-reason-is-not-the-one-you-expect": "place-among-reactor-models",
+  },
+  "equilibrium-landscapes": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "now-survey-it": "equilibrium-composition-by-gibbs-minimisation",
+    "one-kernel-five-chemistries-what-a-landscape-is": "equilibrium-composition-by-gibbs-minimisation",
+    "read-the-shape-before-the-number-thermicity-and-mole-change-decide-the-two-axes": "effect-of-temperature-and-pressure-on-the-equilibrium",
+    "the-approach-moves-the-curve-sideways-and-the-engine-decides-which-way-at-every-": "temperature-approach",
+    "the-contrast-three-overall-routes-to-fixed-nitrogen-priced-on-one-surface": "standard-gibbs-energy-of-three-routes-to-ammonia",
+    "the-global-caveat-drawn-thermal-no-inside-a-flame": "global-direction-of-the-approach-and-a-minor-product",
+    "where-δt-matters-and-where-it-is-indifferent-the-local-slope": "local-slope-of-the-equilibrium-curve",
+  },
+  "claus-gibbs": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "and-now-read-the-sulfur": "sulfur-allotropes-in-the-furnace-and-the-boiler",
+    "check-your-understanding": "problems",
+    "one-multiplier-per-element": "element-potentials",
+    "stop-writing-reactions": "gibbs-energy-minimisation-with-element-balances",
+    "the-2-1-and-what-set-it": "hydrogen-sulfide-to-sulfur-dioxide-ratio",
+    "the-compound-the-catalogue-did-not-have": "species-absent-from-the-catalogue",
+    "the-furnace-temperature-as-an-answer": "adiabatic-furnace-temperature",
+    "the-plant-and-the-sentence-it-cannot-finish": "sulfur-recovery-the-claus-reactions",
+    "the-two-answers-side-by-side": "example-6-furnace-and-boiler-outlet-compositions",
+    "what-to-try": "sulfur-allotropes-in-the-furnace-and-the-boiler",
+    "where-g-comes-from-and-why-cos-could-not-play": "standard-state-gibbs-energy-of-a-species",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

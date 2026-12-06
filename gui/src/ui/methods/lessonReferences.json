@@ -4531,6 +4531,29 @@
           }
         }
       ]
+    },
+    "declared-pathways": {
+      "references": [
+        {
+          "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
+          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimisation under element balances), and the number of independent reactions R = N - rank A.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
+          "doi": "10.1063/1.1744264",
+          "note": "The nonstoichiometric formulation the Gibbs reactor of the chapter uses.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

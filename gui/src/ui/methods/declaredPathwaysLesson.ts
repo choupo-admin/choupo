@@ -293,7 +293,7 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
   {
     id: "isothermal-only",
     title: "Isothermal operation",
-    body: "The equilibrium reactor holds T and publishes the duty that holds it; it has no adiabatic mode.  "
+    body: "The equilibrium reactor holds T and publishes the duty that holds it; it operates isothermally only.  "
       + "The temperature rise of a methanol converter and the equilibrium limit it imposes belong to a "
       + "different chapter.",
   },

@@ -100,7 +100,7 @@ License
 import { useMemo, useState } from "react";
 
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
+  Alert, Anchor, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
@@ -110,6 +110,7 @@ import {
   APPROACH_LIMITS, APPROACH_OPENING, APPROACH_QUIZ, APPROACH_STEPS,
 } from "./approachToEquilibriumLesson.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { setActiveMethodTool } from "./registry.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -620,7 +621,14 @@ export function ApproachToEquilibriumTool(): JSX.Element {
     section("restrictions", 5),
     section("fractional-approach", 6, bench(exampleSlope)),
     section("beds-in-series", 7),
-    section("published-values", 8),
+    section("published-values", 8, bench(
+      <Text size="sm" data-syngas-link="">
+        The gas a reformer makes, the ratio each product requires of it and the shift that adjusts that ratio are
+        treated in the chapter{" "}
+        <Anchor component="button" type="button" onClick={() => setActiveMethodTool("syngas")}>
+          Synthesis gas: one gas, many products
+        </Anchor>.
+      </Text>)),
   ];
 
   const doc: LessonDoc = {

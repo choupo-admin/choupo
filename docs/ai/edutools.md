@@ -89,16 +89,16 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Reaction engineering
 
-- **The allotrope nobody declared (a Claus plant)** (`claus-gibbs`, advanced): Find the sulfur allotropes a Claus plant needs but nobody declared.
-- **How do we know k?** (`how-do-we-know-k`, core): Measure a rate constant on the engine: decay, slope, Arrhenius, fall-off.
+- **Gibbs equilibrium: the Claus thermal stage** (`claus-gibbs`, advanced): Gibbs minimisation of a Claus furnace and boiler, run live.
+- **Measurement of rate constants** (`how-do-we-know-k`, core): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
 - **Assemble methane combustion** (`methane-assembly`, advanced): Assemble methane combustion from the reaction library, against a shock tube.
-- **Reactor sizing (Levenspiel)** (`levenspiel`, core): Compare PFR and CSTR volumes for the same conversion.
+- **Reactor sizing: the Levenspiel plot** (`levenspiel`, core): Reactor volume as an area: plug-flow integral against CSTR rectangle.
 - **The reactor ladder (stoichiometry, limit, rate)** (`reactor-ladder`, introductory): Climb from stoichiometry to equilibrium to what the rate delivers.
-- **Approach to equilibrium (Gibbs reactor)** (`approach-to-equilibrium`, core): See how close a Gibbs reactor can get to equilibrium.
+- **Gibbs reactor and approach to equilibrium** (`approach-to-equilibrium`, core): The Gibbs reactor, the temperature approach and its sign.
 - **Reaction enthalpy and temperature (Kirchhoff)** (`reaction-enthalpy`, core): Move a reaction enthalpy across temperature with Kirchhoff.
 - **Limiting reactant and feed ratio in a recycle loop** (`limiting-reactant`, introductory): Find the limiting reactant in a recycle loop's two ratios.
-- **Equilibrium landscapes (what an approach can reach)** (`equilibrium-landscapes`, core): Read what equilibrium can reach from thermicity and mole change.
-- **Declared pathways (equilibrium over the declared reactions)** (`declared-pathways`, advanced): Equilibrium over every pathway against the declared reactions.
+- **Equilibrium composition maps and the temperature approach** (`equilibrium-landscapes`, core): Equilibrium composition against T and P, and the approach temperature.
+- **Equilibrium over declared reactions** (`declared-pathways`, advanced): Equilibrium along the declared reactions against every pathway the species permit.
 - **Synthesis gas: one gas, many products** (`syngas`, core): See what H2/CO ratio and carbon content make syngas good for.
 - **Ignition / extinction (Van Heerden)** (`vanheerden`, core): Find the three steady states of one reactor and its ignition.
 - **Catalyst pellet (Thiele modulus)** (`thiele`, core): Watch concentration collapse inside a pellet as the Thiele modulus grows.

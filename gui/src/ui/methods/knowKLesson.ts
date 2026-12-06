@@ -149,8 +149,8 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "engine multiplies \\(A\\) by \\(10^{-3}\\) raised to the molecularity minus one, to reach its own "
       + "kmol, m3, s units, and \\(E_a\\) by 4184 to reach J/mol (BatchReactor.cpp, ckA_ and ckEa_), and "
       + "announces both conversions in the run's log; the rate of each reaction uses the converted law "
-      + "(BatchReactor.cpp, the ModArrhenius case of the rate).  The textbook Arrhenius law has no "
-      + "temperature exponent; its plot of \\(\\ln k\\) against \\(1/T\\) is a straight line of slope "
+      + "(BatchReactor.cpp, the ModArrhenius case of the rate).  The textbook Arrhenius law is the case "
+      + "\\(b = 0\\); its plot of \\(\\ln k\\) against \\(1/T\\) is a straight line of slope "
       + "\\(-E_a/R\\).  With \\(b\\) nonzero the plot is a curve, because \\(T\\) enters twice, and a "
       + "straight line fitted through it reads the local slope, the apparent activation energy "
       + "\\(E_a + bRT\\) at the temperatures measured.  The experiment of step 3, repeated at several "
@@ -241,7 +241,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "and water; OH + OH forms an O atom, which converts an H2 to OH and H, so OH is formed while it "
       + "is measured.  The engine prints this for every species at chosen instants as the rates of "
       + "production of the case's rateOfProduction block, and the table of example 5 is that print read "
-      + "from the run.  A laboratory has no such print: it reduces the radical concentration until "
+      + "from the run.  A laboratory lacks such a print: it reduces the radical concentration until "
       + "the second-order channels are negligible, increases the excess, and checks that \\(k'\\) is "
       + "proportional to the concentration of the partner (the intercept of step 3).",
     formula: String.raw`\delta = \frac{c_{\mathrm{OH},0}}{c_{\mathrm{H}_2,0}}`,

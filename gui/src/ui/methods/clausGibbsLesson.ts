@@ -128,13 +128,13 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "be written among the species.",
     derivation: [
       { step: "Lagrangian of the minimisation, with one multiplier per element balance.",
-        eq: String.raw`\mathcal{L} = \sum_i n_i\,\mu_i - \sum_j \lambda_j\left(\sum_i A_{ji}\,n_i - b_j\right)` },
+        eq: String.raw`L = \sum_i n_i\,\mu_i - \sum_j \lambda_j\left(\sum_i A_{ji}\,n_i - b_j\right)` },
       { step: "Stationarity in n_i, with the ideal-gas chemical potential of section 2.",
         eq: String.raw`g^{\circ}_i + RT\ln\frac{n_i\,P}{n_t\,P^{\circ}} = \sum_j \lambda_j\,A_{ji}` },
     ],
     formula: String.raw`n_i = \exp\!\left(\ln n_t - \ln\frac{P}{P^{\circ}} - \frac{g^{\circ}_i}{RT} + \sum_j \pi_j\,A_{ji}\right) \qquad \pi_j = \frac{\lambda_j}{RT}`,
     where: [
-      { sym: "\\mathcal{L}", means: "Lagrangian of the constrained minimisation", unit: "J" },
+      { sym: "L", means: "Lagrangian of the constrained minimisation", unit: "J" },
       { sym: "\\lambda_j", means: "Lagrange multiplier of the balance of element j (element potential)", unit: "J/mol" },
       { sym: "\\pi_j", means: "element potential in units of RT, dimensionless" },
       { sym: "n_t", means: "total amount of gas at equilibrium", unit: "mol" },
@@ -147,7 +147,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "(Component.cpp, g_pure_ig) evaluates it from the component's own record as \\(h_i - T s_i\\), with "
       + "the enthalpy of formation at 298.15 K and the absolute entropy at 298.15 K from the record's "
       + "standardThermochemistry block, both integrated to \\(T\\) with the record's ideal-gas heat capacity.  "
-      + "A species whose record has no such block has no Gibbs energy and the engine refuses it.  The heat "
+      + "A species enters the minimisation only when its record carries such a block; the engine stops on a species without one and names it.  The heat "
       + "capacity of a record is a polynomial or a NASA nine-coefficient law, each with a declared validity "
       + "window; a soft window is left by extrapolation, which the engine announces.  For two species that differ by "
       + "a reaction among the same atoms the potentials drop out of the equilibrium condition: the "
@@ -159,7 +159,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(\\Delta g^\\circ\\) from the two records and does not need the reaction to be chosen.",
     derivation: [
       { step: "Enthalpy and entropy of species i at T from its record.",
-        eq: String.raw`h_i(T) = h^{f}_i + \int_{298.15}^{T} c_{p,i}\,d\theta \qquad s_i(T) = s^{0}_i + \int_{298.15}^{T} \frac{c_{p,i}}{\theta}\,d\theta` },
+        eq: String.raw`h_i(T) = h^{f}_i + \int_{298.15}^{T} c_{p,i}\,\mathrm{d}\theta \qquad s_i(T) = s^{0}_i + \int_{298.15}^{T} \frac{c_{p,i}}{\theta}\,\mathrm{d}\theta` },
       { step: "Equating the chemical potential of S8 to four times that of S2, since both are fixed by the potential of sulfur.",
         eq: String.raw`\frac{y_8}{y_2^{4}} = \left(\frac{P}{P^{\circ}}\right)^{3}\exp\!\left(-\frac{\Delta g^{\circ}}{RT}\right)` },
     ],
@@ -252,7 +252,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(\\mathrm{S_8}\\) is absent, and the case carries one of its own in constant/components.  The "
       + "catalogue record of carbonyl sulfide has molecular weight, critical constants, a vapour-pressure "
       + "fit and an ideal-gas heat capacity but no formation block, so the case carries an overlay that adds "
-      + "the missing block and nothing else; the catalogue continues to supply the remaining fields.  Both "
+      + "the formation block and nothing else; the catalogue continues to supply the remaining fields.  Both "
       + "case records were written by the import script from the NASA TM-4513 polynomials (McBride, Gordon "
       + "and Reno, 1993), a public-domain source, and the record of \\(\\mathrm{S_8}\\) is tagged "
       + "nonvolatile.  Precedence in the engine is case, then catalogue, then local data.  Promoting a record to the catalogue is a curation "
@@ -267,7 +267,7 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The atom balance closes for any x, but the mole count does not, and x is the number of sulfur atoms in the allotrope that forms",
       "The burner reaction is unbalanced",
-      "Hydrogen sulfide has no formation data",
+      "Hydrogen sulfide lacks formation data",
       "The air rate is unknown",
     ],
     correct: 0,
@@ -380,7 +380,7 @@ export const CLAUS_LIMITS: readonly LessonLimit[] = [
     title: "Energy report of the boiler",
     body: "The reactor publishes the duty of the boiler from its own enthalpy balance.  The engine's "
       + "plant-level energy report states that it cannot price the boiler outlet, because S2 and S8 are "
-      + "nonvolatile and have no liquid heat capacity, and omits the boiler from the energy balance.",
+      + "nonvolatile and lack a liquid heat capacity, and omits the boiler from the energy balance.",
   },
   {
     id: "listed-species",
