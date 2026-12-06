@@ -20,7 +20,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **What is a temperature?** (`what-is-temperature`, introductory): See what temperature really decides: the direction of heat.
 - **What is entropy?** (`what-is-entropy`, introductory): Balance entropy on two blocks: transfer in, generation never negative.
-- **What is exergy?** (`what-is-exergy`, core): See why the same heat buys different work at different temperatures.
+- **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
 - **How do we know a thermometer is right?** (`thermometer-trust`, core): Judge when a thermometer reading deserves your trust.
 - **Four ways to price a mixture (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Compare four ways of pricing one mixture, by what each knew.
 - **COSMO-SAC, derived (σ-profiles → activity coefficient)** (`cosmo-sac-theory`, advanced): Follow COSMO-SAC from sigma-profile to activity coefficient.
@@ -81,10 +81,10 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
 - **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
 - **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
-- **Utilities and the quality of heat** (`utilities-heat-quality`, core): See why heat far from ambient costs more, and where recovery stops.
-- **Pinch composite curves** (`pinch-composite`, core): Find the pinch and the minimum hot and cold utility.
-- **Heat exchanger (ε-NTU)** (`entu`, core): See when more heat-exchanger area stops paying.
-- **Cooling tower (Merkel)** (`merkel`, core): Read a cooling tower's driving force off Merkel's diagram.
+- **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.
+- **Pinch analysis** (`pinch-composite`, core): Composite curves, the problem table and the minimum hot and cold utility.
+- **Heat exchanger rating (ε-NTU)** (`entu`, core): Rate a heat exchanger: effectiveness, NTU and the link to LMTD.
+- **Cooling towers (Merkel)** (`merkel`, core): Range, approach, wet bulb and the Merkel number of a cooling tower.
 - **Drying curve (batch dryer)** (`drying`, core): Batch drying: the drying curve, its two periods and the drying time.
 
 ### Reaction engineering
@@ -164,6 +164,6 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
-- **Heat** (`heat`): From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.  Steps: Quality (`what-is-exergy`); Utilities (`utilities-heat-quality`); Exchanger (`entu`); Pinch (`pinch-composite`); Tower (`merkel`).
+- **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
 - **Pressure and flow** (`pressure-and-flow`): From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Compress (`compression`); Choose (`compressor-choice`); Letdown (`letdown`).
 - **Absorption and extraction** (`absorption-extraction`): How many stages, or how tall a column, moving a solute from one phase to another needs.  Steps: Stages (`kremser`); Height (`transfer-unit`); Units (`one-flux-many-units`); Extraction (`hunter-nash`).

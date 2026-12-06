@@ -832,120 +832,35 @@ come last, before the limits and the references.  Nothing waits for an answer, a
 \declaredanchor{ch:hx-entu}
 
 % ---------------------------------------------------------------------
-\subsection{Heat integration: the composite curves and the pinch}\label{sec:edu-pinch}
+\subsection{Pinch analysis: composite curves and energy targets}\label{sec:edu-pinch}
 
+\noindent\textit{\small Tool:} \code{tool=pinch-composite}.
+Heat integration by pinch analysis, written as a handbook chapter with a live engine.  Its opening paragraph is the chapter's summary:
+from the heating and cooling duties of a process and one declared minimum approach $\Delta T_{\min}$, the least hot utility
+$Q_{H,\min}$ and cold utility $Q_{C,\min}$ any network can use, with the engine's targets for the four-stream problem of the figure
+under it.  The composite curves and their controls ($\Delta T_{\min}$, the four supply temperatures and flows) come next, drawn by the
+engine at once from \code{tutorials/steady/heat/pinch01\_four\_stream\_classic}; the same figure shows the grand composite curve or the
+table of candidate matches.  Then one section per quantity or method, titled by it: stream data, temperature-enthalpy diagram, minimum
+approach temperature (with the total annual cost and the choice of the approach), problem table and heat cascade, minimum utility
+targets, the pinch, the three pinch rules, feasible matches and the CP rule, grand composite curve and the placement of utilities.  Each
+section gives the definition, the relation with its units as the pinch pass (\code{src/postProcessing/PinchPass.cpp}) evaluates it, and
+its validity.  Where the engine is not the textbook, both are given and named: the stream data are extracted from the converged
+flowsheet, one straight segment per duty-carrying unit with $\mathrm{CP} = |Q|/|T_{\mathrm{out}}-T_{\mathrm{in}}|$, and a near-isothermal
+duty is a slice of declared width; the composites are not slid, the displacement of the cold curve being the $Q_{C,\min}$ of the problem
+table; a surplus is positive in the table; the pinch is every interior zero of the corrected cascade, found with a stated tolerance, and
+the cascade classifies the problem as one pinch, several pinches or one of three threshold cases; one global $\Delta T_{\min}$ is
+declared and no area, unit count or cost is computed; the grand composite curve is the corrected cascade and no utility level is placed
+against it.  Nine worked examples stand where their quantity is defined, on the numbers of the engine's run: the CP of a stream from its
+duty, the slope of the hot composite, the targets at an approach of 20\,K and of 10\,K (two engine runs that start with the page), one
+interval of the problem table and the targets read from the cascade, the enthalpy balance of the targets beside the duties in use, the
+class of the problem at the controls, one exchanger across the pinch with its three-term account, the utility duties of a network
+entered by the reader against the targets, and the ends and pockets of the grand composite curve.  The engine's output files and source
+are listed in their own section.  Four problems, optional, come last, before the limits and the references.  Nothing waits for an
+answer, and every number carries its origin mark.
 \declaredanchor{ch:pinch}
 
-\subsubsection*{The question}
-
-\emph{Before a single exchanger is drawn: what is the least hot utility
-and the least cold utility this set of streams can possibly need?}
-
-\subsubsection*{What to vary, what to watch}
-
-The tool draws what the engine's pinch pass published and computes
-nothing itself: the stream table (every segment's $T_{\mathrm{in}}$,
-$T_{\mathrm{out}}$, $|Q|$ and $CP = |Q|/|\Delta T|$), the worked
-Linnhoff--Flower cascade row by row, the composite curves (the cold curve
-slid by $Q_{C,\min}$, with the two utility intervals, the maximum recovery
-and the $\Delta T_{\min}$ gap at the pinch marked), the grand composite and
-the candidate table, a feasibility assessment of each hot--cold pair whose
-$Q_{\max}$ values are limits of single pairs and are not additive.  The
-engine also \emph{classifies} the problem from the whole cascade: an
-interior pinch, several pinches, or a threshold problem with no hot or no
-cold utility, in which case there is no pinch and none is drawn.  The
-net $Q_{H,\min}-Q_{C,\min}$ is the same at every $\Delta T_{\min}$ (it is
-the cold total minus the hot total), which is a check a student can make
-on paper.
-
-\begin{tryit}
-Change nothing but $\Delta T_{\min}$ --- from $20$~K down to $10$, then up
-to $30$.  Watch the composite curves slide together and apart, the two
-targets move in opposite directions, and the pinch temperature itself
-change.  Nothing physical has been altered: not a stream, not a flow, not
-a temperature.  Ask the class what, then, has changed.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{$\Delta T_{\min}$} --- the decisive knob, and the one that
-        is a \emph{choice}.
-  \item \textbf{The supply temperatures} --- move one stream's start and
-        watch whether the pinch stays where it was.  Sometimes it does
-        not, and the region boundaries in the candidate table move with it.
-  \item \textbf{The flows} --- a flow scales that stream's $CP$, which
-        changes the slope of its segment of the composite curve.  A steep
-        segment and a flat one are the same duty over different
-        temperature spans.
-  \item \textbf{The candidate table} --- read the temperature-feasibility
-        column and the pinch-rule column separately.  A match may be
-        thermodynamically possible and still violate the $CP$ rule at the
-        pinch.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That the pinch is a property of the plant.}  It is a property of
-the stream data \emph{plus a number the engineer chose}.  Turning
-$\Delta T_{\min}$ moves the pinch temperature and both targets while the
-process stands still.  Students routinely quote ``the pinch is at
-$115^{\circ}$C'' as though it had been measured; it was assumed into
-existence, half of it by the choice of driving force, and the value of
-that choice is an economic trade-off between exchanger area and utility
-bill that this pass does not make for you.
-\end{pitfall}
-
-Two more, and the third is the one that decides coursework marks:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That a target is a design.}  The table lists
-        \emph{thermodynamically admissible candidates} and never ranks
-        them.  The word ``optimal'' does not appear anywhere in this pass,
-        and a gate in the test suite enforces that.  Reaching the target
-        may require more exchangers, and more awkwardly placed ones, than
-        anybody would build; plot plan, control, start-up and safety are
-        not in the temperature table.
-  \item \textbf{That heating below the pinch merely costs a little
-        extra.}  It costs \emph{exactly its own duty}, and so does cooling
-        above the pinch, and the two are additive:
-        \[
-          \sum(\text{heating below}) + \sum(\text{cooling above})
-          \;=\; Q_{H,\mathrm{current}} - Q_{H,\min}.
-        \]
-        The violation diagnostics report both sums, and they are computed
-        by different code from the targets --- so the identity closing is
-        a check you can do by hand and the tool can fail.  A student who
-        has only the slogan ``do not transfer heat across the pinch''
-        cannot say how much a violation costs; this identity says exactly
-        how much.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Energy targets only.}  Area targets, capital targets, and
-        the capital-versus-energy trade-off that would let you
-        \emph{choose} $\Delta T_{\min}$ economically are a further phase
-        and are not implemented.  The Theory Guide states this in the same
-        words rather than describing something the engine does not have.
-  \item \textbf{It never rewrites the network.}  The flowsheet you wrote
-        is the flowsheet that ran; the pass analyses it and stops.
-  \item \textbf{A unit enters as its net duty.}  A column with a reboiler
-        and a condenser is a single net number unless you model the two as
-        separate units --- and for a column that is usually the wrong
-        picture.  Splitting is the fix, and it is your decision, not the
-        pass's.
-  \item \textbf{The grand composite curve is derived in view.}  The engine
-        publishes the hot, cold and shifted composite curves; the tool
-        builds the grand composite from those, and labels it as such.  The
-        cross-check chip exists so you can see that the derivation
-        reproduces the engine's targets.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
 \derivation{Theory Guide, \emph{Pinch analysis: the target before the
-network} (\theorydest{ch:pinch}) --- the $CP$ line, why $\Delta T_{\min}$
+network} (\theorydest{ch:pinch}): the $CP$ line, why $\Delta T_{\min}$
 shifts the axes, the problem table cascade by cascade, the composite
 curves, the candidate matches, the violation identity, and an explicit
 \emph{What this pass does not do}.}

@@ -1227,7 +1227,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/OneFluxManyUnitsTool.tsx": 14,
     "gui/src/ui/methods/OverpressureTool.tsx": 1,
     "gui/src/ui/methods/PcSaftTheoryTool.tsx": 5,
-    "gui/src/ui/methods/PinchCompositeTool.tsx": 4,
+    "gui/src/ui/methods/PinchCompositeTool.tsx": 2,
     "gui/src/ui/methods/PlantLayoutTool.tsx": 1,
     "gui/src/ui/methods/PonchonSavaritTool.tsx": 4,
     "gui/src/ui/methods/PoolFireTool.tsx": 1,

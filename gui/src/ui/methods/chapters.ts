@@ -276,6 +276,25 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-exergy-measures": "physical-exergy-of-a-stream",
     "what-you-see": "chemical-kinetic-and-potential-exergy",
   },
+  "pinch-composite": {
+    // 2026-12-06 (C535 rollout, Heat): the three moments became sections named by the quantity and numbered examples.
+    "a-understand-the-physical-problem": "hot-and-cold-composite-curves",
+    "all-the-hot-streams-as-one-curve-all-the-cold-streams-as-one": "temperature-enthalpy-diagram",
+    "b-experiment-the-knobs": "hot-and-cold-composite-curves",
+    "c-verify-every-number-its-file-and-its-assumptions": "engine-files-and-source",
+    "check-your-understanding": "problems",
+    "design-exercise-a-network-that-approaches-the-targets": "example-8-utility-duties-of-a-proposed-network-against-the-targets",
+    "is-it-economic": "total-annual-cost-and-the-choice-of-the-approach",
+    "overlap-is-recovery-the-two-overhangs-are-the-targets": "minimum-utility-targets",
+    "prediction-1-halve-the-approach": "example-3-targets-at-an-approach-of-20-k-and-of-10-k",
+    "prediction-2-make-the-pinch-disappear": "example-6-class-of-the-problem-at-the-controls-of-the-figure",
+    "the-answer-arrives-before-the-design-does": "stream-data",
+    "the-pinch-and-why-δt-min-is-a-choice-and-not-a-constant": "minimum-approach-temperature",
+    "the-rule-in-numbers-one-exchanger-across-the-pinch": "example-7-one-exchanger-across-the-pinch",
+    "the-three-rules-which-are-one-rule-wearing-three-faces": "the-three-pinch-rules",
+    "watch-the-curves-the-engine-published": "hot-and-cold-composite-curves",
+    "where-every-number-comes-from": "engine-files-and-source",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

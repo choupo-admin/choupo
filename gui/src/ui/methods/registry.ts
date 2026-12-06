@@ -404,7 +404,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
       { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
       { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
-      { tool: "pinch-composite", label: "Pinch", why: "The least hot and cold utility a whole network can need." },
+      { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
     ],
   },
   {
@@ -1317,10 +1317,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:pinch",
   },
   {
-    id: "pinch-composite", level: "core", blurb: "Find the pinch and the minimum hot and cold utility.", label: "Pinch composite curves",
+    id: "pinch-composite", level: "core", blurb: "Composite curves, the problem table and the minimum hot and cold utility.", label: "Pinch analysis",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Hot and cold composite curves: the pinch splits the problem and fixes Q_H,min / Q_C,min before any exchanger is drawn — the engine's targets and problem table (problemTable.csv) read back, not recomputed in the page.",
+    teaches: "Heat integration as a handbook chapter: stream data, hot and cold composite curves, the minimum approach, the problem table and heat cascade, the minimum utility targets, the pinch and its three rules, feasible matches, the grand composite curve; each relation as the engine's pinch pass evaluates it, with worked examples on the engine's run.",
     theory: "ch:pinch",
   },
   {

@@ -452,8 +452,7 @@ Q_H - Q_\mathrm{H,min} \;=\; Q_C - Q_\mathrm{C,min}
       + "at the pinch: a pair that violates it is still admissible away from the pinch, and the engine "
       + "lists it with that restriction.",
     formula: String.raw`\begin{aligned}
-Q_\mathrm{max} &= \max\Bigl(0,\ \min\bigl(Q_\mathrm{hot},\ Q_\mathrm{cold},\
-\min(\mathrm{CP}_\mathrm{hot}, \mathrm{CP}_\mathrm{cold})\,(T_\mathrm{hot,hi} - T_\mathrm{cold,lo} - \Delta T_\mathrm{min})\bigr)\Bigr)\\[4pt]
+Q_\mathrm{max} &= \max\Bigl(0,\ \min\bigl(Q_\mathrm{hot},\ Q_\mathrm{cold},\ \min(\mathrm{CP}_\mathrm{hot}, \mathrm{CP}_\mathrm{cold})\,(T_\mathrm{hot,hi} - T_\mathrm{cold,lo} - \Delta T_\mathrm{min})\bigr)\Bigr)\\[4pt]
 \text{at the pinch:}\quad & \mathrm{CP}_\mathrm{hot} \le \mathrm{CP}_\mathrm{cold}\ \text{(above)},
 \qquad \mathrm{CP}_\mathrm{hot} \ge \mathrm{CP}_\mathrm{cold}\ \text{(below)}
 \end{aligned}`,

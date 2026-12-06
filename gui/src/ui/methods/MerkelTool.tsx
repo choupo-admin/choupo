@@ -271,7 +271,7 @@ const PROVENANCE =
   + "in this browser.";
 
 /** The case the classroom run solves, as a path a reader can open. */
-const WITNESS_CASE = "tutorials/steady/heat/coolingTower01_merkel";
+const WITNESS_CASE = MERKEL_WITNESS;
 
 // ---- Chart frame (viewBox units, the sibling tools' conventions) ------------
 
