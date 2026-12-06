@@ -89,7 +89,7 @@ export const OVERPRESSURE_SOURCES: readonly OverpressureSource[] = [
     used: "read in full: the API 520 equations as implemented, the "
       + "standard's Examples 1, 2 and 5 that the implementation reproduces "
       + "(3699 mm2, 4248 mm2, 3066 mm2) -- the test reproduces them too -- "
-      + "and the API STD 526 orifice letters, of which the page names only "
+      + "and the API STD 526 orifice letters, of which this chapter names only "
       + "the largest." },
   { id: "api521",
     cite: "API STD 521, Pressure-relieving and Depressuring Systems, "
@@ -113,7 +113,7 @@ export const OVERPRESSURE_SOURCES: readonly OverpressureSource[] = [
     cite: "H. G. Fisher et al., Emergency Relief System Design Using DIERS "
       + "Technology: The Design Institute for Emergency Relief Systems "
       + "(DIERS) Project Manual (AIChE, 1992: the copyright year of the AIChE "
-      + "print, which is the year this page uses; the Wiley/AIChE online "
+      + "print, which is the year this chapter uses; the Wiley/AIChE online "
       + "monograph is dated 1993 in Crossref)",
     used: "named as where two-phase venting of runaway reactions was "
       + "worked out.  NOT READ." },
@@ -122,33 +122,43 @@ export const OVERPRESSURE_SOURCES: readonly OverpressureSource[] = [
       + "homogeneous equilibrium flashing choked flow, AIChE J. 32 (1986) "
       + "1743-1746, doi:10.1002/aic.690321019",
     used: "named as the origin of the omega method.  NOT READ: no open copy "
-      + "was found, so its equations are not on this page." },
+      + "was found, so its equations are not in this chapter." },
   { id: "design-guide",
     cite: "Choupo Design Guide, chapter Pressure relief, flare & safety "
       + "basics (docs/designGuide.tex)",
     used: "the rule of thumb for a preliminary design pressure, max(1.1 x "
       + "operating, operating + 1.7 bar), on which the loop's MAWP is then "
-      + "assumed, never derived (step 6)." },
+      + "assumed, never derived (the section on pressure levels)." },
 ];
+
+/** The chapter's first paragraph: its summary. */
+export const OVERPRESSURE_OPENING = "A relief device is sized for the credible cause of overpressure that needs the largest "
+  + "discharge area at that cause's own relieving state, not for the cause with the largest mass flow.  "
+  + "The relieving pressure \\(P_1\\) is the set pressure, taken at the maximum allowable working pressure "
+  + "(MAWP), plus the accumulation the pressure-vessel code allows: 10 % or 3 psi for one device, 16 % or "
+  + "4 psi for several, 21 % for fire.  The area follows from the critical or subcritical gas equation, the "
+  + "liquid equation, or, for fire, from the heat input \\(Q = C F A_\\mathrm{wet}^{0.82}\\) divided by the "
+  + "latent heat.  The fluid properties at the relieving state (compressibility factor, ratio of specific "
+  + "heats, boiling temperature, latent heat) are the engine's; the sizing arithmetic is this chapter's, "
+  + "held to the worked examples of API 520 through the open implementation that reproduces them.  "
+  + "The standards themselves were not read.";
 
 export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 1: the cause decides the rate --------------------------------
   {
     n: 1,
-    title: "A relief device answers two questions: how much, and at what pressure",
+    title: "Governing scenario",
     body: "A vessel that can be shut in and over-pressured needs a device "
       + "that opens on its own, with nobody acting and no instrument power: "
       + "a spring-loaded relief valve, a pilot-operated one, or a rupture "
-      + "disc.  It is the last layer of the kind the Process-safety page "
-      + "warns about -- a system that must work on the day everything else "
+      + "disc.  It is the last layer of the kind the process-safety chapter warns about -- a system that must work on the day everything else "
       + "has failed, and that can itself be blocked, corroded or set wrong.  "
       + "Sizing it asks two questions.  At what pressure does it open, and "
-      + "how high may the pressure go while it passes its flow?  That is the "
-      + "pressure ladder of Part 2.  And how much must it pass?  That has no "
+      + "how high may the pressure go while it passes its flow?  That is the subject of the section on pressure levels.  And how much must it pass?  That has no "
       + "single answer, because the flow depends on why the pressure is "
       + "rising.  The designer lists every credible cause and sizes each one "
       + "under its own relieving conditions -- its own relieving pressure "
-      + "(the fire allowance of step 6 is not the blocked outlet's), its own "
+      + "(the fire allowance of the section on pressure levels is not the blocked outlet's), its own "
       + "temperature, its own phase and its own flow regime (critical or "
       + "subcritical vapour, liquid) -- which gives each cause a flow W_s "
       + "and the area A_s that flow needs.  The device is sized for the "
@@ -159,21 +169,17 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "larger valve.  API 520's own worked examples show the size of the "
       + "effect: the liquid of Example 5 is about fifteen times the mass "
       + "flow of the gas of Example 1, and needs the smaller area (two "
-      + "different services, set side by side only for that).  On this "
-      + "page the acetone drum of Part 3 has two causes, a fire and a pump "
-      + "blocked into it, and the table after the fire bench shows which "
-      + "one governs.  The engine's reliefValve sizer "
+      + "different services, set side by side only for that).  In the acetone drum of Examples 3 and 4 a fire and a pump blocked into the drum are two causes, and Example 5 shows which one governs.  The engine's reliefValve sizer "
       + "takes the governing scenario the same way, by the largest area "
       + "(src/postProcessing/sizing/ReliefValveSize.cpp:545).  A cause whose "
       + "discharge is two-phase -- a runaway that froths, a liquid that "
-      + "flashes in the valve (step 10, Part 5) -- cannot be sized by the "
-      + "single-phase equations of Part 3.  It is marked as needing a "
+      + "flashes in the valve (the section on the liquid valve and the section on two-phase venting) -- cannot be sized by the "
+      + "single-phase equations of the sizing sections.  It is marked as needing a "
       + "two-phase method and is not compared until one has sized it, "
       + "because a device sized without it is not sized for it.  Where "
       + "several devices discharge into one header, the causes that can act "
       + "together -- a power or cooling-water failure that opens many valves "
-      + "at once -- are a further question, taken up for the disposal "
-      + "system in step 12.  The causes below are the ones every list "
+      + "at once -- are a further question, taken up for the disposal system in the section on disposal.  The causes below are the ones every list "
       + "starts with.",
     formula: String.raw`A_\mathrm{relief} = \max_s A_s\left(W_s;\ P_{1,s},\ T_{1,s},\ \text{phase and regime of } s\right)`,
     where: [
@@ -185,7 +191,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "W_s", means: "the rate that one credible cause s would push "
         + "through the device", unit: "kg/h" },
       { sym: "P_{1,s}", means: "the relieving pressure of cause s, absolute "
-        + "(step 6)", unit: "Pa" },
+        + "(the section on pressure levels)", unit: "Pa" },
       { sym: "T_{1,s}", means: "the relieving temperature of cause s",
         unit: "K" },
     ],
@@ -198,12 +204,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "delivers until its curve meets the rising pressure; a compressor "
       + "delivers until it surges or trips; a higher-pressure source "
       + "delivers through whatever lets it in.  The relieving rate is that "
-      + "inflow at relieving conditions.  The loop bench below takes the "
-      + "simplest version on the green-ammonia synthesis loop: the "
+      + "inflow at relieving conditions.  Example 2 takes the simplest version on the green-ammonia synthesis loop: the "
       + "converter's outlet is blocked while the recycle compressor goes on "
       + "delivering the whole converter feed, so the device on the feed side "
-      + "must pass that feed.  That is a didactic hypothesis, and the bench "
-      + "says so beside the number: it takes the compressor's nominal flow, "
+      + "must pass that feed.  That is a declared hypothesis, stated beside the number in Example 2: it takes the compressor's nominal flow, "
       + "the plant's converged feed, whatever the pressure it pushes "
       + "against.  What a real compressor delivers into a closed outlet is "
       + "set by its own curve (a centrifugal machine delivers less as its "
@@ -211,11 +215,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "recycle that opens to protect it, by the trips that stop it, and "
       + "by the topology of the loop -- what else feeds the blocked section, "
       + "and what the blocked section can still send elsewhere.  None of "
-      + "those is modelled here, so the bench's rate is that one hypothesis "
-      + "evaluated, not the loop's relief load; a real one is worked at the "
+      + "those is modelled here, so the rate of Example 2 is that one hypothesis evaluated, not the loop's relief load; a real one is worked at the "
       + "relieving pressure from the machine's curve, the feed paths, the "
       + "recycle configuration and the boundary the device protects.  For "
-      + "the same reason, the comparison the bench draws between the 150 bar "
+      + "the same reason, the comparison Example 2 draws between the 150 bar "
       + "and the 50 bar loop is a comparison of the sizing arithmetic under "
       + "one hypothesis, not of the two loops' real relief systems.",
     formula: String.raw`W = W_\mathrm{in,max}`,
@@ -227,7 +230,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "External fire: heat in, vapour out",
+    title: "External fire",
     body: "A pool of burning liquid under a vessel heats the wall wherever "
       + "liquid wets it from inside, and the liquid boils.  Once the device "
       + "is open the pressure holds near the relieving pressure, so the "
@@ -238,13 +241,13 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "the vessel the coefficient is 21 000, without them 34 500, both in "
       + "Btu/h with the area in ft2 (API 521 6th ed., section 4.4.13.2.4.2, as "
       + "the DIERS fire-exposure project document quotes it; the standard "
-      + "itself was not read).  The page converts them to SI exactly: "
+      + "itself was not read).  They are converted to SI exactly: "
       + "43.19 kW and 70.96 kW for A in m2 -- the first is the 43.2 the "
       + "Design Guide uses.  F is an environment factor, 1 for a bare "
       + "vessel and lower when insulation that survives a fire protects "
       + "it; its values are in the standard and are not reproduced here.  "
       + "The standard counts only wetted surface within the height a pool fire reaches above "
-      + "grade and says how high that is; this page's engine fire case takes the whole "
+      + "grade and says how high that is; the engine fire case of Example 3 takes the whole "
       + "wetted area of the vessel, which is the larger and so the conservative figure.  The "
       + "exponent below 1 is the empirical admission that a big vessel is "
       + "not engulfed as evenly as a small one.",
@@ -261,18 +264,17 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "\\lambda", means: "the latent heat of the liquid at the "
         + "relieving temperature", unit: "J/kg" },
     ],
-    note: "The latent heat on this page is the engine's: the acetone "
+    note: "The latent heat of Example 3 is the engine's: the acetone "
       + "witness's propertyPoint asks for Hvap_acetone at the boiling "
       + "temperature it finds at the relieving pressure.  That key is "
-      + "Component::Hvap_latent (src/thermo/Component.cpp:1476-1482), the "
+      + "Component::Hvap_latent (src/thermo/Component.cpp), the "
       + "record's HvapTb carried to T by the Watson correlation -- the same "
       + "term the engine subtracts from the ideal-gas enthalpy to price a "
-      + "liquid (src/thermo/ThermoPackage.H:425) -- exposed to the props "
-      + "bench for this page (src/propertyOps/PropertyEvaluator.cpp:193).",
+      + "liquid (H_liquid_formation in src/thermo/ThermoPackage.H) -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).",
   },
   {
     n: 4,
-    title: "Cooling or reflux failure: the vapour nobody condenses",
+    title: "Cooling or reflux failure",
     body: "A distillation column, or a reactor refluxed through a condenser, "
       + "makes vapour all the time; the condenser turns it back into liquid. "
       + "Lose the cooling water, the fan, or the reflux pump and the vapour "
@@ -292,13 +294,13 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "Runaway reaction, tube rupture, thermal expansion",
+    title: "Runaway reaction, tube rupture and thermal expansion",
     body: "Three more causes, each a different kind of rate.  A runaway "
-      + "reaction is the cooling-failure scenario of the Process-safety page "
+      + "reaction is the cooling-failure scenario of the process-safety chapter "
       + "carried past the point where the methodology stops: the mass "
       + "reaches its boiling point at the relieving pressure, and the vent "
       + "must remove the reaction's heat -- often as a two-phase mixture, "
-      + "which Part 5 discusses, and for a gassy or hybrid system also as "
+      + "which the section on two-phase venting treats, and for a gassy or hybrid system also as "
       + "the non-condensable gas the reaction makes.  An exchanger tube "
       + "rupture lets the high-pressure side flow into the low-pressure "
       + "side through the two open ends of one broken tube; the rate is two "
@@ -337,7 +339,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 2: devices and the pressure ladder ---------------------------
   {
     n: 6,
-    title: "The pressure ladder",
+    title: "Operating, design, set and relieving pressure",
     body: "Four pressures, and they are four different quantities.  The "
       + "operating pressure is where the process runs.  The design pressure "
       + "is what the designer chooses to design the vessel for, above the "
@@ -350,10 +352,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "is built and stamped to.  It is at least the design pressure, "
       + "because the wall was chosen to carry that, and a thicker plate "
       + "than the calculation needs raises it.  No rule of thumb gives a "
-      + "MAWP, and nothing on this page certifies one: the engine's "
+      + "MAWP, and nothing in this chapter certifies one: the engine's "
       + "vessel sizer goes the other way, from a design pressure to a wall "
       + "thickness (src/postProcessing/sizing/VesselMechanics.H), and stamps "
-      + "nothing.  So the benches below assume a MAWP and say so: equal to "
+      + "nothing.  The examples therefore assume a MAWP and say so: equal to "
       + "the preliminary design pressure, the lowest it can be, which is "
       + "the conservative choice for a gas valve (a lower relieving "
       + "pressure needs a larger area), or a declared round number for the "
@@ -378,7 +380,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "a", means: "the allowed accumulation: 0.10 one device, 0.16 "
         + "several, 0.21 fire", unit: "–" },
       { sym: "\\mathrm{MAWP}", means: "the maximum allowable working "
-        + "pressure of the built vessel, gauge -- assumed on this page, "
+        + "pressure of the built vessel, gauge -- assumed in this chapter, "
         + "never derived from the rule of thumb", unit: "Pa g" },
       { sym: "\\Delta p_\\mathrm{min}", means: "the floor on the "
         + "accumulation: 3 psi one device, 4 psi several, none quoted for "
@@ -389,7 +391,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "The devices, and the pressure behind them",
+    title: "Relief devices and back pressure",
     body: "A conventional spring-loaded valve holds its disc shut with a "
       + "spring; whatever pressure sits on the outlet side pushes on the "
       + "disc too, so back pressure changes when it opens and how far it "
@@ -401,8 +403,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "tolerates at 10 % of its set pressure.  A balanced-bellows valve "
       + "shields the disc from the outlet with a bellows and so tolerates "
       + "more, at a capacity reduced by a back-pressure factor read from the "
-      + "manufacturer or the standard's figure (not reproduced here; the "
-      + "benches below take it as 1 and let you change it).  A "
+      + "manufacturer or the standard's figure (not reproduced here; the examples take it as 1 and carry it as an input).  A "
       + "pilot-operated valve uses the process pressure itself to hold the "
       + "main valve shut, through a small pilot, and opens fully at the set "
       + "pressure.  A rupture disc is a membrane that bursts: it provides a "
@@ -426,7 +427,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 3: sizing ----------------------------------------------------
   {
     n: 8,
-    title: "Sizing a gas or vapour valve: critical flow",
+    title: "Gas or vapour valve: critical flow",
     body: "A gas leaving a vessel through a nozzle speeds up as its pressure "
       + "falls, until at the narrowest section it reaches the speed of "
       + "sound.  From then on, lowering the downstream pressure further "
@@ -440,7 +441,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "test recomputes it.  The fluid properties come from the engine: "
       + "Z from the SRK vapour root and k as Cp_ig/(Cp_ig - R), the "
       + "ideal-gas ratio the equation is derived with "
-      + "(src/propertyOps/PropertyPoint.cpp:88-91).",
+      + "(the ratio of specific heats in src/propertyOps/PropertyPoint.cpp).",
     formula: String.raw`A = \frac{W}{C\, K_\mathrm{d}\, P_1\, K_\mathrm{b}\, K_\mathrm{c}} \sqrt{\frac{T\, Z}{M}}, \qquad C = 0.03948 \sqrt{k \left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}`,
     derivation: [
       { step: "An ideal gas expanding isentropically from rest at P1 and T1 "
@@ -487,21 +488,19 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       toolLabel: "Large pressure letdown",
       stepTitle: "Choked flow of a gas in a nozzle",
       body: "The same choked flow is what a letdown valve meets when it "
-        + "takes a large pressure drop: the letdown page draws the "
-        + "flow flattening against the pressure-drop ratio, then follows a "
+        + "takes a large pressure drop: the letdown chapter draws the flow flattening against the pressure-drop ratio, then follows a "
         + "liquid into cavitation and flashing, and the staged trims, "
         + "installation and power-recovery turbines industry uses instead.",
     },
   },
   {
     n: 9,
-    title: "Subcritical flow: when the back pressure is high",
+    title: "Gas or vapour valve: subcritical flow",
     body: "If the pressure downstream is above the critical flow pressure "
       + "the flow does not choke, and it then depends on the pressure "
       + "difference as well.  A valve discharging into a header that is "
       + "itself at a few bar -- a closed system, a long flare line at full "
-      + "load -- can end here; the page checks the ratio and switches "
-      + "equations.  The constant 17.9 is again bookkeeping (it is 1e6/3600 "
+      + "load -- can end here; the ratio P2/P1 decides which of the two equations applies.  The constant 17.9 is again bookkeeping (it is 1e6/3600 "
       + "times the square root of R/2000, which is 17.910).  This form "
       + "carries no back-pressure factor: the back pressure enters through "
       + "P2 itself.",
@@ -514,7 +513,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 10,
-    title: "Sizing a liquid valve, while the liquid stays liquid",
+    title: "Liquid valve",
     body: "A liquid that stays liquid all the way through the valve is an "
       + "orifice: the flow goes as the square root of the pressure "
       + "difference over the density.  The standard writes it with a "
@@ -531,8 +530,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "the vena contracta, the narrowest section of the jet, below the "
       + "outlet pressure (the letdown chapter, Pressure recovery and the vena contracta), so a liquid can reach "
       + "its vapour pressure there while the outlet is above it.  Four "
-      + "cases follow, the same four the letdown page draws for a control "
-      + "valve.  Single-phase liquid: the vena contracta stays above the "
+      + "cases follow, the same four the letdown chapter draws for a control valve.  Single-phase liquid: the vena contracta stays above the "
       + "vapour pressure, and the equation applies.  Cavitation with "
       + "recovery: the vena contracta falls below the vapour pressure and "
       + "the outlet stays above it; vapour forms in the jet and collapses as "
@@ -547,12 +545,12 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "reach and which is not the same thing as either: once the "
       + "vaporising vena contracta limits the flow, a lower outlet pressure "
       + "no longer raises it, even with the outlet still above the vapour "
-      + "pressure (the letdown page puts the ammonia throttle's choke at "
+      + "pressure (the letdown chapter puts the ammonia throttle's choke at "
       + "about 5.34 bar against a vapour pressure of 2.066 bar).  An area "
       + "sized on the whole difference p1 - p2 is then too small, because "
       + "the flow it was sized for never arrives.  A liquid drawn from a "
       + "drum is saturated at the drum's pressure, so relieved to a lower "
-      + "one it flashes: that is a two-phase discharge (Part 5), and this "
+      + "one it flashes: that is a two-phase discharge (the section on two-phase venting), and this "
       + "equation is then the wrong equation, not a rough one.",
     formula: String.raw`A = \frac{11.78\, Q_\mathrm{L}}{K_\mathrm{d}\, K_\mathrm{w}\, K_\mathrm{c}\, K_\mathrm{v}} \sqrt{\frac{G}{p_1 - p_2}} \qquad \text{only while } P_\mathrm{vc} > P_v`,
     where: [
@@ -573,14 +571,13 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "p_2", means: "the back pressure, gauge", unit: "kPa g" },
     ],
     note: "Where the vena contracta sits needs the valve's own pressure "
-      + "recovery, a maker's number, and this page states none for a relief "
-      + "valve; the liquid bench therefore declares its hypothesis (a pump "
+      + "recovery, a maker's number, and this chapter states none for a relief valve; Example 4 therefore declares its hypothesis (a pump "
       + "delivering cold acetone, far below its boiling point) instead of "
       + "checking it.  The engine's reliefValve sizer applies the same "
       + "equation to a blocked liquid outlet "
-      + "(src/postProcessing/sizing/ReliefValveSize.cpp:361) and tests "
+      + "(reliefMath::liquidArea in src/postProcessing/sizing/ReliefValveSize.cpp) and tests "
       + "neither pressure: its two-phase refusal reads the stream's vapour "
-      + "fraction in the vessel (ReliefValveSize.cpp:376), not what the "
+      + "fraction in the vessel (the TWO-PHASE refusal in ReliefValveSize.cpp), not what the "
       + "liquid does in the valve.  In the green-ammonia basic design the "
       + "three liquid scenarios are drum liquids, saturated at their drums' "
       + "pressures, and the sizer relieves them to its default atmospheric "
@@ -593,18 +590,18 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 11,
-    title: "From an area to a valve",
+    title: "From required area to a standard orifice",
     body: "The equations give the smallest effective area that passes the "
       + "flow.  A real valve is bought in standard orifice sizes, lettered "
       + "D to T in API STD 526 (its table is not reproduced here), and the designer takes the next size up.  Where the largest "
       + "is not enough, several valves share the load -- which is exactly "
-      + "the multiple-device case of step 6, with its larger accumulation "
+      + "the multiple-device case of the section on pressure levels, with its larger accumulation "
       + "and its staggered set pressures.  And the area is only the start: "
       + "the inlet line must not starve the valve (a valve whose inlet loss "
       + "is too large opens and closes violently, which destroys it), the "
-      + "outlet line sets the built-up back pressure of step 7, and the "
+      + "outlet line sets the built-up back pressure of the section on devices and back pressure, and the "
       + "discharge pushes back on the piping with a reaction force someone "
-      + "must support.  None of that is on this page.",
+      + "must support.  None of that is treated in this chapter.",
     formula: String.raw`A_\mathrm{valve} \ge A`,
     where: [
       { sym: "A_\\mathrm{valve}", means: "the effective area of the "
@@ -614,7 +611,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 4: disposal --------------------------------------------------
   {
     n: 12,
-    title: "Relief is not finished at the valve outlet",
+    title: "Disposal",
     body: "A valve that opens has moved the hazard, not removed it.  A "
       + "steam or air relief may go to atmosphere; a flammable or toxic "
       + "one goes into a closed header and then through equipment that "
@@ -627,8 +624,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "carry the rules); or a scrubber, which absorbs what is toxic into a "
       + "liquid that neutralises it; or a quench or catch tank that receives "
       + "a two-phase runaway vent whole.  Each of these is a system with a "
-      + "capacity, and each must be in service on the day.  The Bhopal "
-      + "account on the Process-safety page is this paragraph's whole "
+      + "capacity, and each must be in service on the day.  The Bhopal account in the process-safety chapter is this paragraph's whole "
       + "argument: the relief valve on the methyl isocyanate tank opened, "
       + "and the scrubber and the flare behind it were not in service, so "
       + "the relief went into the city.  The inequality below is an "
@@ -641,11 +637,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "equipment.  A knock-out drum is sized on the droplets it must "
       + "settle and the liquid it must hold; a flare on the stability of "
       + "its flame, the heat it radiates at grade, and the back pressure "
-      + "its header puts on every valve discharging into it (steps 7 and "
-      + "9); a scrubber on how much of the toxic component its liquid "
+      + "its header puts on every valve discharging into it (the sections on devices and back pressure and on subcritical flow); a scrubber on how much of the toxic component its liquid "
       + "absorbs, how much liquid it holds and circulates, and what happens "
-      + "when that liquid is spent.  None of that is on this page, and the "
-      + "standards that carry it were not read.",
+      + "when that liquid is spent.  None of that is treated in this chapter, and the standards that carry it were not read.",
     formula: String.raw`W_\mathrm{disposal} \ge \sum_{v} W_v \quad \text{(necessary, not sufficient)}`,
     where: [
       { sym: "W_\\mathrm{disposal}", means: "the rate the knock-out drum, "
@@ -658,7 +652,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 5: two-phase venting -----------------------------------------
   {
     n: 13,
-    title: "Why a runaway vent is often two-phase, and what that does to the mass it passes",
+    title: "Two-phase venting of a runaway",
     body: "When a reactor full of boiling liquid is vented, the vapour "
       + "forms throughout the liquid, not only at its surface.  The bubbles "
       + "take up room, the level swells, and if it reaches the vent the "
@@ -666,7 +660,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "runaway that is a common case, and it is what the Design "
       + "Institute for Emergency Relief Systems (DIERS, an AIChE "
       + "consortium) set out to quantify; its project manual (Fisher et "
-      + "al., 1992) is the reference, and it was not read for this page.  A "
+      + "al., 1992) is the reference, and it was not read for this chapter.  A "
       + "restricted estimate of the latent heat the vent must remove follows "
       + "from an energy balance, under hypotheses that are restrictive and "
       + "are stated: the vent holds the "
@@ -699,7 +693,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "two-phase flow passes is the question "
       + "Leung's omega method answers (AIChE J. 32 (1986) 1743), and the "
       + "method API 520 Part I builds its two-phase sizing on.  Its "
-      + "equations are not on this page: neither Leung's papers nor the "
+      + "equations are not in this chapter: neither Leung's papers nor the "
       + "standard's annex could be read for it, and a correlation copied "
       + "from memory is the false source this project refuses to publish.",
     formula: String.raw`W = \frac{Q_\mathrm{r}}{x\, \lambda}`,
@@ -714,19 +708,17 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "not a sizing method: under its hypotheses (constant power, no "
       + "gas made, no enthalpy carried by the liquid, no flashing in the "
       + "vent) it says how much mass must leave, and nothing about the area "
-      + "that mass needs.  The bench below puts the fire "
-      + "bench's heat input through it only to show the factor 1/x; a fire "
+      + "that mass needs.  Example 6 puts the heat input of Example 3 through it only to show the factor 1/x; a fire "
       + "on a drum of solvent is not a runaway.",
   },
   {
     n: 14,
-    title: "Back to the cooling failure",
-    body: "The Process-safety page computed the MTSR of a batch whose "
+    title: "Accumulation, energy and the vent",
+    body: "The process-safety chapter computed the MTSR of a batch whose "
       + "cooling fails, and stopped at the boiling point: the engine's "
       + "batch reactor has no vapour phase, and in Stoessel's classes 3 and "
       + "4 the boiling can be the barrier, provided the condenser or vent "
-      + "it relies on is designed for that duty.  This page is what that "
-      + "proviso costs.  The barrier is a vent, sized for the reaction's "
+      + "it relies on is designed for that duty.  This section states what that proviso costs.  The barrier is a vent, sized for the reaction's "
       + "power at the relieving temperature, very likely two-phase, "
       + "discharging into a disposal system that must take the liquid too.  "
       + "Two different quantities meet here and must not be confused.  The "
@@ -742,7 +734,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "runs to completion and nothing else reacts (no secondary "
       + "decomposition, no further dosing).  Dosing the reactant so that "
       + "little of it is ever there to run away -- the inherently safer "
-      + "answer of that page -- still helps the vent: less energy may never "
+      + "answer of that chapter -- still helps the vent: less energy may never "
       + "bring the mass to the relieving pressure at all, and with less "
       + "reactant present a reaction of positive order is slower at any "
       + "given temperature.  How much smaller the vent becomes is a kinetic "
@@ -755,8 +747,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         unit: "J" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction of all "
         + "the limiting reactant the batch will receive that is in the "
-        + "vessel, unreacted, when the cooling fails (the Process-safety "
-        + "page's lesson 1)", unit: "–" },
+        + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "–" },
       { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant the "
         + "whole batch receives", unit: "mol" },
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per mole "
@@ -770,65 +761,65 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
 
 export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
   { id: "not-a-design",
-    title: "Nothing here is a design",
-    body: "Every MAWP, wetted area and flow on this page is chosen for the "
-      + "lesson: each MAWP is an assumption, never a certified value, and "
+    title: "Scope of the arithmetic",
+    body: "Every MAWP, wetted area and flow in this chapter is declared for the "
+      + "worked examples: each MAWP is an assumption, never a certified value, and "
       + "the loop's relieving rate rests on the nominal-flow hypothesis of "
-      + "step 2.  A relief system is sized to the controlling standards, "
+      + "the section on blocked outlets.  A relief system is sized to the controlling standards, "
       + "with the manufacturer's certified coefficients, and independently "
-      + "reviewed -- see the Design Guide's disclaimer and its relief "
-      + "chapter." },
+      + "reviewed (see the Design Guide's disclaimer and its relief "
+      + "chapter)." },
   { id: "standards-unread",
-    title: "The standards were not read",
+    title: "Sources reached second-hand",
     body: "API STD 520, API STD 521 and ASME VIII are copyrighted and were "
-      + "not available for this page.  Every equation and percentage here "
+      + "unavailable.  Every equation and percentage here "
       + "came through the open secondary sources listed below, and the three "
-      + "sizing constants are also derived from first principles.  Read the "
-      + "standard before using any of it." },
+      + "sizing constants are also derived from first principles.  The "
+      + "standards govern any use of these relations." },
   { id: "no-engine-model",
-    title: "Choupo sizes a relief valve; it does not model relief",
+    title: "Engine coverage",
     body: "The engine computes the fluid properties (Z, k, the relieving "
-      + "temperature, the latent heat).  This page's arithmetic is its own, "
+      + "temperature, the latent heat).  The sizing arithmetic of this chapter is its own, "
       + "and the engine's reliefValve sizer (a sizing-pass item, worked in "
       + "the green-ammonia basic design) carries the same equations, held to "
       + "the same published examples by an automated check.  No flowsheet case relieves, "
-      + "and no balance ever sees a relief stream." },
+      + "and no balance sees a relief stream." },
   { id: "ideal-k",
-    title: "k is the ideal-gas ratio",
+    title: "Ratio of specific heats",
     body: "The gas equation is derived for an ideal gas with Z as a "
-      + "correction, and the engine's gamma is Cp_ig/(Cp_ig - R).  Near the "
+      + "correction, and the engine's k is Cp_ig/(Cp_ig - R).  Near the "
       + "critical point the real isentropic exponent departs from it and the "
-      + "simple equation is no longer adequate; the page does not detect "
+      + "simple equation is no longer adequate; the chapter's arithmetic does not detect "
       + "that." },
   { id: "two-phase",
-    title: "No two-phase sizing",
+    title: "Two-phase discharge",
     body: "The omega method, the homogeneous direct integration and the "
-      + "DIERS methods are named, not computed.  The page shows how much more "
-      + "mass a two-phase vent passes under a restricted energy estimate, never "
-      + "the area it needs; a scenario that needs one is marked and left "
+      + "DIERS methods are named, not computed.  The chapter shows how much more "
+      + "mass a two-phase vent passes under a restricted energy estimate, and gives "
+      + "no area for it; a scenario that needs one is marked and left "
       + "out of the comparison that picks the governing area." },
   { id: "liquid-flash",
-    title: "The liquid equation is not checked against flashing",
-    body: "Neither this page nor the engine's reliefValve sizer tests "
+    title: "Liquid equation and flashing",
+    body: "Neither this chapter's arithmetic nor the engine's reliefValve sizer tests "
       + "whether a relieved liquid reaches its vapour pressure in the valve "
-      + "(step 10).  The page declares the hypothesis on its one liquid "
-      + "bench; the sizer applies the single-phase equation to saturated "
+      + "(the section on the liquid valve).  Example 4 declares the hypothesis on its one liquid "
+      + "case; the sizer applies the single-phase equation to saturated "
       + "drum liquids that would flash, and its areas for them carry that "
       + "hypothesis." },
   { id: "fire-scope",
-    title: "The fire case is the wetted-vessel case only",
-    body: "A vessel full of gas in a fire, whose wall overheats because "
+    title: "Fire case",
+    body: "The wetted-vessel case is the only fire case treated.  A vessel full of gas in a fire, whose wall overheats because "
       + "nothing boils inside it, is a different calculation (and a "
-      + "different danger: the wall fails before the valve helps), and is not "
-      + "here.  Nor is a liquid that cracks or decomposes before it boils." },
+      + "different danger: the wall fails before the valve helps), and lies "
+      + "outside the chapter, as does a liquid that cracks or decomposes before it boils." },
   { id: "records",
-    title: "The records carry no review",
+    title: "Component records",
     body: "Acetone, N2, H2, NH3 and Ar carry no reviewStatus, and the engine "
-      + "says so on every run of the two witnesses; the loop gas runs SRK "
+      + "announces that on every run of the two witnesses; the loop gas runs SRK "
       + "with every kij = 0, also announced." },
 ];
 
-/** Four questions that close the lesson (DEV.md 4c C158). */
+/** Problems at the foot of the chapter (DEV.md 4c C158). */
 export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "governing-cause", steps: [1],
@@ -840,19 +831,19 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "The first cause on the designer's list",
     ],
     correct: 1,
-    feedback: "A kilogram of liquid passes a square millimetre of valve many times faster than a kilogram of vapour, so a smaller vapour load can need the larger valve.  The device is sized for the largest area, not the largest flow (step 1).",
+    feedback: "A kilogram of liquid passes a square millimetre of valve many times faster than a kilogram of vapour, so a smaller vapour load can need the larger valve.  The device is sized for the largest area, not the largest flow (governing scenario).",
   },
   {
     id: "blocked-hypothesis", steps: [2],
-    q: "The blocked-outlet bench sizes the device for the compressor's nominal feed flow.  What is that flow?",
+    q: "Example 2 sizes the device for the compressor's nominal feed flow.  What is that flow?",
     options: [
       "The relief load of the real loop",
       "A flow guaranteed to be conservative for every plant",
-      "One didactic hypothesis evaluated; a real load follows from the machine's curve, antisurge recycle, trips and the loop's topology",
+      "One declared hypothesis evaluated; a real load follows from the machine's curve, antisurge recycle, trips and the loop's topology",
       "The flow measured at the compressor discharge during a trip",
     ],
     correct: 2,
-    feedback: "The bench takes the converged feed whatever the pressure it pushes against, and says so.  What a real compressor delivers into a closed outlet is set by its own curve and protection, none of which is modelled there (step 2).",
+    feedback: "The example takes the converged feed whatever the pressure it pushes against, and says so.  What a real compressor delivers into a closed outlet is set by its own curve and protection, none of which is modelled there (blocked outlet).",
   },
   {
     id: "choked", steps: [8, 9],
@@ -864,7 +855,7 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "It doubles, because the jet reaches the speed of sound",
     ],
     correct: 0,
-    feedback: "At the narrowest section the gas reaches the speed of sound and further lowering of the downstream pressure cannot increase the flow.  Only when the back pressure is above the critical flow pressure does the subcritical form apply (steps 8 and 9).",
+    feedback: "At the narrowest section the gas reaches the speed of sound and further lowering of the downstream pressure cannot increase the flow.  Only when the back pressure is above the critical flow pressure does the subcritical form apply (critical and subcritical flow).",
   },
   {
     id: "two-phase-vent", steps: [13],
@@ -876,6 +867,6 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "1/x times as much, ten times as much at x = 0.1",
     ],
     correct: 3,
-    feedback: "Only the vapour carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (step 13).",
+    feedback: "Only the vapour carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (two-phase venting).",
   },
 ];
