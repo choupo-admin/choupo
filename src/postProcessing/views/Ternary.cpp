@@ -39,8 +39,12 @@ Description
 #include "postProcessing/views/Ternary.H"
 
 #include "solver/ParallelFor.H"
+#include "solver/StabilityTest.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/phase/Phase.H"
+#include "unitOperations/distillation/ColumnStageSplit.H"
+#include "unitOperations/flash/IsothermalFlash.H"
 
 #include <algorithm>
 #include <array>
@@ -130,10 +134,32 @@ struct Node
     bool ok = false;
     scalar T = 0.0;
     Vec3 y{};
+    //  C627: how the liquid of this composition boils.  liquids = 2: the overall liquid x
+    //  is two liquids xI, xII (I the one of lower mean molar mass) with the lever fraction
+    //  beta of II, and T, y are those of the HETEROGENEOUS bubble point.  flagged: the
+    //  tangent-plane test found the one-liquid bubble point unstable and the node is still
+    //  priced as one liquid (a package with one liquid phase, or a split the flash did not
+    //  return); it is counted and announced, never silent.
+    int liquids = 1;
+    Vec3 xI{}, xII{};
+    scalar beta = 0.0;
+    bool flagged = false;
 };
 
 //  The case's package asked at one composition: the bubble temperature and the
 //  vapour in equilibrium, y*(x), on the corner order of the request.
+//
+//  ONE OR TWO LIQUIDS (C627).  A package whose liquid carries an activity model is
+//  asked, at the one-liquid bubble point of x, whether that liquid is stable (the
+//  Michelsen tangent-plane test, solver/StabilityTest.H, with the binary midpoints as
+//  extra starts).  Where it is not, and the package declares two liquid phases, the
+//  node is solved as the HETEROGENEOUS bubble point: at a trial T the overall liquid x
+//  is split by the package's own liquid-liquid flash (IsothermalFlash::solveCore,
+//  phaseSet LL: Gibbs minimisation and equal-activity polish, the one home of that
+//  law), the vapour is y_i = K_i(T, P, xI) xI_i (equal activities make it the same
+//  vapour from either liquid) and T is moved by a secant until sum y = 1.  The residue
+//  curve stays dx/dxi = x - y* on the OVERALL liquid.  A package with one liquid phase
+//  cannot be split here: its unstable nodes are counted and announced.
 class Evaluator
 {
 public:
@@ -146,15 +172,46 @@ public:
             const Node nd = solve(v, 350.0);
             Tpure_[k] = nd.ok ? nd.T : 350.0;
         }
+        const auto liq = th.phasesOfType("liquid");
+        tests_ = th.hasActivity() && !liq.empty();
+        splits_ = tests_ && liq.size() >= 2 && !th.phasesOfType("vapor").empty();
+        if (!liq.empty()) liq0_ = liq[0];
+        mw_.assign(th.n(), 0.0);
+        if (splits_)
+            for (std::size_t i = 0; i < th.n(); ++i) mw_[i] = th.comp(i).MW();
     }
 
     scalar Tpure(int k) const { return Tpure_[k]; }
+    //  true when the package declares two liquid phases: the field may hold two-liquid nodes
+    bool splits() const { return splits_; }
 
     Node eval(const Vec3& x) const
     {
         scalar Tg = 0.0;
         for (int k = 0; k < 3; ++k) Tg += x[k] * Tpure_[k];
-        return solve(x, Tg);
+        Node nd = solve(x, Tg);
+        if (!tests_ || !nd.ok) return nd;
+        int present = 0;
+        for (int k = 0; k < 3; ++k) if (x[k] > 0.0) ++present;
+        if (present < 2) return nd;
+        sVector z(th_.n(), 0.0);
+        for (int k = 0; k < 3; ++k) z[idx_[k]] = x[k];
+        bool suspect = false;
+        try
+        {
+            solver::StabilityStarts st;
+            st.binaryMidpoints = true;
+            const auto r = solver::michelsenTPD(th_.phase(liq0_), nd.T, P_ / 1.0e5, z, -1.0e-3, 100, 1.0e-6, st);
+            //  a marginal verdict is confirmed by solving the split, never published as stable
+            suspect = r.unstable || (splits_ && r.marginal);
+        }
+        catch (const std::exception&) { return nd; }
+        if (!suspect) return nd;
+        if (!splits_) { nd.flagged = true; return nd; }
+        Node het;
+        if (heterogeneous(z, nd.T, het)) return het;
+        nd.flagged = true;
+        return nd;
     }
 
 private:
@@ -173,10 +230,114 @@ private:
         return nd;
     }
 
+    //  The liquid x at one trial temperature: split (or not) and the vapour it gives.
+    struct Trial
+    {
+        bool ok = false, split = false;
+        sVector xA, xB, y;
+        scalar beta = 0.0, sumY = 0.0;
+    };
+
+    Trial atT(const sVector& z, scalar T, sVector& warmK) const
+    {
+        Trial t;
+        sVector xl = z;
+        try
+        {
+            FlashInput fin;
+            fin.F = 1.0; fin.T = T; fin.P = P_; fin.z = z;
+            FlashOptions fo;
+            fo.phaseSet = PhaseSet::LL;
+            fo.verbosity = 0;
+            fo.llWarmK = warmK;
+            const FlashSolution sol = IsothermalFlash::solveCore(fin, th_, fo);
+            if (sol.converged && sol.liquidLiquid && sol.V_over_F > 0.0 && sol.V_over_F < 1.0)
+            {
+                t.split = true;
+                t.xA = sol.x; t.xB = sol.y; t.beta = sol.V_over_F;
+                xl = sol.x;
+                //  the next trial starts from this split (accepted by the flash only when it
+                //  converges and both liquids pass its own stability test)
+                bool pos = true;
+                for (std::size_t i = 0; i < z.size(); ++i)
+                    if (z[i] > 0.0 && !(sol.x[i] > 0.0 && sol.y[i] > 0.0)) pos = false;
+                if (pos)
+                {
+                    warmK.assign(z.size(), 1.0);
+                    for (std::size_t i = 0; i < z.size(); ++i)
+                        if (z[i] > 0.0) warmK[i] = sol.y[i] / sol.x[i];
+                }
+            }
+        }
+        catch (const std::exception&) { t.split = false; xl = z; }
+        try
+        {
+            //  the vapour of liquid xl at (T, P); its own composition feeds the fugacity
+            //  model (an ideal-gas vapour is unchanged by the passes)
+            sVector y = xl;
+            for (int pass = 0; pass < 4; ++pass)
+            {
+                const auto K = th_.Kvec(T, P_, xl, y);
+                scalar s = 0.0;
+                t.y.assign(z.size(), 0.0);
+                for (std::size_t i = 0; i < z.size(); ++i) { t.y[i] = K[i] * xl[i]; s += t.y[i]; }
+                if (!(s > 0.0) || !std::isfinite(s)) return t;
+                t.sumY = s;
+                for (std::size_t i = 0; i < z.size(); ++i) y[i] = t.y[i] / s;
+            }
+        }
+        catch (const std::exception&) { return t; }
+        t.ok = true;
+        return t;
+    }
+
+    bool heterogeneous(const sVector& z, scalar T0, Node& out) const
+    {
+        sVector warm;
+        Trial a = atT(z, T0, warm);
+        if (!a.ok || !a.split) return false;
+        scalar Ta = T0, fa = a.sumY - 1.0;
+        //  first step from d ln P / dT of a boiling liquid (about 3.5 %/K), then a secant
+        scalar Tb = T0 - std::max(-10.0, std::min(10.0, fa / 0.035));
+        if (std::abs(Tb - Ta) < 1.0e-6) Tb = Ta - 1.0e-3;
+        Trial b = a;
+        bool conv = std::abs(fa) < 1.0e-11;
+        for (int it = 0; it < 40 && !conv; ++it)
+        {
+            b = atT(z, Tb, warm);
+            if (!b.ok) return false;
+            const scalar fb = b.sumY - 1.0;
+            if (std::abs(fb) < 1.0e-11) { a = b; Ta = Tb; conv = true; break; }
+            if (fb == fa) return false;
+            scalar Tn = Tb - fb * (Tb - Ta) / (fb - fa);
+            Tn = std::max(Tb - 15.0, std::min(Tb + 15.0, Tn));
+            Ta = Tb; fa = fb; a = b;
+            if (std::abs(Tn - Tb) < 1.0e-10) { conv = true; break; }
+            Tb = Tn;
+        }
+        if (!conv || !a.split) return false;
+        const auto lab = columnStageSplit::label(a.xA, a.xB, a.beta, mw_);
+        out = Node();
+        out.ok = true;
+        out.T = Ta;
+        out.liquids = 2;
+        out.beta = lab.beta;
+        for (int k = 0; k < 3; ++k)
+        {
+            out.y[k] = a.y[idx_[k]] / a.sumY;
+            out.xI[k] = lab.xI[idx_[k]];
+            out.xII[k] = lab.xII[idx_[k]];
+        }
+        return true;
+    }
+
     const ThermoPackage& th_;
     std::array<std::size_t, 3> idx_;
     scalar P_;
     Vec3 Tpure_{};
+    bool tests_ = false, splits_ = false;
+    std::size_t liq0_ = 0;
+    sVector mw_;
 };
 
 //  ---- the grid field and its interpolation (residueCurves.ts: fieldAt) -------
@@ -265,6 +426,7 @@ struct Singular
     int type = Undetermined;    // from the temperatures on a ring
     int jtype = Undetermined;   // from the eigenvalues of d(x - y*)/dx
     int a = -1, b = -1;         // edge of a binary azeotrope
+    Node at;                    // the package's answer at the point (C627: one or two liquids)
 };
 
 int typeFromRing(const Field& f, const Vec2& x, scalar Tx, scalar r)
@@ -624,7 +786,7 @@ std::vector<Request> parse(const DictPtr& postDict)
     return out;
 }
 
-std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs)
+std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs, const std::vector<Publication>* pubs)
 {
     std::vector<DictPtr> out;
     auto add = [&](const std::string& txt)
@@ -634,6 +796,12 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs)
     for (const auto& q : reqs)
     {
         const std::string op = "ternary:" + q.name;
+        //  C627: the two-liquid series exist only when the run published them
+        bool het = false;
+        if (pubs)
+            for (const auto& p : *pubs)
+                if (p.name == op)
+                    for (const auto& t : p.tables) if (t.name == "binodal") het = true;
         auto ser = [&](const std::string& nm, const std::string& label, const std::string& tbl,
                        const std::string& x, const std::string& y, const std::string& style)
         {
@@ -642,6 +810,11 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs)
         };
         std::string series = ser("outline", "triangle", "outline", "X", "Y", "lines");
         if (q.curves) series += ser("curves", "residue curves", "curves", "X", "Y", "lines");
+        if (het)
+        {
+            series += ser("binodal", "boiling two-liquid envelope", "binodal", "X", "Y", "markers");
+            series += ser("tielines", "tie lines", "tielines", "X", "Y", "lines");
+        }
         series += ser("singular", "singular points", "singular", "X", "Y", "markers");
         for (const auto& u : q.units)
         {
@@ -654,14 +827,26 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs)
             " yAxis { label \"equilateral Y\"; unit \"-\"; scale linear; }"
             " note \"Residue curves dx/dxi = x - y* of the case's own package at one pressure; the"
             " paths are the columns' own one-liquid stage profiles; the lever line passes through the"
-            " column's feed between its distillate and bottoms.\"; series ( " + series + " ); }");
+            " column's feed between its distillate and bottoms."
+            + std::string(het ? " Inside the boiling two-liquid envelope x is the OVERALL liquid: it boils as"
+                                " two liquids (the tie lines) under one vapour y*." : "")
+            + "\"; series ( " + series + " ); }");
         if (q.curves)
             add("{ name curves; type table; op " + op + "; title \"residue curves\"; table curves;"
                 " x row; y ( curve xa xb xc T X Y ); }");
         add("{ name grid; type table; op " + op + "; title \"the field\"; table grid;"
             " x node; y ( i j xa xb xc T ya yb yc ); }");
         add("{ name singular; type table; op " + op + "; title \"singular points\"; table singular;"
-            " x id; y ( kind xa xb xc T type jacobianType X Y ); }");
+            " x id; y ( kind xa xb xc T type jacobianType X Y" + std::string(het ? " liquids" : "") + " ); }");
+        if (het)
+        {
+            add("{ name liquids; type table; op " + op + "; title \"one or two liquids at each node\"; table liquids;"
+                " x node; y ( i j liquids beta xIa xIb xIc xIIa xIIb xIIc ); }");
+            add("{ name binodal; type table; op " + op + "; title \"boiling two-liquid envelope\"; table binodal;"
+                " x row; y ( branch xa xb xc T X Y ); }");
+            add("{ name tielines; type table; op " + op + "; title \"tie lines\"; table tielines;"
+                " x row; y ( line xa xb xc T X Y ); }");
+        }
         for (const auto& u : q.units)
         {
             add("{ name path_" + u + "; type table; op " + op + "; title \"" + u + ": stage path\"; table path_" + u
@@ -669,14 +854,16 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs)
             add("{ name lever_" + u + "; type table; op " + op + "; title \"" + u + ": lever line\"; table lever_" + u
                 + "; x point; y ( xa xb xc X Y ); }");
         }
-        add("{ name closure; type table; op " + op + "; title \"lever-rule closure\"; table closure;"
-            " x unit; y ( flow_residual lever_residual ); }");
+        //  a map with no column has no lever line to close (C627: it was refused for its empty table)
+        if (!q.units.empty())
+            add("{ name closure; type table; op " + op + "; title \"lever-rule closure\"; table closure;"
+                " x unit; y ( flow_residual lever_residual ); }");
     }
     return out;
 }
 
 void publish(const std::vector<Request>& reqs, const SimulationResult& result,
-             std::vector<Publication>& pubs, int /*verbosity*/)
+             std::vector<Publication>& pubs, int /*verbosity*/, Reader* reader)
 {
     if (reqs.empty()) return;
     if (!result.thermoForPost)
@@ -743,17 +930,44 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         for (int i = 0; i <= f.n; ++i)
             for (int j = 0; j <= f.n - i; ++j) cells.emplace_back(i, j);
         std::string gridNote;
-        runSlots(cells.size(), "ternary grid", gridNote, [&](std::size_t c)
+        const auto nodeBody = [&](std::size_t c)
         {
             const int i = cells[c].first, j = cells[c].second;
             const Vec3 x = { static_cast<scalar>(i) / f.n, static_cast<scalar>(j) / f.n,
                              static_cast<scalar>(f.n - i - j) / f.n };
             f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j] = ev.eval(x);
-        });
+        };
+        if (ev.splits())
+        {
+            //  C627: a two-liquid package calls the liquid-liquid flash per node; that solver
+            //  is not declared re-entrant, so these nodes are walked on one thread
+            for (std::size_t c = 0; c < cells.size(); ++c) nodeBody(c);
+            gridNote = "ternary grid: " + std::to_string(cells.size())
+                     + " slots; 1 thread(s) (serial: the package carries two liquids, each node may call the liquid-liquid flash)";
+        }
+        else
+            runSlots(cells.size(), "ternary grid", gridNote, nodeBody);
         int nMissing = 0;
         for (const auto& c : cells)
             if (!f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second].ok) ++nMissing;
-        const auto sps = singularPoints(f, ev);
+        auto sps = singularPoints(f, ev);
+        int nTwo = 0, nFlagged = 0;
+        for (const auto& c : cells)
+        {
+            const Node& nd = f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second];
+            if (nd.ok && nd.liquids == 2) ++nTwo;
+            if (nd.ok && nd.flagged) ++nFlagged;
+        }
+        if (ev.splits())
+            for (auto& s : sps)
+            {
+                if (s.kind == 0) continue;
+                s.at = ev.eval(s.x);
+                //  inside a two-liquid region the boiling temperature is FLAT along the tie line
+                //  (one vapour for every overall liquid on it), so the ring of temperatures cannot
+                //  type the point: the eigenvalues of d(x - y*)/dx do
+                if (s.at.ok && s.at.liquids == 2 && s.jtype != Undetermined) s.type = s.jtype;
+            }
         PublishedTable gridT = makeTable("grid", "the field the curves integrate: bubble temperature and equilibrium vapour at each node (i, j) of the triangular grid, x = (i, j, n-i-j)/n",
                                          { "node", "i", "j", "xa", "xb", "xc", "T", "ya", "yb", "yc" });
         for (int i = 0; i <= f.n; ++i)
@@ -785,10 +999,100 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         std::cerr << "    [threads] " << gridNote << "\n";
         if (nMissing)
             std::cout << "    NOTE  " << nMissing << " grid node(s) the package could not solve are left out of the field\n";
+        if (ev.splits())
+            std::cout << "    two liquids: " << nTwo << " of " << cells.size() << " grid nodes boil as TWO liquids under one"
+                         " vapour (tangent-plane test at the one-liquid bubble point, then the package's own liquid-liquid"
+                         " flash); there x is the overall liquid and y* the vapour of the heterogeneous bubble point\n";
+        if (nFlagged && ev.splits())
+            std::cout << "    WARNING  " << nFlagged << " of " << cells.size() << " grid nodes are UNSTABLE as one liquid (tangent-plane"
+                         " test) and the liquid-liquid flash returned no stable PAIR of liquids there: the rim of a two-liquid"
+                         " region, or a region where the package's activity model predicts THREE liquids (the engine solves"
+                         " at most two).  They are priced as ONE liquid; the map is not physical on those nodes (table"
+                         " `liquids`, column liquids = 0)\n";
+        if (nFlagged && !ev.splits())
+            std::cout << "    WARNING  " << nFlagged << " of " << cells.size() << " grid nodes are UNSTABLE as one liquid at their"
+                         " bubble point (tangent-plane test): this mixture boils as TWO liquids there, and the map below is"
+                         " the ONE-liquid map, not physical inside that region.  The case's package declares one liquid"
+                         " phase; declare `formulation gammaGamma;` with two `liquidPhases` in constant/thermoPhysPropDict"
+                         " and the map is drawn on the heterogeneous bubble point.\n";
+
+        //  C627: the boiling two-liquid envelope and its tie lines, from the two-liquid nodes
+        if (ev.splits())
+        {
+            PublishedTable liqT = makeTable("liquids", "one row per grid node: liquids at its bubble point (1, 2, or 0 = unstable as one liquid with no stable pair found, priced as one) and, where 2, the lever fraction beta of liquid II and the two liquids (I the one of lower mean molar mass)",
+                                            { "node", "i", "j", "liquids", "beta", "xIa", "xIb", "xIc", "xIIa", "xIIb", "xIIc" });
+            struct Tie { Vec3 xI, xII; scalar T, len; };
+            std::vector<Tie> ties;
+            for (int i = 0; i <= f.n; ++i)
+                for (int j = 0; j <= f.n - i; ++j)
+                {
+                    const Node& nd = f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j];
+                    const bool two = nd.ok && nd.liquids == 2;
+                    liqT.rows.push_back({ static_cast<scalar>(liqT.rows.size() + 1), static_cast<scalar>(i), static_cast<scalar>(j),
+                                          nd.ok ? static_cast<scalar>(nd.flagged ? 0 : nd.liquids) : kNaN, two ? nd.beta : kNaN,
+                                          two ? nd.xI[0] : kNaN, two ? nd.xI[1] : kNaN, two ? nd.xI[2] : kNaN,
+                                          two ? nd.xII[0] : kNaN, two ? nd.xII[1] : kNaN, two ? nd.xII[2] : kNaN });
+                    if (!two) continue;
+                    scalar l2 = 0.0;
+                    for (int c = 0; c < 3; ++c) l2 += (nd.xI[c] - nd.xII[c]) * (nd.xI[c] - nd.xII[c]);
+                    ties.push_back({ nd.xI, nd.xII, nd.T, std::sqrt(l2) });
+                }
+            pub.tables.push_back(std::move(liqT));
+            if (!ties.empty())
+            {
+                //  ordered from the longest tie line to the shortest (towards the plait point):
+                //  branch 1 walks the liquid-I ends that way, branch 2 returns along the liquid-II ends
+                std::stable_sort(ties.begin(), ties.end(), [](const Tie& a, const Tie& b) { return a.len > b.len; });
+                std::vector<Tie> uniq;
+                for (const auto& t : ties)
+                {
+                    if (!uniq.empty())
+                    {
+                        scalar d = 0.0;
+                        for (int c = 0; c < 3; ++c)
+                            d = std::max({ d, std::abs(t.xI[c] - uniq.back().xI[c]), std::abs(t.xII[c] - uniq.back().xII[c]) });
+                        if (d < 1.0e-6) continue;
+                    }
+                    uniq.push_back(t);
+                }
+                PublishedTable bn = makeTable("binodal", "the boiling two-liquid envelope as points: the two liquids of every two-liquid grid node, each at its own heterogeneous bubble temperature; branch 1 the liquid-I ends from the longest tie line to the shortest, branch 2 the liquid-II ends back",
+                                              { "row", "branch", "xa", "xb", "xc", "T", "X", "Y" });
+                for (const auto& t : uniq)
+                {
+                    const Vec2 pl = planar(t.xI);
+                    bn.rows.push_back({ static_cast<scalar>(bn.rows.size() + 1), 1.0, t.xI[0], t.xI[1], t.xI[2], t.T, pl[0], pl[1] });
+                }
+                for (auto it = uniq.rbegin(); it != uniq.rend(); ++it)
+                {
+                    const Vec2 pl = planar(it->xII);
+                    bn.rows.push_back({ static_cast<scalar>(bn.rows.size() + 1), 2.0, it->xII[0], it->xII[1], it->xII[2], it->T, pl[0], pl[1] });
+                }
+                PublishedTable tl = makeTable("tielines", "tie lines of the boiling envelope, two rows per line (liquid I, liquid II), a blank row between lines",
+                                              { "row", "line", "xa", "xb", "xc", "T", "X", "Y" });
+                const std::size_t nDraw = std::min<std::size_t>(9, uniq.size());
+                for (std::size_t k = 0; k < nDraw; ++k)
+                {
+                    const Tie& t = uniq[nDraw > 1 ? k * (uniq.size() - 1) / (nDraw - 1) : 0];
+                    if (k) tl.rows.push_back({ static_cast<scalar>(tl.rows.size() + 1), kNaN, kNaN, kNaN, kNaN, kNaN, kNaN, kNaN });
+                    for (const Vec3& x : { t.xI, t.xII })
+                    {
+                        const Vec2 pl = planar(x);
+                        tl.rows.push_back({ static_cast<scalar>(tl.rows.size() + 1), static_cast<scalar>(k + 1), x[0], x[1], x[2], t.T, pl[0], pl[1] });
+                    }
+                }
+                std::cout << "    boiling envelope: " << uniq.size() << " tie lines, from " << std::fixed << std::setprecision(2)
+                          << uniq.front().T << " K (length " << std::setprecision(4) << uniq.front().len << ") to "
+                          << std::setprecision(2) << uniq.back().T << " K (length " << std::setprecision(4) << uniq.back().len
+                          << "); " << nDraw << " drawn" << std::defaultfloat << std::setprecision(6) << "\n";
+                pub.tables.push_back(std::move(bn));
+                pub.tables.push_back(std::move(tl));
+            }
+        }
 
         //  singular points
         PublishedTable sing = makeTable("singular", "one row per singular point: kind (0 pure, 1 binary azeotrope, 2 ternary azeotrope), composition, T, type (1 unstable node, 2 stable node, 3 saddle; the ring reading) and jacobianType (the eigenvalue reading)",
                                         { "id", "kind", "xa", "xb", "xc", "T", "type", "jacobianType", "X", "Y" });
+        if (ev.splits()) sing.columns.push_back({ "liquids", "-" });
         std::cout << "    singular points: " << sps.size() << "\n";
         for (std::size_t k = 0; k < sps.size(); ++k)
         {
@@ -796,6 +1100,7 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
             const Vec2 pl = planar(s.x);
             sing.rows.push_back({ static_cast<scalar>(k + 1), static_cast<scalar>(s.kind), s.x[0], s.x[1], s.x[2], s.T,
                                   static_cast<scalar>(s.type), static_cast<scalar>(s.jtype), pl[0], pl[1] });
+            if (ev.splits()) sing.rows.back().push_back(static_cast<scalar>(s.at.ok ? s.at.liquids : 1));
             std::string what;
             if (s.kind == 0)
             {
@@ -811,6 +1116,11 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
             if (s.jtype != s.type)
                 std::cout << "  (eigenvalue reading: " << typeName(s.jtype) << ")";
             std::cout << std::defaultfloat << std::setprecision(6) << "\n";
+            if (s.at.ok && s.at.liquids == 2)
+                std::cout << "        HETEROGENEOUS: two liquids  I (" << num(s.at.xI[0], 4) << ", " << num(s.at.xI[1], 4) << ", "
+                          << num(s.at.xI[2], 4) << ")  II (" << num(s.at.xII[0], 4) << ", " << num(s.at.xII[1], 4) << ", "
+                          << num(s.at.xII[2], 4) << ")  lever fraction of II " << num(s.at.beta, 4) << "; the vapour has the"
+                             " overall composition (typed by the eigenvalues: T is flat along a tie line)\n";
         }
         pub.tables.push_back(std::move(sing));
 
@@ -940,9 +1250,12 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                 std::cout << "    NOTE  the lever rule misses by more than 1e-6 on " << fu->name
                           << ": the feed, distillate and bottoms of this column do not close the balance\n";
         }
-        pub.tables.push_back(std::move(clos));
+        if (!cols.empty()) pub.tables.push_back(std::move(clos));
+        else std::cout << "    closure: no column is named, so there is no lever line to close\n";
         pubs.push_back(std::move(pub));
     }
+    //  the views, now that each publication says whether it holds two-liquid tables
+    if (reader) reader->addViews(expandedViews(reqs, &pubs), "postDict ternary");
 }
 
 } // namespace ternary

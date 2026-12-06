@@ -899,8 +899,8 @@ try
         if (postDict->found("ternary"))
         {
             ternaryRequests = views::ternary::parse(postDict);
-            viewReader->addViews(views::ternary::expandedViews(ternaryRequests),
-                                 "postDict ternary");
+            //  its views are added by views::ternary::publish, after the run: only then is
+            //  it known whether the package boils as two liquids (C627: binodal, tie lines)
         }
         views::clearStale();
     }
@@ -1770,7 +1770,7 @@ try
         {
             auto runPubs = views::publicationsOfRun(result);
             views::calibration::publish(calibrationRequests, result, runPubs, verbosity);
-            views::ternary::publish(ternaryRequests, result, runPubs, verbosity);
+            views::ternary::publish(ternaryRequests, result, runPubs, verbosity, viewReader.get());
             result.postProcessingBlock = viewReader->evaluate(runPubs, verbosity);
         }
 
