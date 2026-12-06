@@ -6100,6 +6100,110 @@ $T_{\mathrm{out}}$ and watch how $Q$ scales linearly with
 $\Delta T$ --- a direct consequence of constant $c_p$.
 \end{tutoriallink}
 
+\subsection{The entropy and exergy balances of a steady run}
+\label{sec:second-law-ledger}
+
+Every steady run writes, beside its mass, element and energy balances,
+the entropy balance of each unit, of each declared sector and of the
+plant (\code{reports/balances/entropyBalance\_byUnit.csv}).  With every
+stream of the unit counted as material, a utility medium included,
+\begin{equation}
+   \dot S_{\mathrm{gen}}
+   \;=\; \sum_{\mathrm{out}} F_j\, s_j \;-\; \sum_{\mathrm{in}} F_i\, s_i
+   \;-\; \sum_k \frac{\dot Q_k}{T_k}
+   \;\ge\; 0 ,
+   \label{eq:second-law-ledger}
+\end{equation}
+where $s$ is the stream entropy of the run's own package on the
+formation datum (\S\ref{sec:integral-entropy}), each phase of a
+two-phase stream priced at its own composition, and $\dot Q_k$ are the
+unit's heat items; shaft and electrical work carry no entropy.
+
+\paragraph{The temperature of a heat.}  A case declares a duty, not the
+temperature of what supplies it.  The balance therefore takes each heat
+at the stream temperature that \emph{favours} the unit: a heat received
+at the hottest stream of the unit, a heat rejected at the coldest.  A
+real source is hotter and a real sink colder, so the printed
+$\dot S_{\mathrm{gen}}$ is a lower bound, and a negative value of it is
+a definite violation.  The two temperatures are columns of the file.  A
+utility medium that enters and leaves the unit as streams needs no
+such bound: its entropy is in the two sums.  A unit that declares no
+heat item has the heat its first law implies, $\Delta H - W$, taken the
+same way, and the row's \code{heat\_basis} says so; the column
+\code{S\_gen\_without\_implied\_heat} keeps the adiabatic reading beside
+it.  A column that publishes no condenser or reboiler duty is not
+judged, because two heats at two temperatures cannot be read from one
+net number.
+
+\paragraph{Three outcomes.}  \code{HOLDS} when
+$\dot S_{\mathrm{gen}} \ge -\varepsilon$, \code{VIOLATES} otherwise,
+and \code{NOT\_JUDGED} with its reason by name when the package cannot
+price the unit: no elements-datum enthalpy
+(\code{NO\_ELEMENTS\_DATUM\_ENTHALPY}), a precipitated solid whose crystal
+has no entropy rung (\code{SOLID\_NO\_ENTROPY\_RUNG}), an entropy the
+package refuses (\code{PACKAGE\_REFUSES\_ENTROPY}, an electrolyte liquid
+for instance), a unit that prices in its own declared thermo world
+(\code{MODEL\_BOUNDARY}), an observer or a pure energy node.  The
+tolerance is stated from the unit's throughput,
+$\varepsilon = 10^{-5}\,\bigl(\sum |F s| + R \sum F\bigr)$: the noise
+that a unit converged to $10^{-6}$ leaves in a difference of entropy
+flows.  A sector or plant row sums its members; it is not judged while
+one of its members is not.
+
+\paragraph{A run that cannot be judged says so.}  The ledger is written
+by the energy balance of one converged pass.  A steady run that has no
+such pass still writes \code{reports/laws/summary.csv}, every law
+\code{NOT\_JUDGED}, with the reason in the \code{reason} column and one
+sentence in \code{detail}:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+\item \code{NO\_REPRESENTATIVE\_PASS}: an outer driver that makes many
+  passes and designates none (a sweep, a grid, a Pareto front, a fit).
+  No point is judged, the base point included: a verdict on one point
+  would read as the verdict of the run.  A driver that replays one pass
+  (an optimum, a design specification met) is judged on that pass.
+\item \code{RUN\_NOT\_CONVERGED}: the pass did not converge, so no
+  report ran on it.
+\item \code{NOTHING\_TO\_SIMULATE}: a plant whose sectors are not yet
+  wired (the curation phase).
+\item \code{NO\_ENERGY\_BALANCE}: the \code{energyBalance} report was
+  switched off (\code{enabled false;}) or failed before the ledger.
+\item \code{LEDGER\_FAILED}: the ledger itself raised an error, quoted
+  in \code{detail}.
+\end{itemize}
+When the ledger does run and the verdict of the run is
+\code{NOT\_JUDGED}, the reason is \code{UNITS\_NOT\_JUDGED} and each
+unit's own reason is its row of \code{units.csv}.  Under
+\code{reportsLayout postProcessing;} the same files are
+\code{postProcessing/laws/<instant>/}.  A run that is refused (exit
+code 2) writes the same file with \code{RUN\_REFUSED} and the first line
+of the refusal as \code{detail}.
+
+\paragraph{Exergy.}  \code{exergyBalance\_byUnit.csv} is the same
+balance read at the dead-state temperature $T_0$ (298.15~K unless the
+\code{energyBalance} report declares \code{T0}; printed in
+\code{exergyBalance.meta}): the stream term is $H - T_0 S$ on the
+elements datum (only its difference across a unit has meaning, since no
+dead-state composition is declared), a heat carries
+$\dot Q\,(1 - T_0/T)$ at the temperature used above, and the exergy
+destroyed is $T_0\, \dot S_{\mathrm{gen}}$ (Gouy--Stodola).  An
+efficiency is printed only where a driving exergy is named: one minus
+destroyed over the work and heat exergy supplied, or, for a unit that
+delivers work, work over work plus destroyed.
+
+\paragraph{Severity and validity.}  The second law is an \emph{alarm}:
+the run prints the count once, writes the verdict of each unit in
+\code{reports/laws/units.csv} and the count per law in
+\code{reports/laws/summary.csv}, and neither its exit code nor its
+convergence changes.  A balance that holds proves that no unit destroys
+entropy at the stated bound; it does not prove that the design is
+right, nor that the real source temperature makes the exchange
+feasible.  Batch and dynamic runs, with their accumulation terms, are
+not covered.  Source: \code{src/reporting/SecondLawLedger.cpp}; the
+statement of the law is the standard open-system form (Smith, Van Ness
+\& Abbott, \emph{Introduction to Chemical Engineering Thermodynamics},
+ch.~5; Kotas, \emph{The Exergy Method of Thermal Plant Analysis},
+1985).
+
 \section{What is fittable, what is not}\label{ch:fittable}
 
 Every model in this Part has parameters that ultimately come from

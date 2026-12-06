@@ -400,6 +400,19 @@ economics
     accuracyBand        ( -30 50 );  // the wide corner of Class 4 -- chosen
     refuseOnMissingPrice 1;
 
+    //  THE BREAK-EVEN IN PRICE: at what price of the product does the NPV
+    //  reach zero (the minimum selling price of ammonia), and what is the
+    //  highest price of hydrogen the plant can bear, every other price held.
+    //  The base hydrogen price is the cost of CONVENTIONAL hydrogen, from
+    //  natural gas (2.0 EUR/kg, constant/economics).  The second number is
+    //  also the measure of a renewable feed: the cited cost of renewable
+    //  hydrogen (around 8 EUR/kg, same report) minus `breakEven_price_H2Feed`
+    //  is the support per kg of hydrogen such a feed would need here.
+    breakEven
+    {
+        price ( ProductNH3 H2Feed );
+    }
+
     //  THE WORKING CAPITAL, built up (see the header).  Every key needs its
     //  unit: a bare number would be read as SECONDS.
     workingCapital

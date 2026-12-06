@@ -96,6 +96,43 @@ export const ABBREVIATIONS: readonly { abbr: string; phrases: readonly string[] 
   { abbr: "ed", phrases: ["electrodialysis", "eletrodialise", "electrodialise"] },
 ];
 
+/** PORTUGUESE BRIDGE (C616 item 4): the lessons and tool names are English, a
+ *  Portuguese student types "destilação".  ONE table, data only: a typed word
+ *  that STARTS WITH a folded Portuguese stem also matches its English stems
+ *  (word start).  Accents are already folded away on both sides (`fold`).
+ *  Stems are at least 4 letters so a short word never fires by accident. */
+export const PORTUGUESE_TERMS: readonly { pt: readonly string[]; en: readonly string[] }[] = [
+  { pt: ["destil"], en: ["distill"] },
+  { pt: ["adsor"], en: ["adsor"] },
+  { pt: ["absor"], en: ["absor"] },
+  { pt: ["secag", "secad", "secar"], en: ["dry", "drie"] },
+  { pt: ["membran"], en: ["membrane"] },
+  { pt: ["reator", "reaccao", "reacao", "reacoes"], en: ["reactor", "reaction"] },
+  { pt: ["permutador", "trocador", "troca de calor"], en: ["heat exchanger", "exchanger"] },
+  { pt: ["cristaliz"], en: ["crystalli"] },
+  { pt: ["extraccao", "extracao"], en: ["extraction"] },
+  { pt: ["filtracao", "filtro"], en: ["filtration", "filter"] },
+  { pt: ["evapora"], en: ["evaporat"] },
+  { pt: ["bomba"], en: ["pump"] },
+  { pt: ["coluna"], en: ["column"] },
+  { pt: ["equilibri"], en: ["equilibri"] },
+  { pt: ["osmose"], en: ["osmosis"] },
+  { pt: ["cinetic"], en: ["kinetic"] },
+  { pt: ["humidade"], en: ["humid", "psychrometric"] },
+  { pt: ["pressao"], en: ["pressure"] },
+  { pt: ["mistura"], en: ["mixing", "mixer"] },
+  { pt: ["tubagem", "escoamento"], en: ["pipe", "flow"] },
+  { pt: ["extinc", "ignic"], en: ["ignition", "extinction"] },
+  { pt: ["polarizacao"], en: ["polarization", "polarisation"] },
+  { pt: ["eletroliti", "electroliti"], en: ["electrolyte"] },
+];
+
+function portugueseAlternatives(w: string): Alternative[] {
+  if (w.length < 4) return [];
+  const row = PORTUGUESE_TERMS.find((r) => r.pt.some((stem) => w.startsWith(stem)));
+  return row ? row.en.map((e) => ({ text: e, atWordStart: true })) : [];
+}
+
 const WORD_CHAR = /[\p{L}\p{N}]/u;
 
 function isWordChar(c: string | undefined): boolean {
@@ -153,7 +190,7 @@ export function parseQuery(query: string): Term[] {
     if (!w) continue;
     const row = ABBREVIATIONS.find((r) => r.abbr === w);
     if (row) { terms.push({ label: w, alts: alternativesOf(row) }); continue; }
-    terms.push({ label: w, alts: [{ text: w, atWordStart: w.length <= 2 }] });
+    terms.push({ label: w, alts: [{ text: w, atWordStart: w.length <= 2 }, ...portugueseAlternatives(w)] });
   }
   return terms;
 }

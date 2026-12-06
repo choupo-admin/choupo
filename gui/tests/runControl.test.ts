@@ -17,6 +17,22 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { runControl, type RunControlInputs } from "../src/case/runControl.js";
+import { editStatusOf } from "../src/case/staleness.js";
+
+describe("editStatusOf: applied to the last run is not pending (C616)", () => {
+  const e = (value: number) => ({ value, from: 1, unit: "bar", label: "P" });
+  const ran = { fingerprint: "x", edits: { a: "2 bar" } };
+  it("an edit the run was given is applied, not pending", () => {
+    expect(editStatusOf({ a: e(2) }, ran, true)).toEqual({ applied: 1, pending: 0 });
+  });
+  it("an edit made after the run is pending", () => {
+    expect(editStatusOf({ a: e(3) }, ran, true)).toEqual({ applied: 0, pending: 1 });
+    expect(editStatusOf({ a: e(2), b: e(5) }, ran, true)).toEqual({ applied: 1, pending: 1 });
+  });
+  it("with no result drawn every edit is pending", () => {
+    expect(editStatusOf({ a: e(2) }, null, false)).toEqual({ applied: 0, pending: 1 });
+  });
+});
 
 const at = (p: Partial<RunControlInputs>): RunControlInputs => ({
   phase: "idle", haveResult: false, stale: false, pendingEdits: 0, ...p,

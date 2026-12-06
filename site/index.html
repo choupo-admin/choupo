@@ -443,7 +443,8 @@
     <div class="hero-actions"><a class="button" href="/app/" target="choupo-app" rel="noopener">Open the app</a></div>
     <div class="door-grid">
       <a class="door" href="#learn"><strong>Learn</strong><span>Explore a method on a worked example, at your own pace. No case to open first.</span></a>
-      <a class="door" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>Open a measured industrial column in the app and run it in your browser.</span></a>
+      <a class="door" href="/app/?case=steady/flash/adiabaticFlash01_benzene_toluene" target="choupo-app" rel="noopener"><strong>Your first flash</strong><span>A flash drum, one click to run: the first lesson, with every number on screen.</span></a>
+      <a class="door" href="/app/?case=steady/distillation/column14_klemola_c4_splitter" target="choupo-app" rel="noopener"><strong>Simulate</strong><span>The validation demonstration: a measured industrial column, run in your browser.</span></a>
       <a class="door" href="#assistant"><strong>Work with AI</strong><span>Your own assistant prepares the case; Choupo computes it and shows every number.</span></a>
     </div>
     <!--GEN:BEGIN--><p class="hero-meta" id="heroCounts"><strong data-size="eduTools">…</strong> interactive lessons (EduTools) · <strong data-size="runnableCases">…</strong> runnable cases · <strong data-size="unitOperations">…</strong> unit operations</p><!--GEN:END-->
@@ -748,7 +749,7 @@ energy balance      <span class="hot">reported</span></pre>
       </div>
       <p class="included-note">Counted on <span data-size="line">…</span> when this page was built, from what is active and distributed: no READMEs, templates, generated outputs or private data. Regenerate with <code>bin/curate/release_inventory.py</code>.</p>
       <!--GEN:END-->
-      <p class="plant-copy">The curated catalogue is frozen: the engine refuses to write into it. A value of your own lives in the case or in a private folder beside the catalogue, the case wins over the catalogue, and a run that falls back on a private value announces it as unverified. No third-party databank is redistributed: each value cites the primary source it was taken or regressed from.</p>
+      <p class="plant-copy">The curated catalogue is frozen: the engine refuses to write into it. A value of your own lives in the case or in a private folder beside the catalogue, the case wins over the catalogue, and a run that falls back on a private value announces it as unverified. No third-party databank is redistributed: each value names the source it was taken or regressed from, and a record whose primary reference is still pending says so on its card in Explore.</p>
       <p class="plant-copy">Bring measured data &mdash; a T-x-y table from a paper is enough. Your assistant prepares the fitting case; Choupo runs the regression itself, checks it on points it did not fit, and shows you how good it is. With no data, you get a labelled estimate (UNIFAC), never a number from memory. On a computer with the Choupo repository, the NIST ThermoML archive can be downloaded and searched locally (<code>bin/choupo-thermoml</code>).</p>
       <p class="plant-actions"><a class="button light" href="/app/?workspace=explore" target="choupo-app" rel="noopener">Explore properties in the app</a></p>
     </div>
@@ -893,7 +894,7 @@ https://www.choupo.org/app/
         <article class="resource"><h3>Where Choupo fits</h3><p>What it is for, what it is not, and when a breadth-first simulator is the better tool.</p><a class="text-link" href="/compare/">Read the comparison</a></article>
         <article class="resource"><h3>Source and issue tracker</h3><p>Inspect every implementation or report a reproducible problem.</p><a class="text-link" href="https://github.com/choupo-admin/choupo" target="_blank" rel="noopener">Open GitHub</a></article>
       </div>
-      <p class="release-line">Current stable release <strong><span data-inv="release">Choupo-2612</span></strong>, released <span data-inv="releasedAt">2026-12-02</span>, GPL-3.0-or-later: <a class="text-link" href="/releases/">releases, development line and release notes</a>. The guides above track the development line; documentation matching the stable release is the tag's own: <a class="text-link" href="https://github.com/choupo-admin/choupo/tree/v2612/docs" target="_blank" rel="noopener">docs at v2608</a>.</p>
+      <p class="release-line">Current stable release <strong><span data-inv="release">Choupo-2612</span></strong>, released <span data-inv="releasedAt">2026-12-02</span>, GPL-3.0-or-later: <a class="text-link" href="/releases/">releases, development line and release notes</a>. The guides above track the development line; documentation matching the stable release is the tag's own: <a class="text-link" href="https://github.com/choupo-admin/choupo/tree/v2612/docs" target="_blank" rel="noopener">docs at <span data-inv="release">Choupo-2612</span></a>.</p>
       <!--  THE SIZE LINE (DEV.md 4c C46; moved here from the hero by C537).
             Every number is COUNTED when the site is built
             (bin/curate/line_count.py, injected by bin/buildSite); nothing here

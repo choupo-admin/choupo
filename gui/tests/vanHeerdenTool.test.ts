@@ -575,6 +575,7 @@ describe("the span and the middle root claim only what the page computes", () =>
   });
   it("the middle root reads 'stability not evaluated'", () => {
     expect(SRC_T).toContain("stability not evaluated (middle of three roots)");
+    expect(SRC_T).toContain("slopes shown on the plot; stability not computed");
     expect(SRC_T).not.toContain('" — unstable"');
   });
 });

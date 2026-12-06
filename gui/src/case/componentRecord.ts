@@ -127,7 +127,7 @@ export interface ValueOrigin {
 }
 
 export interface RecordMark {
-  kind: "reviewStatus" | "tier" | "role" | "estimate" | "synthetic";
+  kind: "reviewStatus" | "primaryPending" | "tier" | "role" | "estimate" | "synthetic";
   text: string;
   tone: "warn" | "info";
 }
@@ -182,6 +182,13 @@ function modelOf(block: JsonDict | null, fallback = "declared"): string {
 }
 
 // ------------------------------------------------------------------ build --
+
+/** True when the record's own text says its primary reference is still to be
+ *  re-cited.  The markers are the curation dossier's (bin/curate/
+ *  interim_review_dossier.py TEXT_MARKERS, the free-text fallback). */
+export function hasPendingPrimaryNote(raw: string): boolean {
+  return /re-citation pending|re-check pending|primary not stated/i.test(raw);
+}
 
 /** Parse a component `.dat` into the inspector's model.  Returns null when the
  *  body does not parse or declares no name — the caller then refuses honestly
@@ -290,7 +297,18 @@ export function readComponentRecord(raw: string): ComponentRecord | null {
   const review = str(j.reviewStatus);
   if (review) {
     marks.push({ kind: "reviewStatus", text:
-      `reviewStatus ${review} — the engine announces this record [unreviewed]`, tone: "warn" });
+      `reviewStatus ${review} — the engine announces this record [unreviewed]`
+      + (review === "interim" ? "; primary reference pending" : ""), tone: "warn" });
+  }
+  // C615: a record whose header says its primary re-citation is still pending
+  //  carries no machine field for it (41 ethanol-like records, counted by
+  //  script, not here).  The card must say so as plainly as the header does,
+  //  so the claim "every value names its source" stays true: it names it, and
+  //  it says when the primary reference is still pending.
+  if (hasPendingPrimaryNote(raw) && !(review === "interim")) {
+    marks.push({ kind: "primaryPending", text:
+      "primary reference pending — values are individual literature values whose primary re-citation is not yet done (see the record header, \"view raw record\")",
+      tone: "warn" });
   }
   if (nonvolatile) {
     marks.push({ kind: "role", text:
