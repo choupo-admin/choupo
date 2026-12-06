@@ -54,7 +54,7 @@ import {
   oxygenDemand, perKg, poolFire, pointSourceFlux, readSeparation,
   regressionToFlux, thomasHeight, watsonHvap, type Products,
 } from "../src/ui/methods/poolFire.js";
-import { POOL_LIMITS, POOL_SOURCES, POOL_STEPS } from "../src/ui/methods/poolFireLesson.js";
+import { POOL_LIMITS, POOL_OPENING, POOL_SOURCES, POOL_STEPS } from "../src/ui/methods/poolFireLesson.js";
 import { PLANT_LAYOUT_STEPS } from "../src/ui/methods/plantLayoutLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -365,7 +365,7 @@ describe("pool fire: exposure time stands beside every result (C112 point 14)", 
     expect(epaDoseTime(2500) / epaDoseTime(5000)).toBeCloseTo(Math.pow(2, 4 / 3), 10);
     expect(epaDoseTime(2500) / epaDoseTime(5000)).toBeCloseTo(2.52, 2);   // "2.5 times as long"
     expect(prose(POOL_STEPS.find((s) => s.n === 11)!.body))
-      .toContain("halving the flux buys 2.5 times as long");
+      .toContain("halving the flux lengthens the time to the same dose 2.5 times");
     expect(epaDoseTime(0)).toBe(Infinity);
   });
   it("the receiver's exposure sentence follows the flux, so it moves with every knob", () => {
@@ -387,7 +387,7 @@ describe("pool fire: exposure time stands beside every result (C112 point 14)", 
     for (const q of [qa, qb]) expect(exposureSentence(q)).toContain("a person's harm is a dose");
   });
   it("the page never presents a threshold distance as a safe/harm boundary", () => {
-    expect(NOT_A_BOUNDARY).toContain("No distance or flux on this page is a universal safe or harm boundary");
+    expect(NOT_A_BOUNDARY).toContain("No distance or flux in this chapter is a universal safe or harm boundary");
     //  Rendered in the bench unconditionally (not inside a knob-dependent
     //  branch), beside the receiver's sentence; the table carries the
     //  exposure column; the plot carries its caption.
@@ -415,7 +415,8 @@ describe("pool fire: the layout case", () => {
 });
 
 describe("pool fire: the lesson text", () => {
-  const all = prose(POOL_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" "));
+  const all = prose(POOL_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" ")
+    + " " + POOL_LIMITS.map((l) => `${l.title} ${l.body}`).join(" "));
   it("quotes nothing: no quotation mark in a step, a limit or a source", () => {
     expect(all).not.toMatch(/["“”]/);
     for (const l of POOL_LIMITS) expect(l.body).not.toMatch(/["“”]/);
@@ -468,5 +469,40 @@ describe("pool fire: the lesson text", () => {
     const block = comp.slice(c0! - 1, c1).join("\n");
     expect(block).toContain('naturalPhase_ == "gas" && targetPhase == "liquid"');
     expect(block).toContain("Hf298_ - hvap298()");
+  });
+});
+
+describe("pool fire: the handbook form (C535)", () => {
+  const TOOL = tree("gui/src/ui/methods/PoolFireTool.tsx");
+  const LESSON = tree("gui/src/ui/methods/poolFireLesson.ts");
+  const strings = (src: string): string =>
+    // string literals and JSX text only: the comments are the developers'
+    src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  it("sets form handbook, with the opening paragraph and no lead or prediction", () => {
+    expect(TOOL).toContain('form: "handbook"');
+    expect(TOOL).toContain("question: POOL_OPENING");
+    expect(TOOL).not.toMatch(/\blead:/);
+    expect(TOOL).not.toMatch(/data-waits-for-prediction|kind: "predict"/);
+  });
+  it("addresses the reader nowhere: no you, your or coaching imperative in either file", () => {
+    for (const src of [strings(TOOL), strings(LESSON)]) {
+      expect(src).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+      expect(src).not.toMatch(/"(Try|Notice|Watch|Imagine|Raise|Choose|Predict)\b/);
+    }
+  });
+  it("the opening paragraph names the engine's lack of a fire model", () => {
+    expect(POOL_OPENING).toContain("The engine contains no fire-radiation model");
+  });
+  it("draws eight numbered examples, each beside its quantity", () => {
+    for (let n = 1; n <= 8; n++) expect(TOOL, `Example ${n}`).toContain(`<Example n={${n}}`);
+  });
+  it("the two other chapters' links keep their target titles", () => {
+    expect(POOL_STEPS.map((s) => s.title)).toContain("How fast the pool burns: the Burgess correlation, and one measurement");
+    expect(POOL_STEPS.map((s) => s.title)).toContain("What a layout case declares, beside what the fire says");
+  });
+  it("the text types no computed result: the examples compute them", () => {
+    const body = POOL_STEPS.map((s) => s.body).join(" ");
+    for (const typed of ["676.2", "638.2", "19.92", "16.5", "258 kW", "22.3", "1.55 m"])
+      expect(body, typed).not.toContain(typed);
   });
 });

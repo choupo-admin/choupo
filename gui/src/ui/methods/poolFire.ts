@@ -186,7 +186,7 @@ export function chOAtoms(formula: string): { C: number; H: number; O: number } {
     const n = m[2] ? Number(m[2]) : 1;
     if (el !== "C" && el !== "H" && el !== "O")
       throw new Error(`formula ${formula}: element ${el} is not C, H or O; `
-        + "this page burns only to CO2 and H2O");
+        + "this chapter burns only to CO2 and H2O");
     out[el] += n;
   }
   if (seen !== formula) throw new Error(`formula ${formula} could not be read`);
@@ -209,7 +209,7 @@ export function fuelFromRecord(body: string): FuelRecord {
   const st = j.standardThermochemistry as { [k: string]: JsonValue } | undefined;
   if (st && typeof st.referenceState === "string" && st.referenceState !== "idealGas")
     throw new Error(`component '${name}': its formation datum is on the `
-      + `${st.referenceState} rung, and this page reads the ideal-gas one`);
+      + `${st.referenceState} rung, and this chapter reads the ideal-gas one`);
   const cpl = j.liquidHeatCapacity as { [k: string]: JsonValue } | undefined;
   const coeffs = Array.isArray(cpl?.coefficients) ? cpl!.coefficients as JsonValue[] : [];
   if (cpl?.model !== "polynomial" || coeffs.length !== 1)
@@ -589,6 +589,6 @@ export function exposureSentence(q: number): string {
 }
 
 /** Shown under the receiver's sentence whatever the knobs say. */
-export const NOT_A_BOUNDARY = "No distance or flux on this page is a universal safe or harm boundary: "
+export const NOT_A_BOUNDARY = "No distance or flux in this chapter is a universal safe or harm boundary: "
   + "each threshold is a flux with the exposure its source states (or none), for a person or a building, "
   + "and real harm also depends on clothing, shelter, escape and on the fire's own variation.";
