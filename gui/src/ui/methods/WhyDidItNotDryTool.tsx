@@ -523,7 +523,7 @@ function ExampleHumid({ spec, onSpec, sweep }: {
   const below = known.filter((r) => r.reach === false);
   const problems = sweep.errs.filter((e): e is string => !!e);
   return (
-    <Example n={4} title="One tray in five airs of rising humidity" card="humid-day">
+    <Example n={4} title="One tray at five air humidities" card="humid-day">
       <OriginMark of={["engine", "page", "assumption"]}
         run={liveRun(shortName(W_TRAY), undefined, sweep.busy, `${spec}`)}
         set={["the specification"]}

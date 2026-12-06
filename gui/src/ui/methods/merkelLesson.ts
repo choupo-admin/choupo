@@ -399,7 +399,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
   },
   {
     n: 10,
-    title: "Design wet bulb and the hot day",
+    title: "Design wet-bulb temperature and off-design operation",
     body: "A tower is not sized for the highest wet bulb of the year.  The design wet bulb is read "
       + "from a climate record as a percentile: a value the weather of the site exceeds for a "
       + "small, stated fraction of the hours of a year.  The climatic design tables of the ASHRAE "

@@ -3911,7 +3911,7 @@ the requested case \code{dryer04\_two\_rooms}), $X$ against time with each tray'
 ratio of the second gas as the control.  One section per quantity, each relation stated as the engine evaluates it with its validity: the
 GAB isotherm with the constant parameters of the solid's record and the water activity limited to 0.99; free moisture and the falling rate
 $R = R_c f(\Phi)$ written in it; the constant rate $R_c = k_Y (Y_\mathrm{sat}(T_\mathrm{wb}) - Y)$ with the wet bulb found by adiabatic
-saturation at a Lewis number of 1; the limit set by the gas state.  Example~1 reads both numbers for the two trays; Example~2 (two rooms,
+saturation at a Lewis number of 1; the limit set by the gas state.  Example~1 reads both numbers for the two trays; Example~2 (two gas states,
 one target, a recorded run) is stated as unrecorded until its case exists.  Five optional problems come last.  Theory:
 Section~\ref{sec:drying-two-rooms}.
 \declaredanchor{sec:drying-two-rooms}
@@ -3926,13 +3926,13 @@ reader sets: feed and product moisture, the equilibrium moisture, the water acti
 wet-bulb temperature, the residence time, and the limit.  The limit is not an engine output: the page orders the numbers of the row
 against tolerances printed under the table, and the first section states the rules in the order they are applied.  Then one section per
 subject: moisture specifications and their basis, air-limited operation, time-limited operation, equilibrium-limited operation,
-remedies and what each one moves.  Each gives the relation with its units as the unit operation evaluates it.  Where the engine is not
+remedies by limit.  Each gives the relation with its units as the unit operation evaluates it.  Where the engine is not
 the textbook, both are given: the solid dryer reads the sorption isotherm at the water activity of the inlet air and the spray dryer at
 that of its exhaust; the heat bound and the capacity bound of the gas, one bound for pure adiabatic evaporation, separate because the
 engine's enthalpy balance also heats the solid; the evaporative dryer stops at a declared exhaust water activity (default 0.95), not at
 saturation.  Five worked examples stand where their quantity is defined: the feed and product of the four dryers on both bases; the
 sugar dryer over a range of air flows; the four dryers given twice the residence time (one more run of the spray dryer with its chamber
-height doubled); one tray in five airs of rising humidity; and four remedies applied to one co-current dryer, a stored engine run of
+height doubled); one tray at five air humidities; and four remedies applied to one co-current dryer, a stored engine run of
 \code{convDryer01\_sugar\_curve} (the script \code{c535\_diagnose\_decision.py}).  Six problems, optional, each with a hint and a second
 try, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 Theory: Section~\ref{sec:drying-three-ceilings}.
@@ -4413,7 +4413,7 @@ operating line, the driving force shaded between them, the inlet wet bulb marked
 dry-bulb temperature, moisture and dry-gas flow of the air, the Merkel number) and a line of the unit's results.  Then one section per
 quantity or method, titled by it: range and approach, wet-bulb temperature of the inlet air, enthalpy of humid air and the saturation
 curve, enthalpy driving force, operating line and liquid-to-gas ratio, Merkel's integral and the tower characteristic $KaV/L$, air
-outlet, evaporation and make-up, assumptions of the method as implemented, design wet bulb and the hot day.  Each section gives the
+outlet, evaporation and make-up, assumptions of the method as implemented, design wet-bulb temperature and off-design operation.  Each section gives the
 definition, the relation with its units as the \code{coolingTower} unit evaluates it, and its validity.  Where the engine's relation is
 not the textbook's, both are given and named: the wet bulb is the adiabatic-saturation temperature, with no Lewis factor computed, and the
 driving force at that temperature is small and positive, not zero; the liquid heat capacity is taken once, at the mean of the hot-water

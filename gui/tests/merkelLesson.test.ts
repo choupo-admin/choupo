@@ -91,7 +91,7 @@ const TITLES = [
   "Merkel's integral and the tower characteristic KaV/L",
   "Air outlet, evaporation and make-up",
   "Assumptions of Merkel's method as implemented",
-  "Design wet bulb and the hot day",
+  "Design wet-bulb temperature and off-design operation",
 ];
 
 describe("the chapter is a handbook chapter: sections named by their quantity", () => {
@@ -553,7 +553,7 @@ describe("the old chapter keys point at the new sections", () => {
     "Range is the process's number; the tower answers with the cold end": "Range and approach",
     "The Merkel number: how much packing this duty demands": "Merkel's integral and the tower characteristic KaV/L",
     "What Merkel assumes, and where it costs you": "Assumptions of Merkel's method as implemented",
-    "The hot day: the tower was sized for a wet bulb that is sometimes exceeded": "Design wet bulb and the hot day",
+    "The hot day: the tower was sized for a wet bulb that is sometimes exceeded": "Design wet-bulb temperature and off-design operation",
   };
   it("each target is a heading of the page", () => {
     const headings = new Set([...TITLES, "Problems"]);

@@ -174,9 +174,10 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "which-towel-dries-first": {
     // 2026-12-06 (C535 rollout): the two-towels page became the chapter on equilibrium
+    "example-2-two-rooms-and-one-target-moisture-content": "example-2-two-gas-states-and-one-target-moisture-content",
     // moisture content, the two trays its worked example.
     "a-floor-that-time-cannot-pass": "equilibrium-moisture-content-and-the-sorption-isotherm",
-    "decide": "example-2-two-rooms-and-one-target-moisture-content",
+    "decide": "example-2-two-gas-states-and-one-target-moisture-content",
     "dry-them": "moisture-content-against-time-in-two-gas-states",
     "make-the-room-wetter": "equilibrium-moisture-content-and-the-sorption-isotherm",
     "predict-first": "moisture-content-against-time-in-two-gas-states",
@@ -188,6 +189,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "why-did-it-not-dry": {
     // 2026-12-06 (C535 rollout): the three ceilings, the runs and the decision became
+    "remedies-and-what-each-one-moves": "remedies-by-limit",
+    "example-4-one-tray-in-five-airs-of-rising-humidity": "example-4-one-tray-at-five-air-humidities",
     // sections named by the limit and numbered examples.
     "check-the-bases": "problems",
     "check-the-floor": "problems",
@@ -203,7 +206,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-question-ten-percent-of-what": "moisture-specifications-and-their-basis",
     "three-limits": "air-limited-operation",
     "try-it-ten-percent-of-what": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
-    "try-it-the-humid-day": "example-4-one-tray-in-five-airs-of-rising-humidity",
+    "try-it-the-humid-day": "example-4-one-tray-at-five-air-humidities",
     "try-it-three-ceilings-four-runs": "four-dryers-and-their-limits",
     "try-the-two-bases": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
     "which-limit-stopped-each-dryer": "four-dryers-and-their-limits",
@@ -228,11 +231,12 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   merkel: {
     // 2026-12-06 (C535 rollout, Heat): the cooling-tower page became a handbook chapter, its sections named by the quantity.
+    "design-wet-bulb-and-the-hot-day": "design-wet-bulb-temperature-and-off-design-operation",
     "check-yourself": "problems",
     "range-is-the-process-s-number-the-tower-answers-with-the-cold-end": "range-and-approach",
     "the-floor-is-the-wet-bulb-and-the-approach-is-what-you-pay-for": "wet-bulb-temperature-of-the-inlet-air",
     "the-heat-leaves-as-vapour-so-the-driving-force-is-not-a-δt": "enthalpy-driving-force",
-    "the-hot-day-the-tower-was-sized-for-a-wet-bulb-that-is-sometimes-exceeded": "design-wet-bulb-and-the-hot-day",
+    "the-hot-day-the-tower-was-sized-for-a-wet-bulb-that-is-sometimes-exceeded": "design-wet-bulb-temperature-and-off-design-operation",
     "the-merkel-number-how-much-packing-this-duty-demands": "merkel-s-integral-and-the-tower-characteristic-kav-l",
     "the-question": "the-merkel-diagram",
     "try-it-with-the-engine": "the-merkel-diagram",

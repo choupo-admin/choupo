@@ -273,7 +273,7 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
   it("stands the two examples in the section on the limit, headed Example", () => {
     const ex = heads.filter((h) => h.level === 5 && h.title.startsWith("Example")).map((h) => h.title);
     expect(ex).toEqual(["Example 1. Two trays of wet sucrose in two gases",
-      "Example 2. Two rooms and one target moisture content"]);
+      "Example 2. Two gas states and one target moisture content"]);
     for (const n of [1, 2]) {
       expect(at(`data-example="${n}"`)).toBeGreaterThan(at('data-handbook-section="limit"'));
       expect(at(`data-example="${n}"`)).toBeLessThan(at('data-handbook-section="witness"'));

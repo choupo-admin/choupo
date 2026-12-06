@@ -221,7 +221,7 @@ function ExampleTwoTrays({ facts, busy, yHumid, at, onAt }: {
 function ExampleTwoRooms({ rec }: { rec: RecordedDecision | null }): JSX.Element {
   const ex = rec ? buildRoomsExample(rec) : null;
   return (
-    <Example n={2} title="Two rooms and one target moisture content">
+    <Example n={2} title="Two gas states and one target moisture content">
       {rec && ex ? (
         <>
           <Text size="sm">
