@@ -27,395 +27,389 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  THE SAME SULFUR, ONE UNIT EARLIER -- the second process page, and the pair
-  it makes with `claus-gibbs` is the point of both.
+  SOUR-WATER STRIPPING: SPECIATION AND THE REACTIVE COLUMN -- a handbook
+  chapter with a live engine (C535, docs/design/c535-handbook-chapter.md).
 
-  A Claus furnace is a Gibbs minimisation over ideal gases: no solvent, no
-  charge, no pH, and a temperature that comes out of an energy balance.  The
-  stripper that produced its feed is the opposite in every one of those:
-  aqueous, charged, pH-decided, and isothermal per tray by construction.  The
-  same three atoms travel through both.  A student who meets only one of them
-  learns that "the model" is whichever one they met.
+  The chapter runs tutorials/steady/distillation/stripper02_sour_water_h2s
+  (bundled identifier steady/distillation/stripper02_sour_water_h2s) in the
+  browser, with one control written into the case's own dictionary by
+  methodRun's textual override: the reflux ratio (the `refluxRatio` of the
+  tower in system/flowsheetDict).
 
-  THE PAGES DO NOT CLAIM THE STREAMS JOIN, and the box at the end says so:
-  claus01's feed is a rich-amine acid gas, stripper02's overhead is a
-  sour-water vapour, and pretending they are the same stream to make a neat
-  story would be the kind of true-sounding statement this repository refuses.
-  What connects them is the SULFUR and the two model families it needs.
+    * the main run is the case at the reflux ratio set: its per-stage profile
+      (temperature, pH, molalities, mole fractions) feeds the figure and
+      Examples 1 to 4;
+    * the reflux sweep (eight runs, 0.3 to 1.0) is Example 5;
+    * the stored result of the case at its own controls (reflux ratio 0.5) is
+      the recorded paragraph of Example 4.  Its values are quoted by
+      bin/curate/check_process_prose.py and check_lesson_typed_numbers.py and
+      are kept as the golden prints them.
 
-  It walks tutorials/steady/distillation/stripper02_sour_water_h2s, whose
-  chemistry is anchored one layer down by edwards02/03 against Edwards et al.
-  (1978) Tables 7 and 8 -- reproducing the paper's own PREDICTIONS from its
-  own equations, with its measurements quoted there as context only.  That
-  is a verification of a transcription, not a validation against measured
-  data, and the page says so out loud.
-
-  ZERO PHYSICS IN TYPESCRIPT: nothing is computed here.
+  The page computes no thermodynamic property: an apparent dissociation
+  exponent, a charge balance, a share and an effective distribution ratio are
+  its arithmetic, in sourWaterBench.ts, marked as the page's.  The text is in
+  sourWaterLesson.ts.
 \*---------------------------------------------------------------------------*/
 
-import { Alert, Box, Code, Stack, Table, Text, Title } from "@mantine/core";
-import { OriginMark } from "./origin.js";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
+import { useMemo, useState } from "react";
+import { Alert, Badge, Box, Group, Loader, Slider, Stack, Table, Text, Title } from "@mantine/core";
+
+import { useMethodRun, useMethodRunSweep } from "../../case/methodRun.js";
+import { XYPlot } from "./AdsorptionIsothermsTool.js";
+import { KnobField } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark, type EngineRun } from "./origin.js";
+import {
+  SOURWATER_LIMITS, SOURWATER_OPENING, SOURWATER_QUIZ, SOURWATER_STEPS,
+} from "./sourWaterLesson.js";
+import {
+  chargeBalance, dictNumber, effectiveK, gammaH, molecularShare, pK1Apparent, pK1Record, profileOf,
+  refluxOverride, SOURWATER_WITNESS, type Profile,
+} from "./sourWaterBench.js";
 
 const INK = "var(--mantine-color-dimmed)";
-const GRID = "var(--mantine-color-default-border)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+const C_PH = "var(--mantine-color-blue-6)";
 
-export const SOURWATER_STEPS = [
-  {
-    n: 1,
-    title: "One molecule, three names",
-    body: "Dissolve hydrogen sulfide in water and you no longer have one "
-      + "substance.  You have H₂S(aq), you have HS⁻, and you have H⁺ — and "
-      + "which of them you mostly have is decided by nothing in the H₂S "
-      + "record.  It is decided by the pH, which is itself decided by "
-      + "everything else in the water.",
-    eq: "H₂S(aq)  ⇌  H⁺ + HS⁻            K₁(T)\n"
-      + "HS⁻      ⇌  H⁺ + S²⁻            K₂(T)",
-    after: "This is why the stream table's “H2S” column is not a lie but is "
-      + "not the whole truth either.  Choupo carries both bases on every "
-      + "stream its package can resolve: the apparent components, which are "
-      + "the state and close the flowsheet's mass balance, and a "
-      + "“speciation {}” block that decomposes the liquid into the species "
-      + "the equilibrium is actually solved in.  Neither is derived from the "
-      + "other by convention — the bridge is declared on the component, and "
-      + "the reader verifies m = A n against the same bridges, where m is "
-      + "the master-species totals on the same molar basis as n.",
-    where: [
-      { sym: "K₁, K₂", means: "dissociation constants of the sulfide family at T", unit: "—" },
-      { sym: "m", means: "the master-species totals the apparent amounts map onto — an amount on the same basis as n, not a molality despite the letter (in steps 2 and 4, m with a species subscript is a molality)", unit: "mol" },
-      { sym: "A", means: "the declared stoichiometric bridge, component → master species", unit: "—" },
-      { sym: "n", means: "the apparent component amounts (the flowsheet's state)", unit: "mol" },
-    ],
-    assumes: "That the case declares which networks exist.  A component with "
-      + "no declared bridge is refused rather than guessed at by name — a "
-      + "species called “S” is not automatically sulfide.",
-    cites: "SpeciationSolver.cpp:685-696",
-  },
-  {
-    n: 2,
-    title: "The equilibrium is a Newton, and it lives inside every stage",
-    body: "Each mass-action law is one equation; each element or master "
-      + "species is one mole balance; and when the pH is solved rather than "
-      + "given, electroneutrality is one more row.  Together they are a "
-      + "small nonlinear system solved by Newton at every point where a "
-      + "composition is needed.",
-    eq: "γ_species m_species = K(T) · Π_j (γ_j m_j)^ν_j   (mass action)\n"
-      + "Σ_species ν_ji m_species = n_j                (master balance)\n"
-      + "Σ_species z_species m_species = 0             (electroneutrality)",
-    after: "The temperature enters through K, by van't Hoff on the record's "
-      + "own enthalpy of reaction — not by a fitted correlation and not by a "
-      + "constant.  Where a record carries the PHREEQC analytic form instead, "
-      + "that is used and announced.  Nothing here is a Claus-specific "
-      + "model: it is the same solver every electrolyte case in the tree "
-      + "runs.",
-    where: [
-      { sym: "K(T)", means: "equilibrium constant of one curated reaction at T", unit: "—" },
-      { sym: "γ_j", means: "activity coefficient of species j (Davies, Pitzer or Edwards)", unit: "—" },
-      { sym: "ν_ji", means: "stoichiometric coefficient of master j in species i", unit: "—" },
-      { sym: "z", means: "charge of a species", unit: "—" },
-      { sym: "m_j, m_species", means: "molality of master j, of a formed species", unit: "mol/kg" },
-      { sym: "n_j", means: "total of master species j from the apparent basis, per kilogram of water — a molality, so that the balance adds like to like", unit: "mol/kg" },
-    ],
-    assumes: "That the curated records for these families exist and are "
-      + "reachable from this feed.  A record the feed cannot reach is "
-      + "reported as not activated, with the master species that was "
-      + "missing — the closure shows its work rather than assembling itself "
-      + "silently.",
-    cites: "SpeciationSolver.cpp:708-713, SpeciationSolver.cpp:1697-1704",
-  },
-  {
-    n: 3,
-    title: "A tray is a flash, and a reactive tray is a reactive flash",
-    body: "Now put that inside a column.  The MESH equations need one thing "
-      + "from thermodynamics per stage — a K-value — and the engine asks for "
-      + "it through a single entry point.  For a molecular package that call "
-      + "forwards straight to the ordinary K; for a reactive one it solves "
-      + "the stage's own equilibrium at the stage's own T, P and overall "
-      + "composition and returns an effective apparent K.",
-    eq: "K_stage = ThermoPackage::stageK(T, P, z_stage, x, y)",
-    after: "The consequence is worth stating plainly: the Jacobian never "
-      + "sees an ion.  The apparent components stay the column's state, the "
-      + "ions stay internal to each stage exactly as they do in a flash, and "
-      + "the column's dimension does not depend on how much chemistry the "
-      + "case declared.  What it costs is one reactive flash per stage per "
-      + "residual evaluation, which is why this case selects "
-      + "“model simultaneous;” rather than a bubble-point sweep.",
-    where: [
-      { sym: "K_i", means: "vapour-liquid distribution ratio y_i / x_i for apparent component i", unit: "—" },
-      { sym: "z_stage", means: "overall composition on the stage", unit: "—" },
-      { sym: "x, y", means: "liquid and vapour compositions on the stage", unit: "—" },
-    ],
-    assumes: "That equilibrium holds on each stage.  This is a rigorous MESH "
-      + "column, not a shortcut — but it is still an equilibrium column, and "
-      + "no tray efficiency is applied anywhere.",
-    cites: "ThermoPackage.cpp:968-972",
-  },
-  {
-    n: 4,
-    title: "Now predict the pH profile — and be wrong",
-    body: "Feed sour water carrying ammonia, carbon dioxide and hydrogen "
-      + "sulfide to eight reactive trays and strip it.  CO₂ is the more "
-      + "volatile acid gas, so it leaves first.  Removing an acid should "
-      + "raise the pH going down the column.",
-    after: "It falls: 8.4947876 at the top to 7.6355899 at the reboiler.  "
-      + "The reason is that CO₂ is not the only thing leaving.  Ammonia "
-      + "leaves too, and it is the base; meanwhile the sulfide does not "
-      + "follow the carbonate out — m_HCO3 collapses from 0.14858030 to "
-      + "7.6463758e-06 while m_HS goes the other way, 0.27828666 to "
-      + "0.28899549.  The departing ammonia and the accumulating sulfide "
-      + "acidify faster than the departing carbonate alkalinises.  (The "
-      + "molalities are read from stage 2, the feed stage, down to the "
-      + "reboiler: the top stage carries no sulfide at all.)",
-    where: [
-      { sym: "m_HCO3", means: "molality of bicarbonate on the tray", unit: "mol/kg" },
-      { sym: "m_HS", means: "molality of bisulfide on the tray", unit: "mol/kg" },
-      { sym: "pH", means: "−log₁₀ of the hydrogen-ion activity, solved not declared", unit: "—" },
-    ],
-    assumes: "Three networks at once — ammonia, carbonate, sulfide — each "
-      + "from its own curated record.  Drop any one and the answer changes, "
-      + "which is the argument for not modelling sour water as a two-family "
-      + "system.",
-    cites: "tutorials/steady/distillation/stripper02_sour_water_h2s/expected",
-  },
-  {
-    n: 5,
-    title: "Where the numbers come from",
-    body: "Almost nothing on this shelf is checked against a published "
-      + "reference, and this page is one of the exceptions — but the "
-      + "reference is a published model's own predictions, not a "
-      + "measurement, so it is worth being precise about what is anchored "
-      + "and what is not.",
-    after: "The chemistry under this column is pinned one layer down by two "
-      + "witness cases that reproduce Edwards, Maurer, Newman & Prausnitz, "
-      + "AIChE J. 24(6):966-976 (1978) — its Table 7 for the NH₃-CO₂-water "
-      + "system and Table 8 for NH₃-H₂S-water — with the paper's own "
-      + "truncated Pitzer expansion and its own parameters, compared with "
-      + "the paper's predicted values (its measurements are quoted as context "
-      + "only), with bands sized to the residual measured between the two "
-      + "rather than chosen to pass.  That verifies a transcription of a "
-      + "published model; it does not validate the model against measured "
-      + "data.  The column "
-      + "itself is not validated against anything: its stage count, feed "
-      + "position and reflux are a teaching configuration, and its recorded "
-      + "result shows only that the answer has not moved, never that it is right.",
-    where: [],
-    assumes: "That an anchored property model under an unanchored unit gives "
-      + "an unanchored answer.  It does.  The anchor buys confidence that the "
-      + "chemistry is the paper's — and none at all in the column.",
-    cites: "tutorials/props/electrolyte/edwards02_table7_vle",
-  },
-] as const;
+/** Reflux ratio of the control: 0.3 to 1.0 in steps of 0.1; the case's own value is 0.5. */
+const R_MIN = 0.3, R_STEP = 0.1, R_STEPS = 7, R_DEFAULT = 2;
+const rOf = (i: number): number => dictNumber(R_MIN + R_STEP * i);
 
-/** One row per quantity, one column per profile STAGE, every cell a row the
- *  golden pins (profile row index = stage - 1).  The old table had one "top"
- *  column holding stage 1's pH beside stage 2's bicarbonate and bisulfide --
- *  stage 1 carries no sulfide at all -- so the two stages are now apart, and
- *  a cell the golden does not pin is "—" rather than borrowed from a
- *  neighbour (C22 slice 2). */
+const fx = (v: number | null | undefined, d: number): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
+const fe = (v: number | null | undefined): string =>
+  (v === null || v === undefined || !Number.isFinite(v) ? "…" : v === 0 ? "0" : Math.abs(v) < 1e-3 ? v.toExponential(3) : v.toPrecision(5));
+
+/** The stored result of the case at its own controls, one cell per profile stage the golden pins
+ *  (profile row index = stage - 1); a cell the golden does not pin is "n/p" (not pinned). */
 export const SOURWATER_TABLE = [
   { q: "pH", s1: "8.4947876", s2: "8.2130876", s8: "7.6355899" },
-  { q: "m_HCO3  [mol/kg]", s1: "—", s2: "0.14858030", s8: "7.6463758e-06" },
+  { q: "m_HCO3  [mol/kg]", s1: "n/p", s2: "0.14858030", s8: "7.6463758e-06" },
   { q: "m_HS  [mol/kg]", s1: "0", s2: "0.27828666", s8: "0.28899549" },
-  { q: "m_H2Saq  [mol/kg]", s1: "0", s2: "—", s8: "0.007862483" },
-  //  T: the golden pins the distillate and bottoms STREAMS, which leave at
-  //  the stage-1 and stage-8 temperatures (356.19447 / 371.45114 K in the
-  //  profile, equal to the profile's printed precision).
-  { q: "T  [K]", s1: "356.194469110", s2: "—", s8: "371.451137452" },
+  { q: "m_H2Saq  [mol/kg]", s1: "0", s2: "n/p", s8: "0.007862483" },
+  //  T: the golden pins the distillate and bottoms streams, which leave at the stage-1 and stage-8
+  //  temperatures (356.19447 K and 371.45114 K in the profile, equal to its printed precision).
+  { q: "T  [K]", s1: "356.194469110", s2: "n/p", s8: "371.451137452" },
 ] as const;
 
-export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "which-species", steps: [1],
-    q: "Hydrogen sulfide is dissolved in water.  What decides whether it is "
-      + "mostly H2S(aq), HS- or S2-?",
-    options: [
-      "The H2S record alone, which fixes one split for every water",
-      "The temperature alone, through a single dissociation constant",
-      "The pH, which is itself set by everything else dissolved in the water",
-      "The column's reflux ratio",
-    ],
-    correct: 2,
-    feedback: "Step 1: the split between H2S(aq), HS- and S2- is decided by "
-      + "the pH, and the pH is decided by the other acids and bases present.  "
-      + "Nothing in the H2S record alone can say which species dominates.",
-  },
-  {
-    id: "ions-in-jacobian", steps: [2, 3],
-    q: "In the reactive MESH column, how do the ions enter the Jacobian?",
-    options: [
-      "Every ion is an extra column state, so the dimension grows with the chemistry",
-      "They do not: each stage solves its own equilibrium and returns an "
-        + "effective K for the apparent components",
-      "Each ion is given a fixed K of 1 so it stays in the liquid",
-      "Ions are removed before the column and added back to the bottoms",
-    ],
-    correct: 1,
-    feedback: "Steps 2 and 3: the equilibrium Newton lives inside each stage "
-      + "and hands the column one effective K per apparent component, so the "
-      + "Jacobian never sees an ion.  The price is one reactive flash per "
-      + "stage per residual evaluation.",
-  },
-  {
-    id: "ph-trend", steps: [4],
-    q: "CO2 is the more volatile acid gas and leaves the stripper first.  "
-      + "What does the recorded run show for the pH going down the column?",
-    options: [
-      "It rises, because an acid is being removed",
-      "It stays constant, because the feed alkalinity is fixed",
-      "It rises to the top and falls at the reboiler",
-      "It falls, because ammonia leaves too and the sulfide stays behind",
-    ],
-    correct: 3,
-    feedback: "Step 4: the intuition that removing an acid raises the pH is "
-      + "wrong here.  Ammonia, the base, leaves as well and the bisulfide "
-      + "accumulates, so the pH falls from 8.49 at the top to 7.64 at the reboiler.",
-  },
-  {
-    id: "what-anchored", steps: [5],
-    q: "The chemistry under this column reproduces published predictions.  "
-      + "What does that establish about the column result?",
-    options: [
-      "That the column's duties and purities are validated against measurements",
-      "That the chemistry is the paper's, and nothing about the column, "
-        + "whose stage count and reflux are a teaching configuration",
-      "That the model has been validated against measured data for this feed",
-      "That the stripper converges for any feed",
-    ],
-    correct: 1,
-    feedback: "Step 5: the witness cases verify a transcription of a "
-      + "published model against that model's own predictions, not against "
-      + "measurements.  An anchored property model under an unanchored unit "
-      + "still gives an unanchored answer.",
-  },
-];
-
-export function SourWaterTool(): JSX.Element {
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
-    //  `minHeight: 0` is the load-bearing half: a flex child refuses to
-    //  shrink below its content without it, so the inner scroll never
-    //  engages.  Reported by the owner on the COSMO-SAC page, 2026-08-31.
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap={14}>
-      <Box>
-        <Title order={3}>The same sulfur, one unit earlier</Title>
-        <Text size="sm" mt={4}>
-          A sour-water stripper, and the model family a Claus furnace never
-          needs.  Read it beside{" "}
-          <em>The allotrope nobody declared</em>: that page minimises a Gibbs
-          energy over ideal gases with no solvent and no charge; this one
-          solves an aqueous equilibrium where the same sulfur exists under
-          three names and the <strong>pH decides which</strong>.  Numbers are
-          the recorded run of{" "}
-          <Code style={{ fontSize: 11 }}>tutorials/steady/distillation/stripper02_sour_water_h2s</Code>.
-        </Text>
-      </Box>
-
-      {SOURWATER_STEPS.map((s) => (
-        <Box key={s.n}>
-          <Title order={5}>{s.n} · {s.title}</Title>
-          <Text size="sm" mt={4}>{s.body}</Text>
-          {"eq" in s && s.eq && (
-            <Box my={8} px="sm" py={8} style={{ borderLeft: `3px solid ${GRID}` }}>
-              <Text size="sm" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
-                {s.eq}
-              </Text>
-            </Box>
-          )}
-          {"after" in s && s.after && <Text size="sm">{s.after}</Text>}
-          {s.where.length > 0 && (
-            <Box mt={6} pl="sm">
-              {s.where.map((w) => (
-                <Text key={w.sym} size="xs" c={INK}>
-                  <Code style={{ fontSize: 11 }}>{w.sym}</Code> — {w.means}
-                  {w.unit !== "—" ? ` [${w.unit}]` : ""}
-                </Text>
-              ))}
-            </Box>
-          )}
-          <Text size="xs" c={INK} mt={6}>
-            <strong>Assumed here:</strong> {s.assumes}
-          </Text>
-          <Text size="xs" c={INK}>
-            <strong>In the engine:</strong>{" "}
-            <Code style={{ fontSize: 11 }}>{s.cites}</Code>
-          </Text>
-        </Box>
-      ))}
-
-      <Box>
-        <Title order={5}>Down the column</Title>
-        <OriginMark of="engine" note="the recorded run of stripper02_sour_water_h2s, not re-run on this page" />
-        <Text size="sm" mt={4} mb={8}>
-          Stages 1 (top), 2 (feed) and 8 (reboiler), off the run's own
-          profile.  The top stage carries no sulfide at all, so the
-          bisulfide and bicarbonate are followed from stage 2; a dash is a
-          value the recorded run does not pin.
-        </Text>
-        <Table withTableBorder withColumnBorders striped>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>quantity</Table.Th>
-              <Table.Th>stage 1 (top)</Table.Th>
-              <Table.Th>stage 2 (feed)</Table.Th>
-              <Table.Th>stage 8 (reboiler)</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {SOURWATER_TABLE.map((r) => (
-              <Table.Tr key={r.q}>
-                <Table.Td><Code style={{ fontSize: 11 }}>{r.q}</Code></Table.Td>
-                <Table.Td>{r.s1}</Table.Td>
-                <Table.Td>{r.s2}</Table.Td>
-                <Table.Td>{r.s8}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </Box>
-
-      <Alert variant="light" color="blue"
-        title="Two pages, one element — and not one stream">
-        <Text size="sm">
-          It is tempting to say the overhead of this column is the feed to the
-          Claus furnace on the other page.  It is not, and the difference is
-          worth more than the tidy story would be.  A Claus plant is normally
-          fed a <strong>rich-amine acid gas</strong> — concentrated H₂S with
-          some CO₂ — while a sour-water stripper produces a wet vapour carrying
-          ammonia as well, which is why real plants route it through a separate
-          burner section.  The two cases are configured independently and
-          neither number feeds the other.
-        </Text>
-        <Text size="sm" mt={6}>
-          What genuinely connects them is the sulfur and{" "}
-          <strong>the two model families it needs</strong>.  In water it is a
-          charged equilibrium near 100 °C where a curated log K and an activity
-          coefficient decide everything.  In the furnace it is an uncharged
-          minimisation at 1500 K where a formation enthalpy decides everything
-          and the word pH does not occur.  Same element, same plant, and no
-          single model that covers both.
-        </Text>
-      </Alert>
-
-      <Box>
-        <Title order={5}>What to try</Title>
-        <Text size="sm" mt={4}>
-          Open{" "}
-          <Code style={{ fontSize: 11 }}>reports/unitOperations/tower/profile.csv</Code>{" "}
-          after a run: it carries all three families' molalities per tray, so
-          the pH story above can be checked line by line rather than believed.
-          Then look at <Code>stripper01_sour_water</Code>, the same column with
-          the sulfide family removed — its pH rises.  The difference between
-          the two cases is one chemistry record, and it reverses the
-          direction of the answer — its pH climbs 8.46 → 8.80 from tray 2
-          down.  Its header explains why the claim starts at tray 2 and not
-          at the condenser: the top tray sits about 7 K colder, so comparing
-          a pH across that jump compares two different water dissociations.
-          Worth reading before you compare any two pH's in this tree.
-        </Text>
-      </Box>
-
-      <LessonQuiz title="Check your understanding" questions={SOURWATER_QUIZ} lesson={SOURWATER_STEPS} />
-    </Stack>
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
+
+const WAIT = (
+  <Text size="sm" c="dimmed">The example is evaluated once the engine's runs are in hand.</Text>
+);
+
+const cell = (p: Profile, name: string, j: number): number | null => {
+  const v = p[name]?.[j];
+  return v !== undefined && Number.isFinite(v) ? v : null;
+};
+
+export function SourWaterTool(): JSX.Element {
+  const [rStep, setRStep] = useState(R_DEFAULT);
+  const R = rOf(rStep);
+
+  const main = useMethodRun(SOURWATER_WITNESS, [refluxOverride(R)], `${R}`, "choupoSolve");
+  const sets = useMemo(
+    () => Array.from({ length: R_STEPS + 1 }, (_, i) => [refluxOverride(rOf(i))]), []);
+  const sweep = useMethodRunSweep(SOURWATER_WITNESS, sets, "reflux", "choupoSolve");
+
+  const live: EngineRun = { mode: "live", case: SOURWATER_WITNESS, busy: main.busy, runKey: `${R}` };
+  const liveS: EngineRun = { mode: "live", case: SOURWATER_WITNESS, busy: sweep.busy, runKey: "reflux" };
+
+  const prof = profileOf(main.result?.profiles, "tower");
+  const N = prof ? prof.pH!.length : 0;
+  const sweepProf = sweep.results.map((r) => profileOf(r?.profiles, "tower"));
+  const sweepReady = sweepProf.length === R_STEPS + 1 && sweepProf.every((p) => p !== null);
+
+  const errs = [main.err, ...sweep.errs].filter((e): e is string => !!e);
+  const alerts = errs.length > 0 ? (
+    <Alert color="red" variant="light" title="The engine stopped a run">
+      <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{errs[0]}</Text>
+    </Alert>
+  ) : null;
+
+  // ---- the figure and its control: first on the page --------------------------
+  const series = useMemo(() => {
+    if (!prof) return [];
+    const pts = prof.pH!.map((v, j) => [j + 1, v] as const);
+    return [{ name: "pH", color: C_PH, line: pts, points: pts }];
+  }, [prof]);
+
+  const figureBench = (
+    <Stack gap="xs" data-card="sour-water-figure">
+      <Text size="xs" c={INK}>
+        pH of the liquid on each stage of the eight-stage reactive column, stage 1 at the top and stage 8 the
+        reboiler, at a reflux ratio of {R.toFixed(1)} (the case's own value is 0.5).
+      </Text>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={10}>
+          <OriginMark of="assumption" set={["reflux ratio"]} />
+          <KnobField label={`reflux ratio = ${R.toFixed(1)}`}>
+            <Slider min={0} max={R_STEPS} step={1} value={rStep} onChange={setRStep} label={null} />
+          </KnobField>
+          {(main.busy || sweep.busy) && (
+            <Group gap={6} wrap="nowrap">
+              <Loader size="xs" />
+              <Text size="xs" c={INK}>the engine is running the case…</Text>
+            </Group>
+          )}
+          <Stack gap={4}>
+            <Badge variant="light" tt="none">reboiler T = {fx(prof ? cell(prof, "T", N - 1) : null, 2)} K</Badge>
+            <Badge variant="light" tt="none">pH: top {fx(prof ? cell(prof, "pH", 0) : null, 3)}, reboiler {fx(prof ? cell(prof, "pH", N - 1) : null, 3)}</Badge>
+          </Stack>
+        </Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={live} note="the case run in this browser at the reflux ratio set; the pH column of the tower's profile" />
+          {prof ? (
+            <XYPlot series={series} tight
+              xLabel="stage (1 = top, 8 = reboiler)"
+              yLabel="pH of the stage liquid"
+              ariaLabel="pH of the liquid on each stage of the sour-water stripper, computed by the engine from the speciation of every stage" />
+          ) : (
+            <Text size="sm" c={INK}>{main.busy ? "the engine is running the case…" : "the engine's run has yet to arrive"}</Text>
+          )}
+        </Box>
+      </Box>
+    </Stack>
+  );
+
+  // ---- Example 1: apparent dissociation exponent of H2S(aq) ---------------------
+  const exampleK1 = (
+    <Example n={1} title="Apparent dissociation exponent of hydrogen sulfide on each stage">
+      <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the columns T, pH, m_H2Saq and m_HS of the tower's profile" />
+      <OriginMark of="page" arithmetic="pK = pH − log10(m_HS/m_H2S), with the molalities of the profile; record exponent = log10 K_f(T0) + ΔH/(R ln 10)(1/T0 − 1/T) with log10 K_f(T0) = 6.994 and ΔH = −22175 J/mol of the record H2Saq-formation, T0 = 298.15 K, T the stage temperature" />
+      {prof ? (
+        <Table.ScrollContainer minWidth={560}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-k1="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>stage</Table.Th><Table.Th>T, K</Table.Th><Table.Th>pH</Table.Th>
+              <Table.Th>m(H2S aq), mol/kg</Table.Th><Table.Th>m(HS-), mol/kg</Table.Th>
+              <Table.Th>share as molecule</Table.Th><Table.Th>pK apparent</Table.Th><Table.Th>pK of the record</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {Array.from({ length: N }, (_, j) => {
+                const T = cell(prof, "T", j), pH = cell(prof, "pH", j), mm = cell(prof, "m_H2Saq", j) ?? 0, mi = cell(prof, "m_HS", j) ?? 0;
+                const sh = molecularShare(mi, mm), pk = pH !== null ? pK1Apparent(pH, mi, mm) : null;
+                return (
+                  <Table.Tr key={j}>
+                    <Table.Td>{j + 1}</Table.Td><Table.Td>{fx(T, 2)}</Table.Td><Table.Td>{fx(pH, 4)}</Table.Td>
+                    <Table.Td>{fe(mm)}</Table.Td><Table.Td>{fe(mi)}</Table.Td>
+                    <Table.Td>{sh === null ? "no sulfide" : sh.toFixed(4)}</Table.Td>
+                    <Table.Td>{pk === null ? "undefined" : pk.toFixed(3)}</Table.Td>
+                    <Table.Td>{T !== null ? pK1Record(T).toFixed(3) : "…"}</Table.Td>
+                  </Table.Tr>
+                );
+              })}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The two exponents differ by the logarithm of the ratio of activity coefficients, which the printed
+        molalities do not contain.  A stage whose sulfide molalities are both zero has no exponent.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: charge balance --------------------------------------------------
+  const exampleCharge = (
+    <Example n={2} title="Charge balance and hydrogen-ion activity coefficient of each stage">
+      <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the species molalities m_NH4, m_H, m_HCO3, m_CO3, m_HS and m_OH and the pH of the tower's profile" />
+      <OriginMark of="page" arithmetic="cations = m_NH4 + m_H; anions = m_HCO3 + 2 m_CO3 + m_HS + m_OH; relative difference = (cations − anions)/(cations + anions); γ_H = 10^(−pH)/m_H" />
+      {prof ? (
+        <Table.ScrollContainer minWidth={480}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-charge="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>stage</Table.Th><Table.Th>cations, mol(+)/kg</Table.Th><Table.Th>anions, mol(-)/kg</Table.Th>
+              <Table.Th>relative difference</Table.Th><Table.Th>ionic strength, mol/kg</Table.Th><Table.Th>γ(H+)</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {Array.from({ length: N }, (_, j) => {
+                const b = chargeBalance(prof, j);
+                const g = gammaH(cell(prof, "pH", j) ?? NaN, cell(prof, "m_H", j) ?? 0);
+                return (
+                  <Table.Tr key={j}>
+                    <Table.Td>{j + 1}</Table.Td><Table.Td>{fx(b.pos, 6)}</Table.Td><Table.Td>{fx(b.neg, 6)}</Table.Td>
+                    <Table.Td>{b.rel.toExponential(1)}</Table.Td><Table.Td>{fx(cell(prof, "ionicStrength", j), 4)}</Table.Td>
+                    <Table.Td>{fx(g, 3)}</Table.Td>
+                  </Table.Tr>
+                );
+              })}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The electroneutrality equation holds to the precision of the printed molalities (eight digits), and the
+        activity coefficient of the hydrogen ion that follows from the printed pH and molality is the
+        coefficient the engine applied at the ionic strength of the stage.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: effective K-values ----------------------------------------------
+  const COMPS = [["water", "water"], ["NH3", "NH3"], ["CO2", "CO2"], ["H2S", "H2S"]] as const;
+  const exampleK = (
+    <Example n={3} title="Effective distribution ratios of the apparent components on each stage">
+      <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the apparent mole fractions x_i and y_i of the tower's profile" />
+      <OriginMark of="page" arithmetic="K_i = y_i/x_i, with the apparent liquid and vapour mole fractions of the profile" />
+      {prof ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-keff="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>stage</Table.Th>
+              {COMPS.map(([, label]) => <Table.Th key={label}>K({label})</Table.Th>)}
+              <Table.Th>y(H2S)</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {Array.from({ length: N }, (_, j) => (
+                <Table.Tr key={j}>
+                  <Table.Td>{j + 1}</Table.Td>
+                  {COMPS.map(([c, label]) => <Table.Td key={label}>{fe(effectiveK(prof, c, j))}</Table.Td>)}
+                  <Table.Td>{fe(cell(prof, "y_H2S", j))}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        Each ratio is the apparent vapour mole fraction over the apparent liquid mole fraction of the stage,
+        so that it contains the effect of the speciation of the liquid.  The ratio of H2S is zero on every
+        stage, the vapour carrying no hydrogen sulfide under the volatile list of the case.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: the profile, live and recorded ------------------------------------
+  const stages = N > 0 ? [0, 1, N - 1] : [];
+  const exampleProfile = (
+    <Example n={4} title="pH and sulfide and carbonate molalities down the column">
+      <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the columns pH, m_HCO3, m_HS, m_H2Saq and T of the tower's profile, at the reflux ratio set" />
+      {prof ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-profile="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th>
+              {stages.map((j) => <Table.Th key={j}>stage {j + 1}</Table.Th>)}
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {([["pH", "pH"], ["m_HCO3, mol/kg", "m_HCO3"], ["m_HS, mol/kg", "m_HS"], ["m_H2Saq, mol/kg", "m_H2Saq"], ["T, K", "T"]] as const).map(([label, col]) => (
+                <Table.Tr key={col}>
+                  <Table.Td>{label}</Table.Td>
+                  {stages.map((j) => <Table.Td key={j}>{col === "pH" ? fx(cell(prof, col, j), 5) : col === "T" ? fx(cell(prof, col, j), 3) : fe(cell(prof, col, j))}</Table.Td>)}
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Stack gap={4} data-example-recorded="">
+        <OriginMark of="engine" run={{ mode: "recorded", case: "steady/distillation/stripper02_sour_water_h2s", commit: "9f045aa536" }}
+          note="the golden record of the case, at its own controls (reflux ratio 0.5), read off the run's own profile" />
+        <Text size="sm">
+          Stored result of the case at its own controls, for comparison with the table above at the same
+          settings.  Stages 1 (top), 2 (feed) and 8 (reboiler) of the profile; a cell marked n/p is a value
+          the stored result does not pin.  The top stage carries no sulfide, so bicarbonate and bisulfide are
+          followed from stage 2.  The golden pins the temperatures of the distillate and bottoms streams,
+          356.19447 K and 371.45114 K, equal to the temperatures of the first and last stage of the profile.
+        </Text>
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-recorded-table="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th><Table.Th>stage 1 (top)</Table.Th>
+              <Table.Th>stage 2 (feed)</Table.Th><Table.Th>stage 8 (reboiler)</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {SOURWATER_TABLE.map((r) => (
+                <Table.Tr key={r.q}>
+                  <Table.Td>{r.q}</Table.Td><Table.Td>{r.s1}</Table.Td><Table.Td>{r.s2}</Table.Td><Table.Td>{r.s8}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      </Stack>
+    </Example>
+  );
+
+  // ---- Example 5: the reflux sweep ---------------------------------------------------
+  const sw = sweepReady ? sweepProf.map((p, i) => ({
+    R: rOf(i), top: cell(p!, "pH", 0), feed: cell(p!, "pH", 1), bot: cell(p!, "pH", p!.pH!.length - 1),
+    hs: cell(p!, "m_HS", p!.pH!.length - 1), tb: cell(p!, "T", p!.pH!.length - 1),
+  })) : null;
+  const exampleSweep = (
+    <Example n={5} title="pH of the top, feed and reboiler stages against the reflux ratio">
+      <OriginMark of="engine" run={liveS} note="eight runs of the case, one per reflux ratio, in this browser" />
+      {sw ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-sweep="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>reflux ratio</Table.Th><Table.Th>pH, stage 1</Table.Th><Table.Th>pH, stage 2</Table.Th>
+              <Table.Th>pH, stage 8</Table.Th><Table.Th>m_HS, stage 8, mol/kg</Table.Th><Table.Th>T, stage 8, K</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {sw.map((r) => (
+                <Table.Tr key={r.R}>
+                  <Table.Td>{r.R.toFixed(1)}</Table.Td><Table.Td>{fx(r.top, 4)}</Table.Td><Table.Td>{fx(r.feed, 4)}</Table.Td>
+                  <Table.Td>{fx(r.bot, 4)}</Table.Td><Table.Td>{fx(r.hs, 5)}</Table.Td><Table.Td>{fx(r.tb, 2)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      {sw && (
+        <Text size="sm">
+          Between a reflux ratio of {sw[0]!.R.toFixed(1)} and {sw[sw.length - 1]!.R.toFixed(1)} the pH of the
+          reboiler stage goes from {fx(sw[0]!.bot, 3)} to {fx(sw[sw.length - 1]!.bot, 3)}, and that of the top
+          stage from {fx(sw[0]!.top, 3)} to {fx(sw[sw.length - 1]!.top, 3)}.
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it -----------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: SOURWATER_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "weak-electrolyte-equilibria", title: SOURWATER_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleK1)] },
+    section("speciation-equations", 2, bench(exampleCharge)),
+    section("reactive-stage-k", 3, bench(exampleK)),
+    section("ph-profile", 4, bench(exampleProfile), bench(exampleSweep)),
+    section("anchors", 5),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Sour-water stripping: speciation and the reactive column",
+    question: SOURWATER_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          At a reflux ratio of {R.toFixed(1)} the pH of the stage liquid is {fx(prof ? cell(prof, "pH", 0) : null, 3)} on
+          the top stage and {fx(prof ? cell(prof, "pH", N - 1) : null, 3)} on the reboiler stage, whose temperature is{" "}
+          {fx(prof ? cell(prof, "T", N - 1) : null, 2)} K.
+        </Text>
+        <OriginMark of="engine" run={live} set={["reflux ratio"]} />
+      </Group>
+    ),
+    steps: SOURWATER_STEPS, quiz: SOURWATER_QUIZ, limits: SOURWATER_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="sour-water" doc={doc} alerts={alerts} />;
+}
+
+export default SourWaterTool;
+
+export { SOURWATER_LIMITS, SOURWATER_OPENING, SOURWATER_QUIZ, SOURWATER_STEPS };
