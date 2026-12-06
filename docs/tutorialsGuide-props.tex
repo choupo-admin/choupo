@@ -3289,6 +3289,43 @@ Data: curated USGS PHREEQC records (public domain) resolved from data/standards/
 \end{tutgolden}
 
 \clearpage
+\tutentry{titrate01\_acetic\_to\_pH}{tutorials/props/electrolyte/titrate01\_acetic\_to\_pH}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{to\_pH6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{to\_half}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{to\_pH8}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{back\_to\_pH5}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Dose to a target pH on the bench: caustic into 0.1 mol/kg acetic acid to pH 4.671, 6 and 8, and acetic acid into sodium acetate back to pH 5, by rooting the net charge at the imposed pH and confirming with a solved pH. Davies, 25 C. A consistency case, the inverse of volatileAcids01\_acetic\_formic.}
+\begin{tutnarrative}
+four doses to a target pH. `totalsBasis stoichiometric` makes every master total a NEUTRAL feed: `Acetate` is acetic acid, `Na` is caustic, so `titrant \{ Na 1; \}` doses NaOH and `titrant \{ Acetate 1; \}` doses acetic acid.
+
+WHAT TO LOOK FOR (the numbers are this run's, Davies, 25 C; each is a diagnostic of the operation named). 1. to\_half: the target is the pH volatileAcids01\_acetic\_formic SOLVES for its half-neutralised beaker (Na 0.05 mol/kg), and the dose comes back as 0.05001 mol/kg -- the two cases are one statement read two ways. The last digit is the rounding of the target to three decimals. 2. to\_pH6 and to\_pH8: dose 0.09572 and 0.09996 mol/kg. Between pH 6 and 8 the pH moves two units on 4 \% of the dose: the titration curve is steep there, which is why the law roots the charge and not the pH. 3. eq\_per\_mol: one mole of caustic supplies 0.9766, 0.9978 and 1.0000 equivalents at the three targets -- never exactly one, because adding sodium raises the ionic strength and moves the acetate distribution and the free H+ at the fixed pH. 4. back\_to\_pH5: the sodium salt (pH\_before 8.772) dosed with acetic acid, a WEAK titrant: eq\_per\_mol is -0.6977 (the fraction of each mole that ionises at pH 5, with its sign), so the dose, 0.04456 mol/kg, is larger than the charge to remove. 5. pH\_residual: the pH solved on the dosed material minus the target, below 1e-6 in every operation.
+
+The species table (the .csv) and the diagnostics I, aw, pH, m\_$\ast$ describe the DOSED material.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{to\_pH6}{I}{0.0957228556228}
+\goldrow{diag}{to\_pH6}{T\_K}{298.15}
+\goldrow{diag}{to\_pH6}{aw}{0.99648026138}
+\goldrow{diag}{to\_pH6}{chargeImposed}{1}
+\goldrow{diag}{to\_pH6}{chargeNet}{-1.30538919771e-13}
+\goldrow{diag}{to\_pH6}{chargeNet\_before}{-0.0955123034291}
+\goldrow{diag}{to\_pH6}{chargeResidual}{6.67615599165e-18}
+\goldrow{diag}{to\_pH6}{dose}{0.0957215795943}
+\goldrow{diag}{to\_pH6}{dose\_eq}{0.0955123034291}
+\goldrow{diag}{to\_pH6}{eq\_per\_mol}{0.997813699209}
+\goldrow{diag}{to\_pH6}{gamma\_Acetate}{0.783681533052}
+\goldrow{diag}{to\_pH6}{gamma\_HAc}{1}
+\goldrow{diag}{to\_pH6}{m\_Acetate}{0.0957228429074}
+\goldrow{diag}{to\_pH6}{m\_HAc}{0.00427715709257}
+\goldmore{58}
+\end{tutgolden}
+
+\clearpage
 \tutentry{volatileAcids01\_acetic\_formic}{tutorials/props/electrolyte/volatileAcids01\_acetic\_formic}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

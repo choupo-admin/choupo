@@ -1,0 +1,49 @@
+/*---------------------------------------------------------------------------*\
+  titrate01_acetic_to_pH -- four doses to a target pH.  `totalsBasis
+  stoichiometric` makes every master total a NEUTRAL feed: `Acetate` is acetic
+  acid, `Na` is caustic, so `titrant { Na 1; }` doses NaOH and
+  `titrant { Acetate 1; }` doses acetic acid.
+
+  WHAT TO LOOK FOR (the numbers are this run's, Davies, 25 C; each is a
+  diagnostic of the operation named).
+   1. to_half: the target is the pH volatileAcids01_acetic_formic SOLVES for
+      its half-neutralised beaker (Na 0.05 mol/kg), and the dose comes back as
+      0.05001 mol/kg -- the two cases are one statement read two ways.  The
+      last digit is the rounding of the target to three decimals.
+   2. to_pH6 and to_pH8: dose 0.09572 and 0.09996 mol/kg.  Between pH 6 and 8
+      the pH moves two units on 4 % of the dose: the titration curve is steep
+      there, which is why the law roots the charge and not the pH.
+   3. eq_per_mol: one mole of caustic supplies 0.9766, 0.9978 and 1.0000
+      equivalents at the three targets -- never exactly one, because adding
+      sodium raises the ionic strength and moves the acetate distribution and
+      the free H+ at the fixed pH.
+   4. back_to_pH5: the sodium salt (pH_before 8.772) dosed with acetic acid,
+      a WEAK titrant: eq_per_mol is -0.6977 (the fraction of each mole that
+      ionises at pH 5, with its sign), so the dose, 0.04456 mol/kg, is larger
+      than the charge to remove.
+   5. pH_residual: the pH solved on the dosed material minus the target, below
+      1e-6 in every operation.
+
+  The species table (the .csv) and the diagnostics I, aw, pH, m_* describe the
+  DOSED material.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    { name to_pH6;   type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 6.0;   titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_pH6.csv; } }
+    { name to_half;  type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 4.671; titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_half.csv; } }
+    { name to_pH8;   type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 8.0;   titrant { Na 1; }
+      diagSpecies ( HAc Acetate ); output { file to_pH8.csv; } }
+    { name back_to_pH5; type speciate; activityModel davies;
+      analyticalTotals { Acetate 0.10 mol/kg; Na 0.10 mol/kg; } totalsBasis stoichiometric;
+      pH 5.0;   titrant { Acetate 1; }
+      diagSpecies ( HAc Acetate ); output { file back_to_pH5.csv; } }
+);

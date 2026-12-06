@@ -59,6 +59,7 @@ License
 #include "membrane/osmotic/OsmoticModel.H"
 #include "membrane/pressureDrop/PressureDropModel.H"
 #include "mixer/Mixer.H"
+#include "mixer/ReagentDoser.H"
 #include "mixer/Splitter.H"
 #include "reactor/CSTR.H"
 #include "reactor/ConversionReactor.H"
@@ -208,6 +209,7 @@ void UnitOperation::registerBuiltins()
     reg("pressureExchanger",  []{ return std::make_unique<PressureExchanger>();  });
     reg("electricLoad",       []{ return std::make_unique<ElectricLoad>();       });
     reg("mixer",              []{ return std::make_unique<Mixer>();              });
+    reg("reagentDoser",       []{ return std::make_unique<ReagentDoser>();       });
     reg("splitter",           []{ return std::make_unique<Splitter>();           });
     reg("valve",              []{ return std::make_unique<Valve>();              });
     //  A BUFFER: it holds material and changes nothing about it.  Added

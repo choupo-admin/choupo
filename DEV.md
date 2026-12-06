@@ -25389,6 +25389,8 @@ defect — look for what else went with it.
 
 > **C631. STRONG TITRANTS ON THE REACTIVE PACKAGE, AND THE HEAT OF NEUTRALISATION (2026-12-06).**  NaOH refused at the enthalpy; KOH and HCl carry no bridge; a neutralising mixer leaves at the feed temperature.  Status: BACKLOG.tsv.
 
+> **C632. THE TWO-PHASE REACTIVE FLASH WITHOUT ONE FAMILY (2026-12-06).**  flash12 without NH3 near 374 K and flash13 without acetic acid do not converge (singular outer Jacobian), on the old binary too with a 1e-12 trace.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

@@ -103,6 +103,7 @@ Description
 #include "core/Identifiers.H"
 #include "core/Types.H"
 #include "solver/Convergence.H"
+#include "thermo/electrolyte/DoseToPH.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 
 #include <functional>
@@ -440,6 +441,20 @@ public:
     // (found the day the feed grew a speciation block, 2026-07-27).
     // `nApp` is apparent amounts in the package's component order.
     SpeciationResult speciateAsLiquid(scalar T_K, const sVector& nApp) const;
+
+    //  The dose-to-pH law on the flowsheet side (C629; the law itself is
+    //  electrolyte::doseToPH, DoseToPH.H, shared with the props bench).
+    //  `nApp` is the material to dose and `nTitrant` ONE UNIT of titrant,
+    //  both apparent amounts in the package's component order and both
+    //  taken through the declared bridge exactly as speciateAsLiquid takes
+    //  its input; the answer's `dose` is the multiple x of `nTitrant` that
+    //  brings the mixed LIQUID to `pHtarget` at T_K, 0 <= x <= maxMultiple.
+    //  No flash and no energy balance: the caller owns the temperature.
+    //  `caller` prefixes the refusals (the unit's name).
+    DoseToPHResult doseToPH(scalar T_K, const sVector& nApp,
+                            const sVector& nTitrant, scalar pHtarget,
+                            scalar maxMultiple, const std::string& caller,
+                            int verbosity) const;
 
 private:
     ReactiveVLEConfig                 cfg_;

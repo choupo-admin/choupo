@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/reagentDoser.schema.json",
+  "title": "reagentDoser operation",
+  "description": "Brings one liquid, aqueous inlet to a target pH by dosing a titrant (an acid, a base or a salt) whose flow is the unit's ANSWER. The unit declares `outputs ( <adjusted> <dose> ); supplies ( <dose> );`: the titrant stream is computed here and enters the plant. The dose is the root of the net charge at the imposed pH (the dose-to-pH law of the speciation chapter); the outlet is the (P, H) state of the dosed material, and its temperature EXCLUDES the heat of the aqueous reactions. The case decides the target, the titrant and the bound, never the chemistry, which stays with the declared reactive aqueous system.",
+  "type": "object",
+  "properties": {
+    "pH": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 14,
+      "title": "Target pH",
+      "description": "The pH of outputs[0], read on the package's pH scale. A number: `pH solve;` is refused (a mixer already reports the solved pH of what it mixes).",
+      "unit": "-"
+    },
+    "titrant": {
+      "type": "object",
+      "title": "Titrant",
+      "description": "The solution that is dosed: its composition and temperature (delivered at the process pressure). Every component must belong to the package; every component other than the solvent must carry a bridge to the aqueous masters (`aqueousMapping` or `dissociatesTo` on its record).",
+      "properties": {
+        "massComposition": {
+          "type": "object",
+          "title": "Mass fractions",
+          "description": "Component mass fractions of the titrant solution (exactly one of massComposition / molarComposition).",
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        },
+        "molarComposition": {
+          "type": "object",
+          "title": "Mole fractions",
+          "description": "Component mole fractions of the titrant solution (exactly one of massComposition / molarComposition).",
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        },
+        "T": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Titrant temperature",
+          "description": "Enters the energy balance of the dosed stream.",
+          "unit": "K"
+        }
+      },
+      "required": [
+        "T"
+      ],
+      "additionalProperties": false
+    },
+    "maximumDose": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Maximum dose",
+      "description": "Mandatory bound on the answer: kg of titrant solution per kg of inlet. A target not reached within it is refused, with the pH reached at the bound.",
+      "unit": "kg/kg"
+    }
+  },
+  "required": [
+    "pH",
+    "titrant",
+    "maximumDose"
+  ],
+  "additionalProperties": false
+}

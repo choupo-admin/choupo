@@ -267,7 +267,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "Component::Hvap_latent (src/thermo/Component.cpp:1476-1482), the "
       + "record's HvapTb carried to T by the Watson correlation -- the same "
       + "term the engine subtracts from the ideal-gas enthalpy to price a "
-      + "liquid (src/thermo/ThermoPackage.H:424) -- exposed to the props "
+      + "liquid (src/thermo/ThermoPackage.H:425) -- exposed to the props "
       + "bench for this page (src/propertyOps/PropertyEvaluator.cpp:193).",
   },
   {

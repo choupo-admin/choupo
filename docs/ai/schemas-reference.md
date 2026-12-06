@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*128 of 128 registered operations carry a schema and are documented below.*
+*129 of 129 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1359,6 +1359,16 @@ The standard reaction thermochemistry of declared reactions -- dH, dS, dG and ln
 | `temperatures` | ✓ | array[number] | K | The temperatures at which each reaction is priced. 298.15 K is the datum temperature, where a declared rung answers without a heat capacity. |
 | `output` | ✓ | object | — | `{ file <name>.csv; }` -- one row per (reaction, temperature): dH_kJ_mol, dS_J_molK, dG_kJ_mol, lnK, and the route each species was price… |
 
+## `reagentDoser`  (reagentDoser operation)
+
+Brings one liquid, aqueous inlet to a target pH by dosing a titrant (an acid, a base or a salt) whose flow is the unit's ANSWER. The unit declares `outputs ( <adjusted> <dose> ); supplies ( <dose> );`: the titrant stream is computed here and enters the plant. The dose is the root of the net charge at the imposed pH (the dose-to-pH law of the speciation chapter); the outlet is the (P, H) state of the dosed material, and its temperature EXCLUDES the heat of the aqueous reactions. The case decides the target, the titrant and the bound, never the chemistry, which stays with the declared reactive aqueous system.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `pH` | ✓ | number | - | The pH of outputs[0], read on the package's pH scale. A number: `pH solve;` is refused (a mixer already reports the solved pH of what it … |
+| `titrant` | ✓ | object | — | The solution that is dosed: its composition and temperature (delivered at the process pressure). Every component must belong to the packa… |
+| `maximumDose` | ✓ | number | kg/kg | Mandatory bound on the answer: kg of titrant solution per kg of inlet. A target not reached within it is refused, with the pH reached at … |
+
 ## `referenceEoS`  (referenceEoS operation)
 
 A pure fluid from its REFERENCE (multiparameter Helmholtz-energy) equation of state, read from data/standards/parameters/Helmholtz/<equation>.dat (case-local constant/parameters/Helmholtz/ first). This is a propsDict operation under choupoProps, NOT a flowsheet unit (a flowsheet reaches the same equation through `pureFluids { <component> { method Helmholtz; equation <name>; } }`). Loading a record evaluates EVERY check value its publication prints (IAPWS-95: 81) at the printed precision and REFUSES the run on a single miss. Give exactly ONE mode block: state (T with p, or T with rho) or saturation (T, by the Maxwell criterion). A (T, p) state lists every density root of the isotherm with its branch; the stable one is taken unless `branch` names one. A (T, p) outside the publication's validity window is announced as an extrapolation. Diagnostics are SI per unit mass. Tutorial: tutorials/props/thermo/refEoS01_iapws95_verification.
@@ -1473,6 +1483,8 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 | `network` |   | array[string] | — | Record file stems (e.g. water-dissociation) admitted when networkScope is restricted. Every name must resolve to a loaded chemistry recor… |
 | `reason` |   | string | — | Required with networkScope restricted: WHY the network is deliberately smaller (e.g. HMW theta/psi were fitted to a non-pairing treatment… |
 | `vapour` |   | object | — | Optional. Prices the equilibrium vapour over the solved liquid: each declared molecular solute by p = m · γ · H (its named Henry record, … |
+| `titrant` |   | object | — | Present = `pH` is a TARGET and the operation finds the dose of this titrant that reaches it. Each key is a master species and its value t… |
+| `maximumDose` |   | ? | — | Moles of titrant per kg of water the search may add (with `titrant`). A molality unit is mandatory (`maximumDose 0.5 mol/kg;`). Default 1… |
 
 ## `spiralWoundModule`  (spiralWoundModule operation)
 

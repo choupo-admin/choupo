@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2027,
+  "cases": 2029,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 40
@@ -24871,6 +24871,19 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/titrate01_acetic_to_pH": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "thermo": {
+    "activityModels": [
+     "davies"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/volatileAcids01_acetic_formic": {
    "application": "choupoProps",
    "ops": [
@@ -29478,6 +29491,21 @@
     "activityModels": [
      "ideal"
     ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "reagentDoser"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "davies"
+    ],
+    "aqueousChemistry": true
    },
    "roles": [],
    "hasGolden": true
@@ -34773,6 +34801,7 @@
     "tutorials/props/electrolyte/scaling_ro_brackish",
     "tutorials/props/electrolyte/softener_brackish",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
+    "tutorials/props/electrolyte/titrate01_acetic_to_pH",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/estimate/estimate_acetone",
@@ -35110,6 +35139,7 @@
     "tutorials/steady/flowsheets/cavett01_recycle_train",
     "tutorials/steady/flowsheets/composite01_two_flashes",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
+    "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
     "tutorials/steady/flowsheets/esterification2sector",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/plant01_two_sectors",
@@ -36151,6 +36181,9 @@
    ],
    "ramp": [
     "tutorials/ctrl/ctrl17_signal_shapes"
+   ],
+   "reagentDoser": [
+    "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH"
    ],
    "screen": [
     "tutorials/steady/solids/screen01_dolomite_karra",
@@ -37368,6 +37401,7 @@
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
+    "tutorials/props/electrolyte/titrate01_acetic_to_pH",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/membrane/polarisation01_geraldes_afonso_table1",
@@ -37400,6 +37434,7 @@
     "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
+    "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
     "tutorials/steady/membranes/membrane07_scaling_si",
     "tutorials/steady/membranes/membrane08_softened_scaling",
     "tutorials/steady/membranes/membrane09_index_vs_rigorous",
@@ -41539,6 +41574,7 @@
     "tutorials/props/electrolyte/rainwater_air",
     "tutorials/props/electrolyte/scaling_ro_brackish",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
+    "tutorials/props/electrolyte/titrate01_acetic_to_pH",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/thermoTest/model4_speciation_scaling"

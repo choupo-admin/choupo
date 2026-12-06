@@ -94,6 +94,7 @@
             "pressureExchanger",
             "electricLoad",
             "mixer",
+            "reagentDoser",
             "splitter",
             "valve",
             "storageTank",
@@ -151,7 +152,7 @@
         },
         "supplies": {
           "type": "array",
-          "description": "Streams in `outputs` that the unit computes but that ENTER the plant (reports read them as feeds): the sodium an ionExchanger's resin releases (C500).",
+          "description": "Streams in `outputs` that the unit computes but that ENTER the plant (reports read them as feeds): the sodium an ionExchanger's resin releases (C500), the titrant a reagentDoser adds (C629).",
           "items": { "type": "string", "minLength": 1 }
         },
         "operation": {
