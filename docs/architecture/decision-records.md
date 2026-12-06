@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 270 records already exist
+## 1. Why an index, when 271 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 270 design records, **190 state a rejected alternative and 80 do not** —
+- Of 271 design records, **191 state a rejected alternative and 80 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -159,6 +159,7 @@ direction is an error.
 | [`c559-declared-phase-admissibility.md`](../design/c559-declared-phase-admissibility.md) | ADR | yes | **BUILT 2026-11-30 (C559)** -- one admissibility rule for a DECLARED single phase.  R-E2 (a pinned phase is a metastable reading) had no bound: a feed pinned `phase gas;` where the package says all liquid ran at exit 0.  `flashState::declaredPhaseBeyondBandRefusal` gains two arms (a pure fluid on any package; a mixture whose unpinned equilibrium is the OPPOSITE single phase) and refuses by name with the two remedies; a two-phase equilibrium keeps the pin and announces it.  No new mechanism and no per-unit call (rejected: a check inside each unit): the stamp walk covers every unit. |
 | [`c560-distillation-network-design.md`](../design/c560-distillation-network-design.md) | SCOPE | no | **BUILT 2026-11-30 (C560)** -- two chapters of the Distillation family, `feed-stage` ("Where to feed") and `column-network` (the extractive and pressure-swing sequences read as one network), every number an engine run on copies of shipped cases recorded beside the document (`c560/`).  A designer's output: it fixes the chapters' task, order and limits; it weighs no alternative design. |
 | [`c535-drying-pilot.md`](../design/c535-drying-pilot.md) | ADR | no | **BUILT 2026-12-05 on the cloud branch (C535 S1-S3, S5-S8)** -- the Drying pilot of the external pedagogical review: an entry chapter by prediction (`which-towel-dries-first`), five anchors with a free sequence and a lead that gives no number, the origin of each number in the student's words (Drying only), a hint and a second try, a justified decision.  The owner judges it in the browser before any other family takes the format; the old Drying stays at `/v2612/app/`. |
+| [`c535-handbook-chapter.md`](../design/c535-handbook-chapter.md) | ADR | yes | **DECIDED 2026-12-06, PILOT on one chapter (Psychrometrics)** -- an EduTool is a handbook chapter with a live engine: nothing locked, the figure and its controls on the first screen, sections named by the quantity, every number with its origin, worked examples in the text, optional problems last, a handbook's tone.  Supersedes the prediction-first entry of `c535-drying-pilot.md` for the pilot chapter; the owner sees it before any other page takes the form. |
 
 ### Contract written, not built
 
@@ -424,7 +425,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**80 of 270 records state no rejected alternative.**  For a FORUM or a STUDY
+**80 of 271 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
