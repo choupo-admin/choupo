@@ -27,8 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  DryingCurveTool -- the two classical drying diagrams for the Methods
-  workspace, side by side on ONE engine run:
+  DryingCurveTool -- the chapter "Batch drying: the drying curve": the two
+  classical drying diagrams, two views of ONE engine run (the control "plot"):
 
       X(t)   moisture content against time: a straight constant-rate stretch
              that bends into the falling-rate tail.
@@ -42,7 +42,7 @@ License
       tutorials/batch/drying/dryer01_sucrose_tray
 
   (2.0 kg dry sucrose wet to X_0 = 0.30 kg/kg, exposed over 0.5 m2 to a
-  DECLARED, CONSTANT air environment at 60 C and Y = 0.010 kg/kg dry),
+  DECLARED, CONSTANT gas environment, nitrogen at 333.15 K and Y = 0.010 kg/kg dry),
   writes the classroom knobs into the witness's own declared dict scalars
   (methodRun's textual override -- units and comments survive; a knob that
   misses its dict THROWS), and runs choupoBatch in the browser (WASM).  When
@@ -83,32 +83,38 @@ License
   helpers (detector, column resolver, period classifier, knob map) must stay
   importable by the node test runner (tests/dryingCurveTool.test.ts).
 
-  THE PAGE IS A SCROLLING LESSON, not an instrument panel: the two regimes are
-  DEFINED before the diagrams and their design consequences stated after, with
-  the knobs beside the plot rather than in a rail.  The prose is DATA
-  (./dryingLesson.ts, DRYING_STEPS + DRYING_LIMITS) so the test runner can
-  reach it, and it is rendered from ONE hoisted renderer used by BOTH returns
-  -- a page whose explanation lives only in the branch that HAS a diagram
-  loses the explanation exactly when there is nothing to explain.
+  THE PAGE IS THE CHAPTER "Batch drying: the drying curve" (C535, the handbook
+  form: docs/design/c535-handbook-chapter.md): the opening paragraph and one
+  engine number; the figure and its controls, drawn by the engine at once;
+  one section per quantity (./dryingLesson.ts, DRYING_STEPS), each with its
+  worked examples on the figure's own run or on a run of their own
+  (./DryingCards.tsx); the problems last; the limits and sources.  Nothing
+  waits for an answer.  The title names the operation and the figure: the
+  engine is a BATCH dryer, the family strip calls the chapter "Curve", and
+  "Drying curves" alone would promise the continuous dryers the chapter does
+  not treat (a spray chamber appears once, as a contrast of time scales).
+  The page's own arithmetic is closed form and written out beside each
+  example (m_s = m/(1 + X), w = X/(1 + X), t_c, tau, ratios of two KPIs); it
+  evaluates no property.
 \*---------------------------------------------------------------------------*/
 
 import { useCallback, useMemo, useState } from "react";
 import { TexText } from "./lessonStep.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { usePredictionCommit } from "./lessonPredict.js";
-import { buildCurveDecision, loadCurveDecision, observedPace, type CurveDecisionRecord } from "./curveDecision.js";
+import { buildCurveDecision, loadCurveDecision, type CurveDecisionRecord } from "./curveDecision.js";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text, Title,
+  Alert, Badge, Box, Flex, Group, Loader, SegmentedControl, Stack, Text, Title,
   Tooltip,
 } from "@mantine/core";
 
 import type { TrajectoryData } from "../../adapters/SolverAdapter.js";
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
+import { tutorialByName } from "../../cases/tutorials.js";
 import { useStore } from "../../state/store.js";
 import {
   KnobField, KnobSlider, PanelNote,
 } from "./knobPanel.js";
-import { DRYING_LIMITS, DRYING_PREDICTIONS, DRYING_QUIZ, DRYING_STEPS } from "./dryingLesson.js";
+import { DRYING_LIMITS, DRYING_OPENING, DRYING_QUIZ, DRYING_STEPS } from "./dryingLesson.js";
 // The padded display domain is a pure view helper with ONE home already (the
 // Levenspiel-imports-Rayleigh precedent for sharing a helper between two
 // method tools) -- re-declaring it here would be a second copy of the same
@@ -117,8 +123,12 @@ import { axisDomain, type Domain } from "./VanHeerdenTool.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {
-  HotProductCard, LastPercentCard, LoadingCollapseCard, SprayChamberCard, TrayDayCard,
+  CARD_TITLES, HotProductCard, LastPercentCard, LoadingCollapseCard, SprayChamberCard, TrayDayCard,
 } from "./DryingCards.js";
+
+/** The chapter's title: the operation (a batch dryer) and its figure. */
+export const CHAPTER_TITLE = "Batch drying: the drying curve";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 
 /** Per-unit KPI block as the adapter delivers it (RunResult.kpis[unit]). */
 export type UnitKpis = { [key: string]: number };
@@ -423,9 +433,25 @@ const DRYER_TAG = /\[batchDryer '([^']*)'\]/;
 export function extractFallingRateNotice(
   log: string | undefined, unit?: string | null,
 ): string | null {
+  return extractDryerNotice(log, unit, FALLING_RATE_MARKS);
+}
+
+/** The engine's own sentence on the equilibrium moisture content, with the GAB
+ *  constants and the water activity it used ("X_eq = ... kg/kg -- GAB (Xm = ...,
+ *  C = ..., K = ...) at the air's own a_w = ..., NOT a declared number"), lifted
+ *  out of the run log the same way.  Null when the log carries none. */
+export function extractEquilibriumNotice(
+  log: string | undefined, unit?: string | null,
+): string | null {
+  return extractDryerNotice(log, unit, ["GAB (Xm"]);
+}
+
+function extractDryerNotice(
+  log: string | undefined, unit: string | null | undefined, marks: readonly string[],
+): string | null {
   if (!log) return null;
   const lines = log.split("\n")
-    .filter((l) => FALLING_RATE_MARKS.some((m) => l.includes(m)));
+    .filter((l) => marks.some((m) => l.includes(m)));
   if (lines.length === 0) return null;
   const strip = (line: string): string => {
     const close = line.indexOf("] ");
@@ -497,21 +523,21 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
   // drawn by the shared TexText; String.raw keeps the backslashes literal.
   // `T        333.15 K;` inside operation.air -- the only line-anchored `T`
   // in the flowsheetDict, so the key resolves uniquely there.
-  { id: "airT", label: String.raw`air temperature \(T\)`, file: FLOWSHEET,
+  { id: "airT", label: String.raw`gas temperature \(T\)`, file: FLOWSHEET,
     key: "T",
     def: 333.15, min: 300, max: 373, step: 0.5, unit: "K",
-    why: String.raw`the declared air environment's dry-bulb temperature: it `
+    why: String.raw`the dry-bulb temperature of the declared gas: it `
       + String.raw`sets the wet bulb the surface is held at, hence the whole `
       + String.raw`constant-rate flux -- the engine recomputes \(T_\mathrm{wb}\) `
       + "by adiabatic saturation" },
   // `Y        0.010;` -- declared bare (kg/kg lives in the dict's comment).
-  { id: "airY", label: String.raw`air humidity \(Y\) (kg/kg dry)`,
+  { id: "airY", label: String.raw`gas humidity \(Y\) (kg/kg dry)`,
     file: FLOWSHEET, key: "Y",
     def: 0.010, min: 0.001, max: 0.02, step: 0.001, unit: "",
-    why: "the air's humidity ratio: it is both ends of the drying problem -- "
+    why: "the humidity ratio of the gas: it enters twice -- "
       + String.raw`the mass-transfer driving force \(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\) `
-      + "and, through the air's water activity (its relative humidity as a fraction: the floor of the Start chapter), the GAB equilibrium moisture "
-      + String.raw`\(X_\mathrm{eq}\) the tail aims at` },
+      + "and, through the water activity of the gas (its relative humidity as a fraction), the GAB equilibrium moisture content "
+      + String.raw`\(X_\mathrm{eq}\) the falling-rate period ends at` },
   { id: "area", label: String.raw`tray loading \(L = m_s/A\)`, file: FLOWSHEET,
     key: "area",
     def: 4, min: 1, max: 20, step: 0.5, unit: "kg/m2",
@@ -524,8 +550,8 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
   { id: "criticalMoisture", label: String.raw`critical moisture \(X_c\) (kg/kg)`,
     file: FLOWSHEET, key: "criticalMoisture",
     def: 0.12, min: 0.02, max: 0.28, step: 0.005, unit: "",
-    why: "the measured break between the two periods -- drag it and watch "
-      + String.raw`the corner in \(R(X)\) move to exactly where you put it, `
+    why: "the moisture content at which the constant-rate period ends: "
+      + String.raw`the corner of \(R(X)\) is at the value set here, `
       + String.raw`because in this model \(X_c\) is an input, not a result` },
   // `exponent  1.0;` inside operation.dryingCurve -- the witness declares
   // its linear falling rate as the power curve f = Phi^n with n = 1, so this
@@ -544,10 +570,10 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
       + "curve is a property of the material's internal transport, not of "
       + "the air" },
   // controlDict declares `endTime 3000;` bare (the seconds live in a comment).
-  { id: "endTime", label: String.raw`run horizon \(t_\mathrm{end}\) (endTime, s)`,
+  { id: "endTime", label: String.raw`run length \(t_\mathrm{end}\) (endTime, s)`,
     file: CONTROL, key: "endTime",
     def: 3000, min: 500, max: 20000, step: 100, unit: "",
-    why: "the run's horizon.  Below the break time (~1030 s at the authored "
+    why: "the length of the run.  Below the time of the break (about 1030 s at the authored "
       + "settings) the run ends inside the constant-rate period, the engine "
       + String.raw`omits the t_critical KPI entirely, and this tool says which `
       + "absence that is instead of drawing a zero" },
@@ -644,8 +670,8 @@ export function knobOverrides(values: DryingKnobValues): ScalarOverride[] {
 // The provenance line, always visible in classroom mode.
 const PROVENANCE =
   `Runs tutorials/${DRYING_WITNESS} (2.0 kg dry sucrose wet to `
-  + String.raw`\(X_0 = 0.30\) kg/kg, 0.5 m² exposed, a loading of \(L = 4\) kg/m², to declared 60 C air at `
-  + String.raw`\(Y = 0.010\)) with your parameters, in your browser `
+  + String.raw`\(X_0 = 0.30\) kg/kg, 0.5 m² exposed, a loading of \(L = 4\) kg/m², in declared nitrogen at 333.15 K and `
+  + String.raw`\(Y = 0.010\), at 1.013 bar) with the values of the controls, in this browser `
   + String.raw`(choupoBatch WASM).  \(X\) and \(R\) are the dryer's own `
   + String.raw`trajectory columns; \(X_c\), \(X_\mathrm{eq}\), `
   + String.raw`\(T_\mathrm{wb}\), \(R_c\) and the break time are its KPIs.`;
@@ -914,11 +940,46 @@ function RversusXSvg({ X, R, segments, k, busyOverlay }: RxInput): JSX.Element {
   );
 }
 
+// ---- The page's own arithmetic, each a closed form on engine numbers --------
+
+/** The gas-film coefficient a case declares, read from its flowsheetDict as
+ *  written (`k_Y [1 -2 -1 0 0]  0.05;`): kg/(m2 s) per unit humidity ratio.
+ *  Null when the text carries no such line. */
+export function declaredKY(raw: string | undefined): number | null {
+  const m = raw ? /^\s*k_Y\s+\[[^\]]*\]\s+([0-9.eE+-]+)\s*;/m.exec(raw) : null;
+  const v = m ? Number(m[1]) : NaN;
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
+/** The wet-basis moisture content of a dry-basis one, w = X/(1 + X): a definition. */
+export function wetBasis(X: number): number {
+  return X / (1 + X);
+}
+
+/** The dry solid of a charge of mass m at moisture content X: m_s = m/(1 + X). */
+export function drySolidOf(massKg: number, X: number): number {
+  return massKg / (1 + X);
+}
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box px="sm" py={8} data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** The numbers of the worked examples, in the order the chapter meets them. */
+export const EXAMPLES = {
+  moisture: 1, constantRate: 2, breakTime: 3, fallingRate: 4, solidTemperature: 5,
+  equilibrium: 6, timeToTarget: 7, loading: 8, trayDay: 9, sprayChamber: 10,
+} as const;
+
 // ---- The tool ---------------------------------------------------------------
 
 export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord | null } = {}): JSX.Element {
-  const committed = usePredictionCommit(DRYING_PREDICTIONS[0].id);
-  const ready = committed !== null;
   const appResult = useStore((s) => s.runResult);
 
   // Source: the self-fed classroom witness (DEFAULT) vs the app's current run.
@@ -938,8 +999,9 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const overrides = useMemo(() => knobOverrides(knobs), [knobs]);
   const [pane, setPane] = useState<"Xt" | "RX">("Xt");
 
+  //  THE TRAY IS INTEGRATED AT ONCE: nothing on this page waits for an answer.
   const { result: classroom, err, busy } = useMethodRun(
-    src === "classroom" && ready ? DRYING_WITNESS : null,
+    src === "classroom" ? DRYING_WITNESS : null,
     overrides, knobsKey, "choupoBatch");
 
   const result = src === "current" ? appResult : classroom;
@@ -968,21 +1030,13 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       segments: periodSegments(periods),
       tCrit: criticalTimeState(k),
       notice: extractFallingRateNotice(result?.log, detection.unit),
+      equilibriumNotice: extractEquilibriumNotice(result?.log, detection.unit),
     };
   }, [trajectory, kpis, detection, result]);
 
-  // ---- The controls: source, view, knobs, provenance -----------------------
+  // ---- The controls: view, source, knobs, provenance ------------------------
   const controls = (
     <>
-      <OriginMark of="assumption" set={["the tray and air values below"]} note="the tray and air values you set" />
-      {hasAppTrajectory && (
-        <SegmentedControl size="xs" value={src} fullWidth
-          onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
-          data={[
-            { label: "Classroom", value: "classroom" },
-            { label: "Current run", value: "current" },
-          ]} />
-      )}
       <KnobField label="plot">
         <SegmentedControl size="xs" value={pane} fullWidth
           onChange={(v) => setPane(v === "RX" ? "RX" : "Xt")}
@@ -991,13 +1045,21 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
             { label: "R(X)", value: "RX" },
           ]} />
       </KnobField>
+      {hasAppTrajectory && (
+        <SegmentedControl size="xs" value={src} fullWidth
+          onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
+          data={[
+            { label: "Classroom", value: "classroom" },
+            { label: "Current run", value: "current" },
+          ]} />
+      )}
       {src === "classroom" && (
         <>
           {busy && (
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
               <Text size="xs" c="dimmed">
-                re-integrating the tray — seconds, not instantly
+                integrating the tray: seconds
               </Text>
             </Group>
           )}
@@ -1005,6 +1067,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
             <KnobSlider key={k.id} knob={k} value={knobs[k.id] ?? k.def}
               onChange={(v) => setKnob(k.id, v)} />
           ))}
+          <OriginMark of="assumption" set={["the gas temperature and humidity, the loading, X_c, the exponent and the run length"]} />
           <PanelNote><TexText text={PROVENANCE} /></PanelNote>
         </>
       )}
@@ -1024,20 +1087,20 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const k = view === null ? null : view.k;
   const engineRun: EngineRun = {
     mode: "live", case: src === "classroom" ? DRYING_WITNESS : "the run open in the workbench",
-    busy: src === "classroom" && busy, responds: ["the tray and air knobs on this page"],
+    busy: src === "classroom" && busy, responds: ["the tray and gas controls of the figure"],
     runKey: knobsKey,
   };
 
   /* Chips: each states WHAT it claims and on whose number. */
   const chips = k === null || view === null ? null : (
-    <Group gap="sm" wrap="wrap" align="center">
+    <Group gap="sm" wrap="wrap" align="center" data-curve-readout="">
       <Tooltip withArrow multiline w={430}
         label={"The engine's KPI `T_wb`: the wet-bulb temperature of the "
-          + "declared air, found by bisecting the adiabatic-saturation "
-          + "equation at Lewis = 1 (the ratio the Chart chapter defines, step 3).  While X > X_c the model holds the "
-          + "surface there — which is why the flux is flat.  The solid's "
-          + "own temperature is a named gap: this model does not "
-          + "integrate it."}>
+          + "declared gas, found by bisecting the adiabatic-saturation "
+          + "equation at Lewis = 1 (section Constant-rate period; the chapter "
+          + "Psychrometrics defines the Lewis number).  While X > X_c the model holds the "
+          + "surface there, which is why the flux is flat.  The temperature of the "
+          + "solid is not integrated in this tray."}>
         <Badge variant="light" color="teal" tt="none"
           styles={{ root: { cursor: "help" } }}>
           T_wb = {fmt(k.T_wb)} K
@@ -1047,7 +1110,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       <Tooltip withArrow multiline w={430}
         label={"The engine's KPI `R_constant`: the constant-rate flux it "
           + "formed as k_Y (Y_sat(T_wb) − Y), the flat level in R(X).  A "
-          + "flux, not a rate — multiply by the exposed area to get kg/s."}>
+          + "flux: multiplied by the exposed area it gives kg/s."}>
         <Badge variant="light" color="cyan" tt="none"
           styles={{ root: { cursor: "help" } }}>
           R_c = {k.R_constant !== null
@@ -1056,12 +1119,12 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       </Tooltip>
 
       <Tooltip withArrow multiline w={450}
-        label={"The engine's KPI `X_critical` — and it is a declared input "
-          + "echoed back, not a result: the case measures it "
-          + "(operation.criticalMoisture).  So the corner in R(X) sits at "
+        label={"The engine's KPI `X_critical`, a declared input "
+          + "echoed back, not a result: the case declares it "
+          + "(operation.criticalMoisture).  The corner in R(X) sits at "
           + "X_c by construction of the declared two-period law; reading "
-          + "X_c off the plot recovers what was put in.  What the run "
-          + "decides is when the curve reaches it — that is t_critical."}>
+          + "X_c off the plot recovers the input.  What the run "
+          + "decides is when the curve reaches it: t_critical."}>
         <Badge variant="light" color="red" tt="none"
           styles={{ root: { cursor: "help" } }}>
           X_c = {fmt(k.X_critical)} kg/kg (declared input)
@@ -1069,12 +1132,12 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       </Tooltip>
 
       <Tooltip withArrow multiline w={450}
-        label={"The engine's KPI `X_equilibrium` — and this one IS a "
+        label={"The engine's KPI `X_equilibrium`, a "
           + "result: the GAB isotherm of the solid evaluated at the "
-          + "declared air's own water activity, the floor of the Start chapter (its step 3).  The engine says so in the "
+          + "water activity of the declared gas (section Equilibrium moisture content).  The engine says so in the "
           + "log ('NOT a declared number').  It is where the falling-rate "
-          + "law sends the flux to zero, so the tail aims at it and never "
-          + "crosses it."}>
+          + "law sends the flux to zero, so the tail aims at it and does not "
+          + "cross it."}>
         <Badge variant="light" color="green" tt="none"
           styles={{ root: { cursor: "help" } }}>
           X_eq = {fmt(k.X_equilibrium)} kg/kg (GAB result)
@@ -1084,7 +1147,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       <Tooltip withArrow multiline w={450}
         label={"The engine's KPIs `latentDuty_kW` (the load at the "
           + "constant rate, R_c A λ(T_wb)) and `latentEnergy_kJ` (what the "
-          + "whole evaporation took).  Both are the air's: the drying heat "
+          + "whole evaporation took).  Both are the gas's: the drying heat "
           + "comes from a declared environment outside the campaign "
           + "boundary, so the engine publishes them as KPIs and refuses to "
           + "ledger them as a duty.  That is also why this case's campaign "
@@ -1104,8 +1167,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
           ? `The engine announces this every run, verbatim: "${view.notice}"`
           : "This run's log did not carry the engine's own sentence, so "
             + "there is nothing to quote here.  The falling-rate law is "
-            + "still a declared modelling choice — read it in the run log "
-            + "rather than from a paraphrase written here."}>
+            + "still a declared modelling choice: it is in the run log."}>
         <Badge variant="light" color="grape" tt="none"
           styles={{ root: { cursor: "help" } }}>
           falling-rate law: a MODELLING CHOICE
@@ -1116,14 +1178,14 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   );
 
   const emptyState = (
-    <Box style={{ display: "flex", alignItems: "center",
+    <Box style={{ height: "100%", display: "flex", alignItems: "center",
       justifyContent: "center", padding: 12 }}>
       {src === "classroom" && err === null
         && (busy || classroom === null) ? (
           <Group gap="sm" wrap="nowrap" align="center">
             <Loader size="sm" />
             <Text size="sm" c="dimmed">
-              the engine is integrating the tray — seconds, not instantly
+              the engine is integrating the tray: seconds
             </Text>
           </Group>
         ) : (
@@ -1144,36 +1206,20 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
     </Box>
   );
 
-  const readCurve = (
-    <Box>
-      <Title order={5}>Now read the curve the engine integrated</Title>
-      <Text size="sm" mt={4}>
-        X(t) carries the two periods in two colours; R(X) is the diagram
-        the corner is read off.  Every number below is an engine KPI and
-        both curves are engine columns — the one thing computed here is
-        which side of X_c each emitted sample falls on, using the
-        engine&apos;s own comparison.  Move a knob and the tray is
-        re-integrated.
-      </Text>
-    </Box>
-  );
-
-  const plots = view === null || k === null ? (
-    <Stack gap="md">
-      <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-      {emptyState}
-    </Stack>
-  ) : (
-    <Stack gap="md">
-      <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the tray and air knobs"]}
-        note="curves and KPIs: the tray integrated in this browser (choupoBatch); X_c is a declared input, said on its chip" />
-      {chips}
-
-      <Box style={{ display: "grid", gap: 14,
-        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-        <Stack gap={8}>{controls}</Stack>
-        <Box style={{ minWidth: 0, height: 460, display: "flex" }}>
-          {pane === "Xt" ? (
+  //  THE FIGURE AND ITS CONTROLS, the first thing after the opening paragraph.
+  //  In the DOM the figure comes first, so on a narrow screen it is above its
+  //  controls; on a wide one the controls stand to its left (row-reverse).
+  const figure = (
+    <Flex direction={{ base: "column", sm: "row-reverse" }} gap={14} align="flex-start" data-curve-bench="">
+      <Box w="100%" style={{ flex: "1 1 auto", minWidth: 0 }}>
+        <Text size="sm" data-curve-caption="">
+          {pane === "Xt"
+            ? "Abscissa: time t, s.  Ordinate: moisture content X, kg of moisture per kg of dry solid."
+            : "Abscissa: moisture content X, kg of moisture per kg of dry solid.  Ordinate: drying flux R, kg/(m² s)."}
+          {" "}Constant drying conditions: the gas temperature and humidity of the controls.
+        </Text>
+        <Box style={{ minWidth: 0, height: 420, display: "flex" }}>
+          {view === null || k === null ? emptyState : pane === "Xt" ? (
             <XversusTSvg t={view.t} X={view.X} segments={view.segments} k={k}
               tCrit={view.tCrit} busyOverlay={src === "classroom" && busy} />
           ) : (
@@ -1181,143 +1227,258 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
               busyOverlay={src === "classroom" && busy} />
           )}
         </Box>
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the tray and gas controls"]}
+          note="curves and KPIs: the tray integrated in this browser (choupoBatch); X_c is a declared input, said on its chip" />
+        <Box mt={6}>{chips}</Box>
       </Box>
-
-      {/* What this file computes, it declares (the standing Methods rule). */}
-      <Box>
-        {pane === "Xt" ? (
-          <Text size="xs" c="dimmed">
-            X(t) is the dryer&apos;s published column{" "}
-            <b>{view.unit}.{X_COLUMN_SUFFIX}</b> against the driver&apos;s
-            own t.  The colour split is the one thing computed here: each
-            emitted sample is compared with the engine&apos;s X_c using the
-            engine&apos;s own strict inequality (X &gt; X_c is constant
-            rate), so a sample sitting exactly on X_c is falling-rate here
-            for the same reason it is in the solver.
-          </Text>
-        ) : (
-          <Text size="xs" c="dimmed">
-            R(X) is the published column <b>{view.unit}.{R_COLUMN_SUFFIX}</b>
-            {" "}plotted against <b>{view.unit}.{X_COLUMN_SUFFIX}</b> — the
-            same two engine series, one against the other.  Time runs right
-            to left (the tray dries).  The flat stretch sits at R_c; the
-            corner is at X_c; the sloping segment heads for R = 0 at X_eq,
-            which is where the declared law puts it.
-          </Text>
-        )}
-
-        {/* The break time — present or absent, always a sentence. */}
-        <Text size="xs" c={view.tCrit.present ? "dimmed" : "orange"} mt={2}>
-          {view.tCrit.present
-            ? `t_critical = ${fmt(view.tCrit.t)} s — ${view.tCrit.note}`
-            : `t_critical NOT PUBLISHED — ${view.tCrit.note}`}
-        </Text>
-
-        {/* The engine's own words about the law that draws the tail. */}
-        <Text size="xs" c="dimmed" mt={2}>
-          {view.notice !== null
-            ? `Engine, verbatim: ${view.notice}`
-            : "The engine's falling-rate sentence could not be read from "
-              + "this run's log — it is quoted here when present, and never "
-              + "paraphrased when absent."}
-        </Text>
-      </Box>
-    </Stack>
+      <Stack gap={8} w={{ base: "100%", sm: 250 }} style={{ flexShrink: 0 }}>{controls}</Stack>
+    </Flex>
   );
 
-  // ---- the chapter, as blocks -----------------------------------------------
-  const bench = (node: JSX.Element): Piece => ({ kind: "bench", node });
-  const waits: Piece[] = [bench(
-    <Text size="sm" c="dimmed" data-waits-for-prediction="">
-      This part draws once the prediction is committed.</Text>)];
-  const gate = (pieces: Piece[]): Piece[] => (ready ? pieces : waits);
+  /* What this file computes, it declares (the standing Methods rule). */
+  const figureNotes = view === null ? null : (
+    <Box data-curve-notes="">
+      {pane === "Xt" ? (
+        <Text size="xs" c="dimmed">
+          X(t) is the dryer&apos;s published column{" "}
+          <b>{view.unit}.{X_COLUMN_SUFFIX}</b> against the driver&apos;s
+          own t.  The colour split is the one thing computed here: each
+          emitted sample is compared with the engine&apos;s X_c using the
+          engine&apos;s own strict inequality (X &gt; X_c is constant
+          rate), so a sample exactly on X_c is falling-rate here
+          as it is in the solver.
+        </Text>
+      ) : (
+        <Text size="xs" c="dimmed">
+          R(X) is the published column <b>{view.unit}.{R_COLUMN_SUFFIX}</b>
+          {" "}plotted against <b>{view.unit}.{X_COLUMN_SUFFIX}</b>: the
+          same two engine series, one against the other.  Time runs right
+          to left.  The flat segment is at R_c; the
+          corner is at X_c; the sloping segment reaches R = 0 at X_eq,
+          where the declared law puts it.
+        </Text>
+      )}
 
-  const decision = recorded !== undefined ? recorded : loadCurveDecision();
-  const built = decision ? buildCurveDecision(decision) : null;
-  const observed = busy || view === null || k === null || k.R_constant === null
-    ? null : observedPace(view.R, k.R_constant);
+      {/* The break time — present or absent, always a sentence. */}
+      <Text size="xs" c={view.tCrit.present ? "dimmed" : "orange"} mt={2}>
+        {view.tCrit.present
+          ? `t_critical = ${fmt(view.tCrit.t)} s — ${view.tCrit.note}`
+          : `t_critical NOT PUBLISHED — ${view.tCrit.note}`}
+      </Text>
 
-  //  Until the commit the page is ONE block, the question with its prediction: nothing else is
-  //  announced before the student has guessed (and the chapter rule R4, at most two parts before
-  //  the first numbered step, holds: tests/chapterOrder.test.ts).
-  const allBlocks: LessonBlock[] = [
-    { id: "tray", anchor: "question", title: "How does a wet tray dry?", pieces: [bench(
-      <Text size="sm">
-        A tray of wet sugar stands in warm air.  The water left in it is counted as X, kilograms of
-        water per kilogram of dry solid: it starts high and the air takes it away.  You will predict
-        how the water leaves, then read the curve the engine integrates for this tray.
-      </Text>)] },
-    { id: "predict", anchor: "act", title: "Predict first",
-      pieces: [{ kind: "predict", id: DRYING_PREDICTIONS[0].id, children: null }] },
-    { id: "read", anchor: "act", title: "Read the curve the engine integrated",
-      pieces: gate([bench(readCurve), bench(plots)]) },
-    { id: "periods", anchor: "explain", title: "Two periods, and what sets each",
-      pieces: gate([
-        { kind: "step", n: 1 }, { kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 },
-        bench(<HotProductCard />),
-      ]) },
-    { id: "sizing", anchor: "diagnose", title: "Sizing on the constant rate alone",
-      pieces: gate([{ kind: "step", n: 5 }]) },
-    { id: "check", anchor: "check", title: "Check",
-      pieces: gate([{ kind: "check", ids: ["two-periods", "break-time", "critical-moisture", "falling-rate", "size-the-time"] }]) },
-    ...(src === "classroom" ? [{ id: "loading", anchor: "act" as const, title: "Load the tray less",
-      pieces: gate([bench(
-        <LoadingCollapseCard loading={knobs["area"] ?? 4}
-          endTime={knobs["endTime"] ?? 3000}
-          overridesAt={(L, T) => knobOverrides({ ...knobs, area: L, endTime: T })}
-          baseKey={JSON.stringify({ ...knobs, area: 0, endTime: 0 })} />)]) }] : []),
-    { id: "time", anchor: "explain", title: "What the time is proportional to, and the last percent",
-      pieces: gate([
-        { kind: "step", n: 6 }, { kind: "step", n: 7 },
-        ...(view !== null ? [bench(
-          <LastPercentCard run={{ traj: trajectory, kpis: kpis?.[view.unit] }} />)] : []),
-        bench(<TrayDayCard />),
-        { kind: "step", n: 8 },
-        bench(<SprayChamberCard />),
-      ]) },
-    { id: "check2", anchor: "check", title: "Check again",
-      pieces: gate([{ kind: "check", ids: ["loading", "last-percent"] }]) },
-    { id: "decide", anchor: "check", title: "Decide",
-      pieces: !ready ? [] : built
-        ? [bench(
-          <Box px="sm" py={8} data-card="stored-decision"
-            style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-            <Title order={5}>One tray, one target, two changes</Title>
-            <OriginMark of={["engine", "assumption"]}
-              run={{ mode: "recorded", case: decision!.case, commit: decision!.engineCommit }}
-              assumed="the target moisture, the deadline and the two changes" />
-          </Box>), { kind: "check", ids: ["decide"] }]
-        : [bench(<Text size="sm" c="dimmed" data-decision-disabled="">
-            This decision waits for its recorded run, which has not been recorded yet.</Text>)] },
+      {/* The engine's own words about the law that draws the tail. */}
+      <Text size="xs" c="dimmed" mt={2}>
+        {view.notice !== null
+          ? `Engine, verbatim: ${view.notice}`
+          : "The engine's falling-rate sentence could not be read from "
+            + "this run's log — it is quoted here when present, and never "
+            + "paraphrased when absent."}
+      </Text>
+    </Box>
+  );
+
+  // ---- the worked examples on the figure's run -------------------------------
+  //  Each takes its numbers from the run of the figure (the reader's controls)
+  //  and writes its own arithmetic out; none evaluates a property.
+  const live = src === "classroom";
+  const L = knobs["area"] ?? 4;                       // kg dry solid / m2, the control
+  const areaM2 = TRAY_DRY_SOLID_KG / L;               // what the control writes into the case
+  const nExp = knobs["curveExponent"] ?? 1;
+  const tEnd = knobs["endTime"] ?? 3000;
+  const m0 = kpis?.["campaign"]?.["mass_kg_initial"] ?? null;
+  const mOut = kpis?.["campaign"]?.["mass_kg_external_out"] ?? null;
+  const X0 = k?.X_initial ?? null, Xf = k?.X_final ?? null;
+  const Xc = k?.X_critical ?? null, Xeq = k?.X_equilibrium ?? null, Rc = k?.R_constant ?? null;
+  const ms = m0 !== null && X0 !== null ? drySolidOf(m0, X0) : null;
+  const kY = useMemo(() => declaredKY(tutorialByName(DRYING_WITNESS)?.files.rawFiles?.[FLOWSHEET]), []);
+  const marks = (arithmetic: string, note: string): JSX.Element => (
+    <>
+      <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the controls of the figure"]} />
+      <OriginMark of="page" arithmetic={arithmetic} note={note} />
+    </>
+  );
+  const onlyClassroom = (n: number, title: string): JSX.Element => (
+    <Example n={n} title={title}>
+      <Text size="sm" c="dimmed" data-example-needs-classroom="">
+        This example is worked on the tray of this chapter: select Classroom in the controls of the figure.
+      </Text>
+    </Example>
+  );
+  const waiting = <Text size="sm" c="dimmed">The numbers appear when the engine has integrated the tray.</Text>;
+
+  const exMoisture = !live ? onlyClassroom(EXAMPLES.moisture, "Moisture content of the charge on both bases") : (
+    <Example n={EXAMPLES.moisture} title="Moisture content of the charge on both bases">
+      {marks("m_s = m_0/(1 + X_0);  moisture = m_0 − m_s;  w = X/(1 + X);  evaporated = m_s (X_0 − X_end)",
+        "the dry solid, the wet-basis values and the evaporated mass are the page's arithmetic on the engine's X and masses")}
+      {X0 === null || Xf === null || m0 === null || ms === null ? waiting : (
+        <Text size="sm" data-example-moisture="">
+          The engine reports a charge of {fmt(m0)} kg at X_0 = {fmt(X0)} kg/kg dry solid.  The dry solid is
+          m_s = {fmt(m0)} / (1 + {fmt(X0)}) = {fmt(ms)} kg and the moisture {fmt(m0 - ms)} kg.  On the wet basis
+          the charge is at w_0 = {fmt(X0)} / (1 + {fmt(X0)}) = {fmt(wetBasis(X0), 4)}, that is {fmt(100 * wetBasis(X0), 4)} % of
+          the wet mass.  At the end of the run the engine reports X = {fmt(Xf)}, w = {fmt(wetBasis(Xf), 4)}.  The moisture
+          evaporated is m_s (X_0 − X) = {fmt(ms)} × ({fmt(X0)} − {fmt(Xf)}) = {fmt(ms * (X0 - Xf))} kg
+          {mOut !== null ? `; the engine books ${fmt(mOut)} kg as the outlet stream of evaporated moisture` : ""}.
+          {" "}The moisture content fell by {fmt(100 * (1 - Xf / X0), 3)} % on the dry basis and by
+          {" "}{fmt(100 * (1 - wetBasis(Xf) / wetBasis(X0)), 3)} % on the wet basis: the two bases are not
+          interchangeable in a balance.
+        </Text>
+      )}
+    </Example>
+  );
+
+  const Tgas = knobs["airT"] ?? null;
+  const exConstant = !live ? onlyClassroom(EXAMPLES.constantRate, "Constant-rate flux, evaporation rate and latent load") : (
+    <Example n={EXAMPLES.constantRate} title="Constant-rate flux, evaporation rate and latent load">
+      {marks("ΔY = R_c/k_Y;  A = m_s/L;  evaporation rate = R_c A;  λ(T_wb) = latent duty/(R_c A);  depression = T − T_wb",
+        "the driving force, the area, the evaporation rate and the latent heat are recovered by the page from the engine's KPIs")}
+      <OriginMark of="reference"
+        note={`k_Y = ${kY ?? "…"} kg/(m² s) per unit humidity ratio, read from the flowsheetDict of the case as declared; it is not a control`} />
+      {k === null || Rc === null || k.T_wb === null || Tgas === null ? waiting : (
+        <Text size="sm" data-example-constant="">
+          For the gas of the controls, T = {fmt(Tgas)} K and Y = {fmt(knobs["airY"])} kg/kg dry gas, the engine reports
+          T_wb = {fmt(k.T_wb)} K, a wet-bulb depression of {fmt(Tgas - k.T_wb, 4)} K, and
+          R_c = {Rc.toExponential(4)} kg/(m² s).
+          {kY !== null ? ` With the declared k_Y = ${kY}, the driving force is Y_sat(T_wb) − Y = R_c/k_Y = ${fmt(Rc / kY, 4)} kg/kg.` : ""}
+          {" "}The exposed area is A = m_s/L = {fmt(TRAY_DRY_SOLID_KG)} / {fmt(L)} = {fmt(areaM2, 4)} m², so the
+          evaporation rate in the constant-rate period is R_c A = {(Rc * areaM2).toExponential(4)} kg/s.
+          {k.latentDuty_kW !== null
+            ? ` The engine reports a latent load of ${fmt(k.latentDuty_kW)} kW at that rate, which corresponds to λ(T_wb) = ${fmt(k.latentDuty_kW / (Rc * areaM2), 4)} kJ/kg.`
+            : ""}
+          {" "}The loading control changes A and the evaporation rate and leaves R_c unchanged; the gas controls
+          change T_wb and R_c.
+        </Text>
+      )}
+    </Example>
+  );
+
+  const handTc = Rc !== null && X0 !== null && Xc !== null && Rc > 0 && X0 > Xc ? (L / Rc) * (X0 - Xc) : null;
+  const exBreak = !live ? onlyClassroom(EXAMPLES.breakTime, "Duration of the constant-rate period") : (
+    <Example n={EXAMPLES.breakTime} title="Duration of the constant-rate period">
+      {marks("t_c = L (X_0 − X_c)/R_c", "the hand value of t_c, on the engine's X_0, X_c and R_c and the loading of the controls")}
+      {view === null || X0 === null || Xc === null || Rc === null ? waiting : handTc === null ? (
+        <Text size="sm" data-example-break="">
+          The charge starts at X_0 = {fmt(X0)}, at or below X_c = {fmt(Xc)}: the whole run is in the falling-rate period.
+        </Text>
+      ) : (
+        <Text size="sm" data-example-break="">
+          t_c = L (X_0 − X_c)/R_c = {fmt(L)} × ({fmt(X0)} − {fmt(Xc)}) / {Rc.toExponential(4)} = {fmt(handTc, 5)} s.
+          {" "}{view.tCrit.present
+            ? `The engine observed the crossing of X_c at t_critical = ${fmt(view.tCrit.t, 6)} s, a difference of ${fmt(100 * Math.abs(view.tCrit.t - handTc) / handTc, 2)} % from the hand value.`
+            : `The engine published no t_critical: ${view.tCrit.note}`}
+          {" "}The run length of the controls is {fmt(tEnd)} s.
+        </Text>
+      )}
+    </Example>
+  );
+
+  const tau = Rc !== null && Xc !== null && Xeq !== null && Rc > 0 ? (L / Rc) * (Xc - Xeq) : null;
+  const phiEnd = Xf !== null && Xc !== null && Xeq !== null ? (Xf - Xeq) / (Xc - Xeq) : null;
+  const exFalling = !live ? onlyClassroom(EXAMPLES.fallingRate, "Time scale of the falling-rate period") : (
+    <Example n={EXAMPLES.fallingRate} title="Time scale of the falling-rate period">
+      {marks("τ = L (X_c − X_eq)/R_c;  Φ_end = (X_end − X_eq)/(X_c − X_eq);  for n < 1, time from the break to X_eq = τ/(1 − n)",
+        "τ, the final Φ and the finite time for n < 1 are the page's arithmetic on the engine's KPIs")}
+      {view === null || tau === null || Xc === null || Xeq === null ? waiting : (
+        <>
+          <Text size="sm" data-example-falling="">
+            τ = L (X_c − X_eq)/R_c = {fmt(L)} × ({fmt(Xc)} − {fmt(Xeq)}) / {Rc!.toExponential(4)} = {fmt(tau, 5)} s,
+            with the exponent n = {fmt(nExp)} of the controls.
+            {" "}{Math.abs(nExp - 1) < 1e-9
+              ? `With n = 1 the free moisture content falls by a factor e every ${fmt(tau, 4)} s and by half every ${fmt(tau * Math.LN2, 4)} s; it does not reach X_eq.`
+              : nExp < 1
+                ? `With n < 1 the declared curve reaches X_eq at τ/(1 − n) = ${fmt(tau / (1 - nExp), 4)} s after the break.`
+                : "With n > 1 the tail is algebraic: slower than the exponential of n = 1, and it does not reach X_eq."}
+            {" "}{phiEnd !== null && Xf !== null
+              ? (Xf > Xc
+                ? `The run ended at X = ${fmt(Xf)}, above X_c: the falling-rate period was not reached.`
+                : `At the end of the run X = ${fmt(Xf)}, that is Φ = ${fmt(phiEnd, 3)} of the free moisture content at X_c.`)
+              : ""}
+          </Text>
+          <Text size="xs" c="dimmed">
+            {view.notice !== null ? `Engine, verbatim: ${view.notice}` : "The engine's falling-rate sentence was not found in this run's log."}
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  const exEquilibrium = !live ? onlyClassroom(EXAMPLES.equilibrium, "Equilibrium moisture content in the gas of the controls") : (
+    <Example n={EXAMPLES.equilibrium} title="Equilibrium moisture content in the gas of the controls">
+      {marks("free moisture content = X − X_eq", "the two subtractions are the page's")}
+      {view === null || Xeq === null || X0 === null || Xc === null ? waiting : (
+        <>
+          <Text size="sm" data-example-equilibrium="">
+            For the gas of the controls the engine reports X_eq = {fmt(Xeq)} kg/kg dry solid.  The free moisture
+            content is {fmt(X0 - Xeq, 4)} kg/kg at the start and {fmt(Xc - Xeq, 4)} kg/kg at X_c; a specification below
+            {" "}{fmt(Xeq, 4)} is not reached in this gas.  A lower humidity or a higher temperature in the controls
+            lowers the water activity of the gas and X_eq with it, and raises R_c at the same time.
+          </Text>
+          <Text size="xs" c="dimmed" data-equilibrium-notice="">
+            {view.equilibriumNotice !== null
+              ? `Engine, verbatim: ${view.equilibriumNotice}`
+              : "The engine's sentence on X_eq (the GAB constants and the water activity) was not found in this run's log."}
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity, titled by it -------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: DRYING_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "curve", title: DRYING_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, ...(figureNotes ? [bench(figureNotes)] : [])] },
+    section("moisture-content", 2, bench(exMoisture)),
+    section("constant-rate", 3, bench(exConstant)),
+    section("critical-moisture", 4, bench(exBreak)),
+    section("falling-rate", 5, bench(exFalling), bench(<HotProductCard n={EXAMPLES.solidTemperature} />)),
+    section("equilibrium", 6, bench(exEquilibrium)),
+    section("drying-time", 7,
+      bench(live && view !== null
+        ? <LastPercentCard n={EXAMPLES.timeToTarget} run={{ traj: trajectory, kpis: kpis?.[view.unit] }}
+            loading={L} exponent={nExp} engine={{ busy, runKey: knobsKey }} />
+        : live ? <Example n={EXAMPLES.timeToTarget} title={CARD_TITLES.lastPercent}>{waiting}</Example>
+          : onlyClassroom(EXAMPLES.timeToTarget, CARD_TITLES.lastPercent)),
+      bench(live
+        ? <LoadingCollapseCard n={EXAMPLES.loading} loading={L} endTime={tEnd}
+            overridesAt={(Lk, T) => knobOverrides({ ...knobs, area: Lk, endTime: T })}
+            baseKey={JSON.stringify({ ...knobs, area: 0, endTime: 0 })} />
+        : onlyClassroom(EXAMPLES.loading, CARD_TITLES.loading))),
+    section("sizing", 8, bench(<TrayDayCard n={EXAMPLES.trayDay} />)),
+    section("spray-chamber", 9, bench(<SprayChamberCard n={EXAMPLES.sprayChamber} />)),
   ];
 
-  const blocks: LessonBlock[] = ready ? allBlocks : [{
-    ...allBlocks[0]!, pieces: [...allBlocks[0]!.pieces, ...allBlocks[1]!.pieces, ...waits],
-  }];
+  //  The recorded comparison (halve the loading or heat the gas) is a problem
+  //  like the others, built from the stored run; absent the recording it is
+  //  not asked.
+  const decision = recorded !== undefined ? recorded : loadCurveDecision();
+  const built = decision ? buildCurveDecision(decision) : null;
 
   const doc: LessonDoc = {
-    title: "The drying curve, and what decides the time",
-    lead: {
-      orient: "A tray of wet sugar dries in warm air.  You predict how it loses water, then read the "
-        + "engine's curve and what it means for a dryer's size.",
-      conclusionAt: "sizing",
-    },
-    question: "A tray of wet product goes into a warm air stream.  Pull it "
-      + "out too soon and it is too damp to pack and spoils; leave it in and "
-      + "the plant pays for hours of hot air for nothing.  The dryer is "
-      + "sized from the drying time.  How long does a wet solid "
-      + "take to dry, and what sets that time?  The run below is that tray "
-      + "(2 kg of dry sucrose solid on 0.5 m²), integrated by the engine.",
+    form: "handbook",
+    title: CHAPTER_TITLE,
+    question: DRYING_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {k === null || view === null
+            ? "The tray of the figure: the engine is integrating it."
+            : `The tray of the figure, with the controls as set: X_0 = ${fmt(k.X_initial, 4)}, R_c = ${k.R_constant !== null ? k.R_constant.toExponential(3) : "—"} kg/(m² s); `
+              + (view.tCrit.present
+                ? `the constant-rate period ends at t = ${fmt(view.tCrit.t, 4)} s`
+                : "the end of the constant-rate period was not observed in this run")
+              + `, and X = ${fmt(k.X_final, 4)} kg/kg at the end of the run, against X_eq = ${fmt(k.X_equilibrium, 4)}.`}
+        </Text>
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the controls of the figure"]} />
+      </Group>
+    ),
     steps: DRYING_STEPS,
     quiz: DRYING_QUIZ,
     limits: DRYING_LIMITS,
     blocks,
-    predictions: DRYING_PREDICTIONS.map((pr) => ({
-      id: pr.id, q: pr.q, options: pr.options, why: pr.why, observed,
-      failed: busy ? null : err ?? null,
-    })),
   };
-  //  Nothing of the checks (or the stored decision) is drawn before the commit.
-  const shown: LessonDoc = ready ? { ...doc, quiz: built ? [...DRYING_QUIZ, built] : DRYING_QUIZ } : { ...doc, quiz: [] };
+  const shown: LessonDoc = built ? { ...doc, quiz: [...DRYING_QUIZ, built] } : doc;
   return <LessonDocument tool="drying" doc={shown} alerts={alerts} />;
 }

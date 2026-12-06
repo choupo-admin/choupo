@@ -13,13 +13,13 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  chartCurveChapters -- the Chart and the Curve chapters of Drying.  The Curve
-  chapter is on the anchor skeleton (C535 S6); the Chart chapter is the
-  handbook pilot since 2026-12-06 (docs/design/c535-handbook-chapter.md):
-  nothing of it waits for a prediction, and its recorded decision is a worked
-  example.  Defects each test would have caught: an engine
-  panel or a check drawn before the prediction is committed; a lead or a
-  question that states the answer of its own prediction or quiz; an engine
+  chartCurveChapters -- the Chart and the Curve chapters of Drying, both
+  handbook chapters (docs/design/c535-handbook-chapter.md; the Chart since the
+  pilot of 2026-12-06, the Curve since the rollout): nothing of either waits
+  for a prediction.  The Chart's recorded decision is a worked example; the
+  Curve's is its last problem.  Defects each test would have caught: a part of
+  a chapter that waits for an answer; a lead box, an anchor tag or a
+  prediction left on a handbook chapter; an engine
   mark without its run; a decision whose right answer is typed instead of read
   from the recording; a hint that points at a step the lesson does not have;
   the Chart card that still said the default pair is nitrogen.
@@ -35,21 +35,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
-import { leadProblems } from "../src/ui/methods/lessonDocument.js";
-import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
+import { resetPredictions } from "../src/ui/methods/lessonPredict.js";
 import { PsychroTool, richerState } from "../src/ui/methods/PsychroTool.js";
-import { DryingCurveTool } from "../src/ui/methods/DryingCurveTool.js";
+import { CHAPTER_TITLE, DryingCurveTool } from "../src/ui/methods/DryingCurveTool.js";
 import {
   EXAMPLE_STATES, PSYCHRO_LIMITS, PSYCHRO_OPENING, PSYCHRO_QUIZ, PSYCHRO_STEPS,
 } from "../src/ui/methods/psychroLesson.js";
 import {
-  DRYING_LIMITS, DRYING_PREDICTIONS, DRYING_QUIZ, DRYING_STEPS,
+  DRYING_OPENING, DRYING_QUIZ, DRYING_STEPS,
 } from "../src/ui/methods/dryingLesson.js";
 import {
   buildChartExample, loadChartDecision, roomierDay, type ChartDecisionRecord,
 } from "../src/ui/methods/chartDecision.js";
 import {
-  buildCurveDecision, loadCurveDecision, observedPace, sooner, timesToTarget, type CurveDecisionRecord,
+  buildCurveDecision, loadCurveDecision, sooner, timesToTarget, type CurveDecisionRecord,
 } from "../src/ui/methods/curveDecision.js";
 
 // The Plotly kit never draws under node; mock it at its one seam (as the other tool tests do).
@@ -85,44 +84,60 @@ describe("the predict gate", () => {
     expect(h).toContain("katex");
     for (const q of PSYCHRO_QUIZ) expect(h, q.id).toContain(`data-quiz-question="${q.id}"`);
   });
-  it("Curve: no engine mark, no check and no formula before the commit, and only two parts (chapter rule R4)", () => {
+  it("Curve (a handbook chapter): the figure, its controls, every section and the problems are drawn with no commit", () => {
     const h = drawCurve(null);
-    expect((h.match(/<h4/g) ?? []).length).toBe(2);   // the question block and the limits
-    expect(h).toContain("Commit my prediction");
-    expect(h).toContain("data-waits-for-prediction");
-    expect(h).not.toContain("data-origin=");
-    expect(h).not.toContain("katex");
-    expect(h).not.toContain("data-quiz-question=");
-  });
-  it("after the commit the Curve page draws its five anchors, its checks and its marks in words; the Chart has no anchors", () => {
-    commitPrediction(DRYING_PREDICTIONS[0].id, 1);
-    const h = drawCurve(null);
-    for (const a of ["question", "act", "explain", "check", "limits"]) expect(h).toContain(`data-lesson-anchor="${a}"`);
+    expect(h).not.toContain("Commit my prediction");
+    expect(h).not.toContain("data-waits-for-prediction");
+    expect(h).toContain("data-curve-bench");
+    expect(h).toContain("data-origin=");
+    expect(h).toContain("katex");
+    for (const st of DRYING_STEPS) expect(h, st.title).toContain(`>${st.title}</h4>`);
     for (const q of DRYING_QUIZ) expect(h, q.id).toContain(`data-quiz-question="${q.id}"`);
-    expect(h).toContain("computed now by Choupo");
-    expect(h).toContain('data-lesson-anchor="diagnose"');
-    expect(drawChart(null)).toContain("computed now by Choupo");
-    expect(drawChart(null)).not.toContain("data-lesson-anchor");
+    expect(h).toContain(">Problems</h4>");
+  });
+  it("neither chapter has an anchor, a lead box or a prediction; both carry their marks in words", () => {
+    for (const h of [drawCurve(null), drawChart(null)]) {
+      expect(h).toContain("computed now by Choupo");
+      expect(h).not.toContain("data-lesson-anchor");
+      expect(h).not.toContain("data-lesson-lead");
+      expect(h).not.toContain("Short of time?");
+      expect(h).not.toContain("In ten minutes");
+    }
+    const d = src("DryingCurveTool.tsx"), l = src("dryingLesson.ts");
+    for (const gone of ["usePredictionCommit", "DRYING_PREDICTIONS", "gate(", "lead:", "anchor:"])
+      expect(d, gone).not.toContain(gone);
+    expect(l).not.toContain("DRYING_PREDICTIONS");
+  });
+  it("the Curve chapter opens on its title, its summary paragraph and one engine number, then the figure", () => {
+    const h = drawCurve(null);
+    const at = (x: string): number => h.indexOf(x);
+    expect(at(`>${CHAPTER_TITLE}</h3>`)).toBeGreaterThan(0);
+    expect(at("data-handbook-opening")).toBeLessThan(at("data-opening-number"));
+    expect(at("data-opening-number")).toBeLessThan(at("data-curve-bench"));
+    //  the figure stands before its own text, and before every other section
+    expect(at("data-curve-bench")).toBeLessThan(at('data-handbook-section="moisture-content"'));
+    expect(DRYING_OPENING).toMatch(/^A drying curve is the moisture content/);
+    expect(DRYING_OPENING).toMatch(/constant drying conditions/);
   });
 });
 
-describe("leads and questions give no answer", () => {
-  const curveLead = "A tray of wet sugar dries in warm air.  You predict how it loses water, then read the "
-    + "engine's curve and what it means for a dryer's size.";
-  it("the Curve lead holds no digit and no right-answer text; the Chart, a handbook chapter, has no lead box", () => {
-    expect(leadProblems({ title: "", question: "", steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS }, curveLead)).toEqual([]);
-    expect(drawChart(null)).not.toContain("Short of time?");
-    expect(drawChart(null)).not.toContain("data-lesson-lead");
-    commitPrediction(DRYING_PREDICTIONS[0].id, 1);
-    expect(drawCurve(null)).toContain("Short of time?");
-  });
-  it("the Chart question no longer says relative humidity falls; the Curve question no longer says it does not", () => {
+describe("the openings give no answer and coach nobody", () => {
+  it("the Chart question no longer says relative humidity falls; the Curve text types no number of its problems", () => {
     const c = src("PsychroTool.tsx"), d = src("DryingCurveTool.tsx");
     expect(c).not.toMatch(/falls, so that percentage/);
     expect(c).not.toMatch(/keep its humidity/);
     expect(d).not.toMatch(/it does not, and a dryer/);
     expect(d).not.toMatch(/1\.43 ks|1\.69 ks/);
     expect(c).not.toMatch(/Y = 0\.1525/);
+  });
+  it("the Curve chapter's prose is a handbook's: no second person, no coaching words, no slogans as titles", () => {
+    const texts = [DRYING_OPENING, ...DRYING_STEPS.flatMap((st) => [st.title, st.body, st.note ?? "",
+      ...(st.where ?? []).map((w) => w.means)])];
+    for (const t of texts) {
+      expect(t, t.slice(0, 60)).not.toMatch(/\b(you|your|we|our|let us)\b/i);
+      expect(t, t.slice(0, 60)).not.toMatch(/misconception|by the end of|in ten minutes|prediction|predict first/i);
+    }
+    for (const st of DRYING_STEPS) expect(st.title, st.title).not.toMatch(/[:,!?]| and you /);
   });
   it("the Chart card no longer says the default pair is nitrogen", () => {
     expect(src("PsychroTool.tsx")).not.toMatch(/default pair, nitrogen/);
@@ -152,13 +167,6 @@ describe("the comparisons are answered by an ordering of engine numbers", () => 
     expect(richerState(0.0100, 0.0102)).toBe(2);
     expect(richerState(null, 0.01)).toBeNull();
     expect(EXAMPLE_STATES).toHaveLength(2);
-  });
-  it("Curve: steady to the end / steady then slower / slower from the start", () => {
-    expect(observedPace([1, 1, 1, 1], 1)).toBe(0);
-    expect(observedPace([1, 1, 0.5, 0.1], 1)).toBe(1);
-    expect(observedPace([0.6, 0.4, 0.2], 1)).toBe(2);
-    expect(observedPace([], 1)).toBeNull();
-    expect(DRYING_PREDICTIONS[0].options).toHaveLength(3);
   });
 });
 
@@ -257,11 +265,17 @@ describe("Curve decision, read from the recording", () => {
     const between: CurveDecisionRecord = { ...rec, deadline_s: Math.max(t.halve!, t.heat!) - 1 };
     expect(sooner(between)).toBe(t.halve! > t.heat! ? 1 : 0);
   });
-  it("draws the stored run with its mark and the check once committed", () => {
-    commitPrediction(DRYING_PREDICTIONS[0].id, 1);
-    expect(drawCurve(rec)).toContain('data-quiz-question="decide"');
-    expect(drawCurve(rec)).toContain("stored result of case");
-    expect(drawCurve(null)).toContain("data-decision-disabled");
+  it("is the last of the problems, with its recorded numbers marked; without a recording it is not asked", () => {
+    const h = drawCurve(rec);
+    expect(h).toContain('data-quiz-question="decide"');
+    expect(h.indexOf('data-quiz-question="decide"')).toBeGreaterThan(h.indexOf(">Problems</h4>"));
+    expect(h.indexOf('data-quiz-question="decide"')).toBeGreaterThan(h.indexOf('data-quiz-question="last-percent"'));
+    const q = buildCurveDecision(rec)!;
+    for (const d of q.data!.filter((x) => x.origin === "engine"))
+      expect(d.note).toBe(`stored run of ${rec.case} (engine ${rec.engineCommit})`);
+    expect(DRYING_STEPS.some((st) => st.n === q.hintStep)).toBe(true);
+    for (const n of q.steps) expect(DRYING_STEPS.some((st) => st.n === n), `step ${n}`).toBe(true);
+    expect(drawCurve(null)).not.toContain('data-quiz-question="decide"');
   });
 });
 

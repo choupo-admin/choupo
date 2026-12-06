@@ -1,1 +1,2 @@
 # tool	rule	why it fails today (a rename, not a reordering; the row goes when the page is fixed)
+drying	R4	a handbook chapter (C535) has one <h4> section per quantity and no numbered step, so R4 (a rule of the anchor form) cannot hold; the row goes when the kit exempts the handbook form

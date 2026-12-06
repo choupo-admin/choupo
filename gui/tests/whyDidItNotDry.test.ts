@@ -292,12 +292,15 @@ describe("the pages", () => {
     expect(h).toContain("no kinetics");
     expect(h).not.toMatch(/T_particle|particle temperature [=:]/);
   });
-  it("the drying page shows the three new cards after the original five steps", () => {
-    commitPrediction("drying-pace", 1);   // the page draws its steps and cards after the prediction (C535 S6)
+  it("the drying-curve chapter (a handbook chapter) draws its loading, time-to-target and spray-chamber examples in their sections", () => {
     const h = html(DryingCurveTool);
-    expect(h).toContain("The drying curve, and what decides the time");
-    expect(h).toContain("6 · To dry faster, load less");
-    expect(h).toContain("8 · The spray chamber");
+    expect(h).toContain("Batch drying: the drying curve");
+    // the time-to-target example reads the figure's run, so without an engine it shows its heading only
+    for (const a of ['data-card="loading"', "Example 7. Time to a specified moisture content", 'data-card="spray-chamber"',
+      ">Drying time</h4>", ">Residence time in a spray chamber</h4>"])
+      expect(h, a).toContain(a);
+    expect(h.indexOf(">Drying time</h4>")).toBeLessThan(h.indexOf('data-card="loading"'));
+    expect(h.indexOf(">Residence time in a spray chamber</h4>")).toBeLessThan(h.indexOf('data-card="spray-chamber"'));
   });
   it("the selection page is one lesson document of blocks: question, the prediction and the selector, the explanations, the checks, the foot; the kept headings, no hand parts", () => {
     commitPrediction("choose-type", 2);
