@@ -77,7 +77,7 @@ describe("the page names what is carried and what is recomputed", () => {
   it("no longer sends the duty to the unshifted run", () => {
     expect(body).not.toContain("everything else from the unshifted one");
     expect(body).toContain("Q = H_out(T, shifted composition) − H_in");
-    expect(body).toContain("recompute the enthalpy and the duty");
+    expect(body).toContain("the enthalpy and the duty are recomputed");
   });
   it("cites, by symbol, where the engine prices the outlet at T with the shifted composition", () => {
     // Held by symbol (C415), never by line number: the line-indexed form
