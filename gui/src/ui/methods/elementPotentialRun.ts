@@ -79,15 +79,15 @@ export const SHIFT_ATOMS: { readonly [sp: string]: readonly number[] } = {
 
 export const SHIFT_T = { id: "shiftT", label: "shift reactor temperature T",
   min: 600, max: 1100, step: 50, unit: "K", default: 800,
-  why: "The water-gas shift reactor, isothermal.  Watch how many iterations "
-    + "the Newton takes and where the element potentials land." } as const;
+  why: "Temperature of the isothermal water-gas shift reactor; it sets the "
+    + "iteration count of the Newton and the values of the element potentials." } as const;
 
 export const AMMONIA_T = { id: "ammoniaT",
   label: "ammonia reactor temperature T (10 % NH3 in air, 5 bar)",
   min: 500, max: 1100, step: 50, unit: "K", default: 700,
-  why: "Below about 800 K the least-squares seed stops the Newton at its "
-    + "first iteration; the engine then re-seeds.  Move T and read which "
-    + "route produced the answer." } as const;
+  why: "At 5 bar the least-squares seed stops the Newton at its first "
+    + "iteration below about 800 K, and the engine then re-seeds; the badges "
+    + "of Example 6 name the route that produced the answer." } as const;
 
 /** The dict scalars one run writes.  `T` is declared three times in the
  *  witness's flowsheet (shift, coking, ammonia -- in that order) and once in
