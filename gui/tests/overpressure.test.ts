@@ -60,7 +60,7 @@ import {
 } from "../src/ui/methods/letdown.js";
 import { LETDOWN_STEPS } from "../src/ui/methods/letdownLesson.js";
 import {
-  OVERPRESSURE_LIMITS, OVERPRESSURE_SOURCES, OVERPRESSURE_STEPS,
+  OVERPRESSURE_LIMITS, OVERPRESSURE_OPENING, OVERPRESSURE_SOURCES, OVERPRESSURE_STEPS,
 } from "../src/ui/methods/overpressureLesson.js";
 import { SAFETY_STEPS } from "../src/ui/methods/processSafetyLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
@@ -333,22 +333,21 @@ describe("overpressure: the lesson text", () => {
     for (const id of ["api520", "api521", "asme-viii", "diers-manual", "leung-1986"])
       expect(OVERPRESSURE_SOURCES.find((s) => s.id === id)!.used).toContain("NOT READ");
   });
-  it("the cited engine lines are the ones they name", () => {
-    const ev = tree("src/propertyOps/PropertyEvaluator.cpp").split("\n");
-    const pe = Number(/PropertyEvaluator\.cpp:(\d+)/.exec(all)![1]);
-    expect(ev[pe - 1]).toContain('matchPerComp("Hvap"');
-    const comp = tree("src/thermo/Component.cpp").split("\n");
-    const [c0, c1] = /Component\.cpp:(\d+)-(\d+)/.exec(all)!.slice(1).map(Number);
-    expect(comp[c0! - 1]).toContain("Component::Hvap_latent");
-    expect(comp.slice(c0! - 1, c1).join("\n")).toContain("closures::watsonLatent");   // the 0.38 exponent has one home, src/thermo/DerivedClosures.H
-    const th = tree("src/thermo/ThermoPackage.H").split("\n");
-    const t0 = Number(/ThermoPackage\.H:(\d+)/.exec(all)![1]);
-    expect(th[t0 - 1]).toMatch(/H_liquid_formation.*hvap/i);
-    const pp = tree("src/propertyOps/PropertyPoint.cpp").split("\n");
-    const [p0, p1] = /PropertyPoint\.cpp:(\d+)-(\d+)/.exec(all)!.slice(1).map(Number);
-    const block = pp.slice(p0! - 1, p1).join("\n");
-    expect(block).toContain("Cp_ig / (Cp_ig - constant::R)");
-    expect(block).toContain("eos().Z(");
+  it("the cited engine functions are in the files they name", () => {
+    const ev = tree("src/propertyOps/PropertyEvaluator.cpp");
+    expect(all).toContain("src/propertyOps/PropertyEvaluator.cpp");
+    expect(ev).toContain('matchPerComp("Hvap"');
+    const comp = tree("src/thermo/Component.cpp");
+    expect(all).toContain("Component::Hvap_latent (src/thermo/Component.cpp)");
+    expect(comp).toContain("Component::Hvap_latent");
+    expect(comp).toContain("closures::watsonLatent");   // the 0.38 exponent has one home, src/thermo/DerivedClosures.H
+    const th = tree("src/thermo/ThermoPackage.H");
+    expect(all).toContain("H_liquid_formation in src/thermo/ThermoPackage.H");
+    expect(th).toMatch(/H_liquid_formation.*hvap/i);
+    const pp = tree("src/propertyOps/PropertyPoint.cpp");
+    expect(all).toContain("src/propertyOps/PropertyPoint.cpp");
+    expect(pp).toContain("Cp_ig / (Cp_ig - constant::R)");
+    expect(pp).toContain("eos().Z(");
   });
 });
 
@@ -524,13 +523,13 @@ describe("overpressure (C112 point 3): a liquid chokes at the vena contracta, as
     expect(t).toMatch(/not universal/);
     expect(step(10).formula).toMatch(/P_\\mathrm\{vc\} > P_v/);
   });
-  it("the engine finding is cited on the lines it names", () => {
-    const t = stepText(10);
-    const src = tree("src/postProcessing/sizing/ReliefValveSize.cpp").split("\n");
-    expect(t).toContain("ReliefValveSize.cpp:361");
-    expect(src[361 - 1]).toContain("reliefMath::liquidArea");
-    expect(t).toContain("ReliefValveSize.cpp:376");
-    expect(src[376 - 1]).toContain("TWO-PHASE");
+  it("the engine finding is cited by the functions it names", () => {
+    const text = stepText(10);
+    const src = tree("src/postProcessing/sizing/ReliefValveSize.cpp");
+    expect(text).toContain("reliefMath::liquidArea in src/postProcessing/sizing/ReliefValveSize.cpp");
+    expect(src).toContain("reliefMath::liquidArea");
+    expect(text).toContain("the TWO-PHASE refusal in ReliefValveSize.cpp");
+    expect(src).toContain("TWO-PHASE");
   });
   it("the basic design's liquid scenarios come from drums at or above the sizer's back pressure", () => {
     for (const drum of ["Separator", "LetdownHP", "StorageFlash"]) {
@@ -605,10 +604,39 @@ describe("overpressure (C112 points 10, 11): disposal, and the compressor's flow
   });
   it("the blocked-outlet compressor's nominal flow is a declared hypothesis", () => {
     const t = stepText(2);
-    expect(t).toMatch(/didactic hypothesis/i);
+    expect(t).toMatch(/declared hypothesis/i);
     expect(t).toMatch(/nominal flow/i);
     for (const w of ["curve", "antisurge", "trips", "topology"]) expect(t).toContain(w);
     expect(tree("gui/src/ui/methods/OverpressureTool.tsx"))
-      .toContain("HYPOTHESIS: the compressor&apos;s nominal flow");
+      .toContain("declared hypothesis: the compressor&apos;s nominal flow");
+  });
+});
+
+describe("overpressure: the handbook chapter", () => {
+  const tool = tree("gui/src/ui/methods/OverpressureTool.tsx");
+  const lesson = tree("gui/src/ui/methods/overpressureLesson.ts");
+  it("is a handbook chapter with six worked examples, numbered in page order", () => {
+    expect(tool).toContain('form: "handbook"');
+    const heads = [...tool.matchAll(/<Example n=\{(\d+)\}/g)].map((m) => Number(m[1]));
+    expect(heads).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(tool).not.toMatch(/gate\(|data-waits-for-prediction|lead:/);
+  });
+  it("addresses nobody: no second person, no coaching imperative in the user-visible text", () => {
+    //  string literals and JSX text only; code comments are not user-visible
+    const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const src of [strip(tool), strip(lesson)]) {
+      expect(src).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
+      expect(src).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Choose)\b/);
+    }
+    //  the bench frame and the page as actor are gone from the prose
+    expect(strip(lesson)).not.toMatch(/\bbench(es)?\b|\bthis page\b|\bthe page\b/);
+  });
+  it("the opening paragraph carries the three results and the source caveat", () => {
+    expect(OVERPRESSURE_OPENING).toContain("largest");
+    expect(OVERPRESSURE_OPENING).toMatch(/not read/);
+    expect(OVERPRESSURE_OPENING).toContain("P_1");
+  });
+  it("the limits are titled by noun phrases", () => {
+    for (const l of OVERPRESSURE_LIMITS) expect(l.title, l.id).not.toMatch(/\b(is|are|does|do|not|no)\b/i);
   });
 });

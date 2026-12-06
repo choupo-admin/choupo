@@ -13,47 +13,48 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OverpressureTool -- "Designing for overpressure: scenarios, devices and
-  relief sizing" (DEV.md 4c C61, commissioned by Vitor 2026-10-11), on the
-  "Process safety" shelf beside the C60 page it links both ways.
+  OverpressureTool -- the EduTool `overpressure`, a handbook chapter (C535):
+  relief scenarios, the pressure levels of a protected vessel, the devices,
+  and the sizing equations for gas, liquid and fire, worked on fluid
+  properties the engine computes (DEV.md 4c C61, commissioned 2026-10-11).
 
-  A CONSTRUCTION: the reader drives the sizing.  Four benches, each placed
-  after the paragraphs that earn it:
-    * the PRESSURE LADDER (no engine run -- it is the Code's arithmetic on
-      the reader's own pressures), drawn as an inline SVG and a table;
-    * the LOOP GAS bench: the green-ammonia converter feed at 150 and 50 bar
-      under a blocked outlet -- Z and k from the relief01 witness, run in the
-      browser at the relieving pressures the ladder rule gives;
-    * the FIRE bench: an acetone drum -- the relieving temperature, latent
-      heat, Z and k from the relief02 witness, run TWICE whenever the MAWP
-      moves (once to find the boiling temperature at P1, once AT it);
-    * the LIQUID check (API 520's own Example 5, reproduced) and the
-      two-phase multiplier on the fire case's heat.
+  Six worked examples stand where their quantity is defined:
+    1  the pressure levels of a declared vessel (no engine run: the Code's
+       arithmetic on the declared pressures), drawn first;
+    2  the ammonia synthesis loop under a blocked outlet at 150 and 50 bar
+       (Z and k from the relief01 witness, run at the relieving pressures);
+    3  an acetone drum in a fire (the relieving temperature, latent heat, Z
+       and k from the relief02 witness, run twice whenever the MAWP moves:
+       once to find the boiling temperature at P1, once at it);
+    4  the liquid equation: API 520's Example 5 reproduced, and a pump
+       blocked into the drum;
+    5  the comparison of Examples 3 and 4 on one drum: the largest area
+       governs;
+    6  the same heat vented two-phase, a restricted energy estimate.
 
-  THE CHART COLOURS.  The ladder takes Mantine blue-6 (#228be6) for the
-  MAWP and the accumulation band, and orange-8 (#e8590c) for the relieving
-  pressure: the pair FrontEndLoadingTool validated, re-run here through the
-  dataviz palette validator against #1f1f1f, #172123 and #ffffff -- every
-  check passes on all three.  Every level is also NAMED in the drawing and
-  tabulated beside it, because colour alone is not identity.
+  CHART COLOURS.  The ladder takes the semantic inks (inkVar): info for the
+  MAWP and the accumulation band, warning for the relieving pressure.  Every
+  level is also named in the drawing and tabulated beside it, because colour
+  alone is not identity.
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useState } from "react";
 
 import {
-  Alert, Anchor, Box, Group, Loader, SegmentedControl, Stack, Table, Text,
-  Title,
+  Alert, Anchor, Box, Group, Loader, SegmentedControl, Table, Text, Title,
 } from "@mantine/core";
 
 import { useMethodRun, type MethodRunState } from "../../case/methodRun.js";
 import { tutorialByName } from "../../cases/tutorials.js";
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
+import { inkVar } from "../../theme/inks.js";
 import { KnobField, KnobNumber, PanelNote } from "./knobPanel.js";
-import { LessonLimits, LessonStepView, LessonReferences, Tex } from "./lessonStep.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  OVERPRESSURE_LIMITS, OVERPRESSURE_QUIZ, OVERPRESSURE_SOURCES, OVERPRESSURE_STEPS,
+  OVERPRESSURE_LIMITS, OVERPRESSURE_OPENING, OVERPRESSURE_QUIZ, OVERPRESSURE_SOURCES,
+  OVERPRESSURE_STEPS,
 } from "./overpressureLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import {
   ACCUMULATION, DESIGN_GUIDE_RELIEF, FIRE_COMPONENT, FIRE_DEFAULT_MAWP_BARG,
   FIRE_OP, FIRE_SHIPPED_T_K, LOOP_OPERATING, LOOP_OPS, PSI_PA, P_ATM_PA,
@@ -66,22 +67,18 @@ import {
   type ReliefScenario,
 } from "./overpressure.js";
 import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type OriginKind } from "./origin.js";
 
-/** The fire bench's other defaults: round numbers for the lesson. */
+/** The fire example's other defaults: round numbers declared for the chapter. */
 export const DEFAULT_WETTED_M2 = 40;
-/** The pump the liquid bench relieves [L/min]: a round number. */
+/** The pump flow of the liquid example [L/min]: a round number. */
 export const DEFAULT_PUMP_L_MIN = 500;
 
-const HUE_MAWP = "#228be6";
-const HUE_P1 = "#e8590c";
+const HUE_MAWP = inkVar.info;
+const HUE_P1 = inkVar.warning;
 const INK = "var(--mantine-color-dimmed)";
 const TEXT = "var(--mantine-color-text)";
-
-const step = (n: number) => {
-  const s = OVERPRESSURE_STEPS.find((q) => q.n === n);
-  return s ? <LessonStepView key={n} step={s} /> : null;
-};
+const FRAME = "var(--mantine-color-default-border)";
 
 const fx = (v: number | null | undefined, d: number): string =>
   typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
@@ -92,6 +89,21 @@ const KNOB_GRID = {
   display: "grid", gap: 12,
   gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
 } as const;
+
+/** A worked example, headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, origin, originNote, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
+  originNote: string; children: React.ReactNode;
+}): JSX.Element {
+  return (
+    <Box px="sm" py={8} data-example={n}
+      style={{ border: `1px solid ${FRAME}`, borderRadius: 6, minWidth: 0 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Box my={4}><OriginMark of={origin} note={originNote} /></Box>
+      <Box style={{ display: "flex", flexDirection: "column", gap: 8 }}>{children}</Box>
+    </Box>
+  );
+}
 
 function Waiting({ runs, what }: { runs: MethodRunState[]; what: string }): JSX.Element | null {
   const err = runs.find((r) => r.err !== null)?.err ?? null;
@@ -141,7 +153,7 @@ function CaseSelect({ value, onChange, allowFire = true }: {
   );
 }
 
-// ---- Bench 1: the pressure ladder ------------------------------------------
+// ---- Example 1: the pressure levels ------------------------------------------
 
 function LadderDrawing({ op, mawp, p1g }: { op: number; mawp: number; p1g: number }): JSX.Element {
   const W = 360, H = 200, x0 = 104, x1 = 340, top = 14, bot = 186;
@@ -149,54 +161,68 @@ function LadderDrawing({ op, mawp, p1g }: { op: number; mawp: number; p1g: numbe
   const y = (p: number) => bot - (p / pMax) * (bot - top);
   const line = (p: number, label: string, color: string, dash?: string) => (
     <g>
-      <line x1={x0} x2={x1} y1={y(p)} y2={y(p)} stroke={color} strokeWidth={2}
+      <line x1={x0} x2={x1} y1={y(p)} y2={y(p)} style={{ stroke: color }} strokeWidth={2}
         strokeDasharray={dash} />
-      <text x={x0 - 6} y={y(p) + 4} textAnchor="end" fontSize={11} fill={TEXT}>
+      <text x={x0 - 6} y={y(p) + 4} textAnchor="end" fontSize={11} style={{ fill: TEXT }}>
         {label}
       </text>
     </g>
   );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block", maxWidth: 520 }}
-      role="img" aria-label={"The pressure ladder: operating pressure, set "
+      role="img" aria-label={"Pressure levels: operating pressure, set "
         + "pressure at the MAWP, and the highest pressure allowed while the "
         + "device relieves, with the accumulation band between the last two"}>
       <rect x={x0} y={y(p1g)} width={x1 - x0} height={y(mawp) - y(p1g)}
-        fill={HUE_MAWP} opacity={0.18} />
-      <line x1={x0} x2={x0} y1={top} y2={bot} stroke={INK} strokeWidth={1} />
-      <line x1={x0} x2={x1} y1={bot} y2={bot} stroke={INK} strokeWidth={1} />
+        style={{ fill: HUE_MAWP }} opacity={0.18} />
+      <line x1={x0} x2={x0} y1={top} y2={bot} style={{ stroke: INK }} strokeWidth={1} />
+      <line x1={x0} x2={x1} y1={bot} y2={bot} style={{ stroke: INK }} strokeWidth={1} />
       {line(op, "operating", INK, "4 3")}
       {line(mawp, "set = MAWP", HUE_MAWP)}
       {line(p1g, "relieving", HUE_P1)}
-      <text x={x0 - 6} y={bot + 4} textAnchor="end" fontSize={11} fill={INK}>0 barg</text>
+      <text x={x0 - 6} y={bot + 4} textAnchor="end" fontSize={11} style={{ fill: INK }}>0 barg</text>
     </svg>
   );
 }
 
-function LadderBench(): JSX.Element {
+interface LadderState {
+  opBarg: number; setOpBarg: (v: number) => void;
+  c: DeviceCase; setC: (c: DeviceCase) => void;
+  mawpRatio: number; setMawpRatio: (v: number) => void;
+}
+
+function useLadder(): LadderState {
   const [opBarg, setOpBarg] = useState(10);
   const [c, setC] = useState<DeviceCase>("single");
   const [mawpRatio, setMawpRatio] = useState(1);
-  const opG = opBarg * 1e5;
-  const ladder = preliminaryLadder(opG, Math.max(1, mawpRatio));
+  return { opBarg, setOpBarg, c, setC, mawpRatio, setMawpRatio };
+}
+
+function LadderControls({ s }: { s: LadderState }): JSX.Element {
+  return (
+    <Box mt={8} style={KNOB_GRID}>
+      <KnobNumber label="operating pressure [barg]" value={s.opBarg} min={0.1}
+        max={300} step={0.5} decimals={2} onChange={s.setOpBarg} />
+      <KnobNumber label="assumed MAWP ÷ design pressure" value={s.mawpRatio}
+        min={1} max={1.5} step={0.01} decimals={2}
+        onChange={(v) => s.setMawpRatio(Math.max(1, v))} />
+      <CaseSelect value={s.c} onChange={s.setC} />
+    </Box>
+  );
+}
+
+function LadderExample({ s }: { s: LadderState }): JSX.Element {
+  const opG = s.opBarg * 1e5;
+  const ladder = preliminaryLadder(opG, Math.max(1, s.mawpRatio));
   const design = ladder.design;
   const mawp = ladder.mawp;
-  const p1g = maxAccumulatedGauge(mawp, c);
-  const a = ACCUMULATION[c];
+  const p1g = maxAccumulatedGauge(mawp, s.c);
+  const a = ACCUMULATION[s.c];
   const floorWins = mawp + a.minPsi * PSI_PA > mawp * (1 + a.frac);
   return (
-    <Box>
-      <Title order={5}>The ladder for your vessel</Title>
-      <OriginMark of={["page", "reference", "assumption"]} note="the arithmetic of step 6 on your numbers, with the Design Guide's rule of thumb; the MAWP is your assumption; no engine run" />
-      <Box mt={8} style={KNOB_GRID}>
-        <KnobNumber label="operating pressure [barg]" value={opBarg} min={0.1}
-          max={300} step={0.5} decimals={2} onChange={setOpBarg} />
-        <KnobNumber label="assumed MAWP ÷ design pressure" value={mawpRatio}
-          min={1} max={1.5} step={0.01} decimals={2}
-          onChange={(v) => setMawpRatio(Math.max(1, v))} />
-        <CaseSelect value={c} onChange={setC} />
-      </Box>
-      <Box mt={10} style={{ display: "grid", gap: 12,
+    <Example n={1} title="Pressure levels of a declared vessel" origin={["page", "reference", "assumption"]}
+      originNote="the arithmetic of the section on pressure levels with the Design Guide's rule of thumb; the MAWP is declared; no engine run">
+      <Box style={{ display: "grid", gap: 12,
         gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
         <LadderDrawing op={opG} mawp={mawp} p1g={p1g} />
         <PanTable>
@@ -208,10 +234,10 @@ function LadderBench(): JSX.Element {
             <Table.Tr><Table.Td>design pressure, preliminary (rule of thumb)</Table.Td><Table.Td>{bar(design)}</Table.Td><Table.Td>{bar(design + P_ATM_PA)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>MAWP — assumed, {fx(mawp / design, 2)} × design (not certified)</Table.Td><Table.Td>{bar(mawp)}</Table.Td><Table.Td>{bar(mawp + P_ATM_PA)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>set, first device — taken at the MAWP</Table.Td><Table.Td>{bar(ladder.set)}</Table.Td><Table.Td>{bar(ladder.set + P_ATM_PA)}</Table.Td></Table.Tr>
-            {c === "multiple" && (
+            {s.c === "multiple" && (
               <Table.Tr><Table.Td>highest set, additional devices</Table.Td><Table.Td>{bar(SET_LIMITS.additional * mawp)}</Table.Td><Table.Td>{bar(SET_LIMITS.additional * mawp + P_ATM_PA)}</Table.Td></Table.Tr>
             )}
-            {c === "fire" && (
+            {s.c === "fire" && (
               <Table.Tr><Table.Td>highest set, a device for fire only</Table.Td><Table.Td>{bar(SET_LIMITS.fireSupplemental * mawp)}</Table.Td><Table.Td>{bar(SET_LIMITS.fireSupplemental * mawp + P_ATM_PA)}</Table.Td></Table.Tr>
             )}
             <Table.Tr><Table.Td>relieving, P1</Table.Td><Table.Td>{bar(p1g)}</Table.Td><Table.Td>{bar(p1g + P_ATM_PA)}</Table.Td></Table.Tr>
@@ -219,10 +245,9 @@ function LadderBench(): JSX.Element {
         </PanTable>
       </Box>
       <PanelNote>
-        No engine run: this is the arithmetic of step 6 on your numbers.  The
-        design pressure is the Design Guide&apos;s rule of thumb, max(1.1 ×
-        operating, operating + 1.7 bar), here {design > 1.1 * opG + 1 ? "the +1.7 bar floor" : "the 10 %"};
-        it is a preliminary design pressure and no more.  The MAWP is your
+        No engine run.  The design pressure is the Design Guide&apos;s rule of
+        thumb, max(1.1 × operating, operating + 1.7 bar), here {design > 1.1 * opG + 1 ? "the +1.7 bar floor" : "the 10 %"};
+        it is a preliminary design pressure and no more.  The MAWP is an
         assumption about the built vessel, at least the design pressure (a
         ratio of 1 is the lowest it can be); a real one comes from the
         vessel&apos;s mechanical design and its code stamp, and nothing here
@@ -230,13 +255,13 @@ function LadderBench(): JSX.Element {
         The accumulation is {Math.round(a.frac * 100)} %
         {a.minPsi > 0 ? ` or ${a.minPsi} psi, whichever is larger (here ${floorWins ? `the ${a.minPsi} psi floor` : `the ${Math.round(a.frac * 100)} %`})` : ""}.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- Bench 2: the loop gas under a blocked outlet --------------------------
+// ---- Example 2: the loop gas under a blocked outlet --------------------------
 
-function LoopBench(): JSX.Element {
+function LoopExample(): JSX.Element {
   const [c, setC] = useState<DeviceCase>("single");
   const [Kd, setKd] = useState(0.975);
   const [Kb, setKb] = useState(1);
@@ -247,7 +272,7 @@ function LoopBench(): JSX.Element {
     const out = {} as Record<LoopOp, number>;
     for (const op of LOOP_OPS) {
       const opG = LOOP_OPERATING[op].P_Pa - P_ATM_PA;
-      //  The MAWP assumed equal to the preliminary design pressure (step 6).
+      //  The MAWP assumed equal to the preliminary design pressure.
       out[op] = relievingPressureAbs(preliminaryLadder(opG).mawp, c);
     }
     return out;
@@ -275,17 +300,17 @@ function LoopBench(): JSX.Element {
     rows.map((r) => <Table.Td key={r.op}>{fn(r)}</Table.Td>);
 
   return (
-    <Box>
-      <Title order={5}>The loop bench: a blocked outlet at 150 and at 50 bar</Title>
-      <OriginMark of={["engine", "page", "reference"]} note="the fluid properties at the relieving state are a choupoProps run in this browser; the API 520 area is computed on this page from them" />
-      <Text size="sm" mt={4}>
-        The converter feed of the two green-ammonia feasibility loops, which
-        the Process-safety page compares, relieved through one valve each.
-        The engine computes Z and k at each relieving state; you choose the
-        allowance, the discharge coefficient, a rupture disc upstream, the
-        back-pressure factor and the back pressure.
+    <Example n={2} title="Blocked outlet of the ammonia synthesis loop at 150 and at 50 bar"
+      origin={["engine", "page", "reference"]}
+      originNote="the fluid properties at the relieving state are a choupoProps run in the browser; the API 520 area is computed in this chapter from them">
+      <Text size="sm">
+        The converter feed of the two green-ammonia feasibility loops is
+        relieved through one valve each.  The engine computes Z and k at each
+        relieving state; the allowance, the discharge coefficient, a rupture
+        disc upstream, the back-pressure factor and the back pressure are
+        inputs.
       </Text>
-      <Box mt={8} style={KNOB_GRID}>
+      <Box style={KNOB_GRID}>
         <CaseSelect value={c} onChange={setC} allowFire={false} />
         <KnobNumber label="Kd, discharge coefficient" value={Kd} min={0.3}
           max={1} step={0.005} decimals={3} onChange={setKd} />
@@ -300,7 +325,7 @@ function LoopBench(): JSX.Element {
         <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={1.01325}
           max={40} step={0.5} decimals={3} onChange={setP2bar} />
       </Box>
-      <Box mt={8}><Waiting runs={[run]} what="the engine is evaluating the loop gas at both relieving pressures" /></Box>
+      <Waiting runs={[run]} what="the engine is evaluating the loop gas at both relieving pressures" />
       <PanTable>
         <Table.Thead>
           <Table.Tr><Table.Th>quantity</Table.Th><Table.Th>150 bar loop</Table.Th><Table.Th>50 bar loop</Table.Th></Table.Tr>
@@ -310,7 +335,7 @@ function LoopBench(): JSX.Element {
           <Table.Tr><Table.Td>MAWP, assumed = preliminary design pressure [barg]</Table.Td>{cell((r) => bar(preliminaryLadder(LOOP_OPERATING[r.op].P_Pa - P_ATM_PA).mawp))}</Table.Tr>
           <Table.Tr><Table.Td>relieving pressure P1 [bar abs]</Table.Td>{cell((r) => bar(P1[r.op]))}</Table.Tr>
           <Table.Tr><Table.Td>relieving temperature T [K]</Table.Td>{cell((r) => fx(r.pt?.T, 2))}</Table.Tr>
-          <Table.Tr><Table.Td>relieving rate W [kg/h] — HYPOTHESIS: the compressor&apos;s nominal flow (the converter feed) whatever the back pressure</Table.Td>{cell((r) => fx(r.g?.W_kg_h, 0))}</Table.Tr>
+          <Table.Tr><Table.Td>relieving rate W [kg/h] — declared hypothesis: the compressor&apos;s nominal flow (the converter feed) whatever the back pressure</Table.Td>{cell((r) => fx(r.g?.W_kg_h, 0))}</Table.Tr>
           <Table.Tr><Table.Td>molar mass M (records) [kg/kmol]</Table.Td>{cell((r) => fx(r.g?.M, 3))}</Table.Tr>
           <Table.Tr><Table.Td>Z (engine, SRK)</Table.Td>{cell((r) => fx(r.pt?.Z, 4))}</Table.Tr>
           <Table.Tr><Table.Td>k = Cp/Cv (engine, ideal gas)</Table.Td>{cell((r) => fx(r.pt?.k, 4))}</Table.Tr>
@@ -321,43 +346,41 @@ function LoopBench(): JSX.Element {
           <Table.Tr><Table.Td>required area A [in2]</Table.Td>{cell((r) => fx(r.sizing ? r.sizing.A_mm2 / IN2_MM2 : NaN, 2))}</Table.Tr>
         </Table.Tbody>
       </PanTable>
-      <Text size="sm" mt={6}>
+      <Text size="sm">
         {Number.isFinite(ratio)
           ? <>At 50 bar the valve needs {ratio.toFixed(2)} times the area it
-              needs at 150 bar.  The two loops do not relieve the same flow (see
-              the W row above): the lower-pressure loop circulates more gas, so
-              the ratio is the product of a flow ratio and a pressure ratio, and
-              every kilogram also passes the orifice at a third of the
-              pressure.  In this
-              exercise, lowering the pressure enlarged the required area --
-              the same trade the Process-safety page found in the inventory.
-              It is a comparison of the sizing arithmetic under one teaching
-              hypothesis, not of the two loops&apos; real relief systems,
-              whose rates would be worked from each compressor&apos;s curve at
-              the relieving pressure (step 2).</>
+              needs at 150 bar.  The two loops do not relieve the same flow (W
+              row): the lower-pressure loop circulates more gas, so the ratio is
+              the product of a flow ratio and a pressure ratio, and every
+              kilogram also passes the orifice at a third of the pressure.
+              Under this hypothesis lowering the pressure enlarges the required
+              area, the same trade the chapter on process safety finds in the
+              inventory.  The comparison is one of sizing arithmetic under one
+              hypothesis, not of the two loops&apos; relief systems, whose rates
+              would follow from each compressor&apos;s curve at the relieving
+              pressure (section on blocked outlets).</>
           : "—"}
       </Text>
       <PanelNote>
-        Runs tutorials/{RELIEF_WITNESS_LOOP} in your browser (choupoProps
-        WASM), moving only each operation&apos;s pressure to the relieving
-        pressure above.  The relieving rate is the converter feed each
-        witness operation carries as its composition -- the plants&apos;
-        converged PreheatedFeed, copied and held to them by the test -- priced
-        with the records&apos; molar masses.  That rate is a DIDACTIC
-        HYPOTHESIS (step 2): the recycle compressor&apos;s nominal flow, taken
-        whatever the pressure it pushes against.  A real compressor&apos;s
-        delivery into a blocked outlet is set by its curve, its antisurge
-        recycle, its trips and the loop&apos;s topology, none of which is
-        modelled here.  The MAWP is assumed equal to the Design Guide&apos;s
-        preliminary design pressure (step 6).  Kd 0.975 and Kc 0.9 are API
+        Runs tutorials/{RELIEF_WITNESS_LOOP} with choupoProps in the browser,
+        moving only each operation&apos;s pressure to the relieving pressure
+        above.  The relieving rate is the converter feed each witness
+        operation carries as its composition (the plants&apos; converged
+        PreheatedFeed, copied), priced with the records&apos; molar masses.
+        That rate is a declared hypothesis: the recycle compressor&apos;s
+        nominal flow, taken whatever the pressure it pushes against.  A real
+        compressor&apos;s delivery into a blocked outlet is set by its curve,
+        its antisurge recycle, its trips and the loop&apos;s topology, none of
+        which is modelled.  The MAWP is assumed equal to the Design Guide&apos;s
+        preliminary design pressure.  Kd 0.975 and Kc 0.9 are API
         520&apos;s preliminary values as the open fluids implementation
-        carries them; Kb is yours.
+        carries them; Kb is an input.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- Bench 3: the fire case -------------------------------------------------
+// ---- Example 3: the fire case --------------------------------------------------
 
 export interface FireOutcome {
   Q_W: number; lambda_J_kg: number; W_kg_h: number;
@@ -366,7 +389,7 @@ export interface FireOutcome {
   P1_Pa: number;
 }
 
-function FireBench({ mawpBarg, setMawp, onOutcome }: {
+function FireExample({ mawpBarg, setMawp, onOutcome }: {
   mawpBarg: number; setMawp: (v: number) => void;
   onOutcome: (o: FireOutcome | null) => void;
 }): JSX.Element {
@@ -408,16 +431,16 @@ function FireBench({ mawpBarg, setMawp, onOutcome }: {
   }, [Q, lambda, W, Afire, P1, onOutcome]);
 
   return (
-    <Box>
-      <Title order={5}>The fire bench: an acetone drum</Title>
-      <OriginMark of={["engine", "page", "reference", "assumption"]} note="the boiling state and its properties are the engine's run in this browser; the API 521 heat input and the API 520 area are computed on this page; the MAWP and the wetted area are author-set round numbers" />
-      <Text size="sm" mt={4}>
-        A drum of acetone in a pool fire, relieving through a valve set at its
-        MAWP with the fire allowance of 21 %.  Move the MAWP and the engine
-        finds the boiling temperature at the new relieving pressure, then
-        evaluates the latent heat, Z and k there.
+    <Example n={3} title="An acetone drum in a pool fire"
+      origin={["engine", "page", "reference", "assumption"]}
+      originNote="the boiling state and its properties are the engine's run in the browser; the API 521 heat input and the API 520 area are computed in this chapter; the MAWP and the wetted area are declared round numbers">
+      <Text size="sm">
+        A drum of acetone in a pool fire relieves through a valve set at its
+        MAWP with the fire allowance of 21 %.  The MAWP fixes the relieving
+        pressure; the engine finds the boiling temperature at that pressure,
+        then evaluates the latent heat, Z and k there.
       </Text>
-      <Box mt={8} style={KNOB_GRID}>
+      <Box style={KNOB_GRID}>
         <KnobNumber label="assumed MAWP = set pressure [barg]" value={mawpBarg} min={0.5}
           max={30} step={0.5} decimals={2} onChange={setMawp} />
         <KnobNumber label="wetted area A_wet [m2]" value={A} min={1} max={500}
@@ -435,7 +458,7 @@ function FireBench({ mawpBarg, setMawp, onOutcome }: {
         <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={1.01325}
           max={30} step={0.25} decimals={3} onChange={setP2bar} />
       </Box>
-      <Box mt={8}>
+      <Box>
         <Waiting runs={[run]} what="the engine is evaluating acetone at the relieving pressure" />
         {!atState && typeof Tb === "number" && run.err === null && (
           <Text size="xs" c="dimmed">re-running at the boiling temperature the engine just found…</Text>
@@ -446,7 +469,7 @@ function FireBench({ mawpBarg, setMawp, onOutcome }: {
           <Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>from</Table.Th></Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          <Table.Tr><Table.Td>relieving pressure P1 [bar abs]</Table.Td><Table.Td>{bar(P1)}</Table.Td><Table.Td>step 6, fire allowance</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>relieving pressure P1 [bar abs]</Table.Td><Table.Td>{bar(P1)}</Table.Td><Table.Td>pressure levels, fire allowance</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>relieving temperature [K]</Table.Td><Table.Td>{atState ? fx(Tb, 2) : "—"}</Table.Td><Table.Td>engine, T_bubble</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>latent heat [kJ/mol]</Table.Td><Table.Td>{atState ? fx((pt?.Hvap ?? NaN) / 1000, 3) : "—"}</Table.Td><Table.Td>engine, Hvap_{FIRE_COMPONENT}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>latent heat λ [kJ/kg]</Table.Td><Table.Td>{fx(lambda / 1000, 1)}</Table.Td><Table.Td>÷ M = {fx(M, 3)} kg/kmol (record)</Table.Td></Table.Tr>
@@ -455,29 +478,29 @@ function FireBench({ mawpBarg, setMawp, onOutcome }: {
           <Table.Tr><Table.Td>Z</Table.Td><Table.Td>{atState ? fx(pt?.Z, 4) : "—"}</Table.Td><Table.Td>engine, SRK vapour root</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>k = Cp/Cv</Table.Td><Table.Td>{atState ? fx(pt?.k, 4) : "—"}</Table.Td><Table.Td>engine, ideal gas</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>regime</Table.Td><Table.Td>{sizing?.regime ?? "—"}</Table.Td><Table.Td>{sizing ? `P_cf/P1 ${fx(sizing.rc, 3)}, P2/P1 ${fx(sizing.r, 3)}` : ""}</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td><b>required area A [mm2]</b></Table.Td><Table.Td><b>{fx(sizing?.A_mm2, 0)}</b></Table.Td><Table.Td>step 8 or 9</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><b>required area A [mm2]</b></Table.Td><Table.Td><b>{fx(sizing?.A_mm2, 0)}</b></Table.Td><Table.Td>gas equation, critical or subcritical</Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        Runs tutorials/{RELIEF_WITNESS_FIRE} in your browser (choupoProps
-        WASM), moving its pressure to P1 and then its temperature to the
+        Runs tutorials/{RELIEF_WITNESS_FIRE} with choupoProps in the browser,
+        setting its pressure to P1 and then its temperature to the
         boiling temperature that run reports, so every engine number above
         belongs to the relieving state.  The MAWP of {FIRE_DEFAULT_MAWP_BARG} barg
-        and the {DEFAULT_WETTED_M2} m2 of wetted surface are round numbers for
-        the lesson, not a drum anybody built.  The fire coefficient is API
-        521&apos;s US-customary one converted here to SI; the record&apos;s
+        and the {DEFAULT_WETTED_M2} m2 of wetted surface are round numbers
+        declared for the example, not a drum anybody built.  The fire coefficient is API
+        521&apos;s US-customary one converted to SI; the record&apos;s
         vapour pressure is fitted to {"507.6"} K, so a MAWP whose boiling
         temperature passes it is an extrapolation the engine announces.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- The liquid check ---------------------------------------------------------
+// ---- Example 4: the liquid equation ----------------------------------------------
 
 export interface LiquidOutcome { W_kg_h: number; A_mm2: number; P1_Pa: number }
 
-function LiquidBench({ mawpBarg, onOutcome }: {
+function LiquidExample({ mawpBarg, onOutcome }: {
   mawpBarg: number; onOutcome: (o: LiquidOutcome | null) => void;
 }): JSX.Element {
   const raw = tutorialByName(RELIEF_WITNESS_FIRE)?.files.rawFiles;
@@ -500,10 +523,10 @@ function LiquidBench({ mawpBarg, onOutcome }: {
       ? { W_kg_h: Wpump, A_mm2: pump, P1_Pa: p1g + P_ATM_PA } : null);
   }, [pump, Wpump, p1g, onOutcome]);
   return (
-    <Box>
-      <Title order={5}>The liquid equation, checked and used</Title>
-      <OriginMark of={["page", "reference", "assumption"]} note="the standard's own worked example, recomputed on this page; no engine run" />
-      <Box mt={8} style={KNOB_GRID}>
+    <Example n={4} title="The liquid equation: the standard's example, and a pump blocked into the drum"
+      origin={["page", "reference", "assumption"]}
+      originNote="the standard's own worked example, recomputed in this chapter; no engine run">
+      <Box style={KNOB_GRID}>
         <KnobNumber label="pump flow into the full drum [L/min]" value={Q}
           min={10} max={10000} step={50} decimals={0} onChange={setQ} />
       </Box>
@@ -518,27 +541,27 @@ function LiquidBench({ mawpBarg, onOutcome }: {
       </PanTable>
       <PanelNote>
         No engine run.  The first row is the standard&apos;s own worked
-        example (a 2000 SSU oil, so its viscosity correction is taken as 1
-        here as in the first pass of the example); the area is the one the
+        example (a 2000 SSU oil, whose viscosity correction is taken as 1
+        as in the first pass of the example); the area is the one the
         open fluids implementation reproduces.  The second row relieves a pump
         at the acetone drum&apos;s assumed MAWP of {fx(mawpBarg, 2)} barg plus
         the single-device allowance ({fx(p1g / 1e5, 2)} barg), to atmosphere,
         with the specific gravity from the record&apos;s liquid molar volume
-        at 25 °C (Vliq = {fx(Vliq * 1e6, 1)} cm3/mol) -- a record value, not
+        at 25 °C (Vliq = {fx(Vliq * 1e6, 1)} cm3/mol), a record value and not
         a density the engine computed at the pump&apos;s temperature.  The
-        equation holds only while the liquid stays liquid in the valve (step
-        10), and that is a DECLARED HYPOTHESIS here, not a checked one: the
-        pump delivers cold acetone, far below its boiling point at the
-        outlet pressure.  The drum&apos;s own liquid, at its boiling point,
-        would flash.
+        equation holds only while the liquid stays liquid in the valve
+        (section on the liquid valve); that is a declared hypothesis here, not
+        a checked one: the pump delivers cold acetone, far below its boiling
+        point at the outlet pressure.  The drum&apos;s own liquid, at its
+        boiling point, would flash.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- Which scenario governs ---------------------------------------------------
+// ---- Example 5: which scenario governs -------------------------------------------
 
-function GoverningBench({ fire, liquid, mawpBarg }: {
+function GoverningExample({ fire, liquid, mawpBarg }: {
   fire: FireOutcome | null; liquid: LiquidOutcome | null; mawpBarg: number;
 }): JSX.Element {
   const scenarios: ReliefScenario[] = [
@@ -557,19 +580,18 @@ function GoverningBench({ fire, liquid, mawpBarg }: {
     id === "fire" ? bar(fire?.P1_Pa ?? NaN)
       : id === "pump" ? bar(liquid?.P1_Pa ?? NaN) : "—";
   const verdict = (id: string): string =>
-    gov.unsized.includes(id) ? "two-phase: needs a method this page lacks"
+    gov.unsized.includes(id) ? "two-phase: needs a method this chapter lacks"
       : !ready ? "—"
-      : id === gov.byArea ? "Governs (largest area)"
+      : id === gov.byArea ? "governs (largest area)"
       : "";
   return (
-    <Box>
-      <Title order={5}>Which cause governs the acetone drum?</Title>
-      <OriginMark of={["page", "engine"]} note="the areas of the two benches above, compared on this page" />
-      <Text size="sm" mt={4}>
-        The fire bench and the pump row above are two causes on ONE drum, at
-        its assumed MAWP of {fx(mawpBarg, 2)} barg, each sized at its own
-        relieving pressure and in its own phase (step 1).  The device is
-        sized for the larger AREA, whichever moves more mass.
+    <Example n={5} title="The governing cause of the acetone drum" origin={["page", "engine"]}
+      originNote="the areas of Examples 3 and 4, compared in this chapter">
+      <Text size="sm">
+        The fire of Example 3 and the pump row of Example 4 are two causes on
+        one drum, at its assumed MAWP of {fx(mawpBarg, 2)} barg, each sized at
+        its own relieving pressure and in its own phase.  The device is sized
+        for the larger area, whichever cause moves more mass.
       </Text>
       <PanTable>
         <Table.Thead>
@@ -587,12 +609,11 @@ function GoverningBench({ fire, liquid, mawpBarg }: {
           ))}
         </Table.Tbody>
       </PanTable>
-      <Text size="sm" mt={6}>
+      <Text size="sm">
         {ready && gov.byArea !== null
           ? (gov.byArea === gov.byFlow
-              ? <>Here the cause with the most mass also needs the larger area.
-                  Move the pump flow or the wetted area and watch whether that
-                  stays true.</>
+              ? <>Here the cause with the most mass also needs the larger area;
+                  the ordering depends on the pump flow and on the wetted area.</>
               : <>The {gov.byFlow === "pump" ? "pump" : "fire"} moves more mass,
                   and the {gov.byArea === "fire" ? "fire" : "pump"} needs the
                   larger valve: a kilogram of vapour needs far more area than a
@@ -600,26 +621,26 @@ function GoverningBench({ fire, liquid, mawpBarg }: {
           : "—"}
       </Text>
       <PanelNote>
-        No engine run beyond the two benches it reads.  The third row is
-        there to be left out: a liquid at its boiling point flashes in the
-        valve (step 10), so the single-phase equations cannot size it, and a
-        valve sized on the other two rows is not sized for it.  The same
-        largest-area rule is the engine&apos;s reliefValve sizer&apos;s.
+        No engine run beyond the two examples it reads.  The third row is
+        listed and left out of the comparison: a liquid at its boiling point
+        flashes in the valve (section on the liquid valve), so the single-phase
+        equations cannot size it, and a valve sized on the other two rows is
+        not sized for it.  The engine&apos;s reliefValve sizer applies the same
+        largest-area rule.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- The two-phase multiplier --------------------------------------------------
+// ---- Example 6: the two-phase multiplier ------------------------------------------
 
-function TwoPhaseBench({ fire }: { fire: FireOutcome | null }): JSX.Element {
+function TwoPhaseExample({ fire }: { fire: FireOutcome | null }): JSX.Element {
   const [x, setX] = useState(0.1);
   const W = fire ? ventMassFlow(fire.Q_W, fire.lambda_J_kg, x) * 3600 : NaN;
   return (
-    <Box>
-      <Title order={5}>The same heat, vented two-phase</Title>
-      <OriginMark of={["page", "engine"]} note="the fire bench's heat input and latent heat put through step 13's estimate on this page" />
-      <Box mt={8} style={KNOB_GRID}>
+    <Example n={6} title="The heat of Example 3 vented two-phase" origin={["page", "engine"]}
+      originNote="the heat input and latent heat of Example 3 put through the restricted energy estimate of this section">
+      <Box style={KNOB_GRID}>
         <KnobNumber label="vapour mass fraction x of what leaves" value={x}
           min={0.01} max={1} step={0.01} decimals={3} onChange={(v) => setX(Math.min(1, Math.max(0.01, v)))} />
       </Box>
@@ -628,111 +649,116 @@ function TwoPhaseBench({ fire }: { fire: FireOutcome | null }): JSX.Element {
           <Table.Tr><Table.Th>what leaves</Table.Th><Table.Th>mass to vent, restricted energy estimate [kg/h]</Table.Th><Table.Th>× the all-vapour vent</Table.Th></Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          <Table.Tr><Table.Td>all vapour (the fire bench)</Table.Td><Table.Td>{fx(fire?.W_kg_h, 0)}</Table.Td><Table.Td>1</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>all vapour (Example 3)</Table.Td><Table.Td>{fx(fire?.W_kg_h, 0)}</Table.Td><Table.Td>1</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>a mixture with x = {fx(x, 3)}</Table.Td><Table.Td>{fx(W, 0)}</Table.Td><Table.Td>{fx(1 / x, 1)}</Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        The fire bench&apos;s heat input and latent heat, put through step
-        13&apos;s restricted estimate of latent-heat removal only to show
-        the factor 1/x -- a fire on a solvent drum is not a runaway, and
-        this is not a vent size.  Under its hypotheses the power is fixed,
-        no gas is made, and the liquid leaving carries no enthalpy and does
-        not flash on the way out; a real vent breaks each of them, and the
-        liquid it discharges takes reacting mass with it.  What area
-        that mass needs is the omega method&apos;s question, which this page
-        does not answer (step 13).
+        The heat input and latent heat of Example 3 are put through the
+        restricted estimate of latent-heat removal only to show the factor
+        1/x; a fire on a solvent drum is not a runaway, and the result is
+        not a vent size.  Under the estimate&apos;s hypotheses the power is
+        fixed, no gas is made, and the liquid leaving carries no enthalpy and
+        does not flash on the way out; a real vent breaks each of them, and
+        the liquid it discharges takes reacting mass with it.  The area that
+        mass needs is the omega method&apos;s question, which lies outside
+        this chapter.
       </PanelNote>
-    </Box>
+    </Example>
   );
 }
 
-// ---- The page -----------------------------------------------------------------
+// ---- The chapter --------------------------------------------------------------------
 
 export function OverpressureTool(): JSX.Element {
   const [fire, setFire] = useState<FireOutcome | null>(null);
   const [liquid, setLiquid] = useState<LiquidOutcome | null>(null);
-  //  ONE drum, so ONE assumed MAWP for the liquid row and the fire bench.
+  //  ONE drum, so ONE assumed MAWP for the liquid row and the fire example.
   const [drumMawp, setDrumMawp] = useState(FIRE_DEFAULT_MAWP_BARG);
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Designing for overpressure: scenarios, devices and relief sizing</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Why a relief system is sized for the worst credible cause, the
-            pressures a device lives between, the published sizing equations
-            worked on fluids the engine computes, where the relief goes after
-            the valve, and why a runaway vent that passes liquid must pass
-            more mass, under a restricted energy estimate.
-          </Text>
-          <Text size="sm" mt={6}>
-            The Design Guide&apos;s chapter{" "}
-            <Anchor component="button" type="button"
-              onClick={() => openGuide(guideUrl("designGuide", DESIGN_GUIDE_RELIEF))}>
-              Pressure relief, flare &amp; safety basics
-            </Anchor>{" "}
-            is the orientation this page expands, and its disclaimer holds
-            here: nothing on this page is a design for a real plant.
-          </Text>
+  const lad = useLadder();
+  const opG = lad.opBarg * 1e5;
+  const ladder = preliminaryLadder(opG, Math.max(1, lad.mawpRatio));
+  const p1g = maxAccumulatedGauge(ladder.mawp, lad.c);
+
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const title = (n: number): string => OVERPRESSURE_STEPS.find((s) => s.n === n)!.title;
+  const sourcesNode = (
+    <Box>
+      {OVERPRESSURE_SOURCES.map((s) => (
+        <Box key={s.id} mt={6}>
+          <Text size="sm">{s.cite}</Text>
+          <Text size="xs" c="dimmed">{s.used}</Text>
         </Box>
-
-        <Title order={4}>Part 1 — the cause decides the rate</Title>
-        {step(1)}
-        {/* The ladder bench comes second (DEV.md 4c C277): the question, then
-            the vessel under the student's hand, then the causes and step 6
-            that name what the ladder shows. */}
-        <LadderBench />
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        {step(5)}
-
-        <Title order={4}>Part 2 — the devices and the pressure ladder</Title>
-        {step(6)}
-        {step(7)}
-
-        <Title order={4}>Part 3 — sizing</Title>
-        {step(8)}
-        {step(9)}
-        <LoopBench />
-        {step(10)}
-        <LiquidBench mawpBarg={drumMawp} onOutcome={setLiquid} />
-        <FireBench mawpBarg={drumMawp} setMawp={setDrumMawp} onOutcome={setFire} />
-        <GoverningBench fire={fire} liquid={liquid} mawpBarg={drumMawp} />
-        {step(11)}
-
-        <Title order={4}>Part 4 — disposal</Title>
-        {step(12)}
-
-        <Title order={4}>Part 5 — two-phase venting of a runaway</Title>
-        {step(13)}
-        <TwoPhaseBench fire={fire} />
-        {step(14)}
-        <Text size="sm">
-          Back to{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("process-safety")}>
-            Process safety: inherent safety and layers of protection
-          </Anchor>{" "}for the cooling-failure scenario, the accumulation and
-          the criticality classes this vent is the barrier for.
-        </Text>
-
-        <LessonQuiz title="Check your understanding" questions={OVERPRESSURE_QUIZ} lesson={OVERPRESSURE_STEPS} />
-
-        <LessonLimits limits={OVERPRESSURE_LIMITS} />
-        <Box>
-          <Title order={5}>Sources, and how each was reached</Title>
-          {OVERPRESSURE_SOURCES.map((s) => (
-            <Box key={s.id} mt={6}>
-              <Text size="sm">{s.cite}</Text>
-              <Text size="xs" c="dimmed">{s.used}</Text>
-            </Box>
-          ))}
-        </Box>
-
-        <LessonReferences tool="overpressure" />
-      </Stack>
+      ))}
     </Box>
   );
+  const crossReference = (
+    <Text size="sm">
+      The cooling-failure scenario, the accumulation and the criticality classes
+      for which this vent is the barrier are treated in the chapter on{" "}
+      <Anchor component="button" type="button"
+        onClick={() => setActiveMethodTool("process-safety")}>
+        process safety: inherent safety and layers of protection
+      </Anchor>.
+    </Text>
+  );
+
+  //  The figure and its controls stand first: its top is on the first screen.
+  const blocks: LessonBlock[] = [
+    { id: "pressure-levels", title: title(6),
+      pieces: [bench(<LadderControls s={lad} />), bench(<LadderExample s={lad} />), { kind: "step", n: 6 }] },
+    { id: "devices", title: title(7), pieces: [{ kind: "step", n: 7 }] },
+    { id: "governing-scenario", title: title(1), pieces: [{ kind: "step", n: 1 }] },
+    { id: "blocked-outlet", title: title(2), pieces: [{ kind: "step", n: 2 }] },
+    { id: "external-fire", title: title(3), pieces: [{ kind: "step", n: 3 }] },
+    { id: "cooling-failure", title: title(4), pieces: [{ kind: "step", n: 4 }] },
+    { id: "other-causes", title: title(5), pieces: [{ kind: "step", n: 5 }] },
+    { id: "gas-critical", title: title(8), pieces: [{ kind: "step", n: 8 }] },
+    { id: "gas-subcritical", title: title(9),
+      pieces: [{ kind: "step", n: 9 }, bench(<LoopExample />),
+        bench(<FireExample mawpBarg={drumMawp} setMawp={setDrumMawp} onOutcome={setFire} />)] },
+    { id: "liquid-valve", title: title(10),
+      pieces: [{ kind: "step", n: 10 },
+        bench(<LiquidExample mawpBarg={drumMawp} onOutcome={setLiquid} />)] },
+    { id: "standard-orifice", title: title(11),
+      pieces: [{ kind: "step", n: 11 },
+        bench(<GoverningExample fire={fire} liquid={liquid} mawpBarg={drumMawp} />)] },
+    { id: "disposal", title: title(12), pieces: [{ kind: "step", n: 12 }] },
+    { id: "two-phase-venting", title: title(13),
+      pieces: [{ kind: "step", n: 13 }, bench(<TwoPhaseExample fire={fire} />)] },
+    { id: "accumulation-and-vent", title: title(14),
+      pieces: [{ kind: "step", n: 14 }, bench(crossReference)] },
+    { id: "sources", title: "Sources and how each was reached", pieces: [bench(sourcesNode)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Overpressure: scenarios, devices and relief sizing",
+    question: OVERPRESSURE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          The declared vessel: operating {fx(lad.opBarg, 2)} barg, MAWP {bar(ladder.mawp)} barg,
+          relieving pressure P1 = {bar(p1g + P_ATM_PA)} bar abs.
+        </Text>
+        <OriginMark of={["page", "assumption"]} arithmetic="the Design Guide's design-pressure rule, the MAWP declared, and the accumulation of the pressure-vessel code" />
+      </Group>
+    ),
+    steps: OVERPRESSURE_STEPS, quiz: OVERPRESSURE_QUIZ, limits: OVERPRESSURE_LIMITS,
+    blocks,
+  };
+  const alerts = (
+    <Alert color="gray" variant="light" title="Scope">
+      <Text size="sm">
+        The Design Guide chapter{" "}
+        <Anchor component="button" type="button"
+          onClick={() => openGuide(guideUrl("designGuide", DESIGN_GUIDE_RELIEF))}>
+          Pressure relief, flare &amp; safety basics
+        </Anchor>{" "}
+        is the orientation this chapter expands, and its disclaimer holds
+        here: nothing in this chapter is a design for a real plant.
+      </Text>
+    </Alert>
+  );
+  return <LessonDocument tool="overpressure" doc={doc} alerts={alerts} />;
 }
