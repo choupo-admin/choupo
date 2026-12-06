@@ -55,6 +55,10 @@ export const PLANT_COMPRESSORS: readonly PlantCompressor[] = [
   { name: "RecycleComp", cfm: 1369.3247, ratio: 1.0770158, machine: "centrifugal", powerShaftKW: 920.39195 },
 ];
 
+/** The recorded run, as the origin mark names it: the bundled case, the commit
+ *  of the engine that ran it (plus the C510 sheet export, then unmerged), the day. */
+export const PLANT_RUN = { case: "plant/ammoniaPEQ_baseCase", engineCommit: "e59b529fbf", date: "2026-11-25" } as const;
+
 /** The sentence the page prints under the chart. */
 export const PLANT_RECORD =
   "the four compressors of ammoniaPEQ_baseCase, from a run of this tree's engine taken on 2026-11-25 "
