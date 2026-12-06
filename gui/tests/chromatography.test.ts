@@ -43,7 +43,7 @@ import {
 } from "../src/case/chromatography.js";
 import { filesToCaseFiles } from "../src/cases/tutorials.js";
 import { ChromatographyTool } from "../src/ui/methods/ChromatographyTool.js";
-import { CHROM_STEPS } from "../src/ui/methods/chromatographyLesson.js";
+import { CHROM_LIMITS, CHROM_OPENING, CHROM_QUIZ, CHROM_STEPS } from "../src/ui/methods/chromatographyLesson.js";
 
 const col: Column = { L: 0.5, eps: 0.4, u: 0.05, rhoB: 500, area: 0.01, T: 298.15, P_bar: 1 };
 const Kc = [henryKc(0.4, col.T), henryKc(0.6, col.T)];
@@ -246,10 +246,55 @@ describe("the engine's case", () => {
 });
 
 describe("the page", () => {
-  it("renders its lesson and controls before any run", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ChromatographyTool)));
-    expect(html).toContain("Chromatography: peaks, plates and resolution");
-    for (const s of CHROM_STEPS) expect(html).toContain(s.title.slice(0, 24));
-    expect(html).toContain("Liquid chromatography has no engine route.");
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ChromatographyTool)));
+  const sections = [...html.matchAll(/<h4[^>]*>([^<]*)<\/h4>/g)].map((m) => m[1]);
+
+  it("is a handbook chapter: the opening, one section per quantity, problems, limits", () => {
+    expect(html).toContain("Elution chromatography");
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(sections).toEqual([...CHROM_STEPS.map((s) => s.title), "Problems", "Limits and sources"]);
+    expect(CHROM_STEPS.map((s) => s.title)).toEqual([
+      "Elution column", "Retention time and retention factor", "Moments of the peak",
+      "Plate number and plate height", "Plate height and velocity: the van Deemter equation",
+      "Resolution", "Purity and recovery of a fraction", "Overloading: the nonlinear isotherm",
+      "Recovery at a purity target",
+    ]);
+    expect(html).toContain("Liquid chromatography");
+  });
+
+  it("waits for no answer: no lead box, no prediction gate, no anchor tag", () => {
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("In ten minutes");
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(CHROM_OPENING).not.toMatch(/\byou\b|\?/i);
+  });
+
+  it("draws the figure and its controls first, before any run", () => {
+    const fig = html.indexOf('aria-label="outlet concentrations of the pulse"');
+    expect(fig).toBeGreaterThan(html.indexOf("data-handbook-opening"));
+    expect(fig).toBeLessThan(html.indexOf("data-example"));
+    // the controls stand in the figure's panel, before the first example
+    expect(html.indexOf("bed length L, m")).toBeLessThan(html.indexOf('data-example="1"'));
+  });
+
+  it("carries nine worked examples, in order, each with its origin mark", () => {
+    const ex = [...html.matchAll(/data-example="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(ex).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    const heads = [...html.matchAll(/<h5[^>]*>(Example \d+\. [^<]*)<\/h5>/g)].map((m) => m[1]!);
+    expect(heads.length).toBe(9);
+    // a heading's chapter key is its whole title (80 characters)
+    for (const h of heads) expect(h.length).toBeLessThanOrEqual(80);
+  });
+
+  it("the prose is a handbook's: no second person, no step numbers", () => {
+    const prose = [CHROM_OPENING, ...CHROM_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...CHROM_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...CHROM_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your)\b/i);
+    expect(prose).not.toMatch(/\bstep \d/i);
+    // a limit is titled by a noun phrase, not a sentence
+    for (const l of CHROM_LIMITS) expect(l.title).not.toMatch(/\.$/);
   });
 });
