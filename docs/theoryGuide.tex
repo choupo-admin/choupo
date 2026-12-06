@@ -10878,12 +10878,12 @@ reactive package does not carry the heat of the aqueous reactions, so
 equation~\eqref{eq:doser-energy} is the heat of \emph{mixing} the two
 streams as apparent components and nothing else: the heat of
 neutralisation is missing from $T_\text{out}$.  The run says so on every
-block, and $T_\text{out}$ is not among the unit's KPIs.  In a pH trim of a
-few millimoles per kilogram the missing term is of the order of
-millikelvins (about 56~kJ per mole of strong acid neutralised, spread over
-a kilogram of water, is 13~mK per mmol/kg); in a concentrated
-neutralisation it is the whole temperature rise, and the unit's
-temperature must not be used there.
+block, and $T_\text{out}$ is not among the unit's KPIs.  The missing term
+scales with the equivalents neutralised per kilogram of water: small in a
+pH trim of a few millimoles per kilogram, the whole temperature rise in a
+concentrated neutralisation, where the unit's temperature must not be
+used.  Carrying the heat of the aqueous reactions in the stream enthalpy
+is backlog item C631.
 
 \paragraph{The titrant is a stream.}  The unit declares two outlets and
 names the second as supplied, \dict{outputs ( adjusted dose ); supplies (
