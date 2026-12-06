@@ -11,46 +11,45 @@
     Credit and attribution: see AUTHORS
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
-
 /*---------------------------------------------------------------------------*\
-  SyngasTool -- "Synthesis gas: one gas, many products" (DEV.md 4c C109).
-  A scrolling lesson in eight parts; seven of them carry an EXERCISE on an
-  in-browser copy of a bundled tutorial (syngasExercise.ts), and the eighth
-  names what the model does not do.
+  SyngasTool -- the chapter "Synthesis gas: one gas, many products" (C109;
+  rewritten as a handbook chapter with a live engine, C535).
 
-  THE ENGINE DECIDES, THE PAGE DRAWS.  Every exercise writes its edits into
+  The figure stands first: the equilibrium steam reformer, three controls, run
+  at once.  The sixteen sections of `syngasLesson` follow, each with the
+  worked example drawn from its own bench where its quantity is defined; the
+  problems and the limits close.  Seven examples run the engine on an
+  in-browser copy of a bundled tutorial (syngasExercise.ts), and each starts
+  its run only when it comes near the viewport: seven solves at the opening of
+  the chapter would hold the figure back (the C101 rule).
+
+  THE ENGINE DECIDES, THE CHAPTER DRAWS.  Every example writes its edits into
   the host's declared text, runs the copy, and tabulates what the engine
   published: outlet flows, the reactor's KPIs, and two ratios of the outlet
-  flows (H2/CO and the module) whose arithmetic is in syngasExercise.ts and
-  is recomputed by the test from a native run.  The sentence each guided move
-  carries sits BESIDE the engine's answer and is held to it by the test.
-
-  NOTHING RUNS ON LOAD.  An exercise runs the engine when its reader picks a
-  move or types a number -- seven boxes solving at once on load would make
-  the page wait on work nobody asked for (the C101 rule).
+  flows (H2/CO and the module) whose arithmetic is in syngasExercise.ts and is
+  recomputed by the test from a native run.  The sentence each guided case
+  carries sits beside the engine's answer and is held to it by the test.
 \*---------------------------------------------------------------------------*/
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
-  Alert, Anchor, Box, Button, Code, Group, Loader, ScrollArea, Stack, Table, Text, Title,
+  Alert, Anchor, Box, Button, Code, Group, Loader, ScrollArea, Table, Text, Title,
 } from "@mantine/core";
 
 import { useCaseFilesRun } from "../../case/methodRun.js";
 import { caseTabSearch, openAppTab } from "../openInTab.js";
-import { KnobNumber, PanelNote } from "./knobPanel.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import { KnobNumber } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { setActiveMethodTool } from "./registry.js";
 import {
   BENCHES, BENCH_STAGES, COLUMNS, KNOBS, MOVES, READOUTS, START,
   benchCase, fmtReadout, outletFlows, readout, runDataOf,
   type BenchId, type CaseEdit, type ReadoutId, type RunData, type Stage, type SyngasMove, type SyngasPart,
 } from "./syngasExercise.js";
-import { SYNGAS_LIMITS, SYNGAS_QUIZ, SYNGAS_STEPS } from "./syngasLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { OriginMark } from "./origin.js";
+import { SYNGAS_LIMITS, SYNGAS_OPENING, SYNGAS_QUIZ, SYNGAS_STEPS } from "./syngasLesson.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
-const step = lessonStepper(SYNGAS_STEPS);
 const BORDER = "var(--mantine-color-default-border)";
 
 /** The declaration a move changes, as a diff a reader can copy. */
@@ -112,12 +111,12 @@ function StageTable({ data, stages, cols }: {
   );
 }
 
-/** A point on the ratio map: one gas the reader has run in part 5. */
+/** A point on the ratio map: the outlet of one route of Example 5. */
 interface GasPoint { id: string; label: string; r: number; m: number }
 
 /** H2/CO (log) against the module, with the stoichiometric targets of step 10.
- *  It draws only gases the engine produced on this page, and no line between
- *  them: a point is a run, a line would be a claim nothing evaluated. */
+ *  It draws only gases the engine produced in Example 5, and no line between
+ *  them: a point is a run, and a line would carry a claim no run evaluated. */
 function RatioMap({ points }: { points: readonly GasPoint[] }): JSX.Element {
   const W = 560, H = 300, L = 52, R = 16, T = 14, B = 40;
   const xMin = Math.log10(0.5), xMax = Math.log10(500);
@@ -129,7 +128,7 @@ function RatioMap({ points }: { points: readonly GasPoint[] }): JSX.Element {
   return (
     <Box mt={8} style={{ maxWidth: W }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-        aria-label="H2/CO against the module for the gases run in part 5">
+        aria-label="H2/CO against the module for the gases of Example 5">
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} />
         <line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} />
         {ticks.map((t) => (
@@ -166,21 +165,43 @@ function RatioMap({ points }: { points: readonly GasPoint[] }): JSX.Element {
       </svg>
       <Text size="xs" c="dimmed">
         {points.length === 0
-          ? "No gas run yet: pick a move above and its outlet is placed here."
-          : `${points.length} gas(es) run so far; each point is the outlet of the move's last stage.`}
+          ? "No outlet placed yet; each case of the example is placed here when its run ends."
+          : `${points.length} outlet(s) placed; each point is the last stage of one case of the example.`}
       </Text>
     </Box>
   );
 }
 
-/** One part's exercise: its guided moves (and its numbers, where it has
- *  them), the engine's answer, and -- in part 5 -- the ratio map. */
-function Exercise({ part, title }: { part: SyngasPart; title: string }): JSX.Element {
+/** True once the element has come within a screen of the viewport (and stays
+ *  true); true at once where no IntersectionObserver exists. */
+function useNearViewport(eager: boolean): [React.RefObject<HTMLDivElement>, boolean] {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(eager || typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    if (near || !ref.current) return undefined;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) setNear(true);
+    }, { rootMargin: "600px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [near]);
+  return [ref, near];
+}
+
+/** One bench's worked example (or, with no number, the figure): its guided
+ *  cases, its numbers where it has them, and the engine's answer; in the
+ *  destinations example the ratio map as well. */
+function Exercise({ part, n, title, eager = false }: {
+  part: SyngasPart; n?: number; title: string; eager?: boolean;
+}): JSX.Element {
   const moves: readonly SyngasMove[] = [START[part], ...MOVES[part]];
   const kn = KNOBS[part];
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [ref, near] = useNearViewport(eager);
+  const [chosenState, setChosen] = useState<string | null>(null);
   const [values, setValues] = useState<{ [id: string]: number }>({});
   const [points, setPoints] = useState<GasPoint[]>([]);
+  //  The example opens on the case as shipped, and runs once it is near.
+  const chosen = chosenState ?? (near ? START[part].id : null);
 
   const move = chosen && chosen !== "knob" ? moves.find((m) => m.id === chosen) : undefined;
   const bench: BenchId | null = move ? move.bench : chosen === "knob" && kn ? kn.bench : null;
@@ -197,8 +218,12 @@ function Exercise({ part, title }: { part: SyngasPart; title: string }): JSX.Ele
     `syngas\u0000${bench}\u0000${JSON.stringify(edits)}`, "choupoSolve");
   const data = useMemo(() => (run.result && run.err === null ? runDataOf(run.result) : null),
     [run.result, run.err]);
+  const live: EngineRun | undefined = bench
+    ? { mode: "live", case: BENCHES[bench].host, busy: run.busy,
+      runKey: `${bench}:${JSON.stringify(edits)}` }
+    : undefined;
 
-  //  Part 5 collects each gas the reader runs onto the ratio map.
+  //  The destinations example collects each outlet it runs onto the ratio map.
   useEffect(() => {
     if (part !== "destinations" || !data || !move || stages.length === 0) return;
     const last = stages[stages.length - 1]!;
@@ -209,9 +234,11 @@ function Exercise({ part, title }: { part: SyngasPart; title: string }): JSX.Ele
   }, [data]);
 
   return (
-    <Box p="sm" style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }} data-syngas-exercise={part}>
-      <Title order={5}>Exercise: {title}</Title>
-      <OriginMark of={["engine", "page", "assumption"]} note="the move is yours; the stage tables are the edited copy solved in this browser (choupoSolve); the ratios are computed on this page from its streams" />
+    <Box ref={ref} p="sm" style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }}
+      data-syngas-exercise={part} {...(n !== undefined ? { "data-example": n } : { "data-card": "syngas-figure" })}>
+      <Title order={5}>{n !== undefined ? `Example ${n}. ${title}` : title}</Title>
+      <OriginMark of={["engine", "page", "assumption"]} run={live}
+        note="the cases are declared edits of the host tutorial; the stage tables are the edited copy solved in the browser (choupoSolve); the ratios are computed from its streams by this chapter" />
       <Group gap={6} mt={8}>
         {moves.map((m) => (
           <Button key={m.id} size="compact-xs" variant={chosen === m.id ? "filled" : "default"}
@@ -233,31 +260,31 @@ function Exercise({ part, title }: { part: SyngasPart; title: string }): JSX.Ele
       )}
       {chosen === null ? (
         <Text size="sm" mt={10} c="dimmed">
-          Pick a move{kn ? " or type a number" : ""} to run the engine on its bench, in your browser.
+          The engine is run on this bench when the example comes into view.
         </Text>
       ) : (
         <>
           {move && move.expect && (
-            <Text size="sm" mt={10}><Text span fw={600}>What you should see: </Text>{move.expect}</Text>
+            <Text size="sm" mt={10}><Text span fw={600}>Result. </Text>{move.expect}</Text>
           )}
           {chosen === "knob" && (
-            <Text size="sm" mt={10} c="dimmed">Your own numbers: read the engine&apos;s answer below.</Text>
+            <Text size="sm" mt={10} c="dimmed">Declared values: the engine&apos;s answer for them follows.</Text>
           )}
-          {bench && <EditDiff edits={edits} title="The declaration you changed" />}
+          {bench && <EditDiff edits={edits} title="Declaration changed" />}
           {run.err !== null ? (
-            <Alert color="red" variant="light" mt={8} title="The engine refused or did not finish">
+            <Alert color="red" variant="light" mt={8} title="The engine stopped the run">
               <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{run.err}</Text>
             </Alert>
           ) : run.busy || !data ? (
             <Group gap="sm" mt={8} wrap="nowrap">
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">solving the bench …</Text>
+              <Text size="xs" c="dimmed">solving the bench</Text>
             </Group>
           ) : (
             <StageTable data={data} stages={stages} cols={COLUMNS[part]} />
           )}
           {bench && (
-            <Text size="xs" c="dimmed" mt={6}>Bench: {BENCHES[bench].host} — {BENCHES[bench].about}</Text>
+            <Text size="xs" c="dimmed" mt={6}>Bench: {BENCHES[bench].host}: {BENCHES[bench].about}</Text>
           )}
         </>
       )}
@@ -271,28 +298,27 @@ function Benches(): JSX.Element {
   const [open, setOpen] = useState<BenchId | null>(null);
   const ids = Object.keys(BENCHES) as BenchId[];
   return (
-    <Box p="sm" style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }}>
-      <Title order={5}>The benches, and what each copy changes</Title>
+    <Box p="sm" style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }} data-card="syngas-benches">
+      <Title order={5}>Benches and the edits of each copy</Title>
       <OriginMark of="assumption" note="the edits each copy makes to its host tutorial" />
       <Text size="xs" c="dimmed" mt={4}>
-        No case was written for this page.  Each exercise runs an in-browser copy of a
-        bundled tutorial, edited as shown; the tutorial on disk is never changed, and you
-        can open each one in its own tab.
+        No case was written for this chapter.  Each example runs an in-browser copy of a bundled
+        tutorial, edited as shown; the tutorial on disk is unchanged and each opens in its own tab.
       </Text>
       {ids.map((id) => {
         const b = BENCHES[id];
         return (
           <Box key={id} mt={8}>
-            <Text size="sm"><Text span fw={600}>{id}</Text> — {b.host}: {b.about}</Text>
+            <Text size="sm"><Text span fw={600}>{id}</Text>: {b.host}, {b.about}</Text>
             <Group gap={6} mt={4}>
               <Button size="compact-xs" variant="default"
                 onClick={() => openAppTab(caseTabSearch(b.host))}>
-                Open {b.host} in a new tab
+                Host case in a new tab
               </Button>
               {(b.base.length > 0 || b.adds) && (
                 <Button size="compact-xs" variant="default"
                   onClick={() => setOpen((o) => (o === id ? null : id))}>
-                  {open === id ? "Hide" : "Read"} what the copy changes
+                  {open === id ? "Hide the edits of the copy" : "Show the edits of the copy"}
                 </Button>
               )}
             </Group>
@@ -318,81 +344,57 @@ export function SyngasTool(): JSX.Element {
   const link = (id: Parameters<typeof setActiveMethodTool>[0], label: string) => (
     <Anchor component="button" type="button" onClick={() => setActiveMethodTool(id)}>{label}</Anchor>
   );
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Synthesis gas: one gas, many products</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Where syngas comes from, why reforming is run hot and at low pressure, how a
-            reformer cokes, how the water-gas shift sets the ratio, what ratio each product
-            asks for, how the gas is cleaned, where the idea came from and where it is
-            going -- each with an exercise the engine runs in your browser; and what the
-            model does not do.  The equilibrium methods under the exercises have their own
-            pages: {link("approach-to-equilibrium", "Approach to equilibrium")},{" "}
-            {link("declared-pathways", "Declared pathways")},{" "}
-            {link("equilibrium-landscapes", "Equilibrium landscapes")} and{" "}
-            {link("element-potential", "How a Gibbs reactor solves")}; the loop a syngas
-            feeds is {link("limiting-reactant", "Limiting reactant and feed ratio in a recycle loop")}.
-          </Text>
-        </Box>
-
-        <Title order={4}>Part 1 — where syngas comes from</Title>
-        {step(1)}
-        {/* The first exercise comes second (DEV.md 4c C277): a student can move
-            the reformer's three knobs before reading how the engine solves it. */}
-        <Exercise part="reformer" title="the three knobs of a steam reformer" />
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        <Exercise part="routes" title="four routes, one methane" />
-
-        <Title order={4}>Part 2 — why hot, and why at low pressure</Title>
-        {step(5)}
-        <Exercise part="pressure" title="pressure against conversion" />
-        {step(6)}
-
-        <Title order={4}>Part 3 — carbon on the catalyst</Title>
-        {step(7)}
-        <Exercise part="carbon" title="where the carbon disappears" />
-
-        <Title order={4}>Part 4 — the water-gas shift</Title>
-        {step(8)}
-        <Exercise part="shift" title="two stages of shift" />
-        {step(9)}
-
-        <Title order={4}>Part 5 — each product asks its own ratio</Title>
-        {step(10)}
-        {step(11)}
-        <Exercise part="destinations" title="which gas suits which product" />
-
-        <Title order={4}>Part 6 — cleaning the gas</Title>
-        {step(12)}
-        {step(13)}
-        <Exercise part="cleaning" title="pure hydrogen by pressure swing" />
-
-        <Title order={4}>Part 7 — the family, old and new</Title>
-        {step(14)}
-        {step(15)}
-        <Exercise part="future" title="CO2 and green hydrogen" />
-        {step(16)}
-
-        <Title order={4}>Part 8 — what the model does not do</Title>
-        <LessonQuiz title="Check your understanding" questions={SYNGAS_QUIZ} lesson={SYNGAS_STEPS} />
-
-        <LessonLimits limits={SYNGAS_LIMITS} />
-
-        <Benches />
-        <PanelNote>
-          Every number in an exercise is the engine&apos;s, from the run you asked for;
-          H₂/CO, the module and the methane conversion are ratios of the flows it
-          published.  No industrial figure on this page is quoted from a source: the
-          pressures named are those the corpus cases declare, and the targets are the
-          stoichiometry of the equations.
-        </PanelNote>
-
-        <LessonReferences tool="syngas" />
-      </Stack>
-    </Box>
+  const related = (
+    <Text size="sm" data-syngas-related="">
+      The equilibrium methods used in the examples are treated in the chapters{" "}
+      {link("approach-to-equilibrium", "Gibbs reactor and approach to equilibrium")},{" "}
+      {link("declared-pathways", "Equilibrium over declared reactions")},{" "}
+      {link("equilibrium-landscapes", "Equilibrium landscapes")} and{" "}
+      {link("element-potential", "How a Gibbs reactor solves")}; the loop a syngas feeds is treated in{" "}
+      {link("limiting-reactant", "Limiting reactant and feed ratio in a recycle loop")}.
+    </Text>
   );
+
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const ex = (part: SyngasPart, n: number, title: string): Piece =>
+    bench(<Exercise part={part} n={n} title={title} />);
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: SYNGAS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "composition", title: SYNGAS_STEPS[0]!.title,
+      pieces: [
+        bench(<Exercise part="reformer" title="Equilibrium steam reformer: three controls and the engine's outlet" eager />),
+        { kind: "step", n: 1 },
+      ] },
+    section("routes", 2),
+    section("equilibrium-reformer", 3, bench(related)),
+    section("adiabatic-routes", 4, ex("routes", 1, "Outlet of partial oxidation, autothermal reforming and CO2 reforming")),
+    section("temperature-pressure", 5, ex("pressure", 2, "Methane conversion against pressure and temperature")),
+    section("pressure-practice", 6),
+    section("carbon", 7, ex("carbon", 3, "Carbon activity and deposited graphite against the steam ratio")),
+    section("shift", 8, ex("shift", 4, "Carbon monoxide left after one and two shift stages")),
+    section("shift-stages", 9),
+    section("product-ratios", 10, ex("destinations", 5, "H2/CO and module of the gas of each route")),
+    section("module", 11),
+    section("cleaning", 12),
+    section("psa", 13, ex("cleaning", 6, "Hydrogen purity and recovery against regeneration pressure and purge")),
+    section("history", 14),
+    section("reverse-shift", 15, ex("future", 7, "Reverse shift of CO2 and hydrogen")),
+    section("loops", 16, bench(<Benches />)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Synthesis gas: one gas, many products",
+    question: SYNGAS_OPENING,
+    steps: SYNGAS_STEPS, quiz: SYNGAS_QUIZ, limits: SYNGAS_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="syngas" doc={doc} />;
 }
+
+export default SyngasTool;
+
+export { SYNGAS_LIMITS, SYNGAS_OPENING, SYNGAS_QUIZ, SYNGAS_STEPS };
