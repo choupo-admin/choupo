@@ -279,6 +279,37 @@ export function readShortcutAnswer(r: RunResult | null): ShortcutAnswer | null {
   return null;
 }
 
+/** What a shortcut run publishes beyond the construction's own eight KPIs:
+ *  the bottoms, the temperature at which the relative volatilities were
+ *  evaluated and the two duties.  Each field is present only when the engine
+ *  published it; the chapter's worked examples read them and nothing else does. */
+export interface ShortcutExtras {
+  /** Bottoms molar flow, as published (SI). */
+  B?: number;
+  /** Bottoms heavy-key mole fraction. */
+  xB_HK?: number;
+  /** The feed bubble point [K] at which every alpha was evaluated. */
+  Talpha?: number;
+  /** Condenser duty [kW], negative for heat removed. */
+  Qcondenser?: number;
+  /** Reboiler duty [kW]. */
+  Qreboiler?: number;
+}
+
+/** Read those optional KPIs from the run's one shortcut column. */
+export function readShortcutExtras(r: RunResult | null): ShortcutExtras | null {
+  const a = readShortcutAnswer(r);
+  if (!a || !r?.kpis) return null;
+  const bag = r.kpis[a.unit] ?? {};
+  const out: ShortcutExtras = {};
+  if (typeof bag["B"] === "number") out.B = bag["B"];
+  if (typeof bag["x_B_HK"] === "number") out.xB_HK = bag["x_B_HK"];
+  if (typeof bag["T_alpha_K"] === "number") out.Talpha = bag["T_alpha_K"];
+  if (typeof bag["Q_condenser_kW"] === "number") out.Qcondenser = bag["Q_condenser_kW"];
+  if (typeof bag["Q_reboiler_kW"] === "number") out.Qreboiler = bag["Q_reboiler_kW"];
+  return out;
+}
+
 export interface RigorousAnswer {
   unit: string;
   nStages: number;

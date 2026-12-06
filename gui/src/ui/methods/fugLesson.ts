@@ -13,497 +13,515 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The shortcut-distillation lesson, as DATA, for the same reason the McCabe and
-  Kremser ones are: prose is the part of a tool that rots with nothing failing,
-  and an argument held as data can be asserted to still run end to end.
+  The chapter "Shortcut design of a distillation column", as DATA (C535,
+  docs/design/c535-handbook-chapter.md): the opening paragraph, one step per
+  quantity or method, the problems and the limits.  Held as data so a test can
+  assert that the chapter still says what the engine does.
 
-  THE ARGUMENT, in the order the classical method builds it.  Fenske and
-  Underwood are the two LIMITS of the same column the McCabe staircase walks --
-  the staircase against the 45-degree line, and the pinch -- so each of them is
-  a picture the reader has already drawn by hand.  Gilliland is the third
-  thing, and it is a different KIND of thing: a curve fitted through data, not
-  a consequence of an assumption.  That distinction is the honesty point this
-  page exists to make, and it is why step 4 says it in its body, its formula
-  block and its note rather than once in a footnote.
+  THE RELATIONS ARE THE ENGINE'S.  Each step states its relation as
+  src/unitOperations/distillation/ShortcutColumn.cpp evaluates it, and beside
+  it the form a distillation handbook prints where the two differ: one
+  relative volatility at the feed bubble point against a mean over the column;
+  Fenske written in the two key recoveries against the mole-fraction form; one
+  Underwood root between the keys against one root per pair of adjacent
+  distributing volatilities; Molokanov's closed form against Gilliland's
+  chart; a Kirkbride feed stage kept as a real number.
 
-  NO NUMBER FROM THIS SEPARATION IS QUOTED HERE.  The badges, the plot and the
-  footer carry the run's own values; a number copied into prose is a second
-  home for a derived fact, and it drifts.
+  NO NUMBER OF THE SEPARATION IS TYPED HERE.  The worked examples are drawn by
+  FugShortcutTool.tsx from the engine's runs; the only numerals in this file
+  are the constants of the correlations and of the engine's root search, read
+  in ShortcutColumn.cpp.
+
+  FUG_FORMER_TITLES keeps the titles this page's steps carried before the
+  chapter took the handbook form, each with the section it became: other pages
+  link here by step title, and the table is where the alias rows of
+  chapters.ts for this tool are read from.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** The chapter's opening paragraph: its summary. */
+export const FUG_OPENING = "The shortcut method sizes a column that splits a multicomponent "
+  + "feed between two key components before any stage-by-stage calculation.  The separation "
+  + "is specified by the recoveries of the light key and of the heavy key in the distillate.  "
+  + "With the relative volatilities \\(\\alpha_i\\) taken as constant, the Fenske equation "
+  + "gives the minimum number of equilibrium stages \\(N_\\mathrm{min}\\), reached at total "
+  + "reflux, and the distribution of the other components between the products; the Underwood "
+  + "equations give the minimum reflux ratio \\(R_\\mathrm{min}\\), at which the number of "
+  + "stages is infinite; the Gilliland correlation gives the number of stages \\(N\\) at an "
+  + "operating reflux ratio \\(R\\) between the two limits; and the Kirkbride equation places "
+  + "the feed.  The engine's shortcut column evaluates every \\(\\alpha_i\\) once, at the "
+  + "bubble point of the feed at the column pressure.  The figure is \\(N\\) against \\(R\\) "
+  + "for the chapter case, an equimolar benzene and toluene feed of 100 kmol/h at 101325 Pa: "
+  + "each point is one solution of the engine's shortcut column, and the two dashed lines are "
+  + "the Fenske and Underwood limits of the same runs.";
+
 export const FUG_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The same question as McCabe-Thiele, answered without drawing",
-    body: "McCabe-Thiele answers \"how many stages?\" by drawing: two operating "
-      + "lines, a q-line, and a staircase stepped off between the operating "
-      + "line and the equilibrium curve.  It is exact for the assumptions it "
-      + "makes, and it is a binary construction — two components, one "
-      + "diagram.  The shortcut answers the same question in closed form, and "
-      + "it survives more than two components by reducing the mixture to two "
-      + "of them: the light key, the least volatile species you want mostly in "
-      + "the distillate, and the heavy key, the most volatile one you want "
-      + "mostly in the bottoms (the two keys sit next to each other in "
-      + "volatility).  Everything else is priced by its relative volatility, "
-      + "α: how many times more strongly a species prefers the vapour than the "
-      + "heavy key does (the ratio of their equilibrium ratios K = y/x, "
-      + "evaluated at the feed's bubble point, the temperature at which the "
-      + "feed liquid just starts to boil).  The separation is specified by the "
-      + "two key recoveries.  The answer is a count of theoretical stages "
-      + "(equilibrium stages: each leaves its vapour and liquid in exact "
-      + "equilibrium, so it is not a tray) at a chosen reflux ratio R, the "
-      + "liquid sent back to the top per mole of distillate drawn.",
+    title: "Key components and specification of the separation",
+    body: "The components are ordered by volatility.  The light key (LK) is the component "
+      + "whose loss to the bottoms is specified, the heavy key (HK) the component whose loss "
+      + "to the distillate is specified; components lighter than the light key leave almost "
+      + "wholly in the distillate and components heavier than the heavy key almost wholly in "
+      + "the bottoms.  The engine's shortcut column takes the two keys by name and two "
+      + "recoveries, each the fraction of that key's feed that leaves in the distillate, each "
+      + "strictly between 0 and 1: a sharp separation is a light-key recovery near 1 and a "
+      + "heavy-key recovery near 0.  The product flows and compositions are results, the sums "
+      + "of the component flows that the Fenske distribution assigns to each product.  A "
+      + "stage-by-stage column is specified the other way, by a product flow and a reflux "
+      + "ratio, and returns the compositions.  The count \\(N\\) is in equilibrium (ideal) "
+      + "stages, each of which leaves its vapour and its liquid at equilibrium; it is a real "
+      + "number in every relation of this chapter.",
     formula: String.raw`\begin{aligned}
-\alpha_{i,\mathrm{HK}} &= \frac{K_i}{K_\mathrm{HK}} &\qquad& \text{keys: LK (light) and HK (heavy)}\\[6pt]
-&\mathrm{recoveryLK},\ \mathrm{recoveryHK}: \text{ both the fraction of that key's feed}\\
-&\text{that leaves in the distillate, so a sharp split is a high LK and a low HK}
+r_\mathrm{LK} &= \frac{d_\mathrm{LK}}{F z_\mathrm{LK}} &\qquad r_\mathrm{HK} &= \frac{d_\mathrm{HK}}{F z_\mathrm{HK}}\\[6pt]
+D &= \sum_i d_i &\qquad B &= \sum_i b_i &\qquad d_i + b_i &= F z_i\\[6pt]
+x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
 \end{aligned}`,
     where: [
-      { sym: "\\alpha_{i,\\mathrm{HK}}",
-        means: "The relative volatility of component i referred "
-        + "to the heavy key: K_i/K_HK.  The heavy key's own value is exactly "
-        + "1 by construction, and the light key's is the larger of the two.  "
-        + "It is evaluated once, at the feed bubble point, and held constant "
-        + "for the whole column — see step 2 for why that matters.",
+      { sym: "r_\\mathrm{LK}", means: "recovery of the light key in the distillate "
+        + "(recoveryLK in the case)", unit: "dimensionless" },
+      { sym: "r_\\mathrm{HK}", means: "recovery of the heavy key in the distillate "
+        + "(recoveryHK in the case); the fraction lost to the bottoms is its complement",
         unit: "dimensionless" },
-      { sym: "K_i", means: "The equilibrium ratio y_i/x_i of component i from "
-        + "the case's declared thermodynamics — the very same K the flash and "
-        + "the rigorous column use, but asked for at a single state instead "
-        + "of stage by stage.", unit: "dimensionless" },
-      { sym: "K_\\mathrm{HK}",
-        means: "The heavy key's equilibrium ratio at that same "
-        + "state — the denominator that turns every K into a relative "
-        + "volatility.  A non-volatile heavy key has no volatility to be "
-        + "relative to, and is refused.", unit: "dimensionless" },
-      { sym: "\\mathrm{LK}",
-        means: "The light key: the more volatile of the two "
-        + "components whose split you are specifying.  Choosing the keys is "
-        + "your design decision, not the method's.", unit: "—" },
-      { sym: "\\mathrm{HK}",
-        means: "The heavy key: the less volatile of the pair.  "
-        + "Everything lighter than LK goes essentially overhead and "
-        + "everything heavier than HK essentially down; the method only "
-        + "really decides about the keys.", unit: "—" },
-      { sym: "\\mathrm{recoveryLK}",
-        means: "The fraction of the light key's feed that "
-        + "leaves in the distillate.", unit: "dimensionless" },
-      { sym: "\\mathrm{recoveryHK}",
-        means: "The fraction of the heavy key's feed that "
-        + "leaves in the distillate — note the same basis, which is why a "
-        + "sharp split is a high light-key recovery and a low heavy-key one.",
-        unit: "dimensionless" },
+      { sym: "d_i", means: "molar flow of component i in the distillate", unit: "kmol/s" },
+      { sym: "b_i", means: "molar flow of component i in the bottoms", unit: "kmol/s" },
+      { sym: "d_\\mathrm{LK}", means: "molar flow of the light key in the distillate", unit: "kmol/s" },
+      { sym: "d_\\mathrm{HK}", means: "molar flow of the heavy key in the distillate", unit: "kmol/s" },
+      { sym: "F", means: "molar flow of the feed", unit: "kmol/s" },
+      { sym: "z_i", means: "mole fraction of component i in the feed, normalised by the "
+        + "engine to a sum of 1", unit: "dimensionless" },
+      { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "dimensionless" },
+      { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "dimensionless" },
+      { sym: "D", means: "molar flow of the distillate; as a subscript, the distillate", unit: "kmol/s" },
+      { sym: "B", means: "molar flow of the bottoms; as a subscript, the bottoms", unit: "kmol/s" },
+      { sym: "x_{D,i}", means: "mole fraction of component i in the distillate", unit: "dimensionless" },
+      { sym: "x_{B,i}", means: "mole fraction of component i in the bottoms", unit: "dimensionless" },
+      { sym: "\\sum_i", means: "sum over every component of the case", unit: "none" },
     ],
-    note: "The two ends of the answer are pictures you already know.  Total "
-      + "reflux is the staircase stepped off against the 45° line, because "
-      + "with no product withdrawn both operating lines collapse onto it; "
-      + "minimum reflux is the pinch, where the operating line touches the "
-      + "equilibrium curve and an extra step buys nothing.  Fenske and "
-      + "Underwood are those two drawings done as algebra.",
+    note: "In the chapter case the heavy-key recovery is tied to the light-key recovery, "
+      + "\\(r_\\mathrm{HK} = 1 - r_\\mathrm{LK}\\).  On an equimolar binary feed the tie fixes "
+      + "the distillate at half the feed for any recovery and makes the light-key mole "
+      + "fraction of the distillate equal to the recovery, so the stage-by-stage column of "
+      + "the last section, which declares that distillate flow, is given the same separation.",
   },
   {
     n: 2,
-    title: "Fenske: the fewest stages the separation can ever take",
-    body: "At total reflux nothing leaves the column, so every stage buys a "
-      + "full factor of the relative volatility and the overall separation "
-      + "factor is α raised to the stage count.  Ask for the separation the "
-      + "two key recoveries define, and solve for the count.  That is Fenske, "
-      + "and what it returns is a limit rather than a design: no column can "
-      + "do this separation in fewer stages, and no column can be operated "
-      + "there, because a column at total reflux makes no product.  On the "
-      + "N(R) plot above it is the horizontal asymptote.",
+    title: "Relative volatility",
+    body: "The relative volatility of component i is the ratio of its equilibrium ratio "
+      + "\\(K_i = y_i/x_i\\) to that of the heavy key, so the heavy key has "
+      + "\\(\\alpha = 1\\) and every lighter component a larger value.  The engine computes "
+      + "the bubble point of the feed composition at the column pressure, with the "
+      + "thermodynamic models the case declares, takes the K-values of every component at "
+      + "that temperature and composition, and holds the resulting \\(\\alpha_i\\) constant "
+      + "in Fenske, Underwood and Kirkbride.  The run publishes \\(\\alpha_\\mathrm{LK}\\) "
+      + "and the temperature at which it was evaluated.  The feed temperature the case "
+      + "declares is the initial guess of the bubble-point solution; if that solution fails "
+      + "to converge the run stops with an error, and the declared temperature is never used "
+      + "in its place.  A heavy key with \\(K = 0\\) and a light key with "
+      + "\\(\\alpha_\\mathrm{LK} \\le 1\\) each stop the run with an error.  A distillation "
+      + "handbook uses instead a mean over the column, commonly the geometric mean of the "
+      + "values at the distillate and bottoms temperatures, which requires those temperatures "
+      + "and hence an iteration on the product compositions; the engine's single evaluation "
+      + "requires none.  The two agree where \\(\\alpha\\) changes little between the top and "
+      + "the bottom of the column.",
     formula: String.raw`\begin{aligned}
-N_\mathrm{min} &= \frac{\ln\!\left[ \left(\dfrac{x_\mathrm{LK}}{x_\mathrm{HK}}\right)_{\!D} \left(\dfrac{x_\mathrm{HK}}{x_\mathrm{LK}}\right)_{\!B} \right]}{\ln \alpha_\mathrm{LK,HK}}\\[6pt]
-&\quad \text{(the same product grouped by component: } \left(\tfrac{x_D}{x_B}\right)_\mathrm{LK} \left(\tfrac{x_B}{x_D}\right)_\mathrm{HK} )
+\alpha_i &= \frac{K_i}{K_\mathrm{HK}} \quad \text{at the feed bubble point (engine)}\\[6pt]
+\alpha_\mathrm{m} &= \sqrt{\alpha_\mathrm{top}\,\alpha_\mathrm{bot}} \quad \text{(handbook: geometric mean of the top and bottom values)}
 \end{aligned}`,
     where: [
-      { sym: "N_\\mathrm{min}",
-        means: "The stage count at total reflux: the fewest "
-        + "equilibrium stages that could ever achieve this separation.  It is "
-        + "a limit, not a design — a column at total reflux makes no product "
-        + "at all.  It is not an integer, and the engine keeps it as a real "
-        + "number.", unit: "equilibrium stages" },
-      { sym: "x_\\mathrm{LK}",
-        means: "Mole fraction of the light key in a named "
-        + "product stream — per mole of that stream, so x_LK,D and x_LK,B are "
-        + "different numbers wearing the same symbol.  The subscript is doing "
-        + "the work; read it every time.", unit: "dimensionless" },
-      { sym: "x_\\mathrm{HK}",
-        means: "Mole fraction of the heavy key in a named "
-        + "product stream, on the same per-stream basis.",
+      { sym: "\\alpha_i", means: "relative volatility of component i referred to the heavy key",
         unit: "dimensionless" },
-      { sym: "\\alpha_\\mathrm{LK,HK}",
-        means: "The light key's relative volatility referred "
-        + "to the heavy key — the single number Fenske divides by.  The "
-        + "engine refuses a value not greater than 1, because that means the "
-        + "keys have been assigned the wrong way round.",
+      { sym: "K_i", means: "equilibrium ratio y_i/x_i of component i, from the case's "
+        + "thermodynamic models", unit: "dimensionless" },
+      { sym: "K_\\mathrm{HK}", means: "equilibrium ratio of the heavy key at the same state",
         unit: "dimensionless" },
-      { sym: "x_D", means: "A composition in the distillate — per mole of "
-        + "distillate.  In this method it is derived from the Fenske "
-        + "distribution rather than declared.", unit: "dimensionless" },
-      { sym: "x_B", means: "A composition in the bottoms, per mole of "
-        + "bottoms, derived the same way from the same distribution.",
+      { sym: "\\alpha_\\mathrm{m}", means: "mean relative volatility of the light key over the column",
         unit: "dimensionless" },
-      { sym: "D", means: "The distillate stream (as a subscript) and its "
-        + "molar flow (in Kirkbride below).  Note the direction of the "
-        + "arithmetic in this method: D and B are outputs of the key "
-        + "recoveries, not specifications you set.", unit: "kmol/s" },
-      { sym: "B", means: "The bottoms stream and its molar flow — the sum "
-        + "over all components of what Fenske sends down.", unit: "kmol/s" },
+      { sym: "\\alpha_\\mathrm{top}", means: "relative volatility of the light key at the top "
+        + "(distillate) temperature", unit: "dimensionless" },
+      { sym: "\\alpha_\\mathrm{bot}", means: "relative volatility of the light key at the "
+        + "bottom (bottoms) temperature", unit: "dimensionless" },
     ],
-    note: "α is constant here — that is an assumption, not a fact.  A real "
-      + "column is colder at the top than at the bottom and its α varies over "
-      + "that span; the formula needs one number.  Textbooks write α_avg and "
-      + "usually mean a geometric mean of the top and bottom values; Choupo "
-      + "freezes one α at the feed bubble point and publishes it in the badge "
-      + "above the plot.  Different choices, same assumption: a single number "
-      + "standing in for something that varies.",
+    note: "A constant \\(\\alpha_\\mathrm{LK}\\) stays on one side of 1 at every composition.  "
+      + "At an azeotrope the relative volatility equals 1, so an azeotropic pair of keys lies "
+      + "outside the method: the engine returns a stage count for the constant value it "
+      + "evaluated at the feed, and records every shortcut run as a declared approximation.",
   },
   {
     n: 3,
-    title: "Underwood: the reflux below which no column is tall enough",
-    body: "Lower the reflux and somewhere in the column a pinch appears — a "
-      + "zone where the operating and equilibrium lines touch, where adding "
-      + "stages changes nothing.  The reflux at which that first happens is "
-      + "R_min, and below it the separation is unreachable at any height.  "
-      + "Underwood locates it in two steps: find the root θ of a feed-quality "
-      + "equation, then sum a second series over the distillate to get R_min.  "
-      + "q is the same feed quality as McCabe-Thiele's q-line.  On the plot it "
-      + "is the vertical asymptote.",
+    title: "Minimum number of stages: the Fenske equation",
+    body: "At total reflux the operating lines coincide with the diagonal, the composition of "
+      + "the vapour rising from a stage equals that of the liquid descending to it, and each "
+      + "equilibrium stage multiplies the ratio of the two key mole fractions by "
+      + "\\(\\alpha_\\mathrm{LK}\\).  The product of the two key ratios between distillate "
+      + "and bottoms is the separation factor \\(S\\), and the number of stages that gives it "
+      + "is \\(N_\\mathrm{min}\\).  The engine evaluates \\(S\\) from the two recoveries, "
+      + "which is the same quantity as the mole-fraction form a handbook prints, because the "
+      + "ratio of two mole fractions in one stream is the ratio of the two component flows.  "
+      + "\\(N_\\mathrm{min}\\) counts every equilibrium stage between the distillate and "
+      + "bottoms compositions: with a total condenser it includes the partial reboiler.  It "
+      + "is a lower bound on the stage count of any column for the separation, and a column "
+      + "at total reflux yields no product.  The result is independent of the feed "
+      + "composition and of the feed's thermal condition, except through the temperature at "
+      + "which \\(\\alpha_\\mathrm{LK}\\) is evaluated.",
     formula: String.raw`\begin{aligned}
-\sum_i \frac{\alpha_i z_i}{\alpha_i - \theta} &= 1 - q \quad \longrightarrow \quad \theta\\[4pt]
-R_\mathrm{min} + 1 &= \sum_i \frac{\alpha_i\, x_{D,i}}{\alpha_i - \theta}
+S &= \frac{r_\mathrm{LK}}{1 - r_\mathrm{LK}} \cdot \frac{1 - r_\mathrm{HK}}{r_\mathrm{HK}}
+  = \left(\frac{x_\mathrm{LK}}{x_\mathrm{HK}}\right)_{\!D} \left(\frac{x_\mathrm{HK}}{x_\mathrm{LK}}\right)_{\!B}\\[6pt]
+N_\mathrm{min} &= \frac{\ln S}{\ln \alpha_\mathrm{LK}}
 \end{aligned}`,
     where: [
-      { sym: "\\alpha_i",
-        means: "component i's relative volatility against the heavy key: the same "
-        + "quantity as α with the subscripts i and HK, written short" },
-      { sym: "x_{D,i}",
-        means: "mole fraction of component i in the distillate" },
-      { sym: "\\sum_i",
-        means: "The sum runs over every component in the case, all "
-        + "n of them — not just the two keys.  That is precisely why the "
-        + "shortcut survives a multicomponent feed: the keys fix the "
-        + "separation, but every non-key still contributes its own term, and "
-        + "its own pole where α_i equals θ.", unit: "none" },
-      { sym: "z_i", means: "Feed mole fraction of component i, per mole of "
-        + "total feed, normalised to sum to 1 whatever the author typed.",
+      { sym: "S", means: "separation factor of the two keys between distillate and bottoms",
         unit: "dimensionless" },
-      { sym: "\\theta",
-        means: "Underwood's root — the one quantity in the whole "
-        + "method that has to be solved for rather than evaluated.  The "
-        + "left-hand sum has a vertical asymptote at every component "
-        + "volatility, so it crosses many times and most crossings are "
-        + "meaningless; the root that fixes the minimum reflux is the one "
-        + "trapped between the two key volatilities.",
-        unit: "dimensionless (it is a relative volatility)" },
-      { sym: "q", means: "The feed quality: how much of the feed arrives as "
-        + "liquid.  q = 1 is a saturated liquid, q = 0 a saturated vapour, "
-        + "and in the textbook q outside [0,1] is a subcooled liquid or a "
-        + "superheated vapour.  Choupo takes q = 1 − vf, where vf is the "
-        + "feed's vapour fraction resolved at its own declared T and P: an "
-        + "authored feed with no “vf” is flashed there, a pinned one keeps "
-        + "its declaration, a produced stream keeps its producer's answer.  "
-        + "A vapour fraction lies in [0, 1], so a subcooled (q > 1) or "
-        + "superheated (q < 0) feed is not expressible here; and the feed's "
-        + "declared temperature enters the method twice — through q, and as "
-        + "the initial guess of the bubble-point solve that fixes every α.",
+      { sym: "x_\\mathrm{LK}", means: "mole fraction of the light key in the product named by "
+        + "the subscript outside the bracket", unit: "dimensionless" },
+      { sym: "x_\\mathrm{HK}", means: "mole fraction of the heavy key in the same product",
         unit: "dimensionless" },
-      { sym: "R_\\mathrm{min}",
-        means: "The minimum reflux ratio — the reflux below "
-        + "which the separation is unreachable at any column height, because "
-        + "a pinch has appeared.  The sum gives R_min + 1, and the −1 is what "
-        + "makes it a ratio of reflux to distillate.", unit: "dimensionless" },
-      { sym: "x_D", means: "The distillate composition.  Note it is derived "
-        + "from the Fenske distribution rather than declared — so it is the "
-        + "composition the column would have at total reflux, being used here "
-        + "at minimum reflux.  That is one of the method's approximations.",
-        unit: "dimensionless" },
+      { sym: "N_\\mathrm{min}", means: "minimum number of equilibrium stages, at total reflux; "
+        + "a real number", unit: "equilibrium stages" },
+      { sym: "\\alpha_\\mathrm{LK}", means: "relative volatility of the light key referred to "
+        + "the heavy key, at the feed bubble point in the engine", unit: "dimensionless" },
     ],
-    note: "Picking the right root is the fiddly part, and it is the step that "
-      + "quietly goes wrong.  The left-hand sum has a vertical asymptote at "
-      + "every component volatility α_i, so it crosses 1 − q many times and "
-      + "most of those crossings mean nothing.  The one that fixes the minimum "
-      + "reflux is the root trapped between the two key volatilities, "
-      + "θ ∈ (α_HK, α_LK) — which is (1, α_LK) when volatilities are referred "
-      + "to the heavy key.  While no component's α lies strictly between the "
-      + "keys, that branch runs monotonically from −∞ to +∞, so it crosses "
-      + "exactly once and a bisection bracketed by the two key α's cannot "
-      + "jump to a neighbouring branch.  A distributed non-key breaks exactly "
-      + "that condition: its α puts a pole inside the bracket and the root "
-      + "moves to another sub-interval.  Choupo does not implement the "
-      + "one-root-per-adjacent-pair extension that case needs — it refuses, "
-      + "naming the offending components and their α's, rather than returning "
-      + "the bracket midpoint as a plausible R_min with nothing behind it; a "
-      + "rigorous column (“model simultaneous;”) has no such restriction.  "
-      + "A root from any "
-      + "other branch returns a number that is not R_min, and nothing about it "
-      + "looks wrong.  Underwood's derivation also assumes constant molar "
-      + "overflow — equal molar latent heats, so V and L do not change from "
-      + "stage to stage.",
   },
   {
     n: 4,
-    title: "Gilliland: a correlation fitted to data, not a derivation",
-    body: "Fenske and Underwood give the two ends of the N(R) curve.  "
-      + "Gilliland fills in everything between them, and it is worth being "
-      + "blunt about what it is: an algebraic curve fitted through a scatter "
-      + "of points that were themselves calculated -- stepwise plate-to-plate "
-      + "(Lewis-Matheson) results, not plant measurements (Gilliland 1940) "
-      + "-- later put into a closed form (Molokanov 1971) a "
-      + "computer can evaluate.  Nothing about it is deduced from a material "
-      + "balance or an "
-      + "equilibrium relation.  It is written in two coordinates that put "
-      + "minimum reflux at X = 0 and total reflux at X = 1, so that the two "
-      + "derived limits sit at the ends of the fit by construction.",
+    title: "Distribution of the non-key components",
+    body: "The Fenske equation holds for any pair of components.  Written for component i "
+      + "and the heavy key over \\(N_\\mathrm{min}\\) stages, it gives the ratio of the "
+      + "component's flow in the distillate to its flow in the bottoms; with the component "
+      + "balance this fixes both flows.  The engine applies the relation to every component "
+      + "of the feed, the keys included (for the light key it returns the specified "
+      + "recovery), and sums the results to obtain \\(D\\), \\(B\\) and the product "
+      + "compositions.  A component much lighter than the light key has "
+      + "\\(\\alpha_i^{N_\\mathrm{min}}\\) large and leaves in the distillate; one much "
+      + "heavier than the heavy key has it small and leaves in the bottoms.  This is the "
+      + "distribution at total reflux.  The engine uses the same product compositions in the "
+      + "Underwood sum at minimum reflux and in the Kirkbride equation at the operating "
+      + "reflux; a handbook notes that the distribution of a non-key at a finite reflux "
+      + "ratio lies between its total-reflux and minimum-reflux values, and that the "
+      + "difference matters only for components whose volatility is close to that of a key.",
     formula: String.raw`\begin{aligned}
-X &= \frac{R - R_\mathrm{min}}{R + 1} &\qquad Y &= \frac{N - N_\mathrm{min}}{N + 1}\\[4pt]
-Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt{X}} \right] &\qquad& \text{(the usual closed form)}
+\frac{d_i}{b_i} &= \frac{r_\mathrm{HK}}{1 - r_\mathrm{HK}}\,\alpha_i^{N_\mathrm{min}}\\[6pt]
+d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
 \end{aligned}`,
-    where: [
-      { sym: "R", means: "The operating reflux ratio, L/D — liquid returned "
-        + "to the top per mole of distillate drawn.  It is an input here, "
-        + "read from the case; this method never forms the internal liquid "
-        + "and vapour flows that would make it physical.  R is the corpus's "
-        + "most overloaded letter: it is also the gas constant, the heat "
-        + "removal curve in the reactor-stability page, and (as R_f) the "
-        + "retention factor in adsorption.", unit: "dimensionless" },
-      { sym: "X", means: "Gilliland's abscissa — a reduced coordinate built "
-        + "only so that minimum reflux lands at 0 and total reflux at 1.  It "
-        + "is a position along a fitted curve, not a composition, and it has "
-        + "nothing to do with the X of the absorption or drying pages.",
-        unit: "dimensionless" },
-      { sym: "Y", means: "Gilliland's ordinate — the second reduced "
-        + "coordinate, read off the fitted curve at the current X and then "
-        + "inverted for N.  It is a fraction of the way from the total-reflux "
-        + "limit toward an infinitely tall column; it is not the humidity "
-        + "ratio or the mole ratio that share the letter elsewhere.",
-        unit: "dimensionless" },
-      { sym: "N", means: "The theoretical stage count at the operating "
-        + "reflux — the answer this page exists to produce.  Equilibrium "
-        + "stages, not trays, and not an integer.  Its accuracy is the "
-        + "correlation's, not the thermodynamics'.", unit: "stages" },
-    ],
-    note: "This is the single most important thing on the page.  The two ends "
-      + "of the N(R) curve are as good as their assumptions — they are what "
-      + "constant α and constant molar overflow imply.  Everything between "
-      + "them is as good as a correlation, and it carries the scatter of the "
-      + "points it was fitted to.  Those are different kinds of statement, and "
-      + "they are why the disagreement with a rigorous column is not the same "
-      + "size everywhere along the curve: near total reflux Gilliland barely "
-      + "acts (X → 1, Y → 0) and what is left is Fenske alone.",
+    where: [],
   },
   {
     n: 5,
-    title: "What the shortcut buys, and what it cannot tell you",
-    body: "What it buys is a first size, in closed form, before any column "
-      + "exists: N_min, R_min, the stage count at your chosen reflux, the "
-      + "product splits and a feed stage — seconds of arithmetic against a "
-      + "rigorous column that has to be built and then solved.  That is why "
-      + "the shortcut is where the number you type into a rigorous column's "
-      + "stage count comes from.  What it cannot tell you is almost "
-      + "everything else.  There are no composition or temperature profiles "
-      + "in it — it returns a count, not a column, so there is no stage to "
-      + "inspect and no place to see where the separation is actually "
-      + "happening.  The feed stage comes from Kirkbride, which is another "
-      + "empirical fit, not a derivation.  And with α held constant, α can "
-      + "never cross one — an azeotrope is exactly where α passes through one "
-      + "as the composition changes — so no azeotrope is representable at "
-      + "all: point a "
-      + "shortcut column at ethanol/water and it will return a stage count, "
-      + "and that count will be an answer to a system that does not exist.",
+    title: "Minimum reflux ratio: the Underwood equations",
+    body: "As the reflux ratio is reduced a pinch forms, a zone of the column in which "
+      + "successive stages have the same composition, and the number of stages required "
+      + "grows without bound; the reflux ratio at which this occurs is \\(R_\\mathrm{min}\\).  "
+      + "For constant relative volatilities and constant molar overflow Underwood obtained it "
+      + "in two steps.  The first equation, written on the feed, is solved for the root "
+      + "\\(\\theta\\); the second, written on the distillate, gives \\(R_\\mathrm{min}\\).  "
+      + "The feed condition enters through \\(q\\), the moles of liquid that one mole of "
+      + "feed adds to the stripping section.  The first equation has a pole at every "
+      + "\\(\\alpha_i\\) and one root between each pair of adjacent volatilities.  The engine "
+      + "searches the interval between the keys only, from \\(1 + 10^{-6}\\) to "
+      + "\\(\\alpha_\\mathrm{LK} - 10^{-6}\\), by bisection, up to 200 halvings, until the "
+      + "residual of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
+      + "v_\\mathrm{f}\\), with the vapour fraction of the feed resolved by a flash at the "
+      + "feed's declared temperature and pressure unless the feed stream carries one; \\(q\\) "
+      + "therefore lies between 0 and 1, and a subcooled feed is treated as \\(q = 1\\), a "
+      + "superheated one as \\(q = 0\\).  The distillate composition in the second equation is "
+      + "that of the Fenske distribution.  A negative sum is published as "
+      + "\\(R_\\mathrm{min} = 0\\).",
     formula: String.raw`\begin{aligned}
-&\text{Kirkbride (feed stage, empirical):}\\[4pt]
-&\frac{N_\mathrm{rect}}{N_\mathrm{strip}} = \left[ \frac{z_\mathrm{HK}}{z_\mathrm{LK}} \left( \frac{x_\mathrm{LK,B}}{x_\mathrm{HK,D}} \right)^{\!2} \frac{B}{D} \right]^{0.206}
+\sum_i \frac{\alpha_i z_i}{\alpha_i - \theta} &= 1 - q \qquad 1 < \theta < \alpha_\mathrm{LK}\\[6pt]
+R_\mathrm{min} + 1 &= \sum_i \frac{\alpha_i\,x_{D,i}}{\alpha_i - \theta}\\[6pt]
+q &= 1 - v_\mathrm{f}
 \end{aligned}`,
     where: [
-      { sym: "x_\\mathrm{LK,B}",
-        means: "mole fraction of the light key in the bottoms" },
-      { sym: "x_\\mathrm{HK,D}",
-        means: "mole fraction of the heavy key in the distillate" },
-      { sym: "N_\\mathrm{rect}",
-        means: "The number of stages above the feed — the "
-        + "rectifying section.", unit: "stages" },
-      { sym: "N_\\mathrm{strip}",
-        means: "The number of stages below the feed — the "
-        + "stripping section.  Kirkbride gives only their ratio, so the total "
-        + "N from Gilliland has to be split by it; the feed stage is the one "
-        + "number on this page with no theoretical derivation behind it at "
-        + "all.", unit: "stages" },
-      { sym: "z_\\mathrm{HK}", means: "Heavy-key mole fraction in the feed.",
+      { sym: "\\theta", means: "root of the first Underwood equation between the volatilities "
+        + "of the two keys", unit: "dimensionless" },
+      { sym: "q", means: "liquid fraction of the feed as the engine takes it; in a handbook, "
+        + "the heat to vaporise one mole of feed divided by the molar heat of vaporisation, "
+        + "which exceeds 1 for a subcooled feed and is negative for a superheated one",
         unit: "dimensionless" },
-      { sym: "z_\\mathrm{LK}", means: "Light-key mole fraction in the feed.",
+      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "dimensionless" },
+      { sym: "R_\\mathrm{min}", means: "minimum reflux ratio, the reflux-to-distillate molar "
+        + "ratio at which the number of stages is infinite", unit: "dimensionless" },
+    ],
+    note: "A non-key component whose volatility lies between those of the keys distributes "
+      + "between the products and places a pole inside the interval searched.  The handbook "
+      + "procedure is then to find one root between each pair of adjacent distributing "
+      + "volatilities and to solve the second equation, written once per root, for "
+      + "\\(R_\\mathrm{min}\\) and the unknown distillate flows of the distributing "
+      + "components together.  The engine implements the single-root form.  When a component "
+      + "present in the feed has \\(1 < \\alpha_i < \\alpha_\\mathrm{LK}\\) the run stops with "
+      + "an error that names the component and its \\(\\alpha_i\\); the same happens when the "
+      + "first equation keeps one sign across the interval, or when the bisection ends above "
+      + "its residual limit.  No value of \\(\\theta\\) is published in those cases.  The "
+      + "remedies are keys adjacent in volatility or a stage-by-stage column.",
+  },
+  {
+    n: 6,
+    title: "Number of stages at an operating reflux ratio: the Gilliland correlation",
+    body: "Gilliland correlated the number of stages of stage-by-stage calculations for a "
+      + "range of mixtures and conditions in two reduced variables, \\(X\\) for the reflux "
+      + "ratio and \\(Y\\) for the stage count, chosen so that minimum reflux is "
+      + "\\(X = 0\\), \\(Y = 1\\) and total reflux is \\(X = 1\\), \\(Y = 0\\).  The "
+      + "correlation is empirical: the two ends follow from the Fenske and Underwood limits, "
+      + "and the curve between them is a fit that carries the scatter of the calculations it "
+      + "was drawn through.  Gilliland published it as a chart; the engine evaluates the "
+      + "closed form of Molokanov and co-workers and solves the definition of \\(Y\\) for "
+      + "\\(N\\).  The operating reflux ratio is a design decision and the case must declare "
+      + "it, either as the ratio itself (refluxRatio) or as a multiple of the minimum "
+      + "(refluxFactor, \\(R = f R_\\mathrm{min}\\)); a run without either, or with "
+      + "\\(R \\le R_\\mathrm{min}\\), stops with an error.  Multiples of 1.1 to 1.5 are the "
+      + "range the engine's own message cites as the usual economic choice.",
+    formula: String.raw`\begin{aligned}
+X &= \frac{R - R_\mathrm{min}}{R + 1} &\qquad Y &= \frac{N - N_\mathrm{min}}{N + 1}\\[6pt]
+Y &= 1 - \exp\!\left[ \frac{1 + 54.4\,X}{11 + 117.2\,X} \cdot \frac{X - 1}{\sqrt{X}} \right]\\[6pt]
+N &= \frac{N_\mathrm{min} + Y}{1 - Y}
+\end{aligned}`,
+    where: [
+      { sym: "R", means: "operating reflux ratio, the molar flow of liquid returned to the "
+        + "top of the column per mole of distillate", unit: "dimensionless" },
+      { sym: "X", means: "reduced reflux variable of the Gilliland correlation",
+        unit: "dimensionless" },
+      { sym: "Y", means: "reduced stage variable of the Gilliland correlation",
+        unit: "dimensionless" },
+      { sym: "N", means: "number of equilibrium stages at the operating reflux ratio, on the "
+        + "same count as the minimum; a real number", unit: "equilibrium stages" },
+    ],
+    note: "Near total reflux \\(Y\\) tends to 0 and \\(N\\) to \\(N_\\mathrm{min}\\), so the "
+      + "result there rests on the Fenske equation alone; near minimum reflux \\(Y\\) tends "
+      + "to 1 and \\(N\\) grows without bound, and a small error in \\(R_\\mathrm{min}\\) "
+      + "moves \\(N\\) strongly.",
+  },
+  {
+    n: 7,
+    title: "Feed stage: the Kirkbride equation",
+    body: "Kirkbride's empirical equation gives the ratio of the number of stages above the "
+      + "feed to the number below it from the feed and product compositions of the keys and "
+      + "the product flows.  The engine evaluates it with the compositions and flows of the "
+      + "Fenske distribution, splits the Gilliland stage count in that ratio and publishes "
+      + "the feed stage as the number of stages above the feed, counted from the top, as a "
+      + "real number.  The equation requires a heavy key present in the distillate and a "
+      + "light key present in the feed; otherwise the engine publishes no feed stage and "
+      + "says so in the run's report.  The result is a starting value for the feed stage of "
+      + "a stage-by-stage column, in which the feed stage is then varied.",
+    formula: String.raw`\begin{aligned}
+\frac{N_\mathrm{R}}{N_\mathrm{S}} &= \left[ \frac{z_\mathrm{HK}}{z_\mathrm{LK}} \left( \frac{x_{B,\mathrm{LK}}}{x_{D,\mathrm{HK}}} \right)^{\!2} \frac{B}{D} \right]^{0.206}\\[6pt]
+N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= N - N_\mathrm{S}
+\end{aligned}`,
+    where: [
+      { sym: "N_\\mathrm{R}", means: "number of stages above the feed (rectifying section); "
+        + "the feed stage the engine publishes", unit: "equilibrium stages" },
+      { sym: "N_\\mathrm{S}", means: "number of stages below the feed (stripping section)",
+        unit: "equilibrium stages" },
+      { sym: "x_{B,\\mathrm{LK}}", means: "mole fraction of the light key in the bottoms",
+        unit: "dimensionless" },
+      { sym: "x_{D,\\mathrm{HK}}", means: "mole fraction of the heavy key in the distillate",
         unit: "dimensionless" },
     ],
-    note: "So use it the way it was meant: the shortcut designs, the rigorous "
-      + "column verifies.  The comparison drawn below is that sentence with "
-      + "numbers attached — the same feed, the same declared thermodynamics, "
-      + "the same reflux, the same distillate rate and the same product "
-      + "specification, put to both columns.  The gap between the two stage "
-      + "counts is not a constant along the reflux axis, and this page does "
-      + "not attribute it to one cause: Gilliland's fit carries scatter, and "
-      + "the frozen α is wrong by a different amount at every reflux.  Those "
-      + "two have not been separated on this separation.",
+  },
+  {
+    n: 8,
+    title: "Product temperatures and duties",
+    body: "The shortcut relations give flows and compositions only.  To close the energy "
+      + "balance the engine places each product at its own bubble point at the column "
+      + "pressure, as saturated liquid: a total condenser and a partial reboiler.  The "
+      + "condenser duty is the heat of condensation of the overhead vapour, \\((R + 1) D\\), "
+      + "at the distillate composition and bubble point; the reboiler duty is the remainder "
+      + "of the enthalpy balance over the column, with the feed at its declared state.  "
+      + "Where the distillate contains a component whose critical temperature is below the "
+      + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
+      + "reports a partial condenser, the distillate leaving as saturated vapour at its dew "
+      + "point and the condenser duty being that of the reflux \\(R D\\) alone, and "
+      + "announces the change in the run's report.",
+    formula: String.raw`\begin{aligned}
+Q_\mathrm{C} &= -(R + 1)\,D\,\lambda_D\\[6pt]
+Q_\mathrm{R} &= D\,h_D + B\,h_B - F\,h_F - Q_\mathrm{C}
+\end{aligned}`,
+    where: [
+      { sym: "Q_\\mathrm{C}", means: "condenser duty, negative for heat removed", unit: "kW" },
+      { sym: "Q_\\mathrm{R}", means: "reboiler duty", unit: "kW" },
+      { sym: "\\lambda_D", means: "molar enthalpy of vaporisation of the distillate at its "
+        + "bubble point: saturated vapour less saturated liquid at that temperature and "
+        + "composition", unit: "J/mol" },
+      { sym: "h_D", means: "molar enthalpy of the distillate at its published state", unit: "J/mol" },
+      { sym: "h_B", means: "molar enthalpy of the bottoms, saturated liquid", unit: "J/mol" },
+      { sym: "h_F", means: "molar enthalpy of the feed at its declared temperature, pressure "
+        + "and resolved vapour fraction", unit: "J/mol" },
+    ],
+  },
+  {
+    n: 9,
+    title: "Comparison with a stage-by-stage column",
+    body: "A stage-by-stage column solves the material balances and the equilibrium relation "
+      + "on every stage, with K-values at each stage's own temperature and composition.  "
+      + "For the chapter case the engine's simultaneous column is run on the same feed and "
+      + "thermodynamic models, at the reflux ratio the shortcut column returned and with the "
+      + "feed at the shortcut's Kirkbride fraction of the column, once per whole number of "
+      + "stages around the shortcut's result.  The smallest number of stages whose "
+      + "distillate reaches the light-key mole fraction of the shortcut's distillate is the "
+      + "stage-by-stage answer to the same specification.  Both counts include the partial "
+      + "reboiler and exclude the total condenser.  The difference between the two answers "
+      + "combines the scatter of the Gilliland correlation, the constant relative "
+      + "volatility and the rounding to a whole stage; the comparison leaves the three "
+      + "unseparated.  The shortcut result is the first estimate of the stage count, reflux "
+      + "ratio and feed stage of a stage-by-stage column, which then gives the temperature "
+      + "and composition profiles the shortcut lacks.",
   },
 ];
+
+/** The titles this page's steps carried before the handbook form, each with the
+ *  title of the section that now holds its subject.  Other pages' links name a
+ *  step of this page by its title. */
+export const FUG_FORMER_TITLES: Readonly<Record<string, string>> = {
+  "The same question as McCabe-Thiele, answered without drawing":
+    "Key components and specification of the separation",
+  "Fenske: the fewest stages the separation can ever take":
+    "Minimum number of stages: the Fenske equation",
+  "Underwood: the reflux below which no column is tall enough":
+    "Minimum reflux ratio: the Underwood equations",
+  "Gilliland: a correlation fitted to data, not a derivation":
+    "Number of stages at an operating reflux ratio: the Gilliland correlation",
+  "What the shortcut buys, and what it cannot tell you":
+    "Comparison with a stage-by-stage column",
+};
 
 export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "constant-alpha",
-    title: "Constant relative volatility — an assumption, not a property.",
-    body: "One α_LK,HK for the whole column, frozen at the feed bubble point. "
-      + "A real column runs colder at the top than at the bottom and its α "
-      + "varies over that span; none of that variation is in these numbers. "
-      + "The hard consequence is not inaccuracy but expressiveness: a constant "
-      + "α can never cross one, and an azeotrope is a point where α passes "
-      + "through one with composition, so no azeotrope is representable at "
-      + "all.",
+    title: "Constant relative volatility",
+    body: "One \\(\\alpha_i\\) per component for the whole column, evaluated at the feed "
+      + "bubble point.  A column is colder at the top than at the bottom and its relative "
+      + "volatilities vary over that span; that variation is outside these relations.  A "
+      + "constant \\(\\alpha\\) stays on one side of 1, so an azeotrope between the keys is "
+      + "outside the method.",
   },
   {
     id: "one-near-ideal-witness",
-    title: "One near-ideal witness, and one stage convention.",
-    body: "The rigorous comparison on this page is made on benzene/toluene "
-      + "with ideal γ and an ideal-gas vapour, a pair whose α changes little "
-      + "over the column, so an α frozen at the feed bubble point is close "
-      + "to the column's own there.  The agreement it shows is a fact about "
-      + "that pair: it says nothing about how the shortcut fares on a "
-      + "strongly non-ideal mixture.  And when two stage counts are compared "
-      + "digit by digit, the counting convention matters: Fenske counts "
-      + "every equilibrium contact between the two product compositions, so "
-      + "with a total condenser the partial reboiler is one of them; the "
-      + "rigorous column here also counts its partial reboiler as its last "
-      + "stage and does not count a total condenser "
-      + "(DistillationColumn.H:40-47).",
+    title: "One near-ideal chapter case and one stage count convention",
+    body: "The comparison with the stage-by-stage column is made on benzene and toluene "
+      + "with ideal liquid and ideal-gas vapour, a pair whose \\(\\alpha\\) changes little "
+      + "over the column.  The agreement it shows is a property of that pair and says "
+      + "nothing of a strongly non-ideal mixture.  The Fenske count includes every "
+      + "equilibrium stage between the two product compositions, so with a total condenser "
+      + "the partial reboiler is one of them; the stage-by-stage column counts its partial "
+      + "reboiler as its last stage and leaves a total condenser out of the count "
+      + "(DistillationColumn.H).",
   },
   {
     id: "constant-molar-overflow",
-    title: "Constant molar overflow.",
-    body: "Underwood's derivation assumes equal molar latent heats, so the "
-      + "internal vapour and liquid flows do not change from stage to stage. "
-      + "It is the same assumption Choupo's two CMO column models make "
-      + "(“model WangHenke;”, a bubble-point iteration run here at constant "
-      + "molar overflow, and “model simultaneous;”); “fullMESH” is where it "
-      + "is dropped.",
+    title: "Constant molar overflow",
+    body: "Underwood's derivation assumes equal molar heats of vaporisation, so the internal "
+      + "vapour and liquid flows are constant within each section.  The engine's Wang-Henke "
+      + "and simultaneous column models make the same assumption; the full MESH model, with "
+      + "an enthalpy balance on every stage, is free of it.",
   },
   {
     id: "gilliland-is-a-fit",
-    title: "The middle of the curve is a correlation, not a derivation.",
-    body: "Fenske and Underwood are consequences of the assumptions above. "
-      + "The closed form of Gilliland is a curve fitted through stepwise "
-      + "plate-to-plate calculations (not plant data; Gilliland 1940, p. 1221, "
-      + "after the stepwise method of Lewis and Matheson), and it carries "
-      + "their scatter with it.  The closed form the engine evaluates is "
-      + "Molokanov's (1971) fit of that curve. Reading a stage "
-      + "count off it is reading a fit, which is a different kind of claim "
-      + "from reading a limit.",
+    title: "Empirical basis of the Gilliland correlation",
+    body: "The Fenske and Underwood limits follow from the assumptions above.  The Gilliland "
+      + "curve between them was drawn through stage-by-stage calculations, by the method of "
+      + "Lewis and Matheson, and carries their scatter (Gilliland 1940, p. 1221); the closed "
+      + "form the engine evaluates is the fit of that curve by Molokanov and co-workers "
+      + "(1971).",
   },
   {
     id: "kirkbride-feed-stage",
-    title: "The feed stage is an empirical split too.",
-    body: "Kirkbride divides the stages between rectifying and stripping "
-      + "sections through a power-law correlation with an exponent of 0.206. "
-      + "It is a fit of the same kind as Gilliland's, and it locates the feed "
-      + "to a fraction of a column rather than to a tray.",
+    title: "Empirical basis of the Kirkbride feed stage",
+    body: "Kirkbride's equation is a power-law correlation with an exponent of 0.206.  It "
+      + "places the feed to a fraction of the column; the feed stage of a stage-by-stage "
+      + "column is then found by varying it.",
   },
   {
     id: "stage-count-not-a-design",
-    title: "A stage count, not a design.",
-    body: "No diameter, no tray spacing, no downcomer, no flooding margin, no "
-      + "hydraulics and no capital cost. Sizing is a separate pass over a "
-      + "column that already exists, and nothing here does it.",
+    title: "Equipment sizing",
+    body: "The result is a stage count, not a design: column diameter, tray spacing, "
+      + "downcomers, flooding margin, pressure drop and capital cost are computed by a "
+      + "sizing calculation on a solved stage-by-stage column.",
   },
   {
     id: "equilibrium-stages",
-    title: "N counts equilibrium stages, not trays.",
-    body: "Every stage is taken to leave its two streams in exact equilibrium. "
-      + "Real trays do not, which is what a Murphree efficiency exists to "
-      + "carry; converting N into real trays needs that efficiency and is not "
-      + "part of the shortcut.",
+    title: "Equilibrium stages",
+    body: "Every stage is taken to leave its two streams at equilibrium.  The number of real "
+      + "trays follows from N and a tray (Murphree) or overall efficiency, which is outside "
+      + "the shortcut.",
   },
   {
     id: "no-profiles",
-    title: "There is no profile to read.",
-    body: "The shortcut returns counts and splits, not a stage-by-stage "
-      + "composition or temperature profile. If you need to see where the "
-      + "separation happens, where a pinch sits, or what a side draw would "
-      + "do, that needs a column model that solves the stages — which is the "
-      + "rigorous ladder drawn beside the curve here.",
+    title: "Stage profiles",
+    body: "The shortcut returns counts, flows and product compositions.  The composition "
+      + "and temperature on each stage, the position of a pinch and the effect of a side "
+      + "draw are results of a stage-by-stage column.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the end of the chapter: optional. */
 export const FUG_QUIZ: readonly QuizQuestion[] = [
   {
     id: "keys", steps: [1],
-    q: "How does the shortcut method cope with more than two components?",
+    q: "How does the shortcut method treat a feed of more than two components?",
     options: [
-      "It cannot",
-      "It reduces the mixture to two key components, the light key and the heavy key",
-      "It treats every component as a key",
-      "It averages all the volatilities into one species",
+      "It applies to binary feeds only",
+      "The separation is specified on two key components, and the other components are distributed by their relative volatilities",
+      "Every component is specified as a key",
+      "The volatilities are averaged into one pseudo-component",
     ],
     correct: 1,
-    feedback: "McCabe-Thiele is a binary construction; the shortcut survives "
-      + "more components by choosing the two keys that set the separation "
-      + "(step 1).",
+    feedback: "The two key recoveries fix the separation; the Fenske distribution assigns "
+      + "every other component to the products by its relative volatility.",
   },
   {
-    id: "fenske", steps: [2],
-    q: "What does Fenske's N_min tell you?",
+    id: "fenske", steps: [3],
+    q: "What is the Fenske minimum number of stages?",
     options: [
-      "The stage count of a good design",
-      "A limit: no column can do the separation in fewer stages, and none can be operated there since total reflux makes no product",
+      "The stage count of an economic design",
+      "The stage count at total reflux: a lower bound for the separation, at which the column yields no product",
       "The stage count at minimum reflux",
-      "The number of trays in the rectifying section",
+      "The number of stages in the rectifying section",
     ],
     correct: 1,
-    feedback: "At total reflux every stage buys a full factor of the relative "
-      + "volatility; the result is the horizontal asymptote of N(R), a "
-      + "limit and not a design (step 2).",
+    feedback: "At total reflux each stage multiplies the ratio of the key mole fractions by "
+      + "the relative volatility; the count that reaches the separation factor is the "
+      + "horizontal asymptote of N against R.",
   },
   {
-    id: "underwood", steps: [3],
-    q: "What does Underwood's R_min mean?",
+    id: "underwood", steps: [5],
+    q: "What is the Underwood minimum reflux ratio?",
     options: [
-      "The reflux below which no column is tall enough, where a pinch appears in the column",
-      "The reflux that minimises the energy",
-      "The reflux at which the column floods",
-      "The reflux at which the feed is saturated",
+      "The reflux ratio at which a pinch forms and the number of stages becomes infinite",
+      "The reflux ratio of minimum energy cost",
+      "The reflux ratio at which the column floods",
+      "The reflux ratio at which the feed is saturated",
     ],
     correct: 0,
-    feedback: "Lowering the reflux eventually produces a pinch where adding "
-      + "stages changes nothing; R_min is the vertical asymptote of N(R).  "
-      + "Choosing the right root theta is the step that goes quietly wrong "
-      + "(step 3).",
+    feedback: "Below it the separation is unreachable with any number of stages; it is the "
+      + "vertical asymptote of N against R.  The root that gives it lies between the "
+      + "volatilities of the two keys.",
   },
   {
-    id: "gilliland", steps: [4],
-    q: "What is Gilliland's correlation?",
+    id: "gilliland", steps: [6],
+    q: "What is the basis of the Gilliland correlation?",
     options: [
-      "A derivation from the material balance and equilibrium",
-      "A curve fitted through plate-to-plate results, not plant measurements, so the stretch between the two limits is only as good as that fit",
-      "An exact solution",
-      "A rule for the feed stage only",
+      "A derivation from the material balance and the equilibrium relation",
+      "A curve drawn through stage-by-stage calculations, so the stage count between the two limits carries the scatter of that fit",
+      "An exact solution for constant relative volatility",
+      "A rule for the feed stage",
     ],
     correct: 1,
-    feedback: "The two ends of N(R) follow from the assumptions; everything "
-      + "between them is a fit to calculated points (step 4).",
+    feedback: "The two ends of N against R follow from the Fenske and Underwood limits; the "
+      + "curve between them is empirical.",
   },
   {
-    id: "design-verify", steps: [5],
-    q: "How should the shortcut be used in a design?",
+    id: "design-verify", steps: [9],
+    q: "What is the place of the shortcut result in the design of a column?",
     options: [
-      "As the final design, since it needs no iteration",
-      "To give a first size; the rigorous column then verifies it",
-      "To replace the thermodynamic model",
-      "To compute the temperature profile",
+      "The final design, since it requires no iteration",
+      "A first estimate of stages, reflux ratio and feed stage, which a stage-by-stage column then verifies",
+      "A replacement for the thermodynamic model",
+      "The source of the temperature profile",
     ],
     correct: 1,
-    feedback: "It returns a count, not a column: no profiles and no trays, so "
-      + "the shortcut designs and the rigorous column verifies (step 5).",
+    feedback: "The shortcut returns counts and product compositions; the stage-by-stage "
+      + "column, started from them, gives the profiles and confirms or corrects the count.",
   },
 ];
