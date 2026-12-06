@@ -63,13 +63,13 @@ import { wegsteinStep } from "./wegsteinMath.js";
 
 // ---- The map ----------------------------------------------------------------
 
-/** The loop gain's range on the page's controls.  |a| = 2 is far outside what
- *  a plant has, and that is the point: it lets the student SEE both failures. */
+/** The loop gain's range on the controls.  |a| = 2 lies far outside what a
+ *  plant has, so that both failures (overshoot and runaway) are drawn. */
 export const GAIN_MIN = -2;
 export const GAIN_MAX = 2;
 /** The relaxation factor's range on the (a, w) map.  The engine's key is
- *  0 < w <= 1; the map continues to 2 so the over-relaxed region -- where
- *  Wegstein lives -- is visible and labelled as the part the key refuses. */
+ *  0 < w <= 1; the map continues to 2 so that the over-relaxed region, which
+ *  Wegstein reaches, is drawn and labelled as outside the key's range. */
 export const W_MIN = 0.05;
 export const W_MAX = 2;
 /** The engine's own bound on `recycleRelaxation`. */
@@ -79,7 +79,7 @@ export const ENGINE_W_MAX = 1;
  *  (src/unitOperations/flowsheet/Flowsheet.cpp, recycleWegsteinQmin/Qmax). */
 export const ENGINE_QMIN = -1;
 export const ENGINE_QMAX = 0;
-/** The "open" clamp the page can switch to, to show unclamped Wegstein. */
+/** The open clamp of the Wegstein comparison (a clamp wide enough to leave q alone). */
 export const OPEN_QMIN = -5;
 export const OPEN_QMAX = 0.99;
 
@@ -218,6 +218,40 @@ export const INNER_DECADES = 1;
 export const INEXACT_TIGHT = 1e-10;
 export const INEXACT_CAP = 1e-3;
 export const INEXACT_OUTER_TOL = 1e-6;
+
+// ---- Reading the engine's own recycle log ----------------------------------
+
+/** The change of the tear vector per pass, |G(x) - x|_2, as the engine prints
+ *  it in its "Recycle outer loop" table (rows `it  |Δtear|2  |F_tear|  unit`).
+ *  Empty when the log carries no such table. */
+export function tearDeltas(log: string | null | undefined): number[] {
+  const out: number[] = [];
+  let inTable = false;
+  for (const raw of (log ?? "").split("\n")) {
+    if (/^Recycle outer loop/.test(raw)) { inTable = true; continue; }
+    if (!inTable) continue;
+    if (/^Recycle converged|^WARNING: recycle/.test(raw)) break;
+    const m = /^\s*(\d+)\s+([0-9]+(?:\.[0-9]+)?(?:e[+-]?\d+)?)\s+[0-9.]+\s+\S+\s*$/.exec(raw);
+    if (m && Number(m[1]) === out.length) out.push(Number(m[2]));
+  }
+  return out;
+}
+
+/** The pass count the engine reports in its verdict line, or null. */
+export function passCount(log: string | null | undefined): number | null {
+  const m = /Recycle converged in (\d+) /.exec(log ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+/** The geometric mean of the last `n` ratios of successive entries: the
+ *  asymptotic decay ratio of a series, or null when it is too short or
+ *  holds a non-positive entry. */
+export function asymptoticRatio(series: readonly number[], n = 3): number | null {
+  if (series.length < n + 1) return null;
+  const tail = series.slice(series.length - n - 1);
+  if (tail.some((v) => !(v > 0))) return null;
+  return Math.pow((tail[n] as number) / (tail[0] as number), 1 / n);
+}
 
 export interface InexactRun {
   outer: number;
