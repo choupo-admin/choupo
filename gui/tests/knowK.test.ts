@@ -54,7 +54,7 @@ import {
 } from "../src/case/knowK.js";
 import type { TrajectoryData } from "../src/adapters/SolverAdapter.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
-import { KNOW_K_LIMITS, KNOW_K_STEPS, KNOW_K_TASK } from "../src/ui/methods/knowKLesson.js";
+import { KNOW_K_LIMITS, KNOW_K_OPENING, KNOW_K_QUIZ, KNOW_K_STEPS } from "../src/ui/methods/knowKLesson.js";
 import { KnowKTool } from "../src/ui/methods/KnowKTool.js";
 import { METHOD_PATHS, METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { witnessOutput } from "./witnessRead.js";
@@ -298,35 +298,35 @@ describe("how-do-we-know-k: the lesson", () => {
       for (const w of s.where ?? []) expect(texParses(w.sym), w.sym).toBe(true);
     }
   });
-  it("cites the engine at lines that say what the lesson claims", () => {
+  it("cites the engine's source files for text that says what the lesson claims", () => {
     const FILES: Record<string, string> = {
       "Reaction.cpp": "src/thermo/reaction/Reaction.cpp",
       "BatchReactor.cpp": "src/unitOperations/batch/BatchReactor.cpp",
     };
-    const all = [...KNOW_K_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
-      ...KNOW_K_LIMITS.map((l) => l.body)].join("\n")
-      + "\n" + tree("gui/src/ui/methods/KnowKTool.tsx");
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string | RegExp> = {
-      "Reaction.cpp:55": "return A * std::pow(T, b) * std::exp(-Ea / (constant::R * T));",
-      "Reaction.cpp:126": "const scalar Pr = kLow * M / kInf;",
-      "Reaction.cpp:127": "const scalar lindemann = kInf * Pr / (1.0 + Pr);",
-      "Reaction.cpp:140": "scalar Fcent = (1.0 - alpha) * std::exp(-T / T3) + alpha * std::exp(-T / T1);",
-      "Reaction.cpp:154": "const scalar logF = logFcent / (1.0 + x * x);",
-      "BatchReactor.cpp:1265": "const scalar f = std::pow(1.0e-3, molecularity - 1);",
-      "BatchReactor.cpp:1280": "if      (u.find(\"kcal\") != std::string::npos) f = 4184.0;",
-      "BatchReactor.cpp:1477": "k = Reaction::modifiedArrheniusRate(rxn.A_pre, rxn.b, rxn.Ea, T);",
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, lines] = c.split(":") as [string, string];
-      const src = tree(FILES[file]!).split("\n");
-      const [a, b] = lines.split("-").map(Number);
-      const text = b === undefined ? (src[a! - 1] ?? "") : src.slice(a! - 1, b).join("\n");
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
+    const lesson = [KNOW_K_OPENING, ...KNOW_K_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
+      ...KNOW_K_LIMITS.map((l) => l.body)].join("\n");
+    //  no line number in prose: a file is named, the text it claims is held here
+    expect(lesson).not.toMatch(/\.(?:cpp|H):\d+/);
+    const CLAIMS: readonly [string, string, string][] = [
+      ["Reaction.cpp", "modifiedArrheniusRate", "return A * std::pow(T, b) * std::exp(-Ea / (constant::R * T));"],
+      ["Reaction.cpp", "falloffRate", "const scalar Pr = kLow * M / kInf;"],
+      ["Reaction.cpp", "falloffRate", "const scalar lindemann = kInf * Pr / (1.0 + Pr);"],
+      ["Reaction.cpp", "falloffRate", "scalar Fcent = (1.0 - alpha) * std::exp(-T / T3) + alpha * std::exp(-T / T1);"],
+      ["Reaction.cpp", "falloffRate", "Fcent += std::exp(-T2 / T);"],
+      ["Reaction.cpp", "falloffRate", "if (Fcent <= 0.0) return lindemann;"],
+      ["Reaction.cpp", "falloffRate", "const scalar logF = logFcent / (1.0 + x * x);"],
+      ["Reaction.cpp", "thirdBodyConcentration", "scalar Reaction::thirdBodyConcentration("],
+      ["BatchReactor.cpp", "ckA_", "const scalar f = std::pow(1.0e-3, molecularity - 1);"],
+      ["BatchReactor.cpp", "ckEa_", "if      (u.find(\"kcal\") != std::string::npos) f = 4184.0;"],
+      ["BatchReactor.cpp", "ModArrhenius", "k = Reaction::modifiedArrheniusRate(rxn.A_pre, rxn.b, rxn.Ea, T);"],
+      ["BatchReactor.cpp", "b == 0", "r *= orderPow(std::max<scalar>(c_i, 0.0), rxn.order[s]);"],
+    ];
+    for (const [file, name, text] of CLAIMS) {
+      expect(lesson, `${file} is named`).toContain(file);
+      expect(lesson, `${name} is named`).toContain(name === "b == 0" ? "rate of each reaction" : name);
+      expect(tree(FILES[file]!), `${file}: ${text}`).toContain(text);
     }
+    expect(tree(FILES["Reaction.cpp"]!)).toContain("if (b == 0.0) return A * std::exp(-Ea / (constant::R * T));");
   });
   it("the Troe equations of the lesson are the ones in the paper that was read", () => {
     //  the engine's c, n and d as written in Reaction.cpp are the paper's (6.4)-(6.6)
@@ -336,19 +336,40 @@ describe("how-do-we-know-k: the lesson", () => {
     expect(src).toContain("const scalar dT  =  0.14;");
   });
   it("uses no dash made of hyphens in its own prose", () => {
-    const prose = [KNOW_K_TASK, ...KNOW_K_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
+    const prose = [KNOW_K_OPENING, ...KNOW_K_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
       ...KNOW_K_LIMITS.map((l) => l.body)];
     for (const p of prose) expect(p, p).not.toMatch(/ -- | - /);
   });
 });
 
-describe("how-do-we-know-k: the page", () => {
-  it("opens on the question and the first steps, with no run started", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(KnowKTool)));
-    expect(html).toContain("How do we know k?");
-    expect(html).toContain("isolate ONE reaction");
-    expect(html).not.toContain("the engine is running");
-    expect(html).not.toContain("conditions done");
-    for (const s of KNOW_K_STEPS) expect(html).toContain(s.title.slice(0, 18).replace("'", "&#x27;"));
+describe("how-do-we-know-k: the chapter", () => {
+  const html = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(KnowKTool)));
+  it("opens as a handbook chapter: summary first, the figure before the first section's text, no run started by a button", () => {
+    const h = html();
+    expect(h).toContain("Measurement of rate constants");
+    expect(h).toContain("data-handbook-opening");
+    expect(h).not.toContain("How do we know k?");
+    expect(h.indexOf("data-card=\"know-k-figure\"")).toBeGreaterThan(h.indexOf("data-handbook-opening"));
+    expect(h.indexOf("data-card=\"know-k-figure\"")).toBeLessThan(h.indexOf("Transient experiment and signal") + 4000);
+    expect(h).not.toContain("conditions done");
+    for (const s of KNOW_K_STEPS) expect(h).toContain(s.title.slice(0, 18).replace("'", "&#x27;"));
+  });
+  it("carries five worked examples headed Example n and the problems", () => {
+    const h = html();
+    for (let n = 1; n <= 5; n++) expect(h).toContain(`data-example="${n}"`);
+    expect(h).toContain("Problems");
+    expect(KNOW_K_QUIZ.length).toBe(5);
+  });
+  it("addresses no reader: no you, your, or coaching imperative in the chapter's strings", () => {
+    const src = [tree("gui/src/ui/methods/KnowKTool.tsx"), tree("gui/src/ui/methods/knowKLesson.ts"),
+      tree("gui/src/case/knowKRun.ts")].map((t) => t.replace(/^\/\*[\s\S]*?\*\/\n/, "")).join("\n");
+    expect(src).not.toMatch(/\b[Yy]ou(?:r|rs|rself)?\b/);
+    const shown = html().replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    expect(shown).not.toMatch(/\b[Yy]ou(?:r|rs|rself)?\b/);
+    expect(shown).not.toMatch(/Try |Notice |Imagine |Check your/);
+  });
+  it("holds no prediction gate, lead or anchor tag", () => {
+    const src = tree("gui/src/ui/methods/KnowKTool.tsx");
+    expect(src).not.toMatch(/gate\(|data-waits-for-prediction|lead:|anchor:/);
   });
 });
