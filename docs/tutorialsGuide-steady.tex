@@ -7160,6 +7160,43 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \end{tutgolden}
 
 \clearpage
+\tutentry{flash25\_ph\_by\_nh3\_dose\_sweep}{tutorials/steady/flash/flash25\_ph\_by\_nh3\_dose\_sweep}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dose01) at (0.0,-0.0) {\textbf{dose01}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(dose01.west)+(-1.05,-0.17)$) -- ($(dose01.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {acidFeed};
+  \draw[->] ($(dose01.west)+(-1.05,0.17)$) -- ($(dose01.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {base};
+  \draw[->] ($(dose01.east)+(0,0.00)$) -- ($(dose01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {adjusted};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Titration of acetic acid with ammonia in a mixer: the solved pH of the outlet as a sweep response}
+\begin{tutnarrative}
+the pH of a stream as a RESPONSE: a titration of acetic acid with ammonia, read off a sweep.
+
+What it IS. A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h water, pH 2.37 on its own) with pure NH3 at 298.15 K. The NH3 dose (the base stream's F) is swept; the response is `adjusted.pH`, the pH the reactive package SOLVED for the mixed liquid (the speciation block every all-liquid stream of a reactive package carries after the solve). Nothing is speciated twice: the sweep reads the value the run already computed.
+
+What to see. A sigmoid: pH 4.15 at 0.5 kmol/h, the buffer plateau near pKa(HAc) = 4.76 while acid and acetate coexist, a jump of about 2.75 pH units between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the ammonia/ammonium buffer (pKa 9.25) above it. The unit has no pH target: the dose is the INPUT here and the pH the answer.
+
+Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). The sweep starts at 0.5 kmol/h; at dose 0 the adjusted stream is the acid feed alone (pH 2.369).
+
+Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies ions; see its constant/thermoPhysPropDict). Source of the numbers printed above: this case's own run (docs/design/c629-feed-ph-by-dose.md).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{acidFeed}{F}{0.03}
+\goldrow{stream}{acidFeed}{T}{298.15}
+\goldrow{stream}{adjusted}{F}{0.0305}
+\goldrow{stream}{adjusted}{T}{298.15}
+\goldrow{stream}{base}{F}{0.0005}
+\goldrow{stream}{base}{T}{298.15}
+\goldrow{kpi}{dose01}{F\_out}{0.0305}
+\goldrow{kpi}{dose01}{P\_out}{101325}
+\goldrow{kpi}{dose01}{T\_out}{298.15}
+\goldrow{kpi}{dose01}{n\_in}{2}
+\goldrow{kpi}{dose01}{vf}{0}
+\end{tutgolden}
+
+\clearpage
 \tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
