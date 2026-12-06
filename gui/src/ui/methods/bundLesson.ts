@@ -18,7 +18,7 @@
   porque e muito importante").  His message is the specification; DEV.md 4c
   C136 is its index, items (1)-(11), and the steps below follow it.
 
-  WHAT WAS READ AND WHAT WAS NOT, said once here and again on the page, in
+  WHAT WAS READ AND WHAT WAS NOT, said once here and again in the chapter, in
   BUND_SOURCES.  Two documents were READ for this page: the Control of
   Pollution (Oil Storage) (England) Regulations 2001 as made (regulations 2
   and 3, on legislation.gov.uk) and HSE's HSG176, Storage of flammable
@@ -98,28 +98,28 @@ export const BUND_SOURCES: readonly BundSource[] = [
       + "premises (CIRIA, London)",
     used: "NOT READ.  Cited by title, as HSG176 cites it (its reference 15); "
       + "its year, 2014, and its classification of containment are given by "
-      + "summaries found while preparing the page, not by a copy read.  No "
-      + "number, method or class on this page comes from it." },
+      + "summaries found while preparing the chapter, not by a copy read.  No "
+      + "number, method or class in this chapter comes from it." },
   { id: "eu-seveso-iii", kind: "legal requirement",
     cite: "Directive 2012/18/EU of the European Parliament and of the Council "
       + "of 4 July 2012 on the control of major-accident hazards involving "
       + "dangerous substances",
-    used: "NOT READ for this page.  Cited for the frame it sets -- the "
+    used: "NOT READ for this chapter.  Cited for the frame it sets -- the "
       + "prevention of major accidents and the limitation of their "
       + "consequences -- and nothing else: no capacity, height or distance on "
-      + "this page is attributed to it." },
+      + "this chapter is attributed to it." },
   { id: "eu-bref-storage", kind: "guidance",
     cite: "European Commission, European IPPC Bureau, Reference Document on "
       + "Best Available Techniques on Emissions from Storage (July 2006)",
     used: "NOT READ.  Cited by title as the EU's reference on storage "
-      + "techniques; nothing on this page comes from it." },
+      + "techniques; nothing in this chapter comes from it." },
   { id: "pt-dl-150-2015", kind: "legal requirement",
     cite: "Decreto-Lei n.º 150/2015, de 5 de agosto, Diário da República "
       + "n.º 151, Série I (Portugal)",
     used: "NOT READ.  Identified, through secondary sources, as the Portuguese "
       + "transposition of Directive 2012/18/EU; cited for that and nothing "
-      + "else.  The page identified no Portuguese rule on the capacity of a "
-      + "bund that it could verify, and so states none." },
+      + "else.  No Portuguese rule on the capacity of a "
+      + "bund could be verified, and none is stated." },
   { id: "choupo-witnesses", kind: "example",
     cite: "Choupo tutorials: plant/ammoniaPEQ_baseCase and "
       + "plant/ammonia02_full_plant, system/layoutDict",
@@ -128,10 +128,10 @@ export const BUND_SOURCES: readonly BundSource[] = [
       + "remote pits, each rule declared in the case's own words as an "
       + "author-set assumption, not a transcription of any code.  The "
       + "green-ammonia bund's published volumes are reproduced by this "
-      + "page's arithmetic in the test that holds the two together." },
+      + "chapter's arithmetic in the test that holds the two together." },
 ];
 
-/** The page's one-line statement of what the 110 % / 25 % rule is here. */
+/** The chapter's one-line statement of what the 110 % / 25 % rule is here. */
 export const RULE_IS_AN_EXAMPLE = "The 110 % / 25 % rule is a teaching example: "
   + "a figure from guidance on flammable liquids in tanks and from a "
   + "regulation on oil stores in England, each with its own scope.  It is "
@@ -140,10 +140,25 @@ export const RULE_IS_AN_EXAMPLE = "The 110 % / 25 % rule is a teaching example: 
 
 const ENGINE = "src/postProcessing/layout/BundArithmetic.H";
 
+/** The chapter's first paragraph: its summary. */
+export const BUND_OPENING = "A bund is the secondary containment of a tank: an impermeable floor and a wall "
+  + "that hold the liquid where it falls when the primary containment fails.  Its capacity is more than one "
+  + "number.  The geometric capacity \\(V_\\mathrm{geo}\\) is the volume of the empty box; the net volume "
+  + "\\(V_\\mathrm{net}\\) deducts the volume the tanks displace below the wall top; the useful capacity "
+  + "\\(V_\\mathrm{use}\\) deducts only the tanks that stay intact, stops at the wall top less a freeboard "
+  + "\\(f\\) and leaves out the rain already standing in the bund.  A "
+  + "capacity rule (the 110 % / 25 % rule is the example here) fixes the volume \\(V_\\mathrm{req}\\) the "
+  + "bund must hold.  The level a spill reaches and the volume that overtops follow from the free volume of "
+  + "the floor, and four failure scenarios (rupture, leak, rain first, drain open) are integrated against a "
+  + "volume balance that closes to rounding.  Choupo's layout check computes the gross, displaced, net and "
+  + "required volumes on a flat floor (BundArithmetic.H); the sloped floor, the freeboard, the useful "
+  + "capacity, the level and the scenarios are arithmetic of this chapter, evaluated in the browser, and "
+  + "none of them is a compliance check.";
+
 export const BUND_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A barrier that needs no power, no instrument and no operator",
+    title: "Primary, secondary and tertiary containment",
     body: "A chemical plant must be designed not only to work correctly but "
       + "also to limit the consequences when something goes wrong.  The tank "
       + "and its pipes are the primary containment: they hold the liquid as "
@@ -164,7 +179,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Where the bund stands among the layers of protection",
+    title: "The bund among the layers of protection",
     body: "Five kinds of measure stand between a hazard and its consequence. "
       + "Prevention stops the initiating event (a sound tank, overfill "
       + "protection, a maintained valve).  Detection sees it (a level alarm, "
@@ -183,22 +198,21 @@ export const BUND_STEPS: readonly LessonStep[] = [
       stepTitle: "Bhopal, 1984: the layers that existed on paper",
       body: "A layer that exists on the drawing and not in the plant protects "
         + "nobody: a bund with its drain left open is exactly that.  The "
-        + "process-safety page tells the case where every layer was on paper.",
+        + "Process safety chapter works through the case in which every layer was on paper.",
     },
   },
   {
     n: 3,
-    title: "Every cubic metre goes somewhere: the balance",
+    title: "Volume balance of a spill",
     body: "When a tank fails, its liquid does not disappear: at every instant "
       + "it is still in the tank, standing in the bund, gone over the wall, "
       + "or gone through the drain.  Rain that fell into the bund before the "
-      + "spill is in the same pool.  The page integrates the four scenarios "
-      + "of Part 5 with this balance as its bookkeeping (bund.ts:462 "
-      + "(simulate): every transfer is taken from one store and added to "
-      + "another in the same line), and prints the largest imbalance it "
-      + "found, which is rounding and nothing else.  A design question then "
-      + "becomes a precise one: how large can the last two terms be allowed "
-      + "to grow -- and the answer a bund is built to give is zero.",
+      + "spill is in the same pool.  The four scenarios below integrate "
+      + "this balance as their bookkeeping (bund.ts, function simulate: every "
+      + "transfer is taken from one store and added to another in the same "
+      + "line) and report the largest imbalance found, which is rounding "
+      + "only.  The design question is then how large the last two terms may "
+      + "grow; the value a bund is built to give is zero.",
     formula: String.raw`V_\mathrm{tank}(t) + V_\mathrm{bund}(t) + V_\mathrm{over}(t) + V_\mathrm{drain}(t) = V_0 + V_\mathrm{rain}`,
     where: [
       { sym: "V_\\mathrm{tank}", means: "the liquid still inside the tank that failed", unit: "m3" },
@@ -212,19 +226,18 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Geometric capacity: the empty box",
+    title: "Geometric capacity",
     body: "The geometric capacity is the volume of the empty box: the floor "
       + "area times the wall height.  It is the number most easily written "
-      + "down and the one most easily mistaken for the answer, because "
-      + "nothing in it knows that tanks stand in the box.  A floor is rarely "
+      + "down; it takes no account of the tanks standing in the box.  A floor is rarely "
       + "flat: it falls towards a low collection point (a sump) so that a "
       + "small spill or the rain runs to one place and not round the tanks "
       + "(HSG176 paragraphs 164-165).  If the wall height is measured at the sump "
       + "and the floor rises away from it, the box holds less than A h by "
-      + "half the fall times the area -- the page computes that "
-      + "(bund.ts:226 (floorVolume)).  Choupo's layout check takes the floor "
-      + "flat and at grade (" + ENGINE + ":96 (grossVolume)), so a sloped "
-      + "floor is something the page teaches beyond the engine, and says so "
+      + "half the fall times the area -- the chapter's arithmetic computes it "
+      + "(bund.ts, function floorVolume).  Choupo's layout check takes the floor "
+      + "flat and at grade (" + ENGINE + ", function grossVolume), so a sloped "
+      + "floor is an extension in this chapter's arithmetic, marked "
       + "beside every number it moves.",
     formula: String.raw`V_\mathrm{geo} = A\,h_\mathrm{w}, \qquad V_\mathrm{geo} = A\left(h_\mathrm{w} - \frac{\Delta}{2}\right) \;\text{with a floor that rises }\Delta = s\,L\text{ from the sump}`,
     where: [
@@ -246,7 +259,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "What the tanks take: the displaced volume",
+    title: "Displaced volume",
     body: "Every tank in the bund occupies part of the box below the wall "
       + "top, and a spill cannot be where a tank is.  For a standing "
       + "cylinder the volume is its footprint times the part of its height "
@@ -255,11 +268,11 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "is submerged, and the liquid above its roof is in the bund).  A tank "
       + "raised on legs or saddles leaves the space beneath it free; one on a "
       + "solid plinth does not, and the plinth displaces too.  This is "
-      + "exactly the engine's rule, " + ENGINE + ":64 (displacedStanding), "
+      + "exactly the engine's rule, " + ENGINE + ", function displacedStanding, "
       + "which also carries a lying cylinder's circular segment ("
-      + ENGINE + ":73 (displacedLying)) and a box (" + ENGINE
-      + ":88 (displacedBox)); the page's twin is bund.ts:69 "
-      + "(displacedStanding) and a test holds the two to the same "
+      + ENGINE + ", function displacedLying) and a box (" + ENGINE
+      + ", function displacedBox); its twin is bund.ts, function displacedStanding, "
+      + "and a test holds the two to the same "
       + "numbers.  In a Choupo layout a solid plinth must be declared into "
       + "the item's footprint height, because the check counts an item's "
       + "envelope from its declared base up.",
@@ -276,12 +289,12 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Net volume and useful capacity: whose footprint counts",
-    body: "Subtract every tank's displaced volume at the wall top from the "
-      + "geometric capacity and you have the net volume -- what Choupo's "
-      + "layout check publishes (src/postProcessing/layout/PlantLayout.cpp:4569) "
-      + "and holds against the case's rule.  But think about the tank that "
-      + "fails.  If its shell is torn away, its footprint is free; if it "
+    title: "Net volume and useful capacity",
+    body: "The net volume is the geometric capacity less every tank's displaced "
+      + "volume at the wall top -- what Choupo's "
+      + "layout check publishes (src/postProcessing/layout/PlantLayout.cpp, the line b.netVolume = b.grossVolume - b.displacedVolume) "
+      + "and holds against the case's rule.  The tank that "
+      + "fails is a special case.  If its shell is torn away, its footprint is free; if it "
       + "leaks through a hole, the liquid inside falls until it stands at the "
       + "level outside, and the two are one pool.  Either way the failing "
       + "tank's own footprint is not displacing anything: only the other "
@@ -292,8 +305,8 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "design allows (the wall top less a freeboard), less whatever already "
       + "stands in the bund.  The engine's net volume deducts the failing "
       + "tank too: it is on the safe side by that tank's footprint times the "
-      + "wall height, and the page prints that difference beside both "
-      + "numbers (bund.ts:340 (designCheck)).  Geometric, net and useful are "
+      + "wall height, and the design table prints that difference beside both "
+      + "numbers (bund.ts, function designCheck).  Geometric, net and useful are "
       + "three different numbers, and only the last answers the question a "
       + "spill asks.",
     formula: String.raw`V_\mathrm{net} = A\,h_\mathrm{w} - \sum_i V_{\mathrm{d},i}\left(h_\mathrm{w}\right), \qquad V_\mathrm{use} = V_\mathrm{free}^{(k)}\left(h_\mathrm{w} - f\right) - V_\mathrm{rain}`,
@@ -319,15 +332,15 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "itself: until it is pumped out or drained under control, it takes "
       + "capacity the spill will need.  Choupo's layout check counts a "
       + "declared rainfall as a depth over the catch area ("
-      + ENGINE + ":109 (depthAllowance)), and the page does the same.  "
-      + "The depth is the case's: the page's exercise uses 50 mm as a round "
+      + ENGINE + ", function depthAllowance), and the chapter's arithmetic does the same.  "
+      + "The depth is the case's: the worked example uses 50 mm as a round "
       + "author-set number, never as a design rainfall -- that comes from "
       + "the site's own records and the applicable guidance.  A freeboard "
       + "keeps the top of the wall empty, for the things a static volume "
       + "cannot see: the wave a sudden failure throws at the wall, foam, "
       + "wind.  And a bund round a burning tank receives the water used to "
       + "fight the fire and to cool its neighbours (HSG176 paragraph 156 "
-      + "counts holding it among a bund's purposes): the page computes no "
+      + "counts holding it among a bund's purposes): the chapter computes no "
       + "fire-water volume, because that depends on the fire-fighting the "
       + "site plans, which nothing here knows.",
     formula: String.raw`V_\mathrm{rain} = d\,A`,
@@ -337,10 +350,10 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 8,
-    title: "The 110 % / 25 % rule: a teaching example, its origin and its limits",
+    title: "The 110 % / 25 % capacity rule",
     body: "A rule often met in teaching is to hold the larger of 110 % of the "
       + "largest tank and 25 % of all the tanks together.  Its origin, as far "
-      + "as this page could trace it in documents it read: HSE's guidance on "
+      + "as traced in the documents read for this chapter: HSE's guidance on "
       + "storing flammable liquids in tanks, HSG176 paragraph 157, gives it "
       + "as what is normally regarded as the minimum, with the space of the "
       + "other tanks taken into account -- and that guidance is not "
@@ -353,11 +366,10 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "tank being expected to fail rather than all, and the 25 % governs "
       + "only when the total exceeds 4.4 times the largest -- many tanks of "
       + "similar size in one bund.  Neither document is a rule for every country, "
-      + "every product or every permit, and this page treats the figures as "
+      + "every product or every permit, and this chapter treats the figures as "
       + "an example.  Choupo ships no rule at all: a layoutDict declares its "
       + "own terms, each a fraction of the largest or of the total, with its "
-      + "source (" + ENGINE + ":103 (termVolume), " + ENGINE + ":116 "
-      + "(requiredVolume)), and the largest term governs.",
+      + "source (" + ENGINE + ", function termVolume, " + ENGINE + ", function requiredVolume), and the largest term governs.",
     formula: String.raw`V_\mathrm{req} = \max\left(1.10\,V_\mathrm{max},\ 0.25\sum_i V_i\right) + V_\mathrm{rain}`,
     where: [
       { sym: "V_\\mathrm{req}", means: "the volume the rule requires the bund to hold", unit: "m3" },
@@ -367,11 +379,11 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "The level a spill reaches, and when it overtops",
+    title: "Level of a spill and overtopping",
     body: "A capacity is one number; a spill has a level, and the level is "
-      + "what decides whether the wall holds.  For a volume in the bund the "
-      + "page finds the elevation at which the free volume equals it "
-      + "(bund.ts:292 (levelOf), a bisection: the free volume only grows "
+      + "what decides whether the wall holds.  The level of a volume in the bund is "
+      + "the elevation at which the free volume equals it "
+      + "(bund.ts, function levelOf, a bisection: the free volume only grows "
       + "with the level).  If the volume is more than the free volume at the "
       + "wall top, the level is the wall top and the rest has gone over it: "
       + "overtopping.  What overtops is no longer contained -- it is on the "
@@ -384,7 +396,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 10,
-    title: "Four ways a bund is tested",
+    title: "Failure scenarios",
     body: "A -- a catastrophic rupture: the shell fails and its contents are "
       + "in the bund at once; the question is only whether they fit.  The "
       + "static balance cannot see the wave a sudden failure throws at the "
@@ -393,7 +405,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "leak: a hole at the base lets the liquid out at a flow, constant or "
       + "falling; the leak stops when an operator isolates it or when the "
       + "level inside has fallen to the level outside.  The leak's flow is "
-      + "the student's declaration, not a model of the hole.  C -- rain "
+      + "a declared input, not a model of the hole.  C -- rain "
       + "first: water already standing in the bund when the tank fails, so "
       + "a design adequate on a dry day may not be on a wet one.  D -- the "
       + "drain left open: the bund is still there and is no longer a barrier; "
@@ -407,14 +419,14 @@ export const BUND_STEPS: readonly LessonStep[] = [
     formula: String.raw`Q_\mathrm{d} = C_\mathrm{d}\,\frac{\pi d_\mathrm{o}^2}{4}\sqrt{2\,g\,e}`,
     where: [
       { sym: "Q_\\mathrm{d}", means: "the flow out of the open drain", unit: "m3/s" },
-      { sym: "C_\\mathrm{d}", means: "the opening's discharge coefficient, the page's assumption (0.61, a sharp-edged orifice's round number)" },
+      { sym: "C_\\mathrm{d}", means: "the opening's discharge coefficient, an assumed value (0.61, a sharp-edged orifice's round number)" },
       { sym: "d_\\mathrm{o}", means: "the diameter of the drain's opening", unit: "m" },
       { sym: "g", means: "the acceleration of gravity", unit: "m/s2" },
     ],
   },
   {
     n: 11,
-    title: "Geometry decides: low and wide, or high and narrow",
+    title: "Wall height, floor area and wall load",
     body: "The same volume can be held by a low wall round a large floor or "
       + "a high wall round a small one, and the choice is not neutral "
       + "(HSG176 paragraph 162 calls it a compromise).  A low wall spreads the "
@@ -423,7 +435,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "fire-fighting and easy to walk out of.  A high wall keeps the pool "
       + "small but loads the wall more (the thrust of the liquid grows as "
       + "the square of its depth, the overturning moment as the cube; "
-      + "bund.ts:528 (wallLoad)), turns the bund into a pit that can hold "
+      + "bund.ts, function wallLoad), turns the bund into a pit that can hold "
       + "vapour heavier than air and is harder to escape from (HSG176 "
       + "paragraph 160 says a fixed means of escape may be necessary, and "
       + "warns that a 225 mm "
@@ -437,7 +449,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "tank (paragraph 161 recommends at least 1 m for tanks up to 100 m3 "
       + "and 2 m above), or a low wall far from a tall one, which a jet from "
       + "a hole high in the shell can clear; a drain "
-      + "trusted to be closed.  The table after this step holds one volume "
+      + "trusted to be closed.  The example below holds one volume "
       + "with four walls.",
     formula: String.raw`F = \frac{\rho\,g\,h_\mathrm{w}^2}{2}, \qquad M = \frac{\rho\,g\,h_\mathrm{w}^3}{6}`,
     where: [
@@ -448,7 +460,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
   },
   {
     n: 12,
-    title: "Flammable liquids: the bund that stops the spread makes the pool",
+    title: "Flammable liquids and the pool",
     body: "For a flammable liquid the bund does two things at once, and they "
       + "pull in opposite directions.  It stops the liquid spreading -- to "
       + "the drains, under other plant, to an ignition source.  And by "
@@ -457,8 +469,8 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "area a pool fire would burn over.  Both grow with the surface, so a "
       + "low, wide bund makes a larger cloud and a larger fire than a high, "
       + "narrow one for the same spill, and a fire in a bund heats the tanks "
-      + "standing in it.  This page states that qualitatively and computes "
-      + "only the surface (bund.ts:275 (poolArea)).  It is not a fire or "
+      + "standing in it.  This chapter states that qualitatively and computes "
+      + "only the surface (bund.ts, function poolArea).  It is not a fire or "
       + "dispersion model, and not a certified risk analysis: the "
       + "evaporation rate, the size of the cloud and the radiation of the "
       + "fire are questions of their own.",
@@ -467,13 +479,13 @@ export const BUND_STEPS: readonly LessonStep[] = [
       toolLabel: "Pool-fire radiation and the distance it sets",
       stepTitle: "How fast the pool burns: the Burgess correlation, and one measurement",
       body: "A pool burns at a rate per square metre of its surface, so the "
-        + "pool the bund makes sets the fire.  The pool-fire page builds that "
+        + "pool the bund makes sets the fire.  The pool-fire chapter builds that "
         + "rate from the fuel up and carries it to a radiation distance.",
     },
   },
   {
     n: 13,
-    title: "Local containment or remote impounding",
+    title: "Local containment and remote impounding",
     body: "A bund holds the spill where it falls, round the tanks.  The other "
       + "answer is to lead it away: a kerbed, sloped catch area under the "
       + "vessels drains to an impounding basin at a distance, so the pool "
@@ -485,13 +497,12 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "the ammonia witnesses in Choupo's tutorials use impounding areas, "
       + "and the green-ammonia case's refrigerated tanks a bund.  Choupo's "
       + "layout check sizes an impounding area by its pit "
-      + "(src/postProcessing/layout/PlantLayout.cpp:4573) and announces a pit "
-      + "inside its own catch area; this page draws a bund and does not size "
-      + "a pit.",
+      + "(src/postProcessing/layout/PlantLayout.cpp, the line b.grossVolume = b.pitLength * b.pitWidth * b.pitDepth) and announces a pit "
+      + "inside its own catch area; the chapter's arithmetic sizes a bund and leaves the pit to the engine.",
   },
   {
     n: 14,
-    title: "How a bund is built, and why one fit for one liquid may not be for another",
+    title: "Construction, compatibility and inspection",
     body: "A bund is a structure that must stay liquid tight for decades and "
       + "be strong enough on the one day it is full.  It is usually "
       + "reinforced concrete, sometimes masonry for low walls, with the floor "
@@ -510,7 +521,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "water seeps through slowly may pass a solvent quickly.  So the "
       + "lining and the joint sealant are chosen for the liquid in this "
       + "bund, from the manufacturer's data and the applicable guidance; "
-      + "this page carries no compatibility table and invents none.  And a "
+      + "no compatibility table is given here, and no value is assumed for one.  And a "
       + "barrier nobody looks at is not a barrier: cracks, failed joints, "
       + "debris and standing water are found by regular inspection (HSG176 "
       + "paragraph 222), nothing combustible is kept in a bund (168), and "
@@ -520,76 +531,76 @@ export const BUND_STEPS: readonly LessonStep[] = [
       toolLabel: "Materials of construction",
       stepTitle: "Non-metallics, linings and refractories",
       body: "Linings and non-metallic materials, and why a material is chosen "
-        + "for the chemical it meets, are the materials page's subject.",
+        + "for the chemical it meets, are the subject of the materials chapter.",
     },
   },
   {
     n: 15,
-    title: "Exercise 1: three tanks, one bund",
-    body: "Three tanks of 20, 15 and 10 m3 stand in one bund.  Choose the "
-      + "rule; the bench below computes what it requires (the larger of "
-      + "110 % of the largest tank and a quarter of the total, 22 m3 here, or "
-      + "100 % of the largest, 20 m3), and the wall height at "
+    title: "Three tanks in one bund",
+    body: "Three tanks of 20, 15 and 10 m3 (diameters 2.6, 2.4 and 2.0 m) stand "
+      + "in one bund, full, in one row.  The capacity rule requires the larger "
+      + "of 110 % of the largest tank and a quarter of the total, 22 m3 "
+      + "against 11.25 m3, or 100 % of the largest, 20 m3.  The wall height at "
       + "which Choupo's layout check, with every footprint deducted, is just "
-      + "met.  Then enter your own wall height, area and freeboard: the "
-      + "bench gives your bund's geometric, net and useful capacities, "
-      + "ruptures the largest tank, and shows where the level stops and how "
-      + "much margin is left -- in cubic metres and in centimetres of wall.  "
-      + "Move the area and the height and watch what does not change: the "
-      + "volume the rule asks for.",
+      + "met follows from the floor area: the volume the rule requires is "
+      + "independent of the area and the height, which fix only what the bund "
+      + "can hold.  For any chosen length, width, wall height and freeboard "
+      + "the example below gives the geometric, net and useful capacities, "
+      + "ruptures the largest tank, and reports where the level stops and "
+      + "how much margin remains, in cubic metres and in centimetres of wall.",
   },
   {
     n: 16,
-    title: "Exercise 2: the same bund after rain",
-    body: "Now let 50 mm of rain stand in the bund (an author-set number for "
-      + "the exercise) before the largest tank fails.  The rain has taken "
-      + "the floor area times its depth, and a design that was adequate on "
-      + "a dry day may now be short -- by the engine's reading, by the useful "
-      + "reading, or by both.  Find the smallest change that restores it: a "
-      + "higher wall, a larger floor, or pumping the rain out, which is what "
-      + "an operator does and what a design must not assume has been done.",
+    title: "The same bund after rain",
+    body: "With 50 mm of rain standing in the bund (an author-set depth for "
+      + "this example) before the largest tank fails, the rain has taken the "
+      + "floor area times its depth.  A design adequate on a dry day may then "
+      + "be short by the engine's reading, by the useful reading, or by both.  "
+      + "Three changes restore it: a higher wall, a larger floor, or pumping "
+      + "the rain out.  The last is an operator's act, and a design cannot "
+      + "assume it has been done.",
   },
 ];
 
 export const BUND_LIMITS: readonly LessonLimit[] = [
-  { id: "static", title: "A static volume, not a wave",
-    body: "The page balances volumes.  The surge of a catastrophic failure, "
+  { id: "static", title: "Static volume",
+    body: "The arithmetic balances volumes.  The surge of a catastrophic failure, "
       + "which can carry liquid over a wall the volume says is high enough, "
       + "is not modelled; the freeboard stands for it, and no value is "
       + "suggested for it." },
-  { id: "loss", title: "No evaporation, no foam, no fire water",
+  { id: "loss", title: "Losses from the pool",
     body: "Nothing leaves the pool except over the wall and through the "
       + "drain.  Evaporation, the foam a fire-fighting attack adds and the "
       + "fire-fighting water itself are not computed." },
-  { id: "flows", title: "The leak's flow is declared; the drain is one orifice",
-    body: "Scenario B's flow is the student's input, not a model of a hole "
+  { id: "flows", title: "Leak flow and drain orifice",
+    body: "Scenario B's flow is a declared input, not a model of a hole "
       + "under a falling head; scenario D's drain is a single opening with a "
-      + "single discharge coefficient (0.61, the page's assumption), not a "
+      + "single discharge coefficient (0.61, an assumed value), not a "
       + "valve and its pipe." },
-  { id: "geometry", title: "A rectangle, one row of tanks, one slope",
+  { id: "geometry", title: "Bund geometry",
     body: "The bund is a rectangle; the tanks stand in one row along it, "
       + "evenly spaced, and the section is drawn through their centres.  The "
       + "floor falls in one direction to a sump at one end, whose own small "
       + "volume is not counted; a tank on the sloped floor is counted as if "
       + "level at its centre, which is exact once the liquid covers its "
       + "footprint." },
-  { id: "engine", title: "What the engine computes, and what only this page does",
+  { id: "engine", title: "Engine arithmetic and chapter arithmetic",
     body: "Choupo's layout check (BundArithmetic.H) computes the gross, "
       + "displaced and net volumes with a flat floor at grade, every enclosed "
       + "footprint deducted at the wall top, and the required volume as the "
-      + "largest declared term plus the allowances -- the page's engine "
+      + "largest declared term plus the allowances -- the engine "
       + "reading is that, number for number.  The sloped floor, the "
-      + "freeboard, the useful capacity, the level and the scenarios are the "
-      + "page's own." },
-  { id: "structure", title: "No structural design",
+      + "freeboard, the useful capacity, the level and the scenarios belong to "
+      + "this chapter's arithmetic." },
+  { id: "structure", title: "Wall structure",
     body: "The thrust and the moment of the liquid on a wall are printed; "
       + "the wall's design -- its reinforcement, its foundation, its joints, "
       + "its resistance to impact -- is not attempted." },
-  { id: "flotation", title: "Flotation is named, not computed",
+  { id: "flotation", title: "Flotation",
     body: "An empty tank in a flooded bund is lifted by the water it "
       + "displaces; whether its anchors hold is not checked." },
-  { id: "compliance", title: "Not a compliance check",
-    body: "No law, code or permit is checked.  The rules on the page are "
+  { id: "compliance", title: "Compliance",
+    body: "No law, code or permit is checked.  The rules in this chapter are "
       + "examples with their origin; the one that binds a real bund is its "
       + "own country's, product's and permit's." },
 ];
