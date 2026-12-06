@@ -1,5 +1,7 @@
 # Pack: reactors and kinetics
 
+> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+
 budget: 2800 words (~4480 tokens)
 
 Read this when the design has a reaction.  Read the brief (`docs/ai/brief.md`) first.

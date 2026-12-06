@@ -35,7 +35,7 @@ INDEX = ROOT / "docs" / "ai" / "capabilities.md"
 SECTIONS = ROOT / "docs" / "ai" / "capabilities"
 BEGIN, END = "<!--INDEX:BEGIN-->", "<!--INDEX:END-->"
 MAX_WORDS = 3000
-LINE_WORDS = 15
+LINE_WORDS = 10
 
 
 def section_files():
@@ -76,8 +76,7 @@ def region():
         m = re.match(r"#\s+(?:Capabilities:\s*)?(.+)", text)
         title = m.group(1).strip() if m else f.stem
         out += ["", "## %s" % title, "",
-                "Section file: `docs/ai/capabilities/%s` "
-                "(https://www.choupo.org/llm/capabilities/%s)" % (f.name, f.name), ""]
+                "Section file: https://www.choupo.org/llm/capabilities/%s" % f.name, ""]
         out += ["- " + short(c) for c in concepts(text)]
     return "\n".join(out) + "\n"
 

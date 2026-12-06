@@ -1293,6 +1293,19 @@ singular points (T, type) and the lever residual.  Witness
 `tutorials/steady/distillation/column23_extractive_ethanol_water_glycol`;
 Theory Guide `sec:ternary-case-view`.
 
+`units` is optional: without it the request declares `pressure` and draws the
+map alone (no path, lever line or closure).  Heterogeneous systems (C627): when
+the case's package declares two `liquidPhases`, a node whose liquid is unstable
+at its bubble point is solved as two liquids under one vapour, and the
+publication gains the tables `liquids`, `binodal` and `tielines`; a package
+with one liquid phase prints a WARNING with the count of unstable nodes and
+draws the one-liquid map.  A node with no stable pair of liquids (a third
+liquid of the model) is left out of the field, marked on the map (table
+`nopair`) and named in a WARNING: check the pair sets (for water + ethanol +
+benzene at the boil, `set hotVLE;` on the two benzene pairs).  Witness
+`tutorials/steady/flash/rcm01_water_ethanol_benzene`; Theory Guide
+`sec:ternary-heterogeneous`.
+
 Threads: the grid nodes and the residue-curve seeds are evaluated in parallel when
 their probed serial cost exceeds 20 ms (not a dictionary key: the environment
 variable `CHOUPO_THREADS` caps the thread count, default allowed CPUs - 2, and

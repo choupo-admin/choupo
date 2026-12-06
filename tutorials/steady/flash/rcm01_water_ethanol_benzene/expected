@@ -1,0 +1,37 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.0277777777778    1e-4
+stream  feed                   T                298.15             1e-4
+stream  organicRich            F                0.00503366669184   1e-4
+stream  organicRich            T                339.6              1e-4
+stream  vapor                  F                0.0127419657006    1e-4
+stream  vapor                  T                339.6              1e-4
+stream  waterRich              F                0.0100021453853    1e-4
+stream  waterRich              T                339.6              1e-4
+kpi     decanter01             F_alpha          0.0100021453853    1e-4
+kpi     decanter01             F_beta           0.00503366669184   1e-4
+kpi     decanter01             F_in             0.0277777777778    1e-4
+kpi     decanter01             F_vapor          0.0127419657006    1e-4
+kpi     decanter01             K_vapor_alpha_benzene 240.285876779      1e-4
+kpi     decanter01             K_vapor_alpha_ethanol 1.93863218571      1e-4
+kpi     decanter01             K_vapor_alpha_water 0.267405761439     1e-4
+kpi     decanter01             K_vapor_beta_benzene 0.657665109487     1e-4
+kpi     decanter01             K_vapor_beta_ethanol 2.82340500314      1e-4
+kpi     decanter01             K_vapor_beta_water 12.3459158809      1e-4
+kpi     decanter01             P                101325             1e-4
+kpi     decanter01             Q                578471.729919      1e-4
+kpi     decanter01             Q_kW             578.471729919      1e-4
+kpi     decanter01             T                339.6              1e-4
+kpi     decanter01             V_over_F         0.458710765222     1e-4
+kpi     decanter01             beta_vapor       0.458710765222     1e-4
+kpi     decanter01             phaseSet         2                  1e-4
+boundary global               H_feeds_kW       -3734.97385472     1e-4
+boundary global               Q_boundary_kW    578.471729919      1e-4
+boundary global               H_products_kW    -3156.50212478     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 578.471729919      1e-4
+utility decanter01             heating.steamLP.duty_kW 578.471729919      1e-4
+utility decanter01             heating.steamLP.T 339.6              1e-4
+utility decanter01             heating.steamLP.kg_s 0.264625676999     1e-4
+utility decanter01             heating.steamLP.eur_h 24.9899787325      1e-4

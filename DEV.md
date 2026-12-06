@@ -25377,6 +25377,18 @@ defect — look for what else went with it.
 
 > **C624. SPECIATION INSIDE THE FLOWSHEET: A MEMBRANE THAT REJECTS BY SPECIES AT A KOH-ADJUSTED pH (2026-12-05).**  Speciation runs only in choupoProps; flowsheet units and sweeps see apparent components.  Status: BACKLOG.tsv.
 
+> **C626. AN ASSISTANT THAT CANNOT OPEN A PAGE ASKS FOR ONE BLOCK OF ADDRESSES (2026-12-06).**  Gemini opens only addresses the user pasted, and asked for three files as a numbered list of names and links; Vítor: students get lost.  start-here now asks for every page the next step needs, once, as one code block of bare addresses.  Measured the same day: Gemini opened the github.com addresses and neither www.choupo.org/llm nor raw.githubusercontent.com.  Status: BACKLOG.tsv.
+
+> **C627. A RESIDUE-CURVE MAP OF A HETEROGENEOUS SYSTEM (2026-12-06).**  Vítor asked for a runnable case that draws the residue curves of water / ethanol / benzene.  Measured: the `ternary` view draws them with one liquid everywhere and types the singular points inconsistently, and a request without columns exits 2 on its closure view.  Status: BACKLOG.tsv.
+
+> **C628. HOW THE MANUALS TEACH THE WHOLE OF CHOUPO TO AN ASSISTANT (2026-12-06).**  The residue-curve map and the solubility diagram were not reachable from docs/ai/packs/props.md in Vítor's Gemini test.  A route test, task by task, through start-here, the capability index and the packs.  Status: BACKLOG.tsv.
+
+> **C629. A FEED'S pH SET BY DOSING AN ACID OR A BASE (2026-12-06).**  Partial input: the feed's equilibrium is solved before the run and the dose is a result.  Today only the props bench imposes a pH (its titrant published in equivalents); a flowsheet sees apparent components (C624).  Status: BACKLOG.tsv.
+
+> **C630. A FEED IN PHASE EQUILIBRIUM PRINTED WITH ITS SEED VAPOUR FRACTION (2026-12-06).**  The initial stream table prints vf = 0.000 for a feed that is one third vapour; a two-liquid feed gets no `phases {}` block.  Status: BACKLOG.tsv.
+
+> **C631. STRONG TITRANTS ON THE REACTIVE PACKAGE, AND THE HEAT OF NEUTRALISATION (2026-12-06).**  NaOH refused at the enthalpy; KOH and HCl carry no bridge; a neutralising mixer leaves at the feed temperature.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

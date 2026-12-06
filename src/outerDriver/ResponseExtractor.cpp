@@ -108,6 +108,24 @@ scalar extractResponse(const SimulationResult& r,
         if (b == "T"     ) return s.T;                    // K
         if (b == "P"     ) return s.P;                    // Pa
         if (b == "vf"    ) return s.vf;                   // -
+        //  C629 S1: the stream's SOLVED pH, read from the speciation block
+        //  the flowsheet's post-solve pass (or the producing unit) already
+        //  wrote -- the one home; no second speciation here.  Refused by
+        //  name when the stream carries no valid solved pH.
+        if (b == "pH")
+        {
+            if (s.speciation && s.speciation->pH_valid
+                && s.speciation->equilibriumValidHere)
+                return s.speciation->pH;
+            throw std::runtime_error(ctx + ": stream '" + a + "' has no"
+                " solved pH: the block exists only on an all-liquid stream"
+                " (vf = 0) of a package with a reactive aqueous network"
+                " (thermoPhysPropDict `aqueous` chemistry), and a stream"
+                " carried across a model boundary or moved in T/P since its"
+                " equilibrium is stale.  Remedy: give the case a reactive"
+                " package and read the pH of a liquid stream, e.g."
+                " `<stream>.pH` of a mixer outlet.");
+        }
         //  C585 S1b (E41): a composition field is read from the stream's
         //  PUBLICATION (the one home): x_<c> | w_<c> | m_<c> | wpct_<c>.
         for (const char* pre : { "x_", "w_", "m_", "wpct_" })
@@ -124,7 +142,7 @@ scalar extractResponse(const SimulationResult& r,
                       " is named after the prefix)");
             }
         throw std::runtime_error(ctx + ": unknown stream field '" + b
-            + "' (allowed: F (kmol/s) | F_mass (kg/s) | T | P | vf | x_<c> |"
+            + "' (allowed: F (kmol/s) | F_mass (kg/s) | T | P | vf | pH | x_<c> |"
               " w_<c> | m_<c> (kg/s) | wpct_<c> (wt %))");
     }
 

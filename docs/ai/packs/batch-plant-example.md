@@ -1,5 +1,7 @@
 # Pack: a batch plant, the minimal example (RUN; copy, then change)
 
+> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+
 budget: 2200 words (~3520 tokens)
 
 Part 2 of pack `batch-plant` (split at 30 000 bytes).  Read `batch-plant.md` first: it carries the grammar (sections 1 to 5), the decisions (7) and the traps (8).  This file is its section 6, the example that RUNS.

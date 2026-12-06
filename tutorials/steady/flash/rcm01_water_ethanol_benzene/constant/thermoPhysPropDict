@@ -1,0 +1,31 @@
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  ethanol  benzene );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters {
+                benzene-water { set hotVLE; }
+                benzene-ethanol { set hotVLE; }
+                ethanol-water { }
+            }
+        }
+    }
+    liquidPhases
+    (
+        { name waterRich; }
+        { name organicRich; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

@@ -1251,7 +1251,7 @@ Ternary map at one (T, P): sweeps the composition simplex and reports the phase 
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `mode` |   | string | — | What each simplex point is asked: `lle` (liquid-liquid flash — the clean solubility map) or the audit modes the reference cases use. |
+| `mode` |   | string | — | What each simplex point is asked: `lle` (default; liquid-liquid flash, the clean solubility map), `vlle` (vapour and two liquids) or `bub… |
 | `state` | ✓ | object | — |  |
 | `grid` |   | object | — | `{ n <points>; }` — how finely the domain is sampled. |
 | `tieStride` |   | integer | - | Draw every Nth tie-line, so the envelope stays readable. |

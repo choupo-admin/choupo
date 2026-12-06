@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  rcm01_water_ethanol_benzene -- the residue-curve map of a HETEROGENEOUS
+  ternary (C627).
+
+  The question: where does a boiling liquid of water + ethanol + benzene go
+  as it evaporates at 1.01325 bar, when part of the triangle boils as TWO
+  liquids?  `ternary` draws, with the case's own package (NRTL, two declared
+  liquid phases, ideal-gas vapour):
+
+    * the residue curves dx/dxi = x - y*, x the OVERALL liquid.  Where the
+      liquid is unstable at its one-liquid bubble point (tangent-plane test)
+      it is split by the package's liquid-liquid flash and y*, T are those of
+      the heterogeneous bubble point: two liquids under one vapour;
+    * the boiling two-liquid envelope (table `binodal`) and tie lines (table
+      `tielines`); table `liquids` says, node by node, one liquid or two;
+    * the singular points with their type.
+
+  THE PAIRS (constant/thermoPhysPropDict): ethanol-water as the catalogue
+  holds it; benzene-water and benzene-ethanol on their named set `hotVLE`,
+  Choupo's own fit for a BOILING liquid at 1 atm (Theory Guide
+  sec:pairs-benzene-hot; the same choice as column28_young_benzene_dehydration).
+  The default set `binary` of those two pairs is NOT used: on this map it
+  predicts a third liquid at 339 K, 22 of 325 nodes have no stable pair of
+  liquids and the ternary azeotrope lands on a spurious lobe.
+
+  WHAT THE RUN PRINTS: 155 of 325 nodes boil as two liquids, none without a
+  stable pair; three pure components, each a stable node; three binary
+  azeotropes, each a saddle (water/ethanol 351.29 K; ethanol/benzene
+  341.21 K; water/benzene heterogeneous, 342.46 K, x_water 0.2988); one
+  ternary azeotrope, heterogeneous, the unstable node: 338.24 K,
+  0.2146 / 0.2340 / 0.5515 (water / ethanol / benzene).  36 of 36 curves run
+  from the unstable node to a stable one: three distillation regions.
+
+  HELD TO: the ternary azeotrope against Young (1902), 338.00 K and 0.233 /
+  0.228 / 0.539 as the record of the hotVLE sets cites it -- a FIT-CONSISTENCY
+  comparison (the sets were fitted to that point), not an independent anchor.
+  Nothing else on the map is held to a measurement.
+
+  No column is named, so no path, lever line or closure is drawn.
+  Theory Guide: sec:ternary-heterogeneous.
+\*---------------------------------------------------------------------------*/
+
+ternary
+(
+    {
+        name          waterEthanolBenzene;
+        components    ( water ethanol benzene );   // corners: top, left, right
+        pressure      1.01325 bar;
+        residueCurves on;
+    }
+);

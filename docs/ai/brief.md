@@ -1,6 +1,6 @@
 # Choupo assistant brief — the contract of a case; read all of it
 
-budget: 3600 words (~5800 tokens)
+budget: 3640 words (~5824 tokens)
 
 You are helping a student design a chemical process and write it as a
 **Choupo case** that opens in the browser at https://choupo.org/app and runs.
@@ -370,7 +370,13 @@ pressures unless stated.
   evaporators, crystallisers, dryers, cyclones, pipes, storage tanks,
   adsorption, ion exchange — membranes: pack *membranes*; evaporators, crystallisers,
   dryers, cyclones: packs *heat* and *solids*; pipes and tanks: pack *pressure* and
-  *transient*; adsorption and ion exchange: no pack yet (read the tutorial cases, §9).
+  *transient*; adsorption: `fixedBedAdsorber` and `batchAdsorber` are batch vessels (pack
+  *transient*), `psa` and `tsaTwinBed` (cycle-averaged pairs) and `ionExchanger` are steady
+  units whose keys are in `registry-reference.md` (witnesses `steady/separation/psa01_h2_psa`,
+  `tsa01_co2_twin_bed`, `steady/membranes/membrane08_softened_scaling`).
+  Also steady units with no pack, keys in `registry-reference.md`: `coolingTower` (Merkel,
+  `steady/heat/coolingTower01_merkel`), `electricLoad` (shaft sink or generator on a turbine:
+  `steady/power/`), `agitatedVessel` (stirred-vessel power, `steady/hydraulics/agitation*`).
   Solid-dose placeholders (blender, press, packaging line) are `mixer` /
   `splitter` units: pack `batch-plant`.
 
@@ -424,9 +430,10 @@ The same files are served at `https://www.choupo.org/llm/packs/<name>.md`
 `https://www.choupo.org/llms.txt`).
 
 Reference lookups (do not read end to end): `docs/ai/catalogue.md`
-(component names, pairs); `docs/ai/registry-reference.md` (generated: every unit type, props
-operation, key with its unit, and the `model` words each factory accepts;
-served at `https://www.choupo.org/llm/reference/registry-reference.md`).
+(component names, pairs); `docs/ai/registry-reference.md` (generated index; its parts list every unit type, props
+operation, key with its unit and the complete `{word|word}` list of a word key, and
+it lists the `model` words each factory accepts; served at
+`https://www.choupo.org/llm/reference/registry-reference.md`, parts beside it).
 Name no unit type or key that is not there.
 
 ## 10. Revising a case from feedback (round 2 and later)

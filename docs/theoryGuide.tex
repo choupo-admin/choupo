@@ -541,6 +541,13 @@ responses, never dropped.  The run closes with a summary: points converged and
 failed, the contiguous failed holes, and any knob along which no response
 changed (a knob fixed by a balance, or read by nothing the responses see).
 
+\noindent A response may be a stream's \emph{solved pH}
+(\code{<stream>.pH}): the driver reads the value the post-solve speciation
+pass of a reactive aqueous package already wrote on every all-liquid stream
+(one home, no second speciation); a stream with no such value (a package with
+no reactive network, a vapour present, or an equilibrium stale at the stream's
+state) is refused by name, with the remedy.\label{sec:outer-ph-response}
+
 \noindent This outer layer --- \emph{Design Spec},
 \emph{Sensitivity}, \emph{Optimization} --- Choupo provides the same
 names.  The pedagogical point: the simulator never solves a
@@ -1104,6 +1111,23 @@ is exactly what the reactive flash implements: water through its
 activity ($a_w$), ammonia and acetic acid through molal gas--liquid
 constants tied to the speciation network (mass action + charge balance,
 pH solved), a molecular co-volatile through $\gamma\,x\,P^{\mathrm{sat}}$.
+
+\paragraph{A family the material does not carry.}\label{sec:reactive-absent-family}
+A package declares its reactive families once, for the whole flowsheet; a
+stream need not carry all of them (an acid feed before the base is dosed, a
+permeate a membrane has stripped of one solute).  A family whose apparent
+component is absent has total $m = 0$: the speciation leaves its master and
+every reaction that needs it out of the problem, its dissolved species has
+activity $a_i = 0$, and by $a_i = K(T)\,p_i$ its equilibrium partial pressure
+is $p_i = 0$.  It contributes nothing to the bubble sum
+$\sum_i p_i$, to the vapour or to the charge balance, and the flash (at
+given $T$ and $P$, or at given $P$ and $H$) answers for the families that
+are present.  This is the limit of a trace amount, reached without a
+discontinuity, not a special case: the two-phase solve already holds a
+volatile below $10^{-8}$ of the feed in the liquid.  What is still refused
+is a dissolved species missing while its component \emph{is} present ---
+that is a chemistry set that cannot form it, a curation gap named in the
+refusal (\code{ReactiveVLE::solve}, \file{src/thermo/electrolyte/ReactiveVLE.cpp}).
 
 \begin{center}
 \begin{tabular}{lll}
@@ -44579,6 +44603,86 @@ case-level package, the one-liquid VLE profile the column solved (no liquid
 stability test); distillation boundaries and the decanter tie line are not
 drawn yet.  Source of the method: Doherty and Perkins~\cite{DohertyPerkins1978};
 witness \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}.
+A request that names no \code{units} is a map alone: it declares \code{pressure}
+and has no path, lever line or closure table.  A liquid that boils as two liquids
+is the subject of the next paragraph.
+
+\paragraph{The map of a heterogeneous ternary.}\label{sec:ternary-heterogeneous}
+Where the boiling liquid is two liquids the still holds an overall liquid
+$x^{o}$ (liquid I and liquid II together) under one vapour, and the residue curve
+is the same equation written on the overall liquid,
+\begin{equation}\label{eq:residue-curve-hetero}
+  \frac{dx^{o}_i}{d\xi} = x^{o}_i - y^{*}_i(x^{o}, P),
+\end{equation}
+whose form does not change when a liquid phase appears or disappears (Doherty
+and Malone~\cite{DohertyMalone2001}, ch.~8, Eq.~8.6 and the text after it,
+pp.~360--361).  What changes is the equilibrium problem behind $y^{*}$.  As
+implemented (\file{src/postProcessing/views/Ternary.cpp}, the \code{Evaluator}),
+at every grid node and at every Newton or bisection point of the singular-point
+search:
+\begin{enumerate}
+\item the one-liquid bubble point $(T_0, y_0)$ of $x^{o}$ is solved as before;
+\item when the package's liquid carries an activity model, Michelsen's
+  tangent-plane test (\code{solver::michelsenTPD}, \S\ref{ch:lle-gibbs}) is run on
+  $x^{o}$ at $T_0$, with one start per pure component, the perturbed feed and
+  the binary midpoints; a stable liquid keeps $(T_0, y_0)$;
+\item an unstable liquid of a package that declares two liquid phases (a
+  \emph{marginal} verdict is one liquid within the test's resolution and is not
+  split) is solved as the \emph{heterogeneous bubble point}: at a trial $T$ the
+  package's own liquid-liquid flash (\code{IsothermalFlash::solveCore},
+  \code{phaseSet LL}: Gibbs minimisation and equal-activity polish, each trial
+  warm-started from the last) splits $x^{o}$ into $x^{I}, x^{II}$ with lever
+  fraction $\beta$,
+  \[
+    x^{o}_i = (1-\beta)\,x^{I}_i + \beta\,x^{II}_i, \qquad
+    \gamma^{I}_i x^{I}_i = \gamma^{II}_i x^{II}_i ,
+  \]
+  the vapour is $y_i = K_i(T, P, x^{I})\,x^{I}_i$ (equal activities make it the
+  same vapour from either liquid) and $T$ is moved by a secant until
+  $\sum_i y_i = 1$ within $10^{-11}$.  Liquid I is the liquid of lower mean
+  molar mass.
+\end{enumerate}
+Inside a two-liquid region every overall liquid on one tie line has the same
+$T$ and the same $y^{*}$: the vapours of the region lie on a line, and the
+boiling temperature is flat along each tie line.  The ring of temperatures
+therefore cannot type a singular point there, and a point whose liquid is two
+liquids takes its type from the eigenvalues of $\partial(x^{o}-y^{*})/\partial x^{o}$;
+the run says so beside the point and prints its two liquids.  A heteroazeotrope
+is the point where the vapour line meets its own tie line, $x^{o} = y^{*}$.
+
+Published beside the map's other tables: \code{liquids} (per node: 1, 2, or 0
+for a node that is unstable as one liquid and for which the flash returned no
+stable pair; $\beta$, $x^{I}$, $x^{II}$), \code{binodal} (the two liquids of every
+two-liquid node, each at its own bubble temperature: the \emph{boiling}
+envelope, not an isothermal binodal; drawn as points, which are one ordered
+curve only when the model holds one family of tie lines), \code{tielines} (nine
+of them) and, when there is one, \code{nopair} (the nodes with no stable pair,
+a marker series of the map).  The isothermal envelope at a chosen temperature
+is the property operation \code{propertyScanTernary} with \code{mode lle}.
+
+Validity and limits.  (i) Two liquids at most: where the activity model
+predicts three, no pair is stable.  Such a node is \emph{left out of the
+field} (a one-liquid $y^{*}$ there made residue curves run down in temperature):
+a curve that meets it stops, the map marks it and the run prints a WARNING
+with the count, naming a third liquid as the likely cause.  A node whose
+stability test throws is priced as one liquid under its own WARNING.
+(ii) A package with one liquid phase is tested but not split: its unstable
+nodes are counted in a WARNING that names the remedy (\code{formulation
+gammaGamma} with two \code{liquidPhases}); its numbers are those of the
+one-liquid map, unchanged.  (iii) The tangent-plane test is a search by
+starts, not a proof of stability.  (iv) A two-liquid package walks the grid on
+one thread.  (v) The curves integrate the linear interpolant of $y^{*}$
+between nodes, so the kink of $y^{*}$ at the envelope is resolved to one grid
+cell.  Witness \file{tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
+(water, ethanol, benzene at 1.01325~bar; NRTL with the catalogue ethanol--water
+pair and the \code{hotVLE} sets of the two benzene pairs,
+Section~\ref{sec:pairs-benzene-hot}): 155 of 325 nodes boil as two liquids, none
+without a stable pair; three stable nodes, three saddles (water/benzene
+heterogeneous at 342.46~K) and one heterogeneous unstable node at 338.24~K,
+$(0.2146, 0.2340, 0.5515)$, against Young's 338.00~K to which those sets were
+fitted (fit consistency, not an anchor).  With the default \code{binary} sets
+of the benzene pairs the same request shows limit (i): 22 nodes without a
+stable pair and a ternary azeotrope on a spurious lobe at 339.26~K.
 
 \emph{Parallel evaluation (C544).}  The $(n+1)(n+2)/2$ grid nodes are independent
 bubble-temperature solves of a read-only package, and each residue-curve seed
@@ -44594,7 +44698,10 @@ ThreadSanitizer.  The pool is used only when it pays: the first 16 slots run in
 the calling thread and are timed, and the rest go to workers only if their
 projected serial time exceeds $20$~ms (\code{CHOUPO\_PARALLEL\_MIN\_MS} changes the
 threshold, $0$ forces the pool).  Measured on this case (NRTL, ideal vapour) a node
-costs about $7~\mu$s and a thread start $50$--$100~\mu$s, so $n=24$ (2~ms) and
+cost about $7~\mu$s before the tangent-plane test of
+Section~\ref{sec:ternary-heterogeneous} was added to every node of an
+activity-model package (about $60~\mu$s with it, measured on a one-liquid NRTL
+package, so $n=24$ now sits at the threshold); the node then cost about $7~\mu$s and a thread start $50$--$100~\mu$s, so $n=24$ (2~ms) and
 $n=60$ (13~ms) run serially; an equation-of-state or group-contribution package,
 50 to 500 times dearer per node, crosses the threshold.  The thread count is the
 allowed CPUs minus two, capped by \code{CHOUPO\_THREADS}; the run prints, on the

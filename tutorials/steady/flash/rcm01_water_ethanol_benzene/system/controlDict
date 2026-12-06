@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Residue-curve map of water + ethanol + benzene at 1.01325 bar on the HETEROGENEOUS bubble point (two liquids under one vapour): NRTL, the catalogue ethanol-water pair and the hotVLE sets of the two benzene pairs. A three-phase flash supplies the solved pass. See system/postDict and README.";
+
+verbosity     3;

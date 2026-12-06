@@ -7160,6 +7160,43 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \end{tutgolden}
 
 \clearpage
+\tutentry{flash25\_ph\_by\_nh3\_dose\_sweep}{tutorials/steady/flash/flash25\_ph\_by\_nh3\_dose\_sweep}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dose01) at (0.0,-0.0) {\textbf{dose01}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(dose01.west)+(-1.05,-0.17)$) -- ($(dose01.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {acidFeed};
+  \draw[->] ($(dose01.west)+(-1.05,0.17)$) -- ($(dose01.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {base};
+  \draw[->] ($(dose01.east)+(0,0.00)$) -- ($(dose01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {adjusted};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Titration of acetic acid with ammonia in a mixer: the solved pH of the outlet as a sweep response}
+\begin{tutnarrative}
+the pH of a stream as a RESPONSE: a titration of acetic acid with ammonia, read off a sweep.
+
+What it IS. A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h water, pH 2.37 on its own) with pure NH3 at 298.15 K. The NH3 dose (the base stream's F) is swept; the response is `adjusted.pH`, the pH the reactive package SOLVED for the mixed liquid (the speciation block every all-liquid stream of a reactive package carries after the solve). Nothing is speciated twice: the sweep reads the value the run already computed.
+
+What to see. A sigmoid: pH 4.15 at 0.5 kmol/h, the buffer plateau near pKa(HAc) = 4.76 while acid and acetate coexist, a jump of about 2.75 pH units between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the ammonia/ammonium buffer (pKa 9.25) above it. The unit has no pH target: the dose is the INPUT here and the pH the answer.
+
+Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). The sweep starts at 0.5 kmol/h; at dose 0 the adjusted stream is the acid feed alone (pH 2.369).
+
+Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies ions; see its constant/thermoPhysPropDict). Source of the numbers printed above: this case's own run (docs/design/c629-feed-ph-by-dose.md).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{acidFeed}{F}{0.03}
+\goldrow{stream}{acidFeed}{T}{298.15}
+\goldrow{stream}{adjusted}{F}{0.0305}
+\goldrow{stream}{adjusted}{T}{298.15}
+\goldrow{stream}{base}{F}{0.0005}
+\goldrow{stream}{base}{T}{298.15}
+\goldrow{kpi}{dose01}{F\_out}{0.0305}
+\goldrow{kpi}{dose01}{P\_out}{101325}
+\goldrow{kpi}{dose01}{T\_out}{298.15}
+\goldrow{kpi}{dose01}{n\_in}{2}
+\goldrow{kpi}{dose01}{vf}{0}
+\end{tutgolden}
+
+\clearpage
 \tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -7413,6 +7450,31 @@ Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 
 \goldrow{boundary}{global}{H\_products\_kW}{530.075245771}
 \goldmore{1}
 \end{tutgolden}
+
+\clearpage
+\tutentry{rcm01\_water\_ethanol\_benzene}{tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.34)$) -- ($(decanter01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapor};
+  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Residue-curve map of water + ethanol + benzene at 1.01325 bar on the HETEROGENEOUS bubble point (two liquids under one vapour): NRTL, the catalogue ethanol-water pair and the hotVLE sets of the two benzene pairs. A three-phase flash supplies the solved pass. See system/postDict and README.}
+\begin{tutnarrative}
+the solved pass under the residue-curve map of system/postDict (read that file first: it holds the case's question).
+
+A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is a three-phase point of the same package: 45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar gives a water-rich liquid (0.925 / 0.073 / 0.003), a benzene-rich liquid (0.020 / 0.050 / 0.930) and a vapour (0.247 / 0.141 / 0.612), vapour fraction 0.459. Its vapour is NOT on its own tie line, so this point is not the azeotrope: the azeotrope is the map's unstable node.
+
+\end{tutnarrative}
+\tutreadme{The residue-curve map of water + ethanol + benzene at 1.01325 bar, a mixture that boils as two liquids over part of the triangle. It is a system/postDict ternary request with no column; the flowsheet (one three-phase flash) only supplies the solved pass a view needs.}
+\tutreadme{choupoSolve tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
+\tutreadme{The map and its tables are written under postProcessing/ternary\_waterEthanolBenzene/: map (the figure), curves, grid, singular, liquids (one or two liquids per node), binodal (the boiling two-liquid envelope) and tielines.}
+\tutreadme{155 of 325 grid nodes boil as two liquids; every one has a stable pair. At the ternary azeotrope the liquids are 0.7633 / 0.2179 / 0.0188 and 0.1258 / 0.2366 / 0.6377, the second 0.8607 of the liquid. All 36 residue curves run from the ternary azeotrope to a pure component: three distillation regions.}
+\tutreadme{NRTL with the catalogue ethanol-water pair and the named set hotVLE of benzene-water and benzene-ethanol (Theory Guide sec:pairs-benzene-hot): Choupo's own fit for a boiling liquid at 1 atm, the choice of column28\_young\_benzene\_dehydration. With the default set binary of the two benzene pairs the same map has 22 nodes that are unstable as one liquid and have no stable pair of liquids (a third liquid of the model near 339 K), and its ternary azeotrope sits on a spurious two-liquid lobe at 339.26 K. The run would say so (a WARNING, the nodes left out of the field and marked on the map); it is not a map to teach from.}
+\tutreadme{The ternary azeotrope against Young (1902): 338.00 K, 0.233 / 0.228 / 0.539 as the record of the hotVLE sets cites it. The sets were fitted to that point, so this is fit consistency, not an independent anchor. Nothing else on the map is held to a measurement. The engine solves two liquids at most.}
 
 \clearpage
 \tutentry{valve02\_wet\_letdown\_water}{tutorials/steady/flash/valve02\_wet\_letdown\_water}

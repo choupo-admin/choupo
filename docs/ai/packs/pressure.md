@@ -1,6 +1,8 @@
 # Pack: pressure changers (pump, compressor, turbine, valve, pipe)
 
-budget: 1950 words (~3120 tokens)
+> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+
+budget: 1980 words (~3168 tokens)
 
 Read this pack when the design raises, lowers or loses pressure.  Binary:
 `choupoSolve`.  Pressure is NOT a free knob on a machine: you choose the
