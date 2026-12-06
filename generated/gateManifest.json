@@ -2120,6 +2120,11 @@
       "exit": 0,
       "claim": "check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over 2025 case(s)",
       "seconds": 63.4
+    },
+    "check_ai_manual_sizes": {
+      "exit": 0,
+      "claim": "check_ai_manual_sizes: OK: 41 student-path file(s); start-here 8899 B (<= 12000); largest capabilities/reactions.md 25813 B (<= 30000)",
+      "seconds": 0.0
     }
   }
 }
