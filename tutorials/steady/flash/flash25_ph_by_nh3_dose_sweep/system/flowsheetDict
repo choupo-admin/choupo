@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flowsheetDict of flash25_ph_by_nh3_dose_sweep: one mixer, two feeds.
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        dose01;
+        type        mixer;
+        inputs      ( acidFeed  base );
+        outputs     ( adjusted );
+    }
+);

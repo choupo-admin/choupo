@@ -541,6 +541,13 @@ responses, never dropped.  The run closes with a summary: points converged and
 failed, the contiguous failed holes, and any knob along which no response
 changed (a knob fixed by a balance, or read by nothing the responses see).
 
+\noindent A response may be a stream's \emph{solved pH}
+(\code{<stream>.pH}): the driver reads the value the post-solve speciation
+pass of a reactive aqueous package already wrote on every all-liquid stream
+(one home, no second speciation); a stream with no such value (a package with
+no reactive network, a vapour present, or an equilibrium stale at the stream's
+state) is refused by name, with the remedy.\label{sec:outer-ph-response}
+
 \noindent This outer layer --- \emph{Design Spec},
 \emph{Sensitivity}, \emph{Optimization} --- Choupo provides the same
 names.  The pedagogical point: the simulator never solves a
