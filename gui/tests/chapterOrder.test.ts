@@ -99,7 +99,8 @@ describe("the chapter order of every live EduTool (menu = DOM order)", () => {
       const html = await render(id, mod, exp);
       if (html === null) { results.set(id, "unrendered"); continue; }
       const h = headingsOf(html);
-      results.set(id, h.length >= 4 ? breaks(h) : []);
+      const form = html.includes("data-handbook-opening") ? "handbook" as const : undefined;
+      results.set(id, h.length >= 4 ? breaks(h, form) : []);
     }
     expect(results.size).toBe(live.size);
   }, 900000);
@@ -128,5 +129,6 @@ describe("the chapter order of every live EduTool (menu = DOM order)", () => {
     expect(breaks(h([5, ""], [5, "1 · b"]))).toEqual(["R1"]);
     expect(breaks(h([4, "p"], [5, "x"], [4, "q"], [5, "y"], [4, "r"], [5, "1 · z"]))).toEqual(["R4"]);
     expect(breaks(h([4, "p"], [4, "q"], [5, "1 · z"]))).toEqual([]);
+    expect(breaks(h([4, "p"], [5, "x"], [4, "q"], [5, "y"], [4, "r"], [5, "z"]), "handbook")).toEqual([]);
   });
 });
