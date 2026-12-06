@@ -45,10 +45,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   CITES, KIND_ORDER, KINDS, MARKERS, RUNS, citeText, VERBOSITY, blockLines, classifyLog,
-  exitCodeOf, kindCounts, refusalOf, stripResultBlock, witnessRaw,
+  exitCodeOf, fiveNumbersOf, kindCounts, newtonRows, refusalOf, stripResultBlock, witnessRaw,
   type LogLine, type RunWitness, type Verbosity,
 } from "../src/ui/methods/runLog.js";
-import { RUN_LOG_LIMITS, RUN_LOG_STEPS } from "../src/ui/methods/runLogLesson.js";
+import { RUN_LOG_LIMITS, RUN_LOG_OPENING, RUN_LOG_QUIZ, RUN_LOG_STEPS } from "../src/ui/methods/runLogLesson.js";
 import { WEGSTEIN_STEPS } from "../src/ui/methods/wegsteinLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { filesToCaseFiles } from "../src/cases/tutorials.js";
@@ -361,6 +361,59 @@ describe("the three kinds of message, as the page draws them", () => {
   });
 });
 
+describe("the readers of the worked examples", () => {
+  const log = [
+    "[outer 0] Rachford-Rice Newton (inner):",
+    "  iter       V          g(V)          g'(V)         step",
+    "  0     0.50000000   -3.75806e-02   -1.87920e-01   -1.99981e-01",
+    "  1     0.30001863   7.81978e-04   -2.00000e-01   3.90989e-03",
+    "",
+    "outer-Newton convergence (normalized residual, tolerance 1e-12)",
+    "  raw   |r|1   initial 1.6000e+00  ->  final 5.0000e-15",
+    "  normalized   initial 8.0000e-02  ->  final 4.0000e-16",
+    "  reduction    normFinal/normInitial = 5.0000e-15",
+    "  criterion    absolute tolerance (normalized residual <= tolerance)",
+    "  verdict      CONVERGED after 4 outer iterations",
+  ].join("\n");
+
+  it("newtonRows reads the table that follows the marker and stops at the blank line", () => {
+    const rows = newtonRows(classifyLog(log));
+    expect(rows.map((r) => r.iter)).toEqual([0, 1]);
+    expect(rows[1]!.g).toBeCloseTo(7.81978e-4, 9);
+    expect(newtonRows(classifyLog("nothing here"))).toEqual([]);
+  });
+
+  it("fiveNumbersOf reads the block, and answers null when it is absent", () => {
+    const five = fiveNumbersOf(classifyLog(log))!;
+    expect(five.normFinal).toBe(4e-16);
+    expect(five.reduction).toBe(5e-15);
+    expect(five.criterion).toMatch(/^absolute tolerance/);
+    expect(fiveNumbersOf(classifyLog("nothing here"))).toBeNull();
+  });
+});
+
+describe("the chapter's form", () => {
+  it("opens with a summary and sets the problems' arithmetic", () => {
+    expect(RUN_LOG_OPENING.length).toBeGreaterThan(200);
+    const p = RUN_LOG_QUIZ.find((q) => q.id === "residual-column")!;
+    //  p = ln(e3)/ln(e2) on the quoted residuals
+    expect((Math.log(5.7e-7) / Math.log(7.8e-4)).toFixed(2)).toBe("2.01");
+    expect(p.options[p.correct]).toContain("p = 2");
+    const n = RUN_LOG_QUIZ.find((q) => q.id === "newton-step")!;
+    expect((0.30 - 2.0e-3 / -0.20).toFixed(2)).toBe("0.31");
+    expect(n.options[n.correct]).toBe("0.31");
+    expect((6.0e-14 / 3.0e-2).toExponential(1)).toBe("2.0e-12");
+  });
+
+  it("addresses no reader: no 'you' in the chapter's strings", () => {
+    for (const rel of ["runLog.ts", "runLogLesson.ts", "RunLogTool.tsx"]) {
+      const src = readFileSync(join(REPO, "gui", "src/ui/methods", rel), "utf-8");
+      const strings = [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]!).join(" ");
+      expect(/\b(you|your|yours|yourself)\b/i.test(strings), rel).toBe(false);
+    }
+  });
+});
+
 describe("the numbers the lesson quotes are the ones the engine prints", () => {
   const byId = (id: string): RunWitness => RUNS.find((r) => r.id === id)!;
 
@@ -370,7 +423,13 @@ describe("the numbers the lesson quotes are the ones the engine prints", () => {
     expect(t).toMatch(/1 {5}0\.30001863 {3}7\.81978e-04/);
     expect(t).toMatch(/3 {5}0\.30398357 {3}2\.94959e-13/);
     expect((0.5 - (-3.75806e-2) / (-1.87920e-1)).toFixed(5)).toBe("0.30002");
-    expect(JSON.stringify(RUN_LOG_STEPS[2])).toContain("0.30002");
+    //  The chapter reads the table live (newtonRows); the same rows come out
+    //  of the native log through the classifier.
+    const rows = newtonRows(classifyLog(t));
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(rows[0]!.V).toBeCloseTo(0.5, 8);
+    expect(rows[0]!.g).toBeCloseTo(-3.75806e-2, 7);
+    expect(rows[1]!.V).toBeCloseTo(rows[0]!.V - rows[0]!.g / rows[0]!.dg!, 7);
   });
 
   it("flash13's five numbers (step 4)", () => {
@@ -386,8 +445,14 @@ describe("the numbers the lesson quotes are the ones the engine prints", () => {
     expect(t).toContain("criterion    absolute tolerance (normalized residual <= tolerance)");
     expect(t).toMatch(/verdict {6}CONVERGED after [4-9] outer iterations/);
     expect((4.4550e-16 / 7.1901e-2).toExponential(3)).toBe("6.196e-15");
+    const five = fiveNumbersOf(classifyLog(t))!;
+    expect(five.rawInitial).toBeCloseTo(1.6088, 3);
+    expect(five.normInitial).toBeCloseTo(7.1901e-2, 6);
+    expect(five.normFinal / five.normInitial).toBeCloseTo(five.reduction, 3);
+    expect(five.criterion).toContain("absolute tolerance");
+    //  The chapter types no engine figure: the examples read them.
     const s4 = JSON.stringify(RUN_LOG_STEPS[3]);
-    for (const n of ["7.1901", "4.4550", "6.20", "1.6088"]) expect(s4).toContain(n);
+    for (const n of ["7.1901", "4.4550", "1.6088"]) expect(s4).not.toContain(n);
   });
 
   it("the recycle: the units stay quiet until the loop has converged (step 5)", () => {
