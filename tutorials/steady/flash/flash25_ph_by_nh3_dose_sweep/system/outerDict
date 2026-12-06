@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  outerDict of flash25_ph_by_nh3_dose_sweep: sweep the flow of the
+  `base` feed, which is pure NH3, so its F is the dose (SI: kmol/s; 1 kmol/h =
+  2.7778e-4; the 10 kmol/h of water of the ammonia solution rides on the acid
+  feed: 96 + 10 = 106 kmol/h, the same mixed liquid) and read the pH of the
+  mixed outlet.  Doses in kmol/h: 0.5 1.0 1.8 2.0 2.2 4.0.
+\*---------------------------------------------------------------------------*/
+type        sweep;
+
+parameter
+{
+    target    streams.base.F;
+    values    ( 1.388888889e-4 2.777777778e-4 5.0e-4 5.555555556e-4 6.111111111e-4 1.111111111e-3 );
+}
+
+responses
+(
+    adjusted.pH
+);
+
+report
+{
+    format    csv;
+    file      sweep_pH_vs_dose.csv;
+}

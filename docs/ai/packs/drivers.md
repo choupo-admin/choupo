@@ -25,7 +25,7 @@ streams.feed.P                     // a feed stream's field (F, T, P), applied o
 variables.nMods                    // a case $variable
 reactions.myRxn.kinetics.A         // an Arrhenius prefactor
 ```
-Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`, and a composition `x_<c>` | `w_<c>` | `m_<c>` | `wpct_<c>`; served to every driver, ResponseExtractor.cpp:107-125).
+Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`, `pH` (the stream's solved pH, from its `speciation {}` block; refused by name where the stream has none; witness `flash25_ph_by_nh3_dose_sweep`), and a composition `x_<c>` | `w_<c>` | `m_<c>` | `wpct_<c>`; served to every driver, ResponseExtractor.cpp:107-125).
 
 ## 3. designSpec: N knobs, N targets (the Newton-ND)
 
