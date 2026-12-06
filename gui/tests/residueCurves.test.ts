@@ -260,7 +260,7 @@ describe("the page", () => {
     expect(html.indexOf("data-rcm-figure")).toBeLessThan(html.indexOf("Equilibrium vapour and bubble temperature"));
     expect(html).not.toContain("data-lesson-lead");
     expect(html).not.toContain("data-waits-for-prediction");
-    for (let k = 1; k <= 6; k++) expect(html).toContain(`data-example="${k}"`);
+    for (let k = 1; k <= 8; k++) expect(html).toContain(`data-example="${k}"`);
     const prose = [RCM_OPENING, ...RCM_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
       ...RCM_LIMITS.flatMap((l) => [l.title, l.body]),
       ...RCM_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
