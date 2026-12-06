@@ -52,7 +52,8 @@ export const COSMO_OPENING = "COSMO-SAC estimates the activity coefficient \\(\\
   + "The activity coefficient is the sum of a residual part, the free energy of moving the segments of "
   + "molecule \\(i\\) from the pure liquid into the mixture, and a combinatorial part for differences of "
   + "size and shape: \\(\\ln\\gamma_i = \\ln\\gamma_i^{C} + \\ln\\gamma_i^{R}\\).  No parameter is fitted to "
-  + "the mixture; eight universal constants were fitted once to many systems.  The figure below is computed "
+  + "the mixture; two universal constants (\\(a_{eff}\\) and \\(c_{HB}\\)) were regressed once on many "
+  + "systems, and the others come from COSMO-RS or are conventions.  The figure below is computed "
   + "by the engine with its COSMO-SAC model for ethanol and water at the temperature set.";
 
 export const COSMO_STEPS: readonly LessonStep[] = [

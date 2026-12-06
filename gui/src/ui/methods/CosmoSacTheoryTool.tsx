@@ -254,9 +254,10 @@ export function CosmoSacTheoryTool(): JSX.Element {
         </Table>
       </Table.ScrollContainer>
       <Text size="sm">
-        The hydrogen-bond cutoff of the {variant.label} set is σ_HB = {k.sigmaHB} e/Å².  The area beyond it on the
-        negative side is the acceptor surface and on the positive side the donor surface; the hydrogen-bond term of
-        the exchange energy acts between the two.
+        The hydrogen-bond cutoff of the {variant.label} set is σ_HB = {k.sigmaHB} e/Å².  The screening charge σ is
+        opposite in sign to the molecule's own surface charge, so the area beyond the cutoff on the positive side is
+        the acceptor surface (lone pairs) and on the negative side the donor surface (polar hydrogen); the
+        hydrogen-bond term of the exchange energy acts between the two.
       </Text>
     </Example>
   );

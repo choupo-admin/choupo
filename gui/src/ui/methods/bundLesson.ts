@@ -304,9 +304,13 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "the free volume with the other tanks deducted, up to the level the "
       + "design allows (the wall top less a freeboard), less whatever already "
       + "stands in the bund.  The engine's net volume deducts the failing "
-      + "tank too: it is on the safe side by that tank's footprint times the "
-      + "wall height, and the design table prints that difference beside both "
-      + "numbers (bund.ts, function designCheck).  Geometric, net and useful are "
+      + "tank too: on a flat floor with no freeboard it is on the safe side by "
+      + "that tank's footprint times the wall height.  A floor slope and a "
+      + "freeboard take volume the engine does not deduct and can reverse the "
+      + "sign: the bund of the opening figure passes the engine's check (net "
+      + "above the required volume) and fails on its useful capacity.  The "
+      + "design table prints both numbers and their difference (bund.ts, "
+      + "function designCheck).  Geometric, net and useful are "
       + "three different numbers, and only the last answers the question a "
       + "spill asks.",
     formula: String.raw`V_\mathrm{net} = A\,h_\mathrm{w} - \sum_i V_{\mathrm{d},i}\left(h_\mathrm{w}\right), \qquad V_\mathrm{use} = V_\mathrm{free}^{(k)}\left(h_\mathrm{w} - f\right) - V_\mathrm{rain}`,
@@ -639,8 +643,10 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
     feedback: "Whether the shell is torn away or leaks until the levels meet, "
       + "the liquid inside the failing tank and outside it are one pool, so "
       + "its own footprint displaces nothing; only the other tanks take room "
-      + "(step 6).  The engine's net volume deducts the failing tank too and "
-      + "is on the safe side by that tank's footprint times the wall height.  "
+      + "(step 6).  The engine's net volume deducts the failing tank too; on a "
+      + "flat floor with no freeboard that puts it on the safe side by the "
+      + "tank's footprint times the wall height, while a floor slope and a "
+      + "freeboard can reverse the sign.  "
       + "Geometric, net and useful are three different numbers.",
   },
   {
