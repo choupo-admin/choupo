@@ -13,12 +13,14 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The reactor-sizing lesson.  What is pinned here is the ARGUMENT: that the
-  page still says area is volume, that the CSTR rectangle is justified by the
-  tank being all one point, that the surprising direction (a falling curve,
-  where the stirred tank wins) is stated AND is marked as described rather
-  than demonstrated, and that the caveats the tool can honestly make are all
-  still on the page.
+  The chapter "Reactor sizing: the Levenspiel plot" (C535 handbook form).
+  What is pinned here is the ARGUMENT: that the chapter still says area is
+  volume, that the CSTR rectangle is justified by the tank being at its outlet
+  state everywhere, that the engine's own evaluation (the rate law, the
+  concentration basis, the two units' ways of solving) is stated, that the
+  falling-curve case is stated AND computed from a declared law and not from a
+  case, and that the limits are all still there.  The chapter's form (handbook,
+  no lead, no prediction gate, no second person) is pinned on the source.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -26,211 +28,253 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  LEVENSPIEL_LIMITS, LEVENSPIEL_STEPS,
+  LEVENSPIEL_LIMITS, LEVENSPIEL_OPENING, LEVENSPIEL_QUIZ, LEVENSPIEL_STEPS,
 } from "../src/ui/methods/levenspielLesson.js";
+import {
+  autoCstr, autoMinimumX, autoOrdinate, autoPfr, autoTankThenTube, curveMinimum,
+  firstOrderRatio, firstOrderXCstr, firstOrderXPfr, interpolateInverseRate,
+  staircaseSpecificVolume,
+} from "../src/ui/methods/levenspielBench.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 
 const SRC = readFileSync(
   new URL("../src/ui/methods/LevenspielTool.tsx", import.meta.url), "utf-8");
+const LESSON = readFileSync(
+  new URL("../src/ui/methods/levenspielLesson.ts", import.meta.url), "utf-8");
 const prose = (s: string): string => s.replace(/\s+/g, " ");
-
 const step = (n: number) => LEVENSPIEL_STEPS.find((s) => s.n === n)!;
 
-describe("the reactor-sizing lesson", () => {
-  it("has five steps, numbered without a gap", () => {
-    expect(LEVENSPIEL_STEPS).toHaveLength(5);
-    expect(LEVENSPIEL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+describe("the chapter's text", () => {
+  it("has six steps, numbered without a gap, each titled by its quantity", () => {
+    expect(LEVENSPIEL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(LEVENSPIEL_STEPS.map((s) => s.title)).toEqual([
+      "Reactor volume as an area",
+      "Perfectly mixed tank",
+      "Rate law and concentration basis",
+      "Comparison of the two reactors at equal conversion",
+      "Rate that rises with conversion: autocatalysis",
+      "Tank and tube in series",
+    ]);
   });
 
-  it("every step carries a formula, and every formula is about 1/(−r_A)", () => {
-    //  The page is a geometric argument; a step with no expression is a step
-    //  the reader has to take on trust.
+  it("every step carries a formula with its symbols glossed", () => {
     for (const s of LEVENSPIEL_STEPS) {
       expect(s.formula, `step ${s.n} has no formula`).toBeTruthy();
-      expect(s.formula!, `step ${s.n} names something else`)
-        .toContain("-r_A");
+      expect(s.where?.length, `step ${s.n} has no glosses`).toBeGreaterThan(0);
     }
   });
 
-  it("builds on the one idea: the area under the curve IS the volume", () => {
-    const s1 = step(1);
-    expect(prose(s1.body)).toContain("Area is volume");
-    //  Both design equations, printed side by side — the integral and the
-    //  product — because the whole page is the difference between them.
-    expect(prose(s1.formula!)).toContain(String.raw`V = F_{A0} \displaystyle\int_0^X \frac{\mathrm{d}X}{-r_A}`);
-    expect(prose(s1.formula!)).toContain(String.raw`V = F_{A0}\, \dfrac{X}{\left.(-r_A)\right|_\mathrm{exit}}`);
-    //  And the condition the construction needs to mean anything at all.
-    expect(prose(s1.note!)).toContain("function of X alone");
-    expect(prose(s1.note!)).toContain("isothermal");
+  it("opens with the summary: both design equations and the condition", () => {
+    const o = prose(LEVENSPIEL_OPENING);
+    expect(o).toContain("\\int_0^X \\mathrm{d}X/(-r_A)");
+    expect(o).toContain("X/(-r_A)_\\mathrm{exit}");
+    expect(o).toContain("function of \\(X\\) alone");
   });
 
-  it("justifies the rectangle by the tank being all one point", () => {
-    //  Not "the CSTR equation happens to be a product" — the reason, which is
-    //  that a perfectly mixed vessel has no gradient to integrate over.
-    const s2 = step(2);
-    expect(prose(s2.body)).toContain("outlet composition everywhere");
-    expect(prose(s2.body)).toContain("converted at the exit rate");
-    expect(prose(s2.formula!))
-      .toContain(String.raw`V_\mathrm{CSTR} &= \frac{F_{A0}\, X_\mathrm{exit}}{\left.(-r_A)\right|_\mathrm{exit}}`);
-    expect(prose(s2.note!)).toContain("Nothing was approximated");
-    expect(prose(s2.note!)).toContain("exact mole balance of an ideal CSTR");
+  it("states area as volume with both design equations", () => {
+    expect(prose(step(1).formula!)).toContain(String.raw`V = F_{A0} \int_0^X \frac{\mathrm{d}X}{-r_A}`);
+    expect(prose(step(2).formula!))
+      .toContain(String.raw`V_\mathrm{CSTR} = \frac{F_{A0}\, X_\mathrm{exit}}{(-r_A)_\mathrm{exit}}`);
   });
 
-  it("states the ordinary result AS a consequence of the shape", () => {
-    const s3 = step(3);
-    expect(prose(s3.body)).toContain("1/(−r_A) rises with X");
-    expect(prose(s3.body)).toContain("contains the entire area");
-    expect(prose(s3.formula!)).toContain(String.raw`V_\mathrm{PFR} &\le V_\mathrm{CSTR}`);
-    //  Tanks in series and the PFR limit fall straight out of the same
-    //  picture; a page that stopped at one tank would leave that unexplained.
-    expect(prose(s3.note!)).toContain("staircase of rectangles");
-    expect(prose(s3.note!))
-      .toContain("An infinite chain of stirred tanks is a plug-flow reactor");
+  it("says how the engine evaluates the PFR and the CSTR, naming the sources", () => {
+    const b1 = prose(step(1).body), b2 = prose(step(2).body);
+    expect(b1).toContain("fourth-order Runge-Kutta");
+    expect(b1).toContain("PFR.cpp");
+    expect(b1).toContain("minus_r_<limiting>");
+    expect(b2).toContain("extent of reaction");
+    expect(b2).toContain("CSTR.cpp");
+    expect(b2).toContain("X_limiting");
   });
 
-  it("carries the surprising direction, with its mechanism", () => {
-    //  The result students remember wrongly.  It must be stated as a
-    //  consequence of the curve falling, not as a fact about autocatalysis.
-    const s4 = step(4);
-    expect(prose(s4.body)).toContain("Any rate that improves with conversion");
-    expect(prose(s4.body)).toContain("autocatalysis");
-    expect(prose(s4.body)).toContain("the rectangle sits under the");
-    expect(prose(s4.body)).toContain("the stirred tank is the smaller reactor");
-    //  And the consequence at X = 0 with no uncatalysed path, which a plug-flow
-    //  reactor fed no product cannot start from (a seed or a recycle is
-    //  needed).  A tank does not create product either: see
-    //  physicsAutocatalyticCstr.test.ts.
-    expect(prose(s4.body)).toContain("a plug-flow reactor cannot start");
-    expect(prose(s4.formula!)).toContain(String.raw`\frac{1}{-r_A} \text{ unbounded there}`);
+  it("states the rate law and the concentration basis as the engine evaluates them", () => {
+    const b = prose(step(3).body);
+    expect(prose(step(3).formula!)).toContain("r = k \\prod_j C_j^{n_j}");
+    expect(b).toContain("Arrhenius");
+    expect(b).toContain("isothermal");
+    expect(b).toContain("property kernel");
+    expect(b).toContain("localVolumetricFlow");
+    expect(b).toContain("effectiveness factor of the pellet is taken as 1");
+    expect(b).toContain("X_\\mathrm{PFR} = 1 - e^{-\\mathrm{Da}}");
   });
 
-  it("says the falling case is DESCRIBED, not demonstrated below", () => {
-    //  The shipped twins are pseudo-first-order: both curves rise.  A page
-    //  claiming the plot shows autocatalysis would be claiming a result the
-    //  witnesses cannot produce.
-    const note = prose(step(4).note!);
-    expect(note).toContain("Neither witness below is autocatalytic");
-    expect(note).toContain("described here, not demonstrated");
-    //  What the engine CAN express is stated instead of implied.
-    expect(note).toContain("declares its own `order`");
+  it("states the ordinary result as a consequence of the shape", () => {
+    const s = step(4);
+    expect(prose(s.body)).toContain("rises with \\(X\\)");
+    expect(prose(s.body)).toContain("contains the whole area");
+    expect(prose(s.formula!)).toContain(String.raw`V_\mathrm{PFR} \le V_\mathrm{CSTR}`);
+    expect(prose(s.body)).toContain("staircase of rectangles");
+    expect(prose(s.body)).toContain("an infinite chain of tanks is a plug-flow reactor");
   });
 
-  it("closes on the series arrangement, and locates the cut exactly", () => {
-    const s5 = step(5);
-    expect(prose(s5.body)).toContain("minimum of 1/(−r_A)");
-    expect(prose(s5.body)).toContain("followed by a PFR that takes the rest");
-    //  The optimum is where the curve is flat — a derivative, not a rule of
-    //  thumb, and the note does the derivative rather than asserting it.
-    expect(prose(s5.formula!)).toContain(String.raw`X^* \text{ at the curve's minimum}`);
-    expect(prose(s5.note!)).toContain("the two ordinate terms cancel");
-    expect(prose(s5.note!)).toContain("where the curve is flat");
-    //  The degenerate case, so the rule does not read as new physics for the
-    //  ordinary curve the reader has just been shown.
-    expect(prose(s5.body)).toContain("the minimum sits at X = 0");
+  it("carries the falling-curve case with its mechanism", () => {
+    const s = step(5);
+    expect(prose(s.body)).toContain("lowest of the interval");
+    expect(prose(s.body)).toContain("the tank is the smaller reactor");
+    expect(prose(s.body)).toContain("a plug-flow reactor fed no product cannot start");
+    expect(prose(s.formula!)).toContain(String.raw`\frac{1}{-r_A} \text{ unbounded there}`);
+    expect(prose(s.body)).toContain("computed in Example 5");
+    expect(prose(s.body)).toContain("declares an order");
+  });
+
+  it("closes on the series arrangement and locates the cut", () => {
+    const s = step(6);
+    expect(prose(s.body)).toContain("minimum of \\(1/(-r_A)\\)");
+    expect(prose(s.body)).toContain("the optimum is where the curve is flat");
+    expect(prose(s.body)).toContain("the minimum is at \\(X = 0\\)");
+    expect(prose(s.body)).toContain("no unit of the engine computes it");
+  });
+
+  it("addresses no reader and carries no lead, prediction or anchor frame", () => {
+    for (const text of [LESSON, SRC]) {
+      const code = text.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
+      expect(code).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
+      expect(code).not.toContain("gate(");
+      expect(code).not.toContain("data-waits-for-prediction");
+      expect(code).not.toContain("lead:");
+    }
+    expect(SRC).toContain('form: "handbook"');
   });
 });
 
-describe("the honest half", () => {
-  it("keeps every limit", () => {
-    const ids = LEVENSPIEL_LIMITS.map((l) => l.id);
-    for (const id of ["single-reaction", "isothermal", "constant-density",
-      "bulk-rate", "not-validation"])
-      expect(ids, `limit ${id} went missing`).toContain(id);
-    expect(LEVENSPIEL_LIMITS).toHaveLength(5);
+describe("the limits", () => {
+  it("keeps every limit, each titled by a noun phrase", () => {
+    expect(LEVENSPIEL_LIMITS.map((l) => l.id)).toEqual([
+      "single-reaction", "isothermal", "constant-volumetric-flow", "bulk-rate",
+      "area-and-volume", "autocatalytic-example",
+    ]);
+    for (const l of LEVENSPIEL_LIMITS) expect(l.title).not.toMatch(/[.,—]/);
   });
 
-  it("says selectivity is not on this plot", () => {
-    const l = LEVENSPIEL_LIMITS.find((x) => x.id === "single-reaction")!;
-    expect(prose(l.title)).toContain("selectivity is not on this plot");
-    expect(prose(l.body)).toContain("product distribution");
-  });
-
-  it("names the assumptions the two units actually make", () => {
-    //  Read off PFR.H / CSTR.cpp, not guessed: isothermal at the feed T, and
-    //  a volumetric flow held at its inlet value.
-    const iso = LEVENSPIEL_LIMITS.find((x) => x.id === "isothermal")!;
-    expect(prose(iso.body)).toContain("isothermal at the feed temperature");
-    expect(prose(iso.body)).toContain("adiabatic");
-    const rho = LEVENSPIEL_LIMITS.find((x) => x.id === "constant-density")!;
-    expect(prose(rho.body)).toContain("Q = F_in · v_mol(feed)");
-    expect(prose(rho.body)).toContain("pressure drop");
-  });
-
-  it("declares the bulk-rate / effectiveness-factor gap and its direction", () => {
-    const l = LEVENSPIEL_LIMITS.find((x) => x.id === "bulk-rate")!;
-    expect(prose(l.body)).toContain("effectiveness factor is taken as one");
-    //  Which way the error goes is the part a reader can act on.
-    expect(prose(l.body)).toContain("understates the volume");
-    expect(prose(l.body)).toContain("Catalyst decay");
-  });
-
-  it("refuses to read the area/V_R agreement as validation", () => {
-    const l = LEVENSPIEL_LIMITS.find((x) => x.id === "not-validation")!;
-    expect(prose(l.body)).toContain("trapezoid-versus-RK4 truncation");
-    expect(prose(l.body)).toContain("not evidence that the kinetics are right");
-    //  And the witnesses' own file says its numbers are illustrative.
-    expect(prose(l.body)).toContain("illustrative");
+  it("states the assumptions the two units make", () => {
+    const body = (id: string) => prose(LEVENSPIEL_LIMITS.find((x) => x.id === id)!.body);
+    expect(body("single-reaction")).toContain("product distribution");
+    expect(body("isothermal")).toContain("isothermal at the feed temperature");
+    expect(body("isothermal")).toContain("adiabatic");
+    expect(body("constant-volumetric-flow")).toContain("pressure drop");
+    expect(body("bulk-rate")).toContain("effectiveness factor is taken as one");
+    expect(body("bulk-rate")).toContain("understates the volume");
+    expect(body("area-and-volume")).toContain("trapezoid-versus-RK4 truncation");
+    expect(body("area-and-volume")).toContain("not evidence that the kinetics are right");
+    expect(body("area-and-volume")).toContain("illustrative");
+    expect(body("autocatalytic-example")).toContain("not a run of the engine");
   });
 });
 
-describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain("maxWidth: 940");
-    //  Comments are not code: the header describes the tool, and a mention
-    //  there must not be read as the chrome still being used.
-    const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
-    expect(code).not.toContain("MethodSetupRail");
+describe("the problems", () => {
+  it("keep their ids and each names a step of the chapter", () => {
+    expect(LEVENSPIEL_QUIZ.map((q) => q.id)).toEqual([
+      "area-is-volume", "rectangle", "ordinary-kinetics", "autocatalysis", "two-reactors",
+    ]);
+    const titles = new Set(LEVENSPIEL_STEPS.map((s) => s.title));
+    for (const q of LEVENSPIEL_QUIZ) {
+      for (const n of q.steps) expect(step(n)).toBeTruthy();
+      const cited = [...titles].filter((t) => q.feedback.includes(`(${t})`));
+      expect(cited.length, `${q.id} cites no section`).toBe(1);
+    }
   });
+});
 
-  it("has ONE renderer, hoisted above BOTH branches", () => {
-    //  A tool that hides its explanation when the engine produced nothing is
-    //  exactly backwards, and a second copy of the renderer is how that
-    //  creeps back in.
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-    const guard = SRC.indexOf("if (pfrView === null && cstrView === null) {");
-    expect(guard).toBeGreaterThan(0);
-    expect(SRC.indexOf("const lessonStep = "),
-      "the renderer is defined inside a branch").toBeLessThan(guard);
-    const empty = SRC.slice(guard, SRC.lastIndexOf("  return ("));
-    expect(empty, "the empty state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5].map(lessonStep)");
-    expect(empty, "the empty state drops the limits").toContain("{lessonLimits}");
-  });
-
-  it("poses the question, then draws, then names what was drawn", () => {
-    //  REVISED (DEV.md 4c C277): steps 2-3 used to sit above the plot, and the
-    //  figure a student stays for was met below prose.  Step 1 still comes
-    //  first; the plot is second; steps 2-5 explain what has just been moved.
-    //  The RENDER site, never an import at the top of the file.
-    const plot = SRC.indexOf("<LevenspielSvg");
-    expect(plot).toBeGreaterThan(0);
-    expect(SRC.lastIndexOf("{lessonStep(1)}"), "step 1 is before the plot")
-      .toBeLessThan(plot);
-    for (const n of [2, 3, 4, 5])
-      expect(SRC.lastIndexOf(`{lessonStep(${n})}`),
-        `step ${n} is before the plot`).toBeGreaterThan(plot);
-    expect(SRC.lastIndexOf("{lessonLimits}")).toBeGreaterThan(plot);
+describe("the chapter's form", () => {
+  it("draws the figure first, one example per section, and one renderer", () => {
+    const fig = SRC.indexOf("bench(figureBench), { kind: \"step\", n: 1 }");
+    expect(fig).toBeGreaterThan(0);
+    expect((SRC.match(/<LessonDocument /g) ?? []).length).toBe(1);
+    for (let n = 1; n <= 6; ++n) expect(SRC).toContain(`<Example n={${n}} title=`);
   });
 
   it("still prints each engine's refusal verbatim", () => {
-    //  A refusal is a teaching surface and must never be paraphrased away by
-    //  a layout change — and there are TWO engines running here.
     expect(SRC).toContain("{pfrRun.err}");
     expect(SRC).toContain("{cstrRun.err}");
-    expect(SRC).toContain(
-      'title="The PFR run refused or failed — the engine\'s message, verbatim"');
-    expect(SRC).toContain(
-      'title="The CSTR run refused or failed — the engine\'s message, verbatim"');
+    expect(SRC).toContain('title="The PFR run refused or failed — the engine\'s message, verbatim"');
+    expect(SRC).toContain('title="The CSTR run refused or failed — the engine\'s message, verbatim"');
   });
 
-  it("keeps the view-geometry provenance and the exclusion report", () => {
-    //  What this file computes, it declares; and points dropped from the
-    //  1/(−r) view are reported rather than silently removed.
-    expect(prose(SRC)).toContain("Nothing here re-derives kinetics");
-    expect(prose(SRC)).toContain("never silently dropped");
-    //  The two comparisons that must not be conflated: absolute volume when
-    //  F_lim,in is derivable, F_A0-normalized units when it is not.
+  it("keeps the exclusion report and the normalized-units statement", () => {
+    expect(prose(SRC)).toContain("excluded from the 1/(−r) view");
     expect(SRC).toContain("F_A0-normalized");
-    expect(prose(SRC)).toContain("same-X punchline is classroom-only");
+    expect(prose(SRC)).toContain("is made for the chapter's own cases");
+  });
+
+  it("each new section key is the slug of its heading", () => {
+    // The old keys that must reach these (tool-specific CHAPTER_ALIASES, added at integration):
+    //   the-plot-that-turns-a-rate-into-a-volume                 -> reactor-volume-as-an-area
+    //   now-read-the-two-reactors-the-engine-solved              -> reactor-volume-as-an-area
+    //   the-cstr-is-a-rectangle-because-it-is-all-one-point      -> perfectly-mixed-tank
+    //   ordinary-kinetics-the-rectangle-swallows-the-area        -> comparison-of-the-two-reactors-at-equal-conversion
+    //   the-surprise-when-the-curve-falls-the-cstr-wins          -> rate-that-rises-with-conversion-autocatalysis
+    //   two-reactors-beat-one-and-the-picture-says-which-two     -> tank-and-tube-in-series
+    expect(LEVENSPIEL_STEPS.map((s) => chapterSlug(s.title))).toEqual([
+      "reactor-volume-as-an-area", "perfectly-mixed-tank", "rate-law-and-concentration-basis",
+      "comparison-of-the-two-reactors-at-equal-conversion",
+      "rate-that-rises-with-conversion-autocatalysis", "tank-and-tube-in-series",
+    ]);
+  });
+});
+
+describe("the arithmetic of the examples", () => {
+  it("closed forms of the first-order law", () => {
+    expect(firstOrderXPfr(0)).toBe(0);
+    expect(firstOrderXPfr(1)).toBeCloseTo(1 - Math.exp(-1), 14);
+    expect(firstOrderXCstr(1)).toBe(0.5);
+    // ratio from the two closed forms at the same Da-free X
+    const x = 0.6;
+    expect(firstOrderRatio(x)).toBeCloseTo((x / (1 - x)) / -Math.log(1 - x), 14);
+    expect(firstOrderRatio(1)).toBeNull();
+    expect(firstOrderRatio(0)).toBeNull();
+  });
+
+  it("interpolates inside the published points and refuses outside", () => {
+    const pts = [{ x: 0, f: 1 }, { x: 0.5, f: 2 }, { x: 1, f: 4 }];
+    expect(interpolateInverseRate(pts, 0.25)).toBeCloseTo(1.5, 14);
+    expect(interpolateInverseRate(pts, 0.75)).toBeCloseTo(3, 14);
+    expect(interpolateInverseRate(pts, 1.1)).toBeNull();
+    expect(interpolateInverseRate(pts, -0.1)).toBeNull();
+  });
+
+  it("a staircase of N tanks runs from the rectangle toward the area", () => {
+    // 1/(-r) = 1/(1 - X) for a first-order law: area -ln(1 - X), rectangle X/(1 - X).
+    const pts = Array.from({ length: 2001 }, (_, i) => ({ x: (0.9 * i) / 2000, f: 1 / (1 - (0.9 * i) / 2000) }));
+    const v = [1, 2, 4, 8, 64].map((n) => staircaseSpecificVolume(pts, 0.9, n)!);
+    expect(v[0]).toBeCloseTo(0.9 / 0.1, 6);
+    for (let i = 1; i < v.length; ++i) expect(v[i]!).toBeLessThan(v[i - 1]!);
+    expect(v[v.length - 1]!).toBeGreaterThan(-Math.log(0.1));
+    expect(v[v.length - 1]! / -Math.log(0.1)).toBeLessThan(1.05);
+    expect(staircaseSpecificVolume(pts, 0.95, 2)).toBeNull();
+  });
+
+  it("the least ordinate of a curve is found among its points", () => {
+    expect(curveMinimum([{ x: 0, f: 3 }, { x: 0.4, f: 1 }, { x: 1, f: 5 }])).toEqual({ x: 0.4, f: 1 });
+    expect(curveMinimum([])).toBeNull();
+  });
+
+  it("the autocatalytic volumes satisfy their defining integral", () => {
+    const s = 0.01, xf = 0.9;
+    // trapezoid of 1/[(1 - X)(s + X)] on a fine grid against the closed form
+    const n = 200000;
+    let area = 0;
+    for (let i = 0; i < n; ++i) {
+      const a = (xf * i) / n, b = (xf * (i + 1)) / n;
+      area += 0.5 * (autoOrdinate(s, a) + autoOrdinate(s, b)) * (b - a);
+    }
+    expect(autoPfr(s, xf)).toBeCloseTo(area, 3);
+    expect(autoCstr(s, xf)).toBeCloseTo(xf * autoOrdinate(s, xf), 14);
+  });
+
+  it("the autocatalytic curve reverses the order of the reactors and the series beats both", () => {
+    const s = 0.01;
+    expect(autoCstr(s, 0.5)).toBeLessThan(autoPfr(s, 0.5));
+    expect(autoPfr(s, 0.99)).toBeLessThan(autoCstr(s, 0.99));
+    const xs = autoMinimumX(s)!;
+    expect(xs).toBeCloseTo(0.495, 12);
+    // the ordinate is least at X*: neighbours are higher
+    expect(autoOrdinate(s, xs)).toBeLessThan(autoOrdinate(s, xs - 0.05));
+    expect(autoOrdinate(s, xs)).toBeLessThan(autoOrdinate(s, xs + 0.05));
+    for (const xf of [0.9, 0.99]) {
+      const t = autoTankThenTube(s, xf)!;
+      expect(t).toBeLessThan(Math.min(autoPfr(s, xf), autoCstr(s, xf)));
+    }
+    expect(autoTankThenTube(s, 0.3)).toBeNull();
+    expect(autoMinimumX(1.5)).toBeNull();
   });
 });
