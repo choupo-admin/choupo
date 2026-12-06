@@ -55,35 +55,35 @@ License
   in case/hunterNash.ts, which imports nothing but types.  Its header
   enumerates each operation and what it is not.
 
-  WHAT THIS TOOL DOES NOT DRAW, and why each absence is an absence and not a
-  choice (the standing rule: never "omitted for clarity"):
-    * NO BINODAL CURVE.  The engine publishes tie-line ENDS and a per-node
-      phase classification; it does not publish the curve through them.
-    * NO INTERPOLATED TIE-LINE, therefore NO FREE-HAND STAGE COUNT.  The
-      classical hand method steps to a conjugate composition by reading a
-      tie-line between the plotted ones; that tie-line is a flash nobody ran.
-      The staircase here walks the cascade's OWN stages, so the tool cannot
-      answer "how many stages would this duty need" graphically — it can only
-      show what the method says about the stages the engine solved.  The
-      missing piece is an ENGINE surface: a tie-line through a GIVEN
-      composition.  Until that exists this is a stated limit, not a workaround.
-    * NO PLAIT POINT, no spinodal, no minimum-solvent construction: none of
-      the three is published, and each would be a curve fitted in the view.
+  A HANDBOOK CHAPTER (C535, docs/design/c535-handbook-chapter.md): the diagram
+  and its controls first, drawn at once; one section per quantity or method
+  (hunterNashLesson.ts), each with a worked example read from the runs; the
+  problems last.  A third run, the cascade case with `stages 1`, gives the
+  single equilibrium stage of Example 4.
+
+  WHAT IS PAGE GEOMETRY ON ENGINE OUTPUT, each marked as such where drawn:
+    * the binodal curve appears as the published tie-line ENDS; no curve is
+      joined through them, and no tie line is interpolated;
+    * the plait point is bounded by the shortest published tie line;
+    * the minimum solvent-to-feed ratio is the lever-rule construction on the
+      two published tie lines nearest the feed point, given as an interval;
+    * the staircase walks the cascade's OWN stages; the stage count for a
+      required raffinate is read by setting N.
 
   Inline SVG (the Merkel / Levenspiel precedent): the plotting bundle cannot
   load outside a browser, and keeping the reading + geometry in a plain module
   lets the node test runner pin them with no mock at all.
 
-  Chrome: a scrolling lesson page with the shared `KnobSlider` — the
-  knobs are the panel's, the construction gets the rest of the width.  The
+  Chrome: the family skeleton (lessonDocument.tsx, handbook form) with the
+  shared `KnobSlider`.  The
   knob descriptors carry the structural `PanelKnob` fields, so they are handed
   to the slider whole rather than re-shaped for it.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text,
   Title, Tooltip,
 } from "@mantine/core";
 
@@ -91,17 +91,20 @@ import {
   COLUMN_WITNESS, MAP_CSV, MAP_WITNESS, TIE_TRIANGLE_KNOBS,
   WITNESS_CARRIER, WITNESS_COMPONENTS, WITNESS_SOLUTE, WITNESS_SOLVENT,
   bindInlets, buildConstruction, cornerOrder, defaultKnobValues,
-  findExtractorFeeds, knobOverridesFor, project, readTernaryScan,
-  worstResidual,
-  type Construction, type Pt, type ScanRead, type StageTie, type Tri,
-  type TieTriangleKnobValues,
+  findExtractorFeeds, knobOverridesFor, leverArms, minimumSolvent,
+  mixComposition, orientTies, project, readTernaryScan, shortestTie,
+  unproject, worstResidual,
+  type Construction, type OrientedTie, type PinchEstimate, type Pt,
+  type ScanRead, type StageTie, type Tri, type TieTriangleKnobValues,
 } from "../../case/hunterNash.js";
 import { useMethodRun } from "../../case/methodRun.js";
-import { HUNTER_NASH_LIMITS, HUNTER_NASH_QUIZ, HUNTER_NASH_STEPS } from "./hunterNashLesson.js";
+import {
+  HUNTER_NASH_LIMITS, HUNTER_NASH_OPENING, HUNTER_NASH_QUIZ, HUNTER_NASH_STEPS,
+} from "./hunterNashLesson.js";
 import {
   KnobField, KnobSlider, PanelNote,
 } from "./knobPanel.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 /** The engine's own stability advisory, raised by the LL flash on its OWN
  *  converged phases.  It is written to stderr, so the worker delivers it with
@@ -320,14 +323,14 @@ function TriangleSvg({ scan, stages, cons, corners, zoom, busy }: {
         )}
         {cons.delta && !deltaInFrame && (
           <text x={FW - 10} y={FH - 10} textAnchor="end" fontSize={10} fill={C_DELTA}>
-            Δ is off this frame — the operating lines still run through it;
-            switch the frame to &quot;include Δ&quot; to see where
+            Δ lies outside this frame; the operating lines pass through it
+            (frame &quot;include Δ&quot; shows it)
           </text>
         )}
         {!cons.delta && (
           <text x={FW - 10} y={FH - 10} textAnchor="end" fontSize={10} fill={C_DELTA}>
-            the two defining lines are parallel — Δ is at infinity, so no
-            operating lines are drawn
+            the lines F–E₁ and R_N–S are parallel: Δ is at infinity and no
+            operating line is drawn
           </text>
         )}
       </svg>
@@ -336,6 +339,35 @@ function TriangleSvg({ scan, stages, cons, corners, zoom, busy }: {
 }
 
 // ---- The tool ---------------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const fx = (v: number | null | undefined, d = 3): string =>
+  typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
+
+/** kmol/s as published to kmol/h: a change of unit. */
+const perHour = (v: number | null | undefined): number | null =>
+  typeof v === "number" && Number.isFinite(v) ? 3600 * v : null;
+
+/** A composition written out by component name, in the witnesses' own order. */
+const written = (x: Tri | null | undefined, d = 3): string =>
+  x ? WITNESS_COMPONENTS.map((c, i) => `${c} ${fx(x[i], d)}`).join(", ") : "—";
+
+const I_CARRIER = WITNESS_COMPONENTS.indexOf(WITNESS_CARRIER);
+const I_SOLUTE = WITNESS_COMPONENTS.indexOf(WITNESS_SOLUTE);
+
+const ratioOf = (a: number | undefined, b: number | undefined): number | null =>
+  typeof a === "number" && typeof b === "number" && Number.isFinite(a) && b > 0 ? a / b : null;
 
 export function TieTriangleTool(): JSX.Element {
   const [knobs, setKnobs] = useState<TieTriangleKnobValues>(defaultKnobValues);
@@ -347,6 +379,11 @@ export function TieTriangleTool(): JSX.Element {
   const colRun = useMethodRun(
     COLUMN_WITNESS, knobOverridesFor(knobs, COLUMN_WITNESS), knobsKey,
     "choupoSolve");
+  //  The same feed and solvent in ONE equilibrium stage (Example 4): the
+  //  cascade witness with `stages 1`, every other value as set in the controls.
+  const oneRun = useMethodRun(
+    COLUMN_WITNESS, knobOverridesFor({ ...knobs, stages: 1 }, COLUMN_WITNESS),
+    `${knobsKey}|one-stage`, "choupoSolve");
   const busy = mapRun.busy || colRun.busy;
 
   // ---- The map -------------------------------------------------------------
@@ -355,25 +392,33 @@ export function TieTriangleTool(): JSX.Element {
     return csv ? readTernaryScan(csv) : null;
   }, [mapRun.result]);
   const scan = scanRead?.ok ? scanRead.read : null;
+  const order = useMemo(() => cornerOrder(WITNESS_COMPONENTS,
+    [WITNESS_CARRIER, WITNESS_SOLVENT, WITNESS_SOLUTE]), []);
+  const ties = useMemo(() => (scan ? orientTies(scan.ties, I_CARRIER) : []), [scan]);
 
   // ---- The cascade ---------------------------------------------------------
   const feed = useMemo(
     () => findExtractorFeeds(
       colRun.result?.profiles, colRun.result?.kpis, WITNESS_COMPONENTS)[0] ?? null,
     [colRun.result]);
+  const inlets = useMemo(() => (feed
+    ? bindInlets(colRun.result?.streams, feed.kpis, WITNESS_COMPONENTS) : null),
+  [feed, colRun.result]);
 
   const built = useMemo(() => {
-    if (!feed) return null;
-    const inlets = bindInlets(
-      colRun.result?.streams, feed.kpis, WITNESS_COMPONENTS);
+    if (!feed || !inlets) return null;
     if (!inlets.ok) return { ok: false as const, why: inlets.why };
-    const order = cornerOrder(WITNESS_COMPONENTS,
-      [WITNESS_CARRIER, WITNESS_SOLVENT, WITNESS_SOLUTE]);
     return buildConstruction(inlets.feed, inlets.solvent, feed.stages, order);
-  }, [feed, colRun.result]);
+  }, [feed, inlets, order]);
 
   const cons = built?.ok ? built.construction : null;
   const worst = cons ? worstResidual(cons) : null;
+
+  // ---- The single stage ----------------------------------------------------
+  const one = useMemo(
+    () => findExtractorFeeds(
+      oneRun.result?.profiles, oneRun.result?.kpis, WITNESS_COMPONENTS)[0] ?? null,
+    [oneRun.result]);
 
   // ---- The engine's own caveats, lifted onto the surface --------------------
   const tpdMap = countMatching(mapRun.result?.log, TPD_RE);
@@ -384,17 +429,17 @@ export function TieTriangleTool(): JSX.Element {
   const alerts: JSX.Element[] = [];
   if (mapRun.err) alerts.push(
     <Alert key="e1" color="red" variant="light" m={12}
-      title="The map run refused or failed — the engine's message, verbatim">
+      title="The scan of the two-liquid region failed. The engine's message:">
       <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{mapRun.err}</Text>
     </Alert>);
   if (colRun.err) alerts.push(
     <Alert key="e2" color="red" variant="light" m={12}
-      title="The cascade run refused or failed — the engine's message, verbatim">
+      title="The cascade run failed. The engine's message:">
       <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{colRun.err}</Text>
     </Alert>);
   if (scanRead && !scanRead.ok) alerts.push(
     <Alert key="e3" color="orange" variant="light" m={12}
-      title="The map run produced no phase map">
+      title="The scan produced no phase map">
       <Text size="xs">{scanRead.why}</Text>
     </Alert>);
   if (built && !built.ok) alerts.push(
@@ -404,12 +449,11 @@ export function TieTriangleTool(): JSX.Element {
     </Alert>);
   if (tpdTotal > 0) alerts.push(
     <Alert key="tpd" color="yellow" variant="light" m={12}
-      title={`The flash flags its own answers: ${tpdTotal} stability warnings`}>
+      title={`Stability warnings of the two-liquid flash: ${tpdTotal}`}>
       <Text size="xs">
-        Every tie-line here — the map&apos;s and the cascade&apos;s — is a
-        converged two-liquid split whose tangent-plane test says a further
-        split may be favourable. The engine warns and does not refuse, so the
-        diagram is drawn and the warning travels with it. The first, verbatim:
+        The tangent-plane test of the flash finds that a converged liquid of the scan or of the
+        cascade would itself separate further. The engine prints the warning and keeps the
+        result, so the tie lines are drawn and qualified by it. The first warning:
       </Text>
       <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{tpdFirst}</Text>
     </Alert>);
@@ -417,19 +461,23 @@ export function TieTriangleTool(): JSX.Element {
     <Alert key="open" color="yellow" variant="light" m={12}
       title="A published composition does not sum to one">
       <Text size="xs">
-        {cons.openCompositions.join("; ")} — reported as published; the view
-        does not renormalise, because a composition that does not close is a
-        fact about the run.
+        {cons.openCompositions.join("; ")}. The compositions are drawn as published, without
+        renormalisation.
       </Text>
     </Alert>);
 
-  // The rail's contents.  Knob descriptors are handed to the shared
-  // `KnobSlider` WHOLE (the tie-triangle knob type carries the structural
-  // `PanelKnob` fields), so this tool's inputs look and behave like every
-  // other EduTool's.
+  // ---- Origins ---------------------------------------------------------------
+  const cascadeRun: EngineRun = { mode: "live", case: COLUMN_WITNESS, busy: colRun.busy, runKey: knobsKey };
+  const scanRun: EngineRun = { mode: "live", case: MAP_WITNESS, busy: mapRun.busy, runKey: knobsKey };
+  const stageRun: EngineRun = { mode: "live", case: COLUMN_WITNESS, busy: oneRun.busy, runKey: `${knobsKey}|one-stage` };
+  const SET_FLOWS = ["the feed flows of water and ethanol", "the solvent rate"] as const;
+
+  // The controls.  Knob descriptors are handed to the shared `KnobSlider`
+  // whole (the tie-triangle knob type carries the structural `PanelKnob`
+  // fields).
   const controls = (
     <>
-      <OriginMark of="assumption" note="the frame and the cascade values you set" />
+      <OriginMark of="assumption" note="the frame and the cascade values set here" />
       <KnobField label="frame">
         <SegmentedControl size="xs" value={zoom} fullWidth
           onChange={(v) => setZoom(v === "delta" ? "delta" : "triangle")}
@@ -441,9 +489,7 @@ export function TieTriangleTool(): JSX.Element {
       {busy && (
         <Group gap={6} wrap="nowrap" align="center">
           <Loader size="xs" />
-          <Text size="xs" c="dimmed">
-            re-solving the map and the cascade — seconds, not instant
-          </Text>
+          <Text size="xs" c="dimmed">the engine is solving the scan and the cascade</Text>
         </Group>
       )}
       {TIE_TRIANGLE_KNOBS.map((k) => (
@@ -451,210 +497,395 @@ export function TieTriangleTool(): JSX.Element {
           onChange={(v) => setKnobs((s) => ({ ...s, [k.id]: v }))} />
       ))}
       <PanelNote>
-        Runs tutorials/{MAP_WITNESS} (choupoProps) AND
-        tutorials/{COLUMN_WITNESS} (choupoSolve) with your parameters, in your
-        browser.
+        Chapter cases: {MAP_WITNESS} (choupoProps) and {COLUMN_WITNESS} (choupoSolve), run in
+        the browser with the values set here.
       </PanelNote>
       <PanelNote>
-        One system, two runs: the two cases declare the same components, the
-        same gammaGamma formulation and the same UNIFAC model, and carry
-        byte-identical sealed component records and UNIFAC pair tables — so the
-        map&apos;s tie-lines and the column&apos;s stages are the same physics.
+        The two cases declare the same components and the same UNIFAC model, with identical
+        component records and group-interaction tables, so the tie lines of the scan and the
+        stages of the cascade belong to one system.
       </PanelNote>
       <PanelNote>
-        There is no temperature knob: the map&apos;s T sits in an inline
-        sub-dict the override grammar cannot reach, and moving the column alone
-        would draw one temperature&apos;s stages on another temperature&apos;s
-        map.
+        Temperature is fixed by the two cases at one common value: the scan and the cascade
+        must share it for the stages to lie on the map.
       </PanelNote>
     </>
   );
 
   const stages = feed?.stages ?? [];
-  const recovery = feed?.kpis[`recovery_${WITNESS_SOLUTE}`];
+  const k = feed?.kpis;
+  const recovery = k?.[`recovery_${WITNESS_SOLUTE}`];
+  const T_K = k?.["T"], P_Pa = k?.["P"];
 
-  const lead = (
-    <>
-      The question: how many stages does a counter-current extraction need to pull a solute out of
-      a feed with a solvent? The one idea: the net stream Δ = F − E₁ = R_j − E_{"{j+1}"} is the same
-      at every cut, so every operating line passes through ONE point and the staircase alternates
-      tie-lines with lines through Δ. The first number:{" "}
-      {typeof recovery === "number"
-        ? <>the engine&apos;s own cascade for the {WITNESS_CARRIER}/{WITNESS_SOLVENT}/{WITNESS_SOLUTE}
-          system recovers {(100 * recovery).toFixed(1)} % of the {WITNESS_SOLUTE} in {stages.length}
-          {" "}stage{stages.length === 1 ? "" : "s"}, and the page measures how far its stages sit
-          from colinearity with Δ{worst !== null ? <> (worst {fmt(worst)}, triangle edge = 1)</> : null}.</>
-        : <>it is read from the engine&apos;s own cascade run, which appears here when the run
-          finishes.</>}
-    </>
+  const pending = (what: string): JSX.Element => (
+    <Text size="sm" c="dimmed">The numbers of this example appear when the engine has solved {what}.</Text>
   );
 
-  const figureBench: Piece = !cons
-    ? { kind: "bench", node: (
-      <>
-        <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-        <Box style={{ display: "flex", alignItems: "center",
-          justifyContent: "center", padding: 12 }}>
-          {busy || (colRun.result === null && colRun.err === null) ? (
-            <Group gap="sm" wrap="nowrap" align="center">
-              <Loader size="sm" />
-              <Text size="sm" c="dimmed">
-                the engine is sweeping the simplex and tearing the cascade —
-                seconds, not instant
+  // ---- The figure: drawn by the engine at once --------------------------------
+  const figure = (
+    <Box data-figure="tie-triangle" style={{ display: "grid", gap: 14,
+      gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+      <Stack gap={8}>{controls}</Stack>
+      <Box style={{ minWidth: 0 }}>
+        <OriginMark of={["engine", "page"]} run={cascadeRun}
+          note="the tie lines and the stages are the engine's runs in this browser; M, Δ, the operating lines and the distances are the page's geometry on them" />
+        {!cons ? (
+          <Box style={{ display: "flex", alignItems: "center", justifyContent: "center",
+            padding: 12, minHeight: 320 }}>
+            {busy || (colRun.result === null && colRun.err === null) ? (
+              <Group gap="sm" wrap="nowrap" align="center">
+                <Loader size="sm" />
+                <Text size="sm" c="dimmed">the engine is solving the scan and the cascade</Text>
+              </Group>
+            ) : (
+              <Text size="sm" c="dimmed" ta="center" maw={520}>
+                The diagram needs the stage profile of the extractor (the columns
+                xE_&lt;component&gt; and xR_&lt;component&gt; by stage), its four terminal flows
+                and the two inlet streams of the run.
               </Text>
+            )}
+          </Box>
+        ) : (
+          <>
+            <Group gap="sm" wrap="wrap" align="center" py={6}>
+              {typeof recovery === "number" && (
+                <Badge variant="light" color="teal" tt="none">
+                  {WITNESS_SOLUTE} recovery to the extract {(100 * recovery).toFixed(1)} %
+                  {" "}in {stages.length} stage{stages.length === 1 ? "" : "s"}
+                  {" "}at S/F = {fmt(k?.["solventToFeed"])}
+                </Badge>
+              )}
+              <Tooltip withArrow multiline w={460}
+                label={"Largest perpendicular distance of the engine's E_{j+1} from the line "
+                  + "through Δ and the engine's R_j, over the sections that did not define Δ; "
+                  + "the triangle edge is 1.  Δ is located from the lines F–E₁ and R_N–S, so "
+                  + "the other sections test the construction."}>
+                <Badge variant="light" color={worst === null ? "gray" : "cyan"} tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  largest distance of a stage from its operating line {fmt(worst)}
+                </Badge>
+              </Tooltip>
+              <Tooltip withArrow multiline w={460}
+                label={"Distance between two determinations of M: the crossing of the line F–S "
+                  + "with the line E₁–R_N, and the lever-rule point (F·x_F + S·x_S)/(F + S) "
+                  + "from the flows and compositions of the run.  Triangle edge = 1."}>
+                <Badge variant="light" color="grape" tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  M by crossing against M by lever rule {fmt(cons.mixingGap)}
+                </Badge>
+              </Tooltip>
+              {scan && (
+                <Badge variant="light" color="orange" tt="none">
+                  scan: {scan.ties.length} tie lines, {scan.nodes.length} grid nodes
+                </Badge>
+              )}
             </Group>
-          ) : (
-            <Text size="sm" c="dimmed" ta="center" maw={520}>
-              No construction yet. It needs an extractor profile carrying a
-              stage axis with xE_&lt;comp&gt; and xR_&lt;comp&gt; columns, a KPI
-              block carrying F_feed / F_solvent / F_extract / F_raffinate, and
-              the run&apos;s two inlet streams.
+
+            <TriangleSvg scan={scan} stages={stages} cons={cons}
+              corners={[WITNESS_CARRIER, WITNESS_SOLVENT, WITNESS_SOLUTE]}
+              zoom={zoom} busy={busy} />
+
+            <Text size="xs" c="dimmed" data-figure-caption="">
+              Mole fractions at {fx(T_K, 2)} K and {fx(P_Pa, 0)} Pa. Dots: the grid nodes of the
+              scan, classified by the flash as one liquid (grey) or two liquids (brown). Thin
+              segments: the published tie lines; their ends are points of the binodal curve.
+              Thick segments: the pairs R_j, E_j of the cascade, one per stage. Squares: the feed
+              F, the solvent S, the final extract E₁ and the final raffinate R_N. Dashed lines:
+              F–S and E₁–R_N, which cross at the mixing point M. Orange lines: the operating
+              lines, each through Δ and one R_j; the dotted one is the section R_N–S, which
+              located Δ.
+              {scan && scan.skippedRows > 0
+                && ` ${scan.skippedRows} row(s) of the scan file could not be read and are not drawn.`}
+              {scan && scan.unpairedTies > 0
+                && ` ${scan.unpairedTies} tie-line id(s) carried one end only and are not drawn.`}
             </Text>
-          )}
-        </Box>
-      </>
-    ) }
-    : { kind: "bench", node: (
-      <>
-      <Box style={{ display: "grid", gap: 14,
-        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-        <Stack gap={8}>{controls}</Stack>
-        <Box style={{ minWidth: 0 }}>
-      <OriginMark of={["engine", "page"]} note="the tie-lines and the cascade are the engine's runs in this browser; Δ, M and the residuals are this page's geometry on them" />
-
-      <Group gap="sm" wrap="wrap" align="center" px={12} py={6} style={{ flexShrink: 0 }}>
-        <Tooltip withArrow multiline w={460}
-          label={"Hunter-Nash says Δ, R_j and E_{j+1} are colinear at every "
-            + "cut, because the net stream Δ = F − E₁ = R_j − E_{j+1} is the "
-            + "same at every one.  Δ was located from two of those lines "
-            + "(F–E₁ and R_N–S), so the remaining cuts are a test: this is the "
-            + "largest perpendicular distance from the engine's own E_{j+1} to "
-            + "the line through Δ and its own R_j, in units where a triangle "
-            + "edge is 1.  The cascade stops at a relative mass closure of 1e-8 "
-            + "(tightened from 1e-4 by DEV.md 4c C123), so on a converged run "
-            + "the residual should be far below anything drawable; a mass "
-            + "closure and a distance on a diagram are different quantities, "
-            + "so this is an expectation and not an identity."}>
-          <Badge variant="light" color={worst === null ? "gray" : "cyan"} tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            worst colinearity residual = {fmt(worst)} (triangle edge = 1)
-          </Badge>
-        </Tooltip>
-        <Tooltip withArrow multiline w={460}
-          label={"Two independent determinations of the same point.  The "
-            + "circle is where the line F–S crosses the line E₁–R_N (the "
-            + "construction).  The lever-rule value is (F·z_F + S·z_S)/(F+S) "
-            + "from the run's own published flows and compositions.  They are "
-            + "not the same calculation, so their gap is a real check on the "
-            + "cascade's overall balance."}>
-          <Badge variant="light" color="grape" tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            M: construction vs lever rule = {fmt(cons.mixingGap)}
-          </Badge>
-        </Tooltip>
-        {typeof recovery === "number" && (
-          <Badge variant="light" color="teal" tt="none">
-            {WITNESS_SOLUTE} recovery to extract = {(100 * recovery).toFixed(1)} %
-            {" "}over {stages.length} stage{stages.length === 1 ? "" : "s"}
-          </Badge>
+          </>
         )}
-        {scan && (
-          <Badge variant="light" color="orange" tt="none">
-            map: {scan.ties.length} published tie-lines, {scan.nodes.length} classified nodes
-          </Badge>
-        )}
-      </Group>
+      </Box>
+    </Box>
+  );
 
-      <TriangleSvg scan={scan} stages={stages} cons={cons}
-        corners={[WITNESS_CARRIER, WITNESS_SOLVENT, WITNESS_SOLUTE]}
-        zoom={zoom} busy={busy} />
+  // ---- Example 1: the mixing point ---------------------------------------------
+  const fIn = inlets?.ok ? inlets.feed : null;
+  const sIn = inlets?.ok ? inlets.solvent : null;
+  const mix = fIn && sIn ? mixComposition(fIn, sIn) : null;
+  const exampleMixing = (
+    <Example n={1} title="Mixing point of the feed and the solvent">
+      <OriginMark of={["engine", "assumption"]} run={cascadeRun} set={SET_FLOWS} />
+      <OriginMark of="page"
+        arithmetic="kmol/h = 3600 × kmol/s; M = F + S; x_M = (F·x_F + S·x_S)/(F + S); S/F = ratio of the two inlet flows"
+        note="the mixture and the ratio are the page's arithmetic on the two inlet streams of the run" />
+      {fIn && sIn && mix ? (
+        <Text size="sm" data-example-mixing="">
+          The feed is {fx(perHour(fIn.F), 1)} kmol/h ({written(fIn.x)}) and the solvent
+          {" "}{fx(perHour(sIn.F), 1)} kmol/h ({written(sIn.x)}).  Their mixture is
+          M = {fx(perHour(fIn.F + sIn.F), 1)} kmol/h with the composition {written(mix)}.  The ratio
+          S/F = {fx(sIn.F / fIn.F, 3)} is the ratio of the segments FM/MS: M lies
+          at {fx(100 * sIn.F / (fIn.F + sIn.F), 1)} % of the distance from F to S.
+          {cons && cons.mixingGap !== null ? <> The crossing of the line F–S with the
+          line E₁–R_N falls {fmt(cons.mixingGap)} triangle edges from this point.</> : null}
+        </Text>
+      ) : pending("the cascade")}
+    </Example>
+  );
 
-      {/* What the picture is, and what it is not.  Both halves are required
-          reading, and neither is a preference. */}
-      <Box px={12} pb={8} style={{ flexShrink: 0 }}>
-        <Text size="xs" c="dimmed">
-          <b>Engine output:</b> the brown dots are the scan&apos;s per-node
-          phase classification and the thin brown segments its tie-lines, both
-          straight off <code>{MAP_CSV}</code>
-          (<code>x1,x2,x3,region,kind,tieline_id</code>). The thick cyan
-          segments are the cascade&apos;s per-stage tie-lines — the profile
-          columns <code>xR_&lt;comp&gt;</code> and <code>xE_&lt;comp&gt;</code>,
-          which are the two liquids that stage&apos;s LL flash produced. F and S
-          are the run&apos;s two inlet streams, bound to the cascade by the
-          <code> F_feed</code> / <code>F_solvent</code> KPIs rather than by
-          name. A stage&apos;s pair is an equilibrium pair to the
-          cascade&apos;s own convergence and no further: the sweep is
-          under-relaxed, so what is published is the fixed point it settled on
-          rather than the raw output of one flash.
-        </Text>
-        <Text size="xs" c="dimmed" mt={2}>
-          <b>Drawn by this view:</b> the projection onto the triangle; the two
-          crossings that locate M and Δ; the operating lines through Δ; the
-          perpendicular distances reported above. Nothing else.
-        </Text>
-        <Text size="xs" c="dimmed" mt={2}>
-          <b>Not on this diagram, because nothing publishes it:</b> the binodal
-          curve (the engine publishes tie-line ends and a node classification,
-          not a curve through them); the plait point; the spinodal; and any
-          tie-line at a composition the engine did not solve — which is why the
-          staircase walks the cascade&apos;s own stages instead of counting
-          stages graphically. A graphical stage count needs an engine surface
-          that returns the tie-line through a given composition; that surface
-          does not exist yet.
-        </Text>
-        {scan && (
-          <Text size="xs" c="dimmed" mt={2}>
-            Shallowest published split on the map: β = {fmt(scan.minorBetaMin, 2)}
-            {" "}at {scan.minorBetaMinCount} node
-            {scan.minorBetaMinCount === 1 ? "" : "s"} — the minimum of the
-            engine&apos;s own phase-fraction columns, quoted so the reader can
-            see how nearly single-phase the weakest tie-line is. Nothing is
-            filtered on it.
-            {scan.skippedRows > 0
-              && ` ${scan.skippedRows} CSV row(s) were unreadable and are not drawn.`}
-            {scan.unpairedTies > 0
-              && ` ${scan.unpairedTies} tie id(s) arrived without a partner row `
-                + "and are not drawn (a tie-line is two compositions)."}
+  // ---- Example 2: the distribution ratio along the published tie lines -----------
+  const byRaffinate = [...ties].sort((a, b) => a.raffinate[I_SOLUTE]! - b.raffinate[I_SOLUTE]!);
+  const pick = byRaffinate.length >= 3
+    ? [byRaffinate[0]!, byRaffinate[Math.floor(byRaffinate.length / 2)]!, byRaffinate[byRaffinate.length - 1]!]
+    : byRaffinate;
+  const kd = (t: OrientedTie): number | null => ratioOf(t.extract[I_SOLUTE], t.raffinate[I_SOLUTE]);
+  const exampleDistribution = (
+    <Example n={2} title="Distribution ratio along the published tie lines">
+      <OriginMark of={["engine", "assumption"]} run={scanRun} set={["the tie-line stride of the scan"]} />
+      <OriginMark of="page" arithmetic="K_D = x_solute(extract end) / x_solute(raffinate end); the raffinate end is the end richer in the carrier"
+        note="one ratio of two mole fractions the scan published, per tie line" />
+      {pick.length > 0 ? (
+        <>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-distribution="">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>tie line</Table.Th>
+                <Table.Th>x {WITNESS_SOLUTE}, raffinate end</Table.Th>
+                <Table.Th>x {WITNESS_SOLUTE}, extract end</Table.Th>
+                <Table.Th>x {WITNESS_CARRIER}, extract end</Table.Th>
+                <Table.Th>K_D {WITNESS_SOLUTE}</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {pick.map((t) => (
+                <Table.Tr key={t.id}>
+                  <Table.Td>{t.id}</Table.Td>
+                  <Table.Td>{fx(t.raffinate[I_SOLUTE], 4)}</Table.Td>
+                  <Table.Td>{fx(t.extract[I_SOLUTE], 4)}</Table.Td>
+                  <Table.Td>{fx(t.extract[I_CARRIER], 4)}</Table.Td>
+                  <Table.Td>{fx(kd(t), 3)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+          <Text size="sm">
+            The scan published {ties.length} tie lines; the table gives those with the least, the
+            median and the most {WITNESS_SOLUTE} at the raffinate end.  The distribution ratio is
+            the ratio of the two solute fractions of one tie line and sets its slope: a ratio
+            below 1 on the molar basis means the solute stays preferentially in the carrier-rich
+            liquid, and a ratio that changes from one tie line to the next means the tie lines
+            are not parallel.
           </Text>
-        )}
-        <Text size="xs" c="dimmed" mt={2}>
-          The dotted operating line is the cut R_N–S, one of the two that
-          located Δ: it closes exactly by construction and is not evidence of
-          anything.
-        </Text>
-      </Box>
-        </Box>
-      </Box>
+        </>
+      ) : pending("the scan")}
+    </Example>
+  );
 
-      </>
-    ) };
-
-  const watchHeading: Piece = !cons ? { kind: "heading", title: "Watch the cascade the engine solved" }
-    : { kind: "bench", node: (
-      <Box>
-        <Title order={5}>Watch the cascade the engine solved</Title>
-        <Text size="sm" mt={4}>
-          The triangle below carries the engine’s own tie-lines, its cascade
-          stage by stage, and the difference point located by two independent
-          balances.  Turn the knobs and watch Δ move — and notice where it
-          goes.
+  // ---- Example 3: the shortest published tie line --------------------------------
+  const shortest = shortestTie(ties, order);
+  const examplePlait = (
+    <Example n={3} title="Shortest published tie line">
+      <OriginMark of={["engine", "assumption"]} run={scanRun} set={["the tie-line stride of the scan"]} />
+      <OriginMark of="page" arithmetic="length = distance between the two ends on the triangle (edge = 1); minimum over the published tie lines"
+        note="a length and a minimum over the scan's rows" />
+      {shortest ? (
+        <Text size="sm" data-example-plait="">
+          The shortest of the {ties.length} published tie lines joins the raffinate end
+          ({written(shortest.tie.raffinate)}) to the extract end ({written(shortest.tie.extract)}):
+          its length is {fx(shortest.length, 3)} of a triangle edge and the distribution ratio of
+          {" "}{WITNESS_SOLUTE} on it is {fx(kd(shortest.tie), 3)}.  The plait point lies beyond
+          this tie line, where the length is zero.
+          {scan && scan.minorBetaMin !== null ? <> The smallest fraction of the minor liquid among
+          the two-liquid grid nodes is {fmt(scan.minorBetaMin, 2)}
+          {" "}({scan.minorBetaMinCount} node{scan.minorBetaMinCount === 1 ? "" : "s"}).</> : null}
         </Text>
-      </Box>
-    ) };
+      ) : pending("the scan")}
+    </Example>
+  );
+
+  // ---- Example 4: one equilibrium stage -------------------------------------------
+  const st1 = one?.stages[0] ?? null;
+  const oneK = one?.kpis;
+  const oneLever = st1 && fIn && sIn && mix
+    ? leverArms(project(mix, order), project(st1.raffinate, order), project(st1.extract, order)) : null;
+  const oneSplit = oneK?.["splitStages"];
+  const exampleStage = (
+    <Example n={4} title="One equilibrium stage with the same feed and solvent">
+      <OriginMark of={["engine", "assumption"]} run={stageRun} set={SET_FLOWS} />
+      <OriginMark of="page"
+        arithmetic="E/R = F_extract / F_raffinate; RM/ME = ratio of the two segments of the tie line R–E about M; distance of M from the line R–E (triangle edge = 1)"
+        note="the lever-rule check is the page's geometry on the stage the engine solved" />
+      {st1 && oneK ? (
+        oneSplit === 0 ? (
+          <Text size="sm" data-example-stage="">
+            The mixture of the feed and the solvent is stable as one liquid: the engine reports
+            no separation in the stage and the whole inlet leaves on the raffinate port.
+          </Text>
+        ) : (
+          <Text size="sm" data-example-stage="">
+            The engine solves the cascade case with one stage.  The extract
+            is {fx(perHour(oneK["F_extract"]), 1)} kmol/h ({written(st1.extract)}) and the raffinate
+            {" "}{fx(perHour(oneK["F_raffinate"]), 1)} kmol/h ({written(st1.raffinate)}); the distribution
+            ratio of {WITNESS_SOLUTE} on this tie line
+            is {fx(ratioOf(st1.extract[I_SOLUTE], st1.raffinate[I_SOLUTE]), 3)}.  The recovery
+            of {WITNESS_SOLUTE} to the extract
+            is {fx(100 * (oneK[`recovery_${WITNESS_SOLUTE}`] ?? NaN), 1)} %.
+            {oneLever ? <> The mixing point lies {fmt(oneLever.offLine)} triangle edges from the
+            line R–E and divides it in the ratio RM/ME = {fx(oneLever.ratio, 3)}, against
+            E/R = {fx(ratioOf(oneK["F_extract"], oneK["F_raffinate"]), 3)} from the two flows.</> : null}
+          </Text>
+        )
+      ) : pending("the single stage")}
+    </Example>
+  );
+
+  // ---- Example 5: the cascade, stage by stage -------------------------------------
+  const nShort = k?.["N_shortcut"];
+  const exampleCascade = (
+    <Example n={5} title="Stage compositions of the countercurrent cascade">
+      <OriginMark of={["engine", "assumption"]} run={cascadeRun}
+        set={["the number of stages", ...SET_FLOWS]} />
+      <OriginMark of="page" arithmetic="K_D,j = x_solute(E_j) / x_solute(R_j); kmol/h = 3600 × kmol/s"
+        note="one ratio per stage of two mole fractions of the engine's stage profile" />
+      {stages.length > 0 && k ? (
+        <>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-cascade="">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>stage j</Table.Th>
+                <Table.Th>x {WITNESS_SOLUTE} in R_j</Table.Th>
+                <Table.Th>x {WITNESS_SOLUTE} in E_j</Table.Th>
+                <Table.Th>K_D,j</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {stages.map((s) => (
+                <Table.Tr key={s.stage}>
+                  <Table.Td>{s.stage}</Table.Td>
+                  <Table.Td>{fx(s.raffinate[I_SOLUTE], 4)}</Table.Td>
+                  <Table.Td>{fx(s.extract[I_SOLUTE], 4)}</Table.Td>
+                  <Table.Td>{fx(ratioOf(s.extract[I_SOLUTE], s.raffinate[I_SOLUTE]), 3)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+          <Text size="sm">
+            With {stages.length} stage{stages.length === 1 ? "" : "s"} at
+            S/F = {fx(k["solventToFeed"], 3)} the final extract
+            is {fx(perHour(k["F_extract"]), 1)} kmol/h and the final raffinate
+            {" "}{fx(perHour(k["F_raffinate"]), 1)} kmol/h; the recovery of {WITNESS_SOLUTE} to the
+            extract is {fx(100 * (recovery ?? NaN), 1)} %
+            {typeof oneK?.[`recovery_${WITNESS_SOLUTE}`] === "number"
+              ? <>, against {fx(100 * oneK[`recovery_${WITNESS_SOLUTE}`]!, 1)} % in one stage with the
+                same solvent (Example 4)</> : null}.
+            The overall balance of the run closes to {fmt(k["massClosure"], 2)} of the throughput
+            after {fx(k["iterations"], 0)} sweeps.  The engine&apos;s
+            KPI distribution_{WITNESS_SOLUTE} is {fx(k[`distribution_${WITNESS_SOLUTE}`], 3)}: the
+            ratio of the {WITNESS_SOLUTE} fractions of E₁ and R_N, which leave opposite ends and are
+            not an equilibrium pair.
+            {typeof nShort === "number"
+              ? <> The engine&apos;s Kremser estimate on solute-free ratios
+                gives {fx(nShort, 2)} stages with an extraction factor
+                of {fx(k["E_shortcut"], 3)}.</>
+              : null}
+          </Text>
+        </>
+      ) : pending("the cascade")}
+    </Example>
+  );
+
+  // ---- Example 6: the difference point ---------------------------------------------
+  const netFlow = k && typeof k["F_feed"] === "number" && typeof k["F_extract"] === "number"
+    ? k["F_feed"] - k["F_extract"] : null;
+  const deltaTri = cons?.delta ? unproject(cons.delta, order) : null;
+  const exampleDelta = (
+    <Example n={6} title="Difference point of the cascade">
+      <OriginMark of={["engine", "assumption"]} run={cascadeRun}
+        set={["the number of stages", ...SET_FLOWS]} />
+      <OriginMark of="page"
+        arithmetic="Δ = F_feed − F_extract; the point Δ = crossing of the line F–E₁ with the line R_N–S, read back as coordinates; distance of E_{j+1} from the line through Δ and R_j"
+        note="a subtraction of two flows of the run and plane geometry on its four terminal streams" />
+      {cons && k ? (
+        <Text size="sm" data-example-delta="">
+          The net flow toward the raffinate end is Δ = F − E₁ = {fx(perHour(netFlow), 2)} kmol/h
+          {netFlow !== null && netFlow < 0
+            ? <>: negative, because the final extract is larger than the feed, so the net flow of
+              the cascade is toward the feed end</> : null}.
+          {deltaTri
+            ? <> The lines F–E₁ and R_N–S cross at the coordinates {written(deltaTri)}; a coordinate
+              outside the interval from 0 to 1 places the point outside the triangle.</>
+            : <> The lines F–E₁ and R_N–S are parallel: the difference point is at infinity and no
+              operating line is drawn.</>}
+          {worst !== null
+            ? <> Over the sections that did not locate Δ, the engine&apos;s E_j+1 lies at
+              most {fmt(worst)} triangle edges from the line through Δ and R_j.</>
+            : <> With one stage both sections locate Δ, and no section is left to test.</>}
+        </Text>
+      ) : pending("the cascade")}
+    </Example>
+  );
+
+  // ---- Example 7: the minimum solvent-to-feed ratio --------------------------------
+  const minS = cons && ties.length > 0 ? minimumSolvent(cons.F, cons.S, cons.RN, ties, order) : null;
+  const rN = stages.length > 0 ? stages[stages.length - 1]!.raffinate : null;
+  const side = (e: PinchEstimate | null): JSX.Element => (e
+    ? <>{e.ratio !== null ? fx(e.ratio, 3) : "outside the segment FS"} (tie line {e.tieId}, passing
+      {" "}{fmt(Math.abs(e.offset), 2)} triangle edges from F)</>
+    : <>no published tie line on that side of F</>);
+  const exampleMinimum = (
+    <Example n={7} title="Minimum solvent-to-feed ratio for the raffinate of the run">
+      <OriginMark of={["engine", "assumption"]} run={cascadeRun}
+        set={["the number of stages", ...SET_FLOWS, "the tie-line stride of the scan"]} />
+      <OriginMark of="page"
+        arithmetic="for a published tie line: E₁,min = its extract end; M_min = crossing of the line E₁,min–R_N with the line F–S; (S/F)_min = FM_min / M_min S. The two tie lines used are those whose extensions pass nearest to F, one on each side"
+        note="plane geometry on the published tie lines and on the F, S and R_N of the run; no tie line is interpolated" />
+      {minS && rN && k ? (
+        <Text size="sm" data-example-minimum="">
+          The raffinate of the run holds a mole fraction {fx(rN[I_SOLUTE], 4)} of {WITNESS_SOLUTE}.
+          With the pinch at the feed end, the two published tie lines nearest to the feed point
+          give (S/F)min = {side(minS.below)} and {side(minS.above)}; the tie line through F, and
+          with it the minimum ratio for this raffinate, lies between the two.  The run operates
+          at S/F = {fx(k["solventToFeed"], 3)}.
+        </Text>
+      ) : pending("the scan and the cascade")}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ---------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: HUNTER_NASH_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The diagram stands before its own text: its top is on the first screen.
+    { id: "diagram", title: HUNTER_NASH_STEPS[0]!.title, pieces: [bench(figure), { kind: "step", n: 1 }] },
+    section("lever-rule", 2, bench(exampleMixing)),
+    section("tie-lines", 3, bench(exampleDistribution)),
+    section("plait-point", 4, bench(examplePlait)),
+    section("single-stage", 5, bench(exampleStage)),
+    section("cascade", 6, bench(exampleCascade)),
+    section("difference-point", 7, bench(exampleDelta)),
+    section("stepping", 8),
+    section("minimum-solvent", 9, bench(exampleMinimum)),
+    section("assumptions", 10),
+  ];
 
   const doc: LessonDoc = {
-    title: "Extraction, where the operating line becomes a point",
-    lead,
-    question: "The fifth time you meet this construction — and the first time it leaves "
-      + "the x–y plane.",
+    form: "handbook",
+    title: "Liquid-liquid extraction on the triangular diagram",
+    question: HUNTER_NASH_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {typeof recovery === "number" && k
+            ? <>With {stages.length} equilibrium stage{stages.length === 1 ? "" : "s"} and a
+              solvent-to-feed ratio of {fx(k["solventToFeed"], 2)} mol/mol, the cascade of the
+              controls recovers {(100 * recovery).toFixed(1)} % of the {WITNESS_SOLUTE} fed to the
+              extract.</>
+            : <>The recovery of {WITNESS_SOLUTE} by the cascade of the controls appears here when
+              the engine has solved it.</>}
+        </Text>
+        <OriginMark of={["engine", "assumption"]} run={cascadeRun}
+          set={["the number of stages", ...SET_FLOWS]} />
+      </Group>
+    ),
     steps: HUNTER_NASH_STEPS, quiz: HUNTER_NASH_QUIZ, limits: HUNTER_NASH_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }, watchHeading],
-      // The figure comes second (DEV.md 4c C277): steps 2-4 explain what the student has watched.
-      try: [figureBench],
-      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }, { kind: "step", n: 5 }],
-      why: [],
-    },
+    blocks,
   };
   return <LessonDocument tool="hunter-nash" doc={doc} alerts={<>{alerts}</>} />;
 }
