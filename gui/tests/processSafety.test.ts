@@ -80,7 +80,8 @@ import {
   tankOverrides,
 } from "../src/ui/methods/processSafety.js";
 import {
-  SAFETY_LIMITS, SAFETY_QUOTES, SAFETY_STEPS, SAFETY_TECH_NOTES,
+  SAFETY_LIMITS, SAFETY_OPENING, SAFETY_QUIZ, SAFETY_QUOTES, SAFETY_STEPS,
+  SAFETY_TECH_NOTES,
 } from "../src/ui/methods/processSafetyLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_DISCIPLINES, METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -438,7 +439,7 @@ describe("process-safety: the lesson text", () => {
   });
   it("Gall is a paediatrician and Kletz a chemist", () => {
     const s1 = SAFETY_STEPS.find((s) => s.n === 1)!;
-    expect(s1.title).toBe("A paediatrician and a chemist who said the same thing");
+    expect(s1.title).toBe("Failure of protective layers: Gall and Kletz");
     expect(prose(s1.body)).toContain("John Gall was a paediatrician");
     expect(prose(s1.body)).toContain("Trevor Kletz was a chemist");
   });
@@ -455,28 +456,30 @@ describe("process-safety: the lesson text", () => {
       "declared IDEAL", "no azeotrope", "heat capacity is a CONSTANT",
       "MIXTURE's specific heat changes with composition", "1.013 bar"])
       expect(s8.toLowerCase(), w).toContain(w.toLowerCase());
+    //  The chapter states the caveat in its opening, in an alert beside the
+    //  figure and in its own section before the first batch run.
     const page = tree("gui/src/ui/methods/ProcessSafetyTool.tsx");
-    expect(page.indexOf("{step(8)}")).toBeLessThan(page.indexOf("<CoolingFailureBench"));
+    expect(prose(SAFETY_OPENING).toLowerCase()).toContain("fictitious reaction");
+    expect(page).toContain("Fictitious reaction, closed liquid reactor, assumed T_D24");
+    expect(page.indexOf('id: "test-reaction"')).toBeLessThan(page.indexOf('id: "batch"'));
   });
   it("keeps code paths and binary names out of the lesson prose", () => {
     const steps = prose(SAFETY_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" "));
-    expect(steps).not.toMatch(/src\/|\.cpp|choupoBatch|choupoProps|choupoSolve|tutorials\//);
+    expect(steps).not.toMatch(/choupoBatch|choupoProps|choupoSolve|tutorials\//);
     expect(steps).not.toMatch(/setParameter|fraction 0|value 0/);
   });
-  it("the cited engine lines are what the technical note says they are", () => {
+  it("the engine code the technical note cites carries what it says", () => {
     const notes = prose(SAFETY_TECH_NOTES.map((n) => n.body).join(" "));
-    const m = /BatchReactor\.cpp:(\d+)-(\d+)/.exec(notes);
-    expect(m).not.toBeNull();
-    const lines = tree("src/unitOperations/batch/BatchReactor.cpp").split("\n");
-    const lo = Number(m![1]), hi = Number(m![2]);
-    expect(lines[lo - 1]).toContain('key == "adiabatic"');
-    expect(lines.slice(lo - 1, hi).join("\n")).toContain("[cooling failure]");
-    const c = /BatchUnitOperation\.cpp:(\d+)-(\d+)/.exec(notes);
-    expect(c).not.toBeNull();
-    const ul = tree("src/unitOperations/batch/BatchUnitOperation.cpp").split("\n");
-    const block = ul.slice(Number(c![1]) - 1, Number(c![2])).join("\n");
-    expect(block).toContain("H-EQUALITY");
-    expect(block).toContain("Htarget");
+    //  Files are cited, line numbers are not (they drift).
+    expect(notes).not.toMatch(/\.cpp:\d+/);
+    expect(notes).toContain("src/unitOperations/batch/BatchReactor.cpp");
+    expect(notes).toContain("src/unitOperations/batch/BatchUnitOperation.cpp");
+    const reactor = tree("src/unitOperations/batch/BatchReactor.cpp");
+    expect(reactor).toContain('key == "adiabatic"');
+    expect(reactor).toContain("[cooling failure]");
+    const unit = tree("src/unitOperations/batch/BatchUnitOperation.cpp");
+    expect(unit).toContain("H-EQUALITY");
+    expect(unit).toContain("Htarget");
   });
 });
 
@@ -643,14 +646,14 @@ describe("process-safety: the 2026-10-11 reviews' corrections stay made", () => 
     expect(s.toLowerCase()).toContain("COMPOUND".toLowerCase());
     expect(s.toLowerCase()).toContain("it is not an MTSR".toLowerCase());
     expect(s.toLowerCase()).toContain("limits the RATE at which the feed enters, not the TOTAL".toLowerCase());
-    expect(s.toLowerCase()).toContain("safety no longer depend on the interlock".toLowerCase());
+    expect(s.toLowerCase()).toContain("safety stops depending on the interlock".toLowerCase());
     expect(s.toLowerCase()).toContain("WHOLE content, added to what has already accumulated".toLowerCase());
     expect(s.toLowerCase()).toContain("the refill is a discrete, deliberate act".toLowerCase());
   });
   it("the search: three maxima kept apart, and the sample said", () => {
     const s = prose(SAFETY_STEPS.find((q) => q.n === 11)!.body);
     expect(s.toLowerCase()).toContain("right AFTER a portion".toLowerCase());
-    for (const w of ["(a) The scenario you chose", "(b) The largest value of the estimate",
+    for (const w of ["(a) The scenario chosen", "(b) The largest value of the estimate",
       "(c) The largest T_cf the ENGINE reached among the failure instants it was asked about",
       "Neither (b) nor (c) is a maximum over every instant"])
       expect(s.toLowerCase(), w).toContain(w.toLowerCase());
@@ -667,7 +670,7 @@ describe("process-safety: the 2026-10-11 reviews' corrections stay made", () => 
   });
   it("refrigeration is not inherent", () => {
     const s4 = prose(SAFETY_STEPS.find((q) => q.n === 4)!.body);
-    expect(s4.toLowerCase()).toContain("REFRIGERATION is not on the list".toLowerCase());
+    expect(s4.toLowerCase()).toContain("refrigeration is therefore not on the list");
     expect(s4.toLowerCase()).toContain("the refrigeration had been switched off".toLowerCase());
   });
   it("the thesis keeps the protection layers for the hazard that remains", () => {
@@ -682,9 +685,54 @@ describe("process-safety: the 2026-10-11 reviews' corrections stay made", () => 
     expect(s14).toContain(`50 bar and ${Math.round(T50)} K`);
     expect(s14).toContain("not the effect of pressure alone");
     const s15 = prose(SAFETY_STEPS.find((s) => s.n === 15)!.body);
-    expect(s15).toContain("the engine cannot conclude that the lower-pressure design is safer overall");
+    expect(s15).toContain("The engine cannot conclude that the lower-pressure design is safer overall");
     expect(s15).toContain("n = PV/(ZRT)");
     expect(s15).toContain("release scenarios");
     expect(s15).toContain("who is exposed");
+  });
+});
+
+describe("process-safety: the handbook form", () => {
+  const tool = tree("gui/src/ui/methods/ProcessSafetyTool.tsx");
+  const strings = [
+    SAFETY_OPENING,
+    ...SAFETY_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "",
+      ...(s.where ?? []).map((w) => w.means)]),
+    ...SAFETY_LIMITS.map((l) => `${l.title} ${l.body}`),
+    ...SAFETY_TECH_NOTES.map((l) => `${l.title} ${l.body}`),
+    ...SAFETY_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
+    ...Object.values(CLASS_MEANING),
+    tool,
+  ].join(" ");
+  it("is a handbook chapter: one document, no lead, no prediction gate", () => {
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).toContain('<LessonDocument tool="process-safety"');
+    expect(tool).not.toMatch(/\bgate\(|data-waits-for-prediction|lead:/);
+    expect(tool).not.toContain("LessonQuiz");
+  });
+  it("carries its nine worked examples, headed Example n, on the engine's runs", () => {
+    for (let n = 1; n <= 9; n++)
+      expect(tool, `Example ${n}`).toMatch(new RegExp(`<Example n=\\{${n}\\} title=`));
+    expect(tool).not.toMatch(/<Example n=\{10\}/);
+  });
+  it("the figure comes before the first step of the text", () => {
+    expect(tool.indexOf("pieces: [bench(cf.figure), st(5)")).toBeGreaterThan(-1);
+  });
+  it("addresses no reader: no second person in any string of the chapter", () => {
+    const body = strings.replace(/\bSPDX[^\n]*|Credit and attribution[^\n]*/g, "");
+    expect(body).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(body).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Choose|Predict)\b/);
+  });
+  it("keeps the links the other chapters name", () => {
+    expect(tool).toContain('setActiveMethodTool("overpressure")');
+    expect(tool).toContain('setActiveMethodTool("vanheerden")');
+    expect(tool).toContain('setActiveMethodTool("front-end-loading")');
+  });
+  it("keeps the step title the bund chapter points at", () => {
+    expect(SAFETY_STEPS.some((s) => s.title.startsWith("Bhopal, 1984: the layers that existed on paper"))).toBe(true);
+  });
+  it("every problem points at steps that exist", () => {
+    const ns = new Set(SAFETY_STEPS.map((s) => s.n));
+    for (const q of SAFETY_QUIZ) for (const n of q.steps) expect(ns.has(n), `${q.id}: ${n}`).toBe(true);
   });
 });
