@@ -7173,11 +7173,11 @@ NOTE (golden re-recorded): the operation pressure formerly read a BARE `P 1.0132
 \begin{tutnarrative}
 the pH of a stream as a RESPONSE: a titration of acetic acid with ammonia, read off a sweep.
 
-What it IS. A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h water, pH 2.37 on its own) with pure NH3 at 298.15 K. The NH3 dose (the base stream's F) is swept; the response is `adjusted.pH`, the pH the reactive package SOLVED for the mixed liquid (the speciation block every all-liquid stream of a reactive package carries after the solve). Nothing is speciated twice: the sweep reads the value the run already computed.
+What it IS. A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h water, pH about 2.4 on its own) with pure NH3 at 298.15 K. The NH3 dose (the base stream's F) is swept; the response is `adjusted.pH`, the pH the reactive package SOLVED for the mixed liquid (the speciation block every all-liquid stream of a reactive package carries after the solve). Nothing is speciated twice: the sweep reads the value the run already computed.
 
-What to see. A sigmoid: pH 4.15 at 0.5 kmol/h, the buffer plateau near pKa(HAc) = 4.76 while acid and acetate coexist, a jump of about 2.75 pH units between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the ammonia/ammonium buffer (pKa 9.25) above it. The unit has no pH target: the dose is the INPUT here and the pH the answer.
+What to see. A sigmoid (values in sweep\_pH\_vs\_dose.csv): pH about 4.1 at 0.5 kmol/h, the buffer plateau near pKa(HAc) = 4.76 while acid and acetate coexist, a jump from about 5.6 to 8.4 between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the ammonia/ammonium buffer (pKa near 9.2) above it. The unit has no pH target: the dose is the INPUT here and the pH the answer.
 
-Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). The sweep starts at 0.5 kmol/h; at dose 0 the adjusted stream is the acid feed alone (pH 2.369).
+Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). The sweep starts at 0.5 kmol/h; at dose 0 the adjusted stream is the acid feed alone (pH about 2.4).
 
 Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies ions; see its constant/thermoPhysPropDict). Source of the numbers printed above: this case's own run (docs/design/c629-feed-ph-by-dose.md).
 
@@ -7466,7 +7466,7 @@ Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 
 \begin{tutnarrative}
 the solved pass under the residue-curve map of system/postDict (read that file first: it holds the case's question).
 
-A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is a three-phase point of the same package: 45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar gives a water-rich liquid (0.925 / 0.073 / 0.003), a benzene-rich liquid (0.020 / 0.050 / 0.930) and a vapour (0.247 / 0.141 / 0.612), vapour fraction 0.459. Its vapour is NOT on its own tie line, so this point is not the azeotrope: the azeotrope is the map's unstable node.
+A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is a three-phase point of the same package: 45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar gives a water-rich liquid (about 0.93 water), a benzene-rich liquid (about 0.93 benzene) and a vapour (about 0.25 / 0.14 / 0.61), vapour fraction 0.459. Its vapour is NOT on its own tie line, so this point is not the azeotrope: the azeotrope is the map's unstable node.
 
 \end{tutnarrative}
 \tutreadme{The residue-curve map of water + ethanol + benzene at 1.01325 bar, a mixture that boils as two liquids over part of the triangle. It is a system/postDict ternary request with no column; the flowsheet (one three-phase flash) only supplies the solved pass a view needs.}
