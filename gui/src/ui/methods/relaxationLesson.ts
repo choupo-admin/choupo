@@ -13,516 +13,438 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The relaxation lesson, as DATA, so the arithmetic it claims can be
-  recomputed against the tool's own `relaxationMath` in
-  tests/relaxationLesson.test.ts -- a page must not teach against its own code.
+  The relaxation chapter, as DATA (C535, handbook form), so that the
+  arithmetic it states can be recomputed against `relaxationMath` in
+  tests/relaxation.test.ts.
 
-  WHERE THIS PAGE SITS.  It is the FIRST rung of the numerics path "Recycle
-  numerics": why a recycle must be iterated, and the three ways to do it
-  (relax it by a fixed factor, let Wegstein choose the factor, use Newton's
-  whole slope).  The Wegstein page is the second rung and this page ends by
-  handing the student to it.  It exists because a student who knows OpenFOAM's
-  `relaxationFactors` found nothing of the kind in Choupo (DEV.md 4c C246),
-  and because the Wegstein page opens with an accelerator before saying what
-  it accelerates.
+  THE CHAPTER.  Nine sections, each titled by its quantity or method: the
+  loop gain of direct substitution, relaxation, the range of convergent
+  factors, the optimal factor, Wegstein's method as relaxation, Newton's
+  method with a line search, segregated solvers, inexact inner solves, and
+  the engine's keys with a measured recycle.  The recycle is the fixed point
+  problem x = G(x); the central relation is the effective slope
+  1 - w + w a, derived in the second section.
 
-  THE SPINE.  A recycle is a fixed-point problem x = G(x).  Direct
-  substitution converges when the loop gain |a| < 1 and crawls or diverges
-  otherwise.  Relaxation x+ = (1 - w) x + w G(x) changes the slope to
-  1 - w + w a: a w < 1 tames an a < -1 (the oscillating loop) and no
-  w <= 1 rescues an a >= 1 (the runaway loop).  The optimal factor for a
-  linear loop is w = 1/(1 - a).  Wegstein is the same formula with w = 1 - q
-  chosen per variable from the last two iterates.  Newton uses the whole slope,
-  and its line search -- not a fixed factor -- is its adaptive damping.  The
-  segregated CFD solvers need a fixed factor; a unit's Newton does not.
-
-  THE HONESTY SPINE.  Steps 1-7 describe a ONE-variable linear toy this page
-  declares in full; it is not a Choupo model.  Step 9 and the fourth figure
-  are the real engine on a real recycle (process03_recycle) under
-  `recycleSolver directSubstitution; recycleRelaxation w;`, and the page says
-  at the top of each half which one it is in.  Every claim about the engine
-  carries the file and line that makes it true.
+  The first eight sections work on a ONE-variable linear loop declared in
+  relaxationMath; it is not a Choupo model.  The last section and its
+  examples are the engine solving process03_recycle under
+  `recycleSolver directSubstitution; recycleRelaxation w;`.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The chapter's opening paragraph: its summary. */
+export const RELAXATION_OPENING = "A recycle is a fixed-point problem x = G(x): the plant G maps a guessed "
+  + "tear stream to the stream it returns, and the answer is the guess that returns itself.  Direct "
+  + "substitution multiplies the error by the loop gain a at every pass and converges only for |a| < 1.  "
+  + "Relaxation takes a fraction w of each step, which replaces a by the effective slope 1 - w + w a: a "
+  + "factor below 1 brings a gain below -1 inside the convergent range, and no positive factor helps a "
+  + "gain of 1 or more.  The optimal factor of a linear loop is 1/(1 - a); Wegstein's method estimates "
+  + "it from the last two passes, and Newton's method uses the whole slope with a line search.  The "
+  + "figures work on a one-variable linear loop; the last section is the engine solving a recycle of "
+  + "the tutorial set at three factors.";
+
 export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A recycle is a fixed-point problem, and a fixed point is iterated",
-    body: "A recycle has no first unit, so a sequential simulator cuts one "
-      + "stream, guesses it, runs the plant once and looks at what comes "
-      + "back. The plant is a function: you hand it the guess and it hands "
-      + "you a stream. The answer is the stream that comes back unchanged. "
-      + "Handing the returned stream straight back in as the next guess is "
-      + "direct substitution, the simplest iteration there is. Whether it "
-      + "works depends on one number: how much of a mistake in the guess "
-      + "survives a trip round the loop. If less than all of it does, the "
-      + "mistake shrinks every pass; if more, it grows.",
+    title: "Direct substitution and the loop gain",
+    body: "A recycle has no first unit, so a sequential simulator cuts one stream (the tear), assigns a "
+      + "guess x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
+      + "The converged state x* satisfies x* = G(x*).  Direct substitution takes G(x) as the next guess.  "
+      + "Close to x*, G is replaced by its tangent, G(x* + u) = x* + a u, where the slope a = G'(x*) is "
+      + "the loop gain; the error u = x - x* is then multiplied by a at every pass.  The iteration "
+      + "converges if and only if |a| < 1.  A positive gain approaches x* from one side, a negative gain "
+      + "alternates in sign.  The condition is the contraction condition of successive substitution "
+      + "(Burden and Faires, Numerical Analysis, section 2.2 on fixed-point iteration), applied to a torn "
+      + "recycle (Westerberg, Hutchison, Motard and Winter 1979, Process Flowsheeting).  The loop is "
+      + "drawn on the cobweb figure above: the staircase between the curve y = G(x) and the diagonal "
+      + "y = x.",
     derivation: [
-      { step: "Call the guess x and one trip through the plant G. The answer "
-          + "x* is the guess that returns itself.",
+      { step: "The converged state is the guess that the plant returns unchanged.",
         eq: String.raw`x^{*} = G\!\left(x^{*}\right)`},
-      { step: "Write the guess as the answer plus a mistake u, and keep only "
-          + "the first-order term of G (exact when the loop is linear). The "
-          + "slope of G is the loop gain a.",
+      { step: "Write the guess as x* + u and keep the first-order term of G (exact for a linear loop).",
         eq: String.raw`G(x^{*} + u) \approx x^{*} + a\,u`},
-      { step: "Direct substitution hands G(x) back as the next guess, so the "
-          + "mistake after one pass is the gain times the mistake before. "
-          + "Each pass multiplies the mistake by a.",
+      { step: "Direct substitution hands G back as the next guess, so the error after one pass is the "
+          + "gain times the error before it.",
         eq: String.raw`u_{k+1} = a\,u_{k} \quad\Rightarrow\quad u_{k} = a^{k}\,u_{0}`},
     ],
     formula: String.raw`u_{k+1} = a\,u_{k} \qquad \text{converges} \iff |a| < 1`,
     where: [
-      { sym: "x", means: "the guess for the cut stream (here a single number)" },
-      { sym: "G", means: "one trip through the plant: the function that turns "
-        + "the guess into the stream that comes back" },
-      { sym: "x^{*}", means: "the answer: the guess that comes back unchanged" },
-      { sym: "u", means: "the mistake, x minus x*; the iteration is finished "
-        + "when it is zero" },
-      { sym: "u_{k} \\,/\\, u_{k+1}", means: "the mistake after pass k, and after the "
-        + "next pass" },
-      { sym: "a", means: "the loop gain, the slope of G at the answer: the "
-        + "fraction of a mistake that survives one trip round the loop" },
-      { sym: "k", means: "the pass number: the count of full trips round the "
-        + "recycle so far" },
+      { sym: "x", means: "the guess for the tear stream (one number in the figures)" },
+      { sym: "G", means: "one pass through the plant: the map from the guess to the returned stream" },
+      { sym: "x^{*}", means: "the converged state: the guess that G returns unchanged" },
+      { sym: "u", means: "the error x - x*" },
+      { sym: "u_{k}", means: "the error after pass k" },
+      { sym: "a", means: "the loop gain, the slope G'(x*): the fraction of an error that survives one trip round the loop", unit: "-" },
+      { sym: "k", means: "the pass number" },
     ],
-    note: "A positive gain makes the mistake approach zero from one side; a "
-      + "negative gain makes it overshoot and alternate in sign. The first "
-      + "figure draws both as a staircase between the curve y = G(x) and the "
-      + "diagonal y = x.",
+    note: "In the engine: the tear vector, the packing of G(x) and the convergence test "
+      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3866 "
+      + "(the change of the whole vector, flows and temperature together; see Limits).",
   },
   {
     n: 2,
-    title: "Relaxation: take only part of the step",
-    body: "If the loop overshoots, do not go all the way to what the plant "
-      + "returned. Go a fraction w of the way from the old guess toward the "
-      + "returned one. That is under-relaxation, and w is the relaxation "
-      + "factor: w = 1 is direct substitution, w = 0.5 is the average of old "
-      + "guess and new, w close to 0 hardly moves. It is the same iteration "
-      + "as before on a different map, H(x) = (1 - w) x + w G(x), and that "
-      + "map has its own slope. Everything about relaxation follows from "
-      + "that slope.",
+    title: "Relaxation",
+    body: "Relaxation moves a fraction w of the way from the old guess to the returned stream: "
+      + "x+ = (1 - w) x + w G(x).  The factor w = 1 is direct substitution; w < 1 is under-relaxation, "
+      + "w > 1 over-relaxation.  The relaxed iteration is direct substitution on a different map, "
+      + "H(x) = (1 - w) x + w G(x), and its slope, the effective slope, replaces the loop gain in the "
+      + "convergence condition.  The same device is the under-relaxation of segregated equation solvers "
+      + "(Patankar 1980, Numerical Heat Transfer and Fluid Flow, chapter 6) and of the recycle "
+      + "iterations of Westerberg et al. (1979).",
     derivation: [
-      { step: "Move a fraction w of the way from the old guess to the "
-          + "returned stream.",
+      { step: "Move a fraction w of the way from the old guess to the returned stream.",
         eq: String.raw`x_{k+1} = (1 - w)\,x_{k} + w\,G(x_{k})`},
-      { step: "In terms of the mistake u this is the same mix of the old "
-          + "mistake and its image a u.",
+      { step: "In terms of the error, G contributes a u.",
         eq: String.raw`u_{k+1} = (1 - w)\,u_{k} + w\,a\,u_{k}`},
-      { step: "Collect the terms: the relaxed iteration multiplies the "
-          + "mistake by an effective slope, which is the loop gain "
-          + "pulled toward 1.",
+      { step: "Collecting terms, each pass multiplies the error by the effective slope, the loop gain "
+          + "drawn toward 1 by the weight 1 - w.",
         eq: String.raw`u_{k+1} = a_{\mathrm{eff}}\,u_{k}, \qquad a_{\mathrm{eff}} = 1 - w + w\,a`},
     ],
     formula: String.raw`a_{\mathrm{eff}} = 1 - w + w\,a \qquad \text{converges} \iff \left|a_{\mathrm{eff}}\right| < 1`,
     where: [
-      { sym: "x_{k} \\,/\\, x_{k+1}", means: "the guess on pass k, and the guess "
-        + "handed in on the next pass" },
-      { sym: "w", means: "the relaxation factor: the fraction of the way to "
-        + "the returned stream that is actually taken (dimensionless)" },
-      { sym: "a_{\\mathrm{eff}}", means: "the effective slope of the relaxed "
-        + "iteration: the factor by which each pass multiplies the mistake" },
+      { sym: "x_{k}", means: "the guess on pass k" },
+      { sym: "w", means: "the relaxation factor: the fraction of the step to G(x) that is taken", unit: "-" },
+      { sym: "a_{\\mathrm{eff}}", means: "the effective slope: the factor by which one relaxed pass multiplies the error", unit: "-" },
     ],
-    note: "Move the slider w in the first figure and watch the second line "
-      + "(the effective slope) swing away from the first (the gain): the "
-      + "staircase follows the second.",
+    note: "The number of passes that reduces the error by a factor 1e-6 is ln(1e-6) / ln|a_eff|, "
+      + "rounded up; it is drawn in the error plot as the slope of a straight line on the log axis.",
   },
   {
     n: 3,
-    title: "What a factor can do, and what no factor can",
-    body: "Put the convergence condition |1 - w + w a| < 1 to work. For a "
-      + "loop that overshoots wildly (a below -1) direct substitution "
-      + "diverges, but a small enough w pulls the effective slope back "
-      + "inside (-1, 1): relaxation rescues it. For a loop whose gain is "
-      + "above 1 the mistake grows every pass without changing sign, and "
-      + "no w between 0 and 1 helps: the effective slope 1 + w (a - 1) is "
-      + "never below 1. A runaway loop is not a numerical problem a damping "
-      + "factor can fix; it says the plant, as specified, has no stable "
-      + "fixed point to walk to by substitution, and a different method (or "
-      + "a different specification) is needed.",
+    title: "Range of convergent relaxation factors",
+    body: "The condition |1 - w + w a| < 1 limits w.  For a gain below 1 the effective slope is "
+      + "1 - w (1 - a), which stays above -1 exactly when w < 2/(1 - a): a loop that overshoots "
+      + "(a < -1) diverges under direct substitution and converges under a factor below that bound.  "
+      + "For a gain of 1 or more, w (1 - a) is zero or negative for every positive w, so the effective "
+      + "slope is at least 1 and the error does not shrink: a runaway loop lacks a stable fixed point "
+      + "reachable by substitution, and a different method or specification is required.  A negative w, "
+      + "a reversed step, does contract such a loop: w = 1/(1 - a) gives a_eff = 0, which is the value "
+      + "Wegstein's q = 1 - w > 1 would take and which the engine's clamp on q excludes (Wegstein "
+      + "section).  At a = 1 no factor contracts.",
     derivation: [
-      { step: "For a gain below 1, rewrite the effective slope so the "
-          + "factor appears alone. It stays above -1 exactly when w is "
-          + "smaller than 2 over 1 - a.",
+      { step: "For a < 1 write the slope with the factor alone; the lower bound -1 gives the upper bound "
+          + "on w.",
         eq: String.raw`a_{\mathrm{eff}} = 1 - w\,(1 - a) \;>\; -1 \iff w < \frac{2}{1 - a}`},
-      { step: "For a gain of 1 or more and any positive w the product "
-          + "w (1 - a) is zero or negative, so the effective slope is at "
-          + "least 1: there is no positive w that contracts.",
+      { step: "For a gain of 1 or more and any positive w the product w (1 - a) is zero or negative.",
         eq: String.raw`a \ge 1,\ w > 0 \;\Rightarrow\; a_{\mathrm{eff}} = 1 + w\,(a - 1) \;\ge\; 1`},
-      { step: "A negative factor is a different matter: for a > 1 it reverses "
-          + "the step, and w = 1/(1 - a) < 0 makes the effective slope zero "
-          + "(a = 2, w = -1: a_eff = 0). That reversed step is what "
-          + "Wegstein's q = 1 - w > 1 does, and what the recycle clamp "
-          + "refuses (next page, step 6). Only a = 1 has no factor at all.",
+      { step: "A negative factor reverses the step; for a > 1 it zeroes the slope.",
         eq: String.raw`a > 1:\ \ w = \frac{1}{1 - a} < 0 \;\Rightarrow\; a_{\mathrm{eff}} = 0`},
     ],
     formula: String.raw`a < 1:\ \ 0 < w < \frac{2}{1 - a} \qquad\qquad a \ge 1:\ \ \text{no } w > 0 \text{ converges}`,
     where: [],
-    note: "The third figure draws exactly this: the (a, w) plane, the band "
-      + "where the iteration contracts, and the region a > 1 shaded because "
-      + "no positive w converges there (the figure draws only w > 0).",
+    note: "The map in the (a, w) plane draws this band, the region a >= 1 shaded, and the optimal "
+      + "factor of the next section as a curve.",
   },
   {
     n: 4,
-    title: "The best factor, for a linear loop",
-    body: "The smaller the effective slope in magnitude, the faster the "
-      + "mistake dies. The best possible slope is zero, which kills the "
-      + "mistake in a single pass. Set the effective slope to zero and solve "
-      + "for w. For a gain between 0 and 1 the answer is a factor above 1 -- "
-      + "an over-relaxation, stepping further than the plant asked -- which "
-      + "is the opposite of damping. That is what Wegstein finds by itself, "
-      + "and why the engine's fixed factor stops at 1.",
+    title: "Optimal relaxation factor",
+    body: "The smaller |a_eff|, the faster the error decays; a_eff = 0 removes it in one pass.  Setting "
+      + "a_eff = 0 gives w_opt = 1/(1 - a).  For a gain in (0, 1) this is above 1, an over-relaxation: "
+      + "a step longer than the plant's own.  It is at most 1 only for a <= 0.  A real loop's gain is "
+      + "unknown before the iteration has run, so w_opt can only be estimated, which is what Wegstein's "
+      + "method does.",
     derivation: [
-      { step: "Ask for an effective slope of zero.",
-        eq: String.raw`1 - w + w\,a = 0`},
-      { step: "Solve for the factor. It is at most 1 only when the gain is "
-          + "zero or negative.",
-        eq: String.raw`w_{\mathrm{opt}} = \frac{1}{1 - a}`},
+      { step: "Require a zero effective slope.", eq: String.raw`1 - w + w\,a = 0`},
+      { step: "Solve for the factor.", eq: String.raw`w_{\mathrm{opt}} = \frac{1}{1 - a}`},
     ],
     formula: String.raw`w_{\mathrm{opt}} = \frac{1}{1 - a} \qquad\qquad w_{\mathrm{opt}} \le 1 \iff a \le 0 \ (\text{for } a < 1)`,
     where: [
-      { sym: "w_{\\mathrm{opt}}", means: "the optimal relaxation factor for a "
-        + "linear loop: the one that makes the effective slope zero, so the "
-        + "answer is reached in one pass" },
+      { sym: "w_{\\mathrm{opt}}", means: "the optimal relaxation factor of a linear loop: the one that gives a_eff = 0", unit: "-" },
     ],
-    note: "On a real plant the loop is not linear and its gain is unknown "
-      + "until the iteration has run, so the optimal factor can only be "
-      + "estimated -- which is the next step.",
+    note: "A recycle with several tear variables has several eigenvalues of the iteration matrix in place of "
+      + "one a; the slowest governs the asymptotic rate, and the engine example below shows two.",
   },
   {
     n: 5,
-    title: "Wegstein is relaxation with a factor it works out for itself",
-    body: "Wegstein's update is q x + (1 - q) G(x). Compare it with step 2: "
-      + "it is the same formula with q = 1 - w. Wegstein measures the loop "
-      + "gain from the last two guesses (a secant slope) and picks q so "
-      + "that the effective slope is zero, per variable. On the linear toy "
-      + "the measured slope is a exactly, so the unclamped q is a/(a - 1) "
-      + "and the factor it implies is 1/(1 - a): the optimal w of step 4, "
-      + "found without being told a. The engine then clamps q to a range "
-      + "(by default -1 to 0, i.e. w between 1 and 2), so Wegstein "
-      + "never under-relaxes unless the case widens the clamp. Wegstein, "
-      + "J. H. (1958), Comm. ACM 1(6), 9-13, is where it comes from, and "
-      + "it is a classic recycle accelerator of sequential-modular "
-      + "simulators (Choupo's own default is Newton).",
+    title: "Wegstein's method as relaxation",
+    body: "Wegstein's update is x+ = q x + (1 - q) G(x) (Wegstein 1958, Comm. ACM 1(6), 9-13), the "
+      + "relaxed update with w = 1 - q.  The method measures the loop gain per variable from the last two "
+      + "passes, the secant slope s, and chooses q so that the estimated effective slope is zero: "
+      + "q = s/(s - 1), that is w = 1/(1 - s).  On the linear loop s = a exactly and the unclamped method "
+      + "reproduces w_opt of the previous section after one pass of history.  The engine clamps q to "
+      + "[recycleWegsteinQmin, recycleWegsteinQmax], by default -1 to 0, i.e. w between 1 and 2, so that "
+      + "the engine's Wegstein reduces to direct substitution on a loop that needs under-relaxation "
+      + "unless the case widens the clamp.  Its first pass is direct substitution.",
     derivation: [
-      { step: "Wegstein's update, in the engine's own symbols "
-          + "(src/solver/Wegstein.cpp:51-96).",
+      { step: "Wegstein's update in the engine's symbols (src/solver/Wegstein.cpp:51-96).",
         eq: String.raw`x_{k+1} = q\,x_{k} + (1 - q)\,G(x_{k})`},
-      { step: "Match it to step 2: the weight on G is w, so the weight on "
-          + "the old guess, q, is 1 - w.",
+      { step: "Match the weight on G with w in Relaxation: the weight on the old guess is 1 - w.",
         eq: String.raw`w = 1 - q`},
-      { step: "The secant slope s from the last two guesses is the gain a "
-          + "on a linear loop, and the choice that zeroes the effective "
-          + "slope gives q = s/(s - 1).",
+      { step: "The secant slope from the last two guesses equals a on a linear loop; the choice that "
+          + "zeroes the estimated effective slope gives q = s/(s - 1).",
         eq: String.raw`q = \frac{s}{s - 1} \;\Rightarrow\; w = \frac{1}{1 - s}`},
     ],
     formula: String.raw`w = 1 - q \qquad q = \frac{s}{s - 1} \qquad w = \frac{1}{1 - s}`,
     where: [
-      { sym: "q", means: "Wegstein's coefficient: the weight kept on the old "
-        + "guess; q = 0 is direct substitution, q = -1 a step twice as long "
-        + "(clamped to the recycle's [qmin, qmax])" },
-      { sym: "s", means: "the secant slope: the change in what the plant "
-        + "returned divided by the change in what was guessed, over the "
-        + "last two passes; it estimates the loop gain a" },
+      { sym: "q", means: "Wegstein's coefficient: the weight kept on the old guess; q = 0 is direct substitution, q = -1 a step twice as long", unit: "-" },
+      { sym: "s", means: "the secant slope: the change of G(x) over the change of x between the last two passes, an estimate of a", unit: "-" },
     ],
-    note: "The Wegstein page, next on this path, shows the same coefficient "
-      + "per variable on a recycle that holds a flow and a temperature at "
-      + "once.",
+    note: "The Wegstein chapter treats the coefficient per variable on a tear holding a flow and a "
+      + "temperature.",
     leadsTo: {
       tool: "wegstein",
       toolLabel: "Wegstein acceleration (closing a recycle)",
       stepTitle: "Wegstein: two points make a line",
-      body: "Wegstein's q as a place on a drawing: the secant through the "
-        + "last two guesses meets the diagonal at the next iterate.",
+      body: "The coefficient q as a construction: the secant through the last two guesses meets the "
+        + "diagonal at the next iterate.",
     },
   },
   {
     n: 6,
-    title: "Newton, and why a fixed factor is the wrong default for it",
-    body: "Newton's method uses the whole slope: for the residual "
-      + "r(x) = G(x) - x it steps by minus r over its slope. On the linear "
-      + "toy that lands on the answer in one pass for any gain except 1. "
-      + "In a real problem the slope is only a local model, and the full "
-      + "step can overshoot. The cure is not a fixed factor: that would "
-      + "slow every step, including the many that are fine. A line search "
-      + "tries the full step and shortens it only if the residual does not "
-      + "fall enough (Armijo's rule), so the damping adapts to each "
-      + "iterate. Choupo's Newton uses it "
-      + "(src/solver/NewtonND.cpp:619, enabled for the tear loop at "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:4156). What a user "
-      + "may legitimately tune is a step cap: no unknown moves more than a "
-      + "stated amount in one step, which limits damage without slowing "
-      + "the good steps -- `recycleMaxStep` for the tear "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:4158-4176).",
+    title: "Newton's method and the line search",
+    body: "Newton's method uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
+      + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
+      + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
+      + "step, including those that need no shortening; the line search tries the full step and shortens "
+      + "it only when the residual does not fall enough (the sufficient-decrease condition of Armijo, "
+      + "Nocedal and Wright, Numerical Optimization, section 3.1).  The engine's tear Newton takes this "
+      + "contract (src/solver/NewtonND.cpp:619, enabled at "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:4156).  The adjustable quantity is a cap on the "
+      + "step: no tear unknown moves more than a stated multiple of its scale in one step, "
+      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4158-4176).",
     derivation: [
-      { step: "Newton's step for the tear residual r(x) = G(x) - x, whose "
-          + "slope is a - 1 on the toy.",
+      { step: "Newton's step for the residual r(x) = G(x) - x, whose slope is a - 1.",
         eq: String.raw`u_{k+1} = u_{k} - \frac{r(u_{k})}{a - 1} = 0`},
-      { step: "A line search shortens the step by a factor alpha between 0 "
-          + "and 1, chosen each iteration; a fixed factor w would instead "
-          + "apply the same alpha always.",
+      { step: "The line search scales the step by a factor chosen at each iterate; a fixed w would apply "
+          + "the same factor at every iterate.",
         eq: String.raw`x_{k+1} = x_{k} + \alpha_{k}\,\Delta x_{k}, \qquad 0 < \alpha_{k} \le 1`},
     ],
     formula: String.raw`x_{k+1} = x_{k} + \alpha_{k}\,\Delta x_{k}`,
     where: [
-      { sym: "r", means: "the tear residual G(x) - x: how far what comes back "
-        + "is from what was guessed" },
-      { sym: "\\alpha_{k}", means: "the line-search factor of pass k: "
-        + "1 when the full Newton step is accepted, smaller when it had to "
-        + "be shortened; chosen by the search, not by the user" },
-      { sym: "\\Delta x_{k}", means: "the full Newton step at pass k, before "
-        + "any shortening" },
+      { sym: "r", means: "the tear residual G(x) - x" },
+      { sym: "\\alpha_{k}", means: "the line-search factor of pass k: 1 when the full step is accepted, smaller when it is shortened", unit: "-" },
+      { sym: "\\Delta x_{k}", means: "the full Newton step at pass k" },
     ],
-    note: "The engine run in step 9 can show the cap: `recycleMaxStep` is "
-      + "declared in system/solverDict and announced in the run log.",
+    note: "A declared `recycleMaxStep` is announced in the run log.",
   },
   {
     n: 7,
-    title: "Why CFD codes need a fixed factor and a flowsheet's unit does not",
-    body: "If you have used OpenFOAM or another CFD code, you set "
-      + "`relaxationFactors` for pressure and velocity. Those solvers are "
-      + "segregated: they solve one equation at a time, holding the others "
-      + "frozen, and sweep until the frozen values stop changing (the SIMPLE "
-      + "algorithm and its relatives). That outer sweep is a fixed-point iteration, "
-      + "exactly like a recycle, and its gain is often above the safe "
-      + "range -- so a fixed under-relaxation factor, typically 0.3 for "
-      + "pressure and 0.7 for velocity, is the standard cure. A "
-      + "sequential-modular flowsheet's tear loop is the same kind of "
-      + "problem, and that is why Choupo now offers `recycleRelaxation` "
-      + "there. A unit's own equations are, in the main, solved coupled by "
-      + "Newton with a line search (a few units use another solver, such "
-      + "as Rachford-Rice or the Wang-Henke bubble-point column), so a fixed "
-      + "factor on them would only slow it.",
-    note: "So the three rungs on the tear loop read: relaxation (a factor "
-      + "you set), Wegstein (a factor it works out), Newton (the whole "
-      + "slope, with a line search).",
+    title: "Segregated solvers and the fixed factor",
+    body: "Segregated CFD solvers (the SIMPLE family) solve one field equation at a time with the "
+      + "others held fixed and sweep until the held values stop changing.  The sweep is a fixed-point "
+      + "iteration like a recycle, its gain often lies outside the convergent range, and a fixed "
+      + "under-relaxation factor is the standard remedy: values of 0.3 for pressure and 0.7 for velocity "
+      + "appear in the steady incompressible example of the OpenFOAM user guide, section 4.6.6.  A "
+      + "sequential-modular tear loop is the same kind of problem, which is why the engine offers "
+      + "`recycleRelaxation` on the tear.  A unit's own equations are solved coupled by Newton with a line "
+      + "search in the main (a few units use another solver, such as Rachford-Rice or the Wang-Henke "
+      + "column), so a fixed factor on them would only lengthen the iteration.",
+    note: "The three rungs of the tear loop: a factor set by the case (relaxation), a factor estimated "
+      + "per variable (Wegstein), the whole slope with a line search (Newton).",
   },
   {
     n: 8,
-    title: "How hard should the inside be solved? Inexact inner solves (relTol and Final)",
-    body: "Whenever one solve sits inside another, the inner one only needs "
-      + "the precision the outer one can use at that moment. Early in the "
-      + "outer iteration the outer guess is still far from its answer, so "
-      + "solving the inside to full precision is work the next outer step "
-      + "throws away. The remedy is to tie the inner tolerance to the outer "
-      + "residual and to solve to full tolerance only on the last pass. For "
-      + "Newton's method this is the inexact-Newton idea: the linear "
-      + "system of each step is solved only until its own residual is a "
-      + "chosen fraction eta of the outer residual (the forcing term), and "
-      + "the convergence rate follows how eta is chosen (Dembo, Eisenstat "
-      + "and Steihaug 1982; Eisenstat and Walker 1996, who give rules for "
-      + "choosing it). OpenFOAM users know the same trade as `relTol` on "
-      + "the intermediate correctors of a time step and `pFinal` with "
-      + "`relTol 0` on the last. "
-      + "A measured case in Choupo is the rate-based packed segment. Its "
-      + "outer fixed point freezes the film coefficients, solves the "
-      + "segment rows by Newton, and re-evaluates the coefficients. The "
-      + "inner Newton now stops at the larger of the full tolerance and "
-      + "1e-3 times the last coefficient change "
-      + "(RateBasedSegment.cpp:701), never looser than 1e-6 "
-      + "(RateBasedSegment.cpp:702); the tolerance is set at "
-      + "RateBasedSegment.cpp:776, the flag that says this pass is at the "
-      + "full tolerance at RateBasedSegment.cpp:777, and the outer loop "
-      + "ends only on such a pass (RateBasedSegment.cpp:828). "
-      + "The measurement is dated, not live: on commit ad528a8c48 the four "
-      + "cases ratebased01 to ratebased04 went from 1632 to 1216 inner "
-      + "Newton iterations (321 to 239, 407 to 309, 378 to 278, 526 to "
-      + "390), the printed sweep tables were identical to six digits, and "
-      + "the largest relative change in any printed number was 1.0e-10 "
-      + "(recorded in that commit's message; the page recomputes none of "
-      + "it). "
-      + "The trap is the Jacobian. A finite-difference Jacobian divides a "
-      + "difference of two residuals by a small step h, so noise of size "
-      + "epsilon in the residual becomes an error of epsilon over h in the "
-      + "slope. Choupo's tear Newton builds its Jacobian that way, with "
-      + "h of order the square root of machine precision times the "
-      + "unknown's scale (NewtonND.cpp:163, called at NewtonND.cpp:675, "
-      + "for the tear at Flowsheet.cpp:4246). An inner solve left loose "
-      + "is therefore safe on a step that only advances but spoils a step "
-      + "that measures the Jacobian: the inner tolerance must be well "
-      + "below h there. Wegstein and direct substitution form no "
-      + "Jacobian and are far less sensitive to it. "
-      + "The same scheme one level up, in the recycle loops of whole "
-      + "plants, is not built in Choupo: those loops evaluate every unit "
-      + "at its own fixed tolerance. It was measured instead, on six "
-      + "plants (docs/audits/2026-11-24-recycle-inner-solves.md; dated, "
-      + "not live): a tolerance 100 times looser in every unit would "
-      + "remove 0.9 % of the wall time on the two green-ammonia plants "
-      + "and at most 24 % on the others, and on the acetic plant it "
-      + "removed one column Newton iteration of six. The reason is the "
-      + "lesson: a column restarts from a cold seed at every recycle "
-      + "iteration, and its iterations are spent travelling from the seed "
-      + "to the answer, which no tolerance shortens; the ammonia plants "
-      + "spend 92-93 % of their time in a reactor integrated with a fixed "
-      + "number of steps, whose cost is set by that count, not by a "
-      + "tolerance. The same idea "
-      + "applied to that step count (a quarter of the steps on every pass "
-      + "but the last) took the reference plant from 20.4 s to 5.2 s with "
-      + "a 1e-8 change in the result, but the tears then converge to the "
-      + "coarse model's fixed point, it was tried on one plant whose beds "
-      + "sit near equilibrium; Choupo still runs every pass on the full "
-      + "step count. An inexact inner solve "
-      + "pays where the inner work is converging, not where it is "
-      + "travelling.",
+    title: "Inexact inner solves",
+    body: "Where one solve sits inside another, the inner solve needs the precision the outer iteration "
+      + "can use at that point.  Early in the outer iteration the guess is far from its answer, so full "
+      + "inner precision is work the next outer step discards.  The remedy ties the inner tolerance to "
+      + "the outer residual and solves to full tolerance only on the last pass.  In Newton's method this "
+      + "is the inexact-Newton idea: each linear system is solved until its residual is a fraction eta, "
+      + "the forcing term, of the outer residual (Dembo, Eisenstat and Steihaug 1982; Eisenstat and "
+      + "Walker 1996, who give rules for choosing eta; Nocedal and Wright, section 11.1).  The "
+      + "rate-based packed segment applies the scheme to its outer fixed point, which freezes the film "
+      + "coefficients, solves the segment rows by Newton and re-evaluates the coefficients.  Its inner "
+      + "Newton stops at the larger of the full tolerance 1e-11 and 1e-3 times the last coefficient "
+      + "change, never looser than 1e-6, and the outer loop ends only on a pass at the full tolerance.  "
+      + "Measured (dated, not live): on commit ad528a8c48 the four cases ratebased01 to ratebased04 went "
+      + "from 1632 to 1216 inner Newton iterations (321 to 239, 407 to 309, 378 to 278, 526 to 390); the "
+      + "printed sweep tables agreed to six digits and the largest relative change of a printed number "
+      + "was 1.0e-10 (recorded in that commit's message).  "
+      + "The finite-difference Jacobian limits the looseness: a difference of two residuals divided by a "
+      + "step h turns residual noise epsilon into a slope error of epsilon over h, so the inner tolerance "
+      + "must lie well below h on a step that measures a Jacobian.  The engine's tear Newton builds its "
+      + "Jacobian this way, with h of order the square root of machine precision times the unknown's "
+      + "scale; Wegstein and direct substitution form no Jacobian.  "
+      + "The plant-level recycle loops evaluate every unit at its own fixed tolerance.  Measured on six "
+      + "plants (dated, not live): a tolerance 100 times looser in every unit would shorten the wall "
+      + "time by 0.9 % on the two green-ammonia plants and by at most 24 % on the others, and on the "
+      + "acetic plant removed one column Newton iteration of six.  A column restarts from a cold seed at "
+      + "every recycle iteration and spends its iterations travelling from the seed to the answer, which "
+      + "a tolerance does not shorten; the ammonia plants spend 92-93 % of their time in a reactor "
+      + "integrated with a fixed number of steps.  Using a quarter of those steps on every pass but the "
+      + "last took the reference plant from 20.4 s to 5.2 s with a change of 1e-8 in the result, on one "
+      + "plant whose beds lie near equilibrium, and the tears then converge to the coarse model's fixed "
+      + "point; the engine runs every pass on the full step count.  An inexact inner solve pays where "
+      + "the inner work is converging, and gives little where it is travelling.",
     derivation: [
-      { step: "Inexact Newton (Dembo, Eisenstat and Steihaug 1982): the "
-          + "step s_k need only make the linearised residual a fraction "
-          + "eta_k of the nonlinear one, the forcing term.",
+      { step: "Inexact Newton (Dembo, Eisenstat and Steihaug 1982): the step s_k reduces the linearised "
+          + "residual to a fraction eta_k of the nonlinear one.",
         eq: String.raw`\lVert F(x_{k}) + J_{k}\,s_{k} \rVert \le \eta_{k}\,\lVert F(x_{k}) \rVert`},
-      { step: "The engine's rule for a nested fixed point, with the "
-          + "previous outer change c as the size of the outer residual.",
+      { step: "The engine's rule for a nested fixed point, with the previous outer change c as the size "
+          + "of the outer residual.",
         eq: String.raw`\tau_{k} = \min\!\bigl(\tau_{\mathrm{cap}},\ \max(\tau_{\mathrm{full}},\ \eta\,c_{k-1})\bigr)`},
-      { step: "The trap: a central difference with step h turns residual "
-          + "noise epsilon into a Jacobian error of order epsilon over h.",
+      { step: "A finite-difference step h turns residual noise epsilon into a Jacobian error of order "
+          + "epsilon over h.",
         eq: String.raw`\delta J \approx \frac{\varepsilon}{h}, \qquad h = \sqrt{\epsilon_{\mathrm{mach}}}\,\max\!\left(\lvert x_{j} \rvert,\ s_{j}\right)`},
     ],
     formula: String.raw`\tau_{k} = \min\!\bigl(\tau_{\mathrm{cap}},\ \max(\tau_{\mathrm{full}},\ \eta\,c_{k-1})\bigr)`,
     where: [
       { sym: "F", means: "the outer residual vector whose root is sought" },
       { sym: "x_{k}", means: "the outer unknowns at pass k" },
-      { sym: "J_{k}", means: "the Jacobian of F at \\(x_k\\)" },
+      { sym: "J_{k}", means: "the Jacobian of F at x_k" },
       { sym: "s_{k}", means: "the (inexact) Newton step taken at pass k" },
-      { sym: "\\eta_{k}", means: "the forcing term: the fraction of the outer "
-        + "residual the inner solve is asked to remove (dimensionless)" },
-      { sym: "\\tau_{k}", means: "the tolerance the inner solve of pass k "
-        + "is stopped at" },
-      { sym: "\\tau_{\\mathrm{cap}}", means: "the loosest tolerance ever "
-        + "used (1e-6 in the rate-based segment)" },
-      { sym: "\\tau_{\\mathrm{full}}", means: "the full tolerance, used on "
-        + "the pass that may end the outer loop (1e-11 in the "
-        + "rate-based segment)" },
-      { sym: "\\eta", means: "the factor tying the inner tolerance to the "
-        + "outer change (1e-3 in the rate-based segment)" },
-      { sym: "c_{k-1}", means: "the relative change of the outer "
-        + "unknowns on the previous pass" },
-      { sym: "\\delta J", means: "the error of a finite-difference "
-        + "Jacobian entry" },
-      { sym: "\\varepsilon", means: "the noise in the residual, here the "
-        + "inner solve's leftover error" },
+      { sym: "\\eta_{k}", means: "the forcing term: the fraction of the outer residual that the inner solve removes", unit: "-" },
+      { sym: "\\tau_{k}", means: "the tolerance at which the inner solve of pass k stops" },
+      { sym: "\\tau_{\\mathrm{cap}}", means: "the loosest tolerance used (1e-6 in the rate-based segment)" },
+      { sym: "\\tau_{\\mathrm{full}}", means: "the full tolerance, used on the pass that may end the outer loop (1e-11 in the rate-based segment)" },
+      { sym: "\\eta", means: "the factor tying the inner tolerance to the outer change (1e-3 in the rate-based segment)", unit: "-" },
+      { sym: "c_{k-1}", means: "the relative change of the outer unknowns on the previous pass" },
+      { sym: "\\delta J", means: "the error of a finite-difference Jacobian entry" },
+      { sym: "\\varepsilon", means: "the noise in the residual, here the inner solve's leftover error" },
       { sym: "h", means: "the finite-difference step" },
-      { sym: "\\epsilon_{\\mathrm{mach}}", means: "machine precision, about "
-        + "2.2e-16 in double precision" },
+      { sym: "\\epsilon_{\\mathrm{mach}}", means: "machine precision, about 2.2e-16 in double precision" },
       { sym: "x_{j}", means: "the unknown being perturbed" },
       { sym: "s_{j}", means: "that unknown's declared scale" },
     ],
-    note: "The slider below the card runs the same idea on the toy loop of "
-      + "the first figure: the inner solve gains one decade of accuracy "
-      + "per inner iteration, an assumption of the toy and not a Choupo "
-      + "number.",
+    note: "In the engine: RateBasedSegment.cpp:701 (factor 1e-3), RateBasedSegment.cpp:702 (cap 1e-6), "
+      + "RateBasedSegment.cpp:776 (the tolerance), RateBasedSegment.cpp:777 (the full-tolerance flag), "
+      + "RateBasedSegment.cpp:828 (the loop ends on such a pass); NewtonND.cpp:163 (the step h), "
+      + "called at NewtonND.cpp:675, for the tear at Flowsheet.cpp:4246.  The toy of the example "
+      + "gains one decade of inner accuracy per inner iteration, an assumption of the toy.",
   },
   {
     n: 9,
-    title: "In Choupo: the knobs, and a real recycle",
-    body: "In a case's system/solverDict, `recycleSolver "
-      + "directSubstitution;` selects plain substitution and "
-      + "`recycleRelaxation w;` (0 < w <= 1, default 1) relaxes it; "
-      + "`recycleSolver Wegstein;` with `recycleWegsteinQmin/Qmax` clamps "
-      + "the factor Wegstein chooses; the default `recycleSolver Newton;` "
-      + "takes an optional `recycleMaxStep`. A declared value is "
-      + "announced in the run log (a non-default Wegstein clamp too); a value outside its range, a "
-      + "clamp with `recycleWegsteinQmin` above `recycleWegsteinQmax` "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3738-3749), or a "
-      + "relaxation factor beside a solver that has none, is refused by "
-      + "name (src/unitOperations/flowsheet/Flowsheet.cpp:3578-3596). The "
-      + "fourth figure runs the real process03_recycle case under "
-      + "directSubstitution for three values of w and plots the engine's "
-      + "own tear mass imbalance per pass: the same fixed point, three "
-      + "different paths to it.",
-    note: "The relaxed update the engine applies is "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:3902-3907.",
+    title: "Relaxation in the engine: keys and a measured recycle",
+    body: "In a case's system/solverDict, `recycleSolver directSubstitution;` selects plain substitution "
+      + "and `recycleRelaxation w;` (0 < w <= 1, default 1) relaxes it; `recycleSolver Wegstein;` with "
+      + "`recycleWegsteinQmin/Qmax` clamps the factor Wegstein chooses; the default `recycleSolver "
+      + "Newton;` takes an optional `recycleMaxStep`.  A declared value is announced in the run log.  "
+      + "The engine stops on the key by name when a value lies outside its range, when "
+      + "`recycleWegsteinQmin` exceeds `recycleWegsteinQmax` "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3738-3749), or when a relaxation factor is "
+      + "declared beside another solver "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3578-3596).  The relaxed update is applied to the "
+      + "whole tear vector with one factor "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3902-3907).  The tutorial recycle "
+      + "process03_recycle, run under direct substitution at w = 0.3, 0.6 and 1, gives the same fixed "
+      + "point by three paths; the iteration counts and decay ratios below are read from the engine's "
+      + "own log.",
+    note: "The change per pass printed by the engine, |Δtear|_2 = |G(x) - x|_2, equals |a - 1| times the "
+      + "error in a linear loop, so its ratio from pass to pass is a_eff.",
   },
 ];
 
 export const RELAXATION_LIMITS: readonly LessonLimit[] = [
   {
     id: "toy",
-    title: "The first three figures are a one-variable linear toy",
-    body: "A real recycle has many tear variables, a nonlinear G and a "
-      + "gain that changes as the iteration moves. The toy shows the "
-      + "mechanism exactly; it does not predict a real plant's iteration "
-      + "count. The fourth figure is the real engine.",
+    title: "One-variable linear loop",
+    body: "A real recycle has several tear variables, a nonlinear G and a gain that varies along the "
+      + "iteration.  The first eight sections' figures and examples show the mechanism exactly and give "
+      + "no prediction of a real plant's iteration count; the engine section is the real solver.",
   },
   {
     id: "gain-unknown",
-    title: "On a real plant you do not know the gain",
-    body: "The optimal w of step 4 needs a. A real loop only reveals it "
-      + "through the iteration (which is what Wegstein exploits), and with "
-      + "several coupled variables there is no single a: the iteration "
-      + "matrix has several eigenvalues and the slowest one governs.",
+    title: "Unknown loop gain",
+    body: "The optimal factor needs a.  A real loop reveals it through the iteration, and with several "
+      + "coupled variables the iteration matrix has several eigenvalues, of which the slowest governs "
+      + "the asymptotic rate.",
   },
   {
     id: "engine-w",
-    title: "The engine's factor stops at 1",
-    body: "recycleRelaxation is refused outside (0, 1]. Over-relaxation "
-      + "(w above 1, the strip marked in the third figure) is what an "
-      + "unclamped Wegstein does by itself; the key does not offer it.",
+    title: "Range of recycleRelaxation",
+    body: "The key accepts 0 < w <= 1.  Over-relaxation (w above 1, the strip marked in the map) is "
+      + "what an unclamped Wegstein produces by itself.",
+  },
+  {
+    id: "tear-test",
+    title: "Convergence test of the tear vector",
+    body: "The engine tests |G(x) - x|_2 < recycleTol (default 1e-5) on the packed tear vector, which "
+      + "mixes flows, temperature and pressure in their own units after the solver's scaling; the "
+      + "textbook analysis above is on the error u of one dimensionless variable.",
   },
 ];
 
 export const RELAXATION_QUIZ: readonly QuizQuestion[] = [
   {
     id: "mistake-shrinks", steps: [1],
-    q: "Direct substitution is run on a recycle.  What decides whether the "
-      + "mistake in the guess shrinks from pass to pass?",
+    q: "Direct substitution is applied to a recycle.  Which quantity decides whether the error in the "
+      + "guess shrinks from pass to pass?",
     options: [
-      "How good the first guess was",
-      "The loop gain: the fraction of a mistake that survives one trip round the loop",
-      "How many units are inside the recycle loop",
+      "The accuracy of the first guess",
+      "The loop gain: the fraction of an error that survives one trip round the loop",
+      "The number of units inside the recycle loop",
       "Whether the recycle is solved before or after the flash units",
     ],
     correct: 1,
-    feedback: "Each pass multiplies the mistake by the loop gain a, so it "
-      + "shrinks when |a| < 1 and grows otherwise, whatever the starting "
-      + "guess (step 1).  A better guess only shortens the path.",
+    feedback: "Each pass multiplies the error by a, so it shrinks when |a| < 1 and grows otherwise, for "
+      + "any starting guess.  A better first guess shortens the path only.",
   },
   {
     id: "runaway", steps: [2, 3],
-    q: "A loop has a gain above 1, so its mistake grows every pass.  Does "
-      + "choosing a relaxation factor between 0 and 1 rescue it?",
+    q: "A loop has a gain above 1, so its error grows at every pass.  Does a relaxation factor between "
+      + "0 and 1 make it converge?",
     options: [
-      "Yes, a small enough factor always damps any loop",
-      "Yes, but only if the factor is taken very close to 1",
-      "No: the effective slope 1 + w (a - 1) is never below 1 for a positive w",
-      "No, because relaxation only works on a loop that is already converging",
+      "Yes, a small enough factor damps any loop",
+      "Yes, but only for a factor very close to 1",
+      "No: the effective slope 1 + w (a - 1) is at least 1 for every positive w",
+      "No, because relaxation applies only to a loop that already converges",
     ],
     correct: 2,
-    feedback: "Relaxation pulls the effective slope toward 1, so it can "
-      + "rescue a gain below -1 (an overshooting loop) but never a gain "
-      + "above 1: substitution cannot settle that loop at all "
-      + "(steps 2 and 3).",
-  },
-  {
-    id: "wegstein", steps: [4, 5],
-    q: "What does Wegstein do that a fixed relaxation factor does not?",
-    options: [
-      "It always under-relaxes more strongly than a user would",
-      "It replaces the plant by a linear model solved exactly",
-      "It uses the whole slope of the residual with a line search",
-      "It estimates the loop gain from the last two guesses and picks the factor itself",
-    ],
-    correct: 3,
-    feedback: "Wegstein is relaxation with w = 1 - q, where q comes from "
-      + "the secant slope of the last two iterates, so it finds the optimal "
-      + "factor 1/(1 - a) without being told a (steps 4 and 5).  Newton "
-      + "with a line search is a different rung (step 6).",
+    feedback: "Relaxation draws the effective slope toward 1.  It rescues a gain below -1 and cannot "
+      + "rescue a gain above 1 (sections on relaxation and on the range of factors).",
   },
   {
     id: "newton-damping", steps: [6, 7],
-    q: "Why is a fixed damping factor a poor default for a unit solved by "
-      + "Newton, while a CFD pressure-velocity sweep needs one?",
+    q: "Why is a fixed damping factor a poor default for a unit solved by Newton, while a CFD "
+      + "pressure-velocity sweep uses one?",
     options: [
-      "Newton uses the whole slope and a line search shortens only the steps that need it; a segregated sweep keeps the single factor it was given",
-      "Newton never overshoots, so damping would never be needed",
+      "Newton never overshoots, so damping is never needed",
       "A CFD code is nonlinear and a flowsheet unit is linear",
+      "Newton uses the whole slope and a line search shortens only the steps that need it; a segregated sweep keeps the single factor it was given",
       "A fixed factor makes Newton diverge on every problem",
     ],
+    correct: 2,
+    feedback: "A fixed factor shortens every step, including those that are acceptable; the line "
+      + "search shortens a step only when the residual does not fall enough.  Segregated solvers sweep "
+      + "with frozen values and rely on a fixed factor for stability.",
+  },
+  {
+    id: "w-bound", steps: [3],
+    q: "A loop has gain a = -3.  What is the largest relaxation factor that still contracts it "
+      + "(|a_eff| < 1)?",
+    options: ["w < 0.25", "w < 0.50", "w < 0.67", "w < 1.00"],
+    correct: 1,
+    feedback: "a_eff = 1 - w (1 - a) = 1 - 4 w > -1 gives w < 2/(1 - a) = 2/4 = 0.50.  Direct "
+      + "substitution (w = 1) has a_eff = -3 and diverges.",
+  },
+  {
+    id: "w-opt", steps: [4],
+    q: "A linear loop has gain a = 0.75.  What are the optimal factor and the effective slope at "
+      + "w = 1?",
+    options: [
+      "w_opt = 0.25, a_eff = 0.75",
+      "w_opt = 1.33, a_eff = 0.25",
+      "w_opt = 4, a_eff = 0.75",
+      "w_opt = 0.75, a_eff = 0",
+    ],
+    correct: 2,
+    feedback: "w_opt = 1/(1 - 0.75) = 4, an over-relaxation (the engine's recycleRelaxation stops at "
+      + "1).  At w = 1 the effective slope is the gain, 0.75, which needs ln(1e-6)/ln(0.75), 49 passes, "
+      + "to gain six digits.",
+  },
+  {
+    id: "passes", steps: [2],
+    q: "A loop has gain a = -1.5.  With w = 0.5, what is the effective slope and how many passes "
+      + "reduce the error by 1e-6?",
+    options: [
+      "a_eff = -0.25, 10 passes",
+      "a_eff = 0.25, 5 passes",
+      "a_eff = -0.25, 5 passes",
+      "a_eff = -1.5, the loop diverges",
+    ],
     correct: 0,
-    feedback: "A fixed factor slows every step, including the many that "
-      + "are fine; Newton's line search shortens a step only when the "
-      + "residual does not fall enough.  Segregated solvers sweep with "
-      + "frozen values and rely on a fixed factor for stability (steps 6 "
-      + "and 7).",
+    feedback: "a_eff = 1 - 0.5 + 0.5 (-1.5) = -0.25.  ln(1e-6)/ln(0.25) = 9.97, so 10 passes.  The "
+      + "sign alternates at every pass.",
+  },
+  {
+    id: "engine-ratio", steps: [9],
+    q: "In a recycle whose slowest eigenvalue under direct substitution (w = 1) is 0.47, what decay "
+      + "ratio of |Δtear|_2 is expected at w = 0.6?",
+    options: ["0.28", "0.47", "0.53", "0.68"],
+    correct: 3,
+    feedback: "a_eff = 1 - 0.6 + 0.6 (0.47) = 0.682.  The slowest eigenvalue governs the asymptotic "
+      + "ratio, and relaxation moves it toward 1.",
   },
 ];
