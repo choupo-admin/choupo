@@ -1,0 +1,5 @@
+# Authored anchor row (NOT recorded): Parker 1965, NSRDS-NBS 2, p. 1:
+# 13 345 cal/mol x 4.184 = 55 835 J/mol; one kmol/h of water formed => -15.5097 kW.
+# The engine's law reads +0.94 % above it (known miss, K_w(T) form); 2e-2 states it.
+# kind   name      key         expected        reltol  claim
+kpi     mix01                  Q_kW             -15.5097222222  2e-2    anchor

@@ -1,0 +1,6 @@
+componentMolarFlows
+{
+    water 1.0 kmol/h;
+}
+T 298.15 K;
+P 101325 Pa;
