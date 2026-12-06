@@ -13,27 +13,20 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  TearStreamsTool — where to cut a recycle, and the division of labour that
-  makes it the author's decision rather than the engine's.
+  TearStreamsTool -- the chapter "Tear streams: where to cut a recycle"
+  (C535, handbook form).
 
-  TWO PANELS, AND THE PAGE SAYS WHICH IS WHICH AT THE TOP OF EACH.
+  THE FIGURE.  A flowsheet drawn as its units IN DECLARED ORDER, every stream
+  an arc: forward above the row, backward below it.  The order is changed with
+  the arrows; a click on a stream adds it to, or removes it from, the
+  `tearStreams` list, and the verdict is the engine's own contract transcribed
+  in tearMath (`judgeDeclaration`).  The graphs are teaching graphs of
+  tearMath (origin mark "page").
 
-  THE CONSTRUCTION panel draws a flowsheet as its units IN DECLARED ORDER,
-  with every stream as an arc: forward above the row, backward below it.  The
-  reader MOVES A UNIT and watches which arcs flip — because that, and not the
-  number of loops, is what decides how many tears the plan needs.  It is
-  graph theory over teaching graphs declared in `tearMath`, and says so.
-
-  THE ENGINE panel runs a real case with its tear declared and with the
-  declaration withdrawn, and quotes what Choupo prints in both states —
-  verbatim, because those sentences ARE the contract and paraphrasing them
-  here would be a second home for a refusal message.
-
-  WHY THE DIAGRAM IS A ROW AND NOT A FLOWSHEET.  A flowsheet drawn as a
-  flowsheet shows the topology and hides the thing this page is about: the
-  ORDER.  A sequential solver reads a list, and an edge needs a cut exactly
-  when it runs right-to-left in that list.  Drawn as a row, "backward" is
-  something a reader can SEE rather than compute.
+  THE ENGINE.  Three runs of the bundled case process03_recycle: the tear
+  declared with the default Newton solver, the same under Wegstein, and the
+  declaration withdrawn.  Every line quoted in Examples 5 and 8 is lifted from
+  the run's own log.
 
   ACCESSIBILITY.  A backward arc is dashed AND labelled AND drawn below the
   row; a forward arc is solid and above it.  The verdict for each edge is a
@@ -43,19 +36,23 @@
 import { useMemo, useState } from "react";
 import {
   ActionIcon, Alert, Badge, Box, Button, Group, Loader, SegmentedControl,
-  Stack, Switch, Table, Text, Title,
+  Stack, Table, Text, Title,
 } from "@mantine/core";
 
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import {
+  TEAR_LIMITS, TEAR_OPENING, TEAR_QUIZ, TEAR_STEPS,
+} from "./tearLesson.js";
+import {
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
 import { useNarrowViewport } from "./methodsChrome.js";
-import { TEAR_LIMITS, TEAR_QUIZ, TEAR_STEPS } from "./tearLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { PanelNote } from "./knobPanel.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import {
-  TEACH_GRAPHS, TEAR_DECLARED, TEAR_WITNESS,
-  bestOrder, cycleString, cyclesOf, isInternal, judgeDeclaration, judgePlan,
-  planAnnouncements, planFindings, withdrawTearOverrides,
+  LOOP_J1, LOOP_J2, TEACH_GRAPHS, TEAR_DECLARED, TEAR_WITNESS,
+  WEGSTEIN_OVERRIDES, bestOrder, cycleString, cyclesOf, eig2, isInternal,
+  judgeDeclaration, judgePlan, mul2, newtonTearVariables, planAnnouncements,
+  planFindings, recycleIterations, validOrder, withdrawTearOverrides,
   type StreamMark, type TeachGraph,
 } from "./tearMath.js";
 import { OriginMark } from "./origin.js";
@@ -65,7 +62,6 @@ const INK = "var(--mantine-color-dimmed)";
 const FORWARD = "#90a4ae";
 const TEAR = "#ffb74d";
 const MISTAKE = "#ef9a9a";
-const MEASURED = "#26c6da";
 
 const BOX_W = 104, BOX_H = 34, GAP = 34;
 const TOP = 92, BOT = 96;
@@ -124,8 +120,7 @@ function OrderDiagram({ g, order, marks, onToggle }: {
            as the end of the flowsheet.  */}
       {narrow && (
         <Text size="xs" c="dimmed" mb={4}>
-          The row is wider than this screen: swipe the drawing sideways to see
-          all of it.
+          The row is wider than this screen; the drawing scrolls sideways.
         </Text>
       )}
       <Box data-pan-x="" style={{ width: "100%", overflowX: "auto" }}>
@@ -246,44 +241,74 @@ function OrderDiagram({ g, order, marks, onToggle }: {
   );
 }
 
-export function TearStreamsTool(): JSX.Element {
-  const step = lessonStepper(TEAR_STEPS);
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
-  /*  ONE COLUMN ON A PHONE.  Every panel here is a knob rail beside a drawing,
-   *  and at 400 px a two-column grid leaves each of them about 190 px: the
-   *  sliders collide with their own labels and the plot is a stripe.  The
-   *  posture comes from `useNarrowViewport`, the ONE detection home
-   *  (methodsChrome), rather than from a CSS media query this file would then
-   *  own a second copy of.
-   *
-   *  `minmax(0, 1fr)` AND NOT `1fr` (2026-10-10).  A bare `1fr` is
-   *  `minmax(auto, 1fr)`, and `auto` is the track's MIN-CONTENT -- here the
-   *  backward-edge table, whose `miw={460}` sits inside an `overflowX: auto`
-   *  box precisely so it can scroll.  The grid read that 460 px as the
-   *  column's floor and grew the one phone column past a 390 px screen, so
-   *  the scroll box never scrolled and everything stretched to the column
-   *  went with it: the up/down order buttons ended at x ~ 476 and the
-   *  "declare what this order needs" button was 460 px wide (measured by
-   *  bin/checkGui).  A zero floor lets the column be the screen and the
-   *  table scroll inside it, as it was written to.  On the desk the content
-   *  fits the column, so the two spellings lay out identically there; the
-   *  same fix as ActiveSetQpTool's rail.  */
+/** A worked example, headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap="xs" mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** The example table: rows of text cells. */
+function Rows({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }): JSX.Element {
+  return (
+    <Box style={{ overflowX: "auto" }}>
+      <table style={{ borderCollapse: "collapse", fontSize: 13 }}>
+        <thead>
+          <tr>{head.map((h) => (
+            <th key={h} style={{ textAlign: "right", padding: "2px 10px", fontWeight: 600 }}>{h}</th>))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>{r.map((c, j) => (
+              <td key={j} style={{ textAlign: j === 0 ? "left" : "right", padding: "2px 10px",
+                fontVariantNumeric: "tabular-nums" }}>{c}</td>))}
+            </tr>))}
+        </tbody>
+      </table>
+    </Box>
+  );
+}
+
+const MONO = { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } as const;
+const norm = (t: string): string => t.replace(/\s+/g, " ").trim();
+const graphOf = (id: string): TeachGraph => TEACH_GRAPHS.find((x) => x.id === id) as TeachGraph;
+const names = (g: TeachGraph, order: readonly number[]): string =>
+  order.map((u) => g.units[u]!.name).join(", ");
+
+/** The seven refusals: the class, what triggers it, the remedy the message carries. */
+const REFUSALS: readonly (readonly string[])[] = [
+  ["MISSING TEAR", "backward stream on a cycle, not declared", "declare it in tearStreams and seed it in 0/"],
+  ["INVALID ORDER", "backward stream on no cycle", "move the unit; a valid order is printed"],
+  ["FORWARD TEAR", "declared tear consumed only after its producer", "remove it from tearStreams"],
+  ["OFF-CYCLE TEAR", "declared tear that points backward on no cycle", "fix the unit order"],
+  ["INLET TEAR", "declared tear with no producer, a domain inlet", "remove it from tearStreams"],
+  ["UNCONSUMED TEAR", "declared tear that no unit consumes", "remove it from tearStreams"],
+  ["UNKNOWN TEAR", "declared name that is no stream of the graph", "correct the spelling"],
+];
+
+export function TearStreamsTool(): JSX.Element {
   const narrow = useNarrowViewport();
+  /*  `minmax(0, 1fr)` and not `1fr`: a bare `1fr` takes the track's min-content,
+   *  here the backward-edge table whose `miw` sits inside a scrolling box, and
+   *  would grow the one phone column past the screen (bin/checkGui, 2026-10-10). */
   const rail = narrow
     ? "minmax(0, 1fr)" : "minmax(190px, 240px) minmax(0, 1fr)";
 
   const [graphId, setGraphId] = useState(TEACH_GRAPHS[0]!.id);
-  const g = TEACH_GRAPHS.find((x) => x.id === graphId) ?? TEACH_GRAPHS[0]!;
+  const g = graphOf(graphId);
   const [orders, setOrders] = useState<{ [id: string]: number[] }>(() =>
     Object.fromEntries(TEACH_GRAPHS.map((x) => [x.id, [...x.declaredOrder]])));
   const order = orders[g.id] ?? [...g.declaredOrder];
 
-  /*  THE READER'S OWN DECLARATION, per graph.  It opens on the tears the
-   *  declared order forces -- a correct plan, so the page starts from
-   *  something that runs -- and from then on it is the reader's.  It is NOT
-   *  resynchronised when a unit moves: that is the whole instrument.  Move a
-   *  unit and the declaration you wrote goes stale exactly as a solverDict
-   *  would, and the engine's own MISSING TEAR appears to say so.  */
+  /*  The declaration is per graph, opens on the tears the declared order forces,
+   *  and is NOT resynchronised when a unit moves: the list written earlier goes
+   *  stale exactly as a solverDict does, and the engine's MISSING TEAR appears.  */
   const [declaredBy, setDeclaredBy] = useState<{ [id: string]: string[] }>(
     () => Object.fromEntries(TEACH_GRAPHS.map(
       (x) => [x.id, judgePlan(x, x.declaredOrder).tears])));
@@ -297,8 +322,6 @@ export function TearStreamsTool(): JSX.Element {
     const cur = d[g.id] ?? [];
     return { ...d, [g.id]: cur.includes(name)
       ? cur.filter((x) => x !== name)
-      //  Keep the DECLARED order of the graph's own edges, so the list a
-      //  reader reads back is the order they would write it in a dict.
       : g.edges.map((e) => e.name)
           .filter((n, i, a) => a.indexOf(n) === i)
           .filter((n) => n === name || cur.includes(n)) };
@@ -314,372 +337,366 @@ export function TearStreamsTool(): JSX.Element {
     setOrders((o) => ({ ...o, [g.id]: next }));
   };
 
-  // ---- The engine ----------------------------------------------------------
-  const [withdrawn, setWithdrawn] = useState(false);
-  const run = useMethodRun(
-    TEAR_WITNESS, withdrawn ? withdrawTearOverrides() : [],
-    withdrawn ? "withdrawn" : "declared", "choupoSolve");
-  const findings = planFindings(run.log);
-  const announcements = planAnnouncements(run.log);
+  // ---- The engine: three runs of the witness, a fixed number of hooks ------
+  const newton = useMethodRun(TEAR_WITNESS, [], "newton", "choupoSolve");
+  const wegstein = useMethodRun(TEAR_WITNESS, WEGSTEIN_OVERRIDES, "wegstein", "choupoSolve");
+  const withdrawn = useMethodRun(TEAR_WITNESS, withdrawTearOverrides(), "withdrawn", "choupoSolve");
+  const logOf = (r: typeof newton): string | undefined => r.result?.log ?? r.log ?? undefined;
+  const findings = planFindings(logOf(withdrawn));
+  const announcements = planAnnouncements(logOf(newton));
+  const rsr = graphOf("rsr");
+  const rsrPlan = judgePlan(rsr, rsr.declaredOrder);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: TEAR_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
 
-        <Box>
-          <Title order={3}>Tear streams: where to cut a recycle</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            A recycle has no first unit, so a sequential solver has to guess
-            one stream and iterate. Which stream? Choupo will find every cycle
-            in your flowsheet, refuse an undeclared one by name, and print the
-            chain it found — and it will not choose the cut for you. This page
-            is about the decision it leaves you, and about the thing that
-            actually decides it: the order you declared the units in.
-          </Text>
-        </Box>
-
-        {step(1)}
-
-        {/* ---------------- the construction ---------------- */}
-        <Box style={{ borderLeft: `3px solid ${TEAR}`, paddingLeft: 12 }}>
-          <Title order={4}>
-            Write the declaration yourself, and get it wrong on purpose
-          </Title>
-          <Text size="sm" mt={4}>
-            Everything in this section is graph theory drawn in your browser
-            over three teaching flowsheets — named boxes and named arrows
-            declared in{" "}
-            <Text span ff="monospace" size="xs">tearMath.ts</Text>, with no
-            thermodynamics in them and no Choupo case read to build them. The
-            units are drawn in the order the solver would walk them. An arc
-            above the row runs forward and needs no cut; an arc below it
-            arrives at a unit that has already run, and needs one.
-          </Text>
-          <Text size="sm" mt={8}>
-            Click any stream to put it in the{" "}
-            <Text span ff="monospace" size="xs">tearStreams ( … );</Text> list
-            or take it out, and move the units with the arrows. The panel then
-            judges your declaration the way the engine does — the same two
-            passes, in the same order, with the same seven refusals in{" "}
-            <Text span fs="italic">Choupo&apos;s own words</Text>, carrying the
-            cycle it found and the remedy that closes it. Declare nothing and
-            you meet MISSING TEAR; cut a forward stream and you meet FORWARD
-            TEAR; cut the feed and you meet INLET TEAR. Getting it wrong here
-            costs nothing, which is the only reason a page is a better place
-            to get it wrong than a case.
-          </Text>
-        </Box>
-
-        {/*  stacked on a phone: three labels of 25-30 characters do not fit
-             side by side in 358 px, and a segment cut off at the screen's
-             edge is a teaching graph the reader cannot choose.  */}
-        <SegmentedControl size="xs" fullWidth value={graphId}
-          orientation={narrow ? "vertical" : "horizontal"}
-          onChange={setGraphId}
-          data={TEACH_GRAPHS.map((x) => ({ value: x.id, label: x.label }))} />
-        <Text size="sm">{g.blurb}</Text>
-
-        <OrderDiagram g={g} order={order} marks={call.marks}
-          onToggle={toggleTear} />
-
-        <Box style={{ display: "grid", gap: 16,
-          gridTemplateColumns: rail }}>
-          <Stack gap={6}>
-            <OriginMark of="assumption" note="the teaching graph and the order you choose" />
-            <Text size="xs" fw={600} tt="uppercase" c="dimmed">
-              declaration order
-            </Text>
-            {order.map((u, i) => (
-              <Group key={u} gap={4} wrap="nowrap">
-                <Text size="xs" ff="monospace" c="dimmed" w={16}>{i + 1}</Text>
-                <Text size="xs" style={{ flex: 1, minWidth: 0 }}>
-                  {g.units[u]!.name}
-                </Text>
-                <ActionIcon size="sm" variant="default" disabled={i === 0}
-                  aria-label={`move ${g.units[u]!.name} earlier`}
-                  onClick={() => move(i, -1)}>↑</ActionIcon>
-                <ActionIcon size="sm" variant="default"
-                  disabled={i === order.length - 1}
-                  aria-label={`move ${g.units[u]!.name} later`}
-                  onClick={() => move(i, 1)}>↓</ActionIcon>
-              </Group>
-            ))}
-            <Group gap={6} mt={4}>
-              <Button size="xs" variant="default"
-                onClick={() => setOrders((o) =>
-                  ({ ...o, [g.id]: [...g.declaredOrder] }))}>
-                as declared
-              </Button>
-              <Button size="xs" variant="light"
-                onClick={() => setOrders((o) =>
-                  ({ ...o, [g.id]: [...best.order] }))}>
-                fewest tears
-              </Button>
+  // ---- The figure: construction and verdict --------------------------------
+  const figure = bench(
+    <Stack gap="sm">
+      <SegmentedControl size="xs" fullWidth value={graphId}
+        orientation={narrow ? "vertical" : "horizontal"}
+        onChange={setGraphId}
+        data={TEACH_GRAPHS.map((x) => ({ value: x.id, label: x.label }))} />
+      <Text size="sm">{g.blurb}</Text>
+      <OrderDiagram g={g} order={order} marks={call.marks} onToggle={toggleTear} />
+      <Box style={{ display: "grid", gap: 16, gridTemplateColumns: rail }}>
+        <Stack gap={6}>
+          <OriginMark of="assumption" note="the teaching graph and the order set with the arrows" />
+          <Text size="xs" fw={600} tt="uppercase" c="dimmed">declaration order</Text>
+          {order.map((u, i) => (
+            <Group key={u} gap={4} wrap="nowrap">
+              <Text size="xs" ff="monospace" c="dimmed" w={16}>{i + 1}</Text>
+              <Text size="xs" style={{ flex: 1, minWidth: 0 }}>{g.units[u]!.name}</Text>
+              <ActionIcon size="sm" variant="default" disabled={i === 0}
+                aria-label={`move ${g.units[u]!.name} earlier`}
+                onClick={() => move(i, -1)}>↑</ActionIcon>
+              <ActionIcon size="sm" variant="default" disabled={i === order.length - 1}
+                aria-label={`move ${g.units[u]!.name} later`}
+                onClick={() => move(i, 1)}>↓</ActionIcon>
             </Group>
-            <Text size="xs" fw={600} tt="uppercase" c="dimmed" mt={8}>
-              tearStreams ( … );
-            </Text>
-            <Box style={{
-              border: `1px solid ${GRID}`, borderRadius: 4, padding: "6px 8px",
-            }}>
-              <Text size="xs" ff="monospace" style={{ wordBreak: "break-all" }}>
-                tearStreams ({declared.length ? " " + declared.join(" ") + " " : " "});
-              </Text>
-            </Box>
-            <Text size="xs" c="dimmed">
-              Click a stream on the drawing to put it in this list or take it
-              out. This IS the line you would write in the case&apos;s{" "}
-              <Text span ff="monospace">system/solverDict</Text>.
-            </Text>
+          ))}
+          <Group gap={6} mt={4}>
             <Button size="xs" variant="default"
-              disabled={declared.length === verdict.tears.length
-                && verdict.tears.every((t) => declared.includes(t))}
-              onClick={() => setDeclaredBy((d) =>
-                ({ ...d, [g.id]: verdict.tears }))}>
-              declare what this order needs
+              onClick={() => setOrders((o) => ({ ...o, [g.id]: [...g.declaredOrder] }))}>
+              declared order
             </Button>
-            <PanelNote>
-              {best.fewest === 1
-                ? "One tear is enough for this flowsheet, in at least one "
-                  + "valid order."
-                : `${best.fewest} tears are needed, and no order does better.`}{" "}
-              Searched every one of the {best.ordersSearched} possible orders;{" "}
-              {best.validOrders} of them are valid at all (the rest leave a
-              backward edge that closes no cycle, which is an order mistake
-              rather than a recycle). There may be several orders achieving
-              the fewest, and the button gives one of them.
-            </PanelNote>
-          </Stack>
-
-          <Stack gap={10}>
-            <OriginMark of="page" note="this page's reasoning over the teaching graph (tearMath.ts); it reads no Choupo case -- the engine's own contract is run below" />
-            {/*  The engine's own sentences, not a paraphrase of them.  This
-                 block used to restate one of the seven refusals in friendlier
-                 words; a reader who met the real thing would not recognise
-                 it, and the other six had no home on the page at all.  */}
-            {call.findings.length > 0 && (
-              <Alert color="red"
-                title={`Choupo would refuse this plan — ${call.findings.length} `
-                  + `finding${call.findings.length === 1 ? "" : "s"}`}>
-                <Stack gap={6}>
-                  {call.findings.map((f) => (
-                    <Text size="xs" ff="monospace" key={f.kind + f.stream}
-                      style={{ whiteSpace: "pre-wrap" }}>
-                      {f.message}
-                    </Text>
-                  ))}
-                </Stack>
-              </Alert>
-            )}
-            {call.ok && (
-              <Alert color="teal" title="Choupo would run this plan">
-                <Text size="sm">
-                  Every backward edge is declared, every declared tear is a
-                  real cut, and the order can be walked. The engine announces
-                  the cut rather than taking it silently:{" "}
-                  <Text span ff="monospace" size="xs">
-                    [plan] material recycle: tear &apos;
-                    {call.accepted[0] ?? "—"}&apos; cuts …
-                  </Text>
-                </Text>
-              </Alert>
-            )}
-            <Group gap="xs" wrap="wrap">
-              <Badge variant="light" color={call.ok ? "teal" : "red"}>
-                {call.ok ? "valid plan" : "refused"}
-              </Badge>
-              <Badge variant="light" color="orange">
-                {verdict.tears.length} tear
-                {verdict.tears.length === 1 ? "" : "s"}
-                {verdict.tears.length > 0
-                  ? `: ${verdict.tears.join(", ")}` : ""}
-              </Badge>
-              <Badge variant="outline">
-                {cycles.length} cycle{cycles.length === 1 ? "" : "s"}
-              </Badge>
-              <Badge variant="outline">
-                Newton: {verdict.variablesNewton} variables,{" "}
-                {verdict.sweepsPerNewtonStep} sweeps per step
-              </Badge>
-              <Badge variant="outline">
-                Wegstein: {verdict.variablesWegstein} variables, 1 sweep per step
-              </Badge>
-            </Group>
-
-            <Box style={{ width: "100%", overflowX: "auto" }}>
-              <Table striped withTableBorder fz="xs" miw={460}>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>backward edge</Table.Th>
-                    <Table.Th>producer → consumer</Table.Th>
-                    <Table.Th>closes a cycle?</Table.Th>
-                    <Table.Th>verdict</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {verdict.backward.length === 0 ? (
-                    <Table.Tr>
-                      <Table.Td colSpan={4}>
-                        No backward edge: this flowsheet can be walked straight
-                        through, with no tear and no iteration.
-                      </Table.Td>
-                    </Table.Tr>
-                  ) : verdict.backward.map((b) => (
-                    <Table.Tr key={b.name}>
-                      <Table.Td ff="monospace">{b.name}</Table.Td>
-                      <Table.Td ff="monospace">
-                        {b.producer} → {b.consumer}
-                      </Table.Td>
-                      <Table.Td>{b.onCycle ? "yes" : "no"}</Table.Td>
-                      <Table.Td>
-                        {b.onCycle ? "TEAR — must be declared"
-                          : "ORDER MISTAKE — move the unit"}
-                      </Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
-            </Box>
-
-            {cycles.length > 0 && (
-              <Box px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-                <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>
-                  the cycles in this flowsheet
-                </Text>
-                {cycles.map((c, i) => {
-                  const cut = c.edges.find((e) => verdict.tears.includes(e));
-                  return (
-                    <Text key={i} size="xs" ff="monospace"
-                      style={{ whiteSpace: "pre-wrap",
-                        overflowWrap: "anywhere" }}>
-                      {cut ? cycleString(c, cut)
-                        : `${c.units.join(" -> ")} -- NOT CUT`}
-                    </Text>
-                  );
-                })}
-              </Box>
-            )}
-          </Stack>
-        </Box>
-
-        {/* The construction comes second (DEV.md 4c C277): the question, the
-            flowsheet to cut, then steps 2-7 naming what the student did. */}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        {step(5)}
-        {step(6)}
-        {step(7)}
-
-        {/* ---------------- the engine ---------------- */}
-        <Box style={{ borderLeft: `3px solid ${MEASURED}`, paddingLeft: 12 }}>
-          <Title order={4}>
-            Measured: what Choupo says, in Choupo&apos;s own words
-          </Title>
-          <Text size="sm" mt={4}>
-            The switch below runs{" "}
-            <Text span ff="monospace" size="xs">tutorials/{TEAR_WITNESS}</Text>{" "}
-            — the same flowsheet as the first teaching graph, with real
-            components in it — twice over: once as the author wrote it, and
-            once with the{" "}
-            <Text span ff="monospace" size="xs">tearStreams</Text> declaration
-            renamed so the engine no longer reads it. Nothing below is written
-            by this page; the lines are lifted out of the run&apos;s own
-            output.
-          </Text>
-        </Box>
-
-        <Stack gap={10}>
-          <OriginMark of="engine" note="the witness run in this browser, with and without its tear declared; the lines are the engine's own" />
-          <Group gap="md" wrap="wrap">
-            <Switch size="sm" checked={withdrawn}
-              label={`withdraw the tearStreams ( ${TEAR_DECLARED} ) declaration`}
-              onChange={(e) => setWithdrawn(e.currentTarget.checked)} />
-            {run.busy && (
-              <Group gap={6}><Loader size="xs" />
-                <Text size="xs" c="dimmed">running the case…</Text></Group>
-            )}
+            <Button size="xs" variant="light"
+              onClick={() => setOrders((o) => ({ ...o, [g.id]: [...best.order] }))}>
+              fewest-tear order
+            </Button>
           </Group>
-
-          {findings.length > 0 && (
-            <Alert color="orange" title="The engine refused the plan">
-              <Stack gap={6}>
-                {findings.map((f, i) => (
-                  <Text key={i} size="xs" ff="monospace"
-                    style={{ whiteSpace: "pre-wrap",
-                      overflowWrap: "anywhere" }}>{f}</Text>
-                ))}
-              </Stack>
-              <Text size="sm" mt={8}>
-                Read what it did there. It found the cycle, named every unit
-                on it, named the stream that closes it, told you the exact
-                declaration that would fix it and the tool that seeds it — and
-                it did not pick the cut. That is the whole division of labour
-                this page is about.
-              </Text>
-            </Alert>
-          )}
-
-          {announcements.length > 0 && (
-            <Box component="details" px="sm" py={6}
-              style={{ borderLeft: `3px solid ${GRID}` }}>
-              {/* Folded (DEV.md 4c C277): the engine's raw log lines. */}
-              <Box component="summary" style={{ cursor: "pointer",
-                fontSize: "var(--mantine-font-size-sm)" }}>
-                A valid plan announcing its own cut (read it)
-              </Box>
-              {announcements.map((a, i) => (
-                <Text key={i} size="xs" ff="monospace" mt={4}
-                  style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                  {a}
-                </Text>
-              ))}
-              <Text size="sm" mt={6}>
-                A valid recycle shows its cuts rather than leaving them
-                implicit. The same run then solves the tear and reports the
-                answer; how it does that is the Wegstein EduTool&apos;s
-                subject.
-              </Text>
-            </Box>
-          )}
-
-          {run.result && !withdrawn && (
-            <Group gap="xs" wrap="wrap">
-              <Badge variant="light">the case converged</Badge>
-              {run.result.streams
-                .filter((s) => s.name === TEAR_DECLARED)
-                .map((s) => (
-                  <Badge key={s.name} variant="light">
-                    {s.name}: {s.F.toExponential(4)} kmol/s at{" "}
-                    {s.T.toFixed(2)} K
-                  </Badge>
-                ))}
-            </Group>
-          )}
-
-          {!run.busy && findings.length === 0 && announcements.length === 0
-            && run.err && (
-            <Alert color="red" title="The run did not finish">
-              <Text size="sm">{run.err}</Text>
-            </Alert>
-          )}
-
+          <Text size="xs" fw={600} tt="uppercase" c="dimmed" mt={8}>tearStreams ( … );</Text>
+          <Box style={{ border: `1px solid ${GRID}`, borderRadius: 4, padding: "6px 8px" }}>
+            <Text size="xs" ff="monospace" style={{ wordBreak: "break-all" }}>
+              tearStreams ({declared.length ? " " + declared.join(" ") + " " : " "});
+            </Text>
+          </Box>
+          <Text size="xs" c="dimmed">
+            Each stream of the drawing is a control: a click adds it to this list or removes it.  The
+            list corresponds to the line of the case's system/solverDict.
+          </Text>
+          <Button size="xs" variant="default"
+            disabled={declared.length === verdict.tears.length
+              && verdict.tears.every((t) => declared.includes(t))}
+            onClick={() => setDeclaredBy((d) => ({ ...d, [g.id]: verdict.tears }))}>
+            tears of this order
+          </Button>
           <PanelNote>
-            The withdrawal is a key rename, not a deletion: the list stays in
-            the file and the engine stops reading it, which is exactly the
-            state a case is in when its author forgot to declare the cut. A
-            knob on this page may not add, delete or re-nest a dict block — a
-            GUI that assembles blocks has become an editor, and cases here are
-            authored as text on disk.
+            {best.fewest === 1
+              ? "One tear suffices for this flowsheet in at least one valid order."
+              : `${best.fewest} tears are required, and no order needs fewer.`}{" "}
+            All {best.ordersSearched} orders were searched; {best.validOrders} are valid (the others leave
+            a backward stream on no cycle, an order mistake).  Several orders may reach the fewest; the
+            button gives one.
           </PanelNote>
         </Stack>
 
-        <LessonQuiz title="Check your understanding" questions={TEAR_QUIZ} lesson={TEAR_STEPS} />
-
-        <LessonLimits limits={TEAR_LIMITS} />
-
-        <LessonReferences tool="tear-streams" />
-      </Stack>
-    </Box>
+        <Stack gap={10}>
+          <OriginMark of="page" note="this chapter's graph arithmetic over the teaching graph (tearMath); no Choupo case is read here" />
+          {call.findings.length > 0 && (
+            <Alert color="red"
+              title={`The engine would refuse this plan: ${call.findings.length} `
+                + `finding${call.findings.length === 1 ? "" : "s"}`}>
+              <Stack gap={6}>
+                {call.findings.map((f) => (
+                  <Text size="xs" ff="monospace" key={f.kind + f.stream} style={MONO}>{f.message}</Text>
+                ))}
+              </Stack>
+            </Alert>
+          )}
+          {call.ok && (
+            <Alert color="teal" title="The engine would run this plan">
+              <Text size="sm">
+                Every backward stream is declared, every declared tear is a real cut, and the order can
+                be solved.  The engine announces the cut:{" "}
+                <Text span ff="monospace" size="xs">
+                  [plan] material recycle: tear &apos;{call.accepted[0] ?? "-"}&apos; cuts …
+                </Text>
+              </Text>
+            </Alert>
+          )}
+          <Group gap="xs" wrap="wrap">
+            <Badge variant="light" color={call.ok ? "teal" : "red"}>
+              {call.ok ? "valid plan" : "refused"}
+            </Badge>
+            <Badge variant="light" color="orange">
+              {verdict.tears.length} tear{verdict.tears.length === 1 ? "" : "s"}
+              {verdict.tears.length > 0 ? `: ${verdict.tears.join(", ")}` : ""}
+            </Badge>
+            <Badge variant="outline">{cycles.length} cycle{cycles.length === 1 ? "" : "s"}</Badge>
+            <Badge variant="outline">
+              Newton: {verdict.variablesNewton} variables, {verdict.sweepsPerNewtonStep} sweeps per Jacobian
+            </Badge>
+            <Badge variant="outline">
+              Wegstein: {verdict.variablesWegstein} variables, 1 sweep per iteration
+            </Badge>
+          </Group>
+          <Box style={{ width: "100%", overflowX: "auto" }}>
+            <Table striped withTableBorder fz="xs" miw={460}>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>backward stream</Table.Th>
+                  <Table.Th>producer → consumer</Table.Th>
+                  <Table.Th>closes a cycle</Table.Th>
+                  <Table.Th>verdict</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {verdict.backward.length === 0 ? (
+                  <Table.Tr>
+                    <Table.Td colSpan={4}>
+                      No backward stream: the flowsheet is solved in one pass, with no tear and no iteration.
+                    </Table.Td>
+                  </Table.Tr>
+                ) : verdict.backward.map((b) => (
+                  <Table.Tr key={b.name}>
+                    <Table.Td ff="monospace">{b.name}</Table.Td>
+                    <Table.Td ff="monospace">{b.producer} → {b.consumer}</Table.Td>
+                    <Table.Td>{b.onCycle ? "yes" : "no"}</Table.Td>
+                    <Table.Td>{b.onCycle ? "tear, declaration required" : "order mistake, unit to be moved"}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Box>
+          {cycles.length > 0 && (
+            <Box px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
+              <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>cycles of this flowsheet</Text>
+              {cycles.map((c, i) => {
+                const cut = c.edges.find((e) => verdict.tears.includes(e));
+                return (
+                  <Text key={i} size="xs" ff="monospace" style={MONO}>
+                    {cut ? cycleString(c, cut) : `${c.units.join(" -> ")} -- uncut`}
+                  </Text>
+                );
+              })}
+            </Box>
+          )}
+        </Stack>
+      </Box>
+    </Stack>,
   );
+
+  // ---- Worked examples --------------------------------------------------------
+  const ex1 = bench(
+    <Example n={1} title="Positions and backward streams of the reactor-separator loop">
+      <OriginMark of="page" note="tearMath judgePlan on the first teaching graph, declared order" />
+      <Rows head={["unit", "position"]}
+        rows={rsr.declaredOrder.map((u, i) => [rsr.units[u]!.name, String(i)])} />
+      <Text size="sm">
+        Stream recycle runs from split01 (position {rsr.declaredOrder.indexOf(3)}) to mixer01 (position{" "}
+        {rsr.declaredOrder.indexOf(0)}): pos(c) = {rsr.declaredOrder.indexOf(0)} is at or before pos(p) ={" "}
+        {rsr.declaredOrder.indexOf(3)}, so it is backward and, lying on the cycle, a tear.  The other
+        internal streams run to a later position.  Backward streams of this order: {rsrPlan.backward.map((b) => b.name).join(", ")};
+        tears: {rsrPlan.tears.join(", ")}.
+      </Text>
+    </Example>,
+  );
+  const exEngine2 = bench(
+    <Example n={2} title="The tear of process03_recycle, solved by Newton on the tear residual">
+      <OriginMark of="engine" note="process03_recycle with its tear declared, default Newton solver; the lines are the run's own" />
+      {newton.busy && (
+        <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the flowsheet…</Text></Group>
+      )}
+      {newton.err && (
+        <Alert color="red" title="The run did not finish"><Text size="sm">{newton.err}</Text></Alert>
+      )}
+      {announcements.map((a, i) => (
+        <Text key={i} size="xs" ff="monospace" style={MONO}>{a}</Text>
+      ))}
+      {(logOf(newton) ?? "").split("\n").map((l) => l.trim())
+        .filter((l) => l.startsWith("Recycle converged")).map((l, i) => (
+          <Text key={i} size="xs" ff="monospace" style={MONO}>{l}</Text>
+        ))}
+      <Group gap="xs" wrap="wrap">
+        {newton.result?.streams.filter((s) => s.name === TEAR_DECLARED).map((s) => (
+          <Badge key={s.name} variant="light">
+            {s.name}: {s.F.toExponential(4)} kmol/s at {s.T.toFixed(2)} K
+          </Badge>
+        ))}
+      </Group>
+      <Text size="sm">
+        The announced cut is the cycle of the first teaching graph, mixer01, reactor, separator and
+        split01 closed by the stream recycle.  The converged tear is the assumed stream that one
+        pass returns unchanged, within the recycle tolerance.
+      </Text>
+    </Example>,
+  );
+  const shared = graphOf("shared");
+  const sharedPlan = judgePlan(shared, shared.declaredOrder);
+  const ex3 = bench(
+    <Example n={3} title="Backward streams of the graph with two loops sharing a stream">
+      <OriginMark of="page" note="tearMath judgePlan on the second teaching graph, declared order" />
+      <Text size="sm">
+        Declared order: {names(shared, shared.declaredOrder)}.  Backward streams:{" "}
+        {sharedPlan.backward.map((b) => `${b.name} (${b.producer} → ${b.consumer})`).join("; ")}.  Both lie
+        on cycles, so the order forces {sharedPlan.tears.length} tears: {sharedPlan.tears.join(", ")}.
+        The stream toReactor, common to both cycles, runs from mixer01 to reactor, forward in this
+        order, and the engine refuses it as a tear.
+      </Text>
+    </Example>,
+  );
+  const ind = graphOf("independent");
+  const indOrder = [3, 4, 5, 0, 1, 2];
+  const indPlan = judgePlan(ind, indOrder);
+  const indDecl = judgeDeclaration(ind, indOrder, indPlan.tears);
+  const indValid = validOrder(ind, indPlan.tears, indOrder);
+  const ex4 = bench(
+    <Example n={4} title="A declaration-order mistake in the graph of two independent loops">
+      <OriginMark of="page" note="tearMath judgePlan, judgeDeclaration and validOrder on the third teaching graph" />
+      <Text size="sm">
+        Declared order: {names(ind, indOrder)}.  Backward streams: {indPlan.backward.map((b) => b.name).join(", ")}.{" "}
+        recycleA and recycleB close cycles and are declared.  {indPlan.orderMistakes.map((b) => b.name).join(", ")}{" "}
+        runs from {indPlan.orderMistakes[0]?.producer} to {indPlan.orderMistakes[0]?.consumer}; no path
+        leads back from the consumer to the producer, so it closes no cycle.  The engine refuses the plan:
+      </Text>
+      {indDecl.findings.map((f) => (
+        <Text key={f.stream} size="xs" ff="monospace" style={MONO}>{f.message}</Text>
+      ))}
+      <Text size="sm">
+        With the two tears removed, the units are released in the order{" "}
+        <Text span ff="monospace" size="xs">{indValid ? names(ind, indValid) : "none"}</Text>, which is the
+        order the engine prints for the paste.
+      </Text>
+    </Example>,
+  );
+  const mN = newtonTearVariables(logOf(newton));
+  const itN = recycleIterations(logOf(newton));
+  const itW = recycleIterations(logOf(wegstein));
+  const nc = rsr.nComponents, nt = rsrPlan.tears.length;
+  const nW = nt * (nc + 3), nN = nt * (nc + 2);
+  const fmt = (v: number | null): string => (v === null ? "-" : String(v));
+  const ex5 = bench(
+    <Example n={5} title="Variables, iterations and sweeps of process03_recycle under Newton and Wegstein">
+      <OriginMark of="engine" note="two runs of process03_recycle, recycleSolver Newton and Wegstein; the counts are read from each log" />
+      {(newton.busy || wegstein.busy) && (
+        <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the flowsheet…</Text></Group>
+      )}
+      <Rows
+        head={["solver", "variables (relation)", "variables (engine)", "iterations (engine)", "sweeps per iteration (relation)"]}
+        rows={[
+          ["Newton", String(nN), fmt(mN), fmt(itN), `${2 * nN} for the Jacobian`],
+          ["Wegstein", String(nW), "not printed", fmt(itW), "1"],
+        ]} />
+      <Text size="sm">
+        N_c = {nc} components and N_t = {nt} torn stream give n_N = {nN} and n_W = {nW}.  The engine prints{" "}
+        {fmt(mN)} variables for the Newton branch, equal to n_N.  The Wegstein branch prints no count; n_W
+        follows from its packing.  Wegstein spends one sweep per iteration, {fmt(itW)} sweeps in all.
+        Newton spends at most {itN === null ? "-" : `${itN} x (${2 * nN} + 1) = ${itN * (2 * nN + 1)}`} sweeps
+        when every iteration builds a Jacobian; the log does not count sweeps, so this is the relation's
+        bound and not a measurement.  Iteration counts of the two solvers are comparable only with the
+        cost of an iteration of each.
+      </Text>
+    </Example>,
+  );
+  const ex6 = bench(
+    <Example n={6} title="Fewest tears over all orders of the three teaching graphs">
+      <OriginMark of="page" note="tearMath bestOrder: exhaustive search over the orders of each graph" />
+      <Rows
+        head={["graph", "units", "orders", "valid orders", "tears as declared", "fewest tears"]}
+        rows={TEACH_GRAPHS.map((x) => {
+          const b = bestOrder(x);
+          return [x.label, String(x.units.length), String(b.ordersSearched), String(b.validOrders),
+            String(judgePlan(x, x.declaredOrder).tears.length), String(b.fewest)];
+        })} />
+      <Text size="sm">
+        The graph with two loops sharing a stream needs {judgePlan(shared, shared.declaredOrder).tears.length} tears as
+        declared and {bestOrder(shared).fewest} in the order {names(shared, bestOrder(shared).order)}, where the
+        tear is {bestOrder(shared).tears.join(", ")}.  The independent loops need two in every valid order,
+        and half of the {bestOrder(ind).ordersSearched} orders are valid.
+      </Text>
+    </Example>,
+  );
+  const m21 = mul2(LOOP_J2, LOOP_J1), m12 = mul2(LOOP_J1, LOOP_J2);
+  const e21 = eig2(m21), e12 = eig2(m12);
+  const ex7 = bench(
+    <Example n={7} title="Iteration matrix of a two-unit loop at the two cuts">
+      <OriginMark of="page" note="tearMath mul2 and eig2 on J1 = [[0.6, 0.1], [0.2, 0.5]] and J2 = [[0.5, 0.3], [0.1, 0.4]]" />
+      <Rows head={["cut at the inlet of", "iteration matrix", "trace", "determinant", "eigenvalues"]}
+        rows={[
+          ["unit 1", "J2 J1", (m21[0][0] + m21[1][1]).toFixed(4),
+            (m21[0][0] * m21[1][1] - m21[0][1] * m21[1][0]).toFixed(4), `${e21[0].toFixed(4)}, ${e21[1].toFixed(4)}`],
+          ["unit 2", "J1 J2", (m12[0][0] + m12[1][1]).toFixed(4),
+            (m12[0][0] * m12[1][1] - m12[0][1] * m12[1][0]).toFixed(4), `${e12[0].toFixed(4)}, ${e12[1].toFixed(4)}`],
+        ]} />
+      <Text size="sm">
+        The two matrices differ entry by entry and share trace, determinant and eigenvalues; direct
+        substitution gains a factor {e21[0].toFixed(3)} per pass at either cut.
+      </Text>
+    </Example>,
+  );
+  const plain = (t: string | undefined): string => norm(t ?? "");
+  const pageMsg = plain(judgeDeclaration(rsr, rsr.declaredOrder, []).findings[0]?.message);
+  const engineMsg = findings.map(plain).find((f) => f.startsWith("MISSING TEAR")) ?? "";
+  const ex8 = bench(
+    <Example n={8} title="The engine's refusal of process03_recycle with its tear withdrawn">
+      <OriginMark of="engine" note="process03_recycle with the tearStreams declaration withdrawn; the lines are the run's own" />
+      {withdrawn.busy && (
+        <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">running the case…</Text></Group>
+      )}
+      {findings.map((f, i) => (
+        <Text key={i} size="xs" ff="monospace" style={MONO}>{f}</Text>
+      ))}
+      {!withdrawn.busy && findings.length === 0 && withdrawn.err && (
+        <Alert color="red" title="The run did not finish"><Text size="sm">{withdrawn.err}</Text></Alert>
+      )}
+      <Text size="sm">
+        The declaration is withdrawn by renaming the key {`tearStreams`} to a name the engine reads as
+        another block, so the list stays in the file and is not read as the tear list.  The engine
+        finds the cycle, names the units on it and the stream that closes it, quotes the declaration
+        that would close it, and leaves the choice of cut to the author.  Beside it, the chapter's
+        transcription of the same pass gives{" "}
+        {engineMsg === "" ? "no engine line to compare" : engineMsg === pageMsg
+          ? "the same sentence, character for character after whitespace is collapsed"
+          : "a sentence that differs from the engine's"}.
+      </Text>
+      <Text size="xs" ff="monospace" style={MONO}>{pageMsg}</Text>
+      <OriginMark of="page" note="the refusal classes as read in validateSequentialPlan" />
+      <Rows head={["refusal", "condition", "remedy in the message"]} rows={REFUSALS} />
+    </Example>,
+  );
+
+  const blocks: LessonBlock[] = [
+    { id: "declared-order", title: TEAR_STEPS.find((s) => s.n === 1)!.title,
+      pieces: [figure, { kind: "step", n: 1 }, ex1] },
+    section("tear-fixed-point", 2, exEngine2),
+    section("backward-edges", 3, ex3),
+    section("cycles-and-mistakes", 4, ex4),
+    section("tear-variables", 5, ex5),
+    section("minimum-tears", 6, ex6),
+    section("iteration-matrix", 7, ex7),
+    section("plan-validation", 8, ex8),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Tear streams: where to cut a recycle",
+    question: TEAR_OPENING,
+    steps: TEAR_STEPS,
+    quiz: TEAR_QUIZ,
+    limits: TEAR_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="tear-streams" doc={doc} />;
 }

@@ -13,374 +13,447 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The tear-stream lesson, as DATA, so the arithmetic it claims can be
-  recomputed against the tool's own `tearMath` in tests/tearLesson.test.ts —
-  a page must not teach against its own code.
+  The tear-stream chapter, as DATA (C535, handbook form), so that the
+  arithmetic it states can be recomputed against `tearMath` in
+  tests/tearChapter.test.ts.
 
-  THE SPINE.  A sequential-modular solver walks the units once in the order
-  they are declared.  A cycle has no first unit, so something must be guessed;
-  the guessed stream is the tear.  Everything else follows from that one
-  sentence — why a cut is needed, which edges may be cut, what a cut costs,
-  and why the count of cuts is a property of the order rather than of the
-  loops.
+  THE CHAPTER.  Eight sections, each titled by its quantity or method: the
+  sequential solution in declared order, the tear and the fixed-point
+  problem, backward edges, cycles and order mistakes, tear variables and the
+  cost of a sweep, the minimum number of tears, the iteration matrix under a
+  change of cut, and the engine's plan validation with its seven named
+  refusals.  The central relation is the criterion for a backward edge,
+  pos(consumer) <= pos(producer), derived in the third section; the
+  minimum-tear count is derived in the sixth as a minimum feedback arc set.
 
-  THE DIVISION OF LABOUR, which is the reason the page exists rather than a
-  chapter.  Choupo finds every cycle, names it, refuses an undeclared one
-  seven ways by name, and prints a valid order to paste — and then stops,
-  because `tearSelection auto` is deliberately deferred: cycle DETECTION is
-  the engine's job and tear CHOICE is the author's.  Steps 1-6 are what the
-  author has to decide; step 7 is what the engine will say if they decide it
-  badly, and the page runs it.
+  Sections 1 to 7 work on three teaching graphs declared in tearMath (named
+  boxes and arrows, no thermodynamics) and on small matrices; the engine
+  appears in sections 5 and 8, running process03_recycle.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The chapter's opening paragraph: its summary. */
+export const TEAR_OPENING = "A sequential-modular simulator solves the units once, in the order in which they "
+  + "are declared.  A recycle has no first unit, so one stream of each cycle is assumed, the units are "
+  + "solved in order, and the stream returned is compared with the stream assumed: that stream is the "
+  + "tear, and the comparison is the fixed-point problem x = G(x).  A stream needs a tear exactly when "
+  + "it arrives at a unit that has already been solved, that is, when its consumer is at or before its "
+  + "producer in the declared order.  For a given order the tear set is therefore forced; the fewest "
+  + "tears a flowsheet can be solved with is the minimum over valid orders, which equals the size of a "
+  + "minimum feedback arc set of the unit graph.  The engine detects every cycle and refuses an "
+  + "inconsistent plan by name; the choice of order, and with it the choice of tears, is the author's.  "
+  + "The figures work on three teaching graphs; the engine runs the tutorial recycle process03_recycle.";
+
 export const TEAR_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A sequential solver walks the units once, in the order you wrote them",
-    body: "This is the whole premise, and it is worth being precise about "
-      + "because everything below is a consequence. Choupo takes the "
-      + "flattened unit list and executes it in declared order. It does not "
-      + "topologically sort it for you, and it does not decide for itself "
-      + "which unit is ready. When it reaches a unit it reads that unit's "
-      + "inlet streams out of the registry and solves it — so if a unit's "
-      + "feed had not been computed yet, it would read the value sitting in "
-      + "the case's 0/ directory and give a wrong answer with a successful "
-      + "exit code. Choupo does not let that happen today: before any unit "
-      + "runs, it checks that every inlet is a feed, the output of an "
-      + "earlier unit, or a declared tear, and refuses the plan by name "
-      + "otherwise (step 7).",
-    note: "That failure used to be silent, which is why step 7 exists. The "
-      + "0/ completeness contract pre-seeds every stream, so the historical "
-      + "\"input stream not in registry\" guard could no longer fire, and two "
-      + "different mistakes — an undeclared recycle, and an acyclic "
-      + "flowsheet declared in the wrong order — both produced a plausible "
-      + "number at exit 0 until the plan validation was added (2026-07-25). "
-      + "Both now refuse, MISSING TEAR and INVALID ORDER, before a single "
-      + "unit is solved, and a refused plan writes no converged/ "
-      + "(check_sequential_plan runs both through the binary).",
+    title: "Sequential solution in declared order",
+    body: "The engine takes the flattened unit list and executes it once per pass in declared order.  It "
+      + "does not topologically sort the list and does not decide which unit is ready.  When a unit is "
+      + "reached, its inlet streams are read from the stream registry; the result is correct only if "
+      + "every inlet is a feed of the domain, the outlet of a unit earlier in the list, or a declared "
+      + "tear.  The engine checks this once the tear list is final and the state of every stream has been "
+      + "read from the case's 0/ directory, and before any unit is solved: a plan that violates it is "
+      + "refused by name (the seven refusals are listed in the last section) and writes no converged/ "
+      + "state.  The refusal replaced an earlier behaviour in which a unit whose feed had not been "
+      + "computed read the seed value in 0/ and returned a plausible number at exit code 0.  The standard "
+      + "treatment of the ordering of a sequential-modular flowsheet is the partitioning, precedence "
+      + "ordering and tearing material of Westerberg, Hutchison, Motard and Winter (1979, Process "
+      + "Flowsheeting).",
+    note: "In the engine: Flowsheet::validateSequentialPlan in src/unitOperations/flowsheet/Flowsheet.cpp "
+      + "validates the order against the declared tears, and a refusal is raised before any unit is "
+      + "solved.",
   },
   {
     n: 2,
-    title: "A cycle has no first unit, so one stream has to be assumed",
-    body: "Follow a recycle round: the mixer needs the recycle to compute its "
-      + "outlet, the recycle comes from the splitter, the splitter needs the "
-      + "separator, the separator needs the reactor, the reactor needs the "
-      + "mixer. There is no unit you can start at whose feeds are all known. "
-      + "The only way to walk the list once is to assume one of those "
-      + "streams, walk, and compare what comes back with what you assumed. "
-      + "That stream is the tear, and the comparison is the fixed-point "
-      + "problem the Wegstein EduTool is about.",
+    title: "Tear stream and the fixed-point problem",
+    body: "In a cycle every unit needs the output of another, so no unit has all its feeds known.  Cutting "
+      + "one stream of the cycle leaves a chain that can be solved from one end to the other.  The cut "
+      + "stream then has two roles: an assumed input x at the head of the chain and a computed output "
+      + "G(x) at its tail, where G is one pass through the flowsheet in declared order.  The recycle is "
+      + "converged when the two agree, x = G(x), or equivalently when the tear residual r(x) = G(x) - x "
+      + "vanishes.  The default solver of the engine applies Newton's method to r with a finite-difference "
+      + "Jacobian; Wegstein's method and direct substitution, with or without relaxation, are selected "
+      + "with `recycleSolver`.  The tear vector is the whole state of the cut stream: its flow, "
+      + "composition, temperature and pressure.",
     derivation: [
-      { step: "Cut one edge of the cycle. What is left is a chain that can "
-          + "be walked from one end to the other." },
-      { step: "The cut leaves the stream with two roles: an assumed input at "
-          + "the top of the chain, and a computed output at the bottom.",
-        eq: String.raw`x_\mathrm{assumed} \;\longrightarrow\; \text{walk the chain} \;\longrightarrow\; G(x_\mathrm{assumed})`},
-      { step: "Iterate until the two agree. Choupo does this by Newton on "
-          + "the tear residual by default, or by Wegstein if the case asks.",
+      { step: "Cut one stream of each cycle.  The units can then be solved in a single pass from the "
+          + "assumed tear to the returned tear.",
+        eq: String.raw`x_{\mathrm{assumed}} \;\longrightarrow\; \text{one pass in declared order} \;\longrightarrow\; G(x_{\mathrm{assumed}})`},
+      { step: "The assumption is consistent when the stream returned equals the stream assumed.",
         eq: String.raw`x = G(x)`},
+      { step: "In residual form, with the iteration of the default solver.",
+        eq: String.raw`r(x) = G(x) - x = 0, \qquad J_{r}\,\Delta x = -\,r(x)`},
     ],
-    formula: String.raw`x = G(x)`,
+    formula: String.raw`x = G(x) \qquad\qquad r(x) = G(x) - x`,
     where: [
-      { sym: "x", means: "the tear vector — the assumed state of the cut "
-        + "stream: its total flow, its composition, its temperature and its "
-        + "pressure" },
-      { sym: "G", means: "one complete pass through the flowsheet in declared "
-        + "order, starting from that assumption" },
-      { sym: "x_\\mathrm{assumed}",
-        means: "the same tear vector, written out where the "
-        + "point is that it is an assumption being handed to the plant rather "
-        + "than an answer" },
+      { sym: "x", means: "the tear vector: flow, composition, temperature and pressure of the cut stream" },
+      { sym: "G", means: "one pass through the flowsheet in declared order, from the assumed tear to the returned tear" },
+      { sym: "x_{\\mathrm{assumed}}", means: "the tear vector handed to the first unit of the chain" },
+      { sym: "r", means: "the tear residual, the difference between the returned and the assumed tear" },
+      { sym: "J_{r}", means: "the Jacobian of the residual with respect to the tear vector" },
+      { sym: "\\Delta x", means: "the Newton step in the tear vector" },
     ],
-    note: "Nothing here is special to chemical engineering. It is the "
-      + "standard way of turning a cyclic directed graph into a walkable one, "
-      + "and every sequential-modular simulator does it.",
+    note: "In the engine: the recycle outer loop in Flowsheet.cpp; the Newton branch packs the tear vector "
+      + "as component flows, temperature and pressure, the Wegstein branch as flow, mole fractions, "
+      + "temperature and pressure.  The relaxation and Wegstein chapters treat the iteration itself.",
   },
   {
     n: 3,
-    title: "Which edges may be cut: the ones that point backwards",
-    body: "Here is the part that is easy to get wrong, and it is the reason "
-      + "this page exists as well as the chapter. A tear is not any edge of a "
-      + "cycle. Because the solver walks the declared order, an edge only "
-      + "needs a cut if it arrives at a unit that has already run — that is, "
-      + "if it points backwards in that order. An edge that points forwards "
-      + "needs no cut, and Choupo refuses to accept one as a tear, in those "
-      + "words: a forward stream needs no cut; remove it from tearStreams.",
+    title: "Backward edges",
+    body: "Because the units are solved in declared order, a stream needs a cut exactly when it arrives at "
+      + "a unit that has already been solved.  Each unit has a position in the list; a stream runs from "
+      + "the position of its producer to the position of its consumer.  It is backward when the consumer "
+      + "is at or before the producer; a consumer at the same position is a unit that feeds on its own "
+      + "outlet, a cycle of one unit.  A forward stream needs no cut and the engine refuses it as a tear "
+      + "(FORWARD TEAR).  A backward stream that lies on a cycle must be declared, and one that is not "
+      + "declared is refused (MISSING TEAR).  For a given order the tear set is therefore not a choice: "
+      + "it is the set of backward edges that close cycles.  The statement is the premise of the "
+      + "ordering methods of the sequential-modular literature, where the tear set follows from the "
+      + "precedence order (Barkley and Motard 1972; Upadhye and Grens 1975).",
     derivation: [
-      { step: "Write the units in the order they are declared and give each "
-          + "a position. An edge runs from its producer's position to its "
-          + "consumer's." },
-      { step: "The edge is backward when the consumer sits at or before the "
-          + "producer. At the same position means a unit consuming its own "
-          + "output, which is a genuine one-unit cycle.",
-        eq: String.raw`\text{backward} \iff \mathrm{pos}(\text{consumer}) \le \mathrm{pos}(\text{producer})`},
-      { step: "Every backward edge must be declared, and no forward one may "
-          + "be. So for a given order the tear set is not a choice: it is "
-          + "the set of backward edges." },
+      { step: "Number the units in the declared order.  A stream from producer p to consumer c is "
+          + "read after it is written only if the consumer is later in the list.",
+        eq: String.raw`\text{forward} \iff \mathrm{pos}(c) > \mathrm{pos}(p)`},
+      { step: "Every stream not forward is read before it is written in the same pass.  A one-unit "
+          + "cycle, c = p, belongs to this case.",
+        eq: String.raw`\text{backward} \iff \mathrm{pos}(c) \le \mathrm{pos}(p)`},
+      { step: "A backward stream on a cycle must be assumed, and no forward stream may be assumed, so "
+          + "the declared tears are the backward streams that close a cycle.",
+        eq: String.raw`T(\pi) = \{\, e : \mathrm{pos}(c_{e}) \le \mathrm{pos}(p_{e}) \ \text{and } e \text{ lies on a cycle} \,\}`},
     ],
-    formula: String.raw`\text{backward} \iff \mathrm{pos}(\text{consumer}) \le \mathrm{pos}(\text{producer})`,
+    formula: String.raw`\text{backward} \iff \mathrm{pos}(c) \le \mathrm{pos}(p)`,
     where: [
-      { sym: "\\mathrm{pos}",
-        means: "the position of a unit in the declared list — "
-        + "first unit is 0, and the solver reaches them in that order" },
+      { sym: "\\mathrm{pos}", means: "the position of a unit in the declared list; the first unit has position 0" },
+      { sym: "p", means: "the producing unit of a stream" },
+      { sym: "c", means: "the consuming unit of a stream" },
+      { sym: "T(\\pi)", means: "the tear set forced by the order pi" },
+      { sym: "\\pi", means: "an order of the units" },
+      { sym: "e", means: "a stream between two units" },
+      { sym: "c_{e}", means: "the consumer of stream e" },
+      { sym: "p_{e}", means: "the producer of stream e" },
     ],
-    note: "The panel above marks each edge forward or backward as you reorder "
-      + "the units, and names the tears that follow.",
+    note: "In the engine: the ordered walk of validateSequentialPlan compares positions, with the "
+      + "comparison written as less than or equal so that a unit consuming its own outlet counts as "
+      + "backward.",
   },
   {
     n: 4,
-    title: "Backward is not the same as a recycle, and Choupo tells the two apart",
-    body: "An edge can point backwards for two entirely different reasons. "
-      + "Either it closes a real material cycle — the plant genuinely sends "
-      + "matter round a loop — or the plant is a plain chain and you simply "
-      + "wrote the units in the wrong order. Both look identical to a naive "
-      + "solver, and they need opposite remedies: the first needs a tear and "
-      + "an iteration; the second needs the units moved. Declaring a tear "
-      + "for the second compensates a typing mistake with an artificial "
-      + "iteration: with no loop behind it the iteration settles on the "
-      + "producer's answer, so the number comes out right, but the plan "
-      + "now claims a recycle the plant does not have and hides the mistake "
-      + "— which is why Choupo refuses it rather than running it. Leaving "
-      + "it undeclared is what gives the wrong answer: the consumer reads "
-      + "its 0/ seed.",
+    title: "Cycles and declaration-order mistakes",
+    body: "A backward stream arises for two different reasons.  It may close a material cycle, a real "
+      + "recycle that needs a tear and an iteration; or the flowsheet may be acyclic at that stream and "
+      + "the units merely declared in the wrong order, which needs the units moved.  A tear declared for "
+      + "the second case supplies an artificial iteration that settles on the producer's value, so the "
+      + "number can come out right while the plan claims a recycle the plant does not have; an "
+      + "undeclared one leaves the consumer reading the seed in 0/.  The two cases are told apart by "
+      + "reachability over all the streams of the plant, forward and backward alike, since a loop may "
+      + "close through another backward stream.  The engine enumerates the cycle through the stream, "
+      + "quotes it, and names the two outcomes differently.",
     derivation: [
-      { step: "Take the backward edge from producer P to consumer C. Ask "
-          + "whether C can reach P by following the plant's edges — all of "
-          + "them, forward and backward, as the engine does: a loop may "
-          + "close through another backward edge." },
-      { step: "If it can, the edge closes a cycle and is a real recycle. "
-          + "This is a tear." },
-      { step: "If it cannot, there is no loop: the producer is simply "
-          + "declared too late. This is an order mistake, and the fix is to "
-          + "move the unit, not to add a tear." },
+      { step: "Take a backward stream from producer p to consumer c.  The stream closes a cycle exactly "
+          + "when p can be reached from c by following streams.",
+        eq: String.raw`e = (p \to c) \text{ lies on a cycle} \iff p \in \mathrm{Reach}(c)`},
+      { step: "If it does, it is a recycle and a tear; if not, the producer is declared too late and the "
+          + "unit has to move.",
+        eq: String.raw`p \notin \mathrm{Reach}(c) \;\Rightarrow\; \text{order mistake}`},
     ],
-    note: "Choupo makes exactly this test and names the two outcomes "
-      + "differently — MISSING TEAR quotes the cycle it found and the "
-      + "declaration that would close it; INVALID ORDER says the edge lies "
-      + "on no cycle and this is a declaration-order mistake, not a recycle. "
-      + "Where the problem is the order it also prints a valid order to "
-      + "paste.",
+    formula: String.raw`e = (p \to c) \text{ lies on a cycle} \iff p \in \mathrm{Reach}(c)`,
+    where: [
+      { sym: "e", means: "a stream from the producing unit p to the consuming unit c" },
+      { sym: "p", means: "the producer of the stream" },
+      { sym: "c", means: "the consumer of the stream" },
+      { sym: "\\mathrm{Reach}(c)", means: "the set of units reachable from c by following streams" },
+    ],
+    note: "In the engine: the ordered walk reports MISSING TEAR for an undeclared backward stream on a "
+      + "cycle and INVALID ORDER for one on no cycle; the second also prints a valid order, found by "
+      + "the method of the last section.",
   },
   {
     n: 5,
-    title: "What a cut costs, in the only currency the solver spends",
-    body: "Every tear adds variables to the outer problem, and the count "
-      + "depends on which solver runs. Wegstein packs the total flow, every "
-      + "mole fraction, the temperature and the pressure; Newton packs "
-      + "component flows, the temperature and the pressure, which is one "
-      + "fewer because it avoids the "
-      + "redundancy of fractions that must sum to one. That difference is "
-      + "small. The difference that is not small is what a step costs: "
-      + "Newton builds its Jacobian by central finite differences, which is "
-      + "two complete flowsheet sweeps per tear variable, while a Wegstein "
-      + "step costs one sweep however long the vector is.",
+    title: "Tear variables and the cost of a sweep",
+    body: "Every torn stream adds unknowns to the outer problem, and their number depends on the solver.  "
+      + "The Wegstein branch packs the total flow, every mole fraction, the temperature and the pressure, "
+      + "N_c + 3 values per torn stream.  The Newton branch packs the component flows, the temperature "
+      + "and the pressure, N_c + 2 values, since the fractions are redundant with the total flow.  A "
+      + "sweep is one pass through the flowsheet.  A Wegstein iteration costs one sweep however long "
+      + "the vector is.  A Newton iteration builds its Jacobian by central differences, which perturbs "
+      + "each unknown up and down and so costs two sweeps per unknown, plus the evaluation at the "
+      + "base point; a variable pressed against a bound is differenced on one side.  The number of "
+      + "iterations differs between the solvers and is read from the engine in the example; the "
+      + "cost per iteration follows from the relations below.",
     derivation: [
-      { step: "Per torn stream, the Wegstein branch packs the total flow, "
-          + "every mole fraction, the temperature and the pressure "
-          + "(src/unitOperations/flowsheet/Flowsheet.cpp:1997-2030).",
-        eq: String.raw`n_W = N_t (N_c + 3)`},
-      { step: "Per torn stream, the Newton branch packs component flows, "
-          + "the temperature and the pressure "
-          + "(src/unitOperations/flowsheet/Flowsheet.cpp:4004-4013). The "
-          + "pressure has been a tear variable since DEV.md 4c C186 (5).",
-        eq: String.raw`n_N = N_t (N_c + 2)`},
-      { step: "And one Newton step perturbs each of those variables up and "
-          + "down, running a full sweep at each. That is the usual case: a "
-          + "variable pressed against a bound is differenced on one side "
-          + "only (src/solver/NewtonND.cpp:190-259).",
-        eq: String.raw`\text{sweeps per Newton step} = 2 n_N`},
+      { step: "Variables per torn stream, Wegstein and Newton branches.",
+        eq: String.raw`n_{W} = N_{t}\,(N_{c} + 3) \qquad n_{N} = N_{t}\,(N_{c} + 2)`},
+      { step: "A central difference of the residual in unknown j needs two evaluations, each a sweep.",
+        eq: String.raw`\frac{\partial r}{\partial x_{j}} \approx \frac{r(x + h\,e_{j}) - r(x - h\,e_{j})}{2h}`},
+      { step: "The Jacobian of the Newton branch costs two sweeps per unknown; a Wegstein iteration "
+          + "costs one sweep.",
+        eq: String.raw`s_{N} = 2\,n_{N} \qquad s_{W} = 1`},
     ],
-    formula: String.raw`\begin{aligned}
-n_W &= N_t (N_c + 3) &\qquad n_N &= N_t (N_c + 2)\\[4pt]
-\text{sweeps per Newton step} &= 2 n_N &\qquad \text{per Wegstein step} &= 1
-\end{aligned}`,
+    formula: String.raw`n_{W} = N_{t}\,(N_{c} + 3) \qquad n_{N} = N_{t}\,(N_{c} + 2) \qquad s_{N} = 2\,n_{N}`,
     where: [
-      { sym: "N_t", means: "the number of torn streams" },
-      { sym: "N_c", means: "the number of components the flowsheet carries" },
-      { sym: "n_W", means: "tear variables under the Wegstein branch" },
-      { sym: "n_N", means: "tear variables under the Newton branch" },
+      { sym: "N_{t}", means: "the number of torn streams" },
+      { sym: "N_{c}", means: "the number of components of the flowsheet" },
+      { sym: "n_{W}", means: "the number of tear variables of the Wegstein branch" },
+      { sym: "n_{N}", means: "the number of tear variables of the Newton branch" },
+      { sym: "r", means: "the tear residual" },
+      { sym: "x_{j}", means: "the j-th tear variable" },
+      { sym: "e_{j}", means: "the unit vector of the j-th tear variable" },
+      { sym: "h", means: "the finite-difference step, of the order of the square root of the machine precision times the scale of the variable" },
+      { sym: "s_{N}", means: "the sweeps spent on the Jacobian of one Newton iteration" },
+      { sym: "s_{W}", means: "the sweeps spent in one Wegstein iteration" },
     ],
-    note: "So a second tear on a five-component plant costs Newton fourteen "
-      + "extra sweeps per step, 2 x (5 + 2). That is the arithmetic behind the standing "
-      + "advice to cut as few streams as you can — and the next step is "
-      + "about the fact that how few is not decided by the loops.",
+    note: "In the engine: the two packings are in Flowsheet.cpp (the Wegstein pack and the Newton pack "
+      + "of the recycle loop), and the central difference is fdJacobian in src/solver/NewtonND.cpp.  The "
+      + "Newton branch prints its variable count, `Newton over 1 tear stream(s), 6 variables`.",
   },
   {
     n: 6,
-    title: "Fewest tears is a property of the order, not of the number of loops",
-    body: "Count the loops and cut one edge of each, and you will often cut "
-      + "more than you need: two cycles that share an edge can both be "
-      + "opened by cutting it once. But in Choupo you cannot simply nominate "
-      + "that shared edge, because a tear must point backwards and the "
-      + "shared edge may point forwards in the order you wrote. Reorder the "
-      + "units and it points backwards, and now one cut does the work of "
-      + "two. That is the real decision: in a sequential-modular simulator, "
-      + "choosing the tears is choosing the order.",
+    title: "Minimum number of tears",
+    body: "Counting loops and cutting one stream of each overstates the need when cycles share a stream: "
+      + "one cut at a shared stream opens both.  In a sequential-modular solver the cut must be a "
+      + "backward stream, so whether the shared stream can be cut depends on the order.  The fewest "
+      + "tears of a flowsheet is the minimum of |T(pi)| over the valid orders pi, and the derivation "
+      + "shows it equals the size of a minimum feedback arc set of the unit graph, the smallest set of "
+      + "streams whose removal leaves no cycle.  Finding a minimum feedback arc set is NP-hard in "
+      + "general (Karp 1972); the flowsheets of a plant are small enough that the problem is solved "
+      + "exactly, and the tearing algorithms of Upadhye and Grens (1972) and of Pho and Lapidus (1973) "
+      + "address it.  The figures search all N_u! orders exhaustively.",
     derivation: [
-      { step: "Fix an order. The tears are then forced: the backward edges "
-          + "that close cycles." },
-      { step: "Vary the order. Different edges become backward, so different "
-          + "tear sets become reachable — and some orders are not valid at "
-          + "all, because they leave a backward edge on no cycle." },
-      { step: "The fewest tears this flowsheet can be solved with is "
-          + "therefore a minimum over valid orders, and the panel above "
-          + "searches all of them exhaustively rather than guessing." },
+      { step: "Remove the tears T(pi) of a valid order pi.  Every remaining stream is forward, so no cycle "
+          + "remains: T(pi) is a feedback arc set.",
+        eq: String.raw`\tau \;\ge\; \phi \qquad\text{where } \tau = \min_{\pi\ \mathrm{valid}} \lvert T(\pi) \rvert`},
+      { step: "Conversely, let F be a minimum feedback arc set and order the units by a topological "
+          + "order of the graph without F.  Every stream outside F is forward, so the backward streams "
+          + "lie in F, and each stream of F closes a cycle because F is minimal.  The order is valid "
+          + "and has at most phi tears.",
+        eq: String.raw`\tau \;\le\; \phi`},
+      { step: "Hence the fewest tears equals the minimum feedback arc set.",
+        eq: String.raw`\tau = \phi = \min\{\, \lvert F \rvert : F \ \text{a feedback arc set of the unit graph} \,\}`},
     ],
-    note: "Fewest is not the same as best, and the page does not pretend "
-      + "otherwise. A tear whose composition barely moves round the loop "
-      + "converges faster than one the loop amplifies, and a tear an author "
-      + "can make a sensible first guess at converges faster than one they "
-      + "cannot. None of that is visible in the graph, which is precisely "
-      + "why Choupo detects your cycles and refuses to choose your cut.",
+    formula: String.raw`\tau = \phi = \min\{\, \lvert F \rvert : F \ \text{a feedback arc set} \,\}`,
+    where: [
+      { sym: "\\tau", means: "the fewest tears over the valid orders" },
+      { sym: "\\phi", means: "the size of a minimum feedback arc set of the unit graph" },
+      { sym: "\\pi", means: "an order of the units" },
+      { sym: "T(\\pi)", means: "the tear set forced by the order pi" },
+      { sym: "F", means: "a set of streams whose removal leaves the unit graph without a cycle" },
+      { sym: "N_{u}", means: "the number of units" },
+    ],
+    note: "In the engine: the engine takes the order and the tears as given; the minimum is not searched.  "
+      + "`tearSelection auto` is named in the contract and deferred.",
   },
   {
     n: 7,
-    title: "What the engine does when you get it wrong",
-    body: "The plan is validated once the tear list is final and the state "
-      + "has been read and seeded from 0/, and before any unit is solved "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:2457 reads 0/, "
-      + "Flowsheet.cpp:2843 validates the plan) — so an invalid plan refuses "
-      + "with every stream still at its 0/ value, and writes no converged/. "
-      + "The findings are collected and reported as one list, "
-      + "each carrying its own remedy — a lint tool describes the whole "
-      + "state of a case, not the first defect it meets — and each refusal "
-      + "names what it found rather than saying that something is wrong. "
-      + "Run the case below with and without its tear and read Choupo's own "
-      + "words.",
-    note: "The seven named refusals: MISSING TEAR (a backward edge on a "
-      + "cycle, undeclared — quotes the cycle and the declaration that "
-      + "closes it); INVALID ORDER (a backward edge on no cycle — a "
-      + "declaration-order mistake, not a recycle); FORWARD TEAR (declared, "
-      + "but consumed only after its producer); OFF-CYCLE TEAR (points "
-      + "backwards but lies on no cycle); INLET TEAR (declared, but it is a "
-      + "domain inlet with no producer); UNCONSUMED TEAR (nothing consumes "
-      + "it, so no cut is needed); UNKNOWN TEAR (not a stream of this graph "
-      + "at all — check the spelling). A valid plan is announced instead, "
-      + "with its cuts shown: the recycle structure is never implicit.",
+    title: "Equal-count tear sets and the iteration matrix",
+    body: "Two tear sets of the same size are not equally good by count alone, and the graph does not rank "
+      + "them.  For a flowsheet with a single loop a derived result applies to direct substitution and "
+      + "to relaxation: the asymptotic rate does not depend on where the loop is cut.  Let J_k be the "
+      + "Jacobian of unit k with respect to its inlet, evaluated at the converged state.  Cutting at "
+      + "the inlet of unit k gives the iteration matrix J_(k-1) ... J_1 J_n ... J_k, a cyclic "
+      + "permutation of the same product, and the nonzero eigenvalues of AB and BA coincide (Horn and Johnson, Matrix Analysis, "
+      + "the section on eigenvalues of products).  What changes with the cut is the size of the tear "
+      + "vector, the quality of the first guess the author can give, and the range of the nonlinearity "
+      + "over which the iteration is carried.  The weighted criteria of Upadhye and Grens (1975) rank "
+      + "tear sets of equal count by such quantities.  A flowsheet with several loops lacks this "
+      + "invariance, because the cut changes which loops the iteration matrix couples.",
+    derivation: [
+      { step: "For one loop through units 1 to n, cut at the inlet of unit k.  One pass applies units "
+          + "k, k+1, ..., n, 1, ..., k-1 in turn, so its Jacobian at the fixed point is the ordered "
+          + "product.",
+        eq: String.raw`M_{k} = J_{k-1} \cdots J_{1}\,J_{n} \cdots J_{k}`},
+      { step: "Write M_k = A B with A = J_(k-1)...J_1 and B = J_n...J_k.  The cut at the inlet of "
+          + "unit 1 applies the same factors in the cyclic order B A.",
+        eq: String.raw`M_{k} = A\,B \qquad M_{1} = B\,A`},
+      { step: "The nonzero eigenvalues of AB and BA are the same, so the spectral radius governing "
+          + "direct substitution is independent of the cut.",
+        eq: String.raw`\rho(A\,B) = \rho(B\,A)`},
+    ],
+    formula: String.raw`\rho(A\,B) = \rho(B\,A)`,
+    where: [
+      { sym: "J_{k}", means: "the Jacobian of the k-th unit of the loop with respect to its inlet stream" },
+      { sym: "M_{k}", means: "the iteration matrix of direct substitution when the loop is cut at the inlet of unit k" },
+      { sym: "A", means: "the product J_(k-1) ... J_1 of the Jacobians of the units before unit k" },
+      { sym: "B", means: "the product J_n ... J_k of the Jacobians of unit k and the units after it" },
+      { sym: "M_{1}", means: "the iteration matrix when the loop is cut at the inlet of unit 1" },
+      { sym: "\\rho", means: "the spectral radius, the largest absolute eigenvalue" },
+    ],
+    note: "In the engine: the tear Jacobian of the Newton branch is built numerically at the tear, "
+      + "so the product above appears as a finite-difference matrix rather than as a formula.",
+  },
+  {
+    n: 8,
+    title: "Plan validation and the named refusals",
+    body: "The engine validates the plan once the tear list is final and the state has been read and "
+      + "seeded from 0/, and before any unit is solved, so a refused plan writes no converged/ state.  "
+      + "The findings are collected and printed as one list, each with its remedy.  Seven refusals are "
+      + "named.  MISSING TEAR: a backward stream on a cycle that is not declared; the message quotes "
+      + "the cycle and the declaration that closes it.  INVALID ORDER: a backward stream on no cycle, a "
+      + "declaration-order mistake, followed by a valid order to paste.  FORWARD TEAR: a declared tear "
+      + "that is consumed only after its producer.  OFF-CYCLE TEAR: a declared tear that points "
+      + "backward but lies on no cycle.  INLET TEAR: a declared tear that is a domain inlet and has no "
+      + "producer.  UNCONSUMED TEAR: a declared tear that no unit consumes.  UNKNOWN TEAR: a declared "
+      + "name that is not a stream of the graph.  The valid order printed with INVALID ORDER is the "
+      + "order of the units with the declared tears removed: a unit is released when every stream it "
+      + "consumes is a feed, a declared tear or the outlet of a unit already placed, and ties go to the "
+      + "lowest declared index.  A valid plan is announced with its cuts, `[plan] material recycle: "
+      + "tear 'x' cuts ...`, so that the recycle structure is stated rather than implied.  The engine "
+      + "detects every cycle and names it; the choice of cut stays with the author, and the selection "
+      + "of tears by the engine itself is deliberately deferred.",
+    note: "In the engine: validateSequentialPlan in Flowsheet.cpp, two passes: the ordered walk, then "
+      + "the declared-tear pass.  The sentences printed are the engine's own and are quoted unchanged "
+      + "in Example 8.",
   },
 ];
 
 export const TEAR_LIMITS: readonly LessonLimit[] = [
   {
     id: "graphs-are-teaching",
-    title: "The three flowsheets in the panel are teaching graphs, not cases",
-    body: "They are named boxes and named arrows declared in tearMath.ts. "
-      + "Nothing in them is thermodynamic and no Choupo case is read to draw "
-      + "them, so the verdicts beside them are graph theory rather than "
-      + "engine output. The engine's own contract is exercised in the second "
-      + "panel, on a real case, and what it prints there is quoted verbatim. "
-      + "If the two ever disagree, the engine is right.",
+    title: "Teaching graphs",
+    body: "The three flowsheets of the figures are named boxes and named arrows declared in the "
+      + "chapter's own module, with no thermodynamics and no Choupo case read to draw them.  The "
+      + "verdicts beside them are graph theory over those graphs; the engine's own contract is "
+      + "exercised on the bundled case of the last section, and where the two differ the engine "
+      + "governs.",
   },
   {
     id: "no-ranking",
-    title: "Nothing here ranks candidate tears, and that is deliberate",
-    body: "The panel computes the fewest tears a valid order can achieve. It "
-      + "does not tell you which of two equally cheap plans converges "
-      + "faster, because that depends on how much the stream moves round the "
-      + "loop, on whether the loop amplifies a disturbance in it, and on "
-      + "whether you can make a sensible first guess at its state — none of "
-      + "which is in the graph. Choupo declines that judgement too: "
-      + "tearSelection auto is named in the contract and deliberately "
-      + "deferred.",
+    title: "Ranking of tear sets",
+    body: "The chapter computes the fewest tears a valid order can reach.  Between plans of equal "
+      + "count the convergence depends on how much the stream moves round the loop, on whether the loop "
+      + "amplifies a disturbance and on whether the author can give a good first guess of its state, "
+      + "none of which is in the graph.  The engine declines that judgement as well: `tearSelection "
+      + "auto` is named in the contract and deliberately deferred.",
   },
   {
     id: "material-only",
-    title: "Material cycles only — an energy feedback is detected, not declared",
-    body: "A unit may also depend on a duty computed by a unit declared "
-      + "later, such as a condenser preheating the column's own feed. That "
-      + "is a feedback loop too, and it forces the recycle outer loop on "
-      + "even with no material tear, but it is detected automatically and is "
-      + "never declared in tearStreams. The asymmetry is in the declaration "
-      + "of the cut, not in the detection: a material tear needs a first "
-      + "guess the author owns, while a duty starts at zero and converges by "
-      + "successive substitution.",
+    title: "Material cycles",
+    body: "A unit may also depend on a duty computed by a unit declared later, such as a condenser that "
+      + "preheats the feed of its own column.  That is a feedback loop too, and it forces the recycle "
+      + "outer loop even when no material tear exists; the engine detects it automatically and it is "
+      + "never declared in tearStreams.  A material tear needs a first guess that the author owns; a "
+      + "duty starts at zero and converges by successive substitution.",
   },
   {
     id: "flat-only",
-    title: "One flat level, where a real plant nests",
-    body: "The graphs here are flat. A sectored case is a plant and its "
-      + "sectors that hold units, and a recycle may live inside one sector or run "
-      + "between two. Choupo flattens the whole tree to one solver problem "
-      + "before any of this happens, so the contract is the same — but the "
-      + "names gain their sector prefix and the order you are choosing is "
-      + "the flattened one.",
+    title: "Flat flowsheets",
+    body: "The graphs of the figures are flat.  A sectored case is a plant containing sectors that hold "
+      + "units, and a recycle may lie inside one sector or run between two.  The engine flattens the "
+      + "tree to one solver problem before the plan is validated, so the contract is the same, with "
+      + "the sector prefix on every name and the flattened order as the order.",
   },
   {
     id: "no-lag",
-    title: "A tear is not a delay",
-    body: "Deliberately lagging a forward stream — using last iteration's "
-      + "value on purpose — would be a separate, explicit feature, and "
-      + "Choupo says so in the refusal it gives a forward tear. A tear is "
-      + "the cut that makes a cyclic graph walkable, and nothing else.",
+    title: "Tear and delay",
+    body: "Using the previous iteration's value of a forward stream on purpose would be a separate, "
+      + "explicit feature, and the engine says so in the refusal of a forward tear.  A tear is the cut "
+      + "that makes a cyclic graph solvable and serves no other purpose.",
+  },
+  {
+    id: "linear-single-loop",
+    title: "Invariance of the iteration matrix",
+    body: "The equality of spectral radii under a change of cut holds for one loop and for the "
+      + "linearisation at the converged state.  Far from the fixed point a nonlinear unit map gives "
+      + "different iterates for different cuts, and the engine's Newton branch, whose rate is "
+      + "quadratic, does not follow the linear rate of direct substitution.",
   },
 ];
 
 export const TEAR_QUIZ: readonly QuizQuestion[] = [
   {
     id: "which-edges", steps: [3],
-    q: "A flowsheet has a recycle and the units are solved in the declared "
-      + "order.  Which edges may be declared as tears?",
+    q: "A flowsheet with a recycle is solved in the declared order.  Which streams may be declared as tears?",
     options: [
-      "Any edge of the cycle, since all of them close the loop",
-      "Only the edges carrying the largest flow",
-      "Only the edges that point backwards in the declared order",
-      "Only the feed streams",
+      "Any stream of the cycle, since all of them close the loop",
+      "Only the streams that carry the largest flow",
+      "Only the streams that point backward in the declared order",
+      "Only the feed streams of the domain",
     ],
     correct: 2,
-    feedback: "Step 3: an edge needs a cut only if it arrives at a unit that "
-      + "has already run, that is if it points backwards in the order.  A "
-      + "forward edge is already in order and cannot be declared a tear.",
+    feedback: "A stream needs a cut only if it arrives at a unit that has already been solved, that is, "
+      + "if pos(consumer) <= pos(producer).  A forward stream is already in order and is refused as a "
+      + "tear (FORWARD TEAR).",
   },
   {
     id: "backward-not-recycle", steps: [4],
-    q: "A stream points backwards in the declared order, but following the "
-      + "plant's edges the consumer can never reach the producer.  What is "
-      + "the right fix?",
+    q: "A stream points backward in the declared order, but the consumer cannot reach the producer by "
+      + "following the plant's streams.  What does the plan require?",
     options: [
-      "Declare it as a tear and let the iteration settle",
-      "Move the unit so the producer is declared earlier, since this is an order mistake",
-      "Seed it with a better guess in 0/",
-      "Switch the outer solver from Newton to Wegstein",
+      "A tear on that stream, so that the iteration settles",
+      "The producer declared before the consumer, since the order is the mistake",
+      "A better seed for the stream in 0/",
+      "Wegstein's method in place of Newton's",
     ],
     correct: 1,
-    feedback: "Step 4: with no loop behind it the edge is a declaration-order "
-      + "mistake, not a recycle.  A tear would hide the mistake with an "
-      + "artificial iteration, so Choupo reports it as INVALID ORDER and "
-      + "prints a valid order instead.",
+    feedback: "With no cycle through the stream, the defect is the declaration order.  The engine reports "
+      + "INVALID ORDER and prints a valid order; a tear would replace the mistake by an artificial "
+      + "iteration.",
   },
   {
     id: "newton-cost", steps: [5],
-    q: "Why does the standing advice say to cut as few streams as possible "
-      + "when the outer solver is Newton?",
+    q: "A plant carries 5 components and 2 torn streams.  How many sweeps does the central-difference "
+      + "Jacobian of one Newton iteration cost?",
+    options: ["14", "16", "35", "28"],
+    correct: 3,
+    feedback: "n_N = N_t (N_c + 2) = 2 (5 + 2) = 14 variables, and two sweeps per variable give "
+      + "s_N = 2 n_N = 28 sweeps.  The figure 14 is the variable count, 16 the Wegstein count "
+      + "2 (5 + 3).",
+  },
+  {
+    id: "extra-tear", steps: [5],
+    q: "A plant with 5 components and one torn stream gains a second torn stream.  What does the second "
+      + "tear add to the Jacobian of one Newton iteration (sweeps) and to the Wegstein tear vector "
+      + "(variables)?",
     options: [
-      "Each torn stream needs an extra initial guess, which is tedious",
-      "Newton differences every tear variable twice, so each extra tear "
-        + "adds two full flowsheet sweeps per variable at every step",
-      "A Wegstein step costs a sweep per tear variable, so it is slower still",
-      "More tears make the mass balance fail to close",
+      "14 sweeps and 8 variables",
+      "14 sweeps and 7 variables",
+      "10 sweeps and 8 variables",
+      "16 sweeps and 7 variables",
     ],
-    correct: 1,
-    feedback: "Step 5: Newton builds its Jacobian by central differences, "
-      + "two complete sweeps per tear variable, while a Wegstein step costs "
-      + "one sweep however long the vector is.  A second tear on a "
-      + "five-component plant adds fourteen sweeps per Newton step.",
+    correct: 0,
+    feedback: "The Newton branch adds N_c + 2 = 7 variables and so 2 x 7 = 14 sweeps; the Wegstein "
+      + "branch adds N_c + 3 = 8 variables and no sweep per iteration.",
   },
   {
     id: "fewest-tears", steps: [6],
-    q: "Two cycles share one edge that points forwards in the order you "
-      + "wrote.  How do you open both with a single tear?",
+    q: "Two cycles share one stream that points forward in the declared order.  How can both be opened "
+      + "by a single tear?",
     options: [
-      "Declare the shared edge as a tear anyway; the engine will accept it",
-      "Reorder the units so the shared edge points backwards, then tear it once",
-      "You cannot: each cycle always needs its own tear",
-      "Let the engine pick the tears with tearSelection auto",
+      "By declaring the shared stream; the engine accepts it",
+      "By reordering the units so that the shared stream points backward, then declaring it once",
+      "Not at all: each cycle needs its own tear",
+      "By setting `tearSelection auto`",
     ],
     correct: 1,
-    feedback: "Step 6: in a sequential-modular solver, choosing the tears is "
-      + "choosing the order.  The fewest tears is a property of the order, "
-      + "and the engine deliberately does not choose your cut for you.",
+    feedback: "The cut must be a backward stream, so the shared stream can be cut only in an order in "
+      + "which it is backward.  The fewest tears is a property of the order.",
+  },
+  {
+    id: "invariance", steps: [7],
+    q: "A loop of two units has the Jacobians J1 = [[0.6, 0.1], [0.2, 0.5]] and J2 = [[0.5, 0.3], "
+      + "[0.1, 0.4]].  Cut at the inlet of unit 1, the iteration matrix J2 J1 has spectral radius "
+      + "0.468.  What is the spectral radius when the loop is cut at the inlet of unit 2?",
+    options: ["0.285", "0.310", "0.570", "0.468"],
+    correct: 3,
+    feedback: "The cut at the inlet of unit 2 gives J1 J2, a cyclic permutation of the same product.  Both matrices "
+      + "have trace 0.57 and determinant 0.0476, so the eigenvalues are 0.468 and 0.102 at either cut.",
+  },
+  {
+    id: "invalid-order", steps: [4, 8],
+    q: "In the graph of two independent loops the units are declared in the order mix2, react2, sep2, "
+      + "mix1, react1, sep1, recycleA and recycleB are declared as tears, and the stream inter runs from "
+      + "sep1 to mix2.  What does the engine report?",
+    options: [
+      "A valid plan with the two tears recycleA and recycleB",
+      "A valid plan with the three tears recycleA, recycleB and inter",
+      "INVALID ORDER on inter, since it points backward and lies on no cycle",
+      "FORWARD TEAR on inter",
+    ],
+    correct: 2,
+    feedback: "inter runs from sep1 to mix2 and mix2 is declared first, so inter is backward; no path "
+      + "leads from mix2 back to sep1, so it closes no cycle.  Its producer is declared too late; the "
+      + "two recycles are torn correctly and the order is refused.",
   },
 ];

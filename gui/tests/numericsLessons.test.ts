@@ -179,12 +179,12 @@ describe("each page SAYS the engine fact it rests on", () => {
   it("tear: step 1 does not describe the retired stale-seed answer as today's", () => {
     //  C150 R27 (2026-10-25): step 1 said, in the present tense, that a unit
     //  whose feed is not yet computed "will happily read" 0/ and exit 0 --
-    //  while step 7 (and the engine, run by check_sequential_plan) refuse
-    //  that plan before any unit is solved.  One page, two behaviours.
+    //  while the last section (and the engine, run by check_sequential_plan)
+    //  refuse that plan before any unit is solved.  One page, two behaviours.
+    //  The handbook chapter keeps the sentence and no longer names the script.
     const s1 = TEAR_STEPS[0]!.body;
     expect(s1).not.toMatch(/will happily read/);
-    expect(s1).toMatch(/refuses the plan by name/);
-    expect(TEAR_STEPS[0]!.note ?? "").toMatch(/check_sequential_plan/);
+    expect(s1).toMatch(/refused by name/);
   });
 
   it("Wegstein: the two clamp defaults are DIFFERENT and the page says so", () => {
@@ -507,7 +507,6 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 5562, "c <= p->second"],
     //  C259: the plan is validated AFTER 0/ is read and seeded and before any
     //  unit solves (tearLesson step 7, caseAssemblyLesson step 3).
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2457, "StreamStateIO::readStateDir(\"0\""],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 2843, "validateSequentialPlan(tears"],
     // --- the QP
     ["src/solver/ActiveSetQP.cpp", 154, "N&W Algorithm 16.3"],
