@@ -675,6 +675,57 @@ and two nine-run sweeps), and the stored result of the case at its own controls 
 before the limits (equilibrium composition, gas phase only, ideal gas, heat-capacity validity windows, the boiler's energy report, the
 species list) and the references.  Nothing waits for an answer, and every number carries its origin mark.
 
+\subsection*{Reaction enthalpy and temperature \quad(\code{tool=reaction-enthalpy})}\label{sec:edu-reaction-enthalpy}
+The standard reaction enthalpy as a function of temperature, written as a handbook chapter with a live engine.  The opening paragraph is
+the summary: $\Delta_r H^\circ(T) = \sum_i \nu_i h_i^\circ(T)$ is defined at every temperature, the degree sign fixing the standard state
+(1~bar, each species in its reference phase) and leaving the temperature free, and Kirchhoff's relation
+$\mathrm{d}\Delta_r H^\circ/\mathrm{d}T = \Delta_r c_p^\circ$ moves the tabulated value at 298.15~K to another temperature.  The figure
+is the engine's value for $\mathrm{N_2} + 3\,\mathrm{H_2} \to 2\,\mathrm{NH_3}$ at seven temperatures (\code{choupoProps} on
+\file{props/gibbs/reactionEnthalpy01\_haber\_kirchhoff}) against the straight line of a constant reaction heat capacity, the one control.
+Sections: standard reaction enthalpy, Kirchhoff's relation, evaluation in the engine (each species as its formation enthalpy at
+298.15~K plus the integral of its own heat-capacity polynomial, \file{ReactionGibbs.cpp}, \file{Component.cpp}; the reactors take the
+same sum through \code{reactionHeat}), heat released in an isothermal reactor balance, adiabatic temperature rise, the energy balance on
+the elements datum, and the range of the tabulated value.  Six worked examples read their numbers from the run or from the catalogue
+records; four optional problems, the limits (standard pressure, one phase along the path, the span of the polynomials) and the references.
+
+\subsection*{Reactor models by the data available \quad(\code{tool=reactor-ladder})}\label{sec:edu-reactor-ladder}
+Five reactor models of one reaction, ordered by the data each requires, written as a handbook chapter with a live engine: one
+equimolar water--gas-shift feed at 10~bar divided into five equal parts, one per model, solved by \code{choupoSolve} in the browser.
+The conversion reactor takes a declared conversion and the stoichiometry and accepts a conversion above equilibrium; the equilibrium
+reactor computes $K(T) = \exp(-\Delta G^\circ/RT)$ from the formation data and returns the conversion no reactor exceeds,
+$X_\mathrm{eq} = \sqrt{K}/(1+\sqrt{K})$ for $\Delta\nu = 0$ on an equimolar feed; the Gibbs reactor reaches the same outlet from elements
+and species alone; the temperature approach evaluates $K$ at $T \pm \Delta T$ and keeps the outlet at $T$; the plug-flow reactor
+integrates a rate law whose reverse term is $k_f/K_c$, so its profile approaches the equilibrium conversion and does not cross it.
+Each relation is stated as the engine evaluates it, beside the textbook form where they differ.  Five worked examples read their
+numbers from the run; the controls are the temperature, the approach magnitude and the declared conversion.  Five optional problems,
+the limits and the references.
+
+\subsection*{Limiting reactant and feed ratio in a recycle loop \quad(\code{tool=limiting-reactant})}\label{sec:edu-limiting-reactant}
+The two molar ratios of a reactor inside a recycle loop, written as a handbook chapter.  The opening paragraph is the summary: the
+fresh-feed ratio $r_\mathrm{f}$ is fixed by the overall balance, and the reactor-inlet ratio $r_\mathrm{in} = \nu\,(1 + \varepsilon
+D/p)$, with $D = X + p(1 - X)$, is set by the loop and divides a fresh-feed error $\varepsilon$ by the purge fraction $p$.  The figure
+plots $r_\mathrm{in}$ against $\varepsilon$ for three purge fractions, evaluated on the page.  Sections, each titled by its quantity:
+fresh-feed ratio and reactor-inlet ratio, plant balance and the fresh-feed ratio, reactor-inlet ratio of a loop with a purge, selective
+loss on the ammonia synthesis loop, choice of the limiting reactant (safety, selectivity, cost, equilibrium), excess at the inlet and the
+recirculation ratio.  The engine's part is the recorded ammonia loop, whose purge is a \code{splitter} that keeps the feed composition
+(the non-selective purge of the closed form); the selective loss comes from the let-down and flash gases, and the chapter sets the
+engine's shift of the inlet ratio beside the closed form's.  Four worked examples, five optional problems, the limits and the references.
+
+\subsection*{Synthesis gas: one gas, many products \quad(\code{tool=syngas})}\label{sec:edu-syngas}
+Synthesis gas written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: the two numbers that fix what a gas is suited to, the hydrogen-to-carbon-monoxide ratio $r = n_{\mathrm{H_2}}/n_{\mathrm{CO}}$ and the module $M = (n_{\mathrm{H_2}} - n_{\mathrm{CO_2}})/(n_{\mathrm{CO}} + n_{\mathrm{CO_2}})$, and the equilibrium reformer the figure runs. The figure and its three controls (temperature, pressure, steam-to-carbon ratio) come next, drawn by the engine at once, with the stage table of flows, $r$, $M$, conversion and duty. Then one section per quantity or method: composition, routes, equilibrium reformer and its duty, adiabatic routes, effect of temperature and pressure, reformer pressure in practice, carbon activity, water-gas shift and its staging, ratio required by each product, module and the atoms of the feed, gas cleaning, hydrogen purity and recovery, historical gases, the reverse shift, synthesis gas in a recycle loop. Each relation is given as the \code{gibbsReactor}, \code{equilibriumReactor} and \code{PSA} operations evaluate it, with its validity; where the engine's relation is not the textbook's (carbon activity from element potentials, an isothermal shift stage, a PSA capacity shortcut) both are given and named. Seven worked examples stand where their quantity is defined, each an in-browser run of an edited copy of a bundled tutorial (\code{gibbs11\_carbon\_deposition}, \code{screen01\_methanol\_routes}, \code{equil01\_reforming}, \code{psa01\_h2\_psa}) whose edits are shown. Four problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
+
+\subsection*{Catalyst pellet: diffusion and reaction \quad(\code{tool=thiele})}\label{sec:edu-thiele}
+The steady concentration profile in a porous catalyst pellet with a first-order reaction, written as a handbook chapter with a live
+engine.  The figure shows the three shapes solved by \code{choupoProps}, with the closed form drawn over the numerical profile and the
+$\eta(\phi)$ family.  Seven sections, each titled by its quantity: the Thiele modulus, on the characteristic dimension $\phi_c$ and on
+$\Lambda = V_p/S_p$ (the engine publishes both, and anything built on $\phi^2$ differs between them by a factor of up to nine); the
+effective diffusivity $D_\mathrm{eff} = \varepsilon_p D_\mathrm{mol}/\tau$; the concentration profile (numerical solution and closed
+forms for slab, cylinder and sphere); the effectiveness factor by volume integral, surface flux and closed form; the limiting regimes
+($\eta \to 1/\phi$ and an observed rate proportional to $\sqrt{k}$); the Weisz modulus in its two conventions; the Prater temperature
+excursion.  Seven worked examples read their numbers from the engine's runs.  The catalytic reactors of the engine take $\eta = 1$
+and announce it, which a limit states.  Five optional problems, the limits and the references (Thiele 1939; Weisz and Prater 1954).
+\declaredanchor{ch:thiele}
+
 % ---------------------------------------------------------------------
 \subsection{Multiple steady states: the Van~Heerden diagram}\label{sec:edu-vanheerden}
 
@@ -1437,86 +1488,9 @@ tables are in \file{docs/design/fast-and-slow.md}.
 The determination of a rate constant from a transient experiment, written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: a radical produced at $t=0$ in a closed isothermal cell, a signal proportional to its concentration, the pseudo-first-order relation $\ln c = \ln c_0 - k't$ with $k'=k\,c_{\mathrm{H}_2}$, the modified Arrhenius law with its apparent activation energy $E_a+bRT$, and fall-off between the Lindemann limits with Troe's broadening, with one engine number. The figure, the logarithm of the OH signal against time with its fitted line and the temperature, H$_2$ fraction and noise controls, is drawn by the engine on opening. Then one section per quantity or method: transient experiment and signal, pseudo-first-order decay, bimolecular rate constant from the excess series, temperature dependence (the modified Arrhenius law), pressure dependence (Lindemann and Troe fall-off), validity of the pseudo-first-order method. Each states the relation with its units as the batch reactor evaluates it (\file{Reaction.cpp}, \file{BatchReactor.cpp}); where the engine's relation is not the textbook's, both are given and named: the temperature exponent $b$ with the plain-Arrhenius branch at $b=0$, the CHEMKIN unit conversions on load, Troe's $F_\mathrm{cent}$ with its optional fourth number, and the efficiency-weighted third-body concentration. Five worked examples stand where their quantity is defined, each an engine run from \file{kinetics01\_oh\_decay} or \file{kinetics02\_h2o2\_falloff}: one decay and its fit, the excess series, the Arrhenius plot over seven temperatures, the fall-off at eight pressures, and the OH-seed series with the engine's rate-of-production table. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:gas-kinetics}
 
-\subsection{Assemble methane combustion}\label{sec:edu-methane-assembly}
-
+\subsection*{Assembly of a methane combustion mechanism \quad(\code{tool=methane-assembly})}\label{sec:edu-methane-assembly}
+The assembly of a methane mechanism from the reaction library, written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: the ignition delay $\tau$ measured behind a reflected shock, the rate constant $k=A\,T^{b}\exp(-E_a/RT)$ of each elementary reaction, the stages of the assembly (hydrogen and oxygen core, abstraction from methane, the branching $\mathrm{CH_3+O_2=CH_3O+O}$, oxidation of $\mathrm{CH_2O}$ to $\mathrm{CO}$ and $\mathrm{CO_2}$, the pressure-dependent recombination into ethane) and the comparison with the measured delays, with one engine number. The figure, the gas temperature and the amounts against time of the selected stage with a table of the six stages, is drawn by the engine on opening from \file{methane01\_h2o2\_core} to \file{methane06\_assembled} in \file{tutorials/batch/combustion/}. Then one section per quantity or method: ignition delay, rate constant of an elementary reaction, hydrogen abstraction from methane, chain branching of the methyl radical, oxidation of formaldehyde to carbon monoxide and dioxide, pressure-dependent recombination of methyl radicals, sensitivity of the ignition delay to a rate constant, comparison with measured delays. Each states the relation with its units as the batch reactor evaluates it (\file{choupoBatch/main.cpp}, \file{Reaction.cpp}, \file{BatchReactor.cpp}); where the engine's relation is not the textbook's, both are given and named: the three ways the delay is defined (dense output, write grid, threshold crossing) beside the experimenters' pressure tangent, the CHEMKIN unit conversions on load, the detailed-balance reverse leg, and Troe's $F_\mathrm{cent}$ in its three-number form. Seven worked examples stand where their quantity is defined: six engine runs (including the sensitivity of \file{methane07\_sensitivity}, started by its own button) and one recorded comparison of four models at the 31 points of Petersen, Davidson and Hanson (1999). Seven problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:gas-kinetics}
-
-\noindent\textit{\small Tool:} \code{tool=methane-assembly}.  \textit{\small
-Cases it starts from:} \file{methane01\_h2o2\_core} to \file{methane06\_assembled}
-(the ladder) and \file{methane07\_sensitivity}, all in
-\file{tutorials/batch/combustion/}.
-
-\subsubsection*{The question}
-
-\emph{Methane does not ignite from a handful of reactions.  Start from the
-hydrogen and oxygen core in the reaction library, add the carbon chain one rung
-at a time, and say, after each rung, what the engine now predicts for the ignition
-delay a shock tube measured, and which reactions decide it.}
-
-The target is one point of Petersen, Davidson and Hanson (1999, Table~2, p.~86):
-mixture~2 (3\,CH$_4$ + 2\,O$_2$ + 10\,N$_2$) at 1244\,K and 114.4\,atm, measured
-delay $254\,\mu$s.  The engine's batch reactor stands for the gas behind the
-reflected shock: closed, adiabatic, constant volume, started at that temperature
-and pressure.  The delay it prints is the time of the largest $\mathrm{d}T/\mathrm{d}t$
-on the write grid, $\tau = t\,|_{\max \mathrm{d}T/\mathrm{d}t}$.  Six rungs, each a
-shipped case whose \code{reactionSets} names the sets of its rung (the library
-records of the Theory Guide section on the gas-phase reaction library, each with the journal page it was read from):
-the H$_2$/O$_2$ core of \'O~Conaire et al.\ alone, where methane is a spectator and
-nothing ignites; the attack on CH$_4$ (five records), where CH$_3$ appears and has
-nowhere to go; the methyl step (twelve), where $\mathrm{CH_3 + O_2 = CH_3O + O}$
-branches the chain and the mixture ignites at about a tenth of the measured delay;
-CH$_2$O through HCO to CO (eighteen), which hardly moves the delay; CO to CO$_2$
-(four), where most of the heat is released and the delay is still about a tenth of
-the measured one; and the ethane route (seven), where the recombination
-$\mathrm{2\,CH_3\,(+M) = C_2H_6\,(+M)}$ delays the ignition by an order of magnitude onto
-the measurement.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-Every number of the ladder is the engine's: the page runs the six cases one after
-another in the browser and reads the \code{tau\_ign} line of each log, the
-trajectory and the final amounts.  The sensitivity is the engine's too: the
-assembled case with \code{sensitivity \{ response tauIgnition; \}} integrates the
-vessel once per reaction with that reaction's net rate multiplied and pins
-$S_j = \mathrm{d}\ln\tau/\mathrm{d}\ln k_j$ (the Theory Guide section on the brute-force sensitivity of the delay);
-the page sorts and draws the largest.  Two methyl reactions head it with opposite
-signs, the branching with O$_2$ (negative) and the recombination of two CH$_3$
-(positive): the delay is, to a first approximation, the outcome of that
-competition, which is why a small hand-assembled set can follow a large mechanism.
-The last panel is a RECORDED table, not a browser run: 31 shock-tube points of the
-two nitrogen mixtures, each run under the assembled set, the C1 chain without the
-ethane route, the whole Appendix A of Miller and Bowman and AramcoMech~1.3
-(\file{docs/reviews/2026-11-22-methane-lesson/}).  The C1 chain alone is about a
-factor of ten too fast at every point; the assembled set follows the whole
-appendix to within a few tens of percent at every point and, like it, is too slow
-at the lowest temperatures and highest pressures (no peroxide chemistry);
-AramcoMech does not have that fault.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Run the six rungs and read the table: the ignition delay appears at rung~3 and
-hardly changes at rungs~4 and~5 (the branching decides it, the later links decide
-the final temperature), then grows by an order of magnitude at rung~6.  Run the
-sensitivity and find the two methyl reactions.  Then read the last table against
-the measured column and find the points where the assembled set is more than a
-factor of three slow.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a mechanism that ignites is a mechanism that is right.}  Rung~3
-ignites, at a tenth of the measured delay, for the wrong reason: a chain that
-branches and has no side road to take radicals out of it.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-The carbon constants are ONE mechanism's values (Miller and Bowman 1989,
-Appendix~A), not evaluated data; Baulch et al.\ (2005) and Tsang and Hampson (1986)
-are the evaluated sources and are not yet transcribed in this tree.  No peroxide
-or C$_2$ chemistry beyond ethane; the argon and helium mixtures of the paper are
-not run; the delay is the engine's steepest temperature rise, not the
-experimenters' extrapolated pressure rise.
 
 \subsection{Operator panels and alarms}\label{sec:edu-operator-panels}
 

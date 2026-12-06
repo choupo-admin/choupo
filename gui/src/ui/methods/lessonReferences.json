@@ -4554,6 +4554,30 @@
           }
         }
       ]
+    },
+    "thiele": {
+      "references": [
+        {
+          "text": "Thiele, E. W. (1939). Relation between Catalytic Activity and Size of Particle. Ind. Eng. Chem. 31(7), 916–920.",
+          "doi": "10.1021/ie50355a027",
+          "note": "The pellet balance, the modulus and the closed forms of the effectiveness factor for the slab, the cylinder and the sphere.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50355a027: author, title, container, volume, issue, pages 916-920 and year 1939 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Weisz, P. B.; Prater, C. D. (1954). Interpretation of Measurements in Experimental Catalysis. Advances in Catalysis 6, 143–196.",
+          "doi": "10.1016/S0360-0564(08)60390-9",
+          "note": "The observable modulus that removes the intrinsic rate constant from the test for internal diffusion; the temperature excursion in the pellet.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/s0360-0564(08)60390-9: authors, title, container, pages 143-196 and year 1954 matched; the volume number 6 is not in the Crossref record and is the Theory Guide's (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
     }
   }
 }

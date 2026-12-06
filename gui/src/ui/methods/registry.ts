@@ -274,11 +274,11 @@ export const METHOD_PATHS: MethodPath[] = [
     title: "Reaction engineering",
     intro: "From the heat a reaction releases to the reactor that keeps it under control.",
     steps: [
-      { tool: "reaction-enthalpy", why: "The heat of reaction, and how it moves with temperature." },
-      { tool: "reactor-ladder", why: "The order of questions: what the atoms allow, what thermodynamics allows, then what the rate delivers." },
+      { tool: "reaction-enthalpy", why: "The heat of reaction as a function of temperature: Kirchhoff's relation and the engine's evaluation." },
+      { tool: "reactor-ladder", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
       { tool: "how-do-we-know-k", why: "Where the rate constant of that last rung comes from: a transient decay, the excess series, an Arrhenius plot and fall-off." },
-      { tool: "methane-assembly", why: "Many rate constants at once: assemble methane combustion from the reaction library, rung by rung, against a shock-tube measurement." },
-      { tool: "limiting-reactant", why: "Feed ratios and the limiting reactant once a recycle closes the loop." },
+      { tool: "methane-assembly", why: "Many rate constants at once: a methane mechanism assembled stage by stage from library reactions, against a shock-tube delay." },
+      { tool: "limiting-reactant", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
       { tool: "levenspiel", why: "Reactor volume as an area: the PFR integral against the CSTR rectangle for the same conversion." },
       { tool: "approach-to-equilibrium", why: "Equilibrium by Gibbs minimisation, the temperature approach and the sign the engine assigns." },
       { tool: "declared-pathways", why: "Equilibrium over the declared reactions, against every pathway the species permit." },
@@ -315,7 +315,7 @@ export const METHOD_PATHS: MethodPath[] = [
     steps: [
       { tool: "correlation-simplicity", why: "Asks the question: dimensional analysis alone does not make a correlation simple, so what does?" },
       { tool: "fast-and-slow", why: "Shows the mechanism at work: the engine runs a full and a reduced model, and the reduced one is a simple law inside a window of the ratio of time scales." },
-      { tool: "thiele", why: "One more instance: the pellet's interior settles on the bulk, and what is left is one number, the effectiveness factor." },
+      { tool: "thiele", why: "The pellet's interior settles on the bulk concentration, and what remains is the effectiveness factor." },
     ],
   },
 ];
@@ -1400,19 +1400,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  point, the same vessel, only the reaction sets differ) and a recorded table of 31
   //  points (docs/reviews/2026-11-22-methane-lesson/).
   {
-    id: "methane-assembly", level: "advanced", blurb: "Assemble methane combustion from the reaction library, against a shock tube.",
-    label: "Assemble methane combustion",
+    id: "methane-assembly", level: "advanced", blurb: "Methane mechanism assembled from library reactions, checked against a shock tube.",
+    label: "Assembly of a methane combustion mechanism",
     discipline: "Reaction engineering", kind: "construction", status: "live",
-    origins: ["engine", "reference", "assumption"],
-    teaches: "How a mechanism is assembled and what each piece buys: the hydrogen and oxygen "
-      + "core from the reaction library, then the carbon chain (the attack on methane, the "
-      + "methyl step, formaldehyde to carbon monoxide, carbon monoxide to carbon dioxide, "
-      + "and the ethane route), each rung a shipped case whose ignition delay the engine "
-      + "prints against one shock-tube measurement.  The sensitivity of the delay to every "
-      + "rate constant shows that two methyl reactions decide it, which is why a small "
-      + "hand-assembled set follows a large mechanism, and the recorded comparison at 31 "
-      + "points shows where the assembled set, like the mechanism it was taken from, is too "
-      + "slow.  The constants are one published mechanism's, not evaluated data.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The definition of the ignition delay and what the engine reports; the rate constant of an elementary reaction as the engine evaluates it; and a methane mechanism assembled stage by stage from the reaction library (hydrogen abstraction, chain branching of the methyl radical, oxidation of CH2O to CO and CO2, the fall-off recombination into ethane), each stage a shipped case whose delay is read against one shock-tube measurement. The sensitivity of the delay to every rate constant shows that two methyl reactions decide it, and the recorded comparison at 31 points shows where the assembled set, like the mechanism it was taken from, is too slow. The constants are one published mechanism's, not evaluated data.",
     theory: "ch:gas-kinetics",
   },
   //  COMMISSIONED 2026-10-11 (DEV.md 4c C64): "sabes como habitualmente se
@@ -1526,20 +1518,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  its approach temperature), the rate law -- in the order industry climbs
   //  them rather than the order a rate-first course teaches them.
   {
-    id: "reactor-ladder", level: "intro", blurb: "Climb from stoichiometry to equilibrium to what the rate delivers.",
-    label: "The reactor ladder (stoichiometry, limit, rate)",
+    id: "reactor-ladder", level: "intro", blurb: "Conversion, equilibrium and kinetic reactor models, chosen by the data at hand.",
+    label: "Reactor models by the data available",
     discipline: "Reaction engineering", kind: "notes", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That a design climbs from what the atoms allow to what "
-      + "thermodynamics allows and only then to what the rate delivers, each "
-      + "rung needing more information than the last; that a declared "
-      + "conversion is accepted even when equilibrium forbids it, because "
-      + "nothing on that rung knows K; that the equilibrium and Gibbs "
-      + "reactors agree when the species permit one reaction; that the "
-      + "temperature approach places a design short of the limit before any "
-      + "rate law exists; and that a plug-flow bed rises toward the limit and "
-      + "cannot cross it, reaching it when hot and falling short when cool — "
-      + "on one water-gas-shift feed at 10 bar.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The five reactor models of one reaction, ordered by the data each requires: the conversion reactor (a declared conversion, accepted even where equilibrium forbids it), the equilibrium reactor (K(T) from formation data, the conversion no reactor exceeds), the Gibbs reactor (same limit from elements and species, one independent reaction here), the temperature approach (K taken at T plus or minus a magnitude, the outlet kept at T) and the plug-flow reactor (a measured rate law, a profile that rises toward the equilibrium conversion and cannot cross it); each relation as the engine evaluates it, with five worked examples on one live run of the water-gas shift at 10 bar.",
     theory: "ch:conversion-reactor",
   },
   //  COMMISSIONED 2026-09-25, and the origin is worth keeping beside the
@@ -1569,18 +1552,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  enthalpy is a 25 C number and no reactor runs there -- "isso é
   //  realmente importante".
   {
-    id: "reaction-enthalpy", level: "core", blurb: "Move a reaction enthalpy across temperature with Kirchhoff.",
-    label: "Reaction enthalpy and temperature (Kirchhoff)",
+    id: "reaction-enthalpy", level: "core", blurb: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine.",
+    label: "Reaction enthalpy and temperature",
     discipline: "Reaction engineering", kind: "notes", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "That the degree sign of a standard reaction enthalpy fixes the "
-      + "standard STATE (1 bar, each species in its reference phase), not the "
-      + "temperature, so there is a standard value at every temperature and "
-      + "the table's is the one at 298.15 K; that Kirchhoff's law moves it by "
-      + "the reaction heat capacity; that for ammonia the engine prices −45.9 "
-      + "kJ per mole of NH₃ at 25 °C and −53.4 at 500 °C, so the 25 °C value "
-      + "under-states a converter's heat by about 14 %; and that an energy "
-      + "balance on the elements datum never needs a reaction enthalpy at all.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "That the standard reaction enthalpy is a function of temperature, the degree sign fixing the state and not the temperature; Kirchhoff's relation, and how the engine evaluates it by integrating each species' heat-capacity polynomial from its formation enthalpy at 298.15 K; the engine's values for ammonia synthesis from 298.15 K to 800 K; the isothermal balance by two paths, the inlet temperature of an adiabatic bed, and the energy balance on the elements datum that needs no reaction enthalpy.",
     theory: "sec:elements-reference",
   },
   //  COMMISSIONED 2026-10-03 (DEV.md 4c, C32), out of a long conversation
@@ -1612,19 +1588,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the architect "because it introduces many variables".  The page shows
   //  it introduces fewer than it seems.
   {
-    id: "limiting-reactant", level: "intro", blurb: "Find the limiting reactant in a recycle loop's two ratios.",
+    id: "limiting-reactant", level: "intro", blurb: "Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant.",
     label: "Limiting reactant and feed ratio in a recycle loop",
     discipline: "Reaction engineering", kind: "notes", status: "live",
-    origins: ["page", "assumption"],
-    teaches: "That a plant with a recycle has TWO ratios: the fresh-feed ratio, "
-      + "which the steady-state plant balance ties to the stoichiometry, the "
-      + "extent and the losses, and the reactor-inlet ratio, which the loop sets — a "
-      + "fresh-feed error divided by the purge fraction, so one part in ten "
-      + "thousand moves the ammonia converter's H₂/N₂ visibly; that a "
-      + "SELECTIVE loss (gas dissolved in the product) shifts it even with a "
-      + "stoichiometric feed; and that which reactant is limiting is decided "
-      + "by safety, selectivity, cost or equilibrium, in that order, leaving "
-      + "one variable to optimise.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The fresh-feed ratio fixed by the plant balance, the reactor-inlet ratio set by the loop (a fresh-feed error divided by the purge fraction), the shift of a selective loss measured on the ammonia converter, and the four reasons that decide the limiting reactant.",
     theory: "sec:conv-recycle",
   },
   //  COMMISSIONED 2026-09-27, the day after the page above shipped: the
@@ -1675,23 +1643,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the reverse shift on CO2 and H2) and psa01 (pure hydrogen).  `theory`
   //  is the Gibbs-reactor chapter: the Theory Guide has no syngas section.
   {
-    id: "syngas", level: "core", blurb: "See what H2/CO ratio and carbon content make syngas good for.",
+    id: "syngas", level: "core", blurb: "Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.",
     label: "Synthesis gas: one gas, many products",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That syngas is a PLATFORM -- carbon, hydrogen and oxygen handed "
-      + "to a catalyst as CO and H2 -- and that two numbers decide what it is "
-      + "good for: H2/CO and the module (H2 - CO2)/(CO + CO2); the four ways to "
-      + "make it (steam reforming, partial oxidation, autothermal reforming, "
-      + "gasification) and what each gives; why reforming is run hot and at "
-      + "low pressure, and why industry still compresses the feed instead; "
-      + "carbon on the catalyst at low steam-to-carbon; the water-gas shift as "
-      + "the ratio knob, and why two stages when equilibrium needs one; the "
-      + "ratio each product asks (methanol, Fischer-Tropsch, oxo, ammonia) and "
-      + "why the module is fixed by the atoms of the feed, not by the shift; "
-      + "cleaning the gas and pure hydrogen by PSA; water gas, producer gas, "
-      + "town gas, and CO2 plus green hydrogen -- each part run by the engine "
-      + "in the browser, and what the equilibrium model does not do.",
+    teaches: "Synthesis gas as a handbook chapter with a live engine: the H2/CO ratio and the stoichiometric module (H2 - CO2)/(CO + CO2); steam reforming, partial oxidation, autothermal and CO2 reforming as equilibria of the Gibbs and equilibrium reactors; the effect of temperature and pressure and the industrial choice of pressure; carbon activity and deposition against the steam-to-carbon ratio; the water-gas shift and its staging; the ratio each product requires and the module fixed by the atoms of the feed; gas cleaning and the hydrogen PSA; the reverse shift of CO2 and electrolytic hydrogen; each relation as the engine evaluates it, with seven worked examples on engine runs.",
     theory: "ch:gibbs-reactor",
   },
   {
@@ -1905,16 +1861,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  MethodsWorkspace refuses an unmounted id by name now, so a `planned`
   //  placeholder here would have helped nobody.
   {
-    id: "thiele", level: "core", blurb: "Watch concentration collapse inside a pellet as the Thiele modulus grows.", label: "Catalyst pellet (Thiele modulus)",
+    id: "thiele", level: "core", blurb: "Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor.", label: "Catalyst pellet (Thiele modulus)",
     discipline: "Reaction engineering", kind: "construction",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The concentration field INSIDE one pellet: turn the rate "
-      + "constant and watch it go from nearly flat — the whole pellet working "
-      + "— to a boundary layer hugging the surface over a dead core, with the "
-      + "effectiveness factor beside it as the consequence, and the closed "
-      + "form drawn over the numerical answer so the method is watched being "
-      + "checked.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The steady concentration profile inside a catalyst pellet in three shapes, the Thiele modulus on the characteristic dimension and on V/S, the effectiveness factor by volume integral, surface flux and closed form, the limiting regimes, the Weisz modulus and the Prater temperature excursion, each computed by the engine.",
     theory: "ch:thiele",
   },
   //  THE FIRST TOOL OF THE SELECTION KIND (heuristics-as-a-third-kind, ruled

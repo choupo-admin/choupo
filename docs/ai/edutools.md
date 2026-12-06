@@ -91,17 +91,17 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Gibbs equilibrium: the Claus thermal stage** (`claus-gibbs`, advanced): Gibbs minimisation of a Claus furnace and boiler, run live.
 - **Measurement of rate constants** (`how-do-we-know-k`, core): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
-- **Assemble methane combustion** (`methane-assembly`, advanced): Assemble methane combustion from the reaction library, against a shock tube.
+- **Assembly of a methane combustion mechanism** (`methane-assembly`, advanced): Methane mechanism assembled from library reactions, checked against a shock tube.
 - **Reactor sizing: the Levenspiel plot** (`levenspiel`, core): Reactor volume as an area: plug-flow integral against CSTR rectangle.
-- **The reactor ladder (stoichiometry, limit, rate)** (`reactor-ladder`, introductory): Climb from stoichiometry to equilibrium to what the rate delivers.
+- **Reactor models by the data available** (`reactor-ladder`, introductory): Conversion, equilibrium and kinetic reactor models, chosen by the data at hand.
 - **Gibbs reactor and approach to equilibrium** (`approach-to-equilibrium`, core): The Gibbs reactor, the temperature approach and its sign.
-- **Reaction enthalpy and temperature (Kirchhoff)** (`reaction-enthalpy`, core): Move a reaction enthalpy across temperature with Kirchhoff.
-- **Limiting reactant and feed ratio in a recycle loop** (`limiting-reactant`, introductory): Find the limiting reactant in a recycle loop's two ratios.
+- **Reaction enthalpy and temperature** (`reaction-enthalpy`, core): Standard reaction enthalpy at any temperature: Kirchhoff and the engine.
+- **Limiting reactant and feed ratio in a recycle loop** (`limiting-reactant`, introductory): Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant.
 - **Equilibrium composition maps and the temperature approach** (`equilibrium-landscapes`, core): Equilibrium composition against T and P, and the approach temperature.
 - **Equilibrium over declared reactions** (`declared-pathways`, advanced): Equilibrium along the declared reactions against every pathway the species permit.
-- **Synthesis gas: one gas, many products** (`syngas`, core): See what H2/CO ratio and carbon content make syngas good for.
+- **Synthesis gas: one gas, many products** (`syngas`, core): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
 - **Ignition / extinction (Van Heerden)** (`vanheerden`, core): Find the three steady states of one reactor and its ignition.
-- **Catalyst pellet (Thiele modulus)** (`thiele`, core): Watch concentration collapse inside a pellet as the Thiele modulus grows.
+- **Catalyst pellet (Thiele modulus)** (`thiele`, core): Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor.
 
 ### Hydraulics & control
 

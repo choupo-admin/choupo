@@ -499,7 +499,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
     leadsTo: {
       tool: "limiting-reactant",
       toolLabel: "Limiting reactant and feed ratio in a recycle loop",
-      stepTitle: "the two ratios of a loop",
+      stepTitle: "Fresh-feed ratio and reactor-inlet ratio",
       body: "Why the reactor-inlet ratio of a recycle loop differs from the fresh-feed ratio, and how a "
         + "small error in the syngas fed is amplified by the purge.",
     },
