@@ -32,11 +32,31 @@
       the page states (a definition of the page, not a property of the column),
     * Kirkbride's fraction N_R/(N_R+N_S) carried onto the N-stage column.
 
+  THE LIVE COLUMN (C535, the handbook chapter).  The chapter's first figure is
+  the engine's rigorous column solved in the browser: the bundled case
+  `steady/distillation/column02_simultaneous` with its stage count, reflux
+  ratio and feed temperature written from the controls, once per feed stage.
+  What this module does with those runs is again arithmetic, and it is named:
+
+    * the feed flow and composition from the two products (F = D + B,
+      F z = D x_D + B x_B),
+    * the feed quality from the column's own traffic, q = (V' + B - R D)/F,
+      with V' the engine's published boil-up,
+    * the two operating lines of constant molar overflow on the engine's R, D,
+      B, x_D, x_B and that q, their intersection, and the stage the
+      intersection rule names,
+    * the staircase, which is the engine's stage profile joined corner to
+      corner: (x_j, y_j) on equilibrium, (x_j, y_{j+1}) between stages.
+
+  The equilibrium points are the engine's; no K-value is evaluated here.
+
   There is no logarithm, exponential or power in this file, and
   tests/feedStage.test.ts holds every number the page prints to the record.
 \*---------------------------------------------------------------------------*/
 
 import recorded from "./feedStageRecorded.json";
+import type { RunResult } from "../adapters/SolverAdapter.js";
+import type { DictOverride } from "./methodRun.js";
 
 export type SweepId = "A" | "B" | "C" | "D";
 
@@ -185,4 +205,162 @@ export function readProfile(profile: readonly number[], nf: number, z: number): 
 export function normalisedCurve(id: SweepId): { frac: number; q: number }[] {
   const q0 = optimum(id).Qreb_kW, n = sweepRecord(id).N;
   return feedCurve(id).map((p) => ({ frac: p.NF / n, q: p.Qreb_kW / q0 }));
+}
+
+// ---- the live column: the witness, its controls, and the reading of a run ----------
+
+/** The bundled case the chapter's live column runs (benzene / toluene, simultaneous model). */
+export const FEED_WITNESS = "steady/distillation/column02_simultaneous";
+
+/** The case the recorded sweeps were made from (copies of it, edited by the recorder). */
+export const FEED_RECORDED_CASE = "steady/distillation/column21_design_curve_ethanol_water";
+
+export interface FeedKnobValues {
+  /** Equilibrium stages of the column, the reboiler included. */
+  nStages: number;
+  /** Reflux ratio L/D. */
+  refluxRatio: number;
+  /** Temperature of the feed stream [K]; the engine derives the feed quality from it. */
+  feedT: number;
+}
+
+/** The values the bundled case declares, so the first run is the shipped case. */
+export const FEED_KNOB_DEFAULTS: FeedKnobValues = { nStages: 15, refluxRatio: 2, feedT: 365 };
+
+/** The dict scalars one run writes: the three controls and the feed stage. */
+export function liveOverrides(k: FeedKnobValues, feedStage: number): DictOverride[] {
+  return [
+    { file: "system/flowsheetDict", key: "nStages", value: Math.round(k.nStages) },
+    { file: "system/flowsheetDict", key: "feedStage", value: Math.round(feedStage) },
+    { file: "system/flowsheetDict", key: "refluxRatio", value: k.refluxRatio },
+    { file: "0/feed", key: "T", value: k.feedT, unit: "K" },
+  ];
+}
+
+/** The feed stages of the live sweep: every stage from the second to the last but one. */
+export function liveFeedStages(nStages: number): number[] {
+  const out: number[] = [];
+  for (let j = 2; j <= Math.round(nStages) - 1; ++j) out.push(j);
+  return out;
+}
+
+/** One rigorous column as the engine published it, with the page's balances over it. */
+export interface ColumnRun {
+  unit: string;
+  N: number;
+  NF: number;
+  R: number;
+  /** Distillate, bottoms and (their sum) feed [kmol/h]. */
+  D: number; B: number; F: number;
+  /** Light-key mole fraction of the distillate, of the bottoms and (by balance) of the feed. */
+  xD: number; xB: number; z: number;
+  /** Heavy-key mole fraction of the bottoms, as the engine publishes it. */
+  xB_HK: number;
+  Qreb_kW: number;
+  /** Boil-up V' [kmol/h], the engine's. */
+  Vboil: number;
+  /** Feed quality from the column's traffic: (V' + B - R D)/F. */
+  q: number;
+  /** The engine's own enthalpic q, where the run publishes one. */
+  qPublished: number | null;
+  /** Light-key mole fraction of the liquid and of the vapour leaving each stage, stage 1 at the top. */
+  x: number[]; y: number[];
+  lightKey: string;
+}
+
+const SECONDS_PER_HOUR = 3600;
+
+/** Read the one rigorous column of a run, or null when the run has none (or is not finished). */
+export function readColumnRun(r: RunResult | null | undefined): ColumnRun | null {
+  if (!r?.kpis || !r.profiles) return null;
+  for (const [unit, bag] of Object.entries(r.kpis)) {
+    const need = ["nStages", "feedStage", "R", "D", "B", "x_D_LK", "x_B_HK", "Q_reboiler_kW", "V_boilup_kmol_h"];
+    if (!need.every((key) => typeof bag[key] === "number")) continue;
+    const prof = r.profiles.find((p) => p.unit === unit);
+    if (!prof) continue;
+    const xD = bag["x_D_LK"]!;
+    // The light key is the component whose vapour off stage 1 is the distillate's light-key fraction.
+    let lightKey = "", miss = Infinity;
+    for (const name of Object.keys(prof.columns)) {
+      if (!name.startsWith("y_")) continue;
+      const d = Math.abs((prof.columns[name]![0] ?? NaN) - xD);
+      if (d < miss) { miss = d; lightKey = name.slice(2); }
+    }
+    const x = prof.columns[`x_${lightKey}`], y = prof.columns[`y_${lightKey}`];
+    if (!x || !y || x.length !== y.length || x.length < 3) continue;
+    const D = bag["D"]! * SECONDS_PER_HOUR, B = bag["B"]! * SECONDS_PER_HOUR, F = D + B;
+    const R = bag["R"]!, Vboil = bag["V_boilup_kmol_h"]!;
+    const xB = 1 - bag["x_B_HK"]!;
+    const qKey = Object.keys(bag).find((k) => /^feed_.*_q$/.test(k));
+    return {
+      unit, N: bag["nStages"]!, NF: bag["feedStage"]!, R, D, B, F,
+      xD, xB, z: (D * xD + B * xB) / F, xB_HK: bag["x_B_HK"]!,
+      Qreb_kW: bag["Q_reboiler_kW"]!, Vboil,
+      q: (Vboil + B - R * D) / F,
+      qPublished: qKey ? bag[qKey]! : null,
+      x: [...x], y: [...y], lightKey,
+    };
+  }
+  return null;
+}
+
+export interface Line { m: number; b: number }
+
+export interface OperatingLines {
+  /** Rectifying line y = R/(R+1) x + x_D/(R+1). */
+  rect: Line;
+  /** Stripping line y = (L'/V') x - (B/V') x_B, with L' = R D + q F and V' = L' - B. */
+  strip: Line;
+  /** Liquid flow below the feed L' and vapour flow below the feed V' [kmol/h]. */
+  Lp: number; Vp: number;
+  /** Where the two lines meet; the q-line passes through it and through (z, z). */
+  cross: { x: number; y: number };
+}
+
+/** The two operating lines of constant molar overflow on a run's own flows and products. */
+export function operatingLines(c: Pick<ColumnRun, "R" | "D" | "B" | "F" | "xD" | "xB" | "q">): OperatingLines {
+  const rect = { m: c.R / (c.R + 1), b: c.xD / (c.R + 1) };
+  const Lp = c.R * c.D + c.q * c.F, Vp = Lp - c.B;
+  const strip = { m: Lp / Vp, b: -(c.B * c.xB) / Vp };
+  const x = (strip.b - rect.b) / (rect.m - strip.m);
+  return { rect, strip, Lp, Vp, cross: { x, y: rect.m * x + rect.b } };
+}
+
+/** The stage the intersection rule names: the first stage, from the top, whose liquid is at or
+ *  below the intersection's abscissa (its liquid then leaves on the stripping line), kept inside
+ *  the stages a feed may enter. */
+export function intersectionStage(x: readonly number[], crossX: number): number {
+  let j = x.findIndex((v) => v <= crossX);
+  if (j < 0) j = x.length - 1;
+  return Math.min(x.length - 1, Math.max(2, j + 1));
+}
+
+/** The largest distance of the engine's passing streams (x_j, y_{j+1}) from the line of their
+ *  section: rectifying above the feed stage, stripping from the feed stage down. */
+export function lineResidual(c: ColumnRun): number {
+  const { rect, strip } = operatingLines(c);
+  let worst = 0;
+  for (let j = 0; j + 1 < c.x.length; ++j) {
+    const line = j + 1 < c.NF ? rect : strip;
+    worst = Math.max(worst, Math.abs(c.y[j + 1]! - (line.m * c.x[j]! + line.b)));
+  }
+  return worst;
+}
+
+/** The staircase of a run: its stage profile joined corner to corner, from (x_D, x_D) down to
+ *  the bottoms on the diagonal. */
+export function staircase(c: Pick<ColumnRun, "x" | "y" | "xD">): { x: number[]; y: number[] } {
+  const xs = [c.xD], ys = [c.xD];
+  for (let j = 0; j < c.x.length; ++j) {
+    xs.push(c.x[j]!); ys.push(c.y[j]!);
+    const below = j + 1 < c.x.length ? c.y[j + 1]! : c.x[j]!;
+    xs.push(c.x[j]!); ys.push(below);
+  }
+  return { x: xs, y: ys };
+}
+
+/** The run of a sweep with the purest distillate.  At a fixed distillate rate the two product
+ *  purities move together (the light-key balance ties them), so one criterion serves both. */
+export function bestOfSweep(runs: readonly ColumnRun[]): ColumnRun | null {
+  return runs.length === 0 ? null : runs.reduce((a, b) => (b.xD > a.xD ? b : a));
 }
