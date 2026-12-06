@@ -335,8 +335,8 @@ describe("the lesson, the registry and the page", () => {
     expect(STACK_STEPS.map((s) => s.body).join(" ")).toContain("checked against Turner's Table 3-1");
   });
 
-  it("compiles in no limit value: the limit starts as an invitation to type one", () => {
-    expect(read("gui/src/ui/methods/stackDispersionToy.ts")).toContain("type the source of your limit");
+  it("compiles in no limit value: the limit starts as an invitation to declare one", () => {
+    expect(read("gui/src/ui/methods/stackDispersionToy.ts")).toContain("type the source of the limit");
     expect(read("gui/src/ui/methods/stackDispersionLesson.ts")).toContain("compiles in no limit");
   });
 
@@ -351,15 +351,53 @@ describe("the lesson, the registry and the page", () => {
 
   const html = renderToStaticMarkup(
     createElement(MantineProvider, null, createElement(StackDispersionTool)));
-  it("draws the four figures, both halves, the table with one lit cell and the design block", () => {
+  it("draws the four figures, the seven worked examples, the table with one lit cell and the design example", () => {
     for (const fig of ["i", "ii", "iii", "iv"]) expect(html, fig).toContain(`data-figure="${fig}"`);
-    expect(html).toContain('data-half="toy"');
-    expect(html).toContain('data-half="engine"');
+    for (let n = 1; n <= 7; n++) expect(html, `example ${n}`).toContain(`data-example="${n}"`);
     expect((html.match(/data-lit="yes"/g) ?? []).length).toBe(1);
     expect(html).toContain("data-design");
-    expect(html).toContain("Least stack height");
-    expect(html).toContain("READ");
+    expect(html).toContain("least stack height");
+    expect(html).toContain("Not read");
     expect(html).toContain("data-lesson-quiz");
     for (const q of STACK_QUIZ) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);
+  });
+
+  it("is a handbook chapter: one section per quantity, no lead, no prediction gate", () => {
+    expect(html).toContain("data-handbook-opening");
+    for (const id of ["gaussian-plume", "stability-classes", "dispersion-coefficients", "plume-rise",
+      "ground-level-maximum", "stack-height-for-a-limit", "engine-flue-gas", "sources-read"])
+      expect(html, id).toContain(`data-handbook-section="${id}"`);
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-waits-for-prediction");
+  });
+
+  it("the figure and its controls come right after the opening paragraph", () => {
+    expect(html.indexOf('data-handbook-opening')).toBeLessThan(html.indexOf('data-figure="ii"'));
+    expect(html.indexOf('data-figure="ii"')).toBeLessThan(html.indexOf("Example 1."));
+  });
+
+  it("Example 1: the image doubles the single bell at the ground", () => {
+    const m = />ratio<\/td><td[^>]*>([0-9.]+)</.exec(html);
+    expect(m, "ratio row of Example 1").not.toBeNull();
+    near(Number(m![1]), 2, 1e-3, "ground value over the single bell");
+  });
+
+  it("the engine example waits for the engine and names the stream it reads", () => {
+    expect(html).toContain(`Example 7.`);
+    expect(html).toContain(STACK_WITNESS);
+    expect(html).not.toContain("data-engine-result");
+  });
+
+  it("addresses the reader nowhere: no second person in the rendered text or in the lesson strings", () => {
+    const text = html.replace(/<[^>]*>/g, " ");
+    expect(text).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    const lesson = [STACK_STEPS.map((s) => s.body).join(" "), STACK_QUIZ.map((q) => q.q + q.options.join(" ") + q.feedback).join(" "),
+      STACK_LIMITS.map((l) => l.title + l.body).join(" "), STACK_SOURCES.map((s) => s.used).join(" ")].join(" ");
+    expect(lesson).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    for (const file of ["stackDispersionToy.ts", "StackDispersionTool.tsx", "stackDispersionLesson.ts"]) {
+      const src = read(`gui/src/ui/methods/${file}`).split("\n")
+        .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+      expect(src, file).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
+    }
   });
 });
