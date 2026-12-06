@@ -1,3 +1,28 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  titrate01_acetic_to_pH -- how much caustic brings 0.1 mol/kg acetic acid to a
+  target pH, and how much acetic acid brings its sodium salt back: the
+  dose-to-pH law on the props bench (C629 S2a).
+
+  WHAT THIS CASE IS.  Four `speciate` operations with a `titrant {}` block.
+  There the `pH` entry is a TARGET: the operation finds the dose of titrant
+  that reaches it, by rooting the net charge of the given-pH speciation
+  (a straight line in the dose), and then solves the pH of the dosed material
+  from electroneutrality as a second route to the same number.  It is the
+  INVERSE of volatileAcids01_acetic_formic, which writes the sodium total and
+  solves the pH.
+
+  TARGET: the dose (mol of titrant per kg of water), the equivalents one mole
+  of titrant supplies at the target pH, and the confirming pH, at 25 C under
+  Davies (I <= 0.1 mol/kg, inside its window).  A consistency case: it carries
+  no `anchor` rows, because no work in hand prints these doses; what it holds
+  is the identity with the forward case (see system/propsDict).
+
+  SOURCES OF THE CONSTANTS.  The sealed tree is that of
+  volatileAcids01_acetic_formic (its formate records ride along unused):
+    acetic acid  pKa 4.756, dH -0.41 kJ/mol: Goldberg, Kishore & Lennen, J. Phys.
+                 Chem. Ref. Data 31 (2002) 231 (the record's own citation).
+\*---------------------------------------------------------------------------*/
+
 application   choupoProps;
-description   "placeholder";
+description   "Dose to a target pH on the bench: caustic into 0.1 mol/kg acetic acid to pH 4.671, 6 and 8, and acetic acid into sodium acetate back to pH 5, by rooting the net charge at the imposed pH and confirming with a solved pH. Davies, 25 C. A consistency case, the inverse of volatileAcids01_acetic_formic.";
 verbosity     2;

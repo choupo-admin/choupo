@@ -10727,6 +10727,111 @@ drives exactly this: one \code{speciate} run per pH point, the engine's
 own molalities on the log axis, and the net
 charge~\eqref{eq:bjerrum-titrant} drawn beside them.
 
+\subsection{The dose that reaches a target pH}\label{sec:dose-to-ph}
+
+The pitfall above read the net charge of a given-pH answer as a titrant
+nobody declared.  Declare it, and the same number becomes a design
+equation: \emph{how much} of a named acid, base or salt brings a
+solution to a target pH.
+
+\paragraph{The equation.}  Let $x$ be the amount of titrant added and
+impose the target pH on the mixed material.  With H$^+$'s balance dropped
+\eqref{eq:ph-given}, the answer carries the net charge
+\begin{equation}
+   Q(x) \;=\; m_w(x)\,\sum_i z_i\,m_i\!\left(x;\ \mathrm{pH}_{\rm target},\,T\right)
+   \qquad [\text{eq}] ,
+   \label{eq:dose-charge}
+\end{equation}
+where $m_w$ is the mass of water and the sum runs over every species of
+the answer.  $Q<0$ says the material lacks positive charge at that pH (a
+base supplies it); $Q>0$ that it carries an excess (an acid removes it).
+The dose is the root
+\begin{equation}
+   Q(x^\ast) = 0 , \qquad 0 \le x^\ast \le x_{\max} .
+   \label{eq:dose-root}
+\end{equation}
+This is the proton condition of the textbook titration, written on the
+species the speciation already solved.
+
+\paragraph{Why $Q$ and not the pH.}  At a fixed pH the distribution of
+every acid--base family is fixed up to the activity coefficients, so each
+mole of titrant brings the same charge
+\begin{equation}
+   e(\mathrm{pH}) \;=\; -\,\frac{Q(0)}{x^\ast}
+   \qquad [\text{eq/mol}] ,
+   \label{eq:dose-eq-per-mol}
+\end{equation}
+and $Q(x)$ is very nearly a straight line of slope $e$.  The curve
+$\mathrm{pH}(x)$ of the same system is a sigmoid whose steep part holds
+the whole answer: for 0.10~mol/kg acetic acid and caustic, the dose to
+pH~6 is 0.09572~mol/kg and the dose to pH~8 is 0.09996~mol/kg, two pH
+units on 4\,\% of the dose, while the slope of $Q$ measured from $x=0$
+is 0.9978~eq/mol at pH~6 and 1.0000 at pH~8
+(\file{titrate01\_acetic\_to\_pH}).  A root-finder on $Q$ therefore closes
+in three to six speciations from $x=0$; one on the pH would have to find
+the steep region first.
+
+\paragraph{Salts.}  Nothing above assumed a strong acid or base.  $e$ is
+the titrant's own speciation at the target and is \emph{reported}, never
+assumed.  Sodium carbonate dosed into 0.01~mol/kg hydrochloric acid to
+pH~6 supplies 1.667~eq/mol (two from the sodium, less the bicarbonate
+that remains ionised), and the same number, 1.667, follows from the
+species of the answer, $(m_{\rm Na^+}-m_{\rm HCO_3^-}-2m_{\rm
+CO_3^{2-}})/x^\ast$.  Sodium bisulfate dosed into 0.01~mol/kg caustic to
+pH~2.5 supplies $-0.840$~eq/mol.  There the sulfate species alone give
+$-0.861$; the difference, 0.022~eq/mol, is the free H$^+$ of the medium,
+whose molality at a fixed \emph{activity} rises as the ionic strength
+rises.  $e$ is thus the \emph{net} charge one mole of titrant brings to
+the solution it enters, which is the quantity the dose needs.
+
+\paragraph{Method, as implemented.}  (1) $Q(0)$ from one given-pH
+speciation, and the material's own pH from one solved-pH speciation.
+(2) A first step of $|Q(0)|$ divided by the titrant's formal moles of
+masters (exact for a strong monoprotic reagent); the first slope is then
+measured.  (3) The secant on \eqref{eq:dose-root}, kept inside the
+bracket $[0,x_{\max}]$ (an iterate that leaves the bracket is replaced by
+its midpoint).  (4) Closed when the normalised
+charge~\eqref{eq:bjerrum-titrant} satisfies $|q|\le 10^{-9}$.  (5) One
+\emph{solved}-pH speciation of the dosed material: its pH against the
+target is a second route to the same number and is reported as
+\code{pH\_residual} (below $10^{-6}$ in the cases run; the largest,
+$1.6\times10^{-7}$, is at pH~8 on the steep part of the acetic curve).
+
+\paragraph{What is refused, and what is not.}  A target outside $[0,14]$.
+A titrant that moves the pH the wrong way ($Q(0)$ and $e$ of the same
+sign): the message gives the material's pH, the target and the direction
+the titrant acts in.  A target not reached within the bound ($Q(x_{\max})$
+still has the sign of $Q(0)$): the message gives the pH reached at the
+bound.  A titrant that carries no equivalents at the target ($|e|$ below
+$10^{-3}$~eq per formal mole of masters: a neutral salt, a buffer at its
+own pH, an amphoteric salt at its own pH).  A material already at the
+target (its solved pH within $10^{-6}$ of it) is \emph{not} refused: the
+dose is zero and the run says so.
+
+\paragraph{Validity.}  The law is exact for the speciation model it
+calls; its validity is that model's.  Under Davies that is the dilute
+range of section~\ref{ch:speciation} ($I$ up to about 0.5~mol/kg), which
+excludes speciating a neat concentrated reagent: the titrant enters only
+through the totals it adds to the dosed material.  The bench form adds no
+water with the titrant (a dose per kg of water); the flowsheet form
+carries the titrant's water in $m_w(x)$.  The temperature is the
+caller's: the law does no energy balance.  Dosing through a
+precipitating solid is not verified and is refused on the bench.
+
+\paragraph{In Choupo.}  \code{speciate} with a \dict{titrant \{ <master>
+<nu>; \}} block, \dict{totalsBasis stoichiometric} and a numeric
+\dict{pH} (the target); each key is a master total that one mole of
+titrant adds, so \dict{\{ Na 1; \}} is caustic, \dict{\{ Cl 1; \}}
+hydrochloric acid and \dict{\{ Na 2; HCO3 1; \}} sodium carbonate.
+Optional \dict{maximumDose} (a molality; 10~mol/kg when absent).  The
+diagnostics are \code{dose}, \code{dose\_eq}, \code{eq\_per\_mol},
+\code{pH} (solved on the dosed material), \code{pH\_target},
+\code{pH\_before}, \code{pH\_residual}, \code{chargeNet} (the absolute
+$\sum z_i m_i$ left at the root) and \code{chargeNet\_before} ($Q(0)$ per
+kg of water).  The law is one function,
+\file{src/thermo/electrolyte/DoseToPH.cpp}, called by the bench and by
+\code{ReactiveVLE::doseToPH} for a stream of apparent components.
+
 \subsection{The solution algorithm: Newton in log-molality}
 
 \begin{figure}[ht]
