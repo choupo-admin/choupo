@@ -25385,6 +25385,10 @@ defect — look for what else went with it.
 
 > **C629. A FEED'S pH SET BY DOSING AN ACID OR A BASE (2026-12-06).**  Partial input: the feed's equilibrium is solved before the run and the dose is a result.  Today only the props bench imposes a pH (its titrant published in equivalents); a flowsheet sees apparent components (C624).  Status: BACKLOG.tsv.
 
+> **C630. A FEED IN PHASE EQUILIBRIUM PRINTED WITH ITS SEED VAPOUR FRACTION (2026-12-06).**  The initial stream table prints vf = 0.000 for a feed that is one third vapour; a two-liquid feed gets no `phases {}` block.  Status: BACKLOG.tsv.
+
+> **C631. STRONG TITRANTS ON THE REACTIVE PACKAGE, AND THE HEAT OF NEUTRALISATION (2026-12-06).**  NaOH refused at the enthalpy; KOH and HCl carry no bridge; a neutralising mixer leaves at the feed temperature.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
