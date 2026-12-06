@@ -17,6 +17,17 @@ CAS         7647-01-0;
 // HenrysLaw/HCl-water.dat instead of Antoine/Raoult.
 role        solute;
 
+// The typed bridge to its aqueous species: a strong acid, fully dissociated
+// in water, HCl = H+ + Cl- (the form aceticAcid.dat carries; no
+// `aqueousSpeciation` set, because no molecular HCl(aq) is in the network).
+// On the reactive electrolyteGammaPhi package it makes HCl an apparent
+// electrolyte, wholly liquid, priced on the ion-derived leg
+// (species/Cl.dat; H+(aq) = 0); listed in `volatiles` it is refused until a
+// gas-liquid record exists.  Added 2026-12-06 (C631 S3a); the record is
+// INTERIM until the owner's review of this line.
+reviewStatus   interim;
+aqueousMapping ( { species H; nu 1; } { species Cl; nu 1; } );
+
 MW          36.461;            // kg/kmol
 Tc          324.55;             // K
 Pc          83.10;              // bar
