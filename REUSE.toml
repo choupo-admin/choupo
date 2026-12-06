@@ -45,6 +45,7 @@ path = [
   "gui/src/case/twoRootsRecorded.json",
   "gui/src/case/interiorPointRecorded.json",
   "gui/src/ui/methods/vanHeerdenRecorded.json",
+  "gui/src/case/pcSaftRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",
   ".claude/settings.json",

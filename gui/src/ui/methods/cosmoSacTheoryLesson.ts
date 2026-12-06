@@ -64,7 +64,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       + "the standard state, so \\(\\gamma_i \\to 1\\) as \\(x_i \\to 1\\).  COSMO-SAC writes its logarithm as "
       + "a combinatorial part and a residual part.  The inputs are the temperature, the composition and, for "
       + "each component, the area, the volume and the \\(\\sigma\\)-profile of one parameter set; the "
-      + "model has no binary parameter and no group table.  The engine class is CosmoSac "
+      + "model uses neither a binary parameter nor a group table.  The engine class is CosmoSac "
       + "(src/thermo/activityCoefficient/CosmoSac.cpp).  Its result depends on the temperature and the "
       + "liquid composition and is independent of pressure.  The figure is one run of the engine: the "
       + "operation propertyScan1D evaluates \\(\\gamma_1\\) and \\(\\gamma_2\\) at 41 compositions from "
@@ -222,6 +222,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       { sym: "r_{eff}", means: "standard segment radius of the LVPP-HFTZVP-2018 set", unit: "\u00c5" },
       { sym: "f_{pol}", means: "polarisation factor of the LVPP-HFTZVP-2018 set", unit: "-" },
       { sym: "\\varepsilon_0", means: "vacuum permittivity in the units of the fitted constants", unit: "e\u00b2 mol/(kcal \u00c5)" },
+      { sym: "\\pi", means: "the number pi, 3.14159...", unit: "-" },
     ],
   },
 ];
@@ -301,8 +302,8 @@ export const COSMO_QUIZ: readonly QuizQuestion[] = [
       "Yes, for water only",
     ],
     correct: 0,
-    feedback: "Predictive means that no datum of the mixture is used, not that the model has no fitted "
-      + "constant.",
+    feedback: "Predictive means that no datum of the mixture is used, not that the model is free of fitted "
+      + "constants.",
   },
   {
     id: "temperature-entry", steps: [3, 4],

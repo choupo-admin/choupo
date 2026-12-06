@@ -18,18 +18,18 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Thermodynamics
 
-- **What is a temperature?** (`what-is-temperature`, introductory): See what temperature really decides: the direction of heat.
-- **What is entropy?** (`what-is-entropy`, introductory): Balance entropy on two blocks: transfer in, generation never negative.
+- **Temperature** (`what-is-temperature`, introductory): Heat direction, units and scales, thermometer measurement, reported value.
+- **Entropy** (`what-is-entropy`, introductory): Entropy balance, third-law datum, the ledger of a gas, generation.
 - **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
 - **How do we know a thermometer is right?** (`thermometer-trust`, core): When a thermometer reading can be trusted.
 - **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
-- **COSMO-SAC, derived (σ-profiles → activity coefficient)** (`cosmo-sac-theory`, advanced): Follow COSMO-SAC from sigma-profile to activity coefficient.
+- **COSMO-SAC** (`cosmo-sac-theory`, advanced): Activity coefficients from sigma-profiles, with the engine.
 - **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
 - **UNIFAC (activity coefficients from groups)** (`unifac-theory`, advanced): Activity coefficients of a liquid mixture from its structural groups.
-- **PC-SAFT, derived (chains, dispersion, association)** (`pcsaft-theory`, advanced): Build a PC-SAFT surface from chain, dispersion and association.
+- **PC-SAFT equation of state** (`pcsaft-theory`, advanced): Residual Helmholtz energy: chains, dispersion, association, roots.
 - **Validity of fitted activity-coefficient models** (`fitted-model-limits`, core): Tests and limits for the use of a fitted activity-coefficient model.
-- **Speciation vs pH (Bjerrum)** (`bjerrum`, core): Plot speciation against pH from real equilibrium calculations.
-- **Enthalpy, standard state and equilibrium (what ° means)** (`standard-state`, core): See what the degree sign means for enthalpy and equilibrium.
+- **Carbonate speciation against pH (Bjerrum)** (`bjerrum`, core): Carbonate speciation against pH from 44 engine equilibrium calculations.
+- **Enthalpy, standard state and equilibrium** (`standard-state`, core): Enthalpy, standard state, zero of enthalpy and equilibrium constant.
 - **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Choose a solvent or blend by Hansen distance.
 
 ### Property data & parameters

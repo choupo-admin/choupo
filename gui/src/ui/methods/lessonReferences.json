@@ -4555,6 +4555,67 @@
         }
       ]
     },
+    "pcsaft-theory": {
+      "references": [
+        {
+          "text": "Gross, J.; Sadowski, G. (2001). Perturbed-Chain SAFT: An Equation of State Based on a Perturbation Theory for Chain Molecules. Ind. Eng. Chem. Res. 40(4), 1244–1260.",
+          "doi": "10.1021/ie0003887",
+          "note": "The hard-chain reference, the dispersion series with its universal constants, and the pure-component parameters m, σ and ε/k.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie0003887: authors, title, container, volume 40, pages 1244-1260 and year 2001 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Gross, J.; Sadowski, G. (2002). Application of the Perturbed-Chain SAFT Equation of State to Associating Systems. Ind. Eng. Chem. Res. 41(22), 5510–5515.",
+          "doi": "10.1021/ie010954d",
+          "note": "The association term with Wertheim's site fractions, the association schemes and the parameters of associating components.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie010954d: authors, title, container, volume 41, pages 5510-5515 and year 2002 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "what-is-temperature": {
+      "references": [
+        {
+          "text": "Preston-Thomas, H. (1990). The International Temperature Scale of 1990 (ITS-90). Metrologia 27(1), 3–10.",
+          "doi": "10.1088/0026-1394/27/1/002",
+          "note": "The practical scale T90, its fixed points and the interpolating instruments, among them the platinum resistance thermometer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1088/0026-1394/27/1/002: author, title, container, volume 27, issue 1, pages 3-10 and year 1990 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "what-is-entropy": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the entropy balance, the entropy of an ideal-gas mixture and residual properties.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "The entropy generation of a process and its relation to the lost work.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read",
+            "date": "2026-12-05"
+          }
+        }
+      ]
+    },
     "thiele": {
       "references": [
         {

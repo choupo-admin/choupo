@@ -741,6 +741,83 @@ states between two limit volumes, the case's own volume inside); the removal lin
 criterion $B > 4\gamma/(\gamma - 4)$ for one first-order reaction.  The engine finds the roots by scanning a temperature grid and
 bisecting each sign change, so two roots closer than one cell are not resolved, which a limit states.  Five worked examples, four
 optional problems, the limits and the references.
+\subsection*{Temperature \quad(\code{tool=what-is-temperature})}\label{sec:edu-what-is-temperature}
+Temperature as the property of a system that fixes the direction of heat exchange with another system and is equal in two systems in
+thermal equilibrium, written as a handbook chapter.  The figure comes first: two bodies of water in thermal contact, $T$ against
+$t/\tau$, with the initial temperatures and masses as controls.  Sections, each titled by its quantity: thermal contact and equilibrium;
+the thermodynamic definition $1/T = (\partial S/\partial U)_{V,N}$; units and scales (the kelvin, ITS-90 and the offsets of Celsius
+and Fahrenheit); temperature in the engine (kelvin throughout, the offsets of \code{Units.H}, no correction between $T$ and $T_{90}$);
+measurand and signal, with the Callendar--Van Dusen relation of a platinum resistance thermometer; reading and uncertainty; the
+measurement chain; radiation thermometry; traceability.  Four worked examples (the heat exchanged by two bodies, a Pt100 resistance
+converted to temperature, the uncertainty propagated from the resistance, the temperature error from an assumed emissivity) are the
+chapter's own closed-form arithmetic, since the engine runs no thermometer.  Problems, the limits and the reference come last.
+\declaredanchor{sec:its90}
+
+\subsection*{Entropy \quad(\code{tool=what-is-entropy})}\label{sec:edu-what-is-entropy}
+The entropy balance and the entropy value of a simulator, written as a handbook chapter with a live engine.  The figure comes first:
+the molar entropy of a 79/21 nitrogen--oxygen gas assembled from named lines, with temperature and pressure as controls.  Sections:
+the entropy balance (variation, transfer with heat or matter and never with work, generation never negative), worked on two blocks
+exchanging heat; the definition $\mathrm{d}S = \delta Q_\mathrm{rev}/T$ and the third-law datum $s^\circ_{298}$; the entropy of an
+ideal-gas mixture as the pure-component integral of $c_p/T$, the mixing line $-R\sum_i y_i\ln y_i$ and the pressure line
+$-R\ln(P/P^\circ)$, each read from the engine's \code{explainProperty} operation in the browser; mixing and the work floor
+$T\,\Delta s_\mathrm{mix}$ of a complete ideal-gas separation; the residual entropy of SRK, PR and PC-SAFT; the entropy generated
+in an adiabatic compressor (\code{dS\_gen}, a recorded run of \code{compressor01\_air}); the items a reported entropy states.  Where
+the engine is not the textbook, both are named: the stored datum is the absolute third-law entropy at 298.15\,K and the engine
+integrates $c_p/T$ from there; \code{dS\_gen} is the generation only for an adiabatic unit; an IF97 route replaces the whole ledger.
+Six worked examples, three of them live, four problems, the limits and the references.
+\declaredanchor{sec:integral-entropy}
+
+\subsection*{Enthalpy, standard state and equilibrium \quad(\code{tool=standard-state})}\label{sec:edu-standard-state}
+The enthalpy of a real gas and what the degree sign fixes, written as a handbook chapter with a live engine.  The figure comes first:
+the engine's molar enthalpy of hydrogen (SRK) from 300 to 1000\,K and from 1 to 1000\,bar against a reference equation of state, both
+measured from 300\,K and 1\,bar.  Ten sections, each titled by its quantity: the enthalpy of a real gas against temperature and
+pressure; the reference pressure and the pressure correction; the standard state, a rule of reference that leaves the temperature
+free; standard properties as functions of temperature; the real state as an ideal-gas part plus a residual; the zero of enthalpy; the
+enthalpy datum of the engine (formation enthalpy plus the ideal-gas rise plus the residual, with no residual subtracted at the
+reference); the standard reaction enthalpy at 298.15\,K and at the process temperature; the Gibbs energy at equilibrium; the
+temperature dependence of the equilibrium constant, with Kirchhoff, Gibbs--Helmholtz and van~'t~Hoff kept apart.  Five worked
+examples read the live run; the problems, the limits and the references close the chapter.
+\declaredanchor{sec:elements-reference}
+
+\subsection*{Carbonate speciation against pH: the Bjerrum diagram \quad(\code{tool=bjerrum})}\label{sec:edu-bjerrum}
+The distribution of dissolved carbon dioxide, HCO$_3^-$ and CO$_3^{2-}$ against pH, written as a handbook chapter with a live
+engine.  The figure comes first: 44 equilibrium calculations of \code{choupoProps} in the browser, each a solution of one total
+carbonate with a different amount of strong acid or base and with its pH solved from the charge balance; temperature and total
+carbonate are the controls.  Sections, each titled by its quantity: the dissociation equilibria of dissolved carbon dioxide;
+electroneutrality and the pH; the titration coordinate and the composition of each solution; the distribution fractions and their
+crossings; ion pairing and the closure of the three forms; temperature and ionic strength.  Where the engine is not the textbook,
+both are named: the crossings fall at $\mathrm{p}K$ plus the logarithm of the activity-coefficient ratio, since the engine works in
+activities (Davies); the pH of any solution is $\tfrac12(\mathrm{p}K_1+\mathrm{p}K_2) + \tfrac12\log_{10}(a_{\mathrm{CO}_3}/a_{\mathrm{CO}_2})$,
+the mean alone holding only for the bicarbonate solution; $\log K(T)$ follows the analytic expression of the records, with the
+constant-enthalpy van~'t~Hoff relation as the fallback; the mass-action law of dissolved CO$_2$ carries a water-activity factor.
+Seven worked examples from the engine's diagnostics, four problems, the limits and the references.
+\declaredanchor{ch:electrolytes}
+
+\subsection*{COSMO-SAC \quad(\code{tool=cosmo-sac-theory})}\label{sec:edu-cosmo-sac-theory}
+The COSMO-SAC activity-coefficient model as the engine evaluates it (\code{src/thermo/activityCoefficient/CosmoSac.cpp}), written as
+a handbook chapter with a live engine.  The figure comes first: $\gamma$ of ethanol and of water against $x_1$ from an engine scan, with
+the constant set (2002 or LVPP-HFTZVP-2018), the temperature and the composition as controls, and the $\sigma$-profiles of the two
+molecules below it.  Sections: the activity coefficient from surface contacts; the screening charge density and the $\sigma$-profile;
+the exchange energy of a segment pair; the segment activity coefficient, solved as a damped fixed point; the residual part; the
+Staverman--Guggenheim combinatorial part; infinite dilution and the pure liquid; the two constant sets.  Every constant is read from the
+engine source, and the page's own arithmetic for each intermediate stands beside the engine's $\gamma$.  The fixed point stops at
+500 sweeps, a cap the 2002 set reaches on water and ethanol at 298.15\,K; the chapter prints the sweep counts.  Seven worked examples,
+the problems, the limits and the references.
+\declaredanchor{ch:cosmosac}
+
+\subsection*{PC-SAFT equation of state \quad(\code{tool=pcsaft-theory})}\label{sec:edu-pcsaft-theory}
+The equation of state of \code{PCSAFT.cpp}, written as a handbook chapter with a live engine.  The figure comes first: the
+compressibility factor of the vapour root of n-hexane, water or ethanol along an isotherm, a \code{propertyScan1D} in pressure.
+Sections: the reduced residual Helmholtz energy as a hard-chain, a dispersion and an association term; the segment diameter, the
+packing fraction and the hard chain; dispersion, with the combining rules and the correction $k_{ij}$; association, Wertheim's site
+fractions closed to the association term; pressure, the density roots and the fugacity coefficient; parameter sets and the association
+scheme, which is part of the fit.  Where the engine is not the paper, both are named: $Z$ and $\ln\varphi$ come from central
+differences of the analytic $a^\mathrm{res}$; the density roots are found on a scan of $\eta$ from $10^{-10}$ to 0.74; the site
+fractions are solved by damped successive substitution.  Six worked examples set the page's arithmetic beside the engine's liquid
+roots and site fractions and the recorded ethanol--water flash \code{flash20} against a fitted model; the problems, the limits and the
+references close the chapter.
+\declaredanchor{ch:pcsaft}
+
 \section{The correlation library, and how to read a disagreement}
 \label{sec:edu-correlations}
 

@@ -64,6 +64,7 @@ import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
 import type { LessonLimit } from "./lessonStep.js";
+import { MACHINE as EXERGY_MACHINE } from "./WhatIsExergyTool.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -177,12 +178,13 @@ export function rebuildLedger(
 }
 
 /** The recorded compressor of Example 6: dS_gen of compressor01_air, the
- *  KPI of its golden row (expected, 4.22615345389 J/(mol K)); drawn as
- *  4.2262.  A recorded run of the case, at the commit named here. */
+ *  KPI of its golden row.  ONE home for the number: the exergy chapter's
+ *  MACHINE, whose literal check_lesson_typed_numbers holds to the row
+ *  `kpi compressor01 dS_gen`.  A recorded run of the case. */
 export const MACHINE = {
-  case: "compressor01_air",
+  case: EXERGY_MACHINE.case_,
   engineCommit: "cbcf72705d",
-  dS_gen: 4.22615345389,
+  dS_gen: EXERGY_MACHINE.dS_gen,
   feed_mol_s: 1,
   eta_isentropic: 0.75,
 } as const;

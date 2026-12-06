@@ -60,6 +60,7 @@ import {
   PCSAFT_LIMITS, PCSAFT_OPENING, PCSAFT_QUIZ, PCSAFT_STEPS,
 } from "./pcSaftTheoryLesson.js";
 import { Tex } from "./lessonStep.js";
+import { ink, phaseInk } from "../../theme/inks";
 import type { ExploreSpec } from "../../case/exploreSynth.js";
 import {
   FLUID_IDS, RECORDED_RUN, RECORDS, R_GAS, crossParameters, liquidState, recordedScan,
@@ -233,9 +234,9 @@ export function PcSaftTheoryTool(): JSX.Element {
         title: `${NAME[fluid]}, PC-SAFT, vapour root at ${T} K`, x: "pressure P [bar]", y: "compressibility factor Z",
         traces: [
           { type: "scatter", mode: "lines+markers", name: engineName, x: engine.P_bar, y: engine.Z,
-            line: { color: "#26c6da", width: 2.5 }, marker: { size: 5 } },
+            line: { color: phaseInk("vapour"), width: 2.5 }, marker: { size: 5 } },
           { type: "scatter", mode: "lines", name: "ideal gas, Z = 1", x: [engine.P_bar[0], engine.P_bar[iLast]],
-            y: [1, 1], line: { color: "#9e9e9e", width: 1.5, dash: "dash" } },
+            y: [1, 1], line: { color: ink("model"), width: 1.5, dash: "dash" } },
         ],
       }} />
       <Text size="xs" c="dimmed">
