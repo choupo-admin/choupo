@@ -22,7 +22,7 @@ START_MAX = 12000
 FILE_MAX = 30000
 START_HERE = "start-here.md"
 #  Long documents a router row sends the assistant to READ WHOLE (not lookups): held to the rule too.
-GUIDES = ("optimise-and-fit.md", "column-design.md", "validating-against-data.md", "first-run.md")
+GUIDES = ("optimise-and-fit.md", "column-design.md", "azeotropic-column.md", "validating-against-data.md", "first-run.md")
 OPTIONAL = ("edutools.md",)   # held to the rule and listed when the file exists
 
 
