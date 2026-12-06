@@ -44,7 +44,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { CATALOGUE } from "../src/case/catalogue.js";
 import { psychroSpec } from "../src/case/methodFeeds.js";
-import { CHAPTER_ALIASES, chapterSlug } from "../src/ui/methods/chapters.js";
+import { aliasesOf, chapterSlug } from "../src/ui/methods/chapters.js";
 import { buildChartExample, loadChartDecision } from "../src/ui/methods/chartDecision.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import {
@@ -406,10 +406,10 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
 
   it("every link written to the old page's headings opens a section of this one", () => {
     const keys = new Set(heads.map((h) => chapterSlug(h.title)));
-    const mine = Object.entries(CHAPTER_ALIASES).filter(([, a]) => a.tool === "psychro");
+    const mine = Object.entries(aliasesOf("psychro"));
     expect(mine.length).toBeGreaterThanOrEqual(5);
-    for (const [old, a] of mine) {
-      expect(keys.has(a.key), `${old} -> ${a.key}`).toBe(true);
+    for (const [old, key] of mine) {
+      expect(keys.has(key), `${old} -> ${key}`).toBe(true);
       expect(keys.has(old), `${old} is a heading again: delete the alias`).toBe(false);
     }
     for (const title of ["Every point is a state of moist gas",
@@ -417,7 +417,7 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
       "Wet bulb is a balance, not another thermometer reading",
       "Four moves, and the common humid-gas processes are built from them",
       "One chart, one pressure", "Read the Lewis number of the pair on the chart"])
-      expect(CHAPTER_ALIASES[chapterSlug(title)]?.tool, title).toBe("psychro");
+      expect(aliasesOf("psychro")[chapterSlug(title)], title).toBeDefined();
     // a link to the one-quiz page's check opens the problems
     expect(html).toContain('data-chapter-anchor="check-your-understanding"');
   });

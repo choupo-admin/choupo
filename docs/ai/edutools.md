@@ -56,13 +56,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Absorption (Kremser)** (`kremser`, core): See how stage count sets solute recovery in an absorber.
 - **Why the transfer unit was invented** (`transfer-unit`, core): See a packed height split into separation difficulty and packing quality.
 - **One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film** (`one-flux-many-units`, core): Convert film coefficients and Henry constants; see a film reaction speed absorption.
-- **Which dryer for which product** (`dryer-selection`, core): Choose a dryer type from the feed, heat sensitivity, scale and mode.
+- **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
 - **Batch still (Rayleigh)** (`rayleigh`, core): Integrate a batch still's composition history graphically.
 - **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
 - **Column design (real mixture)** (`column-design`, core): Reflux against stages, cost optimum and the shortcut's error, real mixture.
 - **Where to feed (feed stage)** (`feed-stage`, core): Where the feed goes, and what the wrong stage costs in steam.
 - **A network of columns** (`column-network`, advanced): Several columns and a recycle, designed from the products inwards.
-- **Why did it not dry?** (`why-did-it-not-dry`, core): Find whether air, clock or isotherm stopped a dryer.
+- **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
 - **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.
 - **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Dose, stage and time a tank of solution on a known isotherm.
 - **Which adsorbent for which separation** (`adsorbent-selection`, core): Match eight industrial adsorbents to five separations, each claim with its page.
@@ -79,13 +79,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Heat transfer & energy
 
 - **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
-- **Which towel dries first?** (`which-towel-dries-first`, introductory): Predict which of two wet things dries first, then watch why.
+- **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
 - **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - **Utilities and the quality of heat** (`utilities-heat-quality`, core): See why heat far from ambient costs more, and where recovery stops.
 - **Pinch composite curves** (`pinch-composite`, core): Find the pinch and the minimum hot and cold utility.
 - **Heat exchanger (ε-NTU)** (`entu`, core): See when more heat-exchanger area stops paying.
 - **Cooling tower (Merkel)** (`merkel`, core): Read a cooling tower's driving force off Merkel's diagram.
-- **Drying curve (batch tray)** (`drying`, core): Predict how a wet tray loses water, then read its drying curve.
+- **Drying curve (batch dryer)** (`drying`, core): Batch drying: the drying curve, its two periods and the drying time.
 
 ### Reaction engineering
 
@@ -159,7 +159,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ## Guided sequences (one subject, several tools in order)
 
-- **Drying** (`drying`): From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.  Steps: Start (`which-towel-dries-first`); Chart (`psychro`); Curve (`drying`); Choose (`dryer-selection`); Diagnose (`why-did-it-not-dry`).
+- **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
 - **Adsorption** (`adsorption`): From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Choose (`adsorbent-selection`).
 - **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).

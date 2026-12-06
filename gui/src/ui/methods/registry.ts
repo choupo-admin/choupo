@@ -327,13 +327,14 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+    intro: "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+    // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
     steps: [
-      { tool: "which-towel-dries-first", label: "Start", why: "Predict which of two wet things dries first, then watch the engine dry two trays." },
-      { tool: "psychro", label: "Chart", why: "Humid-air properties and the psychrometric chart." },
-      { tool: "drying", label: "Curve", why: "How the moisture falls with time." },
-      { tool: "dryer-selection", label: "Choose", why: "Which dryer suits the product." },
-      { tool: "why-did-it-not-dry", label: "Diagnose", why: "Why a run ended wetter than hoped." },
+      { tool: "psychro", label: "Chart", why: "Humid-gas properties and the psychrometric chart." },
+      { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
+      { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
+      { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
+      { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
     ],
   },
   {
@@ -1253,12 +1254,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  is taught here, first.  Discipline is psychro's, so the family card
   //  stays on the same shelf.
   {
-    id: "which-towel-dries-first", level: "intro",
-    blurb: "Predict which of two wet things dries first, then watch why.",
-    label: "Which towel dries first?",
+    id: "which-towel-dries-first", level: "core",
+    blurb: "The moisture a solid dries toward in a gas of given state.",
+    label: "Equilibrium moisture content",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
+    teaches: "Equilibrium moisture content and the sorption isotherm as the engine evaluates it (GAB at the water activity of the gas), free moisture, and the constant drying rate from the humidity difference across the gas film: two trays of one wet solid dried in two gases that differ in humidity ratio show that the gas state sets both the rate and the moisture content no drying time passes.",
     theory: "sec:drying-two-rooms",
   },
   {
@@ -1375,17 +1376,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  engine models open their tutorial case.  `theory` is the Theory Guide's
   //  drying chapter.
   {
-    id: "dryer-selection", level: "core", blurb: "Choose a dryer type from the feed, heat sensitivity, scale and mode.",
-    label: "Which dryer for which product",
+    id: "dryer-selection", level: "core", blurb: "Dryer types by feed form, heat sensitivity, scale, mode and heat supply.",
+    label: "Selection of dryers",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The nine dryer types that do most of the drying, each drawn as a "
-      + "schematic, and a selection tree from feed form, heat sensitivity, "
-      + "scale and mode to one or two types, with the page of Mujumdar, "
-      + "Perry, van 't Land or Towler it was read from. A comparison table "
-      + "marked \"not cited\" where the books are silent, the tutorial cases "
-      + "of the modelled types, and co-current, counter-current and "
-      + "cross-flow dryers read from the engine's own runs.",
+    teaches: "The variables that select a dryer (form of the feed, heat sensitivity, scale, batch or continuous, direct or indirect heat) and a selection tree that applies the rules of Mujumdar, Perry, van 't Land and Towler to them, each rule with the page it was read at. The nine common types drawn and compared, \"not cited\" where the books are silent; co-current, counter-current and cross-flow contact from the engine's own runs, with the balances as the engine solves them; the handbooks' selection tables; the tests that precede a purchase.",
     theory: "ch:drying",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C464), Vitor's own story: a home
@@ -1967,26 +1962,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  converts bases (dryingBalance.ts).  The tray page `drying` and the
   //  selection page `dryer-selection` keep their ids and links.
   {
-    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, clock or isotherm stopped a dryer.",
-    label: "Why did it not dry?",
+    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
+    label: "Dryer diagnosis",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Why a dryer leaves its product wet: the two moisture bases (ten percent "
-      + "of what, with each case's own feed and product on both), then four engine runs "
-      + "side by side -- a sugar dryer with plenty of air and with one eighth of it, a "
-      + "crystal dryer with no isotherm, a spray dryer in a short chamber -- each with a "
-      + "verdict (air-limited, time-limited, isotherm-bound or not classified) that only "
-      + "orders the engine's own numbers against tolerances printed beside it, a sweep of "
-      + "the inlet air that shows the cliff, and a tray in five airs of rising humidity "
-      + "whose floor, the equilibrium moisture, no clock passes.  The solid and "
-      + "evaporative dryers are balances without a clock, and the page says so.",
+    teaches: "The diagnosis of a dryer whose product leaves wetter than specified: the wet and the dry basis of a moisture specification; air-limited operation (exhaust saturated, or gas at its wet-bulb temperature), time-limited operation and equilibrium-limited operation, each with its relation as the engine evaluates it and the rule by which the page assigns it from the run's own numbers against stated tolerances; four engine runs side by side, a sweep of the inlet air, the four dryers given twice the residence time, a tray in five airs of rising humidity, and four remedies applied to one co-current dryer.",
     theory: "sec:drying-three-ceilings",
   },
   {
-    id: "drying", level: "core", blurb: "Predict how a wet tray loses water, then read its drying curve.", label: "Drying curve (batch tray)",
+    id: "drying", level: "core", blurb: "Batch drying: the drying curve, its two periods and the drying time.", label: "Drying curve (batch dryer)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The drying curve of a batch under constant drying conditions, as a handbook chapter with a live engine: moisture content on the dry and wet bases; the constant-rate flux from the wet-bulb balance and a declared gas-film coefficient; the critical moisture content, a declared input; the falling-rate period as a declared characteristic curve; the equilibrium moisture content from the GAB isotherm; the drying time as the integral over both periods; and the cycle that sizes a batch dryer. Ten worked examples on engine runs.",
     theory: "ch:drying",
   },
   //  THE EQUILIBRIUM BEHIND THE BED (2026-11-12): laboratory (c, q) points,

@@ -406,37 +406,37 @@
     {
       "id": "drying",
       "title": "Drying",
-      "intro": "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+      "intro": "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
       "href": "/app/?workspace=methods&family=drying",
       "steps": [
         {
-          "tool": "which-towel-dries-first",
-          "label": "Start",
-          "why": "Predict which of two wet things dries first, then watch the engine dry two trays.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
-        },
-        {
           "tool": "psychro",
           "label": "Chart",
-          "why": "Humid-air properties and the psychrometric chart.",
+          "why": "Humid-gas properties and the psychrometric chart.",
           "href": "/app/?workspace=methods&tool=psychro"
+        },
+        {
+          "tool": "which-towel-dries-first",
+          "label": "Equilibrium",
+          "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
+          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
         },
         {
           "tool": "drying",
           "label": "Curve",
-          "why": "How the moisture falls with time.",
+          "why": "The drying curve of a batch: two periods, and the drying time.",
           "href": "/app/?workspace=methods&tool=drying"
         },
         {
           "tool": "dryer-selection",
-          "label": "Choose",
-          "why": "Which dryer suits the product.",
+          "label": "Selection",
+          "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
           "tool": "why-did-it-not-dry",
-          "label": "Diagnose",
-          "why": "Why a run ended wetter than hoped.",
+          "label": "Diagnosis",
+          "why": "Which limit holds a dryer above its specification.",
           "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
         }
       ]
@@ -1104,11 +1104,11 @@
     },
     {
       "id": "which-towel-dries-first",
-      "label": "Which towel dries first?",
-      "blurb": "Predict which of two wet things dries first, then watch why.",
-      "level": "intro",
+      "label": "Equilibrium moisture content",
+      "blurb": "The moisture a solid dries toward in a gas of given state.",
+      "level": "core",
       "discipline": "Heat transfer & energy",
-      "teaches": "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
+      "teaches": "Equilibrium moisture content and the sorption isotherm as the engine evaluates it (GAB at the water activity of the gas), free moisture, and the constant drying rate from the humidity difference across the gas film: two trays of one wet solid dried in two gases that differ in humidity ratio show that the gas state sets both the rate and the moisture content no drying time passes.",
       "origins": [
         "engine",
         "page",
@@ -1245,11 +1245,11 @@
     },
     {
       "id": "dryer-selection",
-      "label": "Which dryer for which product",
-      "blurb": "Choose a dryer type from the feed, heat sensitivity, scale and mode.",
+      "label": "Selection of dryers",
+      "blurb": "Dryer types by feed form, heat sensitivity, scale, mode and heat supply.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "The nine dryer types that do most of the drying, each drawn as a schematic, and a selection tree from feed form, heat sensitivity, scale and mode to one or two types, with the page of Mujumdar, Perry, van 't Land or Towler it was read from. A comparison table marked \"not cited\" where the books are silent, the tutorial cases of the modelled types, and co-current, counter-current and cross-flow dryers read from the engine's own runs.",
+      "teaches": "The variables that select a dryer (form of the feed, heat sensitivity, scale, batch or continuous, direct or indirect heat) and a selection tree that applies the rules of Mujumdar, Perry, van 't Land and Towler to them, each rule with the page it was read at. The nine common types drawn and compared, \"not cited\" where the books are silent; co-current, counter-current and cross-flow contact from the engine's own runs, with the balances as the engine solves them; the handbooks' selection tables; the tests that precede a purchase.",
       "origins": [
         "engine",
         "page",
@@ -1610,11 +1610,11 @@
     },
     {
       "id": "why-did-it-not-dry",
-      "label": "Why did it not dry?",
-      "blurb": "Find whether air, clock or isotherm stopped a dryer.",
+      "label": "Dryer diagnosis",
+      "blurb": "Find whether air, residence time or equilibrium limits a dryer.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "Why a dryer leaves its product wet: the two moisture bases (ten percent of what, with each case's own feed and product on both), then four engine runs side by side -- a sugar dryer with plenty of air and with one eighth of it, a crystal dryer with no isotherm, a spray dryer in a short chamber -- each with a verdict (air-limited, time-limited, isotherm-bound or not classified) that only orders the engine's own numbers against tolerances printed beside it, a sweep of the inlet air that shows the cliff, and a tray in five airs of rising humidity whose floor, the equilibrium moisture, no clock passes.  The solid and evaporative dryers are balances without a clock, and the page says so.",
+      "teaches": "The diagnosis of a dryer whose product leaves wetter than specified: the wet and the dry basis of a moisture specification; air-limited operation (exhaust saturated, or gas at its wet-bulb temperature), time-limited operation and equilibrium-limited operation, each with its relation as the engine evaluates it and the rule by which the page assigns it from the run's own numbers against stated tolerances; four engine runs side by side, a sweep of the inlet air, the four dryers given twice the residence time, a tray in five airs of rising humidity, and four remedies applied to one co-current dryer.",
       "origins": [
         "engine",
         "page",
@@ -1624,13 +1624,15 @@
     },
     {
       "id": "drying",
-      "label": "Drying curve (batch tray)",
-      "blurb": "Predict how a wet tray loses water, then read its drying curve.",
+      "label": "Drying curve (batch dryer)",
+      "blurb": "Batch drying: the drying curve, its two periods and the drying time.",
       "level": "core",
       "discipline": "Heat transfer & energy",
-      "teaches": "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",
+      "teaches": "The drying curve of a batch under constant drying conditions, as a handbook chapter with a live engine: moisture content on the dry and wet bases; the constant-rate flux from the wet-bulb balance and a declared gas-film coefficient; the critical moisture content, a declared input; the falling-rate period as a declared characteristic curve; the equilibrium moisture content from the GAB isotherm; the drying time as the integral over both periods; and the cycle that sizes a batch dryer. Ten worked examples on engine runs.",
       "origins": [
         "engine",
+        "page",
+        "reference",
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=drying"

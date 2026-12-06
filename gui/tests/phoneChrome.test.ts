@@ -1,3 +1,17 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
 /* The phone's first screen belongs to the page: on a narrow viewport the
  * family strip is one sideways-scrolling line of >= 40 px buttons, the caption
  * is not drawn, and the origin legend is its link only.  Desktop unchanged. */
@@ -37,7 +51,7 @@ describe("phone chrome (narrow viewport)", () => {
     expect(bar).toMatch(/flex-wrap:\s*nowrap/);
     expect(bar).toMatch(/overflow-x:\s*auto/);
     expect(bar).toContain("min-height:40px");
-    expect(line()).not.toContain("Predict which");
+    expect(line()).not.toContain("Humid-gas properties");
     const lg = legend();
     expect(lg).toContain("what the origins mean");
     expect(lg).not.toContain("aria-label=\"origin: engine\"");
@@ -47,7 +61,7 @@ describe("phone chrome (narrow viewport)", () => {
     const bar = render(createElement(PathBar));
     expect(bar).not.toContain("data-strip-scroll");
     expect(bar).toMatch(/flex-wrap:\s*wrap/);
-    expect(line()).toContain("Predict which");
+    expect(line()).toContain("Humid-gas properties");
     expect(legend()).toContain("aria-label=\"origin: engine\"");
   });
 });

@@ -83,50 +83,154 @@ export function chapterOf(el: Element): Chapter | null {
   return { title, key: chapterSlug(title), level: el.tagName === "H4" ? 4 : 5 };
 }
 
-/** CHAPTER KEYS THAT WERE RENAMED, old -> new, so a `&step=` link written before the
- *  rename still opens the right place.  One list for every tool (a key is the slug of a
- *  title, and the two titles never coincide across tools by accident).  A row is added
- *  when a heading is renamed or a part is split, and is never removed while a link to
- *  the old key may exist; tests/chapterAliases.test.ts renders each tool and holds
- *  every `new` to a heading the page draws. */
-export const CHAPTER_ALIASES: Readonly<Record<string, { tool: string; key: string }>> = {
-  // dryer-selection, 2026-11-25: the "steps 9 to 12" group became part C of four.
-  "co-current-counter-current-cross-flow-steps-9-to-12":
-    { tool: "dryer-selection", key: "which-way-the-gas-meets-the-solid" },
-  // dryer-selection, 2026-11-28 (C535 S3): the four parts became the fixed sections; the two
-  // part titles that are no longer headings open the section that holds their content.
-  "choose-which-dryers-stay-in-the-race": { tool: "dryer-selection", key: "what-the-feed-allows" },
-  "what-to-ask-of-the-product": { tool: "dryer-selection", key: "what-the-sale-does-not-show" },
-  // psychro, 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
-  // prediction-first page became sections named by their quantity.
-  "every-point-is-a-state-of-moist-gas": { tool: "psychro", key: "humidity-ratio" },
-  "how-much-water-is-in-the-air": { tool: "psychro", key: "humidity-ratio" },
-  "the-saturation-curve-is-the-ceiling-relative-humidity-is-the-family-under-it":
-    { tool: "psychro", key: "saturation-and-relative-humidity" },
-  "what-the-chart-is-made-of": { tool: "psychro", key: "saturation-and-relative-humidity" },
-  "wet-bulb-is-a-balance-not-another-thermometer-reading": { tool: "psychro", key: "wet-bulb-temperature" },
-  "read-the-lewis-number-of-the-pair-on-the-chart":
-    { tool: "psychro", key: "example-3-wet-bulb-adiabatic-saturation-and-the-lewis-number-of-the-pair" },
-  "four-moves-and-the-common-humid-gas-processes-are-built-from-them":
-    { tool: "psychro", key: "processes-on-the-chart" },
-  "one-chart-one-pressure": { tool: "psychro", key: "effect-of-total-pressure" },
-  "read-both-off-the-chart": { tool: "psychro", key: "the-psychrometric-chart" },
+/** CHAPTER KEYS THAT WERE RENAMED, per tool: tool -> old key -> new key, so a `&step=`
+ *  link written before the rename still opens the right place.  Per tool because old keys
+ *  collide across tools ("predict-first", "decide", "check-the-limits" were headings of many
+ *  pages; C535 rollout, 2026-12-06).  A row is added when a heading is renamed or a part is
+ *  split, and is never removed while a link to the old key may exist; chapterOrder.test.ts
+ *  renders each prop-free tool and holds every new key to a heading or an anchored element of
+ *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
+export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "dryer-selection": {
+    // 2026-11-25: the "steps 9 to 12" group became part C of four; 2026-11-28 (C535 S3, S7): parts, then blocks;
+    // 2026-12-06 (C535 rollout): a handbook chapter, its sections named by their subject.
+    "along-the-dryer-the-three-arrangements": "profiles-along-the-dryer",
+    "ask-the-tree": "selection-tree",
+    "before-you-buy-what-the-sale-leaves-out": "tests-before-purchase",
+    "before-you-choose-what-to-know-about-the-product": "data-on-the-product-required-before-selection",
+    "check-the-arrangements": "problems",
+    "check-the-energy": "problems",
+    "check-the-first-screen": "problems",
+    "check-the-runs": "problems",
+    "choose-which-dryers-stay-in-the-race": "selection-tree",
+    "co-current-counter-current-cross-flow-steps-9-to-12": "contact-between-gas-and-solid",
+    "co-current-counter-current-cross-flow-which-gas-meets-which-solid": "contact-between-gas-and-solid",
+    "gas-against-solid-three-arrangements": "contact-between-gas-and-solid",
+    "heat-sensitivity-how-long-how-hot-and-in-which-direction": "heat-sensitive-materials",
+    "nine-types-do-most-of-the-drying-and-they-differ-in-how-heat-reaches-the-product": "classification-of-dryers",
+    "nine-types-side-by-side": "classification-of-dryers",
+    "predict-then-ask-the-tree": "selection-tree",
+    "reading-the-answer-and-what-to-do-when-the-books-disagree": "tests-before-purchase",
+    "scale-and-mode-batch-below-about-50-kg-h-continuous-above-about-a-tonne-an-hour": "scale-and-mode-of-operation",
+    "the-balances-along-the-length-and-what-the-driving-force-does-in-each": "balances-along-the-dryer-as-the-engine-solves-them",
+    "the-energy-bill-of-a-duty": "example-3-heat-duty-of-a-drying-duty",
+    "the-form-of-the-feed-is-asked-first": "form-of-the-feed",
+    "the-habitual-tables-as-the-books-print-them": "selection-tables-of-the-handbooks",
+    "the-nine-side-by-side": "comparison-of-the-nine-types",
+    "the-outlets-side-by-side": "outlets-of-the-three-arrangements",
+    "the-same-dryer-run-three-ways": "example-2-one-dryer-run-in-the-three-arrangements",
+    "the-same-dryer-run-three-ways-by-the-engine": "example-2-one-dryer-run-in-the-three-arrangements",
+    "what-stands-before-and-after-the-dryer": "equipment-before-and-after-the-dryer",
+    "what-the-energy-column-costs": "energy-consumption",
+    "what-the-feed-allows": "form-of-the-feed",
+    "what-the-sale-does-not-show": "tests-before-purchase",
+    "what-to-ask-of-the-product": "tests-before-purchase",
+    "what-you-cannot-calculate-the-bill-of-tests": "numbers-a-dryer-calculation-takes-from-a-test",
+    "when-each-is-used-and-why": "choice-of-arrangement",
+    "which-of-these-the-engine-models": "engine-models-of-the-nine-types",
+    "which-way-the-gas-meets-the-solid": "contact-between-gas-and-solid",
+  },
+  drying: {
+    // 2026-12-06 (C535 rollout): the steps, blocks and cards became sections named by
+    // their quantity and numbered examples.
+    "check": "problems",
+    "check-again": "problems",
+    "constant-rate-the-surface-is-free-liquid-and-it-stays-cool": "constant-rate-period",
+    "decide": "problems",
+    "falling-rate-now-the-solid-controls-and-the-surface-warms": "falling-rate-period",
+    "how-does-a-wet-tray-dry": "the-drying-curve",
+    "load-the-tray-less": "example-8-drying-time-at-three-loadings",
+    "loading-what-the-time-of-the-curve-is-proportional-to": "example-8-drying-time-at-three-loadings",
+    "now-read-the-curve-the-engine-integrated": "the-drying-curve",
+    "one-curve-two-completely-different-operations": "the-drying-curve",
+    "one-tray-one-target-two-changes": "problems",
+    "predict-first": "the-drying-curve",
+    "read-the-curve-the-engine-integrated": "the-drying-curve",
+    "sizing-on-the-constant-rate-alone": "drying-time",
+    "sizing-the-time-is-not-the-water-over-the-constant-rate": "drying-time",
+    "the-critical-moisture-and-in-this-model-you-declare-it": "critical-moisture-content",
+    "the-day-of-a-tray-dryer": "example-9-daily-output-of-a-tray-dryer",
+    "the-last-percent": "example-7-time-to-a-specified-moisture-content",
+    "the-last-percent-the-time-to-a-specification-read-off-the-curve": "example-7-time-to-a-specified-moisture-content",
+    "the-spray-chamber-a-droplet-s-clock-against-the-chamber-s": "residence-time-in-a-spray-chamber",
+    "the-spray-dryer-chamber-height-and-spray-against-the-clock": "example-10-chamber-height-and-droplet-size-against-the-residence-time",
+    "to-dry-faster-load-less-what-the-time-is-proportional-to": "drying-time",
+    "two-periods-and-what-sets-each": "the-drying-curve",
+    "what-the-time-is-proportional-to-and-the-last-percent": "drying-time",
+    "where-is-the-product-hot": "example-5-temperature-of-the-solid-through-the-two-periods",
+  },
+  psychro: {
+    // 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
+    // prediction-first page became sections named by their quantity.
+    "every-point-is-a-state-of-moist-gas": "humidity-ratio",
+    "four-moves-and-the-common-humid-gas-processes-are-built-from-them": "processes-on-the-chart",
+    "how-much-water-is-in-the-air": "humidity-ratio",
+    "one-chart-one-pressure": "effect-of-total-pressure",
+    "read-both-off-the-chart": "the-psychrometric-chart",
+    "read-the-lewis-number-of-the-pair-on-the-chart": "example-3-wet-bulb-adiabatic-saturation-and-the-lewis-number-of-the-pair",
+    "the-saturation-curve-is-the-ceiling-relative-humidity-is-the-family-under-it": "saturation-and-relative-humidity",
+    "wet-bulb-is-a-balance-not-another-thermometer-reading": "wet-bulb-temperature",
+    "what-the-chart-is-made-of": "saturation-and-relative-humidity",
+  },
+  "which-towel-dries-first": {
+    // 2026-12-06 (C535 rollout): the two-towels page became the chapter on equilibrium
+    // moisture content, the two trays its worked example.
+    "a-floor-that-time-cannot-pass": "equilibrium-moisture-content-and-the-sorption-isotherm",
+    "decide": "example-2-two-rooms-and-one-target-moisture-content",
+    "dry-them": "moisture-content-against-time-in-two-gas-states",
+    "make-the-room-wetter": "equilibrium-moisture-content-and-the-sorption-isotherm",
+    "predict-first": "moisture-content-against-time-in-two-gas-states",
+    "the-air-takes-the-water-it-has-room-for": "gas-humidity-and-the-constant-drying-rate",
+    "two-towels": "moisture-content-against-time-in-two-gas-states",
+    "two-towels-one-question": "moisture-content-against-time-in-two-gas-states",
+    "what-the-air-carried-away": "gas-humidity-and-the-constant-drying-rate",
+    "what-the-chart-chapter-adds": "the-limit-set-by-the-gas-state",
+  },
+  "why-did-it-not-dry": {
+    // 2026-12-06 (C535 rollout): the three ceilings, the runs and the decision became
+    // sections named by the limit and numbered examples.
+    "check-the-bases": "problems",
+    "check-the-floor": "problems",
+    "check-the-limits": "problems",
+    "decide": "example-5-four-remedies-applied-to-one-co-current-dryer",
+    "move-the-air": "example-2-product-moisture-of-the-sugar-dryer-against-its-air-flow",
+    "one-dryer-four-remedies-one-specification": "example-5-four-remedies-applied-to-one-co-current-dryer",
+    "predict-first": "example-3-effect-of-twice-the-residence-time-on-the-four-dryers",
+    "ten-percent-of-what": "moisture-specifications-and-their-basis",
+    "the-air-must-carry-the-water-and-pay-for-it": "air-limited-operation",
+    "the-clock-a-droplet-has-only-so-long": "time-limited-operation",
+    "the-humid-day-a-floor-that-time-cannot-pass": "equilibrium-limited-operation",
+    "the-question-ten-percent-of-what": "moisture-specifications-and-their-basis",
+    "three-limits": "air-limited-operation",
+    "try-it-ten-percent-of-what": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
+    "try-it-the-humid-day": "example-4-one-tray-in-five-airs-of-rising-humidity",
+    "try-it-three-ceilings-four-runs": "four-dryers-and-their-limits",
+    "try-the-two-bases": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
+    "which-limit-stopped-each-dryer": "four-dryers-and-their-limits",
+  },
 };
+
+/** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
+export function aliasesOf(tool: string): Readonly<Record<string, string>> {
+  return CHAPTER_ALIASES[tool] ?? {};
+}
 
 /** The element a chapter key names inside `root`, or null when the page does
  *  not (yet) draw it.  Resolution order: a heading whose key matches; an
  *  element anchored with that key; then the section keywords.  An old key of
- *  CHAPTER_ALIASES is followed only when the key itself is not on the page
- *  and, when the caller names its tool, only for the tool the alias belongs
- *  to: the table is keyed by slug alone, and before 2026-12-05 it rewrote the
- *  key first, on every page, so a page whose own heading had one of those
- *  slugs would have been sent to a section of dryer-selection. */
+ *  CHAPTER_ALIASES is followed only when the key itself is not on the page,
+ *  and only for the tool the caller names; without a tool, only when exactly
+ *  one tool holds that old key (a key several tools renamed is ambiguous). */
 export function resolveChapter(root: ParentNode, key: string, tool?: string): Element | null {
   const direct = resolveKey(root, key);
   if (direct) return direct;
-  const alias = CHAPTER_ALIASES[key];
-  if (!alias || (tool !== undefined && alias.tool !== tool)) return null;
-  return resolveKey(root, alias.key);
+  let target: string | undefined;
+  if (tool !== undefined) target = aliasesOf(tool)[key];
+  else {
+    const hits = Object.values(CHAPTER_ALIASES).map((m) => m[key]).filter((k): k is string => k !== undefined);
+    target = hits.length === 1 ? hits[0] : undefined;
+  }
+  return target === undefined ? null : resolveKey(root, target);
 }
 
 function resolveKey(root: ParentNode, key: string): Element | null {

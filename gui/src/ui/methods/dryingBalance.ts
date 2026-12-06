@@ -55,16 +55,16 @@ export interface VerdictCase {
 export const VERDICT_CASES: readonly VerdictCase[] = [
   { id: "solid-rich", witness: W_SOLID_RICH, unit: "solidDryer", kinetics: false,
     label: "Sugar, plenty of hot air (solidDryer01)",
-    note: "the solid dryer is a balance plus an isotherm: no kinetics, no time" },
+    note: "a balance with a sorption isotherm: no drying kinetics, no residence time" },
   { id: "solid-starved", witness: W_SOLID_STARVED, unit: "solidDryer", kinetics: false,
     label: "Same sugar, one eighth of the air (solidDryer02)",
-    note: "the same unit, the same feed and the same air, cut to one eighth" },
+    note: "the same unit, feed and gas, the gas flow cut to one eighth" },
   { id: "evap-starved", witness: W_EVAP_STARVED, unit: "dryer", kinetics: false,
-    label: "A crystal with no isotherm, starved of gas (evapDryer02)",
-    note: "the evaporative dryer is a balance with free water: no isotherm, no kinetics" },
+    label: "A crystal with no isotherm, too little gas (evapDryer02)",
+    note: "a balance on free surface water: no isotherm, no drying kinetics" },
   { id: "spray-coarse", witness: W_SPRAY_COARSE, unit: "dryer", kinetics: true,
     label: "A coarse spray in a short chamber (sprayDryer06)",
-    note: "the one unit here with a clock: a droplet falls for a residence time" },
+    note: "the one unit here with a residence time: a droplet falls through the chamber for a finite time" },
 ];
 
 // ---- The moisture bases: identities ----------------------------------------
@@ -147,7 +147,7 @@ export function dryerVerdict(f: DryerFacts, hasKinetics: boolean): VerdictResult
   if (f.Xeq !== null && f.Xfinal <= f.Xeq * (1 + T.iso))
     return { verdict: "isotherm-bound", detail: null, used,
       reason: `X_final = ${g(f.Xfinal)} is within ${100 * T.iso} % of X_eq = ${g(f.Xeq)}: `
-        + "the solid sits on its isotherm, so more air, heat or time would not dry it further" };
+        + "the solid is at its equilibrium moisture content; more gas, heat or residence time does not dry it further" };
 
   const aboveFloor = f.Xeq !== null ? true : f.Xfinal > T.dry;
   if (aboveFloor) {
@@ -156,19 +156,19 @@ export function dryerVerdict(f: DryerFacts, hasKinetics: boolean): VerdictResult
         reason: `the exhaust is saturated (a_w = ${g(f.exhaustAw)} >= ${g(1 - T.sat)}) `
           + `while X_final = ${g(f.Xfinal)} is still above `
           + (f.Xeq !== null ? `X_eq = ${g(f.Xeq)}` : "zero")
-          + ": the air cannot carry any more water" };
+          + ": the gas leaves saturated and carries no more water" };
     if (f.Tout !== null && f.Twb !== null && f.Tout - f.Twb <= T.floorK)
       return { verdict: "air-limited", detail: "gas at its wet bulb", used,
         reason: `the outlet is at the gas's wet bulb (T_out - T_wb = ${g(f.Tout - f.Twb)} K <= ${T.floorK} K) `
           + `while X_final = ${g(f.Xfinal)} is still above `
           + (f.Xeq !== null ? `X_eq = ${g(f.Xeq)}` : "zero")
-          + ": the gas has given all the heat it holds" };
+          + ": the gas has reached its wet-bulb temperature and has no sensible heat left to give" };
   }
   if (hasKinetics && f.residence !== null && f.Xeq !== null && f.Xfinal > f.Xeq * (1 + T.iso))
     return { verdict: "time-limited", detail: null, used,
       reason: `the exhaust has capacity left and X_final = ${g(f.Xfinal)} is `
         + `${g(100 * (f.Xfinal / f.Xeq - 1))} % above X_eq = ${g(f.Xeq)} after a residence of `
-        + `${g(f.residence)} s: the clock ran out before the isotherm was reached` };
+        + `${g(f.residence)} s: the residence time ended before the equilibrium moisture content was reached` };
   return none(f.Xeq === null && f.Xfinal <= T.dry
     ? "no water is left and no limit bound: X_final is zero"
     : "none of the three orderings applies to these numbers");

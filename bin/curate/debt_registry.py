@@ -1289,7 +1289,6 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/databaseToParametersLesson.ts": 6,
     "gui/src/ui/methods/declaredPathwaysLesson.ts": 5,
     "gui/src/ui/methods/demandForecastLesson.ts": 3,
-    "gui/src/ui/methods/dryingLesson.ts": 7,
     "gui/src/ui/methods/economicsErrorsLesson.ts": 6,
     "gui/src/ui/methods/economicsErrorsMath.ts": 17,
     "gui/src/ui/methods/electrolyteModelsData.ts": 1,

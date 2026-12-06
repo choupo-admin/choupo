@@ -4103,25 +4103,13 @@ approximations are in the Theory Guide's section on $R_a$ and RED.
 \declaredanchor{ch:hansen-mixture}
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of five chapters, in this order: \emph{Start} (\code{which-towel-dries-first}), \emph{Chart}
-(\code{psychro}), \emph{Curve} (\code{drying}), \emph{Choose} (\code{dryer-selection}) and \emph{Diagnose}
-(\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  Four of the five ask for a prediction before the engine shows
-anything, give a lead with no number, and are built on the same five anchors (question, your turn, what happened and why, check, limits).
-The \emph{Chart} chapter, Psychrometrics, is the pilot of the handbook form (2026-12-06): nothing in it waits for an answer, and its own
-entry below describes it.  The earlier release of the four older pages stays reachable at \file{/v2612/app/}.  The entries below describe
-each chapter in turn.
-
-\subsection*{Which towel dries first? \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
-The first chapter of the Drying family, \emph{Start}, built for a student who has never dried anything.  Two equally wet towels hang in a dry
-room and in a steamy bathroom: which dries first, and, left all day, does the bathroom's get as dry?  The student commits to both answers
-before the engine shows anything; only then does the page dry two trays of wet sugar in two warm air streams (the engine's \code{batchDryer},
-run twice on \code{batch/drying/dryer01\_sucrose\_tray}, one run per air) and set the prediction beside what the runs show.  Then the water that
-left each tray, and the room the air had left, are read from the runs and named: this is where the humidity ratio $Y$ is first met, for a
-purpose.  A slider makes the humid air wetter and both trays run again, and the floor, the moisture the solid holds in balance with its air,
-rises; the page teaches \emph{water activity} and \emph{floor} here, first.  Four checks carry a hint and a second try, and a last decision
-(a stored engine run, disabled until it is recorded) asks the student to justify the choice by naming the numbers that decided it.  Towels are
-not in the engine, so trays of sugar stand in for them, and the first line of the Limits says so.  Theory: Section~\ref{sec:drying-two-rooms}.
-\declaredanchor{sec:drying-two-rooms}
+Drying is read as one family of five chapters, in a handbook's order, each using the quantities of the ones before it:
+\emph{Chart} (\code{psychro}), \emph{Equilibrium} (\code{which-towel-dries-first}), \emph{Curve} (\code{drying}),
+\emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.
+Since 2026-12-06 all five are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
+paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
+examples with the engine's numbers where the quantity is defined, optional problems last, and nothing waits for an answer.  The
+earlier release of the pages stays reachable at \file{/v2612/app/}.  The entries below describe each chapter in turn.
 
 \subsection*{Psychrometrics \quad(\code{tool=psychro})}
 The properties of a gas-vapour mixture and its psychrometric chart, written as a handbook chapter with a live engine, over any carrier
@@ -4144,23 +4132,40 @@ come last, before the limits and the references.  Nothing waits for an answer, a
 carrier is air.
 \declaredanchor{ch:drying}
 
-\subsection*{Why did it not dry? \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
-The last chapter of the Drying family, \emph{Diagnose}, on five anchors (a question, your turn, what happened and why, a check, limits)
-and a lead that orients and gives no number.  The student first predicts whether twice the time would fix a dryer that left its product wet;
-the engine runs wait for that commit, and the chips of the page then show which of four dryers answer to time at all.  Water activity is
-taught first in \emph{Start}, and this page reminds and points back.  Three cards, each a live figure on engine runs of
-bundled cases (the typescript orders, takes ratios and converts bases; it predicts nothing).  \emph{Ten percent of
-what?}\ converts between the wet and the dry basis and shows each case's own feed and product on both, with the
-engine's wet-basis kpi beside the converted value.  \emph{Three ceilings} runs four cases side by side
-(\code{solidDryer01\_sugar}, \code{solidDryer02\_starved\_air}, \code{evapDryer02\_energy\_limited},
-\code{sprayDryer06\_rea}) and gives each a verdict --- air-limited (exhaust saturated, or gas at its wet bulb),
-time-limited, isotherm-bound, or ``not classified'' --- that orders the engine's own numbers against tolerances
-printed beside it and lists the numbers it used; an air-flow slider and a sweep show where the cliff is.  The solid
-and evaporative dryers have no clock, and the card says so.  \emph{The humid day} runs the tray case in five airs of
-rising humidity: the floor $X_e$ rises, and a specification below it is unreachable at any time.  Every quiz question carries a hint and
-a second try, and a last \emph{decision} puts one specification to a co-current dryer and four remedies (double the air, double the area,
-dry the intake, flow counter-current), then asks which two engine numbers explain the winner; its numbers are a stored run of
-\code{convDryer01\_sugar\_curve} written by \code{bin/curate/c535\_diagnose\_decision.py}, each row marked with the engine commit.
+\subsection*{Equilibrium moisture content \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
+The moisture content a wet solid dries toward in a gas of fixed state, written as a handbook chapter with a live engine.  The opening
+paragraph is the summary: the equilibrium moisture content $X_\mathrm{eq}$ is the sorption isotherm of the solid read at the water activity
+of the gas, $a_w = p_v/P_\mathrm{sat}(T)$; the transfer coefficient, the area and the time fix how fast it is approached and none of them
+changes it.  The figure follows at once and nothing waits for an answer: two trays of the same wet sucrose dried by the engine's
+\code{batchDryer} in two gases that differ only in humidity ratio (two runs of \code{batch/drying/dryer01\_sucrose\_tray}, the interim of
+the requested case \code{dryer04\_two\_rooms}), $X$ against time with each tray's $X_\mathrm{eq}$ and the critical moisture, and the humidity
+ratio of the second gas as the control.  One section per quantity, each relation stated as the engine evaluates it with its validity: the
+GAB isotherm with the constant parameters of the solid's record and the water activity limited to 0.99; free moisture and the falling rate
+$R = R_c f(\Phi)$ written in it; the constant rate $R_c = k_Y (Y_\mathrm{sat}(T_\mathrm{wb}) - Y)$ with the wet bulb found by adiabatic
+saturation at a Lewis number of 1; the limit set by the gas state.  Example~1 reads both numbers for the two trays; Example~2 (two rooms,
+one target, a recorded run) is stated as unrecorded until its case exists.  Five optional problems come last.  Theory:
+Section~\ref{sec:drying-two-rooms}.
+\declaredanchor{sec:drying-two-rooms}
+
+\subsection*{Diagnosis of an underperforming dryer \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
+The \emph{Diagnosis} chapter of the Drying family, written as a handbook chapter with a live engine.  Its opening paragraph is the
+chapter's summary: a dryer whose product leaves wetter than specified is limited by the capacity and the heat of its gas, by the residence
+time of the solid, or by the equilibrium between the solid and the gas, and the diagnosis identifies which from the dryer's own numbers
+before anything is changed.  A table of four engine runs comes next, drawn at once (\code{solidDryer01\_sugar},
+\code{solidDryer02\_starved\_air}, \code{evapDryer02\_energy\_limited}, \code{sprayDryer06\_rea}), with a fifth row at an air flow the
+reader sets: feed and product moisture, the equilibrium moisture, the water activity of the exhaust, the approach of the outlet to the
+wet-bulb temperature, the residence time, and the limit.  The limit is not an engine output: the page orders the numbers of the row
+against tolerances printed under the table, and the first section states the rules in the order they are applied.  Then one section per
+subject: moisture specifications and their basis, air-limited operation, time-limited operation, equilibrium-limited operation,
+remedies and what each one moves.  Each gives the relation with its units as the unit operation evaluates it.  Where the engine is not
+the textbook, both are given: the solid dryer reads the sorption isotherm at the water activity of the inlet air and the spray dryer at
+that of its exhaust; the heat bound and the capacity bound of the gas, one bound for pure adiabatic evaporation, separate because the
+engine's enthalpy balance also heats the solid; the evaporative dryer stops at a declared exhaust water activity (default 0.95), not at
+saturation.  Five worked examples stand where their quantity is defined: the feed and product of the four dryers on both bases; the
+sugar dryer over a range of air flows; the four dryers given twice the residence time (one more run of the spray dryer with its chamber
+height doubled); one tray in five airs of rising humidity; and four remedies applied to one co-current dryer, a stored engine run of
+\code{convDryer01\_sugar\_curve} (the script \code{c535\_diagnose\_decision.py}).  Six problems, optional, each with a hint and a second
+try, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 Theory: Section~\ref{sec:drying-three-ceilings}.
 \declaredanchor{sec:drying-three-ceilings}
 
@@ -4245,40 +4250,48 @@ vapour label only (the liquid branch is the page's algebra, checked through the 
 and Prausnitz (1981), Mathias, Boston and Watanasiri (1984).  Theory: Section~\ref{sec:cubic-two-roots}.
 \declaredanchor{sec:cubic-two-roots}
 
-\subsection*{Drying curve, batch tray \quad(\code{tool=drying})}
-The two classical drying plots side by side on one run --- moisture
-against time, and rate against moisture --- with the critical moisture
-visible as the corner where a flat rate begins to fall.  The tool is
-careful about one thing that deserves writing up properly: the engine
-omits the break time entirely when the crossing was never observed, and
-the tool reports \emph{which} absence it is rather than drawing a zero.
-Three further cards read the engine's runs: the tray \emph{loading} $L=m_s/A$ (three runs, moisture against $t/L$ on one curve),
-\emph{the last percent} (the time to a specification read off the emitted curve, with the floor as an asymptote) and
-\emph{the spray chamber} (the residence, the constant-rate time and the falling-rate constant of \code{sprayDryer01\_sugar}
-at four heights and two wheel speeds; no particle temperature is shown, the engine does not solve it).  Theory:
-Section~\ref{sec:drying-loading-tail-chamber}.
-A fourth card, \emph{the day of a tray dryer}, puts the engine's drying time of \code{dryer01\_sucrose\_tray} to a specification you choose
-inside a cycle of load, dry, unload and clean, whose three handling times you declare (assumptions, marked): it prints the cycle, the batches
-and the dry solid per day, and the share of the cycle in which nothing dries, to show that halving the drying time does not double the output.
-Theory: Section~\ref{sec:drying-tray-day}.
-The page is the \emph{Curve} chapter of the Drying family, on the five anchors: the student predicts whether a wet tray loses water at one
-steady pace until it is dry before the engine integrates it, the lead names no number, and the question no longer states what the curve shows.
-Each engine panel says whether it is computed now in the browser or a stored run; the seven checks carry a hint and a second try, and a last
-decision, a stored engine run of \code{dryer01\_sucrose\_tray} (the script \code{c535\_curve\_decision.py}), asks whether to halve the loading or heat
-the air to reach a specification by a deadline, and which engine numbers explain the winner.  Water activity and the Lewis number are
-pointed back to the Start and Chart chapters, where they are first taught.
+\subsection*{Batch drying: the drying curve \quad(\code{tool=drying})}
+The drying curve of a batch of wet solid under constant drying conditions, written as a handbook chapter with a live engine; the
+\emph{Curve} chapter of the Drying family.  Its opening paragraph is the chapter's summary: the moisture content $X$ on the dry basis
+against time, the two periods, the drying time as the integral of $m_s\,\mathrm{d}X/(R\,A)$, and one engine number.  The figure comes
+next, integrated by the engine at once: $X(t)$ and $R(X)$ of \code{dryer01\_sucrose\_tray}, two views of one run, with controls for the gas
+temperature and humidity, the tray loading, the critical moisture content, the exponent of the falling-rate curve and the run length.  Then
+one section per quantity, titled by it: moisture content, constant-rate period, critical moisture content, falling-rate period, equilibrium
+moisture content, drying time, sizing a batch dryer from the drying time, residence time in a spray chamber.  Each relation is stated as
+the \code{batchDryer} unit evaluates it, with its validity.  Where the engine's relation is not the textbook's, both are given and named:
+the wet-bulb temperature is the adiabatic-saturation temperature at $\mathrm{Le}=1$, the humid heat taken at the gas temperature; the
+constant-rate flux is formed on the mass-transfer side with a declared gas-film coefficient, no correlation being evaluated; the critical
+moisture content is a declared input; the falling-rate period is a declared characteristic drying curve, not a transport mechanism; the
+drying time is integrated numerically and read off the emitted curve, the closed forms being a hand check; the temperature of the solid is
+not integrated in this tray.  The engine omits the break time when the crossing was never observed, and the page says which absence it is.
+Ten worked examples stand where their quantity is defined.  Six read the figure's own run: the two moisture bases, the constant-rate flux
+and its latent load, the duration of the constant-rate period, the time scale of the falling-rate period, the equilibrium moisture content
+with the engine's own sentence, and the time to a specified moisture content beside its closed form.  Four run the engine themselves: the
+temperature of the solid through the two periods (\code{dryer03\_solid\_temperature}), the drying time at three loadings (moisture against
+$t/L$), the daily output of a tray dryer inside a cycle of load, dry, unload and clean whose handling times the reader sets, and the
+residence time of a spray chamber against the droplet's drying time (\code{sprayDryer01\_sugar}; no particle temperature is shown, the
+engine does not solve it).  Theory: Section~\ref{sec:drying-loading-tail-chamber} and Section~\ref{sec:drying-tray-day}.  Eight problems,
+optional, each with a hint and a second try, come last; the eighth is a stored engine run of \code{dryer01\_sucrose\_tray} (the script
+\code{c535\_curve\_decision.py}): halve the loading or heat the gas to reach a specification by a deadline.  Nothing waits for an answer,
+and every number carries its origin mark.
 \declaredanchor{ch:drying}
 
-\subsection*{Which dryer for which product \quad(\code{tool=dryer-selection})}\label{sec:edu-dryer-selection}
-The third chapter of the Drying family, \emph{Choose}, on the five anchors, with the steps numbered 1 to 12 in reading order and a lead that
-orients and gives no number.  The question block shows the first-screen sentence, the feed-form table and the heat and scale steps; the student
-then predicts a dryer type for a sugar solution, and only after the commit is the books' selection tree drawn, with the type it names first
-set beside the prediction.  The explanations follow: the nine types and the side-by-side table; which way the gas meets the solid (steps 5 and 6);
-the same dryer run three ways by the engine (steps 7 to 9, the three arrangement cases, live in the browser); and what the sale does not show
-(steps 10 to 12: the energy bill, the habitual tables, the checklist and the bill of tests, what stands before and after the dryer).  Checks sit
-after the blocks they test, each with a hint and a second try; the quiz, the limits and the sources close the page.  Where the page uses an idea
-taught earlier in the family (water activity and the isotherm in \emph{Start}, the driving force and the critical moisture in \emph{Curve}) it says
-where, for a reader who opens Choose alone; nothing is hidden in a closed drawer.
+\subsection*{Selection of dryers \quad(\code{tool=dryer-selection})}\label{sec:edu-dryer-selection}
+The selection of a dryer type, written as a handbook chapter with a live engine; the \emph{Selection} chapter of the Drying family.  Its
+opening paragraph is the chapter's summary: the five variables that select a dryer (the form of the feed, the temperature the product
+tolerates and for how long, the throughput, batch or continuous operation, direct or indirect heat supply), and that the selection is a
+screening which narrows the field before any size or cost is computed.  The selection tree and its controls come next, drawn at once:
+it applies the rules of the four books to the answers set and gives one or two types, the reason for each and the page it was read at;
+the answer is the books' rule, not an engine run, and the page says so.  Then one section per subject, titled by it: classification of
+dryers (direct and indirect heat, batch and continuous; the nine types drawn and compared, and which of them the engine models), form of
+the feed, heat-sensitive materials, scale and mode of operation, contact between gas and solid, energy consumption, the selection tables
+of the handbooks, tests before purchase.  The section on contact gives the balances of the continuous convective dryer as the
+\code{convectiveDryer} unit solves them, with its validity; where the engine is not the textbook, both are named: the engine holds the
+solid at the local wet-bulb temperature in both drying periods, where the books warm it toward the gas temperature in the falling-rate
+period.  Three worked examples stand where their subject is defined: a sugar solution dried to a powder, worked through the tree; one
+dryer run co-current, counter-current and in cross-flow, the engine's own profiles and outlets of the three arrangement cases, live in the
+browser; and the heat duty of a drying duty, the page's arithmetic on Mujumdar's Table~1.4.  Seven problems, optional, each with a hint
+and a second try, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 A \emph{selection} aid: the nine dryer types that do most of the drying ---
 spray, direct-heat rotary, fluidised bed, tray, belt, drum, freeze, the flash (pneumatic-conveying)
 dryer and the agitated vacuum dryer (conical, double-cone, pan) ---

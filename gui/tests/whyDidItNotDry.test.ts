@@ -56,7 +56,6 @@ import {
   WHY_CITES, WHY_LIMITS, WHY_OPENING, WHY_QUIZ, WHY_STEPS,
 } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
-import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import {
   buildDiagnoseDecision, decidingNumbers, loadDiagnoseRecording, observedTime,
   remediesOf, remedyRows, rightRemedy, type RecordedDiagnose,
@@ -294,7 +293,7 @@ describe("the pages", () => {
       expect(h, a).toContain(a);
     expect(h).toContain('data-origin=');
     // the two balances say so in their own rows (the cases' notes, dryingBalance.VERDICT_CASES)
-    expect(h).toContain("no kinetics");
+    expect(h).toContain("no drying kinetics");
     expect(h).not.toMatch(/T_particle|particle temperature [=:]/);
   });
   it("the drying-curve chapter (a handbook chapter) draws its loading, time-to-target and spray-chamber examples in their sections", () => {

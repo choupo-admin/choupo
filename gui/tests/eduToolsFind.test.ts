@@ -103,7 +103,7 @@ describe("searching", () => {
       for (const h of hits) expect(h.doc.toolLabel.startsWith("Drying > "), h.doc.toolLabel).toBe(true);
     }
     const diag = eduToolsIndex().find((d) => d.tool === "why-did-it-not-dry" && d.kind === "tool")!;
-    expect(diag.toolLabel).toBe("Drying > Diagnose");
+    expect(diag.toolLabel).toBe("Drying > Diagnosis");
   });
   it("'cavitation' finds the letdown and the pump pages at the right chapters", () => {
     const hits = searchEduTools(eduToolsIndex(), "cavitation");

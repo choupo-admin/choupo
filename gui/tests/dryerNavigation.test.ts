@@ -32,7 +32,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => () => null }));
 
-import { CHAPTER_ALIASES, chapterSlug } from "../src/ui/methods/chapters.js";
+import { aliasesOf, chapterSlug } from "../src/ui/methods/chapters.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { headingsOf, breaks } from "./chapterOrderKit.js";
 
@@ -175,16 +175,13 @@ describe("dryer-selection: every link to a chapter of the old pages has a place 
     }
   });
   it("every alias row chapters.ts holds for the tool opens something on the page: the requested heading, or an anchored element", () => {
-    for (const [old, a] of Object.entries(CHAPTER_ALIASES))
-      if (a.tool === "dryer-selection") {
-        expect(keys.has(a.key) || anchored(a.key), `${old} -> ${a.key}`).toBe(true);
-        expect([...OLD_KEYS, ...BLOCK_KEYS]).toContain(old);
-      }
-  });
-  it("an old key that chapters.ts aliases to another tool is none of this page's", () => {
-    for (const k of [...OLD_KEYS, ...BLOCK_KEYS]) {
-      const alias = CHAPTER_ALIASES[k];
-      if (alias) expect(alias.tool, k).toBe("dryer-selection");
+    for (const [old, key] of Object.entries(aliasesOf("dryer-selection"))) {
+      expect(keys.has(key) || anchored(key), `${old} -> ${key}`).toBe(true);
+      expect([...OLD_KEYS, ...BLOCK_KEYS]).toContain(old);
     }
+  });
+  it("every row asked of the table is held for this tool, to the heading asked", () => {
+    const mine = aliasesOf("dryer-selection");
+    for (const [old, target] of Object.entries(REQUESTED)) expect(mine[old], old).toBe(target);
   });
 });

@@ -107,10 +107,13 @@ describe("resolving a chapter on the page (the deep link)", () => {
     const own = page([el("H4", "What to ask of the product"), el("H4", "What the sale does not show")]);
     expect(resolveChapter(own, "what-to-ask-of-the-product", "letdown")?.textContent)
       .toBe("What to ask of the product");
-    const moved = page([el("H4", "What the sale does not show")]);
+    const moved = page([el("H4", "Tests before purchase")]);
     expect(resolveChapter(moved, "what-to-ask-of-the-product", "dryer-selection")?.textContent)
-      .toBe("What the sale does not show");
+      .toBe("Tests before purchase");
     expect(resolveChapter(moved, "what-to-ask-of-the-product", "letdown")).toBeNull();
+    // without a tool, an old key is followed only when one tool alone renamed it: "decide" was a heading of many pages
+    expect(resolveChapter(moved, "what-to-ask-of-the-product")?.textContent).toBe("Tests before purchase");
+    expect(resolveChapter(page([el("H4", "Problems")]), "decide")).toBeNull();
   });
 });
 
