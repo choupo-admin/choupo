@@ -13,26 +13,26 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  ColumnDesignTool (EduTools): designing a column for a REAL mixture -- the
-  general, strongly non-ideal case of column design, with the ideal mixture as
-  its control.
+  ColumnDesignTool (EduTools): the design of a distillation column, as a
+  handbook chapter (C535) over a recorded run of the engine.
 
-  THE TASK, in one sentence: an engineer holds a feed and two product purities
-  and must decide whether a column can do it, how tall, with how much reflux,
-  and what that costs -- and must know how far to trust the shortcut that
-  gave the first guess.  The page answers in four cards, in that order.
+  THE READER'S TASK, in one sentence: an engineer holds a feed and two product
+  purities and looks up, section by section, how the products, the reflux and
+  the stages, the pressure, the diameter, the trays, the height and the cost of
+  a column are fixed, each with the engine's numbers beside the relation.
 
   WHERE EVERY NUMBER COMES FROM.  The rigorous column is solved by the engine
   (`choupoSolve`, `model simultaneous`), a designSpec per stage count holding
   both key purities, and the answers are a RECORDED RUN: the table the page
   reads is `gui/src/case/columnDesignRecorded.json`, written by
   `bin/curate/c501_column_design_table.py`.  A designSpec is about twenty MESH
-  solves, so a live sweep would cost minutes per knob turn; the case
+  solves, so a live sweep would cost minutes per control change; the case
   `tutorials/steady/distillation/column21_design_curve_ethanol_water`
   reproduces any single point in seconds.  What the page computes itself is
-  arithmetic it says so about (the lever rule, the annualised cost, the
-  position of the minimum, the ratios); `case/columnDesign.ts` holds it and
-  contains no physics.
+  arithmetic it says so about (the lever rule, the vapour rate (R + 1) D, the
+  tower cross-section and height, the annualised cost, the position of its
+  minimum, the ratios): `case/columnDesign.ts` and the exported helpers below
+  hold it and contain no physics.
 
   Theory: \label{ch:column-design} in docs/theoryGuide.tex.
 \*---------------------------------------------------------------------------*/
@@ -43,16 +43,85 @@ import {
 } from "@mantine/core";
 
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
-import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  COLUMN_DESIGN_LIMITS, COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS,
+  COLUMN_DESIGN_LIMITS, COLUMN_DESIGN_OPENING, COLUMN_DESIGN_QUIZ, COLUMN_DESIGN_STEPS,
 } from "./columnDesignLesson.js";
 import {
   FEED, HOURS_PER_YEAR, RECORD, annualCost, capitalRecovery, costOptimum,
   designCurve, distillateReachable, leverD, limitGap, systemRecord,
-  type SystemId,
+  type CostKnobs, type DesignPoint, type SystemId,
 } from "../../case/columnDesign.js";
+
+// ---- the recorded run and the declared values the examples use ------------------------
+
+/** The case whose procedure the record is one run of (its bundled identifier). */
+export const RECORD_CASE = "steady/distillation/column21_design_curve_ethanol_water";
+/** The record carries no engine commit of its own; this is the commit in which
+ *  `columnDesignRecorded.json` entered the tree (git log of that file). */
+export const RECORD_COMMIT = "3430169629";
+const RECORDED: EngineRun = { mode: "recorded", case: RECORD_CASE, commit: RECORD_COMMIT };
+
+/** Tray spacing the case declares (its `hydraulics {}` and `designRules {}`), m.
+ *  tests/columnDesign.test.ts holds it to the case's two dictionaries. */
+export const TRAY_SPACING_M = 0.50;
+/** The engine's announced defaults for the two end spaces of a tower, m
+ *  (src/postProcessing/sizing/DesignDefaults.cpp; the case declares neither).
+ *  The same test holds both to that file. */
+export const DISENGAGEMENT_M = 1.2;
+export const SUMP_M = 1.5;
+
+// ---- arithmetic of the sizing and cost examples (no physics) --------------------------
+
+/** Tangent-to-tangent height of a trayed tower, as the engine's column sizer
+ *  sums it: (nTrays - 1) gaps of one tray spacing plus the two end spaces. */
+export function towerHeight(nTrays: number, spacing: number, disengagement: number, sump: number): number {
+  return (nTrays > 1 ? (nTrays - 1) * spacing : 0) + disengagement + sump;
+}
+
+/** Tower cross-section from the recorded diameter, m2. */
+export function towerArea(p: DesignPoint): number {
+  return (Math.PI * p.diameter_m * p.diameter_m) / 4;
+}
+
+/** Vapour leaving the top tray of a column with a total condenser, kmol/h:
+ *  V = (R + 1) D, a balance around the condenser. */
+export function topVapour(p: DesignPoint): number {
+  return (p.R + 1) * p.D_kmolh;
+}
+
+/** The recorded point of least installed cost (the engine's five items). */
+export function capitalMinimum(id: SystemId): DesignPoint {
+  return designCurve(id).reduce((a, b) => (b.capex_EUR.total < a.capex_EUR.total ? b : a));
+}
+
+export interface MarginalRow {
+  from: number;
+  to: number;
+  /** Capital charge added per stage over the interval, EUR/yr per stage. */
+  capitalPerStage: number;
+  /** Utilities (heat and cooling water) saved per stage over the interval, EUR/yr per stage. */
+  savedPerStage: number;
+}
+
+/** Between neighbouring recorded stage counts: what one more stage adds in
+ *  capital charge and what it saves in utilities.  The optimum of the grid is
+ *  where the saving falls below the addition. */
+export function marginalRows(id: SystemId, k: CostKnobs): MarginalRow[] {
+  const rows = designCurve(id).map((p) => annualCost(p, k));
+  const out: MarginalRow[] = [];
+  for (let i = 1; i < rows.length; ++i) {
+    const a = rows[i - 1]!, b = rows[i]!;
+    const dN = b.N - a.N;
+    out.push({
+      from: a.N, to: b.N,
+      capitalPerStage: (b.capital - a.capital) / dN,
+      savedPerStage: ((a.energy + a.cooling) - (b.energy + b.cooling)) / dN,
+    });
+  }
+  return out;
+}
 
 // ---- the knobs --------------------------------------------------------------------
 
@@ -60,9 +129,9 @@ const XD_KNOB: PanelKnob = {
   id: "xD",
   label: "Distillate purity asked for, light-key mole fraction",
   min: 0.5, max: 0.99, step: 0.005,
-  why: "The product you would like to make. Drag it past the azeotrope of the "
-    + "real mixture and the card says that no column can; the ideal mixture "
-    + "is free of that limit.",
+  why: "The distillate purity of the material balance. Beyond the azeotrope of "
+    + "ethanol/water the figure marks it out of reach of a single column; the "
+    + "ideal pair is free of that bound.",
 };
 
 const PRICE_KNOB: PanelKnob = {
@@ -70,9 +139,9 @@ const PRICE_KNOB: PanelKnob = {
   label: "Price of the reboiler's heat",
   unit: "EUR/kWh",
   min: 0.01, max: 0.2, step: 0.005,
-  why: "Started at the engine's own low-pressure steam price. Dearer heat is "
-    + "saved by spending capital: the cost optimum moves to more stages and "
-    + "less reflux.",
+  why: "Starts at the price of the engine's low-pressure steam record. Dearer "
+    + "heat is saved by spending capital: the cost optimum moves to more stages "
+    + "and less reflux.",
 };
 
 const CHARGE_KNOB: PanelKnob = {
@@ -96,16 +165,32 @@ const DEFAULT_CHARGE = Number(capitalRecovery(0.10, 15).toFixed(2));
 
 const GRID = "var(--mantine-color-default-border)";
 
-function Panel({ n, title, origin, originNote, children }: {
+function Panel({ n, title, origin, originNote, run, arithmetic, children }: {
   n: number; title: string; origin: OriginKind | readonly OriginKind[];
-  originNote?: string; children: ReactNode;
+  originNote?: string; run?: EngineRun; arithmetic?: string; children: ReactNode;
 }): JSX.Element {
   return (
     <Box px="sm" py="sm" data-column-design-card={n}
       style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
       <Title order={5} mb={4}>{title}</Title>
-      <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
+      <Box mb={8}><OriginMark of={origin} note={originNote} run={run} arithmetic={arithmetic} /></Box>
       <Stack gap={10}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** A worked example, in the section where its quantity is defined. */
+function Example({ n, title, origin, originNote, run, arithmetic, assumed, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
+  originNote?: string; run?: EngineRun; arithmetic?: string; assumed?: string; children: ReactNode;
+}): JSX.Element {
+  return (
+    <Box px="sm" py="xs" data-example={n} style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Box mt={4} mb={6}>
+        <OriginMark of={origin} note={originNote} run={run} arithmetic={arithmetic} assumed={assumed} />
+      </Box>
+      <Stack gap={8}>{children}</Stack>
     </Box>
   );
 }
@@ -245,7 +330,7 @@ function costSpec(id: SystemId, price: number, charge: number): ChartSpec {
       marker: { size: 5, color: COL.fug } },
     { type: "scatter", mode: "lines+markers", name: "annual cost", x: rows.map((r) => r.N),
       y: rows.map((r) => r.total * k), line: { color: COL.rig, width: 3 }, marker: { size: 6, color: COL.rig } },
-    { type: "scatter", mode: "markers", name: "cheapest recorded N", x: [opt.N], y: [opt.total * k],
+    { type: "scatter", mode: "markers", name: "least annual cost on the grid", x: [opt.N], y: [opt.total * k],
       marker: { size: 15, symbol: "star", color: COL.good } },
   ];
   const ys = rows.flatMap((r) => [r.capital, r.energy + r.cooling, r.total]).map((v) => v * k);
@@ -307,195 +392,431 @@ export function ColumnDesignTool(): JSX.Element {
     setXD(v === "ew" ? 0.85 : 0.95);
   };
 
+
+  const kEUR = (v: number): string => f(v / 1000, 0);
+  const capMin = capitalMinimum(id);
+  const first = pts[0]!;
+  const totals = pts.map((p) => annualCost(p, knobs));
+  const optRow = totals.find((r) => r.N === optHere.N)!;
+  const marg = marginalRows(id, knobs);
+  const H = (p: DesignPoint): number => towerHeight(p.nTrays, TRAY_SPACING_M, DISENGAGEMENT_M, SUMP_M);
+  //  The scan point nearest the specified distillate, and the scan's point richest in the heavy key.
+  const scan = rec.txy;
+  const iTop = scan
+    ? scan.xBubble.reduce((best, x, i) => (Math.abs(x - rec.spec.xD) < Math.abs(scan.xBubble[best]! - rec.spec.xD) ? i : best), 0)
+    : -1;
+  //  Four points that span the curve: fewest stages, least installed cost, least annual cost, most stages.
+  const shown: { what: string; p: DesignPoint }[] = [
+    { what: "fewest recorded stages", p: first },
+    { what: "least installed cost", p: capMin },
+    { what: "least annual cost", p: optPt },
+    { what: "most recorded stages", p: nBig },
+  ];
+
   const card1 = (
-<Panel n={1} title="Try it: what can a simple column make from this feed?"
-          origin={["engine", "page"]}
-          originNote="the engine's boiling and condensing temperatures of the mixture (a recorded scan); the lever rule is this page's arithmetic">
-          <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            <Stack gap={8}><KnobSlider knob={XD_KNOB} value={xD} onChange={setXD} showWhy /></Stack>
-            <Stack gap={8}>
-              <Group gap={8} wrap="wrap">
-                <Chip color={reachable ? "teal" : "red"} filled>
-                  {reachable ? "reachable by a simple column" : "beyond the azeotrope: no column makes it"}
-                </Chip>
-                {az !== null
-                  ? <Chip color="orange">azeotrope at x = {f(az, 3)} (read on the engine&apos;s scan)</Chip>
-                  : <Chip color="gray">no azeotrope on the engine&apos;s scan</Chip>}
-                {reachable && Number.isFinite(dF) && dF > 0 && dF < 1 && (
-                  <Chip>lever rule: D/F = {f(dF, 3)}, bottoms at x = {f(xBLight, 2)}</Chip>)}
-              </Group>
-            </Stack>
-          </Box>
-          <ChartBox spec={txySpec(id, xD)} />
-        </Panel>
+    <Panel n={1} title="Boiling and condensing temperatures at 1 atm"
+      origin={["engine", "page"]} run={RECORDED}
+      arithmetic="D/F = (z − x_B)/(x_D − x_B), light-key mole fractions"
+      originNote="the engine's bubble and dew temperatures (a recorded scan at 101 325 Pa); the vertical lines are the feed, the distillate purity of the control and the azeotrope read on the scan">
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+        <Stack gap={8}><KnobSlider knob={XD_KNOB} value={xD} onChange={setXD} showWhy /></Stack>
+        <Stack gap={8}>
+          <Group gap={8} wrap="wrap">
+            <Chip color={reachable ? "teal" : "red"} filled>
+              {reachable ? "reachable by a single column" : "beyond the azeotrope: out of reach of a single column at this pressure"}
+            </Chip>
+            {az !== null
+              ? <Chip color="orange">azeotrope at x = {f(az, 3)} (read on the engine&apos;s scan)</Chip>
+              : <Chip color="gray">zeotropic on the engine&apos;s scan</Chip>}
+          </Group>
+        </Stack>
+      </Box>
+      <ChartBox spec={txySpec(id, xD)} />
+    </Panel>
+  );
+
+  const example1 = (
+    <Example n={1} title="Distillate rate from the lever rule" origin={["page", "assumption"]}
+      arithmetic="D/F = (z − x_B)/(x_D − x_B); D = (D/F) F"
+      assumed="the feed composition and rate, the bottoms purity of the record, and the distillate purity set by the control">
+      <Text size="sm">
+        Feed: {feed.F_kmolh} kmol/h of {feed.lk}/{feed.hk} with z = {f(feed.z, 2)}. Bottoms: light key at
+        x_B = {f(xBLight, 2)}. Distillate purity of the control: x_D = {f(xD, 3)}.
+      </Text>
+      {Number.isFinite(dF) && dF > 0 && dF < 1 ? (
+        <Group gap={8} wrap="wrap">
+          <Chip>lever rule: D/F = {f(dF, 3)}</Chip>
+          <Chip color="gray">D = {f(dF * feed.F_kmolh, 2)} kmol/h, B = {f((1 - dF) * feed.F_kmolh, 2)} kmol/h</Chip>
+          {!reachable && <Chip color="red">the balance closes; the product lies beyond the azeotrope</Chip>}
+        </Group>
+      ) : (
+        <Text size="sm">At this purity the balance gives a distillate fraction outside the interval from zero to one.</Text>
+      )}
+      <Text size="xs" c="dimmed">
+        At the specification of the record (x_D = {f(rec.spec.xD, 2)}) the engine&apos;s column draws
+        D = {f(first.D_kmolh, 2)} kmol/h at every recorded stage count, the value of the balance.
+      </Text>
+    </Example>
   );
 
   const card2 = (
-<Panel n={2} title="Try it: the design curve, reflux against stages"
-          origin={["engine", "reference"]}
-          originNote="a RECORDED run of the engine's rigorous simultaneous column, one designSpec per stage count">
-          <Group gap={8} wrap="wrap">
-            <Chip filled color="teal">
-              specification, held at every point: x_D = {f(rec.spec.xD, 2)} (light key), the heavy
-              key at {f(xBlk, 2)} in the bottoms
-            </Chip>
-            <Chip color="orange">N_min: {rec.nMin ?? "n/a"} stages (smallest N with a reflux up to {RECORD.R_MAX})</Chip>
-            <Chip color="orange">R at N = {nBig.N}: {f(nBig.R, 3)} (an upper bound of R_min)</Chip>
-          </Group>
-          <ChartBox spec={curveSpec(id)} />
-          <Wide>
-            <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="curve">
-              <Table.Thead><Table.Tr>
-                <Table.Th>N</Table.Th><Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th>
-                <Table.Th>D [kmol/h]</Table.Th><Table.Th>x_D (light key) reached</Table.Th>
-                <Table.Th>x_B (heavy key) reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
-                <Table.Th>diameter [m]</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {pts.map((p) => (
-                  <Table.Tr key={p.N}>
-                    <Table.Td>{p.N}</Table.Td><Table.Td>{p.feedStage}</Table.Td>
-                    <Table.Td>{f(p.R, 4)}</Table.Td><Table.Td>{f(p.D_kmolh, 2)}</Table.Td>
-                    <Table.Td>{f(p.xD, 4)}</Table.Td><Table.Td>{f(p.xB, 4)}</Table.Td>
-                    <Table.Td>{f(p.Qreb_kW, 0)}</Table.Td><Table.Td>{f(p.diameter_m, 3)}</Table.Td>
-                  </Table.Tr>))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <Text size="xs" c="dimmed">
-            Recorded run: <code>bin/curate/c501_column_design_table.py</code> edits{" "}
-            <code>nStages</code> and the targets in copies of{" "}
-            <code>tutorials/steady/distillation/column21_design_curve_ethanol_water</code> and runs{" "}
-            <code>choupoSolve</code> on each; that case reproduces any row (change <code>nStages</code>{" "}
-            and <code>feedStage</code>). The feed enters at {f(rec.feedFraction, 2)} of the column.
-          </Text>
-        </Panel>
+    <Panel n={2} title="Reflux ratio against number of stages at fixed purities"
+      origin={["engine", "reference"]} run={RECORDED}
+      originNote="a recorded run of the engine's rigorous simultaneous column, one designSpec per stage count">
+      <Group gap={8} wrap="wrap">
+        <Chip filled color="teal">
+          specification, held at every point: x_D = {f(rec.spec.xD, 2)} (light key), the heavy
+          key at {f(xBlk, 2)} in the bottoms
+        </Chip>
+        <Chip color="orange">N_min: {rec.nMin ?? "n/a"} stages (smallest N with a reflux up to {RECORD.R_MAX})</Chip>
+        <Chip color="orange">R at N = {nBig.N}: {f(nBig.R, 3)} (an upper bound of R_min)</Chip>
+      </Group>
+      <ChartBox spec={curveSpec(id)} />
+    </Panel>
   );
 
-  const card3 = (
-<Panel n={3} title="Try it: the cost optimum on the design curve"
-          origin={["engine", "page", "assumption"]}
-          originNote="capital, duties and utility prices are the engine's (recorded); the sum, the capital charge, the heat price and the hours are this page's">
-          <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            <Stack gap={8}>
-              <KnobSlider knob={PRICE_KNOB} value={price} onChange={setPrice} showWhy />
-              <KnobSlider knob={CHARGE_KNOB} value={charge} onChange={setCharge} showWhy />
-            </Stack>
-            <Stack gap={8}>
-              <Group gap={8} wrap="wrap">
-                <Chip filled color="teal">
-                  cheapest recorded N = {optHere.N} (R = {f(optHere.R, 3)}, {f(optHere.total / 1000, 0)} thousand EUR/yr)
-                </Chip>
-                <Chip color="gray">
-                  at the engine&apos;s steam price and the default charge: N = {optAtEngine.N}
-                </Chip>
-                <Chip color="gray">
-                  R at the cheapest N is {f(optHere.R / nBig.R, 2)} times the recorded floor (R at N = {nBig.N}),
-                  which is itself above R_min
-                </Chip>
-                <Chip color="gray">operating hours fixed at {HOURS_PER_YEAR} h/yr</Chip>
-              </Group>
-              <Text size="xs" c="dimmed">
-                Installed cost at that point (engine, Turton total module): shell {f(optPt.capex_EUR.shell / 1000, 0)},
-                trays {f(optPt.capex_EUR.trays / 1000, 0)}, condenser {f(optPt.capex_EUR.condenser / 1000, 0)},
-                reboiler {f(optPt.capex_EUR.reboiler / 1000, 0)}, reflux drum {f(optPt.capex_EUR.refluxDrum / 1000, 0)}
-                thousand EUR; tower diameter {f(optPt.diameter_m, 2)} m.
-              </Text>
-            </Stack>
-          </Box>
-          <ChartBox spec={costSpec(id, price, charge)} />
-        </Panel>
+  const example2 = (
+    <Example n={2} title="Reflux found by the engine at each stage count" origin="engine" run={RECORDED}
+      originNote="every row is one converged designSpec of the rigorous column">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="curve">
+          <Table.Thead><Table.Tr>
+            <Table.Th>N</Table.Th><Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th>
+            <Table.Th>D [kmol/h]</Table.Th><Table.Th>x_D (light key) reached</Table.Th>
+            <Table.Th>x_B (heavy key) reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
+            <Table.Th>Q_cond [kW]</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {pts.map((p) => (
+              <Table.Tr key={p.N}>
+                <Table.Td>{p.N}</Table.Td><Table.Td>{p.feedStage}</Table.Td>
+                <Table.Td>{f(p.R, 4)}</Table.Td><Table.Td>{f(p.D_kmolh, 2)}</Table.Td>
+                <Table.Td>{f(p.xD, 4)}</Table.Td><Table.Td>{f(p.xB, 4)}</Table.Td>
+                <Table.Td>{f(p.Qreb_kW, 0)}</Table.Td><Table.Td>{f(p.Qcond_kW, 0)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="xs" c="dimmed">
+        Recorded run: <code>bin/curate/c501_column_design_table.py</code> edits{" "}
+        <code>nStages</code> and the targets in copies of{" "}
+        <code>tutorials/steady/distillation/column21_design_curve_ethanol_water</code> and runs{" "}
+        <code>choupoSolve</code> on each; that case reproduces any row (change <code>nStages</code>{" "}
+        and <code>feedStage</code>). The feed enters at {f(rec.feedFraction, 2)} of the column.
+      </Text>
+    </Example>
   );
 
   const card4 = (
-<Panel n={4} title="Try it: where the shortcut agrees and where it parts"
-          origin={["engine", "page"]}
-          originNote="Fenske-Underwood-Gilliland solved by the engine's shortcut column on the same mixture and the same products; the ratios are this page's">
-          <ChartBox spec={shortcutSpec(id)} />
-          <Wide>
-            <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="control">
-              <Table.Thead><Table.Tr>
-                <Table.Th>mixture</Table.Th><Table.Th>R_min shortcut</Table.Th>
-                <Table.Th>rigorous R at N = {RECORD.N_BIG}</Table.Th><Table.Th>ratio</Table.Th>
-                <Table.Th>N_min Fenske</Table.Th><Table.Th>N_min rigorous</Table.Th><Table.Th>ratio</Table.Th>
-                <Table.Th>alpha frozen</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {(["bt", "ew"] as SystemId[]).map((s) => {
-                  const g = limitGap(s);
-                  return g ? (
-                    <Table.Tr key={s}>
-                      <Table.Td>{FEED[s].label}</Table.Td>
-                      <Table.Td>{f(g.fugRmin, 3)}</Table.Td><Table.Td>{f(g.rigorousRmin, 3)}</Table.Td>
-                      <Table.Td fw={700}>{f(g.rRatio, 2)}</Table.Td>
-                      <Table.Td>{f(g.fugNmin, 2)}</Table.Td><Table.Td>{g.rigorousNmin}</Table.Td>
-                      <Table.Td fw={700}>{f(g.nRatio, 2)}</Table.Td>
-                      <Table.Td>{f(systemRecord(s).shortcut.alpha, 2)}</Table.Td>
-                    </Table.Tr>) : null;
-                })}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          {gap && (
-            <Group gap={8} wrap="wrap">
-              <Chip filled color={gap.rRatio < 1.5 ? "teal" : "red"}>
-                {FEED[id].label}: the rigorous column needs {f(gap.rRatio, 2)} times the shortcut&apos;s
-                minimum reflux and {f(gap.nRatio, 2)} times its minimum stages
-              </Chip>
-            </Group>
-          )}
-          {id === "ew" && (
-            <>
-              <Text size="sm" fw={600}>Approaching the azeotrope (heavy key held at 0.99 in the bottoms)</Text>
-              <Wide>
-                <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="specs">
-                  <Table.Thead><Table.Tr>
-                    <Table.Th>x_D asked</Table.Th><Table.Th>R_min shortcut</Table.Th>
-                    <Table.Th>rigorous R at the largest N reached</Table.Th><Table.Th>that N</Table.Th><Table.Th>ratio</Table.Th>
-                    <Table.Th>N_min Fenske</Table.Th><Table.Th>N_min rigorous</Table.Th>
-                    <Table.Th>alpha frozen</Table.Th>
-                  </Table.Tr></Table.Thead>
-                  <Table.Tbody>
-                    {RECORD.specs.rows.filter((r) => r.rigorousR_atNbig !== null).map((r) => (
-                      <Table.Tr key={r.xD}>
-                        <Table.Td>{f(r.xD, 2)}</Table.Td>
-                        <Table.Td>{r.fugRmin === null ? "n/a" : f(r.fugRmin, 3)}</Table.Td>
-                        <Table.Td>{r.rigorousR_atNbig === null ? "n/a" : f(r.rigorousR_atNbig, 3)}</Table.Td>
-                        <Table.Td>{r.Nbig ?? "n/a"}</Table.Td>
-                        <Table.Td fw={700}>{r.fugRmin && r.rigorousR_atNbig ? f(r.rigorousR_atNbig / r.fugRmin, 2) : "n/a"}</Table.Td>
-                        <Table.Td>{r.fugNmin === null ? "n/a" : f(r.fugNmin, 2)}</Table.Td>
-                        <Table.Td>{r.rigorousNmin ?? "n/a"}</Table.Td>
-                        <Table.Td>{r.fugAlpha === null ? "n/a" : f(r.fugAlpha, 2)}</Table.Td>
-                      </Table.Tr>))}
-                  </Table.Tbody>
-                </Table>
-              </Wide>
-            </>
-          )}
-          <Alert color="yellow" variant="light" title="What the shortcut does not see">
-            <Text size="xs">
-              It freezes one relative volatility at the feed&apos;s bubble point, so an azeotrope, where
-              the volatility falls to one, is not representable. The ratios above are the price of that
-              assumption on this mixture; the ideal control shows the method itself is sound where the
-              assumption holds. The rigorous minimum reflux for a non-ideal column (the pinch in the
-              rectifying section, the boundary value method past an azeotrope) is the next step for the
-              engine, so the rigorous floor here is the recorded curve&apos;s own.
-            </Text>
-          </Alert>
-        </Panel>
+    <Panel n={3} title="Stages against reflux: rigorous column and shortcut"
+      origin={["engine", "page"]} run={RECORDED}
+      arithmetic="ratio = rigorous value / shortcut value"
+      originNote="Fenske, Underwood and Gilliland evaluated by the engine's shortcut column on the same mixture and the same products">
+      <ChartBox spec={shortcutSpec(id)} />
+    </Panel>
   );
 
-  const lead = (
-    <>
-      The question: can a column make this split, how tall must it be, with how much reflux,
-      and what does that cost? The one idea: at a fixed specification the design is a curve of
-      reflux against stages, the cost has a minimum along it, and the shortcut formulas are
-      trusted only where an ideal control mixture agrees. The first number: a 30 % ethanol feed
-      with 85 % ethanol asked at the top and 1 % ethanol left in the bottoms sends the fraction
-      D/F = {f(leverD(FEED.ew.z, 0.85, 1 - systemRecord("ew").spec.xB), 3)} of the feed to the
-      distillate, and the shortcut, which would need only {f(limitGap("ew")!.fugRmin, 2)} as its
-      minimum reflux, is short by a factor of {f(limitGap("ew")!.rRatio, 2)} against the engine.
-    </>
+  const example3 = (
+    <Example n={3} title="Shortcut limits against the rigorous curve" origin={["engine", "page"]} run={RECORDED}
+      arithmetic="ratio = rigorous value / shortcut value"
+      originNote="the limits are the engine's (shortcut column and recorded curve); the two ratios are the page's">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="control">
+          <Table.Thead><Table.Tr>
+            <Table.Th>mixture</Table.Th><Table.Th>R_min shortcut</Table.Th>
+            <Table.Th>rigorous R at N = {RECORD.N_BIG}</Table.Th><Table.Th>ratio</Table.Th>
+            <Table.Th>N_min Fenske</Table.Th><Table.Th>N_min rigorous</Table.Th><Table.Th>ratio</Table.Th>
+            <Table.Th>alpha at the feed bubble point</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {(["bt", "ew"] as SystemId[]).map((s) => {
+              const g = limitGap(s);
+              return g ? (
+                <Table.Tr key={s}>
+                  <Table.Td>{FEED[s].label}</Table.Td>
+                  <Table.Td>{f(g.fugRmin, 3)}</Table.Td><Table.Td>{f(g.rigorousRmin, 3)}</Table.Td>
+                  <Table.Td fw={700}>{f(g.rRatio, 2)}</Table.Td>
+                  <Table.Td>{f(g.fugNmin, 2)}</Table.Td><Table.Td>{g.rigorousNmin}</Table.Td>
+                  <Table.Td fw={700}>{f(g.nRatio, 2)}</Table.Td>
+                  <Table.Td>{f(systemRecord(s).shortcut.alpha, 2)}</Table.Td>
+                </Table.Tr>) : null;
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      {gap && (
+        <Group gap={8} wrap="wrap">
+          <Chip filled color={gap.rRatio < 1.5 ? "teal" : "red"}>
+            {FEED[id].label}: the rigorous column needs {f(gap.rRatio, 2)} times the shortcut&apos;s
+            minimum reflux and {f(gap.nRatio, 2)} times its minimum stages
+          </Chip>
+        </Group>
+      )}
+      <Text size="sm" fw={600}>Ethanol/water as the distillate specification approaches the azeotrope (heavy key held at 0.99 in the bottoms)</Text>
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="specs">
+          <Table.Thead><Table.Tr>
+            <Table.Th>x_D specified</Table.Th><Table.Th>R_min shortcut</Table.Th>
+            <Table.Th>rigorous R at the largest N reached</Table.Th><Table.Th>that N</Table.Th><Table.Th>ratio</Table.Th>
+            <Table.Th>N_min Fenske</Table.Th><Table.Th>N_min rigorous</Table.Th>
+            <Table.Th>alpha at the feed bubble point</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {RECORD.specs.rows.filter((r) => r.rigorousR_atNbig !== null).map((r) => (
+              <Table.Tr key={r.xD}>
+                <Table.Td>{f(r.xD, 2)}</Table.Td>
+                <Table.Td>{r.fugRmin === null ? "n/a" : f(r.fugRmin, 3)}</Table.Td>
+                <Table.Td>{r.rigorousR_atNbig === null ? "n/a" : f(r.rigorousR_atNbig, 3)}</Table.Td>
+                <Table.Td>{r.Nbig ?? "n/a"}</Table.Td>
+                <Table.Td fw={700}>{r.fugRmin && r.rigorousR_atNbig ? f(r.rigorousR_atNbig / r.fugRmin, 2) : "n/a"}</Table.Td>
+                <Table.Td>{r.fugNmin === null ? "n/a" : f(r.fugNmin, 2)}</Table.Td>
+                <Table.Td>{r.rigorousNmin ?? "n/a"}</Table.Td>
+                <Table.Td>{r.fugAlpha === null ? "n/a" : f(r.fugAlpha, 2)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Alert color="yellow" variant="light" title="Constant relative volatility">
+        <Text size="xs">
+          The shortcut holds one relative volatility, that of the feed&apos;s bubble point, over the
+          whole column. At an azeotrope the volatility is one, a state outside what a constant
+          value can represent, and the ratios above measure the error this causes on ethanol/water.
+          On the ideal pair the same relations reproduce the rigorous limits.
+        </Text>
+      </Alert>
+    </Example>
+  );
+
+  const example4 = scan && iTop >= 0 ? (
+    <Example n={4} title="Top and bottom temperatures against the utilities" origin="engine" run={RECORDED}
+      originNote="bubble temperatures from the recorded scan at 101 325 Pa; the utilities are those the engine priced for each duty">
+      <Group gap={8} wrap="wrap">
+        <Chip>
+          distillate side: liquid at x = {f(scan.xBubble[iTop]!, 3)} boils at {f(scan.Tbubble[iTop]!, 1)} K
+          (scan point nearest x_D = {f(rec.spec.xD, 2)})
+        </Chip>
+        <Chip>
+          bottoms side: liquid at x = {f(scan.xBubble[0]!, 3)} boils at {f(scan.Tbubble[0]!, 1)} K
+          (scan point richest in {feed.hk})
+        </Chip>
+        <Chip color="gray">condenser utility: {optPt.condenserUtility.utility}; reboiler utility: {optPt.reboilerUtility.utility}</Chip>
+      </Group>
+      <Text size="sm">
+        At 1 atm the overhead condenses well above the temperature of cooling water, and the base
+        boils below the condensing temperature of low-pressure steam, so atmospheric pressure
+        serves both ends with the two cheapest utilities. The mean temperature differences that
+        size the two exchangers are declared in the case&apos;s <code>postDict</code>; the reader
+        checks them against the two temperatures above.
+      </Text>
+    </Example>
+  ) : null;
+
+  const example5 = (
+    <Example n={5} title="Diameter along the design curve" origin={["engine", "page"]} run={RECORDED}
+      arithmetic="V = (R + 1) D;  A_t = π D_c² / 4;  the last column is A_t / V"
+      originNote="the diameter is the engine's (widest tray at the declared fraction of flooding); the vapour rate, the cross-section and their ratio are the page's">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="diameter">
+          <Table.Thead><Table.Tr>
+            <Table.Th>N</Table.Th><Table.Th>R</Table.Th><Table.Th>top vapour V [kmol/h]</Table.Th>
+            <Table.Th>diameter D_c [m]</Table.Th><Table.Th>cross-section A_t [m2]</Table.Th>
+            <Table.Th>A_t / V [m2 per 100 kmol/h]</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {pts.map((p) => (
+              <Table.Tr key={p.N}>
+                <Table.Td>{p.N}</Table.Td><Table.Td>{f(p.R, 3)}</Table.Td>
+                <Table.Td>{f(topVapour(p), 1)}</Table.Td><Table.Td>{f(p.diameter_m, 3)}</Table.Td>
+                <Table.Td>{f(towerArea(p), 3)}</Table.Td>
+                <Table.Td>{f((100 * towerArea(p)) / topVapour(p), 3)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        From N = {first.N} to N = {nBig.N} the top vapour falls by a factor of{" "}
+        {f(topVapour(first) / topVapour(nBig), 2)} and the cross-section by a factor of{" "}
+        {f(towerArea(first) / towerArea(nBig), 2)}: the cross-section follows the vapour rate,
+        and the last column moves only as far as the flooding velocity of the widest tray does.
+      </Text>
+    </Example>
+  );
+
+  const allIdeal = pts.every((p) => p.nTrays === p.N - 1);
+  const example6 = (
+    <Example n={6} title="Trays of the recorded tower" origin="engine" run={RECORDED}
+      originNote="the tray count is the column's published nTrays KPI; the case declares no efficiency">
+      <Group gap={8} wrap="wrap">
+        <Chip>at N = {optPt.N} equilibrium stages the tower has {optPt.nTrays} trays</Chip>
+        <Chip color={allIdeal ? "gray" : "red"}>
+          {allIdeal
+            ? `trays = N − 1 at each of the ${pts.length} recorded points (the reboiler is the remaining stage)`
+            : "the recorded tray counts differ from N − 1 at some point"}
+        </Chip>
+      </Group>
+      <Text size="sm">
+        The trays of the record are equilibrium trays. With an overall efficiency E_o below one, the
+        same separation needs about (N − 1)/E_o trays, and the shell and the tray stack of every
+        point of the curve grow in that proportion while the exchangers stay as they are.
+      </Text>
+    </Example>
+  );
+
+  const example7 = (
+    <Example n={7} title="Height of the recorded tower" origin={["page", "assumption", "engine"]} run={RECORDED}
+      arithmetic={`H = (N_t − 1) s + h_d + h_s, with s = ${f(TRAY_SPACING_M, 2)} m, h_d = ${f(DISENGAGEMENT_M, 1)} m, h_s = ${f(SUMP_M, 1)} m`}
+      assumed="the tray spacing the case declares and the engine's two announced end spaces (the case declares neither)"
+      originNote="the tray count and the diameter are the engine's; the sum is the page's, written as the engine's sizer writes it">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="height">
+          <Table.Thead><Table.Tr>
+            <Table.Th>point</Table.Th><Table.Th>N</Table.Th><Table.Th>trays N_t</Table.Th>
+            <Table.Th>height H [m]</Table.Th><Table.Th>diameter D_c [m]</Table.Th><Table.Th>H / D_c</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {shown.map(({ what, p }) => (
+              <Table.Tr key={what}>
+                <Table.Td>{what}</Table.Td><Table.Td>{p.N}</Table.Td><Table.Td>{p.nTrays}</Table.Td>
+                <Table.Td>{f(H(p), 1)}</Table.Td><Table.Td>{f(p.diameter_m, 2)}</Table.Td>
+                <Table.Td>{f(H(p) / p.diameter_m, 1)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The ratio of height to diameter is a check the cost arithmetic leaves aside: a very slender
+        tower needs a thicker wall or guying against wind, and the reader judges the tallest
+        points of the curve with that in mind.
+      </Text>
+    </Example>
+  );
+
+  const example8 = (
+    <Example n={8} title="Installed cost of the five items" origin="engine" run={RECORDED}
+      originNote="Turton total module cost of each item as the engine's costing pass printed it, thousand EUR">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="items">
+          <Table.Thead><Table.Tr>
+            <Table.Th>point</Table.Th><Table.Th>N</Table.Th><Table.Th>R</Table.Th>
+            <Table.Th>shell</Table.Th><Table.Th>trays</Table.Th><Table.Th>condenser</Table.Th>
+            <Table.Th>reboiler</Table.Th><Table.Th>reflux drum</Table.Th><Table.Th>total</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {shown.map(({ what, p }) => (
+              <Table.Tr key={what}>
+                <Table.Td>{what}</Table.Td><Table.Td>{p.N}</Table.Td><Table.Td>{f(p.R, 3)}</Table.Td>
+                <Table.Td>{kEUR(p.capex_EUR.shell)}</Table.Td><Table.Td>{kEUR(p.capex_EUR.trays)}</Table.Td>
+                <Table.Td>{kEUR(p.capex_EUR.condenser)}</Table.Td><Table.Td>{kEUR(p.capex_EUR.reboiler)}</Table.Td>
+                <Table.Td>{kEUR(p.capex_EUR.refluxDrum)}</Table.Td>
+                <Table.Td fw={700}>{kEUR(p.capex_EUR.total)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The two exchangers are {f(100 * (capMin.capex_EUR.condenser + capMin.capex_EUR.reboiler) / capMin.capex_EUR.total, 0)} %
+        of the installed cost at its minimum (N = {capMin.N}). Towards fewer stages they and the
+        diameter grow with the reflux; towards more stages the shell and the trays grow with N.
+        The installed cost alone is least at R = {f(capMin.R / nBig.R, 2)} times the lowest
+        recorded reflux.
+      </Text>
+    </Example>
+  );
+
+  const card3 = (
+    <Panel n={4} title="Annual cost along the design curve"
+      origin={["engine", "page", "assumption"]} run={RECORDED}
+      arithmetic="C_A = f_c C_inst + h p_E Q_reb + C_cool"
+      originNote="installed cost, duties and the cooling-water bill are the engine's (recorded); the sum, the capital charge, the heat price and the hours are the page's">
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+        <Stack gap={8}>
+          <KnobSlider knob={PRICE_KNOB} value={price} onChange={setPrice} showWhy />
+          <KnobSlider knob={CHARGE_KNOB} value={charge} onChange={setCharge} showWhy />
+        </Stack>
+        <Stack gap={8}>
+          <Group gap={8} wrap="wrap">
+            <Chip filled color="teal">
+              least annual cost at N = {optHere.N} (R = {f(optHere.R, 3)}, {f(optHere.total / 1000, 0)} thousand EUR/yr)
+            </Chip>
+            <Chip color="gray">
+              at the engine&apos;s steam price and the default charge: N = {optAtEngine.N}
+            </Chip>
+            <Chip color="gray">
+              R at that N is {f(optHere.R / nBig.R, 2)} times the lowest recorded reflux (R at N = {nBig.N}),
+              itself above R_min
+            </Chip>
+            <Chip color="gray">operating hours fixed at {HOURS_PER_YEAR} h/yr</Chip>
+          </Group>
+        </Stack>
+      </Box>
+      <ChartBox spec={costSpec(id, price, charge)} />
+    </Panel>
+  );
+
+  const example9 = (
+    <Example n={9} title="What sets the cost optimum" origin={["engine", "page", "assumption"]} run={RECORDED}
+      arithmetic="per interval of the grid: capital charge added per stage = f_c ΔC_inst/ΔN; utilities saved per stage = −Δ(h p_E Q_reb + C_cool)/ΔN"
+      assumed={`the capital charge and the heat price of the two controls, ${HOURS_PER_YEAR} h/yr`}
+      originNote="installed costs and duties are the engine's; the differences between neighbouring recorded points are the page's">
+      <Group gap={8} wrap="wrap">
+        <Chip>
+          at the optimum (N = {optRow.N}) the utilities are {f(100 * (optRow.energy + optRow.cooling) / optRow.total, 0)} %
+          of the annual cost and the capital charge {f(100 * optRow.capital / optRow.total, 0)} %
+        </Chip>
+        <Chip color="gray">
+          1 kW of reboiler duty costs {f(HOURS_PER_YEAR * price, 0)} EUR/yr at the heat price of the control
+        </Chip>
+        <Chip color="gray">
+          least installed cost at N = {capMin.N}, R = {f(capMin.R / nBig.R, 2)} times the lowest recorded reflux
+        </Chip>
+      </Group>
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="marginal">
+          <Table.Thead><Table.Tr>
+            <Table.Th>from N</Table.Th><Table.Th>to N</Table.Th>
+            <Table.Th>capital charge added per stage [EUR/yr]</Table.Th>
+            <Table.Th>utilities saved per stage [EUR/yr]</Table.Th>
+            <Table.Th>one more stage</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {marg.map((m) => (
+              <Table.Tr key={m.from}>
+                <Table.Td>{m.from}</Table.Td><Table.Td>{m.to}</Table.Td>
+                <Table.Td>{f(m.capitalPerStage, 0)}</Table.Td><Table.Td>{f(m.savedPerStage, 0)}</Table.Td>
+                <Table.Td>{m.savedPerStage > m.capitalPerStage ? "pays" : "costs more than it saves"}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        A negative entry in the capital column means the installed cost itself falls over that
+        interval: the exchangers and the diameter shrink by more than the shell and the trays grow.
+        Beyond the point of least installed cost a stage adds a nearly constant charge, while the
+        saving per stage decays as R(N) nears its limit; the optimum is the interval where the two
+        cross. The trays counted here are equilibrium trays in a carbon-steel tower at atmospheric
+        pressure, and the charge is a capital-recovery factor alone, which is why the crossing
+        lies so close to the lowest recorded reflux.
+      </Text>
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="annual">
+          <Table.Thead><Table.Tr>
+            <Table.Th>N</Table.Th><Table.Th>R / lowest recorded R</Table.Th>
+            <Table.Th>capital charge [k EUR/yr]</Table.Th><Table.Th>heat [k EUR/yr]</Table.Th>
+            <Table.Th>cooling water [k EUR/yr]</Table.Th><Table.Th>annual cost [k EUR/yr]</Table.Th>
+            <Table.Th>over the minimum</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {totals.map((r) => (
+              <Table.Tr key={r.N}>
+                <Table.Td>{r.N}</Table.Td><Table.Td>{f(r.R / nBig.R, 2)}</Table.Td>
+                <Table.Td>{kEUR(r.capital)}</Table.Td><Table.Td>{kEUR(r.energy)}</Table.Td>
+                <Table.Td>{kEUR(r.cooling)}</Table.Td><Table.Td fw={700}>{kEUR(r.total)}</Table.Td>
+                <Table.Td>{f(100 * (r.total / optRow.total - 1), 1)} %</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+    </Example>
   );
 
   const mixture = (
@@ -507,23 +828,46 @@ export function ColumnDesignTool(): JSX.Element {
     </Group>
   );
 
+  const ewGap = limitGap("ew")!;
+  const openingNumber = (
+    <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+      <Text size="sm">
+        A feed of 30 % ethanol, with 85 % ethanol specified in the distillate and 1 % left in the
+        bottoms, sends D/F = {f(leverD(FEED.ew.z, 0.85, 1 - systemRecord("ew").spec.xB), 3)} of
+        the feed overhead. The shortcut gives a minimum reflux of {f(ewGap.fugRmin, 2)}; the
+        engine&apos;s rigorous column needs {f(ewGap.rigorousRmin, 2)} at {RECORD.N_BIG} stages,
+        a factor of {f(ewGap.rRatio, 2)}.
+      </Text>
+      <OriginMark of="engine" run={RECORDED} />
+      <OriginMark of="page" arithmetic="D/F = (z − x_B)/(x_D − x_B); factor = rigorous R / shortcut R_min" />
+    </Group>
+  );
+
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (sid: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id: sid, title: COLUMN_DESIGN_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "feasible-products", title: COLUMN_DESIGN_STEPS[0]!.title,
+      pieces: [bench(card1), { kind: "step", n: 1 }, bench(example1)] },
+    section("reflux-and-stages", 2, bench(card2), bench(example2)),
+    section("shortcut-limits", 3, bench(card4), bench(example3)),
+    section("column-pressure", 4, bench(example4)),
+    section("trays-or-packing", 5),
+    section("column-diameter", 6, bench(example5)),
+    section("tray-efficiency", 7, bench(example6)),
+    section("column-height", 8, bench(example7)),
+    section("installed-cost", 9, bench(example8)),
+    section("annual-cost", 10, bench(card3), bench(example9)),
+  ];
+
   const doc: LessonDoc = {
-    title: "Designing a column for a real mixture",
-    lead,
-    question: "Four questions in the order a design meets them: can it be done, how many stages "
-      + "against how much reflux, what is the cheapest of those, and how far to trust the "
-      + "shortcut that gave the first guess. The ideal mixture stays beside the real one as "
-      + "the control.",
+    form: "handbook",
+    title: "Design of a distillation column",
+    question: COLUMN_DESIGN_OPENING,
+    openingNumber,
     steps: COLUMN_DESIGN_STEPS, quiz: COLUMN_DESIGN_QUIZ, limits: COLUMN_DESIGN_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: card1 }],
-      see: [
-        { kind: "step", n: 2 }, { kind: "bench", node: card2 },
-        { kind: "step", n: 3 }, { kind: "bench", node: card3 },
-      ],
-      why: [{ kind: "step", n: 4 }, { kind: "bench", node: card4 }],
-    },
+    blocks,
   };
   return <LessonDocument tool="column-design" doc={doc} alerts={mixture} />;
 }
