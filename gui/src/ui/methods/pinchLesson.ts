@@ -13,17 +13,31 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The pinch lesson, as DATA — same reason as the McCabe, Kremser and
-  Hunter-Nash ones: prose is the part of a tool that rots with nothing
-  failing, and an argument held as data can be asserted to still run end to
-  end.
+  The text of the chapter "Pinch analysis: composite curves and energy
+  targets" (tool `pinch-composite`; C535, docs/design/c535-handbook-chapter.md),
+  as DATA: the opening paragraph, one step per section, the limits and the
+  problems.  A section is named by its quantity or method;
+  PinchCompositeTool.tsx draws the figure and puts the worked examples where
+  their quantity is defined.
 
-  THE ONE IDEA this page is built on: every other method here designs
-  something and then reports what it costs.  Pinch analysis runs the other
-  way — from the stream population alone it computes the LEAST hot and cold
-  utility the whole plant can need, before one exchanger has been drawn.
-  Everything else (the pinch itself, the three rules, the ΔT_min trade) is a
-  consequence of that.
+  EVERY RELATION IS STATED AS THE ENGINE EVALUATES IT, in
+  src/postProcessing/PinchPass.cpp (declared in PinchPass.H); PINCH_CITES
+  names each statement by a fragment of that source (never a line number) and
+  tests/pinchLesson.test.ts reads every fragment back out of the file.  Where
+  the textbook construction differs, both are given and named:
+
+    * the stream data are EXTRACTED from the converged flowsheet, one straight
+      segment per duty-carrying unit, CP = |Q| / |T_out - T_in|; they are not a
+      declared table of supply and target temperatures;
+    * a near-isothermal duty is a slice of declared width (`latentWidth`);
+    * the composites are not slid: the displacement of the cold curve is the
+      Q_C,min of the problem table;
+    * a surplus is POSITIVE in the engine's problem table;
+    * the pinch is every interior zero of the corrected cascade, found with a
+      stated tolerance, and the cascade classifies the problem in five classes;
+    * one global dTmin, declared; no area, unit count or cost is computed;
+    * the grand composite curve is the corrected cascade; no utility level is
+      placed against it.
 
   THE WORDING DOCTRINE of the engine's pinch pass binds here too, and is
   gate-checked in the test: no superlative, ever.  A feasible match is a
@@ -31,360 +45,546 @@
   and never that any particular network achieves it; the pass analyses and
   never rewrites a flowsheet.  See src/postProcessing/PinchPass.H and
   docs/design/pinch-programme-scope.md.
+
+  No number of a run is typed here: the examples take theirs from the engine
+  (PinchCompositeTool.tsx, pinchMoments.tsx).
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** The chapter's title: the method and what it yields. */
+export const PINCH_CHAPTER_TITLE = "Pinch analysis: composite curves and energy targets";
+
+/** One citation of the engine: the file must hold the fragment. */
+export interface PinchCite { readonly file: string; readonly contains: string }
+
+const PASS = "src/postProcessing/PinchPass.cpp";
+
+/** The engine statements the sections rely on (a fragment, never a line number). */
+export const PINCH_CITES: Readonly<Record<string, PinchCite>> = {
+  cp: { file: PASS, contains: "s.CP  = Qabs / std::abs(dT);" },
+  kind: { file: PASS, contains: "s.hot = dT < 0.0;" },
+  latentTest: { file: PASS, contains: "if (std::abs(dT) < latentWidth_)" },
+  latentCp: { file: PASS, contains: "s.CP  = Qabs / latentWidth_;" },
+  noise: { file: PASS, contains: "const scalar noiseW = std::max(1.0e-6, 1.0e-9 * maxDutyW);" },
+  shift: { file: PASS, contains: "const scalar hs = -0.5 * dTmin_, cs = +0.5 * dTmin_;" },
+  present: { file: PASS, contains: "if (s.Tlo + sh <= mid && mid <= s.Thi + sh)" },
+  intervalHeat: { file: PASS, contains: "const scalar dH = (cpH - cpC) * (T[i] - T[i + 1]);" },
+  hotTarget: { file: PASS, contains: "const scalar QHmin = -minCascade + 0.0;" },
+  coldTarget: { file: PASS, contains: "const scalar QCmin = cascade + QHmin;" },
+  zeroTol: { file: PASS, contains: "const scalar zeroTol = 1.0e-9 * throughput + 1.0e-6;" },
+  hottestZero: { file: PASS, contains: "if (hasPinch) Tpinch = T[interiorZeros.front()];" },
+  recovery: { file: PASS, contains: "const scalar QrecMax = sumHot - QCmin;" },
+  compositeZero: { file: PASS, contains: "pts.emplace_back(T.front(), 0.0);" },
+  coldOffset: { file: PASS, contains: "\"cold_curve_offset_kW,\" << QCmin / 1.0e3" },
+  matchBound: { file: PASS, contains: "* (H.Thi - C.Tlo - dTmin_);" },
+  cpRule: { file: PASS, contains: "const bool cpOk = above ? (H.CP <= C.CP + 1.0e-9)" },
+  defaultWidth: { file: PASS, contains: "lookupTemperatureDifferenceOrDefault(\"latentWidth\", 1.0)" },
+};
+
+/** The opening paragraph: the chapter's summary. */
+export const PINCH_OPENING = "Pinch analysis computes, from the heating and cooling duties of a process "
+  + "and one declared minimum temperature approach \\(\\Delta T_\\mathrm{min}\\), the least hot utility "
+  + "\\(Q_\\mathrm{H,min}\\) and the least cold utility \\(Q_\\mathrm{C,min}\\) that any heat-exchanger "
+  + "network serving those duties can use, before a network exists.  The streams that are cooled are merged "
+  + "into a hot composite curve and those that are heated into a cold composite curve on a diagram of "
+  + "temperature against heat flow rate; the problem table of Linnhoff and Flower gives the same targets by "
+  + "arithmetic as a heat cascade over temperature intervals.  The pinch is the temperature at which the "
+  + "cascade carries no heat: above it the process is a net heat sink, below it a net heat source, and the "
+  + "three pinch rules follow from that division.  The grand composite curve is the cascade drawn against "
+  + "temperature, and shows at which temperatures the utilities are required.  Each relation is stated as "
+  + "Choupo's pinch pass (src/postProcessing/PinchPass.cpp) evaluates it on a converged flowsheet; the "
+  + "figure is the engine's run of a four-stream problem, recomputed when a control changes.";
+
 export const PINCH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The answer arrives before the design does",
-    body: "This is the reason pinch analysis is worth a lecture.  From the "
-      + "process streams alone — what has to be cooled, what has to be "
-      + "heated, and between which temperatures — you can compute the "
-      + "minimum hot utility and the minimum cold utility the whole plant "
-      + "can possibly need, before a single exchanger has been drawn or a "
-      + "single match chosen.  Nothing about the network is assumed to get "
-      + "there.  A stream, for this purpose, is not a pipe: it is a duty "
-      + "with two temperatures, and its heat-capacity flow rate CP is the "
-      + "only other thing the method wants.",
-    formula: String.raw`\begin{array}{ll}
-\text{hot stream:} & \text{must be cooled}, \quad T_\mathrm{supply} > T_\mathrm{target}\\
-\text{cold stream:} & \text{must be heated}, \quad T_\mathrm{supply} < T_\mathrm{target}\\[6pt]
-\mathrm{CP} = \dfrac{\lvert Q \rvert}{\lvert T_\mathrm{target} - T_\mathrm{supply} \rvert} & [\text{kW/K}]
-\end{array}`,
+    title: "Hot and cold composite curves",
+    body: "A composite curve is the temperature \\(T\\) of a set of streams against the cumulative heat "
+      + "flow rate \\(H\\) the set exchanges between its lowest temperature and \\(T\\).  The hot composite "
+      + "curve merges every stream that is cooled (the heat sources); the cold composite curve merges every "
+      + "stream that is heated (the heat sinks).  Only differences of \\(H\\) are defined, so either curve "
+      + "may be displaced along the \\(H\\) axis without changing a stream.  With the hot curve starting at "
+      + "\\(H = 0\\) and the cold curve displaced by \\(Q_\\mathrm{C,min}\\), the curves are separated "
+      + "vertically by \\(\\Delta T_\\mathrm{min}\\) at their closest point, the pinch.  The interval of "
+      + "\\(H\\) covered by both curves is the heat that can pass from hot to cold process streams, "
+      + "\\(Q_\\mathrm{rec,max}\\); the part of the cold curve beyond the hot end of the hot curve has no "
+      + "process heat above it and is the minimum hot utility; the part of the hot curve before the start "
+      + "of the cold curve has no process sink below it and is the minimum cold utility.",
+    formula: String.raw`\begin{aligned}
+H_\mathrm{hot}(T) &= \int_{T_\mathrm{hot,min}}^{T} \sum_{i\,\in\,\mathrm{hot}} \mathrm{CP}_i(T')\,\mathrm{d}T'
+\qquad
+H_\mathrm{cold}(T) = Q_\mathrm{C,min} + \int_{T_\mathrm{cold,min}}^{T} \sum_{j\,\in\,\mathrm{cold}} \mathrm{CP}_j(T')\,\mathrm{d}T'\\[4pt]
+Q_\mathrm{rec,max} &= H_\mathrm{hot}(T_\mathrm{hot,max}) - Q_\mathrm{C,min}
+\end{aligned}`,
     where: [
-      { sym: "T_\\mathrm{supply}",
-        means: "The temperature at which a stream is "
-        + "available — the process-side inlet of the unit that carries the "
-        + "duty.  A unit with no process-side inlet contributes no segment at "
-        + "all.", unit: "K" },
-      { sym: "T_\\mathrm{target}",
-        means: "The temperature the stream must be brought "
-        + "to — the process-side outlet of the same unit.  The pair "
-        + "(T_supply, T_target) is what decides the stream's kind: target "
-        + "below supply means it is being cooled, so it is a heat source.",
+      { sym: "H", means: "Cumulative heat flow rate along a composite curve; the abscissa of the figure.  "
+        + "It is a power, and its origin is arbitrary for each curve.", unit: "kW" },
+      { sym: "H_\\mathrm{hot}, H_\\mathrm{cold}", means: "H along the hot and along the cold composite "
+        + "curve, as drawn in the figure.", unit: "kW" },
+      { sym: "T", means: "Temperature on the streams' own scale; the ordinate of the composite figure.",
         unit: "K" },
-      { sym: "Q", means: "The duty of one unit, taken from its converged run; "
-        + "only its magnitude |Q| enters CP, the sign says hot or cold. "
-        + " It is the only duty information this analysis has: a unit whose "
-        + "duty is essentially zero is skipped, and each retained unit "
-        + "becomes exactly one straight segment.", unit: "kW as printed" },
-      { sym: "\\mathrm{CP}",
-        means: "The heat-capacity flow rate — mass flow times "
-        + "specific heat.  Read the units: kW/K, not kJ/(kg·K).  It is not a "
-        + "heat capacity, and this is the single commonest confusion in the "
-        + "whole method.  Here it is obtained by division from the duty and "
-        + "the two terminal temperatures and held constant across the "
-        + "segment.", unit: "kW/K" },
+      { sym: "T_\\mathrm{hot,max}", means: "Highest temperature of the hot streams: the hot end of the "
+        + "hot composite curve.", unit: "K" },
+      { sym: "\\mathrm{CP}_i, \\mathrm{CP}_j", means: "Heat-capacity flow rate of hot stream i and of "
+        + "cold stream j, zero outside the stream's temperature range (section Stream data).",
+        unit: "kW/K" },
+      { sym: "Q_\\mathrm{C,min}", means: "Minimum cold-utility target (section Minimum utility targets); "
+        + "here the displacement of the cold curve.", unit: "kW" },
+      { sym: "Q_\\mathrm{rec,max}", means: "Maximum heat recoverable between process streams at the "
+        + "declared approach: the overlap of the two curves on the H axis.", unit: "kW" },
     ],
-    note: "CP is a heat-capacity flow (mass flow × cp), not a heat capacity, "
-      + "so on a temperature against heat-flow diagram a constant-CP stream is a "
-      + "straight line whose slope dT/dQ is 1/CP (the horizontal axis is a "
-      + "power in kW, not an enthalpy per kilogram).  Choupo builds one such segment per "
-      + "duty-carrying unit in the converged run; the hypotheses that go "
-      + "into that are listed at the foot of this page.",
+    note: "As drawn here: the engine writes each curve with H = 0 at its own cold end, on the actual "
+      + "temperature scales (reports/pinch/compositeCurves.csv), and the page displaces the cold curve by "
+      + "the engine's Q_C,min (cold_curve_offset_kW in reports/pinch/summary.csv).  The textbook "
+      + "construction slides the cold curve by hand until the smallest vertical separation equals "
+      + "ΔT_min; the engine performs no sliding, and takes the displacement from the problem table.  The "
+      + "brackets under the curves are the engine's Q_C,min, Q_rec,max and Q_H,min; the vertical bar is "
+      + "drawn between the engine's hot and cold pinch temperatures.  The view control replaces the "
+      + "composites by the grand composite curve or by the table of candidate matches.",
   },
   {
     n: 2,
-    title: "All the hot streams as one curve, all the cold streams as one",
-    body: "Inside a temperature interval where several hot streams are "
-      + "present, they behave exactly like one hot stream whose CP is their "
-      + "sum: heat is heat, and the diagram only needs enthalpy against "
-      + "temperature.  Add the interval enthalpies up from the cold end and "
-      + "you have the hot composite curve — one line carrying every heat "
-      + "source in the plant.  Do the same for everything that needs heating "
-      + "and you have the cold composite.  Two lines now stand for the whole "
-      + "process, and the individual streams stop mattering.",
-    formula: String.raw`\begin{aligned}
-\text{in an interval:}\quad \mathrm{CP}_\mathrm{total} &= \sum_i \mathrm{CP}_i \quad \text{(streams present there)}\\
-\Delta H &= \mathrm{CP}_\mathrm{total} \cdot \Delta T\\
-H(T) &= \sum \Delta H, \text{ accumulated from the cold end}
-\end{aligned}`,
+    title: "Stream data",
+    body: "The data of the method are, for each stream, a supply temperature, a target temperature and a "
+      + "heat-capacity flow rate \\(\\mathrm{CP}\\), the product of mass flow rate and specific heat "
+      + "capacity, in kW/K.  A hot stream is one that must be cooled, a cold stream one that must be "
+      + "heated; the terms say nothing about the level of temperature.  A textbook problem declares this "
+      + "table.  The engine extracts it from a converged flowsheet: each unit that carries a heat duty "
+      + "\\(Q\\) contributes one straight segment between its process-side inlet and outlet temperatures, "
+      + "with \\(\\mathrm{CP} = |Q| / |T_\\mathrm{out} - T_\\mathrm{in}|\\) held constant over the segment, "
+      + "hot if \\(T_\\mathrm{out} < T_\\mathrm{in}\\).  A duty with "
+      + "\\(|T_\\mathrm{out} - T_\\mathrm{in}|\\) below the declared latentWidth (1 K by default) is "
+      + "treated as a change of phase: a slice of that width centred on the mean of the two temperatures, "
+      + "with \\(\\mathrm{CP} = |Q| / \\text{latentWidth}\\), hot or cold by the sign of the duty.  A duty "
+      + "smaller than \\(\\max(10^{-6}\\,\\mathrm{W},\\ 10^{-9}\\,|Q|_\\mathrm{max})\\) is taken as "
+      + "round-off and skipped.",
+    formula: String.raw`\begin{array}{ll}
+\text{hot stream (cooled):} & T_\mathrm{out} < T_\mathrm{in}\\
+\text{cold stream (heated):} & T_\mathrm{out} > T_\mathrm{in}\\[6pt]
+\mathrm{CP} = \dot m\,c_p = \dfrac{\lvert Q \rvert}{\lvert T_\mathrm{out} - T_\mathrm{in} \rvert} & [\text{kW/K}]
+\end{array}`,
     where: [
-      { sym: "\\mathrm{CP}_i",
-        means: "The heat-capacity flow rate of one stream i — "
-        + "the slope it contributes on the temperature-enthalpy diagram.",
-        unit: "kW/K" },
-      { sym: "\\mathrm{CP}_\\mathrm{total}",
-        means: "The sum of the CP_i of every stream present "
-        + "in one temperature interval, formed separately for the hot and the "
-        + "cold populations.  Inside an interval the several streams behave "
-        + "as one stream of this combined slope — which is exactly what lets "
-        + "a composite curve exist at all.", unit: "kW/K" },
-      { sym: "\\sum",
-        means: "A sum over the streams present in that interval — "
-        + "not over all streams.  Which streams are present changes at every "
-        + "interval boundary, and that is why the composite curve is a "
-        + "polyline and not a straight line.", unit: "none" },
-      { sym: "\\Delta H", means: "The enthalpy change across one interval: "
-        + "CP_total·ΔT.  It is a duty, and it is what the horizontal axis "
-        + "measures.", unit: "kW" },
-      { sym: "\\Delta T",
-        means: "The width of the interval on the temperature axis.",
+      { sym: "T_\\mathrm{in}", means: "Supply temperature: the process-side inlet of the unit that carries "
+        + "the duty.", unit: "K" },
+      { sym: "T_\\mathrm{out}", means: "Target temperature: the process-side outlet of the same unit.",
         unit: "K" },
-      { sym: "H", means: "The accumulated enthalpy, built up from the cold "
-        + "end.  Its zero is arbitrary — which is the freedom the next step "
-        + "uses when it slides the curves horizontally.", unit: "kW" },
-      { sym: "T", means: "Temperature: the vertical axis of both composite "
-        + "curves, and the quantity the interval boundaries are cut on.",
-        unit: "K" },
+      { sym: "Q", means: "Heat duty of the unit in the converged run; its magnitude enters CP.",
+        unit: "kW" },
+      { sym: "\\mathrm{CP}", means: "Heat-capacity flow rate, a power per kelvin; it is not the specific "
+        + "heat capacity, whose unit is kJ/(kg K).  The engine obtains it by division, so a specific heat "
+        + "that varies with temperature is replaced by its mean over the unit.", unit: "kW/K" },
+      { sym: "\\dot m\\,c_p", means: "Mass flow rate times mean specific heat capacity: the definition of "
+        + "CP for a stream without change of phase.", unit: "kg/s × kJ/(kg K)" },
     ],
-    note: "Only enthalpy differences carry meaning, so either curve may be "
-      + "slid horizontally without changing a single stream.  That freedom "
-      + "is the whole method: what you choose when you slide is how much "
-      + "heat the process is allowed to exchange with itself.",
+    note: "The population is each unit's generic duty Q paired with its first inlet and outlet stream "
+      + "that is not a utility: heaters, coolers, phase changers, flash drums and two-stream exchangers.  "
+      + "Both sides of a two-stream exchanger enter as segments (role: heat already recovered); a side "
+      + "that belongs to a declared utility circuit is left out and the other side counts as a duty "
+      + "served by utility.  Every other boundary heat duty (the reboiler and condenser of a column, the "
+      + "duty of a reactor) is listed as excluded, with its kW, in reports/pinch/population.csv, and the "
+      + "targets are then those of the extracted segments.  In the four-stream problem of this chapter "
+      + "each stream is a heater or cooler of fixed duty, so a change of supply temperature or flow moves "
+      + "the target temperature through the unit's enthalpy balance.",
   },
   {
     n: 3,
-    title: "Overlap is recovery; the two overhangs are the targets",
-    body: "Slide the cold composite towards the hot one until the two curves "
-      + "are nowhere closer, vertically, than ΔT_min.  Now read the "
-      + "horizontal axis.  Where the curves overlap there is a hot stream "
-      + "above a cold stream that wants heat at every temperature in the "
-      + "overlap, so that enthalpy can be exchanged process to process.  "
-      + "What sticks out cannot be: the cold overhang at the hot end has no "
-      + "process heat above it and must be served by a hot utility; the hot "
-      + "overhang at the cold end has no process sink below it and must go "
-      + "to a cold utility.  Those two overhangs are Q_H,min and Q_C,min.",
+    title: "Temperature-enthalpy diagram",
+    body: "On a diagram of temperature against heat flow rate a stream of constant \\(\\mathrm{CP}\\) is a "
+      + "straight line of slope \\(\\mathrm{d}T/\\mathrm{d}H = 1/\\mathrm{CP}\\), and the length of its "
+      + "projection on the \\(H\\) axis is its duty.  A change of phase at constant temperature is "
+      + "horizontal; the engine draws it as a slice of width latentWidth.  Within a temperature interval "
+      + "in which the set of streams present does not change, several streams of one kind are equivalent "
+      + "to a single stream whose \\(\\mathrm{CP}\\) is their sum.  A composite curve is therefore a "
+      + "polyline with a vertex at every supply or target temperature of its kind.  The engine sorts those "
+      + "temperatures, starts at \\(H = 0\\) at the lowest and adds "
+      + "\\(\\Delta H = \\sum \\mathrm{CP}\\,\\Delta T\\) interval by interval; a stream is counted in an "
+      + "interval when its range contains the interval's midpoint.",
     formula: String.raw`\begin{aligned}
-Q_\mathrm{recovery} &= \text{the horizontal overlap}\\
-Q_\mathrm{H,min} &= \sum \Delta H_\mathrm{cold} - Q_\mathrm{recovery}\\
-Q_\mathrm{C,min} &= \sum \Delta H_\mathrm{hot} - Q_\mathrm{recovery}\\
-\text{hence}\quad Q_\mathrm{H,min} - Q_\mathrm{C,min} &= \sum \Delta H_\mathrm{cold} - \sum \Delta H_\mathrm{hot}
+\text{one stream:}\quad \Delta H &= \mathrm{CP}\,\Delta T\\
+\text{interval } k:\quad \mathrm{CP}_{\mathrm{tot},k} &= \sum_{i\ \text{present in}\ k} \mathrm{CP}_i\\
+H(T_{k+1}) &= H(T_k) + \mathrm{CP}_{\mathrm{tot},k}\,(T_{k+1} - T_k), \qquad H(T_1) = 0
 \end{aligned}`,
     where: [
-      { sym: "Q_\\mathrm{recovery}",
-        means: "The heat exchanged between process streams "
-        + "rather than with utilities — the horizontal overlap of the two "
-        + "composite curves.  Every kilowatt here is a kilowatt you do not "
-        + "buy and do not throw away.", unit: "kW" },
-      { sym: "Q_\\mathrm{H,min}",
-        means: "The minimum hot-utility target: the least "
-        + "external heating this stream population admits at this approach.  "
-        + "It is a target, not the duty of any equipment that exists — the "
-        + "analysis reports it beside the current heating duty for comparison "
-        + "and writes nothing into the flowsheet.", unit: "kW" },
-      { sym: "Q_\\mathrm{C,min}",
-        means: "The minimum cold-utility target: the heat "
-        + "that must leave at the bottom.  Like its hot twin it says what is "
-        + "achievable, never that the network in front of you achieves it.",
-        unit: "kW" },
-      { sym: "\\Delta H_\\mathrm{cold}",
-        means: "The total enthalpy the cold streams need — "
-        + "the full horizontal span of the cold composite.", unit: "kW" },
-      { sym: "\\Delta H_\\mathrm{hot}",
-        means: "The total enthalpy the hot streams have to "
-        + "give up.  Note the identity on the third line: the difference of "
-        + "the two targets is fixed by the streams alone and does not move "
-        + "when you change the approach.  Only their common level does.",
-        unit: "kW" },
+      { sym: "\\Delta H", means: "Heat flow rate exchanged over a temperature change ΔT.", unit: "kW" },
+      { sym: "\\Delta T", means: "Temperature change of the stream, or width of the interval.", unit: "K" },
+      { sym: "k", means: "Index of a temperature interval.", unit: "none" },
+      { sym: "\\mathrm{CP}_{\\mathrm{tot},k}", means: "Sum of the CP of the streams of one kind present in "
+        + "interval k, formed separately for the hot and the cold populations.", unit: "kW/K" },
+      { sym: "T_k, T_{k+1}", means: "The k-th distinct supply or target temperature of the population and "
+        + "the next, in ascending order; T_1 is the lowest.", unit: "K" },
     ],
-    note: "That last line is a first-law identity and has no ΔT_min in it: "
-      + "changing the approach moves both targets by the same amount, never "
-      + "one alone.  Choupo does not slide curves — the engine runs the "
-      + "Linnhoff-Flower problem table, which is the same construction done "
-      + "in arithmetic, and prints its cascade row by row in the run log.",
+    note: "The construction assumes that heat may pass between any hot and any cold stream within an "
+      + "interval: a composite curve carries no information on which streams are matched.",
   },
   {
     n: 4,
-    title: "The pinch, and why ΔT_min is a choice and not a constant",
-    body: "The place where the two curves come closest is the pinch.  It is "
-      + "where the process is nearest to running out of driving force, and "
-      + "it cuts the plant in two: above the pinch the process is a net heat "
-      + "sink, served by hot utility and needing no cooling; below it the "
-      + "process is a net heat source, needing no heating.  Where the pinch "
-      + "sits is not a property of the fluids alone — you fixed it when you "
-      + "picked ΔT_min.  A smaller ΔT_min lets the curves overlap further: "
-      + "more recovery, less utility, a smaller energy bill.  But every "
-      + "exchanger then works on a smaller temperature difference, and area "
-      + "goes as Q/(U·ΔT_lm), so the same duty buys more surface.  ΔT_min is "
-      + "a capital-against-energy trade you make deliberately.",
+    title: "Minimum approach temperature",
+    body: "\\(\\Delta T_\\mathrm{min}\\) is the smallest temperature difference accepted between the hot "
+      + "and the cold composite curves, and therefore between a hot and a cold stream exchanging heat in a "
+      + "network that meets the targets.  It is a design choice, not a property of the fluids.  A smaller "
+      + "value lets the curves overlap further: \\(Q_\\mathrm{rec,max}\\) rises and both utility targets "
+      + "fall by the same amount, until one of them reaches zero.  The exchangers then work on smaller "
+      + "temperature differences, and the area for a given duty grows as "
+      + "\\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\).  The targets are computed on shifted temperatures "
+      + "\\(T^*\\): hot streams are lowered by \\(\\tfrac12\\Delta T_\\mathrm{min}\\) and cold streams "
+      + "raised by the same amount, so that a hot and a cold stream at the same \\(T^*\\) are exactly "
+      + "\\(\\Delta T_\\mathrm{min}\\) apart.",
     formula: String.raw`\begin{aligned}
-\text{shifted scale:}\quad T^* &= T_\mathrm{hot} - \tfrac{1}{2}\Delta T_\mathrm{min} = T_\mathrm{cold} + \tfrac{1}{2}\Delta T_\mathrm{min}\\
-&\text{on that scale the composites touch at the pinch,}\\
-&\text{and the cascade's net heat flow there is exactly } 0\\[4pt]
-\text{exchanger area:}\quad A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
+T^* &= T_\mathrm{hot} - \tfrac{1}{2}\Delta T_\mathrm{min} = T_\mathrm{cold} + \tfrac{1}{2}\Delta T_\mathrm{min}\\[4pt]
+A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
 \end{aligned}`,
     where: [
-      { sym: "T^*", means: "The shifted temperature — hot streams moved down "
-        + "by half the approach, cold streams moved up by half.  On this "
-        + "scale, adjacency in the table already guarantees a real driving "
-        + "force of at least ΔT_min, which is what makes the cascade "
-        + "arithmetic legitimate.", unit: "K" },
-      { sym: "T_\\mathrm{hot}",
-        means: "A temperature read on the hot streams' own "
-        + "(unshifted) scale — what a thermometer in that stream reads.",
+      { sym: "\\Delta T_\\mathrm{min}", means: "Minimum approach between process streams, declared as "
+        + "dTmin in the pinchPass block of system/postDict (10 K when omitted).", unit: "K" },
+      { sym: "T^*", means: "Shifted temperature, the scale of the problem table and of the grand "
+        + "composite curve.", unit: "K" },
+      { sym: "T_\\mathrm{hot}", means: "A temperature on the hot streams' own scale.", unit: "K" },
+      { sym: "T_\\mathrm{cold}", means: "The temperature on the cold streams' scale at the same T*; "
+        + "T_hot − T_cold = ΔT_min.", unit: "K" },
+      { sym: "A", means: "Heat-transfer area of an exchanger.", unit: "m²" },
+      { sym: "Q", means: "Duty of the exchanger, in W when U is in W/(m² K).", unit: "W" },
+      { sym: "U", means: "Overall heat-transfer coefficient.  The pinch pass evaluates none.",
+        unit: "W/(m² K)" },
+      { sym: "\\Delta T_\\mathrm{lm}", means: "Logarithmic-mean temperature difference of the exchanger.",
         unit: "K" },
-      { sym: "T_\\mathrm{cold}",
-        means: "The same interval read on the cold streams' "
-        + "scale.  At the pinch, T_hot − T_cold is exactly ΔT_min: that is "
-        + "what 'the curves come closest here' means in arithmetic.",
-        unit: "K" },
-      { sym: "\\Delta T_\\mathrm{min}",
-        means: "The minimum approach you are willing to "
-        + "accept — the one number you choose in this whole method.  Smaller "
-        + "means less utility and more surface; it is an economic decision, "
-        + "not a thermodynamic one.", unit: "K" },
-      { sym: "A", means: "Exchanger area — the capital side of the approach "
-        + "trade.", unit: "m²" },
-      { sym: "Q", means: "The exchanger's duty.  In this formula it must be "
-        + "in watts to give m² with U in W/(m²·K); the duties elsewhere on "
-        + "the page are printed in kW, so multiply by 1000 first.",
-        unit: "W" },
-      { sym: "U", means: "The overall heat-transfer coefficient.  It appears "
-        + "here only to name the mechanism by which a smaller approach buys "
-        + "surface.  This analysis computes no U, no area and no cost — the "
-        + "area and costing stage of the pinch programme is deliberately not "
-        + "built, so no number on this page carries one.",
-        unit: "W/(m²·K) — nominal; nothing here produces one" },
-      { sym: "\\Delta T_\\mathrm{lm}",
-        means: "The log-mean temperature difference an "
-        + "exchanger actually sees.  Same caveat as U: named, not computed "
-        + "here.", unit: "K" },
     ],
-    note: "Turn the ΔT_min knob and watch both targets move together while "
-      + "the pinch temperature moves with them.  The area side of that trade "
-      + "is not computed anywhere in this tool: Choupo's pinch pass reports "
-      + "energy targets only, so what you are shown is one half of the "
-      + "trade-off, said plainly rather than left to look like a balance "
-      + "somebody struck.  And not every problem has a pinch: a threshold "
-      + "problem has no interior point of closest approach, and lowering ΔT_min "
-      + "can turn a pinched problem into one (when the streams are arranged so "
-      + "that a utility target reaches zero) — but not always: a hot stream "
-      + "400 to 300 K against a cold stream 350 to 450 K, with equal CP, "
-      + "keeps both targets at CP × 50 K down to ΔT_min = 0 and stays pinched.  The "
-      + "engine classifies the problem from the whole cascade, interior zeros "
-      + "included: one interior zero is a pinch, several are several pinches "
-      + "(the problem splits into independent sub-problems), and zeros only "
-      + "at the top or the bottom of the range are a threshold problem with "
-      + "no hot or no cold utility.  Whatever it finds, it publishes the word "
-      + "(summary.csv) and every surface repeats it.  Check the identity on "
-      + "your own numbers: Q_H,min − Q_C,min is the same at every ΔT_min.",
+    note: "The engine applies one value of ΔT_min to every stream; texts also assign an individual "
+      + "contribution to each stream and shift it by that amount.  The dTmin of the pinch pass is the "
+      + "approach between process streams; the utility-allocation report declares its own approach "
+      + "between a duty and a utility, and the two are separate declarations.",
   },
   {
     n: 5,
-    title: "The three rules — which are one rule wearing three faces",
-    body: "This is the part you are examined on.  Do not transfer heat "
-      + "across the pinch.  Do not use hot utility below the pinch.  Do not "
-      + "use cold utility above the pinch.  They cost the same thing for the "
-      + "same reason.  Move Q across the pinch, from the region above to the "
-      + "region below: the region above has lost Q that it needed, so the "
-      + "hot utility must replace it, and the region below has gained Q it "
-      + "did not need, so the cold utility must reject it.  Both utility "
-      + "duties rise above their targets by Q — the targets themselves do "
-      + "not move — so a cross-pinch transfer of Q is paid for twice, and that "
-      + "is the sentence worth remembering.  A heater below the pinch is "
-      + "that same transfer with a utility standing in for the process "
-      + "stream: heat is added where there is already a surplus, so it "
-      + "leaves through the cold utility.  A cooler above the pinch is the "
-      + "mirror image: heat is removed where there was a deficit, so the hot "
-      + "utility makes it up.  One rule, three faces.",
+    title: "Total annual cost and the choice of the approach",
+    body: "The targets are thermodynamic: the least utility the streams admit at the declared approach.  "
+      + "The approach of least total cost is the one at which the annual cost of utilities, which falls "
+      + "as \\(\\Delta T_\\mathrm{min}\\) falls, and the annualised cost of exchanger area, which rises, "
+      + "have the smallest sum.  Evaluating it requires an overall coefficient for every match (or film "
+      + "coefficients per stream), a cost law of an exchanger against its area, the price of each utility "
+      + "with the hours of operation per year, and the interest rate and plant life that annualise the "
+      + "capital.  The engine's pinch pass reports the energy targets only: area targets, the number of "
+      + "units and the cost against \\(\\Delta T_\\mathrm{min}\\) are outside it, so this chapter gives "
+      + "the energy term of the relation and states the capital term without evaluating it.  Evaluating "
+      + "the sum at several approaches and reading the lowest is the "
+      + "supertargeting step this tool has not built.",
     formula: String.raw`\begin{aligned}
-&\text{cross-pinch transfer of } Q:\\
-&\qquad Q_H = Q_\mathrm{H,min} + Q \qquad Q_C = Q_\mathrm{C,min} + Q\\[4pt]
-&Q_H - Q_\mathrm{H,min} \;=\; Q_C - Q_\mathrm{C,min}\\
-&\qquad = \text{cross-pinch transfer} + \text{heating below} + \text{cooling above}
+C_\mathrm{annual}(\Delta T_\mathrm{min}) &= c_H\,Q_\mathrm{H,min} + c_C\,Q_\mathrm{C,min} + f_A \sum_k C_A(A_k)\\[4pt]
+A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
 \end{aligned}`,
     where: [
-      { sym: "Q_H", means: "The hot-utility duty the network in front of you "
-        + "actually uses — as opposed to Q_H,min, which is what it could use. "
-        + " The gap between them is the whole point of the exercise.",
-        unit: "kW" },
-      { sym: "Q_C", means: "The cold-utility duty actually used.  Note that "
-        + "cross-pinch transfer raises both by the same amount: heat sent "
-        + "across the pinch has to be replaced above it and removed below.",
-        unit: "kW" },
+      { sym: "C_\\mathrm{annual}", means: "Total annual cost of utilities and annualised exchanger "
+        + "capital, as a function of the approach.", unit: "currency/year" },
+      { sym: "Q_\\mathrm{H,min}, Q_\\mathrm{C,min}", means: "The two utility targets at the approach "
+        + "considered (section Minimum utility targets).", unit: "kW" },
+      { sym: "c_H", means: "Price of hot utility per unit of duty and year (steam, fired heat).",
+        unit: "currency/(kW year)" },
+      { sym: "c_C", means: "Price of cold utility per unit of duty and year (cooling water, "
+        + "refrigeration).", unit: "currency/(kW year)" },
+      { sym: "f_A", means: "Annualisation factor of capital, from the interest rate and the plant life.",
+        unit: "1/year" },
+      { sym: "C_A", means: "Installed cost of one exchanger as a function of its area, commonly "
+        + "a + b·A^c.", unit: "currency" },
+      { sym: "k", means: "Index of an exchanger of the network; the sum runs over all of them, so the "
+        + "number of units enters with the area.", unit: "none" },
+      { sym: "A_k", means: "Heat-transfer area of exchanger k.", unit: "m²" },
+      { sym: "Q_k", means: "Duty of exchanger k, in W when U_k is in W/(m² K).", unit: "W" },
+      { sym: "U_k", means: "Overall heat-transfer coefficient of exchanger k.", unit: "W/(m² K)" },
+      { sym: "\\Delta T_{\\mathrm{lm},k}", means: "Logarithmic-mean temperature difference of exchanger k; "
+        + "it falls with ΔT_min.", unit: "K" },
     ],
-    note: "The engine names the last two terms in its own KPIs — "
-      + "violation_heat_below_pinch_kW and violation_cool_above_pinch_kW — "
-      + "measured against the network the case actually declares, and its "
-      + "stated hypothesis is that they account, together with any "
-      + "cross-pinch transfer, for exactly the current-minus-target excess.  "
-      + "It reports those violations by name and by unit.  It does not "
-      + "rewire the flowsheet: the network is yours.",
+  },
+  {
+    n: 6,
+    title: "Problem table and heat cascade",
+    body: "The problem table of Linnhoff and Flower obtains the targets without a drawing.  (1) Every "
+      + "supply and target temperature is shifted to \\(T^*\\).  (2) The distinct shifted temperatures, in "
+      + "descending order, bound the temperature intervals.  (3) In interval \\(k\\) the net heat flow is "
+      + "\\(\\Delta H_k = (\\sum \\mathrm{CP}_\\mathrm{hot} - \\sum \\mathrm{CP}_\\mathrm{cold})\\,"
+      + "(T^*_k - T^*_{k+1})\\), a surplus when positive; a stream is counted in an interval when its "
+      + "shifted range contains the interval's midpoint.  (4) The surpluses are cascaded downwards from "
+      + "zero heat entering at the top: \\(R_k = \\sum_{j \\le k} \\Delta H_j\\).  A negative \\(R_k\\) "
+      + "would be heat flowing from a lower to a higher temperature.  (5) The least heat that makes every "
+      + "flow non-negative is fed in at the top: \\(Q_\\mathrm{H,min} = -\\min(0, \\min_k R_k)\\); the "
+      + "corrected cascade is \\(R'_k = R_k + Q_\\mathrm{H,min}\\), and the heat leaving the last interval "
+      + "is \\(Q_\\mathrm{C,min}\\).",
+    formula: String.raw`\begin{aligned}
+\Delta H_k &= \Bigl(\sum \mathrm{CP}_\mathrm{hot} - \sum \mathrm{CP}_\mathrm{cold}\Bigr)_k\,\bigl(T^*_k - T^*_{k+1}\bigr)\\
+R_k &= \sum_{j \le k} \Delta H_j\\
+Q_\mathrm{H,min} &= -\min\bigl(0,\ \min_k R_k\bigr)\\
+R'_k &= R_k + Q_\mathrm{H,min} \ \ge 0, \qquad Q_\mathrm{C,min} = R'_N
+\end{aligned}`,
+    where: [
+      { sym: "T^*_k, T^*_{k+1}", means: "The k-th interval boundary on the shifted scale and the next, in "
+        + "descending order; interval k lies between them.", unit: "K" },
+      { sym: "\\mathrm{CP}_\\mathrm{hot}, \\mathrm{CP}_\\mathrm{cold}", means: "Heat-capacity flow "
+        + "rate of a hot and of a cold stream; the sums run over the streams present in the interval.",
+        unit: "kW/K" },
+      { sym: "\\Delta H_k, \\Delta H_j", means: "Net heat flow rate of interval k (or j): positive for "
+        + "a surplus of heat, negative for a deficit.", unit: "kW" },
+      { sym: "R_k", means: "Heat flow leaving interval k downwards when no utility is supplied (the "
+        + "column cascade of the table).", unit: "kW" },
+      { sym: "R'_k", means: "The same flow with Q_H,min supplied at the top (the column corrected); "
+        + "never negative.", unit: "kW" },
+      { sym: "N", means: "Number of intervals.", unit: "none" },
+      { sym: "Q_\\mathrm{H,min}", means: "Minimum hot-utility target.", unit: "kW" },
+      { sym: "Q_\\mathrm{C,min}", means: "Minimum cold-utility target.", unit: "kW" },
+    ],
+    note: "Sign convention: the engine tabulates the surplus (hot minus cold) as positive.  Texts that "
+      + "tabulate the deficit (cold minus hot) carry the opposite sign in the ΔH column and subtract "
+      + "along the cascade; the targets are the same.  The engine prints the table row by row in the run "
+      + "log and writes it to reports/pinch/problemTable.csv, which the page reads without recomputing.",
+  },
+  {
+    n: 7,
+    title: "Minimum utility targets",
+    body: "\\(Q_\\mathrm{H,min}\\) is the least external heating and \\(Q_\\mathrm{C,min}\\) the least "
+      + "external cooling that the stream population admits at the declared \\(\\Delta T_\\mathrm{min}\\); "
+      + "\\(Q_\\mathrm{rec,max}\\) is the corresponding heat exchanged between process streams.  The "
+      + "three are linked by the enthalpy balances of the two populations, and the difference of the two "
+      + "targets is fixed by the streams alone: it does not contain \\(\\Delta T_\\mathrm{min}\\), so a "
+      + "change of approach moves both targets by the same amount.  A target states what is achievable; "
+      + "it is not the duty of any existing equipment.  The engine reports beside the targets the "
+      + "utility duties of the flowsheet as it stands: the sum of the heating duties and the sum of the "
+      + "cooling duties of the extracted segments that are served by utility (the sides of a two-stream "
+      + "exchanger are in neither sum).",
+    formula: String.raw`\begin{aligned}
+Q_\mathrm{rec,max} &= \sum \Delta H_\mathrm{hot} - Q_\mathrm{C,min} = \sum \Delta H_\mathrm{cold} - Q_\mathrm{H,min}\\
+Q_\mathrm{H,min} - Q_\mathrm{C,min} &= \sum \Delta H_\mathrm{cold} - \sum \Delta H_\mathrm{hot}
+\end{aligned}`,
+    where: [
+      { sym: "\\sum \\Delta H_\\mathrm{hot}", means: "Total duty of the hot streams, the span of the hot "
+        + "composite curve (KPI Q_hot_total_kW).", unit: "kW" },
+      { sym: "\\sum \\Delta H_\\mathrm{cold}", means: "Total duty of the cold streams, the span of the "
+        + "cold composite curve (KPI Q_cold_total_kW).", unit: "kW" },
+      { sym: "Q_\\mathrm{rec,max}", means: "Maximum heat recovery between process streams (KPI "
+        + "Q_recovery_max_kW).", unit: "kW" },
+      { sym: "Q_\\mathrm{H,min}", means: "Minimum hot-utility target (KPI Q_H_min_kW).", unit: "kW" },
+      { sym: "Q_\\mathrm{C,min}", means: "Minimum cold-utility target (KPI Q_C_min_kW).", unit: "kW" },
+    ],
+    note: "The second line is a first-law identity.  When boundary heat duties were left out of the "
+      + "population the page says so above the chapter, and the targets are those of the extracted "
+      + "segments, not of the plant.",
+  },
+  {
+    n: 8,
+    title: "The pinch",
+    body: "The pinch is a temperature at which the corrected cascade is zero: no heat passes it, and the "
+      + "composite curves are \\(\\Delta T_\\mathrm{min}\\) apart there.  It divides the process in two "
+      + "regions in separate enthalpy balance.  Above the pinch the process is a net heat sink: it takes "
+      + "\\(Q_\\mathrm{H,min}\\) and rejects nothing.  Below the pinch it is a net heat source: it rejects "
+      + "\\(Q_\\mathrm{C,min}\\) and takes nothing.  The engine classifies the problem from the whole "
+      + "corrected cascade.  A boundary counts as a zero when "
+      + "\\(|R'_k| \\le 10^{-9} \\sum_j |\\Delta H_j| + 10^{-6}\\,\\mathrm{W}\\).  One zero at an interior "
+      + "boundary is a pinch; several interior zeros are several pinches, and the problem separates into "
+      + "independent sub-problems; zeros only at the top or the bottom of the range are a threshold "
+      + "problem, which requires no hot utility (zero at the top), no cold utility (zero at the bottom) or "
+      + "neither, and has no interior pinch.",
+    formula: String.raw`\begin{aligned}
+R'(T^*_\mathrm{pinch}) &= 0\\
+T_\mathrm{pinch,hot} &= T^*_\mathrm{pinch} + \tfrac12 \Delta T_\mathrm{min}, \qquad
+T_\mathrm{pinch,cold} = T^*_\mathrm{pinch} - \tfrac12 \Delta T_\mathrm{min}
+\end{aligned}`,
+    where: [
+      { sym: "T^*_\\mathrm{pinch}", means: "Pinch temperature on the shifted scale (KPI T_pinch_K); with "
+        + "several pinches, the hottest.", unit: "K" },
+      { sym: "T_\\mathrm{pinch,hot}", means: "Temperature of the hot streams at the pinch (KPI "
+        + "T_pinch_hot_K).", unit: "K" },
+      { sym: "T_\\mathrm{pinch,cold}", means: "Temperature of the cold streams at the pinch (KPI "
+        + "T_pinch_cold_K).", unit: "K" },
+      { sym: "R'", means: "Corrected cascade (section Problem table and heat cascade).", unit: "kW" },
+    ],
+    note: "A textbook reads the pinch at the minimum of the uncorrected cascade.  The engine searches "
+      + "every interior boundary for a zero, so that a second pinch is found and a zero at an end of the "
+      + "range is not reported as a pinch.  The class is published as a word in reports/pinch/summary.csv "
+      + "(interiorPinch, severalPinches, thresholdNoHotUtility, thresholdNoColdUtility, "
+      + "thresholdNoUtility) and as the KPIs n_pinches, problem_class and pinch_exists.  In a threshold "
+      + "problem the KPI T_pinch_K holds an end of the range, and the diagnostics that follow are "
+      + "measured from that end.  Lowering ΔT_min turns a pinched problem into a threshold problem when a "
+      + "target reaches zero, which the stream data may or may not allow.",
+  },
+  {
+    n: 9,
+    title: "The three pinch rules",
+    body: "A network uses exactly the target utilities only if (1) no heat is transferred across the "
+      + "pinch, (2) no hot utility is used below the pinch and (3) no cold utility is used above the "
+      + "pinch.  The three statements are one enthalpy balance.  Heat \\(Q\\) passed from the region above "
+      + "the pinch to the region below is taken from a region in deficit and delivered to a region in "
+      + "surplus: the hot utility must replace it above and the cold utility must remove it below.  A "
+      + "heater below the pinch adds heat where there is a surplus, and the cold utility rejects it; a "
+      + "cooler above the pinch removes heat where there is a deficit, and the hot utility replaces it.  "
+      + "In each case both utility duties exceed their targets by the same amount; the targets "
+      + "themselves do not move.",
+    formula: String.raw`\begin{aligned}
+Q_H - Q_\mathrm{H,min} \;=\; Q_C - Q_\mathrm{C,min}
+\;=\; Q_\mathrm{cross} + Q_\mathrm{heat,below} + Q_\mathrm{cool,above}
+\end{aligned}`,
+    where: [
+      { sym: "Q_H", means: "Hot-utility duty the network uses.", unit: "kW" },
+      { sym: "Q_C", means: "Cold-utility duty the network uses.", unit: "kW" },
+      { sym: "Q_\\mathrm{cross}", means: "Heat transferred by process exchangers from above the pinch to "
+        + "below it.", unit: "kW" },
+      { sym: "Q_\\mathrm{heat,below}", means: "Hot-utility duty delivered to cold streams below the "
+        + "pinch (KPI violation_heat_below_pinch_kW).", unit: "kW" },
+      { sym: "Q_\\mathrm{cool,above}", means: "Cold-utility duty taken from hot streams above the pinch "
+        + "(KPI violation_cool_above_pinch_kW).", unit: "kW" },
+    ],
+    note: "The engine evaluates the last two terms on the flowsheet as declared: each segment served by "
+      + "utility is clipped at the pinch temperature of its kind, the part of a cooled segment above the "
+      + "pinch is counted as cooling above and the part of a heated segment below it as heating below, "
+      + "unit by unit.  The sides of a two-stream exchanger are not examined.  Without an interior pinch the same two "
+      + "numbers are reported as excess utility of a threshold problem.  The pass reports; it does not "
+      + "rewire the flowsheet.",
+  },
+  {
+    n: 10,
+    title: "Feasible matches and the CP rule",
+    body: "After the targets, the engine assesses every pair of one hot and one cold segment in each "
+      + "region, the segments clipped at the pinch.  The largest duty a pair can exchange in "
+      + "counter-current flow at the declared approach is bounded by the duty of each stream in the region "
+      + "and by the approach at the exchanger ends.  For a match at the pinch, where both streams end at "
+      + "their pinch temperature, the temperature difference must not fall below "
+      + "\\(\\Delta T_\\mathrm{min}\\) away from the pinch, which requires "
+      + "\\(\\mathrm{CP}_\\mathrm{hot} \\le \\mathrm{CP}_\\mathrm{cold}\\) above the pinch and "
+      + "\\(\\mathrm{CP}_\\mathrm{hot} \\ge \\mathrm{CP}_\\mathrm{cold}\\) below it.  The rule binds only "
+      + "at the pinch: a pair that violates it is still admissible away from the pinch, and the engine "
+      + "lists it with that restriction.",
+    formula: String.raw`\begin{aligned}
+Q_\mathrm{max} &= \max\Bigl(0,\ \min\bigl(Q_\mathrm{hot},\ Q_\mathrm{cold},\ \min(\mathrm{CP}_\mathrm{hot}, \mathrm{CP}_\mathrm{cold})\,(T_\mathrm{hot,hi} - T_\mathrm{cold,lo} - \Delta T_\mathrm{min})\bigr)\Bigr)\\[4pt]
+\text{at the pinch:}\quad & \mathrm{CP}_\mathrm{hot} \le \mathrm{CP}_\mathrm{cold}\ \text{(above)},
+\qquad \mathrm{CP}_\mathrm{hot} \ge \mathrm{CP}_\mathrm{cold}\ \text{(below)}
+\end{aligned}`,
+    where: [
+      { sym: "Q_\\mathrm{max}", means: "Largest duty of the pair taken alone (column "
+        + "maximumCandidateDuty_kW).  The column is not additive: a stream serves its duty once.",
+        unit: "kW" },
+      { sym: "Q_\\mathrm{hot}", means: "Duty of the hot segment within the region.", unit: "kW" },
+      { sym: "Q_\\mathrm{cold}", means: "Duty of the cold segment within the region.", unit: "kW" },
+      { sym: "T_\\mathrm{hot,hi}", means: "Upper temperature of the hot segment in the region.",
+        unit: "K" },
+      { sym: "T_\\mathrm{cold,lo}", means: "Lower temperature of the cold segment in the region.",
+        unit: "K" },
+    ],
+    note: "The table (reports/pinch/candidateMatches.csv; view Candidates of the figure) is exhaustive "
+      + "per region and unranked: a feasible row is a thermodynamically admissible candidate.  With "
+      + "several pinches the region labels and the CP rule refer to the hottest pinch, and the engine "
+      + "recomputes the targets after each match made in full; a match that raises them is listed with "
+      + "the rise (targetPenalty_kW).  This is the analysis part of the pinch design method of Linnhoff "
+      + "and Hindmarsh; the synthesis of a network is left to the designer.",
+  },
+  {
+    n: 11,
+    title: "Grand composite curve and the placement of utilities",
+    body: "The grand composite curve is the corrected cascade \\(R'\\) against the shifted temperature "
+      + "\\(T^*\\).  Its value at the top of the range is \\(Q_\\mathrm{H,min}\\), its value at the bottom "
+      + "is \\(Q_\\mathrm{C,min}\\), and it touches \\(R' = 0\\) at a pinch.  Where the curve moves away "
+      + "from the axis as \\(T^*\\) falls, the interval has a surplus; where it moves towards the axis, a "
+      + "deficit.  A pocket, in which the curve folds back on itself, is a surplus at a higher "
+      + "temperature that covers a deficit at a lower one within the process, and requires no utility.  "
+      + "The curve is used to place utilities at several levels.  Replacing part of the hottest utility "
+      + "by a hot utility at shifted level \\(T^*_u\\) above the pinch keeps the cascade non-negative "
+      + "only while its load does not exceed the smallest value of \\(R'\\) at or above that level; the "
+      + "mirror statement holds for a cold utility below the pinch.",
+    formula: String.raw`\begin{aligned}
+\text{hot utility at } T^*_u > T^*_\mathrm{pinch}:\quad & q_u \le \min_{T^* \ge T^*_u} R'(T^*)\\
+\text{cold utility at } T^*_u < T^*_\mathrm{pinch}:\quad & q_u \le \min_{T^* \le T^*_u} R'(T^*)
+\end{aligned}`,
+    where: [
+      { sym: "R'(T^*)", means: "Corrected cascade at shifted temperature T*: the abscissa of the grand "
+        + "composite curve.", unit: "kW" },
+      { sym: "T^*_u", means: "Level of the utility on the shifted scale: its temperature lowered (hot "
+        + "utility) or raised (cold utility) by half the approach.", unit: "K" },
+      { sym: "q_u", means: "Load placed on the utility at level T*_u; the remainder of the target stays "
+        + "with the utility at the extreme level.", unit: "kW" },
+    ],
+    note: "The engine publishes the curve as the corrected column of the problem table; the page draws "
+      + "it and shades the pockets, which are geometry computed by the page (gui/src/case/gccPockets.ts) "
+      + "on the engine's points.  The placement bounds above are the textbook relation, obtained from "
+      + "the condition R' ≥ 0; the pinch pass evaluates no utility level.  The separate "
+      + "utility-allocation report assigns a catalogue service to each duty of the flowsheet as it "
+      + "stands, with an approach of its own.",
   },
 ];
 
 export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "targets-not-a-network",
-    title: "A target says what is achievable, never that anything achieves it.",
+    title: "Energy targets",
     body: "Q_H,min and Q_C,min are the least utility this stream population "
-      + "admits at this ΔT_min. They are not a claim that the flowsheet in "
-      + "front of you reaches them, and reaching them is a separate design "
-      + "problem with a cost of its own — typically more exchangers and more "
+      + "admits at this ΔT_min. They are not a claim that the flowsheet "
+      + "analysed reaches them, and reaching them is a separate design "
+      + "problem with a cost of its own, typically more exchangers and more "
       + "surface than a network that settles for less. Choupo's pinch pass "
       + "analyses: it writes no match into the flowsheet, moves no stream "
-      + "and changes no topology. The network stays the author's.",
+      + "and changes no topology.",
   },
   {
     id: "no-ranking",
-    title: "The candidate table is exhaustive and unranked.",
+    title: "Unranked candidate table",
     body: "Every hot × cold pair in each region is listed with the duty the "
       + "physics admits at this ΔT_min and the bound that limits it. A "
       + "feasible row is a thermodynamically admissible candidate and "
-      + "nothing more -- unless making it in full would raise the utility "
+      + "nothing more, unless making it in full would raise the utility "
       + "targets (it crosses a second pinch, or uses up a stream's pinch "
-      + "end): then the row says so and gives the rise in kW; no row is ranked, preferred or recommended, because "
+      + "end): then the row says so and gives the rise in kW. No row is ranked, preferred or recommended, because "
       + "which match to build turns on layout, controllability, safety and "
       + "cost that none of this reads. A pinch match whose CP rule the "
       + "engine marks violated keeps its away-from-pinch duty and is "
-      + "listed — never quietly dropped.",
+      + "listed.",
   },
   {
     id: "constant-cp",
-    title: "One straight segment per duty-carrying unit.",
+    title: "Linear segment per duty-carrying unit",
     body: "The pass takes CP = |Q| / |T_out − T_in| for each unit and holds "
       + "it constant across that segment, so a strongly temperature-"
-      + "dependent cp is linearised over the unit; split the unit in the "
-      + "flowsheet to refine it. A phase change (|ΔT| below the pass's "
+      + "dependent cp is linearised over the unit; splitting the unit in the "
+      + "flowsheet refines it. A phase change (|ΔT| below the pass's "
       + "latentWidth, 1 K by default, with Q ≠ 0) enters as a "
-      + "near-isothermal slice of that width at the unit's temperature — the "
+      + "near-isothermal slice of that width at the unit's temperature, the "
       + "standard composite-curve treatment of latent duty, and a visible "
-      + "approximation on the curve. The 1 K width is itself an assumption "
-      + "you declare (latentWidth in the postDict): it moves the boundaries "
+      + "approximation on the curve. The width is a declared assumption "
+      + "(latentWidth in the postDict): it moves the boundaries "
       + "of the problem table, and the pass runs no sensitivity on it, so a "
-      + "target that sits on a latent slice is worth re-running at another "
+      + "target that sits on a latent slice is to be re-run at another "
       + "width.",
   },
   {
     id: "stream-population",
-    title: "The streams are read off the units, not declared.",
+    title: "Stream population read from the units",
     body: "The population is each unit's generic Q KPI paired with its first "
-      + "non-utility inlet/outlet stream — which only heaters, coolers, "
+      + "non-utility inlet/outlet stream, which only heaters, coolers, "
       + "phase changers, flash drums and two-stream exchangers publish. Every "
       + "other heat duty is not in it: a column's reboiler and condenser, a "
       + "reactor's duty, a crystalliser's cooling. The pass lists each duty "
       + "it leaves out, with its kW, beside the targets (and in "
       + "reports/pinch/population.csv), and says that the targets are then "
-      + "those of the extracted segments, not of the plant — in this "
-      + "implementation, separating a column's two duties or placing a "
-      + "reactor's heat at a temperature is a modelling choice nobody has "
-      + "made yet, so they are named rather than guessed. A two-stream "
+      + "those of the extracted segments, not of the plant. Separating a "
+      + "column's two duties or placing a reactor's heat at a temperature is "
+      + "a modelling choice the pass leaves open, so those duties are named "
+      + "rather than guessed. A two-stream "
       + "exchanger is heat already recovered: it enters as both of its "
       + "sides, and its duty is counted in neither current-utility total, so "
-      + "it can never be offered back as a further saving.",
+      + "it is never offered back as a further saving.",
   },
   {
     id: "no-area-or-cost",
-    title: "No area target, no exchanger count, no capital cost.",
-    body: "The capital half of the ΔT_min trade is described on this page "
+    title: "Area, exchanger count and capital cost",
+    body: "The capital term of the ΔT_min trade-off is stated in this chapter "
       + "and computed nowhere in it: vertical-area targeting, the "
       + "minimum-units count and a cost target are a later phase of the "
-      + "pinch programme that has not been authorised or built. So the tool "
-      + "can tell you that a smaller ΔT_min buys energy and costs surface; "
-      + "it cannot tell you where the two meet, and no number here should be "
-      + "read as though it had.",
+      + "pinch programme that has not been authorised or built. The chapter "
+      + "therefore shows that a smaller ΔT_min lowers the utility targets; "
+      + "where the energy saving meets the cost of surface is outside it, "
+      + "and no number here is such a balance.",
   },
   {
     id: "utility-levels",
-    title: "Two totals, not a choice of utilities.",
+    title: "Utility levels",
     body: "Q_H,min and Q_C,min are total duties at the two extremes. Which "
-      + "services supply them — a lower-pressure steam placed against the "
-      + "grand composite, cooling water before a refrigerant — is a further "
+      + "services supply them (a lower-pressure steam placed against the "
+      + "grand composite, cooling water before a refrigerant) is a further "
       + "targeting step this pass does not take. The separate "
       + "utility-allocation report picks a catalogue service per duty under "
       + "an approach of its own; that is a different question with its own "
@@ -392,130 +592,11 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
 ];
 
-/*---------------------------------------------------------------------------*\
-  EXPERIMENT (DEV.md 4c C305): the page asks for a PREDICTION before each run
-  and then puts the engine's number beside the student's guess.  The prompts
-  are data for the same reason the steps are; the comparison is drawn by the
-  tool and is never a grade -- a guess and a result side by side, and the
-  reader judges.
-\*---------------------------------------------------------------------------*/
-
-export interface PinchPrediction {
-  id: "dTmin" | "noPinch" | "network";
-  title: string;
-  prompt: string;
-  /** What the page then does with the engine, said before it does it. */
-  check: string;
-  /** Set on the one prompt the tool cannot run for the student. */
-  designExercise?: boolean;
-}
-
-export const PINCH_PREDICTIONS: readonly PinchPrediction[] = [
-  {
-    id: "dTmin",
-    title: "Prediction 1 · Halve the approach",
-    prompt: "Reduce ΔT_min from 20 K to 10 K on the witness streams.  Will "
-      + "Q_H,min rise, fall or stay the same?  By about how many kW?  Write "
-      + "your guess before you press the button.",
-    check: "The engine is run twice on the streams as they are set now, once "
-      + "at 20 K and once at 10 K, and both targets are printed beside your "
-      + "guess.  Look at Q_C,min as well: step 3 says what it must do.",
-  },
-  {
-    id: "noPinch",
-    title: "Prediction 2 · Make the pinch disappear",
-    prompt: "Change one supply temperature (the knobs above) until the engine "
-      + "reports no interior pinch.  Before you turn the knob, write which "
-      + "stream you will move, in which direction, and why physically the "
-      + "point of closest approach should then leave the interior of the "
-      + "range.",
-    check: "The engine's classification of the problem at your knob values "
-      + "is printed beside your explanation as soon as it answers.  A "
-      + "threshold problem has a zero only at an end of the cascade: one of "
-      + "the two utilities is then not needed at all.",
-  },
-  {
-    id: "network",
-    title: "Design exercise · A network that approaches the targets",
-    prompt: "On paper, design a heat-exchanger network for the four witness "
-      + "streams whose hot utility comes as close to Q_H,min as you can.  "
-      + "The candidate table (view: Candidates) lists every admissible pair "
-      + "and the duty that pair alone allows.  When you have it, type the "
-      + "hot and cold utility your network uses.",
-    check: "This tool does not build networks.  It prints the engine's two "
-      + "targets beside your two numbers and checks one thing any network "
-      + "must satisfy, whatever its matches: the first law, "
-      + "Q_H − Q_C = Q_H,min − Q_C,min.  Whether your network respects "
-      + "ΔT_min in every exchanger is for you to check.",
-    designExercise: true,
-  },
-];
-
-/** IS IT ECONOMIC?  The capital half of step 4's trade, said as a question
- *  the student has to answer, because the engine does not answer it: the
- *  pinch pass reports energy targets only, and area targeting, the
- *  units count and a cost target (supertargeting) are not built. */
-export const PINCH_ECONOMIC_STEP: LessonStep = {
-  n: 6,
-  title: "Is it economic?",
-  body: "The targets are thermodynamic: the least utility the streams admit "
-    + "at the approach you chose.  They are not the cheapest plant.  A "
-    + "smaller ΔT_min lowers the energy bill and raises the exchanger area, "
-    + "because every exchanger then works on a smaller driving force, and "
-    + "the ΔT_min of least total cost sits where the falling energy cost "
-    + "and the rising capital cost add up to the smallest sum.  Choupo does "
-    + "not compute that point: its pinch pass prices no area, so this page "
-    + "shows the energy half of the trade and says so.  Before you open the "
-    + "list below, write down which data you would need to find it.",
-  formula: String.raw`\begin{aligned}
-\text{annual cost}(\Delta T_\mathrm{min}) &= c_H\,Q_\mathrm{H,min} + c_C\,Q_\mathrm{C,min} + f_A \sum_k C_A(A_k)\\[4pt]
-A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
-\end{aligned}`,
-  where: [
-    { sym: "c_H", means: "The price of hot utility per unit of duty and "
-      + "year — steam, fired heat.  Choupo's pinch pass reads none.",
-      unit: "currency per kW and year" },
-    { sym: "c_C", means: "The price of cold utility, the same way — cooling "
-      + "water, refrigeration.", unit: "currency per kW and year" },
-    { sym: "f_A", means: "The annualisation factor that turns a capital "
-      + "cost into a cost per year (interest rate and plant life).",
-      unit: "1/year" },
-    { sym: "C_A", means: "The installed cost of one exchanger as a function "
-      + "of its area, typically a + b·A^c from a costing correlation.",
-      unit: "currency" },
-    { sym: "k", means: "The index of one exchanger of the network: the sum "
-      + "runs over every unit, so the number of units matters as much as "
-      + "the area.", unit: "none" },
-    { sym: "A_k", means: "The heat-transfer area of exchanger k.",
-      unit: "m²" },
-    { sym: "Q_k", means: "The duty of exchanger k, in watts when U_k is in "
-      + "W/(m²·K).", unit: "W" },
-    { sym: "U_k", means: "The overall heat-transfer coefficient of exchanger "
-      + "k, from the two film coefficients and any fouling.",
-      unit: "W/(m²·K)" },
-    { sym: "\\Delta T_{\\mathrm{lm},k}", means: "The log-mean temperature "
-      + "difference of exchanger k.  It shrinks as ΔT_min shrinks, which is "
-      + "how a smaller approach buys area.", unit: "K" },
-  ],
-  note: "What you would need, at least: a U for every match (or film "
-    + "coefficients per stream), a cost law for an exchanger against its "
-    + "area (cost per m² or a + b·A^c), the price of each utility and the "
-    + "hours the plant runs a year, and the interest rate and life that "
-    + "annualise the capital.  With them, the total annual cost can be "
-    + "evaluated at several ΔT_min values and the lowest one read off — the "
-    + "supertargeting step this tool has not built.",
-};
-
-/** The Experiment moment's steps as a LIST, the shape every lesson module
- *  exports: tests/lessonTex.test.ts finds steps by that shape and parses
- *  every formula and glossed symbol in them. */
-export const PINCH_EXPERIMENT_STEPS: readonly LessonStep[] = [PINCH_ECONOMIC_STEP];
-
-/** Four questions that close the lesson (DEV.md 4c C158). */
+/** The problems that close the chapter (ids kept from the page's earlier quiz). */
 export const PINCH_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "cp", steps: [1],
-    q: "What does CP mean for a stream in pinch analysis?",
+    id: "cp", steps: [2],
+    q: "What is the quantity CP of a stream in pinch analysis?",
     options: [
       "The specific heat capacity of the stream, in kJ/(kg K)",
       "The heat-capacity flow rate, mass flow times cp (power per kelvin), so a constant-CP stream is a straight line of slope 1/CP",
@@ -523,42 +604,42 @@ export const PINCH_QUIZ: readonly QuizQuestion[] = [
       "The pressure drop of the stream across the exchanger",
     ],
     correct: 1,
-    feedback: "CP is a heat-capacity flow, not a heat capacity, and confusing the two is the commonest error in the method.  On a temperature against heat-flow diagram a constant-CP stream is a line of slope 1/CP (step 1).",
+    feedback: "CP is a heat-capacity flow rate in kW/K, not a specific heat capacity.  On a diagram of temperature against heat flow rate a constant-CP stream is a line of slope 1/CP.",
   },
   {
-    id: "overhangs", steps: [3],
-    q: "After sliding the cold composite until the curves are nowhere closer than the minimum approach, what do the two overhangs represent?",
+    id: "overhangs", steps: [1],
+    q: "With the cold composite curve displaced so that the curves are nowhere closer than the minimum approach, what are the two parts of the curves that do not overlap?",
     options: [
       "Heat that must be lost to the environment in both cases",
       "The streams whose heat finds no partner stream to exchange with",
-      "The cold overhang at the hot end needs hot utility, and the hot overhang at the cold end needs cold utility",
+      "The part of the cold curve beyond the hot end is the minimum hot utility; the part of the hot curve before the cold start is the minimum cold utility",
       "The area still to be installed above and below the pinch",
     ],
     correct: 2,
-    feedback: "The overlap is heat recovered process to process.  What sticks out finds no process partner at that temperature, so the overhangs are the minimum hot and cold utility targets (step 3).",
+    feedback: "The overlap is heat recovered between process streams.  Outside it there is no process partner at a suitable temperature, so the two parts are the minimum hot-utility and cold-utility targets.",
   },
   {
     id: "dtmin", steps: [4],
     q: "Is the minimum approach temperature a property of the fluids?",
     options: [
-      "No: it is a choice, trading a smaller utility bill against more exchanger area",
+      "No: it is a design choice, trading a smaller utility duty against more exchanger area",
       "Yes: it follows from the heat capacities of the streams",
       "Yes: it is fixed by the pinch",
       "No: it is a thermodynamic constant, the same for every process",
     ],
     correct: 0,
-    feedback: "The pinch sits where it does because you picked the minimum approach.  A smaller value lets the curves overlap further, with less utility and more surface, since area goes as Q/(U dT_lm): an economic decision, not a thermodynamic one (step 4).",
+    feedback: "The pinch lies where it does because of the approach declared.  A smaller value lets the curves overlap further, with less utility and more surface, since area goes as Q/(U ΔT_lm): an economic decision, not a thermodynamic one.",
   },
   {
-    id: "cross-pinch", steps: [5],
+    id: "cross-pinch", steps: [9],
     q: "A network transfers a duty Q across the pinch.  What is the consequence?",
     options: [
       "Only the hot utility rises, by Q",
       "The utility targets themselves move up by Q",
       "Nothing, as long as every match respects the minimum approach",
-      "Both the hot and the cold utility duties rise above their targets by Q, so it is paid for twice",
+      "Both the hot and the cold utility duties exceed their targets by Q",
     ],
     correct: 3,
-    feedback: "The region above the pinch loses heat it needed and the hot utility replaces it; the region below gains heat it did not need and the cold utility rejects it.  The targets do not move, but the duties actually used both rise by Q (step 5).",
+    feedback: "The region above the pinch loses heat it required and the hot utility replaces it; the region below gains heat in excess and the cold utility rejects it.  The targets do not move, but both duties used rise by Q.",
   },
 ];

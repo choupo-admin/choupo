@@ -336,8 +336,8 @@ interface QuizEntry {
 
 /** THE COVERAGE REQUIREMENT: the tools that must end with a quiz. */
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
-  //  C535 S5: no `tool` here (check (d)): the chapter draws nothing of its quiz before the
-  //  student commits the two predictions (tests/whichTowel.test.ts renders it after).
+  //  C535 handbook form: no `tool` here; tests/whichTowel.test.ts renders the chapter and
+  //  finds every problem under "Problems" (check (d) there).
   "which-towel-dries-first": {
     quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
     lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
@@ -898,7 +898,7 @@ describe.each(quizzed.map((t) => [t.id, t] as const))("%s: its quiz", (id, t) =>
     it("(d) the rendered tool shows every question", () => {
       //  C535 pilot pages draw nothing of their checks before the prediction is committed.
       commitPrediction("why-time", 1);
-      for (const id of ["chart-more-water", "drying-pace"]) commitPrediction(id, 0);
+      //  the Chart and the Curve chapters of Drying are handbook chapters: no prediction
       const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(e.tool!)));
       expect(html).toContain("data-lesson-quiz");
       for (const q of e.quiz) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);

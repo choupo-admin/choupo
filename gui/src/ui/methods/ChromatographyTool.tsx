@@ -13,10 +13,11 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  ChromatographyTool -- the chromatography EduTool (registry id
-  "chromatography"): separate two solutes on a column -- when does each come
-  out, how wide are the peaks, are they resolved, and what changes when you
-  load more?
+  ChromatographyTool -- the chapter on elution chromatography (registry id
+  "chromatography"), a handbook chapter with a live engine (C535,
+  docs/design/c535-handbook-chapter.md): the figure and its controls first,
+  one section per quantity, a worked example where the quantity is defined,
+  problems last.  Nothing waits for an answer.
 
   WHO COMPUTES WHAT, panel by panel (the origin marks say the same):
 
@@ -38,7 +39,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Switch,
-  Table, Text,
+  Table, Text, Title,
 } from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
 
@@ -53,8 +54,8 @@ import {
 } from "../../case/chromatography.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
-import { CHROM_LIMITS, CHROM_QUIZ, CHROM_STEPS } from "./chromatographyLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { CHROM_LIMITS, CHROM_OPENING, CHROM_QUIZ, CHROM_STEPS } from "./chromatographyLesson.js";
 
 // ---- the fixed parts of the example -------------------------------------------
 
@@ -63,11 +64,11 @@ import { CHROM_LIMITS, CHROM_QUIZ, CHROM_STEPS } from "./chromatographyLesson.js
  *  sorbent of bulk density 500 kg/m3.  Every number is the page's own
  *  choice, labelled as such. */
 const BASE: Omit<Column, "L" | "u"> = { eps: 0.4, rhoB: 500, area: 0.01, T: 298.15, P_bar: 1 };
-/** The two fixed dispersion factors (step 3). */
+/** The two fixed dispersion factors of the van Deemter section. */
 const GAMMA = 0.7, LAMBDA = 0.5;
 /** The page's own integration: cells, and the finer grid of the check. */
 const PAGE_CELLS = 100;
-/** Loads swept in step 6, as b2 * c_inj. */
+/** Loads swept in Example 9, as b2 * c_inj. */
 const SWEEP_LOADS = [0.02, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6] as const;
 
 const C1 = "#2a78d6", C2 = "#eb6834", INK = "var(--mantine-color-dimmed)";
@@ -179,12 +180,19 @@ function LinePlot({ series, xLabel, yLabel, vlines = [], points = [], xMax, yMax
 
 // ---- page chrome --------------------------------------------------------------------
 
-function Panel({ title, origin, originNote, children }: {
-  title: string; origin: OriginKind | readonly OriginKind[]; originNote?: string; children: ReactNode;
+/** A card of the chapter.  With `example` it is a worked example: headed
+ *  "Example n. <title>", standing in the text where its quantity is defined;
+ *  without, a figure.  Either way the origin of its numbers is under the head. */
+function Panel({ title, origin, originNote, example, children }: {
+  title: string; origin: OriginKind | readonly OriginKind[]; originNote?: string; example?: number;
+  children: ReactNode;
 }): JSX.Element {
   return (
-    <Box px="sm" py="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>
+    <Box px="sm" py="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}
+      {...(example !== undefined ? { "data-example": example } : {})}>
+      {example !== undefined
+        ? <Title order={5} mb={4}>Example {example}. {title}</Title>
+        : <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>}
       <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
       <Stack gap={10}>{children}</Stack>
     </Box>
@@ -254,7 +262,7 @@ function useColumnSolves(key: string, make: () => SolveOptions[]): AsyncSolves {
 
 
 export function ChromatographyTool(): JSX.Element {
-  // the column knobs (assumptions the student sets)
+  // the controls of the column (assumptions the reader sets)
   const [L, setL] = useState(0.5);
   const [u, setU] = useState(0.05);
   const [H1, setH1] = useState(0.4);
@@ -263,7 +271,7 @@ export function ChromatographyTool(): JSX.Element {
   const [dpMm, setDp] = useState(2);
   const [Dm, setDm] = useState(6e-5);
   const [tInj, setTInj] = useState(2);
-  // step 2, 4, 5, 6 controls
+  // the controls of the plate figure and of Examples 7, 8 and 9
   const [Nplot, setNplot] = useState("20");
   const [tCutUser, setTCut] = useState<number | null>(null);
   const [load, setLoad] = useState(0.4);
@@ -305,7 +313,7 @@ export function ChromatographyTool(): JSX.Element {
   const linRes = lin.results[0] ?? null;
   const linMom = linRes ? linRes.c.map((c) => sampledMoments(linRes.t, c)) : null;
 
-  // ---- step 2: the plate model at the earlier peak's retention time
+  // ---- the plate model at the earlier peak's retention time
   const Ncol = (mom[0]!.mu1 - tInj / 2) ** 2 / (mom[0]!.variance - mom[0]!.varInjection);
   const Nshow = Nplot === "col" ? Ncol : Number(Nplot);
   const plate = useMemo(() => {
@@ -324,7 +332,7 @@ export function ChromatographyTool(): JSX.Element {
     return { xs, yp, yg, tR, sigma, rel: maxDiff / peak, aP, aG, peak };
   }, [r1.tR, Nshow]);
 
-  // ---- step 3: van Deemter for the later (harder) peak
+  // ---- van Deemter for the later (harder) peak
   const vd1 = vanDeemter(disp, kLDF, r1.kprime), vd2 = vanDeemter(disp, kLDF, r2.kprime);
   const vdCurve = useMemo(() => {
     const vMax = Math.max(4 * vd2.vOpt, 1.6 * v);
@@ -342,7 +350,7 @@ export function ChromatographyTool(): JSX.Element {
     return col.L * (m.variance - tInj * tInj / 12) / (tRi * tRi);
   }) : null;
 
-  // ---- step 4: two Gaussians from the closed forms, physical widths
+  // ---- two Gaussians from the closed forms, physical widths
   const s1 = Math.sqrt(mom[0]!.variance), s2 = Math.sqrt(mom[1]!.variance);
   const t1 = mom[0]!.mu1, t2 = mom[1]!.mu1;
   const Rs = resolution(t1, s1, t2, s2);
@@ -366,7 +374,7 @@ export function ChromatographyTool(): JSX.Element {
     return { xs, a, b, tMax };
   }, [t1, t2, s1, s2, area]);
 
-  // ---- step 5: the overloaded column (the page's integration)
+  // ---- the overloaded column (the page's integration)
   const b2 = Kc[1] / qs;
   const cInj5 = load / b2;
   const tEnd5 = Math.ceil(mom[1]!.mu1 + tInj5 / 2 + 6 * Math.sqrt(mom[1]!.variance + tInj5 * tInj5 / 12));
@@ -403,7 +411,7 @@ export function ChromatographyTool(): JSX.Element {
     };
   })() : null;
 
-  // ---- step 6: the sweep
+  // ---- the sweep of the load
   const sweepKey = JSON.stringify({ base5, qs, competitive });
   const sweep = useColumnSolves(sweepKey, () => SWEEP_LOADS.map((ld) => ({
     ...base5, isotherm: { kind: "langmuir", qs, competitive } as const,
@@ -421,405 +429,561 @@ export function ChromatographyTool(): JSX.Element {
     };
   });
 
-  const doc: LessonDoc = {
-    title: "Chromatography: peaks, plates and resolution",
-    lead: "Two solutes on a column come out as two peaks, and you need to know when, how wide, whether they are resolved, and what changes when you load more. The one idea: a solute only advances while it is in the moving fluid, so each solute travels at the fluid's speed times the fraction of its time spent there, and two solutes held differently come out at different times; whether you can tell them apart is the distance between the peak centres against the peak widths. One worked number, the page's default column (0.5 m long, fluid at 0.05 m/s): each solute has a retention factor k' (moles held on the solid per mole in the fluid, step 1), 12.4 and 18.6, so they leave at about 54.6 s and 79.4 s (centres of 2 s injections); each peak has a width σ (its standard deviation in time, step 2), 6.0 s and 7.9 s; the resolution R_s is the distance between the centres over twice the sum of the widths (step 4), 24.8 s / (2 (6.0 + 7.9) s) = 0.89, not resolved. Since resolution grows as the square root of the length, 0.5 m × (1.5/0.89)² = 1.4 m would reach 1.5, the baseline mark.",
-    question: "A drug maker, a perfumer or a refinery has two molecules in one liquid and needs them apart; the tool for it is a tube packed with grains that hold one molecule slightly longer than the other, so a short slug of the mixture comes out as two peaks. If the peaks overlap, each product is contaminated; if the tube is longer than it needs to be, you pay for packing, solvent and time. You might expect each slug to arrive as a sharp spike at a fixed time; it does not, because it spreads on the way, and spreads more the more you inject. So when does each come out, how wide are the peaks, are they resolved, and what changes when you load more? A packed bed fed a short pulse answers all four: the engine runs the linear pulse in your browser; the page carries the closed forms beside it, and integrates the overloaded column itself.",
-    steps: CHROM_STEPS, quiz: CHROM_QUIZ, limits: CHROM_LIMITS,
-    sections: {
-      question: [
-        { kind: "step", n: 1 },
-      ],
-      try: [
-        { kind: "bench", node: (
-        <Panel title="the column and the two solutes" origin="assumption"
-          originNote="every number here is the page's example, yours to change">
-          <Knobs>
-            <KnobNumber label="bed length L, m" value={L} min={0.1} max={3} step={0.1} decimals={2} onChange={setL} />
-            <KnobNumber label="superficial velocity u, m/s" value={u} min={0.005} max={0.3} step={0.005} decimals={3} onChange={setU} />
-            <KnobNumber label="Henry constant of the first solute, mol/(kg bar)" value={H1} min={0.05} max={2} step={0.05} decimals={3} onChange={setH1} />
-            <KnobNumber label="selectivity α (second over first)" value={alpha} min={1.02} max={3} step={0.05} decimals={2} onChange={setAlpha} />
-            <KnobNumber label="uptake rate k, 1/s" value={kLDF} min={0.5} max={20} step={0.5} decimals={2} onChange={setK} />
-            <KnobNumber label="particle diameter d_p, mm" value={dpMm} min={0.1} max={6} step={0.1} decimals={2} onChange={setDp} />
-            <KnobNumber label="molecular diffusivity D_m, m²/s" value={Dm} min={1e-6} max={2e-4} step={1e-5} decimals={7} onChange={setDm} />
-            <KnobNumber label="injection length t_inj, s" value={tInj} min={0.5} max={20} step={0.5} decimals={2} onChange={setTInj} />
-          </Knobs>
-          <PanelNote>
-            Fixed: ε = {BASE.eps}, ρ_b = {BASE.rhoB} kg/m³, cross-section {BASE.area} m², {BASE.T} K,
-            {" "}{BASE.P_bar} bar; the injection carries {CHROM_Y_INJ * 100} % of each solute (methane
-            first, carbon dioxide second, by name only: their Henry constants are the knobs, on a
-            synthetic linear sorbent) in helium, {fmt(cIn, 4)} mol/m³ each.
-          </PanelNote>
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>solute</Table.Th><Table.Th>K_c, m³/kg</Table.Th><Table.Th>k'</Table.Th>
-                <Table.Th>t_0, s</Table.Th><Table.Th>t_R = t_0(1+k'), s</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {[r1, r2].map((r, i) => (
-                  <Table.Tr key={i}>
-                    <Table.Td>{i === 0 ? "first" : "second"} ({CHROM_SOLUTES[i]})</Table.Td>
-                    <Table.Td>{sig(Kc[i]!, 4)}</Table.Td><Table.Td>{fmt(r.kprime, 3)}</Table.Td>
-                    <Table.Td>{fmt(r.t0, 3)}</Table.Td><Table.Td>{fmt(r.tR, 3)}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <PanelNote>
-            Page arithmetic: v = u/ε = {fmt(v, 4)} m/s; D_ax = ε(γ D_m + λ d_p v) = {sig(Dax, 4)} m²/s
-            (step 3), Péclet number u L/D_ax = {fmt(col.u * col.L / Dax, 1)} (flow
-            against dispersion along the bed: the larger, the less the band spreads by dispersion).
-            The engine&apos;s own pulse, with its first moments and widths, is drawn after step 3.
-          </PanelNote>
-        </Panel>
-        ) },
-      ],
-      see: [
-        { kind: "step", n: 2 },
-        { kind: "bench", node: (
-        <Panel title="the plate model beside the Gaussian" origin="page"
-          originNote="closed forms of step 2, at the first solute's retention time">
-          <Group gap="sm" wrap="wrap" align="flex-end">
-            <Box>
-              <Text size="sm" fw={500} mb={4}>plates N</Text>
-              <SegmentedControl size="xs" value={Nplot} onChange={setNplot}
-                data={[{ value: "3", label: "3" }, { value: "10", label: "10" }, { value: "20", label: "20" },
-                  { value: "100", label: "100" }, { value: "col", label: `this column (${fmt(Ncol, 0)})` }]} />
-            </Box>
-          </Group>
-          <LinePlot aria="plate model and Gaussian"
+  // ---- plate numbers, from the closed forms and from the engine's peaks
+  const plateOf = (m: { mu1: number; variance: number }): number =>
+    (m.mu1 - tInj / 2) ** 2 / (m.variance - tInj * tInj / 12);
+  const Nphys = mom.map(plateOf), Ngrid = momGrid.map(plateOf);
+  const Nengine = engMom ? engMom.map(plateOf) : null;
+
+  const engineNote = "choupoBatch, fixedBedAdsorber, a case written by this page and run in the browser";
+  const pendingEngine = (
+    <Text size="sm" c="dimmed">The engine's numbers of this example appear when the run has finished.</Text>
+  );
+
+  // ---- the figure of the chapter: the engine's outlet history and the controls
+  const figure = (
+    <Panel title="outlet concentration of the two solutes" origin={["engine", "page", "assumption"]}
+      originNote={`solid: ${engineNote}; dashed: Gaussians of the page's closed-form moments, without the share of the engine's grid; the controls are the page's example`}>
+      <LinePlot aria="outlet concentrations of the pulse" height={230}
+        series={[
+          ...(current && peaks ? [
+            { x: peaks.t, y: peaks.c[0], color: C1, label: `${CHROM_SOLUTES[0]} at the outlet (engine)` },
+            { x: peaks.t, y: peaks.c[1], color: C2, label: `${CHROM_SOLUTES[1]} at the outlet (engine)` },
+          ] : []),
+          { x: chrom.xs, y: chrom.a, color: C1, dash: "5 4", width: 1.3, label: `${CHROM_SOLUTES[0]}, Gaussian of the closed-form moments (page)` },
+          { x: chrom.xs, y: chrom.b, color: C2, dash: "5 4", width: 1.3, label: `${CHROM_SOLUTES[1]}, Gaussian of the closed-form moments (page)` },
+        ]}
+        vlines={[{ x: t1, color: C1, label: "μ₁ (page)" }, { x: t2, color: C2 }]}
+        xMax={spec.tEnd} xLabel="time from the start of the injection, s" yLabel="outlet concentration c, mol/m³" />
+      <EngineStatus busy={engine.busy} err={engine.err} stale={peaks !== null && !current} />
+      <Knobs>
+        <KnobNumber label="bed length L, m" value={L} min={0.1} max={3} step={0.1} decimals={2} onChange={setL} />
+        <KnobNumber label="superficial velocity u, m/s" value={u} min={0.005} max={0.3} step={0.005} decimals={3} onChange={setU} />
+        <KnobNumber label="Henry constant of the first solute, mol/(kg bar)" value={H1} min={0.05} max={2} step={0.05} decimals={3} onChange={setH1} />
+        <KnobNumber label="selectivity α (second over first)" value={alpha} min={1.02} max={3} step={0.05} decimals={2} onChange={setAlpha} />
+        <KnobNumber label="uptake rate k, 1/s" value={kLDF} min={0.5} max={20} step={0.5} decimals={2} onChange={setK} />
+        <KnobNumber label="particle diameter d_p, mm" value={dpMm} min={0.1} max={6} step={0.1} decimals={2} onChange={setDp} />
+        <KnobNumber label="molecular diffusivity D_m, m²/s" value={Dm} min={1e-6} max={2e-4} step={1e-5} decimals={7} onChange={setDm} />
+        <KnobNumber label="injection length t_inj, s" value={tInj} min={0.5} max={20} step={0.5} decimals={2} onChange={setTInj} />
+      </Knobs>
+      <PanelNote>
+        Fixed: {BASE.T} K, {BASE.P_bar} bar, ε = {BASE.eps}, ρ_b = {BASE.rhoB} kg/m³, cross-section
+        {" "}{BASE.area} m². The injection holds {CHROM_Y_INJ * 100} mol % of each solute in helium,
+        {" "}{fmt(cIn, 4)} mol/m³ each. The solutes carry the names methane (first) and carbon dioxide
+        (second) only as labels: their Henry constants are the controls, on a synthetic linear
+        sorbent defined in the case.
+      </PanelNote>
+    </Panel>
+  );
+
+  // ---- Example 1: the case and what the engine reports of it
+  const exampleRun = (
+    <Panel example={1} title="Pulse through the fixed-bed adsorber" origin={["engine", "page"]}
+      originNote={`${engineNote}; D_ax and c_in are the page's arithmetic`}>
+      <Text size="sm">
+        The case declares a bed of L = {fmt(col.L, 2)} m and {BASE.area} m², ε = {BASE.eps},
+        u = {fmt(col.u, 3)} m/s, {BASE.T} K and {BASE.P_bar} bar, on {CHROM_CELLS} cells with
+        the first-order upwind scheme, k = {fmt(kLDF, 2)} 1/s for both solutes, and
+        D_ax = ε(γ D_m + λ d_p v) = {sig(Dax, 4)} m²/s at v = u/ε = {fmt(v, 4)} m/s. The feed
+        holds c_in = y P/(R T) = {fmt(cIn, 4)} mol/m³ of each solute for {fmt(tInj, 2)} s and
+        pure carrier afterwards; the run ends at {fmt(spec.tEnd, 1)} s and is sampled every 0.5 s.
+      </Text>
+      {current && peaks ? (
+        <Wide>
+          <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }} data-example-run="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity published by the engine</Table.Th>
+              <Table.Th>{CHROM_SOLUTES[0]}</Table.Th><Table.Th>{CHROM_SOLUTES[1]}</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>Péclet number u L/D_ax (KPI Pe)</Table.Td>
+                <Table.Td colSpan={2}>{peaks.Pe !== null ? fmt(peaks.Pe, 1) : "—"}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>stoichiometric time t_st = (L/u) R_f, s</Table.Td>
+                {[0, 1].map((i) => <Table.Td key={i}>{peaks.tStoich[i] !== null ? fmt(peaks.tStoich[i]!, 3) : "—"}</Table.Td>)}</Table.Tr>
+              <Table.Tr><Table.Td>mass closure of the solute</Table.Td>
+                {[0, 1].map((i) => <Table.Td key={i}>{peaks.massClosure[i] !== null ? sig(peaks.massClosure[i]!, 2) : "—"}</Table.Td>)}</Table.Tr>
+              <Table.Tr><Table.Td>largest outlet concentration, mol/m³</Table.Td>
+                {[0, 1].map((i) => <Table.Td key={i}>{sig(Math.max(...peaks.c[i]!), 4)}</Table.Td>)}</Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Wide>
+      ) : pendingEngine}
+    </Panel>
+  );
+
+  // ---- Example 2: retention
+  const exampleRetention = (
+    <Panel example={2} title="Retention factors and retention times of the two solutes" origin={["page", "engine"]}
+      originNote="K_c, k', t_0 and t_R are the page's arithmetic on the controls; t_st is the engine's KPI t_stoichiometric of the run">
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 560 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>solute</Table.Th><Table.Th>H, mol/(kg bar)</Table.Th><Table.Th>K_c = H R T/10⁵, m³/kg</Table.Th>
+            <Table.Th>k' = ρ_b K_c/ε</Table.Th><Table.Th>t_0 = εL/u, s</Table.Th>
+            <Table.Th>t_R = t_0(1+k'), s</Table.Th><Table.Th>engine t_st, s</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[r1, r2].map((r, i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{i === 0 ? "first" : "second"} ({CHROM_SOLUTES[i]})</Table.Td>
+                <Table.Td>{sig(H[i]!, 4)}</Table.Td>
+                <Table.Td>{sig(Kc[i]!, 4)}</Table.Td><Table.Td>{fmt(r.kprime, 3)}</Table.Td>
+                <Table.Td>{fmt(r.t0, 3)}</Table.Td><Table.Td>{fmt(r.tR, 3)}</Table.Td>
+                <Table.Td>{current && peaks && peaks.tStoich[i] !== null ? fmt(peaks.tStoich[i]!, 3) : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The selectivity is α = k'₂/k'₁ = {fmt(r2.kprime / r1.kprime, 3)}. On the linear isotherm
+        the engine's stoichiometric time, printed before the run, is the retention time: the
+        bed-volume retention factor is R_f = ε(1 + k') = {fmt(col.eps * (1 + r1.kprime), 3)} and
+        {" "}{fmt(col.eps * (1 + r2.kprime), 3)}.
+      </Text>
+    </Panel>
+  );
+
+  // ---- Example 3: the moments
+  const exampleMoments = (
+    <Panel example={3} title="Moments of the engine's peaks and of the closed forms" origin={["engine", "page"]}
+      originNote={`the peaks: ${engineNote}; their moments (trapezoidal rule), the closed forms and the page integration are the page's`}>
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 700 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>solute</Table.Th><Table.Th>μ₁, s: closed form</Table.Th>
+            <Table.Th>engine</Table.Th><Table.Th>page integration</Table.Th>
+            <Table.Th>σ_t, s: closed form (physical)</Table.Th><Table.Th>closed form + engine grid</Table.Th>
+            <Table.Th>engine</Table.Th><Table.Th>page integration</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[0, 1].map((i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
+                <Table.Td>{fmt(mom[i]!.mu1, 3)}</Table.Td>
+                <Table.Td>{engMom ? fmt(engMom[i]!.mu1, 3) : "—"}</Table.Td>
+                <Table.Td>{linMom ? fmt(linMom[i]!.mu1, 3) : "…"}</Table.Td>
+                <Table.Td>{fmt(Math.sqrt(mom[i]!.variance), 3)}</Table.Td>
+                <Table.Td>{fmt(Math.sqrt(momGrid[i]!.variance), 3)}</Table.Td>
+                <Table.Td>{engMom ? fmt(Math.sqrt(engMom[i]!.variance), 3) : "—"}</Table.Td>
+                <Table.Td>{linMom ? fmt(Math.sqrt(linMom[i]!.variance), 3) : "…"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 620 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>solute</Table.Th><Table.Th>variance, s²: axial dispersion</Table.Th>
+            <Table.Th>uptake rate, 2k't_0/k</Table.Th><Table.Th>injection, t_inj²/12</Table.Th>
+            <Table.Th>sum (physical)</Table.Th><Table.Th>engine grid, D_num = v Δz/2</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[0, 1].map((i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
+                <Table.Td>{sig(mom[i]!.varDispersion, 4)}</Table.Td>
+                <Table.Td>{sig(mom[i]!.varLdf, 4)}</Table.Td>
+                <Table.Td>{sig(mom[i]!.varInjection, 4)}</Table.Td>
+                <Table.Td>{sig(mom[i]!.variance, 4)}</Table.Td>
+                <Table.Td>{sig(momGrid[i]!.varGrid, 4)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      {engMom ? (
+        <Text size="sm" data-example-moments="">
+          The first moments of the engine's peaks differ from t_R + t_inj/2 by{" "}
+          {sig(Math.abs(engMom[0]!.mu1 - mom[0]!.mu1), 2)} s and{" "}
+          {sig(Math.abs(engMom[1]!.mu1 - mom[1]!.mu1), 2)} s. Their variances differ from the
+          closed form that includes the numerical dispersion of the grid by{" "}
+          {pct(engMom[0]!.variance / momGrid[0]!.variance - 1)} and{" "}
+          {pct(engMom[1]!.variance / momGrid[1]!.variance - 1)}. The grid's share is{" "}
+          {pct(1 - mom[1]!.variance / momGrid[1]!.variance, 0)} of the variance of the second
+          peak: the contribution of {CHROM_CELLS} first-order cells of Δz = {sig(1000 * dzEngine, 3)} mm.
+        </Text>
+      ) : pendingEngine}
+      <PanelNote>
+        Péclet number of the closed form, v L/D_L = u L/D_ax = {fmt(col.u * col.L / Dax, 1)}; with
+        the grid, v L/(D_L + D_num) = {fmt(momGrid[0]!.Pe, 1)}. The page integration is its own
+        second-order finite-volume solver on {PAGE_CELLS} cells, the one used for the Langmuir
+        isotherm
+        {linRes ? `; its mass closure is ${sig(Math.max(...linRes.closure.map(Math.abs)), 2)}` : ""}.
+        The engine's outlet history is sampled every {sig(0.5, 1)} s.
+      </PanelNote>
+    </Panel>
+  );
+
+  // ---- the plate model beside the Gaussian (a figure) and Example 4
+  const plateFigure = (
+    <Panel title="plate model and Gaussian of the same mean and variance" origin="page"
+      originNote="closed forms, at the retention time of the first solute">
+      <Group gap="sm" wrap="wrap" align="flex-end">
+        <Box>
+          <Text size="sm" fw={500} mb={4}>plate number N</Text>
+          <SegmentedControl size="xs" value={Nplot} onChange={setNplot}
+            data={[{ value: "3", label: "3" }, { value: "10", label: "10" }, { value: "20", label: "20" },
+              { value: "100", label: "100" }, { value: "col", label: `this column (${fmt(Ncol, 0)})` }]} />
+        </Box>
+      </Group>
+      <LinePlot aria="plate model and Gaussian"
+        series={[
+          { x: plate.xs, y: plate.yp, color: C1, label: `plate model, N = ${fmt(Nshow, 0)}` },
+          { x: plate.xs, y: plate.yg, color: INK, dash: "5 4", label: "Gaussian, same mean and variance" },
+        ]}
+        vlines={[{ x: plate.tR, color: INK, label: "t_R" }]}
+        xLabel="time, s" yLabel="c/m₀, 1/s" />
+      <Text size="sm">
+        At N = {fmt(Nshow, 0)}: σ_t = t_R/√N = {fmt(plate.sigma, 2)} s, H = L/N = {sig(1000 * col.L / Nshow, 3)} mm,
+        height of the Gaussian {sig(plate.peak, 3)} 1/s per unit area. The largest difference between
+        the two curves is <b>{pct(plate.rel, 1)}</b> of that height. Areas on t ≥ 0 (numerical
+        integrals of a unit pulse): plate model {fmt(plate.aP, 4)}, Gaussian{" "}
+        {fmt(plate.aG, 4)}{plate.aG < 0.999 ? "; the Gaussian assigns part of the peak to t < 0" : ""}.
+        {plate.rel < 0.02 ? " At this N the Gaussian describes the peak." : " At this N the peak is skewed, with a tail."}
+      </Text>
+    </Panel>
+  );
+  const examplePlates = (
+    <Panel example={4} title="Plate number and plate height of the column" origin={["page", "engine"]}
+      originNote="N = (μ₁ − t_inj/2)²/(σ_t² − t_inj²/12) and H = L/N, the page's arithmetic on the closed-form moments and on the moments of the engine's peaks">
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 640 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>solute</Table.Th><Table.Th>N, closed form (physical)</Table.Th><Table.Th>H, mm</Table.Th>
+            <Table.Th>N, closed form + engine grid</Table.Th><Table.Th>H, mm</Table.Th>
+            <Table.Th>N, engine's peak</Table.Th><Table.Th>H, mm</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[0, 1].map((i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
+                <Table.Td>{fmt(Nphys[i]!, 1)}</Table.Td><Table.Td>{sig(1000 * col.L / Nphys[i]!, 3)}</Table.Td>
+                <Table.Td>{fmt(Ngrid[i]!, 1)}</Table.Td><Table.Td>{sig(1000 * col.L / Ngrid[i]!, 3)}</Table.Td>
+                <Table.Td>{Nengine ? fmt(Nengine[i]!, 1) : "—"}</Table.Td>
+                <Table.Td>{Nengine ? sig(1000 * col.L / Nengine[i]!, 3) : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The cell of the engine's grid is Δz = L/{CHROM_CELLS} = {sig(1000 * dzEngine, 3)} mm; the plate
+        height of the engine's peaks exceeds the physical one by about that length. With the
+        Gaussian forms, the base width of the first peak is w_b = 4σ_t ={" "}
+        {fmt(4 * Math.sqrt(mom[0]!.variance), 2)} s and its width at half height
+        w_h = 2.355σ_t = {fmt(2.355 * Math.sqrt(mom[0]!.variance), 2)} s.
+      </Text>
+    </Panel>
+  );
+
+  // ---- Example 5: van Deemter
+  const exampleVanDeemter = (
+    <Panel example={5} title="Van Deemter coefficients and optimum velocity" origin={["page", "engine"]}
+      originNote="the curve is the page's closed form for the second solute; the square is the plate height of the engine's second peak, the cell length of its grid subtracted">
+      <LinePlot aria="van Deemter curve"
+        series={[
+          { x: vdCurve.xs, y: vdCurve.y2, color: C2, width: 2.2, label: "H = A + B/v + C v (second solute)" },
+          { x: vdCurve.xs, y: vdCurve.yA, color: INK, dash: "2 3", label: "A" },
+          { x: vdCurve.xs, y: vdCurve.yB, color: INK, dash: "6 3", label: "B/v" },
+          { x: vdCurve.xs, y: vdCurve.yC, color: INK, dash: "1 2", label: "C v" },
+        ]}
+        vlines={[{ x: vd2.vOpt, color: C2, label: "v_opt" }, { x: v, color: TEXT, label: "this run" }]}
+        points={Hengine ? [
+          { x: v, y: 1000 * (Hengine[1]! - dzEngine), color: C2, square: true, label: "engine's peak, H − Δz" },
+        ] : []}
+        yMax={Math.min(...vdCurve.y2) * 4}
+        xLabel="interstitial velocity v, m/s" yLabel="plate height H, mm" />
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 640 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>solute</Table.Th><Table.Th>A, mm</Table.Th><Table.Th>B, m²/s</Table.Th>
+            <Table.Th>C, s</Table.Th><Table.Th>v_opt, m/s</Table.Th><Table.Th>H_min, mm</Table.Th>
+            <Table.Th>H at this v, mm</Table.Th><Table.Th>N = L/H</Table.Th><Table.Th>engine H − Δz, mm</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[vd1, vd2].map((vd, i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
+                <Table.Td>{sig(1000 * vd.A, 3)}</Table.Td><Table.Td>{sig(vd.B, 3)}</Table.Td>
+                <Table.Td>{sig(vd.C, 3)}</Table.Td><Table.Td>{sig(vd.vOpt, 3)}</Table.Td>
+                <Table.Td>{sig(1000 * vd.Hmin, 3)}</Table.Td>
+                <Table.Td>{sig(1000 * plateHeight(vd, v), 3)}</Table.Td>
+                <Table.Td>{fmt(col.L / plateHeight(vd, v), 0)}</Table.Td>
+                <Table.Td>{Hengine ? sig(1000 * (Hengine[i]! - dzEngine), 3) : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <PanelNote>
+        A = 2λd_p, B = 2γD_m, C = 2k'/(k(1+k')²), with λ = {LAMBDA} and γ = {GAMMA} (assumptions of the
+        page). The run is at v = {fmt(v, 4)} m/s. The engine's H is L σ_t²/t_R² of its peak after
+        t_inj²/12 is removed; the cell length Δz = {sig(1000 * dzEngine, 3)} mm of its first-order grid
+        is subtracted here. The remaining difference from the long-column sum is the closed-end
+        term of the variance, of order 1/Pe.
+        {v > 2 * vd2.vOpt ? " The run is above twice the optimum velocity: the term C v dominates." :
+          v < 0.6 * vd2.vOpt ? " The run is below the optimum velocity: the term B/v dominates." : ""}
+      </PanelNote>
+    </Panel>
+  );
+
+  // ---- the two peaks (a figure) and Example 6
+  const gaussSeries: Series[] = [
+    { x: chrom.xs, y: chrom.a, color: C1, label: `${CHROM_SOLUTES[0]}, Gaussian (page)` },
+    { x: chrom.xs, y: chrom.b, color: C2, label: `${CHROM_SOLUTES[1]}, Gaussian (page)` },
+    ...(current && peaks ? [
+      { x: peaks.t, y: peaks.c[0], color: C1, dash: "2 3", width: 1.4, label: `${CHROM_SOLUTES[0]}, engine (grid included)` },
+      { x: peaks.t, y: peaks.c[1], color: C2, dash: "2 3", width: 1.4, label: `${CHROM_SOLUTES[1]}, engine (grid included)` },
+    ] : []),
+  ];
+  const peaksFigure = (
+    <Panel title="the two peaks" origin={["page", "engine"]}
+      originNote="solid: Gaussians of the page's closed-form moments (physical widths); dotted: the engine's peaks for the same controls, widened by its grid">
+      <Knobs>
+        <KnobNumber label="bed length L, m" value={L} min={0.1} max={3} step={0.1} decimals={2} onChange={setL} />
+        <KnobNumber label="superficial velocity u, m/s" value={u} min={0.005} max={0.3} step={0.005} decimals={3} onChange={setU} />
+        <KnobNumber label="selectivity α" value={alpha} min={1.02} max={3} step={0.05} decimals={2} onChange={setAlpha} />
+      </Knobs>
+      <LinePlot aria="two-peak chromatogram" series={gaussSeries}
+        xMax={chrom.tMax} xLabel="time, s" yLabel="c_out, mol/m³" />
+      <Group gap="sm" wrap="wrap">
+        <Text size="sm">R_s = <b>{fmt(Rs, 3)}</b></Text>
+        <Badge size="sm" variant="light" color={Rs >= 1.5 ? "green" : Rs >= 1 ? "yellow" : "red"}>
+          {Rs >= 1.5 ? "baseline resolution (R_s ≥ 1.5)" : Rs >= 1 ? "1 ≤ R_s < 1.5" : "R_s < 1: overlapping"}
+        </Badge>
+      </Group>
+    </Panel>
+  );
+  const exampleResolution = (
+    <Panel example={6} title="Resolution of the pair" origin={["page", "engine"]}
+      originNote="the page's arithmetic on the closed-form moments; the last value is computed from the moments of the engine's peaks">
+      <Wide>
+        <Table fz="xs" striped withTableBorder>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>definition, (t_R2 − t_R1)/(2(σ₁+σ₂)), closed-form moments</Table.Td><Table.Td>{fmt(Rs, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>fundamental form, (√N₂/4)((α−1)/α)(k'₂/(1+k'₂)), N₂ = {fmt(N2, 0)}</Table.Td><Table.Td>{fmt(RsFund, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>definition, closed-form moments with the engine's {CHROM_CELLS}-cell grid counted</Table.Td><Table.Td>{fmt(RsGrid, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>definition, moments of the engine's peaks</Table.Td><Table.Td>{RsEngine !== null ? fmt(RsEngine, 3) : "—"}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>length for R_s = 1.5 at this velocity (R_s ∝ √L)</Table.Td><Table.Td>{fmt(col.L * (1.5 / Rs) ** 2, 2)} m</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The centres are {fmt(t2 - t1, 2)} s apart and the standard deviations are {fmt(s1, 2)} s
+        and {fmt(s2, 2)} s. The fundamental form differs from the definition because it assigns
+        the plate number and the width of the later peak to both peaks. The length for
+        R_s = 1.5 is the estimate L (1.5/R_s)², which takes the plate height as independent of
+        the length.
+      </Text>
+    </Panel>
+  );
+
+  // ---- Example 7: one cut
+  const exampleCut = (
+    <Panel example={7} title="Purity and recovery at a cut time" origin="page"
+      originNote="integrals of the two Gaussians of the closed-form moments on either side of the cut (error functions)">
+      <LinePlot aria="chromatogram with the cut" height={220}
+        series={gaussSeries.slice(0, 2)}
+        vlines={[{ x: tCut, color: TEXT, dash: "6 3", label: "cut" }]}
+        xMax={chrom.tMax} xLabel="time, s" yLabel="c_out, mol/m³" />
+      <Box>
+        <Text size="sm" fw={500}>cut time: {fmt(tCut, 2)} s</Text>
+        <Slider min={Math.max(0, t1 - 2 * s1)} max={t2 + 2 * s2} step={0.05} value={tCut}
+          onChange={setTCut} label={(x) => `${fmt(x, 1)} s`} aria-label="cut time" />
+      </Box>
+      <Wide>
+        <Table fz="xs" striped withTableBorder>
+          <Table.Thead><Table.Tr>
+            <Table.Th>fraction</Table.Th><Table.Th>purity</Table.Th><Table.Th>recovery</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>before the cut ({CHROM_SOLUTES[0]})</Table.Td><Table.Td>{pct(cut.first.purity, 3)}</Table.Td><Table.Td>{pct(cut.first.recovery, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>after the cut ({CHROM_SOLUTES[1]})</Table.Td><Table.Td>{pct(cut.second.purity, 3)}</Table.Td><Table.Td>{pct(cut.second.recovery, 3)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <PanelNote>
+        Equal amounts of the two solutes are injected, {sig(col.u * col.area * area, 3)} mol each. The
+        cut starts at {fmt(tCutDefault, 2)} s, where the two centres are the same number of standard
+        deviations away, and returns there when a change of the controls moves the peaks away
+        from the chosen time.
+      </PanelNote>
+    </Panel>
+  );
+
+  // ---- Example 8: the overloaded column (the page's integration)
+  const exampleOverload = (
+    <Panel example={8} title="Overloaded injection on the competitive Langmuir isotherm" origin={["page", "assumption"]}
+      originNote="the page's own integration of the bed equations with a competitive Langmuir isotherm; the column, k and D_ax are those of the controls">
+      <Knobs>
+        <KnobNumber label="load b₂ c_inj (dimensionless)" value={load} min={0.005} max={3} step={0.05} decimals={3} onChange={setLoad} />
+        <KnobNumber label="saturation capacity q_s, mol/kg" value={qs} min={0.1} max={10} step={0.1} decimals={2} onChange={setQs} />
+        <KnobNumber label="injection length, s" value={tInj5} min={1} max={60} step={1} decimals={1} onChange={setTInj5} />
+      </Knobs>
+      <Switch checked={competitive} onChange={(e) => setCompetitive(e.currentTarget.checked)}
+        label="competitive isotherm: the two solutes share the sites (off: each solute on its own Langmuir isotherm)" />
+      {over.busy && (
+        <Group gap={8}><Loader size="xs" /><Text size="sm" c="dimmed">integrating… {over.done}/{over.total}</Text></Group>
+      )}
+      {ov && ovLin && ovStats && (
+        <>
+          <LinePlot aria="overloaded chromatogram"
             series={[
-              { x: plate.xs, y: plate.yp, color: C1, label: `plate model, N = ${fmt(Nshow, 0)}` },
-              { x: plate.xs, y: plate.yg, color: INK, dash: "5 4", label: "Gaussian, same mean and variance" },
+              { x: ov.t, y: ov.c[0]!.map((x) => x / cInj5), color: C1, label: `${CHROM_SOLUTES[0]}, Langmuir` },
+              { x: ov.t, y: ov.c[1]!.map((x) => x / cInj5), color: C2, label: `${CHROM_SOLUTES[1]}, Langmuir` },
+              { x: ovLin.t, y: ovLin.c[0]!.map((x) => x / cInj5), color: C1, dash: "4 3", width: 1.3, label: `${CHROM_SOLUTES[0]}, same injection on the linear isotherm` },
+              { x: ovLin.t, y: ovLin.c[1]!.map((x) => x / cInj5), color: C2, dash: "4 3", width: 1.3, label: `${CHROM_SOLUTES[1]}, same injection on the linear isotherm` },
             ]}
-            vlines={[{ x: plate.tR, color: INK, label: "t_R" }]}
-            xLabel="time, s" yLabel="c/m, 1/s" />
-          <Text size="sm">
-            At N = {fmt(Nshow, 0)}: σ_t = t_R/√N = {fmt(plate.sigma, 2)} s, H = L/N = {sig(1000 * col.L / Nshow, 3)} mm,
-            the Gaussian's height {sig(plate.peak, 3)} 1/s per unit area. The largest gap between the
-            two curves is <b>{pct(plate.rel, 1)}</b> of that height. Areas on t ≥ 0 (numerical
-            integrals; what was injected is 1): plate model {fmt(plate.aP, 4)}, Gaussian{" "}
-            {fmt(plate.aG, 4)}{plate.aG < 0.999 ? " — the Gaussian puts part of the peak before the injection, one more sign it is the wrong shape here" : ""}.
-            {plate.rel < 0.02 ? " At this N the Gaussian is a good description." : " At this N the peak is visibly skewed: early, with a tail."}
-          </Text>
-        </Panel>
-        ) },
-        { kind: "step", n: 3 },
-        { kind: "bench", node: (
-        <Panel title="the van Deemter curve of this column" origin={["page", "engine"]}
-          originNote="the curve is the page's closed form for the second solute; the square is the engine's second peak (from the pulse below), its grid share removed">
-          <LinePlot aria="van Deemter curve"
-            series={[
-              { x: vdCurve.xs, y: vdCurve.y2, color: C2, width: 2.2, label: "H = A + B/v + C v (second solute)" },
-              { x: vdCurve.xs, y: vdCurve.yA, color: INK, dash: "2 3", label: "A" },
-              { x: vdCurve.xs, y: vdCurve.yB, color: INK, dash: "6 3", label: "B/v" },
-              { x: vdCurve.xs, y: vdCurve.yC, color: INK, dash: "1 2", label: "C v" },
-            ]}
-            vlines={[{ x: vd2.vOpt, color: C2, label: "v_opt" }, { x: v, color: TEXT, label: "this run" }]}
-            points={Hengine ? [
-              { x: v, y: 1000 * (Hengine[1]! - dzEngine), color: C2, square: true, label: "engine peak, grid share removed" },
-            ] : []}
-            yMax={Math.min(...vdCurve.y2) * 4}
-            xLabel="interstitial velocity v, m/s" yLabel="plate height H, mm" />
+            xLabel="time, s" yLabel="c_out / c_inj" />
           <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 640 }}>
+            <Table fz="xs" striped withTableBorder style={{ minWidth: 620 }}>
               <Table.Thead><Table.Tr>
-                <Table.Th>solute</Table.Th><Table.Th>A, mm</Table.Th><Table.Th>B, m²/s</Table.Th>
-                <Table.Th>C, s</Table.Th><Table.Th>v_opt, m/s</Table.Th><Table.Th>H_min, mm</Table.Th>
-                <Table.Th>H at this v, mm</Table.Th><Table.Th>N = L/H</Table.Th><Table.Th>engine H − Δz, mm</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {[vd1, vd2].map((vd, i) => (
-                  <Table.Tr key={i}>
-                    <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
-                    <Table.Td>{sig(1000 * vd.A, 3)}</Table.Td><Table.Td>{sig(vd.B, 3)}</Table.Td>
-                    <Table.Td>{sig(vd.C, 3)}</Table.Td><Table.Td>{sig(vd.vOpt, 3)}</Table.Td>
-                    <Table.Td>{sig(1000 * vd.Hmin, 3)}</Table.Td>
-                    <Table.Td>{sig(1000 * plateHeight(vd, v), 3)}</Table.Td>
-                    <Table.Td>{fmt(col.L / plateHeight(vd, v), 0)}</Table.Td>
-                    <Table.Td>{Hengine ? sig(1000 * (Hengine[i]! - dzEngine), 3) : "—"}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <PanelNote>
-            A = 2λd_p, B = 2γD_m, C = 2k'/(k(1+k')²), with λ = {LAMBDA} and γ = {GAMMA} (the page's
-            assumptions). The engine's H is L σ²/t_R² of its peak after the injection's t_inj²/12 is
-            taken out; its grid adds one cell, Δz = {sig(1000 * dzEngine, 3)} mm, which is subtracted
-            here. The plate height at this v differs from the long-column formula by the
-            closed-end correction (1/Pe), which is why the two are not identical.
-            {v > 2 * vd2.vOpt ? " This run is well above the optimum velocity: the C term dominates." :
-              v < 0.6 * vd2.vOpt ? " This run is below the optimum velocity: axial diffusion dominates." : ""}
-          </PanelNote>
-        </Panel>
-        ) },
-        { kind: "bench", node: (
-        <Panel title="the engine's pulse" origin={["engine", "page"]}
-          originNote="choupoBatch, fixedBedAdsorber, a case this page writes, run in your browser; the moments and the theory columns are the page's">
-          <EngineStatus busy={engine.busy} err={engine.err} stale={peaks !== null && !current} />
-          {current && peaks && (
-            <LinePlot aria="engine outlet concentrations"
-              series={[
-                { x: peaks.t, y: peaks.c[0], color: C1, label: `${CHROM_SOLUTES[0]} at the outlet (engine)` },
-                { x: peaks.t, y: peaks.c[1], color: C2, label: `${CHROM_SOLUTES[1]} at the outlet (engine)` },
-              ]}
-              vlines={[
-                { x: momGrid[0]!.mu1, color: C1, label: "t_R + t_inj/2 (page)" },
-                { x: momGrid[1]!.mu1, color: C2 },
-              ]}
-              xLabel="time, s" yLabel="c_out, mol/m³" />
-          )}
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 700 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>solute</Table.Th><Table.Th>first moment, s: theory</Table.Th>
-                <Table.Th>engine</Table.Th><Table.Th>page integration</Table.Th>
-                <Table.Th>σ, s: theory (physical)</Table.Th><Table.Th>theory + engine grid</Table.Th>
-                <Table.Th>engine</Table.Th><Table.Th>page integration</Table.Th>
-                <Table.Th>engine mass closure</Table.Th>
+                <Table.Th>solute</Table.Th><Table.Th>maximum at, s</Table.Th><Table.Th>maximum c/c_inj</Table.Th>
+                <Table.Th>first moment, s</Table.Th><Table.Th>linear isotherm, s</Table.Th>
+                <Table.Th>mass closure</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
                 {[0, 1].map((i) => (
                   <Table.Tr key={i}>
                     <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
-                    <Table.Td>{fmt(mom[i]!.mu1, 3)}</Table.Td>
-                    <Table.Td>{engMom ? fmt(engMom[i]!.mu1, 3) : "—"}</Table.Td>
-                    <Table.Td>{linMom ? fmt(linMom[i]!.mu1, 3) : "…"}</Table.Td>
-                    <Table.Td>{fmt(Math.sqrt(mom[i]!.variance), 3)}</Table.Td>
-                    <Table.Td>{fmt(Math.sqrt(momGrid[i]!.variance), 3)}</Table.Td>
-                    <Table.Td>{engMom ? fmt(Math.sqrt(engMom[i]!.variance), 3) : "—"}</Table.Td>
-                    <Table.Td>{linMom ? fmt(Math.sqrt(linMom[i]!.variance), 3) : "…"}</Table.Td>
-                    <Table.Td>{current && peaks!.massClosure[i] !== null ? sig(peaks!.massClosure[i]!, 2) : "—"}</Table.Td>
+                    <Table.Td>{fmt(ovStats.peakAt[i]!.t, 2)}</Table.Td>
+                    <Table.Td>{fmt(ovStats.peakAt[i]!.c / cInj5, 4)}</Table.Td>
+                    <Table.Td>{fmt(ovStats.m[i]!.mu1, 2)}</Table.Td>
+                    <Table.Td>{linStats5 ? fmt(linStats5[i]!.mu1, 2) : "—"}</Table.Td>
+                    <Table.Td>{sig(ov.closure[i]!, 2)}</Table.Td>
                   </Table.Tr>
                 ))}
               </Table.Tbody>
             </Table>
           </Wide>
-          {engMom && (
-            <Text size="sm">
-              The engine's peaks leave at the first moments the mass balance predicts (differences
-              {" "}{sig(Math.abs(engMom[0]!.mu1 - mom[0]!.mu1), 2)} s and{" "}
-              {sig(Math.abs(engMom[1]!.mu1 - mom[1]!.mu1), 2)} s), and their widths agree with
-              theory once the engine's own grid is counted: variance off by{" "}
-              {pct(engMom[0]!.variance / momGrid[0]!.variance - 1)} and{" "}
-              {pct(engMom[1]!.variance / momGrid[1]!.variance - 1)}. Without the grid's share the
-              theory would be {pct(1 - mom[1]!.variance / momGrid[1]!.variance, 0)} narrower in
-              variance for the second solute: that is what {CHROM_CELLS} first-order cells add.
-            </Text>
-          )}
-          <PanelNote>
-            Theory (page): first moment L(1+k')/v + t_inj/2; variance from dispersion with closed
-            (Danckwerts) ends, from the uptake rate, and t_inj²/12 from the injection (design
-            record, section 2). The engine grid's share is the dispersion v Δz/2 a first-order
-            upwind grid adds, Δz = L/{CHROM_CELLS}. Moments of the engine's peaks are the page's
-            trapezoidal integrals over its {sig(0.5, 1)} s samples. The page integration is its own
-            second-order solver on {PAGE_CELLS} cells, the one step 5 uses
-            {linRes ? `; its mass closure is ${sig(Math.max(...linRes.closure.map(Math.abs)), 2)}` : ""}.
-          </PanelNote>
-        </Panel>
-        ) },
-        { kind: "step", n: 4 },
-        { kind: "bench", node: (
-        <Panel title="two peaks, their resolution, and a cut" origin={["page", "engine"]}
-          originNote="the solid curves are Gaussians from the page's moments (physical widths); the dotted ones are the engine's peaks for the same knobs, widened by its own grid">
-          <Knobs>
-            <KnobNumber label="bed length L, m" value={L} min={0.1} max={3} step={0.1} decimals={2} onChange={setL} />
-            <KnobNumber label="superficial velocity u, m/s" value={u} min={0.005} max={0.3} step={0.005} decimals={3} onChange={setU} />
-            <KnobNumber label="selectivity α" value={alpha} min={1.02} max={3} step={0.05} decimals={2} onChange={setAlpha} />
-          </Knobs>
-          <LinePlot aria="two-peak chromatogram"
-            series={[
-              { x: chrom.xs, y: chrom.a, color: C1, label: `${CHROM_SOLUTES[0]}, Gaussian (page)` },
-              { x: chrom.xs, y: chrom.b, color: C2, label: `${CHROM_SOLUTES[1]}, Gaussian (page)` },
-              ...(current && peaks ? [
-                { x: peaks.t, y: peaks.c[0], color: C1, dash: "2 3", width: 1.4, label: `${CHROM_SOLUTES[0]}, engine (grid included)` },
-                { x: peaks.t, y: peaks.c[1], color: C2, dash: "2 3", width: 1.4, label: `${CHROM_SOLUTES[1]}, engine (grid included)` },
-              ] : []),
-            ]}
-            vlines={[{ x: tCut, color: TEXT, dash: "6 3", label: "cut" }]}
-            xMax={chrom.tMax} xLabel="time, s" yLabel="c_out, mol/m³" />
-          <Box>
-            <Text size="sm" fw={500}>cut time: {fmt(tCut, 2)} s</Text>
-            <Slider min={Math.max(0, t1 - 2 * s1)} max={t2 + 2 * s2} step={0.05} value={tCut}
-              onChange={setTCut} label={(x) => `${fmt(x, 1)} s`} aria-label="cut time" />
-          </Box>
+          <Text size="sm">
+            c_inj = {sig(cInj5, 3)} mol/m³ of each solute for {fmt(tInj5, 1)} s
+            ({sig(ov.fed[0]!, 3)} mol of each). The first moments are lower than on the linear
+            isotherm by {fmt(linStats5![0]!.mu1 - ovStats.m[0]!.mu1, 2)} s and{" "}
+            {fmt(linStats5![1]!.mu1 - ovStats.m[1]!.mu1, 2)} s. With one cut at the time of
+            Example 7 ({fmt(tCut, 1)} s) the first fraction is {pct(ovStats.midCut.first.purity, 2)} pure
+            and the second {pct(ovStats.midCut.second.purity, 2)}.
+          </Text>
           <Group gap="sm" wrap="wrap">
-            <Text size="sm">R_s = <b>{fmt(Rs, 3)}</b></Text>
-            <Badge size="sm" variant="light" color={Rs >= 1.5 ? "green" : Rs >= 1 ? "yellow" : "red"}>
-              {Rs >= 1.5 ? "baseline resolved (R_s ≥ 1.5)" : Rs >= 1 ? "bases touch, not baseline" : "overlapping"}
-            </Badge>
-          </Group>
-          <Wide>
-            <Table fz="xs" striped withTableBorder>
-              <Table.Tbody>
-                <Table.Tr><Table.Td>exact, (t_R2 − t_R1)/(2(σ1+σ2))</Table.Td><Table.Td>{fmt(Rs, 3)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>fundamental, (√N/4)((α−1)/α)(k'2/(1+k'2)), N = {fmt(N2, 0)} of the second peak</Table.Td><Table.Td>{fmt(RsFund, 3)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>with the engine's {CHROM_CELLS}-cell grid counted (page, one plate per cell added)</Table.Td><Table.Td>{fmt(RsGrid, 3)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>from the engine's peaks (their moments)</Table.Td><Table.Td>{RsEngine !== null ? fmt(RsEngine, 3) : "—"}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>length for R_s = 1.5 at this velocity (R_s grows as √L)</Table.Td><Table.Td>{fmt(col.L * (1.5 / Rs) ** 2, 2)} m</Table.Td></Table.Tr>
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <Wide>
-            <Table fz="xs" striped withTableBorder>
-              <Table.Thead><Table.Tr>
-                <Table.Th>fraction</Table.Th><Table.Th>purity</Table.Th><Table.Th>recovery</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                <Table.Tr><Table.Td>before the cut ({CHROM_SOLUTES[0]})</Table.Td><Table.Td>{pct(cut.first.purity, 3)}</Table.Td><Table.Td>{pct(cut.first.recovery, 3)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>after the cut ({CHROM_SOLUTES[1]})</Table.Td><Table.Td>{pct(cut.second.purity, 3)}</Table.Td><Table.Td>{pct(cut.second.recovery, 3)}</Table.Td></Table.Tr>
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <PanelNote>
-            Equal amounts of the two solutes are injected. Purity and recovery are the page's
-            integrals of the two Gaussians either side of the cut (error functions); the cut starts
-            where the two peaks are equally many standard deviations away. The fundamental form
-            differs from the exact one because it uses one plate count for both peaks and the
-            later peak's width for both. The engine's peaks are wider than the page's Gaussians by
-            its grid, one plate per cell of L/{CHROM_CELLS} = {sig(1000 * dzEngine, 3)} mm: on a long bed
-            that is a large share, and the engine's resolution is the page's with that share added.
-          </PanelNote>
-        </Panel>
-        ) },
-      ],
-      why: [
-        { kind: "step", n: 5 },
-        { kind: "bench", node: (
-        <Panel title="the overloaded column" origin={["page", "assumption"]}
-          originNote="the page's own integration of the bed equations with a competitive Langmuir isotherm; the column, k and D_ax are the knobs above">
-          <Knobs>
-            <KnobNumber label="load b₂ c_inj (dimensionless)" value={load} min={0.005} max={3} step={0.05} decimals={3} onChange={setLoad} />
-            <KnobNumber label="saturation capacity q_s, mol/kg" value={qs} min={0.1} max={10} step={0.1} decimals={2} onChange={setQs} />
-            <KnobNumber label="injection length, s" value={tInj5} min={1} max={60} step={1} decimals={1} onChange={setTInj5} />
-          </Knobs>
-          <Switch checked={competitive} onChange={(e) => setCompetitive(e.currentTarget.checked)}
-            label="the two solutes compete for the same sites (off: each sees its own Langmuir isotherm)" />
-          {over.busy && (
-            <Group gap={8}><Loader size="xs" /><Text size="sm" c="dimmed">integrating… {over.done}/{over.total}</Text></Group>
-          )}
-          {ov && ovLin && ovStats && (
-            <>
-              <LinePlot aria="overloaded chromatogram"
-                series={[
-                  { x: ov.t, y: ov.c[0]!.map((x) => x / cInj5), color: C1, label: `${CHROM_SOLUTES[0]}, Langmuir` },
-                  { x: ov.t, y: ov.c[1]!.map((x) => x / cInj5), color: C2, label: `${CHROM_SOLUTES[1]}, Langmuir` },
-                  { x: ovLin.t, y: ovLin.c[0]!.map((x) => x / cInj5), color: C1, dash: "4 3", width: 1.3, label: `${CHROM_SOLUTES[0]}, same injection on the straight isotherm` },
-                  { x: ovLin.t, y: ovLin.c[1]!.map((x) => x / cInj5), color: C2, dash: "4 3", width: 1.3, label: `${CHROM_SOLUTES[1]}, same injection on the straight isotherm` },
-                ]}
-                xLabel="time, s" yLabel="c_out / c_inj" />
-              <Wide>
-                <Table fz="xs" striped withTableBorder style={{ minWidth: 620 }}>
-                  <Table.Thead><Table.Tr>
-                    <Table.Th>solute</Table.Th><Table.Th>peak at, s</Table.Th><Table.Th>peak c/c_inj</Table.Th>
-                    <Table.Th>first moment, s</Table.Th><Table.Th>straight isotherm, s</Table.Th>
-                    <Table.Th>mass closure</Table.Th>
-                  </Table.Tr></Table.Thead>
-                  <Table.Tbody>
-                    {[0, 1].map((i) => (
-                      <Table.Tr key={i}>
-                        <Table.Td>{CHROM_SOLUTES[i]}</Table.Td>
-                        <Table.Td>{fmt(ovStats.peakAt[i]!.t, 2)}</Table.Td>
-                        <Table.Td>{fmt(ovStats.peakAt[i]!.c / cInj5, 4)}</Table.Td>
-                        <Table.Td>{fmt(ovStats.m[i]!.mu1, 2)}</Table.Td>
-                        <Table.Td>{linStats5 ? fmt(linStats5[i]!.mu1, 2) : "—"}</Table.Td>
-                        <Table.Td>{sig(ov.closure[i]!, 2)}</Table.Td>
-                      </Table.Tr>
-                    ))}
-                  </Table.Tbody>
-                </Table>
-              </Wide>
-              <Text size="sm">
-                c_inj = {sig(cInj5, 3)} mol/m³ of each solute for {fmt(tInj5, 1)} s
-                ({sig(ov.fed[0]!, 3)} mol of each). Every peak comes out earlier than on the straight
-                isotherm, by {fmt(linStats5![0]!.mu1 - ovStats.m[0]!.mu1, 2)} s and{" "}
-                {fmt(linStats5![1]!.mu1 - ovStats.m[1]!.mu1, 2)} s in its first moment. With a cut at the
-                step-4 time ({fmt(tCut, 1)} s): first fraction {pct(ovStats.midCut.first.purity, 2)} pure,
-                second {pct(ovStats.midCut.second.purity, 2)} pure.
+            <Button size="xs" variant="light" onClick={() => setFineCheck((f) => !f)}>
+              {fineCheck ? "remove the grid check" : `repeat this run on ${2 * PAGE_CELLS} cells`}
+            </Button>
+            {fineCheck && !ovFine && <Text size="xs" c="dimmed">integrating the finer grid…</Text>}
+            {fineStats && (
+              <Text size="xs">
+                On {2 * PAGE_CELLS} cells the maxima change by {pct(fineStats.dPeak[0]!, 2)} and{" "}
+                {pct(fineStats.dPeak[1]!, 2)}, the first moments by {sig(fineStats.dMu[0]!, 2)} s and{" "}
+                {sig(fineStats.dMu[1]!, 2)} s, and the recoveries at the target purity by{" "}
+                {pct(fineStats.dRec[0]!, 2)} and {pct(fineStats.dRec[1]!, 2)}: an estimate of the error of the{" "}
+                {PAGE_CELLS}-cell grid, largest at the steep fronts, where the limiter reduces the
+                scheme to first order.
               </Text>
-              <Group gap="sm" wrap="wrap">
-                <Button size="xs" variant="light" onClick={() => setFineCheck((f) => !f)}>
-                  {fineCheck ? "drop the grid check" : `check this run on ${2 * PAGE_CELLS} cells`}
-                </Button>
-                {fineCheck && !ovFine && <Text size="xs" c="dimmed">integrating the finer grid…</Text>}
-                {fineStats && (
-                  <Text size="xs">
-                    On {2 * PAGE_CELLS} cells the peak heights change by {pct(fineStats.dPeak[0]!, 2)} and{" "}
-                    {pct(fineStats.dPeak[1]!, 2)}, the first moments by {sig(fineStats.dMu[0]!, 2)} s and{" "}
-                    {sig(fineStats.dMu[1]!, 2)} s, and the recoveries at the target purity by{" "}
-                    {pct(fineStats.dRec[0]!, 2)} and {pct(fineStats.dRec[1]!, 2)}: an estimate of the error the{" "}
-                    {PAGE_CELLS}-cell grid leaves (largest at the sharp fronts, where the limiter falls to
-                    first order).
-                  </Text>
-                )}
-              </Group>
-              <PanelNote>
-                {PAGE_CELLS} cells, second-order MUSCL faces (van Leer limiter), explicit Heun steps of
-                {" "}{sig(ov.dt * 1000, 3)} ms ({ov.steps} steps); computed in this browser in{" "}
-                {fmt(over.ms / 1000, 2)} s, a slice at a time. The mass closure is (fed − out − held)/fed
-                for each solute, integrated with the same stages as the solution.
-              </PanelNote>
-            </>
-          )}
-        </Panel>
-        ) },
-        { kind: "step", n: 6 },
-        { kind: "bench", node: (
-        <Panel title="how much, at what purity" origin="page"
-          originNote="the page's integration at each load, and the cuts it allows at the target purity">
-          <Box>
-            <Text size="sm" fw={500} mb={4}>purity target for each product</Text>
-            <SegmentedControl size="xs" value={target} onChange={setTarget}
-              data={[{ value: "0.95", label: "95 %" }, { value: "0.99", label: "99 %" }, { value: "0.999", label: "99.9 %" }]} />
-          </Box>
-          {sweep.busy && (
-            <Group gap={8}><Loader size="xs" /><Text size="sm" c="dimmed">sweeping the load… {sweep.done}/{sweep.total}</Text></Group>
-          )}
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 700 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>load b₂c_inj</Table.Th><Table.Th>injected, mol each</Table.Th>
-                <Table.Th>first cut, s</Table.Th><Table.Th>recovery 1</Table.Th><Table.Th>recovered 1, mol</Table.Th>
-                <Table.Th>second cut, s</Table.Th><Table.Th>recovery 2</Table.Th><Table.Th>recovered 2, mol</Table.Th>
-                <Table.Th>mass closure</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {sweepRows.map((row) => (
-                  <Table.Tr key={row.ld}>
-                    <Table.Td>{row.ld}</Table.Td>
-                    {row.ready ? (
-                      <>
-                        <Table.Td>{sig(row.fed0, 3)}</Table.Td>
-                        <Table.Td>{row.cc.t1 !== null ? fmt(row.cc.t1, 1) : "none"}</Table.Td>
-                        <Table.Td>{pct(row.cc.recovery1, 1)}</Table.Td>
-                        <Table.Td>{sig(row.got1, 3)}</Table.Td>
-                        <Table.Td>{row.cc.t2 !== null ? fmt(row.cc.t2, 1) : "none"}</Table.Td>
-                        <Table.Td>{pct(row.cc.recovery2, 1)}</Table.Td>
-                        <Table.Td>{sig(row.got2, 3)}</Table.Td>
-                        <Table.Td>{sig(row.closure, 2)}</Table.Td>
-                      </>
-                    ) : <Table.Td colSpan={8}><Text size="xs" c="dimmed">…</Text></Table.Td>}
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
+            )}
+          </Group>
           <PanelNote>
-            Injection length {fmt(tInj5, 1)} s and the column of the knobs above; the first product is
-            collected from the start to the first cut, the second from the second cut to the end, and
-            the middle is neither. &quot;none&quot; means no cut reaches the target. On {PAGE_CELLS} cells
-            the recoveries of the default column sit within about two percentage points of the
-            converged values (measured against 800 cells); the grid check of step 5 repeats the
-            comparison for your own knobs. Computed in{" "}
-            {fmt(sweep.ms / 1000, 2)} s in this browser, a slice at a time.
+            {PAGE_CELLS} cells, second-order MUSCL face values (van Leer limiter), explicit Heun steps of
+            {" "}{sig(ov.dt * 1000, 3)} ms ({ov.steps} steps); computed in the browser in{" "}
+            {fmt(over.ms / 1000, 2)} s. The mass closure is (fed − out − held)/fed
+            for each solute, integrated with the same stages as the solution.
           </PanelNote>
-        </Panel>
-        ) },
-      ],
-    },
+        </>
+      )}
+    </Panel>
+  );
+
+  // ---- Example 9: the sweep of the load
+  const exampleSweep = (
+    <Panel example={9} title="Recovery of the two products against load" origin="page"
+      originNote="the page's integration at each load, and the cuts allowed by the purity target">
+      <Box>
+        <Text size="sm" fw={500} mb={4}>purity target of each product</Text>
+        <SegmentedControl size="xs" value={target} onChange={setTarget}
+          data={[{ value: "0.95", label: "95 %" }, { value: "0.99", label: "99 %" }, { value: "0.999", label: "99.9 %" }]} />
+      </Box>
+      {sweep.busy && (
+        <Group gap={8}><Loader size="xs" /><Text size="sm" c="dimmed">integrating the loads… {sweep.done}/{sweep.total}</Text></Group>
+      )}
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 700 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>load b₂c_inj</Table.Th><Table.Th>injected, mol each</Table.Th>
+            <Table.Th>first cut, s</Table.Th><Table.Th>recovery 1</Table.Th><Table.Th>recovered 1, mol</Table.Th>
+            <Table.Th>second cut, s</Table.Th><Table.Th>recovery 2</Table.Th><Table.Th>recovered 2, mol</Table.Th>
+            <Table.Th>mass closure</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {sweepRows.map((row) => (
+              <Table.Tr key={row.ld}>
+                <Table.Td>{row.ld}</Table.Td>
+                {row.ready ? (
+                  <>
+                    <Table.Td>{sig(row.fed0, 3)}</Table.Td>
+                    <Table.Td>{row.cc.t1 !== null ? fmt(row.cc.t1, 1) : "none"}</Table.Td>
+                    <Table.Td>{pct(row.cc.recovery1, 1)}</Table.Td>
+                    <Table.Td>{sig(row.got1, 3)}</Table.Td>
+                    <Table.Td>{row.cc.t2 !== null ? fmt(row.cc.t2, 1) : "none"}</Table.Td>
+                    <Table.Td>{pct(row.cc.recovery2, 1)}</Table.Td>
+                    <Table.Td>{sig(row.got2, 3)}</Table.Td>
+                    <Table.Td>{sig(row.closure, 2)}</Table.Td>
+                  </>
+                ) : <Table.Td colSpan={8}><Text size="xs" c="dimmed">…</Text></Table.Td>}
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <PanelNote>
+        Injection length {fmt(tInj5, 1)} s, saturation capacity and isotherm of Example 8, column of
+        the controls. The first product is collected from the start to the first cut, the second
+        from the second cut to the end; the fraction between the cuts belongs to neither.
+        &quot;none&quot;: no cut reaches the target. For the default column at a load of 0.8 and
+        the 99 % target, the recovery of the first product on {PAGE_CELLS} cells is within three
+        percentage points of that on 400 cells (held by the page&apos;s test); the grid check of
+        Example 8 repeats the comparison on {2 * PAGE_CELLS} cells for the column of the controls. Computed in {fmt(sweep.ms / 1000, 2)} s in the browser.
+      </PanelNote>
+    </Panel>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: CHROM_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "column", title: CHROM_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleRun)] },
+    section("retention", 2, bench(exampleRetention)),
+    section("moments", 3, bench(exampleMoments)),
+    section("plates", 4, bench(plateFigure), bench(examplePlates)),
+    section("van-deemter", 5, bench(exampleVanDeemter)),
+    section("resolution", 6, bench(peaksFigure), bench(exampleResolution)),
+    section("cut", 7, bench(exampleCut)),
+    section("overload", 8, bench(exampleOverload)),
+    section("purity-target", 9, bench(exampleSweep)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Elution chromatography",
+    question: CHROM_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          For the column of the controls: k' = {fmt(r1.kprime, 2)} and {fmt(r2.kprime, 2)};
+          t_R = {fmt(r1.tR, 1)} s and {fmt(r2.tR, 1)} s; σ_t = {fmt(s1, 2)} s and {fmt(s2, 2)} s;
+          R_s = {fmt(Rs, 2)}.
+          {engMom ? <> The first moments of the engine's peaks are {fmt(engMom[0]!.mu1, 1)} s
+            and {fmt(engMom[1]!.mu1, 1)} s (t_R + t_inj/2 = {fmt(t1, 1)} s and {fmt(t2, 1)} s).</>
+            : <> The first moments of the engine's peaks appear here when the run has finished.</>}
+        </Text>
+        <OriginMark of={["page", "engine"]}
+          note="k', t_R, σ_t and R_s: the page's closed forms on the controls; the first moments: the page's integrals of the engine's outlet history" />
+      </Group>
+    ),
+    steps: CHROM_STEPS, quiz: CHROM_QUIZ, limits: CHROM_LIMITS,
+    blocks,
   };
   return <LessonDocument tool="chromatography" doc={doc} />;
 }
@@ -835,7 +999,7 @@ function EngineStatus({ busy, err, stale }: { busy: boolean; err: string | null;
     return (
       <Group gap={8}>
         <Loader size="xs" />
-        <Text size="sm" c="dimmed">running the pulse with choupoBatch in your browser…</Text>
+        <Text size="sm" c="dimmed">choupoBatch is running the pulse in the browser…</Text>
       </Group>
     );
   return null;

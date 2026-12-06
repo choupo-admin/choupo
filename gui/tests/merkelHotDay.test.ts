@@ -53,20 +53,26 @@ describe("merkel hot-day record", () => {
   });
 });
 
-describe("merkel lesson step 6", () => {
-  const s6 = MERKEL_STEPS.find((s) => s.n === 6)!;
-  it("cites no number of the record in prose (the table owns them)", () => {
-    const text = s6.body + (s6.note ?? "");
+describe("merkel chapter, the section on the design wet bulb", () => {
+  const s10 = MERKEL_STEPS.find((s) => s.n === 10)!;
+  it("cites no number of the record in prose (the table and Example 7 own them)", () => {
+    const text = s10.body + (s10.note ?? "");
     for (const r of ok) expect(text).not.toContain(r.Q_kW!.toFixed(2));
   });
-  it("points at the utilities tool and at the live knobs", () => {
-    expect(s6.note).toContain("utilities-heat-quality");
-    expect(s6.note).toContain("air in T");
-    expect(s6.note).toContain("air moisture");
+  it("points at the utilities chapter and at the live controls", () => {
+    expect(s10.note).toContain("utilities-heat-quality");
+    expect(s10.note).toContain("air in T");
+    expect(s10.note).toContain("air moisture");
   });
-  it("the tool renders it after step 5, with the table", () => {
+  it("does the hours arithmetic it states: 0.4 % of 8760 h", () => {
+    expect(Math.round(0.004 * 8760)).toBe(35);
+    expect(s10.body).toContain("about 35 hours");
+  });
+  it("the page draws the record as Example 7, in the last section, with its origin", () => {
     const SRC = readFileSync("src/ui/methods/MerkelTool.tsx", "utf8");
-    expect(SRC.indexOf('{ kind: "step", n: 6 }')).toBeGreaterThan(SRC.indexOf('{ kind: "step", n: 5 }'));
-    expect(SRC).toContain("<HotDayTable />");
+    expect(SRC).toContain('section("hot-day", 10, bench(exampleHotDay))');
+    const ex = SRC.slice(SRC.indexOf("<Example n={7}"));
+    expect(ex.indexOf("<OriginMark of=\"engine\" run={recorded} />")).toBeGreaterThan(0);
+    expect(ex.indexOf("<HotDayTable />")).toBeGreaterThan(0);
   });
 });

@@ -27,7 +27,10 @@
         make a Find hit and a `&step=` link ambiguous);
     R3  the numbers of the numbered chapters ("n · title", and a part that
         begins with a number or "Part n") ascend in DOM order;
-    R4  at most two parts (<h4>) come before the first numbered step.
+    R4  at most two parts (<h4>) come before the first numbered step.  Not
+        applied to a handbook chapter (C535, docs/design/c535-handbook-chapter.md):
+        its sections are <h4> titled by their quantity and its steps carry no
+        number, so the rule of the numbered form has nothing to count.
   A page that fails today is pinned BY NAME in chapterOrderDebt.tsv with the
   rule it breaks.  The ratchet is exact: a page that fails and is not pinned
   fails, and a pinned page that no longer fails fails too, so the file can only
@@ -56,8 +59,8 @@ export function headingsOf(html: string): Heading[] {
 
 const NUM = /^(?:Part\s+)?(\d+)\s*(?:[·.:)-]|$)/i;
 
-/** The rules R1..R4 on one page's headings; the list of rules it breaks. */
-export function breaks(h: readonly Heading[]): string[] {
+/** The rules R1..R4 on one page's headings; the list of rules it breaks (R4 only off the handbook form). */
+export function breaks(h: readonly Heading[], form?: "handbook"): string[] {
   const out: string[] = [];
   if (h.some((x) => !x.title)) out.push("R1");
   const seen = new Set<string>();
@@ -86,7 +89,7 @@ export function breaks(h: readonly Heading[]): string[] {
     if (x.level === 5 && NUM.test(x.title)) break;
     if (x.level === 4) parts++;
   }
-  if (parts > 2) out.push("R4");
+  if (parts > 2 && form !== "handbook") out.push("R4");
   return out;
 }
 

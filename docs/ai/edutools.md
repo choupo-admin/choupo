@@ -20,7 +20,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **What is a temperature?** (`what-is-temperature`, introductory): See what temperature really decides: the direction of heat.
 - **What is entropy?** (`what-is-entropy`, introductory): Balance entropy on two blocks: transfer in, generation never negative.
-- **What is exergy?** (`what-is-exergy`, core): See why the same heat buys different work at different temperatures.
+- **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
 - **How do we know a thermometer is right?** (`thermometer-trust`, core): Judge when a thermometer reading deserves your trust.
 - **Four ways to price a mixture (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Compare four ways of pricing one mixture, by what each knew.
 - **COSMO-SAC, derived (σ-profiles → activity coefficient)** (`cosmo-sac-theory`, advanced): Follow COSMO-SAC from sigma-profile to activity coefficient.
@@ -47,31 +47,31 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Separations & phase equilibria
 
-- **Ponchon-Savarit, derived (the enthalpy diagram)** (`ponchon-savarit`, core): Solve distillation on the enthalpy diagram with a difference point.
+- **Ponchon-Savarit method** (`ponchon-savarit`, core): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
 - **The same sulfur, one unit earlier (sour water)** (`sour-water`, core): Watch dissolved H2S split into species as the pH moves.
-- **Flash (operating line)** (`flash-operating-line`, core): Find a single flash stage where the operating line meets equilibrium.
-- **Distillation (McCabe-Thiele)** (`mccabe`, core): Count the stages a reflux ratio buys.
-- **Distillation shortcut (FUG)** (`fug`, core): Estimate minimum stages, minimum reflux and stages before a rigorous column.
-- **Equilibrium stages or rate-based?** (`equilibrium-or-rate-based`, advanced): Decide when equilibrium stages with one efficiency are enough for a column.
-- **Absorption (Kremser)** (`kremser`, core): See how stage count sets solute recovery in an absorber.
-- **Why the transfer unit was invented** (`transfer-unit`, core): See a packed height split into separation difficulty and packing quality.
-- **One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film** (`one-flux-many-units`, core): Convert film coefficients and Henry constants; see a film reaction speed absorption.
-- **Which dryer for which product** (`dryer-selection`, core): Choose a dryer type from the feed, heat sensitivity, scale and mode.
+- **Equilibrium flash** (`flash-operating-line`, core): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
+- **Distillation (McCabe-Thiele)** (`mccabe`, core): Equilibrium stages of a binary column by the McCabe-Thiele construction.
+- **Shortcut column design (FUG)** (`fug`, core): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.
+- **Equilibrium-stage and rate-based column models** (`equilibrium-or-rate-based`, advanced): Tray efficiency, HETP and the rate-based model of a column.
+- **Stagewise absorption and stripping** (`kremser`, core): Absorption factor and Kremser equation against the engine's stagewise absorber.
+- **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
+- **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
+- **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
 - **Batch still (Rayleigh)** (`rayleigh`, core): Integrate a batch still's composition history graphically.
 - **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
-- **Column design (real mixture)** (`column-design`, core): Reflux against stages, cost optimum and the shortcut's error, real mixture.
-- **Where to feed (feed stage)** (`feed-stage`, core): Where the feed goes, and what the wrong stage costs in steam.
-- **A network of columns** (`column-network`, advanced): Several columns and a recycle, designed from the products inwards.
-- **Why did it not dry?** (`why-did-it-not-dry`, core): Find whether air, clock or isotherm stopped a dryer.
-- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.
-- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Dose, stage and time a tank of solution on a known isotherm.
-- **Which adsorbent for which separation** (`adsorbent-selection`, core): Match eight industrial adsorbents to five separations, each claim with its page.
-- **Adsorption breakthrough** (`breakthrough`, core): Watch a bed's mass-transfer zone eat capacity before saturation.
-- **Sizing a bed from a breakthrough curve (LUB)** (`lub-scaleup`, core): Size a plant bed from a laboratory breakthrough curve.
-- **Chromatography: peaks, plates and resolution** (`chromatography`, core): Separate two solutes on a column: retention, peak width, resolution, overload.
+- **Column design** (`column-design`, core): Reflux against stages, diameter, height, installed cost and the optimum reflux.
+- **Feed-stage location** (`feed-stage`, core): Optimum feed stage, and the penalty of a misplaced feed.
+- **A network of columns** (`column-network`, advanced): Column sequences and plants with a recycle, on two recorded plants.
+- **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
+- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
+- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
+- **Selection of an adsorbent** (`adsorbent-selection`, core): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
+- **Fixed-bed adsorption: the breakthrough curve** (`breakthrough`, core): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
+- **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
+- **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
 - **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Find when a bed lifts, how it bubbles and what gas bypasses.
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Compare concentration and diafiltration modes for a UF/NF batch.
-- **Extraction (Hunter-Nash)** (`hunter-nash`, core): Step off extraction stages from one difference point.
+- **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - **When do I open the press?** (`filter-press-cycle`, core): Find the cake size that gives a press its best rate.
 - **How many phases? Gibbs energy and the tangent plane** (`how-many-phases`, advanced): Find out why equal fugacities do not prove a split.
 - **Why does a fluid have two roots? The loop, the spinodals, equal areas** (`two-roots`, core): See why a cubic gives two roots, and which the engine takes.
@@ -79,13 +79,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Heat transfer & energy
 
 - **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
-- **Which towel dries first?** (`which-towel-dries-first`, introductory): Predict which of two wet things dries first, then watch why.
-- **Psychrometric chart** (`psychro`, core): Locate humid-air states and drying paths on a psychrometric chart.
-- **Utilities and the quality of heat** (`utilities-heat-quality`, core): See why heat far from ambient costs more, and where recovery stops.
-- **Pinch composite curves** (`pinch-composite`, core): Find the pinch and the minimum hot and cold utility.
-- **Heat exchanger (ε-NTU)** (`entu`, core): See when more heat-exchanger area stops paying.
-- **Cooling tower (Merkel)** (`merkel`, core): Read a cooling tower's driving force off Merkel's diagram.
-- **Drying curve (batch tray)** (`drying`, core): Read the constant- and falling-rate periods off a drying curve.
+- **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
+- **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
+- **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.
+- **Pinch analysis** (`pinch-composite`, core): Composite curves, the problem table and the minimum hot and cold utility.
+- **Heat exchanger rating (ε-NTU)** (`entu`, core): Rate a heat exchanger: effectiveness, NTU and the link to LMTD.
+- **Cooling towers (Merkel)** (`merkel`, core): Range, approach, wet bulb and the Merkel number of a cooling tower.
+- **Drying curve (batch dryer)** (`drying`, core): Batch drying: the drying curve, its two periods and the drying time.
 
 ### Reaction engineering
 
@@ -105,18 +105,18 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Hydraulics & control
 
-- **Pump vs system curve** (`pump-system`, core): Find a pump's operating point where it meets the system curve.
-- **Compressing a gas: work, discharge temperature and staging** (`compression`, core): Compress a gas in stages: work, discharge temperature, intercooling, real gas.
+- **Centrifugal pump in its system** (`pump-system`, core): System curve, pump curve, operating point, NPSH and flow control.
+- **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
 - **How a plant tells you something is wrong** (`fault-diagnosis`, core): Find what is wrong with a plant from its measurements.
 - **Where to put a control loop** (`loop-placement`, core): Count valves, hold the inventory, pair loops by relative gain.
-- **Which compressor, and how far can I turn it down?** (`compressor-choice`, core): Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.
-- **Why does a correctly sized valve still control badly?** (`control-valve`, core): See what a line does to a control valve: authority, gain, rangeability.
-- **Large pressure letdown: choked flow, cavitation, flashing and noise** (`letdown`, advanced): See what a large pressure letdown does: choking, cavitation, flashing.
+- **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
+- **Control valves: installed characteristic and gain** (`control-valve`, core): Flow coefficient, authority, installed characteristic, gain and choking of a valve.
+- **Large pressure letdown: throttling, flashing, choked flow and cavitation** (`letdown`, advanced): Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.
 - **Column control (structure & instruments)** (`column-control`, core): See which measurements a column's composition loops can use.
 - **Frequency response (Bode diagram)** (`bode`, core): Check a loop's stability and margins before switching it on.
 - **Operator panels and alarms** (`operator-panels`, core): Choose what an operator sees, in what form, and which alarms.
 - **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Make noisy plant meters close a mass balance, with Bayes.
-- **How far can a gas line go?** (`gas-line`, core): See how a gas line chokes, and where the textbook shortcut fails.
+- **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
 
 ### Process design & economics
 
@@ -159,11 +159,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ## Guided sequences (one subject, several tools in order)
 
-- **Drying** (`drying`): From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.  Steps: Start (`which-towel-dries-first`); Chart (`psychro`); Curve (`drying`); Choose (`dryer-selection`); Diagnose (`why-did-it-not-dry`).
-- **Adsorption** (`adsorption`): From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Choose (`adsorbent-selection`).
-- **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
+- **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
+- **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Selection (`adsorbent-selection`).
+- **Distillation** (`distillation`): Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.  Steps: Flash (`flash-operating-line`); McCabe-Thiele (`mccabe`); Ponchon-Savarit (`ponchon-savarit`); Shortcut (`fug`); Design (`column-design`); Feed (`feed-stage`); Models (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
-- **Heat** (`heat`): From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.  Steps: Quality (`what-is-exergy`); Utilities (`utilities-heat-quality`); Exchanger (`entu`); Pinch (`pinch-composite`); Tower (`merkel`).
-- **Pressure and flow** (`pressure-and-flow`): From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Compress (`compression`); Choose (`compressor-choice`); Letdown (`letdown`).
-- **Absorption and extraction** (`absorption-extraction`): How many stages, or how tall a column, moving a solute from one phase to another needs.  Steps: Stages (`kremser`); Height (`transfer-unit`); Units (`one-flux-many-units`); Extraction (`hunter-nash`).
+- **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
+- **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
+- **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: Stages (`kremser`); Height (`transfer-unit`); Coefficients (`one-flux-many-units`); Extraction (`hunter-nash`).

@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  compressorChoice -- "Which compressor, and how far can I turn it down?"
-  (C510), held to what it claims about itself:
+  compressorChoice -- the chapter "Compressor selection" (C510; a handbook
+  chapter since C535), held to what it claims about itself:
 
     * the machine chart the page draws is the ENGINE's: it is read from the
       design sheets this tree's native build wrote (compressor03 and the
@@ -27,10 +27,14 @@
     * the ceiling and the recycle arithmetic are checked against compression.ts's
       own `stage` (the driver ceiling reproduces the driver rating) and by the
       mass balance;
-    * the feed the page scales for card 5 is the feed the witness declares;
-    * the lesson: every equation parses, each leadsTo exists, the registry entry
-      is live, the grid has its seven questions and four machines, and the page
-      renders with no NaN or "undefined".
+    * the feed the page scales for Example 8 is the feed the witness declares;
+    * the table of types and the common constants the chapter prints are the
+      constants of src/postProcessing/sizing/CompressorDesign.cpp, read here;
+    * the chapter: every equation parses, each leadsTo exists, the registry entry
+      is live, the service table has its seven characteristics and four types,
+      the prose addresses nobody, and the page renders in the handbook form (the
+      chart before its text, nine examples, no prediction gate, no anchor tag)
+      with no NaN or "undefined".
 
   WHAT THIS CANNOT PROVE: that the browser's WASM run gives the sheet this tree's
   native binary wrote (same C++), nor any teaching judgement, nor that a grid
@@ -50,12 +54,13 @@ import {
   readDuty, rMaxAt, shutOffRatio, suctionMix, swapGas, type Chart,
 } from "../src/ui/methods/compressorChoiceMath.js";
 import {
-  CC_LIMITS, CC_QUIZ, CC_STEPS, GRID, GRID_MACHINES, GRID_QUESTIONS,
+  CC_LIMITS, CC_OPENING, CC_QUIZ, CC_STEPS, ENGINE_COMMON, GRID, GRID_MACHINES, GRID_QUESTIONS, TYPE_DEFAULTS,
 } from "../src/ui/methods/compressorChoiceLesson.js";
 import { OVERPRESSURE_STEPS } from "../src/ui/methods/overpressureLesson.js";
-import { PLANT_COMPRESSORS } from "../src/ui/methods/compressorChoicePlant.js";
+import { PLANT_COMPRESSORS, PLANT_RUN } from "../src/ui/methods/compressorChoicePlant.js";
 import { AIR_FEED_KMOL_H, AIR_FEED_T, CompressorChoiceTool } from "../src/ui/methods/CompressorChoiceTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { witnessOutputFiles } from "./witnessRead.js";
 
@@ -158,9 +163,20 @@ describe("compressor-choice: the recorded plant points", () => {
     expect(PLANT_COMPRESSORS.map((p) => p.name)).toEqual(["N2Boost", "MakeupComp1", "MakeupComp2", "RecycleComp"]);
     expect(PLANT_COMPRESSORS.filter((p) => p.ratio < 1.4).map((p) => p.name)).toEqual(["RecycleComp"]);
   });
+  it("the record carries its case (bundled identifier, no tutorials/ prefix) and the engine's commit", () => {
+    expect(PLANT_RUN.case).toBe("plant/ammoniaPEQ_baseCase");
+    expect(PLANT_RUN.engineCommit).toMatch(/^[0-9a-f]{10}$/);
+    //  what Example 2 says of the four in prose
+    const rc = PLANT_COMPRESSORS.find((p) => p.name === "RecycleComp")!;
+    for (const p of PLANT_COMPRESSORS) {
+      expect(p.machine).toBe("centrifugal");
+      expect(rc.ratio).toBeLessThanOrEqual(p.ratio);
+      expect(rc.powerShaftKW).toBeLessThanOrEqual(p.powerShaftKW);
+    }
+  });
 });
 
-describe("compressor-choice: card 1, the same machine for two gases", () => {
+describe("compressor-choice: Example 3, one volume and ratio for two gases", () => {
   it("the two engine duties differ in molar mass by a factor above three but in volume and ratio by far less", () => {
     const a = air().duty, r = real().duty;
     expect(a.MW / r.MW).toBeGreaterThan(3);
@@ -175,7 +191,7 @@ describe("compressor-choice: card 1, the same machine for two gases", () => {
     expect(self.mdot / a.mdot).toBeGreaterThan(0.9);
     expect(self.mdot / a.mdot).toBeLessThan(1.1);
   });
-  it("the algebra of step 1: W = P1 Q (r^m - 1) / (m etaP), with the density of the real gas", () => {
+  it("the algebra of the duty section: W = P1 Q (r^m - 1) / (m etaP), with the density of the real gas", () => {
     const d = air().duty;
     const m = (d.n - 1) / d.n;
     const R = 8314.462618;
@@ -186,7 +202,7 @@ describe("compressor-choice: card 1, the same machine for two gases", () => {
   });
 });
 
-describe("compressor-choice: card 4, the ceiling", () => {
+describe("compressor-choice: Example 7, the highest pressure", () => {
   it("at the driver ceiling, the staged shaft power is the driver rating, and the design ratio sits below it", () => {
     const a = air();
     const rmax = driverCeilingRatio(a.duty, a.driver);
@@ -209,7 +225,7 @@ describe("compressor-choice: card 4, the ceiling", () => {
   });
 });
 
-describe("compressor-choice: card 5, the recycle", () => {
+describe("compressor-choice: Example 8, the recycle", () => {
   it("a demand above the floor needs no recycle; below it the recycle is the difference", () => {
     expect(antiSurge(0.9, 0.7, 0.1)).toMatchObject({ total: 0.9, recycle: 0, share: 0 });
     const r = antiSurge(0.5, 0.7, 0.1);
@@ -240,29 +256,109 @@ describe("compressor-choice: card 5, the recycle", () => {
   });
 });
 
-describe("compressor-choice: the lesson", () => {
+describe("compressor-choice: the table of types is the engine's", () => {
+  const cpp = readFileSync("../src/postProcessing/sizing/CompressorDesign.cpp", "utf-8");
+  /** The value of a `const Assumption <name> { "<key>", <value>, ...` of the C++. */
+  const assumption = (name: string): { key: string; value: number } => {
+    const m = new RegExp(`const Assumption ${name}\\s*\\{\\s*"([^"]+)",\\s*([0-9.]+),`).exec(cpp);
+    if (!m) throw new Error(`CompressorDesign.cpp carries no Assumption ${name}`);
+    return { key: m[1]!, value: Number(m[2]) };
+  };
+  const of = (m: string) => TYPE_DEFAULTS.find((t) => t.machine === m)!;
+
+  it("four types, in the engine's order", () => {
+    expect(TYPE_DEFAULTS.map((t) => t.machine)).toEqual([...GRID_MACHINES]);
+    const order = [...cpp.matchAll(/^\s*\{ "(centrifugal|axial|screw|reciprocating)",\s+[0-9.e]+,/gm)].map((m) => m[1]);
+    expect(order).toEqual(TYPE_DEFAULTS.map((t) => t.machine));
+  });
+  it("efficiencies and their kind", () => {
+    expect(assumption("centrifugalEta")).toEqual({ key: "etaPolytropic", value: of("centrifugal").eta });
+    expect(of("centrifugal").etaKind).toBe("polytropic");
+    expect(assumption("axialEta")).toEqual({ key: "etaAdiabatic", value: of("axial").eta });
+    expect(assumption("screwEta")).toEqual({ key: "etaAdiabatic", value: of("screw").eta });
+    for (const m of ["axial", "screw", "reciprocating"]) expect(of(m).etaKind).toBe("adiabatic");
+    //  the reciprocating efficiency is the curve of Fig 3-6, between the ratios the chapter names
+    expect(of("reciprocating").eta).toBeNull();
+    expect(cpp).toMatch(/recipR\[\]\s*=\s*\{ 1\.5,[^}]*, 6\.5 \}/);
+    expect(of("reciprocating").etaSource).toContain("1.5 to 6.5");
+  });
+  it("mechanical loss", () => {
+    expect(assumption("centrifugalMech").value).toBe(of("centrifugal").mech);
+    expect(assumption("axialMech").value).toBe(of("axial").mech);
+    expect(assumption("noMech").value).toBe(of("screw").mech);
+    expect(assumption("noMech").value).toBe(of("reciprocating").mech);
+  });
+  it("discharge-temperature limits: two in the source, two the case declares", () => {
+    expect(assumption("cDischargeLimit")).toEqual({ key: "maxDischargeT", value: of("centrifugal").Tmax });
+    expect(assumption("rDischargeLimit")).toEqual({ key: "maxDischargeT", value: of("reciprocating").Tmax });
+    expect(of("axial").Tmax).toBeNull();
+    expect(of("screw").Tmax).toBeNull();
+    expect(cpp).toContain("machine has no discharge-temperature limit in the source");
+    //  475 F and 300 F, as the chapter's sources say
+    expect((475 - 32) / 1.8 + 273.15).toBeCloseTo(of("centrifugal").Tmax!, 2);
+    expect((300 - 32) / 1.8 + 273.15).toBeCloseTo(of("reciprocating").Tmax!, 2);
+  });
+  it("the ratio of one stage is limited for the screw only", () => {
+    expect(assumption("screwRatioLimit")).toEqual({ key: "maxRatioPerStage", value: of("screw").rStageMax });
+    for (const m of ["centrifugal", "axial", "reciprocating"]) expect(of(m).rStageMax).toBeNull();
+    expect((14.7 + 45) / 14.7).toBeCloseTo(of("screw").rStageMax!, 2);
+  });
+  it("the constants common to every type, and those the prose of the chapter states", () => {
+    expect(assumption("driverMargin").value).toBe(ENGINE_COMMON.driverMargin);
+    expect(assumption("coolerDropFraction").value).toBe(ENGINE_COMMON.coolerDropFraction);
+    expect(assumption("coolerDropMin").value).toBe(ENGINE_COMMON.coolerDropMinPa);
+    expect(cpp).toMatch(new RegExp(`maxStages = ${ENGINE_COMMON.maxStages};`));
+    expect(cpp).toContain(`(s.elements + 7) / ${ENGINE_COMMON.impellersPerCasing}`);
+    expect(cpp).toContain(`${ENGINE_COMMON.headPerImpellerFtLbf}.0 - ${ENGINE_COMMON.headDropAbove}.0 * (c.MW - MWref)`);
+    expect(cpp).toContain(`${ENGINE_COMMON.headPerImpellerFtLbf}.0 + ${ENGINE_COMMON.headRiseBelow}.0 * (MWref - c.MW)`);
+    expect(cpp).toContain(`MWref = ${ENGINE_COMMON.headRefMW}.0;`);
+    expect(cpp).toContain(`psiW = ${ENGINE_COMMON.axialPsi};`);
+    expect(cpp).toContain(`um = ${ENGINE_COMMON.axialTipFtS}.0 * 0.3048;`);
+    expect(cpp).toContain("frac < 0.2");
+    expect(cpp).toContain(`rTotal < ${ENGINE_COMMON.chartRmin} &&`);
+    expect(cpp).toContain("cfm > 1.0e6");
+    expect(ENGINE_COMMON.chartQmaxCfm).toBe(1.0e6);
+    //  the numbers the prose of the impeller and section paragraphs types
+    const s4 = CC_STEPS.find((s) => s.n === 4)!.body, s5 = CC_STEPS.find((s) => s.n === 5)!.body;
+    for (const frag of ["10 000 ft·lbf/lb", "28 to 30", "by 100 ft·lbf/lb", "by 200", "above 29", "under 0.2", "eight impellers", "0.29", "720 ft/s"])
+      expect(s4, frag).toContain(frag);
+    for (const frag of ["2 %", "2 psi", "from 1 to 12"]) expect(s5, frag).toContain(frag);
+    expect(0.3048 * 9.80665).toBeCloseTo(2.989, 3);          // 1 ft·lbf/lb in J/kg, as the prose prints it
+    expect(cpp).toContain("ftlbf_to_Jkg = 0.3048 * 9.80665");
+  });
+  it("the engine's stage exponents are the ones the duty section states", () => {
+    expect(cpp).toContain("s.a = std::log(T2s / T1) / std::log(s.r);");
+    expect(cpp).toContain("s.n    = 1.0 / (1.0 - s.a / s.etaP);");
+    expect(cpp).toContain("const scalar Zavg = 0.5 * (s.Z1 + s.Z2);");
+    expect(cpp).toContain("s.Wshaft = s.Wgas * (1.0 + mech);");
+    expect(cpp).toContain("std::abs(best.stages.front().dhCheck) > 0.05");
+  });
+});
+
+describe("compressor-choice: the chapter", () => {
   const steps = CC_STEPS;
-  it("every equation parses, and the five steps are numbered 1..5", () => {
-    expect(steps.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("every equation parses, and the nine sections are numbered 1..9", () => {
+    expect(steps.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     for (const s of steps) {
       if (s.formula) expect(texParses(s.formula), `step ${s.n} formula`).toBe(true);
       for (const d of s.derivation ?? []) if (d.eq) expect(texParses(d.eq), `step ${s.n} derivation`).toBe(true);
       for (const w of s.where ?? []) expect(texParses(w.sym), `step ${s.n} symbol ${w.sym}`).toBe(true);
     }
   });
-  it("the lesson never copies a corner of the engine's chart into prose", () => {
+  it("the chapter never copies a corner of the engine's chart into prose", () => {
     const text = steps.map((s) => `${s.body} ${s.note ?? ""}`).join(" ");
     for (const r of air().chart.regions)
       for (const v of [r.QminCfm, r.QmaxCfm, r.rMaxAtQmin, r.rMaxAtQmax])
-        expect(new RegExp(`(^|[^0-9.])${String(v).replace(".", "\\.")}([^0-9]|$)`).test(text),
-          `the lesson states the corner ${v}`).toBe(false);
+        // a head constant in ft·lbf/lb (the head-per-impeller rule's 100 and 200) is not a chart corner
+        expect(new RegExp(`(^|[^0-9.])${String(v).replace(".", "\\.")}(?![0-9])(?!\\s*ft)`).test(text),
+          `the chapter states the corner ${v}`).toBe(false);
   });
-  it("the step-4 link names a step the overpressure lesson has", () => {
-    const lt = steps.find((s) => s.n === 4)!.leadsTo!;
+  it("the closed-outlet section links a step the overpressure lesson has", () => {
+    const lt = steps.find((s) => s.n === 7)!.leadsTo!;
     expect(lt.tool).toBe("overpressure");
     expect(OVERPRESSURE_STEPS.some((s) => s.title === lt.stepTitle)).toBe(true);
   });
-  it("the grid answers seven questions for four machines, each cell with a reason, and is marked authored", () => {
+  it("the service table has seven characteristics for four types, each cell with a reason, and is marked authored", () => {
     expect(GRID_QUESTIONS).toHaveLength(7);
     expect(GRID_MACHINES).toHaveLength(4);
     for (const q of GRID_QUESTIONS)
@@ -272,9 +368,24 @@ describe("compressor-choice: the lesson", () => {
       }
     expect(steps.find((s) => s.n === 3)!.body).toContain("AUTHORED");
   });
-  it("the limits name the missing characteristic map, and the quiz points at steps that exist", () => {
+  it("the limits name the characteristic map the engine holds none of, and the problems point at sections that exist", () => {
     expect(CC_LIMITS.some((l) => l.id === "no-map")).toBe(true);
     for (const q of CC_QUIZ) for (const n of q.steps) expect(steps.some((s) => s.n === n)).toBe(true);
+    //  the ids other files may name are kept
+    for (const id of ["same-power", "two-numbers", "overlap", "closed-valve", "recycle-cost"])
+      expect(CC_QUIZ.some((q) => q.id === id), id).toBe(true);
+  });
+  it("the prose is a handbook's: nobody is addressed, nothing is promised, no misconception is announced", () => {
+    const prose = [CC_OPENING, ...steps.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.where ?? []).map((w) => w.means),
+      ...(s.derivation ?? []).map((d) => d.step), s.leadsTo?.body ?? ""]),
+      ...CC_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...CC_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options]),
+      ...GRID_QUESTIONS.map((q) => q.ask),
+      ...GRID_MACHINES.flatMap((m) => GRID_QUESTIONS.map((q) => GRID[q.id][m].why)),
+      ...TYPE_DEFAULTS.flatMap((t) => [t.principle, t.etaSource, t.mechSource, t.TmaxSource, t.rStageSource])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your|yours|we|our)\b/i);
+    expect(prose).not.toMatch(/misconception|in ten minutes|by the end of|predict/i);
+    for (const t of steps.map((s) => s.title)) expect(t.endsWith("?"), t).toBe(false);
   });
   it("the registry entry is live, on the Hydraulics & control shelf, with its theory anchor", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "compressor-choice")!;
@@ -284,13 +395,52 @@ describe("compressor-choice: the lesson", () => {
   });
 });
 
-describe("compressor-choice: the page renders", () => {
+describe("compressor-choice: the page renders as a handbook chapter", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(CompressorChoiceTool)));
   it("renders every card, with the authored badge, without NaN or undefined", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(CompressorChoiceTool)));
-    for (const c of ["duty", "chart", "grid", "ceiling", "recycle"])
+    for (const c of ["duty", "chart", "types", "grid", "ceiling", "recycle"])
       expect(html).toContain(`data-cc-card="${c}"`);
     expect(html).toContain("data-cc-authored");
     expect(html).not.toMatch(/NaN|undefined/);
-    expect(html).toContain("Which compressor, and how far can I turn it down?");
+    expect(html).toContain("Compressor selection");
+  });
+  it("the form: an opening paragraph, plain sections, no lead box, no anchor tag, nothing that waits for an answer", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("Which compressor, and how far can I turn it down?");
+  });
+  it("the chart stands before its own text, and the sections follow in the order of the chapter", () => {
+    const at = (needle: string): number => { const i = html.indexOf(needle); expect(i, needle).toBeGreaterThan(-1); return i; };
+    expect(at('data-cc-card="chart"')).toBeLessThan(at("The chart has the actual inlet flow on the abscissa"));
+    const ids = ["chart", "duty", "types", "impellers", "sections", "operating-limits", "closed-outlet", "anti-surge", "datasheet"];
+    const pos = ids.map((id) => at(`data-handbook-section="${id}"`));
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
+    //  each section is titled by its step, so the index is the table of contents
+    for (const s of CC_STEPS) expect(html).toContain(`>${s.title.replace(/&/g, "&amp;")}</h4>`);
+    expect(at(">Problems</h4>")).toBeGreaterThan(pos[pos.length - 1]!);
+    expect(at(">Limits and sources</h4>")).toBeGreaterThan(at(">Problems</h4>"));
+  });
+  it("nine worked examples, numbered in order, each inside the section of its quantity", () => {
+    const found = [...html.matchAll(/data-example="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(found).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(html).toMatch(/<h5[^>]*>Example 2\. Four compressors of the reference ammonia plant \(recorded run\)<\/h5>/);
+    //  the recorded points are printed, with the unit names of the case
+    for (const p of PLANT_COMPRESSORS) expect(html).toContain(`data-cc-plant="${p.name}"`);
+  });
+  it("the section keys the chapter aliases point to are the slugs of its headings", () => {
+    expect(CC_STEPS.map((s) => chapterSlug(s.title))).toEqual([
+      "selection-chart-actual-inlet-flow-and-pressure-ratio",
+      "duty-inlet-volume-flow-pressure-ratio-and-head",
+      "types-of-compressor",
+      "impellers-per-section-and-specific-speed",
+      "number-of-sections-and-discharge-temperature",
+      "operating-limits-of-each-type",
+      "maximum-discharge-pressure-against-a-closed-outlet",
+      "surge-margin-and-the-anti-surge-recycle",
+      "datasheet",
+    ]);
   });
 });

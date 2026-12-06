@@ -47,6 +47,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { breaks, headingsOf, type Heading } from "./chapterOrderKit.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { CHAPTER_ALIASES, aliasesOf, chapterSlug } from "../src/ui/methods/chapters.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = readFileSync(join(HERE, "../src/ui/MethodsWorkspace.tsx"), "utf8");
@@ -92,14 +93,17 @@ describe("the chapter order of every live EduTool (menu = DOM order)", () => {
     if (e && e.status === "live") live.set(id, t);
   }
   const results = new Map<string, string[] | "unrendered">();
+  const pages = new Map<string, string>();
 
   it("renders every live prop-free tool and applies R1 to R4", async () => {
     expect(live.size).toBeGreaterThan(90);
     for (const [id, [mod, exp]] of live) {
       const html = await render(id, mod, exp);
       if (html === null) { results.set(id, "unrendered"); continue; }
+      pages.set(id, html);
       const h = headingsOf(html);
-      results.set(id, h.length >= 4 ? breaks(h) : []);
+      const form = html.includes("data-handbook-opening") ? "handbook" as const : undefined;
+      results.set(id, h.length >= 4 ? breaks(h, form) : []);
     }
     expect(results.size).toBe(live.size);
   }, 900000);
@@ -117,6 +121,21 @@ describe("the chapter order of every live EduTool (menu = DOM order)", () => {
     expect(stale, "pinned pages that no longer fail: delete the row").toEqual([]);
   });
 
+  it("every renamed key (CHAPTER_ALIASES) opens a heading or an anchored element of its own page", () => {
+    let held = 0;
+    for (const tool of Object.keys(CHAPTER_ALIASES)) {
+      const html = pages.get(tool);
+      if (html === undefined) continue;          // mounted with props (psychro): held by its own test
+      const keys = new Set(headingsOf(html).map((x) => chapterSlug(x.title)));
+      for (const [old, key] of Object.entries(aliasesOf(tool))) {
+        expect(keys.has(key) || html.includes(`data-chapter-anchor="${key}"`), `${tool}: ${old} -> ${key}`).toBe(true);
+        expect(keys.has(old), `${tool}: ${old} is a heading again: delete the alias`).toBe(false);
+        held++;
+      }
+    }
+    expect(held).toBeGreaterThan(50);
+  });
+
   it("the rules themselves, on small pages", () => {
     const h = (...t: [4 | 5, string][]): Heading[] => t.map(([level, title]) => ({ level, title }));
     expect(breaks(h([5, "1 · a"], [5, "2 · b"], [5, "3 · c"], [5, "4 · d"]))).toEqual([]);
@@ -128,5 +147,6 @@ describe("the chapter order of every live EduTool (menu = DOM order)", () => {
     expect(breaks(h([5, ""], [5, "1 · b"]))).toEqual(["R1"]);
     expect(breaks(h([4, "p"], [5, "x"], [4, "q"], [5, "y"], [4, "r"], [5, "1 · z"]))).toEqual(["R4"]);
     expect(breaks(h([4, "p"], [4, "q"], [5, "1 · z"]))).toEqual([]);
+    expect(breaks(h([4, "p"], [5, "x"], [4, "q"], [5, "y"], [4, "r"], [5, "z"]), "handbook")).toEqual([]);
   });
 });

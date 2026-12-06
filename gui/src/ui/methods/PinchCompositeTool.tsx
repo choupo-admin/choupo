@@ -81,36 +81,28 @@ License
   cannot load outside a browser, and the pure helpers here must stay
   importable by the node test runner (tests/pinchCompositeTool.test.ts).
 
-  CHROME: a scrolling teaching page, not an instrument panel.  The lesson is
-  DATA (ui/methods/pinchLesson.ts) and is rendered by ONE hoisted renderer, so
-  it cannot exist in one branch and vanish in another; the definitions come
-  BEFORE the curves and the consequences — the ΔT_min trade and the three
-  rules — come after them, because a reader who has not yet seen what the
-  overlap means has nothing to read the plot with.  The knobs sit in a
-  two-column grid beside the picture.  Every honesty surface the panel
-  carried is kept: the engine's targets chip, the engine's classification,
-  the verbatim engine refusal, the candidate table's own wording and the
-  limits list.
+  A HANDBOOK CHAPTER (C535, docs/design/c535-handbook-chapter.md).  The
+  EduTool is the chapter "Pinch analysis: composite curves and energy
+  targets", drawn by LessonDocument in its handbook form: the opening
+  paragraph and the engine's targets, then the figure with its controls, then
+  one section per quantity or method (stream data, the temperature-enthalpy
+  diagram, the minimum approach, the problem table, the targets, the pinch,
+  the three rules, the candidate matches, the grand composite curve), each
+  with its worked example on the engine's numbers (pinchMoments.tsx), the
+  engine's files, the problems and the limits.  The text is DATA
+  (pinchLesson.ts).  Nothing waits for an answer: the two runs of the example
+  on the approach start with the page.  Every honesty surface is kept: the
+  engine's targets chip, the engine's classification, the engine's own error
+  text verbatim, the candidate table's own wording and the limits list.
 
-  THREE MOMENTS (DEV.md 4c C305).  The EduTool reads in three parts, each an
-  <h4> of the page: UNDERSTAND (step 1, the composite figure and the engine's
-  targets, steps 2-5, and a witness network with one exchanger across the
-  pinch so the cross-pinch term of the excess identity is seen nonzero),
-  EXPERIMENT (the knobs beside the figure, a PREDICTION asked before each
-  run and printed beside the engine's answer, the design exercise, "is it
-  economic?"), VERIFY (the files and the engine source the numbers come
-  from, the stream table, the worked cascade, the assumptions, the
-  references).  Nothing was removed to make the parts: the file names moved
-  to VERIFY, and each step's symbol definitions are folded under its
-  equation ("Symbols", one click).  The witness network's account is the
-  one computation the page owns, and it lives in case/pinchViolations.ts,
-  pure and tested; the case's own Pinch tab (`fixedSource`) keeps the
-  instrument layout and shows none of the EduTool parts.
+  The case's own Pinch tab (`fixedSource`) keeps the instrument layout: the
+  plant's targets and curves first, the sections on the approach and on the
+  three rules after them, and none of the chapter's examples.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import { lessonStepper, LessonReferences } from "./lessonStep.js";
-import { LessonLead } from "./lessonDocument.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Button, Collapse, Group, Loader, SegmentedControl, Stack, Table,
   Text, Title,
@@ -127,8 +119,8 @@ import {
   useMethodRun, useMethodRunSweep, type ScalarOverride,
 } from "../../case/methodRun.js";
 import {
-  DtminPrediction, EconomicStep, Moment, MomentsNav, NetworkExercise,
-  NoPinchPrediction, WitnessNetwork,
+  ApproachExample, CascadeExample, ClassExample, CompositeSlopeExample, GccExample,
+  ReaderNetwork, StreamCpExample, TargetsExample, WitnessNetwork,
 } from "./pinchMoments.js";
 import { useStore } from "../../state/store.js";
 import { DEFAULT_PREFS } from "../../state/displayUnits.js";
@@ -140,14 +132,15 @@ import {
 import {
   KnobField, KnobNumber, PanelNote,
 } from "./knobPanel.js";
-import { PINCH_LIMITS, PINCH_QUIZ, PINCH_STEPS } from "./pinchLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  PINCH_CHAPTER_TITLE, PINCH_LIMITS, PINCH_OPENING, PINCH_QUIZ, PINCH_STEPS,
+} from "./pinchLesson.js";
 import {
   PINCH_PASS_EXCERPT, PINCH_CLASS_TEXT, PROBLEM_TABLE_CSV_PATH, SUMMARY_CSV_PATH,
   POPULATION_CSV_PATH, parseProblemTable, parseSummary, parseStreamTable,
   grandCompositeFromTable, type ProblemRow, type StreamRow, type PinchSummary,
 } from "../../case/pinch.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 import { gccPockets } from "../../case/gccPockets.js";
 import { SortTh, useSortable } from "../SortableTable.js";
 
@@ -449,7 +442,7 @@ function UtilityArrow({ x0, x1, y, label, below }: {
 
 export const GCC_CAPTION =
   "Each temperature interval has a net surplus or a net deficit of heat, so the cascade moves left or right as T* falls. "
-  + "Where it moves back towards Q = 0 the process is feeding itself, and that is why the curve zig-zags.";
+  + "Where it moves back towards Q = 0, a surplus at higher temperature covers a deficit at lower temperature (a pocket).";
 
 export const GCC_POCKET_TEXT =
   "pocket: heat the process exchanges with itself; no utility is placed here";
@@ -798,18 +791,17 @@ export function PinchCompositeTool(
     source === "classroom" ? PINCH_WITNESS : null,
     overrides, overridesKey, "choupoSolve");
 
-  // ---- Prediction 1 (C305): the witness at 20 K and at 10 K, run only when
-  //      the student has written a guess and pressed the button.  The other
-  //      knobs are frozen at the values they had at that press. -------------
-  const [dtSnap, setDtSnap] = useState<string | null>(null);
+  // ---- The example on the approach: the four streams as set in the
+  //      controls, at 20 K and at 10 K.  The two runs start with the page and
+  //      follow the stream controls (the ΔTmin control does not enter). ------
+  const sweepKey = JSON.stringify({ ...knobValues, dTmin: 0 });
   const dtSets = useMemo(() => {
-    if (!dtSnap) return [];
-    const v = JSON.parse(dtSnap) as { [id: string]: number };
+    const v = JSON.parse(sweepKey) as { [id: string]: number };
     return [pinchOverrides({ ...v, dTmin: 20 }), pinchOverrides({ ...v, dTmin: 10 })];
-  }, [dtSnap]);
+  }, [sweepKey]);
   const dtSweep = useMethodRunSweep(
-    source === "classroom" && !fixedSource && dtSnap ? PINCH_WITNESS : null,
-    dtSets, dtSnap ?? "", "choupoSolve");
+    source === "classroom" && !fixedSource ? PINCH_WITNESS : null,
+    dtSets, sweepKey, "choupoSolve");
 
   // ---- The active result feeds the EXISTING rendering, unchanged. ----------
   const active = source === "classroom" ? method.result : appRun;
@@ -866,12 +858,12 @@ export function PinchCompositeTool(
      lesson is about. */
   const controls = (
     <>
-      <OriginMark of="assumption" note="ΔTmin and the streams you set" />
+      <OriginMark of="assumption" note="ΔTmin and the stream data set in these controls" />
       {showSourceToggle && (
         <SegmentedControl size="xs" value={source} fullWidth
           onChange={(v) => setSource(v as Source)}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -903,10 +895,13 @@ export function PinchCompositeTool(
             reset to the witness
           </Button>
           <PanelNote>
-            Classroom mode — standalone: choupoSolve (WASM) runs in the browser
+            Chapter case: choupoSolve (WASM) runs in the browser
             on the four-stream witness case, with the knob values written into
             its own dicts; every number beside the curves is the engine&apos;s
-            output.  The case and the files are named under Verify.
+            output.  Each stream is a heater or cooler of fixed duty, so a
+            supply temperature or a flow moved here moves the target
+            temperature.  The case and the files are named under Engine files
+            and source.
           </PanelNote>
         </>
       )}
@@ -1023,58 +1018,16 @@ export function PinchCompositeTool(
     </Box>
   ) : null;
 
-  /* ONE renderer for the lesson, hoisted above everything that branches: the
-     steps must not be able to exist on one path and vanish on another (the
-     empty states below are branches inside the SAME page, so the reader who
-     has no curves still gets the whole argument). */
-  //  The CASE's own Pinch tab (`fixedSource`) is an instrument, not a lecture:
-  //  the plant's curves and targets come FIRST, so the head and the argument
-  //  of steps 1-3 do not stand above them (Vitor, 2026-11-06: "aparece-me uma
-  //  especie de tutorial").  The EduTool, with no fixedSource, keeps the page.
-  //  ONE definition, one call site per step (pinchLesson.test.ts holds it):
-  //  the filter lives HERE, never at the call sites.  The two layouts below
-  //  PLACE these elements; neither draws a step of its own.
-  //  C305: the symbol definitions are folded under each equation.
+  /* The case's own Pinch tab (`fixedSource`) is an instrument: the plant's
+     curves and targets come first, and of the chapter's text it keeps the two
+     sections a reader of a plant's targets acts on -- the minimum approach and
+     the three rules -- with their symbols folded.  ONE definition, one call
+     site per section (pinchLesson.test.ts holds it).  The chapter itself is
+     drawn by LessonDocument from the same PINCH_STEPS. */
   const stepOf = lessonStepper(PINCH_STEPS, { foldSymbols: true });
-  const lessonStep = (n: number) => (fixedSource && n <= 3 ? null : stepOf(n));
-  const step1 = lessonStep(1);
-  const step2 = lessonStep(2);
-  const step3 = lessonStep(3);
-  const step4 = lessonStep(4);
-  const step5 = lessonStep(5);
-
-  /** The ten-minute lead (C535): it ORIENTS and gives no number, because the
-   *  page asks the student to predict before each run. */
-  const PINCH_LEAD = (
-    <>
-      How much heating and cooling must this plant buy, at the least, before a
-      single exchanger is designed?  You draw the hot and the cold composite
-      curves from the engine&apos;s stream table, choose the smallest
-      temperature difference you accept between them (ΔT_min), and read where
-      the curves pinch, how much heat the process can give itself, and what is
-      left to the utilities.  Before each run you write your guess; the
-      engine&apos;s answer is printed beside it.
-    </>
-  );
-
-  const lessonHead = fixedSource ? null : (
-    <Box>
-      <Title order={3}>
-        Pinch analysis, or how much energy the plant needs before you design it
-      </Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        Two curves, one temperature difference you choose, and three rules that
-        turn out to be the same rule.  The page is in three parts: understand
-        the problem, experiment with it, verify every number.
-      </Text>
-      <LessonLead lead={PINCH_LEAD} />
-      <Box mt={8}><MomentsNav /></Box>
-    </Box>
-  );
-
-  const lessonQuiz = (
-    <LessonQuiz title="Check your understanding" questions={PINCH_QUIZ} lesson={PINCH_STEPS} />
-  );
+  const titled = (title: string) => stepOf(PINCH_STEPS.find((st) => st.title === title)!.n);
+  const approachStep = fixedSource ? titled("Minimum approach temperature") : null;
+  const rulesStep = fixedSource ? titled("The three pinch rules") : null;
 
   const lessonLimits = (
     <Box>
@@ -1092,7 +1045,7 @@ export function PinchCompositeTool(
 
   const watchText = (
     <Box>
-      <Title order={5}>Watch the curves the engine published</Title>
+      <Title order={5}>Reading the composite and grand composite curves</Title>
       <Text size="sm" mt={4}>
         The two composites are the engine&apos;s own: the horizontal overlap
         of the two curves is what the process can recover from itself
@@ -1115,9 +1068,9 @@ export function PinchCompositeTool(
     <OriginMark of={["engine", "page"]} note="the targets, the composite curves and the candidate matches are the pinch pass run in this browser (choupoSolve); the stream table, the worked cascade, the grand composite and the classification are the engine's files, drawn here" />
   );
 
-  const refusal = source === "classroom" && method.err && (
-    /* The engine's refusal, VERBATIM — a refusal is a teaching surface
-       and is never paraphrased away by a layout change. */
+  const engineError = source === "classroom" && method.err && (
+    /* The engine's own words, VERBATIM — an engine error is a teaching
+       surface and is never paraphrased away by a layout change. */
     <Alert color="red" variant="light" title="choupoSolve (WASM)">
       <Text size="sm" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
         {method.err}
@@ -1125,9 +1078,9 @@ export function PinchCompositeTool(
     </Alert>
   );
 
-  /* The figure, with its empty states, for one view.  The EduTool draws it
-     twice -- the composites alone in Understand, the switchable view beside
-     the knobs in Experiment -- from this ONE definition. */
+  /* The figure, with its empty states, for one view.  The chapter draws it
+     twice -- the switchable view beside the controls in its first section,
+     the grand composite in its own section -- from this ONE definition. */
   const figure = (show: Pane, height: number | string) => (
     <Box pos="relative" style={{ minWidth: 0, height }}>
       {/* Honest empty state — ONLY for the "Current run" source; the
@@ -1158,8 +1111,8 @@ export function PinchCompositeTool(
             : (
               <Text size="sm" c="dimmed" ta="center" maw={520}>
                 {method.err
-                  ? "The classroom run did not produce a result — the engine's own words are in the red alert beside the knobs."
-                  : "Waiting for the classroom engine run."}
+                  ? "The run of the chapter case did not produce a result; the engine's message is in the alert beside the controls."
+                  : "Waiting for the run of the chapter case."}
               </Text>
             )}
         </Box>
@@ -1226,11 +1179,12 @@ export function PinchCompositeTool(
     </Box>
   );
 
+  /* The figure and its controls: side by side on a laptop, the controls
+     above the figure on a narrow screen (the row wraps). */
   const knobsBesideFigure = (
-    <Box style={{ display: "grid", gap: 14,
-      gridTemplateColumns: "minmax(220px, 300px) 1fr" }}>
-      <Stack gap={8} style={{ minWidth: 0 }}>{controls}</Stack>
-      {figure(pane, 460)}
+    <Box data-pinch-figure="" style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+      <Stack gap={8} style={{ flex: "1 1 240px", maxWidth: 300, minWidth: 0 }}>{controls}</Stack>
+      <Box style={{ flex: "3 1 340px", minWidth: 0 }}>{figure(pane, 460)}</Box>
     </Box>
   );
 
@@ -1279,7 +1233,7 @@ export function PinchCompositeTool(
               ]} />
             <Button size="compact-xs" variant="subtle" color="gray"
               data-how-to-read="" onClick={() => setHowOpen((o) => !o)}>
-              {howOpen ? "Hide: how to read this" : "How to read this"}
+              {howOpen ? "Hide the key to the figure" : "Key to the figure"}
             </Button>
           </Group>
           <Collapse in={howOpen}>
@@ -1293,9 +1247,8 @@ export function PinchCompositeTool(
           {streamsBlock}
           {cascadeBlock}
           {engineNote}
-          {step4}
-          {step5}
-          {lessonQuiz}
+          {approachStep}
+          {rulesStep}
           {lessonLimits}
           <LessonReferences tool="pinch-composite" />
         </Stack>
@@ -1303,99 +1256,123 @@ export function PinchCompositeTool(
     );
   }
 
-  // ---- The EduTool: Understand / Experiment / Verify (DEV.md 4c C305). -----
+  // ---- The EduTool: the handbook chapter (C535). ---------------------------
+  const live = source === "classroom";
   const changedKnobs = PINCH_KNOBS
     .filter((k) => (knobValues[k.id] ?? k.value) !== k.value)
     .map((k) => `${k.label} ${k.value} → ${knobValues[k.id]} ${k.unit}`);
+  const engineRun: EngineRun = {
+    mode: "live", case: live ? PINCH_WITNESS : "the run open in the workbench",
+    busy: live && method.busy, responds: ["ΔTmin and the stream controls of the figure"],
+    runKey: overridesKey,
+  };
   const sources = (
     <Box data-sources="">
-      <Title order={5}>Where every number comes from</Title>
-      <Text size="sm" mt={4}>
-        In Classroom mode choupoSolve, compiled to WebAssembly, runs in this
-        browser on the witness case <code>tutorials/{PINCH_WITNESS}</code>,
-        with the knob values written into its own dicts (methodRun&apos;s
+      <Text size="sm">
+        With the source Chapter case, choupoSolve, compiled to WebAssembly, runs in this
+        browser on the case <code>tutorials/{PINCH_WITNESS}</code>,
+        with the values of the controls written into its own dicts (methodRun&apos;s
         scalar override); in Current-run mode the page reads the files of
-        the case you ran.  The engine&apos;s pinch pass is{" "}
+        the case open in the workbench.  The engine&apos;s pinch pass is{" "}
         <code>src/postProcessing/PinchPass.H</code> /{" "}
         <code>PinchPass.cpp</code>; it is declared in the case&apos;s{" "}
         <code>system/postDict</code> (<code>{PINCH_PASS_EXCERPT}</code>) and
         writes:
       </Text>
       <Box component="ul" mt={4} mb={0} pl={22}>
-        <li><Text size="sm"><code>{POPULATION_CSV_PATH}</code> — the stream table below (T_in, T_out, Q and CP of every segment, and every duty left out)</Text></li>
-        <li><Text size="sm"><code>{PROBLEM_TABLE_CSV_PATH}</code> — the worked Linnhoff-Flower cascade below; the grand composite is its corrected column</Text></li>
-        <li><Text size="sm"><code>{SUMMARY_CSV_PATH}</code> — the class of the problem, the pinches and the cold-curve offset</Text></li>
-        <li><Text size="sm"><code>{COMPOSITE_CURVES_CSV_PATH}</code> — the hot and cold composites, plain and shifted</Text></li>
+        <li><Text size="sm"><code>{POPULATION_CSV_PATH}</code> — the stream table (T_in, T_out, Q and CP of every segment, and every duty left out)</Text></li>
+        <li><Text size="sm"><code>{PROBLEM_TABLE_CSV_PATH}</code> — the problem table with both cascades; the grand composite curve is its corrected column</Text></li>
+        <li><Text size="sm"><code>{SUMMARY_CSV_PATH}</code> — the class of the problem, the pinches and the displacement of the cold curve</Text></li>
+        <li><Text size="sm"><code>{COMPOSITE_CURVES_CSV_PATH}</code> — the hot and cold composites, on the actual and on the shifted scale</Text></li>
         <li><Text size="sm"><code>{CANDIDATE_MATCHES_CSV_PATH}</code> — the candidate table, one row per hot × cold pair and region</Text></li>
         <li><Text size="sm">the KPI row <code>pinch</code> — Q_H_min_kW, Q_C_min_kW, Q_recovery_max_kW, T_pinch_*_K, dTmin_K and the violation terms</Text></li>
       </Box>
       <Text size="sm" mt={4}>
-        The one number on this page the engine does not publish is the
-        witness network&apos;s account under Understand: arithmetic on the
-        engine&apos;s straight segments and pinch temperatures, in{" "}
+        The numbers of this chapter that the engine does not publish are the
+        page&apos;s arithmetic, marked as such in each example; the largest is
+        the account of the network with one exchanger across the pinch, on
+        the engine&apos;s straight segments and pinch temperatures, in{" "}
         <code>gui/src/case/pinchViolations.ts</code>, whose utility-only case
         reproduces the engine&apos;s two violation KPIs.
       </Text>
     </Box>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: PINCH_STEPS.find((st) => st.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "composite-curves", title: PINCH_STEPS[0]!.title,
+      pieces: [bench(<Stack gap={8}>{origin}{knobsBesideFigure}</Stack>), { kind: "step", n: 1 }] },
+    section("stream-data", 2,
+      ...(streamsBlock ? [bench(streamsBlock)] : []),
+      bench(<StreamCpExample rows={streamRows} u={u} run={engineRun} />)),
+    section("temperature-enthalpy", 3,
+      bench(<CompositeSlopeExample hot={hot} rows={streamRows} u={u} run={engineRun} />)),
+    section("minimum-approach", 4,
+      bench(<ApproachExample live={live} busy={dtSweep.busy}
+        err={dtSweep.errs.find((e) => !!e) ?? null}
+        at20={dtSweep.results[0]?.kpis?.["pinch"]}
+        at10={dtSweep.results[1]?.kpis?.["pinch"]} u={u} run={engineRun} />),
+      { kind: "step", n: 5 }),
+    section("problem-table", 6,
+      ...(cascadeBlock ? [bench(cascadeBlock)] : []),
+      bench(<CascadeExample rows={tableRows} u={u} run={engineRun} />)),
+    section("utility-targets", 7,
+      bench(chips),
+      bench(<TargetsExample kpis={kpis} u={u} run={engineRun} />)),
+    section("pinch", 8,
+      bench(<ClassExample live={!method.busy && !!active}
+        engineClass={summary?.class ?? null} classText={classText}
+        changed={live ? changedKnobs : []} kpis={kpis} u={u} run={engineRun} />)),
+    section("pinch-rules", 9,
+      ...(live ? [bench(<WitnessNetwork streamRows={streamRows} kpis={kpis}
+        pinchClass={pinchClass} u={u} run={engineRun} />)] : []),
+      bench(<ReaderNetwork QHmin={kpis?.["Q_H_min_kW"]} QCmin={kpis?.["Q_C_min_kW"]} u={u} run={engineRun} />)),
+    section("candidate-matches", 10,
+      ...(matches.length > 0 ? [bench(<MatchesTable matches={matches} u={u} />)] : [])),
+    section("grand-composite", 11,
+      bench(figure("gcc", 440)),
+      bench(<GccExample gcc={gcc} u={u} run={engineRun}
+        pockets={gccPockets(gcc.map((q) => ({ T: q.T_K, Q: q.H_kW }))).length} />)),
+    { id: "engine-files", title: "Engine files and source", pieces: [bench(sources), bench(engineNote)] },
+  ];
 
-        {/*  C304 A: a partial population is said FIRST, not in a chip. */}
-        {active && !emptyCurrentRun && partialHead && (
-          <Alert color="red" variant="light" data-partial-analysis>
-            <Text size="sm" fw={600}>{partialHead}</Text>
-          </Alert>
-        )}
-
-        {lessonHead}
-
-        <Moment id="understand">
-          {step1}
-          {watchText}
-          {origin}
-          {chips}
-          {figure("composite", 420)}
-          {/* The figure comes second (DEV.md 4c C277): the steps explain
-              what has just been drawn. */}
-          {step2}
-          {step3}
-          {step4}
-          {step5}
-          {source === "classroom" && (
-            <WitnessNetwork streamRows={streamRows} kpis={kpis}
-              pinchClass={pinchClass} u={u} />
-          )}
-        </Moment>
-
-        <Moment id="experiment">
-          {refusal}
-          {knobsBesideFigure}
-          <DtminPrediction enabled={source === "classroom"}
-            onRun={() => setDtSnap(JSON.stringify(knobValues))}
-            busy={dtSweep.busy} err={dtSweep.errs.find((e) => !!e) ?? null}
-            at20={dtSweep.results[0]?.kpis?.["pinch"]}
-            at10={dtSweep.results[1]?.kpis?.["pinch"]} u={u} />
-          <NoPinchPrediction
-            engineClass={summary?.class ?? null} classText={classText}
-            changed={changedKnobs}
-            live={source === "classroom" && !method.busy && !!active} />
-          <NetworkExercise QHmin={kpis?.["Q_H_min_kW"]} QCmin={kpis?.["Q_C_min_kW"]} u={u} />
-          <EconomicStep foldSymbols />
-        </Moment>
-
-        <Moment id="verify">
-          {sources}
-          {streamsBlock}
-          {cascadeBlock}
-          {engineNote}
-          {lessonQuiz}
-          {lessonLimits}
-          <LessonReferences tool="pinch-composite" />
-        </Moment>
-      </Stack>
-    </Box>
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: PINCH_CHAPTER_TITLE,
+    question: PINCH_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {!kpis || !active
+            ? "The four-stream problem of the figure: the engine is running it."
+            : `The streams of the figure, with the controls as set: Q_H,min = ${u.Q(kpis["Q_H_min_kW"]!, 1)} ${u.qLabel}, `
+              + `Q_C,min = ${u.Q(kpis["Q_C_min_kW"]!, 1)} ${u.qLabel}`
+              + (kpis["Q_recovery_max_kW"] != null ? `, Q_rec,max = ${u.Q(kpis["Q_recovery_max_kW"]!, 1)} ${u.qLabel}` : "")
+              + ` at ΔT_min = ${u.dT(kpis["dTmin_K"]!, 0)} ${u.tLabel}; `
+              + (hasPinch ? `pinch at T* = ${u.T(kpis["T_pinch_K"]!, 2)} ${u.tLabel}.`
+                : `${noInteriorPinchText(kpis["dTmin_K"], u)}.`)}
+        </Text>
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the controls of the figure"]} />
+      </Group>
+    ),
+    steps: PINCH_STEPS,
+    quiz: PINCH_QUIZ,
+    limits: PINCH_LIMITS,
+    blocks,
+  };
+  const alerts = (
+    <>
+      {/*  C304 A: a partial population is said FIRST, not in a chip. */}
+      {active && !emptyCurrentRun && partialHead && (
+        <Alert color="red" variant="light" data-partial-analysis>
+          <Text size="sm" fw={600}>{partialHead}</Text>
+        </Alert>
+      )}
+      {engineError}
+    </>
   );
+  return <LessonDocument tool="pinch-composite" doc={doc} alerts={alerts} />;
 }

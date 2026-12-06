@@ -51,6 +51,7 @@ License
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { Badge, Box, Group, Stack, Text, Tooltip, UnstyledButton } from "@mantine/core";
+import { useNarrowViewport } from "./methodsChrome.js";
 
 import {
   ORIGIN_COLOR, ORIGIN_KINDS, ORIGIN_MEANING, ORIGIN_WORDS,
@@ -217,6 +218,7 @@ export function OriginLegend({ origins }: {
   origins: readonly OriginKind[];
 }): JSX.Element {
   const [open, setOpen] = useState(false);
+  const narrow = useNarrowViewport();
   const words = useOriginWords() === "words";
   const wordOf = (k: OriginKind): string | undefined => {
     if (!words) return undefined;
@@ -225,7 +227,7 @@ export function OriginLegend({ origins }: {
   return (
     <Box px={12} pb={4} style={{ flexShrink: 0 }} data-origin-legend="">
       <Group gap={4} wrap="wrap" align="center">
-        {origins.length > 0 ? (
+        {narrow ? null : origins.length > 0 ? (
           <>
             <Text size="xs" c="dimmed">
               {words ? "On this page:" : "The numbers on this page come from:"}

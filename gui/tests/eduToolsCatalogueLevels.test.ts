@@ -30,6 +30,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { SECTION_ACCENTS } from "../src/ui/methods/sectionAccents.js";
 import {
   METHOD_DISCIPLINES, METHOD_LEVELS, METHOD_LEVEL_LABEL, METHOD_TOOLS,
 } from "../src/ui/methods/registry.js";
@@ -53,6 +54,7 @@ const artefact = {
   disciplines: METHOD_DISCIPLINES,
   levels: METHOD_LEVELS.map((id) => ({ id, label: METHOD_LEVEL_LABEL[id] })),
   origins: [],
+  sections: METHOD_DISCIPLINES.map((name) => ({ name, ...SECTION_ACCENTS[name] })),
   tools: live.map((t) => ({
     id: t.id, label: t.label, blurb: t.blurb, level: t.level, discipline: t.discipline,
     teaches: t.teaches, origins: [...t.origins], href: `/app/?workspace=methods&tool=${t.id}`,
@@ -124,5 +126,36 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     expect(els.edutoolsGrid!.innerHTML.split('<a class="edutool"').length - 1).toBe(live.length);
     expect(els.edutoolsGrid!.innerHTML).not.toContain("edutool-level");
     expect(els.edutoolsLevels?.hidden ?? true).toBe(true);
+  });
+
+  it("every shelf carries its discipline's colour pair from the artefact, in the script and in the static page", async () => {
+    const grid = (await draw(artefact)).edutoolsGrid!.innerHTML;
+    const shelves = grid.split('<details class="edutool-box"').slice(1);
+    expect(shelves.length).toBeGreaterThan(1);
+    for (const sh of shelves) {
+      const name = /<summary class="edutool-shelf">([^<]*)</.exec(sh)![1]!
+        .replace(/&amp;/g, "&");
+      const a = SECTION_ACCENTS[name as keyof typeof SECTION_ACCENTS];
+      expect(a, name).toBeDefined();
+      expect(sh.slice(0, sh.indexOf(">")), name).toContain(
+        `style="--sec-light:${a.light};--sec-dark:${a.dark}"`);
+    }
+    // bin/buildSite prints the same shelves: the same attribute from the same field.
+    const build = readFileSync(resolve(ROOT, "bin", "buildSite"), "utf8");
+    expect(build).toContain('doc.get("sections")');
+    expect(build).toContain('style="--sec-light:%s;--sec-dark:%s"');
+    // The artefact on disk publishes every discipline's pair, equal to the one home.
+    const disk = JSON.parse(readFileSync(resolve(ROOT, "generated", "methodTools.json"), "utf8"));
+    expect(disk.sections).toEqual(artefact.sections);
+  });
+
+  it("the card grid paints no background, and the page holds no hex colour", () => {
+    const rule = (sel: string) =>
+      new RegExp(`(^|\\n)\\s*${sel.replace(/\./g, "\\.")}\\s*\\{([^}]*)\\}`, "g");
+    for (const sel of [".edutool-cards", ".edutool-grid"]) {
+      for (const m of PAGE.matchAll(rule(sel))) expect(m[2], sel).not.toMatch(/background/);
+    }
+    expect(PAGE).toContain("repeat(auto-fill, minmax(260px, 1fr))");
+    expect(PAGE).not.toMatch(/[:;(\s]#[0-9a-fA-F]{3,8}\b/);
   });
 });

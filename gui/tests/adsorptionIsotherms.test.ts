@@ -311,12 +311,66 @@ describe("the page", () => {
     expect(ISO_STEPS[1]!.leadsTo?.tool).toBe("breakthrough");
   });
 
-  it("renders its lesson, a synthetic set and its fits with no engine", () => {
+  it("renders its chapter, a synthetic set and its fits with no engine", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(AdsorptionIsothermsTool)));
     expect(html).toContain("Adsorption isotherms from laboratory data");
     expect(html).toContain("Synthetic: generated, not measured");
     expect(html).toContain("parameters, standard errors and residuals");
     expect(html).toContain("data-outside-span");
     expect(html).not.toMatch(/NaN/);
+  });
+  //  The defect these would catch: the handbook form (C535) leaking the old skeleton -- a lead
+  //  box, anchor tags, numbered steps -- or the figure sliding below the first section's text.
+  it("is a handbook chapter: opening paragraph and number, no lead, no anchor tags", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(AdsorptionIsothermsTool)));
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html).not.toContain("Check your understanding");
+    expect(html).toContain(">Problems</h4>");
+    expect(html).toContain(">Limits and sources</h4>");
+  });
+  it("draws the figure before the first section's text, and one section per step", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(AdsorptionIsothermsTool)));
+    const at = (s: string) => { const i = html.indexOf(s); expect(i, s).toBeGreaterThan(-1); return i; };
+    expect(at("measured points and the three fitted isotherms")).toBeLessThan(at("Adsorption is the accumulation"));
+    let last = -1;
+    for (const s of ISO_STEPS) {
+      const i = at(`>${s.title.replace(/'/g, "&#x27;")}</h4>`);
+      expect(i, s.title).toBeGreaterThan(last);
+      last = i;
+      expect(html).not.toContain(`${s.n} · ${s.title}`);
+    }
+  });
+  it("carries nine worked examples, in order, each with an origin mark", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(AdsorptionIsothermsTool)));
+    let last = -1;
+    for (let n = 1; n <= 9; n++) {
+      const i = html.indexOf(`data-example="${n}"`);
+      expect(i, `Example ${n}`).toBeGreaterThan(last);
+      last = i;
+      expect(html).toContain(`Example ${n}. `);
+    }
+    expect(html).not.toContain('data-example="10"');
+  });
+  it("the opening number is the resin set's fit and dose, computed, not typed", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(AdsorptionIsothermsTool)));
+    const resin = SYNTHETIC.find((s) => s.id === "resin")!;
+    const f = directFit("langmuir", syntheticPoints(resin));
+    const b = batchDose({
+      model: "langmuir", params: f.params,
+      cU: C_UNITS.find((u) => u.id === "mmol/L")!, qU: Q_UNITS.find((u) => u.id === "mmol/g")!,
+      V_L: 1, c0: 20, removal: 0.9, q0: 0,
+    });
+    const opening = html.slice(html.indexOf("data-opening-number"), html.indexOf("data-handbook-section"));
+    expect(opening).toContain(`q* = ${b.q.toPrecision(4)} mmol/g`);
+    expect(opening).toContain(`M = ${b.M_g.toPrecision(3)} g`);
+    expect(opening).toContain(`q_max = ${f.params[0]!.toPrecision(4)}`);
+  });
+  it("the chapter text is free of second-person coaching", () => {
+    const text = [...ISO_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)])].join(" ");
+    expect(text).not.toMatch(/\byou(r)?\b/i);
+    expect(text).not.toMatch(/\bstep \d/i);
   });
 });

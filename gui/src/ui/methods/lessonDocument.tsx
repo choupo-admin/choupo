@@ -31,6 +31,16 @@
   prediction; a lead may be a `LeadSpec` (it orients and gives no number).
   A doc with `sections` and a ReactNode lead draws exactly the DOM it drew
   before (tests/lessonAnchors.test.ts holds the recorded string).
+
+  Third path (C535, docs/design/c535-handbook-chapter.md; opt-in, pilot on
+  Psychrometrics): `form: "handbook"` on a `blocks` doc.  The chapter is drawn
+  as a handbook chapter: the title; the opening paragraph in normal ink (the
+  chapter's summary; `openingNumber` under it); NO lead box, whatever the doc
+  carries; each block a plain section under its own title, with no anchor tag
+  and no anchor attribute; a step without the "n ·" prefix, and without its
+  title where the section's title is the same words; the foot quiz under
+  "Problems", pointing back by title; "Limits and sources" as on every page.
+  A doc without `form` is drawn exactly as before.
 \*---------------------------------------------------------------------------*/
 
 import { isValidElement, type ReactNode } from "react";
@@ -38,7 +48,7 @@ import { Anchor, Box, Group, Paper, Stack, Text, Title } from "@mantine/core";
 
 import { LessonQuiz, type QuizQuestion, type QuizStepRef } from "./lessonQuiz.js";
 import {
-  LessonLimits, LessonReferences, LessonStepView, type LessonLimit, type LessonStep,
+  LessonLimits, LessonReferences, LessonStepView, TexText, type LessonLimit, type LessonStep,
 } from "./lessonStep.js";
 import { LessonPredict, type Prediction } from "./lessonPredict.js";
 import type { MethodToolId } from "./registry.js";
@@ -60,7 +70,9 @@ export type AnchorId = "question" | "act" | "explain" | "check" | "limits";
 
 export interface LessonBlock {
   id: string;                          // the lead's "short of time" link target
-  anchor: AnchorId | "diagnose";       // "diagnose" only where a failure is worth it
+  /** "diagnose" only where a failure is worth it.  Omitted in a handbook
+   *  chapter, whose sections are plain; elsewhere a block without one is "explain". */
+  anchor?: AnchorId | "diagnose";
   title?: string;                      // the chapter's own words
   pieces: readonly Piece[];
 }
@@ -84,6 +96,12 @@ export interface LessonDoc {
   blocks?: readonly LessonBlock[];
   /** The predictions the `predict` pieces point to (by id). */
   predictions?: readonly Prediction[];
+  /** "handbook": the chapter is a handbook chapter (see the head of this file).
+   *  Needs `blocks`; `question` is then the opening paragraph, drawn in normal
+   *  ink with its \\( ... \\) symbols set as math, and `lead` is not drawn. */
+  form?: "handbook";
+  /** Handbook form only: the one number of the opening paragraph, with its origin mark. */
+  openingNumber?: ReactNode;
 }
 
 /** Anchor tags in the student's words. */
@@ -116,10 +134,13 @@ const SECTION_TITLES: readonly { id: SectionId; title: string }[] = [
 function QuizOf({ doc, inBlock = false }: { doc: LessonDoc; inBlock?: boolean }): JSX.Element {
   // Inside a check block the block's own title heads the questions; a second
   // "Check your understanding" under it would repeat on every check block.
-  return <LessonQuiz title={inBlock ? undefined : "Check your understanding"} questions={doc.quiz} lesson={doc.steps} />;
+  // A handbook chapter heads its questions "Problems" itself, and its steps carry no number,
+  // so a question points back by title alone.
+  const handbook = doc.form === "handbook";
+  return <LessonQuiz title={inBlock || handbook ? undefined : "Check your understanding"} questions={doc.quiz} lesson={doc.steps} numbered={!handbook} />;
 }
 
-function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
+function drawPiece(doc: LessonDoc, p: Piece, i: number, sectionTitle?: string): ReactNode {
   if (p.kind === "predict") {
     const pr = doc.predictions?.find((x) => x.id === p.id);
     return pr ? <LessonPredict key={`p${i}`} prediction={pr}>{p.children}</LessonPredict> : null;
@@ -133,7 +154,11 @@ function drawPiece(doc: LessonDoc, p: Piece, i: number): ReactNode {
   if (p.kind === "bench") return <Box key={`b${i}`}>{p.node}</Box>;
   const st = doc.steps.find((s) => s.n === p.n);
   // A step the chapter does not have loses a paragraph, never the page.
-  return st && "body" in st ? <LessonStepView key={`s${p.n}`} step={st} /> : null;
+  if (!st || !("body" in st)) return null;
+  // Handbook: no step number; no step title where the section's own title says the same.
+  if (doc.form === "handbook")
+    return <LessonStepView key={`s${p.n}`} step={st} numbered={false} titled={st.title !== sectionTitle} />;
+  return <LessonStepView key={`s${p.n}`} step={st} />;
 }
 
 /** The ten-minute lead box, the same on every chapter: LessonDocument draws
@@ -178,10 +203,21 @@ export function leadProblems(doc: LessonDoc, text: string): string[] {
   return out;
 }
 
-function drawBlock(doc: LessonDoc, b: LessonBlock, firstCheck = false): ReactNode {
-  const section = BLOCK_SECTION[b.anchor];
+/** A handbook section: its title and its pieces, nothing else. */
+function drawHandbookSection(doc: LessonDoc, b: LessonBlock): ReactNode {
   return (
-    <Stack key={b.id} gap="md" id={blockDomId(b.id)} data-lesson-anchor={b.anchor}
+    <Stack key={b.id} gap="md" id={blockDomId(b.id)} data-handbook-section={b.id}>
+      {b.title && <Title order={4}>{b.title}</Title>}
+      {b.pieces.map((p, i) => drawPiece(doc, p, i, b.title))}
+    </Stack>
+  );
+}
+
+function drawBlock(doc: LessonDoc, b: LessonBlock, firstCheck = false): ReactNode {
+  const anchor = b.anchor ?? "explain";
+  const section = BLOCK_SECTION[anchor];
+  return (
+    <Stack key={b.id} gap="md" id={blockDomId(b.id)} data-lesson-anchor={anchor}
       {...(section ? { "data-lesson-section": section } : {})}
       // A link written to the old one-quiz page (#check-your-understanding)
       // opens the first check block (chapters.ts resolves data-chapter-anchor).
@@ -190,7 +226,7 @@ function drawBlock(doc: LessonDoc, b: LessonBlock, firstCheck = false): ReactNod
           from the h4's text (chapters.ts) and must be the block's title alone. */}
       <Group gap={8} align="baseline" wrap="nowrap">
         <Text span size="xs" fw={700} tt="uppercase" c="blue" data-lesson-anchor-tag="">
-          {ANCHOR_TAGS[b.anchor]}
+          {ANCHOR_TAGS[anchor]}
         </Text>
         {b.title && <Title order={4}>{b.title}</Title>}
       </Group>
@@ -207,6 +243,33 @@ export function LessonDocument(
   for (const b of doc.blocks ?? []) for (const p of b.pieces) if (p.kind === "check") p.ids.forEach((i) => placed.add(i));
   const foot = doc.quiz.filter((q) => !placed.has(q.id));
   const firstCheckId = (doc.blocks ?? []).find((b) => b.anchor === "check")?.id;
+  if (doc.form === "handbook") {
+    return (
+      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+          <Box data-handbook-opening="">
+            <Title order={3}>{doc.title}</Title>
+            <Text size="sm" mt="xs"><TexText text={doc.question} /></Text>
+            {doc.openingNumber && <Box mt={4}>{doc.openingNumber}</Box>}
+          </Box>
+          {alerts}
+          {(doc.blocks ?? []).map((b) => drawHandbookSection(doc, b))}
+          {foot.length > 0 && (
+            // A link written to a one-quiz page (#check-your-understanding) opens the problems.
+            <Stack gap="md" data-lesson-section="check" data-chapter-anchor="check-your-understanding">
+              <Title order={4}>Problems</Title>
+              <QuizOf doc={{ ...doc, quiz: foot }} />
+            </Stack>
+          )}
+          <Stack gap="md" data-lesson-section="limits">
+            <Title order={4}>Limits and sources</Title>
+            {doc.limits.length > 0 && <LessonLimits limits={doc.limits} title="What this does not show" />}
+            <LessonReferences tool={tool} />
+          </Stack>
+        </Stack>
+      </Box>
+    );
+  }
   return (
     <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
@@ -216,7 +279,7 @@ export function LessonDocument(
           {doc.lead && (isLeadSpec(doc.lead)
             ? <LessonLead lead={doc.lead.orient} shortcut={(() => {
               const b = doc.blocks?.find((x) => x.id === (doc.lead as LeadSpec).conclusionAt);
-              return b ? { id: b.id, title: b.title ?? ANCHOR_TAGS[b.anchor] } : undefined;
+              return b ? { id: b.id, title: b.title ?? ANCHOR_TAGS[b.anchor ?? "explain"] } : undefined;
             })()} />
             : <LessonLead lead={doc.lead} />)}
         </Box>

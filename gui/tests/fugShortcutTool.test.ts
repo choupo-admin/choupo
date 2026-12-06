@@ -70,7 +70,7 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import {
   FUG_KNOB_DEFAULTS, FUG_RIGOROUS_WITNESS, FUG_SHORTCUT_WITNESS,
   REFLUX_FACTOR_LADDER, feedStageFor, kirkbrideFraction, ladderCrossing,
-  ladderRungs, readRigorousAnswer, readShortcutAnswer, rigorousOverrides,
+  ladderRungs, readRigorousAnswer, readShortcutAnswer, readShortcutExtras, rigorousOverrides,
   rigorousSeries, shortcutDivergences, shortcutOverrides, shortcutSeries,
   stageWindow,
 } from "../src/case/fugShortcut.js";
@@ -240,6 +240,19 @@ describe("readShortcutAnswer / readRigorousAnswer", () => {
     expect(a!.R).toBeCloseTo(1.68248609289, 9);
     expect(a!.theta).toBeCloseTo(1.42716041594, 9);
     expect(a!.alpha).toBeCloseTo(2.49137883567, 9);
+  });
+
+  it("reads the bottoms and the duties the worked examples need, each only when published", () => {
+    const x = readShortcutExtras(run(SHORTCUT_KPIS));
+    expect(x).toEqual({ B: 0.0138888888889, xB_HK: 0.99 });
+    const full = readShortcutExtras(run({ column: {
+      ...SHORTCUT_KPIS.column, T_alpha_K: 365.5, Q_condenser_kW: -1100, Q_reboiler_kW: 1150,
+    } }));
+    expect(full).toEqual({ B: 0.0138888888889, xB_HK: 0.99,
+      Talpha: 365.5, Qcondenser: -1100, Qreboiler: 1150 });
+    //  never from a run that has no shortcut column
+    expect(readShortcutExtras(run(RIGOROUS_KPIS))).toBeNull();
+    expect(readShortcutExtras(null)).toBeNull();
   });
 
   it("a rigorous run is NOT read as a shortcut, and vice versa", () => {

@@ -72,6 +72,7 @@ import {
   type KpiMap, type Tri,
 } from "../src/case/hunterNash.js";
 import { witnessOutput } from "./witnessRead.js";
+import * as hn from "../src/case/hunterNash.js";
 
 const rawOf = (witness: string): { [rel: string]: string } => {
   const entry = tutorialByName(witness);
@@ -591,3 +592,86 @@ describe("the view geometry", () => {
     expect(closureGap([0.5, 0.25, 0.3] as Tri)).toBeCloseTo(0.05, 12);
   });
 });
+
+// ---- The chapter's page arithmetic (C535 handbook form) ----------------------
+// Synthetic geometry only: each function is plane geometry or a weighted mean,
+// and is held to a case worked by hand.
+
+describe("the page arithmetic of the worked examples", () => {
+  const ORDER: [number, number, number] = [0, 2, 1];   // carrier, solvent, solute
+
+  it("unproject is the inverse of project, inside and outside the triangle", () => {
+    for (const x of [[0.2, 0.3, 0.5], [1, 0, 0], [-0.4, 0.1, 1.3]] as const) {
+      const back = hn.unproject(hn.project(x, ORDER), ORDER);
+      for (let i = 0; i < 3; ++i) expect(back[i]).toBeCloseTo(x[i]!, 12);
+    }
+  });
+
+  it("mixComposition is the flow-weighted mean, and null for no flow", () => {
+    const a = { name: "a", x: [0.8, 0.2, 0] as const, F: 1 };
+    const b = { name: "b", x: [0, 0, 1] as const, F: 3 };
+    const m = hn.mixComposition(a, b)!;
+    expect(m[0]).toBeCloseTo(0.2, 12); expect(m[1]).toBeCloseTo(0.05, 12); expect(m[2]).toBeCloseTo(0.75, 12);
+    expect(hn.mixComposition({ ...a, F: 0 }, { ...b, F: 0 })).toBeNull();
+  });
+
+  it("orientTies names the carrier-rich end the raffinate", () => {
+    const [t] = hn.orientTies([{ id: 7, ends: [[0.01, 0.09, 0.9], [0.7, 0.28, 0.02]] }], 0);
+    expect(t!.raffinate[0]).toBe(0.7);
+    expect(t!.extract[2]).toBe(0.9);
+  });
+
+  it("shortestTie takes the minimum drawn length", () => {
+    const ties = hn.orientTies([
+      { id: 0, ends: [[0.9, 0.1, 0], [0, 0.1, 0.9]] },
+      { id: 1, ends: [[0.5, 0.4, 0.1], [0.2, 0.4, 0.4]] },
+    ], 0);
+    const s = hn.shortestTie(ties, ORDER)!;
+    expect(s.tie.id).toBe(1);
+    expect(s.length).toBeCloseTo(0.3, 12);
+    expect(hn.shortestTie([], ORDER)).toBeNull();
+  });
+
+  it("leverArms gives the ratio of the arms and the distance off the line", () => {
+    const r = hn.leverArms({ x: 0.25, y: 0 }, { x: 0, y: 0 }, { x: 1, y: 0 });
+    expect(r.ratio).toBeCloseTo(1 / 3, 12);
+    expect(r.offLine).toBeCloseTo(0, 12);
+    expect(hn.leverArms({ x: 0.5, y: 0.1 }, { x: 0, y: 0 }, { x: 1, y: 0 }).offLine).toBeCloseTo(0.1, 12);
+  });
+
+  it("minimumSolvent reproduces a mixture built by hand, and brackets the feed", () => {
+    //  Build the answer first: F and S, a chosen S/F = 0.5, so M is known;
+    //  choose R_N, and put E on the line R_N-M beyond M.  The tie line
+    //  through F with that extract end must return 0.5.
+    const tri = (x: readonly [number, number, number]) => hn.project(x, ORDER);
+    const Fx = [0.8, 0.2, 0] as const, Sx = [0, 0, 1] as const;
+    const Mx = [0.8 / 1.5, 0.2 / 1.5, 0.5 / 1.5] as const;
+    const RNx = [0.9, 0.08, 0.02] as const;
+    const Ex = [0, 1, 2].map((i) => RNx[i]! + 1.8 * (Mx[i]! - RNx[i]!)) as unknown as readonly [number, number, number];
+    //  Two "published" tie lines sharing that extract end, their raffinate
+    //  ends either side of F along the carrier-solute edge.
+    const ties = hn.orientTies([
+      { id: 0, ends: [[0.82, 0.18, 0], Ex] },
+      { id: 1, ends: [[0.78, 0.22, 0], Ex] },
+      { id: 2, ends: [[0.6, 0.4, 0], Ex] },
+    ], 0);
+    const r = hn.minimumSolvent(tri(Fx), tri(Sx), tri(RNx), ties, ORDER);
+    expect(r.considered).toBe(3);
+    expect(r.below).not.toBeNull(); expect(r.above).not.toBeNull();
+    expect(new Set([r.below!.tieId, r.above!.tieId])).toEqual(new Set([0, 1]));
+    expect(r.below!.offset).toBeLessThan(0); expect(r.above!.offset).toBeGreaterThanOrEqual(0);
+    expect(r.below!.ratio).toBeCloseTo(0.5, 10);
+    expect(r.above!.ratio).toBeCloseTo(0.5, 10);
+  });
+
+  it("minimumSolvent gives no ratio when the crossing is outside the segment FS", () => {
+    const tri = (x: readonly [number, number, number]) => hn.project(x, ORDER);
+    //  E and R_N both on the carrier-solute edge: their line never meets FS inside.
+    const ties = hn.orientTies([{ id: 0, ends: [[0.7, 0.3, 0], [0.1, 0.9, 0]] }], 0);
+    const r = hn.minimumSolvent(tri([0.8, 0.2, 0]), tri([0, 0, 1]), tri([0.95, 0.05, 0]), ties, ORDER);
+    const e = r.below ?? r.above;
+    expect(e).not.toBeNull();
+    expect(e!.ratio).toBeNull();
+  });
+});
+

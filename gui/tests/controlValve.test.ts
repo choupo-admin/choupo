@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  controlValve -- "Why does a correctly sized valve still control badly?"
-  (C509), held to what it claims about itself:
+  controlValve -- the control-valve chapter (C509; a handbook chapter since
+  C535), held to what it claims about itself:
 
     * the installed-flow relation is the algebra of a real series circuit
       (solved numerically for Q, not by the closed form), its analytic slope
@@ -27,10 +27,17 @@
       flow is higher than at the rated one (constant power);
     * the water temperature override lands on the real props witness's FIRST
       state only;
-    * card 6 reuses letdown.ts (the same functions, not a copy);
-    * the lesson: it cites no source, every equation parses, each leadsTo
-      points at a step that exists, the registry entry is live, and the page
-      renders on a fixture with no NaN and no "undefined".
+    * the choked-flow section reuses letdown.ts (the same functions, not a
+      copy);
+    * the flow coefficient: the SI coefficient, the trade coefficient and the
+      resistance coefficient are one square-root law, and the liquid sizing
+      equation is the letdown file's choked drop with no attached fittings;
+    * the chapter: handbook form, one section per quantity in the asserted
+      order, no coaching and no prediction, every engine statement held to a
+      fragment of the engine's source, no URL, DOI, standard number or
+      quotation mark in the prose, every equation parses, the leadsTo points
+      at a step that exists, the registry entry is live, and the page renders
+      on a fixture with no NaN and no "undefined".
 
   WHAT THIS CANNOT PROVE: that the browser's WASM run gives the CSV this
   tree's native binary wrote (same C++), nor any teaching judgement.
@@ -44,23 +51,27 @@ import { describe, expect, it } from "vitest";
 
 import { tutorialByName } from "../src/cases/tutorials.js";
 import {
-  CV_LINE_WITNESS, CV_PROPS_OP, CV_PROPS_WITNESS, CV_SHAPES, R_DEFAULT,
-  capacityForFlow, deviationOpening, gainRange, inherent, inherentInverse,
+  CV_LINE_WITNESS, CV_PROPS_OP, CV_PROPS_WITNESS, CV_SHAPES, G_STANDARD, N1_M3H_BAR, R_DEFAULT,
+  capacityForFlow, engineValveDrop, equivalentK, lineDensity, siFlowCoefficient,
+  tradeFlowCoefficient, volumetricFlow, deviationOpening, gainRange, inherent, inherentInverse,
   inherentSlope, installedFlow, installedFlowSlope, installedTurndown, loopGain,
   maxFlowOfCapacity, minControllableFlow, openingForFlow, quadraticityRatio, readLine,
   readPsatWater, sizeValve, splitAt, waterCase, waterTemperatureText, type Shape,
 } from "../src/ui/methods/controlValveMath.js";
 import {
-  CV_LIMITS, CV_QUIZ, CV_STEPS, FAIL_SERVICES,
+  CV_CITES, CV_LIMITS, CV_OPENING, CV_QUIZ, CV_STEPS, FAIL_SERVICES,
 } from "../src/ui/methods/controlValveLesson.js";
 import { ControlValveTool } from "../src/ui/methods/ControlValveTool.js";
 import { findPumpSystemSweep, PUMP_WITNESS } from "../src/ui/methods/PumpSystemTool.js";
-import { cavitationIndex, chokedLiquidDrop, liquidRegime } from "../src/ui/methods/letdown.js";
+import {
+  cavitationIndex, chokedLiquidDrop, liquidCriticalRatioFactor, liquidRegime,
+} from "../src/ui/methods/letdown.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
-import { LETDOWN_STEPS } from "../src/ui/methods/letdownLesson.js";
 import { BODE_STEPS } from "../src/ui/methods/bodeLesson.js";
-import { PUMP_STEPS } from "../src/ui/methods/pumpSystemLesson.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { DEFAULT_PUMP_KNOBS } from "../src/ui/methods/PumpSystemTool.js";
+import { headingsOf } from "./chapterOrderKit.js";
 import { witnessOutput } from "./witnessRead.js";
 
 const REPO_CASE = "tutorials/steady/hydraulics/pumpSystem01_operating_point";
@@ -255,7 +266,7 @@ describe("control-valve: the water temperature edit", () => {
   });
 });
 
-describe("control-valve: card 6 uses letdown.ts", () => {
+describe("control-valve: the choked-flow section uses letdown.ts", () => {
   it("water at 300 K with a small pump is neither choked nor cavitating; a large head chokes at small flow", () => {
     const Pv = 3.5e3, Pc = 220.64e5, FL = 0.9, P2 = 1e5;
     const small = P2 + 0.9e5;
@@ -273,14 +284,85 @@ describe("control-valve: card 6 uses letdown.ts", () => {
   });
 });
 
-describe("control-valve: the lesson", () => {
-  const all = CV_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]).join(" ")
-    + FAIL_SERVICES.map((f) => f.pull).join(" ");
+describe("control-valve: the flow coefficient", () => {
+  //  A made-up reading (no engine number): 1 m/s in a 0.1 m bore, a rise of
+  //  1 bar published as a head of 10 m.
+  const r = { F: 0.5, pumpDP: 1e5, systemDP: 6e4, elevation: 2e4, lineLoss: 4e4, P_in: 3e5,
+    head: 10, velocity: 1 };
+  it("the density is the pump's rise over g times its head, with the engine's g", () => {
+    expect(lineDensity(r)).toBeCloseTo(1e5 / (G_STANDARD * 10), 9);
+    expect(lineDensity({ ...r, head: undefined })).toBeUndefined();
+  });
+  it("the volumetric flow is the velocity times the bore's cross-section", () => {
+    expect(volumetricFlow(r, 0.1)).toBeCloseTo(Math.PI * 0.01 / 4, 12);
+    expect(volumetricFlow({ ...r, velocity: undefined }, 0.1)).toBeUndefined();
+  });
+  it("the SI coefficient, the resistance coefficient and the trade coefficient state one law", () => {
+    const Q = volumetricFlow(r, 0.1)!, rho = lineDensity(r)!, dP = engineValveDrop(r);
+    expect(dP).toBeCloseTo(4e4, 9);
+    const C = siFlowCoefficient(Q, dP);
+    expect(C * Math.sqrt(dP)).toBeCloseTo(Q, 12);
+    //  K = 2 A^2 / (rho C^2), the relation the chapter prints
+    const A = Math.PI * 0.01 / 4;
+    expect(equivalentK(dP, rho, r.velocity)).toBeCloseTo(2 * A * A / (rho * C * C), 9);
+    //  Cv = q / (N1 sqrt(dP/G)), q in m3/h and dP in bar; four times the drop at
+    //  twice the flow is the same valve, and a denser liquid needs a larger one
+    const Cv = tradeFlowCoefficient(Q, dP, 1);
+    expect(Cv).toBeCloseTo((Q * 3600) / (N1_M3H_BAR * Math.sqrt(dP / 1e5)), 9);
+    expect(tradeFlowCoefficient(2 * Q, 4 * dP, 1)).toBeCloseTo(Cv, 9);
+    expect(tradeFlowCoefficient(Q, dP, 1.44)).toBeCloseTo(1.2 * Cv, 9);
+  });
+  it("the chapter's choked drop is letdown.ts's: F_L^2 (P1 - F_F Pv), F_F = 0.96 - 0.28 sqrt(Pv/Pc)", () => {
+    const P1 = 6e5, Pv = 3.5e3, Pc = 220.64e5, FL = 0.9;
+    const FF = liquidCriticalRatioFactor(Pv, Pc);
+    expect(FF).toBeCloseTo(0.96 - 0.28 * Math.sqrt(Pv / Pc), 12);
+    expect(chokedLiquidDrop(P1, Pv, Pc, FL)).toBeCloseTo(FL * FL * (P1 - FF * Pv), 6);
+    //  the vena-contracta test of the regime trips at a smaller drop than choking (F_F < 1)
+    const dpCav = FL * FL * (P1 - Pv);
+    expect(dpCav).toBeLessThan(chokedLiquidDrop(P1, Pv, Pc, FL));
+    expect(liquidRegime(P1, P1 - 1.0001 * dpCav, Pv, FL)).toBe("cavitation");
+    expect(liquidRegime(P1, P1 - 0.9999 * dpCav, Pv, FL)).toBe("neither");
+  });
+  it("the bore of the flow is the one the page sends to the engine, and the case holds a globe valve as a fitting", () => {
+    const fs = tutorialByName(CV_LINE_WITNESS)!.files.rawFiles!["system/flowsheetDict"]!;
+    expect(fs).toMatch(new RegExp(`D\\s+${DEFAULT_PUMP_KNOBS.D}\\s+m;`));
+    expect(fs).toMatch(/K 10\.0;\s+\}\s+\/\/ one globe valve, fully open/);
+    expect(tutorialByName(CV_LINE_WITNESS)!.files.rawFiles!["system/outerDict"]!).toMatch(/nPoints\s+13;/);
+  });
+});
 
-  it("seven steps, numbered 1..7, a quiz over real steps, five limits", () => {
-    expect(CV_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+describe("control-valve: the engine statements the chapter relies on", () => {
+  const cache = new Map<string, string>();
+  const read = (f: string): string => {
+    if (!cache.has(f)) cache.set(f, readFileSync(new URL(`../../${f}`, import.meta.url), "utf-8") as string);
+    return cache.get(f)!;
+  };
+  for (const [name, c] of Object.entries(CV_CITES))
+    it(`${name}: ${c.file} holds the fragment`, () => {
+      expect(read(c.file)).toContain(c.contains);
+    });
+  it("the prose cites files, never line numbers", () => {
+    const lesson = readFileSync(new URL("../src/ui/methods/controlValveLesson.ts", import.meta.url), "utf-8") as string;
+    expect(lesson).not.toMatch(/\.(cpp|H):\d/);
+    const notes = CV_STEPS.map((s) => s.note ?? "").join(" ");
+    for (const f of new Set(Object.values(CV_CITES).map((c) => c.file))) expect(notes).toContain(f);
+  });
+  it("the standard gravity of the page is the one in the cited pump line", () => {
+    expect(CV_CITES["pumpHead"]!.contains).toContain(String(G_STANDARD));
+  });
+});
+
+describe("control-valve: the chapter", () => {
+  const all = [CV_OPENING, ...CV_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", s.leadsTo?.body ?? ""]),
+    ...CV_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...CV_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
+    ...FAIL_SERVICES.flatMap((f) => [f.role, f.pull, ...Object.values(f.consequence)])].join(" ");
+
+  it("nine sections, numbered 1..9, problems over real sections, six limits", () => {
+    expect(CV_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     for (const q of CV_QUIZ) for (const n of q.steps) expect(CV_STEPS.some((s) => s.n === n)).toBe(true);
-    expect(CV_LIMITS.length).toBe(5);
+    expect(CV_QUIZ.map((q) => q.id)).toEqual(["datasheet-drop", "promise", "which-shape", "bigger", "where-cavitates"]);
+    expect(CV_LIMITS.length).toBe(6);
   });
 
   it("every equation parses and every formula symbol is glossed", () => {
@@ -290,34 +372,62 @@ describe("control-valve: the lesson", () => {
     }
   });
 
-  it("the derivation is four lines", () => {
-    expect(CV_STEPS[0]!.derivation!.length).toBe(4);
+  it("no formula line ends with a bare backslash", () => {
+    for (const s of CV_STEPS) for (const line of (s.formula ?? "").split("\n")) expect(line).not.toMatch(/[^\\]\\$/);
   });
 
-  it("cites no source: no URL, no DOI, no standard number, no quotation mark", () => {
+  it("the derivation of the installed flow is four lines, in its own section", () => {
+    const st = CV_STEPS.find((s) => s.title === "Installed flow characteristic")!;
+    expect(st.derivation!.length).toBe(4);
+  });
+
+  it("the prose carries no URL, DOI, standard number or quotation mark", () => {
     expect(all).not.toMatch(/https?:|doi\.org|10\.\d{4}\/|IEC ?\d|ISA-?\d|"/);
   });
 
-  it("each leadsTo lands on a live tool and a step it has", () => {
-    const steps: Record<string, readonly { title: string }[]> = {
-      bode: BODE_STEPS, letdown: LETDOWN_STEPS, "pump-system": PUMP_STEPS,
-    };
-    for (const s of CV_STEPS) if (s.leadsTo) {
+  it("handbook tone: no coaching, no prediction, no second person", () => {
+    expect(all).not.toMatch(/\byou\b|\byour\b|misconception|predict|by the end|in ten minutes|learning objective/i);
+    const src = readFileSync(new URL("../src/ui/methods/ControlValveTool.tsx", import.meta.url), "utf-8") as string;
+    const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(code).not.toMatch(/\byou\b|\byour\b|misconception|data-waits-for-prediction|gate\(|LessonPredict|lead:/i);
+    expect(code).toMatch(/form:\s*"handbook"/);
+  });
+
+  it("the opening paragraph states the installed relation and names the engine's part", () => {
+    expect(CV_OPENING).toContain("q = f/\\sqrt{a + (1-a)f^2}");
+    expect(CV_OPENING).toMatch(/solved by the engine/);
+    //  no number of a run is typed in it: outside its formulas it holds no digit
+    expect(CV_OPENING.replace(/\\\(.*?\\\)/g, "")).not.toMatch(/\d/);
+  });
+
+  it("the numbers read in the source: N1 and the 4:1 band", () => {
+    const step = (t: string) => CV_STEPS.find((s) => s.title === t)!;
+    expect(step("Flow coefficient and the sizing equation").body).toContain(`${N1_M3H_BAR} for a flow in m3/h and pressures in bar`);
+    expect(step("Valve gain and loop gain").body).toContain("4:1");
+    expect(step("Choked flow and cavitation").formula).toContain("0.96 - 0.28");
+  });
+
+  it("the leadsTo lands on a live tool and a step it has", () => {
+    const steps: Record<string, readonly { title: string }[]> = { bode: BODE_STEPS };
+    const leads = CV_STEPS.filter((s) => s.leadsTo);
+    expect(leads.map((s) => s.leadsTo!.tool)).toEqual(["bode"]);
+    for (const s of leads) {
       const t = METHOD_TOOLS.find((m) => m.id === s.leadsTo!.tool);
       expect(t?.status).toBe("live");
-      expect(t!.label.toLowerCase()).toContain(s.leadsTo.toolLabel.toLowerCase());
-      expect(steps[s.leadsTo.tool]!.some((x) => x.title.startsWith(s.leadsTo!.stepTitle))).toBe(true);
+      expect(t!.label.toLowerCase()).toContain(s.leadsTo!.toolLabel.toLowerCase());
+      expect(steps[s.leadsTo!.tool]!.some((x) => x.title.startsWith(s.leadsTo!.stepTitle))).toBe(true);
     }
   });
 
-  it("the fail cards cover six services, three actions each, and say they are authored", () => {
+  it("the fail section covers six services, three actions each, and says it is authored", () => {
     expect(FAIL_SERVICES.length).toBe(6);
     for (const f of FAIL_SERVICES) {
       for (const k of ["open", "closed", "inPlace"] as const) expect(f.consequence[k].length).toBeGreaterThan(20);
       expect(METHOD_TOOLS.some((m) => m.id === f.tool)).toBe(true);
     }
-    expect(CV_STEPS[6]!.body).toMatch(/AUTHORED/);
-    expect(CV_STEPS[6]!.body).toMatch(/nothing here is computed/);
+    const fail = CV_STEPS.find((s) => s.title === "Fail position on loss of actuator air")!;
+    expect(fail.body).toMatch(/AUTHORED/);
+    expect(fail.body).toMatch(/nothing here is computed/);
   });
 
   it("is registered live on the Hydraulics & control shelf with a Theory Guide label that exists", () => {
@@ -330,13 +440,50 @@ describe("control-valve: the lesson", () => {
   });
 });
 
-describe("control-valve: the page renders", () => {
+describe("control-valve: the page renders as a handbook chapter", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ControlValveTool)));
+
   it("renders every card, with the authored badge, without NaN or undefined", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ControlValveTool)));
     for (const c of ["series", "inherent", "installed", "gain", "rangeability", "choke", "fail"])
       expect(html).toContain(`data-cv-card="${c}"`);
     expect(html).toContain("data-cv-authored");
     expect(html).not.toMatch(/NaN|undefined/);
-    expect(html).toContain("Why does a correctly sized valve still control badly?");
+  });
+
+  it("is the handbook form: an opening, no lead box, no anchor tag, nothing that waits", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+  });
+
+  it("the sections are the chapter's table of contents, in this order, the figure's section first", () => {
+    const h4 = headingsOf(html).filter((h) => h.level === 4).map((h) => h.title);
+    expect(h4).toEqual([...CV_STEPS.map((s) => s.title), "Problems", "Limits and sources"]);
+    expect(html.indexOf('data-cv-card="series"')).toBeLessThan(html.indexOf("A pump, a line and a control valve in series"));
+    expect(html.indexOf("data-handbook-opening")).toBeLessThan(html.indexOf('data-cv-card="series"'));
+  });
+
+  it("nine worked examples, numbered in order, each headed by what it computes", () => {
+    const ex = headingsOf(html).filter((h) => h.level === 5 && /^Example \d+\. /.test(h.title)).map((h) => h.title);
+    expect(ex.map((t) => Number(/^Example (\d+)/.exec(t)![1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    //  the examples of the page's own arithmetic are drawn at once; those of a run wait for it and say so
+    expect(html).toContain("data-example-pending");
+    expect(html).toMatch(/data-example="3"[\s\S]*?0\.500[\s\S]*?0\.141[\s\S]*?0\.707/);
+  });
+
+  it("every heading has its own key, and the old chapter keys have a section to point to", () => {
+    const keys = headingsOf(html).map((h) => chapterSlug(h.title));
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const k of ["pressure-balance-of-a-pumped-line", "inherent-flow-characteristics",
+      "installed-flow-characteristic", "valve-gain-and-loop-gain", "rangeability-and-installed-turndown",
+      "choked-flow-and-cavitation", "fail-position-on-loss-of-actuator-air", "problems"])
+      expect(keys, k).toContain(k);
+  });
+
+  it("every problem is drawn, none before the sections", () => {
+    for (const q of CV_QUIZ) expect(html).toContain(`data-quiz-question="${q.id}"`);
+    expect(html.indexOf("data-lesson-quiz")).toBeGreaterThan(html.indexOf('data-cv-card="fail"'));
   });
 });

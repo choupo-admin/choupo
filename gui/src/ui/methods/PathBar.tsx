@@ -47,9 +47,10 @@ License
   sideways at phone width.
 \*---------------------------------------------------------------------------*/
 
+import { useEffect, useRef } from "react";
 import { Box, Button, Text } from "@mantine/core";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { useCoarsePointer } from "./methodsChrome.js";
+import { useCoarsePointer, useNarrowViewport } from "./methodsChrome.js";
 import {
   METHOD_TOOLS, familyOf, goToEduToolsHome, pathById, setActiveMethodTool,
   useActiveMethodTool, useActivePath,
@@ -57,21 +58,35 @@ import {
 
 export function PathBar(): JSX.Element | null {
   const coarse = useCoarsePointer();
+  const narrow = useNarrowViewport();
+  const stripRef = useRef<HTMLDivElement | null>(null);
   const tool = useActiveMethodTool();
   const pathId = useActivePath();
   const path = pathById(pathId);
+  // Phone: the family strip is ONE line that scrolls sideways, and the open
+  // chapter is scrolled into view (by scrollLeft: the page itself never moves).
+  useEffect(() => {
+    const box = stripRef.current;
+    if (!narrow || !box) return;
+    const cur = box.querySelector<HTMLElement>("[aria-current='page']");
+    if (!cur) return;
+    box.scrollLeft = Math.max(0, cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2);
+  }, [narrow, tool]);
   if (!tool) return null;
   const family = path ? null : familyOf(tool);
   if (family) {
     return (
-      <Box data-method-family={family.id} style={{
-        flexShrink: 0, display: "flex", flexWrap: "wrap", alignItems: "center",
+      <Box ref={stripRef} data-method-family={family.id}
+        data-strip-scroll={narrow ? "" : undefined} style={{
+        flexShrink: 0, display: "flex", flexWrap: narrow ? "nowrap" : "wrap", alignItems: "center",
         gap: "4px 8px", padding: "4px 12px", minWidth: 0,
+        ...(narrow ? { overflowX: "auto" as const, position: "relative" as const } : {}),
         borderBottom: "1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))",
       }}>
-        <Text size="xs" fw={600}>{family.title}</Text>
+        <Text size="xs" fw={600} style={narrow ? { flexShrink: 0, whiteSpace: "nowrap" } : undefined}>{family.title}</Text>
         {family.steps.map((s) => (
-          <Button key={s.tool} size={coarse ? "sm" : "xs"}
+          <Button key={s.tool} size={narrow ? "compact-sm" : coarse ? "sm" : "xs"}
+            {...(narrow ? { style: { flexShrink: 0, minHeight: 40 } } : {})}
             variant={s.tool === tool ? "filled" : "subtle"}
             data-family-chapter={s.tool}
             aria-current={s.tool === tool ? "page" : undefined}

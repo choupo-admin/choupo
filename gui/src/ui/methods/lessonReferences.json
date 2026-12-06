@@ -1089,7 +1089,7 @@
         {
           "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
           "doi": "10.1039/tf9555101540",
-          "note": "The linear-driving-force approximation of step 1.",
+          "note": "The linear-driving-force approximation of the section Bed balance and linear driving force.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
@@ -1609,15 +1609,15 @@
       ]
     },
     "letdown": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
-          "text": "Fisher Controls International (Emerson) (2017). Control Valve Handbook, 5th ed.",
-          "note": "Cavitation, flashing, choked flow and valve noise; free from Emerson.",
+          "text": "Fisher Controls International (Emerson) (2023). Control Valve Handbook, 6th ed. Emerson Flow Controls, Marshalltown, Iowa (D101881X012).",
+          "url": "https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf",
+          "note": "Cavitation, flashing and choked flow (section 5.14, pp. 128-129), noise prediction and control (sections 5.15-5.17, pp. 130-135), and the liquid sizing procedure that names the liquid critical pressure ratio factor F_F and the choked pressure drop (p. 113; its equations are printed as images and were not compared character by character with letdown.ts, which states IEC 60534-2-1's relations). This entry cited the 5th edition (2017) by catalogue; the free PDF at this address is now the 6th, read.",
           "verified": {
-            "method": "catalogue",
-            "evidence": "Emerson site and trade-press release note: title, 5th ed., 2017, free PDF (document 3661206) (C259 safety-and-layout audit)",
-            "date": "2026-11-09"
+            "method": "pdf",
+            "evidence": "downloaded from emerson.com (document 3661206; title page: Sixth Edition, D101881X012 / Aug 2023, (c) 2005, 2019, 2023 Fisher Controls International) and the pages named in the note read in its text (cloud EduTools session)",
+            "date": "2026-12-06"
           }
         }
       ]
@@ -1627,7 +1627,7 @@
         {
           "text": "Fisher Controls International (Emerson) (2023). Control Valve Handbook, 6th ed. Emerson Flow Controls, Marshalltown, Iowa (D101881X012).",
           "url": "https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf",
-          "note": "The definitions and the advice the page uses: the inherent characteristic, measured with a constant drop across the valve, and the installed one, where the drop is left to change (pp. 26, 30); rangeability, the ratio of the largest to the smallest flow coefficient within which the stated characteristic holds (p. 27); linear and equal percentage (pp. 29, 31; these terms are taken there from ISA 51.1); the installed gain as the slope of the installed curve, and a loop gain kept within 4:1 (section 2.1.4, pp. 44-45); linear for a constant drop, and equal percentage where the system absorbs a large share of the drop and only a small share is left at the valve (sections 5.4.1-5.4.2, p. 109). The book does not use the word authority; the page's authority is that share. The installed-flow formula is the page's own algebra, the square-root quick-opening curve is the page's drawing, and the two pieces of advice of step 5 are not from this book.",
+          "note": "The definitions and the advice the page uses: the inherent characteristic, measured with a constant drop across the valve, and the installed one, where the drop is left to change (pp. 26, 30); rangeability, the ratio of the largest to the smallest flow coefficient within which the stated characteristic holds (p. 27); linear and equal percentage (pp. 29, 31; these terms are taken there from ISA 51.1); the installed gain as the slope of the installed curve, and a loop gain kept within 4:1 (section 2.1.4, pp. 44-45); linear for a constant drop, and equal percentage where the system absorbs a large share of the drop and only a small share is left at the valve (sections 5.4.1-5.4.2, p. 109). The book does not use the word authority; the page's authority is that share. The installed-flow formula is the page's own algebra, the square-root quick-opening curve is the page's drawing, and the two plant practices of the section on rangeability are not from this book. Read again 2026-12-06 for the handbook form: the limits of the standard sizing method (pp. 109-110), the Equation Constants table with N1 (p. 111), F_P = 1 and F_LP = F_L with no attached fittings (p. 112), the liquid critical pressure ratio factor F_F, the choked pressure drop, the sizing drop as the lesser of the actual and the choked drop, and the liquid sizing equation Cv = q/(N1 F_P sqrt(dP_sizing/(rho1/rho_o))) (p. 113, read as the page image).",
           "verified": {
             "method": "pdf",
             "evidence": "downloaded from emerson.com (document 3661206; title page: Sixth Edition, D101881X012 / Aug 2023, (c) 2005, 2019, 2023 Fisher Controls International) and the pages named in the note read in its text (cloud EduTools session, task 11)",
@@ -2581,7 +2581,7 @@
         {
           "text": "Langmuir, I. (1918). The adsorption of gases on plane surfaces of glass, mica and platinum. Journal of the American Chemical Society 40(9), 1361–1403.",
           "doi": "10.1021/ja02242a004",
-          "note": "The site balance behind the Langmuir isotherm of step 2.",
+          "note": "The site balance behind the Langmuir isotherm of the section Langmuir isotherm.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ja02242a004: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2591,7 +2591,7 @@
         {
           "text": "Freundlich, H. (1907). Über die Adsorption in Lösungen. Zeitschrift für Physikalische Chemie 57U(1), 385–470.",
           "doi": "10.1515/zpch-1907-5723",
-          "note": "The power-law isotherm of step 2, proposed for adsorption from solution.",
+          "note": "The power-law isotherm of the section Freundlich isotherm, proposed for adsorption from solution.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1515/zpch-1907-5723: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2611,7 +2611,7 @@
         {
           "text": "Bolster, C. H.; Hornberger, G. M. (2007). On the Use of Linearized Langmuir Equations. Soil Science Society of America Journal 71(6), 1796–1806.",
           "doi": "10.2136/sssaj2006.0304",
-          "note": "How each linearised Langmuir form weights the points, against the direct fit (step 3).",
+          "note": "How each linearised Langmuir form weights the points, against the direct fit (the section Fitting by linearised plots).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2136/sssaj2006.0304: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2631,7 +2631,7 @@
         {
           "text": "Marquardt, D. W. (1963). An algorithm for least-squares estimation of nonlinear parameters. Journal of the Society for Industrial and Applied Mathematics 11(2), 431–441.",
           "doi": "10.1137/0111030",
-          "note": "The damped step of step 3, with Marquardt's diagonal scaling.",
+          "note": "The damped step of the section Fitting by direct least squares, with Marquardt's diagonal scaling.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/0111030: authors, title, container, volume, pages and year matched (C259 numerics audit)",

@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  DryerTestsCard -- "What you cannot calculate: the bill of tests" (C508, C10),
-  the first card of the dryer-selection page.
+  DryerTestsCard -- "Numbers a dryer calculation takes from a test" (C508, C10),
+  a card of the section "Tests before purchase" of the chapter Selection of dryers.
 
   THE TASK, in one sentence: before choosing a dryer, which of the numbers a
   dryer calculation needs can a student only get from a test of the product,
@@ -117,7 +117,7 @@ export function DryerTestsCard(): JSX.Element {
   return (
     <Box px="sm" py={8} data-card="bill-of-tests"
       style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-      <Title order={5}>What you cannot calculate: the bill of tests</Title>
+      <Title order={5}>Numbers a dryer calculation takes from a test</Title>
       <OriginMark of={["assumption", "reference"]}
         assumed="the bundled tray and spray-dryer cases' declared numbers, hypothetical teaching values: read from the case files, no run"
         note="the numbers are read from the bundled tray and spray-dryer case files, no run; the right-hand column is the checklist of Mujumdar's Handbook (pp. 27-28), re-used from the tables below" />

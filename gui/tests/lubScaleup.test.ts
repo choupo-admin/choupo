@@ -53,16 +53,17 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 import {
   MEASURED_CURVE_HEADER, MEASURED_CURVE_PATH, crossingTime, curveSegment,
   loadingFromCurve, loadingFromRetention, lubFromTimes, readBreakthroughCsv,
-  readLabColumn, scaleUp, stoichiometricTime, type Curve,
+  readDeclaredCells, readLabColumn, scaleUp, stoichiometricTime,
+  usedFractionByArea, type Curve,
 } from "../src/ui/methods/lubScaleupMath.js";
 import {
-  DESIGN_KNOB_DEFAULTS, analyseCurve,
+  DESIGN_KNOB_DEFAULTS, analyseCurve, halfBedOverrides,
 } from "../src/ui/methods/LubScaleupTool.js";
 import {
-  LUB_SCALEUP_LIMITS, LUB_SCALEUP_STEPS,
+  LUB_SCALEUP_LIMITS, LUB_SCALEUP_OPENING, LUB_SCALEUP_QUIZ, LUB_SCALEUP_STEPS,
 } from "../src/ui/methods/lubScaleupLesson.js";
 import {
-  BREAKTHROUGH_WITNESS, knobOverrides,
+  BREAKTHROUGH_WITNESS, defaultKnobValues, knobOverrides,
 } from "../src/ui/methods/BreakthroughTool.js";
 import { methodCase } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -298,24 +299,53 @@ describe("q* from the curve and from the engine's R_f agree on the witness", () 
 
 // ---- The lesson and the registry --------------------------------------------
 
-describe("the LUB scale-up lesson", () => {
-  it("has six steps, numbered without a gap, and every formula step is glossed", () => {
-    expect(LUB_SCALEUP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
-    for (const s of LUB_SCALEUP_STEPS)
-      if (s.formula) expect(s.where?.length ?? 0, `step ${s.n}`).toBeGreaterThan(0);
+describe("the chapter, as data", () => {
+  it("has eight steps, numbered without a gap, each titled by its quantity or method", () => {
+    expect(LUB_SCALEUP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(LUB_SCALEUP_STEPS.map((s) => s.title)).toEqual([
+      "Breakthrough curve and breakthrough time",
+      "Stoichiometric time",
+      "Equilibrium loading from the curve",
+      "Length of unused bed",
+      "Constant pattern",
+      "Scale-up at constant superficial velocity",
+      "Cycle time and paired beds",
+      "Failure of the method",
+    ]);
   });
 
-  it("states the constant-pattern premise up front, and when it fails", () => {
+  it("opens with its summary: the definition, the relation, the scale-up", () => {
+    expect(LUB_SCALEUP_OPENING).toContain("\\mathrm{LUB} = L_\\mathrm{lab}(1 - t_b/t_\\mathrm{st})");
+    expect(LUB_SCALEUP_OPENING).toContain("L_\\mathrm{full} = L_\\mathrm{es} + \\mathrm{LUB}");
+    expect(LUB_SCALEUP_OPENING).toMatch(/constant pattern/);
+  });
+
+  it("is written as a handbook: no coaching, no second person, no prediction", () => {
+    const prose = [
+      LUB_SCALEUP_OPENING,
+      ...LUB_SCALEUP_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...LUB_SCALEUP_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...LUB_SCALEUP_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback ?? ""]),
+    ].join("\n");
+    expect(prose).not.toMatch(/\b(you|your|we|let us)\b/i);
+    expect(prose).not.toMatch(/predict|in ten minutes|misconception|lesson/i);
+    //  A limit is titled by a noun phrase, not a sentence.
+    for (const l of LUB_SCALEUP_LIMITS) expect(l.title, l.id).not.toMatch(/[.,:]/);
+  });
+
+  it("states the model the engine integrates, and its crossing rule against the page's", () => {
     const s1 = LUB_SCALEUP_STEPS[0]!;
-    expect(s1.body).toContain("without changing shape");
-    expect(s1.note).toMatch(/unfavourable or linear/);
-    expect(s1.note).toMatch(/shorter than/);
+    expect(s1.formula).toContain(String.raw`\frac{\partial q}{\partial t} &= k \left( q^* - q \right)`);
+    expect(s1.note).toContain("t_breakthrough_5pct");
+    expect(s1.note).toMatch(/written samples/);
   });
 
-  it("reads t_b and t_st off the curve and names the engine's own t_st beside it", () => {
+  it("gives t_st as the area and as the engine's (L/u) R_f, with where they differ", () => {
     const s2 = LUB_SCALEUP_STEPS[1]!;
     expect(s2.formula).toContain(String.raw`\int_0^\infty \left( 1 - \frac{c_\mathrm{out}}{c_\mathrm{in}} \right) \mathrm{d}t`);
-    expect(s2.note).toContain("t_stoichiometric_<i>");
+    expect(s2.formula).toContain(String.raw`R_f = \varepsilon + \rho_b \frac{q^*(c_\mathrm{in})}{c_\mathrm{in}}`);
+    expect(s2.note).toMatch(/omits the initial loading/);
+    expect(s2.note).toContain("integral_anchor");
     expect(s2.note).toContain("lower bound");
   });
 
@@ -325,26 +355,108 @@ describe("the LUB scale-up lesson", () => {
     expect(s3.formula).toContain(String.raw`q^*_\mathrm{isotherm} &= \frac{(R_f - \varepsilon)\, c_\mathrm{in}}{\rho_b}`);
   });
 
-  it("carries LUB to full scale at the SAME velocity and says which knobs re-run", () => {
+  it("defines LUB, names the constant pattern as the assumption, and scales at the same u", () => {
     const s4 = LUB_SCALEUP_STEPS[3]!;
     const s5 = LUB_SCALEUP_STEPS[4]!;
+    const s6 = LUB_SCALEUP_STEPS[5]!;
     expect(s4.formula).toContain(String.raw`\mathrm{LUB} &= L_\mathrm{lab} \left( 1 - \frac{t_b}{t_\mathrm{st}} \right)`);
-    expect(s5.formula).toContain(String.raw`L_\mathrm{full} &= L_\mathrm{es} + \mathrm{LUB}`);
-    expect(s5.formula).toContain(String.raw`D &= \sqrt{\frac{4Q}{\pi u}}`);
-    expect(s5.note).toMatch(/re-runs/);
-    expect(s5.note).toMatch(/post-processing/);
+    expect(s5.body).toContain("without change of shape");
+    expect(s5.note).toMatch(/nCells/);
+    expect(s6.formula).toContain(String.raw`L_\mathrm{full} &= L_\mathrm{es} + \mathrm{LUB}`);
+    expect(s6.formula).toContain(String.raw`D &= \sqrt{\frac{4Q}{\pi u}}`);
+    expect(s6.note).toMatch(/re-runs/);
   });
 
-  it("names the regeneration cases rather than teaching them, and lists its limits", () => {
-    const s6 = LUB_SCALEUP_STEPS[5]!;
-    expect(s6.body).toContain("batch21_tsa_hot_purge");
-    expect(s6.body).toContain("batch23_tsa_cycles");
+  it("names the regeneration cases, says where the method fails, and lists its limits", () => {
+    const s7 = LUB_SCALEUP_STEPS[6]!;
+    const s8 = LUB_SCALEUP_STEPS[7]!;
+    expect(s7.body).toContain("batch21_tsa_hot_purge");
+    expect(s7.body).toContain("batch23_tsa_cycles");
+    expect(s8.body).toMatch(/linear isotherm/);
+    expect(s8.body).toMatch(/unfavourable isotherm/);
+    expect(s8.body).toMatch(/shorter\s+than/);
     const ids = LUB_SCALEUP_LIMITS.map((l) => l.id);
-    expect(ids).toContain("constant-pattern");
-    expect(ids).toContain("tail-cut");
-    expect(ids).toContain("model-not-measurement");
+    for (const id of ["constant-pattern", "isothermal-lab-data", "same-conditions",
+      "no-pressure-drop", "single-adsorbate", "tail-cut", "engine-sources",
+      "model-not-measurement"])
+      expect(ids).toContain(id);
     expect(LUB_SCALEUP_LIMITS.find((l) => l.id === "model-not-measurement")!.body)
-      .toContain(MEASURED_CURVE_PATH);
+      .toContain("constant/experimental/");
+  });
+
+  it("keeps the ids of the problems, each pointing at a section that exists", () => {
+    expect(LUB_SCALEUP_QUIZ.map((q) => q.id)).toEqual(
+      ["lab-to-plant", "two-times", "unused-bed", "same-velocity", "plant-length", "pairs"]);
+    const ns = new Set(LUB_SCALEUP_STEPS.map((s) => s.n));
+    for (const q of LUB_SCALEUP_QUIZ) for (const n of q.steps ?? []) expect(ns.has(n), q.id).toBe(true);
+  });
+});
+
+describe("the page: a handbook chapter, nothing waiting for an answer", () => {
+  const src = readFileSync(
+    new URL("../src/ui/methods/LubScaleupTool.tsx", import.meta.url), "utf-8");
+
+  it("sets form handbook, carries no lead and no prediction gate", () => {
+    expect(src).toContain('form: "handbook"');
+    expect(src).not.toMatch(/\blead:/);
+    expect(src).not.toMatch(/data-waits-for-prediction|LessonPredict|kind: "predict"/);
+  });
+
+  it("puts the figure first and one worked example in each of the six quantitative sections", () => {
+    expect(src).toMatch(/pieces: \[bench\(figure\), \{ kind: "step", n: 1 \}/);
+    expect([...src.matchAll(/<Example n=\{(\d)\}/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+
+  it("names the witness by its bundled identifier", () => {
+    expect(src).not.toContain("tutorials/${BREAKTHROUGH_WITNESS}");
+  });
+});
+
+describe("the used fraction by area, and the second bed of Example 5", () => {
+  it("f_used,A is below t_b/t_st by the solute that leaked before t_b", () => {
+    const c = erfFront(5, 4000);
+    const tB = crossingTime(c, 0.05)!;
+    const tSt = stoichiometricTime(c).tSt;
+    const byArea = usedFractionByArea(c, tB, tSt);
+    expect(byArea).toBeLessThan(tB / tSt);
+    //  The leak up to t_b is at most f_b (t_b - 0), and far less on a sharp front.
+    expect(tB / tSt - byArea).toBeLessThan(0.05 * 6 * SIGMA / tSt);
+    expect(tB / tSt - byArea).toBeGreaterThan(0);
+  });
+
+  it("at the far end of the curve the area fraction is one", () => {
+    const c = erfFront(5, 4000);
+    const tSt = stoichiometricTime(c).tSt;
+    expect(usedFractionByArea(c, 4000, tSt)).toBeCloseTo(1, 12);
+  });
+
+  it("reads the declared mesh of the witness and halves L and nCells together", () => {
+    const files = methodCase(BREAKTHROUGH_WITNESS, []);
+    const n = readDeclaredCells(files, "bed");
+    expect(n).toBe(100);
+    expect(readDeclaredCells(files, "noSuchUnit")).toBeNull();
+    const ov = halfBedOverrides(defaultKnobValues(), n)!;
+    const halfCase = methodCase(BREAKTHROUGH_WITNESS, ov);
+    const lab = readLabColumn(halfCase, "bed");
+    const full = readLabColumn(files, "bed");
+    expect(lab.L).toBeCloseTo(full.L! / 2, 12);
+    expect(readDeclaredCells(halfCase, "bed")).toBe(50);
+    //  The same cell size, and nothing else moved.
+    expect(lab.L! / 50).toBeCloseTo(full.L! / 100, 12);
+    expect(lab.u).toBe(full.u);
+    expect(lab.eps).toBe(full.eps);
+  });
+
+  it("starts no second bed when the mesh is unknown or odd", () => {
+    const noLength = { ...defaultKnobValues() }; delete noLength.L;
+    expect(halfBedOverrides(noLength, null)).toBeNull();
+    expect(halfBedOverrides(noLength, 101)).toBeNull();
+    // a bed length whose mesh at the case's cell length is odd (0.505 m: 101 cells)
+    expect(halfBedOverrides({ ...defaultKnobValues(), L: 0.505 }, 100)).toBeNull();
+    // the half bed keeps the cell length: L 1 m (200 cells) gives 0.5 m on 100
+    const half = halfBedOverrides({ ...defaultKnobValues(), L: 1.0 }, 100)!;
+    expect(half.find((o) => o.key === "L")?.value).toBe(0.5);
+    expect(half.filter((o) => o.key === "nCells").map((o) => o.value)).toEqual([100]);
   });
 });
 

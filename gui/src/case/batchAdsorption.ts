@@ -160,7 +160,7 @@ export function doseFor(iso: Isotherm, V: number, c0: number, removalFrac: numbe
   if (r.refused) {
     const floor = equilibriumFloor(iso, q0);
     const why = q0 > 0 && r.c <= floor
-      ? `the target ${r.c.toPrecision(4)} mg/L lies at or below the equilibrium floor `
+      ? `the target ${r.c.toPrecision(4)} mg/L lies at or below the equilibrium limit `
         + `c*(q0) = ${floor.toPrecision(4)} mg/L: an adsorbent that already carries `
         + `${q0} mg/g is in equilibrium with that concentration, so no dose takes the liquid lower`
       : r.refused;

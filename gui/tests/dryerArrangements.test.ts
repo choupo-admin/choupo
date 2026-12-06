@@ -243,7 +243,7 @@ describe("(e) the rendered section and the lesson around it", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
 
   it("has its heading, its three cards and one open-case button per case", () => {
-    expect(html).toContain("Co-current, counter-current, cross-flow");
+    expect(html).toMatch(/<h4[^>]*>Contact between gas and solid<\/h4>/);
     for (const id of ARRANGEMENT_IDS) {
       expect(html).toContain(`data-arrangement-card="${id}"`);
       expect(html).toContain(`data-engine-case="${ARRANGEMENT_CASES[id].witness}"`);

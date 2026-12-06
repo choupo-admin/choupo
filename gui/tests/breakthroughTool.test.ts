@@ -271,10 +271,18 @@ describe("the classroom witness — batch13 bundled and knob-addressable", () =>
     values["u"] = NaN;
     const overrides = knobOverrides(values);
     expect(overrides.map((o) => o.key)).not.toContain("u");
-    expect(overrides).toHaveLength(BREAKTHROUGH_KNOBS.length - 1);
-    // The full default set covers every knob, u included.
-    expect(knobOverrides(defaultKnobValues()))
-      .toHaveLength(BREAKTHROUGH_KNOBS.length);
+    // every knob but u, plus the mesh that follows the bed length
+    expect(overrides).toHaveLength(BREAKTHROUGH_KNOBS.length);
+    // The full default set covers every knob, u included, and the mesh.
+    const all = knobOverrides(defaultKnobValues());
+    expect(all).toHaveLength(BREAKTHROUGH_KNOBS.length + 1);
+  });
+  it("knobOverrides keeps the case's cell length when the bed length moves (the front is not widened by the mesh)", () => {
+    const v = defaultKnobValues();
+    const cells = (L: number) => knobOverrides({ ...v, L }).find((o) => o.key === "nCells")?.value;
+    expect(cells(0.5)).toBe(100);   // the case as declared: L 0.5 m, nCells 100
+    expect(cells(1.0)).toBe(200);
+    expect(cells(2.0)).toBe(400);
   });
 });
 

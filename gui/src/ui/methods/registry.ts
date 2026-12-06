@@ -232,8 +232,8 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "flash-operating-line", why: "One equilibrium stage: the material balance line meets the equilibrium curve, the building block of a column." },
       { tool: "mccabe", why: "Stacks those stages: reflux ratio and feed quality decide how many are needed." },
       { tool: "ponchon-savarit", why: "Drops the constant-molar-overflow assumption by putting enthalpy on the diagram." },
-      { tool: "fug", why: "Shortcut estimate of minimum stages, minimum reflux and the feed stage before a rigorous column." },
-      { tool: "equilibrium-or-rate-based", why: "Asks whether equilibrium stages with one efficiency are enough for the column, and how wrong they can be." },
+      { tool: "fug", why: "Shortcut estimate of minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
+      { tool: "equilibrium-or-rate-based", why: "Equilibrium stages with an efficiency or a rate-based model: what each computes and when each is adequate." },
       { tool: "plant-cost", why: "Turns the sized equipment into what the plant costs to build." },
     ],
   },
@@ -327,41 +327,42 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+    intro: "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+    // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
     steps: [
-      { tool: "which-towel-dries-first", label: "Start", why: "Predict which of two wet things dries first, then watch the engine dry two trays." },
-      { tool: "psychro", label: "Chart", why: "The air's state on the psychrometric chart." },
-      { tool: "drying", label: "Curve", why: "How the moisture falls with time." },
-      { tool: "dryer-selection", label: "Choose", why: "Which dryer suits the product." },
-      { tool: "why-did-it-not-dry", label: "Diagnose", why: "Why a run ended wetter than hoped." },
+      { tool: "psychro", label: "Chart", why: "Humid-gas properties and the psychrometric chart." },
+      { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
+      { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
+      { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
+      { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
     ],
   },
   {
     id: "adsorption",
     title: "Adsorption",
-    intro: "From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.",
+    intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
     steps: [
-      { tool: "adsorption-isotherms", label: "Isotherm", why: "How much solute the solid holds at each concentration." },
-      { tool: "batch-adsorption", label: "Batch", why: "Dose, stage and time a stirred tank." },
-      { tool: "breakthrough", label: "Bed", why: "When the solute first leaves a packed bed." },
-      { tool: "lub-scaleup", label: "Scale-up", why: "Size a plant bed from a laboratory breakthrough curve." },
-      { tool: "chromatography", label: "Chromatography", why: "Separating two solutes on one column." },
-      { tool: "adsorbent-selection", label: "Choose", why: "Which adsorbent suits the separation." },
+      { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
+      { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
+      { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
+      { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
+      { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
+      { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },
     ],
   },
   {
     id: "distillation",
     title: "Distillation",
-    intro: "From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.",
+    intro: "Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
     steps: [
-      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: the balance line meets the equilibrium curve." },
-      { tool: "mccabe", label: "McCabe", why: "That stage repeated down a column as a staircase." },
-      { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
-      { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
-      { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
-      { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
-      { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
-      { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
+      { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
+      { tool: "ponchon-savarit", label: "Ponchon-Savarit", why: "The column with its energy balance: difference points, stages, minimum reflux, against constant molar overflow." },
+      { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
+      { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
+      { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
+      { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+      { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
     ],
   },
   {
@@ -396,13 +397,14 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  (lessonDocument.tsx); the other three are pages that existed.
     id: "heat",
     title: "Heat",
-    intro: "From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.",
+    intro: "The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
+    // A handbook's order (C535 rollout, 2026-12-06): equipment first, then the exergy the utilities and the pinch are judged by.
     steps: [
-      { tool: "what-is-exergy", label: "Quality", why: "What heat is worth in work, against the environment it ends in." },
-      { tool: "utilities-heat-quality", label: "Utilities", why: "Why heat far from ambient costs more, and where recovery stops paying." },
-      { tool: "entu", label: "Exchanger", why: "How much heat one exchanger recovers, and when more area stops paying." },
-      { tool: "pinch-composite", label: "Pinch", why: "The least hot and cold utility a whole network can need." },
-      { tool: "merkel", label: "Tower", why: "Where the rest goes: rejected by evaporation, down to a floor the weather sets." },
+      { tool: "entu", label: "Exchanger", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
+      { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
+      { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
+      { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
+      { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
     ],
   },
   {
@@ -411,34 +413,35 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  characteristic and the authority has been read (its lesson cites none).
     id: "pressure-and-flow",
     title: "Pressure and flow",
-    intro: "From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.",
+    intro: "The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+    // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
     steps: [
-      { tool: "pump-system", label: "Pump", why: "The pump does not set the flow: its curve and the line's curve cross, and the crossing is the flow." },
-      { tool: "gas-line", label: "Gas line", why: "A gas speeds up as it loses pressure, so a long line chokes, and the mean-density shortcut fails first." },
-      { tool: "compression", label: "Compress", why: "Why one stage cannot do it: staged work, discharge temperature and the real gas." },
-      { tool: "compressor-choice", label: "Choose", why: "A machine chosen from volume and ratio, then the price of turn-down and anti-surge." },
-      { tool: "letdown", label: "Letdown", why: "What a large pressure drop does to a stream: choking, cavitation, flashing and noise." },
+      { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
+      { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
+      { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
+      { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
+      { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
+      { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
     ],
   },
   {
     //  2026-12-05 (C535, the cloud's EduTools): four moved pages.
     id: "absorption-extraction",
     title: "Absorption and extraction",
-    intro: "How many stages, or how tall a column, moving a solute from one phase to another needs.",
+    intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
     steps: [
-      { tool: "kremser", label: "Stages", why: "Stages and the absorption factor first: straight lines give a closed form." },
-      { tool: "transfer-unit", label: "Height", why: "The stage count becomes a packed height, Z = H_OG N_OG." },
-      { tool: "one-flux-many-units", label: "Units", why: "The coefficients and Henry forms behind H_OG, and a reaction in the film." },
-      { tool: "hunter-nash", label: "Extraction", why: "The same staircase leaves the x-y plane: a difference point replaces the operating line." },
+      { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
+      { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
+      { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
+      { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
     ],
   },
 ];
 
-/** THE HOME'S ONE DOOR (C535 S5; docs/design/c535-drying-pilot.md 2.4): a
- *  single chapter the EduTools home offers under its sentence as "Start from
- *  the beginning", or null for no door.  It is one chapter, not a sequence:
- *  the family bar does the rest (credo, the 2026-11-09 no-sequence ruling). */
-export const HOME_START: MethodToolId | null = "which-towel-dries-first";
+/** THE HOME'S ONE DOOR (C535 S5): null since C535 D1 (docs/design/c535-the-door.md
+ *  section 9): the home offers no "Start from the beginning"; every page is its
+ *  own card and a family member says "Part of <family>". */
+export const HOME_START: MethodToolId | null = null;
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>
   METHOD_FAMILIES.find((f) => f.id === id) ?? null;
@@ -600,21 +603,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  published legs (dh and T0*ds); the structural zero at the dead state
     //  is on screen.  Built the day the `exergy` bench op landed, so every
     //  claim has an engine surface to cite (the citation-first rule).
-    id: "what-is-exergy", level: "core", blurb: "See why the same heat buys different work at different temperatures.", label: "What is exergy?",
+    id: "what-is-exergy", level: "core", blurb: "Exergy of heat and of a stream, its destruction, second-law efficiency.", label: "Exergy",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That energy is conserved but the capacity to produce work is "
-      + "not: the same heat from two reservoirs, B_Q = Q(1 - T0/T), buys "
-      + "different work.  Then PHYSICAL flow exergy prices a stream in work, "
-      + "b_ph = (h - h0) - T0*(s - s0), its entropy leg SIGNED, "
-      + "against a restricted dead state the case DECLARES (the engine "
-      + "refuses to choose your environment; chemical exergy is refused, "
-      + "never silently zeroed).  Why the two LEGS re-add on screen, why "
-      + "b_ph at the restricted dead state is zero identically, why b is "
-      + "datum-independent but NOT model-independent, and Gouy-Stodola: "
-      + "every dS_gen an adiabatic machine publishes costs T0 times itself "
-      + "in exergy destroyed.",
+    teaches: "The exergy of a stream, of heat and of an irreversibility, as a handbook chapter with a live engine.  Physical flow exergy b_ph = (h - h0) - T0*(s - s0) against a restricted dead state the case DECLARES, evaluated by the exergy property operation on a stream whose temperature and pressure the reader sets; its entropy term signed, its value negative below P0, zero identically at the dead state, datum-independent but not model-independent.  The exergy of heat, Q(1 - T0/T), and the Carnot factor.  Gouy-Stodola: the exergy destroyed is T0 times the entropy generated, from a machine's dS_gen and from the exergy balance every steady run writes.  The second-law efficiency as that balance defines it, beside the isentropic efficiency of the same compressor.  Chemical exergy is refused by the engine, not set to zero.",
     theory: "sec:exergy",
   },
   {
@@ -936,23 +929,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  molar overflow to get straight operating lines, and until this page
     //  that assumption could only be BELIEVED -- nothing let a reader see
     //  what it costs.  Ordered by the owner, 2026-08-31.
-    id: "ponchon-savarit", level: "core", blurb: "Solve distillation on the enthalpy diagram with a difference point.",
-    label: "Ponchon-Savarit, derived (the enthalpy diagram)",
+    id: "ponchon-savarit", level: "core", blurb: "Enthalpy-concentration diagram, difference points, stages and minimum reflux.",
+    label: "Ponchon-Savarit method",
     discipline: "Separations & phase equilibria",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That putting ENTHALPY on the vertical axis turns the energy "
-      + "balance into a point on the diagram: the difference point, whose "
-      + "enthalpy is a net flow over a flow and belongs to no stream, and "
-      + "from which every operating line is a ray.  The lever rule then "
-      + "reads the internal reflux off the page with a ruler, total reflux "
-      + "is the difference point at infinity, and minimum reflux is a ray "
-      + "coinciding with a tie line.  Above all: two parallel straight "
-      + "enthalpy curves are a sufficient condition for constant molar "
-      + "overflow, so a departure from them shows where the internal flows "
-      + "can vary -- how much that moves the reflux or the stage count "
-      + "needs both models solved for the same specifications, which this "
-      + "page (one ray, no staircase) does not do.",
+    teaches: "The enthalpy-concentration diagram of a binary and the Ponchon-Savarit construction on it: saturated-liquid and saturated-vapour enthalpy as the engine prices them, tie lines, the difference points of the rectifying and stripping sections, internal flows by the lever rule, stages stepped off between them, minimum and total reflux, and the same column under constant molar overflow on the same equilibrium data.",
     theory: "ch:ponchon",
   },
   {
@@ -1048,15 +1030,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  student met the STAIRCASE before ever meeting one STEP -- which is how
     //  people end up able to draw the construction without being able to say
     //  what either line means.
-    id: "flash-operating-line", level: "core", blurb: "Find a single flash stage where the operating line meets equilibrium.", label: "Flash (operating line)",
+    id: "flash-operating-line", level: "core", blurb: "Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.", label: "Equilibrium flash",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The single equilibrium stage, and the two curves that decide "
-      + "it: the material balance is a straight line that PIVOTS about the "
-      + "feed on the diagonal with slope -L/V, and where it cuts the "
-      + "equilibrium curve is the flash. Every other construction in this "
-      + "list is this step repeated, moved to other axes, or integrated.",
+    teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -1182,10 +1160,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:electrolytes",
   },
   {
-    id: "mccabe", level: "core", blurb: "Count the stages a reflux ratio buys.", label: "Distillation (McCabe-Thiele)",
+    id: "mccabe", level: "core", blurb: "Equilibrium stages of a binary column by the McCabe-Thiele construction.", label: "Distillation (McCabe-Thiele)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Operating lines, the q-line and the staircase: how reflux R and feed quality q set the number of ideal stages.",
+    teaches: "Equilibrium curve from the engine, operating lines under constant molar overflow, the q-line, stepping, the optimum feed stage, minimum stages and minimum reflux, and the engine's column beside them.",
     theory: "ch:distillation",
   },
   //  THE CAPABILITY WAS ALREADY IN THE SIMULATOR (2026-08-19).  `shortcutColumn`
@@ -1211,15 +1189,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  are spelled out one line below, in `teaches`, where there is room for
   //  them.  Do not lengthen it back without re-running bin/checkGui.
   {
-    id: "fug", level: "core", blurb: "Estimate minimum stages, minimum reflux and stages before a rigorous column.", label: "Distillation shortcut (FUG)",
+    id: "fug", level: "core", blurb: "Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.", label: "Shortcut column design (FUG)",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "Where the first number you type into a rigorous column comes "
-      + "from: total reflux fixes N_min, minimum reflux fixes R_min, and "
-      + "Gilliland — a fit, not a derivation — interpolates N(R) between those "
-      + "two asymptotes, with the rigorous MESH column's own stage count for "
-      + "the same separation drawn beside it.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The shortcut design of a multicomponent column: light and heavy keys and their recoveries, the relative volatility, the Fenske minimum stages and the distribution of the non-key components, the Underwood root and minimum reflux ratio, the Gilliland correlation for the stages at an operating reflux ratio, the Kirkbride feed stage and the duties; each relation as the engine's shortcut column evaluates it (one relative volatility at the feed bubble point, one Underwood root between the keys, Molokanov's closed form), with worked examples from the live runs and the stage-by-stage column on the same separation.",
     theory: "ch:fug",
   },
   //  COMMISSIONED 2026-11-13 by Vitor ("Podes fazer um EduTool com estas
@@ -1231,19 +1205,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  comparisons, and a decision table in which every row names its origin.
   //  Record: docs/design/equilibrium-or-rate-based.md.
   {
-    id: "equilibrium-or-rate-based", level: "advanced", blurb: "Decide when equilibrium stages with one efficiency are enough for a column.",
-    label: "Equilibrium stages or rate-based?",
+    id: "equilibrium-or-rate-based", level: "advanced", blurb: "Tray efficiency, HETP and the rate-based model of a column.",
+    label: "Equilibrium-stage and rate-based column models",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "When an equilibrium-stage column with one Murphree efficiency is "
-      + "enough and when it is not: the engine runs one column at seven "
-      + "efficiencies on a per-cent and on a ppm specification (the same 0.1 of "
-      + "efficiency moves the first by a fifth and the second fourfold) and "
-      + "counts the trays a target needs; it computes one sieve tray's "
-      + "efficiency by three correlations beside the measurement; and published "
-      + "comparisons say where one efficiency failed (components that transfer "
-      + "at different rates, azeotropic boundaries, reactive absorption), "
-      + "gathered in a decision table that names the origin of every row.",
+    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
     theory: "ch:ratebased",
   },
   //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
@@ -1254,26 +1220,26 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  is taught here, first.  Discipline is psychro's, so the family card
   //  stays on the same shelf.
   {
-    id: "which-towel-dries-first", level: "intro",
-    blurb: "Predict which of two wet things dries first, then watch why.",
-    label: "Which towel dries first?",
+    id: "which-towel-dries-first", level: "core",
+    blurb: "The moisture a solid dries toward in a gas of given state.",
+    label: "Equilibrium moisture content",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
+    teaches: "Equilibrium moisture content and the sorption isotherm as the engine evaluates it (GAB at the water activity of the gas), free moisture, and the constant drying rate from the humidity difference across the gas film: two trays of one wet solid dried in two gases that differ in humidity ratio show that the gas state sets both the rate and the moisture content no drying time passes.",
     theory: "sec:drying-two-rooms",
   },
   {
-    id: "psychro", level: "core", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",
+    id: "psychro", level: "core", blurb: "Humid-gas properties and the psychrometric chart, computed at the pressure set.", label: "Psychrometrics",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The humid-gas state map: saturation, relative-humidity and adiabatic-saturation / wet-bulb lines locate the common drying and conditioning paths.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Humidity ratio, saturation and relative humidity, dew point, adiabatic-saturation and wet-bulb temperatures and the enthalpy of humid gas: each defined with its relation as the engine evaluates it and its validity, on the chart of any carrier gas and condensable at a set total pressure; heating, cooling below the dew point, adiabatic humidification and mixing as paths on the chart.",
     theory: "ch:drying",
   },
   {
-    id: "kremser", level: "core", blurb: "See how stage count sets solute recovery in an absorber.", label: "Absorption (Kremser)",
+    id: "kremser", level: "core", blurb: "Absorption factor and Kremser equation against the engine's stagewise absorber.", label: "Stagewise absorption and stripping",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The absorption factor A = L/(mV): how solute recovery scales with stage count when both lines are straight in the same basis — judged against the engine's stagewise absorber, which is itself a model (Henry's law, constant total flows), not a general rigorous absorber.",
+    teaches: "The operating line and the equilibrium line (Henry's law), the minimum liquid-to-gas ratio, the absorption factor A = L/(KV) and the stripping factor S = KV/L, the Kremser equation for the fraction absorbed and for the number of ideal stages, and its validity; each relation as the engine's absorber evaluates it (total entering flows, K at the stage temperature, a lumped energy balance), with worked examples from the live stage-by-stage solution.",
     theory: "ch:absorber",
   },
   //  COMMISSIONED 2026-11-22 (DEV.md 4c C222): why Chilton and Colburn split a
@@ -1283,17 +1249,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's source line); the last step runs the shipped rate-based
   //  bed ratebased01 and reads its published H_OG, m, V, L and KPIs.
   {
-    id: "transfer-unit", level: "core", blurb: "See a packed height split into separation difficulty and packing quality.",
-    label: "Why the transfer unit was invented",
+    id: "transfer-unit", level: "core", blurb: "Packed height as transfer units: N_OG, H_OG, film heights and HETP.",
+    label: "Height of a packed column: transfer units",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "Z = H_OG N_OG: the number of transfer units N_OG is fixed by the "
-      + "equilibrium and operating lines alone (Colburn's equation for a dilute "
-      + "absorber, with its true pole at A = R, not at A = 1), the height of a "
-      + "unit H_OG = G/(K_y a) by the packing and the flows, and HETP = H_OG "
-      + "ln(lambda)/(lambda - 1) ties the two ways of counting together. The "
-      + "last step runs the engine's rate-based packed bed and reads the H_OG "
-      + "it publishes.",
+    teaches: "Z = H_OG N_OG from the differential balance on a slice of packing; the two film resistances added into H_OG = H_G + lambda H_L; N_OG for straight lines by the log-mean driving force and by Colburn's equation, with its divergence at A = R (the minimum liquid rate), not at A = 1; HETP = H_OG ln(lambda)/(lambda - 1) for straight lines, beside the engine's KPI, bed height over the Fenske stages. Each relation as the engine's packed column evaluates it; three examples read a live run of the rate-based bed.",
     theory: "sec:packed-bed",
   },
   //  COMMISSIONED 2026-11-14 by Vitor (DEV.md 4c C401: "eu tenho imensas
@@ -1306,44 +1266,39 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  read in a filed source at the equation it names; the engine is cited where
   //  its rate-based segment and Henry records use one of the forms.
   {
-    id: "one-flux-many-units", level: "core", blurb: "Convert film coefficients and Henry constants; see a film reaction speed absorption.",
-    label: "One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film",
+    id: "one-flux-many-units", level: "core", blurb: "Film coefficients, Henry constants, overall coefficients and reaction in the film.",
+    label: "Mass-transfer coefficients",
     discipline: "Separations & phase equilibria", kind: "notes", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "One interfacial flux written five ways (k_y, k_c, k_p in the gas; k_x, k_L in the liquid; per area "
-      + "and per volume) and the drift factor of a film only one component crosses; Henry's law as a solubility or "
-      + "a volatility in seven variants and the slope m of y = m x; overall coefficients as resistances in series, "
-      + "the controlling film, and their failure on a curved equilibrium line; the Hatta number, the regimes and the "
-      + "enhancement factor of a reaction in the liquid film; and six worked exercises -- each formula read in a "
-      + "filed textbook or compilation at its equation number, all of it the page's own arithmetic.",
+    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, and where the engine's unit operations form their own flux.",
     theory: "sec:rateBasedSegment",
   },
   {
-    id: "utilities-heat-quality", level: "core", blurb: "See why heat far from ambient costs more, and where recovery stops.", label: "Utilities and the quality of heat",
+    id: "utilities-heat-quality", level: "core", blurb: "Utility levels, the level each duty takes, and the work of cold.", label: "Heating and cooling utilities",
     discipline: "Heat transfer & energy", kind: "notes", status: "live",
     origins: ["page", "assumption"],
-    teaches: "Why heat at T is worth the Carnot factor 1 - T0/T in work and cold below ambient costs (T0 - Tc)/Tc per unit of cold (the fraction of the ideal COP a real machine reaches is YOUR input); the utility ladder ranked by that worth, with steam temperatures computed from the engine's water vapour-pressure equation and every other rung yours; the trade of exchanger area against utility as the minimum approach shrinks (U is yours); and steam systems from subcritical to supercritical, with why they need ultra-pure feedwater, as text.  Relative exergy, never money.",
+    teaches: "The heating and cooling levels of the engine's utility catalogue (steam at three pressures, hot oil, molten salt, cooling water, chilled water, brine, evaporating ammonia) and the rule by which the engine assigns one to a duty: supply temperature at least dTmin from the duty, the closest level taken, no price compared.  The Carnot factor 1 - T0/T of heat; the saturation temperature of steam from the engine's water vapour-pressure equation; the work per unit of cold from the Carnot COP between evaporator and condenser and a fraction of it that is an input; the working range of seven refrigerants from their boiling point and critical temperature; the heat pump; the trade of exchanger area against utility as the minimum temperature difference falls; steam generation up to supercritical and its feedwater, as text.  Work per unit of heat, never money.",
     theory: "ch:pinch",
   },
   {
-    id: "pinch-composite", level: "core", blurb: "Find the pinch and the minimum hot and cold utility.", label: "Pinch composite curves",
+    id: "pinch-composite", level: "core", blurb: "Composite curves, the problem table and the minimum hot and cold utility.", label: "Pinch analysis",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Hot and cold composite curves: the pinch splits the problem and fixes Q_H,min / Q_C,min before any exchanger is drawn — the engine's targets and problem table (problemTable.csv) read back, not recomputed in the page.",
+    teaches: "Heat integration as a handbook chapter: stream data, hot and cold composite curves, the minimum approach, the problem table and heat cascade, the minimum utility targets, the pinch and its three rules, feasible matches, the grand composite curve; each relation as the engine's pinch pass evaluates it, with worked examples on the engine's run.",
     theory: "ch:pinch",
   },
   {
-    id: "entu", level: "core", blurb: "See when more heat-exchanger area stops paying.", label: "Heat exchanger (ε-NTU)",
+    id: "entu", level: "core", blurb: "Rate a heat exchanger: effectiveness, NTU and the link to LMTD.", label: "Heat exchanger rating (ε-NTU)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Effectiveness vs NTU at a capacity ratio: why counter-current wins and when extra area stops paying — the run's exchanger placed on its own curve.",
+    teaches: "Heat capacity rates, effectiveness and NTU, the effectiveness relations of three flow arrangements, the outlet temperatures, the log-mean difference and its correction factor, each as the engine's exchanger evaluates it, with worked examples computed from the run on screen.",
     theory: "ch:hx-entu",
   },
   {
-    id: "pump-system", level: "core", blurb: "Find a pump's operating point where it meets the system curve.", label: "Pump vs system curve",
+    id: "pump-system", level: "core", blurb: "System curve, pump curve, operating point, NPSH and flow control.", label: "Centrifugal pump in its system",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The operating point is an intersection: the pump model's rise falling with flow (a constant-power model, not a centrifugal pump's measured curve, and no basis for selecting one) against the pipe system's demand rising with it — crossed where the engine's own columns cross.",
+    teaches: "The system curve (static head, Darcy-Weisbach friction, fittings), the pump characteristic (head, efficiency, shaft power), the operating point at their intersection, the net positive suction head available against required, and flow control by throttling and by speed, each as the engine's pipe and pump units evaluate it, with worked examples computed from the runs on screen.",
     theory: "ch:rotating",
   },
   //  COMMISSIONED 2026-11-19 (DEV.md 4c C442), Vitor: "Parece que os EduTools
@@ -1354,16 +1309,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  rotating equipment moving a fluid against a pressure.  `theory` is the
   //  Theory Guide's compressor-design section.
   {
-    id: "compression", level: "core", blurb: "Compress a gas in stages: work, discharge temperature, intercooling, real gas.",
-    label: "Compressing a gas: work, discharge temperature and staging",
+    id: "compression", level: "core", blurb: "Gas compression: head, efficiencies, discharge temperature, real gas, staging.",
+    label: "Gas compression: work, head, efficiency and staging",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Isentropic and polytropic work and efficiency; why the discharge temperature "
-      + "limits one stage; why N sections with intercooling take equal pressure ratios "
-      + "(derived) and how much work that saves against one stage; and the real-gas "
-      + "correction, the mean compressibility and the exponent from the package -- on the "
-      + "engine's staged design of an air compressor (1 to 12 bar, three sections) and of the "
-      + "reference plant's make-up compressor, each formula read at its page in Brown (2005).",
+    teaches: "Isentropic work and head on the property package; isentropic and polytropic efficiency and the relation between them; the discharge temperature and the ratio limit it sets on one section; the mean compressibility and the exponent of a real gas; N sections with intercooling at equal pressure ratios (derived) and the power that saves; each relation as the engine's compressor unit and staged design evaluate it, on a live air compressor and on the make-up compressor of an ammonia plant.",
     theory: "sec:compressor-design",
   },
   //  COMMISSIONED 2026-11-19 (DEV.md 4c C460), Vitor: "E outra sobre heuristicas
@@ -1376,17 +1326,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  engine models open their tutorial case.  `theory` is the Theory Guide's
   //  drying chapter.
   {
-    id: "dryer-selection", level: "core", blurb: "Choose a dryer type from the feed, heat sensitivity, scale and mode.",
-    label: "Which dryer for which product",
+    id: "dryer-selection", level: "core", blurb: "Dryer types by feed form, heat sensitivity, scale, mode and heat supply.",
+    label: "Selection of dryers",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The nine dryer types that do most of the drying, each drawn as a "
-      + "schematic, and a selection tree from feed form, heat sensitivity, "
-      + "scale and mode to one or two types, with the page of Mujumdar, "
-      + "Perry, van 't Land or Towler it was read from. A comparison table "
-      + "marked \"not cited\" where the books are silent, the tutorial cases "
-      + "of the modelled types, and co-current, counter-current and "
-      + "cross-flow dryers read from the engine's own runs.",
+    teaches: "The variables that select a dryer (form of the feed, heat sensitivity, scale, batch or continuous, direct or indirect heat) and a selection tree that applies the rules of Mujumdar, Perry, van 't Land and Towler to them, each rule with the page it was read at. The nine common types drawn and compared, \"not cited\" where the books are silent; co-current, counter-current and cross-flow contact from the engine's own runs, with the balances as the engine solves them; the handbooks' selection tables; the tests that precede a purchase.",
     theory: "ch:drying",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C464), Vitor's own story: a home
@@ -1452,17 +1396,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  student's, because the engine has no characteristic map (so surge itself,
   //  speed control and suction throttling are not built, and the page says why).
   {
-    id: "compressor-choice", level: "core", blurb: "Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.",
-    label: "Which compressor, and how far can I turn it down?",
+    id: "compressor-choice", level: "core", blurb: "Type from inlet volume flow and pressure ratio; sections, limits, datasheet.",
+    label: "Compressor selection",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "A compressor is chosen from the gas as it enters the machine (a volume flow) and a pressure "
-      + "ratio, not from kilograms and kilowatts: two gases with the same volume and ratio need nearly the same power "
-      + "and very different heads. The engine's own machine chart, drawn from its design sheet, shows which families "
-      + "can take a duty and how it breaks a tie; seven practitioner questions (authored) say what the chart does not; "
-      + "a one-section ceiling shows the highest pressure a blocked discharge can reach and the relief that implies; and "
-      + "two engine runs price the anti-surge recycle at part load, cooled and hot. No surge line is computed: the engine "
-      + "holds no characteristic map, and the page says so.",
+    teaches: "A compressor type (reciprocating, screw, centrifugal, axial) is selected from the actual inlet volume flow and the pressure ratio, on the chart the engine selects from and publishes in its design sheet. The chapter gives the duty and the head as the engine evaluates them, what the engine takes for each type with its page in the source, the impellers per section and the specific speed, the number of sections set by the discharge temperature, the operating limits of each type (surge and stonewall, discharge temperature, rod load), the highest pressure against a closed outlet, the cost of the anti-surge recycle from two engine runs, and the datasheet the engine writes. The engine holds no characteristic map, no shaft speed and no cylinder size, and the chapter says what follows from each.",
     theory: "sec:compressor-choice",
   },
   //  COMMISSIONED 2026-11-25 (C509): "why does a correctly sized valve still
@@ -1474,17 +1412,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  cavitation are letdown.ts's.  The last card, the fail position, is
   //  authored text and says so.
   {
-    id: "control-valve", level: "core", blurb: "See what a line does to a control valve: authority, gain, rangeability.",
-    label: "Why does a correctly sized valve still control badly?",
+    id: "control-valve", level: "core", blurb: "Flow coefficient, authority, installed characteristic, gain and choking of a valve.",
+    label: "Control valves: installed characteristic and gain",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "A control valve shares the pump's pressure with its line, so the drop on its datasheet "
-      + "is whatever the line leaves: the engine's pump and pipe give the valve's authority at a rated "
-      + "flow. Then the inherent characteristics (linear, equal percentage, quick opening, by "
-      + "convention), the installed flow derived in four lines, the loop gain the controller feels "
-      + "against the opening and its largest-to-smallest ratio, the installed turndown of one big "
-      + "valve against a running and a starting valve, why choking and cavitation are checked at "
-      + "small flow, and, as authored text and not computed, why the fail position is not one word.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The flow coefficient and the liquid sizing equation; the three inherent characteristics; the authority of a valve that shares a pump's pressure rise with its line, formed from the engine's pump-and-pipe sweep; the installed characteristic q = f/sqrt(a + (1-a) f^2) and its derivation; the installed valve gain, its largest-to-smallest ratio over the travel and the gain margin it leaves; rangeability against installed turndown; the choked pressure drop and cavitation at minimum flow; and, as authored text, the fail position.",
     theory: "sec:control-valve",
   },
   //  COMMISSIONED 2026-10-20 (DEV.md 4c C119), Vitor: the Pi theorem only
@@ -1616,32 +1548,19 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  an adiabatic flash), the closest chapter it has.  First version, for
   //  Vitor's review.
   {
-    id: "letdown", level: "advanced", blurb: "See what a large pressure letdown does: choking, cavitation, flashing.",
-    label: "Large pressure letdown: choked flow, cavitation, flashing and noise",
+    id: "letdown", level: "advanced", blurb: "Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.",
+    label: "Large pressure letdown: throttling, flashing, choked flow and cavitation",
     discipline: "Hydraulics & control", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "What a valve taking a large pressure drop does to the "
-      + "stream, and why its severity depends on the fluid's state, its "
-      + "vapour pressure, the valve's F_L and x_T, its geometry and the "
-      + "flow: the ammonia separator liquid let down 140 -> 20 -> "
-      + "1 bar through the engine's isenthalpic valve -- the dissolved gas "
-      + "first, then the ammonia flashing, the temperature falling to the "
-      + "two-phase equilibrium state at the outlet pressure and the volume "
-      + "growing about forty times; the purge gas's mass flow choked at a "
-      + "pressure ratio of 70; the vena contracta against the vapour "
-      + "pressure (cavitation versus flashing, F_L yours) and the liquid "
-      + "choke; staged "
-      + "and tortuous-path trims, where the valve is installed, hardened "
-      + "trims, and power-recovery turbines instead of a valve; and why the "
-      + "noise follows the dissipated power.",
+    teaches: "The letdown of a liquid or a gas across a valve as an isenthalpic expansion: the outlet temperature and vapour fraction from the enthalpy balance as the engine's valve solves it, the ammonia separator liquid let down 140 -> 20 -> 1 bar (dissolved gas first, then the ammonia flashing, the volume growing about forty times); the Joule-Thomson temperature change and the choked mass flow of the purge gas at a pressure ratio of 70; the vena contracta against the vapour pressure (cavitation, flashing, the liquid choke, F_L a control); staged trims, installation, power-recovery turbines and expanders; and noise as a fraction of the dissipated power.",
     theory: "ch:bubble-dew-ref",
   },
   {
-    id: "merkel", level: "core", blurb: "Read a cooling tower's driving force off Merkel's diagram.", label: "Cooling tower (Merkel)",
+    id: "merkel", level: "core", blurb: "Range, approach, wet bulb and the Merkel number of a cooling tower.", label: "Cooling towers (Merkel)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Merkel's one diagram: saturated-air enthalpy above, the operating line below, and the shaded gap between them is the driving force the packing must buy.",
+    teaches: "Range and approach, the wet-bulb temperature of the inlet air, the enthalpy driving force, the operating line and L/G, Merkel's integral KaV/L, the evaporation and the design wet bulb, each relation as the engine's coolingTower unit evaluates it.",
     theory: "ch:coolingTower",
   },
   {
@@ -1683,20 +1602,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  beside the rigorous result.  gui/src/case/columnDesign.ts holds the
   //  arithmetic, the recording is bin/curate/c501_column_design_table.py.
   {
-    id: "column-design", level: "core", blurb: "Reflux against stages, cost optimum and the shortcut's error, real mixture.",
-    label: "Column design (real mixture)",
+    id: "column-design", level: "core", blurb: "Reflux against stages, diameter, height, installed cost and the optimum reflux.",
+    label: "Column design",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:column-design",
-    teaches: "The general case of column design with the ideal mixture as its "
-      + "control: what a simple column can make from a feed (the lever rule, "
-      + "and the azeotrope no column crosses); the rigorous curve of reflux "
-      + "against stage count at a fixed specification, with its two "
-      + "asymptotes; the cost optimum of stages against energy and how the "
-      + "price of heat moves it; and the shortcut set beside the rigorous "
-      + "result, agreeing on the ideal mixture and parting near the azeotrope.",
+    teaches: "The design of a distillation column in the order it is fixed: the products a feed can give (lever rule, azeotrope); the rigorous curve of reflux against stages at fixed purities and its two limits; the shortcut limits beside it, with an ideal pair as control; column pressure from the coolant; trays or packing; diameter from flooding; tray efficiency and tray count; height; the Turton cost of the five items; and the annual cost whose minimum gives the optimum reflux, with the arithmetic that sets it.",
   },
-  //  "Where to feed" (C560, slice A): the feed stage of a column with N stages
+  //  "Feed-stage location" (C560, slice A; a handbook chapter since 2026-12-06): the feed stage of a column with N stages
   //  and a fixed specification.  Four cards: the U of reboiler duty against
   //  feed stage (a RECORDED engine sweep, a designSpec per stage), why a
   //  misplaced feed costs steam (the engine's stage profile), Kirkbride's
@@ -1704,18 +1617,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
   //  bin/curate/c560_feed_stage_table.py.
   {
-    id: "feed-stage", level: "core", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
-    label: "Where to feed (feed stage)",
+    id: "feed-stage", level: "core", blurb: "Optimum feed stage, and the penalty of a misplaced feed.",
+    label: "Feed-stage location",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "reference"],
+    origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:feed-stage",
-    teaches: "The feed stage of a column with a fixed number of stages and a fixed "
-      + "specification: the U of reboiler duty against the feed stage, with its flat "
-      + "floor and steep walls; why a misplaced feed costs steam (the feed is mixed "
-      + "into a liquid of another composition and leaves a pinched block of stages); "
-      + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
-      + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
-      + "with the specification, the mixture and the stage count.",
+    teaches: "The location of the feed stage of a distillation column: the optimum on the McCabe-Thiele diagram, where the staircase changes operating line at the intersection; the feed quality q and the q-line as the engine derives them from the feed stream; the penalty of a misplaced feed, as separation lost at fixed reflux (a live rigorous column, one run per feed stage) and as reflux and reboiler duty at fixed purities (recorded designSpec sweeps); composition matching on the stage profile; Kirkbride's estimate against the rigorous optimum; and how the optimum moves with the specification, the mixture and the stage count.",
   },
   //  C560 (2026-11-30): a PLANT of columns with a recycle, from the products
   //  inwards.  Two shipped cases (the extractive plant and the pressure-swing
@@ -1723,18 +1630,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
   //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
   {
-    id: "column-network", level: "advanced", blurb: "Several columns and a recycle, designed from the products inwards.",
+    id: "column-network", level: "advanced", blurb: "Column sequences and plants with a recycle, on two recorded plants.",
     label: "A network of columns",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:column-network",
-    teaches: "Designing a plant of columns from the products inwards: the network "
-      + "balance that fixes every column's job and every recycle; what each column "
-      + "can make across azeotropes; the shortcut where it holds and the rigorous "
-      + "curve where it does not; feed stages by sweep; the variables only the "
-      + "network has (the solvent circulation of an extractive plant, the "
-      + "pressure of a pressure-swing pair); and how the recycle is closed, on two "
-      + "shipped plants.",
+    teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
   },
   {
     id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",
@@ -1968,26 +1869,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  converts bases (dryingBalance.ts).  The tray page `drying` and the
   //  selection page `dryer-selection` keep their ids and links.
   {
-    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, clock or isotherm stopped a dryer.",
-    label: "Why did it not dry?",
+    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
+    label: "Dryer diagnosis",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Why a dryer leaves its product wet: the two moisture bases (ten percent "
-      + "of what, with each case's own feed and product on both), then four engine runs "
-      + "side by side -- a sugar dryer with plenty of air and with one eighth of it, a "
-      + "crystal dryer with no isotherm, a spray dryer in a short chamber -- each with a "
-      + "verdict (air-limited, time-limited, isotherm-bound or not classified) that only "
-      + "orders the engine's own numbers against tolerances printed beside it, a sweep of "
-      + "the inlet air that shows the cliff, and a tray in five airs of rising humidity "
-      + "whose floor, the equilibrium moisture, no clock passes.  The solid and "
-      + "evaporative dryers are balances without a clock, and the page says so.",
+    teaches: "The diagnosis of a dryer whose product leaves wetter than specified: the wet and the dry basis of a moisture specification; air-limited operation (exhaust saturated, or gas at its wet-bulb temperature), time-limited operation and equilibrium-limited operation, each with its relation as the engine evaluates it and the rule by which the page assigns it from the run's own numbers against stated tolerances; four engine runs side by side, a sweep of the inlet air, the four dryers given twice the residence time, a tray in five airs of rising humidity, and four remedies applied to one co-current dryer.",
     theory: "sec:drying-three-ceilings",
   },
   {
-    id: "drying", level: "core", blurb: "Read the constant- and falling-rate periods off a drying curve.", label: "Drying curve (batch tray)",
+    id: "drying", level: "core", blurb: "Batch drying: the drying curve, its two periods and the drying time.", label: "Drying curve (batch dryer)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The drying curve of a batch under constant drying conditions, as a handbook chapter with a live engine: moisture content on the dry and wet bases; the constant-rate flux from the wet-bulb balance and a declared gas-film coefficient; the critical moisture content, a declared input; the falling-rate period as a declared characteristic curve; the equilibrium moisture content from the GAB isotherm; the drying time as the integral over both periods; and the cycle that sizes a batch dryer. Ten worked examples on engine runs.",
     theory: "ch:drying",
   },
   //  THE EQUILIBRIUM BEHIND THE BED (2026-11-12): laboratory (c, q) points,
@@ -2000,18 +1893,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Freundlich -- measured and proposed in
   //  docs/design/adsorption-isotherms-from-laboratory-data.md.
   {
-    id: "adsorption-isotherms", level: "core", blurb: "Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.",
+    id: "adsorption-isotherms", level: "core", blurb: "Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.",
     label: "Adsorption isotherms from laboratory data",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
-    teaches: "Which isotherm describes a set of measured (c, q) points and how far to trust it: "
-      + "the linear, Langmuir and Freundlich models and what each assumes; the classical "
-      + "straight-line fits (1/q against 1/c, log q against log c) beside a direct "
-      + "least-squares fit on q, and why they give different parameters; residuals, RMS and "
-      + "maximum relative error, the standard errors from s²(JᵀWJ)⁻¹, and whether the "
-      + "measured range can tell the models apart; then the single-stage batch balance as an "
-      + "operating line on the fitted isotherm -- on synthetic examples with stated "
-      + "generating parameters, or on points you paste.",
+    teaches: "Adsorption equilibrium of one solute: concentration and loading with their units and the flask balance; the linear, Langmuir and Freundlich isotherms, each beside the engine's gas-phase form where one exists; regression by the classical straight lines (1/q against 1/c, log q against log c) and by direct least squares on q with absolute or relative residuals; RMS residual, largest relative error and the standard errors from s²(JᵀWJ)⁻¹; whether the measured range separates the models; the single-stage batch dose on the fitted isotherm. Nine worked examples computed from a generated data set with stated parameters and noise, or from pasted points.",
     theory: "sec:adsorption-isotherm-fitting",
   },
   //  THE ISOTHERM, USED (2026-11-12): a stirred tank of solution dosed with an
@@ -2024,19 +1910,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  fixed bed contact a gas -- measured and proposed in
   //  docs/design/batch-adsorption-in-a-stirred-tank.md.
   {
-    id: "batch-adsorption", level: "core", blurb: "Dose, stage and time a tank of solution on a known isotherm.",
+    id: "batch-adsorption", level: "core", blurb: "Adsorbent dose, cross-current and countercurrent stages, and uptake time.",
     label: "Batch adsorption in a stirred tank",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
-    teaches: "How much adsorbent a tank of solution needs and how long it takes: the solute "
-      + "balance as an operating line of slope -V/M meeting the isotherm (linear, Langmuir "
-      + "or Freundlich), solved by bisection beside the closed forms; the dose for a target "
-      + "removal and why it climbs steeply toward 100 %; the same adsorbent in crossflow and "
-      + "countercurrent stages, and the best split of a fixed total between two stages; the "
-      + "external-film uptake c(t) derived in closed form for a linear isotherm and "
-      + "integrated numerically otherwise, with times that scale as the particle diameter "
-      + "squared; and the Biot number that says when diffusion inside the particle makes "
-      + "the film-only answer too optimistic.",
+    teaches: "Batch (contact) adsorption of a solute from a liquid in a stirred tank: the solute balance as an operating line of slope -V/M meeting the isotherm (linear, Langmuir or Freundlich), solved by bisection beside the closed forms; the adsorbent dose for a specified removal and its equilibrium limit for a pre-loaded adsorbent; cross-current stages and the best split of two; countercurrent stages; the uptake rate with external film resistance, in closed form for a linear isotherm and by Runge-Kutta otherwise; the Biot number that compares intraparticle with film resistance; and the engine's gas-phase batch adsorber with its solid-phase linear driving force, set beside the page's film model.",
     theory: "sec:batch-adsorption-stirred-tank",
   },
   //  WHICH ADSORBENT FOR WHICH SEPARATION (2026-11-21, DEV.md 4c C459,
@@ -2052,18 +1930,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  2nd ed. (gui/src/ui/methods/adsorbentSelectionData.ts); the only
   //  arithmetic is Wankat's Eq. (17-25), marked page.  No engine run.
   {
-    id: "adsorbent-selection", level: "core", blurb: "Match eight industrial adsorbents to five separations, each claim with its page.",
-    label: "Which adsorbent for which separation",
+    id: "adsorbent-selection", level: "core", blurb: "Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.",
+    label: "Selection of an adsorbent",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Why a separation goes to one adsorbent and not another: eight industrial adsorbents (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel, activated alumina, carbon molecular sieve) by pore size, polarity, heat of adsorption and regeneration, then a matrix of five separations (gas drying, hydrogen PSA, nitrogen and oxygen from air, VOC recovery, water treatment) with each sentence beside the book page it was read at, a count in place of a market Pareto because no source in the folder gives tonnes, and the catalogue records each opened with the case that uses it.",
+    teaches: "The selection of an adsorbent: the classes (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel, activated alumina, carbon molecular sieve) by pore size, polarity, heat of adsorption and reactivation temperature, each value beside the book page it was read at; the Langmuir isotherm and its mixture form as the engine evaluates them on the catalogue pair records; selectivity by equilibrium, rate or sieving; the working capacity of a temperature and of a pressure swing; the temperature rise of a bed; a matrix of five separations with a count in place of a market Pareto; and the catalogue records with the cases that use them.",
     theory: "sec:adsorbent-selection",
   },
   {
-    id: "breakthrough", level: "core", blurb: "Watch a bed's mass-transfer zone eat capacity before saturation.", label: "Adsorption breakthrough",
+    id: "breakthrough", level: "core", blurb: "Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.", label: "Fixed-bed adsorption: the breakthrough curve",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The S-shaped breakthrough curve: the mass-transfer zone consumes bed capacity long before the bed saturates — the ideal square wave drawn at the engine's stoichiometric time.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The fixed-bed adsorber as a handbook chapter with a live engine: the breakthrough curve and its three times, the bed balance with axial dispersion and a linear driving force, the Langmuir isotherm and its separation factor, the stoichiometric front (retention factor, front velocity, stoichiometric time), favourable and unfavourable isotherms, the mass-transfer zone, bed utilisation and the length of unused bed, the effect of temperature and pressure, and the constant-velocity closure, each as the engine's fixedBedAdsorber evaluates it.",
     theory: "ch:adsorption",
   },
   //  THE DESIGN METHOD BESIDE THE CURVE (2026-09-15, Vítor: an EduTool on
@@ -2077,10 +1955,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Arrives live AND mounted in one change, as every tool after hunter-nash
   //  must.
   {
-    id: "lub-scaleup", level: "core", blurb: "Size a plant bed from a laboratory breakthrough curve.", label: "Sizing a bed from a breakthrough curve (LUB)",
+    id: "lub-scaleup", level: "core", blurb: "Plant bed length and diameter from a laboratory breakthrough curve.", label: "Scale-up of a fixed-bed adsorber (length of unused bed)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How a laboratory breakthrough curve sizes a plant bed: t_b and t_st read off the data, the capacity they imply checked against the isotherm, LUB = L(1 − t_b/t_st) carried to full scale at the same velocity — L_full = L_es + LUB, the diameter from the design flow, and why a longer bed wastes a smaller fraction.",
+    teaches: "The breakthrough time and the stoichiometric time of a laboratory breakthrough curve, the equilibrium loading they imply checked against the isotherm, the length of unused bed LUB = L(1 − t_b/t_st), the constant-pattern assumption that makes it independent of bed length (two bed lengths run by the engine), the scale-up at constant superficial velocity L_full = L_es + LUB with the diameter from the design flow, and where the method fails.",
     theory: "ch:adsorption",
   },
   //  THE PULSE BESIDE THE STEP (preparative chromatography, scope approved
@@ -2094,21 +1972,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  route; the page says so.  Record:
   //  docs/design/chromatography-peaks-and-resolution.md.
   {
-    id: "chromatography", level: "core", blurb: "Separate two solutes on a column: retention, peak width, resolution, overload.",
-    label: "Chromatography: peaks, plates and resolution",
+    id: "chromatography", level: "core", blurb: "Retention, plate height, resolution and overload of an elution column.",
+    label: "Elution chromatography",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     theory: "sec:chromatography",
-    teaches: "Elution chromatography from a bed fed a pulse: the retention "
-      + "time t_R = t0(1 + k') from the isotherm's slope; the plate model "
-      + "and why a peak is a Gaussian, sigma = t_R/sqrt(N); the van Deemter "
-      + "curve H = A + B/v + Cv built from the bed's dispersion and uptake "
-      + "rate; selectivity, resolution and the fundamental resolution "
-      + "equation, with purity and recovery of a cut; and what changes when "
-      + "the column is overloaded on a Langmuir isotherm -- the sharp front, "
-      + "the tail, the competition and the purity-versus-throughput trade -- "
-      + "on a linear pulse the engine runs and checks against the moments, "
-      + "and an overloaded column the page integrates.",
+    teaches: "Elution chromatography on a packed column: the bed equations as the engine's fixed-bed adsorber integrates them; the retention factor k' and the retention time t_R = t0(1 + k') beside the engine's stoichiometric time; the moments of the peak, with the closed-end dispersion term and the numerical dispersion of the declared scheme; the plate number N and the plate height H; the van Deemter equation H = A + B/v + Cv from the bed's dispersion and uptake rate; resolution and the fundamental resolution equation; purity and recovery of a fraction; and the overloaded column on a competitive Langmuir isotherm, integrated by the page, with the recovery at a purity target against load.",
   },
   //  THE BED THAT LIFTS (2026-11-12, scope approved by the project owner):
   //  the same particles as the breakthrough and chromatography beds, with the
@@ -2177,19 +2046,15 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the id — and the fallback itself REFUSES BY NAME, so the trap that made
   //  the caution necessary is closed for every tool after this one.
   {
-    id: "hunter-nash", level: "core", blurb: "Step off extraction stages from one difference point.", label: "Extraction (Hunter-Nash)",
+    id: "hunter-nash", level: "core", blurb: "Ternary diagram, tie lines and the difference point of an extraction cascade.", label: "Liquid-liquid extraction (Hunter-Nash)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "One point rules the whole column: the difference point Δ = F − E₁ = R_j − E_{j+1} lies on every operating line, so the triangle alternates tie-lines with lines through Δ — and the rigorous cascade's own stages are laid on it as the test.",
+    teaches: "Liquid-liquid extraction on the triangular diagram: the lever rule and the mixing point, the binodal curve and tie lines from the engine's two-liquid flash, the plait point, one equilibrium stage, the countercurrent cascade with its difference point Δ = F − E₁ = R_N − S, the Hunter-Nash stepping, and the minimum solvent-to-feed ratio; each relation as the engine evaluates it.",
     theory: "sec:hunter-nash",
-    fedBy: "ui/methods/TieTriangleTool.tsx over "
-      + "case/hunterNash.ts.  Its engine feeds already exist and are verified — "
-      + "propertyScanTernary `mode lle` (x1,x2,x3,region,kind,tieline_id) from "
-      + "tutorials/props/scan/ternary03_lle_water_ethanol_benzene, and the "
-      + "extractor's stage profile (xE_<comp>/xR_<comp>) plus its terminal-flow "
-      + "KPIs from tutorials/steady/absorption/extract01_ethanol_water_benzene. "
-      + "What is missing is the host dispatch in MethodsWorkspace.tsx (see the "
-      + "comment above this entry), not an engine output.",
+    fedBy: "ui/methods/TieTriangleTool.tsx over case/hunterNash.ts: propertyScanTernary `mode lle` "
+      + "(x1,x2,x3,region,kind,tieline_id) of props/scan/ternary03_lle_water_ethanol_benzene, and the "
+      + "extractor's stage profile (xE_<comp>/xR_<comp>) and terminal-flow KPIs of "
+      + "steady/absorption/extract01_ethanol_water_benzene, both run in the browser.",
   },
   //  THE ENGINE SHIPPED FIRST AND NOTHING DREW IT (2026-08-19).  The
   //  `thielePellet` property operation solved the pellet BVP and published the
@@ -3177,17 +3042,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  of tutorials/steady/hydraulics/pipe09_isothermal_gas_line, held to its
   //  golden by gasLine.test.ts.  On the pump and pipe shelf.
   {
-    id: "gas-line", level: "core", blurb: "See how a gas line chokes, and where the textbook shortcut fails.",
-    label: "How far can a gas line go?",
+    id: "gas-line", level: "core", blurb: "Pressure drop, choking and the longest line of a gas pipe.",
+    label: "Compressible flow of a gas in a pipe",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The compressible isothermal gas line of the engine's pipe: the pressure along the "
-      + "line from the exact equation and from the mean-density shortcut, the shortcut's error "
-      + "against the length with the engine's own 40 % flag level marked as a flag and not a "
-      + "bound, and the isothermal Mach number with the choking pressure and the longest line "
-      + "the flow can use, beyond which the engine stops the run.  Two sliders (flow and length), "
-      + "numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own "
-      + "flow and length.",
+    teaches: "Compressible flow of a gas in a pipe of constant area: the isothermal equation as the engine's pipe evaluates it, the Darcy friction factor at a Reynolds number that is the same at every section, the mean-density (incompressible) formula and its error, the isothermal Mach number, the choking pressure and the longest line a flow can use, and the adiabatic line of a perfect gas beside it (the page's arithmetic; the engine's line is isothermal).  Two controls (flow and length); numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own flow and length.",
     theory: "sec:pipe-gasline",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at

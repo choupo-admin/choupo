@@ -125,7 +125,7 @@ function drawnKinds(src: string): { kinds: Set<string>; marks: number; literal: 
     throw new Error("a mark forwards `origin` from a prop that is not a "
       + "required OriginKind");
   }
-  const marks = (c.match(/<OriginMark\s+of=|<Panel\b[^>]*\borigin=/g) ?? []).length
+  const marks = (c.match(/<OriginMark\s+of=|<Panel\b[^>]*\borigin=|<Example\b[^>]*\borigin=/g) ?? []).length
     - forwarders;
   return { kinds, marks, literal };
 }

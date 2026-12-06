@@ -101,10 +101,12 @@ export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
   assumption: "assumed",
 };
 
-/** The families whose pages speak the student's words: the pilot (Drying)
- *  only; it grows by decision, after the owner has judged it in the browser.
- *  Every other family renders the kind names exactly as before. */
-export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying"];
+/** The families whose pages speak the student's words: the pilot (Drying),
+ *  then each family as it becomes handbook chapters, so that every handbook
+ *  chapter wears the same top (C535 rollout, 2026-12-06, delegated by the
+ *  owner after he saw Drying: Heat).  Every other family renders the kind
+ *  names exactly as before. */
+export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation"];
 
 export type OriginWordsMode = "kinds" | "words";
 

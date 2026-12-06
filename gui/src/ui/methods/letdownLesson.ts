@@ -13,25 +13,33 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  Large pressure letdown, as LESSON TEXT (commission C64, 2026-10-11).
-  Vitor: "sabes como habitualmente se dá a redução de pressão de mais de 10x
-  de uma corrente num processo químico? Isso sempre me preocupou, porque do
-  ponto de vista de válvulas pode ser um problema de desgaste e de ruído",
-  and, to the scope, "Faz e se puder coloca muitas imagens e esquemas!".
+  Pressure letdown across a valve, as the TEXT of a handbook chapter
+  (commission C64, 2026-10-11; handbook form C535, 2026-12-06,
+  docs/design/c535-handbook-chapter.md).
 
-  WHAT WAS READ AND WHAT WAS NOT, said once here and again on the page.
-  IEC 60534 (the control-valve sizing standard, Part 2-1; the noise
-  prediction methods, Parts 8-3 and 8-4) and ISA-RP75.23 are copyrighted
-  and were NOT read.  Every valve relation on this page reached it through
-  the open-source `fluids` library's control-valve module (C. Bell, MIT
-  licence), named beside it in LETDOWN_SOURCES; no table of valve-style
-  factors was transcribed, and F_L and x_T are the READER's.
+  One section per quantity or method, titled by it.  Each relation is given
+  as the engine evaluates it (the `valve` unit, src/unitOperations/valve/
+  Valve.cpp) or, where the engine has no such relation (it sizes no valve),
+  as this page's arithmetic on the engine's fluid properties, said to be so.
+  Where the textbook relation differs from the engine's, both are named.
 
-  NOTHING IS QUOTED.  No sentence of any source is reproduced in quotation
-  marks, and the test refuses a quotation mark in the steps.
+  WHAT WAS READ AND WHAT WAS NOT.  IEC 60534 (Part 2-1; Parts 8-3 and 8-4)
+  and ISA-RP75.23 are copyrighted and were NOT read.  Every valve relation
+  reached this page through the open-source `fluids` library's control-valve
+  module (C. Bell, MIT licence), named beside it in LETDOWN_SOURCES; no table
+  of valve-style factors was transcribed, and F_L and x_T are controls of the
+  page.  The Control Valve Handbook (6th ed.) is the read reference of
+  lessonReferences.json; its sections and pages are cited as that entry
+  states them.
 
-  ENGINE CLAIMS carry the file and line they were read at, and the test
-  holds each to that line.
+  NOTHING IS QUOTED: the test refuses a quotation mark in the steps.
+
+  ENGINE CLAIMS are held by LETDOWN_CITES: a file and a fragment it must
+  hold (never a line number); the test reads each file.
+
+  THE STEP NUMBERS `n` are identifiers (the quiz and two other pages' tests
+  name them); a handbook chapter does not draw them.  n = 17 is the section
+  of the chapter's figure and stands first.
 
   REVIEWED 2026-10-12 (DEV.md 4c C70): no universal pressure-ratio
   criterion; a valve conserves h and destroys availability; choking limits
@@ -105,8 +113,8 @@ export const LETDOWN_SOURCES: readonly LetdownSource[] = [
     cite: "I. H. Bell, J. Wronski, S. Quoilin, V. Lemort, CoolProp (MIT "
       + "licence), the ammonia reference equation of state it carries",
     used: "used once, as a cross-check that enters no number on this page: "
-      + "the engine's liquid ammonia density (step 3) and vapour pressure "
-      + "(step 7) were compared with it, and the limit below says what that "
+      + "the engine's liquid ammonia density and vapour pressure "
+      + "were compared with it, and the limit below says what that "
       + "found." },
   { id: "plant",
     cite: "Choupo tutorial plant/ammoniaPEQ03_basicDesign",
@@ -115,31 +123,94 @@ export const LETDOWN_SOURCES: readonly LetdownSource[] = [
       + "1 atm) the plant lets its ammonia down to." },
 ];
 
+/** One citation of the engine: the file must hold the fragment. */
+export interface LetdownCite { readonly file: string; readonly contains: string }
+
+const VALVE_H = "src/unitOperations/valve/Valve.H";
+const VALVE = "src/unitOperations/valve/Valve.cpp";
+
+/** The engine statements the sections rely on (a fragment, never a line number). */
+export const LETDOWN_CITES: Readonly<Record<string, LetdownCite>> = {
+  balance: { file: VALVE_H, contains: "H_out(T_out, P_out)  =  H_in(T_feed)" },
+  inletPriced: { file: VALVE, contains: "const scalar Hin   = flashState::priceState(Tfeed, Pfeed, z, 1.0," },
+  pairPH: { file: VALVE, contains: "spec.pair   = flashState::SpecPair::PH;" },
+  outletFlash: { file: VALVE, contains: "st = flashState::specifiedFlash(thermo, z, spec, verbosity, false);" },
+  tolerance: { file: VALVE, contains: "spec.controls.tolerance = 1.0e-6;" },
+  plateau: { file: VALVE, contains: "T = Tsat(P), vf from the lever rule" },
+  onlyDrops: { file: VALVE, contains: "A valve only drops pressure" },
+  noSlip: { file: VALVE, contains: "HOMOGENEOUS, NO SLIP: Q = m_L/rho_L + m_V/rho_V" },
+  droppedDensity: { file: VALVE, contains: "their mass is carried at the density" },
+  volumeRatio: { file: VALVE, contains: 'kpis_["volumeRatio"]  = out.Q / in.Q;' },
+  priceState: { file: "src/unitOperations/flash/StreamEquilibrium.H", contains: "inline scalar priceState(" },
+  gamma: { file: "src/propertyOps/PropertyPoint.cpp", contains: "Cp_ig / (Cp_ig - constant::R)" },
+  psat: { file: "src/propertyOps/PropertyEvaluator.cpp", contains: "thermo.Psat(i, T)" },
+  turbine: { file: "src/unitOperations/rotating/Turbine.H", contains: "Credo-pure gas-phase turbine (expander)." },
+};
+
+/** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
+export const LETDOWN_OPENING = "A letdown is the reduction of the pressure of a stream across a "
+  + "restriction, normally a valve, with no shaft work and no heat exchanged.  The steady-flow "
+  + "energy balance then leaves the enthalpy unchanged, \\(h_2(T_2, P_2) = h_1(T_1, P_1)\\), and "
+  + "the outlet temperature and vapour fraction follow from it: a liquid let down below its bubble "
+  + "pressure flashes and cools, and a real gas changes temperature by the Joule-Thomson effect.  "
+  + "What the drop does inside the valve (choked flow, cavitation, flashing, noise) depends on the "
+  + "state of the fluid, its vapour pressure and the valve factors \\(F_L\\) and \\(x_T\\), not on "
+  + "the pressure ratio alone.  The figure below is the pressure profile through the second of two "
+  + "throttles that take liquid ammonia from 140 bar to storage, on the engine's solution of the "
+  + "letdown at the values of the controls beside it.";
+
 export const LETDOWN_STEPS: readonly LessonStep[] = [
-  // ---- Part 1: one letdown, with the engine running -------------------------
+  {
+    n: 17,
+    title: "Letdown case and pressure profile",
+    body: "The case is the tutorial steady/hydraulics/letdown01_ammonia_flashing, solved in the "
+      + "browser.  The liquid of the high-pressure separator of a green-ammonia plant, ammonia "
+      + "holding dissolved hydrogen, nitrogen and argon at 140 bar and 253.15 K, passes a first "
+      + "throttle to a drum at 20 bar; the drum liquid passes a second throttle to the storage "
+      + "pressure, which is the first control (1.01325 bar as shipped, the atmospheric store of "
+      + "the plant).  The loop purge, a gas at the same 140 bar and 253.15 K, passes a third "
+      + "valve to 2 bar.  Each throttle is one valve unit of the engine.  Figure: a flow-up "
+      + "globe valve in section and, under it, the static pressure along the flow path of the "
+      + "second throttle.  Abscissa: position along the path, from the inlet through the seat "
+      + "to the outlet, not to scale.  Ordinate: pressure, linear, from zero to just above the inlet "
+      + "pressure.  The inlet pressure \\(P_1\\) is the engine's; the minimum, at the vena "
+      + "contracta, follows from the pressure recovery factor \\(F_L\\), the third control; the "
+      + "pressure then recovers to the outlet pressure \\(P_2\\).  The dashed line is the vapour "
+      + "pressure of ammonia at the inlet temperature of the second throttle, from the engine.  "
+      + "Circles mark vapour and crosses its collapse.  When the liquid flow is choked the "
+      + "minimum is drawn at \\(F_F P_v\\), not at the single-phase extrapolation (section on "
+      + "choked flow of a liquid).  The second control is the bore of the line on both sides of "
+      + "each valve, used for the velocities only.  The table under the figure lists what the "
+      + "engine reports for the two liquid throttles.",
+    note: "Every fluid property of this chapter is the engine's.  The valve factors F_L and x_T, "
+      + "the line bore, the number of stages and the turbine efficiency are controls of the page; "
+      + "their defaults are named where each is used.",
+  },
   {
     n: 1,
-    title: "A letdown is a throttle, and a throttle keeps the enthalpy",
-    body: "A chemical plant often has to move a stream from a vessel at one "
-      + "pressure to a vessel at a far lower one: the liquid of a "
-      + "high-pressure separator to a storage tank, a purge gas to a fuel "
-      + "header, a rich solvent to its regenerator.  When the drop is large "
-      + "the simplest device, a valve, can be asked to do something hard -- "
-      + "and how hard is not set by the pressure ratio alone: it depends on "
-      + "the fluid's state, its vapour pressure, the valve's own factors F_L "
-      + "and x_T, its geometry and the flow, which is what the rest of this "
-      + "page works through.  A valve is a restriction: it takes the "
-      + "pressure away by making the fluid accelerate through a small "
-      + "opening and then letting the jet break up in turbulence "
-      + "downstream.  No shaft work is done and, over the short distance of "
-      + "the valve, no heat crosses the wall, so the steady-flow energy "
-      + "balance, with the changes of kinetic and potential energy "
-      + "neglected, leaves the enthalpy unchanged.  Energy is conserved; "
-      + "what the pressure drop destroys is availability -- the stream's "
-      + "capacity to do work, its exergy -- through the entropy generated in "
-      + "the turbulent dissipation.  "
-      + "Choupo's valve solves exactly that balance and returns the outlet "
-      + "temperature and vapour fraction as results.",
+    title: "Isenthalpic expansion",
+    body: "A valve is a restriction: the fluid accelerates through a small opening and the jet "
+      + "breaks up in turbulence downstream.  No shaft work is done and, over the short length of "
+      + "the valve, the heat exchanged through the wall is negligible.  The steady-flow energy "
+      + "balance between an inlet and an outlet section then reads, per unit mass, enthalpy plus "
+      + "kinetic energy conserved; with inlet and outlet lines sized for moderate velocities the "
+      + "kinetic term is small and the enthalpy is unchanged.  Energy is conserved.  What the "
+      + "pressure drop destroys is availability (exergy), the capacity of the stream to do work, "
+      + "through the entropy generated in the dissipation; the lost work is the ambient "
+      + "temperature times the entropy generated.  The outlet pressure is the only specification; "
+      + "the outlet temperature and vapour fraction are results.  Textbook special cases: an "
+      + "ideal gas, whose enthalpy is independent of pressure, leaves at the inlet temperature; "
+      + "an incompressible liquid that does not flash warms by at most \\(v\\,\\Delta P / c_p\\).  "
+      + "The engine uses neither.  Its valve unit evaluates the molar enthalpy of the inlet on "
+      + "the enthalpy surface of the thermodynamic package, departure functions included and in "
+      + "the phase state the inlet stream actually has (single phase or its own equilibrium "
+      + "split), and then solves a pressure-enthalpy flash for the state at \\(P_2\\) with that "
+      + "enthalpy, to a residual of 1e-6 J/mol.  A pure fluid throttled into its saturation "
+      + "plateau is answered in closed form: the saturation temperature at \\(P_2\\) and the "
+      + "vapour fraction from the lever rule on the saturated enthalpies.  The unit carries no "
+      + "kinetic-energy term and no velocity; it returns one outlet stream of unchanged overall "
+      + "composition, with the phases not separated; and it refuses an outlet pressure above the "
+      + "inlet pressure, since an isenthalpic pressure rise would lower the entropy.",
     formula: String.raw`h_2(T_2, P_2) = h_1(T_1, P_1)`,
     where: [
       { sym: "h_1", means: "the molar enthalpy of the stream entering the "
@@ -148,66 +219,63 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       { sym: "T_1", means: "the inlet temperature", unit: "K" },
       { sym: "P_1", means: "the inlet pressure", unit: "Pa" },
       { sym: "T_2", means: "the outlet temperature: a result", unit: "K" },
-      { sym: "P_2", means: "the outlet pressure: the valve's only "
-        + "specification", unit: "Pa" },
+      { sym: "P_2", means: "the outlet pressure: the only specification of the valve", unit: "Pa" },
     ],
-    note: "The engine's valve: src/unitOperations/valve/Valve.H:32 states "
-      + "the isenthalpic balance, and src/unitOperations/valve/Valve.cpp:161 "
-      + "asks the one (P, H) flash for the state at the outlet pressure and "
-      + "the inlet's enthalpy (a pure fluid thrown into its saturation "
-      + "plateau leaves at Tsat with the lever-rule vapour fraction), both "
-      + "ends priced on the surface the plant's energy report uses.",
+    note: "Engine: src/unitOperations/valve/Valve.H states the balance; "
+      + "src/unitOperations/valve/Valve.cpp prices the inlet with flashState::priceState "
+      + "(src/unitOperations/flash/StreamEquilibrium.H), the same pricing the energy report of a "
+      + "run uses, and calls flashState::specifiedFlash with the pair (P, H).  Because both ends "
+      + "are priced on one surface, the energy balance of the run closes across the valve.",
   },
   {
     n: 2,
-    title: "What the liquid does: first the gas it held, then the ammonia itself",
-    body: "The witness the bench above runs takes the liquid ammonia that leaves the "
-      + "green-ammonia plant's high-pressure separator -- at 140 bar and "
-      + "-20 °C -- down to the plant's own two drums, 20 bar and then the "
-      + "atmospheric store.  The first throttle releases mostly the hydrogen "
-      + "and nitrogen the separator dissolved in the ammonia: because the "
-      + "separator liquid is initially in equilibrium with the loop gas, "
-      + "even a small pressure reduction can begin to release dissolved "
-      + "gas; the temperature barely moves, and the liquid, which is not an ideal "
-      + "fluid, warms slightly (about 2 K in the engine's run: the pressure term "
-      + "v(1 - alpha T) dP of the liquid enthalpy).  The second "
-      + "throttle goes below the ammonia's own vapour pressure, and the "
-      + "ammonia boils.  The heat for that boiling has nowhere to come from "
-      + "but the liquid, which cools until the stream reaches its two-phase "
-      + "equilibrium state at the outlet pressure -- the dissolved hydrogen, "
-      + "nitrogen and argon included, so not exactly the pure ammonia's "
-      + "boiling point.  A hand estimate catches what the engine "
-      + "computes: the sensible heat the liquid gives up between the two "
-      + "temperatures, divided by the latent heat, is the fraction that "
-      + "flashes.",
+    title: "Flashing of a liquid and the vapour fraction at the outlet",
+    body: "A liquid let down to a pressure below its bubble pressure partly vaporises.  The "
+      + "latent heat is supplied by the liquid itself, which cools to the two-phase equilibrium "
+      + "temperature at the outlet pressure.  For a pure liquid the isenthalpic balance gives the "
+      + "vapour fraction as the lever rule on the saturated enthalpies at the outlet pressure; "
+      + "with a constant liquid heat capacity and latent heat it reduces to the sensible heat "
+      + "released between the inlet and outlet temperatures divided by the latent heat (formula "
+      + "below, the hand estimate).  It holds for a pure or nearly pure liquid, a small vapour "
+      + "fraction and a temperature interval over which \\(c_{p,L}\\) and \\(\\lambda\\) are "
+      + "constant.  The engine uses no such formula: at every trial temperature of the "
+      + "pressure-enthalpy flash it solves the vapour-liquid equilibrium of the whole mixture, so "
+      + "the outlet temperature is the equilibrium temperature of the mixture at \\(P_2\\), not "
+      + "the boiling point of the main component.  In the case of this chapter the separator "
+      + "liquid is saturated with the loop gas.  The first throttle, whose outlet is above the "
+      + "vapour pressure of ammonia, releases mostly dissolved hydrogen and nitrogen: the vapour "
+      + "fraction is small and the temperature rises slightly (Example 1).  The second throttle, "
+      + "at the shipped storage pressure, ends below the vapour pressure of ammonia: the ammonia "
+      + "itself flashes and the stream cools (Example 2).",
     formula: String.raw`x_\mathrm{fl} \approx \frac{c_{p,L}\,(T_1 - T_2)}{\lambda}`,
     where: [
       { sym: "x_\\mathrm{fl}", means: "the molar fraction of the liquid "
         + "that flashes to vapour", unit: "–" },
-      { sym: "c_{p,L}", means: "the liquid's molar heat capacity", unit:
+      { sym: "c_{p,L}", means: "the molar heat capacity of the liquid", unit:
         "J/(mol K)" },
       { sym: "\\lambda", means: "the molar latent heat of vaporisation",
         unit: "J/mol" },
     ],
-    note: "The estimate below the bench takes c_p,L and the latent heat "
-      + "from the NH3 record the witness carries (liquidHeatCapacity and "
-      + "HvapTb), and the two temperatures from the engine.  The engine "
-      + "itself does more: it flashes the whole mixture at every trial "
-      + "temperature, dissolved gases included.",
+    note: "The hand estimate of Example 2 takes c_p,L and the latent heat at the normal boiling "
+      + "point from the NH3 record the case carries (liquidHeatCapacity and HvapTb), and the two "
+      + "temperatures from the engine.  The latent heat implied by the enthalpy surface of the "
+      + "package at the outlet temperature is not the record's HvapTb, and the dissolved gases "
+      + "leave with the vapour; the two fractions therefore differ by a few per cent.",
   },
   {
     n: 3,
-    title: "The volume: why the outlet is the problem",
-    body: "A kilogram of vapour at one atmosphere occupies several hundred "
-      + "times the space of a kilogram of liquid.  So a few per cent of "
-      + "flash turns the volumetric flow leaving the valve into tens of "
-      + "times the flow that entered it, and a line of the same bore must "
-      + "carry it tens of times faster.  The valve now publishes both "
-      + "volumetric flows, from the package's own phase densities, as if "
-      + "the two phases moved together.  That one number explains most of "
-      + "what follows: the erosion of the trim and the pipe, the noise, and "
-      + "why the place a flashing valve is installed matters as much as the "
-      + "valve.",
+    title: "Volumetric flow and line velocity at the outlet",
+    body: "The vapour formed occupies far more volume than the liquid it came from: the ratio of "
+      + "the two phase densities at the outlet is given in Example 3.  A few per cent of flash "
+      + "therefore multiplies the volumetric flow leaving the valve, and a line of the same bore "
+      + "carries it at a velocity higher in the same ratio.  This volume, more than the "
+      + "temperature, is what makes the outlet of a flashing letdown a design problem: erosion "
+      + "of the trim and of the downstream pipe, noise, and the importance of where the valve is "
+      + "installed.  The engine's valve reports the volumetric flow at each end as the sum of "
+      + "the phase volumes, the two phases moving at one velocity (homogeneous flow, no slip), "
+      + "with the mass flow and vapour fraction of its own flash and the phase densities of the "
+      + "thermodynamic package.  Real two-phase flow slips; the homogeneous velocity is a "
+      + "reference value, not a prediction of the flow pattern.",
     formula: String.raw`\begin{aligned}
 Q &= \frac{m_L}{\rho_L} + \frac{m_V}{\rho_V}\\
 u &= \frac{4\,Q}{\pi D^2}
@@ -224,32 +292,29 @@ u &= \frac{4\,Q}{\pi D^2}
       { sym: "\\pi", means: "the ratio of a circle's circumference to its "
         + "diameter, 3.14159...", unit: "–" },
     ],
-    note: "src/unitOperations/valve/Valve.cpp:234 is where the valve "
-      + "builds Q at each end: the liquid density from the record's Vliq "
-      + "carried in temperature by Rackett, the vapour density from the "
-      + "equation of state (src/thermo/ThermoPackage.cpp:2661).  The "
-      + "dissolved hydrogen, nitrogen and argon have no liquid density at "
-      + "-20 °C and are priced at the density of the rest; the run says so.",
+    note: "Engine: src/unitOperations/valve/Valve.cpp builds Q at each end.  The liquid density "
+      + "is the record's molar volume at 25 °C carried in temperature by the Rackett equation; "
+      + "the vapour density is the equation of state's.  Dissolved hydrogen, nitrogen and argon "
+      + "lack a liquid density at these temperatures: their mass is carried at the density of "
+      + "the rest, and the run prints that it did so.  The velocity is this page's division by "
+      + "the bore set in the controls.",
   },
 
-  // ---- Part 2: gas -------------------------------------------------------------
+  // ---- gas -----------------------------------------------------------------------
   {
     n: 4,
-    title: "Choked flow: the mass flow stops rising when the throat is sonic",
-    body: "Let a gas down through a restriction and lower the downstream "
-      + "pressure step by step: the flow rises, at first quickly and then "
-      + "more slowly, and at one pressure ratio it stops rising at all.  At "
-      + "that point the gas in the narrowest section is moving at its own "
-      + "speed of sound, and a pressure signal from downstream can no "
-      + "longer travel upstream against it -- the restriction no longer "
-      + "knows that the outlet pressure fell.  The flow is choked, and what "
-      + "is limited is the mass flow, not the velocity everywhere: "
-      + "downstream of the throat the gas can go on expanding and become "
-      + "supersonic.  For an "
-      + "ideal gas in an ideal nozzle the critical ratio depends on k alone, "
-      + "and for the purge gas of the witness, mostly hydrogen and "
-      + "nitrogen, the engine's k makes it close to one half: every drop "
-      + "below about half of the inlet pressure buys no more mass flow.",
+    title: "Choked flow of a gas in a nozzle",
+    body: "When the pressure downstream of a restriction is lowered at a fixed inlet state, the "
+      + "mass flow of a gas rises, then stops rising at one pressure ratio.  At that ratio the "
+      + "velocity in the narrowest section equals the local speed of sound, and a pressure "
+      + "change downstream can no longer propagate upstream through it.  The flow is choked: "
+      + "the mass flow is limited, not the velocity everywhere, since downstream of the throat "
+      + "the gas may go on expanding to supersonic speed.  For an ideal gas of constant \\(k\\) "
+      + "in isentropic flow through a nozzle, the ratio of the throat pressure at the choke to "
+      + "the inlet stagnation pressure depends on \\(k\\) alone (formula below); it is close to "
+      + "one half for diatomic gases.  The engine's valve computes no choke: it fixes the outlet "
+      + "state and takes the flow from the inlet stream.  The relation is evaluated on this "
+      + "page with the engine's \\(k\\) for the purge gas (Example 4).",
     formula: String.raw`\frac{P^*}{P_1} = \left(\frac{2}{k+1}\right)^{k/(k-1)}`,
     where: [
       { sym: "P^*", means: "the pressure in the throat when the flow is "
@@ -257,31 +322,30 @@ u &= \frac{4\,Q}{\pi D^2}
       { sym: "k", means: "the ratio of specific heats Cp/Cv of the gas", unit:
         "–" },
     ],
-    note: "k is the engine's: propertyPoint's gamma = Cp_ig/(Cp_ig - R) "
-      + "(src/propertyOps/PropertyPoint.cpp:89), evaluated on the purge at "
-      + "140 bar by the letdown02 witness.  It is the ideal-gas ratio, the "
-      + "one the formula is derived with.",
+    note: "k is the engine's: the propertyPoint operation's gamma = Cp_ig/(Cp_ig - R) "
+      + "(src/propertyOps/PropertyPoint.cpp), evaluated for the purge composition at its inlet "
+      + "temperature by the case props/hydraulics/letdown02_valve_fluid_properties.  It is the "
+      + "ideal-gas ratio, the one the relation is derived with; at 140 bar the real-gas "
+      + "isentropic exponent differs from it.",
   },
   {
     n: 5,
-    title: "In a valve, the choke is set by the factor x_T",
-    body: "A valve is not a nozzle.  The jet leaving its seat contracts, "
-      + "separates and partly recovers its pressure, and the pressure drop "
-      + "across the whole valve at which the flow chokes depends on the "
-      + "valve's geometry.  The control-valve sizing standard expresses "
-      + "that through a factor the valve's maker measures, x_T, scaled for "
-      + "the gas by k/1.4 because the factor is measured with air.  The "
-      + "pressure-drop ratio the valve can use is capped at the choke: "
-      + "below it the flow grows as the square root of the ratio times an "
-      + "expansion factor Y that falls to two thirds at the choke; beyond "
-      + "it both are held at the cap, and the flow is flat.  x_T is "
-      + "specific to a valve style and to its travel, so whether a valve "
-      + "chokes at a larger or a smaller pressure-drop ratio than an ideal "
-      + "nozzle depends on it: at the illustrative x_T = 0.7 it chokes at a "
-      + "larger one, at a low x_T at a smaller one.  The chart below draws "
-      + "the valve with your x_T beside the ideal nozzle, both against the "
-      + "pressure-drop ratio, and marks where the purge letdown sits: far "
-      + "into the flat part.",
+    title: "Choked flow of a gas in a control valve",
+    body: "A valve is not a nozzle.  The jet leaving the seat contracts, separates and recovers "
+      + "part of its pressure, so the pressure drop across the whole valve at which the flow "
+      + "chokes depends on the valve geometry.  The control-valve sizing standard expresses it "
+      + "by the pressure-differential ratio factor \\(x_T\\), measured by the maker with air and "
+      + "scaled to another gas by \\(F_\\gamma = k/1.4\\).  The pressure-drop ratio \\(x\\) the "
+      + "valve can use is capped at \\(F_\\gamma x_T\\).  Below the cap the mass flow at a fixed "
+      + "opening and inlet state varies as \\(Y\\sqrt{x}\\), with the expansion factor \\(Y\\) "
+      + "falling linearly from 1 at no drop to 2/3 at the choke; beyond it both are held at "
+      + "the cap and the flow is constant.  \\(x_T\\) belongs to a valve style and to its "
+      + "travel, so a valve may choke at a larger or a smaller pressure-drop ratio than the "
+      + "ideal nozzle.  The pressure drop beyond the choke produces no mass flow: downstream of "
+      + "the narrowest section the jet expands to supersonic speed and decelerates through "
+      + "shocks and turbulent mixing, which destroy the availability of the pressure and "
+      + "radiate a small part of the dissipated power as sound.  Valve sizing is outside the "
+      + "engine; the relations below are evaluated on this page.",
     formula: String.raw`\begin{aligned}
 x &= \frac{P_1 - P_2}{P_1}, \qquad F_\gamma = \frac{k}{1.4}, \qquad x_\mathrm{eff} = \min\left(x,\; F_\gamma\, x_T\right)\\
 Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\mathrm{eff}}
@@ -294,8 +358,8 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
       { sym: "x_\\mathrm{eff}", means: "the pressure-drop ratio the valve "
         + "can use: x up to the choke at F_gamma x_T, held at that cap beyond "
         + "it", unit: "–" },
-      { sym: "x_T", means: "the valve's pressure-differential ratio factor "
-        + "at choked flow, measured by its maker: yours on this page",
+      { sym: "x_T", means: "the pressure-differential ratio factor of the valve "
+        + "at choked flow, measured by its maker: a control of this page",
         unit: "–" },
       { sym: "Y", means: "the expansion factor, 1 at no drop and 2/3 at and "
         + "beyond the choke", unit: "–" },
@@ -304,57 +368,65 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
     ],
     note: "IEC 60534-2-1 as the open fluids library implements it "
       + "(is_choked_turbulent_g and size_control_valve_g, which floors Y at "
-      + "2/3 and replaces x by F_gamma x_T when choked -- the same cap); "
-      + "the standard was not read.  The default x_T = 0.7 is that "
-      + "library's own keyword default, not a value for any valve.",
+      + "2/3 and replaces x by F_gamma x_T when choked, the same cap); "
+      + "the standard was not read.  The default x_T = 0.7 is the keyword default of that "
+      + "library, not a value for any valve.",
   },
   {
     n: 6,
-    title: "Past the choke, more pressure drop buys no mass flow",
-    body: "When the purge is let down from 140 bar to 2 bar, the valve can "
-      + "use only the first part of that drop to make flow.  The rest is "
-      + "spent downstream of the narrowest section: the jet leaves it at "
-      + "sonic speed, expands to supersonic, and slows through a train of "
-      + "shocks and turbulent mixing.  The enthalpy is the same on both "
-      + "sides; what those shocks and that mixing destroy is the "
-      + "availability of the pressure, and a small part of the power "
-      + "dissipated is radiated as sound.  The gas also leaves occupying "
-      + "tens of times its inlet volume -- the engine's volume ratio for "
-      + "the purge -- so the outlet line runs fast unless its bore is "
-      + "enlarged.  And a real gas changes temperature on throttling "
-      + "(the Joule-Thomson effect): most gases cool, which the material of "
-      + "the downstream pipe must tolerate.  Choupo's valve computes it: "
-      + "both ends are priced on the package's own enthalpy surface, whose "
-      + "vapour carries the equation of state's pressure term, so the purge "
-      + "leaves the valve a few kelvin colder than it came in.",
-    formula: String.raw`\frac{Q_2}{Q_1} = \frac{\rho_1}{\rho_2}`,
+    title: "Joule-Thomson temperature change of a gas",
+    body: "The temperature change of a gas in an isenthalpic expansion is governed by the "
+      + "Joule-Thomson coefficient \\(\\mu_\\mathrm{JT}\\), the derivative of temperature with "
+      + "respect to pressure at constant enthalpy (formula below).  It is zero for an ideal gas, "
+      + "positive (cooling on expansion) below the inversion temperature of the gas and negative "
+      + "above it.  Over a finite drop the temperature change is the integral of the coefficient "
+      + "along the isenthalp.  The engine evaluates neither the coefficient nor the integral: "
+      + "the outlet temperature is the root of the enthalpy balance on the surface of the "
+      + "package.  On an ideal-gas package the result is no temperature change; on a cubic "
+      + "equation of state the vapour enthalpy carries the departure from the ideal gas, and the "
+      + "purge of this chapter, on the Soave-Redlich-Kwong equation, leaves the valve colder "
+      + "than it entered (Example 6).  The sign and the size of the change are those of the "
+      + "equation of state in use.  The outlet temperature bounds the choice of material of the "
+      + "downstream line.  The gas also leaves at a much lower density: the ratio of outlet to "
+      + "inlet volumetric flow is the inverse ratio of the densities, and the outlet line is "
+      + "sized for it.",
+    formula: String.raw`\begin{aligned}
+\mu_\mathrm{JT} &= \left(\frac{\partial T}{\partial P}\right)_h = \frac{1}{c_p}\left[T\left(\frac{\partial v}{\partial T}\right)_P - v\right]\\
+\frac{Q_2}{Q_1} &= \frac{\rho_1}{\rho_2}
+\end{aligned}`,
     where: [
+      { sym: "\\mu_\\mathrm{JT}", means: "the Joule-Thomson coefficient", unit: "K/Pa" },
+      { sym: "T", means: "the temperature", unit: "K" },
+      { sym: "P", means: "the pressure", unit: "Pa" },
+      { sym: "h", means: "the molar enthalpy, held constant in the derivative", unit: "J/mol" },
+      { sym: "c_p", means: "the molar heat capacity at constant pressure", unit: "J/(mol K)" },
+      { sym: "v", means: "the molar volume", unit: "m³/mol" },
       { sym: "Q_1", means: "the volumetric flow entering the valve", unit:
         "m³/s" },
       { sym: "Q_2", means: "the volumetric flow leaving it", unit: "m³/s" },
       { sym: "\\rho_1", means: "the density entering", unit: "kg/m³" },
       { sym: "\\rho_2", means: "the density leaving", unit: "kg/m³" },
     ],
-    note: "Both ends of the valve are priced by flashState::priceState "
-      + "(src/unitOperations/flash/StreamEquilibrium.H:1464), the same call "
-      + "the energy report's rule is; on an SRK package its vapour "
-      + "enthalpy includes the departure from the ideal gas, which is the "
-      + "Joule-Thomson effect.",
+    note: "Engine: both ends of the valve are priced by flashState::priceState "
+      + "(src/unitOperations/flash/StreamEquilibrium.H); the volume ratio is the valve's own "
+      + "result, the outlet volumetric flow divided by the inlet one "
+      + "(src/unitOperations/valve/Valve.cpp).",
   },
 
-  // ---- Part 3: liquid ------------------------------------------------------------
+  // ---- liquid ----------------------------------------------------------------------
   {
     n: 7,
-    title: "In a liquid valve the lowest pressure is not at the outlet",
-    body: "The liquid accelerates through the seat into a jet whose "
-      + "narrowest section, the vena contracta, lies just downstream of the "
-      + "seat.  There the velocity is highest and the pressure lowest; as "
-      + "the jet decelerates the pressure partly recovers, up to the outlet "
-      + "pressure.  How much it recovers is a property of the valve style, "
-      + "measured by its maker as the pressure recovery factor F_L: close "
-      + "to 1 means little recovery and a vena contracta not far below the "
-      + "outlet; a smaller F_L means a deep dip below it.  The question for "
-      + "any liquid valve is where that dip sits against the liquid's "
+    title: "Pressure recovery and the vena contracta",
+    body: "A liquid accelerates through the seat into a jet whose narrowest section, the vena "
+      + "contracta, lies just downstream of the seat.  There the velocity is highest and the "
+      + "static pressure lowest; as the jet decelerates the pressure recovers in part, up to the "
+      + "outlet pressure.  The recovery is a property of the valve style and travel, measured "
+      + "by the maker as the liquid pressure recovery factor \\(F_L\\): a value near 1 means "
+      + "little recovery and a vena contracta close to the outlet pressure; a smaller value "
+      + "means a minimum far below it.  The definition of \\(F_L\\), inverted, gives the "
+      + "pressure at the vena contracta.  The relation is single-phase: it holds while that "
+      + "pressure stays above the pressure at which the liquid vaporises.  What a liquid does "
+      + "in a valve is decided by where the minimum and the outlet pressure lie relative to its "
       + "vapour pressure.",
     formula: String.raw`\begin{aligned}
 F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
@@ -362,32 +434,31 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
 \end{aligned}`,
     where: [
       { sym: "F_L", means: "the liquid pressure recovery factor of the "
-        + "valve: yours on this page", unit: "–" },
+        + "valve: a control of this page", unit: "–" },
       { sym: "P_\\mathrm{vc}", means: "the pressure at the vena contracta",
         unit: "Pa" },
     ],
-    note: "The relation is the definition of F_L, written as the fluids "
-      + "library writes the vena-contracta pressure; the default "
-      + "F_L = 0.9 is that library's own keyword default.  The vapour "
-      + "pressure the bench compares it with is the engine's: Psat_NH3 at "
-      + "the second throttle's inlet temperature "
-      + "(src/propertyOps/PropertyEvaluator.cpp:168, the record's Antoine "
-      + "curve), from the letdown02 witness.",
+    note: "The relation is the definition of F_L, written as the fluids library writes the "
+      + "vena-contracta pressure; the default F_L = 0.9 is the keyword default of that library.  "
+      + "The vapour pressure it is compared with is the engine's: Psat of NH3 at the inlet "
+      + "temperature of the second throttle (src/propertyOps/PropertyEvaluator.cpp, the Antoine "
+      + "curve of the record), from the letdown02 case.  A vena contracta is outside the engine's "
+      + "valve: this is page arithmetic.",
   },
   {
     n: 8,
-    title: "Cavitation: vapour that forms, and then collapses",
-    body: "When the vena contracta falls below the vapour pressure but the "
-      + "outlet pressure is above it, the liquid boils in the jet and the "
-      + "bubbles are then carried into a region where the pressure has "
-      + "recovered above the vapour pressure.  There they collapse.  A "
-      + "collapsing vapour bubble near a wall does not shrink evenly: it "
-      + "folds in on itself and drives a fine jet of liquid at the "
-      + "surface, and the pressure pulses of millions of such collapses "
-      + "pit and tear the trim, the body and the pipe just downstream.  "
-      + "Cavitation is also loud.  The cavitation index "
-      + "compares the margin the inlet has above the vapour pressure with "
-      + "the drop the valve takes: the smaller it is, the worse.",
+    title: "Cavitation",
+    body: "When the pressure at the vena contracta falls below the vapour pressure while the "
+      + "outlet pressure stays above it, vapour bubbles form in the jet and are carried into the "
+      + "region where the pressure has recovered above the vapour pressure, where they collapse.  "
+      + "A bubble collapsing near a wall does not shrink symmetrically: it folds in from the "
+      + "side away from the wall and drives a thin jet of liquid at the surface.  The pressure "
+      + "pulses of the collapses pit the trim, the body and the pipe just downstream, and "
+      + "radiate noise.  The cavitation index \\(\\sigma\\) compares the margin of the inlet "
+      + "pressure above the vapour pressure with the pressure drop taken by the valve; the "
+      + "smaller it is, the more severe the service.  The values of \\(\\sigma\\) at which a "
+      + "given valve begins to cavitate, to be damaged and to choke are measured by its maker "
+      + "for that valve, and none is stated here.",
     formula: String.raw`\sigma = \frac{P_1 - P_v}{P_1 - P_2}`,
     where: [
       { sym: "\\sigma", means: "the cavitation index: larger is safer",
@@ -395,65 +466,55 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
       { sym: "P_v", means: "the vapour pressure of the liquid at the inlet "
         + "temperature", unit: "Pa" },
     ],
-    note: "ISA RP75.23 as the fluids docstring cites it; RP75.23 was not "
-      + "read.  The values of sigma at which a given valve begins to "
-      + "cavitate, to damage itself and to choke are the maker's, measured "
-      + "for that valve, and this page states none.",
+    note: "ISA RP75.23 as the fluids docstring cites it; RP75.23 was not read.  Cavitation and "
+      + "flashing in a valve: Control Valve Handbook, 6th ed., section 5.14 (pp. 128-129), the "
+      + "reference listed at the foot of the chapter.",
   },
   {
     n: 9,
-    title: "Flashing: vapour that stays",
-    body: "When the outlet pressure itself is below the vapour pressure, "
-      + "the vapour formed in the valve does not collapse: it leaves.  That "
-      + "is flashing, and it is what the second ammonia throttle does -- "
-      + "the engine's outlet is two-phase.  No trim can prevent it, because "
-      + "the outlet state is set by the energy balance of step 2, not by "
-      + "the valve.  What flashing does to the hardware is erosion: a "
-      + "two-phase mixture moving at the velocities of step 3, with liquid "
-      + "droplets striking the trim, the body and the bends downstream.  "
-      + "The cure is not to stop the vapour but to manage where it forms "
-      + "and how fast it moves -- Part 4.",
+    title: "Flashing in the valve",
+    body: "When the outlet pressure itself is at or below the vapour pressure, the vapour formed "
+      + "in the valve does not collapse: it leaves with the liquid.  This is flashing.  No trim "
+      + "prevents it, because the outlet state is fixed by the enthalpy balance and not by the "
+      + "valve.  Its effect on the hardware is erosion by a two-phase mixture at the velocities "
+      + "of the section on volumetric flow, liquid droplets striking the trim, the body and the "
+      + "bends downstream.  The measures are those that control where the vapour forms and how "
+      + "fast it moves (sections on staging, trims and installation).  The regime shown on "
+      + "this page is read from the positions of \\(P_\\mathrm{vc}\\) and \\(P_2\\) relative "
+      + "to \\(P_v\\): flashing when \\(P_2\\) is at or below it, cavitation when only "
+      + "\\(P_\\mathrm{vc}\\) is, neither otherwise.  The engine decides nothing of the kind: "
+      + "its outlet is the equilibrium state of the mixture, which in this case holds vapour "
+      + "at every storage pressure of the control.",
     formula: String.raw`P_2 \le P_v \;\Rightarrow\; \text{a two-phase outlet}`,
     where: [],
-    note: "The regime on the bench is read from where P_vc and P_2 sit "
-      + "against P_v: flashing when P_2 is at or below it, cavitation when "
-      + "only P_vc is, no boiling of the liquid otherwise.  P_v is the pure "
-      + "ammonia's vapour pressure, so the classification is a didactic "
-      + "approximation: the liquid also holds dissolved hydrogen, nitrogen "
-      + "and argon, and the liquid relations of the control-valve standard "
-      + "are not meant for a mixture that vaporises -- the fluids "
-      + "implementation says its liquid sizing model does not officially "
-      + "apply to liquid mixtures.  Because the drum liquid is in "
-      + "equilibrium with its gas, even a small drop below the drum "
-      + "pressure can begin to release dissolved gas, whatever the regime, "
-      + "and it leaves carrying ammonia vapour at the ammonia's partial "
-      + "pressure -- which is why the engine's outlet still shows some "
-      + "vapour, with a small temperature change whose sign depends on that pressure term and on the vapour leaving, with the storage pressure above Pv.  A "
-      + "bubble of permanent gas does not collapse on recovery the way a "
-      + "vapour bubble does.",
+    note: "P_v is the vapour pressure of pure ammonia, so the classification is an approximation "
+      + "for this liquid, which also holds dissolved hydrogen, nitrogen and argon; the liquid "
+      + "relations of the control-valve standard are not meant for a mixture that vaporises (the "
+      + "fluids implementation says its liquid sizing model does not officially apply to liquid "
+      + "mixtures).  Because the drum liquid is in equilibrium with its gas, any pressure below "
+      + "the drum pressure releases dissolved gas, which leaves carrying ammonia vapour at its "
+      + "partial pressure: the engine's outlet shows a small vapour fraction with the storage "
+      + "pressure above P_v as well.  A bubble of permanent gas does not collapse on pressure "
+      + "recovery as a vapour bubble does.",
   },
   {
     n: 10,
-    title: "A liquid valve chokes too",
-    body: "Once the vena contracta reaches the point where the liquid is "
-      + "vaporising, lowering the outlet pressure further no longer raises "
-      + "the flow: the liquid is choked, as the gas was in Part 2.  The "
-      + "sizing standard places the largest effective drop at F_L squared "
-      + "times the inlet pressure less a fraction F_F of the vapour "
-      + "pressure, with F_F falling as the vapour pressure approaches the "
-      + "critical pressure.  A valve sized on a drop larger than that is "
-      + "undersized, because the flow it was sized for never arrives.  This "
-      + "is also what the vena-contracta relation of step 7 cannot see.  "
-      + "Written for a single phase, it puts the second throttle's vena "
-      + "contracta at the plant's store, with F_L = 0.9, at "
-      + "20 - 18.99/0.81 = -3.44 bar: an extrapolation past the point "
-      + "where the liquid vaporises, and nonphysical.  Long before that the "
-      + "vaporising vena contracta chokes the flow: with the engine's P_v "
+    title: "Choked flow of a liquid",
+    body: "Once the liquid vaporises at the vena contracta, lowering the outlet pressure further "
+      + "no longer raises the flow: the liquid flow is choked.  The sizing standard places the "
+      + "largest effective pressure drop at \\(F_L^2\\) times the inlet pressure less the "
+      + "fraction \\(F_F\\) of the vapour pressure, with the liquid critical pressure ratio "
+      + "factor \\(F_F\\) falling as the vapour pressure approaches the critical pressure.  A "
+      + "valve sized on a larger drop is undersized, because the flow it was sized for is not "
+      + "reached.  The single-phase relation of the vena contracta does not contain this "
+      + "limit.  At the shipped conditions of the second throttle, with F_L = 0.9, it gives "
+      + "20 - 18.99/0.81 = -3.44 bar: an extrapolation beyond the point where the liquid "
+      + "vaporises, and nonphysical.  The choke comes first: with the engine's P_v "
       + "of 2.066 bar and the record's P_c, F_F P_v = 0.9222 × 2.066 = "
       + "1.91 bar, so the largest drop is 0.81 (20 - 1.91) = 14.66 bar and "
-      + "the flow chokes once the outlet falls below about 5.34 bar.  The "
-      + "bench computes these on your F_L and storage pressure, and draws "
-      + "the dip held near F_F P_v once the flow is choked.",
+      + "the flow is choked once the outlet falls below about 5.34 bar.  Example 10 "
+      + "evaluates the same quantities at the values of the controls, and the figure at the "
+      + "head of the chapter draws the minimum at F_F P_v once the flow is choked.",
     formula: String.raw`\begin{aligned}
 \Delta P_\mathrm{max} &= F_L^2\,(P_1 - F_F\,P_v)\\
 F_F &= 0.96 - 0.28\sqrt{\frac{P_v}{P_c}}\\
@@ -471,27 +532,25 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
     ],
     note: "IEC 60534-2-1 as fluids implements it "
       + "(FF_critical_pressure_ratio_l, is_choked_turbulent_l); the "
-      + "standard was not read.",
+      + "standard was not read.  The Control Valve Handbook, 6th ed., names F_F and the choked "
+      + "pressure drop in its liquid sizing procedure (p. 113).  The engine's valve does not "
+      + "limit the flow: page arithmetic.",
   },
 
-  // ---- Part 4: remedies ----------------------------------------------------------
+  // ---- measures ---------------------------------------------------------------------
   {
     n: 11,
-    title: "Take the drop in stages",
-    body: "If one restriction's vena contracta dips below the vapour "
-      + "pressure, several restrictions in series, each taking a part of "
-      + "the drop, dip less each.  A staged trim does that inside one valve "
-      + "body.  The bench splits the drop into stages of equal pressure "
-      + "ratio -- this page's model, not a maker's -- each with your F_L, "
-      + "and draws every stage's dip against the vapour pressure.  The "
-      + "large first stages take most of the drop and have plenty of margin; "
-      + "the last one, nearest the vapour pressure, decides.  So staging "
-      + "can prevent or mitigate cavitation.  When the outlet itself is "
-      + "below the vapour pressure it cannot remove the flashing: the "
-      + "final vaporisation is required by the outlet state, and the last "
-      + "stage flashes whatever the count.  Staging can still help there "
-      + "-- it holds the velocities down and controls where the vapour "
-      + "forms.",
+    title: "Staged pressure reduction",
+    body: "Several restrictions in series, each taking part of the drop, each have a vena "
+      + "contracta nearer their own outlet pressure than a single restriction taking the whole "
+      + "drop.  A staged trim places them inside one valve body.  The model of Example 11 "
+      + "divides the drop into stages of equal pressure ratio, each with the same \\(F_L\\); it "
+      + "is this page's model, not a maker's distribution.  The first stages take most of the "
+      + "drop in pressure units and keep a wide margin above the vapour pressure; the last one, "
+      + "nearest the vapour pressure, governs.  Staging prevents or mitigates cavitation.  With "
+      + "the outlet below the vapour pressure it does not remove flashing: the vaporisation is "
+      + "required by the outlet state and the last stage flashes whatever the number of stages.  "
+      + "It still lowers the velocities and fixes where the vapour forms.",
     formula: String.raw`P_i = P_1 \left(\frac{P_2}{P_1}\right)^{i/n}, \qquad i = 1, \dots, n`,
     where: [
       { sym: "P_i", means: "the pressure after stage i", unit: "Pa" },
@@ -501,67 +560,55 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
   },
   {
     n: 12,
-    title: "Tortuous paths and drilled cages",
-    body: "Two families of trim put the stages inside the valve.  A "
-      + "drilled cage surrounds the plug with a sleeve pierced by many "
-      + "small holes: the flow is split into many small jets, each with a "
-      + "small vena contracta, and jets that leave opposite holes meet in "
-      + "the middle of the cage, so their energy is spent on each other "
-      + "rather than on the wall.  Several concentric cages are several "
-      + "stages.  A tortuous-path trim is a stack of discs whose faces are "
-      + "machined into labyrinths: each passage turns the flow through "
-      + "many right angles, each turn a small restriction, so the velocity "
-      + "is held low everywhere along the path.  Both trade capacity -- a "
-      + "larger body for the same flow -- and a cleaner fluid, because "
-      + "small passages plug, for a gentler drop.",
+    title: "Multi-stage trims: drilled cages and tortuous paths",
+    body: "Two families of trim place the stages inside the valve.  A drilled cage surrounds the "
+      + "plug with a sleeve pierced by many small holes: the flow is divided into many small "
+      + "jets, each with a small vena contracta, and jets from opposite holes impinge on each "
+      + "other in the middle of the cage instead of on the wall.  Concentric cages are stages in "
+      + "series.  A tortuous-path trim is a stack of discs machined with labyrinth passages: "
+      + "each passage turns the flow through many right angles, each turn a small restriction, "
+      + "so the velocity is kept low along the whole path.  Both give less capacity for a given "
+      + "body size and need a cleaner fluid, since small passages plug.",
   },
   {
     n: 13,
-    title: "Where the valve stands, and a second restriction",
-    body: "For a flashing letdown the installation matters as much as the "
-      + "trim.  Put the valve at the receiving vessel: then the long line "
-      + "from the high-pressure drum stays full of liquid at high pressure, "
-      + "small and slow, and the two-phase jet discharges straight into the "
-      + "vessel, which is built to separate it.  Put it at the source, and "
-      + "every metre of line downstream carries the two-phase flow of step "
-      + "3 at its full velocity, eroding the bends and slugging the "
-      + "receiver.  A second remedy splits the drop between devices: a "
-      + "fixed restriction orifice, or a second valve, in series with the "
-      + "control valve, so that neither takes the whole drop.  Against "
-      + "cavitation that is very useful: the orifice raises the control "
-      + "valve's backpressure, which lifts its vena contracta.  Against "
-      + "flashing it is not a cure: if the final pressure is below the "
-      + "vapour pressure the orifice does not remove the flashing, it moves "
-      + "the two-phase crossing to the last device -- the orifice -- and "
-      + "the control valve upstream of it may then stay liquid.  An angle "
-      + "body that discharges straight down the outlet pipe, and a trim of "
-      + "hardened alloy or ceramic, are what a flashing valve is usually "
-      + "built with, because its erosion can only be resisted, not "
-      + "removed.",
+    title: "Installation of a flashing valve and restrictions in series",
+    body: "For a flashing letdown the location of the valve matters as much as the trim.  With "
+      + "the valve at the receiving vessel, the long line from the high-pressure drum stays "
+      + "full of liquid at high pressure, of small bore and low velocity, and the two-phase jet "
+      + "discharges directly into the vessel, which is built to separate it.  With the valve at "
+      + "the source, the whole line downstream carries the two-phase flow at the velocity of the "
+      + "section on volumetric flow, which erodes the bends and slugs the receiver.  A second "
+      + "measure divides the drop between devices: a fixed restriction orifice, or a second "
+      + "valve, in series with the control valve.  Against cavitation it is effective: the "
+      + "orifice raises the back-pressure of the control valve and with it the pressure at its "
+      + "vena contracta.  Against flashing it changes only the place: if the final pressure is "
+      + "below the vapour pressure, the two-phase transition moves to the last device, the "
+      + "orifice, and the control valve upstream may then stay in liquid.  A flashing valve is "
+      + "usually an angle body discharging straight into the outlet pipe, with a trim of "
+      + "hardened alloy or ceramic, since its erosion is resisted and not removed.",
   },
   {
     n: 14,
-    title: "Recover the energy instead of dissipating it",
-    body: "Every throttle conserves the stream's enthalpy and destroys the "
-      + "availability of its pressure drop.  For a liquid, the volumetric "
-      + "flow times the pressure drop is the hydraulic power that drop "
-      + "could ideally deliver, in the incompressible limit, and a valve "
-      + "dissipates all of it; on a large flow it is not small.  A "
-      + "hydraulic power-recovery "
-      + "turbine -- often a pump run backwards -- takes the drop instead of "
-      + "the valve and delivers most of that power at a shaft, usually to "
-      + "a pump on the same train: in CO2 removal the rich solvent let "
-      + "down to its regenerator drives the pump that returns the lean "
-      + "solvent.  A valve stays beside it to control the flow and to take "
-      + "over when the turbine is out.  For a gas the machine is a "
-      + "turboexpander, and it does a second thing: an expansion that does "
-      + "work cools the gas far more than a throttle, which is why "
-      + "expanders appear where the cold is wanted.  The bench works both "
-      + "on the witness's numbers, the gas as an ideal gas with constant "
-      + "c_p and k: its expander outlet temperature is a formal estimate, "
-      + "low enough that part of the purge may condense, and a real design "
-      + "solves an isentropic equilibrium flash.  The point it makes "
-      + "stands: an expander produces far more cold than a throttle.",
+    title: "Energy recovery: hydraulic turbine and expander",
+    body: "A throttle conserves the enthalpy of the stream and destroys the availability of its "
+      + "pressure drop.  For a liquid, the volumetric flow times the pressure drop is the power "
+      + "the drop could deliver in the incompressible limit; a valve dissipates all of it.  A "
+      + "hydraulic power-recovery turbine, often a pump running in reverse, takes the drop in "
+      + "place of the valve and delivers the fraction \\(\\eta\\) of that power at a shaft, "
+      + "usually to a pump on the same train: in carbon dioxide removal the rich solvent let "
+      + "down to the regenerator drives the pump returning the lean solvent.  A valve remains "
+      + "in parallel for control and for the periods when the turbine is out of service.  For a "
+      + "gas the machine is a turboexpander.  An expansion that delivers work lowers the "
+      + "enthalpy, so it cools the gas far more than a throttle; expanders are used where the "
+      + "cold is wanted.  The two relations below are evaluated on this page with the engine's "
+      + "streams: the liquid one in the incompressible limit on the inlet volumetric flow, the "
+      + "gas one for an ideal gas of constant \\(c_p\\) and \\(k\\).  The expander outlet "
+      + "temperature so obtained is a formal estimate: it lies below the range of the property "
+      + "correlations and low enough for part of the purge to condense, and a design calculation "
+      + "solves an isentropic equilibrium flash.  The engine provides a turbine unit for a gas, "
+      + "specified by its shaft power and isentropic efficiency with the outlet pressure as a "
+      + "result; the case of this chapter contains none, and the unit is not run here.",
     formula: String.raw`\begin{aligned}
 \dot{W}_\mathrm{liq} &= \eta\, Q_1\,(P_1 - P_2)\\
 \dot{W}_\mathrm{gas} &= \dot{n}\, c_p\, T_1 \left[1 - \left(\frac{P_2}{P_1}\right)^{(k-1)/k}\right]
@@ -569,102 +616,94 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
     where: [
       { sym: "\\dot{W}_\\mathrm{liq}", means: "the shaft power a liquid "
         + "turbine delivers", unit: "W" },
-      { sym: "\\eta", means: "the turbine's efficiency: yours on this page",
+      { sym: "\\eta", means: "the efficiency of the turbine: a control of this page",
         unit: "–" },
       { sym: "\\dot{W}_\\mathrm{gas}", means: "the shaft power of an ideal "
         + "isentropic gas expansion", unit: "W" },
       { sym: "\\dot{n}", means: "the molar flow of the gas", unit: "mol/s" },
-      { sym: "c_p", means: "the gas's ideal-gas molar heat capacity, from "
+      { sym: "c_p", means: "the ideal-gas molar heat capacity of the gas, from "
         + "the engine", unit: "J/(mol K)" },
     ],
-    note: "The liquid formula is the incompressible limit: the gas that "
-      + "comes out of solution in the machine lowers what it delivers, and "
-      + "that is its maker's question, not this page's.",
+    note: "The liquid relation is the incompressible limit: gas coming out of solution in the "
+      + "machine lowers what it delivers, a matter for its maker.  Engine: "
+      + "src/unitOperations/rotating/Turbine.H describes the gas turbine unit.",
   },
 
-  // ---- Part 5: noise -------------------------------------------------------------
+  // ---- noise, blow-by ------------------------------------------------------------------
   {
     n: 15,
-    title: "Noise: a very small fraction of a large power",
-    body: "The sound a valve makes is a tiny fraction of the power it "
-      + "dissipates, but the dissipated power of a large letdown is "
-      + "hundreds of kilowatts, so a tiny fraction is still loud.  A gas "
-      + "valve radiates mostly from the turbulent, shock-laden jet past the "
-      + "vena contracta; a liquid valve from turbulence and, much more "
-      + "strongly, from cavitation.  The sound travels down the pipe and "
-      + "out through its wall.  IEC 60534-8-3 (gas) and IEC 60534-8-4 "
-      + "(turbulent liquid flow and cavitation -- not flashing) predict the "
-      + "A-weighted level 1 m downstream of the valve "
-      + "and 1 m from the pipe wall, from the flow, the valve's factors and "
-      + "the pipe: this page does not run them.  What it shows is the "
-      + "decibel arithmetic -- ten times the acoustic power is 10 dB -- and "
-      + "the yardstick a level is judged against: the European noise "
-      + "directive sets lower and upper exposure action values of 80 and "
-      + "85 dB(A) and a limit of 87 dB(A) for workers, as daily noise "
-      + "exposure levels L_EX,8h; a weekly level may replace the daily one "
-      + "only in the directive's specific circumstances, where the daily "
-      + "exposure varies markedly from day to day.  The usual remedies are the "
-      + "ones of Part 4 -- a low-noise trim splits the jet into many small "
-      + "ones, and a smaller jet's sound peaks at a higher frequency -- "
-      + "plus a heavier pipe wall, acoustic insulation, "
-      + "and a silencer downstream.",
+    title: "Noise",
+    body: "The sound power radiated by a valve is a small fraction of the power it dissipates; "
+      + "for a large letdown the dissipated power is tens to hundreds of kilowatts, and a small "
+      + "fraction of it is a high sound level.  A gas valve radiates mostly from the turbulent, "
+      + "shock-containing jet downstream of the vena contracta; a liquid valve from turbulence "
+      + "and, much more strongly, from cavitation.  The sound travels along the pipe and "
+      + "through its wall.  IEC 60534-8-3 (gas) and IEC 60534-8-4 (turbulent liquid flow and "
+      + "cavitation, not flashing) predict the A-weighted level 1 m downstream of the valve and "
+      + "1 m from the pipe wall from the flow, the valve factors and the pipe; neither is "
+      + "evaluated on this page or in the engine.  Example 13 gives only the ratio of the "
+      + "dissipated powers of the three valves in decibels: a factor of ten in sound power is "
+      + "10 dB.  A level is judged against an exposure criterion: the European noise directive "
+      + "sets lower and upper exposure action values of 80 and 85 dB(A) and an exposure limit "
+      + "value of 87 dB(A) for workers, as daily noise exposure levels L_EX,8h; a weekly level "
+      + "may replace the daily one only in the specific circumstances of the directive, where "
+      + "the daily exposure varies markedly from day to day.  The measures are those of the "
+      + "sections on staging and trims (a low-noise trim divides the jet into many small ones, "
+      + "whose sound peaks at a higher frequency), a heavier pipe wall, acoustic insulation and "
+      + "a silencer downstream.",
     formula: String.raw`\Delta L = 10 \log_{10} \frac{\dot{W}_a}{\dot{W}_b}`,
     where: [
-      { sym: "\\Delta L", means: "how many decibels louder one sound power "
-        + "is than another", unit: "dB" },
+      { sym: "\\Delta L", means: "the difference in level between two sound powers", unit: "dB" },
       { sym: "\\dot{W}_a", means: "one sound power", unit: "W" },
       { sym: "\\dot{W}_b", means: "the other", unit: "W" },
     ],
-    note: "The action and limit values: Directive 2003/10/EC, Article 3.  "
-      + "They are exposures over a working day, not a property of a valve; "
-      + "a valve "
-      + "specification states its own ceiling, and this page found no open "
-      + "source that fixes a common one, so it states none.",
+    note: "The action and limit values: Directive 2003/10/EC, Article 3.  They are exposures "
+      + "over a working day, not a property of a valve; a valve specification states its own "
+      + "ceiling, and no open source fixing a common one was found, so none is stated.  Noise "
+      + "prediction and control: Control Valve Handbook, 6th ed., sections 5.15-5.17 "
+      + "(pp. 130-135).",
   },
   {
     n: 16,
-    title: "When the valve passes gas it was not sized for",
-    body: "A letdown valve on a separator's liquid is sized for liquid.  If "
-      + "the separator loses its level -- a failed level control, a valve "
-      + "stuck open -- the same valve passes gas from the high-pressure "
-      + "drum, and the gas, occupying hundreds of times the volume, "
-      + "arrives at the low-pressure drum at a rate the drum's own outlets "
-      + "may not carry away.  That is an overpressure scenario of the "
-      + "low-pressure drum, and its relief device must be sized for it.  "
-      + "The next page works the relief side of that question.",
+    title: "Gas blow-by through a liquid letdown valve",
+    body: "A letdown valve on the liquid of a separator is sized for liquid.  If the separator "
+      + "loses its level (a failed level control, a valve stuck open), the same valve passes gas "
+      + "from the high-pressure drum.  The gas occupies many times the volume of the liquid and "
+      + "arrives at the low-pressure drum at a rate its outlets may not carry away.  This is an "
+      + "overpressure scenario of the low-pressure drum, and its relief device is sized for it.",
     leadsTo: {
       tool: "overpressure",
       toolLabel: "Designing for overpressure",
       stepTitle: "Blocked outlet: the source keeps delivering",
-      body: "The relief-sizing page lists the credible causes of "
+      body: "The relief-sizing chapter lists the credible causes of "
         + "overpressure and sizes a gas relief valve on the choked-flow "
-        + "physics of Part 2 of this page.",
+        + "relations of the section on choked flow of a gas.",
     },
   },
 ];
 
 export const LETDOWN_LIMITS: readonly LessonLimit[] = [
   { id: "not-a-design",
-    title: "Nothing here is a design",
+    title: "Illustrative valve factors",
     body: "F_L, x_T, the line bore, the turbine efficiency and the stage "
-      + "split are chosen for the lesson.  A real letdown valve is sized to "
-      + "the control-valve standard with its maker's certified factors, "
-      + "and its noise is predicted by the standard's methods." },
+      + "split are illustrative values.  A letdown valve is sized to "
+      + "the control-valve standard with the certified factors of its maker, "
+      + "and its noise is predicted by the methods of the standard." },
   { id: "standards-unread",
-    title: "The standards were not read",
+    title: "Standards not read",
     body: "IEC 60534-2-1 (ANSI/ISA-75.01.01-2012), IEC 60534-8-3 and -8-4 "
-      + "and ISA-RP75.23-1995 (R2024) are copyrighted and were not "
-      + "available.  Every valve relation here came through the open fluids "
-      + "library, named at the foot of the page.  Read the standard before "
-      + "using any of it.  Its liquid relations are not meant for a mixture "
+      + "and ISA-RP75.23-1995 (R2024) are copyrighted and were not read.  "
+      + "Every valve relation here came through the open fluids "
+      + "library, named at the foot of the page; the standard governs any use of them.  "
+      + "Its liquid relations are not meant for a mixture "
       + "that vaporises, which ammonia carrying dissolved gas is." },
   { id: "no-valve-sizing",
-    title: "Choupo does not size a valve",
-    body: "The engine's valve is an isenthalpic throttle with a flash: no "
-      + "flow coefficient, no choke, no cavitation check, no noise.  Those "
+    title: "No valve sizing in the engine",
+    body: "The engine's valve is an isenthalpic throttle with a flash.  Flow "
+      + "coefficient, choke, cavitation check and noise are outside it: they "
       + "are this page's arithmetic on the engine's fluid properties." },
   { id: "density",
-    title: "The liquid density is a saturated-liquid correlation",
+    title: "Liquid density from a saturated-liquid correlation",
     body: "The engine prices liquid ammonia from the record's Vliq, its "
       + "molar volume as a saturated liquid at 25 °C, carried in "
       + "temperature by Rackett.  Checked once against an open reference "
@@ -674,113 +713,112 @@ export const LETDOWN_LIMITS: readonly LessonLimit[] = [
       + "the liquid is compressed and denser, the first throttle's inlet "
       + "density is about 1.5 % low and its inlet volumetric flow about "
       + "1.5 % high.  The dissolved hydrogen, nitrogen and argon are priced "
-      + "at the density of the ammonia.  The vapour pressure the bench uses, "
+      + "at the density of the ammonia.  The vapour pressure used for the regime, "
       + "the record's Antoine curve, is about 0.3 % above the same "
       + "reference at the second throttle's inlet." },
   { id: "homogeneous",
-    title: "The two phases move together",
+    title: "Homogeneous two-phase volume",
     body: "The outlet volume is homogeneous: no slip between the vapour and "
       + "the liquid.  Real two-phase flow slips, and its velocity, "
       + "pressure drop and erosion depend on the flow pattern." },
   { id: "dissolved-gas",
-    title: "The dissolved gas rests on extrapolated Henry constants",
+    title: "Extrapolated Henry constants for the dissolved gas",
     body: "The hydrogen-in-ammonia pair is fitted above 288 K and is used "
       + "here at 253 K; the run announces the extrapolation, and every "
       + "amount of gas released by the first throttle inherits it." },
   { id: "staging",
-    title: "Equal-ratio stages are this page's model",
+    title: "Equal-ratio staging",
     body: "A maker distributes the drop over its stages in its own way, "
-      + "with its own factor for each, and measures the result.  The bench "
+      + "with its own factor for each, and measures the result.  Example 11 "
       + "shows why staging can prevent or mitigate cavitation and cannot "
       + "remove the flashing the outlet state requires, not how many stages "
       + "a real trim needs." },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter (DEV.md 4c C158); each names the
+ *  sections it rests on by their step ids. */
 export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
   {
     id: "isenthalpic", steps: [1],
-    q: "What does a throttling letdown valve conserve?",
+    q: "Which property of the stream is conserved across a throttling letdown valve?",
     options: [
       "The entropy",
-      "The enthalpy of the stream, so the outlet state is set by the energy balance",
+      "The enthalpy; the outlet state follows from the energy balance",
       "The pressure",
       "The temperature",
     ],
     correct: 1,
-    feedback: "A letdown is a throttle, which keeps the enthalpy; how hard it "
-      + "is on the hardware depends on the state, the valve factors and the "
-      + "flow, not on the pressure ratio alone (step 1).",
+    feedback: "No shaft work and no heat: the enthalpy is unchanged, and the outlet "
+      + "temperature and vapour fraction are results.  The entropy rises; the availability "
+      + "of the pressure drop is destroyed (Isenthalpic expansion).",
   },
   {
     id: "volume", steps: [3],
-    q: "Why is the outlet of a flashing letdown the problem?",
+    q: "A liquid flashes a few per cent of its moles across a letdown valve.  What changes most between inlet and outlet?",
     options: [
-      "A few per cent of flash turns the volumetric flow into tens of times the inlet flow, so the same bore carries it tens of times faster",
-      "The outlet is always colder",
-      "The mass flow changes",
-      "The enthalpy rises",
+      "The volumetric flow, which grows by an order of magnitude or more, and with it the velocity in a line of the same bore",
+      "The mass flow",
+      "The enthalpy",
+      "The overall composition",
     ],
     correct: 0,
-    feedback: "Vapour occupies several hundred times the volume of its "
-      + "liquid; that volume explains the erosion, the noise and the "
-      + "installation advice (step 3).",
+    feedback: "The vapour density is far below the liquid density, so a small vapour "
+      + "fraction dominates the outlet volume; mass, enthalpy and overall composition "
+      + "are unchanged (Volumetric flow and line velocity at the outlet).",
   },
   {
-    id: "choked-gas", steps: [4, 6],
-    q: "Once a gas valve is choked, what does lowering the outlet pressure further buy?",
+    id: "choked-gas", steps: [4, 5],
+    q: "A gas valve is choked and the outlet pressure is lowered further at the same inlet state and opening.  What happens to the mass flow?",
     options: [
-      "More mass flow",
-      "No more mass flow: the throat is sonic and the restriction no longer knows the outlet pressure fell; the extra drop is spent in shocks and mixing",
-      "Less mass flow",
-      "A lower inlet pressure",
+      "It rises in proportion to the pressure drop",
+      "It stays constant: the narrowest section is sonic, and the additional drop is dissipated downstream in shocks and mixing",
+      "It falls",
+      "It rises as the square root of the pressure drop",
     ],
     correct: 1,
-    feedback: "At the choke what is limited is the mass flow; the rest of "
-      + "the drop destroys the availability of the pressure and a small part "
-      + "radiates as sound (steps 4 and 6).",
+    feedback: "Choking limits the mass flow.  The pressure-drop ratio the valve can use "
+      + "is capped at F_gamma x_T; the rest of the drop destroys availability and part of "
+      + "it radiates as sound (Choked flow of a gas in a nozzle; in a control valve).",
   },
   {
     id: "vena-contracta", steps: [7, 8],
-    q: "In a liquid valve, where is the pressure lowest, and what happens if it falls below the vapour pressure?",
+    q: "Where is the static pressure lowest in a liquid valve, and what follows if it is below the vapour pressure while the outlet pressure is above it?",
     options: [
-      "At the outlet, and nothing happens",
-      "At the vena contracta just past the seat; bubbles form there and, if the pressure recovers above vapour pressure downstream, collapse and damage the trim",
-      "At the inlet, and the liquid freezes",
-      "At the pipe wall only",
+      "At the outlet; nothing follows",
+      "At the vena contracta just downstream of the seat; vapour bubbles form there and collapse where the pressure recovers, damaging the trim",
+      "At the inlet; the liquid freezes",
+      "At the pipe wall; the wall erodes uniformly",
     ],
     correct: 1,
-    feedback: "The jet is fastest and its pressure lowest at the vena "
-      + "contracta; how much pressure recovers is the valve's F_L (step 7).  "
-      + "Bubbles that collapse in the recovered pressure pit the metal "
-      + "(step 8).",
+    feedback: "The jet is fastest and its pressure lowest at the vena contracta; the "
+      + "recovery to the outlet pressure is measured by F_L (Pressure recovery and the vena "
+      + "contracta).  Bubbles collapsing in the recovered pressure pit the metal (Cavitation).",
   },
   {
     id: "flashing-vs-cavitation", steps: [9],
-    q: "What distinguishes flashing from cavitation?",
+    q: "What distinguishes flashing from cavitation in a valve?",
     options: [
-      "In flashing the outlet pressure is itself below the vapour pressure, so the vapour stays and no trim can prevent it; in cavitation it collapses",
-      "Flashing happens only with gases",
-      "Cavitation is silent",
-      "They are the same",
+      "In flashing the outlet pressure is itself at or below the vapour pressure, so the vapour leaves with the liquid and no trim prevents it; in cavitation the vapour collapses on pressure recovery",
+      "Flashing occurs only with gases",
+      "Cavitation makes no noise",
+      "Nothing: they are two names for one regime",
     ],
     correct: 0,
-    feedback: "The outlet state of a flashing letdown is set by the energy "
-      + "balance, not by the valve; what flashing does is erosion by a "
-      + "two-phase mixture (step 9).",
+    feedback: "The outlet state of a flashing letdown is fixed by the enthalpy balance, "
+      + "not by the valve; its effect is erosion by a two-phase mixture (Flashing in the "
+      + "valve).",
   },
   {
     id: "staging", steps: [11],
-    q: "How does taking the drop in stages help against cavitation?",
+    q: "Why does taking a pressure drop in several stages reduce cavitation?",
     options: [
-      "Several restrictions in series each take a part of the drop, so each vena contracta dips less below the vapour pressure",
-      "It makes the liquid colder",
-      "It removes the vapour pressure",
-      "It increases F_L to above 1",
+      "Each restriction takes part of the drop, so the pressure at each vena contracta falls less far below the stage outlet pressure",
+      "It lowers the temperature of the liquid",
+      "It lowers the vapour pressure",
+      "It raises F_L above 1",
     ],
     correct: 0,
-    feedback: "The last stage, nearest the vapour pressure, decides; the large "
-      + "first stages have plenty of margin (step 11).",
+    feedback: "The last stage, nearest the vapour pressure, governs; the first stages "
+      + "keep a wide margin (Staged pressure reduction).",
   },
 ];

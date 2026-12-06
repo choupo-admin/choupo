@@ -42,11 +42,14 @@ License
     * the curved-line demonstration: the exact interface closes both films,
       the chord m'' reproduces it, the straight Henry line does not;
     * Missen's Example 9-6 table to its printed digits, and the limits of E;
-    * every exercise answer, to the digits it prints, against numbers
+    * every worked example's result, to the digits it prints, against numbers
       computed independently of the page's module;
-    * every equation parses; every engine line the lesson cites says what
-      the lesson claims; the references are listed; the page renders with the
-      solutions hidden.
+    * every equation parses; every engine FILE the chapter cites carries the
+      expression the chapter claims for it (no line number in the prose); the
+      references are listed;
+    * the handbook form (C535): the opening paragraph, the figure before its
+      own text, one section per quantity, six worked examples shown with
+      their solutions, no coaching wording, the keys of the headings.
 
   WHAT IT DOES NOT HOLD: that the books are right.  The tests hold the page
   to the numbers the books print, where they print them.
@@ -67,8 +70,9 @@ import {
 } from "../src/case/oneFluxManyUnits.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  NOTATION_ROWS, OFMU_ENGINE_SCOPE, OFMU_LIMITS, OFMU_STEPS, OFMU_TASK,
+  FLUX_HOMES, NOTATION_ROWS, OFMU_LIMITS, OFMU_OPENING, OFMU_QUIZ, OFMU_STEPS,
 } from "../src/ui/methods/oneFluxManyUnitsLesson.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { EQ_RB_STEPS } from "../src/ui/methods/equilibriumOrRateBasedLesson.js";
 import { OneFluxManyUnitsTool, THEORY_ANCHOR } from "../src/ui/methods/OneFluxManyUnitsTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -345,7 +349,7 @@ describe("one-flux-many-units: the exercises", () => {
       expect(e.source).toMatch(/Seader|Sander|Missen|Treybal/);
       expect(e.solution.length).toBeGreaterThanOrEqual(3);
       //  every illustrative datum says so
-      for (const d of e.data) if (/illustrative/.test(d)) expect(d).toMatch(/illustrative values? of this exercise/);
+      for (const d of e.data) if (/illustrative/.test(d)) expect(d).toMatch(/illustrative values? of this example/);
     }
   });
 
@@ -393,43 +397,64 @@ describe("one-flux-many-units: the lesson", () => {
     }
   });
 
-  it("cites the engine at lines that say what the lesson claims", () => {
-    const all = [OFMU_ENGINE_SCOPE, ...OFMU_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
-      ...NOTATION_ROWS.map((r) => r.choupo)].join("\n");
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
-    const FILE: Record<string, string> = {
-      "PackingRBF.cpp": "src/unitOperations/distillation/PackingRBF.cpp",
-      "RateBasedSegment.cpp": "src/unitOperations/distillation/RateBasedSegment.cpp",
-      "HenrysLaw.cpp": "src/thermo/henrysLaw/HenrysLaw.cpp",
-      "ThermoPackage.cpp": "src/thermo/ThermoPackage.cpp",
-    };
-    const CLAIMS: Record<string, string> = {
-      "PackingRBF.cpp:127": "r.kG = 0.054 * (s.DG / S)",
-      "PackingRBF.cpp:129": "r.kL = 2.0 * std::sqrt(s.DL",
-      "PackingRBF.cpp:133": "r.ae = beta * g.ap;",
-      "RateBasedSegment.cpp:517": "const scalar cG = rhoG / MV, cL = rhoL / ML;",
-      "RateBasedSegment.cpp:518": "c.betaV = cG * r.kG * r.ae * A_T * dz / Vref;",
-      "RateBasedSegment.cpp:519": "c.betaL = cL * r.kL * r.ae * A_T * dz / Vref;",
-      "RateBasedSegment.cpp:635": "R[r++] = yI[i] - K[i] * xI[i];",
-      "RateBasedSegment.cpp:653": "R[r++] = w[lk] - (c.betaV * (yI[lk] - s.ym[lk]) + 0.5 * (yI[lk] + s.ym[lk]) * wt);",
-      "RateBasedSegment.cpp:654": "R[r++] = w[lk] - (c.betaL * (s.xm[lk] - xI[lk]) + 0.5 * (xI[lk] + s.xm[lk]) * wt);",
-      "RateBasedSegment.cpp:647": "R[r++] = (i == lk) ? yI[lk] - (ys + m * (xI[lk] - s.xm[lk])) : sKx - 1.0;",
-      "RateBasedSegment.cpp:739": "const scalar rr = 1.0 / (1.0 / c0.betaV + c0.m / c0.betaL);",
-      "RateBasedSegment.cpp:521": "c.HOG = r.HG + st.lambda * r.HL;",
-      "RateBasedSegment.cpp:750": "const scalar wl = (ys - xm[lk]) / (1.0 / c0.betaV + m / c0.betaL);",
-      "RateBasedSegment.cpp:925": "const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;",
-      "RateBasedSegment.cpp:957": "profile_.columns[\"HOG\"].push_back(HOGk);",
-      "HenrysLaw.cpp:50": "H_ref_   = d->lookupScalar(\"H_ref\",   Dims::pressure);",
-      "HenrysLaw.cpp:163": "return H_ref_ * std::exp(dHdiss_ / constant::R * (1.0/T - 1.0/T_ref_));",
-      "ThermoPackage.cpp:1359": "K[i] = hl.H(T) / P;",
+  it("cites the engine by file, and each file carries the expression the lesson claims for it", () => {
+    const all = [...OFMU_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
+      ...FLUX_HOMES.map((r) => r.file), ...OFMU_LIMITS.map((l) => l.body)].join("\n");
+    //  no line number in the prose (C535): a file is named by its path
+    expect(all).not.toMatch(/\.(?:cpp|H):\d+/);
+    for (const r of NOTATION_ROWS) expect(r.choupo).not.toMatch(/\.(?:cpp|H):\d+/);
+    const cited = new Set([...all.matchAll(/src\/[A-Za-z/]+\.(?:cpp|H)/g)].map((m) => m[0]));
+    //  file -> the expressions the chapter states, each a line of that file
+    const CLAIMS: Record<string, readonly string[]> = {
+      "src/unitOperations/distillation/PackingRBF.cpp": [
+        "r.kG = 0.054 * (s.DG / S)", "r.kL = 2.0 * std::sqrt(s.DL", "r.ae = beta * g.ap;",
+      ],
+      "src/unitOperations/distillation/RateBasedSegment.cpp": [
+        "const scalar cG = rhoG / MV, cL = rhoL / ML;",
+        "c.betaV = cG * r.kG * r.ae * A_T * dz / Vref;",
+        "c.betaL = cL * r.kL * r.ae * A_T * dz / Vref;",
+        "R[r++] = yI[i] - K[i] * xI[i];",
+        "R[r++] = w[lk] - (c.betaV * (yI[lk] - s.ym[lk]) + 0.5 * (yI[lk] + s.ym[lk]) * wt);",
+        "R[r++] = w[lk] - (c.betaL * (s.xm[lk] - xI[lk]) + 0.5 * (xI[lk] + s.xm[lk]) * wt);",
+        "R[r++] = (i == lk) ? yI[lk] - (ys + m * (xI[lk] - s.xm[lk])) : sKx - 1.0;",
+        "const scalar rr = 1.0 / (1.0 / c0.betaV + c0.m / c0.betaL);",
+        "c.HOG = r.HG + st.lambda * r.HL;",
+        "const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;",
+        "profile_.columns[\"HOG\"].push_back(HOGk);",
+      ],
+      "src/thermo/henrysLaw/HenrysLaw.cpp": [
+        "H_ref_   = d->lookupScalar(\"H_ref\",   Dims::pressure);",
+        "return H_ref_ * std::exp(dHdiss_ / constant::R * (1.0/T - 1.0/T_ref_));",
+      ],
+      "src/thermo/ThermoPackage.cpp": ["K[i] = hl.H(T) / P;"],
+      "src/unitOperations/distillation/TrayEfficiency.cpp": [
+        "r.NOG = 1.0 / (1.0 / r.NG + s.lambda / r.NL);", "r.EOG = 1.0 - std::exp(-r.NOG);",
+      ],
+      "src/unitOperations/heatTransfer/CoolingTower.cpp": [
+        "constexpr int NSEG = 200;", "const scalar df = hStar(T) - (h1 + LG * cpL * (T - T_out));",
+        "return cpL * sum * dT / 3.0;", "Merkel model: Lewis = 1; L held constant", "Me = KaV/L = ",
+      ],
+      "src/unitOperations/membrane/transport/SolutionDiffusion.cpp": [
+        "const scalar F0 = Jw - A_w * (dP - dpi);", "sol.J_s[s] = B_s[s] * (sol.c_m[s] - sol.c_p[s]);",
+        "E = exp(J_w / k)", "c_p,i = (B_s,i / φ_i) · c_m,i,   φ_i = J_w + B_s,i.",
+      ],
+      "src/unitOperations/batch/FixedBedAdsorber.cpp": ["dq/dt = k*(q* - q)).  Declare `basis solidFilm;`"],
+      "src/unitOperations/batch/BedTransportCorrelations.cpp": [
+        "r.tFilm = in.K * in.Rp / (3.0 * in.kf);", "r.tMacro = in.K * in.Rp * in.Rp / (15.0 * in.epsP * in.Dp);",
+        "r.tMicro = 1.0 / (15.0 * in.DcOverRc2);", "r.k = 1.0 / sum;", "Glueckauf",
+      ],
     };
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, line] = c.split(":");
-      const src = tree(FILE[file!]!).split("\n");
-      expect(src[Number(line) - 1], c).toContain(want);
+    for (const [file, wants] of Object.entries(CLAIMS)) {
+      expect(cited.has(file), `claim on ${file} is no longer cited`).toBe(true);
+      const src = tree(file);
+      for (const want of wants) expect(src.includes(want), `${file}: ${want}`).toBe(true);
     }
+    //  the membrane's osmotic term is taken between the wall and the permeate, as the chapter says
+    expect(tree("src/unitOperations/membrane/transport/SolutionDiffusion.cpp"))
+      .toMatch(/osm\.osmoticPressure\(\{cm\[s\], nu, T_K\}\)\s*- osm\.osmoticPressure\(\{cp\[s\], nu, T_K\}\)/);
+    //  the tray's ratio is m G/L
+    expect(tree("src/unitOperations/distillation/TrayEfficiency.H")).toContain("lambda = m G / L");
   });
 
   it("lists its five sources, and the references block is the one the gate holds", () => {
@@ -450,11 +475,33 @@ describe("one-flux-many-units: the lesson", () => {
   //  No product is named on the page: that is check_doctrine's to hold, over
   //  every tracked file, and this file does not carry a second copy of its list.
   it("says what it does not carry", () => {
-    const prose = [OFMU_TASK, OFMU_ENGINE_SCOPE, ...OFMU_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
-      ...OFMU_LIMITS.map((l) => l.body)].join("\n");
-    expect(prose).toContain("computes none of the numbers on this page");
+    const prose = [...OFMU_STEPS.flatMap((s) => [s.body, s.note ?? ""]), ...OFMU_LIMITS.map((l) => l.body)].join("\n");
+    expect(prose).toContain("The engine computes none of the numbers of this chapter");
     expect(OFMU_LIMITS.map((l) => l.id)).toContain("not-engine");
-    expect(OFMU_STEPS.find((s) => s.n === 6)!.note).toContain("do not print");
+    expect(OFMU_STEPS.find((s) => s.n === 7)!.note).toContain("do not print");
+  });
+
+  it("is written as a handbook chapter: sections by quantity, no coaching, no emphasis in capitals (C535)", () => {
+    expect(OFMU_STEPS.map((s) => s.title)).toEqual([
+      "Two-film model of the interfacial flux", "Film coefficients and their driving forces",
+      "Diffusion through a stagnant component", "Henry's law constants", "Overall coefficients",
+      "Overall coefficient on a curved equilibrium line", "Reaction in the liquid film",
+      "Flux laws of the engine's unit operations",
+    ]);
+    //  the key of every heading is its whole title
+    for (const s of OFMU_STEPS) expect(chapterSlug(s.title).length).toBeLessThan(80);
+    const prose = [OFMU_OPENING, ...OFMU_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
+      ...OFMU_LIMITS.flatMap((l) => [l.title, l.body]), ...OFMU_QUIZ.flatMap((q) => [q.q, q.feedback ?? ""]),
+      ...exercises().flatMap((e) => [e.title, e.statement, ...e.data])].join("\n");
+    expect(prose).not.toMatch(/\byou(r)?\b/i);
+    expect(prose).not.toMatch(/\b(predict|misconception|in ten minutes|by the end of)\b/i);
+    expect(prose).not.toMatch(/\(steps? \d/);
+    //  a word in capitals is an acronym or a symbol, never emphasis
+    const caps = [...prose.matchAll(/\b[A-Z]{4,}\b/g)].map((m) => m[0]).filter((w) => !["README", "IAPWS"].includes(w));
+    expect(caps).toEqual([]);
+    for (const l of OFMU_LIMITS) expect(l.title).not.toMatch(/\.$/);
+    //  every problem points back to sections the chapter has
+    for (const q of OFMU_QUIZ) for (const n of q.steps ?? []) expect(OFMU_STEPS.some((s) => s.n === n)).toBe(true);
   });
 });
 
@@ -462,8 +509,8 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   const body = (n: number): string => OFMU_STEPS.find((s) => s.n === n)!.body + " " + (OFMU_STEPS.find((s) => s.n === n)!.note ?? "");
 
   it("step 5: Seader's two slope choices land within a percent; the straight line is off by more than 80 %", () => {
-    expect(body(5)).toContain("within a percent of the exact flux");
-    expect(body(5)).toContain("wrong by more than 80 %");
+    expect(body(6)).toContain("within a percent of the exact flux");
+    expect(body(6)).toContain("wrong by more than 80 %");
     const d = curvedDemo(1);
     expect(Math.abs(d.NAverage / d.N - 1)).toBeLessThan(0.01);
     expect(Math.abs(d.NAtXstar / d.N - 1)).toBeLessThan(0.01);
@@ -471,7 +518,7 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("step 5's note: the bulk-flow correction moves K_x from 9.69 to 9.71 (Seader 3.18 (b) and (c))", () => {
-    expect(body(5)).toContain("from 9.69 to 9.71");
+    expect(body(6)).toContain("from 9.69 to 9.71");
     printed(1 / (1 / 9.9 + 1 / (56.3 * 8.1)), 9.69, 3);                       // (b)
     //  (c), with the corrected coefficients as the book prints them: k'_x = 9.9/0.9986 = 9.9 and
     //  k'_y = 8.1/0.915 = 8.85
@@ -481,7 +528,7 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("step 2: the stagnant-film factor at 8.5 % SO2 is 1/0.915 = 1.09", () => {
-    expect(body(2)).toContain("1/0.915 = 1.09");
+    expect(body(3)).toContain("1/0.915 = 1.09");
     printed(1 / 0.915, 1.09, 3);
     printed(1 / driftLogMean(0.085, 0.085), 1.09, 3);
   });
@@ -489,8 +536,8 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   it("C449: film control puts the interface near x*, not near the bulk liquid", () => {
     const d = curvedDemo();
     expect((d.xi - 0.001) / (d.xStar - 0.001)).toBeGreaterThan(0.95);
-    expect(body(5)).not.toContain("interface sits close to the bulk liquid");
-    expect(body(5)).toContain("close to equilibrium with the bulk GAS");
+    expect(body(6)).not.toContain("close to the bulk liquid");
+    expect(body(6)).toContain("close to equilibrium with the bulk gas");
   });
 
   it("C449: the panel's flux is K_x (x* - x_b), the same number as exercise 3", () => {
@@ -506,8 +553,8 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("C449: step 4 does not claim the first guess is the only place the sum appears", () => {
-    expect(body(4)).not.toContain("The one place the sum appears");
-    expect(body(4)).toContain("RateBasedSegment.cpp:925");
+    expect(body(5)).not.toContain("The one place the sum appears");
+    expect(body(5)).toContain("published as the profile column HOG");
   });
 
   it("C449: water's vapour pressure is the Wagner/IAPWS form, never called Antoine", () => {
@@ -517,7 +564,7 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("step 3: oxygen's slope at 1 atm is about 4x10^4; the guide's 4.7 orders of magnitude to ammonia", () => {
-    expect(body(3)).toContain("about 4×10⁴");
+    expect(body(4)).toContain("about 4×10⁴");
     const mO2 = henrySlope(fromHcp(SANDER_EXAMPLES[0].Hcp, T_STD).KHpx, ATM);
     const mNH3 = henrySlope(fromHcp(SANDER_EXAMPLES[1].Hcp, T_STD).KHpx, ATM);
     expect(Number(mO2.toPrecision(1))).toBe(4e4);
@@ -529,9 +576,9 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
   });
 
   it("the engine's beta is k a times the segment's volume over V_ref, and the limit mode is linearised (MT-04)", () => {
-    expect(OFMU_ENGINE_SCOPE).toContain("made dimensionless by V_ref");
-    expect(body(4)).toContain("linearised about the bulk liquid");
-    expect(body(7)).toContain("RateBasedSegment.cpp:647");
+    expect(body(8)).toContain("made dimensionless by V_ref");
+    expect(body(5)).toContain("linearised about the bulk liquid");
+    expect(body(8)).toContain("only its limit mode linearises the interface about the bulk liquid");
     const src = tree("src/unitOperations/distillation/RateBasedSegment.cpp").split("\n");
     //  line 632 sits inside the `if (!limitMode)` branch; 644 is the other branch
     expect(src.slice(630, 634).join("\n")).toContain("if (!limitMode)");
@@ -554,15 +601,47 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
 });
 
 describe("one-flux-many-units: the page", () => {
-  it("renders every step, the converters and the exercises, with the solutions hidden", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OneFluxManyUnitsTool)));
-    expect(html).toContain("One flux, many units");
-    for (const s of OFMU_STEPS) expect(html).toContain(s.title.slice(0, 20).replace(/'/g, "&#x27;"));
-    for (const t of ["convert a film coefficient", "who calls what", "convert a Henry", "the overall coefficient",
-      "a curved equilibrium line", "the Hatta number", "exercises"]) expect(html.toLowerCase()).toContain(t.toLowerCase());
-    expect(html).toContain("Show the solution");
-    expect(html).not.toContain("Answer:");
-    expect((html.match(/data-exercise=/g) ?? []).length).toBe(6);
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OneFluxManyUnitsTool)));
+
+  it("is a handbook chapter: the opening paragraph, then the figure, then one section per quantity", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("Interfacial mass transfer");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+    const sections = [...html.matchAll(/data-handbook-section="([^"]+)"/g)].map((m) => m[1]);
+    expect(sections).toEqual(["two-film", "film-coefficients", "stagnant-component", "henry", "overall", "curved-line",
+      "film-reaction", "engine-units"]);
+    for (const s of OFMU_STEPS) expect(html).toContain(s.title.replace(/'/g, "&#x27;"));
+    //  the figure stands before its own text, right after the opening paragraph
+    const fig = html.indexOf("the two films on the x-y diagram");
+    expect(fig).toBeGreaterThan(html.indexOf("data-handbook-opening"));
+    expect(fig).toBeLessThan(html.indexOf("places the whole resistance"));
+    expect(html.indexOf("<svg")).toBeLessThan(html.indexOf("places the whole resistance"));
+    expect(html).toContain("Problems");
     expect(html).toContain("data-lesson-references");
+  });
+
+  it("draws the converters, the tables and six worked examples with their solutions, nothing hidden", () => {
+    for (const t of ["convert a film coefficient", "notation by source", "convert a Henry", "the overall coefficient",
+      "overall coefficients on a curved equilibrium line", "the Hatta number", "flux laws of the engine"])
+      expect(html.toLowerCase()).toContain(t.toLowerCase());
+    expect(html).not.toContain("Show the solution");
+    expect((html.match(/data-example=/g) ?? []).length).toBe(6);
+    exercises().forEach((e, k) => {
+      expect(html).toContain(`Example ${k + 1}. `);
+      expect(html).toContain(`data-exercise="${e.id}"`);
+    });
+    expect((html.match(/Result: /g) ?? []).length).toBe(6);
+    for (const r of FLUX_HOMES) expect(html).toContain(r.unit);
+  });
+
+  it("the keys of its headings, for the aliases of the old page", () => {
+    expect(OFMU_STEPS.map((s) => chapterSlug(s.title))).toEqual([
+      "two-film-model-of-the-interfacial-flux", "film-coefficients-and-their-driving-forces",
+      "diffusion-through-a-stagnant-component", "henry-s-law-constants", "overall-coefficients",
+      "overall-coefficient-on-a-curved-equilibrium-line", "reaction-in-the-liquid-film",
+      "flux-laws-of-the-engine-s-unit-operations",
+    ]);
   });
 });

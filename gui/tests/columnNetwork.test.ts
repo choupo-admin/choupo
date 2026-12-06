@@ -22,6 +22,12 @@
         D = 50 (0.99 - 0.75)/(0.75 - 0.40) = 50 x 0.24/0.35 = 34.2857143
     percent change 200 -> 150 kW: (150 - 200)/200 x 100 = -25
     total reboiler 1000 + 500 kW = 1500 kW
+    sequences: S_2 = S_1 S_1 = 1;  S_3 = S_1 S_2 + S_2 S_1 = 2;
+        S_4 = S_1 S_3 + S_2 S_2 + S_3 S_1 = 2 + 1 + 2 = 5;
+        S_5 = S_1 S_4 + S_2 S_3 + S_3 S_2 + S_4 S_1 = 5 + 2 + 2 + 5 = 14;
+        closed form at N = 4: 6!/(4! 3!) = 720/144 = 5
+    top vapour, R = 1.5, D = 84.5 kmol/h: (1.5 + 1) x 84.5 = 211.25 kmol/h
+    duty per vapour, 1000 kW on 100 kmol/h: 1000 x 3600/(100 x 1000) = 36 kJ/mol
 \*---------------------------------------------------------------------------*/
 
 import { existsSync, readFileSync } from "node:fs";
@@ -42,6 +48,7 @@ import {
   leverOfRow, leverRecycle, percentChange, pressurePair, pressurePairs, pressures,
   recoveryRows, refluxRows, seedGap, shippedRecovery, shippedRefluxOverRmin,
   shortcutRows, solventRows, solventStageRows, tearFlowConstant, totalReboiler24,
+  dutyPerVapour, sequenceCount, sequenceCountClosed, sequenceName, sequencesOf, topVapour,
   type C24Row,
 } from "../src/case/columnNetwork.js";
 import {
@@ -130,6 +137,34 @@ describe("the page's own arithmetic, against hand calculations", () => {
   it("the lever rule at the shipped run's printed x2 returns the declared recycle", () => {
     const row = pressurePair(10.1325).shipped!;
     near(leverOfRow(row), row.D2_kmolh, 2e-3, "lever against the declared D2");
+  });
+});
+
+describe("sequences of simple columns and the two measures, against hand calculations", () => {
+  it("S_2..S_5 = 1, 2, 5, 14, and the closed form equals the recursion up to eight products", () => {
+    expect([2, 3, 4, 5].map(sequenceCount)).toEqual([1, 2, 5, 14]);
+    expect(sequenceCountClosed(4)).toBe(5);
+    for (let n = 1; n <= 8; ++n) expect(sequenceCountClosed(n), `N = ${n}`).toBe(sequenceCount(n));
+    expect(Number.isNaN(sequenceCount(0))).toBe(true);
+  });
+  it("the generated sequences are as many as the count, each of N - 1 columns, one direct and one indirect", () => {
+    for (const p of [["A", "B", "C"], ["A", "B", "C", "D"], ["A", "B", "C", "D", "E"]]) {
+      const all = sequencesOf(p);
+      expect(all.length).toBe(sequenceCount(p.length));
+      for (const q of all) expect(q.length).toBe(p.length - 1);
+      expect(new Set(all.map((q) => q.join())).size).toBe(all.length);
+      expect(all.filter((q) => sequenceName(q) === "direct").length).toBe(1);
+      expect(all.filter((q) => sequenceName(q) === "indirect").length).toBe(1);
+    }
+    expect(sequencesOf(["A", "B", "C"])).toEqual([["A/BC", "B/C"], ["AB/C", "A/B"]]);
+  });
+  it("top vapour (1.5 + 1) x 84.5 = 211.25 kmol/h; 1000 kW on 100 kmol/h = 36 kJ/mol", () => {
+    near(topVapour(1.5, 84.5), 211.25, 1e-12);
+    near(dutyPerVapour(1000, 100), 36, 1e-12);
+  });
+  it("the record's own envelope differs from the first-law duty (the constant-molar-overflow record)", () => {
+    const b = RECORD.column23.base;
+    expect(Math.abs(b.Qreb_extractive_envelope_kW! - b.Qreb_extractive_kW!)).toBeGreaterThan(0.1 * b.Qreb_extractive_kW!);
   });
 });
 
@@ -240,15 +275,15 @@ describe("column24: the pressure acts on the network", () => {
 });
 
 describe("the lesson", () => {
-  it("has eight steps, eight limits and a quiz that names its steps", () => {
-    expect(COLUMN_NETWORK_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(COLUMN_NETWORK_LIMITS.length).toBe(8);
-    expect(COLUMN_NETWORK_QUIZ.length).toBe(6);
+  it("has eleven sections, nine limits and problems that name their sections", () => {
+    expect(COLUMN_NETWORK_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(COLUMN_NETWORK_LIMITS.length).toBe(9);
+    expect(COLUMN_NETWORK_QUIZ.length).toBe(7);
     for (const q of COLUMN_NETWORK_QUIZ) for (const n of q.steps)
       expect(COLUMN_NETWORK_STEPS.some((s) => s.n === n)).toBe(true);
   });
   it("the quiz's right answers do not sit in one position", () => {
-    expect(new Set(COLUMN_NETWORK_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(1);
+    expect(new Set(COLUMN_NETWORK_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
   });
   it("quotes no number of the recorded run in its prose", () => {
     const prose = [...COLUMN_NETWORK_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
@@ -268,6 +303,34 @@ describe("the lesson", () => {
     expect(rc).toContain(to("residue-curves").stepTitle);
     expect(fug).toContain(to("fug").stepTitle);
     expect(to("feed-stage").stepTitle.length).toBeGreaterThan(10);
+  });
+  it("writes in the handbook's voice: no second person, no prediction, limits titled by a noun phrase", () => {
+    const prose = [...COLUMN_NETWORK_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...COLUMN_NETWORK_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...COLUMN_NETWORK_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your|predict|misconception)\b/i);
+    for (const l of COLUMN_NETWORK_LIMITS) expect(l.title, l.id).not.toMatch(/\b(is|are|did|does)\b/);
+    for (const s of COLUMN_NETWORK_STEPS) expect(s.title.length, s.title).toBeLessThanOrEqual(80);
+  });
+  it("holds the shortcut's and the duty's relations to the engine source that evaluates them", () => {
+    const sc = read("src/unitOperations/distillation/ShortcutColumn.cpp");
+    expect(sc).toContain("alpha[i] = K[i] / Khk");
+    expect(sc).toContain("Rmin += alpha[i] * xD[i] / (alpha[i] - theta)");
+    expect(sc).toContain("if (Rmin < 0.0) Rmin = 0.0;");
+    expect(sc).toContain("(1.0 + 54.4 * X) / (11.0 + 117.2 * X)");
+    expect(sc).toContain("const scalar N = (Y + Nmin) / (1.0 - Y);");
+    expect(sc).toMatch(/std::pow\(std::max\(inside, 1\.0e-12\), 0\.206\)/);
+    expect(sc).toContain("const scalar q = 1.0 - vf;");
+    const dc = read("src/unitOperations/distillation/DistillationColumn.cpp");
+    expect(dc).toContain("top.Vtop  = fullMesh ? V[0] : (R + 1.0) * D;");
+    expect(dc).toContain('kpis_["Q_reboiler_ownEnvelope_kW"]');
+    const formula = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shortcut sizing")!.formula!;
+    for (const lit of ["54.4", "117.2", "0.206"]) expect(formula).toContain(lit);
+  });
+  it("the shipped extractive case runs the full MESH today; its record was made on constant molar overflow", () => {
+    const fsd = read("tutorials/steady/distillation/column23_extractive_ethanol_water_glycol/system/flowsheetDict");
+    expect(fsd).toMatch(/model\s+fullMESH;/);
+    expect(COLUMN_NETWORK_LIMITS.find((l) => l.id === "cmo-duty")!.body).toContain("since been moved to the full MESH");
   });
   it("holds the lesson's two engine claims to the tree", () => {
     for (const c of ["column23_extractive_ethanol_water_glycol", "column24_pressure_swing_acetone_methanol"]) {
@@ -317,9 +380,45 @@ describe("the lesson", () => {
 
 describe("the page prints the record's numbers", () => {
   const out = html();
-  it("draws the eight cards and the quiz", () => {
-    for (let n = 1; n <= 8; ++n) expect(out, `card ${n}`).toContain(`data-column-network-card="${n}"`);
+  it("draws the figure, the eleven examples, the heuristics table and the problems", () => {
+    for (let n = 1; n <= 11; ++n) {
+      expect(out, `example ${n}`).toContain(`data-column-network-card="${n}"`);
+      expect(out, `example ${n}`).toContain(`Example ${n}. `);
+    }
+    expect(out).toContain("data-column-network-figure");
+    expect(out).toContain("data-column-network-heuristics");
     expect(out).toContain("data-lesson-quiz");
+  });
+  it("is a handbook chapter: the opening paragraph, the figure before the first section, no lead, no anchor tag, no gate", () => {
+    expect(out).toContain("data-handbook-opening");
+    expect(out).toContain("data-column-network-opening");
+    expect(out).not.toContain("data-lesson-lead");
+    expect(out).not.toContain("data-lesson-anchor-tag");
+    expect(out).not.toContain("data-waits-for-prediction");
+    expect(out).not.toContain("Try it");
+    expect(out).toContain(">Problems<");
+    const at = (s: string): number => out.indexOf(s);
+    expect(at("data-column-network-figure")).toBeGreaterThan(at("data-handbook-opening"));
+    expect(at("data-column-network-figure")).toBeLessThan(at(`data-handbook-section="count"`));
+    const order = ["figure", "count", "heuristics", "vapour", "balance", "boundaries", "shortcut",
+      "feed-stage", "solvent", "pressure", "recycle", "shipped"].map((id) => at(`data-handbook-section="${id}"`));
+    for (let i = 0; i < order.length; ++i) expect(order[i], `section ${i}`).toBeGreaterThan(i === 0 ? -1 : order[i - 1]!);
+  });
+  it("names the bundled case and the engine commit of each recorded plant", () => {
+    expect(out).toContain("steady/distillation/column23_extractive_ethanol_water_glycol");
+    expect(out).toContain("steady/distillation/column24_pressure_swing_acetone_methanol");
+    expect(out).toContain(`engine commit ${RECORD.column23.base.commit}`);
+    expect(out).not.toContain("tutorials/steady");
+  });
+  it("prints the count of sequences and both measures of the extractive plant", () => {
+    const b = RECORD.column23.base, s = b.streams, rec = shippedRecovery();
+    expect(out).toContain("A/BCD, then B/CD, then C/D");
+    expect(out).toContain("AB/C, then A/B");
+    const vE = topVapour(b.R1, s.ethanolProduct!.F_kmolh), vR = topVapour(rec.R2!, s.waterProduct!.F_kmolh);
+    expect(out).toContain(vE.toFixed(2));
+    expect(out).toContain(vR.toFixed(2));
+    expect(out).toContain(b.Qreb_extractive_envelope_kW!.toFixed(1));
+    expect(out).toContain(dutyPerVapour(b.Qreb_extractive_kW!, vE).toFixed(1));
   });
   it("prints the base runs' reboiler duty, the shipped recovery duty and the lever rule's value", () => {
     const b23 = RECORD.column23.base;

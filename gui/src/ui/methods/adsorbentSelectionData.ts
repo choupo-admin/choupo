@@ -638,6 +638,12 @@ export interface PairIdentity {
   dHads: number | null;
   qMax: number | null;
   quality: string;
+  /** Langmuir affinity at tRef, per unit of the declared pressure basis. */
+  b298: number | null;
+  /** The van't Hoff anchor of the record, K. */
+  tRef: number | null;
+  /** `partialPressureBar` or the engine's other basis (Pa). */
+  pressureBasis: string;
 }
 
 /** Parse one `recordType adsorptionIsotherm` pair record. */
@@ -651,10 +657,90 @@ export function parsePairRecord(raw: string): PairIdentity | null {
     return m ? Number(m[1]) : null;
   };
   const q = /^\s*quality\s+([^;\s]+)\s*;/m.exec(raw);
+  const basis = /^\s*pressureBasis\s+([^;\s]+)\s*;/m.exec(raw);
   return {
     adsorbate: ads[1]!, model: model[1]!, dHads: num("dH_ads"), qMax: num("q_max"),
     quality: q ? q[1]! : "unstated",
+    b298: num("b_298"), tRef: num("tRef"), pressureBasis: basis ? basis[1]! : "unstated",
   };
+}
+
+// ---- 5. The Langmuir relations, as the engine evaluates them ----------------
+//
+//  The page's arithmetic on the parameters of a pair record.  The relations are
+//  those of src/thermo/adsorbent/IsothermModel.cpp (LangmuirIsotherm::affinity
+//  and ::q) and of Adsorbent::loading in src/thermo/adsorbent/Adsorbent.cpp (the
+//  shared denominator of the mixture); gui/tests/adsorbentSelection.test.ts
+//  holds `affinity` to the b(T) rows of the golden of
+//  props/adsorption/isotherm01_eval_13x_co2 and both source files to the words
+//  of the relations.
+
+/** The gas constant of src/core/Constants.H, J/(mol K). */
+export const R_GAS = 8.314462618;
+export const PA_PER_BAR = 1.0e5;
+
+/** A pair record whose model is `langmuir` and whose parameters are all read. */
+export interface LangmuirPair {
+  adsorbate: string;
+  /** Saturation loading, mol/kg. */
+  qMax: number;
+  /** Affinity at tRef, per bar or per Pa as `perBar` says. */
+  b298: number;
+  /** Heat of adsorption of the record, J/mol, negative. */
+  dHads: number;
+  tRef: number;
+  perBar: boolean;
+}
+
+export function langmuirOf(p: PairIdentity): LangmuirPair | null {
+  if (p.model !== "langmuir") return null;
+  if (p.qMax === null || p.b298 === null || p.dHads === null || p.tRef === null) return null;
+  return {
+    adsorbate: p.adsorbate, qMax: p.qMax, b298: p.b298, dHads: p.dHads, tRef: p.tRef,
+    perBar: p.pressureBasis === "partialPressureBar",
+  };
+}
+
+/** b(T) = b_298 exp(-dH_ads/R (1/T - 1/tRef)), per unit of the declared basis. */
+export function affinity(l: LangmuirPair, T: number): number {
+  return l.b298 * Math.exp((-l.dHads / R_GAS) * (1 / T - 1 / l.tRef));
+}
+
+/** A partial pressure in Pa, in the record's declared basis. */
+export function pInBasis(l: LangmuirPair, pPa: number): number {
+  return l.perBar ? pPa / PA_PER_BAR : pPa;
+}
+
+/** Pure-gas loading q = q_max b p / (1 + b p), mol/kg. */
+export function loading(l: LangmuirPair, T: number, pPa: number): number {
+  const bp = affinity(l, T) * pInBasis(l, pPa);
+  return (l.qMax * bp) / (1 + bp);
+}
+
+/** Loading of `adsorbate` from a mixture: its own q_max b p over the shared
+ *  denominator 1 + sum_j b_j p_j of the species that have a pair record.  A
+ *  species without a pair record on the adsorbent is given zero loading. */
+export function competitiveLoading(
+  all: readonly LangmuirPair[], adsorbate: string, T: number,
+  partialPa: Readonly<Record<string, number>>,
+): number {
+  const me = all.find((l) => l.adsorbate === adsorbate);
+  if (!me) return 0;
+  let denom = 1;
+  for (const l of all) denom += affinity(l, T) * pInBasis(l, partialPa[l.adsorbate] ?? 0);
+  return (me.qMax * affinity(me, T) * pInBasis(me, partialPa[adsorbate] ?? 0)) / denom;
+}
+
+/** Slope of the isotherm at zero pressure, q_max b(T), in mol/(kg bar). */
+export function henrySlopePerBar(l: LangmuirPair, T: number): number {
+  return l.qMax * affinity(l, T) * (l.perBar ? 1 : PA_PER_BAR);
+}
+
+/** Equilibrium selectivity of i over j, (q_i/p_i)/(q_j/p_j).  In the mixture
+ *  form above the denominator cancels, so it is q_max,i b_i / (q_max,j b_j) at
+ *  every pressure and composition. */
+export function equilibriumSelectivity(i: LangmuirPair, j: LangmuirPair, T: number): number {
+  return henrySlopePerBar(i, T) / henrySlopePerBar(j, T);
 }
 
 /** The cases that use a catalogue adsorbent, each opened by its tutorial id.

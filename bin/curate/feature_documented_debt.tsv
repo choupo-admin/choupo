@@ -3,7 +3,6 @@ ActivityModel	cosmoSAC	guide
 AqueousVolumetric	diluteVolume	guide
 AqueousVolumetric	standardStateVolumes	guide
 Atomizer	pressureNozzle	catalogue
-BatchUnitOperation	fixedBedAdsorber	guide
 BedWallHeatTransfer	LiFinlayson	guide
 ConstantEstimator	RiaziDaubert	guide
 ConstantEstimator	VanKrevelen	guide+catalogue

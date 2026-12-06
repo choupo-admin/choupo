@@ -368,11 +368,17 @@ card = lambda t: ('<a class="edutool" href="%s" data-q="%s" data-level="%s" targ
 discs = doc.get("disciplines") or []
 shelved = [(d, by_level([t for t in tools if t.get("discipline") == d])) for d in discs]
 shelved = [(d, items) for d, items in shelved if items]
+#  The shelf's discipline colour pair, from the artefact's `sections` (the
+#  same field the page script reads; their one home is sectionAccents.ts).
+accents = {a.get("name"): a for a in (doc.get("sections") or [])}
+def shelf_style(d):
+    a = accents.get(d)
+    return (' style="--sec-light:%s;--sec-dark:%s"' % (e(a.get("light")), e(a.get("dark")))) if a else ""
 off = [t for t in tools if t.get("discipline") not in discs]
 if shelved and not off:
-    body = "".join('<details class="edutool-box" open><summary class="edutool-shelf">%s'
+    body = "".join('<details class="edutool-box"%s open><summary class="edutool-shelf">%s'
                    '<span class="edutool-n">%d</span></summary><div class="edutool-cards">%s</div></details>'
-                   % (e(d), len(items), "".join(map(card, items)))
+                   % (shelf_style(d), e(d), len(items), "".join(map(card, items)))
                    for d, items in shelved)
 else:
     body = '<div class="edutool-cards">%s</div>' % "".join(map(card, by_level(tools)))

@@ -30,7 +30,8 @@ import {
 } from "../src/ui/methods/lessonDocument.js";
 import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
 import { OriginMark } from "../src/ui/methods/origin.js";
-import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
+//  A frozen copy: the recorded baseline of (d) was drawn from this text, so it stays with the test.
+import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "./fixtures/lessonSkeletonWhy.js";
 
 const wrap = (n: ReactNode): string =>
   renderToStaticMarkup(createElement(MantineProvider, null, n));
