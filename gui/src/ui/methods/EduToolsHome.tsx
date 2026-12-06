@@ -37,9 +37,13 @@ License
   section (METHOD_DISCIPLINES order).  Typing filters the page live with the
   SAME index and matcher as the Find dialog (eduToolsIndex.ts); a tool matched
   only inside a lesson shows that chapter as its reason.  No sequence is
-  offered here (the registry keeps its path data for `&path=` links), except ONE door,
-  HOME_START (C535 S5): a single chapter, "Start from the beginning", null for none.  It reads the
-  registry only and is not a panel or a menu.
+  offered here (the registry keeps its path data for `&path=` links).  HOME_START
+  is null (C535 D1 slice A): no door, no "Start from the beginning".
+
+  Every live page is ONE card, in its own discipline's section; a page that
+  belongs to a family carries the line "Part of <family>" that opens the
+  family's first chapter.  Every count (tiles, headings, the N tools line)
+  counts pages.
 \*---------------------------------------------------------------------------*/
 
 import { Box, SimpleGrid, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
@@ -50,18 +54,8 @@ import { accentCss } from "./sectionAccents.js";
 import { groupHits, type HomeMatch } from "./homeFilter.js";
 import {
   METHOD_DISCIPLINES, METHOD_LEVEL_LABEL, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
-  HOME_START, familyOf, openMethodToolAt, openToolFromHome,
+  familyOf, openMethodToolAt, openToolFromHome,
 } from "./registry.js";
-
-/** A family's members appear ONCE in every list a student browses (C535 S6):
- *  the member that opens the family (its first step) stands for it, the others
- *  drop.  The family is read from the registry, never typed here. */
-export function collapseFamilies<T extends { id: string }>(tools: readonly T[]): T[] {
-  return tools.filter((m) => {
-    const f = familyOf(m.id as MethodToolId);
-    return !f || f.steps[0]!.tool === m.id;
-  });
-}
 
 type IndexModule = typeof import("./eduToolsIndex.js");
 
@@ -105,19 +99,13 @@ export function EduToolsHome(): JSX.Element {
   const filtering = searching && mod !== null;
   const keptTool = (id: string) =>
     !filtering || (match.tools !== null && match.tools.has(id as never));
-  // A family is kept when any of its chapters is.
-  const kept = (id: string) => {
-    const f = familyOf(id as MethodToolId);
-    return f ? f.steps.some((st) => keptTool(st.tool)) : keptTool(id);
-  };
   const nKept = live.filter((m) => keptTool(m.id)).length;
-  const shelf = collapseFamilies(live);
   const sections = METHOD_DISCIPLINES.map((d) => ({
-    d, tools: shelf.filter((m) => m.discipline === d && kept(m.id)),
+    d, tools: live.filter((m) => m.discipline === d && keptTool(m.id)),
   })).filter((s) => s.tools.length > 0);
   // One tile per section that has live tools; under a query its count is the
   // number of MATCHES and a section with none is dimmed (its shelf is hidden).
-  const tiles = homeTiles(shelf, kept);
+  const tiles = homeTiles(live, keptTool);
 
   return (
     <Box data-method-home="" style={{ flex: 1, minHeight: 0, minWidth: 0,
@@ -129,12 +117,6 @@ export function EduToolsHome(): JSX.Element {
             An EduTool is a method built in front of the student, step by
             step, and run on the same engine as the cases.
           </Text>
-          {HOME_START !== null && (
-            <UnstyledButton data-method-home-start={HOME_START} mt={6}
-              onClick={() => { if (HOME_START !== null) openToolFromHome(HOME_START); }}>
-              <Text size="sm" td="underline" fw={600}>Start from the beginning</Text>
-            </UnstyledButton>
-          )}
         </Box>
 
         <TextInput ref={field} data-method-home-search="" size={coarse ? "lg" : "xl"}
@@ -187,28 +169,6 @@ export function EduToolsHome(): JSX.Element {
                 {s.tools.map((m) => {
                   const ch = match.chapter.get(m.id);
                   const fam = familyOf(m.id as MethodToolId);
-                  if (fam) {
-                    return (
-                      <Box key={fam.id} data-method-home-family={fam.id} className="choupo-edu-card"
-                        style={{ borderRadius: 4, minWidth: 0 }}>
-                        <UnstyledButton onClick={() => openToolFromHome(fam.steps[0]!.tool)}
-                          style={{ display: "block", width: "100%", textAlign: "left",
-                            padding: coarse ? "10px 12px" : "6px 10px" }}>
-                          <Text size="sm" fw={600}>{fam.title}</Text>
-                          <Text size="xs" c="dimmed">{fam.intro}</Text>
-                        </UnstyledButton>
-                        <Box style={{ display: "flex", flexWrap: "wrap", gap: 10,
-                          padding: coarse ? "4px 12px 10px" : "0 10px 6px" }}>
-                          {fam.steps.map((st) => (
-                            <UnstyledButton key={st.tool} data-method-home-family-chapter={st.tool}
-                              onClick={() => openToolFromHome(st.tool)}>
-                              <Text size="xs" c="dimmed" td="underline">{st.label ?? st.tool}</Text>
-                            </UnstyledButton>
-                          ))}
-                        </Box>
-                      </Box>
-                    );
-                  }
                   return (
                     <Box key={m.id} data-method-home-tool={m.id} className="choupo-edu-card"
                       style={{ borderRadius: 4, minWidth: 0 }}>
@@ -226,6 +186,14 @@ export function EduToolsHome(): JSX.Element {
                         </Box>
                         <Text size="xs" c="dimmed">{m.blurb}</Text>
                       </UnstyledButton>
+                      {fam && (
+                        <UnstyledButton data-method-home-family-of={fam.id}
+                          onClick={() => openToolFromHome(fam.steps[0]!.tool)}
+                          style={{ display: "block", width: "100%", textAlign: "left",
+                            padding: coarse ? "4px 12px 6px" : "0 10px 4px" }}>
+                          <Text size="xs" c="dimmed">Part of <Text span td="underline">{fam.title}</Text></Text>
+                        </UnstyledButton>
+                      )}
                       {ch && (
                         <UnstyledButton data-method-home-chapter={m.id}
                           onClick={() => openMethodToolAt(m.id, ch.key)}

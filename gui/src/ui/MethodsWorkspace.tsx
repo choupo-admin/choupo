@@ -131,7 +131,7 @@ import { originWordsMode } from "./methods/originKinds.js";
 import { EngineCaveats } from "./methods/EngineCaveats.js";
 import { EduToolsFind, openEduToolsFind } from "./methods/EduToolsFind.js";
 import { PathBar } from "./methods/PathBar.js";
-import { EduToolsHome, collapseFamilies } from "./methods/EduToolsHome.js";
+import { EduToolsHome } from "./methods/EduToolsHome.js";
 
 import {
   caseComponentFiles, mergeCatalogue,
@@ -793,10 +793,9 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
   const data = useMemo(
     () => METHOD_DISCIPLINES.map((d) => ({
       group: d,
-      items: collapseFamilies(METHOD_TOOLS.filter((m) => m.discipline === d)).map((m) => ({
+      items: METHOD_TOOLS.filter((m) => m.discipline === d).map((m) => ({
         value: m.id,
-        label: familyOf(m.id)?.title
-          ?? (m.status === "live" ? m.label : `${m.label} (planned)`),
+        label: m.status === "live" ? m.label : `${m.label} (planned)`,
         disabled: m.status !== "live",
       })),
     })).filter((g) => g.items.length > 0),
@@ -815,7 +814,7 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
         aria-label="choose an EduTools construction"
         data={data}
         placeholder="Pick a tool, or start from the home"
-        value={tool ? (familyOf(tool)?.steps[0]!.tool ?? tool) : tool}
+        value={tool}
         onChange={(v) => { if (v) setActiveMethodTool(v as MethodToolId); }}
         allowDeselect={false}
         searchable

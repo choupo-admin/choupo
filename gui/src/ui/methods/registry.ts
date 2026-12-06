@@ -434,11 +434,10 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   },
 ];
 
-/** THE HOME'S ONE DOOR (C535 S5; docs/design/c535-drying-pilot.md 2.4): a
- *  single chapter the EduTools home offers under its sentence as "Start from
- *  the beginning", or null for no door.  It is one chapter, not a sequence:
- *  the family bar does the rest (credo, the 2026-11-09 no-sequence ruling). */
-export const HOME_START: MethodToolId | null = "which-towel-dries-first";
+/** THE HOME'S ONE DOOR (C535 S5): null since C535 D1 (docs/design/c535-the-door.md
+ *  section 9): the home offers no "Start from the beginning"; every page is its
+ *  own card and a family member says "Part of <family>". */
+export const HOME_START: MethodToolId | null = null;
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>
   METHOD_FAMILIES.find((f) => f.id === id) ?? null;
