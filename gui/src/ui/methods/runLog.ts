@@ -86,7 +86,7 @@ export const CITES = {
   resultJson: { file: MAIN, symbol: "main",
     contains: "emitResultJson(std::cout, result);" },
   displayLogCut: { file: ADAPTER,
-    contains: "const displayLog = log.slice(0, cutStart) + log.slice(cutEnd);" },
+    contains: "let displayLog = log.slice(0, cutStart) + log.slice(cutEnd);" },
   verbosityRead: { file: MAIN, symbol: "main",
     contains: 'lookupScalarOrDefault("verbosity", 3)' },
   // -- what each verbosity level adds (measured on flash01, see the test) ----
