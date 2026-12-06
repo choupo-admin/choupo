@@ -94,7 +94,7 @@ export const PANEL_VARIANTS: readonly PanelVariant[] = [
   {
     id: "lowEfficiency", label: "Current efficiency lower",
     story: "The current efficiency is 0.6 instead of 0.9 -- what an operator sees when the membranes pass less salt per coulomb than they should.",
-    answer: "Nothing alarms.  The batch is simply slower: the diluate conductivity falls less, the limiting current is never reached in 2000 s, and the batch ends short of the product.  The ideal line on the demineralisation trend is computed with the same efficiency, so it moves WITH the fault and does not show it.",
+    answer: "Nothing alarms.  The batch is simply slower: the diluate conductivity falls less, the limiting current is never reached in 2000 s, and the batch ends short of the product.  The ideal line on the demineralisation trend is computed with the same efficiency, so it moves with the fault and does not show it.",
     overrides: [{ file: FS, key: "xi", value: 0.6, unit: "" }],
     expect: { I_A: 3.5, xi_eff: 0.6, n_Na: 5e-4 },
   },
@@ -298,7 +298,7 @@ export function naivePanel(): PanelSpec {
     reason: "it is published, so it was put on the panel",
   });
   return {
-    title: "a naive panel: an alarm on everything that moves (step 5)",
+    title: "a naive panel: an alarm on everything that moves",
     rows: 8,
     elements: [
       mk("voltageHigh", "Stack voltage high", "U_V", { high: "8" }, "high", { min: "0", max: "20" }, 1, "V"),
@@ -324,17 +324,17 @@ export function growthStages(): GrowthStage[] {
   return [
     {
       id: "g1", label: "1 · the product only",
-      why: "Start with the one question every batch asks: how far has it got?  One trend of the diluate conductivity.",
+      why: "The first question of every batch is how far it has got: one trend of the diluate conductivity answers it.",
       panel: p("growth stage 1: the product only", [E_DILUATE], [M_END]),
     },
     {
       id: "g2", label: "2 · + the regime boundary",
-      why: "Run the rectifier-set-too-high variant on stage 1: the batch passes the limiting current at about 1150 s and the only sign is a conductivity that falls a little slower.  So the regime boundary the unit reports goes on, with the one alarm it earns.",
+      why: "On the rectifier-set-too-high run the batch passes the limiting current at about 1150 s, and stage 1 shows it only as a conductivity that falls a little slower.  The regime boundary the unit reports is therefore added, with the one alarm it earns.",
       panel: p("growth stage 2: + the over-limiting lamp", [E_DILUATE, overLimitingElement(1)], [M_OVERLIMIT, M_END]),
     },
     {
       id: "g3", label: "3 · + the stack rating",
-      why: "The same run still shows nothing about the stack running past its 200 A/m2 rating from the first second.  The rating is a limit the record declares and an action exists for it (lower the current), so it earns a bar and an alarm.",
+      why: "On the same run, stage 2 shows nothing about the stack running past its 200 A/m2 rating from the first second.  The rating is a limit the record declares and an action exists for it (lower the current), so it earns a bar and an alarm.",
       panel: p("growth stage 3: + the stack rating", [E_DILUATE, overLimitingElement(1), E_CURRENT], [M_OVERLIMIT, M_END]),
     },
   ];
@@ -345,7 +345,7 @@ export function growthStages(): GrowthStage[] {
  *  read from the panel block, never asserted by the page. */
 export function defectPanel(): PanelSpec {
   return {
-    title: "the exercise: a panel with planted defects (step 7)",
+    title: "the exercise: a panel with planted defects",
     rows: 10,
     elements: [
       E_DILUATE,
