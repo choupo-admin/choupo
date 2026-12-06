@@ -105,7 +105,7 @@ rm expected log.choupoSolve; mv donepezil01_tablets.cho <myDrug>_tablets.cho
   `donepezilHydrochloride.dat`: change `name`, `formula`, `MW` (recompute it
   from the formula), `rho_p`, the heat capacity; keep `role nonvolatile;`
   and the `provenance` block saying what is assumed.  Excipients not in the
-  case: same shape (`docs/ai/packs/batch-plant.md` section 6 shows a minimal
+  case: same shape (`docs/ai/packs/batch-plant.md` part 2 (`batch-plant-example.md`, its section 6) shows a minimal
   record).  The catalogue `data/standards/components/` has NO excipients.
 * `constant/thermoPhysPropDict`: replace the old name in `components ( ... )`.
 * Delete the old record.  The seal (`constant/propertyManifest`) hash-checks
