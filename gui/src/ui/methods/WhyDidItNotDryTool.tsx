@@ -56,9 +56,15 @@ import {
   type DryerFacts, type Verdict, type VerdictResult,
 } from "./dryingBalance.js";
 import { KnobSlider } from "./knobPanel.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { usePredictionCommit } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
+import type { EngineRun } from "./originKinds.js";
 import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "./whyDidItNotDryLesson.js";
+import {
+  WHY_PREDICTIONS, buildDiagnoseDecision, loadDiagnoseRecording, observedTime,
+  type RecordedDiagnose,
+} from "./whyDidItNotDryDecision.js";
 
 const g4 = (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(4))) : "—";
@@ -66,6 +72,11 @@ const BOX = {
   border: "1px solid var(--mantine-color-default-border)", borderRadius: 4,
 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
+
+/** The live run an engine mark of this page names (the case, what moves it). */
+const liveRun = (caseName: string, responds: string[] | undefined, busy: boolean, runKey?: string | number): EngineRun =>
+  ({ mode: "live", case: caseName, ...(responds ? { responds } : {}), busy, ...(runKey !== undefined ? { runKey } : {}) });
+const FOUR_CASES = VERDICT_CASES.map((c) => c.witness.split("/").pop()).join(", ");
 
 /** The unit's KPI block of a run, or undefined. */
 function blockOf(r: RunResult | null | undefined, unit: string): { [k: string]: number } | undefined {
@@ -135,6 +146,8 @@ function CardBasis({ runs }: { runs: readonly MethodRunState[] }): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="basis">
       <Title order={5}>Try it: ten percent of what?</Title>
       <OriginMark of={["page", "engine"]}
+        run={liveRun(FOUR_CASES, undefined, runs.some((r) => r.busy))}
+        arithmetic="w = X / (1 + X) and X = w / (1 - w); the share removed is (X_in - X_out) / X_in; water per tonne of product is the water in one tonne of what leaves"
         note="the converter is algebra on the two definitions; the pairs below are each case's own feed and product, from the four runs of the ceilings card (step 3)" />
       <Group gap="md" mt={6} align="flex-end">
         <NumberInput label="moisture on the wet basis, %" value={wetPct} onChange={setWetPct}
@@ -259,6 +272,9 @@ function CardCeilings({ runs, live, flow, onFlow, sweep }: {
     <Box px="sm" py={8} style={BOX} data-card="ceilings">
       <Title order={5}>Try it: three ceilings, four runs</Title>
       <OriginMark of={["engine", "page"]}
+        run={liveRun(FOUR_CASES, ["the inlet air flow of the sugar dryer (the live line and the sweep)"],
+          live.busy || runs.some((r) => r.busy) || sweep.busy, flow)}
+        arithmetic="the chip orders the engine's numbers against the tolerances printed under the table; it adds no physics"
         note="four runs of bundled cases in your browser; the chip orders the engine's own numbers against the tolerances printed below it" />
       <Text size="sm" mt={4}>
         When a dryer leaves the product wet, the air, the clock or the isotherm has set the limit.
@@ -330,7 +346,7 @@ function CardCeilings({ runs, live, flow, onFlow, sweep }: {
           </Table.Tbody>
         </Table>
       </Box>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
     </Box>
   );
 }
@@ -382,7 +398,9 @@ function CardHumid({ spec, onSpec, sweep }: {
     <Box px="sm" py={8} style={BOX} data-card="humid-day">
       <Title order={5}>Try it: the humid day</Title>
       <OriginMark of={["engine", "assumption"]}
-        note="five runs of the tray case dryer01_sucrose_tray (choupoBatch), the air's humidity moved; the specification is yours" />
+        run={liveRun("dryer01_sucrose_tray", undefined, sweep.busy, `${spec}`)}
+        set={["the specification"]}
+        note="five runs of the tray case (choupoBatch), the air's humidity moved; the specification is yours and changes only the reading, not the runs" />
       <Text size="sm" mt={4}>
         The same tray of sucrose in air that is drier or wetter.  Each curve is an engine column; the
         dotted line of the same colour is that air&apos;s floor, X_eq, an engine kpi.  Set a
@@ -420,7 +438,29 @@ function CardHumid({ spec, onSpec, sweep }: {
         not a prediction, and the record is a fit: below the lowest water activity it was fitted over
         it is extrapolating.
       </Text>
-      {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+      {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
+    </Box>
+  );
+}
+
+// ---- the decision ------------------------------------------------------------
+
+function WaitsForRecord(): JSX.Element {
+  return (
+    <Alert color="gray" variant="light" data-decision-disabled="">
+      This decision waits for the recorded run of the case convDryer01_sugar_curve, which has not
+      been recorded yet; nothing is drawn until it is.
+    </Alert>
+  );
+}
+
+function StoredRun({ rec }: { rec: RecordedDiagnose }): JSX.Element {
+  return (
+    <Box px="sm" py={8} style={BOX} data-card="stored-decision">
+      <Title order={5}>One dryer, four remedies, one specification</Title>
+      <OriginMark of={["engine", "assumption"]}
+        run={{ mode: "recorded", case: rec.case, commit: rec.engineCommit }}
+        assumed="the specification, and which input each remedy moves" />
     </Box>
   );
 }
@@ -429,60 +469,94 @@ function CardHumid({ spec, onSpec, sweep }: {
 
 const NO_OVERRIDES: readonly DictOverride[] = [];
 
-export function WhyDidItNotDryTool(): JSX.Element {
+/** The blocks of the chapter, as data: what each draws once the prediction is
+ *  committed.  Exported so a test can read the sequence and its gating. */
+export function whyBlocks(
+  ready: boolean,
+  parts: { basis: JSX.Element; ceilings: JSX.Element; humid: JSX.Element; decision: RecordedDiagnose | null },
+): LessonBlock[] {
+  const gate = (pieces: Piece[]): Piece[] =>
+    ready ? pieces : [{ kind: "bench", node: <Text size="sm" c="dimmed" data-waits-for-prediction="">
+      This part draws once your prediction is committed.</Text> }];
+  const built = parts.decision ? buildDiagnoseDecision(parts.decision) : null;
+  return [
+    { id: "question", anchor: "question", title: "The question: ten percent of what?", pieces: [{ kind: "step", n: 1 }] },
+    { id: "predict", anchor: "act", title: "Predict first", pieces: [
+      { kind: "predict", id: WHY_PREDICTIONS[0].id, children: null },
+    ] },
+    { id: "basis", anchor: "act", title: "Try the two bases", pieces: gate([{ kind: "bench", node: parts.basis }]) },
+    { id: "basis-check", anchor: "check", title: "Check the bases", pieces: gate([{ kind: "check", ids: ["which-percent"] }]) },
+    { id: "limits-three", anchor: "explain", title: "Three limits", pieces: gate([{ kind: "step", n: 2 }, { kind: "step", n: 3 }]) },
+    { id: "ceilings", anchor: "act", title: "Which limit stopped each dryer", pieces: gate([{ kind: "bench", node: parts.ceilings }]) },
+    { id: "ceilings-check", anchor: "check", title: "Check the limits", pieces: gate([
+      { kind: "check", ids: ["starved-dryer", "wet-bulb-floor", "clock"] }]) },
+    { id: "humid", anchor: "diagnose", title: "The humid day: a floor that time cannot pass", pieces: gate([
+      { kind: "step", n: 4 }, { kind: "bench", node: parts.humid },
+    ]) },
+    { id: "humid-check", anchor: "check", title: "Check the floor", pieces: gate([{ kind: "check", ids: ["humid-day"] }]) },
+    { id: "decide", anchor: "check", title: "Decide", pieces: !ready ? gate([])
+      : built && parts.decision
+        ? [{ kind: "bench", node: <StoredRun rec={parts.decision} /> }, { kind: "check", ids: ["decide-remedy"] }]
+        : [{ kind: "bench", node: <WaitsForRecord /> }] },
+  ];
+}
+
+export function WhyDidItNotDryTool({ recorded }: { recorded?: RecordedDiagnose | null } = {}): JSX.Element {
+  const commit = usePredictionCommit(WHY_PREDICTIONS[0].id);
+  const ready = commit !== null;
+  // Nothing from the engine before the commit: the witness is null until then.
+  const w = (name: string): string | null => (ready ? name : null);
   // The four fixed runs (hook order is constant: one per verdict case).
-  const r0 = useMethodRun(VERDICT_CASES[0]!.witness, NO_OVERRIDES, "", "choupoSolve");
-  const r1 = useMethodRun(VERDICT_CASES[1]!.witness, NO_OVERRIDES, "", "choupoSolve");
-  const r2 = useMethodRun(VERDICT_CASES[2]!.witness, NO_OVERRIDES, "", "choupoSolve");
-  const r3 = useMethodRun(VERDICT_CASES[3]!.witness, NO_OVERRIDES, "", "choupoSolve");
+  const r0 = useMethodRun(w(VERDICT_CASES[0]!.witness), NO_OVERRIDES, "", "choupoSolve");
+  const r1 = useMethodRun(w(VERDICT_CASES[1]!.witness), NO_OVERRIDES, "", "choupoSolve");
+  const r2 = useMethodRun(w(VERDICT_CASES[2]!.witness), NO_OVERRIDES, "", "choupoSolve");
+  const r3 = useMethodRun(w(VERDICT_CASES[3]!.witness), NO_OVERRIDES, "", "choupoSolve");
   const runs = [r0, r1, r2, r3];
 
   const [flow, setFlow] = useState<number>(AIR_KNOB.def);
   const liveOv = useMemo(() => airOverrides(flow), [flow]);
-  const live = useMethodRun(W_SOLID_RICH, liveOv, String(flow), "choupoSolve");
+  const live = useMethodRun(w(W_SOLID_RICH), liveOv, String(flow), "choupoSolve");
 
   const airSets = useMemo(() => AIR_SWEEP.map((q) => airOverrides(q)), []);
-  const airSweep = useMethodRunSweep(W_SOLID_RICH, airSets, "air", "choupoSolve");
+  const airSweep = useMethodRunSweep(w(W_SOLID_RICH), airSets, "air", "choupoSolve");
 
   const [spec, setSpec] = useState<number>(SPEC_KNOB.def);
   const humidSets = useMemo(() => HUMID_DAYS.map((Y): DictOverride[] => [
     { file: "system/flowsheetDict", key: "Y", value: Y },
     { file: "system/controlDict", key: "endTime", value: HUMID_END_TIME },
   ]), []);
-  const humid = useMethodRunSweep(W_TRAY, humidSets, "humid", "choupoBatch");
+  const humid = useMethodRunSweep(w(W_TRAY), humidSets, "humid", "choupoBatch");
+
+  const verdicts = VERDICT_CASES.map((c, i) =>
+    runs[i]?.result ? dryerVerdict(factsOf(blockOf(runs[i]!.result, c.unit)), c.kinetics).verdict : null);
+  const observed = runs.some((r) => r.busy) ? null : observedTime(verdicts);
+
+  const decision = recorded !== undefined ? recorded : loadDiagnoseRecording();
+  const built = decision ? buildDiagnoseDecision(decision) : null;
 
   const doc: LessonDoc = {
     title: "Why did it not dry?",
-    lead: "The question: a dryer left the product wetter than it should be; "
-      + "what stopped it?  The one idea: three ceilings (the air's room and "
-      + "heat, the time the product is given, the lowest moisture the solid "
-      + "reaches in that air), and the numbers say which one you hit.  The "
-      + "first number: moisture X is kilograms of water per kilogram of "
-      + "bone-dry solid, and cutting a feed from 50 to 10 percent moisture of "
-      + "the wet product removes 88.9 percent of its water (X falls from 1 to "
-      + "0.111), not 40.",
+    lead: {
+      orient: "Three limits can stop a dryer, and only one answers to time.  You predict, then "
+        + "read which limit stopped each of four dryers, and what the last stretch of drying costs.",
+      conclusionAt: "ceilings",
+    },
     question: "A dryer is meant to deliver product at a specified moisture, and "
       + "a batch comes out wetter.  Ship it and the powder cakes and spoils; "
       + "pad the run with more air, time or dryer and the plant pays for "
-      + "energy and steel that may change nothing.  You might "
-      + "expect a wet product to need only more drying; but three different "
-      + "limits can stop a dryer, and only one answers to time.  Which one stopped this "
+      + "energy and steel that may change nothing.  What stopped this "
       + "dryer?  Every number below is an engine run of a bundled case.",
     steps: WHY_STEPS, quiz: WHY_QUIZ, limits: WHY_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [
-        { kind: "bench", node: <CardBasis runs={runs} /> },
-      ],
-      see: [
-        { kind: "step", n: 2 }, { kind: "step", n: 3 },
-        { kind: "bench", node: <CardCeilings runs={runs} live={live} flow={flow} onFlow={setFlow} sweep={airSweep} /> },
-      ],
-      why: [
-        { kind: "step", n: 4 },
-        { kind: "bench", node: <CardHumid spec={spec} onSpec={setSpec} sweep={humid} /> },
-      ],
-    },
+    blocks: whyBlocks(ready, {
+      basis: <CardBasis runs={runs} />,
+      ceilings: <CardCeilings runs={runs} live={live} flow={flow} onFlow={setFlow} sweep={airSweep} />,
+      humid: <CardHumid spec={spec} onSpec={setSpec} sweep={humid} />,
+      decision,
+    }),
+    predictions: WHY_PREDICTIONS.map((p) => ({ id: p.id, q: p.q, options: p.options, why: p.why, observed,
+      failed: runs.some((r) => r.busy) ? null : runs.map((r) => r.err).find((e): e is string => !!e) ?? null })),
   };
-  return <LessonDocument tool="why-did-it-not-dry" doc={doc} />;
+  // Nothing of the checks (or the stored decision) is drawn before the commit.
+  const shown: LessonDoc = ready ? { ...doc, quiz: built ? [...WHY_QUIZ, built] : WHY_QUIZ } : { ...doc, quiz: [] };
+  return <LessonDocument tool="why-did-it-not-dry" doc={shown} />;
 }

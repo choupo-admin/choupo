@@ -1,0 +1,151 @@
+{
+ "about": "Recorded engine runs for the merkel EduTool hot-day card; written by bin/curate/c570_merkel_hotday_table.py; nothing here is computed by the script except the inlet-air moisture that holds the relative humidity.",
+ "engineCommit": "f068fc5746",
+ "case": "tutorials/steady/heat/coolingTower01_merkel",
+ "fixed": {
+  "merkelNumber": 1.5,
+  "hotWater_C": 45.0,
+  "water_kmolh": 100,
+  "dryAir_kmolh": 65.0
+ },
+ "airSweep": {
+  "relativeHumidity": 0.6,
+  "dryBulb_C": [
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   32,
+   34,
+   36,
+   38
+  ],
+  "psat": "Magnus, input convention only"
+ },
+ "rows": [
+  {
+   "dryBulb_C": 18,
+   "RH": 0.6,
+   "airWater_kmolh": 0.80258,
+   "Twb_C": 13.372417248000033,
+   "coldWater_C": 25.058592920000024,
+   "approach_K": 11.6861756726,
+   "range_K": 19.9414070795,
+   "Q_kW": 41.8215620696,
+   "evaporation_pct_of_L": 2.59644669575
+  },
+  {
+   "dryBulb_C": 20,
+   "RH": 0.6,
+   "airWater_kmolh": 0.91073,
+   "Twb_C": 15.100594332000014,
+   "coldWater_C": 25.687251398,
+   "approach_K": 10.5866570668,
+   "range_K": 19.3127486017,
+   "Q_kW": 40.5031255397,
+   "evaporation_pct_of_L": 2.56086290145
+  },
+  {
+   "dryBulb_C": 22,
+   "RH": 0.6,
+   "airWater_kmolh": 1.0317,
+   "Twb_C": 16.82947311500004,
+   "coldWater_C": 26.354047311000045,
+   "approach_K": 9.52457419615,
+   "range_K": 18.6459526893,
+   "Q_kW": 39.1047063345,
+   "evaporation_pct_of_L": 2.51837900797
+  },
+  {
+   "dryBulb_C": 24,
+   "RH": 0.6,
+   "airWater_kmolh": 1.16684,
+   "Twb_C": 18.5599732,
+   "coldWater_C": 27.06238613100004,
+   "approach_K": 8.50241293106,
+   "range_K": 17.9376138691,
+   "Q_kW": 37.6191624199,
+   "evaporation_pct_of_L": 2.46839540778
+  },
+  {
+   "dryBulb_C": 26,
+   "RH": 0.6,
+   "airWater_kmolh": 1.31761,
+   "Twb_C": 20.292760066000028,
+   "coldWater_C": 27.815765560000045,
+   "approach_K": 7.52300549443,
+   "range_K": 17.1842344398,
+   "Q_kW": 36.0391583391,
+   "evaporation_pct_of_L": 2.41029781827
+  },
+  {
+   "dryBulb_C": 28,
+   "RH": 0.6,
+   "airWater_kmolh": 1.48562,
+   "Twb_C": 22.028467203000048,
+   "coldWater_C": 28.617839527,
+   "approach_K": 6.58937232407,
+   "range_K": 16.3821604729,
+   "Q_kW": 34.3570309918,
+   "evaporation_pct_of_L": 2.34344450328
+  },
+  {
+   "dryBulb_C": 30,
+   "RH": 0.6,
+   "airWater_kmolh": 1.67265,
+   "Twb_C": 23.767707926000014,
+   "coldWater_C": 29.472398584000018,
+   "approach_K": 5.70469065809,
+   "range_K": 15.5276014162,
+   "Q_kW": 32.5648307478,
+   "evaporation_pct_of_L": 2.26716914273
+  },
+  {
+   "dryBulb_C": 32,
+   "RH": 0.6,
+   "airWater_kmolh": 1.88063,
+   "Twb_C": 25.51083867,
+   "coldWater_C": 30.383204274000036,
+   "approach_K": 4.87236560428,
+   "range_K": 14.6167957255,
+   "Q_kW": 30.6546688133,
+   "evaporation_pct_of_L": 2.18081034801
+  },
+  {
+   "dryBulb_C": 34,
+   "RH": 0.6,
+   "airWater_kmolh": 2.11169,
+   "Twb_C": 27.258177511000042,
+   "coldWater_C": 31.354021492000015,
+   "approach_K": 4.09584398061,
+   "range_K": 13.6459785085,
+   "Q_kW": 28.6186493719,
+   "evaporation_pct_of_L": 2.08370379032
+  },
+  {
+   "dryBulb_C": 36,
+   "RH": 0.6,
+   "airWater_kmolh": 2.36819,
+   "Twb_C": 29.010032284000033,
+   "coldWater_C": 32.388552918000016,
+   "approach_K": 3.3785206342,
+   "range_K": 12.6114470822,
+   "Q_kW": 26.4490070751,
+   "evaporation_pct_of_L": 1.97519201891
+  },
+  {
+   "dryBulb_C": 38,
+   "RH": 0.6,
+   "airWater_kmolh": 2.65272,
+   "Twb_C": 30.76656351300005,
+   "coldWater_C": 33.49024474500004,
+   "approach_K": 2.72368123189,
+   "range_K": 11.5097552553,
+   "Q_kW": 24.1385144937,
+   "evaporation_pct_of_L": 1.85465746887
+  }
+ ]
+}

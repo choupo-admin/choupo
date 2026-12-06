@@ -57,6 +57,90 @@ export function realWorkPerCold(Tc: number, T0: number, fraction: number): numbe
   return idealWorkPerCold(Tc, T0) / fraction;
 }
 
+/** A real refrigerator evaporates BELOW the cold it serves and condenses
+ *  ABOVE its heat sink.  Carnot COP of that cycle, T_evap/(T_cond - T_evap);
+ *  null when T_evap >= T_cond (no machine is needed, or the cycle is
+ *  undefined), never a silent clamp.  Kelvin. */
+export function cycleCarnotCop(tEvap: number, tCond: number): number | null {
+  if (!(tEvap > 0) || !(tEvap < tCond)) return null;
+  return tEvap / (tCond - tEvap);
+}
+
+export interface ColdPrice {
+  /** evaporating temperature, K: the cold minus the evaporator difference */
+  tEvap: number;
+  carnotCop: number;
+  /** COP at the student's fraction of Carnot */
+  cop: number;
+  /** kW of electricity per kW of cold */
+  electricityPerCold: number;
+}
+
+/** The price of cold: cold at tCold (K), evaporator difference dTevap (K),
+ *  heat rejected at tCond (K), the machine reaching `fraction` of Carnot.
+ *  null when the evaporator is not below the condenser. */
+export function coldPrice(tCold: number, dTevap: number, tCond: number, fraction: number): ColdPrice | null {
+  const tEvap = tCold - dTevap;
+  const carnotCop = cycleCarnotCop(tEvap, tCond);
+  if (carnotCop === null || !(fraction > 0)) return null;
+  const cop = carnotCop * fraction;
+  return { tEvap, carnotCop, cop, electricityPerCold: 1 / cop };
+}
+
+export interface HeatPumpPrice {
+  tEvap: number; tCond: number;
+  carnotCop: number; cop: number;
+  /** kW of heat delivered per kW of electricity (= cop) */
+  heatPerWork: number;
+  /** heat delivered = cold taken from the source + work, per kW of work */
+  coldPerWork: number;
+}
+
+/** A heat pump that RAISES heat: it takes heat from a source at tSource and
+ *  delivers it at tDelivered (K); the evaporator sits dTevap below the
+ *  source and the condenser dTcond above the delivery.
+ *  COP_heating = T_cond/(T_cond - T_evap).  null when T_evap >= T_cond. */
+export function heatPumpPrice(
+  tSource: number, tDelivered: number, dTevap: number, dTcond: number, fraction: number,
+): HeatPumpPrice | null {
+  const tEvap = tSource - dTevap;
+  const tCond = tDelivered + dTcond;
+  if (!(tEvap > 0) || !(tEvap < tCond) || !(fraction > 0)) return null;
+  const carnotCop = tCond / (tCond - tEvap);
+  const cop = carnotCop * fraction;
+  return { tEvap, tCond, carnotCop, cop, heatPerWork: cop, coldPerWork: cop - 1 };
+}
+
+export interface Refrigerant {
+  name: string;
+  /** normal boiling point, K, read from data/standards/components/<file> */
+  tb: number;
+  /** critical temperature, K, same record */
+  tc: number;
+  file: string;
+}
+
+/** The refrigerant ladder: the numbers are the catalogue records' own
+ *  (Tb and Tc lines of each file), not a table of the page's. */
+export const REFRIGERANTS: readonly Refrigerant[] = [
+  { name: "ammonia", tb: 239.82, tc: 405.40, file: "NH3.dat" },
+  { name: "propane", tb: 231.02, tc: 369.83, file: "propane.dat" },
+  { name: "propylene", tb: 225.46, tc: 365.57, file: "propylene.dat" },
+  { name: "ethane", tb: 184.55, tc: 305.32, file: "ethane.dat" },
+  { name: "ethylene", tb: 169.42, tc: 282.34, file: "ethylene.dat" },
+  { name: "methane", tb: 111.66, tc: 190.56, file: "CH4.dat" },
+  { name: "nitrogen", tb: 77.35, tc: 126.20, file: "N2.dat" },
+];
+
+/** Rule (a): coldest evaporator at or above 1 atm (K): the normal boiling point. */
+export function coldestEvaporator(r: Refrigerant): number { return r.tb; }
+
+/** Rule (b): the fluid can reject its heat at tReject (K) only below its
+ *  critical temperature. */
+export function canCondenseAt(r: Refrigerant, tReject: number): boolean {
+  return tReject < r.tc;
+}
+
 /** Saturation temperature (K) of water at P (Pa), by bisection on the Wagner
  *  vapour pressure; null outside the equation's range, 273.16 K to critical. */
 export function tsatWater(P: number): number | null {

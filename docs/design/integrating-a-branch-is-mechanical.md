@@ -253,3 +253,36 @@ the `--fast` rule, where the declared set must reach it).
 
 The verdict was therefore NOT READY, for a reason that is true of `main`
 and not of the branch.
+
+## The integration protocol between sessions (Vítor, 2026-12-05)
+
+Several Claude sessions work on the tree at once (the coordinator, EduTools,
+the validation session "Gates").  One integration costs the same for one
+branch or ten that share it (a full sweep is ~52 min whatever it carries), so
+branches are integrated in BATCHES, never one by one.
+
+1. **Authorization.**  No session runs gates (`bin/runTests` in any mode,
+   `bin/integrate`, any `bin/curate/check_*`) without Vítor's yes, asked in
+   its own window with what and why.
+2. **Hand-over.**  A session pushes its own branch (never `main`) and writes
+   in `~/.cache/choupo/handoff/to-gates.md` (a cloud session: in its branch's
+   `SESSIONS.md`, line `FINAL: <commit>`): branch, the exact commit, the
+   evidence its general measured, what it did NOT run.  A branch is
+   integrated at the commit handed over, never at a later tip.
+3. **Consolidate, then one batch.**  Before an integration round each session
+   finishes and hands over everything it has in hand and starts nothing new.
+   Gates merges ALL handed-over branches into ONE batch branch, each merge a
+   commit of its own, and runs `bin/integrate` ONCE on it.  If any branch
+   reaches a shared path, the whole batch shares the one full sweep.
+4. **Conflicts.**  Structured generated files merge by union; a conflict in
+   CONTENT (prose, code) is not resolved at integration: that branch leaves
+   the batch and goes back to its author to be rebased on the new `main`.
+5. **A red batch.**  The verdict names the failing check; Gates finds the
+   merge commit that causes it, drops that branch from the batch, re-runs
+   once, pushes the rest, and returns the culprit to its author with the
+   failure measured.  It does not fix another session's branch.
+6. **The machine.**  Before a full sweep Gates writes `HOLD NOW` in each
+   `to-<session>.md`; the sessions stop builds and suites until `RELEASE`.
+7. **After the push.**  Gates writes the result (commit on `main`, what
+   landed, what went back) to each session, and the list of what is still
+   pending validation, each marked urgent or not, on the backlog page.

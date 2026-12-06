@@ -7,7 +7,7 @@ here, then read ONLY that section file (search it for the concept; do not read
 a section end to end).  A concept with no line here is not in Choupo: say so.
 To DESIGN a process, read the brief (`docs/ai/brief.md`, served at
 https://www.choupo.org/llm/brief.md) instead.  Component names and binary pairs:
-`docs/ai/catalogue.md` (https://www.choupo.org/llm/catalogue.md).
+`docs/ai/catalogue.md` (https://www.choupo.org/llm/catalogue.md; an index of `catalogue-<family>.md`).
 
 For every concept, its section file gives four answers, kept apart on purpose:
 
@@ -114,7 +114,26 @@ Section file: `docs/ai/capabilities/plant-design.md` (https://www.choupo.org/llm
 - Profitability: NPV, IRR, payback, sensitivity (cash flow, tornado)
 - Effluent (wastewater, cleaning effluent, waste)
 
-## Properties, thermodynamic models and data
+## Properties, thermodynamic models, phase diagrams and fits
+
+Section file: `docs/ai/capabilities/properties-models.md` (https://www.choupo.org/llm/capabilities/properties-models.md)
+
+- What does Choupo have for this pair or compound? (binary parameters, NRTL, UNIQUAC, UNIFAC, component ...)
+- One pair, two parametrisations (a partially miscible pair fitted to VLE and to LLE, several ...)
+- A ternary system that binary NRTL pairs misrepresent (extended NRTL, ternary term, three-body interaction, composition-dependent ...)
+- Ethanol + water + benzene with two liquids (heterogeneous azeotropic dehydration of ethanol, benzene entrainer ...)
+- Liquid volume of a cubic equation of state (volume translation, Péneloux, SRK, PR, liquid density ...)
+- A cubic equation of state fed a low-pressure activity model (mixing rule, excess-Gibbs mixing rule ...)
+- Phase diagrams of a mixture (P-T envelope of a feed, bubble and dew curves, cricondentherm ...)
+- A cubic equation of state's alpha function (SRK, PR) fitted to a component's own vapour-pressure ...
+- Property bench (phase diagrams, steam tables, psychrometry, parameter fitting)
+- Pitzer mixing terms from measured solubilities (fit theta and psi, ternary salt + salt + ...)
+- Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner, N2 Span et al., CH4 ...
+- Liquid density a pump or a CSTR uses (water at temperature and pressure, mixtures, aqueous ...)
+- Judging where a fitted activity model may be trusted (the Gibbs-Duhem equation as a test ...)
+- Open programs that compute a property from the molecule (quantum chemistry, sigma-profiles, COSMO-SAC and COSMO-RS ...)
+
+## Properties, where a property comes from and measured property data
 
 Section file: `docs/ai/capabilities/properties.md` (https://www.choupo.org/llm/capabilities/properties.md)
 
@@ -132,20 +151,6 @@ Section file: `docs/ai/capabilities/properties.md` (https://www.choupo.org/llm/c
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane, ethylene/ethane, C3 splitter, C2 splitter ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid on ONE equation (Lee-Kesler, corresponding ...)
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC Dortmund, group contribution, no fitted ...)
-- What does Choupo have for this pair or compound? (binary parameters, NRTL, UNIQUAC, UNIFAC, component ...)
-- One pair, two parametrisations (a partially miscible pair fitted to VLE and to LLE, several ...)
-- A ternary system that binary NRTL pairs misrepresent (extended NRTL, ternary term, three-body interaction, composition-dependent ...)
-- Ethanol + water + benzene with two liquids (heterogeneous azeotropic dehydration of ethanol, benzene entrainer ...)
-- Liquid volume of a cubic equation of state (volume translation, Péneloux, SRK, PR, liquid density ...)
-- A cubic equation of state fed a low-pressure activity model (mixing rule, excess-Gibbs mixing rule ...)
-- Phase diagrams of a mixture (P-T envelope of a feed, bubble and dew curves, cricondentherm ...)
-- A cubic equation of state's alpha function (SRK, PR) fitted to a component's own vapour-pressure ...
-- Property bench (phase diagrams, steam tables, psychrometry, parameter fitting)
-- Pitzer mixing terms from measured solubilities (fit theta and psi, ternary salt + salt + ...)
-- Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner, N2 Span et al., CH4 ...
-- Liquid density a pump or a CSTR uses (water at temperature and pressure, mixtures, aqueous ...)
-- Judging where a fitted activity model may be trusted (the Gibbs-Duhem equation as a test ...)
-- Open programs that compute a property from the molecule (quantum chemistry, sigma-profiles, COSMO-SAC and COSMO-RS ...)
 
 ## Reactors, kinetics and reaction mechanisms
 
@@ -203,3 +208,7 @@ The full list of unit operations, with their keys, is
 https://www.choupo.org/llm/models.md; it describes the stable release it names
 in its first lines, not the development line, so a model added since may be
 missing from it (check `docs/ai/thermo.md`).
+
+Opening the assistant's answer in the browser app: File, Open Case from AI
+answer (paste the whole reply; a complete case opens like a .zip, a changes-only
+answer is applied to the open case); the format is `docs/ai/brief.md` section 2.

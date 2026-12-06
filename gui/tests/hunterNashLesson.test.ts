@@ -95,25 +95,28 @@ describe("the limits keep the claims this tool can actually make", () => {
 });
 
 describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
+  it("renders through the family skeleton, which scrolls, and is no longer a panel", () => {
+    expect(SRC).toContain("<LessonDocument tool=\"hunter-nash\"");
     //  Comments are not code: the header used to describe the chrome it no
     //  longer uses, which briefly made the gate call this a panel.
     const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
     expect(code).not.toContain("MethodSetupRail");
   });
 
-  it("has ONE renderer, used by BOTH branches", () => {
+  it("has ONE document, used by BOTH branches", () => {
     //  The Rayleigh tool shipped with the explanation only in the branch that
     //  had a diagram, so it vanished exactly when there was nothing to
-    //  explain.  This shape avoids that, and the test pins it.
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-    const guard = SRC.indexOf("if (!cons) {");
-    expect(SRC.indexOf("const lessonStep = "),
-      "the renderer is defined inside a branch").toBeLessThan(guard);
-    const empty = SRC.slice(guard, SRC.lastIndexOf("  return ("));
-    expect(empty, "the empty state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5].map(lessonStep)");
-    expect(empty).toContain("{lessonLimits}");
+    //  explain.  One LessonDoc is built above the branch: the steps sit in
+    //  the doc, and only the figure bench depends on the construction.
+    expect((SRC.match(/const doc: LessonDoc = /g) ?? []).length).toBe(1);
+    expect((SRC.match(/<LessonDocument /g) ?? []).length).toBe(1);
+    const doc = SRC.indexOf("const doc: LessonDoc = ");
+    const bench = SRC.indexOf("const figureBench");
+    expect(bench, "the figure bench is built before the doc").toBeLessThan(doc);
+    const sections = SRC.slice(doc);
+    for (const n of [1, 2, 3, 4, 5])
+      expect(sections, `step ${n} is in the one doc`).toContain(`{ kind: "step", n: ${n} }`);
+    expect(SRC.slice(bench, doc), "the empty state is a branch of the figure only")
+      .toContain("!cons");
   });
 });

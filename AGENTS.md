@@ -30,7 +30,7 @@ or two focused files answer the question.
 |---|---|
 | `capabilities.md` | A capability question: does Choupo do X, and how far (computes / balances / checks / missing). |
 | `brief.md`        | A design task: the contract for a case, then the task packs. |
-| `start-here.md`   | First run and the canonical files of a minimal case. |
+| `start-here.md`   | The assistant's entry (tiers, stages, rules); `first-run.md` holds the first run of a checkout. |
 | `overview.md`     | What Choupo is, the 5 binaries, and the governing contracts. |
 | `dict-syntax.md`  | Before writing any dict.  Dict syntax, units, `$variables`. |
 | `case-layout.md`  | When organising the directory tree (`system/`, `constant/`, `.cho`). |

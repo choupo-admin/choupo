@@ -192,3 +192,25 @@ diag    fit_X_sw               fit.0.ci95       129.80698432       1e-3
 diag    fit_X_sw               fit.0.value      -74.0983           1e-5
 # ANCHOR (authored): the pore radius the article reports for this membrane, Table 5 (r_p = 0.5 nm, p. 20 of the accepted manuscript); the fit from the three uncharged solutes alone gives 0.495 nm (1 % below).  The effective thickness and the dielectric constant are NOT anchored: the fit gives 3.0 um (1.8-9.3, 95 %) against the article's 1.33 um, and 53.5 (+-8.8) against 41.3 -- explained in the README.
 diag    fit_pore_uncharged     fit.0.value      5.0e-10            2e-2   anchor
+source  fit_X_mix1             liquidDensity    measured.labbanWater29815K_NaClMgCl2_liquidDensity exact
+source  fit_X_mix1             liquidViscosity  stated.labbanWater29815K_NaClMgCl2_liquidViscosity exact
+source  fit_X_mix2             liquidDensity    measured.labbanWater29815K_Na2SO4NaCl_liquidDensity exact
+source  fit_X_mix2             liquidViscosity  stated.labbanWater29815K_Na2SO4NaCl_liquidViscosity exact
+source  fit_X_sw               liquidDensity    measured.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidDensity exact
+source  fit_X_sw               liquidViscosity  stated.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidViscosity exact
+source  fit_eps_NaCl_pH7       liquidDensity    measured.labbanWater29815K_NaCl_liquidDensity exact
+source  fit_eps_NaCl_pH7       liquidViscosity  stated.labbanWater29815K_NaCl_liquidViscosity exact
+source  fit_pore_uncharged     liquidDensity    measured.labbanWater29815K_glycerol_liquidDensity exact
+source  fit_pore_uncharged     liquidViscosity  stated.labbanWater29815K_glycerol_liquidViscosity exact
+source  paper_mix1             liquidDensity    measured.labbanWater29815K_NaClMgCl2_liquidDensity exact
+source  paper_mix1             liquidViscosity  stated.labbanWater29815K_NaClMgCl2_liquidViscosity exact
+source  paper_mix2             liquidDensity    measured.labbanWater29815K_Na2SO4NaCl_liquidDensity exact
+source  paper_mix2             liquidViscosity  stated.labbanWater29815K_Na2SO4NaCl_liquidViscosity exact
+source  paper_sw               liquidDensity    measured.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidDensity exact
+source  paper_sw               liquidViscosity  stated.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidViscosity exact
+source  predict_X0_mix1        liquidDensity    measured.labbanWater29815K_NaClMgCl2_liquidDensity exact
+source  predict_X0_mix1        liquidViscosity  stated.labbanWater29815K_NaClMgCl2_liquidViscosity exact
+source  predict_X0_mix2        liquidDensity    measured.labbanWater29815K_Na2SO4NaCl_liquidDensity exact
+source  predict_X0_mix2        liquidViscosity  stated.labbanWater29815K_Na2SO4NaCl_liquidViscosity exact
+source  predict_X0_sw          liquidDensity    measured.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidDensity exact
+source  predict_X0_sw          liquidViscosity  stated.labbanWater29815K_NaClNa2SO4MgCl2CaCl2_liquidViscosity exact

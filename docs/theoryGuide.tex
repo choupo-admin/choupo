@@ -40568,6 +40568,49 @@ activities it was fitted over.  Every case on the page is a hypothetical teachin
 numbers, not a diagnosis of a plant.  Source: the unit sources named above; the cases \code{solidDryer01\_sugar},
 \code{solidDryer02\_starved\_air}, \code{evapDryer02\_energy\_limited}, \code{sprayDryer06\_rea} and \code{dryer01\_sucrose\_tray}.
 
+\subsection{Two wet trays in two airs: the room the air has left and the floor}\label{sec:drying-two-rooms}
+The EduTool \emph{Which towel dries first?} (the first chapter of the Drying family) dries two equal trays in two airs of different
+humidity and asks which dries first and whether the humid one ever gets as dry.  The page's witness is \code{batchDryer}
+(\file{BatchDryer.cpp}), run twice on \code{batch/drying/dryer01\_sucrose\_tray} with only the air's humidity moved (an interim, until the
+two-tray case \code{dryer04\_two\_rooms} exists).  Symbols: $R_c$ constant drying rate (kg\,m$^{-2}$\,s$^{-1}$), $k_Y$ gas-film coefficient
+(kg\,m$^{-2}$\,s$^{-1}$ per unit $Y$, declared by the case), $Y$ humidity ratio of the arriving air (kg water/kg dry carrier),
+$Y_{\text{sat}}(T)$ its saturation value, $T_{\text{wb}}$ the wet-bulb temperature of the arriving air, $X$ moisture on the dry basis, $X_c$ the
+critical moisture, $X_e$ the equilibrium moisture, $\Phi$ the free-moisture fraction, $f$ the characteristic drying curve, $a_w$ the water
+activity of the air, $p_v$ its water-vapour partial pressure, $m_s$ the dry-solid mass and $A$ the exposed area.
+
+\paragraph{Equations as implemented.}  While the surface is wet ($X>X_c$) the tray surface sits at $T_{\text{wb}}$, found by the adiabatic-saturation
+equation at Lewis number 1, and the flux is the gas-film rate on the room the air has left,
+\begin{equation}
+  R_c = k_Y\,\bigl(Y_{\text{sat}}(T_{\text{wb}})-Y\bigr)
+  \qquad(\file{BatchDryer.cpp}\text{, the line } R_c = k_Y\,dY),
+\end{equation}
+and the unit refuses a run in which $Y_{\text{sat}}(T_{\text{wb}})\le Y$, since nothing then dries.  Below $X_c$ the flux follows the declared
+characteristic curve,
+\begin{equation}
+  R(X)=\begin{cases} R_c & X>X_c\\[2pt] R_c\,f(\Phi),\ \ \Phi=\dfrac{X-X_e}{X_c-X_e} & X\le X_c,\end{cases}
+  \qquad \frac{dX}{dt}=-\frac{A}{m_s}\,R(X),
+\end{equation}
+so a more humid air, whose wet bulb is higher but whose gap $Y_{\text{sat}}(T_{\text{wb}})-Y$ is smaller in the page's runs, gives a
+smaller $R_c$ and a later critical time $t_c=m_s(X_0-X_c)/(R_cA)$.  The floor $X_e$ is the case's declared GAB sorption record read at the
+water activity of the air,
+\begin{equation}
+  a_w=\frac{p_v}{p^{\text{sat}}(T)},\qquad p_v=\frac{P\,Y}{Y+\varepsilon},\qquad X_e=X_e(a_w),
+\end{equation}
+with $a_w$ clamped to $0.99$, the ceiling of the model (announced when it binds), and $\varepsilon$ the molar-mass ratio of water to the
+carrier.  The unit refuses a run whose $X_e$ reaches $X_c$ (the falling-rate law has no domain there) or whose initial moisture is below $X_e$
+(that air would wet the solid).  Humid air has a higher $a_w$, hence a higher $X_e$: a specification below the floor cannot be met at any time,
+which is the point the chapter's second prediction tests.
+
+\paragraph{What the page adds.}  Only page arithmetic on engine numbers: the water that left a tray, $m_s\,(X_0-X(t))$ with the case's declared
+$m_s$, and the gap $Y_{\text{sat}}(T_{\text{wb}})-Y=R_c/k_Y$ as the engine's \code{R\_constant} over the declared $k_Y$.  Which tray reaches $X_c$
+first and which floor is higher are orderings of the engine's kpis \code{t\_critical} and \code{X\_equilibrium}, with a tie declared inside 5~\%.
+
+\paragraph{Validity and in-sample statement.}  The air is a declared constant (it does not humidify as the tray dries), the solid's temperature
+is not integrated, Lewis is taken as 1, and the falling-rate curve is the linear teaching curve ($f=\Phi$), a modelling choice and not a
+measured material.  The sorption record of the sugar is a teaching isotherm, trusted only inside the water activities it was fitted over.
+Towels are outside the catalogue, so trays of wet sugar stand in for them: the ordering (which dries first, which floor is higher) is that of a
+wet surface in air of a given humidity, the numbers are the sugar's.  Source: \file{BatchDryer.cpp} and the case \code{dryer01\_sucrose\_tray}.
+
 \subsection{Loading, the last percent and the spray chamber}\label{sec:drying-loading-tail-chamber}
 With $L=m_s/A$ the tray loading, the linear falling-rate curve of the tray case gives
 \begin{equation}

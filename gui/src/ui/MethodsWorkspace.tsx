@@ -126,7 +126,8 @@ import {
 } from "@mantine/core";
 import { IconBook, IconSearch } from "@tabler/icons-react";
 import { ChapterIndex } from "./methods/ChapterIndex.js";
-import { OriginLegend } from "./methods/origin.js";
+import { OriginLegend, OriginWordsProvider } from "./methods/origin.js";
+import { originWordsMode } from "./methods/originKinds.js";
 import { EngineCaveats } from "./methods/EngineCaveats.js";
 import { EduToolsFind, openEduToolsFind } from "./methods/EduToolsFind.js";
 import { PathBar } from "./methods/PathBar.js";
@@ -453,6 +454,9 @@ const ActiveSetQpTool = lazy(() =>
 const OptimizersTool = lazy(() =>
   import("./methods/OptimizersTool.js")
     .then((m) => ({ default: m.OptimizersTool })));
+const WhichTowelTool = lazy(() =>
+  import("./methods/WhichTowelTool.js")
+    .then((m) => ({ default: m.WhichTowelTool })));
 const WhyDidItNotDryTool = lazy(() =>
   import("./methods/WhyDidItNotDryTool.js")
     .then((m) => ({ default: m.WhyDidItNotDryTool })));
@@ -538,190 +542,196 @@ export function MethodsWorkspace() {
   const active = METHOD_TOOLS.find((m) => m.id === tool) ?? METHOD_TOOLS[0]!;
 
   return (
-    // The active tool gets the WHOLE WIDTH of the workspace: the chooser is one
-    // row above it, never a band beside it.  One column, no rail, no reopen
-    // strip.
-    <Box style={{ position: "absolute", inset: 0, display: "flex",
-      flexDirection: "column", minWidth: 0, minHeight: 0, overflow: "hidden" }}>
-      {/* THE GUIDED SEQUENCE BAR (DEV.md 4c C221, C251): one compact row, only while a sequence is walked, on
-          every tab kind -- a reading order over the same tools, no panel. */}
-      <PathBar />
-      {!chromeLeadsWithTheTool && <ToolChooser tool={tool} />}
-      {/* The pedagogy line (teaches + the Theory Guide link) is rendered HERE
-          for EVERY tool — every tool states its theory destination or it is
-          not finished.  It used to sit inside the two in-file tools' own
-          fragments and above the ten lazy ones; since the setup controls
-          became a docked left panel (ui/methods/knobPanel.tsx) the tools have
-          one shape, so this line has one home too.
+    // THE STUDENT'S WORDS (C535 S3): the origin marks below speak the
+    // student's words on the families of STUDENT_WORDS_FAMILIES (Drying
+    // only); every other tool keeps the kind names.  A context, no DOM.
+    //   The active tool gets the WHOLE WIDTH of the workspace: the chooser is
+    // one row above it, never a band beside it.  One column, no rail, no
+    // reopen strip.
+    <OriginWordsProvider value={originWordsMode(familyOf(tool)?.id)}>
+      <Box style={{ position: "absolute", inset: 0, display: "flex",
+        flexDirection: "column", minWidth: 0, minHeight: 0, overflow: "hidden" }}>
+        {/* THE GUIDED SEQUENCE BAR (DEV.md 4c C221, C251): one compact row, only while a sequence is walked, on
+            every tab kind -- a reading order over the same tools, no panel. */}
+        <PathBar />
+        {!chromeLeadsWithTheTool && <ToolChooser tool={tool} />}
+        {/* The pedagogy line (teaches + the Theory Guide link) is rendered HERE
+            for EVERY tool — every tool states its theory destination or it is
+            not finished.  It used to sit inside the two in-file tools' own
+            fragments and above the ten lazy ones; since the setup controls
+            became a docked left panel (ui/methods/knobPanel.tsx) the tools have
+            one shape, so this line has one home too.
 
-          IT ALSO KEEPS checkGui's SABOTAGE ARM NON-VACUOUS, which is worth
-          stating because it is load-bearing: the exposure probe puts `inset: 0`
-          on the workspace container's LAST element child and counts what that
-          covers.  With every control inside the tool's own subtree the count
-          would be 0 and the harness would refuse the run as vacuous.  This
-          caption sits OUTSIDE that last child, which is the one control the
-          other ten pages have always rested on (exposure.mjs: reach 1). */}
-      <TeachesLine tool={active} pageRef={pageRef} />
-      {/* THE ORIGIN LEGEND (DEV.md 4c C112, points 15 and 18), drawn here
-          once for every tool: which of the four origins this page's numbers
-          have -- read from the tool's own registry entry -- and what each
-          word means.  Every result panel inside the tool carries its own
-          OriginMark; tests/methodOrigins.test.ts holds the two together. */}
-      <OriginLegend origins={active.origins} />
-      {/* The engine's own warnings on the runs behind this page -- a model
-          used outside its validity when a knob reaches an extreme, in the
-          engine's words (DEV.md 4c C112, point 17).  Drawn only when there
-          is something to say. */}
-      <EngineCaveats />
-      {/* "Find in EduTools" -- drawn once here, opened from the Find button
-          on the line above and from the tab's Tool menu (DEV.md 4c C113). */}
-      <EduToolsFind />
-      {/* A bounded full-height flex column for the tool: each manages its own
-          setup panel, and this container keeps it inside the workspace
-          whatever the viewport does — never reached into, only sized. */}
-      {/* `data-method-tool` names the tool the dispatch below renders, and
-          `data-method-loading` marks the lazy chunk still on its way: the site
-          smoke (`bin/drive-app --edutools`, DEV.md 4c C122) reads both to know
-          the page it opened is the page it asked for, rendered, before it
-          judges anything.  Read by nothing in the app. */}
-      <Box ref={pageRef} data-method-tool={tool} style={{ flex: 1, minHeight: 0, minWidth: 0, display: "flex",
-        flexDirection: "column", overflow: "hidden" }}>
-        <Suspense fallback={
-          <Group data-method-loading="" justify="center" mt="xl"><Loader size="sm" /></Group>
-        }>
-          {/* THE DISPATCH REFUSES WHAT IT DOES NOT KNOW (2026-08-18).
-              This chain used to END in `<BreakthroughTool/>`, so ANY tool id it
-              did not name rendered the adsorption breakthrough curve under that
-              tool's caption, its "teaches" line and its Theory-Guide link — a
-              page that looks finished and draws someone else's physics.  It
-              nearly shipped: the Hunter-Nash tool was built, its registry entry
-              written, and the only thing that stopped a Hunter-Nash page
-              drawing a breakthrough curve was a human noticing.  A visible gap
-              is strictly better than an invisible falsehood, so an unmounted id
-              now SAYS SO, by name, where the construction would have been. */}
-          {tool === "mccabe" ? (
-            <McCabeTool catalogue={catalogue}
-              localUnifac={localUnifac} componentFiles={componentFiles} />
-          ) : tool === "psychro" ? <PsychroTool catalogue={catalogue} componentFiles={componentFiles} />
-            : tool === "kremser" ? <KremserTool />
-            : tool === "entu" ? <EpsilonNtuTool />
-            : tool === "pinch-composite" ? <PinchCompositeTool />
-            : tool === "pump-system" ? <PumpSystemTool />
-            : tool === "compression" ? <CompressionTool />
-            : tool === "dryer-selection" ? <DryerSelectionTool />
-            : tool === "fault-diagnosis" ? <FaultDiagnosisTool />
-            : tool === "loop-placement" ? <LoopPlacementTool />
-            : tool === "merkel" ? <MerkelTool />
-            : tool === "rayleigh" ? <RayleighTool />
-            : tool === "levenspiel" ? <LevenspielTool />
-            : tool === "vanheerden" ? <VanHeerdenTool />
-            : tool === "approach-to-equilibrium" ? <ApproachToEquilibriumTool />
-            : tool === "limiting-reactant" ? <LimitingReactantTool />
-            : tool === "reaction-enthalpy" ? <ReactionEnthalpyTool />
-            : tool === "standard-state" ? <StandardStateTool />
-            : tool === "equilibrium-landscapes" ? <EquilibriumLandscapesTool />
-            : tool === "declared-pathways" ? <DeclaredPathwaysTool />
-            : tool === "reactor-ladder" ? <ReactorLadderTool />
-            : tool === "route-screening" ? <RouteScreeningTool />
-            : tool === "element-potential" ? <ElementPotentialTool />
-            : tool === "drying" ? <DryingCurveTool />
-            : tool === "breakthrough" ? <BreakthroughTool />
-            : tool === "hunter-nash" ? <TieTriangleTool />
-            : tool === "column-control" ? <ColumnControlTool />
-            : tool === "thiele" ? <ThielePelletTool />
-            : tool === "fug" ? <FugShortcutTool />
-            : tool === "what-is-temperature" ? <WhatIsTemperatureTool />
-            : tool === "what-is-entropy" ? <WhatIsEntropyTool />
-            : tool === "what-is-exergy" ? <WhatIsExergyTool />
-            : tool === "utilities-heat-quality" ? <UtilitiesHeatQualityTool />
-            : tool === "thermometer-trust" ? <ThermometerTrustTool />
-            : tool === "property-trust" ? <PropertyTrustTool />
-            : tool === "property-origins" ? <PropertyOriginsTool />
-            : tool === "property-data-sources" ? <DataSourcesTool />
-            : tool === "database-to-parameters" ? <DatabaseToParametersTool />
-            : tool === "sentence-to-decision" ? <SentenceToDecisionTool />
-            : tool === "open-molecular-tools" ? <OpenMolecularToolsTool />
-            : tool === "stiff-chemistry" ? <StiffChemistryTool />
-            : tool === "interior-point" ? <InteriorPointTool />
-            : tool === "four-ways-mixture" ? <FourWaysMixtureTool />
-            : tool === "cosmo-sac-theory" ? <CosmoSacTheoryTool />
-            : tool === "local-composition" ? <LocalCompositionTool />
-            : tool === "sle-pair" ? <SlePairTool />
-            : tool === "unifac-theory" ? <UnifacTheoryTool />
-            : tool === "pcsaft-theory" ? <PcSaftTheoryTool />
-            : tool === "claus-gibbs" ? <ClausGibbsTool />
-            : tool === "sour-water" ? <SourWaterTool />
-            : tool === "rules-of-thumb" ? <RulesOfThumbTool />
-            : tool === "ponchon-savarit" ? <PonchonSavaritTool />
-            : tool === "flash-operating-line" ? <FlashOperatingLineTool />
-            : tool === "bjerrum" ? <BjerrumTool />
-            : tool === "salt-mixing" ? <SaltMixingTool />
-            : tool === "bode" ? <BodeTool />
-            : tool === "tear-streams" ? <TearStreamsTool />
-            : tool === "case-assembly" ? <CaseAssemblyTool />
-            : tool === "run-log" ? <RunLogTool />
-            : tool === "front-end-loading" ? <FrontEndLoadingTool />
-            : tool === "sines-pta" ? <SinesPtaTool />
-            : tool === "ip-strategy" ? <IpStrategyTool />
-            : tool === "tree-of-chemistry" ? <TreeOfChemistryTool />
-            : tool === "patent-expiry" ? <PatentExpiryTool />
-            : tool === "economics-errors" ? <EconomicsErrorsTool />
-            : tool === "plant-running-cost" ? <PlantRunTool />
-            : tool === "site-process-price" ? <SiteProcessPriceTool />
-            : tool === "demand-forecast" ? <DemandForecastTool />
-            : tool === "plant-cost" ? <PlantCostTool />
-            : tool === "campaign-plan" ? <CampaignPlanTool />
-            : tool === "transfer-unit" ? <TransferUnitTool />
-            : tool === "process-safety" ? <ProcessSafetyTool />
-            : tool === "overpressure" ? <OverpressureTool />
-            : tool === "pool-fire" ? <PoolFireTool />
-            : tool === "stack-dispersion" ? <StackDispersionTool />
-            : tool === "residue-curves" ? <ResidueCurvesTool />
-            : tool === "column-design" ? <ColumnDesignTool />
-            : tool === "feed-stage" ? <FeedStageTool />
-            : tool === "fitted-model-limits" ? <FittedModelLimitsTool />
-            : tool === "column-network" ? <ColumnNetworkTool />
-            : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
-            : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
-            : tool === "batch-adsorption" ? <BatchAdsorptionTool />
-            : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
-            : tool === "chromatography" ? <ChromatographyTool />
-            : tool === "operator-panels" ? <OperatorPanelsTool />
-            : tool === "fluidised-beds" ? <FluidisedBedsTool />
-            : tool === "fast-and-slow" ? <FastSlowTool />
-            : tool === "how-do-we-know-k" ? <KnowKTool />
-            : tool === "methane-assembly" ? <MethaneAssemblyTool />
-            : tool === "equilibrium-or-rate-based" ? <EquilibriumOrRateBasedTool />
-            : tool === "one-flux-many-units" ? <OneFluxManyUnitsTool />
-            : tool === "bund" ? <BundTool />
-            : tool === "letdown" ? <LetdownTool />
-            : tool === "control-valve" ? <ControlValveTool />
-            : tool === "compressor-choice" ? <CompressorChoiceTool />
-            : tool === "plant-layout" ? <PlantLayoutTool />
-            : tool === "gmp-layout" ? <GmpLayoutTool />
-            : tool === "syngas" ? <SyngasTool />
-            : tool === "materials" ? <MaterialsTool />
-            : tool === "correlation-simplicity" ? <CorrelationSimplicityTool />
-            : tool === "data-reconciliation" ? <DataReconciliationTool />
-            : tool === "solvent-mixture" ? <SolventMixtureTool />
-            : tool === "linear-algebra-without-pain" ? <LinearAlgebraTool />
-            : tool === "relaxation" ? <RelaxationTool />
-            : tool === "wegstein" ? <WegsteinTool />
-            : tool === "active-set-qp" ? <ActiveSetQpTool />
-            : tool === "optimizers" ? <OptimizersTool />
-            : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
-            : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
-            : tool === "filter-press-cycle" ? <FilterPressTool />
-            : tool === "gas-line" ? <GasLineTool />
-            : tool === "how-many-phases" ? <HowManyPhasesTool />
-            : tool === "two-roots" ? <TwoRootsTool />
-            : tool === "lub-scaleup" ? <LubScaleupTool />
-            : tool === "batch-membrane" ? <BatchMembraneTool />
-            : tool === "least-squares" ? <LeastSquaresTool />
-            : <UnmountedTool tool={active} />}
-        </Suspense>
+            IT ALSO KEEPS checkGui's SABOTAGE ARM NON-VACUOUS, which is worth
+            stating because it is load-bearing: the exposure probe puts `inset: 0`
+            on the workspace container's LAST element child and counts what that
+            covers.  With every control inside the tool's own subtree the count
+            would be 0 and the harness would refuse the run as vacuous.  This
+            caption sits OUTSIDE that last child, which is the one control the
+            other ten pages have always rested on (exposure.mjs: reach 1). */}
+        <TeachesLine tool={active} pageRef={pageRef} />
+        {/* THE ORIGIN LEGEND (DEV.md 4c C112, points 15 and 18), drawn here
+            once for every tool: which of the four origins this page's numbers
+            have -- read from the tool's own registry entry -- and what each
+            word means.  Every result panel inside the tool carries its own
+            OriginMark; tests/methodOrigins.test.ts holds the two together. */}
+        <OriginLegend origins={active.origins} />
+        {/* The engine's own warnings on the runs behind this page -- a model
+            used outside its validity when a knob reaches an extreme, in the
+            engine's words (DEV.md 4c C112, point 17).  Drawn only when there
+            is something to say. */}
+        <EngineCaveats />
+        {/* "Find in EduTools" -- drawn once here, opened from the Find button
+            on the line above and from the tab's Tool menu (DEV.md 4c C113). */}
+        <EduToolsFind />
+        {/* A bounded full-height flex column for the tool: each manages its own
+            setup panel, and this container keeps it inside the workspace
+            whatever the viewport does — never reached into, only sized. */}
+        {/* `data-method-tool` names the tool the dispatch below renders, and
+            `data-method-loading` marks the lazy chunk still on its way: the site
+            smoke (`bin/drive-app --edutools`, DEV.md 4c C122) reads both to know
+            the page it opened is the page it asked for, rendered, before it
+            judges anything.  Read by nothing in the app. */}
+        <Box ref={pageRef} data-method-tool={tool} style={{ flex: 1, minHeight: 0, minWidth: 0, display: "flex",
+          flexDirection: "column", overflow: "hidden" }}>
+          <Suspense fallback={
+            <Group data-method-loading="" justify="center" mt="xl"><Loader size="sm" /></Group>
+          }>
+            {/* THE DISPATCH REFUSES WHAT IT DOES NOT KNOW (2026-08-18).
+                This chain used to END in `<BreakthroughTool/>`, so ANY tool id it
+                did not name rendered the adsorption breakthrough curve under that
+                tool's caption, its "teaches" line and its Theory-Guide link — a
+                page that looks finished and draws someone else's physics.  It
+                nearly shipped: the Hunter-Nash tool was built, its registry entry
+                written, and the only thing that stopped a Hunter-Nash page
+                drawing a breakthrough curve was a human noticing.  A visible gap
+                is strictly better than an invisible falsehood, so an unmounted id
+                now SAYS SO, by name, where the construction would have been. */}
+            {tool === "mccabe" ? (
+              <McCabeTool catalogue={catalogue}
+                localUnifac={localUnifac} componentFiles={componentFiles} />
+            ) : tool === "psychro" ? <PsychroTool catalogue={catalogue} componentFiles={componentFiles} />
+              : tool === "kremser" ? <KremserTool />
+              : tool === "entu" ? <EpsilonNtuTool />
+              : tool === "pinch-composite" ? <PinchCompositeTool />
+              : tool === "pump-system" ? <PumpSystemTool />
+              : tool === "compression" ? <CompressionTool />
+              : tool === "dryer-selection" ? <DryerSelectionTool />
+              : tool === "fault-diagnosis" ? <FaultDiagnosisTool />
+              : tool === "loop-placement" ? <LoopPlacementTool />
+              : tool === "merkel" ? <MerkelTool />
+              : tool === "rayleigh" ? <RayleighTool />
+              : tool === "levenspiel" ? <LevenspielTool />
+              : tool === "vanheerden" ? <VanHeerdenTool />
+              : tool === "approach-to-equilibrium" ? <ApproachToEquilibriumTool />
+              : tool === "limiting-reactant" ? <LimitingReactantTool />
+              : tool === "reaction-enthalpy" ? <ReactionEnthalpyTool />
+              : tool === "standard-state" ? <StandardStateTool />
+              : tool === "equilibrium-landscapes" ? <EquilibriumLandscapesTool />
+              : tool === "declared-pathways" ? <DeclaredPathwaysTool />
+              : tool === "reactor-ladder" ? <ReactorLadderTool />
+              : tool === "route-screening" ? <RouteScreeningTool />
+              : tool === "element-potential" ? <ElementPotentialTool />
+              : tool === "drying" ? <DryingCurveTool />
+              : tool === "breakthrough" ? <BreakthroughTool />
+              : tool === "hunter-nash" ? <TieTriangleTool />
+              : tool === "column-control" ? <ColumnControlTool />
+              : tool === "thiele" ? <ThielePelletTool />
+              : tool === "fug" ? <FugShortcutTool />
+              : tool === "what-is-temperature" ? <WhatIsTemperatureTool />
+              : tool === "what-is-entropy" ? <WhatIsEntropyTool />
+              : tool === "what-is-exergy" ? <WhatIsExergyTool />
+              : tool === "utilities-heat-quality" ? <UtilitiesHeatQualityTool />
+              : tool === "thermometer-trust" ? <ThermometerTrustTool />
+              : tool === "property-trust" ? <PropertyTrustTool />
+              : tool === "property-origins" ? <PropertyOriginsTool />
+              : tool === "property-data-sources" ? <DataSourcesTool />
+              : tool === "database-to-parameters" ? <DatabaseToParametersTool />
+              : tool === "sentence-to-decision" ? <SentenceToDecisionTool />
+              : tool === "open-molecular-tools" ? <OpenMolecularToolsTool />
+              : tool === "stiff-chemistry" ? <StiffChemistryTool />
+              : tool === "interior-point" ? <InteriorPointTool />
+              : tool === "four-ways-mixture" ? <FourWaysMixtureTool />
+              : tool === "cosmo-sac-theory" ? <CosmoSacTheoryTool />
+              : tool === "local-composition" ? <LocalCompositionTool />
+              : tool === "sle-pair" ? <SlePairTool />
+              : tool === "unifac-theory" ? <UnifacTheoryTool />
+              : tool === "pcsaft-theory" ? <PcSaftTheoryTool />
+              : tool === "claus-gibbs" ? <ClausGibbsTool />
+              : tool === "sour-water" ? <SourWaterTool />
+              : tool === "rules-of-thumb" ? <RulesOfThumbTool />
+              : tool === "ponchon-savarit" ? <PonchonSavaritTool />
+              : tool === "flash-operating-line" ? <FlashOperatingLineTool />
+              : tool === "bjerrum" ? <BjerrumTool />
+              : tool === "salt-mixing" ? <SaltMixingTool />
+              : tool === "bode" ? <BodeTool />
+              : tool === "tear-streams" ? <TearStreamsTool />
+              : tool === "case-assembly" ? <CaseAssemblyTool />
+              : tool === "run-log" ? <RunLogTool />
+              : tool === "front-end-loading" ? <FrontEndLoadingTool />
+              : tool === "sines-pta" ? <SinesPtaTool />
+              : tool === "ip-strategy" ? <IpStrategyTool />
+              : tool === "tree-of-chemistry" ? <TreeOfChemistryTool />
+              : tool === "patent-expiry" ? <PatentExpiryTool />
+              : tool === "economics-errors" ? <EconomicsErrorsTool />
+              : tool === "plant-running-cost" ? <PlantRunTool />
+              : tool === "site-process-price" ? <SiteProcessPriceTool />
+              : tool === "demand-forecast" ? <DemandForecastTool />
+              : tool === "plant-cost" ? <PlantCostTool />
+              : tool === "campaign-plan" ? <CampaignPlanTool />
+              : tool === "transfer-unit" ? <TransferUnitTool />
+              : tool === "process-safety" ? <ProcessSafetyTool />
+              : tool === "overpressure" ? <OverpressureTool />
+              : tool === "pool-fire" ? <PoolFireTool />
+              : tool === "stack-dispersion" ? <StackDispersionTool />
+              : tool === "residue-curves" ? <ResidueCurvesTool />
+              : tool === "column-design" ? <ColumnDesignTool />
+              : tool === "feed-stage" ? <FeedStageTool />
+              : tool === "fitted-model-limits" ? <FittedModelLimitsTool />
+              : tool === "column-network" ? <ColumnNetworkTool />
+              : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
+              : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
+              : tool === "batch-adsorption" ? <BatchAdsorptionTool />
+              : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
+              : tool === "chromatography" ? <ChromatographyTool />
+              : tool === "operator-panels" ? <OperatorPanelsTool />
+              : tool === "fluidised-beds" ? <FluidisedBedsTool />
+              : tool === "fast-and-slow" ? <FastSlowTool />
+              : tool === "how-do-we-know-k" ? <KnowKTool />
+              : tool === "methane-assembly" ? <MethaneAssemblyTool />
+              : tool === "equilibrium-or-rate-based" ? <EquilibriumOrRateBasedTool />
+              : tool === "one-flux-many-units" ? <OneFluxManyUnitsTool />
+              : tool === "bund" ? <BundTool />
+              : tool === "letdown" ? <LetdownTool />
+              : tool === "control-valve" ? <ControlValveTool />
+              : tool === "compressor-choice" ? <CompressorChoiceTool />
+              : tool === "plant-layout" ? <PlantLayoutTool />
+              : tool === "gmp-layout" ? <GmpLayoutTool />
+              : tool === "syngas" ? <SyngasTool />
+              : tool === "materials" ? <MaterialsTool />
+              : tool === "correlation-simplicity" ? <CorrelationSimplicityTool />
+              : tool === "data-reconciliation" ? <DataReconciliationTool />
+              : tool === "solvent-mixture" ? <SolventMixtureTool />
+              : tool === "linear-algebra-without-pain" ? <LinearAlgebraTool />
+              : tool === "relaxation" ? <RelaxationTool />
+              : tool === "wegstein" ? <WegsteinTool />
+              : tool === "active-set-qp" ? <ActiveSetQpTool />
+              : tool === "optimizers" ? <OptimizersTool />
+              : tool === "which-towel-dries-first" ? <WhichTowelTool />
+              : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
+              : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
+              : tool === "filter-press-cycle" ? <FilterPressTool />
+              : tool === "gas-line" ? <GasLineTool />
+              : tool === "how-many-phases" ? <HowManyPhasesTool />
+              : tool === "two-roots" ? <TwoRootsTool />
+              : tool === "lub-scaleup" ? <LubScaleupTool />
+              : tool === "batch-membrane" ? <BatchMembraneTool />
+              : tool === "least-squares" ? <LeastSquaresTool />
+              : <UnmountedTool tool={active} />}
+          </Suspense>
+        </Box>
       </Box>
-    </Box>
+    </OriginWordsProvider>
   );
 }
 
@@ -865,6 +875,15 @@ function TeachesLine({ tool, pageRef }: {
    * survive — so a declared breakpoint is the right instrument and it is
    * stated as a judgement rather than dressed as a measurement. */
   const narrow = useNarrowViewport();
+  //  C535 Drying pilot: on a family in the pilot (STUDENT_WORDS_FAMILIES) the
+  //  chapter asks for a PREDICTION, and the tool's `teaches` sentence states the
+  //  answer above it (the external review, point 3).  There the line reads the
+  //  family and the chapter's one-line `why` instead; `teaches` still serves
+  //  the catalogue, the home and Find.
+  const fam = familyOf(tool.id);
+  const pilotWhy = fam && originWordsMode(fam.id) === "words"
+    ? fam.steps.find((s) => s.tool === tool.id)?.why : undefined;
+  const caption = pilotWhy !== undefined ? `${fam!.title}: ${pilotWhy}` : tool.teaches;
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>
@@ -872,7 +891,7 @@ function TeachesLine({ tool, pageRef }: {
         {...(narrow
           ? { lineClamp: 2 as const }
           : { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } })}>
-        {tool.teaches}
+        {caption}
       </Text>
       {/*  THE CURATOR, NAMED WHERE THE STUDENT IS.  Vitor, 2026-09-24: the
           person who curates an EduTool should be mentioned on it, not only

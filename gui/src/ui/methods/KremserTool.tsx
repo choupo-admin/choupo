@@ -74,7 +74,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { Suspense, lazy, useMemo, useState, type ComponentProps } from "react";
-import { lessonStepper, LessonReferences, Tex } from "./lessonStep.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Group, Loader, LoadingOverlay, SegmentedControl, Stack,
   Text, Title, Tooltip,
@@ -87,7 +88,6 @@ import {
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { KREMSER_LIMITS, KREMSER_QUIZ, KREMSER_STEPS } from "./kremserLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import { OriginMark } from "./origin.js";
 
@@ -481,8 +481,6 @@ export function KremserTool(): JSX.Element {
     );
   }
 
-  const step = lessonStepper(KREMSER_STEPS);
-
   const chips = (
       <Group gap={8} align="center" wrap="wrap">
         {active && (
@@ -515,20 +513,25 @@ export function KremserTool(): JSX.Element {
       </Group>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+  const lead0 = active?.components.find((c) => c.recovery != null);
+  const lead = (
+    <>
+      The question: how many equilibrium stages does an absorber need to take a given fraction of a
+      solute out of the gas? The one idea: when the equilibrium and operating lines are both
+      straight, the staircase sums to a closed form in the absorption factor A = L/(K V) and the
+      stage count N. The first number:{" "}
+      {active && lead0
+        ? <>in the engine&apos;s own absorber {active.unit} (N = {active.stages} stages) {lead0.name}{" "}
+          has A = {lead0.A.toFixed(3)}, the Kremser formula gives a recovery of{" "}
+          {kremserRecovery(lead0.A, active.stages).toFixed(4)}, and the stage-by-stage run gives{" "}
+          {lead0.recovery != null ? lead0.recovery.toFixed(4) : "n/a"}.</>
+        : <>it is read from the engine&apos;s own absorber run, which appears here when the run
+          finishes.</>}
+    </>
+  );
 
-        <Box>
-          <Title order={3}>Absorption, and the staircase that became a formula</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The third time you meet the same construction — and the first time
-            it collapses into something you can write on one line.
-          </Text>
-        </Box>
-
-        {step(1)}
-
+  const compareBench = (
+    <>
         <Box>
           <Title order={5}>Compare the formula with a solved column</Title>
           <Text size="sm" mt={4}>
@@ -539,9 +542,15 @@ export function KremserTool(): JSX.Element {
           </Text>
         </Box>
 
+    </>
+  );
+
+  const runBench = (
+    <>
         <OriginMark of={["engine", "page"]} note="the stars, A, K and the stage profile: the absorber solved in this browser (choupoSolve); the Kremser curves and the deviation: the closed form evaluated on this page at the engine's A" />
         {chips}
 
+        {chips}
       {source === "classroom" && classroom.err && (
         /* The engine's refusal/error, VERBATIM -- a refusal is a teaching
            surface, never to be paraphrased away. */
@@ -587,13 +596,11 @@ export function KremserTool(): JSX.Element {
         </Box>
       </Box>
 
-      {/* The figure comes second (DEV.md 4c C277): steps 2-3 now explain what
-          the student has just watched. */}
-      {step(2)}
-      {step(3)}
+    </>
+  );
 
-      {step(4)}
-
+  const captionBench = (
+    <>
       {active && (
         <Text size="xs" c="dimmed">
           Kremser assumes one constant absorption factor{" "}
@@ -610,23 +617,25 @@ export function KremserTool(): JSX.Element {
         </Text>
       )}
 
-        <Box>
-          <Title order={5}>What this does not model</Title>
-          <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-            {KREMSER_LIMITS.map((l) => (
-              <Text key={l.id} size="xs" c="dimmed">
-                <b>{l.title}</b> {l.body}
-              </Text>
-            ))}
-          </Box>
-        </Box>
-
-        <LessonQuiz title="Check your understanding" questions={KREMSER_QUIZ}
-          lesson={KREMSER_STEPS} />
-
-        <LessonReferences tool="kremser" />
-      </Stack>
-    </Box>
+    </>
   );
+
+  const doc: LessonDoc = {
+    title: "Absorption, and the staircase that became a formula",
+    lead,
+    question: "The third time you meet the same construction — and the first time "
+      + "it collapses into something you can write on one line.",
+    steps: KREMSER_STEPS, quiz: KREMSER_QUIZ, limits: KREMSER_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }, { kind: "bench", node: compareBench }],
+      try: [{ kind: "bench", node: runBench }],
+      // The figure comes second (DEV.md 4c C277): steps 2-4 explain what the student has watched.
+      see: [
+        { kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 },
+        { kind: "bench", node: captionBench },
+      ],
+      why: [],
+    },
+  };
+  return <LessonDocument tool="kremser" doc={doc} />;
 }

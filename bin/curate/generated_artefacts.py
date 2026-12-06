@@ -169,7 +169,9 @@ ENTRIES = [
        note="only the regions between BEGIN/END GENERATED unit-acceptance "
             "markers; the rest of the catalogue is hand-written.  Runs both "
             "binaries' --describe-units (DEV.md 4c C188 slice C)"),
-    _e("llmCatalogue", ["docs/ai/catalogue.md"],
+    _e("llmCatalogue", ["docs/ai/catalogue.md", "docs/ai/catalogue-components.md", "docs/ai/catalogue-nrtl.md",
+       "docs/ai/catalogue-wilson.md", "docs/ai/catalogue-uniquac.md", "docs/ai/catalogue-henry.md",
+       "docs/ai/catalogue-electrolytes.md", "docs/ai/catalogue-eos.md"],
        [PY, "bin/curate/gen_llm_catalogue.py"],
        [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
        note="C580: the served list of component names and binary pairs, from "
@@ -179,6 +181,11 @@ ENTRIES = [
        [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",
        note="C618: the served EduTool catalogue, from generated/methodTools.json "
             "(itself held by check_method_tools)"),
+    _e("aiStartBundle", ["docs/ai/start-bundle.md"],
+       [PY, "bin/curate/gen_ai_bundle.py"],
+       [PY, "bin/curate/gen_ai_bundle.py", "--check"], "pre",
+       note="C620/C621: start-here + brief + capabilities served at one address; "
+            "any edit to the three sources must regenerate it"),
     _e("capabilityIndex", ["docs/ai/capabilities.md"],
        [PY, "bin/curate/capability_index.py"],
        [PY, "bin/curate/capability_index.py", "--check"], "pre",

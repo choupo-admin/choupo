@@ -80,3 +80,11 @@ diag    fit_X_c2               fit.0.ci95       4.7835009269       1e-3
 diag    fit_X_c2               fit.0.value      -4.48346           1e-5
 diag    fit_X_c3               fit.0.ci95       95.4047259825      1e-3
 diag    fit_X_c3               fit.0.value      -73.8395           1e-5
+source  fit_X_c1               liquidDensity    measured.labWater29815K_NaClMgCl2_liquidDensity exact
+source  fit_X_c1               liquidViscosity  stated.labWater29815K_NaClMgCl2_liquidViscosity exact
+source  fit_X_c2               liquidDensity    measured.labWater29815K_Na2SO4NaCl_liquidDensity exact
+source  fit_X_c2               liquidViscosity  stated.labWater29815K_Na2SO4NaCl_liquidViscosity exact
+source  fit_X_c3               liquidDensity    measured.labWater29815K_NaClNa2SO4MgCl2CaCl2_liquidDensity exact
+source  fit_X_c3               liquidViscosity  stated.labWater29815K_NaClNa2SO4MgCl2CaCl2_liquidViscosity exact
+source  fit_pore_neutral       liquidDensity    measured.labWater29815K_glycerol_liquidDensity exact
+source  fit_pore_neutral       liquidViscosity  stated.labWater29815K_glycerol_liquidViscosity exact

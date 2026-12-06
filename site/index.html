@@ -635,6 +635,19 @@
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(done, function () {});
           });
         });
+        document.querySelectorAll(".manual-copy").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var src = b.getAttribute("data-src");
+            var done = function () { var o = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = o; }, 2000); };
+            var fail = function () { window.location.href = src; };
+            var text = fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+            if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+              navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then(function (s) { return new Blob([s], { type: "text/plain" }); }) })]).then(done, fail);
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              text.then(function (s) { return navigator.clipboard.writeText(s); }).then(done, fail);
+            } else { fail(); }
+          });
+        });
       })();
     </script>
   </section>

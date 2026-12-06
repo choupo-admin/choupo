@@ -1,0 +1,73 @@
+{
+ "about": "Recorded engine runs for the why-did-it-not-dry decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
+ "engineCommit": "6c679874a6",
+ "case": "tutorials/steady/drying/convDryer01_sugar_curve",
+ "specification": 0.008,
+ "options": [
+  {
+   "id": "asIs",
+   "label": "Do nothing: the co-current dryer as it is",
+   "unit": "co",
+   "moved": "nothing",
+   "kpis": {
+    "X_final": 0.0235887139723,
+    "X_equilibrium_inlet_air": 0.00116558884515,
+    "Y_air_in": 0.0127007206027,
+    "Y_air_out": 0.0392964587978,
+    "T_air_out": 359.749557246
+   }
+  },
+  {
+   "id": "air",
+   "label": "Double the air",
+   "unit": "co",
+   "moved": "every flow of hotAir x 2",
+   "kpis": {
+    "X_final": 0.0100877581722,
+    "X_equilibrium_inlet_air": 0.00116558884705,
+    "Y_air_in": 0.0127007206228,
+    "Y_air_out": 0.0270163413185,
+    "T_air_out": 386.77234422
+   }
+  },
+  {
+   "id": "area",
+   "label": "Double the contact area",
+   "unit": "co",
+   "moved": "area of the co-current dryer 300 -> 600 m2",
+   "kpis": {
+    "X_final": 0.0209443357863,
+    "X_equilibrium_inlet_air": 0.00116558884515,
+    "Y_air_in": 0.0127007206027,
+    "Y_air_out": 0.039695144651,
+    "T_air_out": 358.82599384
+   }
+  },
+  {
+   "id": "dry",
+   "label": "Dry the intake air to a quarter of its water",
+   "unit": "co",
+   "moved": "the water of hotAir x 0.25",
+   "kpis": {
+    "X_final": 0.021103894801,
+    "X_equilibrium_inlet_air": 0.000299671283577,
+    "Y_air_in": 0.00317518015067,
+    "Y_air_out": 0.0301455479115,
+    "T_air_out": 358.377426621
+   }
+  },
+  {
+   "id": "counter",
+   "label": "Flow counter-current, same area and air",
+   "unit": "counter",
+   "moved": "the case's own counter-current dryer",
+   "kpis": {
+    "X_final": 0.00474416128024,
+    "X_equilibrium_inlet_air": 0.00116558884515,
+    "Y_air_in": 0.0127007206027,
+    "Y_air_out": 0.042137601796,
+    "T_air_out": 353.26332801
+   }
+  }
+ ]
+}

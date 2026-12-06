@@ -111,9 +111,21 @@ export function NewCaseModal({ opened, onClose }: { opened: boolean; onClose: ()
           <Alert color="orange" variant="light" icon={<IconAlertTriangle size={16} />} p="xs">
             <Text size="xs">{navError}</Text>
             <Text size="xs" c="dimmed" mt={4}>
-              The bridge serves the workspace.  Without it, create from a terminal:
-              <code> newCase &lt;name&gt;</code>.
+              Creating an empty case needs the workspace bridge (<code>bin/runGui</code> on
+              your PC).  Here you can still open a case:
             </Text>
+            <Group gap="xs" mt={6}>
+              {([
+                ["Open Case from AI answer…", "choupo:welcome:open-answer"],
+                ["Open Case from .zip…", "choupo:welcome:open-zip"],
+                ["Browse tutorials", "choupo:welcome:open-tutorial"],
+              ] as const).map(([label, ev]) => (
+                <Button key={ev} size="xs" variant="default"
+                  onClick={() => { close(); window.dispatchEvent(new CustomEvent(ev)); }}>
+                  {label}
+                </Button>
+              ))}
+            </Group>
           </Alert>
         )}
         {loading && !cur && (

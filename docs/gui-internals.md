@@ -561,3 +561,22 @@ A stream what-if on T or P patches the one token of the authored `0/` text
 (`case/streamStatePatch.ts`); it used to re-render the file from (F, T, P,
 composition) and dropped a declared `phase` / `vaporFraction` (fixed, pinned
 in `tests/scratch.test.ts`).
+
+## 13. One open funnel, three sources (C617 S1)
+
+A case enters the app from a folder, a `.zip` or an assistant's pasted answer,
+and all three meet in `cases/caseArchive.ts caseFromEntries` (one case root =
+the folder holding `system/controlDict`; refusals written for the student),
+then `MenuBar.tsx openConverging` (on disk with the bridge, `loadExternalCase`
+in memory on the hosted site).  The answer's door is File, "Open Case from AI
+answer…" (`ui/OpenFromAnswerDialog.tsx`; also the Welcome screen, the top bar's
+icon and the New Case dead end without a bridge): a paste box, not an editor.
+`agent/clipboardContext.ts parseAiAnswer` reads it once (a block closes at
+`=== END FILE ===` or at the next header; fence lines are dropped and said; an
+unclosed last block refuses the whole answer as cut off; eight refusals, each a
+message pastable back to the assistant) and `cases/loadCase.ts
+openedCaseFromAnswer` feeds the funnel.  Without `system/controlDict` the answer
+is changes to the open case (`applyEdits`) or refused.  Only GRAMMAR is checked
+(the GUI's dict parser); the engine checks the rest at Run.  The copy half stays
+in `ui/ClipboardBridge.tsx`.  The promise the menu label keeps is
+`docs/ai/prompts.md`; `tests/openFromAnswer.test.ts` holds the two equal.
