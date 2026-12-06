@@ -1,6 +1,6 @@
 # Pack: drivers (sweeps, design specs, optimisation, Pareto fronts: `system/outerDict`)
 
-budget: 1400 words (~2240 tokens)
+budget: 1430 words (~2288 tokens)
 
 Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; "I need P_out = X" is section 3. The CSV is plotted by one click in the app: tell the student to run and click the chip. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver (`fitParameters` under `choupoProps`, pack `properties`). Optimising a process that EXISTS, with plant data: first `optimise-and-fit.md` section 1 (what to ask, calibrate before optimising, how to report).
 
