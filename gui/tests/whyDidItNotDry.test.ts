@@ -299,30 +299,32 @@ describe("the pages", () => {
     expect(h).toContain("6 · To dry faster, load less");
     expect(h).toContain("8 · The spray chamber");
   });
-  it("the selection page is one lesson document of blocks: question, the prediction and the selector, the explanations, the checks, the foot; the kept headings, no hand parts", () => {
-    commitPrediction("choose-type", 2);
+  it("the selection page is one handbook chapter: the tree first, the sections by subject, the problems and the limits at the foot; no hand parts", () => {
     const h = html(DryerSelectionTool);
     const at = (needle: string): number => h.indexOf(needle);
-    // the harness selectors of the old sections survive: question, try (act), see (explain), check, limits
-    const q = at('data-lesson-section="question"'), tr = at('data-lesson-section="try"');
-    const see = at('data-lesson-section="see"'), lim = at('data-lesson-section="limits"');
-    for (const p of [q, tr, see, lim]) expect(p).toBeGreaterThan(0);
-    expect(q).toBeLessThan(tr);
-    expect(tr).toBeLessThan(see);
-    expect(at('data-lesson-anchor="check"')).toBeGreaterThan(tr);
+    const sec = (id: string): number => at(`data-handbook-section="${id}"`);
+    const order = ["tree", "classification", "feed", "heat", "scale", "gas", "energy", "tables", "tests"].map(sec);
+    for (const p of order) expect(p).toBeGreaterThan(0);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    const lim = at('data-lesson-section="limits"'), prob = at('data-lesson-section="check"');
+    expect(prob).toBeGreaterThan(sec("tests"));
+    expect(lim).toBeGreaterThan(prob);
     expect(lim).toBeGreaterThan(at('data-card="bill-of-tests"'));
-    // the selector (act) comes before any table; the arrangements and the bill of tests sit in the explanations
-    expect(at("data-dryer-tree")).toBeGreaterThan(tr);
-    expect(at("data-dryer-tree")).toBeLessThan(see);
+    // the selector comes before any table; the arrangements and the tests card sit in their sections
+    expect(at("data-dryer-tree")).toBeGreaterThan(sec("tree"));
+    expect(at("data-dryer-tree")).toBeLessThan(sec("classification"));
     expect(at("data-dryer-tree")).toBeLessThan(at("data-dryer-comparison"));
     expect(at("data-dryer-tree")).toBeLessThan(at("data-table=\"muj-1.1\""));
-    expect(at(">Which way the gas meets the solid</h5>")).toBeGreaterThan(see);
-    expect(at('data-card="bill-of-tests"')).toBeGreaterThan(at(">Which way the gas meets the solid</h5>"));
-    for (const t of ["The nine side by side", "Which way the gas meets the solid", "What the sale does not show"])
+    expect(at("data-arrangement-cards")).toBeGreaterThan(sec("gas"));
+    expect(at("data-arrangement-cards")).toBeLessThan(sec("energy"));
+    expect(at('data-card="bill-of-tests"')).toBeGreaterThan(sec("tests"));
+    for (const t of ["Comparison of the nine types", "Choice of arrangement", "Numbers a dryer calculation takes from a test"])
       expect(at(`>${t}</h5>`), t).toBeGreaterThan(0);
-    for (const needle of ["Ask the tree", "data-habitual-tables", "data-dryer-energy",
+    for (const needle of ["data-habitual-tables", "data-dryer-energy",
       "data-checklist-table", "The drum dryer in two books"])
       expect(h.indexOf(needle), needle).toBeGreaterThan(0);
+    // nothing waits for an answer
+    expect(h).not.toContain("Commit my prediction");
     // no drawer: nothing the chapter menu lists is hidden in a closed <details>
     expect(h).not.toContain('data-drawer="reference"');
     // the hand-placed parts are retired on purpose
