@@ -309,6 +309,44 @@ ReactiveVLE::doseToPH(scalar T_K, const sVector& nApp, const sVector& nTitrant,
     return electrolyte::doseToPH(in, speciate, verbosity);
 }
 
+std::string ReactiveVLE::neutralSpeciesForBridge(
+    const std::vector<std::pair<std::string, scalar>>& bridge) const
+{
+    //  Both sides reduced to the solver's master set by the same chaining:
+    //  H is kept as itself, a master is itself, a derived species goes
+    //  through its formation list.  nuWater is not part of the comparison.
+    auto reduce = [this](const std::vector<std::pair<std::string, scalar>>& v)
+    {
+        std::map<std::string, scalar> m;
+        for (const auto& [sp, nu] : v)
+        {
+            if (sp == "H") { m["H"] += nu; continue; }
+            for (const auto& [mm, k] : masterComposition(sp))
+                m[mm] += nu * k;
+        }
+        for (auto it = m.begin(); it != m.end();)
+            it = (std::abs(it->second) < 1.0e-12) ? m.erase(it) : std::next(it);
+        return m;
+    };
+    const auto want = reduce(bridge);
+    std::string out;
+    for (const auto& r : spec_->reactions())
+    {
+        if (r.z != 0.0) continue;
+        const auto have = reduce(r.masters);
+        if (have.size() != want.size()) continue;
+        bool same = true;
+        for (const auto& [k, v] : want)
+        {
+            auto it = have.find(k);
+            if (it == have.end() || std::abs(it->second - v) > 1.0e-9)
+            { same = false; break; }
+        }
+        if (same) out += (out.empty() ? "" : "|") + r.species;
+    }
+    return out;
+}
+
 std::vector<std::pair<std::string, scalar>>
 ReactiveVLE::masterComposition(const std::string& species) const
 {

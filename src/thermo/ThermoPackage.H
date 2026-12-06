@@ -612,6 +612,17 @@ public:
     // a false "has datum" that the kernel would then throw on.
     bool hasEnthalpyDatum(std::size_t i) const;
 
+    //- C631 S3a-0: WHICH rung of `speciesPhaseEnthalpy` prices component i
+    //  and the REFERENCE FORM (4.2 of docs/design/c631-heat-of-aqueous-
+    //  reactions.md) that rung implies.  Reads only; announces nothing; moves
+    //  no number.  The order below mirrors speciesPhaseEnthalpy's.
+    struct EnthalpyRung
+    {
+        std::string rung;           // the leg speciesPhaseEnthalpy takes
+        std::string referenceForm;  // what the leg prices the component AS
+    };
+    EnthalpyRung enthalpyRung(std::size_t i) const;
+
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
     // (crystal -> solvent, the dissolved-vs-crystalline rung), resolved
@@ -623,7 +634,11 @@ public:
     // no-silent-crutch credo, applied to solvents).  The crystalliser reads
     // the SAME number so its duty and the elements-datum stream balance
     // reconcile from one sourced value.
-    std::optional<scalar> dHsolnForSolute(std::size_t i) const;
+    //  `announce` false = the same decision with no advisory and no stderr line
+    //  (the rung table of C631 S3a-0 asks it at build time and must not print
+    //  what the run would not); `source` receives where the number came from.
+    std::optional<scalar> dHsolnForSolute(std::size_t i, bool announce = true,
+                                          std::string* source = nullptr) const;
 
     // C377: the electrolyte SOLVENT's liquid enthalpy above its liquid-Cp
     // record's declared window, from the component's reference equation

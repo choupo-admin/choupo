@@ -1681,7 +1681,8 @@ scalar ThermoPackage::H_real(scalar T, scalar P_Pa, const sVector& y) const
 // the crystal on the SAME elements floor:  h_aq = Hf_crystal + dHsoln + INTcp.
 // This resolves WHICH solvent the dHsoln is read for and returns dHsoln [J/mol]
 // (nullopt when the component is not such a solute).
-std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
+std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i, bool announce,
+                                                     std::string* source) const
 {
     if (i >= n()) return std::nullopt;
     const Component& c = components_[i];
@@ -1700,7 +1701,8 @@ std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
     if (SolutionRegistry::has(c.name(), solvent))
     {
         const SolutionPair& sp = SolutionRegistry::byPair(c.name(), solvent);
-        if (defaulted)
+        if (source) *source = "solution/" + c.name() + "-" + solvent + ".dat";
+        if (defaulted && announce)
             if (AdvisoryLog::instance().add("thermo", "info", "solution",
                     "dHsoln(" + c.name() + "): solvent not named -> DEFAULT = "
                     + solvent + "; solution/" + c.name() + "-" + solvent + ".dat"
@@ -1763,7 +1765,13 @@ std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
             }
             if (seen && !clash)
             {
-                if (AdvisoryLog::instance().add("thermo", "info",
+                if (source)
+                {
+                    *source = "admitted solid phase";
+                    for (const auto& ph : aqueous_.solidPhases)
+                        if (byPhase.count(ph)) { *source += " " + ph; break; }
+                }
+                if (announce && AdvisoryLog::instance().add("thermo", "info",
                         "dHsoln-solidPhase " + c.name(),
                         "from the admitted solid phase's equilibrium dH"))
                     std::cerr << "[thermo] dHsoln(" << c.name() << "): "
@@ -1997,6 +2005,95 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
         std::cerr << "[thermo] " << c.name() << ": no liquidHeatCapacity --"
                      " liquid leg uses the ANNOUNCED Watson-slope fallback\n";
     return c.h_pure_ig(T) - c.Hvap_latent(T);
+}
+
+ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
+{
+    //  C631 S3a-0.  The order IS speciesPhaseEnthalpy's: dissolved/crystalline
+    //  rung, then a declared liquid Cp, then the gas-only trace, then the
+    //  announced Watson-slope fallback (refused for a nonvolatile or a record
+    //  with no liquid model).  Nothing is announced and nothing is priced.
+    EnthalpyRung r;
+    if (i >= n()) { r.rung = r.referenceForm = "out of range"; return r; }
+    const Component& c = components_[i];
+    auto fmt = [](const std::vector<std::pair<std::string, scalar>>& v)
+    {
+        std::string s;
+        for (const auto& [sp, nu] : v)
+        {
+            std::ostringstream o; o << nu;
+            s += (s.empty() ? "" : " + ") + sp + " " + o.str();
+        }
+        return s.empty() ? std::string("-") : s;
+    };
+    std::vector<std::pair<std::string, scalar>> bridge;
+    {
+        auto it = aqueous_.aqueousMapping.find(ComponentId(c.name()));
+        if (it != aqueous_.aqueousMapping.end())
+            for (const auto& st : it->second)
+                bridge.emplace_back(st.species.key, st.nu);
+    }
+    const std::string bridgeTxt = fmt(bridge);
+    const auto* rcfg = reactiveConfig();
+    auto neutral = [&]() -> std::string
+    {
+        if (bridge.empty()) return "no bridge: not in any reaction";
+        const std::string m = reactive_->neutralSpeciesForBridge(bridge);
+        return m.empty() ? "NO neutral species matches the bridge ("
+                           + bridgeTxt + ")"
+                         : "neutral species " + m + " (= " + bridgeTxt + ")";
+    };
+    if (rcfg && i == rcfg->solventIdx)
+    {
+        r.rung = "solvent liquid";
+        r.referenceForm = "itself; enters no reaction";
+        return r;
+    }
+    std::optional<scalar> dh;
+    std::string src;
+    try { dh = dHsolnForSolute(i, /*announce*/ false, &src); }
+    catch (const std::exception& e)
+    {
+        r.rung = "dissolved/crystalline: REFUSES at pricing";
+        r.referenceForm = e.what();
+        return r;
+    }
+    if (dh)
+    {
+        r.rung = "dissolved/crystalline, " + src;
+        if (src.rfind("admitted solid phase", 0) == 0 && reactive_)
+        {
+            const std::string ph = src.substr(src.rfind(' ') + 1);
+            r.referenceForm = "products of the dissolution of " + ph + ": "
+                + fmt(reactive_->masterComposition(ph));
+        }
+        else
+            r.referenceForm = "dissociated ions: " + bridgeTxt;
+        return r;
+    }
+    if (c.hasCpLiquid())
+    {
+        r.rung = "molecular liquid leg (liquid Cp)";
+        r.referenceForm = neutral();
+        return r;
+    }
+    if (c.isGasOnly())
+    {
+        r.rung = "ideal-gas leg (gas-only trace)";
+        r.referenceForm = neutral() + "; for the progress only";
+        return r;
+    }
+    if (c.hasNoLiquidModel() || c.isNonvolatile())
+    {
+        r.rung = "REFUSED at pricing (no liquid Cp, "
+               + std::string(c.isNonvolatile() ? "nonvolatile" : "no liquid model")
+               + ")";
+        r.referenceForm = bridge.empty() ? "-" : bridgeTxt;
+        return r;
+    }
+    r.rung = "Watson-slope fallback h_ig - Hvap (announced)";
+    r.referenceForm = neutral() + "; for the progress only";
+    return r;
 }
 
 //  C377: the electrolyte solvent above its liquid-Cp window.  See the header.

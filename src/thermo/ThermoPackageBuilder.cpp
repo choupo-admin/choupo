@@ -2123,6 +2123,7 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     *identityHolder = out.resolvedIdentity(*identityHolder,
                                            v2->lookupWordOrDefault("binaryPairsBase", ""));
     out.setIdentity(*identityHolder, v2->subDict("equilibrium")->lookupWordOrDefault("formulation", ""));
+
     out.verifyRecordLawPins(pins, v2->subDict("equilibrium")->lookupWordOrDefault("formulation", "?"));
     out.traceSelf();                                       // C398 review row CV-20
 
@@ -2164,6 +2165,23 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
                 aq.aqueousMapping[ComponentId(c.name())] = c.aqueousMapping();
 
         out.declareAqueousChemistry(std::move(aq));
+    }
+
+    //  C631 S3a-0: on the reactive package, the table of each component's
+    //  enthalpy RUNG and the REFERENCE FORM it implies (design 4.2).  Reads
+    //  only; no number depends on it.  Printed once per distinct table (the
+    //  package is rebuilt per pass and per unit thermo{}).
+    if (out.hasReactiveEquilibrium() && thermoAnnounce())
+    {
+        std::string tbl;
+        for (std::size_t i = 0; i < out.n(); ++i)
+        {
+            const auto rr = out.enthalpyRung(i);
+            tbl += "[enthalpy rung] " + out.comp(i).name() + " | " + rr.rung
+                 + " | reference form: " + rr.referenceForm + "\n";
+        }
+        static std::set<std::string> printed;
+        if (printed.insert(tbl).second) std::cout << tbl;
     }
     return out;
 }

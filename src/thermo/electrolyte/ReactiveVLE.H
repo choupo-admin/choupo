@@ -433,6 +433,14 @@ public:
     std::vector<std::pair<std::string, scalar>>
     masterComposition(const std::string& species) const;
 
+    //  C631 S3a-0 (reads only).  The NEUTRAL species of the network whose
+    //  formation, reduced to masters (H kept, nuWater ignored), equals the
+    //  given component bridge reduced the same way (acetic acid -> HAc,
+    //  NH3 -> NH3aq).  Names every match, "" when none.  The bridge is the
+    //  component's `aqueousMapping` as (species, nu) pairs.
+    std::string neutralSpeciesForBridge(
+        const std::vector<std::pair<std::string, scalar>>& bridge) const;
+
     // Speciate a material AS A LIQUID -- no phase split, no flash.  This is
     // what a stream REPORT needs: the decomposition must describe the material
     // the stream file carries, so that it collapses back onto it exactly.
