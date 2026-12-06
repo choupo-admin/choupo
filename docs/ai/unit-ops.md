@@ -4096,6 +4096,11 @@ name otherwise).  Adds the KPIs `T_solid_final`, `h_conv`,
 `solidEnergy_closure_rel` (the unit's heat balance closes: heat in − heat out
 with the vapour = sensible storage) and the trajectory column `dryer.T_solid_K`.
 
+The EduTool `which-towel-dries-first` (the Drying family's first chapter, Theory Guide
+`sec:drying-two-rooms`) runs this unit twice, the air's `Y` moved, and reads `R_constant`
+(`R_c = k_Y (Y_sat(T_wb) − Y)`), `X_equilibrium` (the floor at the air's water activity) and
+`t_critical`.
+
 KPIs: `X_initial`, `X_critical`, `X_equilibrium`, `X_final`, `T_wb`,
 `R_constant`, `latentDuty_kW`, `latentEnergy_kJ`.  Witnesses:
 `tutorials/batch/drying/dryer01_sucrose_tray` (the linear curve, hand

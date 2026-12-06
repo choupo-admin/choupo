@@ -198,7 +198,9 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "The balances along the length, and what the driving force does in each",
     body: "The drawings show which solid meets which gas; to see what that does to the drying, "
-      + "the page needs the balances along the dryer.  Three of them run along its length.  "
+      + "the page needs the balances along the dryer.  Three of them run along its length (a reader who "
+      + "has not yet met the driving force, the critical moisture X_c or the characteristic curve "
+      + "will find them built up in the Curve chapter, steps 2 to 4).  "
       + "The water balance says that what the solid "
       + "loses the gas gains.  The heat balance says that the gas cools as it gives up the "
       + "heat of evaporation (the engine prices both streams on the package's own enthalpy "
@@ -326,7 +328,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "near the agitated vacuum dryer (the batchDryer is a tray in air, not a jacketed vessel under vacuum).  The spray dryer is the engine's sprayDryer unit, and its "
       + "case dries a sugar solution.  The fluidised-bed type is nearest to the engine's "
       + "solidDryer, a powder dried toward the moisture set by the hot air and its sorption "
-      + "isotherm; it has no fluidisation or bed height.  The continuous convective dryers "
+      + "isotherm (the Start chapter, step 3, defines both the water activity and the isotherm); it has no fluidisation or bed height.  The continuous convective dryers "
       + "(co-current or counter-current over a contact area, as in a rotary dryer) are "
       + "nearest to the convectiveDryer unit, which has no shell, flights or belt.  The "
       + "batch tray dryer is the engine's batchDryer, one tray of wet sucrose in declared "
@@ -589,6 +591,8 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
 export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   {
     id: "feed-form", steps: [1],
+    hint: "Find the row of each type in the feed-form table of step 1 and read what it says for a cake.",
+    hintStep: 1,
     q: "A damp filter cake of granular crystals, lumpy but not a liquid, comes off a "
       + "centrifuge.  By the feed-form table, which of these can take it?",
     options: [
@@ -606,6 +610,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "which-end", steps: [5],
+    hint: "Follow the arrows of the counter-current drawing: where does the gas enter, and where does the solid leave? (step 5)",
+    hintStep: 5,
     q: "In a counter-current dryer, which solid meets the freshest, hottest gas?",
     options: [
       "The wettest solid, at the feed end",
@@ -621,6 +627,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "scale-mode", steps: [3],
+    hint: "Compare 20 kg/h with the scale lines of step 3, and ask what several grades does to the choice.",
+    hintStep: 3,
     q: "A plant makes 20 kg/h of a solid in several grades.  Which does Perry's rule of "
       + "thumb point to?",
     options: [
@@ -636,6 +644,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "energy", steps: [10],
+    hint: "Divide the latent heat of the question by each end of the range, and ask where the rest of the energy goes (step 10).",
+    hintStep: 10,
     q: "Mujumdar's table gives a spray dryer 4,500 to 11,500 kJ per kg of water, and "
       + "evaporating water takes 2257 kJ/kg.  What does the low end of the range say?",
     options: [
@@ -651,6 +661,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "very-sensitive", steps: [2, 3],
+    hint: "Read the heat limit and the scale of the question against the tree of steps 2 and 3, then try them in the tree above.",
+    hintStep: 2,
     q: "A valuable product must not exceed 25 degC and is made at 20 kg/h.  Which type do the "
       + "books point to?",
     options: [
@@ -669,6 +681,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "sublimation", steps: [2],
+    hint: "Compare the two chapters' own numbers in the limits of step 2, not the sentence of Chapter 1.",
+    hintStep: 2,
     q: "Mujumdar's Chapter 1 says the heat for sublimation is severalfold lower than for "
       + "evaporation.  What do his Chapter 11 and Perry's worked example say?",
     options: [
@@ -687,6 +701,8 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "pick-arrangement", steps: [7, 8],
+    hint: "Compare the water in the gas at the outlet (Y out) of the three arrangements in the table of step 7, and the final moisture of each.",
+    hintStep: 7,
     q: "A heat-sensitive product must be dried continuously in hot air.  Which arrangement do "
       + "the books favour, and what does the run on this page show it costs?",
     options: [

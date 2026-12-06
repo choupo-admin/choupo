@@ -276,7 +276,7 @@ export function FilterPressTool(): JSX.Element {
               </Text>
             </>
           )}
-          {problems.map((e) => <Text key={e} size="xs" c="red" ff="monospace">{e}</Text>)}
+          {problems.map((e, i) => <Text key={`${i}:${e}`} size="xs" c="red" ff="monospace">{e}</Text>)}
         </Box>
 
         <LessonQuiz title="Check your understanding" questions={PRESS_QUIZ} lesson={PRESS_STEPS} />

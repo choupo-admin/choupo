@@ -59,6 +59,8 @@ describe("method families", () => {
       expect(familyOf(id)?.id).toBe("phase-equilibrium");
     for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "database-to-parameters", "fitted-model-limits"] as const)
       expect(familyOf(id)?.id).toBe("mixtures");
+    for (const id of ["what-is-exergy", "utilities-heat-quality", "entu", "pinch-composite", "merkel"] as const)
+      expect(familyOf(id)?.id).toBe("heat");
   });
   it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
     const g = globalThis as { window?: unknown };
@@ -76,11 +78,11 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!.steps.map((x) => x.tool);
     expect(ids.indexOf("how-many-phases")).toBe(ids.indexOf("two-roots") + 1);
   });
-  it("the family URL opens the first chapter", () => {
+  it("the drying family URL opens Start, the towel chapter, and Start is first", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=drying" } };
-    try { expect(bootTool()).toBe("psychro"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("which-towel-dries-first"); } finally { g.window = saved; }
   });
   it("the adsorption family URL opens the Isotherm chapter", () => {
     const g = globalThis as { window?: unknown };
@@ -98,10 +100,16 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);
     expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("breakthrough") + 1);
   });
-  it("the row shows the four labels with the open one current", () => {
+  it("Start is the first chapter of Drying, then Chart", () => {
+    const ids = METHOD_FAMILIES.find((f) => f.id === "drying")!.steps;
+    expect(ids[0]!.tool).toBe("which-towel-dries-first");
+    expect(ids[0]!.label).toBe("Start");
+    expect(ids[1]!.tool).toBe("psychro");
+  });
+  it("the row shows the five labels with the open one current", () => {
     setActiveMethodTool("why-did-it-not-dry");
     const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PathBar)));
-    for (const l of ["Choose", "Curve", "Diagnose", "Chart"]) expect(h).toContain(l);
+    for (const l of ["Start", "Choose", "Curve", "Diagnose", "Chart"]) expect(h).toContain(l);
     expect(h.match(/aria-current="page"/g)?.length).toBe(1);
     expect(h).toMatch(/data-family-chapter="why-did-it-not-dry"[^>]*aria-current="page"|aria-current="page"[^>]*data-family-chapter="why-did-it-not-dry"/);
     goToEduToolsHome();

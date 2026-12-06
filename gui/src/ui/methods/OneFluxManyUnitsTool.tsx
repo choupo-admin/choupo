@@ -46,7 +46,7 @@ License
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Anchor, Box, Button, Group, NumberInput, Select, Slider, Stack, Table, Text, Title,
+  Alert, Anchor, Box, Button, Group, NumberInput, Select, Slider, Stack, Table, Text,
 } from "@mantine/core";
 
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
@@ -59,9 +59,8 @@ import {
   type FilmState, type FormId, type HenryForm, type ReactiveInput,
 } from "../../case/oneFluxManyUnits.js";
 import { Panel, Wide, XYPlot } from "./AdsorptionIsothermsTool.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { NOTATION_ROWS, OFMU_ENGINE_SCOPE, OFMU_LIMITS, OFMU_QUIZ, OFMU_STEPS, OFMU_TASK } from "./oneFluxManyUnitsLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 
 /** The Theory Guide section that writes the engine's own film equations. */
 export const THEORY_ANCHOR = "sec:rateBasedSegment";
@@ -71,7 +70,6 @@ const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 const BLUE = "#2a78d6", ORANGE = "#d4572a", GREEN = "#1baf7a", VIOLET = "#8a5cd6", AMBER = "#e0a100";
 
-const step = lessonStepper(OFMU_STEPS);
 const num = (v: number | string): number => (v === "" ? NaN : Number(v));
 
 /** A share drawn as a bar, with its number beside it. */
@@ -568,45 +566,50 @@ function Exercises(): JSX.Element {
 // ---- the page ------------------------------------------------------------------------------
 
 export function OneFluxManyUnitsTool(): JSX.Element {
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto", minWidth: 0 }}>
-        <Box>
-          <Title order={3}>One flux, many units: film coefficients, Henry&apos;s law and reaction in the film</Title>
-          <Text size="sm" c="dimmed" mt={4}>{OFMU_TASK}</Text>
-        </Box>
-
-        <Alert color="gray" variant="light" title="Where Choupo's engine uses these forms">
-          <Text size="sm">{OFMU_ENGINE_SCOPE}</Text>
-          <Text size="sm" mt={6}>
-            The Theory Guide writes the rate-based segment&apos;s own film equations in full:{" "}
-            <Anchor component="button" type="button"
-              onClick={() => openGuide(guideUrl("theoryGuide", THEORY_ANCHOR))}>
-              the rate-based packed segment
-            </Anchor>.
-          </Text>
-        </Alert>
-
-        {step(1)}
-        <FilmConverter />
-        <NotationTable />
-        {step(2)}
-        {step(3)}
-        <HenryConverter />
-        {step(4)}
-        <OverallPanel />
-        {step(5)}
-        <CurvedPanel />
-        {step(6)}
-        <ReactionPanel />
-        {step(7)}
-
-        <LessonQuiz title="Check your understanding" questions={OFMU_QUIZ} lesson={OFMU_STEPS} />
-
-        <LessonLimits limits={OFMU_LIMITS} />
-        <Exercises />
-        <LessonReferences tool="one-flux-many-units" />
-      </Stack>
-    </Box>
+  // The lead's number is the page's own arithmetic on its own preset, Missen Example 9-6 (a).
+  const lead6 = reactive(MISSEN_9_6);
+  const lead = (
+    <>
+      The question: a film coefficient, a Henry constant and a flux each come in a different
+      form, so which form is which, how do I convert, and what changes when the solute reacts
+      in the liquid? The one idea: the flux is ONE number, and every coefficient is that flux
+      divided by a different driving force. The first number: for CO<sub>2</sub> into 0.1 mol/L
+      NaOH (Missen Example 9-6 (a), the page&apos;s own preset) the Hatta number is{" "}
+      {sig(lead6.Ha, 3)} and the van Krevelen-Hoftijzer enhancement factor {sig(lead6.Evkh, 3)}:
+      the reaction multiplies the flux that many times.
+    </>
   );
+  const alerts = (
+    <Alert color="gray" variant="light" title="Where Choupo's engine uses these forms">
+      <Text size="sm">{OFMU_ENGINE_SCOPE}</Text>
+      <Text size="sm" mt={6}>
+        The Theory Guide writes the rate-based segment&apos;s own film equations in full:{" "}
+        <Anchor component="button" type="button"
+          onClick={() => openGuide(guideUrl("theoryGuide", THEORY_ANCHOR))}>
+          the rate-based packed segment
+        </Anchor>.
+      </Text>
+    </Alert>
+  );
+  const b = (node: JSX.Element) => ({ kind: "bench" as const, node });
+  const doc: LessonDoc = {
+    title: "One flux, many units: film coefficients, Henry's law and reaction in the film",
+    lead,
+    question: OFMU_TASK,
+    steps: OFMU_STEPS, quiz: OFMU_QUIZ, limits: OFMU_LIMITS,
+    sections: {
+      question: [
+        { kind: "step", n: 1 }, b(<FilmConverter />), b(<NotationTable />),
+        { kind: "step", n: 2 }, { kind: "step", n: 3 }, b(<HenryConverter />),
+      ],
+      try: [],
+      see: [{ kind: "step", n: 4 }, b(<OverallPanel />)],
+      why: [
+        { kind: "step", n: 5 }, b(<CurvedPanel />),
+        { kind: "step", n: 6 }, b(<ReactionPanel />),
+        { kind: "step", n: 7 }, b(<Exercises />),
+      ],
+    },
+  };
+  return <LessonDocument tool="one-flux-many-units" doc={doc} alerts={alerts} />;
 }

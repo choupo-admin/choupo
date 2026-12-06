@@ -39,9 +39,13 @@
 
   THE INHERENT CHARACTERISTICS ARE CONVENTIONS of valve makers, not laws of
   fluid mechanics: linear f = x, equal percentage f = R^(x-1) with the
-  rangeability R declared, quick opening f = sqrt(x).  No source is cited,
-  because no primary source for the shapes was read; the page says "by
-  convention" and the reader declares R.  Equal percentage is not zero at
+  rangeability R declared, quick opening f = sqrt(x).  The NAMES and their
+  definitions were read in the Control Valve Handbook, 6th ed. (Emerson
+  2023, pp. 26-31; linear and equal percentage from ISA 51.1); the two
+  FORMULAS are the page's (equal percentage is the exponential that equal
+  steps of travel giving equal fractional steps of Cv implies; the square
+  root is a drawing), so the page still says "by convention" and the
+  reader declares R.  Equal percentage is not zero at
   x = 0 (f = 1/R); a real valve seats and leaks, which the page does not
   model.
 

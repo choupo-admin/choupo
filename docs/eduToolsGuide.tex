@@ -62,7 +62,12 @@ some work a closed form on the page, quote a cited source or a recorded
 run, or start from values the reader sets.  Every result on a page says
 which: it carries one of four origin marks --- \emph{engine},
 \emph{page}, \emph{reference} or \emph{assumption} --- explained in a
-legend above the tool.
+legend above the tool.  On the Drying pages the mark
+speaks in plain words instead: \emph{computed now by Choupo} (a value a
+control updates), \emph{stored result of case} (a recorded run that does
+not change with the controls), \emph{see the arithmetic} (it unfolds),
+\emph{reference value} and \emph{assumed}; the four kinds underneath are
+unchanged.
 
 \begin{keyidea}
 This guide is a \textbf{lesson companion}, not a theory manual.  It says
@@ -115,6 +120,24 @@ same order, because a lesson is more portable than a description:
   \item \textbf{User Guide} --- authoring cases on disk, which is where any
         finding from a tool should end up.
 \end{itemize}
+
+\subsection*{The chapter skeleton and its five anchors}
+
+Every chapter is drawn by one renderer.  Its original path is a fixed order of
+sections: the question, try it with the engine, what you see, why it goes
+wrong, check yourself, limits and sources.  A chapter may instead be written
+as a sequence of \emph{blocks}, each carrying one of five anchors
+(\emph{question}, \emph{your turn}, \emph{what happened, and why},
+\emph{check}, \emph{limits and sources}; \emph{what can go wrong} is added only
+where a failure is worth a section).  The order is free and anchors repeat, so
+a chapter can ask, let the student act, explain, act again and check, while the
+reader still recognises each part by its small tag.  Two further pieces belong
+to this path.  A \emph{prediction} hides everything the engine computes until
+the student commits a guess; afterwards the page shows what the student said
+beside what the engine shows (an ordering of the engine's numbers, never a
+claim about physics).  A \emph{lead} may orient the student and name the block
+that holds the conclusion, with a ``short of time'' link to it, but it gives no
+number.  Chapters that do not use blocks are drawn exactly as before.
 
 % =====================================================================
 \section{How a tool feeds itself}\label{sec:edu-feeding}
@@ -496,6 +519,9 @@ efficiency.}
 
 % ---------------------------------------------------------------------
 \subsection{Absorption: the Kremser shortcut, judged}\label{sec:edu-kremser}
+The first chapter (\emph{Stages}) of the \emph{Absorption and extraction} family (\code{family=absorption-extraction}:
+\emph{Stages}, \emph{Height}, \emph{Units}, \emph{Extraction}), every chapter on the family skeleton with a ten-minute lead.
+
 
 \declaredanchor{ch:absorber}
 
@@ -3969,12 +3995,28 @@ worth more, how far does it pay to recover heat before the cooling water, and ho
 do steam systems up to supercritical recover heat and why do they need ultra-pure
 water?}
 
-Five steps and five cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
+Five steps, seven cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
 work a kilojoule of heat could yield at 500, 150 and 50\,\textdegree C and at a
-temperature you slide, against an ambient you set.  \textbf{Card~2:} the ideal work
-per kilowatt of cold from ambient down to $-100$\,\textdegree C, and the same at a
-fraction of the ideal COP that you supply (default 0.5, a placeholder).
-\textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
+temperature you slide, against an ambient you set.  \textbf{Card~2:} electricity
+per kilowatt of cold.  The machine evaporates below the cold it serves (an
+evaporator difference, default 5\,K) and condenses above its heat sink (default
+35\,\textdegree C, the value the catalogue ammonia record uses); the card shows the
+evaporating temperature, the Carnot COP $T_{evap}/(T_{cond}-T_{evap})$, the COP at
+a fraction of Carnot that you supply (default 0.50, the ammonia record's
+assumption) and the kilowatts of electricity per kilowatt of cold.  When the
+evaporator is not below the condenser it says that cooling water or air does the
+job and shows no number (no silent clamp).  \textbf{Card~2b:} the refrigerant ladder
+by two rules, (a) an evaporator held above 1\,atm cannot go below the normal
+boiling point and (b) a fluid cannot condense above its critical temperature, so
+a fluid critical below the cooling water needs a warmer stage (a cascade), with
+the boiling and critical points of ammonia, propane, propylene, ethane, ethylene,
+methane and nitrogen read from the catalogue's component records; the secondary
+coolants chilled water and propylene-glycol brine; of all these only chilledWater,
+refrigerationPG and refrigerationNH3 are priced utilities today.
+\textbf{Card~2c:} a heat pump that raises heat, $COP_{heating}=T_{cond}/(T_{cond}-T_{evap})$
+with an exchanger difference at each side, the heat delivered equal to the cold
+taken plus the work (20\,\textdegree C to 80\,\textdegree C, 5\,K each side: 5.12
+Carnot, 2.56 kW of heat per kW of electricity at half of Carnot).  \textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
 choose, with the saturation temperature computed, and thermal oil, fired heater and
 two refrigeration levels at temperatures you type, each ranked by relative exergy
 per kilowatt, never money.  \textbf{Card~4:} one counter-current exchanger between a
@@ -3995,9 +4037,9 @@ critical point.
 \subsubsection*{What this tool does not carry}
 
 No price, no catalogue temperature for oil or fired heaters, no real COP and no
-heat-transfer coefficient: each is an input.  The recovery card is one exchanger,
-not a network; heat pumps, absorption chillers and organic Rankine cycles are only
-named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
+heat-transfer coefficient: each is an input (the fraction of Carnot included).  The
+recovery card is one exchanger, not a network; absorption chillers and organic
+Rankine cycles are only named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
 demineralisation, deaeration, blowdown) are text without a source on the page and
 without limit values.  References: Kemp 2007, R.~Smith 2016, Linnhoff and
 Hindmarsh 1983, Wagner and Pru\ss{} 2002.
@@ -4048,14 +4090,42 @@ witnesses under \file{tutorials/props/solvents/}; the theory and the
 approximations are in the Theory Guide's section on $R_a$ and RED.
 \declaredanchor{ch:hansen-mixture}
 
+\subsection*{The Drying family \quad(\code{family=drying})}
+Drying is read as one family of five chapters, in this order: \emph{Start} (\code{which-towel-dries-first}), \emph{Chart}
+(\code{psychro}), \emph{Curve} (\code{drying}), \emph{Choose} (\code{dryer-selection}) and \emph{Diagnose}
+(\code{why-did-it-not-dry}).  Every chapter asks for a prediction before the engine shows anything, gives a lead with no number, and
+is built on the same five anchors (question, your turn, what happened and why, check, limits); the order is a suggestion, not a lock.  The
+earlier release of the four older pages stays reachable at \file{/v2612/app/}.  The entries below describe each chapter in turn.
+
+\subsection*{Which towel dries first? \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
+The first chapter of the Drying family, \emph{Start}, built for a student who has never dried anything.  Two equally wet towels hang in a dry
+room and in a steamy bathroom: which dries first, and, left all day, does the bathroom's get as dry?  The student commits to both answers
+before the engine shows anything; only then does the page dry two trays of wet sugar in two warm air streams (the engine's \code{batchDryer},
+run twice on \code{batch/drying/dryer01\_sucrose\_tray}, one run per air) and set the prediction beside what the runs show.  Then the water that
+left each tray, and the room the air had left, are read from the runs and named: this is where the humidity ratio $Y$ is first met, for a
+purpose.  A slider makes the humid air wetter and both trays run again, and the floor, the moisture the solid holds in balance with its air,
+rises; the page teaches \emph{water activity} and \emph{floor} here, first.  Four checks carry a hint and a second try, and a last decision
+(a stored engine run, disabled until it is recorded) asks the student to justify the choice by naming the numbers that decided it.  Towels are
+not in the engine, so trays of sugar stand in for them, and the first line of the Limits says so.  Theory: Section~\ref{sec:drying-two-rooms}.
+\declaredanchor{sec:drying-two-rooms}
+
 \subsection*{Psychrometric chart \quad(\code{tool=psychro})}
 The humid-gas state map: saturation, relative-humidity lines,
 adiabatic-saturation and true wet-bulb lines, over any carrier gas and
 condensable pair the catalogue can serve.  Every line is engine-computed.
+The page is the \emph{Chart} chapter of the Drying family, on the five anchors (question, your turn, what happened and why, check, limits):
+the student first predicts which of two airs, one warm and one cold and misty, carries more water in each kilogram of dry air, and only then does the
+engine read both states and draw the chart; the lead names no number.  The steps, the Lewis-number card and the altitude trap follow, each
+engine panel marked as computed now in the browser, and the four checks carry a hint and a second try.  A last decision, a stored engine run
+of \code{psychro02\_air\_water} (two intake days heated to the same temperature, the script \code{c535\_chart\_decision.py}), asks which intake
+leaves more room for water and why, by naming the engine numbers.  The default carrier is air.
 \declaredanchor{ch:drying}
 
 \subsection*{Why did it not dry? \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
-Page A of the dryer pages, ``the water, the air, the clock''.  Three cards, each a live figure on engine runs of
+The last chapter of the Drying family, \emph{Diagnose}, on five anchors (a question, your turn, what happened and why, a check, limits)
+and a lead that orients and gives no number.  The student first predicts whether twice the time would fix a dryer that left its product wet;
+the engine runs wait for that commit, and the chips of the page then show which of four dryers answer to time at all.  Water activity is
+taught first in \emph{Start}, and this page reminds and points back.  Three cards, each a live figure on engine runs of
 bundled cases (the typescript orders, takes ratios and converts bases; it predicts nothing).  \emph{Ten percent of
 what?}\ converts between the wet and the dry basis and shows each case's own feed and product on both, with the
 engine's wet-basis kpi beside the converted value.  \emph{Three ceilings} runs four cases side by side
@@ -4064,7 +4134,11 @@ engine's wet-basis kpi beside the converted value.  \emph{Three ceilings} runs f
 time-limited, isotherm-bound, or ``not classified'' --- that orders the engine's own numbers against tolerances
 printed beside it and lists the numbers it used; an air-flow slider and a sweep show where the cliff is.  The solid
 and evaporative dryers have no clock, and the card says so.  \emph{The humid day} runs the tray case in five airs of
-rising humidity: the floor $X_e$ rises, and a specification below it is unreachable at any time.  Theory: Section~\ref{sec:drying-three-ceilings}.
+rising humidity: the floor $X_e$ rises, and a specification below it is unreachable at any time.  Every quiz question carries a hint and
+a second try, and a last \emph{decision} puts one specification to a co-current dryer and four remedies (double the air, double the area,
+dry the intake, flow counter-current), then asks which two engine numbers explain the winner; its numbers are a stored run of
+\code{convDryer01\_sugar\_curve} written by \code{bin/curate/c535\_diagnose\_decision.py}, each row marked with the engine commit.
+Theory: Section~\ref{sec:drying-three-ceilings}.
 \declaredanchor{sec:drying-three-ceilings}
 
 \subsection*{When do I open the press? \quad(\code{tool=filter-press-cycle})}\label{sec:edu-filter-press-cycle}
@@ -4164,19 +4238,24 @@ A fourth card, \emph{the day of a tray dryer}, puts the engine's drying time of 
 inside a cycle of load, dry, unload and clean, whose three handling times you declare (assumptions, marked): it prints the cycle, the batches
 and the dry solid per day, and the share of the cycle in which nothing dries, to show that halving the drying time does not double the output.
 Theory: Section~\ref{sec:drying-tray-day}.
+The page is the \emph{Curve} chapter of the Drying family, on the five anchors: the student predicts whether a wet tray loses water at one
+steady pace until it is dry before the engine integrates it, the lead names no number, and the question no longer states what the curve shows.
+Each engine panel says whether it is computed now in the browser or a stored run; the seven checks carry a hint and a second try, and a last
+decision, a stored engine run of \code{dryer01\_sucrose\_tray} (the script \code{c535\_curve\_decision.py}), asks whether to halve the loading or heat
+the air to reach a specification by a deadline, and which engine numbers explain the winner.  Water activity and the Lewis number are
+pointed back to the Start and Chart chapters, where they are first taught.
 \declaredanchor{ch:drying}
 
 \subsection*{Which dryer for which product \quad(\code{tool=dryer-selection})}\label{sec:edu-dryer-selection}
-The page reads in four named parts, each a group of the chapter menu, with the steps numbered 1 to 12 in reading order.
-\emph{Choose: which dryers stay in the race} opens on the selection tree (feed form, heat sensitivity, scale, mode) and its
-answer, then steps 1 to 4, the nine types drawn, and the side-by-side table.
-\emph{What to ask of the product} holds the books' checklist and the bill of tests: the numbers the engine takes from a
-test of the sample (critical moisture, the falling-rate curve, the gas-film coefficient, the sorption constants)
-against those the plant decides, each with the number the bundled case declares.
-\emph{Which way the gas meets the solid} is the three flow arrangements (steps 5 to 8).
-\emph{What the sale does not show} is what stands before and after the dryer, which of these the engine models, the energy
-bill, the habitual tables of the books and where the books disagree (steps 9 to 12); the quiz, the limits and the sources follow.
-A short line under the title links the four parts; nothing is hidden in a closed drawer.
+The third chapter of the Drying family, \emph{Choose}, on the five anchors, with the steps numbered 1 to 12 in reading order and a lead that
+orients and gives no number.  The question block shows the first-screen sentence, the feed-form table and the heat and scale steps; the student
+then predicts a dryer type for a sugar solution, and only after the commit is the books' selection tree drawn, with the type it names first
+set beside the prediction.  The explanations follow: the nine types and the side-by-side table; which way the gas meets the solid (steps 5 and 6);
+the same dryer run three ways by the engine (steps 7 to 9, the three arrangement cases, live in the browser); and what the sale does not show
+(steps 10 to 12: the energy bill, the habitual tables, the checklist and the bill of tests, what stands before and after the dryer).  Checks sit
+after the blocks they test, each with a hint and a second try; the quiz, the limits and the sources close the page.  Where the page uses an idea
+taught earlier in the family (water activity and the isotherm in \emph{Start}, the driving force and the critical moisture in \emph{Curve}) it says
+where, for a reader who opens Choose alone; nothing is hidden in a closed drawer.
 A \emph{selection} aid: the nine dryer types that do most of the drying ---
 spray, direct-heat rotary, fluidised bed, tray, belt, drum, freeze, the flash (pneumatic-conveying)
 dryer and the agitated vacuum dryer (conical, double-cone, pan) ---
@@ -4512,10 +4591,28 @@ the dynamic reactor chapter whose controller contract the runs use.
 \declaredanchor{ch:dyn-cstr}
 
 \subsection*{Cooling tower, Merkel \quad(\code{tool=merkel})}
+The last chapter (\emph{Tower}) of the \emph{Heat} family (\code{family=heat}: \emph{Quality}, \emph{Utilities},
+\emph{Exchanger}, \emph{Pinch}, \emph{Tower}): where a plant's heat comes from, what it is worth, how much can be
+recovered and where the rest goes.  \emph{Quality} (\emph{What is exergy?}), \emph{Utilities}, \emph{Exchanger} and
+\emph{Tower} are on the family skeleton (question, try it, what you see, why it goes wrong, check yourself, limits and
+sources) with a ten-minute lead; \emph{Pinch} keeps its own three moments (understand, experiment, verify) under the same
+ten-minute lead, which orients and gives no number because the page asks for a prediction before each run.
 The saturated-air enthalpy curve above, the operating line below, and the
 gap between them shaded --- that gap is the driving force the packing has
 to buy.  A chip holds the four-point Chebyshev hand method against the
-engine's converged integral.
+engine's converged integral.  A sixth card, \emph{the hot day}, answers what a
+heat wave does to a tower sized for a design wet bulb read from a climate
+record as a percentile (a value exceeded only a small fraction of the hours of
+a year; the ASHRAE climatic design tables are the cited source, whose
+percentages differ between editions, and the page quotes only the hours
+arithmetic).  A table of \emph{recorded} engine runs holds the tower fixed
+(rating mode) and raises the incoming air at constant relative humidity: the
+cold water follows the wet bulb up by less than a kelvin per kelvin, the
+approach narrows, and the duty the same tower takes falls.  It is a record
+(\code{bin/curate/c570\_merkel\_hotday\_table.py}), not a live run, and the
+live knobs above reproduce any row.  The consequence for the plant, warmer
+cooling water at every condenser, is argued from it and pointed at the cold
+card of \code{tool=utilities-heat-quality}.
 \declaredanchor{ch:coolingTower}
 
 \subsection*{Batch still, Rayleigh \quad(\code{tool=rayleigh})}
@@ -4526,6 +4623,11 @@ rigorously integrated still.
 \declaredanchor{ch:rayleigh}
 
 \subsection*{Pump against system curve \quad(\code{tool=pump-system})}
+The first chapter (\emph{Pump}) of the \emph{Pressure and flow} family (\code{family=pressure-and-flow}: \emph{Pump},
+\emph{Gas line}, \emph{Compress}, \emph{Choose}, \emph{Letdown}), every chapter on the family skeleton with a ten-minute
+lead.  The control valve joins the family once a source for its installed characteristic and authority has been read;
+its page cites none today.
+
 The operating point as an intersection: the pump's pressure rise falling
 with flow against the pipe system's demand rising with it.  The tool is
 explicit that the ``pump curve'' is whatever the pump \emph{model}
