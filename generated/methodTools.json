@@ -587,8 +587,8 @@
       "steps": [
         {
           "tool": "two-roots",
-          "label": "Roots",
-          "why": "One fluid: the loop of a cubic, its spinodals, its vapour pressure, and the root the engine takes.",
+          "label": "Cubic roots",
+          "why": "One pure fluid on a cubic: isotherm, spinodals, saturation pressure, metastable states, the root the engine returns.",
           "href": "/app/?workspace=methods&tool=two-roots"
         },
         {
@@ -2338,11 +2338,11 @@
     },
     {
       "id": "two-roots",
-      "label": "Why does a fluid have two roots? The loop, the spinodals, equal areas",
-      "blurb": "See why a cubic gives two roots, and which the engine takes.",
+      "label": "Roots of a cubic equation of state",
+      "blurb": "Roots of a cubic equation of state: spinodals, saturation, the engine's root.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "Why a cubic equation of state returns three volumes at one temperature and pressure and what each is: the van der Waals loop of a subcritical isotherm of propane on Peng-Robinson, the two spinodals where the slope of the isotherm changes sign and the unstable stretch between them, Maxwell's equal areas as the equality of fugacity that fixes the model's vapour pressure, the metastable superheated liquid and subcooled vapour between saturation and spinodal, and the engine's root picker: the root of the phase it was asked for, and a labelled pseudo-root at the spinodal where that phase has stopped existing.  The loop is the page's algebra with the engine's constants; the vapour-label roots, the saturation pressure and the advisory are a recorded engine run.",
+      "teaches": "The roots of a cubic equation of state at one temperature and pressure, for propane on Peng-Robinson: the equation and its constants as the engine evaluates them, the cubic in Z, the two spinodals from beta = h(u) and the unstable interval between them, the saturation pressure of the equation as equal fugacity on the liquid and vapour roots (Maxwell's equal areas), the metastable superheated liquid and subcooled vapour, and the engine's root selection: the root of the named phase, and past that phase's spinodal its spinodal volume as an announced pseudo-root.  The loop is the page's algebra with the engine's constants; the vapour-label Z along the isotherm is the engine's run in the browser; the cubic's saturation pressure and the advisory are a recorded engine run.",
       "origins": [
         "engine",
         "page"

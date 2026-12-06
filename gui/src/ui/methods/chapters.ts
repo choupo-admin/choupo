@@ -657,6 +657,25 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
     "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
   },
+  "two-roots": {
+    // 2026-12-06 (C535 rollout, Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
+    "between-saturation-and-spinodal-metastable-states": "metastable-states",
+    "check-yourself": "problems",
+    "equal-fugacities-and-equal-areas": "example-3-fugacity-difference-and-loop-areas-at-one-pressure",
+    "equal-fugacities-equal-areas-the-vapour-pressure-of-the-model": "saturation-pressure-of-the-equation-of-state",
+    "one-temperature-one-pressure-three-volumes": "isotherm-of-a-cubic-equation-of-state",
+    "the-question": "isotherm-of-a-cubic-equation-of-state",
+    "the-root-the-engine-returned-along-the-isotherm": "example-6-compressibility-factor-under-the-vapour-label-along-an-isotherm",
+    "the-spinodals-of-every-recorded-isotherm": "example-2-spinodals-of-propane-on-six-isotherms",
+    "the-spinodals-where-the-loop-turns": "spinodals",
+    "try-it": "isotherm-of-a-cubic-equation-of-state",
+    "try-it-count-the-crossings": "example-1-roots-of-the-cubic-at-one-temperature-and-pressure",
+    "try-it-with-the-engine": "isotherm-of-a-cubic-equation-of-state",
+    "what-each-root-is-at-the-slider-s-pressure": "example-5-state-of-each-root-at-one-pressure",
+    "what-you-see": "spinodals",
+    "which-root-the-engine-takes-and-why": "root-selection-in-the-engine",
+    "why-it-goes-wrong": "metastable-states",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

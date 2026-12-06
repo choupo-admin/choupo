@@ -4176,7 +4176,7 @@
         {
           "text": "Maxwell, J. C. (1875). On the Dynamical Evidence of the Molecular Constitution of Bodies. Nature 11, 357–359.",
           "doi": "10.1038/011357a0",
-          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in step 3 from the chemical potential, and the article is cited as its origin.",
+          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in the section Saturation pressure of the equation of state from the chemical potential, and the article is cited as its origin.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1038/011357a0: author Clerk-Maxwell, title 'On the Dynamical Evidence of the Molecular Constitution of Bodies', container Nature, volume 11, pages 357-359, year 1875 matched (the article not read)",
