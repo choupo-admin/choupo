@@ -26,214 +26,362 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-/*---------------------------------------------------------------------------*\
-  equilibriumOrRateBasedLesson -- the lesson text of the EduTool
-  `equilibrium-or-rate-based`, "Equilibrium stages or a rate-based model?".
 
-  THE SOURCE RULE (the commission, 2026-11-13).  Every recommendation on this
-  page is one of: (E) something the engine demonstrates on the page; (R) a
-  statement read in a source that could be opened, listed in
-  lessonReferences.json; (A) an assumption of the page, used only for the
-  page's own arithmetic choices.  A recommendation with neither an (E) nor an
-  (R) is not written; the ones dropped for that reason are listed in
+/*---------------------------------------------------------------------------*\
+  equilibriumOrRateBasedLesson -- the text of the EduTool
+  `equilibrium-or-rate-based`, the handbook chapter "Equilibrium-stage and
+  rate-based models of a column" (C535, docs/design/c535-handbook-chapter.md).
+
+  THE SOURCE RULE (the commission, 2026-11-13).  Every recommendation of the
+  chapter is one of: (E) something the engine computes on the page; (R) a
+  statement read in a source listed in lessonReferences.json; (A) an
+  assumption of the page, used only for the page's own arithmetic choices.
+  The candidates dropped for having neither an (E) nor an (R) are listed in
   docs/design/equilibrium-or-rate-based.md.
 
-  Every `file:line` below is held to its text by
-  gui/tests/equilibriumOrRateBased.test.ts.
+  EVERY RELATION IS WRITTEN AS THE ENGINE EVALUATES IT, and the file it is
+  read in is named (DistillationColumn.cpp, TrayEfficiency.H,
+  RateBasedSegment.H, PackingDelft.cpp); gui/tests/equilibriumOrRateBased.test.ts
+  holds each named file to the text the chapter attributes to it.  No engine
+  result is typed here: the numbers of the examples are read from runs on the
+  page (EquilibriumOrRateBasedTool.tsx).
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-/** The student's task, the page's first line. */
-export const EQ_RB_TASK = "I have to design or rate a column: is an equilibrium-stage "
-  + "model with one efficiency enough, or do I need a rate-based model, and how wrong "
-  + "can the simple one be?";
-
-/** The ten-minute lead: the question, the one idea, one worked number.  The
- *  number is the page's own demonstration 1 (column11_murphree, native runs
- *  recorded in docs/design/equilibrium-or-rate-based.md section 3). */
-export const EQ_RB_LEAD: { question: string; idea: string; number: string } = {
-  question: "A column designed with equilibrium stages says it will meet the "
-    + "specification.  Why can that answer be wrong, and how wrong?",
-  idea: "A real tray does not quite bring its vapour to equilibrium with its liquid.  "
-    + "The usual repair is one number per tray, the Murphree efficiency E (the "
-    + "fraction of the way from the entering vapour to equilibrium that the vapour "
-    + "travels on the tray; E = 1 is a perfect stage).  The answer is then only as good "
-    + "as that number, and it fails in two ways: when E is uncertain and the "
-    + "specification is a trace, because the shortfall compounds over every tray; and "
-    + "when the components of a mixture need different values of E, which no single "
-    + "number can hold.  The other repair is a rate-based model, which computes the "
-    + "rate at which each component crosses the interface instead of declaring E.",
-  number: "One benzene and toluene column, designed with E = 0.7 while the real trays "
-    + "give 0.6.  On the column as the tutorial ships it the toluene in the "
-    + "distillate goes from 8.2 % to 9.9 %, a factor of 1.20.  On the same column made "
-    + "taller, with more reflux, so that it makes a trace specification, it goes from "
-    + "163 ppm to 687 ppm, a factor of 4.21: the same 0.1 of efficiency, four times the "
-    + "impurity.",
-};
-
-/** The opening, before any model is named. */
-export const EQ_RB_OPENING = "A real tray does not bring its vapour all the way to "
-  + "equilibrium with its liquid.  The usual way to design with that fact is to keep "
-  + "equilibrium stages and multiply them by an efficiency.  The other way is to stop "
-  + "pretending the stage is at equilibrium and compute the rate at which each "
-  + "component crosses the interface: a rate-based, or nonequilibrium, model.  This "
-  + "page is about why the equilibrium-stage answer can be wrong: it shows on the "
-  + "engine how wrong it can be, and says where the published comparisons found that "
-  + "it was.";
-
-/** What the engine has and has not, stated before anything is run. */
-export const EQ_RB_ENGINE_SCOPE = "Choupo has the first way and not the second.  Its "
-  + "Wang-Henke column method (stage by stage, with constant molar overflow: the "
-  + "molar flows do not change from tray to tray) reads a declared Murphree "
-  + "efficiency and folds it into an effective K-value (K = y/x at equilibrium).  Its "
-  + "simultaneous MESH method (the material, equilibrium, summation and heat "
-  + "equations of every stage solved together) carries the same efficiency inside "
-  + "its equations, on the trays only.  A binary column (two components) at total "
-  + "reflux (all the overhead vapour condensed and returned, nothing withdrawn) can "
-  + "compute its tray efficiency from the tray's geometry; a third component stops "
-  + "the run with an error.  The one rate-based column is a binary packed bed at total reflux "
-  + "(`model rateBased;`): no trays, no feed, no third component.  So everything this "
-  + "page says about rate-based models of tray columns, of columns with a feed and of "
-  + "mixtures of three or more components comes from the papers it cites.  The engine "
-  + "lines behind each statement are listed under Limits and sources.";
+/** The chapter's opening paragraph: its summary. */
+export const EQ_RB_OPENING = "A column model either takes the vapour and the liquid leaving "
+  + "a stage to be in equilibrium and corrects the stage by an efficiency, or computes the "
+  + "rate at which each component crosses the vapour-liquid interface from film "
+  + "mass-transfer coefficients and an interfacial area (a rate-based, or nonequilibrium, "
+  + "model). The Murphree vapour efficiency of a tray is "
+  + "\\(E_{\\mathrm{MV}} = (y_j - y_{j+1})/(y^{*}_j - y_{j+1})\\), the fraction of the way "
+  + "from the entering vapour to the vapour in equilibrium with the liquid leaving the tray. "
+  + "The overall efficiency \\(E_{\\mathrm{O}}\\) is the number of equilibrium stages a "
+  + "separation needs divided by the number of real trays that deliver it. For packing the "
+  + "corresponding quantity is the height equivalent to a theoretical plate, "
+  + "\\(\\mathrm{HETP} = H_{OG}\\,\\ln\\lambda/(\\lambda - 1)\\), with \\(H_{OG} = H_G + "
+  + "\\lambda H_L\\) the height of an overall gas-phase transfer unit and "
+  + "\\(\\lambda = mV/L\\) the stripping factor: the slope of the equilibrium line times the "
+  + "molar vapour flow over the molar liquid flow. One efficiency or one HETP describes a "
+  + "binary section of nearly constant \\(\\lambda\\); it fails for a trace specification "
+  + "when its value is uncertain, for mixtures whose components transfer at different "
+  + "rates, and along a bed in which \\(\\lambda\\) crosses 1. The engine's tray columns "
+  + "take a declared \\(E_{\\mathrm{MV}}\\); a binary tray column at total reflux computes "
+  + "it from the tray geometry; the engine's rate-based column is a binary packed bed at "
+  + "total reflux. The figure is the engine's benzene and toluene column run at seven "
+  + "declared efficiencies, on a per-cent and on a ppm specification.";
 
 export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "One number per tray: the Murphree efficiency",
-    body: "Equilibrium stages with an efficiency is the common approach: the vapour and "
-      + "liquid leaving a stage are taken to be in equilibrium, and the departure of a "
-      + "real tray is handled by an efficiency.  Murphree's vapour efficiency says how far the vapour travels, "
-      + "on its way up through one tray, from what entered the tray towards the vapour "
-      + "that would be in equilibrium with the liquid leaving it.  With E = 1 the tray "
-      + "is an equilibrium stage.  The definition holds for each component, and nothing "
-      + "in it says that every component of a mixture has the same efficiency.  A "
-      + "rate-based model writes, instead, the rate at which each component crosses "
-      + "the interface, from mass-transfer coefficients and an interfacial area, and "
-      + "the efficiency becomes something it computes rather than something you "
-      + "declare.",
-    formula: String.raw`\begin{aligned} y_{i,j} &= E_{\mathrm{MV}}\,y^{*}_{i,j} + \left(1 - E_{\mathrm{MV}}\right) y_{i,j+1} \\ y^{*}_{i,j} &= K_{i,j}\,x_{i,j} \end{aligned}`,
+    title: "Murphree vapour efficiency",
+    body: "Definition. On tray j (trays numbered from the top) the vapour enters from tray "
+      + "j+1 with mole fraction \\(y_{i,j+1}\\) of component i and leaves with \\(y_{i,j}\\); "
+      + "\\(y^{*}_{i,j} = K_{i,j}x_{i,j}\\) is the vapour in equilibrium with the liquid "
+      + "leaving the tray. The Murphree vapour efficiency is the ratio of the change achieved "
+      + "to the change an equilibrium stage would give. It is defined per component and per "
+      + "tray. In a binary the two components have the same value, because \\(y\\) and "
+      + "\\(y^{*}\\) both sum to one; with three or more components the values differ and "
+      + "may lie outside 0 to 1. Because \\(y^{*}\\) refers to the outlet liquid, a "
+      + "cross-flow tray whose liquid is unmixed along its path can show "
+      + "\\(E_{\\mathrm{MV}} > 1\\): the vapour meets liquid richer than the liquid leaving. "
+      + "As the engine evaluates it (DistillationColumn.cpp). The key `murphreeEfficiency` "
+      + "is one declared number applied to every component on every tray; the default is 1. "
+      + "The reboiler and a partial condenser are equilibrium stages. With an efficiency "
+      + "declared, `nStages` counts the real trays plus the reboiler. A value of zero or "
+      + "less stops the run with an error; a value above 1 is accepted and announced in the "
+      + "run log. The Wang-Henke method (`model WangHenke;`, bubble-point, constant molar "
+      + "overflow) folds the relation into an effective K-value, the second relation below, "
+      + "with the vapour from the tray below taken from the previous outer pass, so that "
+      + "the relation holds exactly at convergence and the tridiagonal material balances "
+      + "are unchanged; a component with \\(x_{i,j} \\le 10^{-12}\\) keeps its K. The "
+      + "simultaneous methods (`model simultaneous;`, `model fullMESH;`) eliminate the "
+      + "vapour by the first relation as a recursion from the reboiler upwards; the "
+      + "summation \\(\\sum_i y_{i,j} = 1\\) still places the liquid at its bubble point, "
+      + "and the Jacobian is then dense and taken by finite differences. Difference from "
+      + "the textbook definition: the textbook efficiency is a result, one per component "
+      + "and tray; the engine's is an input, one for the column.",
+    formula: String.raw`\begin{aligned} y_{i,j} &= y_{i,j+1} + E_{\mathrm{MV}}\left(y^{*}_{i,j} - y_{i,j+1}\right), \qquad y^{*}_{i,j} = K_{i,j}\,x_{i,j} \\ K^{\mathrm{eff}}_{i,j} &= \max\!\left(0,\; E_{\mathrm{MV}}\,K_{i,j} + \left(1 - E_{\mathrm{MV}}\right)\frac{y_{i,j+1}}{x_{i,j}}\right) \end{aligned}`,
     where: [
       { sym: "y_{i,j}", means: "mole fraction of component i in the vapour leaving tray j" },
-      { sym: "E_{\\mathrm{MV}}", means: "the Murphree vapour efficiency, one number per tray in the engine" },
-      { sym: "y^{*}_{i,j}", means: "the vapour that would be in equilibrium with the liquid leaving tray j" },
       { sym: "y_{i,j+1}", means: "mole fraction of i in the vapour entering tray j from the tray below" },
-      { sym: "K_{i,j}", means: "the equilibrium ratio y/x of component i at tray j" },
+      { sym: "E_{\\mathrm{MV}}", means: "Murphree vapour efficiency; in the engine one declared number for the column" },
+      { sym: "y^{*}_{i,j}", means: "mole fraction of i in the vapour in equilibrium with the liquid leaving tray j" },
+      { sym: "K_{i,j}", means: "equilibrium ratio y/x of component i at the temperature, pressure and composition of tray j" },
       { sym: "x_{i,j}", means: "mole fraction of i in the liquid leaving tray j" },
+      { sym: "K^{\\mathrm{eff}}_{i,j}", means: "effective K-value of the Wang-Henke method, such that the vapour leaving tray j is the effective K times the liquid" },
     ],
-    note: "The engine applies this relation with one efficiency for every component "
-      + "and every tray, the reboiler and a partial condenser excepted.",
+    note: "Validity of a single value: a binary, or a mixture whose components transfer at "
+      + "nearly equal rates; trays between weeping and flooding. The engine's column "
+      + "with a feed takes the value as declared and computes it from the tray only in the "
+      + "total-reflux column described under Point efficiency.",
   },
   {
     n: 2,
-    title: "Demonstration 1: the efficiency you assume decides a trace specification",
-    body: "Take one benzene and toluene column and run it at seven efficiencies, twice: "
-      + "once as the tutorial ships it, which leaves 5 to 15 % of toluene in the "
-      + "distillate (the overhead product), and once taller and at higher reflux (more "
-      + "of the condensed overhead returned to the column), which leaves parts per "
-      + "million (ppm, a mole fraction of 10^-6): a trace specification, an impurity "
-      + "limit that small.  The equations are the same in both.  What changes is how many trays "
-      + "the efficiency acts on: each tray removes a fraction of what is left, so a "
-      + "small loss of efficiency per tray compounds over the whole column, and on a "
-      + "trace specification it is the exponent that moves.  The overall efficiency "
-      + "relates the equilibrium stages a separation needs to the real trays that "
-      + "deliver it; the engine's tray sweep shows that, for this column, the trays a "
-      + "10 ppm specification needs rise roughly in proportion to one over the "
-      + "efficiency, while the impurity at a fixed number of trays moves by decades.",
-    formula: String.raw`E_{\mathrm{O}} = \frac{N_{\mathrm{eq}}}{N_{\mathrm{real}}}`,
+    title: "Overall column efficiency",
+    body: "Definition. The overall efficiency is the number of equilibrium stages that "
+      + "give a separation divided by the number of real trays that give the same "
+      + "separation at the same reflux. It is a property of a column section and of the "
+      + "separation, where the Murphree efficiency belongs to one tray. For a straight "
+      + "equilibrium line and a straight operating line and a constant "
+      + "\\(E_{\\mathrm{MV}}\\) the two are related by the second relation below (the "
+      + "relation of Lewis; the chapter's test file checks it by marching the Murphree "
+      + "relation over real trays and counting the equilibrium stages of the same "
+      + "separation). At \\(\\lambda = 1\\) the two efficiencies are equal; for "
+      + "\\(\\lambda > 1\\), \\(E_{\\mathrm{O}} > E_{\\mathrm{MV}}\\), and for \\(\\lambda < 1\\), "
+      + "\\(E_{\\mathrm{O}} < E_{\\mathrm{MV}}\\). Each real tray multiplies the remaining "
+      + "impurity by a factor, so at a fixed number of trays the impurity depends "
+      + "exponentially on the efficiency, while the number of trays for a fixed impurity "
+      + "varies roughly as its reciprocal. As the engine evaluates it "
+      + "(DistillationColumn.cpp). A column with a feed reports no overall efficiency: it "
+      + "is obtained by comparing runs, as in Example 2. The binary tray column at total "
+      + "reflux (`model totalReflux;` with an `efficiency` block) reports the KPI "
+      + "`overallTrayEfficiency` by the third relation: the Fenske number of stages "
+      + "between the liquid on the top tray and the liquid on the bottom tray, with the "
+      + "geometric mean of the relative volatilities at those two trays, divided by the "
+      + "number of trays less one. Difference from the textbook definition: the engine's "
+      + "count is taken between the liquids of the two end trays, over the trays that "
+      + "separate them; the reboiler is outside it.",
+    formula: String.raw`\begin{aligned} E_{\mathrm{O}} &= \frac{N_{\mathrm{eq}}}{N_{\mathrm{real}}} \\ E_{\mathrm{O}} &= \frac{\ln\left[1 + E_{\mathrm{MV}}\left(\lambda - 1\right)\right]}{\ln\lambda}, \qquad \lambda = \frac{m\,V}{L} \\ E_{\mathrm{O}} &= \frac{N_t}{N_T - 1}, \qquad N_t = \frac{\ln\left[\dfrac{x_1/(1 - x_1)}{x_{N_T}/(1 - x_{N_T})}\right]}{\ln\bar{\alpha}}, \qquad \bar{\alpha} = \sqrt{\alpha_1\,\alpha_{N_T}} \end{aligned}`,
     where: [
-      { sym: "E_{\\mathrm{O}}", means: "the overall column efficiency" },
-      { sym: "N_{\\mathrm{eq}}", means: "the equilibrium stages the separation needs" },
-      { sym: "N_{\\mathrm{real}}", means: "the real trays that deliver it" },
+      { sym: "E_{\\mathrm{O}}", means: "overall efficiency of a column or of a section" },
+      { sym: "N_{\\mathrm{eq}}", means: "equilibrium stages that give the separation" },
+      { sym: "N_{\\mathrm{real}}", means: "real trays that give the same separation" },
+      { sym: "\\lambda", means: "stripping factor, the slope of the equilibrium line over the slope of the operating line" },
+      { sym: "m", means: "slope dy*/dx of the equilibrium line" },
+      { sym: "V", means: "molar vapour flow", unit: "kmol/s" },
+      { sym: "L", means: "molar liquid flow", unit: "kmol/s" },
+      { sym: "N_t", means: "Fenske number of equilibrium stages between two compositions at total reflux" },
+      { sym: "N_T", means: "number of trays of the total-reflux column (the reboiler excluded)" },
+      { sym: "x_1", means: "light-component mole fraction in the liquid on the top tray" },
+      { sym: "x_{N_T}", means: "light-component mole fraction in the liquid on the bottom tray" },
+      { sym: "\\bar{\\alpha}", means: "geometric mean of the relative volatilities at the top and bottom trays" },
+      { sym: "\\alpha_1", means: "relative volatility, light over heavy, at the top tray" },
+      { sym: "\\alpha_{N_T}", means: "relative volatility at the bottom tray" },
     ],
-    note: "The column is benzene and toluene on the Wang-Henke method, near-ideal and "
-      + "binary: the easy case.  The point is not that it fails; it is how fast the "
-      + "answer moves with the one number you declared.",
+    note: "Validity of the second relation: straight equilibrium and operating lines and "
+      + "one Murphree efficiency for the section. In a column with a feed the stripping "
+      + "factor differs between the two sections, so one overall efficiency for the "
+      + "column is an average of the two.",
   },
   {
     n: 3,
-    title: "Demonstration 2: one tray, three correlations and a measurement",
-    body: "If the efficiency matters that much, where does it come from?  The engine "
-      + "can compute it for one binary tray at total reflux from the tray's geometry "
-      + "and the two phases' properties, by three published correlations of the tray's "
-      + "mass-transfer coefficients: AIChE, Chan and Fair, and Syeda and Chuang.  The "
-      + "tray is a sieve tray (a plate with holes, the vapour bubbling through the "
-      + "liquid on it) with 14 % hole area, in a 1.2 m test column, cyclohexane and "
-      + "n-heptane at 34 kPa, whose overall efficiency was measured over its load range.  "
-      + "The load is the F-factor, defined below.  Two things show at once.  The "
-      + "measured efficiency stays between 63 and 74 % from an F-factor of 1 to 2, "
-      + "and falls only as the tray approaches flood (the load at which the liquid can "
-      + "no longer flow down): for one binary tray, in "
-      + "its normal range, one number is a fair summary.  And the three correlations, "
-      + "on the same tray, disagree with each other by more than the measurement "
-      + "varies; two of them were fitted on data that include these very trays.",
-    formula: String.raw`F_s = u_V\,\sqrt{\rho_V}`,
+    title: "Point efficiency of a tray from the two film resistances",
+    body: "Two-film model on a tray. The vapour passing through the liquid on a tray meets "
+      + "a gas-film and a liquid-film resistance in series. Each is written as a number of "
+      + "transfer units, \\(N_G\\) and \\(N_L\\); the liquid-film term is weighted by the "
+      + "stripping factor, the first relation below, and the point efficiency "
+      + "\\(E_{OG}\\), the Murphree efficiency of the vapour rising through one point of "
+      + "the tray, follows for vapour in plug flow through liquid of uniform composition "
+      + "in the vertical. Liquid flowing across the tray changes composition along its "
+      + "path; the Murphree efficiency of the tray follows from the point efficiency and "
+      + "the Peclet number of the liquid, the third and fourth relations, and equals the "
+      + "point efficiency for fully mixed liquid. Entrained liquid carried to the tray "
+      + "above lowers the result, the fifth relation. As the engine evaluates it "
+      + "(TrayEfficiency.H, which gives the source and page of each equation). The chain "
+      + "is computed only by the binary tray column at total reflux, selected by "
+      + "`efficiency { model AIChE | ChanFair | SyedaChuang; }`; at total reflux "
+      + "\\(\\lambda = m\\). `AIChE` takes \\(N_G\\), \\(N_L\\) and the eddy diffusivity "
+      + "from the sieve-tray correlations of the Bubble-Tray Manual; `ChanFair` takes the "
+      + "volumetric film coefficients and the residence times of the two phases from "
+      + "Chan and Fair, as functions of the approach to flood; `SyedaChuang` computes the "
+      + "point efficiency of a bubbling zone and of a jetting zone and weights them. All "
+      + "three use one slope \\(m\\) per tray, the local slope of the equilibrium curve "
+      + "at the tray liquid, and the same conversion from point to tray efficiency; the "
+      + "fractional entrainment \\(\\psi\\) is a function of the approach to flood. "
+      + "Differences from the textbook treatment: the chord-average slope of the "
+      + "equilibrium curve is replaced by the local slope; the AIChE liquid-rate term is "
+      + "read per length of liquid travel, as Treybal prints it, where another handbook "
+      + "prints it per weir length, a difference TrayEfficiency.H records as open; "
+      + "weeping is outside all three models; the hole area enters the AIChE result only "
+      + "through the hydraulics.",
+    formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,\theta_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
     where: [
-      { sym: "F_s", means: "the F-factor, the load of the tray", unit: "(m/s)(kg/m³)^0.5" },
+      { sym: "N_{OG}", means: "overall gas-phase transfer units of the vapour's passage through the tray" },
+      { sym: "N_G", means: "gas-film transfer units on the tray" },
+      { sym: "N_L", means: "liquid-film transfer units on the tray" },
+      { sym: "E_{OG}", means: "point efficiency" },
+      { sym: "\\mathrm{Pe}", means: "Peclet number of the liquid crossing the tray" },
+      { sym: "Z", means: "length of liquid travel between the weirs", unit: "m" },
+      { sym: "D_E", means: "eddy diffusivity of the liquid on the tray", unit: "m²/s" },
+      { sym: "\\theta_L", means: "residence time of the liquid on the tray", unit: "s" },
+      { sym: "\\eta", means: "auxiliary group of the eddy-diffusion solution" },
+      { sym: "E_a", means: "Murphree efficiency corrected for entrainment" },
+      { sym: "\\psi", means: "fractional entrainment" },
+      { sym: "F_s", means: "F-factor, the vapour load of the tray", unit: "(m/s)(kg/m³)^0.5" },
       { sym: "u_V", means: "vapour velocity on the tower's cross-sectional area", unit: "m/s" },
       { sym: "\\rho_V", means: "vapour density", unit: "kg/m³" },
     ],
-    note: "For a binary the Murphree efficiencies of the two components are the same "
-      + "number, because both the vapour and its equilibrium value sum to one; the "
-      + "engine computes the efficiency for a binary only and refuses a third component.",
+    note: "Validity: a binary. With three or more components the film resistances are "
+      + "coupled through a matrix of diffusivities, and the engine stops a run that asks "
+      + "for a computed efficiency with more than two components. Two of the three "
+      + "correlations were fitted on data that include the tray of Example 3; the figure "
+      + "marks them.",
   },
   {
     n: 4,
-    title: "What the engine cannot show, and what a rate-based model found on real columns",
-    body: "The engine cannot give two components of one mixture different efficiencies, "
-      + "and its one rate-based column is a binary packed bed at total reflux, so the "
-      + "cases where one efficiency is not "
-      + "enough are taken from published work.  Each card below says what was "
-      + "compared, what the equilibrium-stage model got wrong, and the source; which "
-      + "papers were opened for this page is stated under Limits and sources.",
+    title: "HETP of a packed bed",
+    body: "Definition. The height equivalent to a theoretical plate is the packed height "
+      + "divided by the number of equilibrium stages that give the same separation. It "
+      + "is the packed-bed counterpart of the overall efficiency, and like it a property "
+      + "of the packing, the system and the flows together. For a straight equilibrium "
+      + "line and a straight operating line it is the height of an overall gas-phase "
+      + "transfer unit times a function of the stripping factor alone (Seader, Henley and "
+      + "Roper 2016, Eq. 7-87), and \\(H_{OG}\\) is the sum of the gas-film height and "
+      + "\\(\\lambda\\) times the liquid-film height (Eq. 7-86). The factor "
+      + "\\(\\ln\\lambda/(\\lambda - 1)\\) is 1 at \\(\\lambda = 1\\), greater than 1 below it "
+      + "and less than 1 above it. The same packing at the same \\(H_{OG}\\) therefore has "
+      + "a different HETP in a section where the flows differ or for a mixture whose "
+      + "equilibrium line is steeper. As the engine evaluates it. The HETP a packed bed "
+      + "reports (the KPI `HETP`, DistillationColumn.cpp and RateBasedSegment.cpp) is the "
+      + "third relation: the bed height over the Fenske number of stages between the "
+      + "reflux and the liquid leaving the bed, with the geometric mean of the relative "
+      + "volatilities at the two ends. The packing model of the transfer-unit bed "
+      + "(PackingDelft.cpp) also evaluates the first relation at each point of the bed "
+      + "from its own film heights, taking the factor as exactly 1 where "
+      + "\\(|\\lambda - 1| < 10^{-9}\\).",
+    formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
+    where: [
+      { sym: "\\mathrm{HETP}", means: "height equivalent to a theoretical plate", unit: "m" },
+      { sym: "H_{OG}", means: "height of an overall gas-phase transfer unit", unit: "m" },
+      { sym: "H_G", means: "height of a gas-film transfer unit", unit: "m" },
+      { sym: "H_L", means: "height of a liquid-film transfer unit", unit: "m" },
+      { sym: "Z_b", means: "packed height of the bed", unit: "m" },
+      { sym: "x_T", means: "light-component mole fraction of the reflux" },
+      { sym: "x_B", means: "light-component mole fraction of the liquid leaving the bed" },
+    ],
+    note: "Validity of the first relation: straight lines, that is, constant "
+      + "\\(\\lambda\\) over the height considered. Example 4 evaluates the factor; "
+      + "Seader, Henley and Roper's Example 7.7 (\\(\\lambda = 0.76\\), \\(H_{OG}\\) = 1.52 ft, "
+      + "HETP = 1.74 ft) is reproduced there.",
   },
   {
     n: 5,
-    title: "The decision",
-    body: "The table puts what survived in one place.  Every row names where it comes "
-      + "from: a demonstration on this page, or a paper you can open.  An azeotrope, "
-      + "below, is a mixture that boils without changing composition.  Rows that could "
-      + "not be traced to either were left out, and the design note lists them.",
+    title: "Rate-based model of a packed segment",
+    body: "Two-film model of a segment. The vapour and the liquid of a segment of packing "
+      + "are separate control volumes that meet at an interface. Each component crosses a "
+      + "vapour film and a liquid film in series; the interface itself is at equilibrium; "
+      + "the phases leaving the segment are in general away from equilibrium with each "
+      + "other. The textbook form for dilute or equimolar transfer is "
+      + "\\(N = k_y (y^I - y) = k_x (x - x^I)\\), from which, on a straight equilibrium "
+      + "line, the resistances add: \\(1/K_y = 1/k_y + m/k_x\\) and "
+      + "\\(H_{OG} = H_G + \\lambda H_L\\). As the engine evaluates it (RateBasedSegment.H "
+      + "and RateBasedSegment.cpp; `model rateBased;`). The bed is binary, at total "
+      + "reflux, cut into segments numbered from the top. Per segment the unknowns are "
+      + "the two bulk compositions, the two interface compositions, the transfer rate of "
+      + "each component, the temperatures of the bulk vapour, the bulk liquid and the "
+      + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
+      + "equations are the component balances of each phase, the summations, the "
+      + "interface equilibrium with the K-values of the property package, one film "
+      + "relation per phase (the first two relations below, each with a convective term "
+      + "proportional to the total transfer rate), the energy balances of the two bulk "
+      + "phases and the continuity of energy at the interface. Both phases are in plug "
+      + "flow, discretised by the box scheme: the film driving forces use the averages of "
+      + "a segment's inlet and outlet. The film conductances come from the packing "
+      + "model's coefficients and effective area; the film heat-transfer coefficients "
+      + "come from the same coefficients by the analogy of heat and mass transfer. The "
+      + "set is solved by Newton's method on a block-tridiagonal Jacobian. The reboiler "
+      + "below the bed is an equilibrium stage and the condenser is total. After the "
+      + "solution the engine publishes per segment the film heights of the last three "
+      + "relations, the slope \\(m\\) and the liquid-film share of the resistance, "
+      + "\\(\\lambda H_L/H_{OG}\\). Differences from the textbook two-film model: the "
+      + "interface compositions are solved, so the addition of resistances is a reported "
+      + "quantity and plays no part in the solution; the split of the two fluxes is "
+      + "fixed by the interface energy balance, so equimolar counter-diffusion is a "
+      + "result to be compared (the KPIs `fluxRatio_min` and `fluxRatio_max`) where the "
+      + "textbook assumes it; the interface has its own temperature.",
+    formula: String.raw`\begin{aligned} w_1 &= \beta_V\left(y^{I}_1 - \bar{y}_1\right) + \tfrac{1}{2}\left(y^{I}_1 + \bar{y}_1\right) w_t \\ w_1 &= \beta_L\left(\bar{x}_1 - x^{I}_1\right) + \tfrac{1}{2}\left(x^{I}_1 + \bar{x}_1\right) w_t \\ y^{I}_i &= K_i\!\left(T_I, P, x^{I}, y^{I}\right) x^{I}_i, \qquad e_V = e_L \\ \beta &= \frac{c\,k\,a_e\,A\,\Delta z}{V_{\mathrm{ref}}} \\ H_G &= \frac{\Delta z\,v}{\beta_V}, \qquad H_L = \frac{\Delta z\,l}{\beta_L}, \qquad H_{OG} = H_G + m\,\frac{v}{l}\,H_L \end{aligned}`,
+    where: [
+      { sym: "w_1", means: "transfer rate of component 1 from liquid to vapour over the segment, divided by the reference boil-up" },
+      { sym: "\\beta_V", means: "dimensionless conductance of the vapour film of the segment" },
+      { sym: "y^{I}_1", means: "mole fraction of component 1 in the vapour at the interface" },
+      { sym: "\\bar{y}_1", means: "mean of the segment's inlet and outlet bulk vapour mole fractions" },
+      { sym: "w_t", means: "total transfer rate, the sum over the components" },
+      { sym: "\\beta_L", means: "dimensionless conductance of the liquid film of the segment" },
+      { sym: "\\bar{x}_1", means: "mean of the segment's inlet and outlet bulk liquid mole fractions" },
+      { sym: "x^{I}_1", means: "mole fraction of component 1 in the liquid at the interface" },
+      { sym: "y^{I}_i", means: "interface vapour mole fraction of component i" },
+      { sym: "K_i", means: "equilibrium ratio of component i from the property package, at the interface state" },
+      { sym: "T_I", means: "interface temperature", unit: "K" },
+      { sym: "P", means: "pressure of the segment", unit: "Pa" },
+      { sym: "x^{I}", means: "interface liquid composition" },
+      { sym: "y^{I}", means: "interface vapour composition" },
+      { sym: "x^{I}_i", means: "interface liquid mole fraction of component i" },
+      { sym: "e_V", means: "energy arriving at the interface from the vapour side: conduction through the film plus the enthalpy carried by the transfer rates" },
+      { sym: "e_L", means: "energy leaving the interface on the liquid side, the same two terms" },
+      { sym: "\\beta", means: "film conductance of either phase" },
+      { sym: "c", means: "molar density of the phase", unit: "kmol/m³" },
+      { sym: "k", means: "film mass-transfer coefficient of the phase, from the packing model", unit: "m/s" },
+      { sym: "a_e", means: "effective interfacial area per volume of bed, from the packing model", unit: "m²/m³" },
+      { sym: "A", means: "cross-sectional area of the tower", unit: "m²" },
+      { sym: "\\Delta z", means: "height of a segment", unit: "m" },
+      { sym: "V_{\\mathrm{ref}}", means: "reference boil-up that scales the flows and rates", unit: "kmol/s" },
+      { sym: "v", means: "vapour flow of the segment divided by the reference boil-up" },
+      { sym: "l", means: "liquid flow of the segment divided by the reference boil-up" },
+    ],
+    note: "Validity and guards: a binary at total reflux. Fewer than 10 segments stop the "
+      + "run, and so does a relative discretisation error of the HETP, estimated by "
+      + "solving the bed on half the segments, above 0.01. With `limit transferUnits;` the model "
+      + "reduces to the transfer-unit bed \\(dy/dz = (y^{*} - y)/H_{OG}\\), which is how it "
+      + "is held to that model.",
   },
   {
     n: 6,
-    title: "Where HETP fails: it is not a property of the packing alone",
-    body: "A packed bed is often sized with one number, the height equivalent to a "
-      + "theoretical plate.  A catalogue lists it as if it belonged to the packing.  It "
-      + "does not.  For a binary with a straight equilibrium line and a straight "
-      + "operating line the relation below holds (Seader, Henley and Roper 2016): the "
-      + "HETP is the height of an overall gas-phase transfer unit, H_OG, which the "
-      + "packing and the flows set, multiplied by a factor that depends only on lambda, the slope of "
-      + "the equilibrium line times the vapour flow over the liquid flow.  The factor is "
-      + "1 at lambda = 1 and moves away from it on either side, so the same packing at "
-      + "the same H_OG has a different HETP in a section where the flows differ, or for a "
-      + "mixture whose equilibrium line is steeper.  Second, lambda is not constant along "
-      + "a bed: the slope m of the equilibrium line changes with composition and "
-      + "temperature, so one HETP for the whole bed is an average that hides where the "
-      + "bed works.  The engine's rate-based bed shows it below, segment by segment.  "
-      + "Third, in a mixture of more than two components each component has its own "
-      + "slope and its own H_OG, so the relation, applied to one component at a time, "
-      + "gives each its own HETP: HETP_i = H_OG,i ln(lambda_i)/(lambda_i-1) with "
-      + "lambda_i = m_i V / L.  The engine's rate-based column is binary, so this last "
-      + "one is not run on the page; it is the binary relation read component by "
-      + "component, which the page assumes and does not derive.  The efficiencies that "
-      + "Taylor, Wilkinson and Kooijman computed for the stripper's components, above, "
-      + "differ in the same way.",
-    formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1}, \qquad \lambda = \frac{m\,V}{L} \\ H_{OG} &= H_G + \lambda\,H_L \end{aligned}`,
+    title: "Stripping factor along a bed and the local HETP",
+    body: "Where one HETP fails. The stripping factor is a local quantity: the slope "
+      + "\\(m\\) of the equilibrium curve changes with composition and temperature along a "
+      + "bed, and the ratio of the flows changes between sections. For a binary of "
+      + "constant relative volatility \\(\\alpha\\), \\(m = \\alpha/[1 + (\\alpha - 1)x]^2\\), "
+      + "which runs from \\(\\alpha\\) at \\(x = 0\\) to \\(1/\\alpha\\) at \\(x = 1\\): at total "
+      + "reflux, where \\(V = L\\), \\(\\lambda = m\\) crosses 1 inside any bed that spans the "
+      + "composition \\(x = 1/(1 + \\sqrt{\\alpha})\\). Where \\(\\lambda\\) varies, the "
+      + "relation of the HETP to \\(H_{OG}\\) can be applied only locally, the relation "
+      + "below, and \\(H_{OG}\\) and the local HETP move in opposite senses: towards the "
+      + "bottom of a binary bed at total reflux \\(\\lambda\\) rises, the liquid-film term of \\(H_{OG}\\) grows, "
+      + "and the factor \\(\\ln\\lambda/(\\lambda - 1)\\) falls. One HETP for the bed is then "
+      + "an average over a bed whose two ends work differently, and a value measured in "
+      + "one service transfers to another only at the same \\(\\lambda\\). In a mixture of "
+      + "three or more components each component has its own slope \\(m_i\\), hence its "
+      + "own \\(\\lambda_i\\) and its own HETP; this last statement is the binary relation "
+      + "read one component at a time, an assumption of the chapter that the binary "
+      + "engine model leaves unchecked. As the engine evaluates it. The rate-based bed "
+      + "publishes \\(m\\), \\(V\\), \\(L\\) and \\(H_{OG}\\) per segment "
+      + "(RateBasedSegment.cpp); the local stripping factor and the local HETP of "
+      + "Example 6 are the page's arithmetic on those columns. The rate-based bed "
+      + "reports one HETP, the Fenske value of the whole bed.",
+    formula: String.raw`\mathrm{HETP}_k = H_{OG,k}\,\frac{\ln\lambda_k}{\lambda_k - 1}, \qquad \lambda_k = \frac{m_k\,V_k}{L_k}`,
     where: [
-      { sym: "\\mathrm{HETP}", means: "height equivalent to a theoretical plate (the engine's relation is listed under Limits and sources)", unit: "m" },
-      { sym: "H_{OG}", means: "height of an overall gas-phase transfer unit; the rate-based bed publishes it per segment", unit: "m" },
-      { sym: "H_G, H_L", means: "heights of a gas-film and of a liquid-film transfer unit", unit: "m" },
-      { sym: "\\lambda", means: "m V / L, the slope of the equilibrium line times the vapour flow over the liquid flow" },
-      { sym: "m", means: "local slope dy/dx of the equilibrium curve, per segment" },
-      { sym: "V, L", means: "vapour and liquid molar flows in a segment", unit: "kmol/s" },
+      { sym: "\\mathrm{HETP}_k", means: "local HETP of segment k", unit: "m" },
+      { sym: "H_{OG,k}", means: "height of an overall gas-phase transfer unit in segment k, published by the engine", unit: "m" },
+      { sym: "\\lambda_k", means: "stripping factor of segment k" },
+      { sym: "m_k", means: "local slope dy*/dx of the equilibrium curve in segment k, published by the engine" },
+      { sym: "V_k", means: "molar vapour flow in segment k, published by the engine", unit: "kmol/s" },
+      { sym: "L_k", means: "molar liquid flow in segment k, published by the engine", unit: "kmol/s" },
     ],
-    note: "The relation needs straight lines.  In a bed whose lambda changes, the page "
-      + "applies it segment by segment: the local HETP of the second panel is the page's "
-      + "construction, not a number the engine prints.  The engine's own HETP is the bed "
-      + "height over the Fenske stages.",
+    note: "Validity: the relation is exact for straight lines and is applied to segments "
+      + "short enough for the lines to be straight within each.",
+  },
+  {
+    n: 7,
+    title: "Published comparisons of the two models",
+    body: "The engine applies one efficiency to all components and its rate-based column "
+      + "is a binary packed bed at total reflux. The cases in which one efficiency is "
+      + "insufficient (tray columns with a feed, three or more components, reaction in "
+      + "the liquid film) are therefore taken from published comparisons. Each entry "
+      + "states what was compared, what the equilibrium-stage model gave and the source. "
+      + "Which papers were opened for this chapter is stated under Limits and sources.",
+  },
+  {
+    n: 8,
+    title: "Choice of model",
+    body: "The table collects the conditions under which each model is adequate. Every "
+      + "row names its origin: an example of this chapter, computed by the engine, or a "
+      + "published comparison. An azeotrope is a mixture that boils at constant "
+      + "composition; a distillation boundary divides the composition space into regions "
+      + "that equilibrium-stage distillation keeps separate. The requirements and the "
+      + "cost of each model follow the table.",
   },
 ];
 
@@ -317,7 +465,7 @@ export const REFERENCE_FINDINGS: readonly ReferenceFinding[] = [
   },
 ];
 
-/** One row of the decision aid.  `origin` names the demonstration or the paper. */
+/** One row of the selection table.  `origin` names the example or the paper. */
 export interface DecisionRow {
   situation: string;
   use: string;
@@ -330,20 +478,22 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
       + "between weeping and flood.",
     use: "Equilibrium stages with one efficiency.",
     why: "A binary has one Murphree efficiency.  The measured efficiency of one tray "
-      + "stayed between 63 and 74 % over its normal load range, and a 0.1 error in the "
-      + "efficiency moved a per-cent impurity by about a fifth.",
-    origin: "Demonstrations 1 (bulk) and 2 on this page",
+      + "stayed between 63 and 74 % over its normal load range, and on a per-cent "
+      + "specification the impurity changes by a modest factor for 0.1 of efficiency "
+      + "(Example 1).",
+    origin: "Examples 1 and 3 of this chapter",
   },
   {
     situation: "A trace specification, in ppm, reached over many trays.",
     use: "Equilibrium stages only if the efficiency is known to a few points; "
-      + "otherwise carry a margin in trays and check how the impurity moves with it.",
-    why: "At a fixed number of trays the impurity moved by about a factor of four for "
-      + "0.1 of efficiency, and the real trays a 10 ppm specification needs went from 27 to "
-      + "63 between efficiencies of 1.0 and 0.4.  On a real stripper, one assumed "
+      + "otherwise a margin in trays, sized from the sensitivity of the impurity to "
+      + "the efficiency.",
+    why: "At a fixed number of trays the impurity changes by a multiple for 0.1 of "
+      + "efficiency (Example 1), and the trays for a fixed impurity vary roughly as the "
+      + "reciprocal of the efficiency (Example 2).  On a real stripper, one assumed "
       + "efficiency for all components put the bottoms impurity two orders of "
       + "magnitude below the plant.",
-    origin: "Demonstration 1 (trace) on this page; Taylor, Wilkinson and Kooijman (2010)",
+    origin: "Examples 1 and 2 of this chapter; Taylor, Wilkinson and Kooijman (2010)",
   },
   {
     situation: "A multicomponent mixture whose components transfer at very different "
@@ -355,7 +505,7 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
       + "rates, and the efficiencies are set equal only for lack of anything better.  "
       + "Computed component efficiencies differed widely: on one stripper, water's "
       + "went from about 12 % to nearly 60 % along the column while H2S's stayed near "
-      + "20 %; one number cannot hold that.",
+      + "20 %.",
     origin: "Taylor, Wilkinson and Kooijman (2010); Jakobsson et al. (2002); "
       + "Krishnamurthy and Taylor (1985), read by the project's coordinating session; Taylor and Krishna (2000), read by the project's coordinating session",
   },
@@ -363,18 +513,18 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
     situation: "Azeotropic distillation of three or more components near a distillation "
       + "boundary.",
     use: "A rate-based model with multicomponent diffusion.",
-    why: "There the equilibrium-stage model predicted the wrong product, not a wrong "
-      + "percentage: on a packed column it filled the reboiler with 2-propanol where "
-      + "the experiment filled it with water, and in a tray column the measured "
-      + "trajectories crossed a boundary an equilibrium-stage model cannot cross.  The "
-      + "nonequilibrium model followed the experiments in both.",
+    why: "There the equilibrium-stage model predicted the wrong product: on a packed "
+      + "column it filled the reboiler with 2-propanol where the experiment filled it "
+      + "with water, and in a tray column the measured trajectories crossed a boundary "
+      + "that an equilibrium-stage trajectory stays on one side of.  The nonequilibrium "
+      + "model followed the experiments in both.",
     origin: "Springer, van der Molen and Krishna (2002); Pelkonen et al. (2001)",
   },
   {
     situation: "Reactive absorption or desorption, such as sour gas treatment.",
     use: "A rate-based model with the reactions in it.",
     why: "The equilibrium model got the selectivity of H2S over CO2 wrong against pilot "
-      + "measurements; a nonequilibrium model without the reactions failed too.",
+      + "measurements; a nonequilibrium model that omitted the reactions failed too.",
     origin: "Thiele et al. (2006)",
   },
   {
@@ -401,7 +551,7 @@ export const EQ_RB_COSTS: readonly { text: string; origin: string }[] = [
     text: "An equilibrium-stage model needs one efficiency, and that number is the "
       + "uncertain part: three correlations disagree on one tray by more than the "
       + "measurement varies.",
-    origin: "Demonstration 2 on this page",
+    origin: "Example 3 of this chapter",
   },
   {
     text: "A rate-based model needs mass-transfer coefficients and an interfacial area "
@@ -451,21 +601,20 @@ export const EQ_RB_COSTS: readonly { text: string; origin: string }[] = [
 export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "engine-lines",
-    title: "Where the engine is read, line by line.",
-    body: "The Wang-Henke column reads the declared Murphree efficiency at "
-      + "DistillationColumn.cpp:1970 and folds it into an effective K-value at "
-      + "DistillationColumn.cpp:2102; the simultaneous MESH method reads the same number at "
-      + "DistillationColumn.cpp:2858 and carries it inside its equations; the tray efficiency from geometry is "
-      + "implemented for a binary only, at DistillationColumn.cpp:8246.  The "
-      + "engine's HETP relation is at PackingDelft.cpp:131.  The rate-based bed "
-      + "publishes the molar flows V and L at RateBasedSegment.cpp:955 and "
-      + "RateBasedSegment.cpp:956, H_OG at RateBasedSegment.cpp:957, H_G and H_L at "
-      + "RateBasedSegment.cpp:958 and RateBasedSegment.cpp:959, and the slope m at "
-      + "RateBasedSegment.cpp:960.",
+    title: "Engine files read for this chapter.",
+    body: "DistillationColumn.cpp: the key `murphreeEfficiency`, read by the Wang-Henke "
+      + "method and by the simultaneous methods; the effective K-value; the recursion "
+      + "that carries the efficiency in the simultaneous methods; the binary restriction "
+      + "of the computed tray efficiency; the Fenske stages and the overall efficiency "
+      + "of the total-reflux column.  TrayEfficiency.H: the three tray models and the "
+      + "source of each equation.  RateBasedSegment.H and RateBasedSegment.cpp: the "
+      + "unknowns and equations of a segment and the published columns V, L, HOG, HG, "
+      + "HL and m.  PackingDelft.cpp: the film heights and the HETP relation of the "
+      + "transfer-unit bed.",
   },
   {
     id: "papers-opened",
-    title: "Which papers were opened for this page.",
+    title: "Papers opened for this chapter.",
     body: "Four were opened and read for this page: Taylor, Wilkinson and Kooijman "
       + "(2010), Springer, van der Molen and Krishna (2002), Thiele and co-workers "
       + "(2006), and Jakobsson and co-workers (2002).  Four were read by the project's "
@@ -473,141 +622,161 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "(2001), Krishnamurthy and Taylor (1985), Taylor and Krishna (2000), and "
       + "Taylor and Kooijman (2014); every place the page uses one of them marks it.  "
       + "The efficiency figures taken from Taylor, Wilkinson and Kooijman were "
-      + "re-read in the paper's text for this pass; its abstract quotes other ranges "
+      + "re-read in the paper's text; its abstract quotes other ranges "
       + "(heavy components 40 to 60 %, light 20 to 60 %) than its discussion of the predicted profiles does, so "
       + "the page quotes the discussion.",
   },
   {
     id: "hetp-source",
-    title: "Where the HETP relation is read.",
+    title: "Source of the HETP relation.",
     body: "Seader, Henley and Roper (2016), section 7.6: lambda = mV/L (Eq. 7-80), "
       + "H_OG = H_G + lambda H_L (Eq. 7-86) and HETP = H_OG ln(lambda)/(lambda-1) "
       + "(Eq. 7-87), with Example 7.7 (lambda = 0.76, H_OG = 1.52 ft, HETP = 1.74 ft).",
   },
   {
     id: "no-rate-based",
-    title: "One narrow rate-based model in the engine.",
+    title: "Scope of the engine's rate-based model.",
     body: "The engine's rate-based column is a binary packed bed at total reflux.  "
-      + "Everything this page says a rate-based model does on trays, with a feed or with "
-      + "three or more components is taken from the papers it cites.  The engine cannot "
-      + "show two components of one mixture with different efficiencies, nor a reaction "
-      + "in the liquid film.",
+      + "Statements about rate-based models of tray columns, of columns with a feed, of "
+      + "three or more components and of reaction in the liquid film are taken from the "
+      + "papers cited.  Component efficiencies that differ within one mixture are "
+      + "outside what the engine computes.",
   },
   {
     id: "easy-column",
-    title: "Demonstration 1 is the easy case.",
-    body: "Benzene and toluene are near-ideal and binary, and the Wang-Henke column "
+    title: "Column of Examples 1 and 2.",
+    body: "Benzene and toluene are near-ideal and binary, and the Wang-Henke method "
       + "assumes constant molar overflow.  The trace column's four numbers (30 stages, "
-      + "feed on stage 20, reflux 3, distillate 45 kmol/h) and the 10 ppm target are "
-      + "the page's own choices, picked so the effect is plain; no plant is described.  "
-      + "The bottom of that column sits slightly above the declared range of toluene's "
-      + "vapour-pressure fit, which the engine announces in the run log.",
+      + "feed on stage 20, reflux ratio 3, distillate 45 kmol/h) and the impurity targets "
+      + "are the chapter's own choices; they describe no plant.  The bottom of that "
+      + "column lies slightly above the declared range of toluene's vapour-pressure fit, "
+      + "which the engine announces in the run log.",
   },
   {
     id: "measured",
-    title: "The measured points were not re-read for this page.",
-    body: "The seven measured efficiencies of demonstration 2 are the tree's "
-      + "transcription of Yanagi and Sakata (1982): two runs tabulated in the paper "
-      + "and five read off one of its figures, by the author of the efficiency models' "
-      + "design record.",
+    title: "Measured tray efficiencies.",
+    body: "The seven measured efficiencies of Example 3 are the tree's transcription of "
+      + "Yanagi and Sakata (1982): two runs tabulated in the paper and five read off one "
+      + "of its figures, by the author of the efficiency models' design record.  They "
+      + "were not re-read for this chapter.",
   },
   {
     id: "incomplete",
-    title: "The list of situations is incomplete.",
-    body: "It holds only what could be traced to a source opened for this page.  A "
+    title: "Completeness of the selection table.",
+    body: "The table holds only what could be traced to a source opened for this page.  A "
       + "review often cited for these recommendations, Taylor, Krishna and Kooijman, "
       + "Real-world modeling of distillation (Chem. Eng. Prog., July 2003), could not be "
-      + "opened and is not used; reading it is the next step that could add rows.",
+      + "opened and is not used.",
   },
   {
     id: "hetp-local",
-    title: "The local HETP and the per-component HETP are the page's construction.",
+    title: "Local HETP and per-component HETP.",
     body: "The relation HETP = H_OG ln(lambda)/(lambda-1) is exact for straight lines; "
-      + "the page applies it to each of the bed's 100 segments, where the lines are "
-      + "locally straight, and the engine prints no local HETP of its own.  The bed is "
-      + "one binary, p-xylene and o-xylene at total reflux, 0.10 bar, whose lambda stays "
-      + "within about 0.85 to 1.11, so how far lambda moves in a bed of another "
-      + "system is not shown.  The relation for the components of a mixture is the "
-      + "binary relation read one component at a time, and no engine run on this page "
-      + "checks it.",
+      + "the page applies it to each of the bed's 100 segments, and the local HETP is "
+      + "the page's arithmetic on columns the engine publishes.  The bed is one binary, "
+      + "p-xylene and o-xylene at total reflux and 0.10 bar; the range of lambda in a bed "
+      + "of another system is outside the example.  The relation for the components of a "
+      + "mixture is the binary relation read one component at a time, unchecked by any "
+      + "engine run.",
+  },
+  {
+    id: "overall-relation",
+    title: "Relation between the overall and the Murphree efficiency.",
+    body: "The relation E_O = ln[1 + E_MV(lambda-1)]/ln(lambda) is attributed to Lewis; "
+      + "its source was not opened for this chapter.  The chapter's test file verifies it "
+      + "numerically for straight lines.  It is stated for orientation and enters no "
+      + "number of the examples.",
   },
   {
     id: "browser",
-    title: "Runs in your browser.",
-    body: "Every number is the engine compiled to run in the browser, on five tutorial "
-      + "cases, with declared numbers changed only where the page says so.",
+    title: "Engine runs of the chapter.",
+    body: "Every engine number is computed in the browser by the engine compiled "
+      + "to WebAssembly, on five tutorial cases, with declared numbers changed only "
+      + "where the chapter says so.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter (DEV.md 4c C158); ids kept. */
 export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
   {
     id: "murphree", steps: [1],
-    q: "What does Murphree's vapour efficiency measure?",
+    q: "What does the Murphree vapour efficiency of a tray measure?",
     options: [
       "The fraction of the feed that is vaporised",
-      "How far the vapour travels, through one tray, from its entering composition towards equilibrium with the liquid leaving it",
-      "The reflux ratio",
-      "The tray spacing",
+      "The change of the vapour composition across the tray divided by the change that would bring it to equilibrium with the liquid leaving the tray",
+      "The ratio of the reflux to the distillate",
+      "The ratio of equilibrium stages to real trays of the column",
     ],
     correct: 1,
-    feedback: "With E = 1 the tray is an equilibrium stage; a smaller value "
-      + "describes how far a real tray falls short of it (step 1).",
+    hint: "The definition compares two differences of vapour mole fraction on one tray.",
+    hintStep: 1,
+    feedback: "E_MV = (y_j - y_j+1)/(y*_j - y_j+1), with y* in equilibrium with the "
+      + "liquid leaving tray j.  The ratio of equilibrium stages to real trays is the "
+      + "overall efficiency, a property of a section.",
   },
   {
     id: "trace-spec", steps: [2],
-    q: "Why does a small loss of efficiency per tray matter so much on a trace specification?",
+    q: "At a fixed number of trays, why does the same loss of efficiency change a ppm impurity by a larger factor than a per-cent impurity?",
     options: [
-      "Each tray removes only a fraction of what is left, so the loss compounds over the whole column and moves the exponent",
-      "The efficiency changes the feed",
-      "Trace components do not obey equilibrium",
-      "Efficiency acts only on the top tray",
+      "Each tray multiplies the remaining impurity by a factor, so the impurity depends exponentially on the number of effective stages, and a trace column has more of them",
+      "The efficiency changes the feed composition",
+      "Trace components depart from vapour-liquid equilibrium",
+      "The efficiency acts only on the top tray",
     ],
     correct: 0,
-    feedback: "The same equations at seven efficiencies move parts per million "
-      + "to per cent, because the efficiency acts on every tray (step 2).",
+    hint: "Compare the number of trays over which the efficiency acts in the two columns of Example 1.",
+    hintStep: 2,
+    feedback: "The impurity falls roughly geometrically from tray to tray.  A change of "
+      + "the efficiency changes the exponent, and the effect grows with the number of "
+      + "trays between the feed and the product.",
   },
   {
     id: "where-from", steps: [3],
-    q: "Where can the efficiency come from, if the answer depends so strongly on it?",
+    q: "From what does the engine compute the Murphree efficiency of a binary sieve tray at total reflux?",
     options: [
-      "It must always be guessed",
-      "It can be computed from the tray geometry and phase properties by published correlations, which can be compared with a measured overall efficiency",
-      "It is always 0.7",
-      "It is a property of the solvent only",
+      "From the reflux ratio alone",
+      "From the gas-film and liquid-film transfer units of the tray, combined with the stripping factor into a point efficiency, then corrected for liquid mixing and entrainment",
+      "From the relative volatility alone",
+      "From the measured overall efficiency of the column",
     ],
     correct: 1,
-    feedback: "For one binary tray at total reflux the engine can compute it "
-      + "by three published correlations; the page sets them beside a "
-      + "measurement over a load range (step 3).",
+    hint: "The chain starts from two numbers of transfer units.",
+    hintStep: 3,
+    feedback: "1/N_OG = 1/N_G + lambda/N_L, E_OG = 1 - exp(-N_OG), then the Peclet "
+      + "number of the liquid gives E_MV and the fractional entrainment lowers it.  "
+      + "Three published correlations supply the film terms and give different values "
+      + "for the same tray.",
   },
   {
-    id: "limits-of-one-number", steps: [4],
-    q: "What cannot a single-efficiency equilibrium-stage model do?",
+    id: "limits-of-one-number", steps: [7],
+    q: "Which result is outside an equilibrium-stage model with one efficiency?",
     options: [
-      "Give a number of trays",
-      "Give two components of the same mixture different efficiencies",
-      "Use a reflux ratio",
-      "Model a binary mixture",
+      "A number of trays for a binary separation",
+      "Different efficiencies for two components of the same mixture on the same tray",
+      "The effect of the reflux ratio on the distillate purity",
+      "The temperature profile of a binary column",
     ],
     correct: 1,
-    feedback: "The engine applies one efficiency to every component; cases "
-      + "where one number is not enough are taken from published rate-based "
-      + "work on real columns (step 4).",
+    hint: "The published comparisons report what the rate-based models computed per component.",
+    hintStep: 7,
+    feedback: "One efficiency is applied to every component.  In mixtures of three or "
+      + "more components the component efficiencies differ and vary along the column; "
+      + "the published rate-based studies compute them.",
   },
   {
-    id: "hetp", steps: [6],
-    q: "Is the HETP a property of the packing alone?",
+    id: "hetp", steps: [4],
+    q: "A packing has the same H_OG in two services, one with lambda = 0.5 and one with lambda = 2. How do the two HETP compare?",
     options: [
-      "Yes, catalogues list it for that reason",
-      "No: it is the height of a transfer unit, set by the packing and the flows, times a factor that depends on lambda, the slope of the equilibrium line times the vapour over the liquid flow",
-      "Yes, for binary systems only",
-      "No, it depends only on the reflux",
+      "They are equal: the HETP is a property of the packing",
+      "The HETP is larger at lambda = 0.5, since HETP = H_OG ln(lambda)/(lambda - 1) and the factor falls as lambda rises",
+      "The HETP is larger at lambda = 2",
+      "The HETP equals H_OG in both",
     ],
     correct: 1,
-    feedback: "For straight equilibrium and operating lines the HETP is the "
-      + "HTU times a function of lambda alone, so the same packing gives "
-      + "different HETP in different services (step 6).",
+    hint: "Evaluate ln(lambda)/(lambda - 1) at the two values; Example 4 does it.",
+    hintStep: 4,
+    feedback: "The factor is ln(0.5)/(0.5 - 1) = 1.386 at lambda = 0.5 and "
+      + "ln(2)/(2 - 1) = 0.693 at lambda = 2: the HETP differs by a factor of two at the "
+      + "same H_OG.",
   },
 ];

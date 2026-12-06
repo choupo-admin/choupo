@@ -281,3 +281,48 @@ export function readBedProfile(r: RunResult | null | undefined): BedProfile | nu
     lambda, hetpLocal, hetpBed: typeof hb === "number" && Number.isFinite(hb) ? hb : null,
   };
 }
+
+/** One segment of the rate-based bed as the engine publishes it: the bulk and
+ *  interface compositions of the light component, the three temperatures and
+ *  the film heights.  Read by column NAME; null when a column is absent. */
+export interface BedSegment {
+  z: number; light: string;
+  y: number; yI: number; x: number; xI: number;
+  TV: number; TI: number; TL: number;
+  HG: number; HL: number; HOG: number; m: number; share: number;
+}
+export function readBedSegment(r: RunResult | null | undefined, k?: number): BedSegment | null {
+  const c = r?.profiles?.find((p) => p.unit === "column")?.columns;
+  if (!c) return null;
+  const yIkey = Object.keys(c).find((n) => n.startsWith("yI_"));
+  if (!yIkey) return null;
+  const light = yIkey.slice(3);
+  const names = ["z", `y_${light}`, yIkey, `x_${light}`, `xI_${light}`, "T_V", "T_I", "T_L",
+    "HG", "HL", "HOG", "m", "liquidFilmShare"] as const;
+  const n = c["z"]?.length ?? 0;
+  if (n === 0) return null;
+  const i = k ?? Math.floor(n / 2);
+  const v = names.map((nm) => c[nm]?.[i]);
+  if (!v.every((q): q is number => typeof q === "number" && Number.isFinite(q))) return null;
+  const [z, y, yI, x, xI, TV, TI, TL, HG, HL, HOG, m, share] = v as number[];
+  return { z: z!, light, y: y!, yI: yI!, x: x!, xI: xI!, TV: TV!, TI: TI!, TL: TL!,
+    HG: HG!, HL: HL!, HOG: HOG!, m: m!, share: share! };
+}
+
+/** A KPI of the bed (unit `column`), or null when the run does not carry it. */
+export function bedKpi(r: RunResult | null | undefined, name: string): number | null {
+  const v = r?.kpis?.["column"]?.[name];
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+/** The overall efficiency of a section of real trays of one Murphree vapour
+ *  efficiency, for a straight equilibrium line and a straight operating line
+ *  (the relation attributed to Lewis): E_O = ln[1 + E_MV (lambda - 1)]/ln(lambda),
+ *  and E_MV at lambda = 1.  Checked in gui/tests/equilibriumOrRateBased.test.ts
+ *  by marching the Murphree relation over real trays. */
+export function overallFromMurphree(emv: number, lambda: number): number {
+  if (!(lambda > 0) || !(emv > 0)) return NaN;
+  if (Math.abs(lambda - 1.0) < 1.0e-9) return emv;
+  const arg = 1.0 + emv * (lambda - 1.0);
+  return arg > 0 ? Math.log(arg) / Math.log(lambda) : NaN;
+}
