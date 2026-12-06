@@ -665,7 +665,7 @@ export function DryerSelectionTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "Which dryer for which product",
     lead: {
-      orient: "The form of the feed rules out most dryers before cost is discussed.  You predict "
+      orient: "A feed arrives and a dryer must be chosen for it.  You predict "
         + "a type, then walk the books' tree of feed form, heat limit, scale and mode, and read "
         + "how the gas meets the solid in the types the engine runs.",
       conclusionAt: "tree",

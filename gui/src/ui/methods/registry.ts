@@ -1984,7 +1984,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:drying-three-ceilings",
   },
   {
-    id: "drying", level: "core", blurb: "Read the constant- and falling-rate periods off a drying curve.", label: "Drying curve (batch tray)",
+    id: "drying", level: "core", blurb: "Predict how a wet tray loses water, then read its drying curve.", label: "Drying curve (batch tray)",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
     teaches: "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",

@@ -106,8 +106,8 @@ describe("the predict gate", () => {
 describe("leads and questions give no answer", () => {
   const chartLead = "One picture holds how much water air carries and how warm it is.  You predict which of "
     + "two airs carries more, then read both off the chart the engine draws.";
-  const curveLead = "A wet tray does not dry at one pace.  You predict, then read where the pace changes "
-    + "and what that costs a dryer's size.";
+  const curveLead = "A tray of wet sugar dries in warm air.  You predict how it loses water, then read the "
+    + "engine's curve and what it means for a dryer's size.";
   it("the leads hold no digit and no right-answer text", () => {
     expect(leadProblems({ title: "", question: "", steps: PSYCHRO_STEPS, quiz: PSYCHRO_QUIZ, limits: PSYCHRO_LIMITS }, chartLead)).toEqual([]);
     expect(leadProblems({ title: "", question: "", steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS }, curveLead)).toEqual([]);

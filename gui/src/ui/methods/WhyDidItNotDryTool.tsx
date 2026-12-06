@@ -537,8 +537,8 @@ export function WhyDidItNotDryTool({ recorded }: { recorded?: RecordedDiagnose |
   const doc: LessonDoc = {
     title: "Why did it not dry?",
     lead: {
-      orient: "Three limits can stop a dryer, and only one answers to time.  You predict, then "
-        + "read which limit stopped each of four dryers, and what the last stretch of drying costs.",
+      orient: "A dryer delivered its product wetter than specified.  You predict whether more time "
+        + "would fix it, then read what stopped each of four dryers, and what the last stretch of drying costs.",
       conclusionAt: "ceilings",
     },
     question: "A dryer is meant to deliver product at a specified moisture, and "

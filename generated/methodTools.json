@@ -1566,7 +1566,7 @@
     {
       "id": "drying",
       "label": "Drying curve (batch tray)",
-      "blurb": "Read the constant- and falling-rate periods off a drying curve.",
+      "blurb": "Predict how a wet tray loses water, then read its drying curve.",
       "level": "core",
       "discipline": "Heat transfer & energy",
       "teaches": "The two classical drying plots: X against time, and the rate against moisture — where, for a material with a constant-rate period (not every material has one), the critical moisture is VISIBLE as the corner at which a flat rate starts to fall toward the isotherm's equilibrium.",

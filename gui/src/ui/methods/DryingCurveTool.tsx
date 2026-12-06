@@ -1298,8 +1298,8 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const doc: LessonDoc = {
     title: "The drying curve, and what decides the time",
     lead: {
-      orient: "A wet tray does not dry at one pace.  You predict, then read where the pace changes "
-        + "and what that costs a dryer's size.",
+      orient: "A tray of wet sugar dries in warm air.  You predict how it loses water, then read the "
+        + "engine's curve and what it means for a dryer's size.",
       conclusionAt: "sizing",
     },
     question: "A tray of wet product goes into a warm air stream.  Pull it "
