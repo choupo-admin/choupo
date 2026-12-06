@@ -13,20 +13,20 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  gasLine -- the arithmetic of "How far can a gas line go?" (C506).
+  gasLine -- the arithmetic of the chapter "Compressible flow of a gas in a pipe" (C506).
 
   THE ENGINE OWNS THE PHYSICS.  `Pipe::solveGasLine`
   (src/unitOperations/hydraulics/Pipe.cpp) solves, for an all-vapour inlet,
   the steady isothermal horizontal constant-area flow of a gas:
 
-      c    = P1 / rho1 = Z R T / M                        Pipe.cpp:879
+      c    = P1 / rho1 = Z R T / M
       G    = mdot / (pi D^2 / 4)
-      Re   = G D / mu   (the same at every section)       Pipe.cpp:881
+      Re   = G D / mu   (the same at every section)
       P1^2 - P2^2 = c G^2 [ f L/D + SUM K + 2 ln(P1/P2) ] (the exact form)
-      P2^2 = P1^2 - c G^2 [ f L/D + SUM K ]               Pipe.cpp:926
-      P_choke = G sqrt(c)                                 Pipe.cpp:906
+      P2^2 = P1^2 - c G^2 [ f L/D + SUM K ]
+      P_choke = G sqrt(c)
       (f L/D + SUM K)_max = (P1^2 - Pch^2)/(c G^2) - 2 ln(P1/Pch)
-                                                          Pipe.cpp:913-914
+
 
   WHAT THIS FILE ADDS is the same algebra as functions of the two numbers
   the page lets the reader move (the flow and the length), the profile P(x)
@@ -38,7 +38,7 @@
   file and holds every number this module returns at the defaults to it.
 
   f is Churchill's, written as the engine writes it (friction/
-  FrictionFactorCorrelation.cpp:288-290 and 315-317), because the flow
+  FrictionFactorCorrelation.cpp), because the flow
   slider changes Re = G D / mu and therefore f.  Re does not change along
   the line (mu depends on T only, and T is held), so one f serves a whole
   profile.  The page has no fittings (SUM K = 0, as in pipe09).
@@ -46,7 +46,7 @@
   Pure and dependency-free, so the node test runner imports it.
 \*---------------------------------------------------------------------------*/
 
-/** Universal gas constant, J/(mol K): src/core/Constants.H:47. */
+/** Universal gas constant, J/(mol K): src/core/Constants.H. */
 export const R_GAS = 8.314462618;
 
 /** The page's fixed inputs: pipe09_isothermal_gas_line, read by the test from
@@ -78,10 +78,10 @@ export const PIPE09_FLOW_KMOLH = 45;
 export const PIPE09_L_M = 300;
 
 /** The engine's flag level for the pressure drop, as a fraction of P1
- *  (Pipe.cpp:950).  A flag, not a derived bound. */
+ *.  A flag, not a derived bound. */
 export const ADVISORY_DROP = 0.4;
 
-/** Churchill (1977) as FrictionFactorCorrelation.cpp:288-290 and FrictionFactorCorrelation.cpp:315-317. */
+/** Churchill (1977) as the engine writes it (friction/FrictionFactorCorrelation.cpp). */
 export function churchill(Re: number, relRough: number): number {
   const inner = Math.pow(7 / Re, 0.9) + 0.27 * relRough;
   const A = Math.pow(-2.457 * Math.log(inner), 16);
@@ -103,7 +103,7 @@ export interface GasState {
   /** (f L/D)_max, the exact form at P2 = Pch (no fittings). */
   Kmax: number;
   Lmax: number;    // m
-  /** The inlet is at or beyond the isothermal sonic limit: Pipe.cpp:908-910. */
+  /** The inlet is at or beyond the isothermal sonic limit. */
   inletChoked: boolean;
 }
 
@@ -135,7 +135,7 @@ export function pExact(p: GasLineFixed, s: GasState, K: number): number {
   return 0.5 * (lo + hi);
 }
 
-/** The mean-density shortcut, P2^2 = P1^2 - c G^2 K (Pipe.cpp:926). */
+/** The mean-density shortcut, P2^2 = P1^2 - c G^2 K. */
 export const pMean = (p: GasLineFixed, s: GasState, K: number): number =>
   Math.sqrt(p.P1 * p.P1 - s.c * s.G * s.G * K);
 
@@ -147,7 +147,7 @@ export interface GasLine extends GasState {
   K: number;
   P2: number; P2mean: number;
   dP: number; dPmean: number;
-  /** (P2mean - P2) / P2, the engine's `meanDensityError_P_out` (Pipe.cpp:947). */
+  /** (P2mean - P2) / P2, the engine's `meanDensityError_P_out`. */
   errP2: number;
   /** (dPmean - dP) / dP, the figure the engine prints as "dP error". */
   errDP: number;
@@ -156,7 +156,7 @@ export interface GasLine extends GasState {
 }
 
 /** The whole line at one flow and one length.  When the engine would refuse
- *  (Pipe.cpp:908-910 or 893-897) the outlet fields are NaN and `verdict` says why. */
+ *  (a choked inlet, or a line longer than L_max) the outlet fields are NaN and `verdict` says why. */
 export function gasLine(p: GasLineFixed, flowKmolH: number, L: number): GasLine {
   const s = gasState(p, flowKmolH);
   const K = s.f * L / p.D;
@@ -247,4 +247,75 @@ export function errorCurve(
     L.push(Li); errDP.push(g.errDP); errP2.push(g.errP2); drop.push(g.dropFrac);
   }
   return { L, errDP, errP2, drop };
+}
+
+// ---- Page arithmetic beyond the engine: adiabatic flow and the wall's heat ----
+//  The engine's gas line is isothermal.  What follows is the textbook's
+//  adiabatic flow with friction of a perfect gas (constant heat-capacity ratio
+//  k, constant f), evaluated by the page so that the chapter can set the two
+//  limits side by side.  None of it is an engine result.
+
+/** The adiabatic friction function of a perfect gas: f L* / D from Mach number
+ *  Ma to Ma = 1,
+ *      (1 - Ma^2)/(k Ma^2) + (k+1)/(2k) ln[ (k+1) Ma^2 / (2 + (k-1) Ma^2) ].
+ *  Decreasing in Ma on (0, 1), zero at Ma = 1. */
+export function fannoK(Ma: number, k: number): number {
+  const m2 = Ma * Ma;
+  return (1 - m2) / (k * m2) + ((k + 1) / (2 * k)) * Math.log(((k + 1) * m2) / (2 + (k - 1) * m2));
+}
+
+/** The isothermal counterpart in the same variable (the adiabatic Mach
+ *  number): f L_max / D = (1 - k Ma^2)/(k Ma^2) + ln(k Ma^2), zero at
+ *  Ma = 1/sqrt(k).  It is GasState.Kmax written with Ma_T^2 = k Ma^2. */
+export function isothermalK(Ma: number, k: number): number {
+  const t = k * Ma * Ma;
+  return (1 - t) / t + Math.log(t);
+}
+
+export interface AdiabaticLine {
+  /** Adiabatic Mach number at the inlet, Ma_T / sqrt(k). */
+  Ma1: number;
+  /** f L* / D and the longest adiabatic line, m (no fittings). */
+  Kstar: number; Lstar: number;
+  verdict: LineVerdict;
+  /** Outlet Mach number, pressure (Pa) and temperature (K); NaN when choked. */
+  Ma2: number; P2: number; T2: number;
+}
+
+/** The same pipe, flow and inlet state with an adiabatic wall: perfect gas of
+ *  heat-capacity ratio k, the friction factor of the inlet held along the line. */
+export function adiabaticLine(p: GasLineFixed, flowKmolH: number, L: number, k: number): AdiabaticLine {
+  const s = gasState(p, flowKmolH);
+  const Ma1 = s.M1 / Math.sqrt(k);
+  const nan = NaN;
+  if (Ma1 >= 1)
+    return { Ma1, Kstar: nan, Lstar: nan, verdict: "inletChoked", Ma2: nan, P2: nan, T2: nan };
+  const Kstar = fannoK(Ma1, k), Lstar = Kstar * p.D / s.f;
+  const K = s.f * L / p.D;
+  if (K >= Kstar) return { Ma1, Kstar, Lstar, verdict: "choked", Ma2: nan, P2: nan, T2: nan };
+  const target = Kstar - K;
+  let lo = Ma1, hi = 1;
+  for (let i = 0; i < 200; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (fannoK(mid, k) > target) lo = mid; else hi = mid;
+  }
+  const Ma2 = 0.5 * (lo + hi);
+  const tr = (2 + (k - 1) * Ma1 * Ma1) / (2 + (k - 1) * Ma2 * Ma2);
+  return { Ma1, Kstar, Lstar, verdict: "ok", Ma2, P2: p.P1 * (Ma1 / Ma2) * Math.sqrt(tr), T2: p.T * tr };
+}
+
+/** d(Ma^2)/dx of adiabatic flow with friction, 1/m: the differential form the
+ *  test integrates against `fannoK`. */
+export const dMa2dx = (f: number, D: number, k: number, y: number): number =>
+  (f / D) * k * y * y * (1 + 0.5 * (k - 1) * y) / (1 - y);
+
+/** The gas speed at a pressure of the isothermal line, m/s: u = G c / P. */
+export const speedAt = (s: GasState, P: number): number => s.G * s.c / P;
+
+/** The heat the wall supplies to hold an ideal gas at constant temperature
+ *  between P1 and P2, W: the enthalpy of an ideal gas depends on T only, so
+ *  the energy balance leaves the gain of kinetic energy, mdot (u2^2 - u1^2)/2. */
+export function wallHeat(p: GasLineFixed, s: GasState, P2: number): number {
+  const u1 = speedAt(s, p.P1), u2 = speedAt(s, P2);
+  return s.G * s.area * 0.5 * (u2 * u2 - u1 * u1);
 }
