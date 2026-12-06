@@ -503,6 +503,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "active-set-qp": {
     quiz: QP_QUIZ, quizName: "QP_QUIZ", lesson: QP_STEPS, lessonName: "QP_STEPS",
     file: "src/ui/methods/ActiveSetQpTool.tsx", tool: ActiveSetQpTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, five numerical problems are added" },
   },
   "adsorption-isotherms": {
     quiz: ISO_QUIZ, quizName: "ISO_QUIZ", lesson: ISO_STEPS, lessonName: "ISO_STEPS",
