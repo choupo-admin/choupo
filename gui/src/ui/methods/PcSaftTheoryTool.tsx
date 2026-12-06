@@ -27,474 +27,431 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  PC-SAFT, DERIVED -- fourth page under the textbook ruling (credo §10), and
-  the first one on this shelf that is an EQUATION OF STATE rather than an
-  activity model.  That difference is the page's opening move: the three
-  previous pages all built an excess Gibbs energy and differentiated it for
-  gamma, and none of them knows what a density is.  This one builds a
-  residual Helmholtz energy and gets BOTH phases, the density included, from
-  one surface.
+  PC-SAFT -- a handbook chapter with a live engine (C535).  The chapter is the
+  equation of state of src/thermo/equationOfState/PCSAFT.cpp: the reduced
+  residual Helmholtz energy, its hard-chain, dispersion and association terms,
+  and the derivatives that give pressure, density roots and fugacity
+  coefficient.  The text is pcSaftTheoryLesson.ts.
 
-  Every equation is the one PCSAFT.cpp runs, cited file:line.
+  ORIGIN OF EVERY NUMBER.
+    ENGINE, live: a `propertyScan1D` in pressure of the pure fluid on PCSAFT,
+    run by `choupoProps` in the browser (Z under the vapour label), drawn in
+    the figure.  Where the engine is not loaded the same points are read from
+    the recorded run.
+    ENGINE, recorded: gui/src/case/pcSaftRecorded.json, written by
+    bin/curate/c535_pcsaft_record.py: the liquid roots at 298.15 K and 1 bar,
+    the site fractions of the engine's construction-time verification, the
+    recorded scans, and the flash20 golden, with the scratch case's name and the
+    engine's commit.
+    PAGE: gui/src/case/pcSaft.ts, the relations of PCSAFT.cpp written for one
+    pure fluid; each example sets the page's result beside the engine's.
 
-  THE SCHEME STORY IS THE PAGE'S SHARPEST LESSON and it is this project's
-  own, recorded in CLAUDE.md: water curated as 4C instead of the paper's 2B
-  passed a PURE-DENSITY anchor by coincidence while the ethanol/water
-  mixture flash collapsed to K_water = 0.0044.  A mixture witness catches
-  what a pure anchor cannot.  It is told here because a student who believes
-  the association scheme is a detail will make exactly that mistake.
-
-  CORRECTED 2026-09-28, after an external review the owner forwarded,
-  each claim checked against PCSAFT.cpp and the flash20 golden before it
-  was changed.  ERRORS fixed: "a gamma-model cannot even express a
-  supercritical component" (gamma-phi with a Henry standard state for the
-  dissolved gas does exactly that, and Choupo ships Henry pairs); "the
-  UNIFAC fallback leaves an ideal mixture" (a missing a_mn makes ONE group
-  pair athermal; the combinatorial term and every other pair remain -- the
-  UNIFAC page's own heading said the same and is corrected with it);
-  "flash20 loses to NRTL by only a few per cent" (its golden pins
-  K_ethanol 11.47 against 3.328 and V/F 0.649 against 0.446, and the
-  reference is a fitted model, not a measurement).  Found here, not in the
-  review: the page said "the engine refuses a profile whose declared scheme
-  does not match its parameter set" -- it does not; it refuses an UNKNOWN
-  scheme and a partial trio, and a mismatched scheme is caught only by the
-  mixture witness's golden.  GAPS closed, because a derivation that stops
-  before the property is not one: the reduced residual Helmholtz energy
-  and the number density are defined; the two dispersion averages are
-  written out; the association term is closed from X to a_assoc; and a
-  new step takes the surface to pressure, density roots and fugacity --
-  saying that the density solver returns candidate roots and that a phase
-  equilibrium is the flash's question, not the root finder's.
-  DECLINED: re-sequencing the page (spheres -> chains -> attraction ->
-  sites is already its order) and a live P(rho) curve, which needs an
-  engine witness that scans density, which no propsDict op does today --
-  a new feature, recorded in DEV.md rather than faked in TypeScript.
-
-  ZERO PHYSICS IN TYPESCRIPT: nothing is computed here.
+  Theory: \label{ch:pcsaft} in docs/theoryGuide.tex.
 \*---------------------------------------------------------------------------*/
 
-import type { ReactNode } from "react";
-import { Alert, Box, Code, Stack, Text, Title } from "@mantine/core";
+import { Suspense, lazy, useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
+import { useEngineCsv } from "./engineBench.js";
+import { KnobSlider, type PanelKnob } from "./knobPanel.js";
+import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  PCSAFT_LIMITS, PCSAFT_OPENING, PCSAFT_QUIZ, PCSAFT_STEPS,
+} from "./pcSaftTheoryLesson.js";
 import { Tex } from "./lessonStep.js";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
-import { OriginMark } from "./origin.js";
+import type { ExploreSpec } from "../../case/exploreSynth.js";
+import {
+  FLUID_IDS, RECORDED_RUN, RECORDS, R_GAS, crossParameters, liquidState, recordedScan,
+  type FluidId,
+} from "../../case/pcSaft.js";
 
-const INK = "var(--mantine-color-dimmed)";
+// The lesson text and its quiz stay importable from the tool, as the quiz test reads them here.
+export { PCSAFT_QUIZ, PCSAFT_STEPS };
+
 const GRID = "var(--mantine-color-default-border)";
+const T_LIQUID = 298.15;
+const P_LIQUID_BAR = 1;
+const K_BOLTZMANN = 1.380649e-23;
 
-/** One derivation step.  `body`, `after` and `assumes` carry their
- *  mathematics between `$` marks; `eq` and `eq2` are displayed equations,
- *  one KaTeX source per line (owner, 2026-09-28: variables are mathematics). */
-export interface PcSaftStep {
-  n: number;
-  title: string;
-  body: string;
-  eq?: readonly string[];
-  after?: string;
-  eq2?: readonly string[];
-  assumes: string;
-  cites: string;
-}
+const SCAN = { fromBar: RECORDED_RUN.scanBar[0]!, toBar: RECORDED_RUN.scanBar[1]!, n: RECORDED_RUN.scanBar[2]! };
+const TEMPERATURES: readonly number[] = RECORDED_RUN.temperatures_K;
+const LIVE_CASE = "scratch propertyScan1D in P, pure fluid, vapour model PCSAFT";
+const RECORDED: EngineRun = { mode: "recorded", case: RECORDED_RUN.case, commit: RECORDED_RUN.engineCommit };
 
-export const PCSAFT_STEPS: readonly PcSaftStep[] = [
-  {
-    n: 1,
-    title: "A different kind of model, and it matters before any equation",
-    body: "Wilson, NRTL, UNIQUAC, UNIFAC and COSMO-SAC all build an excess "
-      + "Gibbs energy and differentiate it to get $\\gamma$.  Not one of them "
-      + "knows what a density is: they price the liquid's non-ideality and "
-      + "hand the vapour to a separate model.  PC-SAFT (Gross & Sadowski, "
-      + "2001) builds a residual Helmholtz energy as a function of "
-      + "temperature, density and composition — so one surface gives the "
-      + "liquid root, the vapour root, the density of each, and the fugacity "
-      + "in both, including for a component above its critical temperature.  "
-      + "An activity model can still handle a dissolved supercritical gas, "
-      + "but only inside a $\\gamma$–$\\varphi$ approach with a different "
-      + "standard state for it (Henry's law) and a separate vapour model; "
-      + "the equation of state needs neither.",
-    assumes: "Nothing yet — this is a statement about what kind of object "
-      + "is being built.",
-    cites: "PCSAFT.cpp:194 (the sum that IS the model)",
-  },
-  {
-    n: 2,
-    title: "The molecule: a chain of m spheres",
-    body: "Three numbers describe a component, and they are not fitted to "
-      + "any mixture: $m$, the number of tangent spherical segments in the "
-      + "chain; $\\sigma$, their diameter; and $\\varepsilon/k$, the depth of "
-      + "the attraction between them.  Methane is a short fat chain, an "
-      + "n-alkane a long thin one, and $m$ need not be an integer — it is a "
-      + "fitted shape parameter, not a count of atoms.",
-    after: "The residual Helmholtz energy is then assembled from physically "
-      + "named contributions, which is the whole appeal of the SAFT family "
-      + "over a patched cubic: you can point at the term that is failing.  "
-      + "Notation, used on the rest of this page: $A^{\\mathrm{res}}$ is the "
-      + "residual Helmholtz energy of $N$ molecules (in J), and "
-      + "$\\tilde a = A^{\\mathrm{res}}/(NkT)$ its reduced, dimensionless form "
-      + "— the one the engine computes.  $\\rho = N/V$ is the number "
-      + "density, molecules per m³, so that $\\rho\\sigma^3$ (with "
-      + "$\\sigma$ in m) is dimensionless; the engine converts $\\sigma$ from "
-      + "the record's ångström on load.",
-    eq: ["\\tilde a \\equiv \\frac{A^{\\mathrm{res}}}{NkT} = \\tilde a^{\\mathrm{hc}} + \\tilde a^{\\mathrm{disp}} + \\tilde a^{\\mathrm{assoc}}"],
-    assumes: "That the contributions are separable and additive — the same "
-      + "plus sign as on the three previous pages, and no better justified "
-      + "here either.",
-    cites: "PCSAFT.cpp:194 (the sum), PCSAFT.cpp:66 (σ from Å to m)",
-  },
-  {
-    n: 3,
-    title: "The hard chain: a reference that already knows about shape",
-    body: "Start with hard spheres that cannot overlap and have no "
-      + "attraction, then tie them into chains.  First the spheres get a "
-      + "temperature-dependent diameter — real molecules are soft, and at "
-      + "higher $T$ you can push them closer:",
-    eq: [
-      "d_i(T) = \\sigma_i \\left[ 1 - 0.12 \\exp\\!\\left( -\\frac{3\\,\\varepsilon_i}{kT} \\right) \\right]",
-      "\\zeta_n = \\frac{\\pi}{6}\\, \\rho \\sum_i x_i\\, m_i\\, d_i^{\\,n} \\qquad (n = 0,1,2,3)",
-      "\\eta = \\zeta_3 \\quad \\text{(the packing fraction: the fraction of space filled)}",
-    ],
-    after: "The four $\\zeta$ moments carry everything the hard-sphere "
-      + "mixture needs; $\\tilde a^{\\mathrm{hs}}$ is the "
-      + "Boublík–Mansoori–Carnahan–Starling–Leland expression in them, and "
-      + "the chain correction subtracts the cost of bonding segments "
-      + "together, weighted by the radial distribution function at contact "
-      + "($\\bar m = \\sum_i x_i m_i$ is the mean chain length):",
-    eq2: ["\\tilde a^{\\mathrm{hc}} = \\bar m\\, \\tilde a^{\\mathrm{hs}} - \\sum_i x_i\\, (m_i - 1) \\ln g_{ii}^{\\mathrm{hs}}(d_{ii})"],
-    assumes: "Chains are freely jointed — the segments have no preferred "
-      + "angle, so PC-SAFT cannot distinguish a branched isomer from a "
-      + "linear one of the same $m$, $\\sigma$, $\\varepsilon$.",
-    cites: "PCSAFT.cpp:134 (d), PCSAFT.cpp:137-139 (ζ, η), "
-      + "PCSAFT.cpp:143-146 (ã_hs), PCSAFT.cpp:149-157 (ã_hc)",
-  },
-  {
-    n: 4,
-    title: "Dispersion: switch the attraction back on",
-    body: "The attraction is added as a perturbation on the hard chain, "
-      + "through two integrals that Gross and Sadowski fitted as power "
-      + "series in the packing fraction with $\\bar m$-dependent "
-      + "coefficients:",
-    eq: [
-      "I_1(\\eta,\\bar m) = \\sum_{n=0}^{6} a_n(\\bar m)\\, \\eta^n \\qquad I_2(\\eta,\\bar m) = \\sum_{n=0}^{6} b_n(\\bar m)\\, \\eta^n",
-      "\\tilde a^{\\mathrm{disp}} = -2\\pi\\rho\\, I_1\\, \\overline{m^2 \\varepsilon \\sigma^3} - \\pi\\rho\\, \\bar m\\, C_1\\, I_2\\, \\overline{m^2 \\varepsilon^2 \\sigma^3}",
-    ],
-    after: "$C_1$ is a compressibility term of the hard chain, written out in "
-      + "full in the source.  The two overlined averages are where the "
-      + "mixture enters, and they are double sums over pairs, with the "
-      + "energy divided by $kT$ so that each term is dimensionless once "
-      + "multiplied by $\\rho$:",
-    eq2: [
-      "\\overline{m^2 \\varepsilon \\sigma^3} = \\sum_i \\sum_j x_i x_j\\, m_i m_j \\left(\\frac{\\varepsilon_{ij}}{kT}\\right) \\sigma_{ij}^3 \\qquad \\overline{m^2 \\varepsilon^2 \\sigma^3} = \\sum_i \\sum_j x_i x_j\\, m_i m_j \\left(\\frac{\\varepsilon_{ij}}{kT}\\right)^{\\!2} \\sigma_{ij}^3",
-      "\\sigma_{ij} = \\tfrac12 (\\sigma_i + \\sigma_j) \\qquad \\varepsilon_{ij} = \\sqrt{\\varepsilon_i \\varepsilon_j}\\,(1 - k_{ij})",
-    ],
-    assumes: "That the perturbation series, fitted to n-alkane data, "
-      + "transfers to whatever molecule you give it; and the van der Waals "
-      + "one-fluid combining rules above, with at most one correction "
-      + "$k_{ij}$ per binary.",
-    cites: "PCSAFT.cpp:169 (I₁, I₂), PCSAFT.cpp:171-174 (C₁), "
-      + "PCSAFT.cpp:177-188 (the averages and ã_disp)",
-  },
-  {
-    n: 5,
-    title: "Association: hydrogen bonds as a chemical equilibrium of sites",
-    body: "For water, alcohols and acids the dispersion term is not enough: "
-      + "much of the physics is the directional bond.  Wertheim's "
-      + "first-order theory puts discrete sites on the segments and asks "
-      + "what fraction of each site type is still unbonded.  Two parameters "
-      + "per component — the bond energy $\\varepsilon^{AB}/k$ and the "
-      + "bonding volume $\\kappa^{AB}$ — plus a scheme saying how many donor "
-      + "and acceptor sites there are ($2B$: one of each; $4C$: two of "
-      + "each).",
-    eq: [
-      "\\Delta^{AB}_{ij} = g_{ij}^{\\mathrm{hs}}\\, \\sigma_{ij}^3\\, \\kappa^{AB}_{ij} \\left[ \\exp\\!\\left(\\frac{\\varepsilon^{AB}_{ij}}{kT}\\right) - 1 \\right]",
-      "X^A_i = \\frac{1}{1 + \\rho \\sum_j x_j \\sum_B X^B_j\\, \\Delta^{AB}_{ij}} \\qquad \\text{(solved as a fixed point)}",
-    ],
-    after: "$X^A_i$ appears on both sides: the fraction of free sites "
-      + "depends on how many other sites are free, exactly as COSMO-SAC's "
-      + "segment activity did.  Cross-association between different "
-      + "molecules uses the Wolbach–Sandler rules — the energies averaged, "
-      + "the volumes combined geometrically — which is how ethanol's OH "
-      + "finds water's.  Once the fixed point has converged, the site "
-      + "fractions close into the association contribution, summed over "
-      + "the sites $A$ of each molecule ($M_i$ of them in all):",
-    eq2: ["\\tilde a^{\\mathrm{assoc}} = \\sum_i x_i \\left[ \\sum_{A \\in i} \\left( \\ln X^A_i - \\frac{X^A_i}{2} \\right) + \\frac{M_i}{2} \\right]"],
-    assumes: "One bond per site (TPT1), no ring formation, and sites within "
-      + "a class treated as equivalent.",
-    cites: "PCSAFT.cpp:245 (Δ), PCSAFT.cpp:269 (the damped fixed point), "
-      + "PCSAFT.cpp:286-288 (the closure to ã_assoc), PCSAFT.cpp:190-195 "
-      + "(strict add-on: with no associating component the term is never "
-      + "evaluated and the arithmetic is byte-identical to the "
-      + "pre-association path)",
-  },
-  {
-    n: 6,
-    title: "From the surface to what a flash needs: pressure, density, fugacity",
-    body: "Everything so far is one function, $\\tilde a(T, \\rho, x)$.  The "
-      + "properties are its derivatives.  Differentiate with respect to "
-      + "density and you have the compressibility factor and the pressure; "
-      + "differentiate $N\\tilde a$ with respect to the amount of one "
-      + "component, at fixed $T$ and $V$, and you have its residual chemical "
-      + "potential and hence its fugacity coefficient:",
-    eq: [
-      "Z = 1 + \\rho \\left( \\frac{\\partial \\tilde a}{\\partial \\rho} \\right)_{T,x} \\qquad P = \\rho\\, k T\\, Z",
-      "\\ln \\varphi_i = \\frac{\\mu^{\\mathrm{res}}_i}{kT} - \\ln Z, \\qquad \\frac{\\mu^{\\mathrm{res}}_i}{kT} = \\left( \\frac{\\partial (N \\tilde a)}{\\partial N_i} \\right)_{T,V,N_{j \\ne i}}",
-    ],
-    after: "To use it at a given $(T, P)$ the engine turns the first line "
-      + "around: it scans the packing fraction for every density at which "
-      + "$P(\\rho)$ equals the requested pressure, and there can be one root "
-      + "or three.  The smallest is the vapour-like root and the largest "
-      + "the liquid-like one; a middle root has $\\partial P/\\partial\\rho < "
-      + "0$ — compress it and its pressure falls — so it is mechanically "
-      + "unstable and is never used.  Two roots are two candidate phases, "
-      + "not an equilibrium: which phases exist, and in what amounts, is "
-      + "decided by the flash, which requires every component's fugacity to "
-      + "be equal in the phases it keeps.  (Both derivatives are taken "
-      + "numerically, by central differences of the analytic $\\tilde a$ "
-      + "(one-sided for a trace component, on a step of the total), "
-      + "and a verification step checks them against identities the exact "
-      + "derivatives must satisfy.)",
-    assumes: "That the root finder's scan is fine enough to see every sign "
-      + "change of $P(\\rho) - P$ below the closest-packing limit "
-      + "$\\eta < 0.74$; a state with no root there is refused as outside "
-      + "the model's domain.",
-    cites: "PCSAFT.cpp:299 (∂ã/∂ρ), PCSAFT.cpp:312-348 (the root scan and "
-      + "which root is taken), PCSAFT.cpp:382-474 (ln φ from the "
-      + "mole-number derivative at fixed V)",
-  },
-];
+const KIJ_KNOB: PanelKnob = {
+  id: "kij", label: "Binary correction \\(k_{ij}\\) of the cross energy", min: 0, max: 0.1, step: 0.005,
+  why: "The value of the correction at which the cross energy of the example is evaluated; "
+    + "the engine's default for a binary that declares none is zero.",
+};
 
-/** Four questions that close the lesson (DEV.md 4c C158). */
-export const PCSAFT_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "two-roots", steps: [1],
-    q: "What can one PC-SAFT surface give that an activity-coefficient model on its own cannot?",
-    options: [
-      "A better liquid activity coefficient only",
-      "The liquid and the vapour root, with the density and fugacity of each, from one residual Helmholtz surface",
-      "A pure-component vapour pressure with no parameters",
-      "A mixture's excess Gibbs energy without binary parameters",
-    ],
-    correct: 1,
-    feedback: "Activity models price only the liquid's non-ideality and hand the vapour to another model.  PC-SAFT builds a residual Helmholtz energy of temperature, density and composition, so both roots and both fugacities come from it (step 1).",
-  },
-  {
-    id: "m-parameter", steps: [2],
-    q: "What is the parameter m of a PC-SAFT component?",
-    options: [
-      "The number of atoms in the molecule",
-      "The molar mass in g/mol",
-      "A fitted shape parameter, the number of tangent segments in the chain, which need not be an integer",
-      "The number of hydrogen-bonding sites",
-    ],
-    correct: 2,
-    feedback: "Each component is a chain of m spheres of diameter sigma with an attraction depth epsilon/k.  The three numbers are fitted shape and energy parameters, not a count of atoms (step 2).",
-  },
-  {
-    id: "association", steps: [5],
-    q: "Why does the model add an association term for water and ethanol?",
-    options: [
-      "Dispersion alone does not capture the directional hydrogen bond, which Wertheim's theory describes with bonding sites",
-      "Because their critical temperatures are too high for the cubic term",
-      "Because water and ethanol have non-integer chain lengths",
-      "Because dispersion cannot be used for polar molecules",
-    ],
-    correct: 0,
-    feedback: "Much of the physics of water, alcohols and acids is the directional bond.  Two parameters per component, the bond energy and the bonding volume, plus a site scheme, give the fraction of each site still unbonded (step 5).",
-  },
-  {
-    id: "three-roots", steps: [6],
-    q: "At a given T and P the density scan finds three roots.  Which are used?",
-    options: [
-      "The middle one, because it lies between the two",
-      "All three, one phase each",
-      "The smallest and the largest, and the pair is the equilibrium",
-      "The smallest (vapour-like) and the largest (liquid-like) as candidate phases; the middle one is mechanically unstable",
-    ],
-    correct: 3,
-    feedback: "The middle root has dP/d(rho) below zero, so compressing it lowers its pressure and it cannot exist.  The two outer roots are candidates, not an equilibrium: the flash decides which phases exist (step 6).",
-  },
-];
+const NAME: Readonly<Record<FluidId, string>> = { nHexane: "n-hexane", water: "water", ethanol: "ethanol" };
 
-// ---- visual pieces ----------------------------------------------------------
+// ---- small layout helpers -----------------------------------------------------------
+
+const f = (v: number, d = 3): string => v.toFixed(d);
+const sci = (v: number, d = 4): string => v.toExponential(d);
+const pct = (v: number): string => `${v >= 0 ? "+" : ""}${(100 * v).toFixed(2)} %`;
 
 function M({ t }: { t: string }): JSX.Element {
   return <Tex src={t} mode="inline" />;
 }
 
-/** Prose with its mathematics between `$` marks. */
-function Md({ s }: { s: string }): JSX.Element {
+/** A worked example: its number, what it computes, and the origin of its numbers. */
+function Example({ n, title, origin, run, originNote, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
+  run?: EngineRun; originNote?: string; children: ReactNode;
+}): JSX.Element {
   return (
-    <>
-      {s.split("$").map((part, i) => (i % 2 === 1
-        ? <Tex key={i} src={part} mode="inline" />
-        : <span key={i}>{part}</span>))}
-    </>
-  );
-}
-
-function Eqs({ lines }: { lines: readonly string[] }): JSX.Element {
-  return (
-    <Box my={8} px="sm" py={4} style={{ borderLeft: `3px solid ${GRID}` }}>
-      {lines.map((l) => <Tex key={l} src={l} mode="display" />)}
+    <Box px="sm" py="sm" data-example={n}
+      style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
+      <Title order={5} mb={4}>Example {n}. {title}</Title>
+      <Box mb={8}><OriginMark of={origin} note={originNote} run={run} /></Box>
+      <Stack gap={10}>{children}</Stack>
     </Box>
   );
 }
 
-/** A question the reader answers before reading on, with its answer. */
-function Check({ q, a }: { q: ReactNode; a: ReactNode }): JSX.Element {
+function Wide({ children }: { children: ReactNode }): JSX.Element {
+  return <Box style={{ overflowX: "auto", maxWidth: "100%" }}>{children}</Box>;
+}
+
+/** The arithmetic of an example, one line per quantity, as monospace text. */
+function Lines({ children }: { children: ReactNode }): JSX.Element {
   return (
-    <Box mt={6} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-      <Text size="sm" fw={600}>{q}</Text>
-      <Text size="sm" c={INK} mt={2}><em>Answer:</em> {a}</Text>
+    <Text size="sm" ff="monospace" data-example-arithmetic=""
+      style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+      {children}
+    </Text>
+  );
+}
+
+// ---- the chart (plotly is deferred: it touches `self` at module load) ----------------
+
+interface ChartSpec { title: string; x: string; y: string; traces: object[]; yRange?: [number, number] }
+
+const Chart = lazy(async () => {
+  const { Plot, PLOT_CONFIG, darkLayout } = await import("../plotting/plotly.js");
+  type PlotData = ComponentProps<typeof Plot>["data"];
+  function ChartInner({ spec }: { spec: ChartSpec }) {
+    return (
+      <Plot
+        data={spec.traces as PlotData}
+        layout={{
+          ...darkLayout,
+          margin: { ...darkLayout.margin, t: 44, l: 64 },
+          title: { text: spec.title, font: { ...darkLayout.font, size: 13 } },
+          xaxis: { ...darkLayout.xaxis, title: { text: spec.x } },
+          yaxis: { ...darkLayout.yaxis, title: { text: spec.y },
+            ...(spec.yRange ? { range: spec.yRange } : {}) },
+          legend: { ...darkLayout.legend, orientation: "h" as const, x: 0, y: -0.28,
+            xanchor: "left" as const },
+        }}
+        config={PLOT_CONFIG}
+        style={{ width: "100%", height: "100%" }}
+        useResizeHandler
+      />
+    );
+  }
+  return { default: ChartInner };
+});
+
+function ChartBox({ spec }: { spec: ChartSpec }): JSX.Element {
+  return (
+    <Box style={{ height: 340, minWidth: 0 }} data-pcsaft-chart="">
+      <Suspense fallback={<Group gap={8} p="md"><Loader size="sm" />
+        <Text size="sm" c="dimmed">loading the plot</Text></Group>}>
+        <Chart spec={spec} />
+      </Suspense>
     </Box>
   );
 }
+
+/** The engine's scan CSV: the pressure column (Pa) and Z. */
+export function parseScanCsv(csv: string): { P_bar: number[]; Z: number[] } | null {
+  const lines = csv.trim().split(/\r?\n/);
+  const head = (lines[0] ?? "").split(",").map((h) => h.trim());
+  const iP = head.indexOf("P"), iZ = head.indexOf("Z");
+  if (iP < 0 || iZ < 0) return null;
+  const P_bar: number[] = [], Z: number[] = [];
+  for (const line of lines.slice(1)) {
+    const c = line.split(",").map(Number);
+    if (!Number.isFinite(c[iP]!) || !Number.isFinite(c[iZ]!)) return null;
+    P_bar.push(c[iP]! / 1e5); Z.push(c[iZ]!);
+  }
+  return Z.length > 0 ? { P_bar, Z } : null;
+}
+
+// ---- the chapter ------------------------------------------------------------------------
 
 export function PcSaftTheoryTool(): JSX.Element {
-  return (
-    //  The scroll container the 23 working pages carry; minHeight: 0 is the
-    //  load-bearing half (2026-08-31, owner found three pages frozen).
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap={14}>
-      <Box>
-        <Title order={3}>PC-SAFT, derived</Title>
-        <Text size="sm" mt={4}>
-          The first model on this shelf that is an <strong>equation of
-          state</strong> rather than an activity model — and that difference
-          is not a technicality, it is what lets one surface give you both
-          phases and their densities.  Every equation is the one{" "}
-          <Code>src/thermo/equationOfState/PCSAFT.cpp</Code> executes.  A
-          non-associating fluid is the place to meet it first:
-          {" "}<Code>props/molecular/pcsaft01_pure_nhexane</Code> runs steps
-          1–4 and 6 alone, before water and ethanol add step 5.
-        </Text>
+  const [fluid, setFluid] = useState<FluidId>("ethanol");
+  const [T, setT] = useState<number>(400);
+  const [kij, setKij] = useState(0);
+
+  //  THE ENGINE, LIVE: Z under the vapour label along the chosen isotherm.
+  const spec = useMemo<ExploreSpec>(() => ({
+    components: [fluid], properties: ["Z"],
+    axis: { variable: "P", from: SCAN.fromBar * 1e5, to: SCAN.toBar * 1e5, n: SCAN.n },
+    state: { T, composition: { [fluid]: 1 } },
+    equationOfState: { model: "PCSAFT" },
+  }), [fluid, T]);
+  const live = useEngineCsv(spec);
+  const livePoints = useMemo(() => (live.csv ? parseScanCsv(live.csv) : null), [live.csv]);
+  const rec = recordedScan(fluid, T);
+  const engine = livePoints ?? rec;
+  const engineRun: EngineRun = livePoints
+    ? { mode: "live", case: LIVE_CASE, responds: ["Compressibility factor"], busy: live.busy, runKey: `${fluid}-${T}` }
+    : RECORDED;
+  const engineName = livePoints ? "engine, vapour root (run now)" : "engine, vapour root (recorded run)";
+  const iLast = engine.Z.length - 1;
+
+  const point = RECORDED_RUN.points[fluid];
+  const st = liquidState(fluid, T_LIQUID, point.v_molar_liq);
+  const rcd = RECORDS[fluid]!;
+
+  // ---- the figure and its controls: first on the page -------------------------------------
+  const figure = (
+    <Box px="sm" py="sm" data-pcsaft-figure="" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
+      <Group gap={14} align="center" wrap="wrap">
+        <Group gap={8} align="center">
+          <Text size="sm" fw={600}>Fluid</Text>
+          <SegmentedControl size="xs" value={fluid} onChange={(v) => setFluid(v as FluidId)}
+            data={FLUID_IDS.map((id) => ({ label: NAME[id], value: id }))} />
+        </Group>
+        <Group gap={8} align="center">
+          <Text size="sm" fw={600}>Isotherm</Text>
+          <SegmentedControl size="xs" value={String(T)} onChange={(v) => setT(Number(v))}
+            data={TEMPERATURES.map((t) => ({ label: `${t} K`, value: String(t) }))} />
+        </Group>
+      </Group>
+      <Box mt={6}>
+        <OriginMark of="engine" run={engineRun}
+          note="Z of the vapour-like density root along the isotherm: a propertyScan1D in pressure on PC-SAFT, run by choupoProps" />
       </Box>
-
-      {PCSAFT_STEPS.map((s) => (
-        <Box key={s.n}>
-          <Title order={5}>{s.n} · {s.title}</Title>
-          <Text size="sm" mt={4}><Md s={s.body} /></Text>
-          {s.eq && <Eqs lines={s.eq} />}
-          {s.after && <Text size="sm"><Md s={s.after} /></Text>}
-          {s.eq2 && <Eqs lines={s.eq2} />}
-          <Text size="xs" c={INK} mt={6}>
-            <strong>Assumed here:</strong> <Md s={s.assumes} />
-          </Text>
-          <Text size="xs" c={INK}>
-            <strong>In the engine:</strong>{" "}
-            <Code style={{ fontSize: 11 }}>{s.cites}</Code>
-          </Text>
-        </Box>
-      ))}
-
-      <Alert variant="light" color="orange"
-        title="The association scheme is part of the fit — paid for once, in this repository">
-        <OriginMark of="engine" note="K_water = 0.0044 is what the engine returned with the 4C curation, quoted from the repository's history" />
-        <Text size="sm">
-          A student meeting <Code>assocScheme</Code> naturally reads it as a
-          structural fact: water has two lone pairs and two hydrogens, so
-          surely it is <strong>4C</strong>.  The Gross &amp; Sadowski 2002
-          parameter set that Choupo ships was regressed with water as{" "}
-          <strong>2B</strong>, and <em>the site count and the numbers beside
-          it are one object</em>.  Pair the published
-          {" "}<M t="\varepsilon^{AB}" /> and <M t="\kappa^{AB}" /> with a
-          different scheme and you are quoting the authors under a model they
-          did not use.
-        </Text>
-        <Text size="sm" mt={6}>
-          This is not hypothetical.  Water was curated here as 4C.  It{" "}
-          <strong>passed a pure-density anchor</strong> — by coincidence,
-          because a pure fluid can absorb the error into the other
-          parameters — while the ethanol/water mixture flash collapsed to
-          {" "}<M t="K_{\mathrm{water}} = 0.0044" />.  A mixture witness
-          catches what a pure anchor cannot, which is why
-          {" "}<Code>flash20_ethanol_water_pcsaft</Code> exists and pins the
-          mixture’s K-values.  The engine itself cannot tell: it refuses an
-          unknown scheme and a partial parameter trio, but a record does not
-          say which scheme its numbers were regressed under, so a known
-          scheme paired with the wrong numbers runs — and only the mixture
-          witness’s recorded K-values fail.
-        </Text>
-      </Alert>
-
-      <Alert variant="light"
-        title={<>k<sub>ij</sub> = 0, and why this absence is milder than the others</>}>
-        <OriginMark of="engine" note="V/F and the K-values are the recorded run of flash20_ethanol_water_pcsaft, quoted" />
-        <Text size="sm">
-          A binary with no <M t="k_{ij}" /> runs at zero, announced.  On the
-          local-composition page you met NRTL running a pair at
-          {" "}<M t="\tau = 0" />, which makes that pair's binary exactly
-          ideal (inside a larger mixture the other pairs still act); on
-          the UNIFAC page a missing group pair runs at
-          {" "}<M t="\Psi = 1" />, which makes that one group pair athermal
-          while the combinatorial term and every other group pair stay.
-          Both drop a fitted interaction and put nothing in its place.
-        </Text>
-        <Text size="sm" mt={6}>
-          Here the fallback is different in kind, not just in degree.  The
-          interaction is still fully present: it comes from the two
-          components’ own <M t="m" />, <M t="\sigma" /> and
-          {" "}<M t="\varepsilon" /> through
-          {" "}<M t="\sqrt{\varepsilon_i \varepsilon_j}" />.
-          {" "}<M t="k_{ij}" /> is a <strong>correction</strong> to that
-          estimate, so <M t="k_{ij} = 0" /> is a genuine prediction rather
-          than a surrender — which is exactly what “predictive” means for
-          this model.
-        </Text>
-        <Text size="sm" mt={6}>
-          How good a prediction is a separate question, and
-          {" "}<Code>flash20</Code> answers it for one state: at 358.15 K and
-          1 atm its recorded run gives the predictive PC-SAFT flash at
-          {" "}<M t="V/F = 0.649" /> against 0.446 for the fitted NRTL, and
-          the converged <M t="K_{\mathrm{ethanol}} = 11.47" /> against
-          3.328 (<M t="K_{\mathrm{water}}" /> 0.581 against 0.598).  That is
-          not “a few per cent”, and the reference is itself a model fitted
-          to ethanol/water data, not a measurement at this state — so it
-          measures the distance between a prediction and a fit, which is
-          the honest thing it can say.
-        </Text>
-      </Alert>
-
-      <Box>
-        <Title order={5}>Check yourself</Title>
-        <Check
-          q={<>Does <M t="k_{ij} = 0" /> switch the attraction between two components off?</>}
-          a={<>No.  The cross energy is still
-            {" "}<M t="\sqrt{\varepsilon_i\varepsilon_j}" />, the combining
-            rule’s estimate; <M t="k_{ij}" /> only corrects it.</>} />
-        <Check
-          q="Water’s parameters were fitted with scheme 2B. Is the same set with scheme 4C the same fit?"
-          a={<>No.  The site count and <M t="\varepsilon^{AB}" />,
-            {" "}<M t="\kappa^{AB}" /> were regressed together; with 4C the
-            association term is a different function of the same numbers.</>} />
-        <Check
-          q="If the model reproduces a pure liquid’s density, is its mixture equilibrium validated?"
-          a={<>No.  A pure fluid can absorb an error into its other
-            parameters, as water under 4C did; only a mixture witness tests
-            the mixture.</>} />
-        <Check
-          q="The density solver found two roots at (T, P). Is that a vapour–liquid equilibrium?"
-          a={<>No.  They are two candidate phases.  Equilibrium needs every
-            component’s fugacity equal across the phases, and that is what
-            the flash solves.</>} />
-      </Box>
-
-      <LessonQuiz title="Check your understanding" questions={PCSAFT_QUIZ} lesson={PCSAFT_STEPS} />
-
-      <Box>
-        <Title order={5}>What it does not do</Title>
-        <Text size="sm" mt={4}>
-          Freely-jointed chains cannot see branching, so isomers sharing
-          {" "}<M t="m" />, <M t="\sigma" /> and <M t="\varepsilon" /> are
-          the same substance to this model.  The dispersion series was fitted
-          to n-alkanes and is extrapolated everywhere else.  And the
-          parameters, though not fitted to your mixture, were still fitted to
-          something — usually pure vapour pressure and liquid density — so a
-          component far from that evidence is being extrapolated too,
-          quietly.
-        </Text>
-      </Box>
-    </Stack>
+      <ChartBox spec={{
+        title: `${NAME[fluid]}, PC-SAFT, vapour root at ${T} K`, x: "pressure P [bar]", y: "compressibility factor Z",
+        traces: [
+          { type: "scatter", mode: "lines+markers", name: engineName, x: engine.P_bar, y: engine.Z,
+            line: { color: "#26c6da", width: 2.5 }, marker: { size: 5 } },
+          { type: "scatter", mode: "lines", name: "ideal gas, Z = 1", x: [engine.P_bar[0], engine.P_bar[iLast]],
+            y: [1, 1], line: { color: "#9e9e9e", width: 1.5, dash: "dash" } },
+        ],
+      }} />
+      <Text size="xs" c="dimmed">
+        Pure {NAME[fluid]} on PC-SAFT, {f(engine.P_bar[0]!, 1)} to {f(engine.P_bar[iLast]!, 1)} bar. The
+        deficit of Z below one is the net attraction of the residual Helmholtz energy at the vapour
+        density{rcd.scheme ? ", with the association term of a 2B fluid included" : ""}.
+        {live.err ? ` The engine did not run in the browser (${live.err}); the points are the recorded run.` : ""}
+      </Text>
     </Box>
   );
+
+  // ---- Example 1: three fluids, parameters and liquid states -------------------------------------
+  const example1 = (
+    <Example n={1} title="Parameters and density roots of three fluids"
+      origin={["engine", "reference"]} run={RECORDED}
+      originNote="the segment parameters are the pcsaft blocks of the component records, as the engine read them; Z, Z_liquid and the molar volumes are the engine's propertyPoint at 298.15 K and 1 bar">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="sm" data-example-table="1">
+          <Table.Thead><Table.Tr>
+            <Table.Th>fluid</Table.Th><Table.Th>m</Table.Th><Table.Th>σ [Å]</Table.Th>
+            <Table.Th>ε/k [K]</Table.Th><Table.Th>scheme</Table.Th>
+            <Table.Th>Z, vapour root</Table.Th><Table.Th>Z, liquid root</Table.Th>
+            <Table.Th>v of liquid [cm³/mol]</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {FLUID_IDS.map((id) => {
+              const r = RECORDS[id]!, p = RECORDED_RUN.points[id];
+              return (
+                <Table.Tr key={id}>
+                  <Table.Td>{NAME[id]}</Table.Td><Table.Td>{r.m}</Table.Td><Table.Td>{r.sigma_A}</Table.Td>
+                  <Table.Td>{r.epsK}</Table.Td><Table.Td>{r.scheme ?? "none"}</Table.Td>
+                  <Table.Td>{f(p.Z, 4)}</Table.Td><Table.Td>{sci(p.Z_liquid, 3)}</Table.Td>
+                  <Table.Td>{f(p.v_molar_liq * 1e6, 2)}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        At 298.15 K and 1 bar each fluid is a liquid, and the engine's vapour-like root is a
+        metastable state of the same surface; the pressure of the stable liquid is
+        {" "}<M t="P = \rho k T Z" /> with the small <M t="Z" /> of the liquid root. The liquid molar
+        volumes are predicted from <M t="m" />, <M t="\sigma" /> and <M t="\varepsilon/k" /> alone for
+        n-hexane, and with the association parameters for water and ethanol. Water, whose set is
+        the published trade-off of a two-site fit, is the least accurate of the three in density.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: segment diameter, packing fraction, contact value -------------------------------
+  const example2 = (
+    <Example n={2} title="Segment diameter and packing fraction of the liquid root"
+      origin={["page", "engine"]} run={RECORDED}
+      originNote="the arithmetic is the page's, with the record's parameters; the number density comes from the engine's liquid molar volume at 298.15 K and 1 bar">
+      <Lines>
+        {`${NAME[fluid]}: m = ${rcd.m},  σ = ${rcd.sigma_A} Å,  ε/k = ${rcd.epsK} K,  T = ${T_LIQUID} K\n`}
+        {`d = σ [1 − 0.12 exp(−3 ε/(kT))] = ${f(st.d, 4)} Å\n`}
+        {`v (engine, liquid root) = ${sci(point.v_molar_liq, 5)} m³/mol  →  ρ = N_A/v = ${sci(st.rho_A3, 4)} Å⁻³\n`}
+        {`ζ₂ = (π/6) ρ m d² = ${f(st.z2, 4)} Å⁻¹     η = ζ₃ = (π/6) ρ m d³ = ${f(st.z3, 4)}\n`}
+        {`g_hs(d) = 1/(1−η) + (d/2) 3ζ₂/(1−η)² + (d/2)² 2ζ₂²/(1−η)³ = ${f(st.g, 3)}`}
+      </Lines>
+      <Text size="sm">
+        The packing fraction of the liquid root, {f(st.z3, 3)}, lies below the closest-packing bound 0.74 of
+        the engine's density scan. The contact value {f(st.g, 2)} multiplies the bonding strength of the
+        association term in Example 4 and, through its logarithm, the chain correction of the
+        hard-chain term.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: cross parameters of a binary -------------------------------------------------
+  const nh = RECORDS.nHexane!, et = RECORDS.ethanol!;
+  const cross = crossParameters(nh, et, kij);
+  const cross0 = crossParameters(nh, et, 0);
+  const example3 = (
+    <Example n={3} title="Cross parameters of the n-hexane and ethanol pair"
+      origin="page"
+      originNote="the page's arithmetic on the two records' segment parameters and the combining rules of the dispersion term">
+      <KnobSlider knob={KIJ_KNOB} value={kij} onChange={setKij} showWhy />
+      <Lines>
+        {`σ_ij = (σ_i + σ_j)/2 = (${nh.sigma_A} + ${et.sigma_A})/2 = ${f(cross.sigma_A, 4)} Å\n`}
+        {`ε_ij/k = sqrt(ε_i ε_j)/k (1 − k_ij) = sqrt(${nh.epsK} × ${et.epsK}) (1 − ${f(kij, 3)}) = ${f(cross.epsK, 2)} K\n`}
+        {`at k_ij = 0: ε_ij/k = ${f(cross0.epsK, 2)} K`}
+      </Lines>
+      <Text size="sm">
+        With no declared correction the pair keeps the cross energy of the geometric mean,
+        {" "}{f(cross0.epsK, 2)} K, which lies between the two components' own {nh.epsK} K and
+        {" "}{et.epsK} K; a positive <M t="k_{ij}" /> lowers it in proportion. The chain lengths and
+        the cross diameter enter the two composition averages of the dispersion term with
+        {" "}<M t="\sigma_{ij}^{3}" /> as weight.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: association, page and engine ------------------------------------------------------
+  const assocRows = (["water", "ethanol"] as const).map((id) => {
+    const s = liquidState(id, T_LIQUID, RECORDED_RUN.points[id].v_molar_liq);
+    const e = RECORDED_RUN.assoc[id];
+    return { id, s, e };
+  });
+  const example4 = (
+    <Example n={4} title="Site fractions of liquid water and ethanol"
+      origin={["page", "engine"]} run={RECORDED}
+      originNote="the page's closed form for a pure 2B fluid, at the engine's liquid number density, beside the X^A and a_assoc the engine's construction-time verification printed">
+      <Lines>
+        {assocRows.map(({ id, s }) =>
+          `${NAME[id]}: ρ = ${sci(s.rho_A3, 4)} Å⁻³,  g_hs = ${f(s.g, 3)},  Δ = g σ³ κ [exp(ε_AB/kT) − 1] = ${f(s.delta, 1)} Å³,  ρΔ = ${f(s.rho_A3 * s.delta, 1)}\n`
+          + `    X = [−1 + sqrt(1 + 4ρΔ)]/(2ρΔ) = ${f(s.X, 6)},  ã_assoc = 2 (ln X − X/2) + 1 = ${f(s.aAssoc, 4)}`).join("\n")}
+      </Lines>
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="sm" data-example-table="4">
+          <Table.Thead><Table.Tr>
+            <Table.Th>fluid</Table.Th><Table.Th>X, page</Table.Th><Table.Th>X, engine</Table.Th>
+            <Table.Th>ã_assoc, page</Table.Th><Table.Th>ã_assoc, engine</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {assocRows.map(({ id, s, e }) => (
+              <Table.Tr key={id}>
+                <Table.Td>{NAME[id]}</Table.Td><Table.Td>{f(s.X, 6)}</Table.Td><Table.Td>{e.X_A}</Table.Td>
+                <Table.Td>{f(s.aAssoc, 4)}</Table.Td><Table.Td>{e.a_assoc}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        Only {pct(assocRows[0]!.s.X).replace("+", "")} of the water sites are free at 298.15 K: the liquid is
+        almost completely hydrogen bonded in this model. The closed form of the page and the iteration of
+        the engine agree to the digits the engine prints, which is the oracle the engine's own
+        verification applies to a pure 2B fluid.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 5: the two roots at one state ------------------------------------------------------------
+  const RT = R_GAS * T_LIQUID, P5 = P_LIQUID_BAR * 1e5;
+  const vVap = point.Z * RT / P5, vLiq = point.Z_liquid * RT / P5;
+  const rhoVap = 6.02214076e23 / point.v_molar, Pback = rhoVap * K_BOLTZMANN * T_LIQUID * point.Z;
+  const example5 = (
+    <Example n={5} title="Two density roots of one fluid at one state"
+      origin={["page", "engine"]} run={RECORDED}
+      originNote="the compressibility factors are the engine's propertyPoint at 298.15 K and 1 bar; the volumes and the pressure are the page's arithmetic on them">
+      <Lines>
+        {`${NAME[fluid]}, ${T_LIQUID} K, ${P_LIQUID_BAR} bar (engine):  Z(vapour root) = ${f(point.Z, 5)},  Z(liquid root) = ${sci(point.Z_liquid, 4)}\n`}
+        {`v = Z R T / P:  vapour root ${sci(vVap, 4)} m³/mol (engine ${sci(point.v_molar, 4)}),  liquid root ${sci(vLiq, 4)} m³/mol (engine ${sci(point.v_molar_liq, 4)})\n`}
+        {`P = ρ k T Z at the vapour root, ρ = N_A/v:  ${f(Pback / 1e5, 5)} bar`}
+      </Lines>
+      <Text size="sm">
+        The two roots satisfy the one pressure equation at {P_LIQUID_BAR} bar; their volumes differ by a factor of
+        {" "}{f(point.v_molar / point.v_molar_liq, 0)}. The vapour-like root is metastable here, and which of the two
+        states the fluid occupies is decided by the fugacity, the flash's calculation. A third, unstable root lies
+        between them where the pressure would fall on compression.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: the mixture witness ----------------------------------------------------------------------
+  const fl = RECORDED_RUN.flash20;
+  const example6 = (
+    <Example n={6} title="A predictive mixture flash against a fitted one"
+      origin={["engine", "reference"]} run={{ mode: "recorded", case: fl.case, commit: RECORDED_RUN.engineCommit }}
+      originNote="the recorded K-values and vapour fraction of the case's golden, as the engine printed them; the 0.0044 is quoted from the repository's record of the 4C curation and not re-run">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="sm" data-example-table="6">
+          <Table.Thead><Table.Tr>
+            <Table.Th>ethanol-water, {fl.T_K} K, 1 atm</Table.Th><Table.Th>V/F</Table.Th>
+            <Table.Th>K, ethanol</Table.Th><Table.Th>K, water</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>PC-SAFT, all k_ij zero</Table.Td><Table.Td>{f(fl.PCSAFT.V_over_F, 3)}</Table.Td>
+              <Table.Td>{f(fl.PCSAFT.K_ethanol, 2)}</Table.Td><Table.Td>{f(fl.PCSAFT.K_water, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>NRTL, fitted pair</Table.Td><Table.Td>{f(fl.NRTL.V_over_F, 3)}</Table.Td>
+              <Table.Td>{f(fl.NRTL.K_ethanol, 3)}</Table.Td><Table.Td>{f(fl.NRTL.K_water, 3)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The prediction and the fit differ by a factor of {f(fl.PCSAFT.K_ethanol / fl.NRTL.K_ethanol, 1)} in the
+        ethanol K-value and {pct(fl.PCSAFT.K_water / fl.NRTL.K_water - 1)} in the water K-value; the fitted
+        model is itself a regression of ethanol-water data and not a measurement at this state, so the table
+        measures the distance between a prediction and a fit. The same case, run with water curated as 4C, returned
+        a water K-value of 0.0044 while the pure-water density passed.
+      </Text>
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity, titled by it ---------------------------------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: PCSAFT_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "residual-helmholtz", title: PCSAFT_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    section("hard-chain", 2, bench(example2)),
+    section("dispersion", 3, bench(example3)),
+    section("association", 4, bench(example4)),
+    section("roots-and-fugacity", 5, bench(example5)),
+    section("parameter-sets", 6, bench(example6)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "PC-SAFT equation of state",
+    question: PCSAFT_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {NAME[fluid]} at {T} K and {f(engine.P_bar[iLast]!, 1)} bar: Z = {f(engine.Z[iLast]!, 4)} on the vapour root.
+        </Text>
+        <OriginMark of="engine" run={engineRun} />
+      </Group>
+    ),
+    steps: PCSAFT_STEPS, quiz: PCSAFT_QUIZ, limits: PCSAFT_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="pcsaft-theory" doc={doc} />;
 }
