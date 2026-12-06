@@ -70,7 +70,7 @@ on, and WAIT for the answer.  Never send a wall of files nobody asked for.
 
 | Stage | You deliver | Then |
 |---|---|---|
-| 1. Balances | `DESIGN.md` and the balances case (`brief.md` sections 1 to 7) | STOP.  The student opens it in https://www.choupo.org/app (File, Open Case from .zip, or pastes your reply) and presses Run: the app completes the missing internal `0/` files itself, announced |
+| 1. Balances | `DESIGN.md` and the balances case (`brief.md` sections 1 to 7) | STOP.  The student opens it in https://www.choupo.org/app (File, Open Case from AI answer… and pastes your reply, or File, Open Case from .zip…) and presses Run: the app completes the missing internal `0/` files itself, announced |
 | 2. The run | nothing new: read what the student reports (the Streams table, the balance closures, any refusal) and repair only what the report shows (`brief.md` section 10) | STOP when the balances close and the student accepts the numbers |
 | 2b. Sensitivity (offered, never imposed) | once the simple case runs, PROPOSE one or two sensitivity analyses that would change a decision (a sweep of one knob with a well-posed specification, pack `drivers`); run one only if the student says yes | STOP; the student reads the curve and decides |
 | 3. Equipment design | one item at a time, in dialogue: the options Choupo computes for it, the student's choice written with its reason (pack `design-cost`, section 1b; a tray column: `column-design.md`) | STOP after each item; the student runs and looks |
