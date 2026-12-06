@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2025,
+  "cases": 2026,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 40
@@ -29244,6 +29244,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/rcm01_water_ethanol_benzene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/valve02_wet_letdown_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35065,6 +35079,7 @@
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flash/vlle01_waterButanol",
     "tutorials/steady/flash/vlle03_audit_artificial",
@@ -35929,6 +35944,7 @@
     "tutorials/steady/flash/leaf01_flash",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/vlle01_waterButanol",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
@@ -37223,6 +37239,7 @@
     "tutorials/steady/flash/flash20_ethanol_water_pcsaft",
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash24_methanol_water_calibration",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",

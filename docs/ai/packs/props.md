@@ -1,6 +1,6 @@
 # Pack: props bench (choupoProps: evaluate, scan and verify properties, no flowsheet)
 
-budget: 1250 words (~2000 tokens)
+budget: 1600 words (~2560 tokens)
 
 Read after the brief (`docs/ai/brief.md`). Use it when the student asks for a property, a curve, a diagram or a check, not a process: "what is Z of CO2 at 100 bar", "draw the T-x-y of ethanol-water", "steam properties", "is this correlation right". Binary: `choupoProps`. Pack `properties` is the sister pack for a component or pair the catalogue LACKS (lookup, estimate, fit). Fuller keys: `docs/ai/unit-ops.md` section "choupoProps", `docs/ai/patterns.md`, `docs/ai/thermophysical-properties.md`; every operation, with its keys and the words a key takes, is in `registry-reference.md` (the props-operations files it indexes).
 

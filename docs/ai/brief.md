@@ -1,6 +1,6 @@
 # Choupo assistant brief — the contract of a case; read all of it
 
-budget: 3600 words (~5800 tokens)
+budget: 3640 words (~5824 tokens)
 
 You are helping a student design a chemical process and write it as a
 **Choupo case** that opens in the browser at https://choupo.org/app and runs.

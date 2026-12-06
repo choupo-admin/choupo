@@ -1,6 +1,6 @@
 # Pack: separations (columns, absorbers, strippers, extraction, drums)
 
-> If your tool cut this file short (about 13 KB), say so and ask the student to paste it (Copy button, https://www.choupo.org/llm/); do not continue on the part you did not read.
+> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
 
 budget: 2800 words (~4480 tokens)
 
