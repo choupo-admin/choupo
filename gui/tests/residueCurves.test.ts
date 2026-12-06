@@ -43,7 +43,9 @@ import {
 } from "../src/case/residueCurves.js";
 import { filesToCaseFiles } from "../src/cases/tutorials.js";
 import { ResidueCurvesTool, RCM_PRESETS, pairCautions, pairRows } from "../src/ui/methods/ResidueCurvesTool.js";
-import { PUBLISHED_AZEOTROPES, RCM_STEPS } from "../src/ui/methods/residueCurvesLesson.js";
+import {
+  PUBLISHED_AZEOTROPES, RCM_LIMITS, RCM_OPENING, RCM_QUIZ, RCM_STEPS,
+} from "../src/ui/methods/residueCurvesLesson.js";
 
 // ---- the test's own small model ---------------------------------------------------
 
@@ -249,7 +251,26 @@ describe("the page", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ResidueCurvesTool)));
     expect(html).toContain("Residue curve maps");
     for (const s of RCM_STEPS) expect(html).toContain(s.title.slice(0, 30));
-    expect(html).toContain("published azeotropes beside the engine");
+    expect(html).toContain("Binary azeotropes against measured points");
+  });
+
+  it("is a handbook chapter: the figure first, one section per step, no second person, no coaching", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ResidueCurvesTool)));
+    expect(html.indexOf("data-rcm-figure")).toBeGreaterThan(-1);
+    expect(html.indexOf("data-rcm-figure")).toBeLessThan(html.indexOf("Equilibrium vapour and bubble temperature"));
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-waits-for-prediction");
+    for (let k = 1; k <= 6; k++) expect(html).toContain(`data-example="${k}"`);
+    const prose = [RCM_OPENING, ...RCM_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...RCM_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...RCM_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your|yourself)\b/i);
+    expect(html.replace(/<[^>]+>/g, " ")).not.toMatch(/\b(you|your|yourself)\b/i);
+    for (const l of RCM_LIMITS) expect(l.title, l.id).not.toMatch(/[.,:]|\b(is|are|not|no)\b/);
+  });
+
+  it("the quiz points at steps the chapter has", () => {
+    for (const q of RCM_QUIZ) for (const k of q.steps) expect(RCM_STEPS.some((s) => s.n === k), q.id).toBe(true);
   });
 
   it("every preset's components are catalogue names the published table can match", () => {
