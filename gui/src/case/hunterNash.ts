@@ -570,6 +570,121 @@ export function worstResidual(c: Construction): number | null {
   return worst;
 }
 
+// ---- Page arithmetic for the chapter's worked examples -----------------------
+// Each function below is arithmetic or plane geometry on compositions and
+// flows the engine published.  None evaluates an equilibrium.
+
+/** The drawn point back to a composition in the CSV's component order: the
+ *  inverse of `project`.  A point outside the triangle returns a fraction
+ *  below zero or above one, which is what a difference point is. */
+export function unproject(p: Pt, order: readonly [number, number, number]): Tri {
+  const c = p.y / VC.y;
+  const b = p.x - 0.5 * c;
+  const a = 1 - b - c;
+  const out: [number, number, number] = [0, 0, 0];
+  out[order[0]] = a; out[order[1]] = b; out[order[2]] = c;
+  return out;
+}
+
+/** The mixture of two streams: (F z_F + S z_S)/(F + S), component by
+ *  component.  Null when the two flows do not sum to a positive number. */
+export function mixComposition(a: Terminal, b: Terminal): Tri | null {
+  const total = a.F + b.F;
+  if (!(total > 0)) return null;
+  return [0, 1, 2].map((i) => (a.F * a.x[i]! + b.F * b.x[i]!) / total) as unknown as Tri;
+}
+
+/** A published tie line with its two ends named: the raffinate end is the
+ *  one richer in the carrier. */
+export interface OrientedTie { id: number; raffinate: Tri; extract: Tri }
+
+export function orientTies(
+  ties: readonly ScanTie[], carrierIndex: number,
+): OrientedTie[] {
+  return ties.map((t) => {
+    const [a, b] = t.ends;
+    return a[carrierIndex]! >= b[carrierIndex]!
+      ? { id: t.id, raffinate: a, extract: b }
+      : { id: t.id, raffinate: b, extract: a };
+  });
+}
+
+/** The shortest published tie line, by its drawn length (triangle edge = 1):
+ *  the nearest published approach to the plait point.  Null with no tie line. */
+export function shortestTie(
+  ties: readonly OrientedTie[], order: readonly [number, number, number],
+): { tie: OrientedTie; length: number } | null {
+  let best: { tie: OrientedTie; length: number } | null = null;
+  for (const t of ties) {
+    const len = distance(project(t.raffinate, order), project(t.extract, order));
+    if (!Number.isFinite(len)) continue;
+    if (best === null || len < best.length) best = { tie: t, length: len };
+  }
+  return best;
+}
+
+/** How a point M divides the segment from A to B: its perpendicular distance
+ *  from the line AB and the ratio AM/MB of the two arms (null when M is at B
+ *  or A and B coincide). */
+export function leverArms(M: Pt, A: Pt, B: Pt): { offLine: number | null; ratio: number | null } {
+  const mb = distance(M, B);
+  return {
+    offLine: pointLineDistance(M, A, B),
+    ratio: mb > 1e-12 ? distance(A, M) / mb : null,
+  };
+}
+
+/** One published tie line taken as the pinch at the feed end. */
+export interface PinchEstimate {
+  tieId: number;
+  /** Signed perpendicular distance of F from the tie line's own line,
+   *  triangle edge = 1; the sign says on which side of F the line passes. */
+  offset: number;
+  /** S/F at which the line E-R_N cuts F-S, with E this tie line's extract
+   *  end: FM/MS by the lever rule.  Null when the crossing is outside the
+   *  segment FS (no mixture of F and S lies on that line). */
+  ratio: number | null;
+}
+
+export interface MinimumSolvent {
+  /** The published tie lines whose extensions pass nearest to F, one on each
+   *  side.  The tie line through F lies between them. */
+  below: PinchEstimate | null;
+  above: PinchEstimate | null;
+  considered: number;
+}
+
+/** The minimum solvent-to-feed ratio for the raffinate R_N, with the pinch
+ *  taken at the feed end (the tie line that, extended, passes through F).
+ *  That tie line is not published, so the two published ones nearest to it
+ *  on either side are used and the answer is a pair of values, not one. */
+export function minimumSolvent(
+  F: Pt, S: Pt, RN: Pt,
+  ties: readonly OrientedTie[], order: readonly [number, number, number],
+): MinimumSolvent {
+  const fs2 = (S.x - F.x) ** 2 + (S.y - F.y) ** 2;
+  let below: PinchEstimate | null = null, above: PinchEstimate | null = null;
+  let considered = 0;
+  for (const t of ties) {
+    const R = project(t.raffinate, order), E = project(t.extract, order);
+    const len = distance(R, E);
+    if (!(len > 1e-12) || !(fs2 > 0)) continue;
+    const offset = ((E.x - R.x) * (F.y - R.y) - (E.y - R.y) * (F.x - R.x)) / len;
+    if (!Number.isFinite(offset)) continue;
+    ++considered;
+    const M = lineIntersection(E, RN, F, S);
+    let ratio: number | null = null;
+    if (M) {
+      const s = ((M.x - F.x) * (S.x - F.x) + (M.y - F.y) * (S.y - F.y)) / fs2;
+      if (s > 0 && s < 1) ratio = s / (1 - s);
+    }
+    const est: PinchEstimate = { tieId: t.id, offset, ratio };
+    if (offset < 0) { if (below === null || offset > below.offset) below = est; }
+    else if (above === null || offset < above.offset) above = est;
+  }
+  return { below, above, considered };
+}
+
 // ---- The classroom knobs ----------------------------------------------------
 // Engine-side levers only: each writes a NUMBER into a scalar the witness's own
 // dict declares, and `applyScalarOverride` throws rather than miss.
