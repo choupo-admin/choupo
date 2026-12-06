@@ -13,218 +13,354 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  THE UTILITIES-AND-HEAT-QUALITY LESSON, as data (the kremserLesson shape).
+  Heating and cooling utilities, the chapter, as DATA (C535,
+  docs/design/c535-handbook-chapter.md).
 
-  THE LESSON: a kilowatt of heat is not one thing.  Its worth in work is the
-  Carnot factor, 1 - T0/T, so hot heat is worth more and heat or cold far from
-  ambient costs more to supply; a utility ladder is a ladder of that factor;
-  how far to recover heat before the cooling water is a trade of exchanger
-  area against utility; and a steam system is that same Carnot argument at the
-  top end (supercritical steam) with a chemistry cost (ultra-pure water).
+  THE FORM IS A HANDBOOK CHAPTER.  Each step is one SECTION, titled by the
+  quantity or the medium it treats: the definition, the relation with its
+  units, how the engine or the page evaluates it, its validity.  The page
+  (UtilitiesHeatQualityTool.tsx) draws the catalogue's levels first, then the
+  sections in this order, worked examples where their quantity is defined,
+  the problems last.
 
-  WHAT THE PAGE COMPUTES AND WHAT IT DOES NOT.  Every number on the page is a
-  closed-form formula of utilitiesHeatMath.ts, or a steam saturation
-  temperature from the Wagner form of IAPWS SR1-86 (the engine's water record).
-  No utility PRICE, no real COP, no U and no thermal-oil or fired-heater
-  temperature is stated as a fact: each is a labelled input the student sets.
-  The water-chemistry chapter is prose and is said to be prose.
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The page runs no engine case.
+  Its numbers are (1) the page's closed forms (utilitiesHeatMath.ts), (2) the
+  saturation temperature of water from the Wagner form of IAPWS SR1-86 that
+  the engine's water record carries, inverted by the page, and (3) values
+  transcribed from tracked records, each with its file: the nine heating and
+  cooling records of data/standards/utilities/ and the Tb and Tc of seven
+  component records.  The engine's selection rule was read in
+  src/thermo/utility/UtilityCatalogue.cpp (canServe, pickForDuty) before this
+  prose was written; UTILITIES_CITES holds the fragments the sections rely on
+  and gui/tests/utilitiesHeatQuality.test.ts resolves every one.  Where the
+  engine is not the textbook the section says which is which:
+    * the engine assigns the level CLOSEST in temperature that passes the
+      dTmin test, comparing no price; the design rule takes the cheapest;
+    * the test reads the SUPPLY temperature only (T_out is read by nothing
+      in the allocation) and the duty has ONE temperature;
+    * the steam records' temperatures are typed values, not recomputed from
+      the pressure;
+    * the ammonia record's COP is Carnot between its T_in and the
+      cooling-water return, with no exchanger difference, times 0.50.
+  No price is shown anywhere: the catalogue's costs are declared assumptions.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep };
 
+/** One citation of a tracked file: the file must hold the fragment. */
+export interface UtilitiesCite { readonly file: string; readonly contains: string }
+
+const CAT = "src/thermo/utility/UtilityCatalogue.cpp";
+
+/** The statements of the engine and of its records the sections rely on (a fragment, never a line number). */
+export const UTILITIES_CITES: Readonly<Record<string, UtilitiesCite>> = {
+  heatingTest: { file: CAT, contains: "if (heating && u.T_in < T + dTmin)" },
+  coolingTest: { file: CAT, contains: "if (!heating && u.T_in > T - dTmin)" },
+  closest: { file: CAT, contains: "const scalar margin = heating ? u.T_in - T : T - u.T_in;" },
+  smallestMargin: { file: CAT, contains: "if (margin < bestMargin) { bestMargin = margin; best = &u; }" },
+  credit: { file: CAT, contains: "if (u.cost < 0.0) continue;" },
+  dTminDefault: { file: "src/reporting/UtilityAllocationReport.cpp", contains: 'lookupTemperatureDifferenceOrDefault("dTmin", 10.0)' },
+  tOutUnread: { file: "data/standards/utilities/refrigerationNH3.dat", contains: "`Utility::T_out` is parsed and read by" },
+  nh3Cop: { file: "data/standards/utilities/refrigerationNH3.dat", contains: "COP_real   = 3.5097 x 0.50 = 1.7549" },
+  nh3Work: { file: "data/standards/utilities/refrigerationNH3.dat", contains: "electricity per GJ of cooling = 1/1.7549 = 0.5698 GJ" },
+  nh3LowerBound: { file: "data/standards/utilities/refrigerationNH3.dat", contains: "The value is a LOWER BOUND" },
+  chilledCop: { file: "data/standards/utilities/chilledWater.dat", contains: "COP ≈ 4-5" },
+  brineLimit: { file: "data/standards/utilities/refrigerationPG.dat", contains: "below -25 C" },
+  oilCeiling: { file: "data/standards/utilities/dowthermA.dat", contains: "HP steam (~250 C) up to ~370 C" },
+  saltCeiling: { file: "data/standards/utilities/hitecSalt.dat", contains: "(~370 C) up to ~530 C" },
+  saltFreezes: { file: "data/standards/utilities/hitecSalt.dat", contains: "no cold legs below 200 C — the salt freezes at 142 C" },
+  wagnerRange: { file: "data/standards/components/water.dat", contains: "Valid 273.16-647.096 K" },
+};
+
+/** The opening paragraph: the chapter's summary. */
+export const UTILITIES_OPENING = "A utility is a stream generated on the site or bought to add heat to a "
+  + "process or to remove heat from it: steam at several pressures, hot oil or molten salt, fired heat, "
+  + "cooling water or air, chilled water, brine and evaporating refrigerants.  Each is characterised by "
+  + "the temperature at which it supplies or receives heat, and a duty at the temperature \\(T\\) can be "
+  + "served only by a level at least \\(\\Delta T_\\mathrm{min}\\) hotter (heating) or colder (cooling).  "
+  + "The thermodynamic worth of heat at \\(T\\) against surroundings at \\(T_0\\) is the Carnot factor "
+  + "\\(1 - T_0/T\\); cold produced by a machine that evaporates at \\(T_\\mathrm{evap}\\) and condenses at "
+  + "\\(T_\\mathrm{cond}\\) costs at least \\((T_\\mathrm{cond} - T_\\mathrm{evap})/T_\\mathrm{evap}\\) of "
+  + "work per unit of heat removed.  The chapter gives the levels of the engine's utility catalogue and "
+  + "the rule by which the engine assigns one to a duty, the saturation temperature of steam, the work "
+  + "of refrigeration and of a heat pump, the working range of seven refrigerants, and the trade of "
+  + "exchanger area against utility in heat recovery.  No price is shown: worth is stated as work per "
+  + "unit of heat.";
+
 export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Heat has a quality",
-    body: "Two kilowatts of heat are not worth the same.  A reversible engine "
-      + "that takes heat Q at the temperature T of a hot source and rejects "
-      + "the rest to the surroundings at T_0 delivers at most the work "
-      + "Q (1 - T_0/T): the Carnot factor.  At a source close to ambient the "
-      + "factor is near zero; as T rises it tends to 1.  That is why a stream "
-      + "at 500 degrees C is worth more than the same heat at 50 degrees C, "
-      + "although the first law counts them alike.  The factor is the heat's "
-      + "exergy per unit of heat; the page What is exergy? prices whole "
-      + "streams the same way.  Temperatures are absolute (kelvin) in the "
-      + "formula, and T_0 is YOUR choice of ambient: the card sets it.",
-    formula: String.raw`\eta_\mathrm{C} = 1 - \frac{T_0}{T}, \qquad W_\mathrm{max} = Q\,\eta_\mathrm{C}`,
+    title: "Utility levels and the choice by temperature",
+    body: "For the purpose of assigning it to a duty, a heating or cooling utility is defined by its "
+      + "tier (heating or cooling), its mechanism (condensation, evaporation, or the sensible heat of a "
+      + "circulating liquid) and its supply temperature \\(T_\\mathrm{in}\\).  The engine's catalogue, "
+      + "data/standards/utilities/, holds nine such records; the figure draws each from its supply to "
+      + "its return temperature, a single point for a condensing or evaporating medium.  For a duty at "
+      + "the process temperature \\(T\\) the engine accepts a heating utility whose supply is at least "
+      + "\\(\\Delta T_\\mathrm{min}\\) above \\(T\\) and a cooling utility whose supply is at least "
+      + "\\(\\Delta T_\\mathrm{min}\\) below it (UtilityCatalogue::canServe, "
+      + "src/thermo/utility/UtilityCatalogue.cpp), and of the records accepted it takes the one whose "
+      + "supply temperature is closest to the duty (UtilityCatalogue::pickForDuty).  "
+      + "\\(\\Delta T_\\mathrm{min}\\) is the key dTmin of the allocation report, 10 K when the case "
+      + "does not give it (src/reporting/UtilityAllocationReport.cpp).  When none of the records passes, the "
+      + "engine reports that none is adequate and the duty stays unassigned.  The rule differs in three "
+      + "respects from the design rule of the textbooks, which takes the cheapest utility, or mix of "
+      + "utilities, that keeps the temperature difference along the whole duty, read on the grand "
+      + "composite curve.  (a) The engine compares no price: the closest level is taken, on the premise "
+      + "that a level nearer to ambient temperature is the cheaper one; a record with a negative cost (a "
+      + "credit) is never taken.  (b) Only the supply temperature is tested.  The return temperature of "
+      + "a sensible medium (hot oil returning 80 K colder, cooling water 10 K warmer) is read by nothing "
+      + "in the allocation, so a duty the medium could not serve at its return end still passes.  (c) "
+      + "The duty has one temperature, the one its unit publishes, not an interval.  The figure and the "
+      + "table under it apply the same two tests to the nine records in the page's arithmetic; they are "
+      + "not a run of the engine.",
+    formula: String.raw`T_\mathrm{in} \ge T + \Delta T_\mathrm{min}\ \ \text{(heating)}, \qquad T_\mathrm{in} \le T - \Delta T_\mathrm{min}\ \ \text{(cooling)}, \qquad m = \lvert T_\mathrm{in} - T \rvert\ \ \text{smallest}`,
     where: [
-      { sym: "\\eta_\\mathrm{C}", means: "The Carnot factor: the fraction of the heat that a reversible engine could turn into work.  Dimensionless, between 0 and 1 for a source hotter than the surroundings.", unit: "-" },
-      { sym: "T_0", means: "The absolute temperature of the surroundings the engine rejects heat to (the ambient).  A declared choice of the page.", unit: "K" },
-      { sym: "T", means: "The absolute temperature at which the heat is available.", unit: "K" },
-      { sym: "W_\\mathrm{max}", means: "The largest work a reversible engine could deliver from the heat Q.", unit: "kW" },
-      { sym: "Q", means: "The heat taken at T, as a rate.", unit: "kW" },
+      { sym: "T_\\mathrm{in}", means: "The supply temperature of the utility: the key T_in of its record.", unit: "K" },
+      { sym: "T", means: "The process temperature of the duty, as its unit publishes it.", unit: "K" },
+      { sym: "\\Delta T_\\mathrm{min}", means: "The smallest temperature difference accepted between utility and process: the key dTmin, 10 K by default in the engine.", unit: "K" },
+      { sym: "m", means: "The margin: the distance of the supply temperature from the duty.  Of the records that pass, the engine takes the one with the smallest margin.", unit: "K" },
     ],
-    note: "Carnot's bound is a ceiling: no real engine reaches it.",
   },
   {
     n: 2,
-    title: "Below ambient, cold is paid for in work",
-    body: "How much electricity does one kilowatt of cold cost, and why does it "
-      + "climb so fast as the cold gets colder?  A real refrigerator "
-      + "EVAPORATES its fluid a few kelvin below the cold it serves (the "
-      + "evaporator difference) and CONDENSES it above the temperature of "
-      + "its heat sink, cooling water or air.  A reversible machine between "
-      + "those two temperatures needs the work Q_c (T_cond - T_evap)/T_evap; "
-      + "its coefficient of performance is the inverse of that ratio.  The "
-      + "work per kilowatt of cold falls to nothing when the evaporator "
-      + "reaches the condenser (then cooling water or air does the job and "
-      + "no refrigerator is needed: the card says so and shows no number) "
-      + "and climbs steeply as T_evap falls.  A real machine reaches only a "
-      + "fraction of the Carnot COP; that fraction depends on the machine, so "
-      + "the card takes it as YOUR input.  The catalogue's ammonia "
-      + "refrigeration record (data/standards/utilities/refrigerationNH3.dat) "
-      + "assumes 0.50 with evaporation at 239.82 K and condensation at "
-      + "308.15 K: Carnot COP 3.51, so 1.75.  Its chilled-water record "
-      + "(chilledWater.dat) quotes a COP of about 4 to 5, because its cold is "
-      + "7 to 12 degrees C, far from the ammonia record's.",
-    formula: String.raw`\mathrm{COP}_\mathrm{Carnot} = \frac{T_\mathrm{evap}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad w = \frac{1}{\varphi\,\mathrm{COP}_\mathrm{Carnot}}`,
+    title: "Carnot factor of heat",
+    body: "Heat \\(Q\\) available at the absolute temperature \\(T\\), with surroundings at \\(T_0\\), "
+      + "yields in a reversible engine at most the work \\(Q\\,(1 - T_0/T)\\).  The factor "
+      + "\\(1 - T_0/T\\) is the Carnot factor, the exergy of the heat per unit of heat.  It is zero at "
+      + "\\(T = T_0\\) and tends to 1 as \\(T\\) grows: equal quantities of heat at different "
+      + "temperatures are equal in the first law and unequal in the second.  The factor ranks the "
+      + "heating levels.  A level at a higher temperature carries more work-equivalent per unit of "
+      + "heat, and serving with it a duty that a lower level could serve destroys the difference.  "
+      + "Temperatures are absolute; \\(T_0\\) is a declared choice, 25 °C by default in the examples.  "
+      + "For heat given up by a stream over a temperature interval the factor is integrated along the "
+      + "interval, which the chapter on exergy does for whole streams.",
+    formula: String.raw`\eta_\mathrm{C} = 1 - \frac{T_0}{T}, \qquad W_\mathrm{max} = Q\,\eta_\mathrm{C}`,
     where: [
-      { sym: "\\mathrm{COP}_\\mathrm{Carnot}", means: "The coefficient of performance of a reversible refrigerator working between the evaporating and the condensing temperature: cold removed per unit of work.", unit: "-" },
-      { sym: "T_\\mathrm{evap}", means: "The absolute temperature at which the refrigerant evaporates: the cold temperature minus the evaporator difference.", unit: "K" },
-      { sym: "T_\\mathrm{cond}", means: "The absolute temperature at which the refrigerant condenses and the heat is rejected, to cooling water or air.  Your input.", unit: "K" },
-      { sym: "w", means: "The electricity per unit of cold for a machine reaching the fraction φ of the Carnot COP.", unit: "kW per kW of cold" },
-      { sym: "\\varphi", means: "The fraction of the Carnot COP the machine reaches.  Your input; a real machine's value is a measurement.", unit: "-" },
+      { sym: "\\eta_\\mathrm{C}", means: "The Carnot factor: the fraction of the heat that a reversible engine turns into work.  Between 0 and 1 for a source hotter than the surroundings.", unit: "-" },
+      { sym: "T_0", means: "The absolute temperature of the surroundings to which the engine rejects heat.  A declared choice.", unit: "K" },
+      { sym: "W_\\mathrm{max}", means: "The largest work a reversible engine delivers from the heat Q.", unit: "kW" },
+      { sym: "Q", means: "The heat taken at T, as a rate.", unit: "kW" },
     ],
+    note: "A bound for a reversible engine; no real engine reaches it.",
   },
   {
     n: 3,
-    title: "The utility ladder",
-    body: "A plant buys heat and cold from a ladder of utilities, each defined "
-      + "by a temperature: cooling water or air near ambient, then steam at "
-      + "low, medium and high pressure, hot oil and fired heaters at the top; "
-      + "refrigeration levels below ambient.  Steam is a good heating medium "
-      + "because it condenses at one temperature, and that temperature is the "
-      + "saturation temperature of water at the steam's pressure.  The card "
-      + "computes it from the Wagner vapour-pressure equation that the "
-      + "engine's water record carries (IAPWS SR1-86, printed in Wagner and "
-      + "Pruss 2002), inverted for T at the pressure you choose.  The "
-      + "temperatures of the other rungs are YOURS to set: the page states no "
-      + "price and no catalogue temperature for them.  Each rung is then "
-      + "ranked by its Carnot factor against your T_0: its exergy per kW of "
-      + "heat (or per kW of cold).  That is a relative worth in work, not "
-      + "money.  The choice of rung for a duty is the subject of pinch "
-      + "analysis, which the Pinch composite curves page draws.  The cold "
-      + "end of the ladder is a ladder of FLUIDS, and two rules you can "
-      + "derive set which fluid serves which cold.  (a) An evaporator kept "
-      + "above 1 atm, so that air cannot leak in, cannot go below the "
-      + "fluid's normal boiling point.  (b) A fluid cannot condense above "
-      + "its critical temperature, so a fluid whose critical temperature is "
-      + "below the cooling-water temperature cannot reject its heat to "
-      + "cooling water and needs a warmer refrigerant to condense it: a "
-      + "cascade.  The catalogue's component records give (normal boiling "
-      + "point, critical temperature): ammonia (NH3.dat) 239.82 K, 405.40 K; "
-      + "propane (propane.dat) 231.02 K, 369.83 K; propylene (propylene.dat) "
-      + "225.46 K, 365.57 K; ethane (ethane.dat) 184.55 K, 305.32 K; "
-      + "ethylene (ethylene.dat) 169.42 K, 282.34 K; methane (CH4.dat) "
-      + "111.66 K, 190.56 K; nitrogen (N2.dat) 77.35 K, 126.20 K.  Ammonia "
-      + "and propane reach about -33 and -42 degrees C and condense on "
-      + "cooling water; ethane's critical temperature (32 degrees C) is "
-      + "below a warm cooling-water return, so it sits in the low stage of a "
-      + "cascade under propane or propylene; ethylene, methane and nitrogen "
-      + "are critical well below ambient and always need a stage above "
-      + "them.  Above the fluids sit the secondary coolants the catalogue "
-      + "carries: chilled water (chilledWater.dat, 7 to 12 degrees C) and "
-      + "propylene-glycol brine (refrigerationPG.dat, 0 to 5 degrees C; its "
-      + "note says that below about -25 degrees C a direct refrigerant is "
-      + "better).  Of all these the catalogue prices three as utilities "
-      + "today: chilledWater, refrigerationPG and refrigerationNH3; the "
-      + "other fluids are not priced utilities.  The refrigerant card computes "
-      + "the degrees C from the kelvin the records give.",
-    formula: String.raw`\ln\frac{p}{P_\mathrm{crit}} = \frac{T_\mathrm{crit}}{T}\sum_{i=1}^{6} a_i\,u^{e_i}, \qquad u = 1 - \frac{T}{T_\mathrm{crit}}`,
+    title: "Steam",
+    body: "Steam is the usual heating medium from about 100 °C to about 250 °C because it condenses at "
+      + "one temperature and gives up a large latent heat.  The temperature of a steam level is the "
+      + "saturation temperature of water at the header pressure.  The page obtains it by inverting, by "
+      + "bisection, the vapour-pressure equation of the engine's water record "
+      + "(data/standards/components/water.dat: the Wagner form of IAPWS SR1-86, reduced by 647.096 K "
+      + "and 22.064 MPa), valid from the triple point, 273.16 K, to the critical point.  The "
+      + "catalogue's three steam records carry their temperatures as typed values: steamLP 2.5 bar and "
+      + "400.3 K, steamMP 11 bar and 457.2 K, steamHP 41 bar and 525 K.  The engine's allocation reads "
+      + "those values and does not recompute them from the pressure; Example 3 sets the page's "
+      + "inversion beside them.  The heat delivered per kilogram of steam condensed is the record's "
+      + "dutyPerKg, the latent heat at the header pressure, which the records take from steam tables: "
+      + "2186 kJ/kg at 2.5 bar, 1991 kJ/kg at 11 bar, 1714 kJ/kg at 41 bar.  The latent heat falls as "
+      + "the pressure rises and vanishes at the critical point.  The record headers give the working "
+      + "ranges: low pressure for duties below about 120 °C, medium pressure for 130 to 175 °C, high "
+      + "pressure above about 180 °C, and hot oil above about 250 °C.",
+    formula: String.raw`\ln\frac{p}{P_\mathrm{crit}} = \frac{T_\mathrm{crit}}{T_\mathrm{sat}}\sum_{i=1}^{6} a_i\,u^{e_i}, \qquad u = 1 - \frac{T_\mathrm{sat}}{T_\mathrm{crit}}`,
     where: [
-      { sym: "p", means: "The saturation pressure of water at T; the card inverts the equation to find the T that gives the pressure you choose.", unit: "Pa" },
-      { sym: "P_\\mathrm{crit}", means: "The critical pressure of water used to reduce the equation.", unit: "Pa" },
-      { sym: "T_\\mathrm{crit}", means: "The critical temperature of water used to reduce the equation.", unit: "K" },
-      { sym: "T", means: "The saturation temperature, found by solving the equation for the pressure you choose.", unit: "K" },
-      { sym: "a_i", means: "The six fixed coefficients of the equation, as printed in the engine's water record.", unit: "-" },
-      { sym: "u", means: "The reduced distance below the critical temperature, 1 - T/T_crit.", unit: "-" },
-      { sym: "e_i", means: "The six fixed exponents of the equation.", unit: "-" },
+      { sym: "p", means: "The saturation pressure of water at T_sat; the page solves the equation for the T_sat that gives the header pressure.", unit: "Pa" },
+      { sym: "P_\\mathrm{crit}", means: "The critical pressure of water that reduces the equation, 22.064 MPa.", unit: "Pa" },
+      { sym: "T_\\mathrm{crit}", means: "The critical temperature of water that reduces the equation, 647.096 K.", unit: "K" },
+      { sym: "T_\\mathrm{sat}", means: "The saturation temperature: the temperature at which steam of the pressure p condenses.", unit: "K" },
+      { sym: "a_i", means: "The six coefficients of the equation, as printed in the engine's water record.", unit: "-" },
+      { sym: "u", means: "The reduced distance below the critical temperature.", unit: "-" },
+      { sym: "e_i", means: "The six exponents of the equation: 1, 1.5, 3, 3.5, 4, 7.5.", unit: "-" },
     ],
   },
   {
     n: 4,
-    title: "How far to recover heat before the cooling water",
-    body: "Take a hot stream that must be cooled to a target and a colder "
-      + "process stream that needs heat.  Exchanging between them saves the "
-      + "hot utility and the cold one, but the exchanger needs area: Q = U A "
-      + "dT_lm.  The smallest temperature difference you accept between the "
-      + "streams, dT_min, sets the heat recovered, Q = CP_min (T_h,in - "
-      + "T_c,in - dT_min), and the area grows without bound as dT_min "
-      + "shrinks, since the log-mean difference falls with it.  The trade is "
-      + "the one the pinch method formalises: a small dT_min recovers more "
-      + "heat but buys more area, a large one leaves more load on the "
-      + "utility.  Heat that leaves the recovery exchanger below about the "
-      + "cooling-water temperature plus dT_min cannot be recovered into "
-      + "anything but the cooling water (or air) itself.  For that low-grade "
-      + "heat the options are heat pumps, absorption chillers and organic "
-      + "Rankine cycles; the page computes the heat pump and only names the "
-      + "other two.  A heat pump takes heat from a source, spends electricity "
-      + "and delivers heat at a higher temperature: with its evaporator a "
-      + "few kelvin below the source and its condenser a few kelvin above "
-      + "the delivery, the Carnot heating COP is T_cond/(T_cond - T_evap), "
-      + "and the heat delivered equals the cold taken plus the work.  From a "
-      + "source at 20 degrees C to heat at 80 degrees C with 5 K at each "
-      + "exchanger: 288.15 K and 358.15 K, Carnot 5.12, so 2.56 kW of heat "
-      + "per kW of electricity at half of Carnot.  U and every "
-      + "stream value are YOUR inputs: this is the arithmetic of the "
-      + "trade, not a design.",
-    formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
+    title: "Hot oil, molten salt and fired heat",
+    body: "Above the temperature of high-pressure steam, heat is carried as sensible heat by a liquid "
+      + "circulated in a closed loop between a fired heater and the consumers.  The catalogue holds two "
+      + "such records.  dowthermA: supply 623.15 K (350 °C), return 543.15 K (270 °C), loop pressure "
+      + "5 bar.  hitecSalt: supply 773.15 K (500 °C), return 673.15 K (400 °C), 1.5 bar under a "
+      + "nitrogen blanket; its record states that the salt freezes at 142 °C and that no part of the "
+      + "loop may fall below 200 °C.  A sensible medium delivers per kilogram the product of its "
+      + "specific heat and its temperature drop, the record's dutyPerKg: 196 kJ/kg for the oil over "
+      + "80 K, 176 kJ/kg for the salt over 100 K, about a tenth of the latent heat of steam, and the "
+      + "circulation is larger in that proportion.  The heat is delivered over the interval from supply "
+      + "to return, not at one temperature: the mean temperature difference of the exchanger is set by "
+      + "both ends, while the engine's test reads the supply end only.  By that test, at the default "
+      + "\\(\\Delta T_\\mathrm{min}\\) of 10 K, the oil serves duties up to 340 °C and the salt up to "
+      + "490 °C.  Above the salt the catalogue holds nothing: the heat is supplied directly in a fired "
+      + "heater, whose temperature is an input in the examples of this chapter.",
+    formula: String.raw`q = c_p\,(T_\mathrm{in} - T_\mathrm{out}), \qquad \dot m = \frac{Q}{q}`,
     where: [
-      { sym: "Q", means: "The heat exchanged in the recovery exchanger.", unit: "kW" },
-      { sym: "U", means: "The overall heat-transfer coefficient.  Your input; real values depend on the fluids and the exchanger.", unit: "kW/(m^2 K)" },
-      { sym: "A", means: "The heat-transfer area the duty needs.", unit: "m^2" },
-      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger.", unit: "K" },
-      { sym: "\\Delta T_1", means: "The temperature difference between the streams at one end of the exchanger.", unit: "K" },
-      { sym: "\\Delta T_2", means: "The temperature difference between the streams at the other end.", unit: "K" },
-      { sym: "Q_\\mathrm{rec}", means: "The heat recovered between the two streams when the closer end reaches the minimum approach.", unit: "kW" },
-      { sym: "\\mathrm{CP}_\\mathrm{min}", means: "The smaller of the two streams' heat-capacity flows (flow times specific heat).", unit: "kW/K" },
-      { sym: "T_\\mathrm{h,in}", means: "The hot stream's inlet temperature.", unit: "K" },
-      { sym: "T_\\mathrm{c,in}", means: "The cold stream's inlet temperature.", unit: "K" },
-      { sym: "\\Delta T_\\mathrm{min}", means: "The smallest temperature difference you allow between the streams.", unit: "K" },
+      { sym: "q", means: "The heat a kilogram of the medium delivers between supply and return: the key dutyPerKg of its record.", unit: "J/kg" },
+      { sym: "c_p", means: "The specific heat of the circulating liquid.", unit: "J/(kg K)" },
+      { sym: "T_\\mathrm{out}", means: "The return temperature of the utility: the key T_out of its record.", unit: "K" },
+      { sym: "\\dot m", means: "The mass flow of the medium that carries the duty Q.", unit: "kg/s" },
     ],
   },
   {
     n: 5,
-    title: "Steam systems: higher and hotter, and ultra-pure water",
-    body: "A steam power system is Carnot's argument at the top end: the "
-      + "hotter the steam on which heat is added, the larger the fraction of "
-      + "it that can become work, bounded by 1 - T_sink/T_steam.  Real cycles "
-      + "reach well below that bound, which is why the card calls it an upper "
-      + "limit.  Raising the steam temperature means raising the pressure; "
-      + "water has a critical point (647.096 K and 22.064 MPa, IAPWS) above "
-      + "which liquid and vapour are no longer distinct, and a boiler "
-      + "operating above that pressure is supercritical: no boiling, so no "
-      + "drum in which dissolved solids can be left behind in a blowdown.  "
-      + "That is one reason these plants need ultra-pure feedwater.  More "
-      + "generally the water must be demineralised, deaerated and kept "
-      + "treated because dissolved solids deposit on hot tubes (which can "
-      + "then overheat), silica and salts can be carried over with the steam "
-      + "to the turbine, and dissolved oxygen and carbon dioxide corrode the "
-      + "metal.  In subcritical drum boilers a small continuous blowdown "
-      + "takes the concentrated water out.  Those chemistry statements are "
-      + "text: the page computes none of them.",
+    title: "Cooling water and air",
+    body: "Heat above ambient temperature that no process stream can take is rejected to cooling water "
+      + "or to air.  The catalogue's coolingWater record is a tower loop: supply 298.15 K (25 °C), "
+      + "return 308.15 K (35 °C), 41.8 kJ/kg over the 10 K rise.  By the engine's test at the default "
+      + "\\(\\Delta T_\\mathrm{min}\\) of 10 K it serves duties at 35 °C and above; the record's header "
+      + "recommends it for process temperatures above about 40 °C.  Below that the catalogue offers "
+      + "chilledWater (supply 280.15 K, 7 °C; return 12 °C), then the propylene-glycol brine "
+      + "refrigerationPG (supply 273.15 K, 0 °C; return 5 °C), then evaporating ammonia.  The supply "
+      + "temperature of a tower loop is not a constant of the plant: it follows the wet-bulb "
+      + "temperature of the ambient air, which the chapter on cooling towers treats; an air cooler "
+      + "rejects against the dry-bulb temperature.  Rejection near ambient temperature has a Carnot "
+      + "factor near zero and needs no work beyond pumps and fans.  Every level below it is produced by "
+      + "a refrigerating machine and is paid for in work.",
+  },
+  {
+    n: 6,
+    title: "Refrigeration: work per unit of cold",
+    body: "A vapour-compression refrigerator evaporates its fluid at \\(T_\\mathrm{evap}\\), a few "
+      + "kelvin below the cold it serves, and condenses it at \\(T_\\mathrm{cond}\\), above the "
+      + "temperature of its heat sink, cooling water or air.  A reversible machine between those two "
+      + "temperatures removes \\(T_\\mathrm{evap}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat "
+      + "per unit of work: the Carnot coefficient of performance.  The work per unit of cold is its "
+      + "inverse.  It is zero when the evaporator reaches the condenser temperature (no machine is then "
+      + "needed, and the example prints no number) and grows without bound as \\(T_\\mathrm{evap}\\) "
+      + "falls.  A real machine reaches a fraction \\(\\varphi\\) of the Carnot value, the rest being "
+      + "lost in the compressor and in the throttling expansion; \\(\\varphi\\) belongs to the machine, "
+      + "is measured or taken from its supplier, and is an input here.  The catalogue's ammonia record "
+      + "(data/standards/utilities/refrigerationNH3.dat) derives its cost in this way and prints the "
+      + "arithmetic: evaporation at 239.82 K, condensation taken at 308.15 K (the return temperature of "
+      + "the cooling-water record, with no temperature difference in either exchanger), Carnot COP "
+      + "3.5097, a declared fraction of 0.50, real COP 1.7549, hence 0.5698 units of electricity per "
+      + "unit of cold.  The record calls its result a lower bound, since a real condenser condenses "
+      + "above the cooling-water return.  The chilled-water record quotes a COP of about 4 to 5 for "
+      + "cold at 7 to 12 °C.  Example 5 evaluates the same relations with a temperature difference at "
+      + "the evaporator.",
+    formula: String.raw`\mathrm{COP}_\mathrm{Carnot} = \frac{T_\mathrm{evap}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad w = \frac{1}{\varphi\,\mathrm{COP}_\mathrm{Carnot}}`,
+    where: [
+      { sym: "\\mathrm{COP}_\\mathrm{Carnot}", means: "The coefficient of performance of a reversible refrigerator between the evaporating and the condensing temperature: heat removed per unit of work.", unit: "-" },
+      { sym: "T_\\mathrm{evap}", means: "The absolute temperature at which the refrigerant evaporates: the temperature of the cold served minus the evaporator difference.", unit: "K" },
+      { sym: "T_\\mathrm{cond}", means: "The absolute temperature at which the refrigerant condenses and the heat is rejected.", unit: "K" },
+      { sym: "w", means: "The work per unit of cold of a machine that reaches the fraction φ of the Carnot COP.", unit: "kW per kW of cold" },
+      { sym: "\\varphi", means: "The fraction of the Carnot COP the machine reaches.  An input; the value of a real machine is a measurement.", unit: "-" },
+    ],
+  },
+  {
+    n: 7,
+    title: "Refrigerants and their temperature ranges",
+    body: "The working range of a refrigerant in a vapour-compression cycle is bounded by two of its "
+      + "constants.  (a) Lower bound.  An evaporator kept at or above atmospheric pressure, so that air "
+      + "cannot leak into the circuit, is no colder than the normal boiling point \\(T_\\mathrm{b}\\); "
+      + "evaporation under vacuum goes lower at the price of that risk and of a larger suction volume.  "
+      + "(b) Upper bound.  A fluid condenses only below its critical temperature \\(T_\\mathrm{c}\\), so "
+      + "a fluid whose \\(T_\\mathrm{c}\\) lies below the temperature of the available heat sink cannot "
+      + "reject its heat there.  It is condensed instead by a second refrigerant that evaporates below "
+      + "that \\(T_\\mathrm{c}\\): the two circuits form a cascade.  The catalogue's component records "
+      + "(data/standards/components/) give \\(T_\\mathrm{b}\\) and \\(T_\\mathrm{c}\\): ammonia 239.82 K "
+      + "and 405.40 K; propane 231.02 K and 369.83 K; propylene 225.46 K and 365.57 K; ethane 184.55 K "
+      + "and 305.32 K; ethylene 169.42 K and 282.34 K; methane 111.66 K and 190.56 K; nitrogen 77.35 K "
+      + "and 126.20 K.  Ammonia, propane and propylene evaporate at atmospheric pressure down to -33, "
+      + "-42 and -48 °C and condense against cooling water.  Ethane (to -89 °C) is critical at 32 °C, "
+      + "below a cooling-water return of 35 °C, and ethylene (to -104 °C) at 9 °C: both are condensed "
+      + "by a propane or propylene stage.  By the same two rules methane (to -161 °C, critical at "
+      + "-83 °C) can be condensed by evaporating ethylene, 169.42 K against 190.56 K, and nitrogen (to "
+      + "-196 °C, critical at -147 °C) by evaporating methane, 111.66 K against 126.20 K.  Between "
+      + "cooling water and the direct refrigerants stand the secondary coolants of the catalogue, "
+      + "chilled water and the propylene-glycol brine; the brine's record states that below -25 °C a "
+      + "direct refrigerant is to be preferred.  Of the seven fluids the catalogue carries one as a "
+      + "utility, refrigerationNH3.  The others are components without a utility record, so the "
+      + "engine's allocation finds no level for a duty colder than 239.82 K less "
+      + "\\(\\Delta T_\\mathrm{min}\\) and reports that none is adequate.",
+    formula: String.raw`T_\mathrm{evap} \ge T_\mathrm{b}\ \ \text{(evaporator at or above 1 atm)}, \qquad T_\mathrm{cond} < T_\mathrm{c}`,
+    where: [
+      { sym: "T_\\mathrm{b}", means: "The normal boiling point of the refrigerant: its saturation temperature at 1 atm.  The key Tb of its component record.", unit: "K" },
+      { sym: "T_\\mathrm{c}", means: "The critical temperature of the refrigerant, above which it does not condense.  The key Tc of its component record.", unit: "K" },
+    ],
+  },
+  {
+    n: 8,
+    title: "Heat pumps",
+    body: "A heat pump is the same cycle used for its condenser.  It takes heat from a source at "
+      + "\\(T_\\mathrm{src}\\), evaporating below it, and delivers heat at \\(T_\\mathrm{del}\\), "
+      + "condensing above it.  Per unit of work a reversible cycle delivers "
+      + "\\(T_\\mathrm{cond}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat, of which one unit is "
+      + "the work itself and the rest is taken from the source: between the same two temperatures the "
+      + "heating COP is the refrigeration COP plus one.  A real machine is taken, as in refrigeration, "
+      + "at a fraction \\(\\varphi\\) of the Carnot value.  The heating COP falls as the lift "
+      + "\\(T_\\mathrm{cond} - T_\\mathrm{evap}\\) grows, so a heat pump serves where heat at low "
+      + "temperature is to be raised by some tens of kelvin; the temperature difference in each of its "
+      + "two exchangers adds to the lift.  Example 7 raises heat from a source at 20 °C to 80 °C.",
+    formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{T_\mathrm{cond}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad T_\mathrm{evap} = T_\mathrm{src} - \Delta T_\mathrm{x}, \qquad T_\mathrm{cond} = T_\mathrm{del} + \Delta T_\mathrm{x}, \qquad \frac{Q_\mathrm{del}}{W} = \varphi\,\mathrm{COP}_\mathrm{h}`,
+    where: [
+      { sym: "\\mathrm{COP}_\\mathrm{h}", means: "The heating coefficient of performance of a reversible heat pump: heat delivered per unit of work.", unit: "-" },
+      { sym: "T_\\mathrm{src}", means: "The absolute temperature of the heat source.", unit: "K" },
+      { sym: "T_\\mathrm{del}", means: "The absolute temperature at which the heat is delivered.", unit: "K" },
+      { sym: "\\Delta T_\\mathrm{x}", means: "The temperature difference in the evaporator and in the condenser, taken equal in the example.", unit: "K" },
+      { sym: "Q_\\mathrm{del}", means: "The heat delivered at the condenser.", unit: "kW" },
+      { sym: "W", means: "The work supplied to the compressor.", unit: "kW" },
+    ],
+  },
+  {
+    n: 9,
+    title: "Heat recovery before the cold utility",
+    body: "A hot stream that must be cooled and a colder process stream that must be heated exchange "
+      + "heat before either meets a utility; each kilowatt exchanged saves one of hot utility and one "
+      + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\).  With "
+      + "\\(\\Delta T_\\mathrm{min}\\) the smallest temperature difference accepted between the two "
+      + "streams, a counter-current exchanger recovers at most "
+      + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
+      + "and the area grows without bound as \\(\\Delta T_\\mathrm{min}\\) tends to zero, because the "
+      + "log-mean difference falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) buys area to save "
+      + "utility, a large one the reverse; pinch analysis sets this trade for a whole process.  The "
+      + "page's exchanger never cools the hot stream below its target, and what remains above the "
+      + "target goes to the cold utility.  Heat that leaves the recovery exchanger below about the "
+      + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
+      + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
+      + "absorption chiller and the organic Rankine cycle, which this chapter names and does not "
+      + "compute.  \\(U\\) and every stream value are inputs: the example is the arithmetic of the "
+      + "trade, not a design.",
+    formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
+    where: [
+      { sym: "U", means: "The overall heat-transfer coefficient.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m^2 K)" },
+      { sym: "A", means: "The heat-transfer area the duty needs.", unit: "m^2" },
+      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger.", unit: "K" },
+      { sym: "\\Delta T_1", means: "The temperature difference between the streams at one end of the exchanger.", unit: "K" },
+      { sym: "\\Delta T_2", means: "The temperature difference between the streams at the other end.", unit: "K" },
+      { sym: "Q_\\mathrm{rec}", means: "The heat recovered between the two streams when the closer end reaches the minimum difference.", unit: "kW" },
+      { sym: "\\mathrm{CP}_\\mathrm{min}", means: "The smaller of the two streams' heat-capacity flows (mass flow times specific heat).", unit: "kW/K" },
+      { sym: "T_\\mathrm{h,in}", means: "The inlet temperature of the hot stream.", unit: "K" },
+      { sym: "T_\\mathrm{c,in}", means: "The inlet temperature of the cold stream.", unit: "K" },
+    ],
+  },
+  {
+    n: 10,
+    title: "Steam generation: critical pressure and feedwater",
+    body: "In a steam power cycle the fraction of the heat added that becomes work is bounded by "
+      + "\\(1 - T_\\mathrm{sink}/T_\\mathrm{steam}\\), and real cycles stay well below the bound.  The "
+      + "bound rises with the temperature at which heat is added, and raising that temperature means "
+      + "raising the pressure.  Water has a critical point, 647.096 K and 22.064 MPa (IAPWS), above "
+      + "which liquid and vapour are not distinct.  A boiler above that pressure is supercritical: the "
+      + "water does not boil, and the drum in which dissolved solids concentrate and from which a "
+      + "blowdown removes them is absent, so the purity must be reached before the water enters.  In any "
+      + "boiler the feedwater is demineralised, deaerated and chemically conditioned, because "
+      + "dissolved solids deposit on the heated tubes, which then overheat; silica and salts are "
+      + "carried over with the steam to the turbine; and dissolved oxygen and carbon dioxide corrode "
+      + "the metal.  A subcritical drum boiler removes the concentrated water by a small continuous "
+      + "blowdown.  The statements on water chemistry are text: the page computes none of them and "
+      + "gives no limit value.",
     formula: String.raw`\eta_\mathrm{max} = 1 - \frac{T_\mathrm{sink}}{T_\mathrm{steam}}`,
     where: [
-      { sym: "\\eta_\\mathrm{max}", means: "The Carnot upper limit on the fraction of the heat added to the steam that becomes work.  A real cycle is lower.", unit: "-" },
-      { sym: "T_\\mathrm{sink}", means: "The absolute temperature at which the cycle rejects heat (the condenser).  Your input.", unit: "K" },
-      { sym: "T_\\mathrm{steam}", means: "The absolute temperature at which heat is added to the steam.  Your input.", unit: "K" },
+      { sym: "\\eta_\\mathrm{max}", means: "The Carnot bound on the fraction of the heat added to the steam that becomes work.  A real cycle is lower.", unit: "-" },
+      { sym: "T_\\mathrm{sink}", means: "The absolute temperature at which the cycle rejects heat (the condenser).  An input.", unit: "K" },
+      { sym: "T_\\mathrm{steam}", means: "The absolute temperature at which heat is added to the steam.  An input.", unit: "K" },
     ],
   },
 ];
 
-export const UTILITIES_LEAD: string =
-  "The question: why does heat far from ambient cost so much, and how far "
-  + "is it worth recovering before the cooling water?  The one idea: heat at "
-  + "T is worth the Carnot factor 1 - T_0/T in work, and cold below ambient "
-  + "costs (T_0 - T_c)/T_c in work per unit of cold, so utilities are priced "
-  + "by their distance from ambient.  The first number comes from the "
-  + "first card, at the ambient you set.";
-
 export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "carnot-ranks", steps: [1],
+    id: "carnot-ranks", steps: [2],
     q: "Two streams carry the same heat.  Which can deliver more work in a reversible engine rejecting to the same ambient?",
     options: [
       "The hotter one, because its Carnot factor 1 - T0/T is larger",
@@ -233,10 +369,10 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "The one with the larger mass flow",
     ],
     correct: 0,
-    feedback: "The first law counts the heat alike, the second law weights it by 1 - T0/T (step 1).",
+    feedback: "The first law counts the heat alike; the second law weights it by 1 - T0/T (section Carnot factor of heat).",
   },
   {
-    id: "cold-costs-work", steps: [2],
+    id: "cold-costs-work", steps: [6],
     q: "What happens to the ideal work per kW of cold as the refrigerated temperature falls further below ambient?",
     options: [
       "It rises, and without bound as the temperature approaches absolute zero",
@@ -245,10 +381,10 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "It is zero for any reversible machine",
     ],
     correct: 0,
-    feedback: "The ideal work is (T0 - Tc)/Tc per unit of cold, which grows as Tc falls (step 2).",
+    feedback: "The ideal work is (T_cond - T_evap)/T_evap per unit of cold, which grows as T_evap falls (section Refrigeration: work per unit of cold).",
   },
   {
-    id: "area-vs-utility", steps: [4],
+    id: "area-vs-utility", steps: [9],
     q: "In the recovery exchanger, what does a smaller minimum approach do?",
     options: [
       "Recovers more heat but needs more area",
@@ -257,7 +393,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "Changes nothing: the area is fixed by the duty",
     ],
     correct: 0,
-    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows (step 4).",
+    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows (section Heat recovery before the cold utility).",
   },
   {
     id: "steam-temperature-from-pressure", steps: [3],
@@ -269,10 +405,10 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "The heat-transfer coefficient of the exchanger",
     ],
     correct: 0,
-    feedback: "Steam condenses at one temperature for a given pressure, the saturation temperature; the card inverts the engine's Wagner equation for it (step 3).",
+    feedback: "Steam condenses at one temperature for a given pressure, the saturation temperature; the page inverts the Wagner equation of the engine's water record for it (section Steam).",
   },
   {
-    id: "why-pure-water", steps: [5],
+    id: "why-pure-water", steps: [10],
     q: "Why does a supercritical boiler need feedwater at least as pure as a subcritical drum boiler's?",
     options: [
       "The water never boils and the boiler lacks a drum to blow down, so dissolved solids cannot leave by blowdown and can deposit or reach the turbine",
@@ -281,43 +417,57 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "Because ambient temperature is lower in a supercritical plant",
     ],
     correct: 0,
-    feedback: "A drum boiler can concentrate solids in the drum and remove them by blowdown; above the critical pressure the water never boils, so purity must be achieved before the water enters (step 5).",
+    feedback: "A drum boiler concentrates solids in the drum and removes them by blowdown; above the critical pressure the water never boils, so the purity must be reached before the water enters (section Steam generation: critical pressure and feedwater).",
   },
 ];
 
 export const UTILITIES_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
+    id: "selection-is-page-arithmetic",
+    title: "The choice of a level on this page restates the engine's rule; it is not a run of the engine.",
+    body: "The page applies the two tests of UtilityCatalogue (supply temperature against the duty "
+      + "with dTmin; smallest margin) to its transcription of nine records of data/standards/utilities/.  "
+      + "The engine applies them to the utilities available to a case and to the temperature each unit "
+      + "publishes, and writes the allocation of a flowsheet in the case's utility reports.  No price "
+      + "is compared by either.",
+  },
+  {
     id: "inputs-not-facts",
-    title: "Every utility value on the page is yours.",
-    body: "The page states no price, no catalogue temperature for oil or fired "
-      + "heaters, no real refrigerator COP (the fraction of Carnot is yours) and no heat-transfer coefficient: "
-      + "each is an input with a default that is a placeholder.  Only the "
-      + "steam saturation temperatures come from a model (the engine's water "
-      + "vapour-pressure equation).  The cost shown is relative exergy, not money.",
+    title: "The levels of the examples other than the catalogue's are inputs.",
+    body: "The temperatures of the thermal oil and of the fired heater in Example 4, the header "
+      + "pressures, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
+      + "coefficient are inputs whose defaults are placeholders.  The page states no price: the "
+      + "catalogue's costs are declared assumptions of its records, and worth is shown as work per unit "
+      + "of heat or of cold.",
+  },
+  {
+    id: "record-headers",
+    title: "Two record headers name duties above the record's own supply temperature.",
+    body: "The header of dowthermA.dat names duties up to about 370 °C and that of hitecSalt.dat up to "
+      + "about 530 °C, while their supply temperatures are 350 °C and 500 °C.  The engine reads the "
+      + "supply temperature, not the header: at the default dTmin the oil serves duties up to 340 °C "
+      + "and the salt up to 490 °C.",
   },
   {
     id: "ideal-bounds",
-    title: "Carnot factors and ideal COPs are ceilings.",
-    body: "Real engines and refrigerators fall below the reversible limit, and "
-      + "a real steam cycle's efficiency is not the Carnot factor of its steam "
-      + "temperature.  The page shows where the ceiling moves, not what a plant achieves.",
+    title: "Carnot factors and Carnot COPs are bounds.",
+    body: "Real engines, refrigerators and heat pumps fall below the reversible limit, and the "
+      + "efficiency of a real steam cycle is not the Carnot factor of its steam temperature.  The "
+      + "chapter shows how the bound moves with temperature, not what a plant achieves.",
   },
   {
     id: "recovery-toy",
-    title: "The recovery card is one exchanger, not a network.",
-    body: "It exchanges one hot stream with one cold stream and sends the rest "
-      + "to cooling water.  It does not find the pinch of a whole process, "
-      + "does not cost area, and does not compute absorption chillers or "
-      + "organic Rankine cycles, which it only names.",
+    title: "The recovery example is one exchanger, not a network.",
+    body: "It exchanges one hot stream with one cold stream and sends the rest to cooling water.  It "
+      + "does not find the pinch of a process, does not cost area, and does not compute absorption "
+      + "chillers or organic Rankine cycles, which it only names.",
   },
   {
     id: "chemistry-is-text",
-    title: "The water chemistry is prose, with no source behind it here.",
-    body: "The statements on deposits, silica carry-over, corrosion by oxygen "
-      + "and carbon dioxide, demineralisation, deaeration and blowdown are "
-      + "general engineering knowledge written as text; nothing is computed "
-      + "and no limit value is given, since the permitted levels depend on "
-      + "the boiler and its operator's standard.  Read them in a boiler-water "
-      + "standard before relying on them.",
+    title: "The feedwater chemistry is stated without computation and without a source.",
+    body: "The statements on deposits, silica carry-over, corrosion by oxygen and carbon dioxide, "
+      + "demineralisation, deaeration and blowdown are general engineering knowledge written as text; "
+      + "nothing is computed and no limit value is given, since the permitted levels depend on the "
+      + "boiler and on its operator's standard.  A boiler-water standard is the place to read them.",
   },
 ];

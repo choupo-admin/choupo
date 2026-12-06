@@ -13,8 +13,14 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The arithmetic of "Utilities and the quality of heat" -- the page's own
-  closed-form formulas, nothing from the engine and no tabulated utility data.
+  The arithmetic of the chapter "Heating and cooling utilities" -- the page's
+  own closed-form formulas.  Nothing here runs the engine.  Two tables are
+  TRANSCRIBED from tracked records, each row naming its file, and
+  gui/tests/utilitiesHeatQuality.test.ts reads the files and holds every
+  number: REFRIGERANTS (Tb and Tc of data/standards/components/) and
+  UTILITY_LEVELS (tier, mechanism, P, T_in, T_out of data/standards/utilities/).
+  `canServe` and `pickForDuty` restate the engine's selection rule
+  (src/thermo/utility/UtilityCatalogue.cpp) over that table.
 
     * Carnot factor of heat at T against an ambient T0;
     * ideal refrigeration work per unit of cold, and the same divided by a
@@ -206,4 +212,74 @@ export function exchanger(i: ExchangerInput): ExchangerResult {
     qRecovered: q, qCooling: i.cph * Math.max(0, thOut - i.thTarget),
     thOut, tcOut, lmtd: l, area: q / (i.u * l), feasible: true,
   };
+}
+
+// ---- the catalogue's levels and the engine's choice ---------------------------
+
+export type UtilityTier = "heating" | "cooling";
+
+export interface UtilityLevel {
+  /** the record's `utility` name */
+  name: string;
+  tier: UtilityTier;
+  /** the record's `mechanism`: condensation, evaporation or sensible */
+  mechanism: "condensation" | "evaporation" | "sensible";
+  /** header or loop pressure, bar (the record's `P`) */
+  pBar: number;
+  /** supply and return temperature, K (the record's `T_in`, `T_out`) */
+  tIn: number; tOut: number;
+  /** heat delivered or absorbed per kilogram, J/kg (the record's `dutyPerKg`) */
+  dutyPerKg: number;
+  /** data/standards/utilities/<file> */
+  file: string;
+}
+
+/** The nine heating and cooling records of data/standards/utilities/ (the
+ *  tenth record, electricity, has tier `power` and no temperature).  Ordered
+ *  from the hottest supply to the coldest. */
+export const UTILITY_LEVELS: readonly UtilityLevel[] = [
+  { name: "hitecSalt", tier: "heating", mechanism: "sensible", pBar: 1.5, tIn: 773.15, tOut: 673.15, dutyPerKg: 176000, file: "hitecSalt.dat" },
+  { name: "dowthermA", tier: "heating", mechanism: "sensible", pBar: 5.0, tIn: 623.15, tOut: 543.15, dutyPerKg: 196000, file: "dowthermA.dat" },
+  { name: "steamHP", tier: "heating", mechanism: "condensation", pBar: 41.0, tIn: 525.0, tOut: 525.0, dutyPerKg: 1714000, file: "steamHP.dat" },
+  { name: "steamMP", tier: "heating", mechanism: "condensation", pBar: 11.0, tIn: 457.2, tOut: 457.2, dutyPerKg: 1991000, file: "steamMP.dat" },
+  { name: "steamLP", tier: "heating", mechanism: "condensation", pBar: 2.5, tIn: 400.3, tOut: 400.3, dutyPerKg: 2186000, file: "steamLP.dat" },
+  { name: "coolingWater", tier: "cooling", mechanism: "sensible", pBar: 3.0, tIn: 298.15, tOut: 308.15, dutyPerKg: 41800, file: "coolingWater.dat" },
+  { name: "chilledWater", tier: "cooling", mechanism: "sensible", pBar: 3.0, tIn: 280.15, tOut: 285.15, dutyPerKg: 21000, file: "chilledWater.dat" },
+  { name: "refrigerationPG", tier: "cooling", mechanism: "sensible", pBar: 3.0, tIn: 273.15, tOut: 278.15, dutyPerKg: 18900, file: "refrigerationPG.dat" },
+  { name: "refrigerationNH3", tier: "cooling", mechanism: "evaporation", pBar: 1.013, tIn: 239.82, tOut: 239.82, dutyPerKg: 1369935, file: "refrigerationNH3.dat" },
+];
+
+/** The engine's default minimum temperature difference of the utility
+ *  allocation, K (src/reporting/UtilityAllocationReport.cpp). */
+export const ENGINE_DTMIN_DEFAULT = 10;
+
+/** The engine's test (UtilityCatalogue::canServe), on temperature: a heating
+ *  utility serves a duty at T (K) when T_in >= T + dTmin, a cooling utility
+ *  when T_in <= T - dTmin.  Only the SUPPLY temperature is read. */
+export function canServe(u: UtilityLevel, heating: boolean, T: number, dTmin: number): boolean {
+  if (u.tier !== (heating ? "heating" : "cooling")) return false;
+  if (!(T > 0)) return false;
+  return heating ? !(u.tIn < T + dTmin) : !(u.tIn > T - dTmin);
+}
+
+/** Distance of the utility's supply temperature from the duty, K, in the
+ *  sense that is positive for a utility that can serve it. */
+export function levelMargin(u: UtilityLevel, heating: boolean, T: number): number {
+  return heating ? u.tIn - T : T - u.tIn;
+}
+
+/** The engine's choice (UtilityCatalogue::pickForDuty): of the levels that
+ *  pass `canServe`, the one whose supply temperature is CLOSEST to the duty.
+ *  null when none serves.  No price is compared. */
+export function pickForDuty(
+  heating: boolean, T: number, dTmin: number, levels: readonly UtilityLevel[] = UTILITY_LEVELS,
+): UtilityLevel | null {
+  let best: UtilityLevel | null = null;
+  let bestMargin = Infinity;
+  for (const u of levels) {
+    if (!canServe(u, heating, T, dTmin)) continue;
+    const m = levelMargin(u, heating, T);
+    if (m < bestMargin) { bestMargin = m; best = u; }
+  }
+  return best;
 }
