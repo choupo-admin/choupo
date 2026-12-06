@@ -343,6 +343,19 @@
    ],
    "needs": []
   },
+  "reagentDoser": {
+   "binary": "choupoSolve",
+   "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",
+   "rule": "everyComponent",
+   "models": [
+    "Every component of the one liquid, aqueous inlet; the titrant's components must each carry a bridge to the aqueous masters, and the outlet is the package's (P, H) state of the dosed material."
+   ],
+   "mayPass": [
+    "Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused."
+   ],
+   "refuses": [],
+   "needs": []
+  },
   "shortcutColumn": {
    "binary": "choupoSolve",
    "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",

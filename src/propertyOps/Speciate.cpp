@@ -36,6 +36,7 @@ License
 #include "thermo/electrolyte/SaltFromCatalogue.H"   // aqueousSpeciesMW
 #include "thermo/ThermoPackageBuilder.H"
 #include "thermo/Database.H"
+#include "thermo/electrolyte/DoseToPH.H"             // the dose-to-pH law (C629)
 #include "thermo/electrolyte/SpeciationSolver.H"
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/solidEquilibrium/SolidEquilibriumService.H"
@@ -359,7 +360,74 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
     //  simultaneous solve, numbers unchanged; the service owns the entry,
     //  the formed ledger and the narration).  An SI-only analysis solves
     //  directly, as ever -- no solid may form there.
-    const auto res = admitted.empty()
+    //  `titrant { <master> <nu>; ... }` (C629): the pH is a TARGET, and the
+    //  op finds the dose of titrant that reaches it (electrolyte::doseToPH,
+    //  the one law the flowsheet side calls too).  Each key is a master
+    //  total one mole of titrant adds; under `totalsBasis stoichiometric` a
+    //  master total is a NEUTRAL feed, so `{ Na 1; }` is caustic, `{ Cl 1; }`
+    //  hydrochloric acid, `{ Na 2; HCO3 1; }` sodium carbonate.  The species
+    //  table and every diagnostic below then describe the DOSED material,
+    //  with its pH solved from electroneutrality.
+    const bool dosing = dict->found("titrant");
+    electrolyte::DoseToPHResult dosed;
+    if (dosing)
+    {
+        const std::string who = "speciate '"
+            + dict->lookupWordOrDefault("name", "?") + "' titrant{}";
+        if (!in.stoichiometricTotals)
+            throw std::runtime_error(who + ": needs `totalsBasis"
+                " stoichiometric;` -- a titrant is added to NEUTRAL feeds on"
+                " the master basis (`Acetate 0.10 mol/kg` is acetic acid,"
+                " `Na` is caustic); a measured ion analysis carries its own"
+                " unmeasured counter-ions and has no dose to find.");
+        if (in.solvePH)
+            throw std::runtime_error(who + ": needs a numeric `pH` (the"
+                " TARGET the dose reaches), not `pH solve;` -- with `pH"
+                " solve` there is nothing to dose for: write the titrant's"
+                " totals into analyticalTotals and the pH is solved.");
+        if (!admitted.empty())
+            throw std::runtime_error(who + ": not with `equilibrate {}` --"
+                " the dose law through a precipitating material is not yet"
+                " verified with solids.  Remove `equilibrate {}` (the"
+                " saturation indices of the dosed material are still"
+                " reported).");
+        electrolyte::DoseToPHInput d;
+        d.base = in;
+        d.pHtarget = in.pH;
+        d.doseUnit = "mol/kg water";
+        d.caller   = who;
+        auto t = dict->subDict("titrant");
+        for (const auto& k : t->keys())
+        {
+            try { (void)solver.chargeOf(k); }
+            catch (const std::exception&)
+            {
+                throw std::runtime_error(who + ": '" + k + "' is not a"
+                    " master species this case carries (no species/" + k
+                    + ".dat resolves) -- name the masters one mole of"
+                    " titrant adds, as analyticalTotals names them.");
+            }
+            d.titrant[SpeciesId(k)] = t->lookupScalar(k);
+        }
+        //  The bound: 10 mol/kg water unless the case says otherwise (far
+        //  beyond any dilute-solution model; it exists to stop the search).
+        d.maxDose = 10.0;
+        if (dict->found("maximumDose"))
+        {
+            if (!dict->hasDimensions("maximumDose")
+                || !(dict->dimensionsOf("maximumDose") == Dims::molality))
+                throw std::runtime_error(who + ": maximumDose needs a"
+                    " molality unit, e.g. `maximumDose 0.5 mol/kg;` (moles"
+                    " of titrant per kg of water).");
+            d.maxDose = dict->lookupScalar("maximumDose") * 1.0e3;  // kmol/kg -> mol/kg
+        }
+        const electrolyte::SpeciateFn speciate =
+            [&solver](const electrolyte::SpeciationInput& s, int v)
+            { return solver.solve(s, v); };
+        dosed = electrolyte::doseToPH(d, speciate, verbosity);
+    }
+    const auto res = dosing ? dosed.confirmed
+        : admitted.empty()
         ? solver.solve(in, verbosity)
         : solidEq::SolidEquilibriumService::equilibrateMinerals(
               solver, in, admitted, verbosity).aqueous;
@@ -402,6 +470,24 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
     //  A value whose meaning depends on a mode must carry the mode.
     diag_["chargeResidual"] = res.chargeResidual;
     diag_["chargeImposed"]  = res.chargeImposed ? 1.0 : 0.0;
+    //  The dose (C629), present only with `titrant {}`.  `pH` above is the
+    //  pH SOLVED on the dosed material; `pH_residual` is its distance to the
+    //  target, the second route to the same number.  `chargeNet` is the
+    //  absolute charge left by the given-pH closure at the answer and
+    //  `chargeNet_before` the charge the undosed material lacks (< 0) or
+    //  carries in excess (> 0) at the target pH -- the quantity the titrant
+    //  supplies, eq_per_mol at a time.
+    if (dosing)
+    {
+        diag_["dose"]             = dosed.dose;
+        diag_["dose_eq"]          = dosed.dose * dosed.eqPerUnit;
+        diag_["eq_per_mol"]       = dosed.eqPerUnit;
+        diag_["pH_target"]        = dosed.pHtarget;
+        diag_["pH_before"]        = dosed.pHbefore;
+        diag_["pH_residual"]      = dosed.pHresidual;
+        diag_["chargeNet"]        = dosed.chargeNet;
+        diag_["chargeNet_before"] = dosed.Q0;
+    }
     //  D-R1 label (Vitor's condition 2): a result from a reduced model is
     //  identifiable in the golden-master surface too, not only the console.
     if (res.restrictedNetwork)
@@ -690,7 +776,10 @@ std::string Speciate::diagnosticUnit(const std::string& key) const
     if (key == "T_K")       return "K";
     if (starts("mass_"))    return "mg/kg";     // per kg of water
     if (starts("n_"))       return "mol/kg";    // per kg of water
-    if (starts("SI_") || key == "pH") return "-";
+    if (key == "dose")      return "mol/kg";    // titrant per kg of water
+    if (key == "dose_eq" || starts("chargeNet")) return "eq/kg";
+    if (key == "eq_per_mol") return "eq/mol";
+    if (starts("SI_") || key == "pH" || starts("pH_")) return "-";
     return {};
 }
 

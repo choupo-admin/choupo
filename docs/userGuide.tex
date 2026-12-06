@@ -1632,6 +1632,7 @@ The complete catalogue of steady-state unit operations --- what each
 \midrule
 \multicolumn{3}{@{}l}{\emph{Flow primitives (\S\ref{sec:primitives})}} \\
 \code{mixer}           & $N \to 1$ adiabatic merge (or declared-$T$) & --- \\
+\code{reagentDoser}    & Doses a titrant to a target pH; the dose is a produced, supplied stream & \code{pH}, \code{titrant}, \code{maximumDose} \\
 \code{splitter}        & $1 \to N$ tee at spec'd fractions & \code{fractions (...)} \\
 \code{valve}           & Isenthalpic throttle & \code{P} \\
 \code{pipe}            & Darcy--Weisbach line; $\Delta P$ a result; two-phase aware & \code{geometry \{ D L roughness dz \}} \\
