@@ -58,6 +58,7 @@ Description
 #include <set>
 #include <sstream>
 #include <stdexcept>
+#include <streambuf>
 
 namespace Choupo {
 namespace views {
@@ -138,12 +139,15 @@ struct Node
     //  is two liquids xI, xII (I the one of lower mean molar mass) with the lever fraction
     //  beta of II, and T, y are those of the HETEROGENEOUS bubble point.  flagged: the
     //  tangent-plane test found the one-liquid bubble point unstable and the node is still
-    //  priced as one liquid (a package with one liquid phase, or a split the flash did not
-    //  return); it is counted and announced, never silent.
+    //  priced as one liquid (a package with one liquid phase); it is counted and announced,
+    //  never silent.  On a two-liquid package a flagged node has NO stable pair (a third
+    //  liquid, or a flash that failed): it is NOT a state of the field (ok = false), the
+    //  curves stop at it and the map marks it.  untested: the stability test itself threw.
     int liquids = 1;
     Vec3 xI{}, xII{};
     scalar beta = 0.0;
     bool flagged = false;
+    bool untested = false;
 };
 
 //  The case's package asked at one composition: the bubble temperature and the
@@ -202,15 +206,18 @@ public:
             solver::StabilityStarts st;
             st.binaryMidpoints = true;
             const auto r = solver::michelsenTPD(th_.phase(liq0_), nd.T, P_ / 1.0e5, z, -1.0e-3, 100, 1.0e-6, st);
-            //  a marginal verdict is confirmed by solving the split, never published as stable
-            suspect = r.unstable || (splits_ && r.marginal);
+            //  a MARGINAL verdict is one liquid within the test's resolution (the flash's own
+            //  doctrine, C553 a): only a verdict that crosses the threshold is split
+            suspect = r.unstable;
         }
-        catch (const std::exception&) { return nd; }
+        catch (const std::exception&) { nd.untested = true; return nd; }
         if (!suspect) return nd;
         if (!splits_) { nd.flagged = true; return nd; }
         Node het;
         if (heterogeneous(z, nd.T, het)) return het;
+        //  unstable as one liquid and no stable pair: not a state this field can hold
         nd.flagged = true;
+        nd.ok = false;
         return nd;
     }
 
@@ -797,11 +804,15 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs, const std::
     {
         const std::string op = "ternary:" + q.name;
         //  C627: the two-liquid series exist only when the run published them
-        bool het = false;
+        bool het = false, noPair = false;
         if (pubs)
             for (const auto& p : *pubs)
                 if (p.name == op)
-                    for (const auto& t : p.tables) if (t.name == "binodal") het = true;
+                    for (const auto& t : p.tables)
+                    {
+                        if (t.name == "binodal") het = true;
+                        if (t.name == "nopair") noPair = true;
+                    }
         auto ser = [&](const std::string& nm, const std::string& label, const std::string& tbl,
                        const std::string& x, const std::string& y, const std::string& style)
         {
@@ -815,6 +826,7 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs, const std::
             series += ser("binodal", "boiling two-liquid envelope", "binodal", "X", "Y", "markers");
             series += ser("tielines", "tie lines", "tielines", "X", "Y", "lines");
         }
+        if (noPair) series += ser("nopair", "no stable pair (left out of the field)", "nopair", "X", "Y", "markers");
         series += ser("singular", "singular points", "singular", "X", "Y", "markers");
         for (const auto& u : q.units)
         {
@@ -847,6 +859,9 @@ std::vector<DictPtr> expandedViews(const std::vector<Request>& reqs, const std::
             add("{ name tielines; type table; op " + op + "; title \"tie lines\"; table tielines;"
                 " x row; y ( line xa xb xc T X Y ); }");
         }
+        if (noPair)
+            add("{ name nopair; type table; op " + op + "; title \"nodes with no stable pair of liquids\"; table nopair;"
+                " x row; y ( xa xb xc X Y ); }");
         for (const auto& u : q.units)
         {
             add("{ name path_" + u + "; type table; op " + op + "; title \"" + u + ": stage path\"; table path_" + u
@@ -937,6 +952,16 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                              static_cast<scalar>(f.n - i - j) / f.n };
             f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j] = ev.eval(x);
         };
+        //  The liquid-liquid flash writes its own NOTE lines on the error stream, once per
+        //  call: under a map that is one line per node with no owner.  They are held here
+        //  and reported as ONE attributed line after the singular points.
+        std::ostringstream flashNotes;
+        std::streambuf* const cerrWas = ev.splits() ? std::cerr.rdbuf(flashNotes.rdbuf()) : nullptr;
+        struct CerrBack
+        {
+            std::streambuf* was;
+            ~CerrBack() { if (was) std::cerr.rdbuf(was); }
+        } cerrBack{ cerrWas };
         if (ev.splits())
         {
             //  C627: a two-liquid package calls the liquid-liquid flash per node; that solver
@@ -947,16 +972,20 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         }
         else
             runSlots(cells.size(), "ternary grid", gridNote, nodeBody);
-        int nMissing = 0;
+        int nMissing = 0, nUntested = 0;
         for (const auto& c : cells)
-            if (!f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second].ok) ++nMissing;
+        {
+            const Node& nd = f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second];
+            if (!nd.ok && !nd.flagged) ++nMissing;
+            if (nd.untested) ++nUntested;
+        }
         auto sps = singularPoints(f, ev);
         int nTwo = 0, nFlagged = 0;
         for (const auto& c : cells)
         {
             const Node& nd = f.nodes[static_cast<std::size_t>(c.first) * (f.n + 1) + c.second];
             if (nd.ok && nd.liquids == 2) ++nTwo;
-            if (nd.ok && nd.flagged) ++nFlagged;
+            if (nd.flagged) ++nFlagged;
         }
         if (ev.splits())
             for (auto& s : sps)
@@ -968,6 +997,19 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                 //  type the point: the eigenvalues of d(x - y*)/dx do
                 if (s.at.ok && s.at.liquids == 2 && s.jtype != Undetermined) s.type = s.jtype;
             }
+        if (cerrWas)
+        {
+            std::cerr.rdbuf(cerrWas);
+            cerrBack.was = nullptr;
+            std::istringstream held(flashNotes.str());
+            std::string line, first;
+            int nLines = 0;
+            while (std::getline(held, line))
+                if (!line.empty()) { if (!nLines) first = line; ++nLines; }
+            if (nLines)
+                std::cerr << "    [ternary " << q.name << "] the liquid-liquid flash wrote " << nLines
+                          << " line(s) while the map solved its nodes and singular points; the first: " << first << "\n";
+        }
         PublishedTable gridT = makeTable("grid", "the field the curves integrate: bubble temperature and equilibrium vapour at each node (i, j) of the triangular grid, x = (i, j, n-i-j)/n",
                                          { "node", "i", "j", "xa", "xb", "xc", "T", "ya", "yb", "yc" });
         for (int i = 0; i <= f.n; ++i)
@@ -999,16 +1041,19 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         std::cerr << "    [threads] " << gridNote << "\n";
         if (nMissing)
             std::cout << "    NOTE  " << nMissing << " grid node(s) the package could not solve are left out of the field\n";
+        if (nUntested)
+            std::cout << "    WARNING  " << nUntested << " grid node(s) could NOT be tested for a second liquid (the tangent-plane"
+                         " test threw); they are priced as one liquid, unverified\n";
         if (ev.splits())
             std::cout << "    two liquids: " << nTwo << " of " << cells.size() << " grid nodes boil as TWO liquids under one"
                          " vapour (tangent-plane test at the one-liquid bubble point, then the package's own liquid-liquid"
                          " flash); there x is the overall liquid and y* the vapour of the heterogeneous bubble point\n";
         if (nFlagged && ev.splits())
             std::cout << "    WARNING  " << nFlagged << " of " << cells.size() << " grid nodes are UNSTABLE as one liquid (tangent-plane"
-                         " test) and the liquid-liquid flash returned no stable PAIR of liquids there: the rim of a two-liquid"
-                         " region, or a region where the package's activity model predicts THREE liquids (the engine solves"
-                         " at most two).  They are priced as ONE liquid; the map is not physical on those nodes (table"
-                         " `liquids`, column liquids = 0)\n";
+                         " test) and the liquid-liquid flash returned no stable PAIR of liquids there: a THIRD liquid of the"
+                         " package's activity model is the likely cause (the engine solves at most two), or a flash that"
+                         " failed.  They are LEFT OUT of the field: a residue curve stops where it meets one, and the map"
+                         " marks them (series `no stable pair`; table `liquids`, column liquids = 0)\n";
         if (nFlagged && !ev.splits())
             std::cout << "    WARNING  " << nFlagged << " of " << cells.size() << " grid nodes are UNSTABLE as one liquid at their"
                          " bubble point (tangent-plane test): this mixture boils as TWO liquids there, and the map below is"
@@ -1019,8 +1064,10 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
         //  C627: the boiling two-liquid envelope and its tie lines, from the two-liquid nodes
         if (ev.splits())
         {
-            PublishedTable liqT = makeTable("liquids", "one row per grid node: liquids at its bubble point (1, 2, or 0 = unstable as one liquid with no stable pair found, priced as one) and, where 2, the lever fraction beta of liquid II and the two liquids (I the one of lower mean molar mass)",
+            PublishedTable liqT = makeTable("liquids", "one row per grid node: liquids at its bubble point (1, 2, or 0 = unstable as one liquid with no stable pair found, left out of the field) and, where 2, the lever fraction beta of liquid II and the two liquids (I the one of lower mean molar mass)",
                                             { "node", "i", "j", "liquids", "beta", "xIa", "xIb", "xIc", "xIIa", "xIIb", "xIIc" });
+            PublishedTable noPair = makeTable("nopair", "the grid nodes that are unstable as one liquid and for which the liquid-liquid flash returned no stable pair (a third liquid is the likely cause); they are not part of the field",
+                                              { "row", "xa", "xb", "xc", "X", "Y" });
             struct Tie { Vec3 xI, xII; scalar T, len; };
             std::vector<Tie> ties;
             for (int i = 0; i <= f.n; ++i)
@@ -1028,8 +1075,15 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                 {
                     const Node& nd = f.nodes[static_cast<std::size_t>(i) * (f.n + 1) + j];
                     const bool two = nd.ok && nd.liquids == 2;
+                    if (nd.flagged)
+                    {
+                        const Vec2 pl = planar({ static_cast<scalar>(i) / f.n, static_cast<scalar>(j) / f.n,
+                                                 static_cast<scalar>(f.n - i - j) / f.n });
+                        noPair.rows.push_back({ static_cast<scalar>(noPair.rows.size() + 1), static_cast<scalar>(i) / f.n,
+                                                static_cast<scalar>(j) / f.n, static_cast<scalar>(f.n - i - j) / f.n, pl[0], pl[1] });
+                    }
                     liqT.rows.push_back({ static_cast<scalar>(liqT.rows.size() + 1), static_cast<scalar>(i), static_cast<scalar>(j),
-                                          nd.ok ? static_cast<scalar>(nd.flagged ? 0 : nd.liquids) : kNaN, two ? nd.beta : kNaN,
+                                          nd.flagged ? 0.0 : nd.ok ? static_cast<scalar>(nd.liquids) : kNaN, two ? nd.beta : kNaN,
                                           two ? nd.xI[0] : kNaN, two ? nd.xI[1] : kNaN, two ? nd.xI[2] : kNaN,
                                           two ? nd.xII[0] : kNaN, two ? nd.xII[1] : kNaN, two ? nd.xII[2] : kNaN });
                     if (!two) continue;
@@ -1038,10 +1092,11 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                     ties.push_back({ nd.xI, nd.xII, nd.T, std::sqrt(l2) });
                 }
             pub.tables.push_back(std::move(liqT));
+            if (!noPair.rows.empty()) pub.tables.push_back(std::move(noPair));
             if (!ties.empty())
             {
-                //  ordered from the longest tie line to the shortest (towards the plait point):
-                //  branch 1 walks the liquid-I ends that way, branch 2 returns along the liquid-II ends
+                //  listed from the longest tie line to the shortest; with ONE family of tie lines that
+                //  is the walk towards the plait point, with several it is only a listing (drawn as points)
                 std::stable_sort(ties.begin(), ties.end(), [](const Tie& a, const Tie& b) { return a.len > b.len; });
                 std::vector<Tie> uniq;
                 for (const auto& t : ties)
@@ -1055,7 +1110,7 @@ void publish(const std::vector<Request>& reqs, const SimulationResult& result,
                     }
                     uniq.push_back(t);
                 }
-                PublishedTable bn = makeTable("binodal", "the boiling two-liquid envelope as points: the two liquids of every two-liquid grid node, each at its own heterogeneous bubble temperature; branch 1 the liquid-I ends from the longest tie line to the shortest, branch 2 the liquid-II ends back",
+                PublishedTable bn = makeTable("binodal", "the boiling two-liquid envelope as points: the two liquids of every two-liquid grid node, each at its own heterogeneous bubble temperature; branch 1 the liquid-I ends, branch 2 the liquid-II ends, both listed by tie-line length (longest first on branch 1, reversed on branch 2); the points are not one ordered curve when the model holds more than one family of tie lines",
                                               { "row", "branch", "xa", "xb", "xc", "T", "X", "Y" });
                 for (const auto& t : uniq)
                 {
