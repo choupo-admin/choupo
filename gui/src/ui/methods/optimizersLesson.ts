@@ -182,7 +182,7 @@ export const DECISION_ROWS: readonly { id: string; problem: string; method: stri
       + "The engine's recorded comparison on the shipped cases (the audit cited below) found that on the five smooth ones SQP "
       + "and Nelder-Mead reached the same optimum with fewer simulations, and holds no non-smooth flowsheet. On ctrl16, with no "
       + "constraint, MADS alone returned an objective twelve times the published one, at a point where the plant's mass balance "
-      + "is broken. The driver replays the best point and stops, reporting no optimum, when "
+      + "is broken. An optimiser refuses such a run: the driver replays the best point and stops, reporting no optimum, when "
       + "the model creates or loses matter (ClosureGuard); the closure is then added as a constraint." },
   { id: "first", problem: "A first look at an unconstrained problem of a few variables",
     method: "Nelder-Mead (the default word; in the engine)",

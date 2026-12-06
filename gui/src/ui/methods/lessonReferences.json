@@ -128,6 +128,16 @@
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Zeleznik, F. J.; Gordon, S. (1968). Calculation of Complex Chemical Equilibria. Ind. Eng. Chem. 60(6), 27–57.",
+          "doi": "10.1021/ie50702a006",
+          "note": "The review of the element-potential and minimisation formulations of chemical equilibrium.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50702a006: authors, title, container, volume 60, issue 6, pages 27-57 and year 1968 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -2234,6 +2244,36 @@
             "evidence": "page fetched by the commander 2026-11-21 (C463): the D list contains 'definite integral' (Laplace 1782) and no entry for 'definite' as a property of a form or matrix; the page says an ABSENCE of documentation, not a first use",
             "date": "2026-11-21"
           }
+        },
+        {
+          "text": "Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. SIAM, Philadelphia.",
+          "doi": "10.1137/1.9780898719574",
+          "note": "LU factorisation, pivoting, conditioning and stability.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/1.9780898719574: authors, title, publisher and year 1997 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Hestenes, M. R.; Stiefel, E. (1952). Methods of Conjugate Gradients for Solving Linear Systems. J. Res. Natl. Bur. Stand. 49(6), 409–436.",
+          "doi": "10.6028/jres.049.044",
+          "note": "The conjugate-gradient method.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.049.044: authors, title, container, volume 49, first page 409 and year 1952 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Michelsen, M. L. (1982). The Isothermal Flash Problem. Part I. Stability. Fluid Phase Equilib. 9(1), 1–19.",
+          "doi": "10.1016/0378-3812(82)85001-2",
+          "note": "The tangent-plane test that asks the finite split beside the local definiteness.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0378-3812(82)85001-2: author, title, container, volume 9, pages 1-19 and year 1982 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -3639,6 +3679,36 @@
             "evidence": "api.crossref.org/works/10.1007/s10107-004-0559-y: authors Wächter and Biegler, title, container Mathematical Programming, volume 106, pages 25-57 and year matched (online 2005, volume year 2006)",
             "date": "2026-11-25"
           }
+        },
+        {
+          "text": "Boyd, S.; Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+          "doi": "10.1017/CBO9780511804441",
+          "note": "Chapter 11: the barrier method and the central path.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1017/CBO9780511804441: authors, title, publisher and year 2004 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "Chapters 16 and 19: the inertia of the KKT matrix and interior-point methods for nonlinear programming.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Hock, W.; Schittkowski, K. (1981). Test Examples for Nonlinear Programming Codes. Lecture Notes in Economics and Mathematical Systems 187. Springer.",
+          "doi": "10.1007/978-3-642-48320-2",
+          "note": "The test problems HS6, HS7, HS21, HS38 and HS116 and their published optima.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-3-642-48320-2: authors, title, publisher and year 1981 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -3950,6 +4020,16 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1109/JPROC.2015.2494218: authors, title, container, volume 104, issue 1, pages 148-175, year 2016 matched",
             "date": "2026-11-24"
+          }
+        },
+        {
+          "text": "Lagarias, J. C.; Reeds, J. A.; Wright, M. H.; Wright, P. E. (1998). Convergence Properties of the Nelder–Mead Simplex Method in Low Dimensions. SIAM J. Optim. 9(1), 112–147.",
+          "doi": "10.1137/S1052623496303470",
+          "note": "The convergence properties of Nelder-Mead in one and two dimensions.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/S1052623496303470: authors, title, container, volume 9, issue 1, pages 112-147 and year 1998 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
           }
         }
       ]

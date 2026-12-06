@@ -310,7 +310,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "active-set-qp",
       toolLabel: "Quadratic programming with constraints (active set)",
-      stepTitle: "The multiplier is a price, and here it is a number of standard deviations",
+      stepTitle: "Multipliers of the reconciliation as corrections in standard deviations",
       body: "The solver behind this answer is the active-set method, and the "
         + "same reconciliation of a laboratory water analysis is walked there "
         + "step by step -- where the non-negativity bound does bind.",

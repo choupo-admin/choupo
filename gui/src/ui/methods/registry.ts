@@ -1868,21 +1868,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:newton-tears",
   },
   {
-    id: "linear-algebra-without-pain", level: "core", blurb: "Why Newton steps are linear solves: LU, pivoting, the bowl.",
-    label: "Linear algebra without the pain",
+    id: "linear-algebra-without-pain", level: "core", blurb: "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+    label: "Linear algebra of the Newton step",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["page", "assumption"],
-    teaches: "Why a simulator is full of matrices: every Newton step solves J dx = -F.  Seven steps in lay language, each a picture first and a small figure with a control: two rulers crossing (the step), elimination and LU as its RECEIPT (keep it, reuse it for a new right-hand side), a tiny pivot losing every digit, the wobbly table of an ill-conditioned system, why a column's block-tridiagonal Jacobian is cheap, the bowl of a positive-definite matrix (and the saddle when it fails), and steepest descent's zigzag against conjugate gradient.  Every claim about the engine carries the file and line it was read at.",
+    teaches: "The linear algebra under every Newton step J Δx = −F: LU factorisation and its reuse, partial pivoting, the condition number, block-tridiagonal structure, the quadratic form and its definiteness, and conjugate gradient. Each section states its relation and validity, derives it, and gives a worked example; the figures evaluate the chapter's own two- and three-equation tables, and each statement about the engine carries its source file and line.",
     theory: "ch:linear-algebra-without-pain",
   },
   {
-    id: "relaxation", level: "core", blurb: "Why a recycle is iterated, and how a step factor tames it.",
+    id: "relaxation", level: "core", blurb: "Relaxation factor and loop gain of a recycle, with measured engine runs.",
     label: "Relaxation (the first rung of recycle numerics)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A recycle is a fixed-point problem, and direct substitution converges only when the loop gain is below 1 in magnitude.  Take only a fraction w of each step and the slope becomes 1 - w + w a: a small w tames an oscillating loop, and NO w rescues a runaway one. Drag the gain and the factor on four live figures -- the cobweb, the error per pass for direct, relaxed, Wegstein and Newton, the (a, w) map -- then watch the real process03_recycle solved under recycleRelaxation.  Wegstein is the same formula with the factor chosen by the method; Newton uses the whole slope and a line search.",
+    teaches: "Handbook chapter on closing a recycle by successive substitution. A recycle is the fixed-point problem x = G(x); direct substitution multiplies the error by the loop gain a and converges only for |a| < 1. Relaxation takes a fraction w of each step, giving the effective slope 1 - w + w a: a factor below 1 brings a gain below -1 into the convergent range and no positive factor helps a gain of 1 or more. Sections derive the range of convergent factors, the optimal factor 1/(1 - a), Wegstein's method as relaxation with w = 1 - q, Newton's method with a line search, segregated CFD solvers and inexact inner solves. The engine section runs process03_recycle under directSubstitution at three factors and reads the iteration counts and decay ratios from the engine's own log.",
     theory: "ch:relaxation",
   },
   {
@@ -1894,20 +1894,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:wegstein",
   },
   {
-    id: "active-set-qp", level: "advanced", blurb: "Follow the working set of a constrained quadratic program.",
+    id: "active-set-qp", level: "advanced", blurb: "The working set of a constrained quadratic programme, and its multipliers.",
     label: "Quadratic programming with constraints (active set)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The hard part of a constrained quadratic is not the algebra -- "
-      + "it is guessing which constraints the answer is pressed against. "
-      + "Watch the working set change: a constraint ADDED when a step runs "
-      + "into it, DROPPED when its multiplier goes negative, on the very "
-      + "problem Choupo asserts to 1e-9 before every constrained "
-      + "optimisation.  Then meet it for real, reconciling a laboratory water "
-      + "analysis that does not balance on charge, where each law's Lagrange "
-      + "multiplier IS the number of standard deviations it moved each "
-      + "measurement.",
+    teaches: "The active-set method for a convex quadratic programme: the equality-constrained step on the working set, the blocking step length, and the release of a constraint whose multiplier is negative, on the check problem Choupo asserts to 1e-9 before every constrained optimisation. The same solver reconciles a laboratory water analysis that does not balance on charge, and each law's multiplier is the number of standard deviations it moves each measurement.",
     theory: "ch:active-set-qp",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C494), Vitor, scope approved: three
@@ -1918,25 +1910,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", level: "advanced", blurb: "Compare Nelder-Mead, SQP and MADS on a smooth and a stepped landscape.",
-    label: "Three ways to optimise a flowsheet",
+    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.",
+    label: "Optimisation of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Which optimiser to trust and how to read what it says: one problem "
-      + "(a cost, a purity limit, a stage count beside a reflux ratio) drawn "
-      + "whole, in a smooth and a stepped version, and Nelder-Mead, SQP and "
-      + "MADS stepped on both.  Nelder-Mead compares values and takes no "
-      + "constraint; SQP builds a quadratic model, honours the limit and "
-      + "prints a Lagrange multiplier that is a shadow price, and on the "
-      + "staircase its finite-difference slope is zero so it converges where "
-      + "it started; MADS polls a mesh, keeps the integer whole and has a "
-      + "convergence theory for non-smooth functions.  Then the shipped "
-      + "integer-stages case optim06 read row by row, the multiplier checked "
-      + "against the engine by moving the limit, and a decision card with "
-      + "McKinnon's counter-example.  A last section sketches Bayesian "
-      + "optimisation (a Gaussian-process model and expected improvement) "
-      + "for the case where one simulation is the expensive thing, with the "
-      + "engine's measured comparison against sqp stated in one sentence.",
+    teaches: "Optimisation of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimisation with a Gaussian process and expected improvement closes the chapter, with the engine's measured comparison against sqp.",
     theory: "ch:sqp",
   },
   {
@@ -1945,21 +1923,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  cushion along the walls that deflates, a list of points never to go back to,
     //  a check that the ground is a bowl, and the Gibbs reactor's price tags.  A
     //  NOTES page; every number is a RECORDED engine run (the page runs nothing).
-    id: "interior-point", level: "advanced", blurb: "See an interior-point optimizer work: cushion, filter, bowl check.",
-    label: "How does an interior-point method find the minimum?",
+    id: "interior-point", level: "advanced", blurb: "Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.",
+    label: "Interior-point method: barrier, filter and restoration",
     discipline: "Flowsheeting & numerics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "What the engine's interior-point optimizer does at each iteration, "
-      + "told in pictures: a cushion (the barrier) along every wall that pushes the "
-      + "iterates back and slowly deflates as the run closes on a wall; a list of "
-      + "points the method must not be worse than (the filter) and the phase that "
-      + "first gets back inside the rules (restoration); a check that the ground is "
-      + "a bowl and not a saddle, with the stiffness added until it is (the inertia "
-      + "correction); the Gibbs reactor's multipliers as the element potentials; why "
-      + "a mixture needs no cushion on its gas species (review R1, with the table of "
-      + "the finishing corrections); and a published test optimum that is not the "
-      + "minimum.  Every number is a recorded run.",
+    teaches: "The interior-point optimizer of the engine as a handbook chapter: the barrier problem and the relation s z = μ derived from stationarity, the monotone barrier-parameter rule and the fraction-to-the-boundary step limit, the filter and its corners, the restoration phase, the inertia of the step system with the stiffness ladder, the Gibbs reactor's multipliers as element potentials with the sign flip, the mixture that needs no barrier on its gas amounts, and published test optima beside the engine's. Every number is a recorded run.",
     theory: "sec:ip-barrier",
   },
   {
@@ -1985,23 +1954,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  how the simulator arrives at an answer.  Every iterate it draws is a row
   //  of the engine's own `newtonLog` (GibbsReactor.cpp / GibbsLog.cpp).
   {
-    id: "element-potential", level: "advanced", blurb: "See how a Gibbs reactor solves with one potential per element.",
-    label: "How a Gibbs reactor solves (element potentials)",
+    id: "element-potential", level: "advanced", blurb: "Newton on element potentials, with live engine logs.",
+    label: "Element potentials: how a Gibbs reactor solves",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That Choupo's Gibbs reactor never solves for its amounts: it solves "
-      + "for ONE potential per element and the log of the total, M + 1 "
-      + "unknowns however many species, with every species' stationarity "
-      + "built into the change of variables -- so no amount can ever go "
-      + "negative.  Watch the engine's own Newton, iterate by iterate: its "
-      + "first step cut to 1/64 by the line search, then the digits doubling. "
-      + "Check by hand that each species' chemical potential is the sum of "
-      + "its atoms' potentials, which puts every reaction at equilibrium at "
-      + "once.  See a liquid and a solid added not by a bigger Newton but by "
-      + "a test on the gas answer and a one-dimensional search.  And meet "
-      + "the feed on which the least-squares seed makes the Jacobian singular "
-      + "at iteration 0, and the primal re-seed the engine announces.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "That the Gibbs reactor solves for one potential per element and the logarithm of the total, M + 1 unknowns whatever the number of species, with every species' stationarity built into the change of variables so that no amount can be negative; the engine's own Newton iterates (finite-difference Jacobian, line search), the meaning of the potentials at the answer (every reaction at equilibrium at once), the test-and-search treatment of a liquid and a solid phase, and the feed on which the least-squares seed gives a singular Jacobian and the primal re-seed answers.",
     theory: "ch:gibbs-reactor",
   },
   //  COMMISSIONED 2026-10-09 (DEV.md 4c C53), the first page about Choupo

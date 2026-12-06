@@ -71,6 +71,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`u_{k+1} = a\,u_{k} \qquad \text{converges} \iff |a| < 1`,
     where: [
+      { sym: "u_{k+1}", means: "the error after pass k+1", unit: "-" },
       { sym: "x", means: "the guess for the tear stream (one number in the figures)" },
       { sym: "G", means: "one pass through the plant: the map from the guess to the returned stream" },
       { sym: "x^{*}", means: "the converged state: the guess that G returns unchanged" },
@@ -104,6 +105,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`a_{\mathrm{eff}} = 1 - w + w\,a \qquad \text{converges} \iff \left|a_{\mathrm{eff}}\right| < 1`,
     where: [
+      { sym: "x_{k+1}", means: "the tear value after pass k+1", unit: "-" },
       { sym: "x_{k}", means: "the guess on pass k" },
       { sym: "w", means: "the relaxation factor: the fraction of the step to G(x) that is taken", unit: "-" },
       { sym: "a_{\\mathrm{eff}}", means: "the effective slope: the factor by which one relaxed pass multiplies the error", unit: "-" },
@@ -257,7 +259,8 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "must lie well below h on a step that measures a Jacobian.  The engine's tear Newton builds its "
       + "Jacobian this way, with h of order the square root of machine precision times the unknown's "
       + "scale; Wegstein and direct substitution form no Jacobian.  "
-      + "The plant-level recycle loops evaluate every unit at its own fixed tolerance.  Measured on six "
+      + "The same scheme one level up, in the recycle loops of whole "
+      + "plants, is not built in Choupo: those loops evaluate every unit at its own fixed tolerance.  Measured on six "
       + "plants (dated, not live): a tolerance 100 times looser in every unit would shorten the wall "
       + "time by 0.9 % on the two green-ammonia plants and by at most 24 % on the others, and on the "
       + "acetic plant removed one column Newton iteration of six.  A column restarts from a cold seed at "

@@ -351,7 +351,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "active-set-qp",
       toolLabel: "Quadratic programming with constraints (active set)",
-      stepTitle: "The problem, and why this shape is worth a method of its own",
+      stepTitle: "Convex quadratic programme and its optimality conditions",
       body: "The bowl in a box: the same quadratic with constraints, and the inner problem of an SQP step.",
     },
     note: "In the engine: the active-set QP solver states the requirement that B is symmetric positive "

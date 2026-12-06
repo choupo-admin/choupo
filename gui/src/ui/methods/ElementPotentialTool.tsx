@@ -81,7 +81,7 @@ function useLog(r: RunResult | null, file: string):
   }, [r, file]);
 }
 
-function Missing({ why }: { why: string | null }): JSX.Element | null {
+function RunNotice({ why }: { why: string | null }): JSX.Element | null {
   return why
     ? <Alert color="orange" variant="light" mt={6}><Text size="sm">{why}</Text></Alert>
     : null;
@@ -275,7 +275,7 @@ export function ElementPotentialTool(): JSX.Element {
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live} set={["shift reactor temperature"]}
             note="the Newton log of the shift reactor" />
-          <Missing why={shift.why} />
+          <RunNotice why={shift.why} />
           {shift.recs && (
             <NewtonTable recs={shift.recs} stage="leastSquaresSeed"
               elements={EP_UNITS.shift.elements} species={EP_UNITS.shift.species} showLnn />
@@ -297,7 +297,7 @@ export function ElementPotentialTool(): JSX.Element {
       <Example n={1} title="Unknowns of the steam-lean reformer">
         <OriginMark of="engine" run={live} note="the log of the reformer reactor, stage leastSquaresSeed, iteration 0" />
         <OriginMark of="page" arithmetic="counts of the quantities pi_*, lnn_* and lnN of the log's first iterate" />
-        <Missing why={coking.why} />
+        <RunNotice why={coking.why} />
         {recs ? (
           <Text size="sm" data-example-unknowns="">
             The reformer declares {EP_UNITS.coking.elements.length} elements ({EP_UNITS.coking.elements.join(", ")}) and{" "}
@@ -338,7 +338,7 @@ export function ElementPotentialTool(): JSX.Element {
             </Table.Tbody>
           </Table>
         </>
-      ) : <>{WAIT}<Missing why={shift.why} /></>}
+      ) : <>{WAIT}<RunNotice why={shift.why} /></>}
       <Stack gap={4} data-example-recorded="">
         <OriginMark of="engine" run={recorded} note="the case at its own controls (shift reactor at 800 K, 1 bar)" />
         <Text size="sm">
@@ -386,7 +386,7 @@ export function ElementPotentialTool(): JSX.Element {
         <OriginMark of="engine" run={live} set={["shift reactor temperature"]}
           note="the standard Gibbs energies, the potentials and the amounts of the last iterate" />
         <OriginMark of="page" arithmetic="μ/RT = g°/RT + ln(P/P°) + ln y beside Σ π_k A_ki for each species; ln K = −Σ ν g°/RT; the outlet's ln of y_CO2 y_H2 / (y_CO y_H2O)" />
-        <Missing why={shift.why} />
+        <RunNotice why={shift.why} />
         {shift.recs ? <StationarityTable recs={shift.recs} /> : WAIT}
         {lnK !== null && ratio !== null && (
           <Text size="sm" data-example-lnk="">
@@ -409,7 +409,7 @@ export function ElementPotentialTool(): JSX.Element {
   const exampleLiquid = (
     <Example n={4} title="Condensation of water in the cooled shift reactor (350 K)">
       <OriginMark of="engine" run={liveLiquid} note="the log of the case gibbs07, stages liquidTest and liquidBisection" />
-      <Missing why={liquid.why} />
+      <RunNotice why={liquid.why} />
       {liquid.recs ? (() => {
         const L = bisection(liquid.recs, "liquidBisection", "L", "r");
         return (
@@ -429,7 +429,7 @@ export function ElementPotentialTool(): JSX.Element {
   const exampleSolid = (
     <Example n={5} title="Deposition of graphite in the steam-lean reformer (1000 K)">
       <OriginMark of="engine" run={live} note="the log of the reformer reactor, stages solidTest and solidBisection" />
-      <Missing why={coking.why} />
+      <RunNotice why={coking.why} />
       {coking.recs ? (() => {
         const S = bisection(coking.recs, "solidBisection", "n_graphite", "lnActivity_graphite");
         const it = routeEnd(coking.recs, "leastSquaresSeed")?.iteration ?? -1;
@@ -458,7 +458,7 @@ export function ElementPotentialTool(): JSX.Element {
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live} set={["ammonia reactor temperature"]} note="the routes the engine's log records" />
-          <Missing why={ammonia.why} />
+          <RunNotice why={ammonia.why} />
           {ammonia.recs && (() => {
             const recs = ammonia.recs;
             const stages = stagesOf(recs).filter((s) =>

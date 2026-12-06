@@ -52,7 +52,6 @@ gui/src/ui/explore/PhaseSplitLens.tsx	24
 gui/src/ui/explore/UserPointsPanel.tsx	2
 gui/src/ui/filePopOut.ts	32
 gui/src/ui/flowsheetExport.ts	5
-gui/src/ui/methods/ActiveSetQpTool.tsx	5
 gui/src/ui/methods/AdsorptionIsothermsTool.tsx	5
 gui/src/ui/methods/BatchAdsorptionTool.tsx	3
 gui/src/ui/methods/BatchStaircasePlot.tsx	2

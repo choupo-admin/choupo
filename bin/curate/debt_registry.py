@@ -1073,14 +1073,12 @@ OWN_CASE_COPY = {
 #  each count: it may only fall, and a fall must lower the pin.
 LESSON_PROSE_CITATIONS_UNMANAGED = {
     #  2026-11-20: re-pinned on integrating the cloud branch -- the citations the C453 lesson fixes added on main (each re-verified by its general against current main) are not yet CLAIMS; giving them claims is C455's debt.
-    "gui/src/ui/methods/activeSetQpLesson.ts": 1,
     "gui/src/case/columnStageSheet.ts": 3,
     "gui/src/case/completeZero.ts": 4,
     "gui/src/case/dutyUtility.ts": 2,
     "gui/src/case/electrolyteModels.ts": 6,
     "gui/src/case/trayGeometry.ts": 1,
     "gui/src/ui/ExploreWorkspace.tsx": 3,
-    "gui/src/ui/methods/ActiveSetQpTool.tsx": 1,
     "gui/src/ui/methods/BatchMembraneTool.tsx": 2,
     "gui/src/ui/methods/ColumnControlTool.tsx": 2,
     "gui/src/ui/methods/EquilibriumLandscapesTool.tsx": 3,
@@ -1116,7 +1114,6 @@ LESSON_PROSE_CITATIONS_UNMANAGED = {
     "gui/tests/columnStageSheet.test.ts": 2,
     "gui/tests/completeZero.test.ts": 1,
     "gui/tests/correlationSimplicityLesson.test.ts": 1,
-    "gui/tests/elementPotentialLesson.test.ts": 1,
     "gui/tests/frontEndLoading.test.ts": 1,
     "gui/tests/gmpLayoutLesson.test.ts": 1,
     "gui/tests/materialsLesson.test.ts": 2,
@@ -1158,7 +1155,6 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/dryerSelection.ts": 3,  # arrived from main 2026-11-21 (C459/C460/C463), unclassified at seeding
     "gui/src/ui/methods/DryerArrangements.tsx": 1,  # arrived from main 2026-11-21 (C465), unclassified at seeding
     "gui/src/ui/methods/dryerSelectionLesson.ts": 8,  # lowered 2026-11-25 (C508 reopened: two sentences rewritten); arrived from main 2026-11-21 (C459/C460/C463: 5; C465 arrangements section: +4), unclassified at seeding
-    "gui/src/ui/methods/linearAlgebraLesson.ts": 8,  # arrived from main 2026-11-21 (C459/C460/C463), unclassified at seeding
     "gui/src/ui/methods/AdsorptionIsothermsTool.tsx": 7,
     "gui/src/ui/methods/BatchAdsorptionTool.tsx": 15,
     "gui/src/ui/methods/BatchMembraneTool.tsx": 4,
@@ -1174,7 +1170,6 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/DryingCurveTool.tsx": 3,
     "gui/src/ui/methods/EconomicsErrorsTool.tsx": 5,
     "gui/src/ui/methods/ElectrolyteModelsTool.tsx": 2,
-    "gui/src/ui/methods/ElementPotentialTool.tsx": 5,
     "gui/src/ui/methods/EpsilonNtuTool.tsx": 1,
     "gui/src/ui/methods/FastSlowTool.tsx": 1,
     "gui/src/ui/methods/FlashOperatingLineTool.tsx": 1,
@@ -1195,8 +1190,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/ProcessSafetyTool.tsx": 1,
     "gui/src/ui/methods/PropertyTrustTool.tsx": 1,
     "gui/src/ui/methods/RayleighTool.tsx": 2,
-    "gui/src/ui/methods/RelaxationFigures.tsx": 2,
-    "gui/src/ui/methods/RelaxationTool.tsx": 1,
+    "gui/src/ui/methods/RelaxationFigures.tsx": 1,
     "gui/src/ui/methods/ResidueCurvesTool.tsx": 3,
     "gui/src/ui/methods/RulesOfThumbTool.tsx": 1,
     "gui/src/ui/methods/RunLogTool.tsx": 6,
@@ -1241,7 +1235,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/economicsErrorsMath.ts": 17,
     "gui/src/ui/methods/electrolyteModelsData.ts": 1,
     "gui/src/ui/methods/electrolyteModelsLesson.ts": 7,
-    "gui/src/ui/methods/elementPotentialLesson.ts": 6,
+    "gui/src/ui/methods/elementPotentialLesson.ts": 1,
     "gui/src/ui/methods/epsilonNtuLesson.ts": 2,
     "gui/src/ui/methods/equilibriumLandscapesLesson.ts": 8,
     "gui/src/ui/methods/fastSlowLesson.ts": 3,
@@ -1274,7 +1268,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/pumpSystemLesson.ts": 5,
     "gui/src/ui/methods/rayleighLesson.ts": 3,
     "gui/src/ui/methods/registry.ts": 11,
-    "gui/src/ui/methods/relaxationLesson.ts": 7,
+    "gui/src/ui/methods/relaxationLesson.ts": 1,
     "gui/src/ui/methods/runLog.ts": 16,
     "gui/src/ui/methods/runLogLesson.ts": 5,
     "gui/src/ui/methods/saltMixingData.ts": 2,

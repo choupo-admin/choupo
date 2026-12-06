@@ -74,6 +74,8 @@ export const GIBBS = recorded.gibbs14 as unknown as {
   iterations: Record<string, number>[]; bridge: Record<string, number>;
   amounts: Record<string, number>; polish: Record<string, number>; kpis: Record<string, number>;
 };
+/** lambda_H of the recorded gibbs14 run, as the problem prints it (one home: the JSON). */
+const LAMBDA_H_TXT = GIBBS.bridge.lambda_H!.toFixed(3);
 export const R1_ROWS = (recorded.r1 as unknown as { rows: R1Row[] }).rows;
 export const PROVENANCE = recorded.provenance;
 
@@ -104,7 +106,7 @@ export function muLadder(run: IPRun): number[] {
   return out;
 }
 
-/** Page arithmetic: a filter corner is the iterate, a hair down and left (gammas of IPParameters.H:68-69). */
+/** Page arithmetic: a filter corner is the iterate, a hair down and left (the two filter margins gamma_theta and gamma_phi of IPParameters.H). */
 export const GAMMA = 1.0e-5;
 export function corner(theta: number, phi: number): [number, number] {
   return [(1 - GAMMA) * theta, phi - GAMMA * theta];
@@ -191,6 +193,8 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "is the slope of f, \\(z = 0.02 \\cdot 2 = 0.04\\), and \\(s = \\mu / z = 25 \\mu\\) is the same statement.",
     formula: String.raw`\varphi_{\mu}(x) = f(x) - \mu \sum_{i} \ln s_i, \qquad s_i = g_i(x) > 0`,
     where: [
+      { sym: "z_{i}", means: "the multiplier of bound i (its dual variable)", unit: "-" },
+      { sym: "s", means: "the slack of the active bound of HS21 at the barrier minimiser", unit: "-" },
       { sym: "\\varphi_{\\mu}", means: "the barrier objective, the quantity a stage of the method lowers (column phi_mu of the trace)" },
       { sym: "x", means: "the unknowns of the problem" },
       { sym: "f", means: "the objective of the original problem" },
@@ -203,7 +207,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Stationarity of the barrier objective in x, for a problem with only the bounds g_i(x) \\ge 0", eq: String.raw`\nabla f(x) - \mu \sum_{i} \frac{1}{s_i}\,\nabla g_i(x) = 0` },
       { step: "Defining the multiplier of bound i as \\(z_i = \\mu / s_i\\) turns it into the stationarity condition of the Lagrangian, and gives the perturbed complementarity", eq: String.raw`\nabla f(x) - \sum_{i} z_i\,\nabla g_i(x) = 0, \qquad s_i\, z_i = \mu` },
-      { step: "On the HS21 line x2 = 0 the single bound has \\(\\nabla g = 1\\), \\(f' = 0.02\\,x_1\\), and \\(x_1 = 2 + s\\)", eq: String.raw`0.02\,(2 + s)\,s = \mu \;\Longrightarrow\; s = \sqrt{1 + 50\mu} - 1` },
+      { step: "On the HS21 line x2 = 0 the single bound has \\(\\nabla g = 1\\), \\(f' = 0.02\\,x_1\\), and \\(x_1 = 2 + s\\)", eq: String.raw`0.02\,(2 + s)\,s = \mu \;\Rightarrow\; s = \sqrt{1 + 50\mu} - 1` },
     ],
     note: "In the engine: the barrier objective is the column phi_mu of the trace (IPTrace.H in src/solver/ip/), the multiplier of the bound is printed as z, and the run's tolerance is tol = 1e-8 (IPParameters.H).",
   },
@@ -221,6 +225,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "\\(s\\) and a direction \\(d_s < 0\\) the longest admissible step is \\(\\alpha_{\\max} = \\tau\\,s / (-d_s)\\).",
     formula: String.raw`\mu_{j+1} = \max\left\{ \frac{\varepsilon_{\mathrm{tol}}}{10},\ \min\left\{ \kappa_{\mu}\,\mu_{j},\ \mu_{j}^{\theta_{\mu}} \right\} \right\}`,
     where: [
+      { sym: "\\mu_{j+1}", means: "the barrier parameter after the j-th reduction", unit: "-" },
       { sym: "\\mu_{j}", means: "the barrier parameter of stage j", unit: "same unit as f" },
       { sym: "\\varepsilon_{\\mathrm{tol}}", means: "the overall tolerance of the run, 1e-8" },
       { sym: "\\kappa_{\\mu}", means: "the linear decrease factor, 0.2" },
@@ -277,6 +282,8 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "collection that needs restoration (Example 3).",
     formula: String.raw`\min_{x,\,p,\,n}\ \rho \sum_{j}(p_{j} + n_{j}) + \frac{\zeta}{2}\,\lVert D_{R}\,(x - x_{R})\rVert_{2}^{2} \quad \text{s.t.}\quad c(x) + p - n = 0,\ \ p, n \ge 0`,
     where: [
+      { sym: "p_{j}", means: "the positive part of the violation of constraint j", unit: "-" },
+      { sym: "n_{j}", means: "the negative part of the violation of constraint j", unit: "-" },
       { sym: "x", means: "the unknowns, as in the barrier problem" },
       { sym: "p", means: "the positive part of the residual of each equality" },
       { sym: "n", means: "the negative part of the residual of each equality" },
@@ -309,6 +316,9 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "positive curvature on the null space is the condition for the step to descend.",
     formula: String.raw`H_{\mathrm{used}} = H + \delta_{w}\, I, \qquad \text{required inertia } (n,\ m,\ 0)`,
     where: [
+      { sym: "d", means: "the search direction", unit: "-" },
+      { sym: "A", means: "the Jacobian of the equality constraints", unit: "-" },
+      { sym: "\\lambda", means: "the multipliers of the equality constraints (λ⁺ the new estimate)", unit: "-" },
       { sym: "H_{\\mathrm{used}}", means: "the curvature the step is computed from" },
       { sym: "H", means: "the second derivatives of the barrier objective with the multipliers' contribution, \\(W + \\Sigma\\)" },
       { sym: "\\delta_{w}", means: "the stiffness added: zero when the inertia is already right, otherwise a ladder of growing trials" },
@@ -336,13 +346,19 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "potentials are in the optimiser's scaled units, not in J/mol.",
     formula: String.raw`\pi_{e} = -\lambda_{e}`,
     where: [
+      { sym: "n_{i}", means: "the amount of species i", unit: "mol" },
+      { sym: "\\mu_{i}", means: "the chemical potential of species i", unit: "J/mol" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
+      { sym: "T", means: "the temperature", unit: "K" },
+      { sym: "a_{ei}", means: "the number of atoms of element e in species i", unit: "-" },
+      { sym: "b_{e}", means: "the amount of element e in the feed", unit: "mol" },
       { sym: "\\pi_{e}", means: "the element potential of element e: the decrease of the scaled Gibbs energy per additional atom of e" },
       { sym: "\\lambda_{e}", means: "the multiplier of the atom balance of element e, in the optimiser's sign convention" },
       { sym: "e", means: "an element of the reactor: C, H or O in gibbs14" },
     ],
     derivation: [
       { step: "Minimise the scaled Gibbs energy under the element balances", eq: String.raw`\min_{n}\ \sum_{i} n_{i}\,\frac{\mu_{i}}{RT} \quad \text{s.t.}\quad \sum_{i} a_{ei}\, n_{i} = b_{e}` },
-      { step: "Stationarity in \\(n_i\\), the multiplier \\(\\lambda_e\\) entering with the optimiser's sign", eq: String.raw`\frac{\mu_{i}}{RT} + \sum_{e}\lambda_{e}\, a_{ei} = 0 \;\Longrightarrow\; \frac{\mu_{i}}{RT} = \sum_{e}\pi_{e}\, a_{ei}, \quad \pi_{e} = -\lambda_{e}` },
+      { step: "Stationarity in \\(n_i\\), the multiplier \\(\\lambda_e\\) entering with the optimiser's sign", eq: String.raw`\frac{\mu_{i}}{RT} + \sum_{e}\lambda_{e}\, a_{ei} = 0 \;\Rightarrow\; \frac{\mu_{i}}{RT} = \sum_{e}\pi_{e}\, a_{ei}, \quad \pi_{e} = -\lambda_{e}` },
     ],
     note: "In the engine: InteriorPointGibbs.cpp forms piIP = -lambda (the line marked THE BRIDGE) and the case's `interiorPoint { log ipLog.csv; }` writes the iteration table; Theory Guide section sec:gibbs-interior-point.",
   },
@@ -353,8 +369,8 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "chemical potential of species i contains \\(RT \\ln (n_i / N)\\), whose slope with respect to \\(n_i\\) "
       + "is unbounded below as \\(n_i \\to 0\\): a species that can be formed lowers the Gibbs energy ever more "
       + "steeply as its amount tends to zero, so the minimum has every present species at a positive amount and "
-      + "the mixture supplies its own barrier.  A phase that can disappear (the liquid water of gibbs14) has no "
-      + "such term at zero amount and receives the barrier.  The default `barrier condensedPhases` therefore places "
+      + "the mixture supplies its own barrier.  A phase that can disappear (the liquid water of gibbs14) lacks "
+      + "such a term at zero amount and receives the barrier.  The default `barrier condensedPhases` therefore places "
       + "the barrier on the condensed phase only and keeps the gas amounts positive by the step rule (guard only).  "
       + "The option `everyAmount` places it on every amount and then needs the element-potential finishing step.  "
       + "With a barrier on species i the stationarity condition holds with the extra force \\(\\mu_b / n_i\\) "
@@ -364,6 +380,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "recorded solves.",
     formula: String.raw`\frac{\partial}{\partial n_{i}} \sum_{k} n_{k}\ln\frac{n_{k}}{N} = \ln\frac{n_{i}}{N}`,
     where: [
+      { sym: "F", means: "the mixing part of the reduced Gibbs energy, the sum of n_k ln(n_k/N) over the species", unit: "mol" },
       { sym: "n_{i}", means: "the amount of species i in the phase", unit: "mol/s" },
       { sym: "n_{k}", means: "the amount of species k in the phase", unit: "mol/s" },
       { sym: "N", means: "the total amount of the phase, \\(\\sum_k n_k\\)", unit: "mol/s" },
@@ -494,15 +511,15 @@ export const IPM_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "prices", steps: [6],
-    q: "The recorded gibbs14 run returns the multiplier lambda_H = 8.496 of the hydrogen balance. What element potential does the finishing Newton step start from?",
+    q: `The recorded gibbs14 run returns the multiplier lambda_H = ${LAMBDA_H_TXT} of the hydrogen balance. What element potential does the finishing Newton step start from?`,
     options: [
-      "+8.496",
-      "1 / 8.496",
+      `+${LAMBDA_H_TXT}`,
+      `1 / ${LAMBDA_H_TXT}`,
       "0",
-      "-8.496",
+      `-${LAMBDA_H_TXT}`,
     ],
     correct: 3,
-    feedback: "The engine forms pi = -lambda, so pi_H = -8.496; the finishing Newton step of the element-potential method then returns -8.49604058, which agrees with -lambda_H to 2e-9 relative.",
+    feedback: `The engine forms pi = -lambda, so pi_H = -${LAMBDA_H_TXT}; the finishing Newton step of the element-potential method then returns ${GIBBS.bridge.pi_H!.toFixed(8)}, which agrees with -lambda_H to 2e-9 relative.`,
     origins: ["engine"],
   },
   {

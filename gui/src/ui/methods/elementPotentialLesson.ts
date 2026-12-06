@@ -110,7 +110,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { step: "Setting the derivative with respect to each amount to zero, and using that the derivative of the "
           + "mixture's Gibbs energy with respect to n_i is \\(\\mu_i\\) (Gibbs-Duhem), gives the chemical "
           + "potential as a sum over the atoms of the species; dividing by RT defines the element potential.",
-        eq: String.raw`\mu_i = \sum_k \lambda_k A_{ki} \quad\Longrightarrow\quad \frac{g^\circ_i}{RT} + \ln\frac{y_i\,P}{P^\circ} = \sum_k \pi_k A_{ki}, \qquad \pi_k = \frac{\lambda_k}{RT}` },
+        eq: String.raw`\mu_i = \sum_k \lambda_k A_{ki} \quad\Rightarrow\quad \frac{g^\circ_i}{RT} + \ln\frac{y_i\,P}{P^\circ} = \sum_k \pi_k A_{ki}, \qquad \pi_k = \frac{\lambda_k}{RT}` },
       { step: "With y_i = n_i / N the condition is solved for the amount.  This is the change of variables: n_i "
           + "is no longer an unknown but a function of the \\(M+1\\) unknowns.",
         eq: String.raw`n_i(\pi, N) = \exp\!\left(\ln N - \ln\frac{P}{P^\circ} - \frac{g^\circ_i}{RT} + \sum_k \pi_k A_{ki}\right)` },
@@ -120,6 +120,8 @@ export const EP_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`x = \left(\pi_1, \ldots, \pi_M, \ln N\right), \qquad F(x) = \left(f_1, \ldots, f_M, f_{M+1}\right) = 0`,
     where: [
+      { sym: "\\pi_{M}", means: "the potential of the last of the M elements", unit: "-" },
+      { sym: "f_{M}", means: "the balance residual of the last of the M elements", unit: "-" },
       { sym: "\\Phi", means: "the function made stationary: the Gibbs energy of the gas minus the multiplied atom "
         + "balances", unit: "J/s" },
       { sym: "n_i", means: "the amount of species i in the gas", unit: "mol/s" },
@@ -182,6 +184,8 @@ export const EP_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`J\!\left(x^{(j)}\right)\Delta x^{(j)} = -F\!\left(x^{(j)}\right), \qquad x^{(j+1)} = x^{(j)} + \alpha_j\,\Delta x^{(j)}`,
     where: [
+      { sym: "\\pi_{j}", means: "the potential of element j", unit: "-" },
+      { sym: "A_{ji}", means: "the number of atoms of element j in species i", unit: "-" },
       { sym: "J", means: "the Jacobian of F: how each residual moves when each unknown moves" },
       { sym: "J_{kj}", means: "the entry of J for the balance of element k and the potential of element j" },
       { sym: "J_{k,M+1}", means: "the entry of J for the balance of element k and ln N" },
@@ -220,7 +224,7 @@ export const EP_STEPS: readonly LessonStep[] = [
         eq: String.raw`\sum_i \nu_i \frac{\mu_i}{RT} = \sum_k \pi_k \sum_i \nu_i A_{ki}` },
       { step: "A reaction conserves every element, so the inner sum is zero for every k and the left side is the "
           + "reaction's equilibrium condition.",
-        eq: String.raw`\sum_i \nu_i A_{ki} = 0 \quad\Longrightarrow\quad \ln K = -\sum_i \nu_i \frac{g^\circ_i}{RT} = \sum_i \nu_i \ln\frac{y_i\,P}{P^\circ}` },
+        eq: String.raw`\sum_i \nu_i A_{ki} = 0 \quad\Rightarrow\quad \ln K = -\sum_i \nu_i \frac{g^\circ_i}{RT} = \sum_i \nu_i \ln\frac{y_i\,P}{P^\circ}` },
     ],
     formula: String.raw`\frac{\mu_i}{RT} = \frac{g^\circ_i}{RT} + \ln\frac{y_i\,P}{P^\circ} = \sum_k \pi_k A_{ki}, \qquad \lambda_k = \pi_k R T`,
     where: [

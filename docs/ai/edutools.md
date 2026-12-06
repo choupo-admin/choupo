@@ -149,13 +149,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Why is chemistry stiff, and how do solvers go fast?** (`stiff-chemistry`, advanced): Why combustion chemistry needs a stiff solver, and what makes one fast.
 - **Tear streams (where to cut a recycle)** (`tear-streams`, core): Choose which stream to cut when a flowsheet recycles.
-- **Linear algebra without the pain** (`linear-algebra-without-pain`, core): Why Newton steps are linear solves: LU, pivoting, the bowl.
-- **Relaxation (the first rung of recycle numerics)** (`relaxation`, core): Why a recycle is iterated, and how a step factor tames it.
+- **Linear algebra of the Newton step** (`linear-algebra-without-pain`, core): LU factorisation, pivoting, conditioning, block structure and definiteness.
+- **Relaxation (the first rung of recycle numerics)** (`relaxation`, core): Relaxation factor and loop gain of a recycle, with measured engine runs.
 - **Wegstein acceleration (closing a recycle)** (`wegstein`, core): Watch Wegstein accelerate a mixed tear vector, variable by variable.
-- **Quadratic programming with constraints (active set)** (`active-set-qp`, advanced): Follow the working set of a constrained quadratic program.
-- **Three ways to optimise a flowsheet** (`optimizers`, advanced): Compare Nelder-Mead, SQP and MADS on a smooth and a stepped landscape.
-- **How does an interior-point method find the minimum?** (`interior-point`, advanced): See an interior-point optimizer work: cushion, filter, bowl check.
-- **How a Gibbs reactor solves (element potentials)** (`element-potential`, advanced): See how a Gibbs reactor solves with one potential per element.
+- **Quadratic programming with constraints (active set)** (`active-set-qp`, advanced): The working set of a constrained quadratic programme, and its multipliers.
+- **Optimisation of a flowsheet** (`optimizers`, advanced): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
+- **Interior-point method: barrier, filter and restoration** (`interior-point`, advanced): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
+- **Element potentials: how a Gibbs reactor solves** (`element-potential`, advanced): Newton on element potentials, with live engine logs.
 
 ## Guided sequences (one subject, several tools in order)
 

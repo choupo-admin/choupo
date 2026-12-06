@@ -194,6 +194,7 @@ p = 0 \ \text{ and all } \lambda_k \ge 0 \quad &\Rightarrow \quad \text{optimal}
 p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release the most negative}
 \end{aligned}`,
     where: [
+      { sym: "k", means: "the index of a constraint in the working set", unit: "-" },
       { sym: "\\lambda_k", means: "the multiplier of working-set inequality k, its price. Zero means tight at no cost; negative means obstructing" },
       { sym: "\\lambda_i", means: "the multiplier of working-set row i" },
       { sym: "a_i", means: "the coefficient row of working-set row i" },
