@@ -33,7 +33,7 @@ import { applyScalarOverride } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
-  ENGINE_CHECK, FLASH_CSV, FLASH_LEAD, FLASH_LIMITS, FLASH_STEPS, FLASH_WITNESS,
+  ENGINE_CHECK, FLASH_CSV, FLASH_LIMITS, FLASH_OPENING, FLASH_QUIZ, FLASH_STEPS, FLASH_WITNESS,
 } from "../src/ui/methods/FlashOperatingLineTool.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -160,55 +160,76 @@ describe("the lesson and its placement", () => {
       .toContain('tool === "flash-operating-line"');
   });
 
-  it("runs four steps, numbered without a gap", () => {
-    expect(FLASH_STEPS).toHaveLength(4);
-    expect(FLASH_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4]);
+  it("is a handbook chapter: six sections, numbered without a gap, no lead and no gate", () => {
+    expect(FLASH_STEPS).toHaveLength(6);
+    expect(FLASH_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(SRC).toContain('form: "handbook"');
+    expect(SRC).not.toMatch(/\blead:/);
+    expect(SRC).not.toContain("data-waits-for-prediction");
+    //  the diagram stands before the text of its own section
+    expect(SRC).toMatch(/pieces: \[bench\(diagramBench\), \{ kind: "step", n: 1 \}\]/);
   });
 
-  it("states the pivot and the slope where the student can see them", () => {
-    const s3 = FLASH_STEPS.find((s) => s.n === 3)!;
-    expect(s3.formula).toContain("(z,\\,z)");
-    expect(s3.formula).toContain("slope } -L/V");
-    expect(s3.note).toContain("vertical");
-    expect(s3.note).toContain("horizontal");
+  it("titles each section by its quantity or method", () => {
+    expect(FLASH_STEPS.map((s) => s.title)).toEqual([
+      "x-y diagram of a binary flash", "Flash balance and operating line", "Vapour fraction",
+      "K-values", "Rachford-Rice equation", "Bubble point and dew point",
+    ]);
   });
 
-  it("defines the vocabulary before it is used, for a reader who has seen none", () => {
-    //  The first chapter of the Distillation family: every term the later
-    //  chapters take for granted is introduced here, in order of first use.
+  it("states the pivot and the slope of the operating line", () => {
+    const s2 = FLASH_STEPS.find((s) => s.n === 2)!;
+    expect(s2.formula).toContain("(z,\\,z)");
+    expect(s2.formula).toContain("slope } -L/V");
+    expect(s2.body).toContain("vertical");
+    expect(s2.body).toContain("horizontal");
+  });
+
+  it("opens on the definition and the two relations, in a handbook's voice", () => {
+    for (const w of ["equilibrium flash", "y_i = K_i x_i", "-L/V", "(z, z)", "computed by the engine"])
+      expect(FLASH_OPENING).toContain(w);
+    const prose = [FLASH_OPENING, ...FLASH_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
+      ...FLASH_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...FLASH_QUIZ.flatMap((q) => [q.q, q.feedback])].join(" ");
+    expect(prose).not.toMatch(/\b(you|your|we|let us)\b/i);
+    expect(prose).not.toMatch(/\(step \d\)/);
+  });
+
+  it("states each relation as the engine evaluates it, with its file", () => {
     const text = (n: number): string => FLASH_STEPS.find((s) => s.n === n)!.body;
-    for (const w of ["mole fraction", "more volatile", "vapour fraction"])
-      expect(text(1)).toContain(w);
-    for (const w of ["x–y diagram", "equilibrium curve", "relative volatility",
-      "K-value", "bubble point", "dew point"])
-      expect(text(2)).toContain(w);
-    expect(text(3)).toContain("operating line");
-    //  and the lead carries the question, the idea and one worked number
-    expect(FLASH_LEAD.question).toContain("benzene");
-    expect(FLASH_LEAD.number).toContain("0.304");
-    expect(FLASH_LEAD.number).toContain("370.0 K");
+    expect(text(1)).toContain("propertyScan1D");
+    expect(text(1)).toContain("The pressure control re-runs the engine");
+    for (const w of ["ThermoPackage::K", "Raoult", "liquidReferenceFugacity"]) expect(text(4)).toContain(w);
+    for (const w of ["IsothermalFlash.cpp", "Newton", "bisection", "Wegstein", "subcooled liquid"])
+      expect(text(5)).toContain(w);
+    for (const w of ["BubblePoint::compute", "bisection fall-back"]) expect(text(6)).toContain(w);
+    //  the Rachford-Rice function exactly as IsothermalFlash.cpp's RR sums it
+    expect(FLASH_STEPS.find((s) => s.n === 5)!.formula)
+      .toContain(String.raw`\frac{z_i\,(K_i - 1)}{1 + \psi\,(K_i - 1)}`);
   });
 
-  it("names the binary limit rather than letting it be generalised", () => {
+  it("names the binary limit by its subject", () => {
     //  The construction is a LINE only for two components; with three there
-    //  is no x-y plane to draw it in and Rachford-Rice stops being a picture.
-    //  A page that stayed silent would invite exactly the wrong inference.
+    //  is no x-y plane to draw it in.
     const b = FLASH_LIMITS.find((l) => l.id === "binary")!;
-    expect(b.title).toContain("Binary only");
+    expect(b.title).toBe("Binary mixtures");
     expect(b.body).toContain("Rachford-Rice");
+    expect(FLASH_LIMITS.map((l) => l.id)).toEqual(["binary", "ideal", "interp", "isothermal"]);
   });
 
-  it("carries an independent check against the engine's own flash", () => {
+  it("carries an independent value from the engine's own flash", () => {
     //  The construction must be answerable to a solver that did not use it.
     expect(ENGINE_CHECK.VF).toBeCloseTo(0.30398357314, 10);
     expect(SRC).toContain("flash01_benzene_toluene");
     expect(SRC).toContain("property of the drawing");
   });
 
-  it("says which knobs re-run the engine and which are geometry", () => {
-    //  Two of the three are pure redraws because a binary flash at frozen P
-    //  has a frozen curve.  Saying so is the difference between a tool a
-    //  student trusts and one they cannot account for.
-    expect(SRC).toContain("only one that re-runs the engine");
+  it("stands five worked examples in the sections, numbered in order", () => {
+    const ns = [...SRC.matchAll(/<Example n=\{(\d)\}/g)].map((m) => Number(m[1]));
+    expect(ns).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("keeps the ids of the problems", () => {
+    expect(FLASH_QUIZ.map((q) => q.id)).toEqual(["one-stage", "two-curves", "alpha-one", "pivot", "crossing"]);
   });
 });
