@@ -684,6 +684,7 @@ export function DryerSelectionTool(): JSX.Element {
     blocks: chooseBlocks(),
     predictions: CHOOSE_PREDICTIONS.map((p) => ({
       id: p.id, q: p.q, options: p.options, why: p.why, observed: observedChoice(),
+      answeredBy: "The books' tree gives",
     })),
   };
   return <LessonDocument tool="dryer-selection" doc={doc} />;

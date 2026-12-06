@@ -102,11 +102,11 @@ export function DryChart({
         <text x={(X0 + X1) / 2} y={H - 8} textAnchor="middle" fontSize={12} fill={INK}>{xLabel}</text>
         <text x={14} y={(Y0 + Y1) / 2} textAnchor="middle" fontSize={12} fill={INK}
           transform={`rotate(-90 14 ${(Y0 + Y1) / 2})`}>{yLabel}</text>
-        {guides.map((g) => {
+        {guides.map((g, gi) => {
           if (g.dir === "h") {
             if (g.at < ylo || g.at > yhi) return null;
             return (
-              <g key={`g${g.label}`}>
+              <g key={`g${gi}-${g.label}`}>
                 <line x1={X0} x2={X1} y1={toY(g.at)} y2={toY(g.at)} stroke={g.color}
                   strokeWidth={1.2} strokeDasharray={g.dash ?? "5 4"} />
                 <text x={X1 - 4} y={toY(g.at) - 4} textAnchor="end" fontSize={10} fill={g.color}>{g.label}</text>
@@ -115,7 +115,7 @@ export function DryChart({
           }
           if (g.at < xlo || g.at > xhi) return null;
           return (
-            <g key={`g${g.label}`}>
+            <g key={`g${gi}-${g.label}`}>
               <line x1={toX(g.at)} x2={toX(g.at)} y1={Y0} y2={Y1} stroke={g.color}
                 strokeWidth={1.2} strokeDasharray={g.dash ?? "5 4"} />
               <text x={toX(g.at) + 4} y={Y0 + 11} fontSize={10} fill={g.color}>{g.label}</text>

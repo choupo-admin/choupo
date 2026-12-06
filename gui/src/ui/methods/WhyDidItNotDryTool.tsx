@@ -310,7 +310,7 @@ function CardCeilings({ runs, live, flow, onFlow, sweep }: {
           <KnobSlider knob={AIR_KNOB} value={flow} onChange={onFlow} showWhy />
         </Box>
         <Box style={{ flex: 1, minWidth: 260 }} data-live-air="">
-          <Text size="sm">
+          <Text size="sm" component="div">
             At {flow} kmol/h the sugar dryer gives X_final = <strong>{g4(liveF.Xfinal)}</strong>
             {liveF.Xeq !== null ? ` against X_eq = ${g4(liveF.Xeq)}` : ""}; exhaust a_w{" "}
             {g4(liveF.exhaustAw)}.{" "}

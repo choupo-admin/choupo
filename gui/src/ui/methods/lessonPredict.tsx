@@ -39,6 +39,10 @@ export interface Prediction {
   failed?: string | null;
   /** Drawn beside "You said / The engine shows". */
   why?: string;
+  /** Who answers when it is NOT the engine, e.g. "The books' tree gives" (C535: the origin of a
+   *  number is said in the student's words; a rule of the page is not the engine).  Omitted:
+   *  "The engine shows". */
+  answeredBy?: string;
 }
 
 const KEY = (id: string): string => `choupo.lessonPredict.${id}`;
@@ -100,7 +104,7 @@ export function LessonPredict({ prediction, children }: { prediction: Prediction
               onClick={() => { if (pick !== null) commitPrediction(prediction.id, Number(pick)); }}>
               Commit my prediction
             </Button>
-            <Text size="xs" c="dimmed" mt={4}>The engine's answer waits for your prediction.</Text>
+            <Text size="xs" c="dimmed" mt={4}>{prediction.answeredBy ? "The answer waits for your prediction." : "The engine's answer waits for your prediction."}</Text>
           </Box>
         )}
         {done && (
@@ -108,7 +112,7 @@ export function LessonPredict({ prediction, children }: { prediction: Prediction
             <Text size="sm">
               You said: <b>{prediction.options[committed!]}</b>
               {observed !== null
-                ? <> · The engine shows: <b>{prediction.options[observed]}</b></>
+                ? <> · {prediction.answeredBy ?? "The engine shows"}: <b>{prediction.options[observed]}</b></>
                 : prediction.failed
                   ? <> · <span data-lesson-predict-failed="">The engine's run did not finish: {prediction.failed}</span></>
                   : <> · The engine is running ...</>}
