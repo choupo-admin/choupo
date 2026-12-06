@@ -157,10 +157,6 @@ function Legend(): JSX.Element {
 
 const EMPTY: readonly never[] = [];
 
-/** The three witnesses a mark names, by case name. */
-export const ARRANGEMENT_CASE_NAMES = ARRANGEMENT_IDS
-  .map((id) => ARRANGEMENT_CASES[id].witness.split("/").pop()).join(", ");
-
 /** Runs the three witnesses and draws the figure and the outlet table from their output. */
 export function ArrangementRuns(): JSX.Element {
   const co = useMethodRun(ARRANGEMENT_CASES.cocurrent.witness, EMPTY, "", "choupoSolve");
@@ -189,7 +185,6 @@ export function ArrangementRuns(): JSX.Element {
       <Box px="sm" py={8} style={BOX} data-arrangement-figure="">
         <Title order={5}>Along the dryer, the three arrangements</Title>
         <OriginMark of={["engine"]}
-          run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES, busy }}
           note="the engine's profile of each unit, run in your browser on the three tutorial cases; hypothetical teaching values" />
         <Box mt={6}><Legend /></Box>
         {series.length === ARRANGEMENT_IDS.length ? (
@@ -211,8 +206,7 @@ export function ArrangementRuns(): JSX.Element {
 
       <Box px="sm" py={8} style={BOX} data-arrangement-outlets="">
         <Title order={5}>The outlets, side by side</Title>
-        <OriginMark of={["engine"]} run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES, busy }}
-          note="the outlet KPIs of the same three runs" />
+        <OriginMark of={["engine"]} note="the outlet KPIs of the same three runs" />
         <Table withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
             <Table.Tr>

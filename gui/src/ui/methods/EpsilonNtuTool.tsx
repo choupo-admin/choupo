@@ -73,7 +73,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Text,
@@ -82,6 +82,7 @@ import {
 
 import type { RunResult, UnitProfile } from "../../adapters/SolverAdapter.js";
 import { ENTU_LIMITS, ENTU_QUIZ, ENTU_STEPS } from "./epsilonNtuLesson.js";
+import { LessonQuiz } from "./lessonQuiz.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
 import type { ScalarOverride } from "../../case/methodRun.js";
 import { useMethodRun } from "../../case/methodRun.js";
@@ -377,104 +378,123 @@ export function EpsilonNtuTool(): JSX.Element {
     </>
   );
 
-  const lead = (
-    <>
-      The question: you know the two inlets and the hardware, so what do the outlets come to,
-      when the log-mean route needs the outlets before it will start? The one idea: the
-      effectiveness of an exchanger is a function of two numbers only, NTU = UA/C_min and the
-      capacity ratio C_r, so the outlets follow without iteration. The first number:{" "}
-      {kpis && match
-        ? <>the engine&apos;s solved exchanger has NTU = {kpis["NTU"]!.toFixed(3)} and
-          C_r = {kpis["C_r"]!.toFixed(3)}, and it reaches effectiveness
-          {" "}{kpis["effectiveness"]!.toFixed(3)} of the most it could possibly transfer.</>
-        : <>it is read from the engine&apos;s own run of the water-water exchanger, which appears
-          here when the run finishes.</>}
-    </>
-  );
+  /*  ONE renderer for the lesson, defined above the single page that holds
+   *  both the solved chart and the empty state: the explanation is the point
+   *  of the page and must not depend on the run having produced a point. */
+  const lessonStep = lessonStepper(ENTU_STEPS);
 
-  const watchCard = (
+  const lessonHead = (
     <Box>
-      <Title order={5}>Watch the exchanger the engine solved</Title>
-      <Text size="sm" mt={4}>
-        The curves below are the textbook closed forms — three flow
-        arrangements, each drawn for C_r = 0, 0.25, 0.5, 0.75 and 1.  The
-        dot is the engine&apos;s own (NTU, ε) for a solved unit, and the
-        chip beside it says which of the three forms reproduces it.  Turn
-        a knob: area and U move the point along the NTU axis, the two
-        flows move it between the C_r curves.
+      <Title order={3}>
+        Effectiveness-NTU, and the question LMTD cannot answer
+      </Title>
+      <Text size="sm" c="dimmed" mt={4}>
+        You know the two inlets and the hardware.  The outlets are what you
+        are trying to find — which is exactly what the log-mean route needs
+        before it will start.
       </Text>
     </Box>
   );
 
-  /* The engine's error, VERBATIM — never paraphrased. */
-  const alerts = source === "classroom" && err ? (
-    <Alert color="red" variant="light" py={6}
-      title="The engine refused this run">
-      <Text size="xs" style={{ whiteSpace: "pre-wrap",
-        fontFamily: "var(--mantine-font-family-monospace)" }}>
-        {err}
-      </Text>
-    </Alert>
-  ) : null;
-
-  const benchCard = (
-    <Box style={{ display: "grid", gap: 14,
-      gridTemplateColumns: rail }}>
-      <Stack gap={8}>{controls}</Stack>
-      <Box style={{ minWidth: 0 }}>
-        {(!unit || !kpis || !match) ? (
-          // ---- No servable point in the active source. -----------------
-          <Box style={{ display: "flex", alignItems: "center",
-            justifyContent: "center", padding: 24, minHeight: 200 }}>
-            {source === "run" ? (
-              <Text size="sm" c="dimmed" ta="center" maw={460}>
-                No exchanger point in this run.  The ε-NTU chart activates
-                when a solved unit&apos;s KPI row carries all of{" "}
-                <b>NTU</b>, <b>effectiveness</b> and <b>C_r</b> — run a
-                case with a heat-exchanger unit first.  The families alone
-                would be a textbook page, not your case.
-              </Text>
-            ) : busy ? (
-              <Group gap="xs" wrap="nowrap">
-                <Loader size="sm" />
-                <Text size="sm" c="dimmed">
-                  Solving the classroom exchanger in your browser…
-                </Text>
-              </Group>
-            ) : (
-              <Text size="sm" c="dimmed" ta="center" maw={460}>
-                {err
-                  ? "The classroom run did not produce an exchanger point — the engine's message above says why."
-                  : "Waiting for the classroom run…"}
-              </Text>
-            )}
-          </Box>
-        ) : (
-          <SolvedView units={units} unit={unit} onPick={setPicked}
-            kpis={kpis} match={match} profile={profile}
-            busy={source === "classroom" && busy} />
-        )}
+  const lessonLimits = (
+    <Box>
+      <Title order={5}>What this does not model</Title>
+      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
+        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+        {ENTU_LIMITS.map((l) => (
+          <Text key={l.id} size="xs" c="dimmed">
+            <b>{l.title}</b> {l.body}
+          </Text>
+        ))}
       </Box>
     </Box>
   );
 
-  const doc: LessonDoc = {
-    title: "Effectiveness-NTU, and the question LMTD cannot answer",
-    lead,
-    question: "You know the two inlets and the hardware.  The outlets are what you "
-      + "are trying to find — which is exactly what the log-mean route needs "
-      + "before it will start.",
-    steps: ENTU_STEPS, quiz: ENTU_QUIZ, limits: ENTU_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: watchCard }, { kind: "bench", node: benchCard }],
-      // The figure comes second (DEV.md 4c C277): steps 2-4 explain what
-      // the student has just watched.
-      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }],
-      why: [{ kind: "step", n: 5 }],
-    },
-  };
-  return <LessonDocument tool="entu" doc={doc} alerts={alerts} />;
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+
+        {lessonHead}
+        {lessonStep(1)}
+
+        <Box>
+          <Title order={5}>Watch the exchanger the engine solved</Title>
+          <Text size="sm" mt={4}>
+            The curves below are the textbook closed forms — three flow
+            arrangements, each drawn for C_r = 0, 0.25, 0.5, 0.75 and 1.  The
+            dot is the engine&apos;s own (NTU, ε) for a solved unit, and the
+            chip beside it says which of the three forms reproduces it.  Turn
+            a knob: area and U move the point along the NTU axis, the two
+            flows move it between the C_r curves.
+          </Text>
+        </Box>
+
+        {/* The engine's error, VERBATIM — never paraphrased. */}
+        {source === "classroom" && err && (
+          <Alert color="red" variant="light" py={6}
+            title="The engine refused this run">
+            <Text size="xs" style={{ whiteSpace: "pre-wrap",
+              fontFamily: "var(--mantine-font-family-monospace)" }}>
+              {err}
+            </Text>
+          </Alert>
+        )}
+
+        <Box style={{ display: "grid", gap: 14,
+          gridTemplateColumns: rail }}>
+          <Stack gap={8}>{controls}</Stack>
+          <Box style={{ minWidth: 0 }}>
+            {(!unit || !kpis || !match) ? (
+              // ---- No servable point in the active source. -----------------
+              <Box style={{ display: "flex", alignItems: "center",
+                justifyContent: "center", padding: 24, minHeight: 200 }}>
+                {source === "run" ? (
+                  <Text size="sm" c="dimmed" ta="center" maw={460}>
+                    No exchanger point in this run.  The ε-NTU chart activates
+                    when a solved unit&apos;s KPI row carries all of{" "}
+                    <b>NTU</b>, <b>effectiveness</b> and <b>C_r</b> — run a
+                    case with a heat-exchanger unit first.  The families alone
+                    would be a textbook page, not your case.
+                  </Text>
+                ) : busy ? (
+                  <Group gap="xs" wrap="nowrap">
+                    <Loader size="sm" />
+                    <Text size="sm" c="dimmed">
+                      Solving the classroom exchanger in your browser…
+                    </Text>
+                  </Group>
+                ) : (
+                  <Text size="sm" c="dimmed" ta="center" maw={460}>
+                    {err
+                      ? "The classroom run did not produce an exchanger point — the engine's message above says why."
+                      : "Waiting for the classroom run…"}
+                  </Text>
+                )}
+              </Box>
+            ) : (
+              <SolvedView units={units} unit={unit} onPick={setPicked}
+                kpis={kpis} match={match} profile={profile}
+                busy={source === "classroom" && busy} />
+            )}
+          </Box>
+        </Box>
+
+        {/* The figure comes second (DEV.md 4c C277): steps 2-4 now explain what
+            the student has just watched. */}
+        {lessonStep(2)}
+        {lessonStep(3)}
+        {lessonStep(4)}
+
+        {lessonStep(5)}
+        {lessonLimits}
+
+        <LessonQuiz title="Check your understanding" questions={ENTU_QUIZ}
+          lesson={ENTU_STEPS} />
+
+        <LessonReferences tool="entu" />
+      </Stack>
+    </Box>
+  );
 }
 
 // ---- The solved-exchanger rendering (either source) -------------------------

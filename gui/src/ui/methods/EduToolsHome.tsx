@@ -37,8 +37,7 @@ License
   section (METHOD_DISCIPLINES order).  Typing filters the page live with the
   SAME index and matcher as the Find dialog (eduToolsIndex.ts); a tool matched
   only inside a lesson shows that chapter as its reason.  No sequence is
-  offered here (the registry keeps its path data for `&path=` links), except ONE door,
-  HOME_START (C535 S5): a single chapter, "Start from the beginning", null for none.  It reads the
+  offered here (the registry keeps its path data for `&path=` links).  It reads the
   registry only and is not a panel or a menu.
 \*---------------------------------------------------------------------------*/
 
@@ -50,7 +49,7 @@ import { accentCss } from "./sectionAccents.js";
 import { groupHits, type HomeMatch } from "./homeFilter.js";
 import {
   METHOD_DISCIPLINES, METHOD_LEVEL_LABEL, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
-  HOME_START, familyOf, openMethodToolAt, openToolFromHome,
+  familyOf, openMethodToolAt, openToolFromHome,
 } from "./registry.js";
 
 /** A family's members appear ONCE in every list a student browses (C535 S6):
@@ -129,12 +128,6 @@ export function EduToolsHome(): JSX.Element {
             An EduTool is a method built in front of the student, step by
             step, and run on the same engine as the cases.
           </Text>
-          {HOME_START !== null && (
-            <UnstyledButton data-method-home-start={HOME_START} mt={6}
-              onClick={() => { if (HOME_START !== null) openToolFromHome(HOME_START); }}>
-              <Text size="sm" td="underline" fw={600}>Start from the beginning</Text>
-            </UnstyledButton>
-          )}
         </Box>
 
         <TextInput ref={field} data-method-home-search="" size={coarse ? "lg" : "xl"}

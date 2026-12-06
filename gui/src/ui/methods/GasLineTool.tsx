@@ -29,7 +29,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Box, Group, Table, Text, Title } from "@mantine/core";
+import { Box, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import { DryChart, type ChartGuide, type ChartSeries } from "./DryChart.js";
 import {
@@ -38,7 +38,8 @@ import {
 } from "./gasLine.js";
 import { GAS_LIMITS, GAS_QUIZ, GAS_STEPS } from "./gasLineLesson.js";
 import { KnobSlider } from "./knobPanel.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 
 const g4 = (v: number | null | undefined): string =>
@@ -89,6 +90,7 @@ function Readout({ label, value, unit, dataKey }: {
 }
 
 export function GasLineTool(): JSX.Element {
+  const step = lessonStepper(GAS_STEPS);
   const [flow, setFlow] = useState<number>(FLOW_KNOB.def);
   const [len, setLen] = useState<number>(LENGTH_KNOB.def);
 
@@ -147,7 +149,19 @@ export function GasLineTool(): JSX.Element {
       ? `The line is choked.  f L/D = ${g4(line.K)} exceeds the ${g4(st.Kmax)} that brings the outlet to the sonic limit, so L = ${g4(len)} m is longer than L_max = ${g4(st.Lmax)} m at this flow.  The engine stops here (Pipe.cpp:915-919: "shorten the line, enlarge D or lower the flow"); the chart ends at L_max.`
       : null;
 
-  const controlsCard = (
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+        <Box>
+          <Title order={3}>How far can a gas line go?</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            A liquid in a pipe loses pressure in a straight line.  A gas expands as it loses
+            pressure, speeds up, and loses it faster and faster, until the steady equation cannot be
+            solved at all.  The page is the engine&apos;s own gas line (nitrogen, 8 bar, 300 K,
+            50 mm steel pipe): move the flow and the length.
+          </Text>
+        </Box>
+
         <Box px="sm" py={8} style={BOX} data-card="controls">
           <Title order={5}>Move the flow and the length</Title>
           <OriginMark of={["engine", "page", "assumption"]}
@@ -184,9 +198,8 @@ export function GasLineTool(): JSX.Element {
             <Text size="sm" c="red" mt={8} data-verdict={line.verdict}>{verdictText}</Text>
           )}
         </Box>
-  );
 
-  const profileCard = (
+        {step(1)}
         <Box px="sm" py={8} style={BOX} data-card="profile">
           <Title order={5}>The pressure along the line</Title>
           <Box mt={4} data-chart="profile">
@@ -203,9 +216,8 @@ export function GasLineTool(): JSX.Element {
             accelerates.  The red lines are the choking pressure and the longest line the flow can use.
           </Text>
         </Box>
-  );
 
-  const shortcutCard = (
+        {step(2)}
         <Box px="sm" py={8} style={BOX} data-card="shortcut">
           <Title order={5}>How wrong the shortcut is, against the length</Title>
           <Box mt={4} data-chart="error">
@@ -253,9 +265,8 @@ export function GasLineTool(): JSX.Element {
             measured against the exact solution.
           </Text>
         </Box>
-  );
 
-  const chokingCard = (
+        {step(3)}
         <Box px="sm" py={8} style={BOX} data-card="choking">
           <Title order={5}>The isothermal Mach number, and what choking means</Title>
           <Box mt={4} data-chart="mach">
@@ -302,35 +313,11 @@ export function GasLineTool(): JSX.Element {
             </Table>
           </Box>
         </Box>
-  );
 
-  const lead = (
-    <>
-      The question: how far can a gas line go before it chokes, and when is the textbook
-      mean-density shortcut wrong? The one idea: a gas speeds up as it loses pressure, so the
-      pressure falls faster and faster until the isothermal Mach number reaches 1 and the steady
-      equation can no longer be solved. The first number: for nitrogen at {g4(PIPE09.P1 * BAR)} bar in a
-      {" "}{g4(PIPE09.D * 1000)} mm pipe at {flow} kmol/h, the longest line the flow can use is
-      L_max = {g4(st.Lmax)} m, and a {len} m
-      line leaves {line.verdict === "ok" ? `${g4(line.P2 * BAR)} bar` : "nothing (it is choked)"} at the outlet
-      against {line.verdict === "ok" ? `${g4(line.P2mean * BAR)} bar` : "a meaningless value"} from the shortcut.
-    </>
+        <LessonQuiz title="Check your understanding" questions={GAS_QUIZ} lesson={GAS_STEPS} />
+        <LessonLimits limits={GAS_LIMITS} title="What this does not show" />
+        <LessonReferences tool="gas-line" />
+      </Stack>
+    </Box>
   );
-
-  const doc: LessonDoc = {
-    title: "How far can a gas line go?",
-    lead,
-    question: "A liquid in a pipe loses pressure in a straight line.  A gas expands as it loses "
-      + "pressure, speeds up, and loses it faster and faster, until the steady equation cannot be "
-      + "solved at all.  The page is the engine's own gas line (nitrogen, 8 bar, 300 K, "
-      + "50 mm steel pipe): move the flow and the length.",
-    steps: GAS_STEPS, quiz: GAS_QUIZ, limits: GAS_LIMITS,
-    sections: {
-      question: [],
-      try: [{ kind: "bench", node: controlsCard }, { kind: "step", n: 1 }, { kind: "bench", node: profileCard }],
-      see: [{ kind: "step", n: 2 }, { kind: "bench", node: shortcutCard }],
-      why: [{ kind: "step", n: 3 }, { kind: "bench", node: chokingCard }],
-    },
-  };
-  return <LessonDocument tool="gas-line" doc={doc} />;
 }

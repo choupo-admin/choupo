@@ -390,7 +390,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
               {parsed && parsed.errors.length > 0 && (
                 <Alert color="red" variant="light" title="Refused: these points cannot be fitted as written">
                   <Stack gap={4}>
-                    {parsed.errors.map((e, i) => <Text key={`${i}:${e}`} size="sm">{e}</Text>)}
+                    {parsed.errors.map((e) => <Text key={e} size="sm">{e}</Text>)}
                   </Stack>
                 </Alert>
               )}

@@ -125,8 +125,8 @@ describe("the honest half", () => {
 });
 
 describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls (through the family skeleton) and is no longer a panel", () => {
-    expect(SRC).toContain('<LessonDocument tool="kremser"');
+  it("scrolls and is no longer a panel", () => {
+    expect(SRC).toContain('overflowY: "auto"');
     expect(SRC).not.toContain("MethodSetupRail");
   });
 
@@ -134,22 +134,17 @@ describe("the tool renders it as a scrolling lesson", () => {
     //  The RENDER site, not the lazy import at the top of the file -- which
     //  is what the first version matched, so it compared the steps against a
     //  line 15 000 characters above where the plot actually appears.
-    //  The doc's `sections` place the pieces: step 1 in "question", the
-    //  engine run and its plot in "try", steps 2-4 in "see" (the renderer
-    //  draws the sections in that fixed order).
-    const doc = SRC.indexOf("const doc: LessonDoc = ");
-    expect(doc).toBeGreaterThan(0);
-    const sec = SRC.slice(doc);
-    const at = (needle: string): number => sec.indexOf(needle);
     const plot = SRC.indexOf("<KremserFanPlot");
-    expect(plot, "the plot is built before the doc").toBeGreaterThan(0);
-    expect(plot).toBeLessThan(doc);
+    expect(plot).toBeGreaterThan(0);
     //  DEV.md 4c C277: the figure comes second -- step 1 opens the page and
     //  steps 2-3 explain what the student has just watched.
-    expect(at('{ kind: "step", n: 1 }')).toBeLessThan(at("node: runBench"));
-    for (const n of [2, 3, 4])
-      expect(at(`{ kind: "step", n: ${n} }`), `step ${n} is before the plot`)
-        .toBeGreaterThan(at("node: runBench"));
+    expect(SRC.indexOf("{step(1)}"), "step 1 is after the plot")
+      .toBeLessThan(plot);
+    for (const n of [2, 3])
+      expect(SRC.indexOf(`{step(${n})}`), `step ${n} is before the plot`)
+        .toBeGreaterThan(plot);
+    expect(SRC.indexOf("{step(4)}"), "the caveat step is before the plot")
+      .toBeGreaterThan(plot);
   });
 
   it("still prints the engine's refusal verbatim", () => {

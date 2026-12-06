@@ -408,16 +408,16 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "carrier-is-not-air",
-    title: "Air is the default carrier; nitrogen reads 3.4 % high as a stand-in.",
+    title: "The default carrier is nitrogen, not air.",
     body: "Y is proportional to M_v/M_c, so the carrier's molar mass scales "
       + "the whole chart: nitrogen at 28.013 against air at 28.96 puts every "
-      + "humidity ratio about 3.4 % above a printed air chart.  The page "
-      + "opens on air, the lumped pseudo-component the catalogue's air "
-      + "record declares (together with the ideal-gas Cp the adiabatic and "
-      + "wet-bulb families need).  The carrier list offers every component "
-      + "whose record declares “noncondensable true;”, so nitrogen "
-      + "stays one pick away, and a chart drawn for it moves up by that "
-      + "factor against the printed one.",
+      + "humidity ratio about 3.4 % above a printed air chart.  Nitrogen is "
+      + "only the default: the carrier list offers every component whose "
+      + "record declares “noncondensable true;”, and the catalogue's air "
+      + "record declares it (together with the ideal-gas Cp the "
+      + "adiabatic and wet-bulb families need).  Pick "
+      + "air and the chart moves onto the printed one — Y_sat at 60 °C goes "
+      + "from 0.1576 to 0.1525, against the ~0.152 a handbook reads.",
   },
 ];
 
@@ -438,8 +438,6 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
     feedback: "Fixing the dry-bulb temperature and the humidity ratio fixes "
       + "the state; relative humidity, dew point, wet bulb and enthalpy "
       + "are properties read off the point, not coordinates (step 1).",
-    hint: "Read Y on the axis, not the relative-humidity curve, and ask how many numbers the two axes already fix (step 1).",
-    hintStep: 1,
   },
   {
     id: "heating-phi", steps: [2, 4],
@@ -457,8 +455,6 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
       + "(step 4).  Relative humidity is a ratio to the saturation pressure "
       + "at the same temperature, which climbs steeply, so it falls "
       + "without anything leaving the gas (step 2).",
-    hint: "Read Y on the axis before and after the move (step 4), and the denominator of the relative-humidity formula (step 2).",
-    hintStep: 2,
   },
   {
     id: "wet-bulb", steps: [3],
@@ -475,8 +471,6 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
       + "heat arriving (step 3).  It is not the gas temperature, and it "
       + "equals the adiabatic-saturation temperature only when the Lewis "
       + "number is close to one, as it is for air and water.",
-    hint: "Ask what balances at the wick: what leaves it, and what arrives (step 3).",
-    hintStep: 3,
   },
   {
     id: "pressure-trap", steps: [5],
@@ -494,24 +488,5 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
       + "pressure is unchanged while the dry gas is thinner, so Y is "
       + "higher at the lower pressure and the sea-level chart understates "
       + "it (step 5).",
-    hint: "Find where the total pressure P sits in the formula for Y (step 5, and the formula of step 1).",
-    hintStep: 5,
   },
 ];
-
-/** The prediction of the chapter, answered by two states the engine reads. */
-export const PSYCHRO_PREDICTIONS = [
-  {
-    id: "chart-more-water",
-    q: "Which air carries more water in each kilogram of dry air: air at 30 °C and 50 % relative humidity, or misty air at 10 °C and 95 %?",
-    options: ["The warm air (30 °C, 50 %)", "The misty air (10 °C, 95 %)", "The same"],
-    why: "Ordered from the engine's humidity ratio Y at each of the two states: "
-      + "the kilograms of water per kilogram of dry air, which the percentage does not say.",
-  },
-] as const;
-
-/** The two states the prediction compares (their numbers are the question's own). */
-export const PREDICTION_STATES = [
-  { TC: 30, RHpct: 50 },
-  { TC: 10, RHpct: 95 },
-] as const;

@@ -57,11 +57,10 @@ import {
 } from "@mantine/core";
 
 import { caseTabSearch, openAppTab } from "../openInTab.js";
-import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { CHOOSE_PREDICTIONS, observedChoice } from "./dryerSelectionPredict.js";
+import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { DryerTestsCard } from "./DryerTestsCard.js";
 import { DrawingLegend, DryerDrawing } from "./dryerDrawings.js";
-import { ARRANGEMENT_CASE_NAMES, ArrangementCards, ArrangementRuns, ArrangementUses } from "./DryerArrangements.js";
+import { ArrangementCards, ArrangementRuns, ArrangementUses } from "./DryerArrangements.js";
 import {
   AROUND_THE_DRYER, DEFAULT_INPUTS, DRYER_IDS, DRYERS, FEED_LABEL, FIRST_SCREEN, HEAT_LABEL,
   LATENT_HEAT_KJ_PER_KG, MODE_LABEL,
@@ -615,65 +614,27 @@ function EnergyBench(): JSX.Element {
   );
 }
 
-/** The blocks of the chapter, as data.  The prediction gates the tree only (the
- *  answer is a book's rule, not an engine run); the engine runs of the
- *  arrangements come later, in the explanation. */
-export function chooseBlocks(): LessonBlock[] {
+export function DryerSelectionTool(): JSX.Element {
   const b = (node: JSX.Element): Piece => ({ kind: "bench", node });
   const st = (n: number): Piece => ({ kind: "step", n });
-  return [
-    { id: "feed", anchor: "question", title: "What the feed allows", pieces: [
-      b(<Box>
-        <Text size="sm" fw={600} data-dryer-first-screen-top="">{FIRST_SCREEN.text}</Text>
-        <Text size="xs" c="dimmed">{citeOf(FIRST_SCREEN.src)}</Text>
-      </Box>),
-      st(1), b(<FeedFitTable />), st(2), st(3),
-    ] },
-    { id: "tree", anchor: "act", title: "Predict, then ask the tree", pieces: [
-      { kind: "predict", id: CHOOSE_PREDICTIONS[0].id, children: <Tree /> },
-    ] },
-    { id: "tree-check", anchor: "check", title: "Check the first screen", pieces: [
-      { kind: "check", ids: ["feed-form", "scale-mode", "very-sensitive", "sublimation"] }] },
-    { id: "nine", anchor: "explain", title: "Nine types, side by side", pieces: [
-      st(4), b(<TypeCards />),
-      { kind: "heading", title: "The nine side by side" }, b(<ComparisonTable />),
-    ] },
-    { id: "gas", anchor: "explain", title: "Gas against solid: three arrangements", pieces: [
-      { kind: "heading", title: "Which way the gas meets the solid" },
-      st(5), b(<ArrangementCards />), b(<Box><DrawingLegend /></Box>), st(6),
-    ] },
-    { id: "gas-check", anchor: "check", title: "Check the arrangements", pieces: [
-      { kind: "check", ids: ["which-end"] }] },
-    { id: "runs", anchor: "explain", title: "The same dryer, run three ways", pieces: [
-      b(<OriginMark of={["engine"]} run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES }}
-        note="the profiles and outlets below are the engine's own, run in your browser on three tutorial cases" />),
-      st(7), b(<ArrangementRuns />), st(8), b(<ArrangementUses />), st(9),
-    ] },
-    { id: "runs-check", anchor: "check", title: "Check the runs", pieces: [
-      { kind: "check", ids: ["pick-arrangement"] }] },
-    { id: "sale", anchor: "explain", title: "Before you buy: what the sale leaves out", pieces: [
-      { kind: "heading", title: "What the sale does not show" },
-      st(10), b(<EnergyBench />), st(11), b(<HabitualTables />), st(12),
-      b(<Checklist />), b(<DryerTestsCard />), b(<AroundCard />),
-    ] },
-    { id: "sale-check", anchor: "check", title: "Check the energy", pieces: [
-      { kind: "check", ids: ["energy"] }] },
-  ];
-}
-
-export function DryerSelectionTool(): JSX.Element {
   const doc: LessonDoc = {
     title: "Which dryer for which product",
-    lead: {
-      orient: "The form of the feed rules out most dryers before cost is discussed.  You predict "
-        + "a type, then walk the books' tree of feed form, heat limit, scale and mode, and read "
-        + "how the gas meets the solid in the types the engine runs.",
-      conclusionAt: "tree",
-    },
+    lead: "The question: which dryers can take this feed, at this "
+      + "temperature limit, scale and mode, so that you know what to put in a drying test.  "
+      + "The one idea: the form of the feed rules out most types at once (Table 1.1 of "
+      + "Mujumdar's Handbook of Industrial Drying ticks the spray dryer for liquids, solution, "
+      + "slurry and paste, and never for a cake; a rotary, fluidised-bed or tray dryer takes the "
+      + "cake), and the product's temperature limit and the scale cut what is left.  One number: "
+      + "the Handbook's Table 1.4 gives a spray dryer 4,500 to 11,500 kJ per kg of water "
+      + "evaporated, so 1000 kg/h of dry solid dried from 1.5 to 0.05 kg of water per kg of dry "
+      + "solid (the dry basis) must evaporate 1450 kg/h of water, which takes about 1,800 to "
+      + "4,600 kW.",
     question: "A plant has a wet product to dry: a solution from a reactor, a damp cake off a "
       + "filter, a paste.  A dryer that cannot take the feed as it arrives blocks; one that is "
       + "too hot spoils the product; a large continuous dryer bought for a few kilograms an hour "
-      + "costs more to run than the product is worth.  So which dryers can take this feed, at "
+      + "costs more to run than the product is worth.  You might expect any dryer to do if it is "
+      + "big and hot enough, but the form of the feed and the temperature the product can stand "
+      + "rule most types out before cost is discussed.  So which dryers can take this feed, at "
       + "this temperature limit, scale and mode?  The answer is a shortlist to take to a test, "
       + "not a design; the pages of the books are in Limits and sources, and the wet-bulb "
       + "temperature and the falling-rate period are defined in one line where this page first "
@@ -681,10 +642,30 @@ export function DryerSelectionTool(): JSX.Element {
     steps: DRYER_SELECTION_STEPS,
     quiz: DRYER_SELECTION_QUIZ,
     limits: DRYER_SELECTION_LIMITS,
-    blocks: chooseBlocks(),
-    predictions: CHOOSE_PREDICTIONS.map((p) => ({
-      id: p.id, q: p.q, options: p.options, why: p.why, observed: observedChoice(),
-    })),
+    sections: {
+      question: [
+        b(<Box>
+          <Text size="sm" fw={600} data-dryer-first-screen-top="">{FIRST_SCREEN.text}</Text>
+          <Text size="xs" c="dimmed">{citeOf(FIRST_SCREEN.src)}</Text>
+        </Box>),
+        st(1), b(<FeedFitTable />), st(2), st(3),
+      ],
+      try: [b(<Tree />)],
+      see: [
+        st(4), b(<TypeCards />),
+        { kind: "heading", title: "The nine side by side" }, b(<ComparisonTable />),
+        { kind: "heading", title: "Which way the gas meets the solid" },
+        b(<OriginMark of={["engine"]}
+          note="the profiles and outlets below are the engine's own, run in your browser on three tutorial cases" />),
+        st(5), b(<ArrangementCards />), b(<Box><DrawingLegend /></Box>),
+        st(6), st(7), b(<ArrangementRuns />), st(8), b(<ArrangementUses />), st(9),
+      ],
+      why: [
+        { kind: "heading", title: "What the sale does not show" },
+        st(10), b(<EnergyBench />), st(11), b(<HabitualTables />), st(12),
+        b(<Checklist />), b(<DryerTestsCard />), b(<AroundCard />),
+      ],
+    },
   };
   return <LessonDocument tool="dryer-selection" doc={doc} />;
 }

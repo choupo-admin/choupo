@@ -93,7 +93,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonQuiz } from "./lessonQuiz.js";
+import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text,
   Title, Tooltip,
@@ -616,6 +617,32 @@ export function PumpSystemTool(): JSX.Element {
    *  solve is still running, or the chosen source carries none at all.  An
    *  explanation that disappears exactly when there is nothing to explain is
    *  the defect this shape avoids (the Rayleigh precedent). */
+  const lessonStep = lessonStepper(PUMP_STEPS);
+
+  const lessonHead = (
+    <Box>
+      <Title order={3}>The pump does not set the flow — two curves do</Title>
+      <Text size="sm" c="dimmed" mt={4}>
+        A pump curve, a system curve, and the flow where they agree.  The
+        pump curve here is a model — a constant shaft power spread over the
+        flow — not a centrifugal pump's measured characteristic.
+      </Text>
+    </Box>
+  );
+
+  const lessonLimits = (
+    <Box>
+      <Title order={5}>What this does not model</Title>
+      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
+        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+        {PUMP_LIMITS.map((l) => (
+          <Text key={l.id} size="xs" c="dimmed">
+            <b>{l.title}</b> {l.body}
+          </Text>
+        ))}
+      </Box>
+    </Box>
+  );
 
   // ---- What the engine delivered, drawn ------------------------------------
   const flat = character === "flat-by-spec";
@@ -708,8 +735,13 @@ export function PumpSystemTool(): JSX.Element {
     </Box>
   );
 
-  const curvesBlock = (
-    <Stack gap="md">
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+
+        {lessonHead}
+        {lessonStep(1)}
+
         {/* The two curves come second (DEV.md 4c C277): the question, the
             engine's sweep under the student's hand, then steps 2-3 naming
             what each curve is made of. */}
@@ -780,35 +812,16 @@ export function PumpSystemTool(): JSX.Element {
             </Box>
           </Box>
         )}
-    </Stack>
-  );
 
-  const lead = (
-    <>
-      The question: what flow does a pump really deliver in a given pipe? The one idea: the
-      pump does not set the flow, the pump curve and the system curve do, and the flow is where
-      they agree. The first number:{" "}
-      {op
-        ? <>in the engine&apos;s own sweep the two curves cross at F* = {fmt(op.F * KMOLPS_TO_KMOLPH)} kmol/h
-          and a pressure rise of {fmt(op.dP * PA_TO_BAR)} bar.</>
-        : <>it is read from the engine&apos;s own sweep of the pump and the pipe, which appears
-          here when the run finishes.</>}
-    </>
-  );
+        {lessonStep(2)}
+        {lessonStep(3)}
+        {lessonStep(4)}
+        {lessonStep(5)}
+        <LessonQuiz title="Check your understanding" questions={PUMP_QUIZ} lesson={PUMP_STEPS} />
+        {lessonLimits}
 
-  const doc: LessonDoc = {
-    title: "The pump does not set the flow \u2014 two curves do",
-    lead,
-    question: "A pump curve, a system curve, and the flow where they agree.  The "
-      + "pump curve here is a model \u2014 a constant shaft power spread over the "
-      + "flow \u2014 not a centrifugal pump's measured characteristic.",
-    steps: PUMP_STEPS, quiz: PUMP_QUIZ, limits: PUMP_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: curvesBlock }],
-      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }],
-      why: [{ kind: "step", n: 4 }, { kind: "step", n: 5 }],
-    },
-  };
-  return <LessonDocument tool="pump-system" doc={doc} />;
+        <LessonReferences tool="pump-system" />
+      </Stack>
+    </Box>
+  );
 }

@@ -94,9 +94,7 @@ License
 
 import { useCallback, useMemo, useState } from "react";
 import { TexText } from "./lessonStep.js";
-import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { usePredictionCommit } from "./lessonPredict.js";
-import { buildCurveDecision, loadCurveDecision, observedPace, type CurveDecisionRecord } from "./curveDecision.js";
+import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text, Title,
   Tooltip,
@@ -108,14 +106,13 @@ import { useStore } from "../../state/store.js";
 import {
   KnobField, KnobSlider, PanelNote,
 } from "./knobPanel.js";
-import { DRYING_LIMITS, DRYING_PREDICTIONS, DRYING_QUIZ, DRYING_STEPS } from "./dryingLesson.js";
+import { DRYING_LIMITS, DRYING_QUIZ, DRYING_STEPS } from "./dryingLesson.js";
 // The padded display domain is a pure view helper with ONE home already (the
 // Levenspiel-imports-Rayleigh precedent for sharing a helper between two
 // method tools) -- re-declaring it here would be a second copy of the same
 // arithmetic.
 import { axisDomain, type Domain } from "./VanHeerdenTool.js";
 import { OriginMark } from "./origin.js";
-import type { EngineRun } from "./originKinds.js";
 import {
   HotProductCard, LastPercentCard, LoadingCollapseCard, SprayChamberCard, TrayDayCard,
 } from "./DryingCards.js";
@@ -510,7 +507,7 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
     def: 0.010, min: 0.001, max: 0.02, step: 0.001, unit: "",
     why: "the air's humidity ratio: it is both ends of the drying problem -- "
       + String.raw`the mass-transfer driving force \(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\) `
-      + "and, through the air's water activity (its relative humidity as a fraction: the floor of the Start chapter), the GAB equilibrium moisture "
+      + "and, through the air's water activity, the GAB equilibrium moisture "
       + String.raw`\(X_\mathrm{eq}\) the tail aims at` },
   { id: "area", label: String.raw`tray loading \(L = m_s/A\)`, file: FLOWSHEET,
     key: "area",
@@ -916,9 +913,7 @@ function RversusXSvg({ X, R, segments, k, busyOverlay }: RxInput): JSX.Element {
 
 // ---- The tool ---------------------------------------------------------------
 
-export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord | null } = {}): JSX.Element {
-  const committed = usePredictionCommit(DRYING_PREDICTIONS[0].id);
-  const ready = committed !== null;
+export function DryingCurveTool(): JSX.Element {
   const appResult = useStore((s) => s.runResult);
 
   // Source: the self-fed classroom witness (DEFAULT) vs the app's current run.
@@ -939,7 +934,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const [pane, setPane] = useState<"Xt" | "RX">("Xt");
 
   const { result: classroom, err, busy } = useMethodRun(
-    src === "classroom" && ready ? DRYING_WITNESS : null,
+    src === "classroom" ? DRYING_WITNESS : null,
     overrides, knobsKey, "choupoBatch");
 
   const result = src === "current" ? appResult : classroom;
@@ -974,7 +969,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   // ---- The controls: source, view, knobs, provenance -----------------------
   const controls = (
     <>
-      <OriginMark of="assumption" set={["the tray and air values below"]} note="the tray and air values you set" />
+      <OriginMark of="assumption" note="the tray and air values you set" />
       {hasAppTrajectory && (
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
@@ -1022,11 +1017,6 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   ) : null;
 
   const k = view === null ? null : view.k;
-  const engineRun: EngineRun = {
-    mode: "live", case: src === "classroom" ? DRYING_WITNESS : "the run open in the workbench",
-    busy: src === "classroom" && busy, responds: ["the tray and air knobs on this page"],
-    runKey: knobsKey,
-  };
 
   /* Chips: each states WHAT it claims and on whose number. */
   const chips = k === null || view === null ? null : (
@@ -1034,7 +1024,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       <Tooltip withArrow multiline w={430}
         label={"The engine's KPI `T_wb`: the wet-bulb temperature of the "
           + "declared air, found by bisecting the adiabatic-saturation "
-          + "equation at Lewis = 1 (the ratio the Chart chapter defines, step 3).  While X > X_c the model holds the "
+          + "equation at Lewis = 1.  While X > X_c the model holds the "
           + "surface there — which is why the flux is flat.  The solid's "
           + "own temperature is a named gap: this model does not "
           + "integrate it."}>
@@ -1071,7 +1061,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
       <Tooltip withArrow multiline w={450}
         label={"The engine's KPI `X_equilibrium` — and this one IS a "
           + "result: the GAB isotherm of the solid evaluated at the "
-          + "declared air's own water activity, the floor of the Start chapter (its step 3).  The engine says so in the "
+          + "declared air's own water activity.  The engine says so in the "
           + "log ('NOT a declared number').  It is where the falling-rate "
           + "law sends the flux to zero, so the tail aims at it and never "
           + "crosses it."}>
@@ -1165,8 +1155,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
     </Stack>
   ) : (
     <Stack gap="md">
-      <OriginMark of={["engine", "assumption"]} run={engineRun} set={["the tray and air knobs"]}
-        note="curves and KPIs: the tray integrated in this browser (choupoBatch); X_c is a declared input, said on its chip" />
+      <OriginMark of={["engine", "assumption"]} note="curves and KPIs: the tray integrated in this browser (choupoBatch); X_c is a declared input, said on its chip" />
       {chips}
 
       <Box style={{ display: "grid", gap: 14,
@@ -1225,99 +1214,59 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
     </Stack>
   );
 
-  // ---- the chapter, as blocks -----------------------------------------------
   const bench = (node: JSX.Element): Piece => ({ kind: "bench", node });
-  const waits: Piece[] = [bench(
-    <Text size="sm" c="dimmed" data-waits-for-prediction="">
-      This part draws once the prediction is committed.</Text>)];
-  const gate = (pieces: Piece[]): Piece[] => (ready ? pieces : waits);
-
-  const decision = recorded !== undefined ? recorded : loadCurveDecision();
-  const built = decision ? buildCurveDecision(decision) : null;
-  const observed = busy || view === null || k === null || k.R_constant === null
-    ? null : observedPace(view.R, k.R_constant);
-
-  //  Until the commit the page is ONE block, the question with its prediction: nothing else is
-  //  announced before the student has guessed (and the chapter rule R4, at most two parts before
-  //  the first numbered step, holds: tests/chapterOrder.test.ts).
-  const allBlocks: LessonBlock[] = [
-    { id: "tray", anchor: "question", title: "How does a wet tray dry?", pieces: [bench(
-      <Text size="sm">
-        A tray of wet sugar stands in warm air.  The water left in it is counted as X, kilograms of
-        water per kilogram of dry solid: it starts high and the air takes it away.  You will predict
-        how the water leaves, then read the curve the engine integrates for this tray.
-      </Text>)] },
-    { id: "predict", anchor: "act", title: "Predict first",
-      pieces: [{ kind: "predict", id: DRYING_PREDICTIONS[0].id, children: null }] },
-    { id: "read", anchor: "act", title: "Read the curve the engine integrated",
-      pieces: gate([bench(readCurve), bench(plots)]) },
-    { id: "periods", anchor: "explain", title: "Two periods, and what sets each",
-      pieces: gate([
-        { kind: "step", n: 1 }, { kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 },
-        bench(<HotProductCard />),
-      ]) },
-    { id: "sizing", anchor: "diagnose", title: "Sizing on the constant rate alone",
-      pieces: gate([{ kind: "step", n: 5 }]) },
-    { id: "check", anchor: "check", title: "Check",
-      pieces: gate([{ kind: "check", ids: ["two-periods", "break-time", "critical-moisture", "falling-rate", "size-the-time"] }]) },
-    ...(src === "classroom" ? [{ id: "loading", anchor: "act" as const, title: "Load the tray less",
-      pieces: gate([bench(
-        <LoadingCollapseCard loading={knobs["area"] ?? 4}
-          endTime={knobs["endTime"] ?? 3000}
-          overridesAt={(L, T) => knobOverrides({ ...knobs, area: L, endTime: T })}
-          baseKey={JSON.stringify({ ...knobs, area: 0, endTime: 0 })} />)]) }] : []),
-    { id: "time", anchor: "explain", title: "What the time is proportional to, and the last percent",
-      pieces: gate([
-        { kind: "step", n: 6 }, { kind: "step", n: 7 },
-        ...(view !== null ? [bench(
-          <LastPercentCard run={{ traj: trajectory, kpis: kpis?.[view.unit] }} />)] : []),
-        bench(<TrayDayCard />),
-        { kind: "step", n: 8 },
-        bench(<SprayChamberCard />),
-      ]) },
-    { id: "check2", anchor: "check", title: "Check again",
-      pieces: gate([{ kind: "check", ids: ["loading", "last-percent"] }]) },
-    { id: "decide", anchor: "check", title: "Decide",
-      pieces: !ready ? [] : built
-        ? [bench(
-          <Box px="sm" py={8} data-card="stored-decision"
-            style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-            <Title order={5}>One tray, one target, two changes</Title>
-            <OriginMark of={["engine", "assumption"]}
-              run={{ mode: "recorded", case: decision!.case, commit: decision!.engineCommit }}
-              assumed="the target moisture, the deadline and the two changes" />
-          </Box>), { kind: "check", ids: ["decide"] }]
-        : [bench(<Text size="sm" c="dimmed" data-decision-disabled="">
-            This decision waits for its recorded run, which has not been recorded yet.</Text>)] },
-  ];
-
-  const blocks: LessonBlock[] = ready ? allBlocks : [{
-    ...allBlocks[0]!, pieces: [...allBlocks[0]!.pieces, ...allBlocks[1]!.pieces, ...waits],
-  }];
-
   const doc: LessonDoc = {
     title: "The drying curve, and what decides the time",
-    lead: {
-      orient: "A wet tray does not dry at one pace.  You predict, then read where the pace changes "
-        + "and what that costs a dryer's size.",
-      conclusionAt: "sizing",
-    },
+    lead: "The question: how long does a wet solid take to "
+      + "dry, and what sets that time?  The one idea: the curve has two "
+      + "parts.  While the surface is wet (the constant-rate period) the air "
+      + "sets the rate R_c, the kg of water leaving each square metre per "
+      + "second; below the critical moisture X_c, where the surface stops "
+      + "being wet, the solid sets it (the falling-rate period), and the tail "
+      + "ends at X_eq, the lowest moisture the air can bring the solid to.  "
+      + "One number, from this page's own sucrose tray (2.0 kg dry solid on "
+      + "0.5 m², moisture X, in kg of water per kg of dry solid, from 0.30 "
+      + "to 0.05; X_c 0.12, X_eq about 0.016, R_c 7.0e-4 kg/(m² s), the "
+      + "case's hand estimate): dividing the water by the constant rate gives "
+      + "1.43 ks (kiloseconds), but the curve takes 1.69 ks, 1.03 ks constant "
+      + "plus 0.66 ks of tail.",
     question: "A tray of wet product goes into a warm air stream.  Pull it "
       + "out too soon and it is too damp to pack and spoils; leave it in and "
       + "the plant pays for hours of hot air for nothing.  The dryer is "
-      + "sized from the drying time.  How long does a wet solid "
-      + "take to dry, and what sets that time?  The run below is that tray "
-      + "(2 kg of dry sucrose solid on 0.5 m²), integrated by the engine.",
-    steps: DRYING_STEPS,
-    quiz: DRYING_QUIZ,
-    limits: DRYING_LIMITS,
-    blocks,
-    predictions: DRYING_PREDICTIONS.map((pr) => ({
-      id: pr.id, q: pr.q, options: pr.options, why: pr.why, observed,
-      failed: busy ? null : err ?? null,
-    })),
+      + "sized from the drying time, and you might expect the tray to lose "
+      + "water at one steady pace until it is dry; it does not, and a dryer "
+      + "sized on that expectation is too small.  How long does a wet solid "
+      + "take to dry?  The run below is that tray (2 kg of dry sucrose solid "
+      + "on 0.5 m²), integrated by the engine.",
+    steps: DRYING_STEPS, quiz: DRYING_QUIZ, limits: DRYING_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }],
+      try: [
+        bench(readCurve),
+        bench(plots),
+      ],
+      see: [
+        { kind: "step" as const, n: 2 },
+        { kind: "step" as const, n: 3 },
+        { kind: "step" as const, n: 4 },
+        bench(<HotProductCard />),
+      ],
+      why: [
+        { kind: "step" as const, n: 5 },
+        { kind: "step" as const, n: 6 },
+        ...(src === "classroom" ? [bench(
+          <LoadingCollapseCard loading={knobs["area"] ?? 4}
+            endTime={knobs["endTime"] ?? 3000}
+            overridesAt={(L, T) => knobOverrides({ ...knobs, area: L, endTime: T })}
+            baseKey={JSON.stringify({ ...knobs, area: 0, endTime: 0 })} />)] : []),
+        { kind: "step" as const, n: 7 },
+        ...(view !== null ? [bench(
+          <LastPercentCard run={{ traj: trajectory, kpis: kpis?.[view.unit] }} />)] : []),
+        bench(<TrayDayCard />),
+        { kind: "step" as const, n: 8 },
+        bench(<SprayChamberCard />),
+      ],
+    },
   };
-  //  Nothing of the checks (or the stored decision) is drawn before the commit.
-  const shown: LessonDoc = ready ? { ...doc, quiz: built ? [...DRYING_QUIZ, built] : DRYING_QUIZ } : { ...doc, quiz: [] };
-  return <LessonDocument tool="drying" doc={shown} alerts={alerts} />;
+  return <LessonDocument tool="drying" doc={doc} alerts={alerts} />;
 }

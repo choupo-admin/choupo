@@ -102,16 +102,6 @@ describe("resolving a chapter on the page (the deep link)", () => {
   it("a chapter the page does not draw resolves to nothing (the page opens at its top)", () => {
     expect(resolveChapter(p, "no-such-chapter")).toBeNull();
   });
-  it("an old key is followed only for its own tool, and never over the page's own heading", () => {
-    // "what-to-ask-of-the-product" is an alias of dryer-selection's.
-    const own = page([el("H4", "What to ask of the product"), el("H4", "What the sale does not show")]);
-    expect(resolveChapter(own, "what-to-ask-of-the-product", "letdown")?.textContent)
-      .toBe("What to ask of the product");
-    const moved = page([el("H4", "What the sale does not show")]);
-    expect(resolveChapter(moved, "what-to-ask-of-the-product", "dryer-selection")?.textContent)
-      .toBe("What the sale does not show");
-    expect(resolveChapter(moved, "what-to-ask-of-the-product", "letdown")).toBeNull();
-  });
 });
 
 describe("the current chapter", () => {

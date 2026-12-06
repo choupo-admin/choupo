@@ -34,7 +34,7 @@
 import { caseComponentRecord } from "../../case/caseRecordRead.js";
 import { useMemo, useState } from "react";
 
-import { Alert, Anchor, Box, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { Alert, Anchor, Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun, type MethodRunState } from "../../case/methodRun.js";
 import { tutorialByName } from "../../cases/tutorials.js";
@@ -55,11 +55,16 @@ import {
   ValveProfileDrawing,
 } from "./letdownDrawings.js";
 import { LETDOWN_LIMITS, LETDOWN_QUIZ, LETDOWN_SOURCES, LETDOWN_STEPS } from "./letdownLesson.js";
-import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { LessonQuiz } from "./lessonQuiz.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { TexText } from "./lessonStep.js";
+import { LessonLimits, LessonStepView, LessonReferences, TexText } from "./lessonStep.js";
 import { setActiveMethodTool } from "./registry.js";
 import { OriginMark } from "./origin.js";
+
+const step = (n: number) => {
+  const s = LETDOWN_STEPS.find((q) => q.n === n);
+  return s ? <LessonStepView key={n} step={s} /> : null;
+};
 
 const fx = (v: number | null | undefined, d: number): string =>
   typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
@@ -538,40 +543,21 @@ export function LetdownTool(): JSX.Element {
   const overrides = useMemo(() => storagePressureOverride(P2), [P2]);
   const run = useMethodRun(LETDOWN_WITNESS, overrides, `P2=${P2}`, "choupoSolve");
   const props = useMethodRun(LETDOWN_PROPS, [], "shipped", "choupoProps");
-  const lpv = readValve(run.result, "ValveLP");
-  const lead = lpv ? (
-    <>
-      The question: what does a large pressure drop do to the stream, and why is it a design
-      problem and not just a number? The one idea: how severe a letdown is depends on the fluid&apos;s
-      state, its vapour pressure, the valve&apos;s F_L and x_T and the flow, never on the pressure
-      ratio alone. The first number, read from the engine&apos;s run: the second throttle takes the
-      ammonia from {bar(lpv.P_in)} to {bar(lpv.P_out)} bar (a ratio of {fx(lpv.P_in / lpv.P_out, 1)}),
-      and it leaves at {fx(lpv.T_out, 2)} K with {fx(lpv.vf * 100, 2)} % of its moles already vapour.
-    </>
-  ) : (
-    <>
-      The question: what does a large pressure drop do to the stream, and why is it a design
-      problem and not just a number? The one idea: how severe a letdown is depends on the
-      fluid&apos;s state, its vapour pressure, the valve&apos;s F_L and x_T and the flow, never on
-      the pressure ratio alone. The first number appears here when the engine&apos;s letdown run
-      has finished.
-    </>
-  );
-  const bench = (node: JSX.Element): Piece => ({ kind: "bench", node });
-  const st = (n: number): Piece => ({ kind: "step", n });
-  const doc: LessonDoc = {
-    title: "Large pressure letdown: choked flow, cavitation, flashing and noise",
-    lead,
-    question: "What a valve taking a large pressure drop does to the stream, why that can make it a "
-      + "design problem -- wear, vapour, velocity and sound -- and how industry takes the drop "
-      + "instead, worked on the green-ammonia plant's own liquid and purge with the engine "
-      + "running.  How severe a letdown is depends on the fluid's state, its vapour pressure, the "
-      + "valve's F_L and x_T, its geometry and the flow, never on the pressure ratio alone.",
-    steps: LETDOWN_STEPS, quiz: LETDOWN_QUIZ, limits: LETDOWN_LIMITS,
-    sections: {
-      question: [
-        bench(<Box>
-          <Text size="sm">
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+        <Box>
+          <Title order={3}>Large pressure letdown: choked flow, cavitation, flashing and noise</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            What a valve taking a large pressure drop does to the stream, why
+            that can make it a design problem -- wear, vapour, velocity and
+            sound -- and how industry takes the drop instead, worked on the
+            green-ammonia plant&apos;s own liquid and purge with the engine
+            running.  How severe a letdown is depends on the fluid&apos;s
+            state, its vapour pressure, the valve&apos;s F_L and x_T, its
+            geometry and the flow, never on the pressure ratio alone.
+          </Text>
+          <Text size="sm" mt={6}>
             Beside it on this shelf,{" "}
             <Anchor component="button" type="button"
               onClick={() => setActiveMethodTool("pump-system")}>
@@ -585,24 +571,26 @@ export function LetdownTool(): JSX.Element {
             </Anchor>{" "}
             sizes a relief valve on the same choked-flow physics.
           </Text>
-        </Box>),
-        { kind: "heading", title: "Part 1 — one letdown, with the engine running" },
-        st(1),
-      ],
-      try: [
-        // The bench comes second (DEV.md 4c C277): the question, the engine
-        // running, then the two steps that name what it just did.
-        bench(<LetdownBench run={run} P2={P2} setP2={setP2} D={D} setD={setD} />),
-        st(2), st(3),
-        { kind: "heading", title: "Part 2 — gas: choked flow" },
-        st(4), st(5),
-        bench(<GasBench run={run} props={props} xT={xT} setXT={setXT} />),
-        st(6),
-        { kind: "heading", title: "Part 3 — liquid: the vena contracta" },
-        st(7),
-        bench(<LiquidBench run={run} props={props} P2={P2} setP2={setP2} FL={FL} setFL={setFL} />),
-        st(8),
-        bench(
+        </Box>
+
+        <Title order={4}>Part 1 — one letdown, with the engine running</Title>
+        {step(1)}
+        {/* The bench comes second (DEV.md 4c C277): the question, the engine
+            running, then the two steps that name what it just did. */}
+        <LetdownBench run={run} P2={P2} setP2={setP2} D={D} setD={setD} />
+        {step(2)}
+        {step(3)}
+
+        <Title order={4}>Part 2 — gas: choked flow</Title>
+        {step(4)}
+        {step(5)}
+        <GasBench run={run} props={props} xT={xT} setXT={setXT} />
+        {step(6)}
+
+        <Title order={4}>Part 3 — liquid: the vena contracta</Title>
+        {step(7)}
+        <LiquidBench run={run} props={props} P2={P2} setP2={setP2} FL={FL} setFL={setFL} />
+        {step(8)}
         <Figure caption={<>What a cavitation bubble does.  Formed where the jet&apos;s
           pressure is below the vapour pressure, it grows; carried to where the
           pressure has recovered, it collapses -- not evenly, but folding in from
@@ -611,15 +599,13 @@ export function LetdownTool(): JSX.Element {
           the collapses pit the surface.  A schematic, not to scale.</>}>
           <BubbleCollapseDrawing />
         </Figure>
-        ),
-        st(9), st(10),
-      ],
-      see: [
-        { kind: "heading", title: "Part 4 — how industry takes the drop" },
-        st(11),
-        bench(<StagesBench run={run} props={props} P2={P2} FL={FL} />),
-        st(12),
-        bench(
+        {step(9)}
+        {step(10)}
+
+        <Title order={4}>Part 4 — how industry takes the drop</Title>
+        {step(11)}
+        <StagesBench run={run} props={props} P2={P2} FL={FL} />
+        {step(12)}
         <Figure caption={<>Two trims that put the stages inside the valve.  Left, a
           drilled cage in section: the flow enters through many small holes in a
           sleeve around the plug, and the jets from opposite holes meet in the
@@ -630,10 +616,7 @@ export function LetdownTool(): JSX.Element {
           maker&apos;s design.</>}>
           <TrimsDrawing />
         </Figure>
-        ),
-        st(13),
-        bench(
-<>
+        {step(13)}
         <Figure caption={<>The same flashing letdown installed two ways.  Top: the valve
           at the receiving drum; the long line carries liquid (solid), slow, and
           the two-phase jet (dashed) goes straight into the drum.  Bottom: the
@@ -652,17 +635,18 @@ export function LetdownTool(): JSX.Element {
           crossing to the last device -- the orifice itself.</>}>
           <SeriesDrawing />
         </Figure>
-</>
-        ),
-        st(14),
-        bench(<RecoveryBench run={run} props={props} />),
-      ],
-      why: [
-        { kind: "heading", title: "Part 5 — noise" },
-        st(15),
-        bench(<NoiseBench run={run} props={props} />),
-        st(16),
-        bench(
+        {step(14)}
+        <RecoveryBench run={run} props={props} />
+
+        <Title order={4}>Part 5 — noise</Title>
+        {step(15)}
+        <NoiseBench run={run} props={props} />
+        {step(16)}
+
+        <LessonQuiz title="Check your understanding" questions={LETDOWN_QUIZ}
+          lesson={LETDOWN_STEPS} />
+
+        <LessonLimits limits={LETDOWN_LIMITS} />
         <Box>
           <Title order={5}>Sources, and how each was reached</Title>
           {LETDOWN_SOURCES.map((s) => (
@@ -673,9 +657,8 @@ export function LetdownTool(): JSX.Element {
           ))}
         </Box>
 
-        ),
-      ],
-    },
-  };
-  return <LessonDocument tool="letdown" doc={doc} />;
+        <LessonReferences tool="letdown" />
+      </Stack>
+    </Box>
+  );
 }

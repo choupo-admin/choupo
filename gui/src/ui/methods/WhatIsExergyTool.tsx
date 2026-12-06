@@ -70,14 +70,13 @@ License
 
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Alert, Box, Group, Loader, Slider, Text, Title }
+import { Alert, Box, Group, Loader, Slider, Stack, Text, Title }
   from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import { Tex } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
-import type { QuizQuestion } from "./lessonQuiz.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -245,7 +244,7 @@ function Layer({ letter, title, note }: {
   return (
     <Box mt={6} pt={6} style={{ borderTop: `2px solid ${ACCENT}` }}>
       <Text size="xs" c={INK} fw={700} tt="uppercase">Part {letter}</Text>
-      <Title order={5}>{title}</Title>
+      <Title order={4}>{title}</Title>
       <Text size="xs" c={INK} mt={2}>{note}</Text>
     </Box>
   );
@@ -459,9 +458,6 @@ export const WHAT_IS_EXERGY_QUIZ: readonly QuizQuestion[] = [
   },
 ];
 
-const EXERGY_QUESTION =
-  "Energy is conserved — the first law will not let a joule vanish — but the capacity to produce work is not conserved, and exergy is that capacity made a number: what a state or a transfer is worth in work, against the environment it will finally end in. This page is read in three parts: A, the idea, on heat and then on a stream; B, one stream priced live by the engine; C, where Choupo computes each piece and what it refuses. It assumes the energy and entropy balances (the entropy page before this one).";
-
 export function WhatIsExergyTool(): JSX.Element {
   const run = useMethodRun(EXERGY_WITNESS, [], "exergy-ledger",
     "choupoProps");
@@ -475,32 +471,29 @@ export function WhatIsExergyTool(): JSX.Element {
   const { Q_kJ, T0_K, T_hot_K, T_warm_K } = RESERVOIRS;
   const bIso = isothermalIdealGasExergy(DEAD_T0_K, 2.0e5, DEAD_P0_PA);
 
-  const lead = (
-    <>
-      The question: two joules of heat are not worth the same, so what is a
-      state or a transfer worth in work? The one idea: exergy is the price tag
-      on a state, in work, against an environment the case declares: for heat
-      from a reservoir at T, B_Q = Q(1 - T0/T). The first number: with the
-      surroundings at {T0_K} K, {Q_kJ} kJ of heat at {T_hot_K} K is worth{" "}
-      {heatExergy(Q_kJ, T_hot_K, T0_K).toFixed(1)} kJ of work and the same{" "}
-      {Q_kJ} kJ at {T_warm_K} K only {heatExergy(Q_kJ, T_warm_K, T0_K).toFixed(1)} kJ.
-    </>
-  );
-  const doc: LessonDoc = {
-    title: "What is exergy?",
-    question: EXERGY_QUESTION,
-    lead,
-    steps: WHAT_IS_EXERGY_STEPS, quiz: WHAT_IS_EXERGY_QUIZ, limits: [],
-    sections: {
-      question: [
-        { kind: "bench", node: (
-      <>
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 760, margin: "0 auto" }}>
+
+        <Box>
+          <Title order={3}>What is exergy?</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            Energy is conserved — the first law will not let a joule vanish
+            — but <strong>the capacity to produce work is not
+            conserved</strong>, and exergy is that capacity made a number:
+            what a state or a transfer is worth in <em>work</em>, against the
+            environment it will finally end in.  This page is read in three
+            parts: <strong>A</strong>, the idea, on heat and then on a
+            stream; <strong>B</strong>, one stream priced live by the engine;
+            {" "}<strong>C</strong>, where Choupo computes each piece and what
+            it refuses.  It assumes the energy and entropy balances (the
+            entropy page before this one).
+          </Text>
+        </Box>
+
         <Layer letter="A" title="What exergy measures"
           note="Heat first, then a flowing stream, then what an irreversibility destroys." />
 
-      </>) },
-        { kind: "bench", node: (
-      <>
         <Box>
           <Title order={5}>1 · Energy conserved, work potential different</Title>
           <Text size="sm" mt={4}>
@@ -542,9 +535,6 @@ export function WhatIsExergyTool(): JSX.Element {
           </Text>
         </Box>
 
-      </>) },
-        { kind: "bench", node: (
-      <>
         <Box>
           <Title order={5}>2 · The environment is part of the problem</Title>
           <Text size="sm" mt={4}>
@@ -564,9 +554,6 @@ export function WhatIsExergyTool(): JSX.Element {
           </Text>
         </Box>
 
-      </>) },
-        { kind: "bench", node: (
-      <>
         <Box>
           <Title order={5}>3 · A stream, brought to the environment</Title>
           <Text size="sm" mt={4}>
@@ -614,9 +601,6 @@ export function WhatIsExergyTool(): JSX.Element {
           </Text>
         </Box>
 
-      </>) },
-        { kind: "bench", node: (
-      <>
         <Box>
           <Title order={5}>4 · Reversible and real: what is destroyed</Title>
           <Text size="sm" mt={4}>
@@ -638,11 +622,8 @@ export function WhatIsExergyTool(): JSX.Element {
           <GouyStodolaKnob />
         </Box>
 
-      </>) },
-        { kind: "bench", node: (
-      <>
         <Box>
-          <Title order={5}>Four short questions</Title>
+          <Title order={5}>Check yourself</Title>
           <Check
             q="Does air at T0 and P0 necessarily have zero total exergy?"
             a={<>Its <em>physical</em> exergy is zero there.  A chemical part
@@ -667,11 +648,6 @@ export function WhatIsExergyTool(): JSX.Element {
               ones the case computed.</>} />
         </Box>
 
-      </>) },
-      ],
-      try: [
-        { kind: "bench", node: (
-      <>
         <Layer letter="B" title="One stream, priced live"
           note="The engine prices a state and its own dead state in your browser; the page re-adds the legs." />
 
@@ -735,11 +711,6 @@ export function WhatIsExergyTool(): JSX.Element {
           </Text>
         </Box>
 
-      </>) },
-      ],
-      see: [
-        { kind: "bench", node: (
-      <>
         <Layer letter="C" title="Where Choupo computes it — and what it refuses"
           note="Traceability: each claim with the engine surface that carries it." />
 
@@ -793,10 +764,8 @@ export function WhatIsExergyTool(): JSX.Element {
           </Text>
         </Box>
 
-      </>) },
-      ],
-      why: [],
-    },
-  };
-  return <LessonDocument tool="what-is-exergy" doc={doc} />;
+        <LessonQuiz title="Check your understanding" questions={WHAT_IS_EXERGY_QUIZ} lesson={WHAT_IS_EXERGY_STEPS} />
+      </Stack>
+    </Box>
+  );
 }

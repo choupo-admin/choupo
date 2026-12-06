@@ -315,50 +315,6 @@ Q &= L\, \mathrm{cp}_L\, \text{range} &\qquad \text{range} &= T_\mathrm{water,in
       + "and the air humidity explicitly; Choupo implements Merkel only, and "
       + "the comparison is not available here.",
   },
-  {
-    n: 6,
-    title: "The hot day: the tower was sized for a wet bulb that is sometimes exceeded",
-    body: "A tower is not sized for the worst hour of the year.  The wet bulb "
-      + "it is sized for, the design wet bulb, is read from a climate record "
-      + "as a percentile: a value that the site's weather exceeds only a "
-      + "small, stated fraction of the hours of a year.  The climatic design "
-      + "tables of the ASHRAE Handbook (Fundamentals, chapter \"Climatic "
-      + "Design Information\"; see the reference below, its percentages differ "
-      + "between editions) list such annual values at stated exceedance "
-      + "percentages, 0.4 % among them; 0.4 % of the 8760 hours of a year is "
-      + "about 35 hours, so a tower designed at that value is, by the "
-      + "arithmetic of the choice, outside its design in a few dozen hours "
-      + "a year.  Asking for a still higher percentile buys a bigger tower "
-      + "for hours that almost never come, so the design stops short of the "
-      + "extreme on purpose.  What happens on those hours is the question "
-      + "this card answers, on the engine and not on a rule of thumb.  The "
-      + "table below holds the tower of this page fixed (rating mode, the "
-      + "witness's Merkel number, water flow and hot-water temperature) and "
-      + "raises only the incoming air, at a constant relative humidity, so "
-      + "that the engine's own wet bulb climbs.  Read three columns.  The "
-      + "cold water follows the wet bulb up, though by less than a kelvin "
-      + "per kelvin, and the tower has not changed.  The approach narrows, "
-      + "which is not the tower improving: on a humid hot day the same "
-      + "packing is working against a smaller enthalpy gap and the heat it "
-      + "takes from the same water at the same hot temperature falls.  The "
-      + "duty column is that fall.",
-    note: "The consequence is on the plant side of the fence.  A process that "
-      + "must still reject its duty cannot hand the tower the same water at "
-      + "the same temperature: its circuit warms until the tower takes what "
-      + "the process gives, and every user of cooling water in between "
-      + "receives warmer water.  A condenser then has a smaller temperature "
-      + "difference to the cold side, so a column's condenser pressure rises "
-      + "or its duty falls, and a refrigeration machine condenses at a higher "
-      + "temperature and pays for it in work: the cold card of the "
-      + "`utilities-heat-quality` tool takes the condensing temperature as an "
-      + "input, and raising it there shows the coefficient of performance "
-      + "falling.  The table holds the hot-water temperature fixed to isolate "
-      + "the tower, so it shows what the tower can take, not what a plant "
-      + "will settle at.  Try it above: raise the \"air in T\" and the "
-      + "\"air moisture\" knobs and watch the engine's T_wb and the cold "
-      + "water move together.  The sweep is the recorded engine run of "
-      + "bin/curate/c570_merkel_hotday_table.py, not a live computation.",
-  },
 ];
 
 export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }[] = [

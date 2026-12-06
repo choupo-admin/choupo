@@ -84,11 +84,6 @@ import {
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
-import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
-import { leadProblems } from "../src/ui/methods/lessonDocument.js";
-import {
-  CHOOSE_OPTION_IDS, CHOOSE_PREDICTIONS, observedChoice,
-} from "../src/ui/methods/dryerSelectionPredict.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const read = (p: string): string => readFileSync(new URL(p, ROOT), "utf8");
@@ -397,7 +392,6 @@ describe("(d) a cell the books do not give is not cited", () => {
     expect(rows.find((r) => r.id === "drum")!.energy).toBe("3,200-6,500");
   });
   it("the rendered table says 'not cited' where a cell is null", () => {
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     const blanks = comparisonRows().reduce((n, r) =>
       n + [r.residence, r.energy, r.capacity].filter((c) => c === null).length, 0);
@@ -426,7 +420,6 @@ describe("(e) the types the engine models open their case", () => {
       expect(stepText(9), unit[id]).toContain(unit[id]);
     });
   it("the rendered page carries one open-case button per modelled type", () => {
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     for (const id of withCase) expect(html).toContain(`data-engine-case="${DRYERS[id].engine!.name}"`);
   });
@@ -533,7 +526,6 @@ describe("(f) the drawings are constructed, not copied", () => {
     expect((html.match(new RegExp(`stroke="${FEED_COLOR}"`, "g")) ?? []).length).toBe(18);
   });
   it("the legend names the cold colour and the wet material", () => {
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     expect(html).toContain("cold surface or cooling air");
     expect(html).toContain("wet feed or wet material");
@@ -745,7 +737,6 @@ describe("(h) the drum dryer in Perry's Table 12-46 and Mujumdar's Table 1.4 and
     expect(e1).toBeLessThan(DRUM_BOOKS.perry.effRange[1] + 0.02);
   });
   it("the page renders the five tables, each with its source, and the drum disagreement", () => {
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     for (const t of ["muj-1.1", "muj-1.5", "checklist", "tow-10.7", "drum-two-books"])
       expect(html, t).toContain(`data-table="${t}"`);
@@ -776,7 +767,6 @@ describe("(g) the tool is registered and renders", () => {
     expect(read("gui/src/ui/MethodsWorkspace.tsx")).toContain('tool === "dryer-selection"');
   });
   it("renders the nine cards, the tree's default answer, the legend and the bench", () => {
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     for (const id of DRYER_IDS) expect(html).toContain(`data-dryer-card="${id}"`);
     expect(html).toContain("data-dryer-legend");
@@ -936,7 +926,6 @@ describe("(k) the three questions are in the tree as warnings, each with its pag
     expect(FIRST_SCREEN.text).toMatch(/first screen/);
     expect(FIRST_SCREEN.text).toMatch(/rying tests/);
     expect(pagesOf(FIRST_SCREEN.src)).toMatch(/p\. 12-37/);
-    commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     expect(html).toContain("data-dryer-first-screen-top");
     expect(html).toContain("data-dryer-first-screen=");
@@ -991,56 +980,5 @@ describe("(j) a paste and a filter cake are two feed forms (Mujumdar Table 1.1)"
     expect(recommend({ ...DEFAULT_INPUTS, feed: "paste", mode: "continuous" }).picks).not.toContain("rotary");
     expect(FEED_LABEL.cake).toMatch(/cake/);
     expect(FEED_LABEL.paste).not.toMatch(/cake/);
-  });
-});
-
-
-// ---- C535 S7: the Choose chapter on blocks ------------------------------------
-
-describe("Choose: the prediction, the blocks and the lead", () => {
-  const draw = (): string =>
-    renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
-  it("the observed option is the books' first pick for the four stated answers", () => {
-    const first = recommend({ ...DEFAULT_INPUTS, feed: "solution", heat: "medium", scale: "large", mode: "continuous" }).picks[0]!;
-    expect(CHOOSE_OPTION_IDS[observedChoice()!]).toBe(first);
-    expect(CHOOSE_PREDICTIONS[0].options.length).toBe(CHOOSE_OPTION_IDS.length);
-  });
-  it("the tree is drawn only after the commit; the engine marks of the runs carry their case", () => {
-    resetPredictions();
-    const before = draw();
-    expect(before).toContain("Commit my prediction");
-    expect(before).not.toContain("data-dryer-tree");
-    commitPrediction(CHOOSE_PREDICTIONS[0].id, 2);
-    const after = draw();
-    expect(after).toContain("data-dryer-tree");
-    expect(after).toContain("You said");
-    expect(after).toMatch(/data-origin="engine"/);
-  });
-  it("draws the five anchors, question first and limits last", () => {
-    commitPrediction(CHOOSE_PREDICTIONS[0].id, 2);
-    const a = [...draw().matchAll(/data-lesson-anchor="(\w+)"/g)].map((m) => m[1]!);
-    expect(a[0]).toBe("question");
-    expect(a[a.length - 1]).toBe("limits");
-    for (const x of ["question", "act", "explain", "check", "limits"]) expect(a).toContain(x);
-  });
-  it("the lead holds no digit and no right answer, and links to the tree", () => {
-    commitPrediction(CHOOSE_PREDICTIONS[0].id, 2);
-    const h = draw();
-    const lead = (/data-lesson-lead[^>]*>([\s\S]*?)<\/div><\/div>/.exec(h)?.[1] ?? "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'");
-    expect(lead.length).toBeGreaterThan(50);
-    expect(leadProblems({ title: "", question: "", steps: [], quiz: DRYER_SELECTION_QUIZ, limits: [] },
-      lead.split("Short of time")[0]!)).toEqual([]);
-    expect(h).toContain('href="#lesson-block-tree"');
-  });
-  it("every quiz question has a hint that points to a step, and none repeats the right option", () => {
-    for (const q of DRYER_SELECTION_QUIZ) {
-      expect(q.hint, q.id).toBeTruthy();
-      expect(DRYER_SELECTION_STEPS.some((s) => s.n === q.hintStep), q.id).toBe(true);
-      expect(q.hint!.toLowerCase(), q.id).not.toContain(q.options[q.correct]!.toLowerCase());
-    }
-  });
-  it("steps 6 and 9 point back to where the idea was taught (a reader may open Choose alone)", () => {
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 9)!.body).toContain("Start chapter");
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.body).toContain("Curve chapter");
   });
 });

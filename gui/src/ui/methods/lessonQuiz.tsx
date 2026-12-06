@@ -53,15 +53,6 @@ License
 
   Options that are sentences are drawn one per line, full width and
   wrapped; short ones (Yes / No) stay on one row.
-
-  RECOVERY AND DECISION (C535 pilot, S2; docs/design/c535-drying-pilot.md
-  section 5).  Three OPTIONAL fields; a question without them behaves exactly
-  as before.  `hint` (where to look, never the answer): a wrong FIRST pick
-  shows it, strikes the wrong option and allows ONE second pick, which
-  resolves as ever.  `justify`: a DECISION; once the choice has resolved the
-  student picks WHY, checked the same way, and the feedback names both
-  answers.  `data`: the decision's numbers, one origin mark per value.  The
-  logic is the pure `pickStatus`, so a test holds it without a browser.
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
@@ -70,25 +61,6 @@ import { Box, Button, Group, Stack, Text, Title } from "@mantine/core";
 
 import { OriginMark } from "./origin.js";
 import type { OriginKind } from "./originKinds.js";
-
-/** The second half of a decision: why the choice was right. */
-export interface QuizJustify {
-  q: string;
-  options: readonly string[];
-  correct: number;
-  /** Names the numbers that decided it. */
-  feedback: string;
-  /** Optional where-to-look for a wrong first justification; else the question's `hint`. */
-  hint?: string;
-}
-
-/** One value of a decision's data, with its own origin. */
-export interface QuizDatum {
-  label: string;
-  value: string;
-  origin: OriginKind;
-  note?: string;
-}
 
 export interface QuizQuestion {
   id: string;
@@ -104,14 +76,6 @@ export interface QuizQuestion {
   steps: readonly number[];
   /** Where a number the question quotes came from (C112's words). */
   origins?: readonly OriginKind[];
-  /** WHERE TO LOOK, not the answer.  Present => a wrong first pick shows this and allows a second. */
-  hint?: string;
-  /** The step the hint points at (its title is read from the lesson). */
-  hintStep?: number;
-  /** Present => a DECISION: after the choice resolves, the student picks why. */
-  justify?: QuizJustify;
-  /** The decision's own data, one origin per value. */
-  data?: readonly QuizDatum[];
 }
 
 /** What the quiz needs to know about the lesson it closes: each step's
@@ -121,171 +85,11 @@ export interface QuizStepRef {
   title: string;
 }
 
-export type PickStatus = "open" | "hint" | "resolved";
-
-/** Where a pick sequence stands.  No hint: the first pick resolves.  With a
- *  hint: a right pick resolves; a wrong FIRST pick shows the hint; the
- *  second pick resolves whatever it is. */
-export function pickStatus(
-  spec: { correct: number; hint?: string }, tries: readonly number[],
-): PickStatus {
-  if (tries.length === 0) return "open";
-  const last = tries[tries.length - 1];
-  if (last === spec.correct) return "resolved";
-  if (!spec.hint) return "resolved";
-  return tries.length >= 2 ? "resolved" : "hint";
-}
-
 /** An option this long reads as a sentence and is drawn on a line of its own. */
 const SENTENCE_OPTION = 28;
 
-function OptionRow({ options, correct, tries, hinted, onPick }: {
-  options: readonly string[];
-  correct: number;
-  tries: readonly number[];
-  /** Does this question own a hint (so a struck option is drawn)? */
-  hinted: boolean;
-  onPick: (k: number) => void;
-}): JSX.Element {
-  const status = pickStatus({ correct, hint: hinted ? "-" : undefined }, tries);
-  const answered = status === "resolved";
-  const p = tries[tries.length - 1];
-  const sentences = options.some((o) => o.length > SENTENCE_OPTION);
-  const buttons = options.map((o, k) => {
-    const struck = hinted && tries.includes(k) && k !== correct && !(answered && k === p);
-    return (
-      <Button key={o} size="compact-xs"
-        fullWidth={sentences} justify={sentences ? "flex-start" : undefined}
-        styles={sentences ? {
-          root: { height: "auto", paddingTop: 4, paddingBottom: 4 },
-          label: { whiteSpace: "normal", textAlign: "left", lineHeight: 1.35 },
-        } : undefined}
-        variant={answered && k === p ? "filled" : "light"}
-        color={!answered ? "gray" : k === correct ? "teal"
-          : k === p ? "red" : "gray"}
-        {...(struck ? { disabled: true, "data-struck": "" } : {})}
-        {...(struck ? { td: "line-through" } : {})}
-        onClick={() => onPick(k)}>
-        {o}
-      </Button>
-    );
-  });
-  return sentences
-    ? <Stack gap={4} mt={6}>{buttons}</Stack>
-    : <Group gap="xs" mt={6}>{buttons}</Group>;
-}
-
-/** One question, drawn from its pick sequences (a pure view of its state). */
-export function QuizQuestionView({ qq, index, tries, justTries, lesson, numbered = true,
-  onPick, onPickJustify }: {
-  qq: QuizQuestion;
-  index: number;
-  tries: readonly number[];
-  justTries: readonly number[];
-  lesson: readonly QuizStepRef[];
-  numbered?: boolean;
-  onPick: (k: number) => void;
-  onPickJustify: (k: number) => void;
-}): JSX.Element {
-  const titleOf = (n: number): string => {
-    const s = lesson.find((x) => x.n === n);
-    if (!s) return `${n}`;
-    return numbered ? `${n} · ${s.title}` : s.title;
-  };
-  const status = pickStatus(qq, tries);
-  const answered = status === "resolved";
-  const p = tries[tries.length - 1];
-  const right = answered && p === qq.correct;
-  const j = qq.justify;
-  const jStatus = j ? pickStatus({ correct: j.correct, hint: j.hint ?? qq.hint }, justTries) : "open";
-  const jp = justTries[justTries.length - 1];
-  const hintLook = qq.hintStep !== undefined ? titleOf(qq.hintStep) : undefined;
-  return (
-    <Box px="sm" py={8} data-quiz-question={qq.id}
-      style={{ border: "1px solid var(--mantine-color-default-border)",
-        borderRadius: 4 }}>
-      <Text size="sm">
-        <Text span c="dimmed" ff="monospace" size="xs">{index + 1}.</Text>
-        {"  "}{qq.q}
-      </Text>
-      {qq.origins && qq.origins.length > 0 && (
-        <Box mt={2}><OriginMark of={qq.origins} /></Box>
-      )}
-      {qq.data && qq.data.length > 0 && (
-        <Box mt={6} data-quiz-data="">
-          <table style={{ borderCollapse: "collapse", fontSize: 12 }}>
-            <tbody>
-              {qq.data.map((d) => (
-                <tr key={d.label}>
-                  <td style={{ padding: "1px 10px 1px 0" }}>{d.label}</td>
-                  <td style={{ padding: "1px 10px 1px 0", fontFamily: "monospace" }}>{d.value}</td>
-                  <td><OriginMark of={d.origin} note={d.note} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-      )}
-      <OptionRow options={qq.options} correct={qq.correct} tries={tries}
-        hinted={qq.hint !== undefined} onPick={onPick} />
-      {status === "hint" && (
-        <Text size="sm" mt={6} c="orange" data-quiz-hint="">
-          <b>Not yet.</b>{" "}
-          <Text span c="var(--mantine-color-text)">{qq.hint}</Text>
-          {hintLook && <Text span size="xs" c="dimmed">{" "}Look at: {hintLook}</Text>}
-        </Text>
-      )}
-      {answered && !j && (
-        <>
-          <Text size="sm" mt={6} c={right ? "teal" : "red"}>
-            <b>{right ? "Yes." : `No — ${qq.options[qq.correct]}.`}</b>{" "}
-            <Text span c="var(--mantine-color-text)">{qq.feedback}</Text>
-          </Text>
-          <Text size="xs" c="dimmed" mt={4}>
-            {"Back to: "}
-            {qq.steps.map(titleOf).join("; ")}
-          </Text>
-        </>
-      )}
-      {answered && j && (
-        <Box mt={8} data-quiz-justify="">
-          <Text size="sm" c={right ? "teal" : "red"}>
-            <b>{right ? "Yes." : `No — ${qq.options[qq.correct]}.`}</b>{" "}
-            <Text span c="var(--mantine-color-text)">{qq.feedback}</Text>
-          </Text>
-          <Text size="sm" mt={6}>{j.q}</Text>
-          <OptionRow options={j.options} correct={j.correct} tries={justTries}
-            hinted={(j.hint ?? qq.hint) !== undefined} onPick={onPickJustify} />
-          {jStatus === "hint" && (
-            <Text size="sm" mt={6} c="orange" data-quiz-hint="">
-              <b>Not yet.</b>{" "}
-              <Text span c="var(--mantine-color-text)">{j.hint ?? qq.hint}</Text>
-            </Text>
-          )}
-          {jStatus === "resolved" && (
-            <>
-              <Text size="sm" mt={6} c={jp === j.correct ? "teal" : "red"} data-quiz-decision="">
-                <b>{jp === j.correct ? "Yes." : "No."}</b>{" "}
-                <Text span c="var(--mantine-color-text)">
-                  Decision: {qq.options[qq.correct]}. Reason: {j.options[j.correct]}.{" "}
-                  {j.feedback}
-                </Text>
-              </Text>
-              <Text size="xs" c="dimmed" mt={4}>
-                {"Back to: "}
-                {qq.steps.map(titleOf).join("; ")}
-              </Text>
-            </>
-          )}
-        </Box>
-      )}
-    </Box>
-  );
-}
-
 export function LessonQuiz({ title, questions, lesson, numbered = true }: {
-  /** The h5 above the questions; omitted inside a check block, which carries its own title. */
-  title?: string;
+  title: string;
   questions: readonly QuizQuestion[];
   /** The lesson's steps (or sections), in which `steps` are looked up. */
   lesson: readonly QuizStepRef[];
@@ -293,31 +97,64 @@ export function LessonQuiz({ title, questions, lesson, numbered = true }: {
    *  unnumbered sections points back by the title alone. */
   numbered?: boolean;
 }): JSX.Element {
-  const [tries, setTries] = useState<{ [id: string]: number[] }>({});
-  const [justTries, setJustTries] = useState<{ [id: string]: number[] }>({});
+  const [picked, setPicked] = useState<{ [id: string]: number }>({});
+  const titleOf = (n: number): string => {
+    const s = lesson.find((x) => x.n === n);
+    if (!s) return `${n}`;
+    return numbered ? `${n} · ${s.title}` : s.title;
+  };
   return (
     <Box data-lesson-quiz="">
-      {title && <Title order={5}>{title}</Title>}
+      <Title order={5}>{title}</Title>
       <Stack gap="sm" mt={6}>
-        {questions.map((qq, i) => (
-          <QuizQuestionView key={qq.id} qq={qq} index={i}
-            tries={tries[qq.id] ?? []} justTries={justTries[qq.id] ?? []}
-            lesson={lesson} numbered={numbered}
-            onPick={(k) => {
-              const cur = tries[qq.id] ?? [];
-              //  No hint: today's behaviour, the last click is the pick.
-              if (!qq.hint) { setTries({ ...tries, [qq.id]: [k] }); return; }
-              if (pickStatus(qq, cur) === "resolved") return;
-              setTries({ ...tries, [qq.id]: [...cur, k] });
-            }}
-            onPickJustify={(k) => {
-              const j = qq.justify;
-              if (!j) return;
-              const cur = justTries[qq.id] ?? [];
-              if (pickStatus({ correct: j.correct, hint: j.hint ?? qq.hint }, cur) === "resolved") return;
-              setJustTries({ ...justTries, [qq.id]: [...cur, k] });
-            }} />
-        ))}
+        {questions.map((qq, i) => {
+          const p = picked[qq.id];
+          const answered = p !== undefined;
+          const right = answered && p === qq.correct;
+          const sentences = qq.options.some((o) => o.length > SENTENCE_OPTION);
+          const buttons = qq.options.map((o, k) => (
+            <Button key={o} size="compact-xs"
+              fullWidth={sentences} justify={sentences ? "flex-start" : undefined}
+              styles={sentences ? {
+                root: { height: "auto", paddingTop: 4, paddingBottom: 4 },
+                label: { whiteSpace: "normal", textAlign: "left", lineHeight: 1.35 },
+              } : undefined}
+              variant={answered && k === p ? "filled" : "light"}
+              color={!answered ? "gray" : k === qq.correct ? "teal"
+                : k === p ? "red" : "gray"}
+              onClick={() => setPicked({ ...picked, [qq.id]: k })}>
+              {o}
+            </Button>
+          ));
+          return (
+            <Box key={qq.id} px="sm" py={8} data-quiz-question={qq.id}
+              style={{ border: "1px solid var(--mantine-color-default-border)",
+                borderRadius: 4 }}>
+              <Text size="sm">
+                <Text span c="dimmed" ff="monospace" size="xs">{i + 1}.</Text>
+                {"  "}{qq.q}
+              </Text>
+              {qq.origins && qq.origins.length > 0 && (
+                <Box mt={2}><OriginMark of={qq.origins} /></Box>
+              )}
+              {sentences
+                ? <Stack gap={4} mt={6}>{buttons}</Stack>
+                : <Group gap="xs" mt={6}>{buttons}</Group>}
+              {answered && (
+                <>
+                  <Text size="sm" mt={6} c={right ? "teal" : "red"}>
+                    <b>{right ? "Yes." : `No — ${qq.options[qq.correct]}.`}</b>{" "}
+                    <Text span c="var(--mantine-color-text)">{qq.feedback}</Text>
+                  </Text>
+                  <Text size="xs" c="dimmed" mt={4}>
+                    {"Back to: "}
+                    {qq.steps.map(titleOf).join("; ")}
+                  </Text>
+                </>
+              )}
+            </Box>
+          );
+        })}
       </Stack>
     </Box>
   );

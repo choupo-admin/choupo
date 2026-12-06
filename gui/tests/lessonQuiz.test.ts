@@ -76,8 +76,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 }));
 
 
-import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
-import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
+import type { QuizQuestion, QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
 import { METHOD_TOOLS, type MethodToolId } from "../src/ui/methods/registry.js";
 import { STANDARD_STATE_QUIZ, STANDARD_STATE_STEPS } from "../src/ui/methods/standardStateLesson.js";
 import { MCCABE_QUIZ, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
@@ -128,7 +127,6 @@ import { ADS_SEL_QUIZ, ADS_SEL_STEPS } from "../src/ui/methods/adsorbentSelectio
 import { FOUR_WAYS_QUIZ, FOUR_WAYS_STEPS, FourWaysMixtureTool } from "../src/ui/methods/FourWaysMixtureTool.js";
 import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
-import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
 import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesson.js";
 import { FilterPressTool } from "../src/ui/methods/FilterPressTool.js";
@@ -336,13 +334,6 @@ interface QuizEntry {
 
 /** THE COVERAGE REQUIREMENT: the tools that must end with a quiz. */
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
-  //  C535 S5: no `tool` here (check (d)): the chapter draws nothing of its quiz before the
-  //  student commits the two predictions (tests/whichTowel.test.ts renders it after).
-  "which-towel-dries-first": {
-    quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
-    lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
-    file: "src/ui/methods/WhichTowelTool.tsx",
-  },
   "why-did-it-not-dry": {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
@@ -896,9 +887,6 @@ describe.each(quizzed.map((t) => [t.id, t] as const))("%s: its quiz", (id, t) =>
   });
   if (e.tool) {
     it("(d) the rendered tool shows every question", () => {
-      //  C535 pilot pages draw nothing of their checks before the prediction is committed.
-      commitPrediction("why-time", 1);
-      for (const id of ["chart-more-water", "drying-pace"]) commitPrediction(id, 0);
       const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(e.tool!)));
       expect(html).toContain("data-lesson-quiz");
       for (const q of e.quiz) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);
@@ -930,74 +918,5 @@ describe("no quiz outside the table", () => {
         .toBe([...src.matchAll(/<LessonQuiz\b[^>]*?questions=\{\w+\}/gs)].length);
     }
     expect(seen).toBe(Object.keys(QUIZZES).length);
-  });
-});
-
-//  C535 pilot S2: hint, second try, decision.  All optional; the pure
-//  `pickStatus` holds the logic, `QuizQuestionView` draws a given state.
-describe("recovery and decision (C535 S2)", () => {
-  const LESSON: QuizStepRef[] = [{ n: 1, title: "First" }, { n: 2, title: "Second" }];
-  const plain: QuizQuestion = {
-    id: "plain", q: "Which is right?", options: ["Alpha one", "Beta two", "Gamma three"],
-    correct: 1, feedback: "Because beta.", steps: [1],
-  };
-  const hinted: QuizQuestion = { ...plain, id: "hinted", hint: "Compare the two columns.", hintStep: 2 };
-  const decision: QuizQuestion = {
-    ...hinted, id: "decision",
-    data: [{ label: "Y_s", value: "0.040", origin: "assumption" }],
-    justify: { q: "Why?", options: ["Reason A", "Reason B", "Reason C", "Reason D"], correct: 2,
-      feedback: "Y_s beats Y_air." },
-  };
-  const html = (qq: QuizQuestion, tries: number[], just: number[] = []): string =>
-    renderToStaticMarkup(createElement(MantineProvider, null,
-      createElement(QuizQuestionView, { qq, index: 0, tries, justTries: just, lesson: LESSON,
-        onPick: () => undefined, onPickJustify: () => undefined })));
-
-  it("(a) no hint: the first pick resolves, right or wrong, as before", () => {
-    expect(pickStatus(plain, [])).toBe("open");
-    expect(pickStatus(plain, [0])).toBe("resolved");
-    expect(pickStatus(plain, [1])).toBe("resolved");
-    const h = html(plain, [0]);
-    expect(h).toContain("No — Beta two.");
-    expect(h).toContain("Because beta.");
-    expect(h).toContain("Back to: ");
-    expect(h).not.toContain("Not yet");
-    expect(h).not.toContain("data-struck");
-    expect(html(plain, [1])).toContain("Yes.");
-  });
-
-  it("(b) hint: a wrong first pick shows the hint and no right option; the second resolves", () => {
-    expect(pickStatus(hinted, [1])).toBe("resolved");
-    expect(pickStatus(hinted, [0])).toBe("hint");
-    expect(pickStatus(hinted, [0, 2])).toBe("resolved");
-    const h = html(hinted, [0]);
-    expect(h).toContain("Not yet.");
-    expect(h).toContain("Compare the two columns.");
-    expect(h).toContain("Look at: 2 · Second");
-    expect(h).toContain("data-struck");
-    expect(h).not.toContain("Because beta.");
-    expect(h).not.toContain("No — ");
-    expect(h).not.toContain("Yes.");
-    const done = html(hinted, [0, 1]);
-    expect(done).toContain("Yes.");
-    expect(done).toContain("Because beta.");
-    expect(html(hinted, [0, 2])).toContain("No — Beta two.");
-  });
-
-  it("(c) justify appears only after the choice resolves and is checked the same way", () => {
-    expect(html(decision, [])).not.toContain("data-quiz-justify");
-    expect(html(decision, [0])).not.toContain("data-quiz-justify");
-    expect(html(decision, [])).toContain("data-quiz-data");
-    const h = html(decision, [1]);
-    expect(h).toContain("data-quiz-justify");
-    expect(h).toContain("Reason C");
-    expect(h).not.toContain("data-quiz-decision");
-    const wrong = html(decision, [1], [0]);
-    expect(wrong).toContain("Not yet.");
-    expect(wrong).not.toContain("data-quiz-decision");
-    const both = html(decision, [1], [0, 2]);
-    expect(both).toContain("data-quiz-decision");
-    expect(both).toContain("Decision: Beta two. Reason: Reason C.");
-    expect(both).toContain("Y_s beats Y_air.");
   });
 });

@@ -49,7 +49,7 @@ import { CV_LIMITS, CV_QUIZ, CV_STEPS, FAIL_SERVICES, type FailAction } from "./
 import { cavitationIndex, chokedLiquidDrop, FL_DEFAULT, liquidRegime, recordScalar } from "./letdown.js";
 import { DEFAULT_PUMP_KNOBS, findPumpSystemSweep, pumpSystemOverrides } from "./PumpSystemTool.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonLimits, lessonStepper } from "./lessonStep.js";
 import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
@@ -541,7 +541,6 @@ export function ControlValveTool(): JSX.Element {
         {card7}
         <LessonLimits limits={CV_LIMITS} />
         <LessonQuiz title="Check your understanding" questions={CV_QUIZ} lesson={CV_STEPS} />
-        <LessonReferences tool="control-valve" />
         <Text size="sm">
           Related:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("letdown")}>Large pressure letdown</Anchor>{" "}

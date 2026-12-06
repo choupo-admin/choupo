@@ -110,7 +110,6 @@ License
 
 import { useMemo, useState } from "react";
 import { lessonStepper, LessonReferences } from "./lessonStep.js";
-import { LessonLead } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Button, Collapse, Group, Loader, SegmentedControl, Stack, Table,
   Text, Title,
@@ -1043,20 +1042,6 @@ export function PinchCompositeTool(
   const step4 = lessonStep(4);
   const step5 = lessonStep(5);
 
-  /** The ten-minute lead (C535): it ORIENTS and gives no number, because the
-   *  page asks the student to predict before each run. */
-  const PINCH_LEAD = (
-    <>
-      How much heating and cooling must this plant buy, at the least, before a
-      single exchanger is designed?  You draw the hot and the cold composite
-      curves from the engine&apos;s stream table, choose the smallest
-      temperature difference you accept between them (ΔT_min), and read where
-      the curves pinch, how much heat the process can give itself, and what is
-      left to the utilities.  Before each run you write your guess; the
-      engine&apos;s answer is printed beside it.
-    </>
-  );
-
   const lessonHead = fixedSource ? null : (
     <Box>
       <Title order={3}>
@@ -1067,7 +1052,6 @@ export function PinchCompositeTool(
         turn out to be the same rule.  The page is in three parts: understand
         the problem, experiment with it, verify every number.
       </Text>
-      <LessonLead lead={PINCH_LEAD} />
       <Box mt={8}><MomentsNav /></Box>
     </Box>
   );

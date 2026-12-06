@@ -35,7 +35,7 @@
 
 import { useMemo, useState } from "react";
 import { Alert, Anchor, Badge, Box, Button, Chip, Group, Loader, SegmentedControl, Slider, Stack,
-  Table, Text } from "@mantine/core";
+  Table, Text, Title } from "@mantine/core";
 
 import { findDesignSheet } from "../../case/designSheet.js";
 import { useMethodRun, type MethodRunState } from "../../case/methodRun.js";
@@ -53,10 +53,12 @@ import {
   CC_LIMITS, CC_QUIZ, CC_STEPS, GRID, GRID_MACHINES, GRID_QUESTIONS, type Favour, type GridQuestionId,
 } from "./compressorChoiceLesson.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { LessonLimits, lessonStepper } from "./lessonStep.js";
+import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 
+const step = lessonStepper(CC_STEPS);
 
 /** The feed the air witness declares (0/feed): the page scales it for card 5. */
 export const AIR_FEED_KMOL_H = { N2: 360.0, O2: 95.0 } as const;
@@ -500,37 +502,29 @@ export function CompressorChoiceTool(): JSX.Element {
     </Box>
   );
 
-  const lead = dutyA ? (
-    <>
-      The question: which compressor does a duty need, and how far can it be turned down? The one
-      idea: a machine is chosen from a volume and a ratio, not from a power. The first number, read
-      from the engine&apos;s run of the air machine: {fx(dutyA.cfm, 0)} cfm
-      ({fx(dutyA.m3h, 0)} m³/h) at a pressure ratio of {fx(dutyA.ratio, 2)}, which is where the
-      chart of card 2 places it
-      {A.compressor?.compressor?.machine ? <> (the engine picked: {A.compressor.compressor.machine})</> : null}.
-    </>
-  ) : (
-    <>
-      The question: which compressor does a duty need, and how far can it be turned down? The one
-      idea: a machine is chosen from a volume and a ratio, not from a power. The first number (the
-      air machine&apos;s volume and ratio) appears here when the engine&apos;s run has finished.
-    </>
-  );
-  const bench = (node: JSX.Element): Piece => ({ kind: "bench", node });
-  const st = (n: number): Piece => ({ kind: "step", n });
-  const doc: LessonDoc = {
-    title: "Which compressor, and how far can I turn it down?",
-    lead,
-    question: "A compressor is chosen from a volume and a ratio, not a power. This page takes the duty "
-      + "from the engine, draws the chart the engine selects from, gives the questions a plant "
-      + "engineer asks beyond the chart, shows the highest pressure the machine can make, and prices "
-      + "what it costs to keep a centrifugal machine away from surge at part load.",
-    steps: CC_STEPS, quiz: CC_QUIZ, limits: CC_LIMITS,
-    sections: {
-      question: [st(1), bench(card1)],
-      try: [st(2), bench(card2), st(3), bench(card3)],
-      see: [st(4), bench(card4)],
-      why: [st(5), bench(card5), bench(
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
+        <Box>
+          <Title order={4}>Which compressor, and how far can I turn it down?</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            A compressor is chosen from a volume and a ratio, not a power. This page takes the duty from the engine, draws the chart the
+            engine selects from, gives the questions a plant engineer asks beyond the chart, shows the highest pressure the machine can
+            make, and prices what it costs to keep a centrifugal machine away from surge at part load.
+          </Text>
+        </Box>
+        {step(1)}
+        {card1}
+        {step(2)}
+        {card2}
+        {step(3)}
+        {card3}
+        {step(4)}
+        {card4}
+        {step(5)}
+        {card5}
+        <LessonLimits limits={CC_LIMITS} />
+        <LessonQuiz title="Check your understanding" questions={CC_QUIZ} lesson={CC_STEPS} />
         <Text size="sm">
           Related:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("compression")}>Compressing a gas</Anchor>{" "}
@@ -540,8 +534,7 @@ export function CompressorChoiceTool(): JSX.Element {
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("pump-system")}>Pump vs system curve</Anchor>{" "}
           (the same question for a liquid).
         </Text>
-      )],
-    },
-  };
-  return <LessonDocument tool="compressor-choice" doc={doc} />;
+      </Stack>
+    </Box>
+  );
 }

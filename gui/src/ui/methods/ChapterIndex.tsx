@@ -135,7 +135,7 @@ export function ChapterIndex({ rootRef, tool }: {
     if (!root) return;
     if (!started.current || started.current.seq !== request.seq)
       started.current = { seq: request.seq, at: Date.now() };
-    const el = resolveChapter(root, request.key, tool);
+    const el = resolveChapter(root, request.key);
     if (el) {
       clearMethodChapterRequest(request.seq);
       // Jump now, and again once the page has settled: a lazy tool's runs

@@ -61,31 +61,22 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Below ambient, cold is paid for in work",
-    body: "How much electricity does one kilowatt of cold cost, and why does it "
-      + "climb so fast as the cold gets colder?  A real refrigerator "
-      + "EVAPORATES its fluid a few kelvin below the cold it serves (the "
-      + "evaporator difference) and CONDENSES it above the temperature of "
-      + "its heat sink, cooling water or air.  A reversible machine between "
-      + "those two temperatures needs the work Q_c (T_cond - T_evap)/T_evap; "
-      + "its coefficient of performance is the inverse of that ratio.  The "
-      + "work per kilowatt of cold falls to nothing when the evaporator "
-      + "reaches the condenser (then cooling water or air does the job and "
-      + "no refrigerator is needed: the card says so and shows no number) "
-      + "and climbs steeply as T_evap falls.  A real machine reaches only a "
-      + "fraction of the Carnot COP; that fraction depends on the machine, so "
-      + "the card takes it as YOUR input.  The catalogue's ammonia "
-      + "refrigeration record (data/standards/utilities/refrigerationNH3.dat) "
-      + "assumes 0.50 with evaporation at 239.82 K and condensation at "
-      + "308.15 K: Carnot COP 3.51, so 1.75.  Its chilled-water record "
-      + "(chilledWater.dat) quotes a COP of about 4 to 5, because its cold is "
-      + "7 to 12 degrees C, far from the ammonia record's.",
-    formula: String.raw`\mathrm{COP}_\mathrm{Carnot} = \frac{T_\mathrm{evap}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad w = \frac{1}{\varphi\,\mathrm{COP}_\mathrm{Carnot}}`,
+    body: "Cold is the mirror image.  To remove heat Q_c at a temperature T_c "
+      + "below ambient and reject it at T_0, a reversible refrigerator needs "
+      + "the work Q_c (T_0 - T_c)/T_c; its coefficient of performance is the "
+      + "inverse of that ratio.  The work per kilowatt of cold is zero at "
+      + "ambient and climbs steeply as T_c falls, which is why a very cold "
+      + "utility is expensive even before the machine's own inefficiency.  A "
+      + "real machine reaches only a fraction of the ideal COP; that fraction "
+      + "depends on the machine and the duty, so the card takes it as YOUR "
+      + "input (its default of 0.5 is a placeholder, not a measured value).",
+    formula: String.raw`\mathrm{COP}_\mathrm{ideal} = \frac{T_c}{T_0 - T_c}, \qquad w = \frac{T_0 - T_c}{T_c\,\varphi}`,
     where: [
-      { sym: "\\mathrm{COP}_\\mathrm{Carnot}", means: "The coefficient of performance of a reversible refrigerator working between the evaporating and the condensing temperature: cold removed per unit of work.", unit: "-" },
-      { sym: "T_\\mathrm{evap}", means: "The absolute temperature at which the refrigerant evaporates: the cold temperature minus the evaporator difference.", unit: "K" },
-      { sym: "T_\\mathrm{cond}", means: "The absolute temperature at which the refrigerant condenses and the heat is rejected, to cooling water or air.  Your input.", unit: "K" },
-      { sym: "w", means: "The electricity per unit of cold for a machine reaching the fraction φ of the Carnot COP.", unit: "kW per kW of cold" },
-      { sym: "\\varphi", means: "The fraction of the Carnot COP the machine reaches.  Your input; a real machine's value is a measurement.", unit: "-" },
+      { sym: "\\mathrm{COP}_\\mathrm{ideal}", means: "The coefficient of performance of a reversible refrigerator: cold removed per unit of work.", unit: "-" },
+      { sym: "T_c", means: "The absolute temperature at which the cold is delivered (the refrigerated stream).", unit: "K" },
+      { sym: "T_0", means: "The ambient temperature the heat is rejected to (as in step 1).", unit: "K" },
+      { sym: "w", means: "The work per unit of cold for a machine reaching the fraction φ of the ideal COP.", unit: "kW per kW of cold" },
+      { sym: "\\varphi", means: "The fraction of the ideal COP the machine reaches.  Your input; a real machine's value is a measurement.", unit: "-" },
     ],
   },
   {
@@ -105,33 +96,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "ranked by its Carnot factor against your T_0: its exergy per kW of "
       + "heat (or per kW of cold).  That is a relative worth in work, not "
       + "money.  The choice of rung for a duty is the subject of pinch "
-      + "analysis, which the Pinch composite curves page draws.  The cold "
-      + "end of the ladder is a ladder of FLUIDS, and two rules you can "
-      + "derive set which fluid serves which cold.  (a) An evaporator kept "
-      + "above 1 atm, so that air cannot leak in, cannot go below the "
-      + "fluid's normal boiling point.  (b) A fluid cannot condense above "
-      + "its critical temperature, so a fluid whose critical temperature is "
-      + "below the cooling-water temperature cannot reject its heat to "
-      + "cooling water and needs a warmer refrigerant to condense it: a "
-      + "cascade.  The catalogue's component records give (normal boiling "
-      + "point, critical temperature): ammonia (NH3.dat) 239.82 K, 405.40 K; "
-      + "propane (propane.dat) 231.02 K, 369.83 K; propylene (propylene.dat) "
-      + "225.46 K, 365.57 K; ethane (ethane.dat) 184.55 K, 305.32 K; "
-      + "ethylene (ethylene.dat) 169.42 K, 282.34 K; methane (CH4.dat) "
-      + "111.66 K, 190.56 K; nitrogen (N2.dat) 77.35 K, 126.20 K.  Ammonia "
-      + "and propane reach about -33 and -42 degrees C and condense on "
-      + "cooling water; ethane's critical temperature (32 degrees C) is "
-      + "below a warm cooling-water return, so it sits in the low stage of a "
-      + "cascade under propane or propylene; ethylene, methane and nitrogen "
-      + "are critical well below ambient and always need a stage above "
-      + "them.  Above the fluids sit the secondary coolants the catalogue "
-      + "carries: chilled water (chilledWater.dat, 7 to 12 degrees C) and "
-      + "propylene-glycol brine (refrigerationPG.dat, 0 to 5 degrees C; its "
-      + "note says that below about -25 degrees C a direct refrigerant is "
-      + "better).  Of all these the catalogue prices three as utilities "
-      + "today: chilledWater, refrigerationPG and refrigerationNH3; the "
-      + "other fluids are not priced utilities.  The refrigerant card computes "
-      + "the degrees C from the kelvin the records give.",
+      + "analysis, which the Pinch composite curves page draws.",
     formula: String.raw`\ln\frac{p}{P_\mathrm{crit}} = \frac{T_\mathrm{crit}}{T}\sum_{i=1}^{6} a_i\,u^{e_i}, \qquad u = 1 - \frac{T}{T_\mathrm{crit}}`,
     where: [
       { sym: "p", means: "The saturation pressure of water at T; the card inverts the equation to find the T that gives the pressure you choose.", unit: "Pa" },
@@ -159,15 +124,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "cooling-water temperature plus dT_min cannot be recovered into "
       + "anything but the cooling water (or air) itself.  For that low-grade "
       + "heat the options are heat pumps, absorption chillers and organic "
-      + "Rankine cycles; the page computes the heat pump and only names the "
-      + "other two.  A heat pump takes heat from a source, spends electricity "
-      + "and delivers heat at a higher temperature: with its evaporator a "
-      + "few kelvin below the source and its condenser a few kelvin above "
-      + "the delivery, the Carnot heating COP is T_cond/(T_cond - T_evap), "
-      + "and the heat delivered equals the cold taken plus the work.  From a "
-      + "source at 20 degrees C to heat at 80 degrees C with 5 K at each "
-      + "exchanger: 288.15 K and 358.15 K, Carnot 5.12, so 2.56 kW of heat "
-      + "per kW of electricity at half of Carnot.  U and every "
+      + "Rankine cycles; the page names them and computes none.  U and every "
       + "stream value are YOUR inputs: this is the arithmetic of the "
       + "trade, not a design.",
     formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
@@ -290,7 +247,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
     id: "inputs-not-facts",
     title: "Every utility value on the page is yours.",
     body: "The page states no price, no catalogue temperature for oil or fired "
-      + "heaters, no real refrigerator COP (the fraction of Carnot is yours) and no heat-transfer coefficient: "
+      + "heaters, no real refrigerator COP and no heat-transfer coefficient: "
       + "each is an input with a default that is a placeholder.  Only the "
       + "steam saturation temperatures come from a model (the engine's water "
       + "vapour-pressure equation).  The cost shown is relative exergy, not money.",
@@ -307,8 +264,8 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
     title: "The recovery card is one exchanger, not a network.",
     body: "It exchanges one hot stream with one cold stream and sends the rest "
       + "to cooling water.  It does not find the pinch of a whole process, "
-      + "does not cost area, and does not compute absorption chillers or "
-      + "organic Rankine cycles, which it only names.",
+      + "does not cost area, and does not compute heat pumps, absorption "
+      + "chillers or organic Rankine cycles, which it only names.",
   },
   {
     id: "chemistry-is-text",

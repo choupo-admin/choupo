@@ -95,27 +95,15 @@ export const CHAPTER_ALIASES: Readonly<Record<string, { tool: string; key: strin
     { tool: "dryer-selection", key: "which-way-the-gas-meets-the-solid" },
   // dryer-selection, 2026-11-28 (C535 S3): the four parts became the fixed sections; the two
   // part titles that are no longer headings open the section that holds their content.
-  "choose-which-dryers-stay-in-the-race": { tool: "dryer-selection", key: "what-the-feed-allows" },
-  "what-to-ask-of-the-product": { tool: "dryer-selection", key: "what-the-sale-does-not-show" },
+  "choose-which-dryers-stay-in-the-race": { tool: "dryer-selection", key: "the-question" },
+  "what-to-ask-of-the-product": { tool: "dryer-selection", key: "why-it-goes-wrong" },
 };
 
 /** The element a chapter key names inside `root`, or null when the page does
  *  not (yet) draw it.  Resolution order: a heading whose key matches; an
- *  element anchored with that key; then the section keywords.  An old key of
- *  CHAPTER_ALIASES is followed only when the key itself is not on the page
- *  and, when the caller names its tool, only for the tool the alias belongs
- *  to: the table is keyed by slug alone, and before 2026-12-05 it rewrote the
- *  key first, on every page, so a page whose own heading had one of those
- *  slugs would have been sent to a section of dryer-selection. */
-export function resolveChapter(root: ParentNode, key: string, tool?: string): Element | null {
-  const direct = resolveKey(root, key);
-  if (direct) return direct;
-  const alias = CHAPTER_ALIASES[key];
-  if (!alias || (tool !== undefined && alias.tool !== tool)) return null;
-  return resolveKey(root, alias.key);
-}
-
-function resolveKey(root: ParentNode, key: string): Element | null {
+ *  element anchored with that key; then the section keywords. */
+export function resolveChapter(root: ParentNode, key: string): Element | null {
+  key = CHAPTER_ALIASES[key]?.key ?? key;
   const [section, item] = key.includes("/") ? key.split("/", 2) as [string, string] : [key, ""];
   const headings = [...root.querySelectorAll(CHAPTER_SELECTOR)];
   if (!item) {

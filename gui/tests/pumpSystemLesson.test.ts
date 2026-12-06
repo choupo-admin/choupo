@@ -418,9 +418,8 @@ describe("the honest half", () => {
 
 describe("the tool renders it as a scrolling lesson", () => {
   it("scrolls and is no longer a panel", () => {
-    //  Since C535 the scroll container and its width belong to LessonDocument.
-    expect(SRC).toContain("<LessonDocument");
-    expect(SRC).toContain('tool="pump-system"');
+    expect(SRC).toContain('overflowY: "auto"');
+    expect(SRC).toContain("maxWidth: 940");
     expect(SRC).not.toContain("MethodSetupRail");
   });
 
@@ -431,27 +430,21 @@ describe("the tool renders it as a scrolling lesson", () => {
     //  each curve is made of) now explain what has just been drawn.
     //  The RENDER site, never an import at the top of the file: the point is
     //  where the chart APPEARS on the page.
-    //  C535: the order is the sections of the doc: step 1 in "question", the
-    //  curves block in "try", steps 2-3 in "see", steps 4-5 in "why".
-    const secs = SRC.slice(SRC.indexOf("sections: {"));
-    const at = (t: string): number => secs.indexOf(t);
-    expect(at("question: [{ kind: \"step\", n: 1 }]")).toBeGreaterThan(0);
-    expect(at("try: [{ kind: \"bench\", node: curvesBlock }]"))
-      .toBeGreaterThan(at("question:"));
-    expect(at("see: [{ kind: \"step\", n: 2 }, { kind: \"step\", n: 3 }]"))
-      .toBeGreaterThan(at("try:"));
-    expect(at("why: [{ kind: \"step\", n: 4 }, { kind: \"step\", n: 5 }]"))
-      .toBeGreaterThan(at("see:"));
-    //  the chart is drawn inside the curves block, built before the doc
-    expect(SRC.indexOf("<PumpSystemChart")).toBeLessThan(SRC.indexOf("const doc: LessonDoc"));
-    expect(SRC).toContain("limits: PUMP_LIMITS");
+    const plot = SRC.indexOf("<PumpSystemChart");
+    expect(plot).toBeGreaterThan(0);
+    expect(SRC.indexOf("{lessonStep(1)}"), "step 1 is after the plot")
+      .toBeLessThan(plot);
+    for (const n of [2, 3, 4, 5])
+      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is before the plot`)
+        .toBeGreaterThan(plot);
+    expect(SRC.indexOf("{lessonLimits}")).toBeGreaterThan(plot);
   });
 
   it("has ONE lesson renderer, reachable from every branch", () => {
     //  The empty states are panes INSIDE the one page, not returns of their
     //  own, so the lesson cannot vanish exactly when there is nothing to
     //  explain.  One renderer, one page-level return.
-    expect(SRC.match(/<LessonDocument /g)).toHaveLength(1);
+    expect(SRC.match(/const lessonStep = /g)).toHaveLength(1);
     expect(SRC.match(/^\s*return \(\s*$/gm)!.length).toBeGreaterThan(0);
     expect(SRC).toContain("No pump-vs-system sweep in this run.");
   });

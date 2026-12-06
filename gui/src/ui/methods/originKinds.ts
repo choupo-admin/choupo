@@ -88,37 +88,3 @@ export const ORIGIN_COLOR: Readonly<Record<OriginKind, string>> = {
   reference: "orange",
   assumption: "gray",
 };
-
-/** THE STUDENT'S WORDS (DEV.md 4c C535, S3).  What the visible badge reads
- *  where the family is switched on (see STUDENT_WORDS_FAMILIES).  Display
- *  only: `data-origin`, the registry's `origins` and the four kinds above do
- *  not change.  An engine mark WITHOUT a `run` reads this neutral phrase;
- *  with one it reads "computed now by Choupo" or "stored result of case". */
-export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
-  engine: "computed by Choupo",
-  page: "see the arithmetic",
-  reference: "reference value",
-  assumption: "assumed",
-};
-
-/** The families whose pages speak the student's words: the pilot (Drying)
- *  only; it grows by decision, after the owner has judged it in the browser.
- *  Every other family renders the kind names exactly as before. */
-export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying"];
-
-export type OriginWordsMode = "kinds" | "words";
-
-/** The mode for a family id (null = a tool in no family): "kinds" unless the
- *  family is on the pilot list. */
-export function originWordsMode(familyId: string | null | undefined): OriginWordsMode {
-  return familyId != null && STUDENT_WORDS_FAMILIES.includes(familyId) ? "words" : "kinds";
-}
-
-/** An engine mark's run, told apart as the student needs it: a value a
- *  control updates ("live", computed now in this browser) against one that
- *  belongs to a stored run ("recorded", it does not move with the controls).
- *  Not a fifth origin: both are the engine. */
-export type EngineRun =
-  | { mode: "live"; case: string; responds?: readonly string[]; busy?: boolean;
-      runKey?: string | number }
-  | { mode: "recorded"; case: string; commit: string };

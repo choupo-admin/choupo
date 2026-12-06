@@ -25,10 +25,10 @@
   the cited engine lines are held to the words the page says they hold.
 \*---------------------------------------------------------------------------*/
 
-import { beforeEach, describe, it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createElement, type FC } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 
@@ -53,12 +53,6 @@ import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { decidedRows, measuredRows } from "../src/ui/methods/DryerTestsCard.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
-import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
-import { leadProblems } from "../src/ui/methods/lessonDocument.js";
-import {
-  WHY_PREDICTIONS, buildDiagnoseDecision, decidingNumbers, loadDiagnoseRecording, observedTime,
-  remediesOf, rightRemedy, type RecordedDiagnose,
-} from "../src/ui/methods/whyDidItNotDryDecision.js";
 
 const read = (rel: string): string => readFileSync(join(REPO, rel), "utf-8");
 
@@ -279,12 +273,6 @@ describe("the pages", () => {
     }
   });
   it("page A shows its three cards, its tolerances, its no-kinetics notice and no particle temperature", () => {
-    // the cards are drawn after the prediction (C535 S7); before it there are none and no engine mark
-    resetPredictions();
-    const before = html(WhyDidItNotDryTool);
-    expect(before).toContain("Commit my prediction");
-    for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"']) expect(before).not.toContain(a);
-    commitPrediction("why-time", 1);
     const h = html(WhyDidItNotDryTool);
     for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"',
       "data-tolerances", "data-no-kinetics", "Why did it not dry?", "Ten percent of what?"])
@@ -293,31 +281,26 @@ describe("the pages", () => {
     expect(h).not.toMatch(/T_particle|particle temperature [=:]/);
   });
   it("the drying page shows the three new cards after the original five steps", () => {
-    commitPrediction("drying-pace", 1);   // the page draws its steps and cards after the prediction (C535 S6)
     const h = html(DryingCurveTool);
     expect(h).toContain("The drying curve, and what decides the time");
     expect(h).toContain("6 · To dry faster, load less");
     expect(h).toContain("8 · The spray chamber");
   });
-  it("the selection page is one lesson document of blocks: question, the prediction and the selector, the explanations, the checks, the foot; the kept headings, no hand parts", () => {
-    commitPrediction("choose-type", 2);
+  it("the selection page is one lesson document: six sections in order, the selector first, the kept headings, no hand parts", () => {
     const h = html(DryerSelectionTool);
     const at = (needle: string): number => h.indexOf(needle);
-    // the harness selectors of the old sections survive: question, try (act), see (explain), check, limits
-    const q = at('data-lesson-section="question"'), tr = at('data-lesson-section="try"');
-    const see = at('data-lesson-section="see"'), lim = at('data-lesson-section="limits"');
-    for (const p of [q, tr, see, lim]) expect(p).toBeGreaterThan(0);
-    expect(q).toBeLessThan(tr);
-    expect(tr).toBeLessThan(see);
-    expect(at('data-lesson-anchor="check"')).toBeGreaterThan(tr);
-    expect(lim).toBeGreaterThan(at('data-card="bill-of-tests"'));
-    // the selector (act) comes before any table; the arrangements and the bill of tests sit in the explanations
-    expect(at("data-dryer-tree")).toBeGreaterThan(tr);
-    expect(at("data-dryer-tree")).toBeLessThan(see);
+    const sections = ["question", "try", "see", "why", "check", "limits"].map((k) => at(`data-lesson-section="${k}"`));
+    for (const p of sections) expect(p).toBeGreaterThan(0);
+    expect([...sections].sort((a, b) => a - b)).toEqual(sections);
+    // the selector (Try) comes before any table; the bill of tests and the arrangements sit in See / Why
+    expect(at("data-dryer-tree")).toBeGreaterThan(sections[1]!);
+    expect(at("data-dryer-tree")).toBeLessThan(sections[2]!);
     expect(at("data-dryer-tree")).toBeLessThan(at("data-dryer-comparison"));
     expect(at("data-dryer-tree")).toBeLessThan(at("data-table=\"muj-1.1\""));
-    expect(at(">Which way the gas meets the solid</h5>")).toBeGreaterThan(see);
-    expect(at('data-card="bill-of-tests"')).toBeGreaterThan(at(">Which way the gas meets the solid</h5>"));
+    expect(at(">Which way the gas meets the solid</h5>")).toBeGreaterThan(sections[2]!);
+    expect(at(">Which way the gas meets the solid</h5>")).toBeLessThan(sections[3]!);
+    expect(at('data-card="bill-of-tests"')).toBeGreaterThan(sections[3]!);
+    expect(at('data-card="bill-of-tests"')).toBeLessThan(sections[4]!);
     for (const t of ["The nine side by side", "Which way the gas meets the solid", "What the sale does not show"])
       expect(at(`>${t}</h5>`), t).toBeGreaterThan(0);
     for (const needle of ["Ask the tree", "data-habitual-tables", "data-dryer-energy",
@@ -369,105 +352,5 @@ describe("two texts that stated what the goldens deny are corrected", () => {
     expect(t).not.toMatch(/carrying fines|carries fines|carry fines/);
     const g = read("tutorials/plant/ChemicalPlantTutorial/expected");
     expect(g).toMatch(/kpi\s+DRYING\.CY\s+solidsIn_mass\s+0\s/);
-  });
-});
-
-
-// ---- C535 S7: the Diagnose chapter on blocks ---------------------------------
-
-const pageHtml = (c: () => JSX.Element): string =>
-  renderToStaticMarkup(createElement(MantineProvider, null, createElement(c)));
-
-const recFixture = (over?: Partial<Record<string, number>>): RecordedDiagnose => {
-  const k = (X: number, Yo: number, To: number) => ({ X_final: X, X_equilibrium_inlet_air: 0.001, Y_air_in: 0.01, Y_air_out: Yo, T_air_out: To });
-  return {
-    case: "tutorials/steady/drying/convDryer01_sugar_curve", engineCommit: "abc1234", specification: 0.008,
-    options: [
-      { id: "asIs", label: "Do nothing", unit: "co", moved: "nothing", kpis: k(0.024, 0.039, 360) },
-      { id: "air", label: "Double the air", unit: "co", moved: "air", kpis: k(over?.air ?? 0.010, 0.027, 387) },
-      { id: "area", label: "Double the area", unit: "co", moved: "area", kpis: k(0.021, 0.040, 359) },
-      { id: "counter", label: "Counter-current", unit: "counter", moved: "flow", kpis: k(over?.counter ?? 0.0047, 0.042, 353) },
-    ],
-  };
-};
-
-describe("Diagnose: the prediction and the blocks", () => {
-  beforeEach(() => resetPredictions());
-  it("the prediction orders the four chips: none, some or all time-limited", () => {
-    expect(observedTime(["air-limited", "air-limited", "isotherm-bound", "time-limited"])).toBe(1);
-    expect(observedTime(["air-limited", "air-limited", "isotherm-bound", "not-classified"])).toBe(2);
-    expect(observedTime(["time-limited", "time-limited"])).toBe(0);
-    expect(observedTime(["air-limited", null])).toBeNull();
-    expect(observedTime([])).toBeNull();
-  });
-  it("no engine mark and no card before the commit; every card after it", () => {
-    const before = pageHtml(WhyDidItNotDryTool);
-    expect(before).toContain("Commit my prediction");
-    expect(before).not.toContain("data-origin=");
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const after = pageHtml(WhyDidItNotDryTool);
-    for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"']) expect(after).toContain(a);
-  });
-  it("draws the five anchors, question first and limits last, with the diagnose block kept", () => {
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const a = [...pageHtml(WhyDidItNotDryTool).matchAll(/data-lesson-anchor="(\w+)"/g)].map((m) => m[1]!);
-    expect(a[0]).toBe("question");
-    expect(a[a.length - 1]).toBe("limits");
-    for (const x of ["question", "act", "explain", "check", "limits", "diagnose"]) expect(a).toContain(x);
-  });
-  it("the lead orients, holds no digit and none of the quiz's right answers, and names where the answer is", () => {
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const h = pageHtml(WhyDidItNotDryTool);
-    const lead = /data-lesson-lead[^>]*>([\s\S]*?)<\/div><\/div>/.exec(h)?.[1] ?? "";
-    const text = lead.replace(/<[^>]+>/g, " ");
-    expect(text.length).toBeGreaterThan(50);
-    expect(leadProblems({ title: "", question: "", steps: [], quiz: WHY_QUIZ, limits: [] }, text.split("Short of time")[0]!)).toEqual([]);
-    expect(h).toContain('href="#lesson-block-ceilings"');
-    expect(h).not.toContain("88.9");
-  });
-  it("every quiz question has a hint that points to a step of the lesson, and none gives the right option away", () => {
-    for (const q of WHY_QUIZ) {
-      expect(q.hint, q.id).toBeTruthy();
-      expect(WHY_STEPS.some((s) => s.n === q.hintStep), q.id).toBe(true);
-      expect(q.hint!.toLowerCase(), q.id).not.toContain(q.options[q.correct]!.toLowerCase());
-    }
-  });
-  it("a_w is a reminder here: the Start chapter defines it, step 2 no longer does", () => {
-    expect(WHY_STEPS[1]!.body).toContain("Start chapter");
-    expect(WHY_STEPS[1]!.body).not.toContain("The ratio of the water vapour pressure");
-  });
-});
-
-describe("Diagnose: the decision, from a recording", () => {
-  it("is disabled, with one sentence, while the recording does not exist", () => {
-    resetPredictions(); commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(WhyDidItNotDryTool as FC<{ recorded?: RecordedDiagnose | null }>, { recorded: null })));
-    expect(h).toContain("data-decision-disabled");
-  });
-  it("every option comes from the recording; the right one is the only remedy below the specification", () => {
-    const rec = recFixture();
-    const q = buildDiagnoseDecision(rec)!;
-    expect(q.options).toEqual([...remediesOf(rec).map((o) => o.label), "None of them"]);
-    expect(remediesOf(rec)[q.correct]!.id).toBe("counter");
-    expect(q.hint).toBeTruthy();
-    expect(q.justify!.options.length).toBe(4);
-    const d = decidingNumbers(rec.options[3]!, rec.options[0]!);
-    expect(d).toEqual({ wetter: true, hotter: false });
-    expect(q.justify!.options[q.justify!.correct]).toContain("more water");
-    expect(q.justify!.options[q.justify!.correct]).toContain("cooler");
-    expect(q.data!.every((x) => x.origin === "engine" || x.origin === "assumption")).toBe(true);
-    expect(q.data!.filter((x) => x.origin === "engine").every((x) => x.note?.includes("abc1234"))).toBe(true);
-  });
-  it("is null when no remedy, or two, reach the specification", () => {
-    expect(buildDiagnoseDecision(recFixture({ counter: 0.02 }))).toBeNull();
-    expect(rightRemedy(recFixture({ air: 0.005 }))).toBeNull();
-  });
-  it("the recorded run, if present, holds the same ordering: one remedy below the specification", () => {
-    const rec = loadDiagnoseRecording();
-    expect(rec, "run bin/curate/c535_diagnose_decision.py").not.toBeNull();
-    expect(rec!.engineCommit).toMatch(/^[0-9a-f]{7,}$/);
-    expect(rightRemedy(rec!)).not.toBeNull();
-    const q = buildDiagnoseDecision(rec!)!;
-    expect(remediesOf(rec!)[q.correct]!.kpis.X_final).toBeLessThan(rec!.specification);
   });
 });

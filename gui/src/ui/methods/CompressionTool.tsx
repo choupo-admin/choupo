@@ -29,7 +29,7 @@
   the engine's own choice it reproduces the engine's total (the test holds it).
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 
 import { Alert, Badge, Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
@@ -40,8 +40,9 @@ import {
   type CompressionSheet,
 } from "./compression.js";
 import { COMPRESSION_LIMITS, COMPRESSION_QUIZ, COMPRESSION_STEPS } from "./compressionLesson.js";
+import { LessonQuiz } from "./lessonQuiz.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 
 const fx = (v: number, d: number): string => (Number.isFinite(v) ? v.toFixed(d) : "—");
@@ -332,62 +333,51 @@ export function CompressionTool(): JSX.Element {
   const realSheet = useMemo(
     () => real.result ? readCompressionSheet(real.result.designFiles, COMPRESSION_REAL_UNIT) : null,
     [real.result]);
-  const okAir = airSheet !== null && !("error" in airSheet) ? airSheet : null;
-  const okReal = realSheet !== null && !("error" in realSheet) ? realSheet : null;
-  const lead = okAir ? (
-    <>
-      The question: why can one stage not compress a gas from 1 to 12 bar, and what does staging
-      buy? The one idea: the work of a polytropic stage grows with the discharge temperature, so
-      equal ratios with intercooling cut the power and keep every discharge under the limit. The
-      first number, read from the engine&apos;s run of the air compressor: {okAir.nStages} sections
-      take {fx(okAir.powerShaft, 1)} kW against {fx(okAir.singlePassPower, 1)} kW for one adiabatic
-      pass, and the hottest discharge is {fx(okAir.TdischargeMax, 1)} K against
-      {" "}{fx(okAir.singlePassTout, 1)} K.
-    </>
-  ) : (
-    <>
-      The question: why can one stage not compress a gas from 1 to 12 bar, and what does staging
-      buy? The one idea: the work of a polytropic stage grows with the discharge temperature, so
-      equal ratios with intercooling cut the power and keep every discharge under the limit. The
-      first number (staged power against one adiabatic pass) appears here when the engine&apos;s
-      run has finished.
-    </>
+  const step = lessonStepper(COMPRESSION_STEPS);
+
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
+        <Box>
+          <Title order={3}>Compressing a gas: work, discharge temperature and staging</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            Why one stage cannot do the job, why the ratios come out equal, and what the real gas
+            adds — on the engine's staged design of an air compressor (1 to 12 bar) and of the
+            reference plant's make-up compressor (25 to 245 bar), every number read from its run.
+          </Text>
+        </Box>
+
+        {step(1)}
+        {step(2)}
+
+        <Waiting run={air} what="running choupoSolve on the air compressor witness in your browser…" />
+        {airSheet && "error" in airSheet && (
+          <Alert color="red" variant="light" title="The sheet could not be read">
+            <Text size="xs" ff="monospace">{airSheet.error}</Text>
+          </Alert>
+        )}
+        {airSheet && !("error" in airSheet) && <AnchorTable sheet={airSheet} />}
+
+        {step(3)}
+        {step(4)}
+        {airSheet && !("error" in airSheet) && <StagingBench sheet={airSheet} />}
+        {step(5)}
+
+        <Waiting run={real} what="running choupoSolve on the ammonia plant witness in your browser…" />
+        {realSheet && "error" in realSheet && (
+          <Alert color="red" variant="light" title="The sheet could not be read">
+            <Text size="xs" ff="monospace">{realSheet.error}</Text>
+          </Alert>
+        )}
+        {step(6)}
+        {realSheet && !("error" in realSheet) && <RealGasTable sheet={realSheet} />}
+
+        <LessonQuiz title="Check your understanding" questions={COMPRESSION_QUIZ}
+          lesson={COMPRESSION_STEPS} />
+
+        <LessonLimits limits={COMPRESSION_LIMITS} title="What this does not model" />
+        <LessonReferences tool="compression" />
+      </Stack>
+    </Box>
   );
-  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
-  const st = (n: number): Piece => ({ kind: "step", n });
-  const doc: LessonDoc = {
-    title: "Compressing a gas: work, discharge temperature and staging",
-    lead,
-    question: "Why one stage cannot do the job, why the ratios come out equal, and what the real gas "
-      + "adds — on the engine's staged design of an air compressor (1 to 12 bar) and of the "
-      + "reference plant's make-up compressor (25 to 245 bar), every number read from its run.",
-    steps: COMPRESSION_STEPS, quiz: COMPRESSION_QUIZ, limits: COMPRESSION_LIMITS,
-    sections: {
-      question: [st(1), st(2)],
-      try: [
-        bench(okAir && <AnchorTable sheet={okAir} />),
-        st(3), st(4),
-        bench(okAir && <StagingBench sheet={okAir} />),
-      ],
-      see: [st(5), st(6), bench(okReal && <RealGasTable sheet={okReal} />)],
-      why: [],
-    },
-  };
-  const alerts = (
-    <>
-      <Waiting run={air} what="running choupoSolve on the air compressor witness in your browser…" />
-      {airSheet && "error" in airSheet && (
-        <Alert color="red" variant="light" title="The sheet could not be read">
-          <Text size="xs" ff="monospace">{airSheet.error}</Text>
-        </Alert>
-      )}
-      <Waiting run={real} what="running choupoSolve on the ammonia plant witness in your browser…" />
-      {realSheet && "error" in realSheet && (
-        <Alert color="red" variant="light" title="The sheet could not be read">
-          <Text size="xs" ff="monospace">{realSheet.error}</Text>
-        </Alert>
-      )}
-    </>
-  );
-  return <LessonDocument tool="compression" doc={doc} alerts={alerts} />;
 }

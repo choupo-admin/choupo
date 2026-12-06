@@ -36,12 +36,13 @@
   node test environment, and transferUnitMath must stay importable by it.
 \*---------------------------------------------------------------------------*/
 
-import { useState } from "react";
-import { Alert, Box, Button, Group, Stack, Table, Text } from "@mantine/core";
+import { useMemo, useState } from "react";
+import { Alert, Box, Button, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import { LessonQuiz } from "./lessonQuiz.js";
 import { OriginMark } from "./origin.js";
 import {
   TRANSFER_UNIT_LIMITS, TRANSFER_UNIT_QUIZ, TRANSFER_UNIT_STEPS,
@@ -197,29 +198,29 @@ export function TransferUnitTool(): JSX.Element {
   const [H, setH] = useState(0.6);
   const [go, setGo] = useState(false);
   const run = useMethodRun(go ? TRANSFER_UNIT_WITNESS : null, [], "", "choupoSolve");
+  const step = useMemo(() => lessonStepper(TRANSFER_UNIT_STEPS), []);
   const N = colburnNOG(R, A);
   const Nt = kremserStages(R, A);
   const hetp = hetpFromHog(H, 1 / A);
   const bed = go && run.result ? publishedBed(run.result.profiles, run.result.kpis) : null;
-  const lead = (
-    <>
-      The question: how tall must a packed tower be, and what part of that height is the
-      chemistry and what part is the packing? The one idea: Z = H<sub>OG</sub> N<sub>OG</sub>,
-      where N<sub>OG</sub> depends only on the recovery and the absorption factor and
-      H<sub>OG</sub> only on the equipment. The first number: at R = {fmt(R, 2)} and
-      A = {fmt(A, 2)} Colburn&apos;s equation gives N<sub>OG</sub> = {fmt(N, 2)}, so with
-      H<sub>OG</sub> = {fmt(H, 2)} m the tower is {N === null ? "impossible" : `${fmt(N * H, 2)} m`}{" "}
-      tall (the sliders below start there).
-    </>
-  );
-  const alerts = (
-    <Alert color="yellow" variant="light" title="Two halves, not one" data-halves="">
-      Steps 1 to 4 are arithmetic done on this page (a dilute absorber with straight
-      lines), held by a test to a numerical integral of the definition. Step 5 runs a
-      Choupo case in your browser and reads what it published.
-    </Alert>
-  );
-  const demoCard = (
+  return (
+    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Stack gap="md" style={{ maxWidth: 1040, margin: "0 auto" }}>
+        <Box>
+          <Title order={4}>The transfer unit, in short</Title>
+          <Text size="sm" c="dimmed" mt={4}>
+            A packed tower's height is a product of two numbers that answer two different
+            questions: how hard the separation is, and how good the packing is. Move the
+            sliders to see each one on its own, then see Choupo's own packed bed publish both.
+          </Text>
+          <Alert mt="sm" color="yellow" variant="light" title="Two halves, not one" data-halves="">
+            Steps 1 to 4 are arithmetic done on this page (a dilute absorber with straight
+            lines), held by a test to a numerical integral of the definition. Step 5 runs a
+            Choupo case in your browser and reads what it published.
+          </Alert>
+        </Box>
+
+        {step(1)}
         <Box data-demo="difficulty-times-quality">
           <OriginMark of={["page", "reference"]} note="Colburn's equation, Treybal Eq. 8.50" />
           <Stack gap="xs" mt="xs" maw={620}>
@@ -235,8 +236,9 @@ export function TransferUnitTool(): JSX.Element {
             half moves; move R or A and only the separation half does.
           </Text>
         </Box>
-  );
-  const hetpCard = (
+        {step(2)}
+        {step(3)}
+        {step(4)}
         <Box data-demo="hetp" maw={620}>
           <OriginMark of="page" note="derived on the page from Eq. 8.50 and the Kremser count" />
           <Text size="sm" mt="xs">
@@ -246,8 +248,7 @@ export function TransferUnitTool(): JSX.Element {
             <b>{N === null || Nt === null ? "n/a" : fmt(N * H / Nt, 3)} m</b> (the same number).
           </Text>
         </Box>
-  );
-  const engineCard = (
+        {step(5)}
         <Box data-engine-half={TRANSFER_UNIT_WITNESS}>
           <OriginMark of={["engine", "page"]}
             note={`${TRANSFER_UNIT_WITNESS}: the published profile and KPIs; two sums are the page's`} />
@@ -264,24 +265,11 @@ export function TransferUnitTool(): JSX.Element {
           )}
           {bed && <BedPanel bed={bed} />}
         </Box>
+
+        <LessonQuiz title="Check your understanding" questions={TRANSFER_UNIT_QUIZ} lesson={TRANSFER_UNIT_STEPS} />
+        <LessonLimits limits={TRANSFER_UNIT_LIMITS} />
+        <LessonReferences tool="transfer-unit" />
+      </Stack>
+    </Box>
   );
-  const doc: LessonDoc = {
-    title: "The transfer unit, in short",
-    lead,
-    question: "A packed tower's height is a product of two numbers that answer two different "
-      + "questions: how hard the separation is, and how good the packing is. Move the "
-      + "sliders to see each one on its own, then see Choupo's own packed bed publish both.",
-    steps: TRANSFER_UNIT_STEPS, quiz: TRANSFER_UNIT_QUIZ, limits: TRANSFER_UNIT_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }, { kind: "bench", node: demoCard }],
-      try: [],
-      see: [
-        { kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 },
-        { kind: "bench", node: hetpCard },
-        { kind: "step", n: 5 }, { kind: "bench", node: engineCard },
-      ],
-      why: [],
-    },
-  };
-  return <LessonDocument tool="transfer-unit" doc={doc} alerts={alerts} />;
 }

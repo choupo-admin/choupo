@@ -37,8 +37,7 @@ import {
 } from "./utilitiesHeatLesson.js";
 import { OriginMark } from "./origin.js";
 import {
-  KELVIN, REFRIGERANTS, WATER_CRITICAL, canCondenseAt, carnotFactor, coldPrice, coldestEvaporator,
-  exchanger, heatPumpPrice, tsatWater,
+  KELVIN, WATER_CRITICAL, carnotFactor, exchanger, idealCop, realWorkPerCold, tsatWater,
 } from "./utilitiesHeatMath.js";
 
 const g3 = (v: number): string => (Number.isFinite(v) ? String(Number(v.toPrecision(3))) : "—");
@@ -104,103 +103,31 @@ function CarnotCard(): JSX.Element {
 // ---- chapter 2 ---------------------------------------------------------------
 
 function ColdCard(): JSX.Element {
+  const [t0C, setT0C] = useState(25);
   const [tcC, setTcC] = useState(-20);
-  const [dT, setDT] = useState(5);
-  const [condC, setCondC] = useState(35);
   const [phi, setPhi] = useState(0.5);
-  const price = coldPrice(tcC + KELVIN, dT, condC + KELVIN, phi);
-  const tEvapC = tcC - dT;
+  const T0 = t0C + KELVIN;
+  const Tc = Math.min(tcC, t0C - 1) + KELVIN;
+  const cop = idealCop(Tc, T0);
   return (
     <Box p="sm" style={BOX}>
-      <Title order={5}>Electricity per kW of cold</Title>
-      <OriginMark of={["page", "assumption"]} note="Carnot COP of the cycle, T_evap/(T_cond - T_evap), the page's arithmetic; the evaporator difference, the condensing temperature and the fraction of Carnot are your inputs (the defaults 35 °C and 0.50 are the catalogue ammonia record's assumptions)" />
+      <Title order={5}>Work per kW of cold, below ambient</Title>
+      <OriginMark of={["page", "assumption"]} note="ideal COP = Tc/(T0 - Tc); the fraction of the ideal a machine reaches is your input, not a fact" />
       <Box mt={6} style={{ maxWidth: 420 }}>
-        <Text size="xs">cold delivered at Tc = {tcC} °C</Text>
-        <Slider min={-100} max={30} step={1} value={tcC} onChange={setTcC} label={null} data-knob="cold-Tc" />
+        <Text size="xs">cold delivered at Tc = {Math.min(tcC, t0C - 1)} °C</Text>
+        <Slider min={-100} max={20} step={1} value={tcC} onChange={setTcC} label={null} data-knob="cold-Tc" />
       </Box>
       <Box mt={8} style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-        <Num id="cold-dT" label="evaporator difference, K" value={dT} min={0} max={20} step={1} onChange={setDT} />
-        <Num id="cold-cond" label="condensing temperature, °C (heat rejected here, to cooling water or air)" value={condC} min={10} max={70} step={1} onChange={setCondC} />
-        <Num id="cold-phi" label="fraction of Carnot (yours; the catalogue ammonia record assumes 0.50)" value={phi} min={0.05} max={1} step={0.05} onChange={setPhi} />
+        <Num id="cold-T0" label="ambient T0, °C" value={t0C} min={-20} max={45} step={1} onChange={setT0C} />
+        <Num id="cold-phi" label="fraction of ideal COP (yours)" value={phi} min={0.05} max={1} step={0.05} onChange={setPhi} />
       </Box>
-      {price === null ? (
-        <Alert color="blue" variant="light" mt={8} p="xs">
-          <Text size="xs">
-            The evaporator ({g3(tEvapC)} °C) is not below the condensing temperature ({condC} °C): no
-            refrigerator is needed, cooling water or air does it.
-          </Text>
-        </Alert>
-      ) : (
-        <Table withTableBorder fz="xs" w="auto" mt={8}>
-          <Table.Tbody>
-            <Table.Tr><Table.Td>evaporating temperature, °C</Table.Td><Table.Td>{g3(price.tEvap - KELVIN)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>Carnot COP of that cycle</Table.Td><Table.Td>{g3(price.carnotCop)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>COP at your fraction</Table.Td><Table.Td>{g3(price.cop)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>kW of electricity per kW of cold</Table.Td><Table.Td>{g3(price.electricityPerCold)}</Table.Td></Table.Tr>
-          </Table.Tbody>
-        </Table>
-      )}
-    </Box>
-  );
-}
-
-// ---- chapter 2b: the refrigerant ladder and the heat pump ------------------
-
-function RefrigerantCard(): JSX.Element {
-  const [rejectC, setRejectC] = useState(35);
-  return (
-    <Box p="sm" style={BOX}>
-      <Title order={5}>Which fluid can serve which cold</Title>
-      <OriginMark of={["page", "assumption"]} note="Tb and Tc are the catalogue component records' own lines (files named in the table); the temperature the heat is rejected at is your input" />
-      <Box mt={8}><Num id="refr-reject" label="heat rejected at, °C" value={rejectC} min={0} max={80} step={1} onChange={setRejectC} /></Box>
-      <Box mt={8} style={SCROLL}>
-        <Table withTableBorder fz="xs" w="auto">
-          <Table.Thead><Table.Tr><Table.Th>fluid</Table.Th><Table.Th>coldest evaporator at 1 atm (Tb), °C</Table.Th><Table.Th>critical temperature, °C</Table.Th><Table.Th>condenses at your rejection temperature?</Table.Th><Table.Th>record</Table.Th></Table.Tr></Table.Thead>
-          <Table.Tbody>
-            {REFRIGERANTS.map((r) => (
-              <Table.Tr key={r.name}><Table.Td>{r.name}</Table.Td>
-                <Table.Td>{g3(coldestEvaporator(r) - KELVIN)}</Table.Td>
-                <Table.Td>{g3(r.tc - KELVIN)}</Table.Td>
-                <Table.Td>{canCondenseAt(r, rejectC + KELVIN) ? "yes" : "no: needs a warmer stage (cascade)"}</Table.Td>
-                <Table.Td>{r.file}</Table.Td></Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </Box>
-    </Box>
-  );
-}
-
-function HeatPumpCard(): JSX.Element {
-  const [srcC, setSrcC] = useState(20);
-  const [delC, setDelC] = useState(80);
-  const [dT, setDT] = useState(5);
-  const [phi, setPhi] = useState(0.5);
-  const hp = heatPumpPrice(srcC + KELVIN, delC + KELVIN, dT, dT, phi);
-  return (
-    <Box p="sm" style={BOX}>
-      <Title order={5}>A heat pump that raises heat</Title>
-      <OriginMark of={["page", "assumption"]} note="COP_heating = T_cond/(T_cond - T_evap), the page's arithmetic; the temperatures, the exchanger difference and the fraction of Carnot are your inputs" />
-      <Box mt={8} style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-        <Num id="hp-src" label="heat source, °C" value={srcC} min={-20} max={150} step={1} onChange={setSrcC} />
-        <Num id="hp-del" label="heat delivered at, °C" value={delC} min={20} max={200} step={1} onChange={setDelC} />
-        <Num id="hp-dT" label="difference at each exchanger, K" value={dT} min={0} max={20} step={1} onChange={setDT} />
-        <Num id="hp-phi" label="fraction of Carnot (yours)" value={phi} min={0.05} max={1} step={0.05} onChange={setPhi} />
-      </Box>
-      {hp === null ? (
-        <Alert color="blue" variant="light" mt={8} p="xs">
-          <Text size="xs">The evaporator is not below the condenser: no heat pump is needed or defined for these temperatures.</Text>
-        </Alert>
-      ) : (
-        <Table withTableBorder fz="xs" w="auto" mt={8}>
-          <Table.Tbody>
-            <Table.Tr><Table.Td>evaporating / condensing temperature, K</Table.Td><Table.Td>{g3(hp.tEvap)} / {g3(hp.tCond)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>Carnot heating COP</Table.Td><Table.Td>{g3(hp.carnotCop)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>kW of heat per kW of electricity, at your fraction</Table.Td><Table.Td>{g3(hp.heatPerWork)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>of which taken from the source, kW per kW of electricity</Table.Td><Table.Td>{g3(hp.coldPerWork)}</Table.Td></Table.Tr>
-          </Table.Tbody>
-        </Table>
-      )}
+      <Table withTableBorder fz="xs" w="auto" mt={8}>
+        <Table.Tbody>
+          <Table.Tr><Table.Td>ideal COP</Table.Td><Table.Td>{g3(cop)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>ideal work per kW of cold, kW</Table.Td><Table.Td>{g3(1 / cop)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>work per kW of cold at your fraction, kW</Table.Td><Table.Td>{g3(realWorkPerCold(Tc, T0, phi))}</Table.Td></Table.Tr>
+        </Table.Tbody>
+      </Table>
     </Box>
   );
 }
@@ -334,8 +261,8 @@ function RecoveryCard(): JSX.Element {
         <Text size="xs" c="dimmed" mt={4}>
           At the slider, the hot stream leaves the recovery exchanger at {g3(main.thOut - KELVIN)} °C and the
           cold stream at {g3(main.tcOut - KELVIN)} °C.  Heat below about cooling water + dT_min goes to cooling
-          water or air; for low-grade heat the options are heat pumps (priced on the heat-pump card
-          above), absorption chillers and organic Rankine cycles (these two named, not computed).
+          water or air; for low-grade heat the options are heat pumps, absorption chillers and organic
+          Rankine cycles, named here and not computed.
         </Text>
       )}
     </Box>
@@ -385,7 +312,6 @@ export function UtilitiesHeatQualityTool(): JSX.Element {
     sections: {
       question: [{ kind: "step", n: 1 }, { kind: "bench", node: <CarnotCard /> }],
       try: [{ kind: "step", n: 2 }, { kind: "bench", node: <ColdCard /> },
-        { kind: "bench", node: <RefrigerantCard /> }, { kind: "bench", node: <HeatPumpCard /> },
         { kind: "step", n: 3 }, { kind: "bench", node: <LadderCard /> }],
       see: [{ kind: "step", n: 4 }, { kind: "bench", node: <RecoveryCard /> }],
       why: [{ kind: "step", n: 5 }, { kind: "bench", node: <SteamCard /> }],
