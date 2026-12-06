@@ -97,8 +97,8 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "Runge-Kutta on the direction of the right-hand side normalised to a fixed step in mole fraction, "
       + "so the warped time is not a scale of the drawing.",
     leadsTo: {
-      tool: "rayleigh", toolLabel: "Batch still (Rayleigh)",
-      stepTitle: "The Rayleigh equation is a material balance over one instant",
+      tool: "rayleigh", toolLabel: "Batch distillation (Rayleigh)",
+      stepTitle: "Rayleigh equation",
       body: "The binary version of the same balance, where the path is a line and its length is one "
         + "integral.",
     },
@@ -224,10 +224,10 @@ export const RCM_STEPS: readonly LessonStep[] = [
     title: "Ways round a boundary",
     body: "A boundary limits a simple column on a fixed mixture at a fixed pressure.  Four changes "
       + "alter that.  A heavy entrainer fed near the top of the column (extractive distillation) can be "
-      + "chosen so that the map has no boundary: the ethanol, water and ethylene glycol map is one "
+      + "chosen so that the map is a single region: the ethanol, water and ethylene glycol map is one "
       + "region, the glycol its stable node, so no boundary blocks the split.  Whether the entrainer then "
-      + "separates the water in a column depends on the relative volatility it raises, a property the "
-      + "map does not carry.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
+      + "separates the water in a column depends on the relative volatility it raises, a property "
+      + "outside the map.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
       + "the composition across the boundary along a tie line; that needs the liquid-liquid split, "
       + "which the map computes at one temperature only.  Pressure moves azeotropes and can remove "
       + "one, which the pressure control reruns on the engine.  A recycle mixed into the feed moves the "

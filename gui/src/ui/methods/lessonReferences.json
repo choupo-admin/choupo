@@ -4578,6 +4578,20 @@
           }
         }
       ]
+    },
+    "sour-water": {
+      "references": [
+        {
+          "text": "Edwards, T. J.; Maurer, G.; Newman, J.; Prausnitz, J. M. (1978). Vapor-liquid equilibria in multicomponent aqueous solutions of volatile weak electrolytes. AIChE J. 24(6), 966–976.",
+          "doi": "10.1002/aic.690240605",
+          "note": "The weak-electrolyte model whose Tables 7 and 8 the case chemistry reproduces, as a verification of a transcription and not a validation against measurements.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume 24, issue 6, pages 966-976 and year 1978 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
     }
   }
 }

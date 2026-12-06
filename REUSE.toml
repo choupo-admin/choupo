@@ -44,6 +44,7 @@ path = [
   "gui/src/case/columnNetworkRecorded.json",
   "gui/src/case/twoRootsRecorded.json",
   "gui/src/case/interiorPointRecorded.json",
+  "gui/src/ui/methods/vanHeerdenRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",
   ".claude/settings.json",

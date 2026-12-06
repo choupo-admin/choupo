@@ -132,6 +132,8 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "index of a point of the engine's equilibrium curve inside the window" },
       { sym: "f_k", means: "integrand at point k", unit: "-" },
       { sym: "x_k", means: "pot mole fraction at point k", unit: "mol/mol" },
+      { sym: "f_{k+1}", means: "integrand at the next point, k + 1", unit: "-" },
+      { sym: "x_{k+1}", means: "pot mole fraction at the next point, k + 1", unit: "mol/mol" },
       { sym: "y_k^{*}", means: "equilibrium vapour mole fraction at point k, from the engine", unit: "mol/mol" },
     ],
   },

@@ -250,7 +250,7 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
     leadsTo: {
       tool: "residue-curves",
       toolLabel: "Residue curve maps",
-      stepTitle: "What a simple column can make from a feed: the lever rule",
+      stepTitle: "Lever rule and limiting splits",
       body: "The map of what boiling does to a ternary mixture shows which products a "
         + "simple column can reach and where a distillation boundary stops it; that "
         + "chapter computes it with the engine.",

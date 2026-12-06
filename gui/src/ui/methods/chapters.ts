@@ -923,6 +923,61 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-a-reformer-is-run-hot-and-at-low-pressure": "equilibrium-of-steam-reforming-effect-of-temperature-and-pressure",
     "why-two-stages-when-equilibrium-needs-only-one": "staging-of-the-shift",
   },
+  "vanheerden": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "generation-is-a-sigmoid-removal-is-a-line": "heat-generation-and-heat-removal",
+    "ignition-extinction-and-why-they-are-not-mirror-images": "ignition-extinction-and-hysteresis",
+    "now-read-the-diagram-the-engine-scanned": "steady-state-energy-balance-as-two-curves",
+    "one-equation-split-into-two-curves-you-can-draw": "steady-state-energy-balance-as-two-curves",
+    "what-actually-moves-the-removal-line": "removal-line-slope-intercept-and-multiplicity",
+    "which-crossings-the-reactor-can-hold-compare-the-slopes": "slope-condition-for-a-steady-state",
+  },
+  "rayleigh": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "drag-the-clock-and-watch-the-stages-slide": "batch-rectification",
+    "nothing-is-steady-and-that-changes-the-question": "simple-batch-distillation",
+    "put-trays-on-it-and-the-staircase-starts-to-move": "batch-rectification",
+    "the-rayleigh-equation-is-a-material-balance-over-one-instant": "rayleigh-equation",
+    "the-rayleigh-integral-on-the-engine-s-own-curve": "graphical-evaluation-of-the-integral",
+    "two-ways-to-run-it-and-they-trade-against-each-other": "reflux-policies",
+  },
+  "residue-curves": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-residue-curve-is-the-pot-of-a-simple-still-followed-in-time": "residue-curve",
+    "check-your-understanding": "problems",
+    "crossing-a-boundary-or-never-meeting-one": "ways-round-a-boundary",
+    "distillation-boundaries-cut-the-triangle-into-regions": "distillation-boundaries-and-regions",
+    "the-boiling-temperature-rises-along-every-residue-curve": "boiling-temperature-along-a-residue-curve",
+    "what-a-simple-column-can-make-from-a-feed-the-lever-rule": "lever-rule-and-limiting-splits",
+    "where-the-curves-start-and-end-pure-components-and-azeotropes": "singular-points",
+  },
+  "batch-membrane": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-batch-membrane-run-is-a-history-not-an-operating-point": "state-variables-of-a-batch-membrane-run",
+    "check-your-understanding": "problems",
+    "each-mode-has-its-own-clock-and-neither-of-them-is-time": "volume-concentration-factor-and-diavolumes",
+    "fouling-a-claim-about-a-mechanism-not-a-fitted-exponent": "fouling-resistance-and-hermia-s-blocking-laws",
+    "how-an-engineer-actually-arrives-at-that-concentration": "optimum-concentration-by-the-flux-concentration-construction",
+    "ln-vcf-n-is-one-number-and-it-decides-the-yield": "product-loss-and-the-governing-group-ln-vcf-n",
+    "the-classical-results-and-the-assumption-every-one-of-them-spends": "retention-at-constant-rejection",
+    "the-trade-you-actually-make-purity-against-product-and-time": "diafiltration-time-and-the-flux-concentration-product",
+    "two-modes-and-the-one-line-that-differs": "concentration-and-constant-volume-diafiltration",
+    "why-the-rejection-is-not-constant-and-how-to-see-it": "observed-rejection-and-concentration-polarisation",
+  },
+  "fluidised-beds": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "an-exercise-three-statements-to-refute": "minimum-fluidisation-velocity",
+    "bubbles-expansion-and-the-gas-that-bypasses": "bubbles-bed-expansion-and-gas-bypass",
+    "check-your-understanding": "problems",
+    "elutriation-and-where-the-fines-go": "elutriation-and-the-cut-diameter",
+    "from-a-packed-bed-to-a-fluidised-one": "minimum-fluidisation-velocity",
+    "limits-and-where-to-go-next": "fixed-beds-below-minimum-fluidisation",
+    "the-laboratory": "laboratory-columns",
+    "the-velocities-that-bound-the-regime": "terminal-velocity-and-the-regime-boundaries",
+    "what-kind-of-powder-geldart-s-groups": "geldart-s-powder-groups",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

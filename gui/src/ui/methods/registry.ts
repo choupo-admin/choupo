@@ -282,7 +282,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "levenspiel", why: "Reactor volume as an area: the PFR integral against the CSTR rectangle for the same conversion." },
       { tool: "approach-to-equilibrium", why: "Equilibrium by Gibbs minimisation, the temperature approach and the sign the engine assigns." },
       { tool: "declared-pathways", why: "Equilibrium over the declared reactions, against every pathway the species permit." },
-      { tool: "vanheerden", why: "The hazard: heat generated against heat removed gives three steady states and an ignition." },
+      { tool: "vanheerden", why: "Heat generated against heat removed: three steady states, ignition and hysteresis." },
     ],
   },
   {
@@ -918,23 +918,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  It does NOT claim the two streams join, and its last box says so --
     //  a rich-amine acid gas is not a sour-water overhead, and the tidy
     //  story would be worth less than the distinction.
-    id: "sour-water", level: "core", blurb: "Watch dissolved H2S split into species as the pH moves.",
-    label: "The same sulfur, one unit earlier (sour water)",
+    id: "sour-water", level: "core", blurb: "Speciation of H2S, CO2 and NH3 on each stage of a stripper.",
+    label: "Sour-water stripping: speciation and the reactive column",
     discipline: "Separations & phase equilibria",
     kind: "notes", status: "live",
-    origins: ["engine"],
-    teaches: "That a dissolved acid gas is not one substance: H2S(aq), HS- "
-      + "and S2- coexist and the pH decides the split, so a stream carries "
-      + "BOTH bases -- the apparent components that close the mass balance "
-      + "and a declared speciation of the liquid.  That the equilibrium is a "
-      + "small Newton (mass action, master balances, electroneutrality when "
-      + "the pH is solved) whose K's move with temperature by van't Hoff on "
-      + "each record's own enthalpy.  That a reactive TRAY is just that "
-      + "flash, reached through one K-value entry point, so the column's "
-      + "Jacobian never sees an ion.  And the prediction a reader gets "
-      + "wrong: stripping the acid gas makes the pH FALL, because the "
-      + "ammonia leaves too and the sulfide does not follow the carbonate "
-      + "out.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Weak-electrolyte equilibria of dissolved gases (H2S(aq) and HS-, the pH decides the split), the speciation equations with electroneutrality, the effective K-value a reactive stage returns to the MESH equations, and the pH profile of a three-family sour-water stripper, each worked on the bundled case stripper02_sour_water_h2s at a reflux ratio set by the control.",
     theory: "ch:speciation",
   },
   {
@@ -1443,10 +1432,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:coolingTower",
   },
   {
-    id: "rayleigh", level: "core", blurb: "Integrate a batch still's composition history graphically.", label: "Batch still (Rayleigh)",
+    id: "rayleigh", level: "core", blurb: "Rayleigh equation for a batch still, graphical and rectified.", label: "Batch distillation (Rayleigh)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The graphical Rayleigh integration for a simple still: the area under 1/(y*−x) between the charge and the pot IS ln(W0/W) — drawn from the engine's own equilibrium curve, judged against the engine's time integration of the same still.",
+    teaches: "The Rayleigh equation for a binary batch still as the engine evaluates it: the area under 1/(y*-x) against the engine's holdup ratio, the closed form for a constant relative volatility, batch rectification with a moving staircase, and the two reflux policies.",
     theory: "ch:rayleigh",
   },
   //  The ternary sequel of the batch still (residue curve maps): the
@@ -1462,7 +1451,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:residue-curves",
-    teaches: "The residue curve as the path of a simple still's pot, dx/dxi = x - y*, with the boiling temperature rising along it; the singular points (pure components and azeotropes) as unstable nodes, stable nodes and saddles, read from the temperatures around them and from the eigenvalues of the Jacobian; the distillation boundaries out of the saddles and the regions they separate; the lever rule and the direct and indirect limiting splits of a placed feed; and how a heavy entrainer, a decanter, a pressure change or a recycle gets round a boundary -- on NRTL maps the engine computes for five ternaries, with each pair's fit grade shown, a pressure control, and published azeotropes beside the engine's.",
+    teaches: "The residue curve as the path of a simple still's pot, dx/dxi = x - y*, with y* from the engine's bubble point (NRTL, ideal-gas vapour) and the boiling temperature rising along it; the singular points (pure components and azeotropes) as unstable nodes, stable nodes and saddles, read from the temperatures around them and from the eigenvalues of the Jacobian; the distillation boundaries out of the saddles and the regions they separate; the lever rule and the direct and indirect limiting splits of a feed, with the component balance checked; the two-liquid check of the single-liquid map; and the ways round a boundary (entrainer, decanter, pressure, recycle), on maps the engine computes for five ternaries, with each pair's fit grade shown and published azeotropes beside the engine's.",
   },
   //  C501 (2026-11-25): column design for a REAL mixture, the ideal one as its
   //  control.  Four cards: feasibility (the lever rule and the azeotrope), the
@@ -1651,10 +1640,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:gibbs-reactor",
   },
   {
-    id: "vanheerden", level: "core", blurb: "Find the three steady states of one reactor and its ignition.", label: "Ignition / extinction (Van Heerden)",
+    id: "vanheerden", level: "core", blurb: "Heat generated against heat removed: steady states, ignition, extinction.", label: "Multiple steady states of an adiabatic CSTR (Van Heerden)",
     discipline: "Reaction engineering", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Heat generated against heat removed: a straight line can cut a sigmoid three times, so in this example the same reactor with the same feed has three steady states — and the middle one fails the open-loop slope test, a necessary condition only: the page computes no dynamics.",
+    teaches: "Heat generated against heat removed for one exothermic reaction in an adiabatic stirred tank, as a handbook chapter with a live engine: the energy balance split into G(T) and R(T); the engine's exact enthalpy difference against the textbook line; the slope condition at each steady state, evaluated by finite difference; ignition, extinction and hysteresis on a recorded sweep of the reactor volume; the multiplicity criterion for one first-order reaction; each relation as the engine evaluates it, with five worked examples.",
     theory: "ch:cstr",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C508), page A of the dryer redesign
@@ -1788,19 +1777,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  (PneumaticConveyor.cpp) in the same form and says so.  Record:
   //  docs/design/fluidised-bed-hydrodynamics.md.
   {
-    id: "fluidised-beds", level: "core", blurb: "Find when a bed lifts, how it bubbles and what gas bypasses.",
+    id: "fluidised-beds", level: "core", blurb: "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.",
     label: "Fluidised beds: minimum fluidisation, regimes and bubbles",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
     theory: "sec:fluidised-bed",
-    teaches: "A bed of particles in a rising gas: the pressure drop climbs on Ergun's line "
-      + "until it carries the bed's weight, which fixes the minimum fluidisation velocity "
-      + "(solved, and set beside Wen and Yu's correlation); Geldart's groups on an "
-      + "approximate map; the velocities that bound the regimes -- minimum bubbling, the "
-      + "terminal velocity from the drag balance, the turbulent and transport onsets; the "
-      + "two-phase bed, its expansion, its growing bubbles and the gas that bypasses the "
-      + "solid; and which size classes the gas carries out to a cyclone -- all the page's "
-      + "own arithmetic, because the engine has no fluidised bed.",
+    teaches: "Ergun's pressure drop against the weight of a bed fixes the minimum fluidisation velocity, set beside Wen and Yu's correlation; Geldart's groups on an approximate map; the terminal velocity from the drag balance and the velocities that bound the regimes; bubble growth, bed expansion and the gas that bypasses the solid; the size classes the gas carries out. Every number is the chapter's own arithmetic: the engine lacks a fluidised bed.",
   },
   //  THE BATCH HALF of the membrane physics (2026-09-22).  Everything this
   //  page needs was already in the engine -- the transport laws, the osmotic
@@ -1814,24 +1796,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `washoutIdeal_<s>` built from THIS run's own initial R, so the gap
   //  cannot have been arranged.
   {
-    id: "batch-membrane", level: "core", blurb: "Compare concentration and diafiltration modes for a UF/NF batch.", label: "Batch membrane filtration (UF/NF)",
+    id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",
     discipline: "Separations & phase equilibria", kind: "construction",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     curator: { name: "Mónica Faria",
                affiliation: "Departamento de Engenharia Química, "
                           + "Instituto Superior Técnico" },
-    teaches: "The two pure batch operations behind a UF/NF membrane and the "
-      + "one line that differs between them (Q_d = 0 or Q_d = Q_p): each "
-      + "mode's own clock -- the volume concentration factor and the "
-      + "diavolume, never seconds -- the closed forms a student integrates by "
-      + "hand for each, and why they part from the run.  Every one of them "
-      + "pulls the rejection out of the integral, and the engine publishes "
-      + "the observed rejection at every instant to show it moving.  Hermia "
-      + "fouling as a claim about a MECHANISM, on a twin case that differs by "
-      + "nothing else, and the wash-time trade whose optimum is read off the "
-      + "engine's own flux rather than borrowed from a gel model this engine "
-      + "does not carry.",
+    teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p), the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
     theory: "ch:membrane",
   },
   //  MOUNTED 2026-08-19.  This entry arrived deliberately `planned` with the

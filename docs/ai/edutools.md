@@ -48,7 +48,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Separations & phase equilibria
 
 - **Ponchon-Savarit method** (`ponchon-savarit`, core): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
-- **The same sulfur, one unit earlier (sour water)** (`sour-water`, core): Watch dissolved H2S split into species as the pH moves.
+- **Sour-water stripping: speciation and the reactive column** (`sour-water`, core): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
 - **Equilibrium flash** (`flash-operating-line`, core): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
 - **Distillation (McCabe-Thiele)** (`mccabe`, core): Equilibrium stages of a binary column by the McCabe-Thiele construction.
 - **Shortcut column design (FUG)** (`fug`, core): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.
@@ -57,7 +57,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
 - **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
 - **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
-- **Batch still (Rayleigh)** (`rayleigh`, core): Integrate a batch still's composition history graphically.
+- **Batch distillation (Rayleigh)** (`rayleigh`, core): Rayleigh equation for a batch still, graphical and rectified.
 - **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
 - **Column design** (`column-design`, core): Reflux against stages, diameter, height, installed cost and the optimum reflux.
 - **Feed-stage location** (`feed-stage`, core): Optimum feed stage, and the penalty of a misplaced feed.
@@ -69,8 +69,8 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Fixed-bed adsorption: the breakthrough curve** (`breakthrough`, core): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
 - **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
 - **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
-- **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Find when a bed lifts, how it bubbles and what gas bypasses.
-- **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Compare concentration and diafiltration modes for a UF/NF batch.
+- **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - **When do I open the press?** (`filter-press-cycle`, core): Find the cake size that gives a press its best rate.
 - **Phase stability and the tangent plane** (`how-many-phases`, advanced): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
@@ -100,7 +100,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Equilibrium composition maps and the temperature approach** (`equilibrium-landscapes`, core): Equilibrium composition against T and P, and the approach temperature.
 - **Equilibrium over declared reactions** (`declared-pathways`, advanced): Equilibrium along the declared reactions against every pathway the species permit.
 - **Synthesis gas: one gas, many products** (`syngas`, core): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
-- **Ignition / extinction (Van Heerden)** (`vanheerden`, core): Find the three steady states of one reactor and its ignition.
+- **Multiple steady states of an adiabatic CSTR (Van Heerden)** (`vanheerden`, core): Heat generated against heat removed: steady states, ignition, extinction.
 - **Catalyst pellet (Thiele modulus)** (`thiele`, core): Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor.
 
 ### Hydraulics & control

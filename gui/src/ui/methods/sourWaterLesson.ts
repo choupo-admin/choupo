@@ -72,8 +72,8 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "van't Hoff's relation with a constant enthalpy of reaction (SpeciationSolver.cpp).  Every stream of "
       + "a package that declares speciation carries both descriptions: the apparent components (state of the "
       + "flowsheet) and a speciation block, tied by the declared bridge of each component, the master-species "
-      + "totals being \\(m = A\\,n\\).  A component without a declared bridge is refused by the engine, not "
-      + "assigned a bridge by its name.",
+      + "totals being \\(m = A\\,n\\).  The engine stops on a component without a declared bridge and names "
+      + "it; it assigns no bridge by name.",
     formula: String.raw`K_1(T) = \frac{a_{\mathrm{H}}\,\gamma_{\mathrm{HS}}\,m_{\mathrm{HS}}}{\gamma_{\mathrm{H2S}}\,m_{\mathrm{H2S}}} \qquad \log_{10} K_{f}(T) = \log_{10} K_{f}(T_0) + \frac{\Delta H}{R\ln 10}\left(\frac{1}{T_0} - \frac{1}{T}\right)`,
     where: [
       { sym: "K_1", means: "dissociation constant of H2S(aq) into H+ and HS-, the reciprocal of the formation constant K_f of the record" },
@@ -103,7 +103,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "the enthalpy of reaction of each record, or by the analytic form of the PHREEQC database where a "
       + "record carries one, and the run announces which.  The activity coefficients are those of the "
       + "model declared by the case, Davies in this case.  A reaction whose master species are absent from the "
-      + "feed is reported as not activated together with the master species that is missing.  The profile "
+      + "feed is reported as not activated together with the absent master species.  The profile "
       + "published by the column lists the molality of every species of every stage; at convergence the charge "
       + "of the cations equals the charge of the anions within the printed digits.",
     formula: String.raw`\gamma_i\,m_i = K(T)\prod_j \left(\gamma_j\,m_j\right)^{\nu_{ji}} \qquad \sum_i \nu_{ji}\,m_i = n_j \qquad \sum_i z_i\,m_i = 0`,
@@ -239,7 +239,7 @@ export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The property cases verify a transcription of a published model against its own predictions; the "
-      + "column has no anchor of its own (Anchors and status of the numbers).",
+      + "column carries no anchor of its own (Anchors and status of the numbers).",
   },
 ];
 

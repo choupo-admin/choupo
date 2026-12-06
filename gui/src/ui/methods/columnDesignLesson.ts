@@ -101,7 +101,7 @@ F\,z &= D\,x_D + B\,x_B\\
     leadsTo: {
       tool: "residue-curves",
       toolLabel: "Residue curve maps",
-      stepTitle: "What a simple column can make from a feed: the lever rule",
+      stepTitle: "Lever rule and limiting splits",
       body: "With three components the boundaries are curves across a triangle "
         + "and the products a simple column can reach are read from the "
         + "region that contains the feed. The chapter on residue curve maps computes the map with the engine.",
