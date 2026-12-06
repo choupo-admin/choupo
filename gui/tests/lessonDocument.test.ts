@@ -114,7 +114,8 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     expect(files.length).toBeGreaterThanOrEqual(9);
     for (const f of files) expect(declaresLead(f) || isHandbook(f), `${f} has no lead`).toBe(true);
     // the pilot, then the rollout of docs/design/c535-handbook-chapter.md section 6, a chapter at a time
-    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx", "WhichTowelTool.tsx", "WhyDidItNotDryTool.tsx"]);
+    expect(files.filter(isHandbook)).toEqual(["DryingCurveTool.tsx", "PsychroTool.tsx", "WhichTowelTool.tsx", "WhyDidItNotDryTool.tsx"]);
+    expect(declaresLead("DryingCurveTool.tsx")).toBe(false);
     expect(declaresLead("PsychroTool.tsx")).toBe(false);
   });
 
