@@ -10988,6 +10988,73 @@ the formation surface (\file{src/thermo/ThermoPackage.cpp});
 batch units still ask for a \dict{standardThermochemistry} block on every
 component.
 
+\subsection{The heat of an aqueous reaction, read from the constant the run solves with}\label{sec:reactive-reaction-heat}
+
+Every aqueous formation the speciation solver holds carries an equilibrium
+constant $K_r(T)$, and with it a heat.  The engine does not store the two
+separately: the heat is the temperature derivative of the constant
+(van~'t Hoff, the Gibbs--Helmholtz relation applied to
+$\Delta G^\circ_r = -RT\ln K_r$),
+\begin{equation}
+  \Delta H_r(T) \;=\; R\,T^2\,\frac{\mathrm{d}\ln K_r}{\mathrm{d}T}
+  \;=\; R\,T^2 \ln 10\,\frac{\mathrm{d}\log_{10} K_r}{\mathrm{d}T},
+  \label{eq:reactive-reaction-heat}
+\end{equation}
+evaluated in closed form on the same record data and with the same priority
+as $K_r(T)$ itself.  For an analytic record,
+$\log_{10}K = \log_{10}K_{25} + a(T) - a(298.15)$ with
+$a(T) = A_1 + A_2T + A_3/T + A_4\log_{10}T + A_5/T^2 + A_6T^2$,
+\begin{equation}
+  \Delta H_r(T) \;=\; R\,T^2\ln 10\,\Bigl(A_2 - \frac{A_3}{T^2}
+  + \frac{A_4}{T\ln 10} - \frac{2A_5}{T^3} + 2A_6T\Bigr);
+  \label{eq:reactive-reaction-heat-analytic}
+\end{equation}
+for a van~'t Hoff record $\Delta H_r$ is the record's \dict{dH}, constant in
+$T$; for a record with neither, $K$ is flat and the heat is zero.  A record
+that carries both an analytic form and a \dict{dH} is read on its analytic
+form for $K$ and therefore for the heat (water: \dict{dH} 56\,400, the
+analytic form gives 56\,359~J/mol at 298.15~K).  Because the heat is a
+derivative of the constant, the two cannot be given different data.
+
+\paragraph{What a run prints.}  A reactive
+\dict{formulation electrolyteGammaPhi} package prints, once, the table
+\code{[reaction heats]}: one row per formation with its equation, the form of
+its $K(T)$ (\code{analytic}, \code{van't Hoff}, or \code{flat K: no heat}) and
+$\Delta H_r$ at 298.15~K; then the \emph{reference form} of each bridged
+component, the neutral species its liquid leg prices it as (acetic acid as
+\code{HAc}, ammonia as \code{NH3aq}).  Where the species formed and every
+master of the row carry \dict{hfAq} in records the run has already read, the
+row also shows the same heat from the species table and the difference: a
+witness of two routes, which refuses nothing.  The table is printed only: these
+heats are not yet a term of the stream enthalpy, and the run says so.
+
+\paragraph{Refusal.}  A component priced on a molecular, gas-only or fallback
+liquid leg that carries a bridge to aqueous species must find, in the network,
+a neutral species whose formation reduces to that bridge on the solver's
+master set (water ignored).  When none exists the component has no form to
+count reaction progress from, and the build refuses, naming the bridge and the
+formations searched.
+
+\paragraph{Anchor.}  The heat of ionisation of water is the shared path of
+every neutralisation.  Parker's critical review of the neutralisation
+calorimetry\cite{Parker1965} (p.~1) selects 13\,345~cal/mol at 25~$^\circ$C,
+55\,835~J/mol; the engine's $K_w(T)$ gives 56\,359~J/mol by
+Eq.~\eqref{eq:reactive-reaction-heat-analytic}, $+0.94$~\%.  The difference
+belongs to the fitted temperature form of the water-dissociation record, is
+larger than the uncertainty of the calorimetric value, and is stated here as a
+miss of that size, not as agreement.  The weak-acid heats (acetic acid
+410~J/mol, ammonium 52\,090~J/mol) are the records' own values and are
+identities under this law, not anchors.
+
+\paragraph{In Choupo.}  \code{SpeciationSolver::dH\_T} beside
+\code{SpeciationSolver::logK\_T}
+(\file{src/thermo/electrolyte/SpeciationSolver.cpp});
+\code{ReactiveVLE::reactionHeats}
+(\file{src/thermo/electrolyte/ReactiveVLE.cpp});
+\code{ThermoPackage::reactionHeatsReport} and
+\code{ThermoPackage::refuseBridgeWithoutNeutralSpecies}
+(\file{src/thermo/ThermoPackage.cpp}).
+
 \subsection{The solution algorithm: Newton in log-molality}
 
 \begin{figure}[ht]
