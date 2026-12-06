@@ -10874,17 +10874,18 @@ $\code{pH\_residual}=|\code{pH\_out}-\text{target}|$ is the second route
 to the same number; that speciation is the block the outlet stream
 carries.
 
-\paragraph{What $T_\text{out}$ excludes.}  The stream enthalpy of the
-reactive package does not carry the heat of the aqueous reactions, so
-equation~\eqref{eq:doser-energy} is the heat of \emph{mixing} the two
-streams as apparent components and nothing else: the heat of
-neutralisation is missing from $T_\text{out}$.  The run says so on every
-block, and $T_\text{out}$ is not among the unit's KPIs.  The missing term
-scales with the equivalents neutralised per kilogram of water: small in a
-pH trim of a few millimoles per kilogram, the whole temperature rise in a
-concentrated neutralisation, where the unit's temperature must not be
-used.  Carrying the heat of the aqueous reactions in the stream enthalpy
-is backlog item C631.
+\paragraph{What $T_\text{out}$ includes.}  The liquid enthalpy of the
+reactive package carries the heat of the aqueous reactions
+(\S\ref{sec:reactive-reaction-heat}, Eq.~\eqref{eq:reactive-reaction-term}),
+so equation~\eqref{eq:doser-energy} is the enthalpy balance of the
+\emph{neutralised} stream and $T_\text{out}$ is its temperature: a KPI of the
+unit (\code{T\_out}).  The block prints the change of the reaction term across
+the unit in kW (negative: heat released into the stream), a part of the
+balance shown apart.  Because the constants of the law move with temperature,
+a concentrated dose makes the law's temperature loop take more than one pass;
+the printed residual is the one confirmed at $T_\text{out}$.  Still not in
+$T_\text{out}$, and announced by the package: the activity coefficients' own
+enthalpy and the heat of solution of the volatile solutes.
 
 \paragraph{The titrant is a stream.}  The unit declares two outlets and
 names the second as supplied, \dict{outputs ( adjusted dose ); supplies (
@@ -11025,8 +11026,104 @@ component, the neutral species its liquid leg prices it as (acetic acid as
 \code{HAc}, ammonia as \code{NH3aq}).  Where the species formed and every
 master of the row carry \dict{hfAq} in records the run has already read, the
 row also shows the same heat from the species table and the difference: a
-witness of two routes, which refuses nothing.  The table is printed only: these
-heats are not yet a term of the stream enthalpy, and the run says so.
+witness of two routes, which refuses nothing.  The table closes with what the
+enthalpy term built on these heats does \emph{not} carry (below).
+
+\paragraph{The term in the liquid enthalpy.}  The liquid enthalpy of the
+reactive package is the sum of its component legs plus the heat of the aqueous
+reactions,
+\begin{equation}
+  H_L(T,\mathbf{x}) \;=\; \sum_i x_i\,h_i^\text{leg}(T) \;+\; H_\text{rx},
+  \qquad
+  H_\text{rx} \;=\; m_w\sum_j m_j\,d_j(T) \;-\; \sum_i x_i\,D_i(T),
+  \label{eq:reactive-reaction-term}
+\end{equation}
+where $m_w$ is the mass of solvent water in the liquid, $m_j$ the molality of
+species $j$ in the solved speciation, $d_j(T)$ the heat of forming species $j$
+from the masters, H$^+$ and water (Eq.~\eqref{eq:reactive-reaction-heat} of its
+own $K_j(T)$; zero for a master and for H$^+$; a formation that names another
+derived species chains through it), and
+$D_i=\sum_k \nu_{ik}\,d_k$ the same heat summed over the \emph{reference form}
+of component $i$.  The solved state and the reference state hold the same
+master totals, so the difference is $\sum_r \xi_r\,\Delta H_r$: reaction
+progress times reaction heat, and nothing else.  It is a state function of
+$(T,\mathbf{x})$: no unit adds a heat, and a unit that prices its streams on
+the formation surface (the mixer, the flashes, the heater, the dosing unit,
+the energy report) inherits it.
+
+The reference form is the dissolved thing the component's leg prices, so it is
+decided by the rung the leg takes, not by the component's class:
+\begin{center}\small
+\begin{tabular}{p{0.44\linewidth}p{0.48\linewidth}}
+\hline
+rung of the liquid leg & reference form \\
+\hline
+molecular liquid (a liquid $C_p$), gas-only, or the announced fallback &
+the neutral species whose formation equals the component's bridge
+(acetic acid as \code{HAc}, ammonia as \code{NH3aq}, CO$_2$ as \code{CO2aq}) \\
+ion-derived leg (\S\ref{sec:reactive-ion-leg}) &
+the bridge species (NaOH as Na$^+$ + OH$^-$, so $D=d_\text{OH}$) \\
+dissolved/crystalline, from a solution record &
+the bridge species \\
+dissolved/crystalline, from an admitted solid phase &
+the products of that phase's own dissolution reaction \\
+solvent, or a component with no bridge & itself: enters no reaction \\
+\hline
+\end{tabular}
+\end{center}
+A caustic stream therefore has $H_\text{rx}=0$ (its OH$^-$ is its reference
+form), and when it meets a strong acid the term falls by $d_\text{OH}$ per
+mole of water formed: the neutralised stream is priced exactly as its ions and
+water.
+
+\paragraph{Which liquid is speciated.}  Five rules, each visible in the run.
+(i)~The liquid as given, by the plain speciation, never through the
+precipitation route: the heat of precipitation belongs to the
+dissolved/crystalline rung, and where a resolved state carries crystals the
+term is evaluated on the liquid less those crystals.
+(ii)~Only when a bridged component is present: otherwise the term is exactly
+zero and no speciation runs, so a water or water--organic liquid on this
+package is untouched (what is dropped is water's own ionisation,
+$10^{-7}$~mol/kg times 56~kJ/mol).  A liquid with no water at all is likewise
+zero.
+(iii)~With a declared organic liquid the term is zero and the run says
+\code{reaction heat not priced with a declared organic liquid}: the two
+liquids leave as one apparent liquid, and speciating it would put all of the
+acid in all of the water.
+(iv)~Below a solvent mole fraction of 0.5 the liquid is not this package's
+aqueous phase: the term is zero and announced once with the temperature and
+composition where it was first met.  The enthalpy steps at that bound.
+(v)~A speciation that does not converge inside an enthalpy call is a named
+error, never a zero.
+
+\paragraph{Entropy.}  At equilibrium every reaction has
+$\sum\nu\mu=0$, so the Gibbs energy of the liquid is that of the reference
+forms at their activities in the mixture, and $S=(H-G)/T$ gains exactly
+\begin{equation}
+  S_\text{rx} \;=\; \frac{H_\text{rx}}{T}.
+  \label{eq:reactive-reaction-entropy}
+\end{equation}
+The liquid entropy of the package carries this term from the same speciation.
+Its mixing term is still written with the apparent mole fractions, not the
+activities of the reference forms; the run announces the split
+(\code{reaction term H\_rx/T included; the mixing term uses apparent mole
+fractions}), and a second-law verdict on a reactive liquid is read with that
+in mind.
+
+\paragraph{Validity, and what is still announced.}
+The term is that of an ideal dilute solution: the activity coefficients' own
+enthalpy, $-RT^2\,\partial\ln\gamma/\partial T$, is omitted, and the run says
+so.  The heat of \emph{solution} of the volatile solutes (NH$_3$, CO$_2$,
+H$_2$S, acetic acid) is not in the liquid leg, which keeps its liquid,
+ideal-gas or fallback datum; the run names the components.  On a sour-water
+stripper that heat is the larger aqueous heat, so a duty that moved with this
+term is not thereby complete.  The molality basis is the apparent water: the
+water formed or consumed by the reactions is neglected in $m_w$ (0.018~kg/mol
+times the molality reacted).  $\partial H_L/\partial T>0$ is proven for the
+ideal term (an equilibrium shifts towards its endothermic side on heating) and
+checked, not proven, with activity coefficients.  Consumers of a liquid heat
+capacity (exchanger and column sizing) keep the frozen-composition $C_p$,
+while $H_L$ now carries the reactions' apparent heat capacity.
 
 \paragraph{Refusal.}  A component priced on a molecular, gas-only or fallback
 liquid leg that carries a bridge to aqueous species must find, in the network,
@@ -11051,9 +11148,14 @@ identities under this law, not anchors.
 (\file{src/thermo/electrolyte/SpeciationSolver.cpp});
 \code{ReactiveVLE::reactionHeats}
 (\file{src/thermo/electrolyte/ReactiveVLE.cpp});
-\code{ThermoPackage::reactionHeatsReport} and
-\code{ThermoPackage::refuseBridgeWithoutNeutralSpecies}
-(\file{src/thermo/ThermoPackage.cpp}).
+\code{ReactiveVLE::reactionEnthalpy}, the term and its five rules, in the
+same source; \code{ThermoPackage::reactionHeatsReport},
+\code{ThermoPackage::refuseBridgeWithoutNeutralSpecies},
+\code{ThermoPackage::resolveReactionReferenceForms} and the term's two call
+sites, \code{H\_liquid\_formation} and \code{S\_liquid\_formation}
+(\file{src/thermo/ThermoPackage.cpp}); the resolved state with crystals,
+\code{flashState::hOfState}
+(\file{src/unitOperations/flash/StreamEquilibrium.H}).
 
 \subsection{The solution algorithm: Newton in log-molality}
 

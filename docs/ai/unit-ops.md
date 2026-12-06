@@ -3385,10 +3385,11 @@ flow is the unit's answer (C629).  Needs a reactive aqueous package
   the outlet is the (P, H) state of the dosed material, as an adiabatic
   mixer's, and carries the solved-pH speciation of the answer.
 * KPIs: `dose_kg_h`, `dose_eq_h`, `dose_per_kg_inlet`, `eq_per_mol` (per mole
-  of titrant less its water), `pH_in`, `pH_out`, `pH_residual`.
-* `T_out` EXCLUDES the heat of the aqueous reactions (said on every run; not
-  a KPI).  Millikelvins in a dilute trim, the whole rise in a concentrated
-  neutralisation.
+  of titrant less its water), `pH_in`, `pH_out`, `pH_residual`, `T_out`.
+* `T_out` INCLUDES the heat of the aqueous reactions (C631: it is a term of
+  this package's liquid enthalpy); the block prints the term's change across
+  the unit in kW.  Not in it, announced: the activity coefficients' own
+  enthalpy and the heat of solution of volatile solutes.
 * Refused, each with its remedy: `pH solve;` (a `mixer` reports the solved pH:
   read `<outlet>.pH`); `supplies` missing or not outputs[1]; a titrant
   component outside `components` or, other than water, with no

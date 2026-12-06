@@ -394,6 +394,22 @@ void ThermoPackage::refuseBridgeWithoutNeutralSpecies() const
     }
 }
 
+void ThermoPackage::resolveReactionReferenceForms()
+{
+    if (!reactive_) return;
+    std::vector<std::vector<std::pair<std::string, scalar>>> forms(n());
+    for (std::size_t i = 0; i < n(); ++i) forms[i] = enthalpyRung(i).form;
+    reactive_->setReferenceForms(std::move(forms));
+}
+
+scalar ThermoPackage::reactionEnthalpy(scalar T, const sVector& nApp) const
+{
+    //  Refusal 6 of the design: with no bridged component present the engine
+    //  is not even asked (exactly 0, no speciation).
+    if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
+    return reactive_->reactionEnthalpy(T, nApp);
+}
+
 std::string ThermoPackage::reactionHeatsReport() const
 {
     if (!reactive_) return {};
@@ -483,8 +499,30 @@ std::string ThermoPackage::reactionHeatsReport() const
     }
     if (!forms.empty())
         out += "[reaction heats] reference forms: " + forms + "\n";
-    out += "[reaction heats] printed only: these heats are NOT yet in the"
-           " stream enthalpy of this package\n";
+    //  C631 S3b-2: the heats are in the liquid enthalpy; what is NOT.
+    out += "[reaction heats] in the liquid enthalpy and entropy of this"
+           " package: H_rx = sum of (reaction progress x dH_r) counted from"
+           " the reference forms; the entropy carries H_rx/T\n";
+    out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
+           " included (valid at low molality)\n";
+    std::string vol;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        if (!rr.wantsNeutralSpecies || rr.neutralSpecies.empty()) continue;
+        const std::string datum =
+            rr.rung.rfind("molecular liquid", 0) == 0 ? "liquid datum"
+          : rr.rung.rfind("ideal-gas", 0) == 0        ? "ideal-gas datum"
+          :                                             "Watson-slope fallback";
+        vol += (vol.empty() ? "" : ", ") + components_[i].name()
+             + " (" + datum + ")";
+    }
+    if (!vol.empty())
+        out += "[reaction heats] heat of solution of the volatile solutes is"
+               " NOT in the liquid leg: " + vol + "\n";
+    out += "[reaction heats] entropy of the reactive liquid: reaction term"
+           " H_rx/T included; the mixing term uses apparent mole fractions"
+           " (C612)\n";
     return out;
 }
 
@@ -2188,6 +2226,11 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
     // pair is genuinely refit.
     if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())
         h += activity_->excessEnthalpy(T, x);
+    //  C631 S3b-2: the heat of the aqueous reactions, the solved speciation
+    //  measured from each component's reference form (sec:reactive-reaction-
+    //  heat).  Exactly 0, and no speciation, off the reactive package and for
+    //  a liquid with no bridged component.
+    h += reactionEnthalpy(T, x);
     return h;
 }
 
@@ -2333,6 +2376,7 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         r.wantsNeutralSpecies = true;
         r.neutralSpecies = m;
         r.bridge = bridgeTxt;
+        if (!m.empty()) r.form = {{ m.substr(0, m.find('|')), 1.0 }};
         return m.empty() ? "NO neutral species matches the bridge ("
                            + bridgeTxt + ")"
                          : "neutral species " + m + " (= " + bridgeTxt + ")";
@@ -2358,17 +2402,22 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         if (src.rfind("admitted solid phase", 0) == 0 && reactive_)
         {
             const std::string ph = src.substr(src.rfind(' ') + 1);
+            r.form = reactive_->masterComposition(ph);
             r.referenceForm = "products of the dissolution of " + ph + ": "
-                + fmt(reactive_->masterComposition(ph));
+                + fmt(r.form);
         }
         else
+        {
+            r.form = bridge;
             r.referenceForm = "dissociated ions: " + bridgeTxt;
+        }
         return r;
     }
     if (onIonDerivedLeg(i))
     {
         r.rung = "ion-derived leg, sum nu (hfAq + cpAq (T - 298.15 K))";
         r.referenceForm = "dissociated ions: " + bridgeTxt;
+        r.form = bridge;
         return r;
     }
     if (c.hasCpLiquid())
@@ -2389,6 +2438,7 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
                + std::string(c.isNonvolatile() ? "nonvolatile" : "no liquid model")
                + ")";
         r.referenceForm = bridge.empty() ? "-" : bridgeTxt;
+        r.form = bridge;
         return r;
     }
     r.rung = "Watson-slope fallback h_ig - Hvap (announced)";
@@ -2670,6 +2720,11 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                         ? activity_->excessEnthalpy(T, x) : 0.0;
         s += hE / T - constant::R * gE_RT;
     }
+    //  C631 S3b-2: the exact partner of the reaction term of
+    //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
+    //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.
+    //  The mixing term above still uses the APPARENT mole fractions (C612).
+    s += reactionEnthalpy(T, x) / T;
     return s;
 }
 

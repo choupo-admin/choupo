@@ -2174,6 +2174,8 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     //  C631 S3b-1: refusal 3 fires at the build whatever the announce level;
     //  the `[reaction heats]` table follows the rung table.
     if (out.hasReactiveEquilibrium()) out.refuseBridgeWithoutNeutralSpecies();
+    //  C631 S3b-2: the reference forms the reaction heat is counted from.
+    out.resolveReactionReferenceForms();
     if (out.hasReactiveEquilibrium() && thermoAnnounce())
     {
         std::string tbl;

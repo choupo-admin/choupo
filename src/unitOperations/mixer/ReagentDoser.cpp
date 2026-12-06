@@ -337,6 +337,15 @@ int ReagentDoser::solve(const DictPtr& dict,
     kpis_["pH_in"]             = pH_in;
     kpis_["pH_out"]            = pH_out;
     kpis_["pH_residual"]       = pH_residual;
+    //  C631 S3b-2: the stream enthalpy carries the heat of the aqueous
+    //  reactions, so T_out is the temperature of the neutralised stream.
+    kpis_["T_out"]             = T_out;
+    //  The change of the reaction term of H across the unit [kW]: part of the
+    //  enthalpy balance above, shown apart so the reader sees where the
+    //  temperature came from.  Negative = heat released into the stream.
+    const scalar rx_kW = thermo.reactionEnthalpy(T_out, nOut)
+                       - thermo.reactionEnthalpy(T_in, nIn)
+                       - F_tit * thermo.reactionEnthalpy(T_tit, x_tit);
 
     // ---- what the run prints (design 4.3) -------------------------------------
     if (verbosity >= 1)
@@ -372,9 +381,8 @@ int ReagentDoser::solve(const DictPtr& dict,
              "    confirmed          outlet '" << outs[0] << "' pH "
           << fmt(pH_out, 10) << ", residual " << fmt(pH_residual, 3) << "\n"
              "    T_out              " << fmt(T_out, 9)
-          << " K  -- EXCLUDES the heat of the aqueous reactions\n"
-             "                       (this package's stream enthalpy does not"
-             " carry it)\n"
+          << " K  (heat of the aqueous reactions " << fmt(rx_kW, 6)
+          << " kW, in the stream enthalpy)\n"
              "    work               " << passes << " pass(es) of the law ("
           << speciations << " given-pH speciations), law temperature within "
           << fmt(std::abs(T_out - T_law), 2) << " K of T_out\n";

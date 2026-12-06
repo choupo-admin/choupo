@@ -661,13 +661,17 @@ public:
         bool        wantsNeutralSpecies = false;
         std::string neutralSpecies;
         std::string bridge;
+        //  C631 S3b-2: the reference form as (species, nu) pairs, the list
+        //  the reaction heat is counted from.  Empty for the solvent and for
+        //  a component with no bridge.
+        std::vector<std::pair<std::string, scalar>> form;
     };
     EnthalpyRung enthalpyRung(std::size_t i) const;
 
     //- C631 S3b-1.  The `[reaction heats]` table of a reactive package: per
     //  aqueous formation the solver holds, dH_r = R T^2 d ln K / dT at
     //  298.15 K of the K(T) the run solves with, and the reference form of
-    //  each bridged component.  PRINTED ONLY: no enthalpy reads it yet.  Empty
+    //  each bridged component, and what the term in H does NOT carry.  Empty
     //  off the reactive package.
     std::string reactionHeatsReport() const;
 
@@ -677,6 +681,20 @@ public:
     //  reference form to count reaction progress from.  Throws at the build,
     //  naming the bridge and the species searched.
     void refuseBridgeWithoutNeutralSpecies() const;
+
+    //- C631 S3b-2.  Hands the reactive engine the REFERENCE FORM of every
+    //  component, read from the rung its enthalpy takes (enthalpyRung): the
+    //  thing the leg prices, from which the reaction progress is counted.
+    //  Called once by the builder, after refusal 3.
+    void resolveReactionReferenceForms();
+
+    //- C631 S3b-2.  The heat of the aqueous reactions of a LIQUID given as
+    //  apparent amounts [J for those amounts; J/mol for mole fractions]:
+    //  electrolyte::ReactiveVLE::reactionEnthalpy.  It is PART of
+    //  H_liquid_formation (and, over T, of S_liquid_formation); exposed so a
+    //  unit can show it apart.  Exactly 0, with no speciation, off the
+    //  reactive package and when no bridged component is present.
+    scalar reactionEnthalpy(scalar T, const sVector& nApp) const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
