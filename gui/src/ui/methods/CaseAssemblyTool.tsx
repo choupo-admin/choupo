@@ -13,67 +13,67 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  CaseAssemblyTool -- how dictionaries assemble a case (DEV.md 4c C53).
+  CaseAssemblyTool -- how dictionaries assemble a case (DEV.md 4c C53), as a
+  handbook chapter with a live engine (C535, 2026-12-06).
 
-  The first page on the "How Choupo works" shelf.  Its witness is the real
-  flash01 case, read from the bundled tutorial registry: the file tree, the
-  text of every file and the run are that case's, never a copy typed here.
+  The witness is the real flash01 case, read from the bundled tutorial
+  registry: the file tree, the text of every file and the run are that
+  case's, never a copy typed here.
 
-  THREE PANELS, each under the step it serves:
+  THE FIGURE is the case's tree and, beside it, the selected file as written
+  with what it states and which function of the engine reads it and when
+  (caseAssembly.FILE_ROLES, every line held to the tree by a test).  Each
+  section then carries its worked example, read from the files or from the
+  engine's own run:
 
-    * THE FILES -- the case's tree; a click shows the file as written, what
-      it says in plain words, and which line of the engine reads it and when
-      (caseAssembly.FILE_ROLES, every line held to the tree by a test).
-    * THE ASSEMBLY -- the moves between `runCase` and the files a run leaves,
-      each at its line, beside the lines THIS page's run printed about its
-      own assembly.
-    * THE BREAKS -- a copy of the case damaged in memory and run by the
-      browser engine; the refusal shown is lifted out of the run's log.
+    * the files per folder, the quantities with their SI values, the order
+      of assembly beside the lines the run printed, the streams against
+      the files of 0/, the tier each record is read from, the files a run
+      wrote, and the engine's message on a damaged copy.
 
-  The page runs the engine twice at most: the intact case (on load, for the
-  assembly narration and the files a run writes) and the break the reader
-  picked (on click).
+  The chapter runs the engine at most twice: the intact case (on load, for
+  the narration and the files a run writes) and the damaged copy selected.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
-  Alert, Badge, Box, Button, Group, Loader, Stack, Text, Title, UnstyledButton,
+  Alert, Badge, Box, Button, Group, Loader, Stack, Table, Text, Title, UnstyledButton,
 } from "@mantine/core";
 
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import { PanelNote } from "./knobPanel.js";
 import {
   ASSEMBLY, BREAKS, CASE_ASSEMBLY_WITNESS, CITES, FILE_ROLES, FOLDERS,
-  applyBreak, breakDiff, citeText, depthOf, narrationOf, refusalOf,
-  writtenFiles, type CaseBreak, type FileRole, type FolderId,
+  applyBreak, breakDiff, citeText, componentsOf, declaredNumbers, declaredQuantities,
+  depthOf, narrationOf, recordSources, refusalOf, streamsOf, writtenFiles,
+  type CaseBreak, type FileRole, type FolderId,
 } from "./caseAssembly.js";
-import { CASE_ASSEMBLY_LIMITS, CASE_ASSEMBLY_QUIZ, CASE_ASSEMBLY_STEPS } from "./caseAssemblyLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  CASE_ASSEMBLY_LIMITS, CASE_ASSEMBLY_OPENING, CASE_ASSEMBLY_QUIZ, CASE_ASSEMBLY_STEPS,
+} from "./caseAssemblyLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useCaseFilesRun, useMethodRun } from "../../case/methodRun.js";
 import { filesToCaseFiles, tutorialByName } from "../../cases/tutorials.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const GRID = "var(--mantine-color-default-border)";
 const ACCENT = "var(--mantine-color-accent-5)";
 const SELECTED = "light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5))";
-const REFUSED = "var(--mantine-color-red-6)";
 
 const QUESTION: { [d in Exclude<FolderId, "root">]: string } =
   Object.fromEntries(FOLDERS.map((f) => [f.dir, f.question])) as
     { [d in Exclude<FolderId, "root">]: string };
 
 /** Monospace text that wraps rather than widening the page at 390 px. */
-function Mono({ children, c }: { children: React.ReactNode; c?: string }):
-  JSX.Element {
+function Mono({ children, c }: { children: ReactNode; c?: string }): JSX.Element {
   return (
     <Text span ff="monospace" size="xs" c={c}
       style={{ overflowWrap: "anywhere", lineHeight: 1.45 }}>{children}</Text>
   );
 }
 
-/** Prose in which a `backticked` span is something you would type in a
- *  file, drawn in the file's typeface. */
+/** Prose in which a `backticked` span is text of a file, drawn in the file's typeface. */
 function Prose({ text }: { text: string }): JSX.Element {
   return (
     <>
@@ -92,12 +92,48 @@ function FileText({ text }: { text: string }): JSX.Element {
         overflow: "auto", fontSize: 11.5, lineHeight: 1.45,
         fontFamily: "var(--mantine-font-family-monospace)",
         whiteSpace: "pre" }}>
-      {text.length === 0 ? "(empty file -- zero bytes)" : text}
+      {text.length === 0 ? "(empty file, zero bytes)" : text}
     </Box>
   );
 }
 
-// ---- THE FILES --------------------------------------------------------------
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const pending = (
+  <Text size="xs" c="dimmed" data-example-pending="">
+    The lines of this example are read from the engine&apos;s run and appear when it has finished.
+  </Text>
+);
+
+/** A table that scrolls inside itself at phone width. */
+function Grid({ head, rows, minWidth }: {
+  head: readonly string[]; rows: readonly (readonly ReactNode[])[]; minWidth: number;
+}): JSX.Element {
+  return (
+    <Box style={{ overflowX: "auto" }}>
+      <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth }}>
+        <Table.Thead><Table.Tr>{head.map((h) => <Table.Th key={h}>{h}</Table.Th>)}</Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.map((r, i) => (
+            <Table.Tr key={i}>{r.map((c, j) => <Table.Td key={j}>{c}</Table.Td>)}</Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Box>
+  );
+}
+
+// ---- The files ---------------------------------------------------------------
 
 function FileTree({ selected, onSelect }: {
   selected: string; onSelect: (path: string) => void;
@@ -114,11 +150,10 @@ function FileTree({ selected, onSelect }: {
         rows.push(
           <Group key={`dir-${r.folder}`} gap={6} mt={6} pl={9 + 14} wrap="nowrap">
             <Mono>{r.folder}/</Mono>
-            <Badge size="xs" variant="light">{f.question}</Badge>
+            <Badge size="xs" variant="light" tt="none">{f.question}</Badge>
           </Group>);
       }
     }
-    //  A sub-folder (constant/components/) gets its own row, once.
     const parts = r.path.split("/");
     const sub = parts.slice(1, -1).join("/");
     if (sub && sub !== lastSub) {
@@ -131,7 +166,7 @@ function FileTree({ selected, onSelect }: {
     rows.push(
       <UnstyledButton key={r.path} onClick={() => onSelect(r.path)}
         aria-pressed={on}
-        aria-label={`read ${r.path}`}
+        aria-label={`file ${r.path}`}
         style={{ display: "block", width: "100%", borderRadius: 4,
           padding: "2px 6px", paddingLeft: 6 + 14 * (depthOf(r.path) + 1),
           background: on ? SELECTED : undefined,
@@ -147,30 +182,27 @@ function FileTree({ selected, onSelect }: {
   );
 }
 
-function FileCard({ role, text }: { role: FileRole; text: string | undefined }):
-  JSX.Element {
+function FileCard({ role, text }: { role: FileRole; text: string | undefined }): JSX.Element {
   return (
     <Stack gap={8} style={{ minWidth: 0 }}>
       <Group gap={8} wrap="wrap">
         <Mono>{role.path}</Mono>
         {role.folder !== "root" && (
-          <Badge size="xs" variant="light">{QUESTION[role.folder]}</Badge>
+          <Badge size="xs" variant="light" tt="none">{QUESTION[role.folder]}</Badge>
         )}
       </Group>
       <Box>
-        <Text size="xs" c="dimmed" fw={700} tt="uppercase">what it says</Text>
+        <Text size="xs" c="dimmed" fw={700}>Content</Text>
         <Text size="sm" mt={2}><Prose text={role.says} /></Text>
       </Box>
       <Box>
-        <Text size="xs" c="dimmed" fw={700} tt="uppercase">
-          who reads it, and when
-        </Text>
+        <Text size="xs" c="dimmed" fw={700}>Readers and moment of reading</Text>
         <Stack gap={6} mt={4}>
           {role.readers.map((rd, i) => (
             <Box key={i} pl={8} style={{ borderLeft: `2px solid ${GRID}` }}>
               <Text size="sm">
                 <Text span fw={600}>{rd.who}</Text>
-                {" — "}<Prose text={rd.when} />
+                {": "}<Prose text={rd.when} />
               </Text>
               <Mono c="dimmed">{citeText(CITES[rd.cite])}</Mono>
             </Box>
@@ -178,21 +210,18 @@ function FileCard({ role, text }: { role: FileRole; text: string | undefined }):
         </Stack>
       </Box>
       <Box>
-        <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>
-          the file, as it is
-        </Text>
+        <Text size="xs" c="dimmed" fw={700} mb={4}>File as written</Text>
         {text === undefined
-          ? <Alert color="red">This file is not in the bundled case.</Alert>
+          ? <Alert color="red">The file is absent from the bundled case.</Alert>
           : <FileText text={text} />}
       </Box>
     </Stack>
   );
 }
 
-// ---- The page ---------------------------------------------------------------
+// ---- The chapter -------------------------------------------------------------
 
 export function CaseAssemblyTool(): JSX.Element {
-  const step = lessonStepper(CASE_ASSEMBLY_STEPS);
   const narrow = useNarrowViewport();
 
   const entry = tutorialByName(CASE_ASSEMBLY_WITNESS);
@@ -201,8 +230,8 @@ export function CaseAssemblyTool(): JSX.Element {
   const [selected, setSelected] = useState("system/controlDict");
   const role = FILE_ROLES.find((r) => r.path === selected) ?? FILE_ROLES[0]!;
 
-  //  The intact case, run once: its log narrates the assembly (step 3) and
-  //  its result lists the files a run writes (step 5).
+  //  The intact case, run once: its log narrates the assembly (section 3) and
+  //  its result lists the files a run writes (section 6).
   const authored = useMethodRun(raw ? CASE_ASSEMBLY_WITNESS : null, [],
     "as-authored", "choupoSolve");
   const narration = useMemo(
@@ -210,21 +239,24 @@ export function CaseAssemblyTool(): JSX.Element {
     [authored.result, authored.log]);
   const written = authored.result ? writtenFiles(authored.result) : [];
   const vOverF = authored.result?.kpis?.["flash01"]?.["V_over_F"];
+  const authoredEngine: EngineRun = {
+    mode: "live", case: CASE_ASSEMBLY_WITNESS, busy: authored.busy, responds: [], runKey: "as-authored",
+  };
 
-  //  The break the reader picked, run on a damaged COPY.
-  const [breakId, setBreakId] = useState<CaseBreak["id"] | null>(null);
-  const brk = BREAKS.find((b) => b.id === breakId) ?? null;
+  //  The damaged copy selected, run on a COPY.
+  const [breakId, setBreakId] = useState<CaseBreak["id"]>(BREAKS[0]!.id);
+  const brk = BREAKS.find((b) => b.id === breakId) ?? BREAKS[0]!;
   const broken = useCaseFilesRun(
-    raw && brk
-      ? () => filesToCaseFiles(CASE_ASSEMBLY_WITNESS, applyBreak(raw, brk))
-      : null,
-    brk?.id ?? "", "choupoSolve");
+    raw ? () => filesToCaseFiles(CASE_ASSEMBLY_WITNESS, applyBreak(raw, brk)) : null,
+    brk.id, "choupoSolve");
   const refusal = refusalOf(broken.log);
+  const brokenEngine: EngineRun = {
+    mode: "live", case: CASE_ASSEMBLY_WITNESS, busy: broken.busy,
+    responds: ["damaged copy"], runKey: brk.id,
+  };
   const [showLog, setShowLog] = useState(false);
 
-  //  From the assembly list: open the file and bring the files panel into
-  //  view.  From the tree on a phone, where the card sits BELOW the tree:
-  //  bring the card into view, or the click appears to do nothing.
+  //  From the assembly list: open the file and bring the figure into view.
   const pick = (path: string): void => {
     setSelected(path);
     if (typeof document !== "undefined")
@@ -235,216 +267,258 @@ export function CaseAssemblyTool(): JSX.Element {
     if (narrow) pick(path); else setSelected(path);
   };
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-
-        <Box>
-          <Title order={3}>How dictionaries assemble a case</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The other pages use Choupo to teach chemical engineering. This one
-            is about Choupo itself: what a case is on disk, which file says
-            what, in which order the engine reads them, what it writes back,
-            and what it says when a file is wrong. The case on this page is
-            the real flash01 — the first case a new user runs — read from the
-            tutorials this app ships, not retyped.
-          </Text>
-        </Box>
-
-        {!raw && (
-          <Alert color="red" title="The witness case is not in this build">
-            tutorials/{CASE_ASSEMBLY_WITNESS} was not bundled, so there is no
-            case to show. This is a build problem, not something you did.
-          </Alert>
-        )}
-
-        {step(1)}
-
-        {/* ---------------- THE FILES ---------------- */}
-        <Box id="case-assembly-files"
-          style={{ borderLeft: `3px solid ${ACCENT}`, paddingLeft: 12 }}>
-          <Title order={4}>The files of flash01</Title>
-          <OriginMark of="assumption" note="the witness case's files, exactly as its author declared them" />
-          <Text size="sm" mt={4}>
-            Click a file. You get what it says, the function of the engine that
-            reads it and when, and the file itself exactly as it is on disk.
-          </Text>
-        </Box>
-        {raw && (
-          <Box style={{ display: "grid", gap: 16,
-            gridTemplateColumns: narrow ? "1fr" : "minmax(200px, 250px) 1fr" }}>
-            <Box>
-              <FileTree selected={selected} onSelect={choose} />
-            </Box>
-            <Box id="case-assembly-card" style={{ minWidth: 0 }}>
-              <FileCard role={role} text={raw[role.path]} />
-            </Box>
-          </Box>
-        )}
-
-        {step(2)}
-        {step(3)}
-
-        {/* ---------------- THE ASSEMBLY ---------------- */}
-        <Box style={{ borderLeft: `3px solid ${ACCENT}`, paddingLeft: 12 }}>
-          <Title order={4}>The assembly, move by move</Title>
-          <OriginMark of="engine" note="the lines the engine printed when this page ran flash01 in this browser" />
-          <Text size="sm" mt={4}>
-            The numbered list is what happens between <Mono>runCase</Mono> and
-            the files a run leaves behind, with the function that does each move;
-            a file name opens that file above. Beside it (below it on a
-            narrow screen) are the lines the engine printed about its own
-            assembly when this page ran flash01 a moment ago.
-          </Text>
-        </Box>
+  // ---- the figure: the tree and the selected file -----------------------------
+  const figure = (
+    <Box id="case-assembly-files" data-lesson-panel="files of the case" px="sm" py="sm" style={CARD}>
+      <Text size="xs" c="dimmed" fw={700} mb={4}>Files of flash01</Text>
+      <Box mb={8}>
+        <OriginMark of="assumption" assumed="the files of the witness case, as its author declared them" />
+      </Box>
+      {raw ? (
         <Box style={{ display: "grid", gap: 16,
-          gridTemplateColumns: narrow ? "1fr" : "minmax(0, 1.15fr) minmax(0, 1fr)" }}>
-          <Stack gap={6}>
-            {ASSEMBLY.map((m, i) => (
-              <Group key={i} gap={8} wrap="nowrap" align="flex-start">
-                <Text size="xs" ff="monospace" c="dimmed" w={18}
-                  style={{ flexShrink: 0 }}>{i + 1}</Text>
-                <Box style={{ minWidth: 0 }}>
-                  <Text size="sm"><Prose text={m.what} /></Text>
-                  <Box>
-                    {m.reads && (
-                      <UnstyledButton onClick={() => pick(m.reads!)}
-                        aria-label={`open ${m.reads}`}
-                        style={{ display: "inline", marginRight: 10 }}>
-                        <Mono c="accent">{m.reads}</Mono>
-                      </UnstyledButton>
-                    )}
-                    <Mono c="dimmed">{citeText(CITES[m.cite])}</Mono>
-                  </Box>
-                </Box>
-              </Group>
-            ))}
-          </Stack>
-          <Box px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-            <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={6}>
-              what the run said about itself
-            </Text>
-            {authored.busy && (
-              <Group gap={6}><Loader size="xs" />
-                <Text size="xs" c="dimmed">running flash01…</Text></Group>
-            )}
-            {!authored.busy && authored.err && (
-              <Alert color="red" title="The run did not finish">
-                <Text size="sm">{authored.err}</Text>
-              </Alert>
-            )}
-            <Stack gap={8}>
-              {narration.map(({ mark, line }) => (
-                <Box key={mark.id}>
-                  <Mono>{line}</Mono>
-                  <Text size="xs" c="dimmed">
-                    <Prose text={mark.means} />
-                    {mark.answers ? <> — <Mono c="dimmed">{mark.answers}</Mono></> : null}
-                  </Text>
-                </Box>
-              ))}
-            </Stack>
+          gridTemplateColumns: narrow ? "1fr" : "minmax(200px, 250px) 1fr" }}>
+          <Box><FileTree selected={selected} onSelect={choose} /></Box>
+          <Box id="case-assembly-card" style={{ minWidth: 0 }}>
+            <FileCard role={role} text={raw[role.path]} />
           </Box>
         </Box>
+      ) : (
+        <Alert color="red" title="Witness case absent">
+          tutorials/{CASE_ASSEMBLY_WITNESS} is absent from this build, so the files cannot be shown.
+        </Alert>
+      )}
+    </Box>
+  );
 
-        {step(4)}
-        {step(5)}
+  // ---- section 1: layout --------------------------------------------------------
+  const folderRows = raw
+    ? (["root", "system", "constant", "0"] as const).map((f) => {
+      const files = Object.keys(raw).filter((k) =>
+        f === "root" ? !k.includes("/") : k.startsWith(`${f}/`));
+      return [f === "root" ? "case root" : `${f}/`,
+        f === "root" ? "the case's own files" : QUESTION[f],
+        files.length, files.map((x) => x.split("/").pop()).join(", ")] as const;
+    }) : [];
+  const example1 = (
+    <Example n={1} title="Files of flash01 by folder">
+      <Grid head={["folder", "answers", "files", "names"]} minWidth={420}
+        rows={folderRows.map((r) => [r[0], r[1], r[2], <Mono key="n">{r[3]}</Mono>])} />
+      <Group gap={6}>
+        <OriginMark of="page" arithmetic="the files of the bundled case are listed by folder and counted" />
+      </Group>
+    </Example>
+  );
 
-        {/* ---------------- WHAT IT WROTE ---------------- */}
-        <Box style={{ borderLeft: `3px solid ${ACCENT}`, paddingLeft: 12 }}>
-          <Title order={4}>What this page's run wrote</Title>
-          <OriginMark of="engine" note="the files that run handed back" />
-          <Text size="sm" mt={4}>
-            The same run, read back: the files it handed back, by folder.
-            Nothing here is listed by hand.
-          </Text>
-        </Box>
-        <Stack gap={8}>
-          {authored.result && (
-            <Group gap="xs" wrap="wrap">
-              <Badge variant="light" color="teal">converged</Badge>
-              {typeof vOverF === "number" && (
-                <Badge variant="light">
-                  flash01: V/F = {vOverF.toFixed(4)}
-                </Badge>
-              )}
-            </Group>
-          )}
-          {written.map((g) => (
-            <Box key={g.folder}>
-              <Mono>{g.folder === "." ? "(case root)" : `${g.folder}/`}</Mono>
-              <Box pl={14}>
-                {g.files.map((f) => (
-                  <Box key={f}><Mono c="dimmed">
-                    {g.folder === "." ? f : f.slice(g.folder.length + 1)}
-                  </Mono></Box>
-                ))}
+  // ---- section 2: grammar and units --------------------------------------------
+  const quantities = raw ? declaredQuantities(raw) : [];
+  const fixed = (x: number): string =>
+    x === 0 ? "0" : Math.abs(x) >= 1000 ? x.toFixed(0) : String(Number(x.toPrecision(3)));
+  const example2 = (
+    <Example n={2} title="Quantities of flash01 as written and as stored">
+      <Grid head={["file", "entry", "written", "stored (SI)"]} minWidth={400}
+        rows={quantities.map((q) => [<Mono key="f">{q.file}</Mono>, <Mono key="k">{q.key}</Mono>,
+          `${q.written} ${q.unit}`, `${fixed(q.si)} ${q.siUnit}`])} />
+      <OriginMark of="page"
+        arithmetic="x_SI = f_u x with the factor of the unit word (bar: 100 000 Pa; kmol/h: 1/3600 kmol/s); the entries are read from the files" />
+    </Example>
+  );
+
+  // ---- section 3: order of assembly --------------------------------------------
+  const assemblyCard = (
+    <Box data-lesson-panel="moves of the assembly" px="sm" py="sm" style={CARD}>
+      <Text size="xs" c="dimmed" fw={700} mb={4}>Moves between runCase and the files of a run</Text>
+      <Box mb={8}><OriginMark of="page" arithmetic="the moves are listed in the order of the engine's source, each with the function that performs it" /></Box>
+      <Stack gap={6}>
+        {ASSEMBLY.map((m, i) => (
+          <Group key={i} gap={8} wrap="nowrap" align="flex-start">
+            <Text size="xs" ff="monospace" c="dimmed" w={18} style={{ flexShrink: 0 }}>{i + 1}</Text>
+            <Box style={{ minWidth: 0 }}>
+              <Text size="sm"><Prose text={m.what} /></Text>
+              <Box>
+                {m.reads && (
+                  <UnstyledButton onClick={() => pick(m.reads!)}
+                    aria-label={`file ${m.reads}`}
+                    style={{ display: "inline", marginRight: 10 }}>
+                    <Mono c="accent">{m.reads}</Mono>
+                  </UnstyledButton>
+                )}
+                <Mono c="dimmed">{citeText(CITES[m.cite])}</Mono>
               </Box>
             </Box>
-          ))}
-          {authored.result && !written.some((g) => g.folder === "design") && (
-            <PanelNote>
-              No design/: flash01 declares no system/postDict, so no sizing
-              pass ran and the engine wrote no specification sheet.
-            </PanelNote>
-          )}
-          {authored.result && (
-            <PanelNote>
-              The browser hands back converged/ and the CSV reports. A run
-              from a terminal leaves the same files on disk, plus the
-              spreadsheet the controlDict asks for (reports/report.ods)
-              and the log file runCase saves (log.choupoSolve).
-            </PanelNote>
-          )}
-          {(authored.result?.log ?? authored.log) && (
-            <Box>
-              <Button size="xs" variant="default"
-                onClick={() => setShowLog((s) => !s)}>
-                {showLog ? "hide" : "show"} this run&apos;s log
-              </Button>
-              {showLog && (
-                <Box mt={6}>
-                  <FileText text={authored.result?.log ?? authored.log ?? ""} />
-                </Box>
-              )}
-            </Box>
-          )}
-        </Stack>
-
-        {step(6)}
-
-        {/* ---------------- THE BREAKS ---------------- */}
-        <Box style={{ borderLeft: `3px solid ${REFUSED}`, paddingLeft: 12 }}>
-          <Title order={4}>Break a copy of flash01</Title>
-          <OriginMark of="engine" note="the engine's own answer on the broken copy, run in this browser" />
-          <Text size="sm" mt={4}>
-            Pick one. The copy lives in this page&apos;s memory only; the case
-            is never changed.
-          </Text>
-        </Box>
-        <Group gap="xs" wrap="wrap">
-          {BREAKS.map((b) => (
-            <Button key={b.id} size="xs"
-              variant={b.id === breakId ? "filled" : "default"}
-              color={b.id === breakId ? "red" : undefined}
-              onClick={() => setBreakId(b.id === breakId ? null : b.id)}>
-              {b.label}
-            </Button>
-          ))}
-        </Group>
-        {brk && <BreakView brk={brk} busy={broken.busy}
-          refusal={refusal} ran={broken.result !== null}
-          err={broken.err} />}
-
-        <LessonQuiz title="Check your understanding" questions={CASE_ASSEMBLY_QUIZ}
-          lesson={CASE_ASSEMBLY_STEPS} />
-
-        <LessonLimits limits={CASE_ASSEMBLY_LIMITS} />
-
-        <LessonReferences tool="case-assembly" />
+          </Group>
+        ))}
       </Stack>
     </Box>
   );
+  const example3 = (
+    <Example n={3} title="Lines the engine printed about its own assembly">
+      {authored.busy && (
+        <Group gap={6}><Loader size="xs" />
+          <Text size="xs" c="dimmed">flash01 is running</Text></Group>
+      )}
+      {!authored.busy && authored.err && (
+        <Alert color="red" title="The run did not finish"><Text size="sm">{authored.err}</Text></Alert>
+      )}
+      {narration.length === 0 && !authored.busy && !authored.err ? pending : (
+        <Stack gap={8}>
+          {narration.map(({ mark, line }) => (
+            <Box key={mark.id}>
+              <Mono>{line}</Mono>
+              <Text size="xs" c="dimmed">
+                <Prose text={mark.means} />
+                {mark.answers ? <>{": "}<Mono c="dimmed">{mark.answers}</Mono></> : null}
+              </Text>
+            </Box>
+          ))}
+        </Stack>
+      )}
+      <OriginMark of="engine" run={authoredEngine} />
+    </Example>
+  );
+
+  // ---- section 4: topology and state -------------------------------------------
+  const names = raw ? streamsOf(raw) : [];
+  const nC = raw ? componentsOf(raw).length : 0;
+  const nDeclared = raw ? declaredNumbers(raw["0/feed"] ?? "") : 0;
+  const example4 = (
+    <Example n={4} title="Streams of the topology against the files of 0/, and the numbers of the feed">
+      <Grid head={["stream named by the flowsheetDict", "file in 0/", "numbers declared"]} minWidth={380}
+        rows={names.map((n) => [<Mono key="n">{n}</Mono>, raw && raw[`0/${n}`] !== undefined ? "present" : "absent",
+          raw && raw[`0/${n}`] !== undefined ? declaredNumbers(raw[`0/${n}`]!) : "-"])} />
+      <Text size="sm">
+        N<sub>c</sub> = {nC} components are listed, so n<sub>spec</sub> = N<sub>c</sub> + 2 = {nC + 2}; the
+        feed declares {nDeclared} numbers.  The two outlet files hold starting values the flash replaces.
+      </Text>
+      <OriginMark of="page"
+        arithmetic="the streams, the components and the declared numbers are read from the text of the files; n_spec = N_c + 2" />
+    </Example>
+  );
+
+  // ---- section 5: precedence of records ----------------------------------------
+  const sources = raw ? recordSources(raw) : [];
+  const precedenceCard = (
+    <Box data-lesson-panel="tiers of a record" px="sm" py="sm" style={CARD}>
+      <Text size="xs" c="dimmed" fw={700} mb={4}>Tiers read for a component record, highest precedence first</Text>
+      <Box mb={8}><OriginMark of="page" arithmetic="the order is that of Database::componentDict" /></Box>
+      <Grid head={["tier", "path", "role"]} minWidth={420} rows={[
+        ["case", <Mono key="a">constant/components/&lt;name&gt;.dat</Mono>, "laid over the base field by field"],
+        ["standards", <Mono key="b">data/standards/components/&lt;name&gt;.dat</Mono>, "base; frozen catalogue"],
+        ["local", <Mono key="c">data/local/components/&lt;name&gt;.dat</Mono>, "unverified proposals, lowest precedence"],
+      ]} />
+      <Mono c="dimmed">{citeText(CITES.componentStandards)}</Mono>
+    </Box>
+  );
+  const example5 = (
+    <Example n={5} title="Tier from which each component of flash01 is read">
+      <Grid head={["component", "case file in constant/components/", "tier read", "pinned by the manifest"]} minWidth={460}
+        rows={sources.map((r) => [<Mono key="n">{r.name}</Mono>,
+          r.tier === "case" ? "present" : "absent", r.tier, r.pinned ? "yes" : "no"])} />
+      <OriginMark of="page"
+        arithmetic="the tier follows the precedence: a case file present is read over the catalogue, else the catalogue record; the pins are read from constant/propertyManifest" />
+    </Example>
+  );
+
+  // ---- section 6: files written by a run ---------------------------------------
+  const example6 = (
+    <Example n={6} title="Files returned by the run of flash01">
+      {authored.result ? (
+        <>
+          <Group gap="xs" wrap="wrap">
+            <Badge variant="light" color="teal" tt="none">converged</Badge>
+            {typeof vOverF === "number" && (
+              <Badge variant="light" tt="none">flash01: V/F = {vOverF.toFixed(4)}</Badge>
+            )}
+          </Group>
+          <Grid head={["folder", "files"]} minWidth={300}
+            rows={written.map((g) => [g.folder === "." ? "case root" : `${g.folder}/`,
+              <Mono key="f">{g.files.map((f) => (g.folder === "." ? f : f.slice(g.folder.length + 1))).join(", ")}</Mono>])} />
+          {!written.some((g) => g.folder === "design") && (
+            <PanelNote>
+              No design/ is returned: flash01 declares no system/postDict, so no sizing pass runs and the
+              engine writes no specification sheet.
+            </PanelNote>
+          )}
+          <PanelNote>
+            The browser returns converged/ and the CSV reports.  A run from a terminal leaves the same
+            files on disk, with the spreadsheet the controlDict asks for (reports/report.ods) and the log
+            runCase saves (log.choupoSolve).
+          </PanelNote>
+          <Box>
+            <Button size="xs" variant="default" onClick={() => setShowLog((v) => !v)}>
+              {showLog ? "Hide" : "Show"} the log of this run
+            </Button>
+            {showLog && (
+              <Box mt={6}><FileText text={authored.result?.log ?? authored.log ?? ""} /></Box>
+            )}
+          </Box>
+          <OriginMark of="engine" run={authoredEngine} />
+        </>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- section 7: damaged copies -------------------------------------------------
+  const breakCard = (
+    <Box data-lesson-panel="damaged copies" px="sm" py="sm" style={CARD}>
+      <Text size="xs" c="dimmed" fw={700} mb={4}>Damaged copy of flash01</Text>
+      <Box mb={8}>
+        <OriginMark of="engine" run={brokenEngine} />
+      </Box>
+      <Group gap="xs" wrap="wrap">
+        {BREAKS.map((b) => (
+          <Button key={b.id} size="xs" variant={b.id === brk.id ? "filled" : "default"}
+            color={b.id === brk.id ? "red" : undefined}
+            onClick={() => setBreakId(b.id)}>
+            {b.label}
+          </Button>
+        ))}
+      </Group>
+      <PanelNote>The copy lives in the memory of the page; the case itself is never changed.</PanelNote>
+    </Box>
+  );
+  const example7 = (
+    <Example n={7} title="Message of the engine on the selected copy">
+      <BreakView brk={brk} busy={broken.busy} refusal={refusal}
+        ran={broken.result !== null} err={broken.err} />
+      <OriginMark of="engine" run={brokenEngine} />
+    </Example>
+  );
+
+  // ---- the chapter: one section per subject --------------------------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => CASE_ASSEMBLY_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "layout", title: titleOf(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    section("grammar", 2, bench(example2)),
+    section("order-of-assembly", 3, bench(assemblyCard), bench(example3)),
+    section("topology-and-state", 4, bench(example4)),
+    section("precedence-of-records", 5, bench(precedenceCard), bench(example5)),
+    section("files-written", 6, bench(example6)),
+    section("damaged-copies", 7, bench(breakCard), bench(example7)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Assembly of a case from its dictionaries",
+    question: CASE_ASSEMBLY_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {raw
+            ? <>The bundled flash01 holds {Object.keys(raw).length} files in {FOLDERS.length} folders; its
+              feed declares {nDeclared} numbers for {nC} components.</>
+            : <>The witness case is absent from this build.</>}
+        </Text>
+        <OriginMark of="page" arithmetic="the files of the bundled case are counted; the numbers of 0/feed are read from its text" />
+      </Group>
+    ),
+    steps: CASE_ASSEMBLY_STEPS, quiz: CASE_ASSEMBLY_QUIZ, limits: CASE_ASSEMBLY_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="case-assembly" doc={doc} />;
 }
 
 function BreakView({ brk, busy, refusal, ran, err }: {
@@ -454,13 +528,12 @@ function BreakView({ brk, busy, refusal, ran, err }: {
   const d = breakDiff(brk);
   return (
     <Stack gap={10}>
-      <Box px="sm" py={6}
-        style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-        <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>
-          the edit, in the copy of <Mono c="dimmed">{d.file}</Mono>
+      <Box px="sm" py={6} style={CARD}>
+        <Text size="xs" c="dimmed" fw={700} mb={4}>
+          Edit in the copy of <Mono c="dimmed">{d.file}</Mono>
         </Text>
         {d.kept.map((l) => (
-          <Box key={` ${l}`}><Mono c="dimmed">{"  "}{l}</Mono></Box>
+          <Box key={` ${l}`}><Mono c="dimmed">{"  "}{l}</Mono></Box>
         ))}
         {d.removed.map((l) => (
           <Box key={`-${l}`}><Mono c="red">- {l}</Mono></Box>
@@ -470,18 +543,18 @@ function BreakView({ brk, busy, refusal, ran, err }: {
         ))}
       </Box>
       <Text size="sm">
-        <Text span fw={600}>The rule: </Text><Prose text={brk.rule} />
+        <Text span fw={600}>Rule: </Text><Prose text={brk.rule} />
       </Text>
       <Text size="sm">
-        <Text span fw={600}>Where it stops: </Text>{brk.stopsAt}, at{" "}
+        <Text span fw={600}>Stop: </Text>{brk.stopsAt}, at{" "}
         <Mono>{citeText(CITES[brk.site])}</Mono>.
       </Text>
       {busy && (
         <Group gap={6}><Loader size="xs" />
-          <Text size="xs" c="dimmed">running the damaged copy…</Text></Group>
+          <Text size="xs" c="dimmed">the damaged copy is running</Text></Group>
       )}
       {!busy && refusal && (
-        <Alert color="red" title="Choupo refused the case — its own words">
+        <Alert color="red" title="Message of the engine on the damaged case">
           <Text size="xs" ff="monospace"
             style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             {refusal}
@@ -489,11 +562,10 @@ function BreakView({ brk, busy, refusal, ran, err }: {
         </Alert>
       )}
       {!busy && !refusal && ran && (
-        <Alert color="yellow" title="The engine did NOT refuse this copy">
+        <Alert color="yellow" title="The engine ran this copy to the end">
           <Text size="sm">
-            The damaged case ran to the end. That contradicts what this page
-            says the engine does, and the page is what is wrong — please
-            report it.
+            The damaged case ran to the end, which contradicts the rule stated above; the chapter is
+            then in error and the case is to be reported.
           </Text>
         </Alert>
       )}
