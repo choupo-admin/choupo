@@ -7,729 +7,496 @@
         |        O ptimization  |
        /|\                      |
 -------------------------------------------------------------------------------
-License
-    This file is part of Choupo.
-
-    Choupo is free software: you can redistribute it and/or modify it
-    under the terms of the GNU General Public License as published
-    by the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    Choupo is distributed in the hope that it will be useful, but WITHOUT
-    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
-    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
-    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
-
     SPDX-License-Identifier: GPL-3.0-or-later
-
     Credit and attribution: see AUTHORS
     Required legal notices:  see NOTICE
-\*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  THREE LAYERS, CONCEPT FIRST -- reorganised 2026-09-28 on the owner's
-  review (Vitor): the title promises to explain a QUANTITY, and the page
-  spent most of its length teaching distrust of an INSTRUMENT, with the
-  entropy derivative in its second section.  Ruling: keep the content,
-  reorganise the entry, correct the absolute statements, and make the
-  depth a later choice rather than deleting it.  So:
+  Temperature, a handbook chapter (C535 rollout, step 6; form "handbook").
+  The chapter's text is DATA in whatIsTemperatureLesson.ts; this file draws
+  it: the thermal-contact figure and its controls first (nothing waits for an
+  answer), then one section per quantity, the worked examples where their
+  quantity is defined, the problems last.
 
-    A  What a temperature is -- no calculus: two bodies, the direction of
-       heat, temperature is not internal energy, thermal equilibrium stated
-       with its condition (a wall that lets heat pass), three checks with
-       their answers.
-    B  How it is measured -- the Pt100 bridge only, and why printed digits
-       are not knowledge.
-    C  Going further (optional) -- the entropy definition framed for a
-       simple system in equilibrium, unit vs scale (ITS-90), the pyrometer's
-       emissivity (magnitudes, the sign stated), traceability.
+  THE ENGINE RUNS NOTHING HERE.  No unit operation or property operation
+  evaluates a thermometer, so every number on the page is the page's own
+  closed-form arithmetic, drawn with its constants and marked as the page's
+  (zero physics beyond the printed relations; the functions below are the one
+  home of each).  What the engine does with a temperature is in the section
+  "Temperature in the engine".
 
-  The acceptance criterion the review set: before C, the reader can predict
-  the direction of heat, tell temperature from total internal energy, and
-  explain what a reading with an uncertainty means.  More metrology does
-  not repair a gap in A.
-
-  The 2026-08-29 ruling below still governs the MEASUREMENT half (B and C):
-
-  ONE PAGE, ONE MENTAL MODEL -- rearchitected 2026-08-29 on the owner's
-  pedagogical ruling:
-
-      A temperature reading is the end of a MEASUREMENT CHAIN, not a number
-      that nature printed on the system.
-
-      STATE -> T -> SCALE -> SENSOR -> SIGNAL -> MODEL/CALIBRATION
-            -> REPORTED VALUE +/- UNCERTAINTY
-
-  That chain is the spine of the page, and every block on it must answer the
-  question "what mental structure does this install?"  A block whose answer is
-  not directly tied to *what is a temperature?* does not belong here: the
-  first version of this page tried to teach thermal equilibrium, the entropy
-  definition, the SI kelvin, ITS-90, primary thermometry, the gas
-  thermometer, non-ideality, fixed points, a boiling-point ladder, database
-  inconsistencies, pyrometry, traceability, Duhem, and the whole of Hasok
-  Chang's book AT ONCE, with roughly equal weight -- three or four essays
-  chained together, and the centre lost.
-
-  What moved OUT, and where (the material was good; it was teaching the
-  wrong lesson HERE):
-
-    * the boiling-point ladder, the water record that disagrees with itself,
-      and the glycerol rung -> `PropertyTrustTool` ("When a property database
-      lies to you") -- their lesson is *never trust a thermophysical record
-      merely because it exists*, which is a property-data lesson;
-    * the gas thermometer (with its engine run and knob), ITS-90's own fixed
-      points, the platinum question, Duhem, Regnault, Wedgwood and Chang
-      -> `ThermometerTrustTool` ("How do we know a thermometer is right?") --
-      the deep dive, for the reader who wants the epistemology after the
-      engineering;
-    * the Newton-iteration = epistemic-iteration analogy -> DELETED, by
-      ruling: a numerical initial guess and Chang's epistemology are not the
-      same thing, and an elegant analogy that can install a wrong association
-      is worse than none.
-
-  ZERO PHYSICS IN TYPESCRIPT: the one quantitative example on this page (what
-  an assumed emissivity costs a pyrometer) is closed-form arithmetic printed
-  with its constants so the reader can redo it on paper, and the page says
-  exactly that rather than letting it look like an engine answer.
+  Exports read by other files: T_SUBJECT_K (the thermometer deep dive uses
+  it), the quiz and step lists (tests/lessonQuiz.test.ts), and the closed
+  forms (tests/whatIsTemperatureTool.test.ts).
 \*---------------------------------------------------------------------------*/
 
-import { Box, Group, Stack, Text, Title } from "@mantine/core";
+import { useState } from "react";
+import { Box, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import { Tex } from "./lessonStep.js";
+import { KnobNumber } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
+import {
+  TEMPERATURE_LIMITS, TEMPERATURE_OPENING, WHAT_IS_TEMPERATURE_QUIZ, WHAT_IS_TEMPERATURE_STEPS,
+} from "./whatIsTemperatureLesson.js";
+
+export { WHAT_IS_TEMPERATURE_QUIZ, WHAT_IS_TEMPERATURE_STEPS } from "./whatIsTemperatureLesson.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
 const ACCENT = "var(--mantine-primary-color-filled)";
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
 
-/** A variable or short relation in running prose, set as mathematics
- *  (KaTeX, the one renderer every lesson uses) rather than as plain
- *  letters -- a T in prose and a T in an equation must look alike. */
+/** A variable or short relation in running prose, set as mathematics. */
 function M({ t }: { t: string }): JSX.Element {
   return <Tex src={t} mode="inline" />;
 }
 
-/** The temperature the whole page is about.  It is arbitrary, and the page
- *  says so — what is not arbitrary is that it has three digits after the
- *  point, which is the question. */
+/** The number written to three digits after the point in the section on
+ *  reading and uncertainty.  Arbitrary; the thermometer deep dive uses it too. */
 export const T_SUBJECT_K = 500.012;
 
-/** The hot end, as the owner posed it: "what the hell is a temperature of
- *  1608.1 degC?"  Above the silver point, where the SCALE is defined by
- *  radiation thermometry (contact sensors still exist there, calibrated on
- *  it) -- so a printed tenth of a degree needs its uncertainty budget. */
+/** The furnace reading of Example 4 [degC]; above the silver point, where the
+ *  scale itself is defined by radiation. */
 export const T_HOT_C = 1608.1;
 export const T_HOT_K = T_HOT_C + 273.15;
 
-/** The silver point — the top of the range over which ITS-90 is DEFINED by
- *  a contact instrument (the SPRT).  Above it the scale itself is defined
- *  by radiation; that is about the definition, not about which sensors
- *  exist.  ONE number here; the full fixed-point table lives on the
- *  deep-dive page. */
+/** Freezing point of silver [K]: the top of the range over which ITS-90 is
+ *  defined by a contact instrument. */
 export const T_SILVER_K = 1234.93;
 
-/** Second radiation constant, um.K -- the one physical constant this page
- *  COMPUTES WITH -- Boltzmann and 273.15 appear in its prose, this is the
- *  only one that enters an arithmetic here -- and it is carried at all
- *  because the engine has no radiation-thermometry operation to ask.  See the pyrometer step's own note. */
+/** Second radiation constant [um K], as the chapter uses it. */
 export const C2_UM_K = 14388;
 
+/** Offset of the Celsius scale [K], exact. */
+export const T0_K = 273.15;
+
+/** Specific heat capacity of liquid water the contact figure assumes [kJ/(kg K)]. */
+export const CP_WATER = 4.18;
+
+/** IEC 60751 coefficients of a platinum resistance thermometer, 0 to 850 degC. */
+export const PT_R0 = 100;
+export const PT_A = 3.9083e-3;
+export const PT_B = -5.775e-7;
+export const PT_T_MAX_C = 850;
+
 /** Sensitivity of a narrow-band radiation thermometer to the emissivity it
- *  had to ASSUME.  From Wien's approximation to Planck:
- *
- *      dT/T  =  (lambda*T / c2) * (de/e)
- */
+ *  assumed, from Wien's approximation: dT/T = (lambda T / c2) (d eps / eps). */
 export function emissivitySensitivity(lambda_um: number, T_K: number): number {
   return (lambda_um * T_K) / C2_UM_K;
 }
 
-/** What a relative emissivity error of `relErr` costs, in kelvin, at `T_K`.
- *  ONE home, because "1608 +/- 16" and "16 K on the answer" are the same
- *  number and a page that transcribes it twice will drift them. */
-export function emissivityBand_K(
-  lambda_um: number, T_K: number, relErr: number,
-): number {
+/** What a relative emissivity error `relErr` costs, in kelvin, at `T_K`. */
+export function emissivityBand_K(lambda_um: number, T_K: number, relErr: number): number {
   return emissivitySensitivity(lambda_um, T_K) * relErr * T_K;
 }
 
-/** The three plant instruments, each as WANT / OBSERVE / BRIDGE.  This table
- *  is the page's centre of gravity: an instrument does not observe the
- *  measurand, and the bridge between them is where the assumptions live. */
+/** Resistance of a Pt100 at t [degC], 0 to 850 degC [ohm]. */
+export function pt100Resistance(t_C: number): number {
+  return PT_R0 * (1 + PT_A * t_C + PT_B * t_C * t_C);
+}
+
+/** The inverse: t [degC] from R [ohm]; null outside 0 to 850 degC. */
+export function pt100Temperature(R: number): number | null {
+  const disc = PT_A * PT_A - 4 * PT_B * (1 - R / PT_R0);
+  if (!(disc >= 0)) return null;
+  const t = (-PT_A + Math.sqrt(disc)) / (2 * PT_B);
+  return t >= 0 && t <= PT_T_MAX_C ? t : null;
+}
+
+/** Slope dR/dt of the calibration curve at t [ohm/K]. */
+export function pt100Slope(t_C: number): number {
+  return PT_R0 * (PT_A + 2 * PT_B * t_C);
+}
+
+/** The two bodies of the thermal-contact figure. */
+export interface Contact { T1: number; T2: number; m1: number; m2: number }
+/** Default: a cup and a tank of water [degC, kg]. */
+export const DEFAULT_CONTACT: Contact = { T1: 80, T2: 30, m1: 0.25, m2: 100 };
+
+/** Heat capacities [J/K] of the two bodies of water. */
+export function contactCapacities(c: Contact): { C1: number; C2: number } {
+  return { C1: c.m1 * CP_WATER * 1000, C2: c.m2 * CP_WATER * 1000 };
+}
+
+/** Common final temperature of the two bodies [same unit as T1, T2]. */
+export function contactFinal(c: Contact): number {
+  const { C1, C2 } = contactCapacities(c);
+  return (C1 * c.T1 + C2 * c.T2) / (C1 + C2);
+}
+
+/** The two temperatures at theta = t/tau. */
+export function contactAt(c: Contact, theta: number): { T1: number; T2: number } {
+  const { C1, C2 } = contactCapacities(c);
+  const Tf = contactFinal(c);
+  const e = Math.exp(-theta) * (c.T1 - c.T2);
+  return { T1: Tf + (C2 / (C1 + C2)) * e, T2: Tf - (C1 / (C1 + C2)) * e };
+}
+
+/** The instruments of a plant: measurand, signal, bridge. */
 export const INSTRUMENTS: readonly {
-  name: string; want: string; observe: string; bridge: string;
+  name: string; measurand: string; observe: string; bridge: string;
 }[] = [
   {
-    name: "Pt100",
-    want: "temperature",
-    observe: "electrical resistance",
-    bridge: "an R(T) calibration — a fitted polynomial anchored at known "
-      + "points, valid over a declared range",
+    name: "Pt100", measurand: "temperature", observe: "electrical resistance",
+    bridge: "an R(T) calibration, a fitted polynomial anchored at known points and valid over a "
+      + "declared range",
   },
   {
-    name: "thermocouple",
-    want: "temperature",
-    observe: "a small voltage",
-    bridge: "the Seebeck relation, plus a reference junction whose own "
-      + "temperature must be known or compensated",
+    name: "thermocouple", measurand: "temperature", observe: "a small voltage",
+    bridge: "the Seebeck relation, with a reference junction whose own temperature is known or "
+      + "compensated",
   },
   {
-    name: "pyrometer",
-    want: "temperature",
-    observe: "radiance",
-    bridge: "Planck's law, plus an ASSUMED emissivity and the optics of the "
-      + "sight path",
+    name: "pyrometer", measurand: "temperature", observe: "radiance",
+    bridge: "Planck's law, with an assumed emissivity and the optics of the sight path",
   },
 ];
 
-/** The chain, as data, so the drawing and the tests read one home. */
+/** The chain, as data. */
 export const CHAIN: readonly string[] = [
-  "PHYSICAL STATE",
+  "physical state",
   "thermodynamic temperature T",
-  "practical scale / calibration",
+  "practical scale and calibration",
   "sensor",
-  "physical observable (R, V, radiance)",
-  "model / correlation / calibration",
+  "observed quantity (R, V, radiance)",
+  "model, correlation or calibration",
   "displayed number",
-  "reported value ± uncertainty",
+  "reported value with its uncertainty",
 ];
 
-/** The interrogation the page exists to install — the questions an engineer
- *  must be able to put to any reported temperature. */
-export const INTERROGATION: readonly string[] = [
-  "What exactly was measured?",
-  "By what instrument?",
-  "On what scale?",
-  "Against what calibration?",
-  "Through what model?",
-  "With what uncertainty?",
-  "And which assumption would I doubt first?",
+/** What a reported temperature states. */
+export const REPORT_ITEMS: readonly string[] = [
+  "what was measured",
+  "the instrument",
+  "the scale",
+  "the calibration",
+  "the model",
+  "the uncertainty",
+  "the assumption of largest influence on the result",
 ];
 
-// ---- small visuals ----------------------------------------------------------
+const fx = (v: number | null | undefined, d: number): string =>
+  v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…";
 
-/** The chain, drawn.  Monospace and vertical, because the POINT is the order:
- *  everything below T is machinery, and the reported number is eight arrows
- *  away from the state it is about. */
-function ChainFigure(): JSX.Element {
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
-    <Box my={8} px="md" py={10}
-      style={{ borderLeft: `3px solid ${ACCENT}` }}>
-      {CHAIN.map((s, i) => (
-        <Box key={s}>
-          {i > 0 && (
-            <Text size="sm" ff="monospace" c={INK} style={{ lineHeight: 1.1 }}>
-              {"   ↓"}
-            </Text>
-          )}
-          <Text size="sm" ff="monospace"
-            fw={i === 0 || i === CHAIN.length - 1 ? 700 : 400}>
-            {s}
-          </Text>
-        </Box>
-      ))}
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
 
-/** The three-way distinction, drawn as three boxes so it cannot be read as
- *  one idea with three spellings. */
+// ---- the thermal-contact figure ---------------------------------------------
+
+const W = 540, H = 300, PL = 54, PR = 16, PT = 14, PB = 40, THETA_MAX = 5;
+
+/** T(theta) of the two bodies, drawn as SVG: the abscissa is t over the time constant. */
+function ContactPlot({ c }: { c: Contact }): JSX.Element {
+  const Tf = contactFinal(c);
+  const lo = Math.min(c.T1, c.T2), hi = Math.max(c.T1, c.T2);
+  const pad = Math.max(1, 0.06 * (hi - lo));
+  const y0 = lo - pad, y1 = hi + pad;
+  const X = (th: number) => PL + (th / THETA_MAX) * (W - PL - PR);
+  const Y = (T: number) => PT + (1 - (T - y0) / (y1 - y0)) * (H - PT - PB);
+  const N = 120;
+  const path = (key: "T1" | "T2"): string => Array.from({ length: N + 1 }, (_, i) => {
+    const th = (i / N) * THETA_MAX;
+    return `${i === 0 ? "M" : "L"}${X(th).toFixed(1)},${Y(contactAt(c, th)[key]).toFixed(1)}`;
+  }).join("");
+  const yTicks = Array.from({ length: 5 }, (_, i) => y0 + ((y1 - y0) * i) / 4);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" data-contact-plot=""
+      aria-label="Temperatures of two bodies in thermal contact against time in units of the time constant"
+      style={{ maxHeight: 340 }}>
+      <rect x={PL} y={PT} width={W - PL - PR} height={H - PT - PB} fill="none" stroke={GRID} />
+      {yTicks.map((v) => (
+        <g key={v}>
+          <line x1={PL} x2={W - PR} y1={Y(v)} y2={Y(v)} stroke={GRID} strokeDasharray="2 4" />
+          <text x={PL - 6} y={Y(v) + 4} fontSize={11} textAnchor="end" fill="currentColor">{v.toFixed(1)}</text>
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((v) => (
+        <text key={v} x={X(v)} y={H - PB + 16} fontSize={11} textAnchor="middle" fill="currentColor">{v}</text>
+      ))}
+      <text x={(PL + W - PR) / 2} y={H - 6} fontSize={12} textAnchor="middle" fill="currentColor">
+        time over the time constant, t / τ
+      </text>
+      <text x={14} y={(PT + H - PB) / 2} fontSize={12} textAnchor="middle" fill="currentColor"
+        transform={`rotate(-90 14 ${(PT + H - PB) / 2})`}>temperature, °C</text>
+      <line x1={PL} x2={W - PR} y1={Y(Tf)} y2={Y(Tf)} stroke={INK} strokeDasharray="6 4" />
+      <text x={W - PR - 4} y={Y(Tf) - 5} fontSize={11} textAnchor="end" fill="currentColor">
+        final temperature {Tf.toFixed(2)} °C
+      </text>
+      <path d={path("T1")} fill="none" stroke={ACCENT} strokeWidth={2} />
+      <path d={path("T2")} fill="none" stroke="currentColor" strokeWidth={2} />
+      <text x={PL + 8} y={Y(c.T1) + (c.T1 >= c.T2 ? 14 : -6)} fontSize={11} fill={ACCENT}>body 1</text>
+      <text x={PL + 8} y={Y(c.T2) + (c.T2 > c.T1 ? 14 : -6)} fontSize={11} fill="currentColor">body 2</text>
+    </svg>
+  );
+}
+
+/** The figure and its controls: the first thing after the opening paragraph. */
+function ContactBench({ c, set }: { c: Contact; set: (c: Contact) => void }): JSX.Element {
+  const upd = (k: keyof Contact) => (v: number) => set({ ...c, [k]: v });
+  return (
+    <Box data-contact-bench="" style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
+      <Box style={{ flex: "1 1 360px", minWidth: 0 }}>
+        <Text size="sm" data-chart-caption="">
+          Two bodies of liquid water in thermal contact, isolated from their surroundings.
+          Abscissa: time in units of the time constant τ.  Ordinate: temperature, °C.
+        </Text>
+        <ContactPlot c={c} />
+        <OriginMark of={["page", "assumption"]}
+          arithmetic="T_f = (C1·T1,0 + C2·T2,0)/(C1 + C2);  T1,2(θ) = T_f ± C2,1/(C1 + C2)·(T1,0 − T2,0)·e^(−θ)"
+          note="the closed form of the previous section, evaluated on this page with the heat capacities of liquid water at constant specific heat" />
+      </Box>
+      <Stack gap={8} w={{ base: "100%", sm: 240 }} style={{ flexShrink: 0 }}>
+        <KnobNumber label="body 1: initial temperature (°C)" value={c.T1} step={5} onChange={upd("T1")} />
+        <KnobNumber label="body 1: mass of water (kg)" value={c.m1} min={0.001} step={0.05} decimals={3} onChange={upd("m1")} />
+        <KnobNumber label="body 2: initial temperature (°C)" value={c.T2} step={5} onChange={upd("T2")} />
+        <KnobNumber label="body 2: mass of water (kg)" value={c.m2} min={0.001} step={5} decimals={3} onChange={upd("m2")} />
+        <OriginMark of="assumption" set={["the temperatures and masses of the two bodies"]} />
+      </Stack>
+    </Box>
+  );
+}
+
+/** The three-way distinction, as three boxes. */
 function ThreeThings(): JSX.Element {
   const cell = (head: string, sym: string, body: string) => (
-    <Box px="sm" py={8} style={{ border: `1px solid ${GRID}`, borderRadius: 6,
-      flex: "1 1 180px", minWidth: 170 }}>
-      <Text size="xs" c={INK} fw={700} tt="uppercase">{head}</Text>
+    <Box key={head} px="sm" py={8} style={{ ...CARD, flex: "1 1 180px", minWidth: 170 }}>
+      <Text size="xs" c={INK} fw={700}>{head}</Text>
       <Text size="lg" fw={700} mt={2}><M t={sym} /></Text>
       <Text size="xs" mt={4}>{body}</Text>
     </Box>
   );
   return (
-    <Group gap={10} align="stretch" wrap="wrap" my={8}>
-      {cell("quantity", "T",
-        "The thermodynamic property of the system.  It exists whether or not "
-        + "anyone measures it.")}
-      {cell("unit", "\\mathrm{K}",
-        "The unit T is expressed in — fixed since 2019 by declaring the "
-        + "Boltzmann constant exact.  A convention, not a property.")}
-      {cell("practical scale", "T_{90}",
-        "The practical scale (ITS-90) through which precision temperature "
-        + "measurements are realised and disseminated.")}
+    <Group gap={10} align="stretch" wrap="wrap" data-three-things="">
+      {cell("quantity", "T", "The thermodynamic property of the system, present whether or not it is measured.")}
+      {cell("unit", "\\mathrm{K}", "The unit of T, fixed since 2019 by declaring the Boltzmann constant exact; a convention.")}
+      {cell("practical scale", "T_{90}", "ITS-90, the scale through which precision temperature measurements are realised and disseminated.")}
     </Group>
   );
 }
 
-// ---- the page ---------------------------------------------------------------
-
-/** A layer heading: the page is read in three layers, and the reader must
- *  be able to see where the conceptual part ends and the optional part
- *  begins. */
-function Layer({ letter, title, note }: {
-  letter: string; title: string; note: string;
-}): JSX.Element {
+function InstrumentTable(): JSX.Element {
   return (
-    <Box mt={6} pt={6} style={{ borderTop: `2px solid ${ACCENT}` }}>
-      <Text size="xs" c={INK} fw={700} tt="uppercase">Part {letter}</Text>
-      <Title order={4}>{title}</Title>
-      <Text size="xs" c={INK} mt={2}>{note}</Text>
+    <Table.ScrollContainer minWidth={520}>
+      <Table withTableBorder withColumnBorders fz="xs" data-instrument-table="">
+        <Table.Thead><Table.Tr>
+          <Table.Th>instrument</Table.Th><Table.Th>measurand</Table.Th>
+          <Table.Th>observed signal</Table.Th><Table.Th>bridge to temperature</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {INSTRUMENTS.map((r) => (
+            <Table.Tr key={r.name}>
+              <Table.Td fw={700}>{r.name}</Table.Td><Table.Td>{r.measurand}</Table.Td>
+              <Table.Td>{r.observe}</Table.Td><Table.Td>{r.bridge}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Table.ScrollContainer>
+  );
+}
+
+function ChainFigure(): JSX.Element {
+  return (
+    <Box px="md" py={10} data-chain="" style={{ borderLeft: `3px solid ${ACCENT}` }}>
+      {CHAIN.map((s, i) => (
+        <Box key={s}>
+          {i > 0 && <Text size="sm" ff="monospace" c={INK} style={{ lineHeight: 1.1 }}>{"   ↓"}</Text>}
+          <Text size="sm" ff="monospace" fw={i === 0 || i === CHAIN.length - 1 ? 700 : 400}>{s}</Text>
+        </Box>
+      ))}
+      <Text size="sm" mt={8}>A reported temperature states:</Text>
+      {REPORT_ITEMS.map((q) => <Text key={q} size="sm" ff="monospace">• {q}</Text>)}
     </Box>
   );
 }
 
-/** A question the reader answers before reading on, with its answer. */
-function Check({ q, a }: { q: string; a: string }): JSX.Element {
+function TraceabilityFigure(): JSX.Element {
   return (
-    <Box mt={6} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-      <Text size="sm" fw={600}>{q}</Text>
-      <Text size="sm" c={INK} mt={2}><em>Answer:</em> {a}</Text>
+    <Box px="sm" py={6} data-traceability="" style={{ borderLeft: `3px solid ${GRID}` }}>
+      <Text size="sm" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
+        {"national standard\n → reference standard\n  → calibration laboratory\n   → plant instrument\n    → thermowell and installation\n     → transmitter\n      → displayed value"}
+      </Text>
     </Box>
   );
 }
 
-/** The page's eight numbered sections, as the quiz points back to them. */
-export const WHAT_IS_TEMPERATURE_STEPS: readonly { n: number; title: string }[] = [
-  { n: 1, title: "Two systems touch" },
-  { n: 2, title: "A thermometer measures T through a chain" },
-  { n: 3, title: "Decimal places are not uncertainty" },
-  { n: 4, title: "The questions to ask of any reported temperature" },
-  { n: 5, title: "The thermodynamic definition" },
-  { n: 6, title: "T is not K, and K is not T90" },
-  { n: 7, title: "What an assumed emissivity costs" },
-  { n: 8, title: "Traceability: how the number reaches your plant" },
-];
-
-export const WHAT_IS_TEMPERATURE_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "heat-direction", steps: [1],
-    q: "A small cup of water at 80 C is placed in thermal contact with a "
-      + "large tank at 30 C that holds far more internal energy.  Which way "
-      + "does heat flow?",
-    options: [
-      "From the tank to the cup, because the tank holds more energy",
-      "Neither way, because the energies are unequal",
-      "From the cup to the tank, because temperature, not the amount of "
-        + "energy, decides the direction",
-      "It depends on the masses of water",
-    ],
-    correct: 2,
-    feedback: "Step 1: temperature is not an amount of energy; it is the "
-      + "property that decides which way heat flows.  The tank receives "
-      + "heat from the cup even though it can hold far more energy.",
-  },
-  {
-    id: "bridge", steps: [2],
-    q: "A Pt100 reads 119.4 ohm and the calibration gives 50.01 C.  What "
-      + "does that number describe, strictly?",
-    options: [
-      "The temperature of the fluid, whatever the installation",
-      "The temperature of the sensing element, if the sensor follows the "
-        + "standard curve, has not drifted, is immersed deeply enough and "
-        + "has had time to reach the fluid",
-      "The average temperature of the whole thermowell",
-      "The thermodynamic temperature, exactly",
-    ],
-    correct: 1,
-    feedback: "Step 2: the thermometer observes a signal and a bridge of "
-      + "physics, calibration and assumptions turns it into a number.  "
-      + "Each assumption inside the bridge is invisible in the signal "
-      + "itself.",
-  },
-  {
-    id: "digits", steps: [3, 4],
-    q: "A display shows 50.012 C.  What does that tell you about how well "
-      + "the temperature is known?",
-    options: [
-      "That it is known to a thousandth of a degree",
-      "That it is known to a hundredth of a degree",
-      "That the sensor is a calibrated reference",
-      "Only how finely the number was written; how well it is known is "
-        + "the uncertainty, which needs the chain behind it",
-    ],
-    correct: 3,
-    feedback: "Steps 3 and 4: display resolution and measurement "
-      + "uncertainty are different things.  A reading is the end of a "
-      + "measurement chain, and only someone who can walk that chain can "
-      + "defend the number.",
-  },
-  {
-    id: "emissivity", steps: [7],
-    q: "A pyrometer is pointed at an oxidized furnace tube with an "
-      + "emissivity that was only assumed.  Which statement is right?",
-    options: [
-      "The assumed emissivity usually dominates the uncertainty: an error "
-        + "of 10 % in it can move the reading by more than ten kelvin",
-      "Emissivity does not matter because the instrument measures temperature",
-      "A larger assumed emissivity gives a higher inferred temperature",
-      "The error is negligible at short wavelengths in every case",
-    ],
-    correct: 0,
-    feedback: "Step 7: the pyrometer observes radiance and must assume an "
-      + "emissivity.  At a fixed radiance a larger assumed emissivity gives "
-      + "a lower inferred temperature, and the error can be far larger "
-      + "than the display's resolution.",
-  },
-];
+// ---- the chapter --------------------------------------------------------------
 
 export function WhatIsTemperatureTool(): JSX.Element {
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 760, margin: "0 auto" }}>
+  const [c, setC] = useState<Contact>(DEFAULT_CONTACT);
+  const [R, setR] = useState(119.4);          // ohm
+  const [uR, setUR] = useState(0.01);         // ohm
+  const [lam, setLam] = useState(0.65);       // um
+  const [Thot, setThot] = useState(T_HOT_C);  // degC
+  const [relErr, setRelErr] = useState(10);   // %
+  const num = (v: number, fallback: number) => (Number.isFinite(v) ? v : fallback);
 
-        <Box>
-          <Title order={3}>What is a temperature?</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Two bodies can have the same temperature and very different
-            amounts of energy.  Temperature is what lets you predict the
-            direction of heat transfer when you put them in thermal contact.
-            This page is read in three parts: <strong>A</strong>, what a
-            temperature is (no calculus); <strong>B</strong>, how one is
-            measured; and <strong>C</strong>, an optional part for going
-            further.  Stop after B if A and B are new to you.
-          </Text>
-        </Box>
-
-        <Layer letter="A" title="What a temperature is"
-          note="No formula in this part." />
-
-        <Box>
-          <Title order={5}>1 · Two systems touch</Title>
-          <Text size="sm" mt={4}>
-            <strong>Predict first.</strong>  A small cup of water at 80 °C
-            is placed in a large tank of water at 30 °C, in thermal contact:
-            nothing between them stops heat from passing.  Which way does
-            heat flow, and why?
-          </Text>
-          <Text size="sm" mt={6}>
-            From the cup to the tank — from the higher temperature to the
-            lower.  Yet the tank, being much larger, can hold far more
-            internal energy than the cup.  It receives heat anyway.{" "}
-            <strong>Temperature is not an amount of energy.</strong>  It is
-            the property that decides which way heat flows.
-          </Text>
-          <Text size="sm" mt={6}>
-            <strong>Watch what happens.</strong>  The cup cools and the tank
-            warms, and the two temperatures approach each other.  If the
-            cup and the tank are isolated from everything else, the energy
-            the cup gives up is exactly the energy the tank gains: the total
-            is conserved.  The tank’s temperature moves only a little,
-            because the same energy is shared over much more water.
-          </Text>
-          <Text size="sm" mt={6}>
-            <strong>Name it.</strong>  When the heat flow through that contact
-            stops, the two are in <strong>thermal equilibrium</strong>, and
-            their temperatures are equal.  That is what the words mean:
-            equality of temperature is what thermal equilibrium{" "}
-            <em>is</em>.  Temperature is an <strong>intensive</strong>{" "}
-            property — a property of the state, not of the amount: a second
-            litre of water in the same state has the same temperature and
-            twice the internal energy.
-          </Text>
-          <Text size="sm" mt={6}>
-            One condition matters.  The conclusion needs a contact that{" "}
-            <em>lets heat pass</em>.  Two bodies separated by a perfectly
-            insulating (adiabatic) wall exchange no heat at any pair of
-            temperatures, so “no heat flows” alone does not prove “same
-            temperature”.  Nothing about instruments yet — deliberately.
-          </Text>
-          <Text size="sm" fw={700} mt={10}>Check yourself before reading on</Text>
-          <Check
-            q="Two bodies, isolated from each other, with no heat flowing between them: must they have the same temperature?"
-            a="No. There may be no path for heat to take — an insulating wall stops the flow at any pair of temperatures." />
-          <Check
-            q="Doubling the mass of water, in the same state: does it double the temperature?"
-            a="No. The total internal energy doubles with the mass; the temperature, an intensive property, stays the same." />
-          <Check
-            q="A cup at 80 °C and a tank at 30 °C: can the tank hold more internal energy and still receive heat from the cup?"
-            a="Yes. Heat flows from higher to lower temperature, whatever the amounts of energy." />
-        </Box>
-
-        <Layer letter="B" title="How a temperature is measured"
-          note="One instrument, one bridge, and what printed digits do not tell you." />
-
-        <Box>
-          <Title order={5}>2 · A thermometer measures T through a chain</Title>
-          <Text size="sm" mt={4}>
-            A thermometer does measure temperature — but not directly.
-            Separate the <strong>measurand</strong> (the quantity you want,
-            here the temperature) from the <strong>signal</strong> the
-            instrument actually observes (a resistance, a voltage, a
-            radiance).  A <em>bridge</em> of physics, calibration and
-            assumptions turns the signal into a temperature number:
-          </Text>
-          <Box mt={8} style={{ overflowX: "auto" }}>
-            <table style={{ borderCollapse: "collapse", width: "100%",
-              fontSize: 13 }}>
-              <thead>
-                <tr style={{ borderBottom: `1px solid ${GRID}` }}>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>instrument</th>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>what you want</th>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>what it observes</th>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>the hidden bridge</th>
-                </tr>
-              </thead>
-              <tbody>
-                {INSTRUMENTS.map((r) => (
-                  <tr key={r.name} style={{ borderBottom: `1px solid ${GRID}` }}>
-                    <td style={{ padding: "4px 8px", fontWeight: 700 }}>{r.name}</td>
-                    <td style={{ padding: "4px 8px" }}>{r.want}</td>
-                    <td style={{ padding: "4px 8px" }}>{r.observe}</td>
-                    <td style={{ padding: "4px 8px", color: INK }}>{r.bridge}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Box>
-          {/*  ONE BRIDGE, WALKED WITH REAL NUMBERS.  Closed-form and printed
-               with its constants, per this file's zero-physics-in-TypeScript
-               rule -- the reader redoes it on paper, and nothing here is an
-               engine answer.  */}
-          <Text size="sm" mt={8}>
-            Walk one bridge with real numbers.  A Pt100 in a thermowell reads{" "}
-            <strong>119.4 Ω</strong>.  That is the signal — a resistance.
-            The bridge is the Callendar–Van Dusen relation of IEC 60751,{" "}
-            <M t="R(t) = R_0\,(1 + A t + B t^2)" /> with{" "}
-            <M t="R_0 = 100\ \Omega" />,{" "}
-            <M t="A = 3.9083\times10^{-3}\ {}^{\circ}\mathrm{C}^{-1}" /> and{" "}
-            <M t="B = -5.775\times10^{-7}\ {}^{\circ}\mathrm{C}^{-2}" />,
-            solved for <M t="t" />:
-          </Text>
-          <Box mt={6} p={8} style={{ border: `1px solid ${GRID}`,
-            borderRadius: 4, fontSize: 13 }}>
-            <OriginMark of={["page", "reference", "assumption"]} note="the reading is an example value; the Callendar-Van Dusen constants are IEC 60751's; the arithmetic is written out on this page" />
-            signal 119.4 Ω → calibration → <M t="t" /> ≈ 50.01 °C →{" "}
-            <strong>323.16 K</strong>
-          </Box>
-          <Text size="sm" mt={6}>
-            Notice what that arithmetic gives you.  It is the temperature of
-            the <em>sensing element</em>, provided this Pt100 obeys the
-            standard curve, has not drifted, is immersed deeply enough, is
-            not losing heat along the thermowell stem, and has had time to
-            reach the fluid’s temperature.  A sensor lagging behind a fluid
-            whose temperature is changing reports its own state, not the
-            fluid’s.  Each of those is an assumption inside the bridge, and
-            none of them is visible in “119.4 Ω”.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>3 · Decimal places are not uncertainty</Title>
-          <Text size="sm" mt={4}>
-            A display shows <strong>50.012 °C</strong>.  Does it prove that
-            the temperature is known to a thousandth of a degree?  No.  The
-            digits tell you how finely the number was <em>written</em>; only
-            the uncertainty tells you how well it is <em>known</em>.
-          </Text>
-          <Text size="sm" mt={6}>
-            The same holds for any number.  Write one down:{" "}
-            <strong>{T_SUBJECT_K} K</strong>.  As written, it is not yet a
-            measurement result: it carries no uncertainty and names no scale,
-            no instrument, no traceability.  A serious statement reads more
-            like{" "}
-            <strong><M t="T_{90} = 500.012\ \mathrm{K},\quad U = 0.015\ \mathrm{K}\ (k = 2)" /></strong>{" "}
-            — where
-            that ± is invented here, for its shape alone, because no budget
-            for this number has been read back from anywhere — plus how it
-            was obtained.  Display resolution and measurement uncertainty are
-            different things and need not be comparable — though when a final
-            result is reported, the value and its uncertainty should be
-            rounded consistently.  Never confuse the number with the thing.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>4 · The questions to ask of any reported temperature</Title>
-          <Text size="sm" mt={4}>
-            Read the chain top to bottom, and notice how far the reported
-            number sits from the state it is about:
-          </Text>
-          <ChainFigure />
-          <Text size="sm">
-            When anyone shows you a reported temperature, you can defend it
-            only when you can answer:
-          </Text>
-          <Box my={8} px="sm" py={8} style={{ borderLeft: `3px solid ${ACCENT}` }}>
-            {INTERROGATION.map((q) => (
-              <Text key={q} size="sm" ff="monospace">• {q}</Text>
-            ))}
-          </Box>
-          <Text size="sm">
-            <strong>A temperature reading is the end of a measurement chain,
-            not a number that nature printed on the system.</strong>  An
-            engineer who can walk that chain can defend the number; one who
-            can only repeat it cannot.
-          </Text>
-        </Box>
-
-        <Layer letter="C" title="Going further (optional)"
-          note="For the reader who is comfortable with A and B.  Nothing here is needed to use a temperature correctly." />
-
-        <Box>
-          <Title order={5}>5 · The thermodynamic definition</Title>
-          <Text size="sm" mt={4}>
-            The intuition of part A has an exact formulation.  For a simple
-            system in equilibrium — one substance, at fixed volume{" "}
-            <M t="V" /> and amount <M t="N" />, with no other way of doing
-            work — the temperature <M t="T" /> is defined by:
-          </Text>
-          <Box my={8} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-            <Text size="xs" c={INK} fw={700} tt="uppercase">
-              thermodynamic definition
-            </Text>
-            <Tex mode="display"
-              src="\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N}" />
-          </Box>
-          <Text size="sm">
-            Read it as: <strong>at fixed <M t="V" /> and <M t="N" />,{" "}
-            <M t="1/T" /> says how much the entropy <M t="S" /> changes when
-            a little internal energy <M t="U" /> is added.</strong>  At high temperature, the same added joule
-            produces a smaller entropy increase.  It needs no substance and
-            no instrument, which is why part B is about the gap between this
-            definition and a number on a screen.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>6 · <M t="T" /> is not K — and K is not <M t="T_{90}" /></Title>
-          <Text size="sm" mt={4}>
-            Three different things share the word “temperature”, and much
-            confusion about it comes from mixing them.  Keep them apart:
-          </Text>
-          <ThreeThings />
-          <Text size="sm" mt={4}>
-            Since 2019 the kelvin is defined by <em>declaring</em> the
-            Boltzmann constant to be exactly{" "}
-            <M t="k_\mathrm{B} = 1.380649\times10^{-23}\ \mathrm{J/K}" />.  What was
-            defined is <strong>the unit, not the quantity</strong> — and the
-            definition of the unit is not, by itself, a measurement
-            procedure.  Measurement is disseminated through the practical
-            scale instead: ITS-90, a chain of reproducible fixed points with
-            declared instruments interpolating between them.  At{" "}
-            {T_SUBJECT_K} K you sit just below the freezing point of tin
-            (505.078 K), and a standard platinum resistance thermometer
-            (SPRT) is the defining interpolating instrument — not the
-            industrial Pt100 of part B.  <M t="T_{90}" /> and thermodynamic{" "}
-            <M t="T" />{" "}
-            <strong>are not the same number</strong> — near 500 K they differ
-            by of order ten millikelvin, known and tabulated.
-          </Text>
-          <Text size="xs" c={INK} mt={6}>
-            How the kelvin actually reaches a thermometer — the fixed points,
-            the four interpolating instruments, and what happens above the
-            silver point — is the deep dive: <em>How do we know a thermometer
-            is right?</em>
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>7 · What an assumed emissivity costs — a worked example</Title>
-          <OriginMark of={["page", "assumption"]} note="Wien's approximation evaluated on this page for an example furnace reading and an assumed emissivity error" />
-          <Text size="sm" mt={4}>
-            The pyrometer is the instrument where the bridge is most visible.
-            It observes <strong>radiance</strong>, not temperature directly,
-            and to turn radiance into a temperature it must assume an
-            emissivity <M t="\varepsilon" />.  What an error in that assumption costs is
-            computable, from Wien’s approximation to Planck:
-          </Text>
-          <Box my={8} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-            <Tex mode="display"
-              src="\frac{|\Delta T|}{T} \approx \frac{\lambda T}{c_2}\,\frac{|\Delta\varepsilon|}{\varepsilon}" />
-          </Box>
-          <Text size="sm">
-            Here <M t="\Delta\varepsilon" /> is the error in the{" "}
-            <em>assumed</em> emissivity, and the
-            formula gives the size of the effect, not its sign: at a fixed
-            radiance, assuming a larger emissivity yields a lower inferred
-            temperature.  Take a furnace reading of{" "}
-            <strong>{T_HOT_C} °C</strong> ({T_HOT_K.toFixed(2)} K — a cracker
-            firebox, a reformer flame).  At{" "}
-            <M t="\lambda = 0.65\ \mu\mathrm{m}" /> with{" "}
-            <M t={`c_2 = ${C2_UM_K}\ \mu\mathrm{m\,K}`} /> the sensitivity
-            factor <M t="\lambda T / c_2" /> is{" "}
-            <strong>{emissivitySensitivity(0.65, T_HOT_K).toFixed(3)}</strong>,
-            so a <strong>10 % error in the emissivity you assumed</strong>{" "}
-            moves the answer by about{" "}
-            <strong>{emissivityBand_K(0.65, T_HOT_K, 0.10).toFixed(0)} K</strong>.
-            More than ten kelvin — against a display that prints a tenth of a
-            degree.  In a metrology laboratory the assumption can be made
-            very good (a blackbody cavity, a characterised surface); pointed
-            at an oxidised tube it usually{" "}
-            <strong>dominates the uncertainty</strong>.
-          </Text>
-          <Text size="sm" mt={6}>
-            And note where that reading sits: above the silver point
-            ({T_SILVER_K} K), <strong>the scale itself</strong> is realised
-            by radiation — so at the hot end the radiation bridge is not one
-            instrument’s weakness, it is how the scale itself is carried.
-          </Text>
-          <Text size="xs" c={INK} mt={6}>
-            This is arithmetic over a printed closed form, not an engine run —
-            redo it once on paper, three multiplications, and the number stops
-            being something you were told.  Change the wavelength, target or
-            method and the number moves; the shape of the lesson does not.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>8 · Traceability — how the number reaches your plant</Title>
-          <Text size="sm" mt={4}>
-            The bridge is calibrated, and the calibration has a pedigree:
-          </Text>
-          <Box my={8} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-            <Text size="sm" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
-              {"national standard\n → reference standard\n  → calibration laboratory\n   → plant instrument\n    → thermowell / installation\n     → transmitter\n      → displayed value"}
-            </Text>
-          </Box>
-          <Text size="sm">
-            <strong>Uncertainty accumulates along that chain.</strong>  By how
-            much is an engineering question with an answer for{" "}
-            <em>your installation</em>, not a universal constant: sensor type,
-            calibration, immersion depth, the thermowell, gradients along it,
-            drift, and the transmitter all contribute.  A well-installed loop
-            can be very good; a badly installed one can be tens of kelvin out
-            and look perfectly fine on the DCS.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>Where to go deeper</Title>
-          <Text size="xs" c={INK} mt={4}>
-            • <em>How do we know a thermometer is right?</em> — the deep dive:
-            ITS-90’s own fixed points, the gas thermometer solved live by the
-            engine, why platinum’s melting point cannot carry a tenth of a
-            degree, and the historical/epistemological story (Regnault,
-            Wedgwood, Hasok Chang’s <em>Inventing Temperature</em>).
-            <br />• <em>Consistency of property data</em> — the
-            boiling-point ladder, checked live by the engine: a water record
-            that disagrees with itself by 0.70 K and a glycerol correlation
-            that misses by a factor of 19, and the discipline of testing a
-            record’s internal consistency before trusting it.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>What this page is not</Title>
-          <Text size="xs" c={INK} mt={4}>
-            • {T_SUBJECT_K} K is arbitrary.  What is not arbitrary is that it
-            has three digits after the point.
-            <br />• The cup and the tank are described, not computed: no
-            number on this page is an engine answer.
-            <br />• The pyrometer band is conditional on its own assumptions
-            (wavelength, target, a 10 % emissivity error); it is a worked
-            example, not a verdict on every pyrometer.
-            <br />• The ITS-90 vs T difference near 500 K is given as an order
-            of magnitude, never a value — the tabulated figure is a published
-            number not read back against its source here.
-            <br />• No uncertainty is quoted here as if it had been
-            measured.  The one ± on the page is the illustrative 0.015 K
-            in part B, marked as invented where it appears; everywhere else,
-            none having been read back from a primary source, the page tells
-            you to ask for the budget rather than supplying a number to trust.
-          </Text>
-        </Box>
-
-        <LessonQuiz title="Check your understanding" questions={WHAT_IS_TEMPERATURE_QUIZ} lesson={WHAT_IS_TEMPERATURE_STEPS} />
-      </Stack>
-    </Box>
+  // Example 1: the contact figure's own numbers.
+  const { C1, C2 } = contactCapacities(c);
+  const Tf = contactFinal(c);
+  const U1 = c.m1 * CP_WATER * c.T1, U2 = c.m2 * CP_WATER * c.T2;     // kJ, from water at 0 degC
+  const Q1 = (C1 * (c.T1 - Tf)) / 1000;                                // kJ passed from body 1
+  const exampleContact = (
+    <Example n={1} title="Final temperature and heat exchanged by two bodies of water">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="T_f from the energy balance; U = m·c_p·t counted from liquid water at 0 °C; Q = C1·(T1,0 − T_f)"
+        note="closed-form arithmetic of this chapter with c_p = 4.18 kJ/(kg·K), the controls of the figure above" />
+      <Text size="sm">
+        Body 1, {c.m1} kg of water at {c.T1} °C, is brought into contact with body 2, {c.m2} kg at {c.T2} °C.
+        The heat capacities are C₁ = {fx(C1 / 1000, 3)} kJ/K and C₂ = {fx(C2 / 1000, 1)} kJ/K.  The energy
+        balance gives T_f = ({fx(C1 / 1000, 3)} × {c.T1} + {fx(C2 / 1000, 1)} × {c.T2}) / ({fx((C1 + C2) / 1000, 3)})
+        = {fx(Tf, 3)} °C.
+      </Text>
+      <Table.ScrollContainer minWidth={480}>
+        <Table withTableBorder withColumnBorders fz="xs" data-two-bodies="">
+          <Table.Thead><Table.Tr>
+            <Table.Th>body</Table.Th><Table.Th>initial temperature, °C</Table.Th>
+            <Table.Th>internal energy above water at 0 °C, kJ</Table.Th>
+            <Table.Th>temperature change, K</Table.Th><Table.Th>heat received, kJ</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>1</Table.Td><Table.Td>{c.T1}</Table.Td><Table.Td>{fx(U1, 1)}</Table.Td>
+              <Table.Td>{fx(Tf - c.T1, 3)}</Table.Td><Table.Td>{fx(-Q1, 2)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>2</Table.Td><Table.Td>{c.T2}</Table.Td><Table.Td>{fx(U2, 1)}</Table.Td>
+              <Table.Td>{fx(Tf - c.T2, 3)}</Table.Td><Table.Td>{fx(Q1, 2)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
+      <Text size="sm" data-contact-result="">
+        {U2 > U1 && c.T1 > c.T2
+          ? "Body 2 holds the larger internal energy and receives heat from body 1, which has the higher temperature.  "
+          : U1 > U2 && c.T1 < c.T2
+            ? "Body 1 holds the larger internal energy and receives heat from body 2, which has the higher temperature.  "
+            : ""}
+        The heats received are equal and opposite, and the larger body changes temperature the less.
+      </Text>
+    </Example>
   );
+
+  // Example 2: Pt100.
+  const tPt = pt100Temperature(R);
+  const slope = tPt !== null ? pt100Slope(tPt) : null;
+  const examplePt100 = (
+    <Example n={2} title="Temperature from the resistance of a Pt100">
+      <OriginMark of={["page", "reference", "assumption"]}
+        arithmetic="t = (−A + √(A² − 4B(1 − R/R0)))/(2B), with R0 = 100 Ω, A = 3.9083e−3 1/°C, B = −5.775e−7 1/°C²; T = t + 273.15"
+        note="the reading is an example value; the coefficients are those of IEC 60751; the arithmetic is written out here" />
+      <KnobNumber label="resistance of the Pt100 (Ω)" value={R} min={100} max={390} step={0.1} decimals={3}
+        onChange={(v) => setR(num(v, R))} />
+      {tPt !== null ? (
+        <Text size="sm" data-pt100-result="">
+          A Pt100 in a thermowell reads R = {R} Ω.  Then R/R₀ = {fx(R / PT_R0, 5)}, the discriminant is
+          A² − 4B(1 − R/R₀) = {fx((PT_A * PT_A - 4 * PT_B * (1 - R / PT_R0)) * 1e6, 4)}×10⁻⁶ and
+          t = {fx(tPt, 2)} °C, that is T = {fx(tPt + T0_K, 2)} K.  The sensitivity of the sensor at this
+          temperature is dR/dt = {fx(slope, 4)} Ω/K.  The value is the temperature of the sensing element, under the
+          assumptions of the section.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed" data-pt100-result="">
+          The relation of this example applies from 100 Ω (0 °C) to {fx(pt100Resistance(PT_T_MAX_C), 2)} Ω ({PT_T_MAX_C} °C).
+        </Text>
+      )}
+    </Example>
+  );
+
+  // Example 3: uncertainty from the resistance term.
+  const uT = slope !== null && slope > 0 ? uR / slope : null;
+  const exampleUncertainty = (
+    <Example n={3} title="Uncertainty of the temperature from the resistance measurement">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="u_T = u_R/(dR/dt);  U = k·u_T, k = 2"
+        assumed="the standard uncertainty of the resistance measurement"
+        note="one term of the budget only, for the resistance entered in Example 2" />
+      <KnobNumber label="standard uncertainty of the resistance, u_R (Ω)" value={uR} min={0.0001} step={0.005} decimals={4}
+        onChange={(v) => setUR(num(v, uR))} />
+      {uT !== null && tPt !== null ? (
+        <Text size="sm" data-uncertainty-result="">
+          With u_R = {uR} Ω and dR/dt = {fx(slope, 4)} Ω/K, u_T = {fx(uT, 4)} K and the expanded uncertainty
+          for k = 2 is U = {fx(2 * uT, 4)} K.  The reading is then stated as t = {fx(tPt, 2)} °C, U = {fx(2 * uT, 2)} K
+          (k = 2), for this term alone.  The 0.001 K resolution of a display with three
+          decimals is {fx((2 * uT) / 0.001, 0)} times finer than this U.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed" data-uncertainty-result="">
+          The example needs a resistance inside the range of Example 2.
+        </Text>
+      )}
+    </Example>
+  );
+
+  // Example 4: emissivity.
+  const T_hot_K = Thot + T0_K;
+  const sens = emissivitySensitivity(lam, T_hot_K);
+  const band = emissivityBand_K(lam, T_hot_K, relErr / 100);
+  const exampleEmissivity = (
+    <Example n={4} title="Temperature error from an assumed emissivity">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="|ΔT| = (λT/c2)·(|Δε|/ε)·T, with c2 = 14388 µm·K"
+        assumed="the wavelength, the furnace temperature and the relative emissivity error"
+        note="Wien's approximation evaluated on this page; radiation thermometry lies outside the engine's operations" />
+      <Group gap={8} wrap="wrap" align="flex-end">
+        <KnobNumber label="reading (°C)" value={Thot} step={50} onChange={(v) => setThot(num(v, Thot))} />
+        <KnobNumber label="wavelength λ (µm)" value={lam} min={0.1} step={0.05} decimals={3} onChange={(v) => setLam(num(v, lam))} />
+        <KnobNumber label="relative error of ε (%)" value={relErr} min={0} step={1} onChange={(v) => setRelErr(num(v, relErr))} />
+      </Group>
+      <Text size="sm" data-emissivity-result="">
+        A furnace reading of {Thot} °C is {fx(T_hot_K, 2)} K{T_hot_K > T_SILVER_K ? ", above the silver point" : ""}.
+        At λ = {lam} µm with c₂ = {C2_UM_K} µm·K the sensitivity factor λT/c₂ is {fx(sens, 3)}, so a
+        relative error of {relErr} % in the assumed emissivity moves the inferred temperature by
+        about {fx(band, 0)} K.  The display of such an instrument prints a tenth of a degree.
+        The band is conditional on its assumptions, wavelength, target and the size of the
+        emissivity error: a worked example, not a verdict on every pyrometer.
+      </Text>
+    </Example>
+  );
+
+  // ---- the sections ---------------------------------------------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const title = (n: number): string => WHAT_IS_TEMPERATURE_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: title(n), pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    { id: "contact", title: title(1),
+      pieces: [bench(<ContactBench c={c} set={setC} />), { kind: "step", n: 1 }, bench(exampleContact)] },
+    section("definition", 2),
+    section("scales", 3, bench(<ThreeThings />)),
+    section("engine", 4),
+    section("signal", 5, bench(<InstrumentTable />), bench(examplePt100)),
+    section("uncertainty", 6, bench(exampleUncertainty)),
+    section("chain", 7, bench(<ChainFigure />)),
+    section("radiation", 8, bench(exampleEmissivity)),
+    section("traceability", 9, bench(<TraceabilityFigure />)),
+  ];
+
+  const d0 = DEFAULT_CONTACT;
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Temperature",
+    question: TEMPERATURE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {d0.m1} kg of water at {d0.T1} °C in contact with {d0.m2} kg at {d0.T2} °C: final
+          temperature {fx(contactFinal(d0), 2)} °C.
+        </Text>
+        <OriginMark of={["page", "assumption"]} arithmetic="T_f = (C1·T1,0 + C2·T2,0)/(C1 + C2), c_p = 4.18 kJ/(kg·K)" />
+      </Group>
+    ),
+    steps: WHAT_IS_TEMPERATURE_STEPS,
+    quiz: WHAT_IS_TEMPERATURE_QUIZ,
+    limits: TEMPERATURE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="what-is-temperature" doc={doc} />;
 }
 
 export default WhatIsTemperatureTool;
