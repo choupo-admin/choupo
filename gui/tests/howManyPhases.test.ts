@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  howManyPhases -- "How many phases? Gibbs energy and the tangent plane",
-  held to the engine.
+  howManyPhases -- the chapter "Phase stability and the tangent plane" (tool
+  how-many-phases, a handbook chapter), held to the engine.
 
   THE CLAIM HELD: every curve of the page is a table of the engine's own run of
   tutorials/props/scan/binary04_tangent_plane_water_nbutanol in THIS tree
@@ -30,7 +30,15 @@
       conditions) and tm of each, seen from the other, is zero;
     * the engine's phase fractions are the lever rule on its two liquids;
     * the page's verdict (a negative tm somewhere) is the engine's Michelsen
-      verdict at the declared feed, and follows the binodal elsewhere.
+      verdict at the declared feed, and follows the binodal elsewhere;
+    * the spinodal compositions read on the grid lie inside the binodal pair,
+      and a feed between a binodal and a spinodal composition is convex locally
+      and has a negative tm;
+    * the engine's modified distance and the page's distance are related by
+      tm_eng >= 1 - exp(-tm), met to the grid's resolution;
+    * G/RT of the feed and of the pair, printed by the flash, are g(z) and the
+      common tangent at z;
+    * every constant of the engine the prose quotes is in the file it names.
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
@@ -44,17 +52,20 @@ import { REPO } from "./witnessOutputs.js";
 import { witnessOutput, witnessOutputFiles } from "./witnessRead.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import {
-  CASE_T_K, ENGINE_FEED, FEED_KNOB, HowManyPhasesTool, HowManyPhasesView, PHASES_WITNESS, quotedLines,
+  CASE_T_K, clipLine, ENGINE_FEED, FEED_KNOB, flashNumbers, HowManyPhasesTool, HowManyPhasesView,
+  PHASES_WITNESS, quotedLines, R_GAS, TM_THRESHOLD,
 } from "../src/ui/methods/HowManyPhasesTool.js";
-import { PHASES_LIMITS, PHASES_QUIZ, PHASES_STEPS } from "../src/ui/methods/howManyPhasesLesson.js";
 import {
-  commonTangent, gOverRT, isoActivityPairs, lever, nodeOf, phasesFromViews, stationaryPoints,
-  tangentAt, tmAt, tmCurve, verdictAt, type PhasesData,
+  PHASES_LIMITS, PHASES_OPENING, PHASES_QUIZ, PHASES_STEPS,
+} from "../src/ui/methods/howManyPhasesLesson.js";
+import {
+  commonTangent, curvatureAt, feedClass, gOverRT, isoActivityPairs, lever, nodeOf, phasesFromViews,
+  spinodalBrackets, stationaryPoints, tangentAt, tmAt, tmCurve, verdictAt, type PhasesData,
 } from "../src/ui/methods/phaseTangent.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const CASE = "tutorials/props/scan/binary04_tangent_plane_water_nbutanol";
-const R_GAS = 8.314462618; // src/core/Constants.H:47
 
 function witnessData(): PhasesData {
   const files = witnessOutputFiles(CASE, "postProcessing/lle");
@@ -65,15 +76,36 @@ function witnessData(): PhasesData {
   return d;
 }
 
-const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-  "IsothermalFlash.cpp:584-605": ["src/unitOperations/flash/IsothermalFlash.cpp", 584, 605,
-    /LL flash via direct minimisation[\s\S]*Direct minimisation cannot fall into the K=1 saddle/],
-  "IsothermalFlash.cpp:607-608": ["src/unitOperations/flash/IsothermalFlash.cpp", 607, 608,
-    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P, in\.z\)/],
-  "StabilityTest.cpp:63-72": ["src/solver/StabilityTest.cpp", 63, 72,
-    /scalar evalTm[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
-  "PropertyScanBinary.cpp:259-260": ["src/propertyOps/PropertyScanBinary.cpp", 259, 260,
-    /const scalar tm = x1 \* \(std::log\(x1\) \+ lg\[0\] - hz1\)/],
+/** What the chapter says of each engine file it names, held to the file's text
+ *  (the prose names files and carries no line numbers). */
+const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
+  "src/unitOperations/flash/IsothermalFlash.cpp": [
+    /LL flash via direct minimisation[\s\S]*Direct minimisation cannot fall into the K=1 saddle/,
+    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P, in\.z\)/,
+    "single liquid (no LL split detected by TPD)",
+    /nmo\.maxIter\s*=\s*400;/, /nmo\.tolX\s*=\s*1\.0e-5;/, /nmo\.tolF\s*=\s*1\.0e-7;/,
+    "sVector lo(nA, 1.0e-4), hi(nA, 1.0 - 1.0e-4);",
+    "llSplit::polishEqualActivity", "llSplit::splitFromIncipientPhase",
+    "const scalar LL_RES_TOL = 1.0e-6;",
+    /return c\.res <= LL_RES_TOL && !c\.uA && !c\.uB;/,
+    /the split was NOT found, so no"\s*" answer is published as one/,
+  ],
+  "src/solver/StabilityTest.cpp": [
+    /scalar evalTm[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/,
+    "Y_new[i] = std::exp(h[i] - lnG[i]);", "if (delta < ssTol)", "const scalar bias = 0.99;",
+    "z[i] + (i == 0 ? 0.05 : -0.05)", "if (tm < bestTm) { bestTm = tm; bestY = Yv; }",
+    "best.unstable = (best.tmMin < tmTol);", "best.marginal = d > tmMarginalDistinct;",
+  ],
+  "src/solver/StabilityTest.H": [
+    /tmTol\s*=\s*-1\.0e-3,/, /maxIter\s*=\s*100,/, /ssTol\s*=\s*1\.0e-6,/,
+    /tmMarginalFloor\s*=\s*1\.0e-8;/, /tmMarginalDistinct\s*=\s*1\.0e-3;/,
+  ],
+  "src/propertyOps/PropertyScanBinary.cpp": [
+    /const scalar tm = x1 \* \(std::log\(x1\) \+ lg\[0\] - hz1\)/,
+    /x1 \* \(std::log\(x1\) \+ std::log\(g\[0\]\)\)/,
+    "const solver::StabilityResult st = solver::michelsenTPD(",
+  ],
+  "src/core/Constants.H": [String(R_GAS)],
 };
 
 describe("the page's data is the engine's run of binary04 (witness, this tree)", () => {
@@ -156,6 +188,46 @@ describe("the page's data is the engine's run of binary04 (witness, this tree)",
     expect(Math.abs(e.y1 - v.y)).toBeLessThan(0.05);
     // the engine's form (1 - sum Y) and the page's form share their sign at the minimum
     expect(Math.sign(e.tmMin)).toBe(Math.sign(v.tmMin));
+    expect(e.tmMin).toBeLessThan(TM_THRESHOLD);
+  });
+
+  it("the engine's modified distance is 1 - exp(-tm) of the page's lowest distance, to the grid's resolution", () => {
+    const e = d.stationary!;
+    const v = verdictAt(d, k);
+    // tm_eng = 1 + S [tm(y) + ln S - 1] >= 1 - exp(-tm(y)); both values sit near the bound at the minimum
+    expect(Math.abs(e.tmMin - (1 - Math.exp(-v.tmMin)))).toBeLessThan(5e-4);
+    // the identity itself, at any S, for the grid's lowest composition
+    for (const S of [0.9, 1, Math.exp(-v.tmMin), 1.1])
+      expect(1 + S * (v.tmMin + Math.log(S) - 1)).toBeGreaterThanOrEqual(1 - Math.exp(-v.tmMin) - 1e-15);
+  });
+
+  it("the spinodal compositions read on the grid lie inside the binodal pair", () => {
+    const sp = spinodalBrackets(d);
+    expect(sp.length).toBe(2);
+    const xa = d.binodal[0]!.x, xb = d.binodal[1]!.x;
+    expect(sp[0]!.lo).toBeGreaterThan(xa);
+    expect(sp[1]!.hi).toBeLessThan(xb);
+    expect(sp[0]!.d2lo).toBeGreaterThan(0);
+    expect(sp[0]!.d2hi).toBeLessThan(0);
+    expect(sp[1]!.d2lo).toBeLessThan(0);
+    expect(sp[1]!.d2hi).toBeGreaterThan(0);
+    // the second difference is the first difference of the tangent's slope, ln a1 - ln a2
+    const j = nodeOf(d, 0.3), h = d.x[j + 1]! - d.x[j]!;
+    const slope = (m: number): number => tangentAt(d, m).slope;
+    expect(Math.abs(curvatureAt(d, j) - (slope(j + 1) - slope(j - 1)) / (2 * h))).toBeLessThan(0.05 * Math.abs(curvatureAt(d, j)));
+  });
+
+  it("a feed between a binodal and a spinodal composition is convex locally and has a negative tm", () => {
+    const sp = spinodalBrackets(d);
+    const zMeta = d.x[nodeOf(d, (d.binodal[0]!.x + sp[0]!.lo) / 2)]!;
+    const j = nodeOf(d, zMeta);
+    expect(feedClass(d, zMeta)).toBe("metastable");
+    expect(curvatureAt(d, j)).toBeGreaterThan(0);
+    expect(verdictAt(d, j).unstable).toBe(true);
+    expect(feedClass(d, ENGINE_FEED)).toBe("unstable");
+    expect(curvatureAt(d, k)).toBeLessThan(0);
+    expect(feedClass(d, 0.2)).toBe("stable");
+    expect(curvatureAt(d, nodeOf(d, 0.2))).toBeGreaterThan(0);
   });
 
   it("the page's verdict follows the binodal for every feed on the grid", () => {
@@ -221,6 +293,20 @@ describe("the engine's log quoted on the page", () => {
     expect(Number(m[1])).toBeCloseTo(d.binodal[1]!.x, 5);
     expect(Number(m[2])).toBeCloseTo(d.binodal[0]!.x, 5);
   });
+  it("G/RT of the feed and of the pair, as the flash prints them, are g(z) and the common tangent at z", () => {
+    const d = witnessData();
+    const f = flashNumbers(log)!;
+    const k = nodeOf(d, ENGINE_FEED);
+    const ct = commonTangent(d)!;
+    expect(Math.abs(f.gFeed - gOverRT(d, k))).toBeLessThan(1e-6);
+    // the printed value is the minimiser's, before the equal-activity Newton
+    expect(Math.abs(f.gSplit - (ct.intercept + ct.slope * ENGINE_FEED))).toBeLessThan(1e-5);
+    expect(f.gSplit).toBeLessThan(f.gFeed);
+    expect(f.starts).toBeGreaterThanOrEqual(2);
+    expect(f.evaluations).toBeGreaterThan(0);
+    expect(q.some((l) => l.startsWith("LL flash via Gibbs minimisation"))).toBe(true);
+    expect(q.some((l) => l.startsWith("equal-activity Newton: converged"))).toBe(true);
+  });
   it("the flash's tm_min (its own form) is the stationary table's, 4 figures", () => {
     const d = witnessData();
     const m = /tm_min\s+=\s+([-+0-9.e]+)/.exec(log)!;
@@ -242,20 +328,28 @@ describe("the bundled case and the page's constants", () => {
     expect(FEED_KNOB.min * 100).toBeCloseTo(Math.round(FEED_KNOB.min * 100), 9);
     expect(FEED_KNOB.max * 100).toBeCloseTo(Math.round(FEED_KNOB.max * 100), 9);
   });
-  it("every engine line the page cites says what the page claims for it", () => {
+  it("every engine file the chapter names says what the chapter claims for it; the prose carries no line numbers", () => {
     const text = [
       "src/ui/methods/howManyPhasesLesson.ts", "src/ui/methods/HowManyPhasesTool.tsx",
       "src/ui/methods/phaseTangent.ts",
     ].map((f) => readFileSync(join(REPO, "gui", f), "utf-8")).join("\n");
-    const cited = new Set([...text.matchAll(/(?:IsothermalFlash|StabilityTest|PropertyScanBinary)\.cpp:\d+(?:-\d+)?/g)].map((m) => m[0]));
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const c of Object.keys(CLAIMS)) expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-    for (const [c, [rel, a, b, want]] of Object.entries(CLAIMS)) {
-      const src = readFileSync(join(REPO, rel), "utf-8").split("\n");
-      const t = src.slice(a - 1, b ?? a).join("\n");
-      if (typeof want === "string") expect(t, c).toContain(want);
-      else expect(t, c).toMatch(want);
+    expect(text).not.toMatch(/\.(?:cpp|H):\d/);
+    const named = new Set([...text.matchAll(/\b(\w+\.(?:cpp|H))\b/g)].map((m) => m[1]!));
+    for (const n of named)
+      expect(Object.keys(ENGINE_TEXT).some((f) => f.endsWith(`/${n}`)), `no claim is held for ${n}`).toBe(true);
+    for (const [rel, wants] of Object.entries(ENGINE_TEXT)) {
+      expect(named.has(rel.split("/").pop()!), `${rel} is no longer named`).toBe(true);
+      const src = readFileSync(join(REPO, rel), "utf-8");
+      for (const want of wants) {
+        if (typeof want === "string") expect(src, rel).toContain(want);
+        else expect(src, rel).toMatch(want);
+      }
     }
+  });
+  it("the tangent at the feed is cut to the figure's band", () => {
+    expect(clipLine(-1, 1, -0.5, 0.5)).toEqual([[0.25, -0.5], [0.75, 0.5]]);
+    expect(clipLine(-0.1, 0.1, -0.5, 0.5)).toEqual([[0, -0.1], [1, 0.1]]);
+    expect(clipLine(2, 3, -0.5, 0.5)).toEqual([]);
   });
 });
 
@@ -268,19 +362,34 @@ describe("the page drawn from the witness run (initial state: the engine's own f
     const m = new RegExp(`data-readout="${key}"[^>]*>(.*?)</div></div>|data-readout="${key}"[^>]*>.*?<p[^>]*>(.*?)</p>`, "s").exec(h);
     return (m?.[0] ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   };
+  const text = h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   it("shows the split, the lever fractions of the engine and the engine's verdict", () => {
     expect(readout("verdict")).toContain("splits into two liquids");
     expect(readout("betaLo")).toContain(String(Number(d.binodal[0]!.beta.toPrecision(4))));
     expect(readout("betaHi")).toContain(String(Number(d.binodal[1]!.beta.toPrecision(4))));
     expect(readout("tmVerdict")).toContain("unstable");
     expect(h).toContain("data-engine-verdict");
-    expect(h).toContain("UNSTABLE");
     expect(h).toContain("data-engine-log");
     expect(h).toContain("Michelsen TPD stability test");
+    expect(h).toContain("data-tpd-check");
   });
-  it("draws the five charts and the four solutions of equal activities", () => {
-    for (const c of ["gmix", "tangent", "activity", "tpd"]) expect(h).toContain(`data-chart="${c}"`);
+  it("draws the three figures, the seven examples and the four solutions of equal activities", () => {
+    for (const c of ["gmix", "activity", "tpd"]) expect(h).toContain(`data-chart="${c}"`);
+    for (let n = 1; n <= 7; n++) expect(h).toContain(`data-example="${n}"`);
     for (const r of ["trivial", "true", "found", "wrong-number"]) expect(h).toContain(`data-iso-row="${r}"`);
+  });
+  it("Example 1 quotes g_mix of the engine's table at the feed, and Example 4 calls the declared feed unstable", () => {
+    const k = nodeOf(d, ENGINE_FEED);
+    expect(text).toContain(`${String(Number(d.gJ[k]!.toPrecision(4)))} J/mol`);
+    expect(text).toMatch(/the feed is unstable/);
+  });
+  it("a feed between the binodal and the spinodal is drawn as metastable, with a negative lowest tm", () => {
+    const sp = spinodalBrackets(d);
+    const zMeta = d.x[nodeOf(d, (d.binodal[0]!.x + sp[0]!.lo) / 2)]!;
+    const m = renderToStaticMarkup(createElement(MantineProvider, null,
+      createElement(HowManyPhasesView, { d, log, busy: false, err: null, ran: true, initialFeed: zMeta })))
+      .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    expect(m).toMatch(/the feed is metastable, convex locally and with lowest tm = -/);
   });
   it("says so when the run left no tables", () => {
     const e = renderToStaticMarkup(createElement(MantineProvider, null,
@@ -295,20 +404,53 @@ describe("the page", () => {
 
   it("is registered on the Separations shelf, live, with its theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "how-many-phases")!;
-    expect(t.label).toBe("How many phases? Gibbs energy and the tangent plane");
     expect(t.discipline).toBe("Separations & phase equilibria");
     expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:tangent-plane");
   });
-  it("renders its five steps, the cards, the quiz and the limits", () => {
+  it("is a handbook chapter: the opening paragraph, the figure first, one section per quantity, problems last", () => {
     const h = html(HowManyPhasesTool);
-    expect(h).toContain("How many phases? Gibbs energy and the tangent plane");
-    for (const c of ["gmix", "tangent", "isoactivity", "tpd", "engine"])
-      expect(h).toContain(`data-card="${c}"`);
+    expect(h).toContain("Phase stability and the tangent plane");
+    expect(h).toContain("data-handbook-opening");
+    expect(h).not.toContain("data-lesson-lead");
+    expect(h).not.toContain("In ten minutes");
+    expect(h).not.toContain("data-lesson-anchor-tag");
+    expect(h).not.toContain("data-waits-for-prediction");
+    expect(PHASES_STEPS.map((s) => s.title)).toEqual([
+      "Gibbs energy of mixing", "Common tangent and the lever rule", "Equal activities",
+      "Local stability and the spinodal", "Tangent-plane distance", "Stability test of the engine",
+      "Liquid-liquid flash by Gibbs minimisation",
+    ]);
+    // each section once, in order, under its own title (the step's title is not repeated)
+    let at = 0;
+    for (const s of PHASES_STEPS) {
+      const i = h.indexOf(`>${s.title}</h4>`, at);
+      expect(i, s.title).toBeGreaterThan(-1);
+      expect(h.split(`>${s.title}</h`).length - 1, s.title).toBe(1);
+      at = i;
+    }
+    // the figure stands before the first section's text
+    expect(h.indexOf('data-card="figure"')).toBeLessThan(h.indexOf("is the Gibbs energy of one mole"));
+    expect(h.indexOf(">Problems</h4>")).toBeGreaterThan(at);
+    expect(h.indexOf(">Limits and sources</h4>")).toBeGreaterThan(h.indexOf(">Problems</h4>"));
     expect(h).toContain("What this does not show");
-    for (const s of PHASES_STEPS) expect(h).toContain(s.title.replace(/'/g, "&#x27;"));
-    expect(PHASES_STEPS.length).toBe(5);
     expect(PHASES_LIMITS.length).toBeGreaterThanOrEqual(5);
-    expect(PHASES_QUIZ.length).toBeGreaterThanOrEqual(4);
+    expect(PHASES_QUIZ.map((q) => q.id)).toEqual([
+      "equal-fugacities", "lever-outside", "tangent-intercept", "tm-sign", "tm-zero-at-feed", "why-minimise",
+    ]);
+  });
+  it("is written as a handbook: no second person, no coaching", () => {
+    const prose = [PHASES_OPENING, ...PHASES_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...PHASES_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...PHASES_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your|we|let us|imagine|notice|watch)\b/i);
+    expect(prose).not.toMatch(/misconception|by the end|in ten minutes|predict/i);
+    for (const l of PHASES_LIMITS) expect(l.title, l.id).not.toMatch(/[.!?]$/);
+  });
+  it("every example title is short enough to be its own chapter key", () => {
+    const h = html(HowManyPhasesTool);
+    const titles = [...h.matchAll(/<h5[^>]*>(Example \d\. [^<]*)<\/h5>/g)].map((m) => m[1]!.replace(/&#x27;/g, "'"));
+    expect(titles.length).toBe(7);
+    for (const t of titles) expect(chapterSlug(t).length, t).toBeLessThan(80);
   });
 });
