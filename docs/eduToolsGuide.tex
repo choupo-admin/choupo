@@ -803,111 +803,33 @@ reaction, no heat of reaction at the interface).
 bootstrap and the interface energy balance.}
 
 % ---------------------------------------------------------------------
-\subsection{Heat exchange: effectiveness against NTU}\label{sec:edu-entu}
+\subsection{Heat exchanger rating: effectiveness and NTU}\label{sec:edu-entu}
 
+\noindent\textit{\small Tool:} \code{tool=entu}.
+The rating of a two-stream heat exchanger by the effectiveness--NTU method, written as a handbook chapter with a live engine.  Its
+opening paragraph is the chapter's summary: what the method takes (the two inlet states, $U$ and $A$) and gives (the duty and the two
+outlet temperatures, without iteration), the governing relation $Q = \varepsilon\,C_{\min}(T_{h,\mathrm{in}} - T_{c,\mathrm{in}})$, the
+two groups $\mathrm{NTU} = UA/C_{\min}$ and $C_r = C_{\min}/C_{\max}$, and one engine number.  The chart and its controls come next,
+drawn by the engine at once: $\varepsilon$ against NTU for counter-current flow, co-current flow and one shell pass with two tube
+passes, each at $C_r = 0$, 0.25, 0.5, 0.75 and 1, with the point of the solved exchanger (the case
+\code{heatExchanger01\_water\_water}, run in the browser with the area, the coefficient and the flow and inlet temperature of each
+stream set by the reader), a badge naming the arrangement whose closed form reproduces the engine's $\varepsilon$, and the temperature
+profile the engine publishes.  Then one section per quantity or method, titled by it: heat capacity rates, maximum duty and
+effectiveness, number of transfer units, effectiveness relations by flow arrangement, outlet temperatures, log-mean temperature
+difference, LMTD correction factor, area and effectiveness, temperature profile along the area.  Each section gives the definition,
+the relation with its units as the \code{heatExchanger} unit evaluates it, and its validity.  Where the engine's relation is not the
+textbook's, both are given and named: the heat capacity rate is formed with the heat capacity of the inlet phase at the stream's mean
+temperature, in two passes, with no latent term; the outlet states are inverted from the enthalpy of the thermodynamic package at the
+duty, not from $T_\mathrm{in} \mp Q/C$; the log-mean difference is computed last, on those outlets, so $UA\,\Delta T_\mathrm{lm}$ and
+$Q$ agree only for constant heat capacity rates; a declared number of tube passes of 2 or more selects the 1-2 relation; the unit
+prints the correction factor its result implies, $Q/(UA\,\Delta T_\mathrm{lm})$, while the closed form $F(R,S)$ is evaluated by the
+shell-and-tube sizing pass; cross-flow and multi-shell arrangements are refused.  Nine worked examples stand where their quantity is
+defined, each computed from the run on screen with the page's arithmetic written out: the two heat capacity rates, the maximum duty
+and the effectiveness, NTU, the three arrangements at the run's NTU and $C_r$, the outlets at constant $C$ against the engine's, the
+log-mean difference and $UA\,\Delta T_\mathrm{lm}$ against $Q$, the correction factor of a 1-2 exchanger of the same conductance,
+the effect of doubling the area, and the minimum temperature difference and conductance along the profile.  Seven problems, optional,
+come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:hx-entu}
-
-\subsubsection*{The question}
-
-\emph{I have an exchanger of area $A$ and overall coefficient $U$, and two
-streams with known inlet temperatures and flows.  What duty do I actually
-get --- and if I want more, will more area give it to me?}
-
-\subsubsection*{What to vary, what to watch}
-
-The chart is the family of $\varepsilon(\mathrm{NTU})$ curves at several
-capacity ratios $C_r$, with the solved exchanger's own point placed on the
-curve for its own $C_r$.  A chip reports whether the drawn geometry
-reproduces the engine's effectiveness; when it does not, that is a
-statement about the configuration the tool assumed, never about the point.
-
-\begin{tryit}
-Double the area, from $10$ to $20$~m\textsuperscript{2}, and read the duty
-before and after.  Then double it again, to $40$.  Note how much of the
-first doubling you got back on the second.  Now set the two heat-capacity
-rates far apart (raise one flow, drop the other), so $C_r \to 0$, and
-switch between counter-current and co-current: the two curves close up
-until they lie on top of each other.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Area $A$ and coefficient $U$} --- both enter only through
-        $\mathrm{NTU} = UA/C_{\min}$, which is the first thing to notice:
-        a better coefficient and a bigger exchanger are the same move on
-        this chart.
-  \item \textbf{The two flows} --- they set $C_{\min}$, $C_{\max}$ and
-        hence both $\mathrm{NTU}$ and $C_r$, so a flow change slides the
-        point along one curve \emph{and} moves it to another.
-  \item \textbf{The two inlet temperatures} --- they do not move the point
-        at all.  They set $Q_{\max}$, and therefore the duty in kilowatts,
-        but $\varepsilon$, $\mathrm{NTU}$ and $C_r$ are all independent of
-        them.  Verifying that is a good five minutes.
-  \item \textbf{The configuration} --- counter-current, co-current, or one
-        shell with two tube passes.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That duty scales with area.}  $\mathrm{NTU}$ is linear in $A$;
-$\varepsilon$ is emphatically not.  Every curve on the chart bends over,
-and past roughly $\mathrm{NTU} = 3$ the return on further area is nearly
-nothing --- the exchanger is already delivering most of what the inlet
-temperatures permit, and no amount of metal buys what thermodynamics has
-capped.  Students who have only seen $Q = UA\,\Delta T_{LM}$ read a
-proportionality that is not there, because $\Delta T_{LM}$ collapses as
-the exchanger gets good.
-\end{pitfall}
-
-The second one is more interesting, and the chart proves it in one move:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That counter-current is always better.}  It is never
-        worse, but at $C_r = 0$ --- one stream condensing or boiling, or
-        simply so large that its temperature barely moves --- the two
-        arrangements give \emph{identical} effectiveness, and the curves
-        coincide exactly.  The advantage of counter-current flow is
-        purchased entirely by the temperature change of the smaller
-        stream, so when that change is absent there is nothing to buy.
-        This is worth doing on the screen because it is the kind of fact
-        that is remembered as a slogan and applied where it does not hold.
-  \item \textbf{That $\varepsilon$ is an efficiency, so $\varepsilon =
-        0.75$ means a quarter is wasted.}  Nothing is wasted;
-        the exchanger is adiabatic to its surroundings and every joule
-        that leaves the hot stream arrives in the cold one.  $\varepsilon$
-        is normalised by $Q_{\max} = C_{\min}(T_{h,\mathrm{in}} -
-        T_{c,\mathrm{in}})$, a ceiling set by the \emph{inlet
-        temperatures}, which is a statement about what an infinitely
-        large exchanger could do --- not about losses.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{It is a rating result, not a design.}  ``Given this
-        hardware, what happens?'' is the question answered.  ``What
-        hardware do I need?'' is a different loop, with pressure drop and
-        geometry in it.
-  \item \textbf{No pressure drop, no fouling, no cost.}  The chart's flat
-        tail says extra area stops paying in duty; it says nothing about
-        what the area costs, and nothing about the pumping power the extra
-        length consumes.
-  \item \textbf{Heat-capacity rates are taken as constant} across the
-        pass.  A stream whose $c_p$ swings, or which changes phase part
-        way, is outside the assumption.
-  \item \textbf{Three configurations only.}  Cross-flow arrangements, and
-        the correction factors that go with them, are not offered here.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Two-stream heat exchanger: the
-$\varepsilon$--NTU rating method} (\theorydest{ch:hx-entu}) --- the
-definitions of $C_r$ and $\mathrm{NTU}$, the counter-current and
-co-current closed forms, the duty from $Q_{\max}$, and the
-$UA\,\mathrm{LMTD} = Q$ self-check.  The design problem the rating chart
-does not answer --- geometry, pressure drop, the sizing loop --- is the
-section immediately following it, \emph{Heat exchanger DESIGN}.}
 
 % ---------------------------------------------------------------------
 \subsection{Heat integration: the composite curves and the pinch}\label{sec:edu-pinch}
@@ -3993,99 +3915,31 @@ of the Mixtures family are pages that existed before the family and are not yet 
 its skeleton.
 \declaredanchor{ch:fitted-model-limits}
 
-\subsection{Utilities and the quality of heat}\label{sec:edu-utilities-heat-quality}
+\subsection{Heating and cooling utilities}\label{sec:edu-utilities-heat-quality}
 
 \noindent\textit{\small Tool:} \code{tool=utilities-heat-quality}.
-\textit{\small Cases it reads:} none; every number is the page's own closed-form
-arithmetic, except the steam saturation temperatures, which come from the Wagner
-vapour-pressure equation of the engine's water record.
-
-\subsubsection*{The question}
-
-\emph{Why are utilities far from ambient expensive, why is heat at high temperature
-worth more, how far does it pay to recover heat before the cooling water, and how
-do steam systems up to supercritical recover heat and why do they need ultra-pure
-water?}
-
-Five steps, seven cards.  \textbf{Card~1:} the Carnot factor $1-T_0/T$ and the
-work a kilojoule of heat could yield at 500, 150 and 50\,\textdegree C and at a
-temperature you slide, against an ambient you set.  \textbf{Card~2:} electricity
-per kilowatt of cold.  The machine evaporates below the cold it serves (an
-evaporator difference, default 5\,K) and condenses above its heat sink (default
-35\,\textdegree C, the value the catalogue ammonia record uses); the card shows the
-evaporating temperature, the Carnot COP $T_{evap}/(T_{cond}-T_{evap})$, the COP at
-a fraction of Carnot that you supply (default 0.50, the ammonia record's
-assumption) and the kilowatts of electricity per kilowatt of cold.  When the
-evaporator is not below the condenser it says that cooling water or air does the
-job and shows no number (no silent clamp).  \textbf{Card~2b:} the refrigerant ladder
-by two rules, (a) an evaporator held above 1\,atm cannot go below the normal
-boiling point and (b) a fluid cannot condense above its critical temperature, so
-a fluid critical below the cooling water needs a warmer stage (a cascade), with
-the boiling and critical points of ammonia, propane, propylene, ethane, ethylene,
-methane and nitrogen read from the catalogue's component records; the secondary
-coolants chilled water and propylene-glycol brine; of all these only chilledWater,
-refrigerationPG and refrigerationNH3 are priced utilities today.
-\textbf{Card~2c:} a heat pump that raises heat, $COP_{heating}=T_{cond}/(T_{cond}-T_{evap})$
-with an exchanger difference at each side, the heat delivered equal to the cold
-taken plus the work (20\,\textdegree C to 80\,\textdegree C, 5\,K each side: 5.12
-Carnot, 2.56 kW of heat per kW of electricity at half of Carnot).  \textbf{Card~3:} the utility ladder: LP, MP and HP steam at the pressures you
-choose, with the saturation temperature computed, and thermal oil, fired heater and
-two refrigeration levels at temperatures you type, each ranked by relative exergy
-per kilowatt, never money.  \textbf{Card~4:} one counter-current exchanger between a
-hot and a cold stream, with the heat recovered, the heat left for cooling water, the
-log-mean difference and the area $Q=UA\Delta T_{lm}$ over a sweep of the minimum
-approach ($U$ is yours).  \textbf{Card~5:} the critical point of water, whether your
-boiler pressure is sub- or supercritical, and the Carnot limit at your steam
-temperature and 100\,K above it.  The page links \emph{What is exergy?} and
-\emph{Pinch composite curves} instead of repeating them.
-
-\subsubsection*{Where the numbers come from}
-
-Closed-form formulas in \file{gui/src/ui/methods/utilitiesHeatMath.ts}, each
-pinned by hand values in \file{gui/tests/utilitiesHeatQuality.test.ts}; the steam
-temperature is checked against the 101\,325\,Pa anchor of IAPWS SR1-86 and the
-critical point.
-
-\subsubsection*{What this tool does not carry}
-
-No price, no catalogue temperature for oil or fired heaters, no real COP and no
-heat-transfer coefficient: each is an input (the fraction of Carnot included).  The
-recovery card is one exchanger, not a network; absorption chillers and organic
-Rankine cycles are only named.  The water-chemistry statements (deposits, silica carry-over, corrosion,
-demineralisation, deaeration, blowdown) are text without a source on the page and
-without limit values.  References: Kemp 2007, R.~Smith 2016, Linnhoff and
-Hindmarsh 1983, Wagner and Pru\ss{} 2002.
+The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page runs no
+engine case: its numbers are the page's closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
+from the Wagner equation of the engine's water record, and values transcribed from tracked records, each with its file.  The opening
+paragraph is the summary: a duty at $T$ is served only by a level at least $\Delta T_\mathrm{min}$ hotter or colder, heat at $T$ is worth
+the Carnot factor $1-T_0/T$, and cold costs at least $(T_\mathrm{cond}-T_\mathrm{evap})/T_\mathrm{evap}$ of work per unit of heat removed.
+The figure follows at once: the nine heating and cooling records of \file{data/standards/utilities/} on a temperature axis, from supply
+to return, with a duty the reader sets (heating or cooling, its temperature, $\Delta T_\mathrm{min}$) and the level assigned to it.  The
+assignment restates the engine's rule (\code{UtilityCatalogue::canServe} and \code{::pickForDuty}) in the page's arithmetic, and the
+chapter states where that rule is not the textbook's: the level closest in temperature is taken and no price is compared; only the supply
+temperature is tested, the return temperature being read by nothing in the allocation; the duty has one temperature.  Then one section
+per medium or quantity: the Carnot factor of heat; steam, with the page's saturation temperature beside the typed temperatures of the
+three steam records; hot oil, molten salt and fired heat; cooling water and air; refrigeration, with the work per unit of cold from the
+Carnot COP between evaporator and condenser and a fraction of it that is an input (the ammonia record's own arithmetic, 3.5097, 0.50,
+1.7549, is quoted); the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
+normal boiling point and the critical temperature of their component records, and the cascade; heat pumps, with heat raised from
+20\,\textdegree C to 80\,\textdegree C; heat recovery between two streams before the cold utility, area against utility as the minimum
+temperature difference falls; steam generation up to supercritical pressure and its feedwater, as text.  Nine worked examples stand
+where their quantity is defined.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an
+answer, every number carries its origin mark, and no price is shown: worth is work per unit of heat or of cold.  The transcribed tables
+are held to their records, number by number, in \file{gui/tests/utilitiesHeatQuality.test.ts}.  References: Kemp 2007, R.~Smith 2016,
+Linnhoff and Hindmarsh 1983, Wagner and Pru\ss{} 2002.
 \declaredanchor{ch:pinch}
-
-\section{Constructions not yet documented here}\label{sec:edu-stubs}
-
-%  No count here.  This sentence used to say "Six live tools", against a
-%  registry (gui/src/ui/methods/registry.ts) that had grown to several times
-%  that by the time anyone read it back (found by the 2026-09-03 coverage
-%  sweep): a hand-typed tally in prose is a second home for a generated
-%  fact, and it drifts.  The registry is the authority on what ships; the
-%  lesson text of every tool is in the app itself.
-The tools written up above are not the whole registry: several live tools
-are \emph{not} written up in this guide.  The six below are listed with
-what exists and what is missing, because an admitted gap is a better guide
-than six thin sections; the remaining ones --- the theory lessons reached
-from the Methods workspace, and the constructions added since this section
-was written --- carry their lesson text in the app, and the registry
-(\file{gui/src/ui/methods/registry.ts}) is the authority on the complete
-list.  Each is a working tool: what is absent here is the lesson material,
-not the construction.
-
-For every entry below, what is missing is the same three things:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item the \textbf{misconception} the construction exposes --- the part
-        that has to be observed in a classroom before it can be written
-        down, and the part that cannot be guessed from the source;
-  \item \textbf{what the picture does not say} --- the limits, stated
-        with the same care as the six above;
-  \item a \textbf{worked ``what to vary, what to watch''} sequence, tried
-        on the tool rather than inferred from its knobs.
-\end{itemize}
 
 \subsection*{Choosing a solvent, or a solvent mixture \quad(\code{tool=solvent-mixture})}
 Which solvent, or which blend of two, for a given substance: Hansen's three
@@ -4626,30 +4480,63 @@ run, is not in it.  The Theory Guide has no section on pairing; the link opens
 the dynamic reactor chapter whose controller contract the runs use.
 \declaredanchor{ch:dyn-cstr}
 
-\subsection*{Cooling tower, Merkel \quad(\code{tool=merkel})}
-The last chapter (\emph{Tower}) of the \emph{Heat} family (\code{family=heat}: \emph{Quality}, \emph{Utilities},
-\emph{Exchanger}, \emph{Pinch}, \emph{Tower}): where a plant's heat comes from, what it is worth, how much can be
-recovered and where the rest goes.  \emph{Quality} (\emph{What is exergy?}), \emph{Utilities}, \emph{Exchanger} and
-\emph{Tower} are on the family skeleton (question, try it, what you see, why it goes wrong, check yourself, limits and
-sources) with a ten-minute lead; \emph{Pinch} keeps its own three moments (understand, experiment, verify) under the same
-ten-minute lead, which orients and gives no number because the page asks for a prediction before each run.
-The saturated-air enthalpy curve above, the operating line below, and the
-gap between them shaded --- that gap is the driving force the packing has
-to buy.  A chip holds the four-point Chebyshev hand method against the
-engine's converged integral.  A sixth card, \emph{the hot day}, answers what a
-heat wave does to a tower sized for a design wet bulb read from a climate
-record as a percentile (a value exceeded only a small fraction of the hours of
-a year; the ASHRAE climatic design tables are the cited source, whose
-percentages differ between editions, and the page quotes only the hours
-arithmetic).  A table of \emph{recorded} engine runs holds the tower fixed
-(rating mode) and raises the incoming air at constant relative humidity: the
-cold water follows the wet bulb up by less than a kelvin per kelvin, the
-approach narrows, and the duty the same tower takes falls.  It is a record
-(\code{bin/curate/c570\_merkel\_hotday\_table.py}), not a live run, and the
-live knobs above reproduce any row.  The consequence for the plant, warmer
-cooling water at every condenser, is argued from it and pointed at the cold
-card of \code{tool=utilities-heat-quality}.
+\subsection*{The Heat family \quad(\code{family=heat})}
+Heat is read as one family of five chapters, in a handbook's order: \emph{Exchanger} (\code{entu}), \emph{Tower}
+(\code{merkel}), \emph{Exergy} (\code{what-is-exergy}), \emph{Utilities} (\code{utilities-heat-quality}) and \emph{Pinch}
+(\code{pinch-composite}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a live engine
+(\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
+section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
+for an answer.  The exchanger and the utilities have their entries earlier in this guide; the tower and exergy follow.
+
+\subsection*{Cooling towers \quad(\code{tool=merkel})}\label{sec:edu-merkel}
+The evaporative water cooling tower by Merkel's method, written as a handbook chapter with a live engine.  Its opening paragraph is the
+chapter's summary: the range $T_\mathrm{water,in}-T_\mathrm{water,out}$, the approach $T_\mathrm{water,out}-T_\mathrm{wb,in}$ to the
+wet-bulb temperature of the entering air, the enthalpy driving force $h^*-h$ per kilogram of dry air, the tower characteristic
+$KaV/L=\int \mathrm{cp}_L\,\mathrm{d}T/(h^*-h)$, and one engine number.  The Merkel diagram and its controls come next, drawn by the
+engine at once (\code{steady/heat/coolingTower01\_merkel}, rating mode, solved in the browser): the saturation curve $h^*(T)$, the
+operating line, the driving force shaded between them, the inlet wet bulb marked, with six controls (hot-water temperature and flow, the
+dry-bulb temperature, moisture and dry-gas flow of the air, the Merkel number) and a line of the unit's results.  Then one section per
+quantity or method, titled by it: range and approach, wet-bulb temperature of the inlet air, enthalpy of humid air and the saturation
+curve, enthalpy driving force, operating line and liquid-to-gas ratio, Merkel's integral and the tower characteristic $KaV/L$, air
+outlet, evaporation and make-up, assumptions of the method as implemented, design wet bulb and the hot day.  Each section gives the
+definition, the relation with its units as the \code{coolingTower} unit evaluates it, and its validity.  Where the engine's relation is
+not the textbook's, both are given and named: the wet bulb is the adiabatic-saturation temperature, with no Lewis factor computed, and the
+driving force at that temperature is small and positive, not zero; the liquid heat capacity is taken once, at the mean of the hot-water
+inlet and a fixed 25\,\textdegree C; the evaporation is left out of the integral and restored at the boundary, which leaves the published
+first-law residual \code{H\_closure\_gap\_kW}; the exit air is closed as saturated; the integral is Simpson's rule on 200 intervals beside
+the four-point Chebyshev rule; the tower characteristic is declared and never computed from a packing, and no minimum air rate is
+computed.  Seven worked examples stand where their quantity is defined: range, approach and duty; the wet bulb of the entering air; the
+driving force at the two ends of the packing; the slope of the operating line and the engine's $\mathrm{cp}_L$; the two evaluations of
+the integral; evaporation, make-up and the first-law residual (all six on the page's own run); and one tower over a range of wet-bulb
+temperatures, a stored engine run (the script \code{c570\_merkel\_hotday\_table.py}) with the design wet bulb as an exceedance
+percentile.  Four problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and every number
+carries its origin mark.  Theory: Section~\ref{ch:coolingTower}.
 \declaredanchor{ch:coolingTower}
+
+\subsection*{Exergy \quad(\code{tool=what-is-exergy})}
+Exergy as a heat-and-energy handbook treats it, written as a handbook chapter with a live engine; a chapter of the \emph{Heat} family.
+Its opening paragraph is the chapter's summary: exergy is the maximum useful work obtainable as a system or a transfer of energy comes
+reversibly to equilibrium with a declared environment, the dead state $(T_0,P_0)$; heat carries $Q\,(1-T_0/T)$, a stream
+$b_{\mathrm{ph}}=(h-h_0)-T_0\,(s-s_0)$, and an irreversibility destroys $T_0 S_{\mathrm{gen}}$.  The engine's table comes next, drawn at
+once: the \code{exergy} property operation on a stream of air (\code{exergy01\_air\_dead\_state}, SRK) whose temperature (250 to 600\,K)
+and pressure (0.5 to 20\,bar) the reader sets, with the two terms the engine publishes, their re-addition on the page and the engine's own
+total.  Then one section per quantity, titled by it: physical exergy of a stream, dead state, exergy of heat, exergy destruction,
+second-law efficiency, and chemical, kinetic and potential exergy.  Each gives the definition, the relation with its units as the engine
+evaluates it, and its validity.  Where the engine's relation is not the textbook's, both are given and named: the stream's exergy is four
+calls of the package's real-fluid enthalpy and entropy at one composition, with no flash, and not the constant-$c_p$ ideal-gas closed
+form; the property operation refuses a case without a \code{deadState} block, while the exergy balance of a steady run takes
+$T_0=298.15$\,K unless the case declares it and uses no $P_0$, its stream term being $H-T_0S$ on the elements datum; a heat is taken at
+the stream temperature of the unit that favours it, so the destruction printed is a lower bound; a compressor's or a turbine's
+\code{dS\_gen} is the entropy rise of its stream, the generation only because the machine is adiabatic; the efficiency is one minus
+destroyed over the work and heat exergy supplied, or work delivered over work delivered plus destroyed, and none is printed for an
+exchanger between two process streams.  Six worked examples stand where their quantity is defined: the stream of the table term by term;
+a gas compressed at $T_0$, $R\,T_0\ln(P/P_0)$ beside the engine's number; a stream colder than the environment; the same heat from two
+reservoirs; the exergy destroyed in the compressor of \code{compressor01\_air} from its recorded \code{dS\_gen}; and that compressor's
+second-law efficiency (0.874, its exergy-balance row, a recorded run) beside its isentropic efficiency (0.75).  A flow exergy is negative
+below $P_0$ where the pressure term outweighs the thermal one, and the table shows it.  Five problems, optional, each with a hint and a
+second try, come last, before the limits and the references.  Chemical exergy is refused by the engine by name and is not computed.
+Nothing waits for an answer, and every number carries its origin mark.
+\declaredanchor{sec:exergy}
 
 \subsection*{Batch still, Rayleigh \quad(\code{tool=rayleigh})}
 The graphical Rayleigh integration: the area under $1/(y^{*} - x)$ between

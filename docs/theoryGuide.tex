@@ -5850,10 +5850,11 @@ $(T_0,P_0)$ that the case author declares in \code{deadState \{\}}:
 \end{equation}
 with $h_0=H(T_0,P_0,z)$ and $s_0=S(T_0,P_0,z)$ evaluated on the same
 package at the same composition, so the enthalpy and entropy data cancel
-and $b$ does not depend on the datum.  It is the least work a reversible
-path would extract while bringing the stream to $(T_0,P_0)$ and exchanging
-heat only with a reservoir at $T_0$ (Gouy--Stodola; Bejan, \emph{Advanced
-Engineering Thermodynamics}).  Validity: the dead state is the problem's
+and $b$ does not depend on the datum.  It is the largest work any path can
+extract while bringing the stream to $(T_0,P_0)$ and exchanging heat only
+with a reservoir at $T_0$, and a reversible path attains it (Gouy--Stodola;
+Bejan, \emph{Advanced Engineering Thermodynamics}).  The exergy balance
+every steady run writes, unit by unit, is Section~\ref{sec:second-law-ledger}.  Validity: the dead state is the problem's
 declaration, never a default, and the operation refuses a case without it.
 \emph{Chemical} exergy (composition against the environment's) is not
 implemented, and \code{chemical true;} is refused by name: it needs a

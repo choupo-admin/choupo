@@ -162,7 +162,7 @@ export function dryerVerdict(f: DryerFacts, hasKinetics: boolean): VerdictResult
         reason: `the outlet is at the gas's wet bulb (T_out - T_wb = ${g(f.Tout - f.Twb)} K <= ${T.floorK} K) `
           + `while X_final = ${g(f.Xfinal)} is still above `
           + (f.Xeq !== null ? `X_eq = ${g(f.Xeq)}` : "zero")
-          + ": the gas has reached its wet-bulb temperature and has no sensible heat left to give" };
+          + ": the gas has cooled to its wet-bulb temperature, the lowest it reaches by adiabatic evaporation" };
   }
   if (hasKinetics && f.residence !== null && f.Xeq !== null && f.Xfinal > f.Xeq * (1 + T.iso))
     return { verdict: "time-limited", detail: null, used,

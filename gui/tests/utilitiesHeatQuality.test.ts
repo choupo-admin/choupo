@@ -60,7 +60,7 @@ describe("the registry entry", () => {
     expect(e, "the tool left the registry").toBeTruthy();
     expect(e!.status).toBe("live");
     expect(e!.kind).toBe("notes");
-    expect(e!.label).toBe("Utilities and the quality of heat");
+    expect(e!.label).toBe("Heating and cooling utilities");
     expect(e!.teaches).toContain("never money");
   });
 });
