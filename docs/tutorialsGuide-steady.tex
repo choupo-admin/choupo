@@ -7177,11 +7177,24 @@ What it IS. A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h wate
 
 What to see. A sigmoid: pH 4.15 at 0.5 kmol/h, the buffer plateau near pKa(HAc) = 4.76 while acid and acetate coexist, a jump of about 2.75 pH units between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the ammonia/ammonium buffer (pKa 9.25) above it. The unit has no pH target: the dose is the INPUT here and the pH the answer.
 
-Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). Dose 0 is not swept: the reactive flash does not yet accept a mixture with an absent gas-liquid family (a separate, open slice).
+Refusal. `<stream>.pH` on a case whose package has no reactive aqueous network (or on a stream with a vapour phase) is refused by name, with the remedy (a warning; the sweep row is nan). The sweep starts at 0.5 kmol/h; at dose 0 the adjusted stream is the acid feed alone (pH 2.369).
 
-Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies ions; see its constant/thermoPhysPropDict). Source of the numbers printed above: this case's own run (docs/design/c629).
+Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies ions; see its constant/thermoPhysPropDict). Source of the numbers printed above: this case's own run (docs/design/c629-feed-ph-by-dose.md).
 
 \end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{acidFeed}{F}{0.03}
+\goldrow{stream}{acidFeed}{T}{298.15}
+\goldrow{stream}{adjusted}{F}{0.0305}
+\goldrow{stream}{adjusted}{T}{298.15}
+\goldrow{stream}{base}{F}{0.0005}
+\goldrow{stream}{base}{T}{298.15}
+\goldrow{kpi}{dose01}{F\_out}{0.0305}
+\goldrow{kpi}{dose01}{P\_out}{101325}
+\goldrow{kpi}{dose01}{T\_out}{298.15}
+\goldrow{kpi}{dose01}{n\_in}{2}
+\goldrow{kpi}{dose01}{vf}{0}
+\end{tutgolden}
 
 \clearpage
 \tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}

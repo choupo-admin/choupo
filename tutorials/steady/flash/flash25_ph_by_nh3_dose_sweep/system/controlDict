@@ -26,13 +26,12 @@
 
   Refusal.  `<stream>.pH` on a case whose package has no reactive aqueous
   network (or on a stream with a vapour phase) is refused by name, with the
-  remedy (a warning; the sweep row is nan).  Dose 0 is not swept: the reactive
-  flash does not yet accept a mixture with an absent gas-liquid family (a
-  separate, open slice).
+  remedy (a warning; the sweep row is nan).  The sweep starts at 0.5 kmol/h; at
+  dose 0 the adjusted stream is the acid feed alone (pH 2.369).
 
   Package and chemistry: those of flash12_nh3_acetic_ethanol_reactive
   (Davies ions; see its constant/thermoPhysPropDict).  Source of the
-  numbers printed above: this case's own run (docs/design/c629).
+  numbers printed above: this case's own run (docs/design/c629-feed-ph-by-dose.md).
 \*---------------------------------------------------------------------------*/
 
 application   choupoSolve;
