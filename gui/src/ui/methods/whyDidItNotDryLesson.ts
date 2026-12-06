@@ -73,16 +73,15 @@ export const WHY_STEPS: readonly LessonStep[] = [
     body: "A convective dryer moves water from the solid into a stream of hot "
       + "gas, and three things can stop it.  The first is room: the gas can "
       + "carry only so much, and the most it holds at its outlet temperature "
-      + "is the saturation humidity of that temperature.  The ratio of the "
-      + "water vapour pressure in the gas to the vapour pressure of water at "
-      + "the same temperature is its water activity, a_w, which is 1 for "
+      + "is the saturation humidity of that temperature.  The gas's water "
+      + "activity, a_w, which the Start chapter defined (step 3 there), is 1 for "
       + "saturated gas.  The second is heat: evaporating water takes its "
       + "latent heat from the gas and cools it, and a gas that meets a wet "
       + "surface settles at the wet-bulb temperature, the one a thermometer "
       + "wrapped in a wet cloth reads in that gas (the Chart chapter draws it).  Evaporation cannot cool the gas below it.  The "
       + "third is the solid's own floor: its sorption isotherm, the moisture "
-      + "the solid holds in balance with air of a given water activity, "
-      + "gives X_eq, the driest it can get in that air.  So the water that "
+      + "the solid holds in balance with air of a given water activity (also "
+      + "from the Start chapter), gives X_eq, the driest it can get in that air.  So the water that "
       + "can leave is the smallest of three amounts: what the solid holds "
       + "above X_eq, what the exhaust can carry, and what the gas can pay "
       + "for in heat.  Room and heat are two limits because the gas must also warm the solid and its water, which evaporates nothing, so it can reach its wet bulb before it is saturated (the Limits give the reasoning).  The page's chip "
@@ -159,8 +158,8 @@ export const WHY_STEPS: readonly LessonStep[] = [
     body: "The third ceiling is the one time cannot fix, and the weather moves "
       + "it.  How dry a solid can get in a given air is set by that air's "
       + "relative humidity, not by how long you wait.  The isotherm of step 2 gives the equilibrium moisture at a given water activity, and the water activity of the drying air is the "
-      + "partial pressure of its water vapour over the vapour pressure at "
-      + "its temperature.  On a humid day the air's partial pressure is "
+      + "one the Start chapter defined (step 3 there), now with the air's own "
+      + "temperature and humidity.  On a humid day the air's partial pressure is "
       + "higher, so the floor is higher: a specification below it cannot be "
       + "met with that air, whatever the batch time.  The tail of a drying "
       + "curve approaches this floor and, in the tray's model, does not "
@@ -253,6 +252,8 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
 export const WHY_QUIZ: readonly QuizQuestion[] = [
   {
     id: "which-percent", steps: [1],
+    hint: "Rewrite the two moistures on the dry basis with the converter of step 1, then ask what share of the water has left.",
+    hintStep: 1,
     q: "A feed is cut from 50 percent to 10 percent moisture on the wet basis. What share of its water has been removed?",
     options: [
       "40 percent of it, the difference of the two numbers",
@@ -267,6 +268,8 @@ export const WHY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "starved-dryer", steps: [2],
+    hint: "Compare the exhaust's water activity with 1 on the chip's own numbers (step 2).",
+    hintStep: 2,
     q: "A solid dryer leaves its product wet and its exhaust saturated. What helps?",
     options: [
       "A longer residence time",
@@ -281,6 +284,8 @@ export const WHY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "wet-bulb-floor", steps: [2],
+    hint: "Compare T_out with T_wb, and the exhaust's water activity with 1, in the same row (step 2).",
+    hintStep: 2,
     q: "The exhaust is not saturated, yet the gas leaves at its wet bulb with water still on the solid. What does that say?",
     options: [
       "The dryer is time-limited",
@@ -297,6 +302,8 @@ export const WHY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "clock", steps: [3],
+    hint: "Read the exhaust's water activity, the outlet against the wet bulb and the residence time on the spray row (step 3).",
+    hintStep: 3,
     q: "A spray dryer's exhaust is far from saturated and its outlet is well above the wet bulb, yet the powder is above its isotherm moisture. What limits it?",
     options: [
       "The air, as always",
@@ -310,6 +317,8 @@ export const WHY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "humid-day", steps: [4],
+    hint: "Follow the dotted floor of each curve as the air's humidity rises (step 4).",
+    hintStep: 4,
     q: "A tray is run for as long as you like in air that is more humid than yesterday's. What happens to the lowest moisture it can reach?",
     options: [
       "It is unchanged; time reaches any moisture",

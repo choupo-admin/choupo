@@ -81,7 +81,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
+import { LessonDocument, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text,
   Title, Tooltip,
@@ -98,7 +98,6 @@ import {
 } from "../../case/hunterNash.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import { HUNTER_NASH_LIMITS, HUNTER_NASH_QUIZ, HUNTER_NASH_STEPS } from "./hunterNashLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import {
   KnobField, KnobSlider, PanelNote,
 } from "./knobPanel.js";
@@ -471,49 +470,28 @@ export function TieTriangleTool(): JSX.Element {
     </>
   );
 
-  /*  ONE renderer for the lesson, above BOTH returns: the empty state and
-   *  the full page show the same steps.  The Rayleigh tool shipped with the
-   *  explanation only in the branch that HAD a diagram, so it vanished
-   *  exactly when there was nothing to explain -- that is the defect this
-   *  shape avoids. */
-  const lessonStep = lessonStepper(HUNTER_NASH_STEPS);
+  const stages = feed?.stages ?? [];
+  const recovery = feed?.kpis[`recovery_${WITNESS_SOLUTE}`];
 
-  const lessonHead = (
-    <Box>
-      <Title order={3}>Extraction, where the operating line becomes a point</Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        The fifth time you meet this construction — and the first time it
-        leaves the x–y plane.
-      </Text>
-    </Box>
-  );
-
-  const lessonLimits = (
+  const lead = (
     <>
-    <LessonQuiz title="Check your understanding" questions={HUNTER_NASH_QUIZ}
-      lesson={HUNTER_NASH_STEPS} />
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {HUNTER_NASH_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
+      The question: how many stages does a counter-current extraction need to pull a solute out of
+      a feed with a solvent? The one idea: the net stream Δ = F − E₁ = R_j − E_{"{j+1}"} is the same
+      at every cut, so every operating line passes through ONE point and the staircase alternates
+      tie-lines with lines through Δ. The first number:{" "}
+      {typeof recovery === "number"
+        ? <>the engine&apos;s own cascade for the {WITNESS_CARRIER}/{WITNESS_SOLVENT}/{WITNESS_SOLUTE}
+          system recovers {(100 * recovery).toFixed(1)} % of the {WITNESS_SOLUTE} in {stages.length}
+          {" "}stage{stages.length === 1 ? "" : "s"}, and the page measures how far its stages sit
+          from colinearity with Δ{worst !== null ? <> (worst {fmt(worst)}, triangle edge = 1)</> : null}.</>
+        : <>it is read from the engine&apos;s own cascade run, which appears here when the run
+          finishes.</>}
     </>
   );
 
-  if (!cons) {
-
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        {lessonHead}
-        {alerts}
-        {[1, 2, 3, 4, 5].map(lessonStep)}
+  const figureBench: Piece = !cons
+    ? { kind: "bench", node: (
+      <>
         <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
         <Box style={{ display: "flex", alignItems: "center",
           justifyContent: "center", padding: 12 }}>
@@ -534,32 +512,10 @@ export function TieTriangleTool(): JSX.Element {
             </Text>
           )}
         </Box>
-        {lessonLimits}
-        </Stack>
-      </Box>
-    );
-  }
-
-  const stages = feed?.stages ?? [];
-  const recovery = feed?.kpis[`recovery_${WITNESS_SOLUTE}`];
-
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-      {lessonHead}
-      {alerts}
-      {lessonStep(1)}
-
-      <Box>
-        <Title order={5}>Watch the cascade the engine solved</Title>
-        <Text size="sm" mt={4}>
-          The triangle below carries the engine’s own tie-lines, its cascade
-          stage by stage, and the difference point located by two independent
-          balances.  Turn the knobs and watch Δ move — and notice where it
-          goes.
-        </Text>
-      </Box>
-
+      </>
+    ) }
+    : { kind: "bench", node: (
+      <>
       <Box style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>{controls}</Stack>
@@ -670,17 +626,35 @@ export function TieTriangleTool(): JSX.Element {
         </Box>
       </Box>
 
-      {/* The figure comes second (DEV.md 4c C277): steps 2-4 now explain what
-          the student has just watched. */}
-      {lessonStep(2)}
-      {lessonStep(3)}
-      {lessonStep(4)}
+      </>
+    ) };
 
-      {lessonStep(5)}
-      {lessonLimits}
+  const watchHeading: Piece = !cons ? { kind: "heading", title: "Watch the cascade the engine solved" }
+    : { kind: "bench", node: (
+      <Box>
+        <Title order={5}>Watch the cascade the engine solved</Title>
+        <Text size="sm" mt={4}>
+          The triangle below carries the engine’s own tie-lines, its cascade
+          stage by stage, and the difference point located by two independent
+          balances.  Turn the knobs and watch Δ move — and notice where it
+          goes.
+        </Text>
+      </Box>
+    ) };
 
-        <LessonReferences tool="hunter-nash" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    title: "Extraction, where the operating line becomes a point",
+    lead,
+    question: "The fifth time you meet this construction — and the first time it leaves "
+      + "the x–y plane.",
+    steps: HUNTER_NASH_STEPS, quiz: HUNTER_NASH_QUIZ, limits: HUNTER_NASH_LIMITS,
+    sections: {
+      question: [{ kind: "step", n: 1 }, watchHeading],
+      // The figure comes second (DEV.md 4c C277): steps 2-4 explain what the student has watched.
+      try: [figureBench],
+      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }, { kind: "step", n: 5 }],
+      why: [],
+    },
+  };
+  return <LessonDocument tool="hunter-nash" doc={doc} alerts={<>{alerts}</>} />;
 }

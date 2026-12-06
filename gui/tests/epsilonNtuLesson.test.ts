@@ -232,45 +232,46 @@ describe("the tool renders it as a scrolling lesson", () => {
   //  reads the stripped source (the hunterNash precedent).
   const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
 
+  //  C535: the page renders through the ONE renderer (lessonDocument.tsx), which owns
+  //  the scrolling root, the 940 px column and the fixed section order.
+  const DOCSRC = readFileSync(
+    resolve(__dirname, "../src/ui/methods/lessonDocument.tsx"), "utf8");
+
   it("scrolls, is centred, and is no longer a panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain("maxWidth: 940");
+    expect(DOCSRC).toContain('overflowY: "auto"');
+    expect(DOCSRC).toContain("maxWidth: 940");
     expect(code).not.toContain("MethodSetupRail");
+    expect(code).toContain('<LessonDocument tool="entu"');
   });
 
   it("has ONE page, so the empty state carries the lesson too", () => {
-    //  Not a second scrolling root and not an early return: the no-data
-    //  branch is a cell INSIDE the same page, between the definitions and
-    //  the consequence.
-    expect((SRC.match(/overflowY: "auto"/g) ?? []).length).toBe(1);
-    const empty = SRC.indexOf("No exchanger point in this run");
-    expect(empty).toBeGreaterThan(0);
-    expect(SRC.indexOf("{lessonStep(1)}")).toBeLessThan(empty);
-    expect(SRC.indexOf("{lessonStep(5)}")).toBeGreaterThan(empty);
-    expect(SRC.indexOf("{lessonLimits}")).toBeGreaterThan(empty);
+    //  No second scrolling root and no early return: the no-data branch is a
+    //  cell INSIDE the bench card, which sits between the steps in the doc.
+    expect((SRC.match(/overflowY: "auto"/g) ?? []).length).toBe(0);
+    expect(SRC).toContain("No exchanger point in this run");
+    expect(SRC).toContain("try: [{ kind: \"bench\", node: watchCard }, { kind: \"bench\", node: benchCard }]");
   });
 
-  it("has ONE hoisted lesson renderer", () => {
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-    expect((SRC.match(/const lessonLimits = /g) ?? []).length).toBe(1);
+  it("has ONE lesson document, with every step, the quiz and the limits in it", () => {
+    expect((SRC.match(/const doc: LessonDoc = /g) ?? []).length).toBe(1);
+    expect(SRC).toContain("steps: ENTU_STEPS, quiz: ENTU_QUIZ, limits: ENTU_LIMITS");
+    expect(SRC).toContain("lead,");
   });
 
   it("renders the definitions before the chart and the consequence after", () => {
-    //  The RENDER SITE, not an import: <SolvedView is where the epsilon-NTU
-    //  families and the engine's point are actually drawn.
-    const plot = SRC.indexOf("<SolvedView");
-    expect(plot).toBeGreaterThan(0);
     //  DEV.md 4c C277: the figure comes second -- step 1 opens the page and
-    //  steps 2-4 explain what the student has just watched.
-    expect(SRC.indexOf("{lessonStep(1)}"), "step 1 is not before the chart")
-      .toBeLessThan(plot);
-    for (const n of [2, 3, 4])
-      expect(SRC.indexOf(`{lessonStep(${n})}`), `step ${n} is not after the chart`)
-        .toBeGreaterThan(plot);
-    expect(SRC.indexOf("{lessonStep(5)}"), "the consequence is not after the chart")
-      .toBeGreaterThan(plot);
-    expect(SRC.indexOf("{lessonLimits}"), "the limits are not after the chart")
-      .toBeGreaterThan(plot);
+    //  steps 2-4 explain what the student has just watched.  The skeleton's
+    //  order is question, try, see, why.
+    const at = (t: string) => SRC.indexOf(t);
+    const q = at("question: [{ kind: \"step\", n: 1 }]");
+    const tr = at("try: [");
+    const see = at("see: [{ kind: \"step\", n: 2 }, { kind: \"step\", n: 3 }, { kind: \"step\", n: 4 }]");
+    const why = at("why: [{ kind: \"step\", n: 5 }]");
+    expect(q).toBeGreaterThan(0);
+    expect(q).toBeLessThan(tr);
+    expect(tr).toBeLessThan(see);
+    expect(see).toBeLessThan(why);
+    expect(at("<SolvedView")).toBeGreaterThan(0);
   });
 
   it("puts the knobs in a two-column grid beside the chart, one column on a phone", () => {
@@ -293,7 +294,6 @@ describe("the tool renders it as a scrolling lesson", () => {
     //  of the step renderer had drifted into.  They now share one renderer
     //  (methods/lessonStep.tsx) and this tool's boxes look like the rest.
     //  Asserting the old border here would be pinning the drift.
-    expect(SRC).toContain("lessonStepper(ENTU_STEPS)");
     const shared = readFileSync(
       resolve(__dirname, "../src/ui/methods/lessonStep.tsx"), "utf8");
     //  THE EQUATIONS ARE SET AS MATHEMATICS, not as monospace text
@@ -317,14 +317,14 @@ describe("the tool renders it as a scrolling lesson", () => {
   });
 
   it("renders the limits from the data, not from a second copy in the tool", () => {
-    expect(SRC).toContain("ENTU_LIMITS.map");
+    expect(SRC).toContain("limits: ENTU_LIMITS");
     //  The bordered formula box and the step walk now live in ONE
     //  place (methods/lessonStep.tsx), so pinning them in THIS
     //  tool's source pinned a copy that no longer exists.  The
     //  stronger claim, and the one that survives the next change to
     //  how a step is drawn, is that the tool uses the shared
     //  renderer rather than a seventeenth private one.
-    expect(SRC).toContain("lessonStepper(ENTU_STEPS)");
+    expect(SRC).toContain("steps: ENTU_STEPS");
     expect(SRC).not.toContain("ENTU_STEPS.find");
   });
 });

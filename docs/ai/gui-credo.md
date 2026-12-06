@@ -1035,6 +1035,32 @@ and the pages that compute a design procedure on the page (bund, pool fire,
 the relief and letdown benches) are the places where the two are to be read
 together -- the mark makes the boundary visible; it does not move it.
 
+**THE MARK SPEAKS THE STUDENT'S WORDS, PER FAMILY (2026-12-05, C535 slice S3,
+design `docs/design/c535-drying-pilot.md` section 4).**  WHAT STAYS: the four
+kinds, the closed list, the one `OriginMark` and one `OriginLegend`, a mark
+per panel, a word beside a colour, `data-origin` holding the kinds, the
+registry `origins` held equal to the marks drawn.  WHAT CHANGED (display
+only): `MethodsWorkspace.tsx` wraps the tool and its legend in
+`OriginWordsProvider`, whose value is `originWordsMode(familyOf(tool).id)`:
+`"words"` for the families on `STUDENT_WORDS_FAMILIES` (`originKinds.ts`;
+Drying only, it grows by decision after the owner has judged the pilot),
+`"kinds"` everywhere else, and `"kinds"` is today's output byte for byte.  In
+words mode the badge reads a phrase, not the kind name (`ORIGIN_WORDS`):
+`engine` with `run={{ mode: "live", case, responds, busy }}` reads "computed
+now by Choupo" with the case and what a control changes (the panel outlines
+briefly, `data-origin-fresh`, when its `runKey` moves); with `run={{ mode:
+"recorded", case, commit }}` it reads "stored result of case X" and says it
+does not change with the controls: a value a control updates is told apart
+from one that belongs to a stored run, and both are still the `engine` kind;
+`page` with `arithmetic=` unfolds the arithmetic in place ("see the
+arithmetic"); `reference` reads "reference value"; `assumption` reads
+"assumed: <what>" (`assumed=`) or "you set: <controls>" (`set=`).  The new
+props are ignored in kinds mode.  Rules for call sites: `of` stays the FIRST
+prop and no prop is named `origin` (the parser of `methodOrigins.test.ts`
+reads `of=`); `tests/originWords.test.ts` holds both modes and the
+`data-origin` identity, and carries (skipped until slices S6/S7 add them) the
+rule that every `engine` mark on a Drying page names its `run`.
+
 **Ratified naming (2026-08 ballot).**  The rail header is **CLASSICAL
 METHODS**; tool labels are operation-first with the method in parentheses —
 "Distillation (McCabe-Thiele)", "Absorption (Kremser)", "Batch still

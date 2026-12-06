@@ -48,7 +48,7 @@ import { groupHits } from "../src/ui/methods/homeFilter.js";
 import { eduToolsIndex, searchEduTools } from "../src/ui/methods/eduToolsIndex.js";
 import {
   METHOD_DISCIPLINES, METHOD_PATHS, METHOD_TOOLS, bootTool, getActiveMethodTool, getActivePath,
-  familyById, familyOf, goToEduToolsHome, startGuidedSequence,
+  HOME_START, familyById, familyOf, goToEduToolsHome, startGuidedSequence,
 } from "../src/ui/methods/registry.js";
 
 type G = { window?: unknown };
@@ -121,7 +121,16 @@ describe("the home", () => {
     expect(out).not.toContain("data-method-home-sequences");
     expect(out).not.toContain("data-method-sequence");
     expect(out).not.toContain("Guided sequence");
-    expect(out).not.toContain(">Start<");
+    // The family's first chapter is labelled Start (C535 S5), so the word alone is no sequence;
+    // the one door is a single chapter, not a list.
+    expect(out.split("data-method-home-start=").length - 1).toBeLessThanOrEqual(1);
+  });
+  it("offers ONE door, Start from the beginning, that opens the Drying family's first chapter (C535 S5)", () => {
+    expect(HOME_START).toBe("which-towel-dries-first");
+    expect(out.split(`data-method-home-start="${HOME_START}"`).length - 1).toBe(1);
+    expect(out).toContain("Start from the beginning");
+    expect(familyOf(HOME_START!)?.steps[0]!.tool).toBe(HOME_START);
+    expect(METHOD_TOOLS.find((m) => m.id === HOME_START)?.status).toBe("live");
   });
 });
 

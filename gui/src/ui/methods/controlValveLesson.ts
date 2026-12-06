@@ -16,12 +16,18 @@
   controlValveLesson -- the lesson of "Why does a correctly sized valve still
   control badly?" (C509), as DATA.  Pinned by tests/controlValve.test.ts.
 
-  SOURCES.  None is cited.  The derivation of the installed flow is the
-  page's own algebra (four lines, printed), and the three inherent
-  characteristics are conventions of valve makers whose primary source was
-  not read: the page says "by convention" where it names them.  The two
-  pieces of practitioner advice of step 5 are stated as advice a student
-  will meet, with no author and no quotation.  The choking and cavitation
+  SOURCES.  One, read (2026-12-05, task 11): the Control Valve Handbook,
+  6th ed. (Emerson 2023), entry "control-valve" of lessonReferences.json.
+  It carries the definitions (inherent at a constant drop, installed,
+  rangeability, linear and equal percentage, the last two from ISA 51.1)
+  and the advice of step 4 (linear for a constant drop; equal percentage
+  where the line absorbs most of the drop).  It does NOT carry: the word
+  authority (it says the share of the drop left at the valve), the
+  formulas f = R^(x-1) and f = sqrt(x) (the shapes are named there, the
+  formulas are the page's), the installed-flow formula (the page's own
+  algebra, four lines, printed), or the two pieces of practitioner advice
+  of step 5, stated as advice a student will meet, with no author and no
+  quotation.  The choking and cavitation
   relations of step 6 are letdown.ts's, whose own header names where they
   were read.
 
@@ -168,8 +174,8 @@ export const CV_STEPS: readonly LessonStep[] = [
       + "the valve. Three shapes are named by convention: linear, where the coefficient is proportional to the opening; equal percentage, where each "
       + "equal step of opening multiplies the coefficient by the same factor, so it grows exponentially, with a rangeability \\(R\\) that the maker "
       + "declares; and quick opening, which gives most of the capacity in the first part of the travel (the page draws the square root). "
-      + "They are choices of trim design, not laws of fluid mechanics, and nothing here cites a standard for them: the rangeability and the curves "
-      + "are yours to declare. Misconception this breaks: the characteristic of a valve is a physical law. It is a promise, true only while the "
+      + "They are choices of trim design, not laws of fluid mechanics: the names and their definitions are the instrumentation "
+      + "terminology's (Sources), the formulas drawn here are the page's, and the rangeability is yours to declare. Misconception this breaks: the characteristic of a valve is a physical law. It is a promise, true only while the "
       + "drop across the valve is constant, which step 3 shows is rarely so.",
     formula: String.raw`\begin{gathered}f_{\mathrm{lin}} = x\\ f_{\mathrm{eq}} = R^{\,x-1}\\ f_{\mathrm{qo}} = \sqrt{x}\end{gathered}`,
     where: [

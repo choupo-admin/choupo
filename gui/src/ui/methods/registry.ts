@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry"
+  | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry" | "which-towel-dries-first"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -327,8 +327,9 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "From the humidity chart that defines the basics, to the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+    intro: "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
     steps: [
+      { tool: "which-towel-dries-first", label: "Start", why: "Predict which of two wet things dries first, then watch the engine dry two trays." },
       { tool: "psychro", label: "Chart", why: "The air's state on the psychrometric chart." },
       { tool: "drying", label: "Curve", why: "How the moisture falls with time." },
       { tool: "dryer-selection", label: "Choose", why: "Which dryer suits the product." },
@@ -388,7 +389,56 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
     ],
   },
+  {
+    //  C535 (2026-12-05): one question across five pages, where a plant's heat
+    //  comes from, what it is worth, how much can be recovered and where the
+    //  rest goes.  what-is-exergy and merkel are on the family skeleton
+    //  (lessonDocument.tsx); the other three are pages that existed.
+    id: "heat",
+    title: "Heat",
+    intro: "From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.",
+    steps: [
+      { tool: "what-is-exergy", label: "Quality", why: "What heat is worth in work, against the environment it ends in." },
+      { tool: "utilities-heat-quality", label: "Utilities", why: "Why heat far from ambient costs more, and where recovery stops paying." },
+      { tool: "entu", label: "Exchanger", why: "How much heat one exchanger recovers, and when more area stops paying." },
+      { tool: "pinch-composite", label: "Pinch", why: "The least hot and cold utility a whole network can need." },
+      { tool: "merkel", label: "Tower", why: "Where the rest goes: rejected by evaporation, down to a floor the weather sets." },
+    ],
+  },
+  {
+    //  2026-12-05 (C535, the cloud's EduTools): the five chapters are moved
+    //  pages; control-valve joins when a source for the installed
+    //  characteristic and the authority has been read (its lesson cites none).
+    id: "pressure-and-flow",
+    title: "Pressure and flow",
+    intro: "From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.",
+    steps: [
+      { tool: "pump-system", label: "Pump", why: "The pump does not set the flow: its curve and the line's curve cross, and the crossing is the flow." },
+      { tool: "gas-line", label: "Gas line", why: "A gas speeds up as it loses pressure, so a long line chokes, and the mean-density shortcut fails first." },
+      { tool: "compression", label: "Compress", why: "Why one stage cannot do it: staged work, discharge temperature and the real gas." },
+      { tool: "compressor-choice", label: "Choose", why: "A machine chosen from volume and ratio, then the price of turn-down and anti-surge." },
+      { tool: "letdown", label: "Letdown", why: "What a large pressure drop does to a stream: choking, cavitation, flashing and noise." },
+    ],
+  },
+  {
+    //  2026-12-05 (C535, the cloud's EduTools): four moved pages.
+    id: "absorption-extraction",
+    title: "Absorption and extraction",
+    intro: "How many stages, or how tall a column, moving a solute from one phase to another needs.",
+    steps: [
+      { tool: "kremser", label: "Stages", why: "Stages and the absorption factor first: straight lines give a closed form." },
+      { tool: "transfer-unit", label: "Height", why: "The stage count becomes a packed height, Z = H_OG N_OG." },
+      { tool: "one-flux-many-units", label: "Units", why: "The coefficients and Henry forms behind H_OG, and a reaction in the film." },
+      { tool: "hunter-nash", label: "Extraction", why: "The same staircase leaves the x-y plane: a difference point replaces the operating line." },
+    ],
+  },
 ];
+
+/** THE HOME'S ONE DOOR (C535 S5; docs/design/c535-drying-pilot.md 2.4): a
+ *  single chapter the EduTools home offers under its sentence as "Start from
+ *  the beginning", or null for no door.  It is one chapter, not a sequence:
+ *  the family bar does the rest (credo, the 2026-11-09 no-sequence ruling). */
+export const HOME_START: MethodToolId | null = "which-towel-dries-first";
 
 export const familyById = (id: string | null | undefined): MethodPath | null =>
   METHOD_FAMILIES.find((f) => f.id === id) ?? null;
@@ -1195,6 +1245,22 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "at different rates, azeotropic boundaries, reactive absorption), "
       + "gathered in a decision table that names the origin of every row.",
     theory: "ch:ratebased",
+  },
+  //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
+  //  student predicts which of two equally wet towels dries first, then the
+  //  engine dries two trays of wet sugar in two air streams (the interim of
+  //  the case dryer04_two_rooms, docs/design/c535-drying-pilot.md 2.2).  The
+  //  humidity ratio Y is named for a purpose, and the floor (water activity)
+  //  is taught here, first.  Discipline is psychro's, so the family card
+  //  stays on the same shelf.
+  {
+    id: "which-towel-dries-first", level: "intro",
+    blurb: "Predict which of two wet things dries first, then watch why.",
+    label: "Which towel dries first?",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
+    theory: "sec:drying-two-rooms",
   },
   {
     id: "psychro", level: "core", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",

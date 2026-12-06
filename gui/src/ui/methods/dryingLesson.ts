@@ -545,6 +545,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
     feedback: "The two-period curve is a model of one class of materials; "
       + "many hygroscopic and biological solids show no straight stretch "
       + "(step 1).",
+    hint: "Step 1 names the two periods and the materials that show only one: read who sets the rate in each.",
+    hintStep: 1,
   },
   {
     id: "break-time", steps: [3, 6],
@@ -560,6 +562,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
       + "4 × 0.18 / 7.0e-4 = 1.03 ks.  Using the charge instead of the "
       + "loading gives 0.51 ks, multiplying by the area 0.26 ks, and using "
       + "X_0 instead of X_0 − X_c 1.7 ks (steps 3 and 6).",
+    hint: "Use the loading L = m_s/A of step 6 and the drop X_0 - X_c of step 3 in the rate formula; compare the four times with what each slip would give.",
+    hintStep: 3,
   },
   {
     id: "critical-moisture", steps: [3],
@@ -574,6 +578,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
     feedback: "The same powder dried with faster, hotter air strips the "
       + "surface faster than the interior can resupply it.  In this engine "
       + "X_c is declared by the case, not computed (step 3).",
+    hint: "Read in step 3 who fixes X_c in this engine, and what the same powder does under harder drying.",
+    hintStep: 3,
   },
   {
     id: "falling-rate", steps: [4],
@@ -587,6 +593,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Less evaporation means less cooling, so the surface leaves the "
       + "wet bulb and climbs towards the dry bulb (step 4).",
+    hint: "Ask what the surface does when less water evaporates from it (step 4).",
+    hintStep: 4,
   },
   {
     id: "size-the-time", steps: [5],
@@ -604,6 +612,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
       + "time depends on X_c and the target: on this tray the constant "
       + "stretch is the longer, and the tail overtakes it only for targets "
       + "below about X = 0.034 (step 5).",
+    hint: "Compare the rate in the R(X) plot below X_c with R_c, and what a lower rate does to the time (step 5).",
+    hintStep: 5,
   },
   {
     id: "loading", steps: [6],
@@ -619,6 +629,8 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
       + "moisture difference, so the whole curve stretches by the factor, "
       + "and moisture against t/L is one curve.  A real bed whose tail is "
       + "diffusion-controlled can do worse (step 6).",
+    hint: "Find L in the formulas for the break time and the tail's time constant (step 6).",
+    hintStep: 6,
   },
   {
     id: "last-percent", steps: [7],
@@ -632,5 +644,22 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The curve approaches the floor and never crosses it; drier "
       + "product needs drier or hotter air, not time (step 7).",
+    hint: "Compare the dotted floor in the X(t) plot with the specification (step 7).",
+    hintStep: 7,
   },
 ];
+
+/** The prediction of the chapter, answered by the tray the engine integrates. */
+export const DRYING_PREDICTIONS = [
+  {
+    id: "drying-pace",
+    q: "A tray of wet sugar dries in warm air.  Does it lose water at one steady pace until it is dry?",
+    options: [
+      "Yes, one steady pace to the end",
+      "No: steady at first, then slower",
+      "No: slower from the very start",
+    ],
+    why: "Ordered from the engine's rate column R(X) against its kpi R_constant: "
+      + "the rate at the first and at the last emitted sample.",
+  },
+] as const;
