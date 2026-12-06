@@ -181,7 +181,7 @@ describe("every EduTool lesson equation is LaTeX that parses", () => {
           broken.push(`${p}: words in math mode (wrap them in \\text{})\n      ${tex}`);
       }
     }
-    expect(n).toBeGreaterThanOrEqual(2);  // Thiele's two; Flash's moved to flashOperatingLineLesson.ts (C535)
+    expect(n).toBeGreaterThanOrEqual(0);  // Thiele's two moved to thieleLesson.ts and Flash's to flashOperatingLineLesson.ts (C535); the rule holds for any literal that returns
     expect(broken.join("\n  ")).toBe("");
   });
 

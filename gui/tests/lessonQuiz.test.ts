@@ -295,7 +295,7 @@ import { SyngasTool } from "../src/ui/methods/SyngasTool.js";
 import { TEAR_QUIZ, TEAR_STEPS } from "../src/ui/methods/tearLesson.js";
 import { TearStreamsTool } from "../src/ui/methods/TearStreamsTool.js";
 import { THERMOMETER_QUIZ, THERMOMETER_STEPS } from "../src/ui/methods/ThermometerTrustTool.js";
-import { THIELE_QUIZ, THIELE_STEPS } from "../src/ui/methods/ThielePelletTool.js";
+import { THIELE_QUIZ, THIELE_STEPS } from "../src/ui/methods/thieleLesson.js";
 import { UNIFAC_QUIZ, UNIFAC_STEPS, UnifacTheoryTool } from "../src/ui/methods/UnifacTheoryTool.js";
 import { VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS } from "../src/ui/methods/vanHeerdenLesson.js";
 import { WEGSTEIN_QUIZ, WEGSTEIN_STEPS } from "../src/ui/methods/wegsteinLesson.js";
