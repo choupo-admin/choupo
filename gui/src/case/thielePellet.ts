@@ -179,47 +179,48 @@ export const THIELE_KNOBS: readonly ThieleKnob[] = [
     //  knob's stepper and slider as clipped behind the panel's own edge.  Each
     //  hint now carries the one thing a reader must know AT THE KNOB; the rest
     //  is in the limits block under the drawing, which is on screen anyway.
-    why: "The knob that walks the field from nearly flat to a boundary layer "
-      + "on the surface. Push it far enough and the boundary layer gets thin "
+    why: "Moves the field from nearly flat to a boundary layer at the surface. "
+      + "At large k the boundary layer, of thickness 1/phi_char, thins "
       + "relative to the grid and the run fails its own verification gate; "
       + "the criterion is phi_char*h, which the engine computes and "
-      + "announces, so read the refusal rather than a remembered threshold in "
-      + "k — where it bites depends on the dimension, the tortuosity and the "
-      + "temperature too. Raise the grid points below when it does.",
+      + "announces. Where it bites depends on the dimension, the "
+      + "tortuosity and the temperature as well as k, and more grid points "
+      + "remove it.",
   },
   {
     id: "dimension", label: "characteristic dimension (radius, or the slab's half-thickness)",
     file: null,
     def: 1.5, min: 0.2, max: 8, step: 0.1, unit: "mm",
-    why: "One length for all three shapes — that is what makes them "
-      + "comparable at one modulus.",
+    why: "One length for all three shapes, so that they are compared at one "
+      + "modulus.",
   },
   {
     id: "tau", label: "tortuosity tau of the pore network",
     file: CATALYST_DAT, key: "tau",
     def: 3, min: 1, max: 7, step: 0.25, unit: "",
-    why: "The record's own most doubtful number, and it says so: reported "
-      + "anywhere between 2 and 7.  Since D_eff goes as 1/tau, phi goes as "
-      + "sqrt(tau), so that whole spread can move eta by at most "
-      + "sqrt(7/2) = 1.87x even as phi grows without bound, and by much "
-      + "less near the default. Turn it and read the actual sensitivity "
-      + "off the screen rather than trusting a remembered factor.",
+    why: "The record's most doubtful number, reported anywhere between 2 "
+      + "and 7. Since D_eff goes as 1/tau, phi goes as sqrt(tau), so the "
+      + "whole spread moves eta by at most sqrt(7/2) = 1.87x however large "
+      + "phi is, and by less near the default.",
   },
   {
     id: "T", label: "pellet SURFACE temperature T_s",
     file: PROPS_DICT, key: "T",
     def: 573.15, min: 373.15, max: 873.15, step: 25, unit: "K",
-    why: "It is T_s, the surface value: where a thermal block is declared the pellet has a whole temperature FIELD and this is its boundary condition, prescribed here rather than obtained from a bulk temperature (no heat-transfer coefficient is modelled). It moves D_eff (Fuller), hence the modulus. It does NOT move k — this "
-      + "operation has no Arrhenius term, so heating here only helps "
-      + "diffusion, which a real catalyst would not do.",
+    why: "T_s is the surface value: where a thermal block is declared the "
+      + "pellet has a temperature field and this is its boundary condition, "
+      + "prescribed and not obtained from a bulk temperature (no "
+      + "heat-transfer coefficient is evaluated). It moves D_eff (Fuller), "
+      + "hence the modulus. It does not move k: the rate constant is a "
+      + "declared number, so a higher T_s raises the diffusivity only.",
   },
   {
     id: "nodes", label: "grid points across the pellet",
     file: PROPS_DICT, key: "nodes", occurrence: 1,
     def: 401, min: 101, max: 801, step: 100, unit: "",
     why: "Odd by construction (Simpson's rule needs an even interval count), "
-      + "so it steps in hundreds from 101. Nothing physical moves — only how "
-      + "well the boundary layer is resolved.",
+      + "so it steps in hundreds from 101. Only the resolution of the "
+      + "boundary layer changes.",
   },
 ];
 
@@ -336,7 +337,7 @@ function headerRefusal(
   got: readonly string[], want: string, what: string,
 ): string {
   return `this CSV is not ${what} (its header is '${got.join(",")}'; `
-    + `the tool needs '${want}', which the thielePellet operation writes)`;
+    + `the figure needs '${want}', which the thielePellet operation writes)`;
 }
 
 /** Parse the intraparticle concentration field.
@@ -492,6 +493,11 @@ export interface PelletDiagnostics {
   fieldMaxAbsDeviation?: number;
   weiszPrater?: number;
   dEff?: number;
+  /** Molecular diffusivity, porosity, tortuosity and rate constant the run used, as published. */
+  dMolecular?: number;
+  epsilonP?: number;
+  tau?: number;
+  rateConstant?: number;
   lambda?: number;
   dimension?: number;
   nodes?: number;
@@ -533,6 +539,10 @@ export function readPelletDiagnostics(
     fieldMaxAbsDeviation: num(d, "field_maxAbsDeviation"),
     weiszPrater: num(d, "weiszPrater"),
     dEff: num(d, "D_eff"),
+    dMolecular: num(d, "D_molecular"),
+    epsilonP: num(d, "epsilon_p"),
+    tau: num(d, "tau"),
+    rateConstant: num(d, "rateConstant"),
     lambda: num(d, "Lambda"),
     dimension: num(d, "dimension"),
     nodes: num(d, "nodes"),
@@ -637,89 +647,3 @@ export function fieldColor(u: number): string {
   return `rgb(${mix(lo[0], hi[0], t)},${mix(lo[1], hi[1], t)},`
     + `${mix(lo[2], hi[2], t)})`;
 }
-
-// ---- What the view must say about itself ------------------------------------
-//
-// Not "omitted for clarity", and not a tooltip: hover is not a thing a finger
-// has, and a limit a reader can only discover by hovering is a limit that was
-// not stated.  Each entry is rendered on screen, in this order.
-
-export interface ToolLimit {
-  id: string;
-  title: string;
-  body: string;
-}
-
-export const THIELE_LIMITS: readonly ToolLimit[] = [
-  {
-    id: "isothermal",
-    title: "The RATE is isothermal and first order, even when a temperature is painted.",
-    body: "The concentration field is solved at ONE temperature, with a rate "
-      + "first order in the diffusing species. When a case declares a "
-      + "`thermal {}` block the pellet also publishes a temperature, but that "
-      + "is Prater's exact consequence of the concentration field just "
-      + "solved — the rate constant does NOT rise where the pellet is "
-      + "hotter. The coupled non-isothermal pellet is not modelled at all: "
-      + "with an Arrhenius rate it has up to three steady states for one "
-      + "modulus and eta may exceed 1, so its answer is a SET and no single "
-      + "curve on this screen could stand for it. Orders other than first are "
-      + "not modelled either. That is not because closed forms do not exist "
-      + "— zero order has a well-known one — but because first order supplies "
-      + "a particularly clean oracle in ALL THREE geometries at once (cosh, "
-      + "I0, sinh), which is what makes drawing the numerical answer over the "
-      + "analytical one worth doing.",
-  },
-  {
-    id: "film",
-    title: "BOTH external films are neglected — mass and heat.",
-    body: "Every profile here starts at c/c_s = 1 at the surface by "
-      + "construction. If the film outside the pellet offers real resistance, "
-      + "a second resistance sits in series with everything drawn and the "
-      + "surface value is not the bulk one. The same holds on the thermal "
-      + "side and is easier to miss: where a temperature field is published, "
-      + "T_s is PRESCRIBED, not computed from a bulk gas temperature. There "
-      + "is no heat-transfer coefficient, no Nusselt correlation and no "
-      + "pellet-to-gas energy balance here, so the external temperature drop "
-      + "— which for a strongly exothermic reaction is often LARGER than the "
-      + "internal one — is not in any number on this screen.",
-  },
-  {
-    id: "surrogate",
-    title: "The catalyst behind this witness is a TEACHING SURROGATE. No number here is a claim about a real catalyst.",
-    body: "The record (constant/assets/aluminaSphere3mm.dat) declares "
-      + "`provenance.identity.origin teachingSurrogate;` and the engine "
-      + "announces it on every run. Its porosity and tortuosity could not be "
-      + "sourced to a primary measurement and the record says so rather than "
-      + "carrying a citation that would not support them. Tortuosity alone is "
-      + "conventionally reported between 2 and 7 — and because D_eff goes as "
-      + "1/tau, phi goes as sqrt(tau), so that whole spread moves eta by at "
-      + "most sqrt(7/2) = 1.87x however large phi grows, and by about 1.5x at "
-      + "this witness's modulus (eta 0.74 to 0.51 against the 0.666 the "
-      + "golden pins). The tau knob is there so you read the actual "
-      + "sensitivity instead of a remembered factor. "
-      + "What IS verified here is different and does not depend on any of "
-      + "those numbers: that the numerical field reproduces the closed form at "
-      + "whatever modulus they produce.",
-  },
-  {
-    id: "no-reactor",
-    title: "NO REACTOR APPLIES eta YET. This computes it; nothing multiplies by it.",
-    body: "Choupo's four reactors (cstr, pfr, batchReactor, dynamicCSTR) read "
-      + "`catalystLoading` as a unit conversion and then evaluate the rate at "
-      + "BULK conditions — which is eta = 1, announced on every run that "
-      + "declares a loading. So do not leave this screen thinking your packed "
-      + "bed has been corrected: an eta of 0.19 would mean a bed sized on the "
-      + "intrinsic rate is undersized about fivefold, and nothing in the "
-      + "engine has applied that yet.",
-  },
-  {
-    id: "same-dimension",
-    title: "The three shapes are compared at the SAME characteristic dimension. That is a choice, not a fact.",
-    body: "The slab's half-thickness is set equal to the cylinder's and the "
-      + "sphere's radius, so all three share one modulus on that length and "
-      + "differ only in shape factor. Compare them instead on the generalised "
-      + "modulus (Lambda = V/S, which the engine publishes beside it) and they "
-      + "nearly collapse onto one curve — that is what the eta(phi) family "
-      + "view shows.",
-  },
-];

@@ -59,14 +59,16 @@ import { dirname, resolve } from "node:path";
 import type { OperationResult } from "../src/adapters/SolverAdapter.js";
 import {
   CATALYST_DAT, FIELD_CSV, GEOMETRIES, PROPS_DICT, RATE_CONSTANT_LADDER,
-  REFINEMENT_CSV, SWEEP_CSV, THIELE_KNOBS, THIELE_LIMITS, THIELE_WITNESS,
+  REFINEMENT_CSV, SWEEP_CSV, THIELE_KNOBS, THIELE_WITNESS,
   WITNESS_CATALYST, defaultKnobValues, dimensionKey, fieldBands, fieldColor,
   nearestLadderIndex, overridesFor, readEtaPhiSweep, readPelletDiagnostics,
   readPelletField, fieldTemperatureRange, temperatureColor,
 } from "../src/case/thielePellet.js";
 import { applyScalarOverride, methodCase } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
-import { THIELE_STEPS } from "../src/ui/methods/ThielePelletTool.js";
+import {
+  THIELE_LIMITS, THIELE_OPENING, THIELE_QUIZ, THIELE_STEPS,
+} from "../src/ui/methods/thieleLesson.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -608,9 +610,9 @@ describe("the EduTools entry", () => {
   });
 });
 
-// ---- What the view says about its own limits --------------------------------
+// ---- What the chapter says about its own limits -------------------------------
 
-describe("THIELE_LIMITS — the claim and its limits, on screen", () => {
+describe("THIELE_LIMITS — the claim and its limits, in the chapter", () => {
   it("carries a body for every entry and unique ids", () => {
     const ids = THIELE_LIMITS.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -620,202 +622,198 @@ describe("THIELE_LIMITS — the claim and its limits, on screen", () => {
     }
   });
 
-  // The four the brief made non-negotiable, each pinned by the claim it must
-  // make rather than by its wording — a caption a maintainer rephrases should
-  // not fail, a claim they delete must.
-  it("states that the model is ISOTHERMAL and FIRST ORDER only", () => {
+  it("titles every limit by a noun phrase, never by a sentence", () => {
+    for (const l of THIELE_LIMITS) {
+      expect(l.title, l.id).not.toMatch(/[.!?]$/);
+      expect(l.title.split(/\s+/).length, l.id).toBeLessThanOrEqual(8);
+    }
+  });
+
+  // Each claim is pinned by what it must say, not by its wording: a caption
+  // rephrased should not fail, a claim deleted must.
+  it("states that the model is isothermal and first order only", () => {
     const l = THIELE_LIMITS.find((x) => x.id === "isothermal")!;
     expect(`${l.title} ${l.body}`).toMatch(/isothermal/i);
     expect(`${l.title} ${l.body}`).toMatch(/first order/i);
-    expect(l.body, "multiplicity is the reason, and it must be said")
-      .toMatch(/steady states/i);
+    expect(l.body, "multiplicity is the reason, and it is stated").toMatch(/steady states/i);
+    expect(l.body).toContain("Prater");
+    expect(l.body, "the rate is not coupled to the temperature").toContain("does not rise where the pellet is");
+    expect(l.body).not.toContain("held at one temperature");
   });
 
-  it("states that the catalyst record is a TEACHING SURROGATE", () => {
+  it("states that the catalyst record is a teaching surrogate", () => {
     const l = THIELE_LIMITS.find((x) => x.id === "surrogate")!;
-    expect(l.title).toMatch(/teaching surrogate/i);
+    expect(l.body).toMatch(/teachingSurrogate/);
     expect(l.body).toMatch(/tortuosity/i);
-    expect(l.body, "and what IS verified, which does not depend on it")
-      .toMatch(/closed form/i);
+    expect(l.body, "and what is verified, which does not depend on it").toMatch(/closed form/i);
+    expect(l.body).toContain("\\sqrt{7/2} = 1.87");
   });
 
-  it("states that NO REACTOR APPLIES eta yet", () => {
+  it("states that no reactor applies eta yet", () => {
     const l = THIELE_LIMITS.find((x) => x.id === "no-reactor")!;
-    expect(l.title).toMatch(/no reactor applies/i);
-    // The four reactors by name: a student must not leave thinking their
-    // packed bed has been corrected.
-    for (const r of ["cstr", "pfr", "batchReactor", "dynamicCSTR"])
-      expect(l.body).toContain(r);
+    for (const r of ["cstr", "pfr", "batchReactor", "dynamicCSTR"]) expect(l.body).toContain(r);
     expect(l.body).toMatch(/undersized/i);
   });
 
-  it("states that the external film is neglected", () => {
+  it("states that both external films are neglected, the heat film included", () => {
     const l = THIELE_LIMITS.find((x) => x.id === "film")!;
     expect(`${l.title} ${l.body}`).toMatch(/film/i);
+    expect(l.body).toContain("prescribed");
+    expect(l.body).toMatch(/heat-transfer coefficient/);
   });
 
-  it("states that the three shapes share ONE characteristic dimension", () => {
+  it("states that the three shapes share one characteristic dimension", () => {
     const l = THIELE_LIMITS.find((x) => x.id === "same-dimension")!;
     expect(l.title).toMatch(/characteristic dimension/i);
     expect(l.body).toMatch(/half-thickness/i);
   });
+
+  it("states that the derived diffusivity is the bulk route", () => {
+    const l = THIELE_LIMITS.find((x) => x.id === "bulk-diffusion")!;
+    expect(l.body).toMatch(/Knudsen/);
+  });
 });
 
-
 // ---------------------------------------------------------------------------
-//  THE PAGE IS A LESSON NOW, NOT A PANEL.
-//
-//  It used to be knobs down one side, a drawing in the middle and a wall of
-//  small grey provenance underneath.  Every number was right and nothing on it
-//  taught: a reader who did not already know what a Thiele modulus was left
-//  knowing exactly that.  These pin the argument, because prose is the one
-//  part of a tool that rots without anything failing.
+//  THE CHAPTER: opening paragraph, seven sections, problems.
 // ---------------------------------------------------------------------------
 
-describe("the lesson the page walks through", () => {
+describe("the chapter the page draws", () => {
   const SRC = readFileSync(
     new URL("../src/ui/methods/ThielePelletTool.tsx", import.meta.url), "utf-8");
+  const LESSON = readFileSync(
+    new URL("../src/ui/methods/thieleLesson.ts", import.meta.url), "utf-8");
 
-  it("runs five steps, numbered without a gap", () => {
-    expect(THIELE_STEPS).toHaveLength(5);
-    expect(THIELE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("is a handbook chapter: the form, no lead, no prediction", () => {
+    expect(SRC).toContain('form: "handbook"');
+    expect(SRC).not.toMatch(/\blead:/);
+    expect(SRC).not.toContain("gate(");
+    expect(SRC).not.toContain("data-waits-for-prediction");
+    expect(SRC).toContain("<LessonDocument");
+    expect(SRC).toMatch(/steps:\s*THIELE_STEPS\b/);
+    expect(SRC).toMatch(/quiz:\s*THIELE_QUIZ\b/);
   });
 
-  it("poses the question, then draws, then names what was drawn", () => {
-    //  REVISED 2026-11-09 (DEV.md 4c C276).  This test used to hold steps 1-3
-    //  ABOVE the drawing, on the argument that a picture met before its
-    //  concept teaches a student to read a picture.  Read on the published
-    //  page, the cost was larger than the gain: the one thing a student would
-    //  stay for sat a full screen below three sections of prose.  So the
-    //  QUESTION (step 1) still comes first, the pellet comes second, and the
-    //  modulus and the effectiveness factor (steps 2-3) then name what the
-    //  student has just watched.
-    //
-    //  This reads the RENDER order (where the step calls sit in the JSX), not
-    //  where THIELE_STEPS happens to be declared: the constant lives at the
-    //  top of the file, so a declaration-order test would pass no matter how
-    //  the page were arranged and would prove nothing at all.
-    const svg = SRC.indexOf("<svg viewBox");
-    expect(svg).toBeGreaterThan(0);
-    const first = SRC.indexOf("{step(1)}");
-    expect(first, "step 1 is not rendered").toBeGreaterThan(0);
-    expect(first, "the question comes before the drawing").toBeLessThan(svg);
-    for (const n of [2, 3]) {
-      const at = SRC.indexOf(`{step(${n})}`);
-      expect(at, `step ${n} is not rendered`).toBeGreaterThan(0);
-      expect(at, `step ${n} renders before the drawing`).toBeGreaterThan(svg);
-    }
-    for (const n of [4, 5]) {
-      const at = SRC.indexOf(`{step(${n})}`);
-      expect(at, `step ${n} is not rendered`).toBeGreaterThan(0);
-      expect(at, `step ${n} renders before the drawing`).toBeGreaterThan(svg);
-    }
-    //  And the formula really is a formula, in the glyphs a reader sees.
-    expect(SRC).toContain("\\\\phi_R = R");
+  it("has seven sections, numbered without a gap, each titled by its quantity", () => {
+    expect(THIELE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(THIELE_STEPS.map((s) => s.title)).toEqual([
+      "Thiele modulus", "Effective diffusivity", "Concentration profile",
+      "Effectiveness factor", "Limiting regimes", "Weisz modulus", "Temperature in the pellet",
+    ]);
   });
 
-  it("carries a formula for the modulus, the effectiveness and Weisz-Prater", () => {
-    const f = THIELE_STEPS.filter((s) => s.formula).map((s) => s.formula!);
-    expect(f).toHaveLength(3);
-    expect(f.join(" ")).toContain("D_\\mathrm{eff}");
-    //  Weisz-Prater must be built ONLY from observables -- that is the whole
-    //  reason it exists, and a version of it carrying k would be useless.
-    const wp = THIELE_STEPS.find((s) => s.n === 5)!;
+  it("puts the figure first, then the first section, then its example", () => {
+    const fig = SRC.indexOf("bench(figureBench)");
+    const st = SRC.indexOf('{ kind: "step", n: 1 }');
+    const ex = SRC.indexOf("bench(example1)");
+    expect(fig).toBeGreaterThan(0);
+    expect(st).toBeGreaterThan(fig);
+    expect(ex).toBeGreaterThan(st);
+  });
+
+  it("has seven worked examples, one under each section", () => {
+    for (let n = 1; n <= 7; n++) expect(SRC, `example ${n}`).toContain(`<Example n={${n}}`);
+    for (let n = 1; n <= 7; n++) expect(SRC).toContain(`bench(example${n})`);
+  });
+
+  it("carries a formula for every section that defines a quantity", () => {
+    const f = THIELE_STEPS.filter((s) => s.formula);
+    expect(f.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(THIELE_STEPS[0]!.formula).toContain("\\Lambda");
+    expect(THIELE_STEPS[0]!.formula).toContain("D_\\mathrm{eff}");
+    //  The Weisz modulus is built only from observables.
+    const wp = THIELE_STEPS.find((s) => s.n === 6)!;
     expect(wp.formula).toContain("r_\\mathrm{obs}");
     expect(wp.formula).not.toContain("k /");
+    //  The closed forms of the profile and of eta, one per shape.
+    expect(THIELE_STEPS[2]!.derivation).toHaveLength(3);
+    expect(THIELE_STEPS[3]!.derivation).toHaveLength(3);
   });
 
-  it("states the two regimes as things a designer DOES, not as algebra", () => {
-    //  "eta -> 3/phi" is algebra.  "doubling the activity buys 41 %, halving
-    //  the pellet buys the full factor of two" is a decision.  The step must
-    //  carry both, or it is a derivation with no consequence.
-    const st = THIELE_STEPS.find((s) => s.n === 4)!;
-    expect(st.body).toContain("3/φ_R");
-    expect(st.body).toContain("41 %");
-    expect(st.body.toLowerCase()).toContain("square root");
+  it("names the two moduli and keeps them apart", () => {
+    const m = THIELE_STEPS[0]!;
+    expect(m.formula).toContain("\\phi_c");
+    expect(m.body).toContain("generalisedModulusFactor");
+    expect(m.body).toContain("up to 9");
+    const w = THIELE_STEPS.find((s) => s.n === 6)!;
+    expect(w.body).toContain("9\\,M_W");
+    expect(w.body).toContain("order of magnitude");
   });
 
-  it("no longer builds itself as a fixed instrument panel", () => {
-    //  MethodSetupRail pins the drawing into whatever height is left over;
-    //  this page scrolls, so the prose can be as long as the argument needs.
-    expect(SRC).not.toContain("MethodSetupRail");
-    expect(SRC).toContain("overflowY: \"auto\"");
+  it("states the regimes as consequences", () => {
+    const r = THIELE_STEPS.find((s) => s.n === 5)!;
+    expect(r.body).toContain("1/\\phi");
+    expect(r.body).toContain("square root of \\(k\\)");
+    expect(r.body).toContain("1.41");
+    expect(r.body).toContain("half of the");
+    expect(r.body).toContain("negligible");
   });
 
-  it("keeps the limits and the provenance on the page, not behind a hover", () => {
-    expect(SRC).toContain("THIELE_LIMITS.map");
-    expect(SRC).toContain("What this does not model");
-    expect(SRC).toContain("What is the engine");
+  it("says that a first-order interior is starved and keeps reacting", () => {
+    const p = THIELE_STEPS.find((s) => s.n === 3)!;
+    expect(p.body).toContain("starved of reactant and keeps reacting");
+    expect(p.body).toContain("order below one");
+    expect((THIELE_STEPS.map((s) => s.body).join(" ").match(/dead core/g) ?? []).length).toBe(0);
   });
-});
 
-describe("the isothermal limit, after a temperature became paintable", () => {
-  it("no longer claims the pellet is held at one temperature", () => {
-    //  The limit predated the `thermal {}` block.  A page that paints a
-    //  temperature field beside a caveat saying "the pellet is held at one
-    //  temperature" reads as a contradiction, and the reader cannot tell
-    //  which half is stale.
-    const iso = THIELE_LIMITS.find((l) => l.id === "isothermal")!;
-    expect(iso.body).not.toContain("held at one temperature");
-    expect(iso.body).toContain("Prater");
-    //  What must SURVIVE is the real limitation: the rate is not coupled to
-    //  the temperature.  Losing that while adding the paint would be far
-    //  worse than the stale sentence.
-    expect(iso.body).toContain("does NOT rise where the pellet is");
-    expect(iso.body).toContain("three steady states");
+  it("says that eta is a ratio of rates, not a fraction of the catalyst", () => {
+    const e = THIELE_STEPS.find((s) => s.n === 4)!;
+    expect(e.body).toContain("ratio of rates and not a fraction of the catalyst");
   });
-});
 
+  it("qualifies Prater as exact within the constant-property model", () => {
+    const t = THIELE_STEPS.find((s) => s.n === 7)!;
+    expect(t.body).toContain("exact within this model");
+    expect(t.body).toContain("three steady states");
+    expect(t.body).toContain("prescribed");
+  });
 
-// ---------------------------------------------------------------------------
-//  CLAIMS BROUGHT BACK INSIDE THE PHYSICS.
-//
-//  An external review found several memorable sentences that were not true --
-//  and memorable is exactly what makes them dangerous.  Each is pinned, and
-//  the two that are arithmetic are RECOMPUTED here rather than quoted.
-// ---------------------------------------------------------------------------
+  it("the opening paragraph defines the modulus and the effectiveness factor", () => {
+    expect(THIELE_OPENING).toContain("Thiele");
+    expect(THIELE_OPENING).toContain("\\eta");
+    expect(THIELE_OPENING).not.toMatch(/\b(you|your)\b/i);
+  });
 
-const prose = (src: string): string => src.replace(/\s+/g, " ");
-const TOOL_SRC = prose(readFileSync(
-  new URL("../src/ui/methods/ThielePelletTool.tsx", import.meta.url), "utf-8"));
-const CASE_SRC = prose(readFileSync(
-  new URL("../src/case/thielePellet.ts", import.meta.url), "utf-8"));
-
-describe("first order has no dead core", () => {
-  it("never calls the starved interior dead", () => {
-    //  For a first-order rate with c_s > 0 the solutions are cosh, I0 and
-    //  sinh -- strictly positive everywhere.  The centre can be a thousandth
-    //  of the surface value and is still reacting.  A true dead core (c = 0
-    //  over a finite region) needs an order below one, which this op does not
-    //  model, so the phrase names a thing that cannot happen here.
-    //  The phrase may appear ONCE, in the sentence that defines what a dead
-    //  core is and says this model cannot produce one.  What must be gone is
-    //  every use of it as a DESCRIPTION of this pellet.
-    for (const use of ["over a dead core", "its dead core", "dead weight",
-      "a dead core.  The dashed"]) {
-      expect(TOOL_SRC, `still describes the pellet as: ${use}`)
-        .not.toContain(use);
+  it("has five problems that name sections of this chapter", () => {
+    expect(THIELE_QUIZ.map((q) => q.id)).toEqual(
+      ["ratio-only", "tortuosity", "eta-meaning", "which-lever", "circular-phi"]);
+    const titles = THIELE_STEPS.map((s) => s.title);
+    for (const q of THIELE_QUIZ) {
+      for (const n of q.steps) expect(THIELE_STEPS.some((s) => s.n === n), q.id).toBe(true);
+      expect(titles.some((t) => q.feedback.includes(`(${t})`)), `${q.id} names its section`).toBe(true);
     }
-    expect((TOOL_SRC.match(/dead core/g) ?? []).length).toBe(1);
-    expect(TOOL_SRC).toContain("A true dead core, c = 0 over a finite region");
-    expect(TOOL_SRC).toContain("starved, never dead");
   });
 
-  it("shows the closed form really is positive at the centre", () => {
-    //  sphere: u(0) = phi/sinh(phi).  Tiny, never zero.
-    for (const phi of [1, 5, 20, 60])
-      expect(phi / Math.sinh(phi)).toBeGreaterThan(0);
-    expect(60 / Math.sinh(60)).toBeLessThan(1e-23);
-    expect(60 / Math.sinh(60)).toBeGreaterThan(0);
+  it("keeps the link from the fast-and-slow chapter working", () => {
+    const fs = readFileSync(
+      new URL("../src/ui/methods/fastSlowLesson.ts", import.meta.url), "utf-8");
+    expect(fs).toContain('tool: "thiele"');
   });
 
-  it("the knob text no longer promises a threefold tau sensitivity", () => {
-    //  D_eff goes as 1/tau so phi goes as sqrt(tau); the FULL 2-to-7 spread
-    //  can move eta by at most sqrt(7/2) = 1.87x even as phi grows without
-    //  bound, and by far less near the default.  "Threefold" is unreachable.
+  it("draws no address to the reader in any file of the page", () => {
+    for (const [name, text] of [["tool", SRC], ["lesson", LESSON]] as const) {
+      const lines = text.slice(text.indexOf("*/") + 2).split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && !l.includes("{/*"));
+      const hit = lines.filter((l) => /\b(you|your|yours|yourself)\b/i.test(l));
+      expect(hit, `${name} addresses the reader`).toEqual([]);
+    }
+    const knobText = THIELE_KNOBS.map((k) => `${k.label} ${k.why}`).join(" ");
+    expect(knobText).not.toMatch(/\b(you|your)\b/i);
+  });
+
+  it("keeps the page scrolling with no instrument-panel rail", () => {
+    expect(SRC).not.toContain("MethodSetupRail");
+  });
+});
+
+describe("knob and case text keeps its physics", () => {
+  const CASE_SRC = readFileSync(
+    new URL("../src/case/thielePellet.ts", import.meta.url), "utf-8").replace(/\s+/g, " ");
+
+  it("the knob text states the bounded tortuosity sensitivity", () => {
+    //  D_eff goes as 1/tau so phi goes as sqrt(tau); the 2-to-7 spread moves
+    //  eta by at most sqrt(7/2) = 1.87x however large phi, and less near the default.
     expect(CASE_SRC).not.toContain("threefold");
     expect(CASE_SRC).toContain("sqrt(7/2) = 1.87x");
-
     const etaSphere = (phi: number): number =>
       phi > 1e-8 ? (3 / phi) * (1 / Math.tanh(phi) - 1 / phi) : 1;
     let worst = 0;
@@ -826,17 +824,22 @@ describe("first order has no dead core", () => {
     expect(worst).toBeLessThan(Math.sqrt(7 / 2) + 1e-3);
     expect(worst).toBeLessThan(2);
   });
-});
 
-describe("the two moduli are never silently swapped", () => {
-  it("subscripts every modulus the page shows", () => {
-    //  The page taught phi = L*sqrt(k/D_eff) with L the radius, then showed a
-    //  badge computed on Lambda = V/S.  For a sphere that is a factor of NINE
-    //  between the formula a reader was given and the number they were shown.
-    expect(TOOL_SRC).toContain("\\\\phi_R = R");
-    expect(TOOL_SRC).toContain("\\\\phi_\\\\Lambda");
-    expect(TOOL_SRC).toContain("M_W");
-    expect(TOOL_SRC).toContain("nine times smaller");
+  it("calls the temperature knob what it is", () => {
+    const k = THIELE_KNOBS.find((x) => x.id === "T")!;
+    expect(k.label).toContain("SURFACE");
+    expect(k.why.replace(/\s+/g, " ")).toContain("T_s is the surface value");
+  });
+
+  it("names the grid criterion and not a threshold in k", () => {
+    expect(CASE_SRC).not.toContain("Above ~400 1/s");
+    expect(CASE_SRC).toContain("phi_char*h");
+  });
+
+  it("first order has a strictly positive profile", () => {
+    //  sphere: u(0) = phi/sinh(phi).  Tiny, never zero.
+    for (const phi of [1, 5, 20, 60]) expect(phi / Math.sinh(phi)).toBeGreaterThan(0);
+    expect(60 / Math.sinh(60)).toBeLessThan(1e-23);
   });
 
   it("has the factor of nine right, for a sphere", () => {
@@ -846,70 +849,30 @@ describe("the two moduli are never silently swapped", () => {
     expect((R / Lambda) ** 2).toBeCloseTo(9, 10);
   });
 
-  it("does not present the screening value as a phase boundary", () => {
-    expect(TOOL_SRC).toContain("screening value, not a");
-    expect(TOOL_SRC).not.toContain("That crossing is the moment your flask");
-  });
-});
-
-describe("eta is a ratio of rates, not a fraction of catalyst", () => {
-  it("says so, and drops the mass metaphor", () => {
-    expect(TOOL_SRC).not.toContain("four fifths");
-    expect(TOOL_SRC).toContain("a ratio of rates, not a fraction of mass");
-  });
-});
-
-describe("what the model does not contain is stated", () => {
-  it("names the external HEAT film, not only the mass film", () => {
-    //  T_s is prescribed: there is no h, no Nusselt and no pellet-to-gas
-    //  energy balance, so the external temperature drop -- often larger than
-    //  the internal one -- is in no number on the screen.
-    const film = THIELE_LIMITS.find((l) => l.id === "film")!;
-    expect(film.title).toContain("BOTH external films");
-    expect(prose(film.body)).toContain("T_s is PRESCRIBED");
-    expect(TOOL_SRC).toContain("prescribed, not");
+  it("the asymptotes of the lesson agree with the closed forms", () => {
+    //  eta -> (s+1)/phi_c for large phi_c; 1 - phi_c^2/[(s+1)(s+3)] for small.
+    const eta = [
+      (p: number) => Math.tanh(p) / p,
+      null,
+      (p: number) => (3 / p) * (1 / Math.tanh(p) - 1 / p),
+    ];
+    for (const s of [0, 2]) {
+      const f = eta[s]!;
+      expect(f(1e5) * 1e5).toBeCloseTo(s + 1, 3);
+      const p = 0.05;
+      expect(f(p)).toBeCloseTo(1 - p * p / ((s + 1) * (s + 3)), 5);
+    }
   });
 
-  it("does not claim other orders lack a closed form", () => {
-    expect(CASE_SRC).not.toContain("they have no closed form");
-    expect(CASE_SRC).toContain("zero order has a well-known one");
-  });
-
-  it("qualifies Prater as exact WITHIN the constant-property model", () => {
-    expect(TOOL_SRC).toContain("<em>within this model</em>");
-    expect(TOOL_SRC).toContain("constant D<sub>eff</sub>");
-  });
-
-  it("calls the temperature knob what it is", () => {
-    const k = THIELE_KNOBS.find((x) => x.id === "T")!;
-    expect(k.label).toContain("SURFACE");
-    expect(prose(k.why)).toContain("It is T_s");
-  });
-
-  it("does not hard-code a grid threshold in k", () => {
-    expect(CASE_SRC).not.toContain("Above ~400 1/s");
-    expect(CASE_SRC).toContain("phi_char*h");
-  });
-
-  it("qualifies the halved activation energy", () => {
-    const st = THIELE_STEPS.find((s) => s.n === 4)!;
-    expect(st.note).toContain("falls towards half");
-    expect(st.note).toContain("negligible");
-  });
-});
-
-describe("a surface concentration a gas cannot hold", () => {
-  it("is impossible above 580 K at one atmosphere, as the witness had it", () => {
-    //  THE DEFECT: the case declared c_s = 0.021 kmol/m3 independently of T,
-    //  while the tool's knob sweeps T to 873 K at 1 atm.  Choupo's canonical
-    //  mole is the KILOmole, so the ideal-gas total density is P/(1000*R*T)
-    //  in kmol/m3.  At 573.15 K that is 0.02126 -- the declared value was
-    //  98.8 % of ALL the gas -- and above 580.3 K it exceeds it outright.
+  it("is impossible above 580 K at one atmosphere for the old surface concentration", () => {
+    //  THE DEFECT: the case once declared c_s = 0.021 kmol/m3 independently of T,
+    //  while the knob sweeps T to 873 K at 1 atm.  The ideal-gas total density
+    //  is P/(1000*R*T) in kmol/m3: 0.02126 at 573.15 K.  The declared value was
+    //  98.8 % of all the gas, and above 580.3 K it exceeded it.
     const R = 8.314462618, P = 101325;
     const cTot = (T: number): number => P / (1e3 * R * T);
     expect(0.021 / cTot(573.15)).toBeCloseTo(0.988, 2);
     expect(0.021 / cTot(873.15)).toBeGreaterThan(1.5);
-    //  The corrected value stays physical across the whole knob range.
     expect(0.002 / cTot(873.15)).toBeLessThan(0.2);
     expect(0.002 / cTot(373.15)).toBeLessThan(0.1);
   });
