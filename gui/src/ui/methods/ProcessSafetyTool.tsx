@@ -1137,8 +1137,9 @@ export function ProcessSafetyTool(): JSX.Element {
 
   const blocks: LessonBlock[] = [
     //  The figure stands before its own text: its top is on the first screen.
+    //  The model's declaration follows the figure it qualifies.
     { id: "cooling-failure", title: title(5),
-      pieces: [bench(cf.figure), st(5), bench(cf.scenarioEx)] },
+      pieces: [bench(cf.figure), bench(alerts), st(5), bench(cf.scenarioEx)] },
     { id: "technical-limit", title: title(6),
       pieces: [st(6), bench(cf.mttEx)] },
     { id: "criticality-classes", title: title(7),
@@ -1169,7 +1170,7 @@ export function ProcessSafetyTool(): JSX.Element {
     steps: SAFETY_STEPS, quiz: SAFETY_QUIZ, limits: SAFETY_LIMITS,
     blocks,
   };
-  return <LessonDocument tool="process-safety" doc={doc} alerts={alerts} />;
+  return <LessonDocument tool="process-safety" doc={doc} />;
 }
 
 export default ProcessSafetyTool;

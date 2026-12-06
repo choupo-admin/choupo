@@ -716,7 +716,7 @@ describe("process-safety: the handbook form", () => {
     expect(tool).not.toMatch(/<Example n=\{10\}/);
   });
   it("the figure comes before the first step of the text", () => {
-    expect(tool.indexOf("pieces: [bench(cf.figure), st(5)")).toBeGreaterThan(-1);
+    expect(tool.indexOf("pieces: [bench(cf.figure), bench(alerts), st(5)")).toBeGreaterThan(-1);
   });
   it("addresses no reader: no second person in any string of the chapter", () => {
     // A cited title is the source's words, not the chapter addressing its
