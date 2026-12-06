@@ -602,7 +602,8 @@ export interface Exercise {
   values: Readonly<Record<string, number>>;
 }
 
-/** The six exercises, every number computed here from the data they state. */
+/** The six worked examples (ids kept from the exercises they were), every number computed here from the data
+ *  they state. */
 export function exercises(): Exercise[] {
   // 1. Seader Example 3.18's coefficients
   const kc1 = 0.18, c1 = 55.0, kp1 = 0.040, P1 = 2 * 101.325, T1 = 323.15;
@@ -632,7 +633,7 @@ export function exercises(): Exercise[] {
   return [
     {
       id: "convert-film",
-      title: "Convert two film coefficients",
+      title: "Film coefficients of an SO₂ absorber in other forms",
       statement: "Sulfur dioxide is absorbed into water in a packed column at 50 °C and 2 atm. The coefficients were "
         + "measured as a liquid coefficient per concentration and a gas coefficient per partial pressure. Express both "
         + "per mole fraction, in kmol/(h m²) and in SI, give the gas coefficient per concentration, and correct the gas "
@@ -654,18 +655,18 @@ export function exercises(): Exercise[] {
     },
     {
       id: "convert-henry",
-      title: "One Henry constant, five ways",
+      title: "Henry's constant of oxygen in five forms",
       statement: "Sander's compilation gives oxygen's Henry solubility in water as H^cp = 1.3×10⁻⁵ mol/(m³ Pa) at 298.15 K. "
         + "Give the volatility K_H^px in Pa and in atm, the dimensionless H^cc, the slope m of y = m x at 1 atm, and the "
         + "dissolved oxygen of water under air at 1 atm (y = 0.21) as a mole fraction and in mg/L.",
       data: [
         "H^cp = 1.3×10⁻⁵ mol/(m³ Pa), T = 298.15 K (Sander 2015, Table 6, p. 4408)",
         "ρ_w = 997 kg/m³ and M_w = 18.0153 g/mol (the values behind Sander's Table 1)",
-        "y_O2 = 0.21 and P = 101325 Pa: illustrative values of this exercise; M_O2 = 31.998 g/mol",
+        "y_O2 = 0.21 and P = 101325 Pa: illustrative values of this example; M_O2 = 31.998 g/mol",
         "for the precision notes: the vapour pressure of water at 298.15 K from Choupo's water record "
           + "(data/standards/components/water.dat, the IAPWS saturation equation, Wagner & Pruss 2002 Eq. 2.5)",
       ],
-      source: "Sander (2015), Eqs. 3, 6, 15 and Table 6 (pp. 4401-4403, 4408); the air is the exercise's own",
+      source: "Sander (2015), Eqs. 3, 6, 15 and Table 6 (pp. 4401-4403, 4408); the air composition is the example's own",
       solution: [
         `H^xp = H^cp M_w/ρ_w = 1.3×10⁻⁵ × 0.0180153/997 = ${sig(h2.Hxp, 4)} 1/Pa   (Sander Eq. 6; working digits kept to the end).`,
         `K_H^px = 1/H^xp = ${sig(h2.KHpx, 4)} Pa = ${sig(h2.KHpx / ATM, 4)} atm   (Eq. 15).`,
@@ -681,11 +682,11 @@ export function exercises(): Exercise[] {
     },
     {
       id: "overall",
-      title: "The overall coefficient and the controlling film",
-      statement: "For the SO₂ absorber of exercise 1, at the point where y = 0.085 and x = 0.001, take the average slope of the "
+      title: "Overall coefficient and film shares, SO₂ into water",
+      statement: "For the SO₂ absorber of Example 1, at the point where y = 0.085 and x = 0.001, take the average slope of the "
         + "equilibrium curve over the range, m = 49.7. Compute K_x, the share of the resistance in each film, and the flux.",
       data: [
-        "k_x = 9.9 and k_y = 8.1 kmol/(h m²) (exercise 1, as the book rounds them)",
+        "k_x = 9.9 and k_y = 8.1 kmol/(h m²) (Example 1, as the book rounds them)",
         "m = 49.7; x* = 0.001975 (the liquid in equilibrium with y = 0.085); x_b = 0.001",
       ],
       source: "Seader et al. (2016), Example 3.18 part (a), p. 80; Treybal (1980) Eqs. 5.9-5.11, p. 110",
@@ -700,13 +701,13 @@ export function exercises(): Exercise[] {
     },
     {
       id: "absorption-flux",
-      title: "An absorption flux through two films",
+      title: "Absorption flux of ammonia through two films",
       statement: "Ammonia at 1 % in air at 1 atm and 25 °C meets fresh water. With the film coefficients below, find K_G, "
         + "K_L, the flux, the share of the resistance in the gas film, and the interface partial pressure and concentration.",
       data: [
         "H^cp(NH₃) = 0.59 mol/(m³ Pa) at 298.15 K (Sander 2015, Table 6, p. 4410), used as a plain Henry constant: "
           + "ammonia's ionisation in water is not counted",
-        "k_p = 1.0×10⁻⁵ mol/(m² s Pa) and k_L = 1.0×10⁻⁴ m/s: illustrative values of this exercise",
+        "k_p = 1.0×10⁻⁵ mol/(m² s Pa) and k_L = 1.0×10⁻⁴ m/s: illustrative values of this example",
         "p_b = 0.01 × 101325 = 1013.25 Pa; c_b = 0",
       ],
       source: "Seader et al. (2016) Eqs. 3-180 to 3-191, pp. 76-77; Sander (2015) Table 6, p. 4410",
@@ -722,10 +723,10 @@ export function exercises(): Exercise[] {
     },
     {
       id: "regime",
-      title: "Which regime? CO₂ into dilute caustic",
+      title: "Hatta number and enhancement factor, CO₂ into 0.1 mol/L NaOH",
       statement: "Pure CO₂ at 1 bar is absorbed into 0.1 mol/L NaOH at 20 °C; CO₂ + 2 NaOH, second order. Compute Ha and E_i, "
         + "decide where the reaction happens, and compare E from the pseudo-first-order formula with van Krevelen and "
-        + "Hoftijzer's approximation. Is the pseudo-first-order assumption safe?",
+        + "Hoftijzer's approximation, and state whether the pseudo-first-order assumption holds.",
       data: [
         "k = 10,000 L/(mol s); D_A = 1.8×10⁻⁵ cm²/s; k_L = 0.04 cm/s; D_B = 3.1×10⁻⁵ cm²/s; H_A = 36 bar L/mol; b = 2",
         "c_B = 0.1 mol/L; no gas film (pure gas): c_Ai = p_A/H_A",
@@ -743,11 +744,11 @@ export function exercises(): Exercise[] {
     },
     {
       id: "reactive-flux",
-      title: "The flux with reaction, in strong caustic",
-      statement: "Repeat exercise 5 with c_B = 6 mol/L. Compute Ha, E_i and both values of E, decide whether the reaction "
+      title: "Flux with reaction, CO₂ into 6 mol/L NaOH",
+      statement: "The system of Example 5 with c_B = 6 mol/L. Compute Ha, E_i and both values of E, decide whether the reaction "
         + "may be treated as pseudo-first-order, and compute the absorption flux of CO₂ with and without the reaction.",
       data: [
-        "as in exercise 5, with c_B = 6 mol/L",
+        "as in Example 5, with c_B = 6 mol/L",
       ],
       source: "Missen et al. (1999), Example 9-6 case (b), pp. 253-255; the flux by Missen 9.2-26a",
       solution: [
