@@ -236,8 +236,8 @@ export function NewtonFigure(): JSX.Element {
           <Stack gap={4}>
             <Text size="sm">
               Blue circle: <Text span ff="monospace" size="xs">x² + y² = 4</Text>. Red dashed hyperbola:{" "}
-              <Text span ff="monospace" size="xs">x y = 1</Text>. Dotted lines: each curve's ruler (its tangent)
-              at the orange guess. The green arrow ends where the two rulers cross: that is the Newton step,
+              <Text span ff="monospace" size="xs">x y = 1</Text>. Dotted lines: the tangent of each curve
+              at the orange guess. The green arrow ends where the two tangents cross: that is the Newton step,
               and finding it is the solve below. Small green rings: the next iterates.
             </Text>
             {step && !singular ? (
@@ -252,7 +252,7 @@ export function NewtonFigure(): JSX.Element {
               </Box>
             ) : (
               <Badge color="red" variant="light" size="lg">
-                the rulers are parallel here: J is singular, there is no crossing
+                the tangents are parallel here: J is singular, there is no crossing
               </Badge>)}
           </Stack>
         </>)}
@@ -280,7 +280,7 @@ export function EliminationFigure(): JSX.Element {
       {row(
         <>
           <Stack gap={6}>
-            <Text size="sm" fw={600}>Eliminate by hand, one row operation at a time</Text>
+            <Text size="sm" fw={600}>Elimination, one row operation at a time</Text>
             <MatView M={shown} mark={(i, j) => last !== null && i === last.row && j <= last.from} />
             <Text size="xs" c="dimmed" style={{ minHeight: 34 }}>
               {last ? `row ${last.row + 1} ← row ${last.row + 1} − (${f3(last.mult)}) × row ${last.from + 1}.  The multiplier ${f3(last.mult)} goes into L, where the zero appeared.`
@@ -292,13 +292,13 @@ export function EliminationFigure(): JSX.Element {
               <Text size="xs">{k} of {e.steps.length}</Text>
             </Group>
             <Group gap="md" align="center" wrap="wrap">
-              <Box><Text size="xs" fw={600}>L (the receipt)</Text>
+              <Box><Text size="xs" fw={600}>L (the multipliers)</Text>
                 <MatView M={Lshown} /></Box>
-              <Box><Text size="xs" fw={600}>U (the staircase)</Text><MatView M={fac.U} /></Box>
+              <Box><Text size="xs" fw={600}>U (upper triangular)</Text><MatView M={fac.U} /></Box>
             </Group>
           </Stack>
           <Stack gap={6}>
-            <Text size="sm" fw={600}>Keep the receipt: a NEW right-hand side is two cheap passes</Text>
+            <Text size="sm" fw={600}>Stored multipliers: a second right-hand side costs two passes</Text>
             {[0, 1, 2].map((i) => (
               <KnobSlider key={i} value={b[i]!} onChange={(v) => setB(b.map((x, j) => (j === i ? v : x)))}
                 knob={knob(`b${i}`, `b${i + 1}`, -30, 30, 1, "the right-hand side")} />))}
@@ -385,7 +385,7 @@ export function WobbleFigure(): JSX.Element {
           <Stack gap={4}>
             <Text size="sm">
               Blue: <Text span ff="monospace" size="xs">x₁ + x₂ = 2</Text>. Red dashed: <Text span ff="monospace" size="xs">x₁ + (1 + t) x₂ = 2 + t + e</Text>.
-              The ring is the true crossing (1, 1) at e = 0; the orange dot is where the lines cross now. Drag it, or move e.
+              The ring is the true crossing (1, 1) at e = 0; the orange dot is where the lines cross now. The dot is draggable; the slider e sets the same position.
             </Text>
             <KnobSlider value={lt} onChange={setLt}
               knob={knob("t", `t = ${f3(t)}   (how far from parallel)`, -3, 0, 0.05, "the gap between the two lines' slopes")} />
@@ -441,7 +441,7 @@ export function StructureFigure(): JSX.Element {
               block-Thomas: {bt.toLocaleString("en-US")} operations<br />
               ratio: {f3(dense / bt)}
             </Text>
-            <Text size="xs" c="dimmed">Both counted in the loops of the page's own code, for the same system.</Text>
+            <Text size="xs" c="dimmed">Both counted in the loops of this chapter's arithmetic, for the same system.</Text>
           </Stack>
         </>)}
     </Stack>
@@ -495,7 +495,7 @@ export function BowlFigure(): JSX.Element {
               <Text size="xs" c="dimmed">
                 Green: the Newton step from the orange start solves A x = g and lands on the square. Height there{" "}
                 {f3(quad(A, BG, next))}, at the start {f3(quad(A, BG, p))}.
-                {t.shape !== "bowl" ? " It is NOT a minimum: this table is not a bowl." : ""}
+                {t.shape !== "bowl" ? " It is not a minimum: this table is not a bowl." : ""}
               </Text>) : (
               <Text size="xs" c="dimmed">A is singular: A x = g has no single solution, so there is no step to draw.</Text>)}
           </Stack>
@@ -545,7 +545,7 @@ export function CgFigure(): JSX.Element {
             </Group>
             <Text size="xs" c="dimmed">
               Red dashed: steepest descent, each step at a right angle to the last. Green: conjugate gradient. Both
-              start at the orange dot (drag it). On a 3×3 bowl the same method takes {b3.path.length - 1} steps:
+              start at the orange dot, which is draggable. On a 3×3 bowl the same method takes {b3.path.length - 1} steps:
               one per unknown.
             </Text>
           </Stack>
@@ -574,7 +574,7 @@ export function PositiveMeansFigure(): JSX.Element {
   return (
     <Stack gap={6}>
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 560, touchAction: "none", display: "block" }}
-        role="img" aria-label="Polar plot of x'Ax over the direction for two tables; drag to turn the arrow"
+        role="img" aria-label="Polar plot of x'Ax over the direction for two tables; the arrow turns by dragging"
         fontFamily="monospace" fontSize={11} fill={INK}
         onPointerMove={move} onPointerUp={() => { drag.current = false; }} onPointerLeave={() => { drag.current = false; }}
         onPointerDown={(e) => { drag.current = true; move(e); }}>
@@ -593,12 +593,12 @@ export function PositiveMeansFigure(): JSX.Element {
       </svg>
       <Group gap="xs" wrap="wrap">
         <KnobSlider value={th} onChange={setTh}
-          knob={knob("th", `direction angle = ${f3((th * 180) / Math.PI)}°`, -Math.PI, Math.PI, 0.01, "the direction you step in")} />
+          knob={knob("th", `direction angle = ${f3((th * 180) / Math.PI)}°`, -Math.PI, Math.PI, 0.01, "the direction of the step")} />
         <Button size="xs" variant="light" onClick={() => setTh(-Math.PI / 4)}>direction (1, −1)</Button>
       </Group>
       <Text size="xs" c="dimmed">
         x is a unit step; for the vector (1, −1) itself the numbers are {rise(A_ALL_POSITIVE, [1, -1])} and {rise(A_NEGATIVE_ENTRIES, [1, -1])}.
-        The dashed ring is zero: the curve outside it is a rise, inside it a fall. Drag anywhere on a plot to turn the arrow.
+        The dashed ring is zero: the curve outside it is a rise, inside it a fall. The arrow turns by dragging on either plot or by the angle slider.
       </Text>
     </Stack>
   );
@@ -623,7 +623,7 @@ export function FanFigure(): JSX.Element {
       <KnobSlider value={c} onChange={setC}
         knob={knob("c", `coupling c = ${f3(c)}`, 0, 3, 0.02, "how strongly neighbouring unknowns pull on each other")} />
       <svg viewBox={`0 0 ${Math.max(n, 3) * 70} 90`} width="100%" style={{ maxWidth: 470 }}
-        role="img" aria-label="One parabola per principal axis of the table you perturb"
+        role="img" aria-label="One parabola per principal axis of the perturbed table"
         fontFamily="monospace" fontSize={11} fill={INK}>
         <ParabolaFan values={ev} x0={0} y0={0} cell={Math.min(70, 440 / n)} />
       </svg>
