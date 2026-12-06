@@ -84,7 +84,7 @@ import { MCCABE_QUIZ, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
 import { DR_QUIZ, DR_STEPS } from "../src/ui/methods/dataReconciliationLesson.js";
 import { SIMPLICITY_QUIZ, SIMPLICITY_STEPS } from "../src/ui/methods/correlationSimplicityLesson.js";
 import { BUND_QUIZ, BUND_STEPS } from "../src/ui/methods/bundLesson.js";
-import { LADDER_QUIZ, LADDER_SECTIONS } from "../src/ui/methods/reactorLadderLesson.js";
+import { LADDER_QUIZ, LADDER_STEPS } from "../src/ui/methods/reactorLadderLesson.js";
 import { FEL_QUIZ, FEL_STEPS } from "../src/ui/methods/frontEndLoadingLesson.js";
 import { IP_QUIZ, IP_STEPS } from "../src/ui/methods/ipStrategyLesson.js";
 import { StandardStateTool } from "../src/ui/methods/StandardStateTool.js";
@@ -420,7 +420,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   },
   "reactor-ladder": {
     quiz: LADDER_QUIZ, quizName: "LADDER_QUIZ",
-    lesson: LADDER_SECTIONS, lessonName: "LADDER_SECTIONS",
+    lesson: LADDER_STEPS, lessonName: "LADDER_STEPS",
     file: "src/ui/methods/ReactorLadderTool.tsx", tool: ReactorLadderTool,
   },
   "front-end-loading": {

@@ -48,11 +48,11 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
-  LADDER_LIMITS, LADDER_SECTIONS,
+  LADDER_LIMITS, LADDER_OPENING, LADDER_STEPS,
 } from "../src/ui/methods/reactorLadderLesson.js";
 import {
-  LADDER_COLUMNS, LADDER_WITNESS, LIMIT_TOL, declaredVersusLimit,
-  ladderOverrides, T_KNOB, X_KNOB,
+  LADDER_COLUMNS, LADDER_WITNESS, LIMIT_TOL, bedFractionAt, declaredVersusLimit,
+  gibbsConversion, ladderOverrides, T_KNOB, X_KNOB,
 } from "../src/ui/methods/ReactorLadderTool.js";
 import { applyDictOverride } from "../src/case/methodRun.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
@@ -75,7 +75,7 @@ function golden(unit: string, key: string): number {
 }
 
 const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
-const section = (id: string) => LADDER_SECTIONS.find((s) => s.id === id)!;
+const step = (n: number) => LADDER_STEPS.find((s) => s.n === n)!;
 
 describe("the reactor-ladder lesson", () => {
   it("is registered, live, under reaction engineering", () => {
@@ -86,41 +86,63 @@ describe("the reactor-ladder lesson", () => {
 
   it("parses every piece of mathematics it carries", () => {
     const tex: string[] = [];
-    for (const s of LADDER_SECTIONS) {
-      s.body.split("$").forEach((p, i) => { if (i % 2 === 1) tex.push(p); });
-      if (s.eq) tex.push(s.eq);
+    const inline = (t: string) => t.split("\\(").slice(1).forEach((p) => tex.push(p.split("\\)")[0]!));
+    inline(LADDER_OPENING);
+    for (const s of LADDER_STEPS) {
+      inline(s.body);
+      if (s.formula) tex.push(s.formula);
+      tex.push(...(s.derivation ?? []).map((d) => d.eq ?? "").filter((e) => e !== ""));
       tex.push(...(s.where ?? []).map((g) => g.sym));
     }
     expect(tex.length).toBeGreaterThan(20);
     for (const t of tex) expect(texParses(t), `does not parse: ${t}`).toBe(true);
   });
 
-  it("glosses the symbols of every section that shows an equation", () => {
-    for (const s of LADDER_SECTIONS) {
-      if (!s.eq) continue;
-      expect(s.where?.length ?? 0, s.id).toBeGreaterThan(0);
+  it("is a handbook chapter: seven sections, a figure first, the problems last", () => {
+    const tool = readFileSync(new URL("../src/ui/methods/ReactorLadderTool.tsx", import.meta.url), "utf-8");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toContain("gate(");
+    expect(LADDER_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(tool.indexOf("pieces: [bench(figureBench)")).toBeGreaterThan(0);
+  });
+
+  it("glosses the symbols of every step that shows an equation", () => {
+    for (const s of LADDER_STEPS) {
+      if (!s.formula) continue;
+      expect(s.where?.length ?? 0, s.title).toBeGreaterThan(0);
     }
   });
 
-  it("climbs in the design's order: rung 1, then 2, then 3", () => {
-    const rungs = LADDER_SECTIONS.map((s) => s.rung).filter((r) => r > 0);
-    expect([...rungs].sort()).toEqual(rungs);
+  it("addresses the reader nowhere in the user-visible text", () => {
+    const tool = readFileSync(new URL("../src/ui/methods/ReactorLadderTool.tsx", import.meta.url), "utf-8");
+    const lesson = readFileSync(new URL("../src/ui/methods/reactorLadderLesson.ts", import.meta.url), "utf-8");
+    const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    for (const t of [strip(tool), strip(lesson)]) expect(t).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+
+  it("orders the five models by the data they require", () => {
     expect(LADDER_COLUMNS.map((c) => c.rung)).toEqual([1, 2, 2, 2, 3]);
+    expect(LADDER_COLUMNS.map((c) => c.unit)).toEqual(["stoich", "limit", "approach", "gibbs", "kinetic"]);
   });
 
   it("quotes the limit the engine computes, and the hand check reproduces it", () => {
     const K = golden("limit", "Kp_wgs");
     const X = golden("limit", "conversion_wgs");
     expect(Math.sqrt(K) / (1 + Math.sqrt(K))).toBeCloseTo(X, 9);
-    const body = prose(section("rung2").body);
-    expect(body).toContain(K.toFixed(4));
-    expect(body).toContain(X.toFixed(4));
+    //  The chapter types neither: Example 2 reads both from the run.  The
+    //  header of the lesson file keeps the measured pair for the typed-number gate.
+    const lesson = readFileSync(new URL("../src/ui/methods/reactorLadderLesson.ts", import.meta.url), "utf-8");
+    expect(lesson).toContain(K.toFixed(4));
+    expect(lesson).toContain(X.toFixed(4));
+    expect(prose(step(3).body)).toContain("\\(\\xi/\\xi_{\\max}\\)");
   });
 
   it("declares a conversion above the limit, as the lesson says", () => {
     expect(golden("stoich", "conversion")).toBeGreaterThan(
       golden("limit", "conversion_wgs"));
-    expect(prose(section("rung1").body)).toContain("$X = 0.90$");
+    expect(prose(step(2).body)).toContain("runs to exit 0");
+    expect(readFileSync(new URL(`../../tutorials/${LADDER_WITNESS}/system/flowsheetDict`, import.meta.url), "utf-8"))
+      .toMatch(/conversion\s+0\.90;/);
   });
 
   it("the Gibbs reactor and the PFR meet the limit, never exceed it", () => {
@@ -141,6 +163,17 @@ describe("the reactor-ladder lesson", () => {
     const l = LADDER_LIMITS.find((x) => x.id === "volume-is-a-shape");
     expect(l?.body).toContain("equation of state");   // C421: the gas basis, no longer the liquid volume
     expect(l?.body).toContain("illustrative");
+  });
+
+  it("reads the profile and the Gibbs conversion by arithmetic on published values", () => {
+    const prof = { V: [0, 1, 2, 3], X: [0, 0.4, 0.8, 0.9] };
+    expect(bedFractionAt(prof, 0.6)).toBeCloseTo(1.5 / 3, 12);
+    expect(bedFractionAt(prof, 0.95)).toBeNull();
+    expect(bedFractionAt(null, 0.5)).toBeNull();
+    //  equimolar feed, N_out = N_in, y_CO = (1 - X)/2
+    expect(gibbsConversion(0.0792836123873, 0.5, 0.111111111111, 0.111111111111))
+      .toBeCloseTo(golden("limit", "conversion_wgs"), 6);
+    expect(gibbsConversion(null, 0.5, 1, 1)).toBeNull();
   });
 });
 
@@ -240,27 +273,26 @@ describe("the page warns when rung 1 declares more than rung 2 allows", () => {
     expect(c.limit).toBeCloseTo(golden("limit", "conversion_wgs"), 9);
   }, 60_000);
 
-  it("the warning is drawn from that comparison, and the lesson says the page does it", () => {
+  it("Example 1 is drawn from that comparison, and the limits say the chapter makes it", () => {
     const tool = readFileSync(new URL("../src/ui/methods/ReactorLadderTool.tsx",
       import.meta.url), "utf-8");
     expect(tool).toContain("const rungCheck = declaredVersusLimit(xDeclared, xLimit);");
-    expect(tool).toContain("Rung 1 is a hypothesis that cannot be reached here");
-    //  The warning names 10 bar; it is the witness feed's pressure, which no
+    expect(tool).toContain("a hypothesis, not a reachable state");
+    //  The example names 10 bar; it is the witness feed's pressure, which no
     //  knob writes.
-    expect(tool).toContain("and 10 bar, allows at most");
+    expect(tool).toContain("at {T} K and 10 bar");
     expect(FEED).toMatch(/^\s*P\s+1000000 Pa;/m);
     expect(ladderOverrides(650, 10, 0.7).some((o) => "key" in o && o.key === "P")).toBe(false);
-    expect(tool).toContain("this page compared the two numbers the engine");
-    expect(prose(section("rung1").body)).toContain("warns, in red");
+    expect(prose(step(2).body)).toContain("Example 1 compares");
     const lim = LADDER_LIMITS.find((l) => l.id === "no-cross-check")!;
-    expect(lim.title).toContain("this page does");
+    expect(lim.body).toContain("arithmetic of the chapter");
     //  The ENGINE claim stays true: the conversion reactor checks only the
     //  bounds of X and non-negative outlets.
     const cr = readFileSync(new URL(
       "../../src/unitOperations/reactor/ConversionReactor.cpp", import.meta.url),
-      "utf-8").split("\n");
-    expect(cr[215]).toContain('lookupScalar("conversion")');
-    expect(cr.slice(216, 219).join(" ")).toContain("X < 0.0 || X > 1.0");
-    expect(cr.slice(230, 234).join(" ")).toContain("went negative");
+      "utf-8");
+    expect(cr).toContain('lookupScalar("conversion")');
+    expect(cr).toContain("X < 0.0 || X > 1.0");
+    expect(cr).toContain("went negative");
   });
 });
