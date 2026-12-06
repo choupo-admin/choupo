@@ -5,9 +5,9 @@
   A `ternary` view needs one solved choupoSolve pass and the case's package;
   a feed and a flash suffice.  The flash here is a three-phase point of the
   same package: 45 / 10 / 45 mol % of water / ethanol / benzene at 339.6 K,
-  1.01325 bar gives a water-rich liquid (0.925 / 0.073 / 0.003), a
-  benzene-rich liquid (0.020 / 0.050 / 0.930) and a vapour (0.247 / 0.141 /
-  0.612), vapour fraction 0.459.  Its vapour is NOT on its own tie line, so
+  1.01325 bar gives a water-rich liquid (about 0.93 water), a
+  benzene-rich liquid (about 0.93 benzene) and a vapour (about 0.25 / 0.14 /
+  0.61), vapour fraction 0.459.  Its vapour is NOT on its own tie line, so
   this point is not the azeotrope: the azeotrope is the map's unstable node.
 \*---------------------------------------------------------------------------*/
 
