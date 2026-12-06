@@ -19,7 +19,7 @@ import {
 import {
   BAYES_LIMITS, BAYES_QUIZ, BAYES_REFERENCES, BAYES_STEPS, ENGINE_STATUS,
 } from "../src/ui/methods/bayesOpt/bayesOptLesson.js";
-import { BayesOptCard } from "../src/ui/methods/bayesOpt/BayesOptCard.js";
+import { BayesWorkbench } from "../src/ui/methods/bayesOpt/BayesOptCard.js";
 
 describe("normal distribution", () => {
   it("matches tabulated values", () => {
@@ -187,7 +187,7 @@ describe("the lesson", () => {
   it("every quiz question names steps that exist, and its answer is an option", () => {
     const ids = new Set(BAYES_STEPS.map((s) => s.n));
     expect(BAYES_QUIZ.length).toBeGreaterThanOrEqual(3);
-    expect(BAYES_QUIZ.length).toBeLessThanOrEqual(4);
+    expect(BAYES_QUIZ.length).toBeLessThanOrEqual(5);
     for (const q of BAYES_QUIZ) {
       expect(q.steps.length).toBeGreaterThan(0);
       for (const n of q.steps) expect(ids.has(n)).toBe(true);
@@ -219,37 +219,32 @@ describe("the lesson", () => {
   });
 });
 
-describe("the card renders", () => {
-  it("draws the engine status, both counters and every step, with no failed equation", () => {
+describe("the workbench renders", () => {
+  it("draws both counters and the cost selector, with no failed equation", () => {
     const html = renderToStaticMarkup(
-      createElement(MantineProvider, null, createElement(BayesOptCard)),
+      createElement(MantineProvider, null, createElement(BayesWorkbench)),
     );
-    expect(html).toContain("offers this method, opt-in");
     expect(html).toContain("Bayesian optimisation");
     expect(html).toContain("Gradient method (sketch)");
-    expect(html).toContain("data-lesson-quiz");
+    expect(html).toContain("data-bayes-workbench");
     expect(html).not.toContain("did not render");
-    for (const st of BAYES_STEPS) expect(html).toContain(st.title.replace(/&/g, "&amp;"));
+    expect(html).not.toContain("NaN");
   });
 });
 
-describe("the card inside the optimizers tool", () => {
-  it("numbers its steps after the tool's six and keeps every step and question number unique", async () => {
+describe("the sections inside the optimizers chapter", () => {
+  it("numbers its steps after the chapter's seven and keeps every step and question number unique", async () => {
     const { OPT_STEPS_ALL, OPT_QUIZ_ALL, OPT_LIMITS_ALL } = await import("../src/ui/methods/bayesOpt/optimizersWithBayes.js");
     const ns = OPT_STEPS_ALL.map((s) => s.n);
     expect(ns).toEqual(ns.map((_, i) => i + 1));
-    expect(ns.length).toBe(12);
+    expect(ns.length).toBe(13);
     const have = new Set(ns);
     for (const q of OPT_QUIZ_ALL) for (const n of q.steps) expect(have.has(n)).toBe(true);
     expect(new Set(OPT_QUIZ_ALL.map((q) => q.id)).size).toBe(OPT_QUIZ_ALL.length);
     expect(new Set(OPT_LIMITS_ALL.map((l) => l.id)).size).toBe(OPT_LIMITS_ALL.length);
   });
-  it("draws as a section without its own quiz or references block", () => {
-    const html = renderToStaticMarkup(
-      createElement(MantineProvider, null, createElement(BayesOptCard, { inTool: true })),
-    );
-    expect(html).toContain("15 simulations against 25");
-    expect(html).not.toContain("data-lesson-quiz");
-    expect(html).not.toContain("data-lesson-references");
+  it("the expected-improvement problem equals the closed form (0.2, 0.5, 0.5 gives 0.384)", () => {
+    expect(expectedImprovement(0.2, 0.5, 0.5)).toBeCloseTo(0.384, 3);
+    expect(expectedImprovement(0.2, 0.5, 0.5)).toBeCloseTo(0.3 * normCdf(0.6) + 0.5 * normPdf(0.6), 12);
   });
 });

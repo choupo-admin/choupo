@@ -372,7 +372,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 11, why: "C499: the page carries two lessons, the three optimisers (7 questions) and the Bayesian section (4), drawn in one quiz" },
+    maxQuestions: { n: 15, why: "C499, C535: the chapter carries two lessons, the three optimisers with their quantitative problems (10 questions) and the Bayesian sections (5), drawn as one list of problems" },
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",

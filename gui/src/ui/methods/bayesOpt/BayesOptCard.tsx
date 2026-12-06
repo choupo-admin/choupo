@@ -13,9 +13,9 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  BayesOptCard: a STANDALONE prototype of the card that teaches Bayesian
-  optimisation, to be dropped into the `optimizers` EduTool (README.md in this
-  folder says how).  It touches no registry and no engine.
+  BayesWorkbench: the interactive figure of the Bayesian-optimisation sections
+  of the `optimizers` chapter (OptimizersTool.tsx draws the sections around it).
+  It touches no registry and no engine.
 
   WHAT IT SHOWS.  A one-variable function (drawn for the student, hidden from
   the optimiser); a Gaussian process with an RBF kernel drawn as a mean and a
@@ -29,22 +29,17 @@
   no engine call.  The mathematics is gp.ts, held against hand values by
   tests/bayesOpt.test.ts; this file draws it.
 
-  THE ENGINE STATUS SENTENCE is shown on the card (ENGINE_STATUS): the method
-  is offered by the engine, opt-in (C499); the sentence quotes the measurement.
+  THE ENGINE STATUS SENTENCE (ENGINE_STATUS) is drawn by the chapter beside
+  this figure: the method is offered by the engine, opt-in (C499); the sentence
+  quotes the measurement.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Badge, Box, Button, Group, SegmentedControl, Stack, Text, Title,
+  Alert, Badge, Box, Button, Group, SegmentedControl, Stack, Text,
 } from "@mantine/core";
 
 import { KnobSlider, PanelNote, type PanelKnob } from "../knobPanel.js";
-import { lessonStepper, LessonLimits } from "../lessonStep.js";
-import { LessonQuiz } from "../lessonQuiz.js";
-import {
-  BAYES_LIMITS, BAYES_QUIZ, BAYES_REFERENCES, BAYES_STEPS, BAYES_STEPS_IN_TOOL,
-  BAYES_STEP_OFFSET, ENGINE_STATUS,
-} from "./bayesOptLesson.js";
 import {
   GRID, SETTINGS, bestAfter, boFit, expectedImprovement, gradientRun,
   gridMinimum, nextPoint, predict, DIP, type BoState, type SettingId,
@@ -88,9 +83,8 @@ function clock(sec: number): string {
   return `${(sec / 3600).toFixed(1)} h`;
 }
 
-/** `inTool`: drawn as a section of the `optimizers` tool, which draws the
- *  limits, quiz and references of the whole lesson once at its end. */
-export function BayesOptCard({ inTool = false }: { inTool?: boolean }): JSX.Element {
+/** The workbench: setting, sliders, plot, counters and the cost of one call. */
+export function BayesWorkbench(): JSX.Element {
   const [settingId, setSettingId] = useState<SettingId>("smooth");
   const setting = SETTINGS.find((s) => s.id === settingId) ?? SETTINGS[0]!;
   const f = setting.f;
@@ -172,24 +166,11 @@ export function BayesOptCard({ inTool = false }: { inTool?: boolean }): JSX.Elem
   const line = (xs: number[], ys: number[], Y: (v: number) => number): string =>
     xs.map((x, i) => `${i === 0 ? "M" : "L"}${X(x).toFixed(1)},${Y(ys[i]!).toFixed(1)}`).join(" ");
 
-  const stepOfRaw = lessonStepper(inTool ? BAYES_STEPS_IN_TOOL : BAYES_STEPS, { foldSymbols: true });
-  const off = inTool ? BAYES_STEP_OFFSET : 0;
-  const stepOf = (n: number): JSX.Element | null => stepOfRaw(n + off);
   const dipMissed = settingId === "narrowDip"
     && !data.X.some((x) => Math.abs(x - DIP.at) < 0.04);
 
   return (
     <Stack gap="md" data-bayes-card="">
-      <Title order={4}>Bayesian optimisation: spending a model to save calls</Title>
-      <Alert color="yellow" variant="light" data-engine-status="">
-        {ENGINE_STATUS}
-      </Alert>
-
-      {stepOf(1)}
-      {stepOf(2)}
-      {stepOf(3)}
-      {stepOf(4)}
-
       <Box data-bayes-workbench="" px="sm" py="sm"
         style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
         <Group justify="space-between" align="flex-end" wrap="wrap" mb="xs">
@@ -306,39 +287,17 @@ export function BayesOptCard({ inTool = false }: { inTool?: boolean }): JSX.Elem
         {dipMissed && nBo > setting.initial.length && (
           <PanelNote>
             No call has landed near the dip yet (x = {DIP.at}, the true minimum).
-            At this length scale the model cannot imagine it; try
-            shortening it, or keep pressing the button.
+            At this length scale the model cannot admit it; a shorter length
+            scale or further steps can reach it.
           </PanelNote>
         )}
         <PanelNote>
           Bayesian optimisation returns a point and a value only, never
           multipliers or a shadow price.  The gradient method is a one-variable
-          sketch of ours, not the engine&apos;s <code>sqp</code>.
+          sketch of this chapter, not the engine&apos;s <code>sqp</code>.
         </PanelNote>
       </Box>
 
-      {stepOf(5)}
-      {stepOf(6)}
-
-      {!inTool && <LessonLimits limits={BAYES_LIMITS} />}
-
-      {!inTool && <LessonQuiz title="Check yourself" questions={BAYES_QUIZ} lesson={BAYES_STEPS} />}
-
-      {!inTool && <Box data-lesson-references="">
-        <Title order={5}>References</Title>
-        <Box component="ol" mt={6} mb={0} pl={22}>
-          {BAYES_REFERENCES.map((r) => (
-            <Box component="li" key={r.text} mb={6}>
-              <Text size="sm">
-                {r.text}
-                {r.doi && (<>{" "}doi:{r.doi}</>)}
-                {r.url && (<>{" "}{r.url}</>)}
-              </Text>
-              <Text size="xs" c="dimmed">{r.note}</Text>
-            </Box>
-          ))}
-        </Box>
-      </Box>}
     </Stack>
   );
 }
