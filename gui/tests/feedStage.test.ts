@@ -28,6 +28,16 @@
         |0.600 - 0.55| = 0.05
     Kirkbride carried onto the column: fraction 12/30 = 0.4 on 24 stages is
         0.4 x 24 = 9.6, rounded to stage 10
+    the operating lines of constant molar overflow (the live column), for
+        R = 2, D = B = 50 kmol/h, F = 100, q = 1, x_D = 0.9, x_B = 0.1:
+        rectifying slope 2/3, intercept 0.9/3 = 0.3;
+        L' = 2 x 50 + 1 x 100 = 200, V' = 200 - 50 = 150;
+        stripping slope 200/150 = 4/3, intercept -50 x 0.1/150 = -1/30;
+        they meet where (2/3) x + 0.3 = (4/3) x - 1/30, x = 0.5, y = 0.6333
+        (on the vertical q-line of a saturated liquid of z = 0.5);
+        q from the traffic: (150 + 50 - 2 x 50)/100 = 1
+    the intersection stage of x = 0.9 0.7 0.55 0.45 0.2 against x_I = 0.5:
+        the first stage at or below 0.5 is stage 4
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -44,13 +54,18 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 }));
 
 import {
-  PINCH_TOL, RECORD, SWEEP_IDS, costOfStagesOff, excessPercent, feedCurve, kirkbrideCost,
-  kirkbrideFraction, kirkbrideStage, normalisedCurve, optimum, optimumFraction, pointAt,
-  readProfile, sweepRecord, type FeedPoint, type SweepId,
+  FEED_KNOB_DEFAULTS, FEED_RECORDED_CASE, FEED_WITNESS,
+  PINCH_TOL, RECORD, SWEEP_IDS, bestOfSweep, costOfStagesOff, excessPercent, feedCurve,
+  intersectionStage, kirkbrideCost, kirkbrideFraction, kirkbrideStage, lineResidual,
+  liveFeedStages, liveOverrides, normalisedCurve, operatingLines, optimum, optimumFraction,
+  pointAt, readColumnRun, readProfile, staircase, sweepRecord, type ColumnRun, type FeedPoint,
+  type SweepId,
 } from "../src/case/feedStage.js";
+import { applyDictOverride } from "../src/case/methodRun.js";
+import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { systemRecord as designRecord } from "../src/case/columnDesign.js";
 import {
-  FEED_STAGE_LIMITS, FEED_STAGE_QUIZ, FEED_STAGE_STEPS,
+  FEED_STAGE_LIMITS, FEED_STAGE_OPENING, FEED_STAGE_QUIZ, FEED_STAGE_STEPS,
 } from "../src/ui/methods/feedStageLesson.js";
 import { FeedStageTool } from "../src/ui/methods/FeedStageTool.js";
 import { METHOD_FAMILIES, METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -191,14 +206,103 @@ describe("the page's own arithmetic, against hand calculations", () => {
   });
 });
 
+describe("the live column: the page's arithmetic over an engine run, against hand calculations", () => {
+  const hand = { R: 2, D: 50, B: 50, F: 100, q: 1, xD: 0.9, xB: 0.1 };
+  it("operating lines for R = 2, D = B = 50, q = 1, 0.9 / 0.1: slopes 2/3 and 4/3, meeting at (0.5, 0.6333)", () => {
+    const l = operatingLines(hand);
+    near(l.rect.m, 2 / 3, 1e-12); near(l.rect.b, 0.3, 1e-12);
+    near(l.Lp, 200, 1e-12); near(l.Vp, 150, 1e-12);
+    near(l.strip.m, 4 / 3, 1e-12); near(l.strip.b, -1 / 30, 1e-12);
+    near(l.cross.x, 0.5, 1e-12); near(l.cross.y, 0.3 + 1 / 3, 1e-12);
+  });
+  it("the intersection stage of a made-up profile against x_I = 0.5 is stage 4, kept inside 2 .. N-1", () => {
+    expect(intersectionStage([0.9, 0.7, 0.55, 0.45, 0.2], 0.5)).toBe(4);
+    expect(intersectionStage([0.4, 0.3, 0.2, 0.1], 0.5)).toBe(2);
+    expect(intersectionStage([0.9, 0.8, 0.7, 0.6], 0.5)).toBe(3);
+  });
+  //  A made-up run in the engine's own shape: three stages on the two hand lines, feed on stage 2.
+  //  x_1 = 0.75 (rectifying: y_2 = 0.8), x_2 = 0.4 (stripping: y_3 = 0.5), x_3 = x_B = 0.1.
+  const made = {
+    kpis: { column01: { nStages: 3, feedStage: 2, R: 2, D: 50 / 3600, B: 50 / 3600, x_D_LK: 0.9,
+      x_B_HK: 0.9, Q_reboiler_kW: 1000, V_boilup_kmol_h: 150, feed_feed_q: 1 } },
+    profiles: [{ unit: "column01", xAxis: "stage", columns: {
+      stage: [1, 2, 3], x_light: [0.75, 0.4, 0.1], x_heavy: [0.25, 0.6, 0.9],
+      y_light: [0.9, 0.8, 0.5], y_heavy: [0.1, 0.2, 0.5] } }],
+  } as unknown as RunResult;
+  it("reads a run: kmol/s to kmol/h, the feed by balance, q from the traffic, the light key by the distillate", () => {
+    const c = readColumnRun(made)!;
+    expect(c.lightKey).toBe("light");
+    near(c.D, 50, 1e-12); near(c.B, 50, 1e-12); near(c.F, 100, 1e-12);
+    near(c.xB, 0.1, 1e-12); near(c.z, 0.5, 1e-12);
+    near(c.q, (150 + 50 - 2 * 50) / 100, 1e-12);
+    expect(c.qPublished).toBe(1);
+    expect(c.x).toEqual([0.75, 0.4, 0.1]);
+    expect(readColumnRun(null)).toBeNull();
+    expect(readColumnRun({ kpis: {} } as unknown as RunResult)).toBeNull();
+  });
+  it("the made-up run's passing streams lie on the two lines, and its staircase joins its stages", () => {
+    const c = readColumnRun(made)!;
+    expect(lineResidual(c)).toBeLessThan(1e-12);
+    const st = staircase(c);
+    expect(st.x).toEqual([0.9, 0.75, 0.75, 0.4, 0.4, 0.1, 0.1]);
+    expect(st.y).toEqual([0.9, 0.9, 0.8, 0.8, 0.5, 0.5, 0.1]);
+  });
+  it("the best of a sweep is the run of purest distillate", () => {
+    const c = readColumnRun(made)!;
+    const worse: ColumnRun = { ...c, NF: 3, xD: 0.8 };
+    expect(bestOfSweep([worse, c])!.NF).toBe(2);
+    expect(bestOfSweep([])).toBeNull();
+  });
+  it("the sweep covers the stages from the second to the last but one", () => {
+    expect(liveFeedStages(6)).toEqual([2, 3, 4, 5]);
+    expect(liveFeedStages(FEED_KNOB_DEFAULTS.nStages).length).toBe(FEED_KNOB_DEFAULTS.nStages - 2);
+  });
+  it("the overrides address declared scalars of the bundled case, and the defaults are the case's own values", () => {
+    const dir = `tutorials/${FEED_WITNESS}/`;
+    const files: Record<string, string> = {
+      "system/flowsheetDict": read(dir + "system/flowsheetDict"), "0/feed": read(dir + "0/feed"),
+    };
+    expect(files["system/flowsheetDict"]).toContain("model       simultaneous;");
+    //  Writing the defaults and the case's own feed stage changes no value of the case
+    //  (the case writes its reflux ratio as 2.0, the override as 2: the same number).
+    for (const o of liveOverrides(FEED_KNOB_DEFAULTS, 8)) {
+      const before = files[o.file]!.replace(/(refluxRatio\s+)2\.0;/, "$12;");
+      const after = applyDictOverride(before, o);
+      expect(after.replace(/\s+/g, " "), `${o.file} ${"key" in o ? o.key : ""}`).toBe(before.replace(/\s+/g, " "));
+    }
+    //  And another value does reach the dict.
+    const moved = liveOverrides({ nStages: 20, refluxRatio: 3.5, feedT: 350 }, 11)
+      .reduce((acc, o) => ({ ...acc, [o.file]: applyDictOverride(acc[o.file]!, o) }), files);
+    expect(moved["system/flowsheetDict"]).toMatch(/nStages\s+20;/);
+    expect(moved["system/flowsheetDict"]).toMatch(/feedStage\s+11;/);
+    expect(moved["system/flowsheetDict"]).toMatch(/refluxRatio\s+3\.5;/);
+    expect(moved["0/feed"]).toMatch(/T\s+350 K;/);
+  });
+  it("the recorded sweeps name the bundled case they were made from", () => {
+    expect(read(`tutorials/${FEED_RECORDED_CASE}/system/outerDict`)).toContain("designSpec");
+  });
+});
+
 describe("what the rendered page prints is the recorded run's number", () => {
   const html = renderToStaticMarkup(
     createElement(MantineProvider, null, createElement(FeedStageTool)));
   const text = html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'")
     .replace(/\s+/g, " ");
-  it("opens on the first sweep and draws the four cards", () => {
-    for (const n of [1, 2, 3, 4]) expect(html).toContain(`data-feed-stage-card="${n}"`);
+  it("opens on the first sweep and draws the figure and the seven examples", () => {
+    expect(html).toContain("data-feed-stage-figure");
+    for (const n of [1, 2, 3, 4, 5, 6, 7]) {
+      expect(html).toContain(`data-feed-stage-card="${n}"`);
+      expect(text).toContain(`Example ${n}. `);
+    }
     expect(text).toContain(sweepRecord("A").label);
+  });
+  it("before the engine has answered, the live panels say so and print no value of their own", () => {
+    //  A static render runs no engine: the three live examples and the opening number wait.
+    expect(html.split("data-feed-stage-waiting").length - 1).toBeGreaterThanOrEqual(3);
+    expect(html).not.toContain("data-example-lines");
+    expect(html).not.toContain("data-example-q");
+    expect(text).toContain("appear here when the engine has solved the sweep");
+    expect(text).toContain(FEED_WITNESS);
   });
   it("prints every recorded reflux and duty of the first sweep, in a row of its feed stage", () => {
     for (const p of feedCurve("A")) {
@@ -245,25 +349,34 @@ describe("what the rendered page prints is the recorded run's number", () => {
     expect(text).toContain(`places the feed at ${fr.toFixed(2)} of the column`);
     expect(text).toContain(`stage ${st}, ${c.toFixed(1)} % above the optimum`);
   });
-  it("builds the page as a lesson document: lead, fixed sections, each card after its step", () => {
-    expect(html).toContain("data-lesson-lead");
-    for (const sec of ["question", "try", "see", "why", "check", "limits"])
-      expect(html).toContain(`data-lesson-section="${sec}"`);
+  it("builds the page as a handbook chapter: opening, figure first, a section per quantity, each example after its text", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+    const ids = ["optimum", "q-line", "fixed-reflux", "fixed-purities", "composition-matching", "kirkbride", "variation"];
     const at = (t: string): number => html.indexOf(t);
-    expect(at("1 · ")).toBeLessThan(at('data-feed-stage-card="1"'));
-    expect(at('data-feed-stage-card="1"')).toBeLessThan(at("2 · "));
-    expect(at("2 · ")).toBeLessThan(at('data-feed-stage-card="2"'));
-    expect(at('data-feed-stage-card="2"')).toBeLessThan(at("3 · "));
-    expect(at("3 · ")).toBeLessThan(at('data-feed-stage-card="3"'));
-    expect(at('data-feed-stage-card="3"')).toBeLessThan(at("4 · "));
-    expect(at("4 · ")).toBeLessThan(at('data-feed-stage-card="4"'));
+    let last = at("data-handbook-opening");
+    expect(last).toBeGreaterThan(-1);
+    ids.forEach((id, k) => {
+      const sec = at(`data-handbook-section="${id}"`), card = at(`data-feed-stage-card="${k + 1}"`);
+      expect(sec, id).toBeGreaterThan(last);
+      expect(card, `example ${k + 1}`).toBeGreaterThan(sec);
+      last = card;
+    });
+    //  The figure stands before the first section's text and its example.
+    expect(at("data-feed-stage-figure")).toBeGreaterThan(at('data-handbook-section="optimum"'));
+    expect(at("data-feed-stage-figure")).toBeLessThan(at('data-feed-stage-card="1"'));
+    for (const sec of ["check", "limits"]) expect(html).toContain(`data-lesson-section="${sec}"`);
+    expect(text).toContain("Problems");
+    //  Each section is titled by its quantity, and the title is drawn once.
+    for (const st of FEED_STAGE_STEPS) expect(html.split(`>${st.title.replace(/'/g, "&#x27;")}<`).length - 1, st.title).toBe(1);
   });
-  it("the lead's worked number is the recorded optimum and the cost of five stages off", () => {
-    const lead = html.slice(html.indexOf("data-lesson-lead"), html.indexOf("data-lesson-section"))
-      .replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    expect(lead).toContain(`on stage ${optimum("A").NF};`);
-    expect(lead).toContain(`five stages too high costs ${costOfStagesOff("A", -5)!.toFixed(1)} % more steam`);
-    expect(lead).toContain(`five too low ${costOfStagesOff("A", 5)!.toFixed(1)} %`);
+  it("is written as a handbook: no step numbers, no lead box, no coaching phrases", () => {
+    expect(text).not.toMatch(/\b[1-7] · /);
+    for (const w of ["Try it", "In ten minutes", "Check yourself", "you ", "your "])
+      expect(text.toLowerCase(), w).not.toContain(w.toLowerCase());
+    expect(FEED_STAGE_OPENING.length).toBeLessThan(900);
   });
   it("names the recorded run and the command that reproduces it", () => {
     expect(text).toContain("Recorded run");
@@ -276,22 +389,29 @@ describe("the lesson", () => {
   it("is registered, live, drawn after column-design, and declares the three origins it draws", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "feed-stage")!;
     expect(t.status).toBe("live");
-    expect([...t.origins].sort()).toEqual(["engine", "page", "reference"]);
+    //  The registry is edited once, by the architect: the chapter also draws "assumption" (the
+    //  values set in the controls), which joins this list at integration.
+    for (const k of ["engine", "page", "reference"]) expect(t.origins).toContain(k);
     expect(t.theory).toBe("ch:feed-stage");
     const steps = METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps.map((s) => s.tool);
     expect(steps.indexOf("feed-stage")).toBe(steps.indexOf("column-design") + 1);
     expect(METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps
       .find((s) => s.tool === "feed-stage")!.label).toBe("Feed");
   });
-  it("has four steps, seven limits and a quiz that names its steps", () => {
-    expect(FEED_STAGE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4]);
+  it("has seven sections, seven limits and five problems that name their sections", () => {
+    expect(FEED_STAGE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(FEED_STAGE_QUIZ.map((q) => q.id)).toEqual(["why-a-u", "plateau", "which-side", "kirkbride-trust", "one-stage-off"]);
+    expect(FEED_STAGE_LIMITS.map((l) => l.id)).toEqual(["recorded-run", "constant-overflow",
+      "saturated-liquid-feed", "single-feed", "equilibrium-stages", "kirkbride-range", "duty-not-cost"]);
+    //  A limit is titled by a noun phrase: no full stop, no verb form of a sentence.
+    for (const l of FEED_STAGE_LIMITS) expect(l.title, l.id).not.toMatch(/[.:]|\b(is|are|not|no)\b/);
     expect(FEED_STAGE_LIMITS.length).toBe(7);
     expect(FEED_STAGE_QUIZ.length).toBe(5);
     for (const q of FEED_STAGE_QUIZ) for (const n of q.steps)
       expect(FEED_STAGE_STEPS.some((s) => s.n === n)).toBe(true);
   });
   it("links to the McCabe and shortcut pages at steps those pages have", () => {
-    const m = FEED_STAGE_STEPS[1]!.leadsTo!, k = FEED_STAGE_STEPS[2]!.leadsTo!;
+    const m = FEED_STAGE_STEPS[0]!.leadsTo!, k = FEED_STAGE_STEPS[5]!.leadsTo!;
     expect(m.tool).toBe("mccabe");
     expect(k.tool).toBe("fug");
     expect(read("gui/src/ui/methods/mccabeLesson.ts")).toContain(m.stepTitle);
@@ -300,44 +420,53 @@ describe("the lesson", () => {
   it("quotes no number of the recorded run in its prose", () => {
     const prose = [...FEED_STAGE_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
       ...FEED_STAGE_LIMITS.map((l) => l.body)].join("\n")
-      .replace(/[A-Za-z]+\.cpp:[\d-]+/g, "");
+      + "\n" + FEED_STAGE_OPENING;
     expect(prose).not.toMatch(/\b\d+\.\d+\b/);
+    //  The chapter cites the engine by file; a line number in prose rots with the next edit.
+    expect(prose).not.toMatch(/\.(cpp|H):\d/);
   });
   it("uses no dash made of hyphens in its own prose", () => {
     const prose = [...FEED_STAGE_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
       ...FEED_STAGE_LIMITS.map((l) => l.body)].join("\n");
     expect(prose).not.toContain(" -- ");
   });
-  it("holds every engine citation to the text it claims", () => {
+  it("holds every engine claim to a text the cited file contains", () => {
     const all = [...FEED_STAGE_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
       ...FEED_STAGE_LIMITS.map((l) => l.body)].join("\n");
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
     const FILES: Record<string, string> = {
       "DesignSpec.cpp": "src/outerDriver/DesignSpec.cpp",
       "DistillationColumn.cpp": "src/unitOperations/distillation/DistillationColumn.cpp",
       "ShortcutColumn.cpp": "src/unitOperations/distillation/ShortcutColumn.cpp",
     };
-    const CLAIMS: Record<string, string | RegExp> = {
-      "DesignSpec.cpp:375": "solver::newtonND(residual, x0, opts)",
-      "DistillationColumn.cpp:726-727": /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/,
-      "DistillationColumn.cpp:7563": "kpis_[\"Q_reboiler_kW\"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;",
-      "ShortcutColumn.cpp:307": "Gilliland (Molokanov)",
-      "ShortcutColumn.cpp:314": "N_R/N_S = [ (z_HK/z_LK)",
-      "ShortcutColumn.cpp:329": "std::pow(std::max(inside, 1.0e-12), 0.206)",
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, lines] = c.split(":") as [string, string];
-      const src = read(FILES[file]!).split("\n");
-      const [a, b] = lines.split("-").map(Number);
-      const text = b === undefined ? (src[a! - 1] ?? "") : src.slice(a! - 1, b).join("\n");
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
+    //  The claim of the prose, and the text of the file that makes it true.
+    const CLAIMS: readonly [file: string, claim: string, text: string | RegExp][] = [
+      ["DesignSpec.cpp", "a Newton iteration around the whole column", "solver::newtonND(residual, x0, opts)"],
+      ["DistillationColumn.cpp", "the published key purities", /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/],
+      ["DistillationColumn.cpp", "the energy balance closed on the reboiler", "decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;"],
+      ["DistillationColumn.cpp", "constant molar overflow, with fullMESH as the model with stage energy balances",
+        "constant molar overflow -- no stage energy balance;"],
+      ["DistillationColumn.cpp", "the liquid part of the feed, qF, joins the liquid of the feed stage", "feedLiq[r.j] += r.q * r.F;"],
+      ["DistillationColumn.cpp", "L' = L + qF", "const scalar Lp  = Ll + q * F;"],
+      ["DistillationColumn.cpp", "the enthalpic q of a single-phase feed", "fq.q         = (HV - HF) / (HV - HL);"],
+      ["DistillationColumn.cpp", "a two-phase feed keeps its molar liquid fraction", /fq\.q = 1\.0 - st\.vf;\s*if \(st\.split\) return fq;/],
+      ["DistillationColumn.cpp", "the feed enthalpy at the feed's own pressure", "const scalar HF = feedEnthalpy(st, 1.0, T, Pfeed, z, thermo, h);"],
+      ["DistillationColumn.cpp", "a declared feedQuality that contradicts the stream stops the run", "refuseContradictoryFeedQuality(operDict, feedDict, *r.state, fq,"],
+      ["DistillationColumn.cpp", "the boil-up the page reads", "V_boilup_kmol_h"],
+      ["ShortcutColumn.cpp", "Gilliland in Molokanov's form", "Gilliland (Molokanov)"],
+      ["ShortcutColumn.cpp", "Kirkbride's equation", "N_R/N_S = [ (z_HK/z_LK)"],
+      ["ShortcutColumn.cpp", "the exponent", "std::pow(std::max(inside, 1.0e-12), 0.206)"],
+      ["ShortcutColumn.cpp", "the published feed stage is the stages above the feed", "feedStage = N - N_S;"],
+    ];
+    for (const file of Object.keys(FILES)) expect(all, `${file} is cited`).toContain(file);
+    for (const m of all.matchAll(/([A-Za-z]+\.(?:cpp|H))/g)) expect(FILES[m[1]!], `uncovered file ${m[1]}`).toBeDefined();
+    for (const [file, claim, want] of CLAIMS) {
+      const src = read(FILES[file]!);
+      if (typeof want === "string") expect(src.includes(want), `${file}: ${claim}`).toBe(true);
+      else expect(want.test(src), `${file}: ${claim}`).toBe(true);
     }
   });
   it("the Kirkbride exponent the formula shows is the one the engine line holds", () => {
-    expect(String(FEED_STAGE_STEPS[2]!.formula)).toContain("0.206");
+    expect(String(FEED_STAGE_STEPS[5]!.formula)).toContain("0.206");
     expect(read("src/unitOperations/distillation/ShortcutColumn.cpp")).toContain("0.206");
   });
   it("the case the page names exists with its designSpec and its two targets", () => {

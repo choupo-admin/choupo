@@ -13,23 +13,29 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  FeedStageTool (EduTools): "Where to feed" -- the feed stage of a column with
-  a fixed number of stages and a fixed specification.
+  FeedStageTool (EduTools): the chapter "Feed-stage location" -- a handbook
+  chapter with a live engine (C535, docs/design/c535-handbook-chapter.md).
 
-  THE TASK, in one sentence: my column has N stages and must meet two purities;
-  on which stage do I put the feed, and what does the wrong stage cost me in
-  steam?  The page answers in four cards, in that order.
+  WHAT THE READER DOES, in one sentence: a student who must place the feed of a
+  column, or look up why a misplaced feed costs separation, finds the
+  McCabe-Thiele diagram of a rigorous column and its controls on the first
+  screen and reads the section named by the quantity wanted.
 
-  WHERE EVERY NUMBER COMES FROM.  The rigorous column is solved by the engine
-  (`choupoSolve`, `model simultaneous`), a designSpec per feed stage holding
-  both key purities, and the answers are a RECORDED RUN: the table the page
-  reads is `gui/src/case/feedStageRecorded.json`, written by
-  `bin/curate/c560_feed_stage_table.py`.  A designSpec is about twenty MESH
-  solves, so a live sweep would cost minutes per knob turn.  What the page
-  computes itself is arithmetic it says so about (percentages above the least
-  duty, the position of the minimum, the pinched block of a profile, Kirkbride's
-  fraction carried onto the column); `case/feedStage.ts` holds it and contains
-  no physics.  The stage slider walks the RECORD; it runs nothing.
+  WHERE EVERY NUMBER COMES FROM.
+    * THE LIVE COLUMN (sections 1 to 3).  `choupoSolve` runs in the browser on
+      the bundled case `steady/distillation/column02_simultaneous` (benzene /
+      toluene, `model simultaneous`), with the stage count, the reflux ratio
+      and the feed temperature written from the controls, once per feed stage
+      (case/engineSeries.ts).  The stage compositions, the product purities,
+      the duty and the boil-up are the engine's.  The operating lines, their
+      intersection, the q read from the traffic and the staircase joined
+      through the engine's points are the page's arithmetic
+      (case/feedStage.ts), and each panel says so.
+    * THE RECORDED SWEEPS (sections 4 to 7).  A designSpec per feed stage
+      holding both key purities is about twenty column solves, so those
+      answers are a RECORDED RUN: `gui/src/case/feedStageRecorded.json`,
+      written by `bin/curate/c560_feed_stage_table.py`.  Kirkbride's stage is
+      the engine's shortcut column, recorded in the same file.
 
   Theory: \label{ch:feed-stage} in docs/theoryGuide.tex.
 \*---------------------------------------------------------------------------*/
@@ -40,16 +46,19 @@ import {
 } from "@mantine/core";
 
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
-import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  FEED_STAGE_LIMITS, FEED_STAGE_QUIZ, FEED_STAGE_STEPS,
+  FEED_STAGE_LIMITS, FEED_STAGE_OPENING, FEED_STAGE_QUIZ, FEED_STAGE_STEPS,
 } from "./feedStageLesson.js";
 import {
-  PINCH_TOL, SWEEP_IDS, costOfStagesOff, excessPercent, feedCurve, kirkbrideCost,
-  kirkbrideFraction, kirkbrideStage, normalisedCurve, optimum, optimumFraction, pointAt,
-  readProfile, sweepRecord, type SweepId,
+  FEED_KNOB_DEFAULTS, FEED_RECORDED_CASE, FEED_WITNESS, PINCH_TOL, RECORD, SWEEP_IDS,
+  bestOfSweep, costOfStagesOff, excessPercent, feedCurve, intersectionStage, kirkbrideCost,
+  kirkbrideFraction, kirkbrideStage, lineResidual, liveFeedStages, liveOverrides,
+  normalisedCurve, operatingLines, optimum, optimumFraction, pointAt, readColumnRun,
+  readProfile, staircase, sweepRecord, type ColumnRun, type FeedKnobValues, type SweepId,
 } from "../../case/feedStage.js";
+import { useEngineSeries } from "../../case/engineSeries.js";
 import { systemRecord as designRecord } from "../../case/columnDesign.js";
 
 // ---- the knob ---------------------------------------------------------------------
@@ -59,10 +68,23 @@ const FEED_KNOB: PanelKnob = {
   label: "Feed stage, counted from the top",
   unit: "stage",
   min: 2, max: 29, step: 1,
-  why: "Walks the recorded sweep: every stage is a column the engine solved at the "
-    + "same specification, so the marker moves along the U and the chips print "
-    + "that column's reflux and duty. The slider runs nothing.",
+  why: "Selects the column shown among those the engine solved, one per feed stage: at the "
+    + "same reflux in the live sweep, at the same purities in the recorded sweeps.",
 };
+
+/** The three controls of the live column; each writes one declared scalar of the bundled case. */
+const LIVE_KNOBS: readonly PanelKnob[] = [
+  { id: "nStages", label: "Equilibrium stages \\(N\\), reboiler included", unit: "stages",
+    min: 8, max: 24, step: 1,
+    why: "nStages of the column. Every change solves the column again for each feed stage." },
+  { id: "refluxRatio", label: "Reflux ratio \\(R = L/D\\)", unit: "",
+    min: 1.2, max: 5, step: 0.1,
+    why: "refluxRatio of the column; with the distillate rate it fixes the slope of both operating lines." },
+  { id: "feedT", label: "Feed temperature \\(T_F\\)", unit: "K",
+    min: 320, max: 390, step: 1,
+    why: "Temperature of the feed stream at 1 atm. The engine derives the feed quality q from it: "
+      + "subcooled liquid below the bubble point, two phases between bubble and dew point, superheated vapour above." },
+];
 
 /** The knob for a sweep: the same declaration, ended at the last interior stage of its column. */
 const feedKnob = (N: number): PanelKnob => ({ ...FEED_KNOB, max: N - 1 });
@@ -73,19 +95,29 @@ const PROFILE_SWEEP: SweepId = "A";
 
 const GRID = "var(--mantine-color-default-border)";
 
-function Panel({ n, title, origin, originNote, children }: {
-  n: number; title: string; origin: OriginKind | readonly OriginKind[];
-  originNote?: string; children: ReactNode;
+/** A panel of the chapter: the figure (no number) or a worked example, headed "Example n",
+ *  standing in the text where its quantity is defined.  Its origin mark is at its head. */
+function Panel({ n, title, origin, originNote, run, arithmetic, set, children }: {
+  n?: number; title: string; origin: OriginKind | readonly OriginKind[];
+  originNote?: string; run?: EngineRun; arithmetic?: string; set?: readonly string[];
+  children: ReactNode;
 }): JSX.Element {
   return (
-    <Box px="sm" py="sm" data-feed-stage-card={n}
+    <Box px="sm" py="sm" {...(n === undefined ? { "data-feed-stage-figure": "" } : { "data-feed-stage-card": n, "data-example": n })}
       style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Title order={5} mb={4}>{title}</Title>
-      <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
+      <Title order={5} mb={4}>{n === undefined ? title : `Example ${n}. ${title}`}</Title>
+      <Box mb={8}>
+        <OriginMark of={origin} note={originNote} run={run} arithmetic={arithmetic} set={set} />
+      </Box>
       <Stack gap={10}>{children}</Stack>
     </Box>
   );
 }
+
+/** The recorded sweeps as an engine run: the case they were made from and the tree that ran it. */
+const RECORDED_RUN: EngineRun = {
+  mode: "recorded", case: FEED_RECORDED_CASE, commit: RECORD.engine.treeCommit ?? "unrecorded",
+};
 
 function Chip({ children, color = "cyan", filled = false }: {
   children: ReactNode; color?: string; filled?: boolean;
@@ -145,9 +177,9 @@ const COL = {
   series: ["#26c6da", "#ffb74d", "#ce93d8", "#a5d6a7"],
 };
 
-function ChartBox({ spec }: { spec: ChartSpec }): JSX.Element {
+function ChartBox({ spec, height = 380 }: { spec: ChartSpec; height?: number }): JSX.Element {
   return (
-    <Box style={{ height: 380, minWidth: 0 }} data-feed-stage-chart="">
+    <Box style={{ height, minWidth: 0 }} data-feed-stage-chart="">
       <Suspense fallback={<Group gap={8} p="md"><Loader size="sm" />
         <Text size="sm" c="dimmed">loading the plot…</Text></Group>}>
         <Chart spec={spec} />
@@ -226,11 +258,106 @@ function normalisedSpec(): ChartSpec {
     xRange: [0, 1], yRange: [0.95, Math.min(Math.max(...tops), 4)] };
 }
 
+// ---- the live column's two charts (they lay the engine's numbers and the page's lines out) ----
+
+/** The McCabe-Thiele diagram of one engine run: its stage compositions, the staircase through
+ *  them, and the page's two operating lines and q-line. */
+function xySpec(c: ColumnRun): ChartSpec {
+  const { rect, strip, cross } = operatingLines(c);
+  const st = staircase(c);
+  const at = (l: { m: number; b: number }, x: number): number => l.m * x + l.b;
+  const traces: object[] = [
+    { type: "scatter", mode: "lines", name: "y = x", x: [0, 1], y: [0, 1],
+      line: { color: COL.grey, width: 1 }, hoverinfo: "skip" },
+    { type: "scatter", mode: "lines+markers", name: "engine: liquid and vapour leaving each stage (equilibrium)",
+      x: c.x, y: c.y, line: { color: COL.rig, width: 1.5, shape: "spline" }, marker: { color: COL.rig, size: 7 },
+      customdata: c.x.map((_, j) => j + 1),
+      hovertemplate: "stage %{customdata}<br>x = %{x:.4f}<br>y = %{y:.4f}<extra></extra>" },
+    { type: "scatter", mode: "lines", name: "staircase through the engine's stages", x: st.x, y: st.y,
+      line: { color: COL.series[2], width: 1.5 }, hoverinfo: "skip" },
+    { type: "scatter", mode: "lines", name: "rectifying line (page, on the engine's R and x_D)",
+      x: [c.xB, c.xD], y: [at(rect, c.xB), c.xD], line: { color: COL.fug, width: 1.5, dash: "dash" } },
+    { type: "scatter", mode: "lines", name: "stripping line (page, on the engine's flows and x_B)",
+      x: [c.xB, c.xD], y: [c.xB, at(strip, c.xD)], line: { color: COL.good, width: 1.5, dash: "dash" } },
+    { type: "scatter", mode: "lines+markers", name: "q-line, from (z, z) to the intersection",
+      x: [c.z, cross.x], y: [c.z, cross.y], line: { color: COL.warm, width: 2 },
+      marker: { color: COL.warm, size: 8, symbol: "x" } },
+    { type: "scatter", mode: "markers", name: `feed stage ${c.NF}`,
+      x: [c.x[c.NF - 1]], y: [c.y[c.NF - 1]], marker: { size: 14, symbol: "diamond", color: COL.warm } },
+  ];
+  return { title: `Stages of the column with the feed on stage ${c.NF}, light key ${c.lightKey}, 1 atm`,
+    x: `liquid mole fraction of ${c.lightKey}, x`, y: `vapour mole fraction of ${c.lightKey}, y`,
+    traces, xRange: [0, 1], yRange: [0, 1] };
+}
+
+/** Product purities of the live sweep against the feed stage, at the reflux of the controls. */
+function sweepSpec(runs: readonly ColumnRun[], nf: number, ruleStage: number | null): ChartSpec {
+  const best = bestOfSweep(runs);
+  const sel = runs.find((r) => r.NF === nf);
+  const traces: object[] = [
+    { type: "scatter", mode: "lines+markers", name: "distillate, light key x_D",
+      x: runs.map((r) => r.NF), y: runs.map((r) => r.xD), line: { color: COL.rig, width: 2.5 },
+      marker: { color: COL.rig, size: 7 } },
+    { type: "scatter", mode: "lines+markers", name: "bottoms, heavy key",
+      x: runs.map((r) => r.NF), y: runs.map((r) => r.xB_HK), line: { color: COL.series[2], width: 1.5, dash: "dot" },
+      marker: { color: COL.series[2], size: 5 } },
+  ];
+  if (best) traces.push({ type: "scatter", mode: "markers", name: "purest distillate of the sweep",
+    x: [best.NF], y: [best.xD], marker: { size: 15, symbol: "star", color: COL.good } });
+  if (sel) traces.push({ type: "scatter", mode: "markers", name: "feed stage of the slider",
+    x: [sel.NF], y: [sel.xD], marker: { size: 14, symbol: "diamond", color: COL.warm } });
+  const lo = runs.length > 0 ? Math.min(...runs.map((r) => Math.min(r.xD, r.xB_HK))) : 0;
+  const shapes: object[] = [];
+  const annotations: object[] = [];
+  if (ruleStage !== null) {
+    shapes.push({ type: "line", x0: ruleStage, x1: ruleStage, y0: lo, y1: 1, line: { color: COL.fug, width: 2, dash: "dash" } });
+    annotations.push({ x: ruleStage, y: 1, text: "intersection rule", showarrow: false, yanchor: "bottom", font: { color: COL.fug } });
+  }
+  return { title: "Product purity against feed stage, at fixed reflux and distillate rate",
+    x: "feed stage N_F (from the top)", y: "mole fraction in the product", traces, shapes, annotations };
+}
+
+const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+
 // ---- the tool -------------------------------------------------------------------------
 
 export function FeedStageTool(): JSX.Element {
   const [sweep, setSweep] = useState<SweepId>("A");
   const [nfAsked, setNfAsked] = useState(() => optimum("A").NF + 5);
+
+  // ---- the live column: one engine run per feed stage, for the three controls ----
+  const [knobs, setKnobs] = useState<FeedKnobValues>(FEED_KNOB_DEFAULTS);
+  const [nfLiveAsked, setNfLiveAsked] = useState(8);
+  const liveStages = useMemo(() => liveFeedStages(knobs.nStages), [knobs.nStages]);
+  const liveKey = JSON.stringify(knobs);
+  const livePoints = useMemo(
+    () => liveStages.map((s) => ({ label: `N_F = ${s}`, overrides: liveOverrides(knobs, s) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [liveKey]);
+  const series = useEngineSeries(FEED_WITNESS, livePoints, liveKey, "choupoSolve");
+  const liveRuns = useMemo(
+    () => series.results.map((r) => readColumnRun(r)).filter((r): r is ColumnRun => r !== null),
+    [series.results]);
+  const nfLive = clamp(Math.round(nfLiveAsked), 2, knobs.nStages - 1);
+  const live = liveRuns.find((r) => r.NF === nfLive) ?? null;
+  const liveBest = series.busy ? null : bestOfSweep(liveRuns);
+  const liveLines = live ? operatingLines(live) : null;
+  // The intersection rule is read on the column whose feed is where the rule puts it: the
+  // run of the sweep whose own feed stage is the stage its own profile and lines name.
+  const ruleRun = liveRuns.find((r) => intersectionStage(r.x, operatingLines(r).cross.x) === r.NF) ?? null;
+  const ruleStage = ruleRun?.NF ?? null;
+  const liveRun: EngineRun = {
+    mode: "live", case: FEED_WITNESS, busy: series.busy, runKey: `${liveKey}:${series.done}`,
+    responds: ["stages", "reflux ratio", "feed temperature", "feed stage"],
+  };
+  const LIVE_SET = [`N = ${knobs.nStages}`, `R = ${knobs.refluxRatio}`, `T_F = ${knobs.feedT} K`, `N_F = ${nfLive}`];
+  const waiting = (
+    <Text size="sm" c="dimmed" data-feed-stage-waiting="">
+      {series.failures.length > 0 && !series.busy
+        ? `The engine did not solve this column: ${series.failures[0]!.message}`
+        : "The values appear here when the engine has solved the column."}
+    </Text>
+  );
 
   const rec = sweepRecord(sweep);
   const pts = useMemo(() => feedCurve(sweep), [sweep]);
@@ -259,10 +386,20 @@ export function FeedStageTool(): JSX.Element {
     setNfAsked(optimum(v).NF + 5);
   };
 
+  const mixture = (
+    <Group gap={10} align="center" wrap="wrap">
+      <Text size="sm" fw={600}>Recorded sweep</Text>
+      <SegmentedControl size="xs" value={sweep} onChange={(v) => setSweepTo(v as SweepId)}
+        data={SWEEP_IDS.map((id) => ({ label: sweepRecord(id).label, value: id }))} />
+    </Group>
+  );
+
   const card1 = (
-    <Panel n={1} title="Try it: the reboiler duty against the feed stage"
-      origin={["engine", "page"]}
-      originNote="a RECORDED run of the engine's rigorous simultaneous column, one designSpec per feed stage; the percentages are this page's arithmetic">
+    <Panel n={4} title="Reboiler duty against feed stage at fixed purities"
+      origin={["engine", "page"]} run={RECORDED_RUN}
+      arithmetic="per cent above the least duty = 100 × (Q_reb ÷ least Q_reb of the sweep − 1)"
+      originNote="a recorded run of the engine's rigorous simultaneous column, one designSpec per feed stage; the percentages are the page's arithmetic">
+      {mixture}
       <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
         <Stack gap={8}><KnobSlider knob={feedKnob(rec.N)} value={nf} onChange={setNfAsked} showWhy /></Stack>
         <Stack gap={8}>
@@ -309,9 +446,10 @@ export function FeedStageTool(): JSX.Element {
   );
 
   const card2 = (
-    <Panel n={2} title="Try it: the liquid the feed meets, stage by stage"
-      origin={["engine", "page"]}
-      originNote="the engine's own stage profile of each recorded column; the gap and the pinched block are this page's reading of it">
+    <Panel n={5} title="Liquid composition on the feed stage"
+      origin={["engine", "page"]} run={RECORDED_RUN}
+      arithmetic="gap = |x on the feed stage − z|; pinched block = the run of stages next to the feed stage whose liquid changes by less than the tolerance from one stage to the next"
+      originNote="the engine's stage profile of each recorded column; the gap and the pinched block are the page's reading of it">
       <Group gap={8} wrap="wrap">
         <Chip color="gray">profiles recorded for: {recA.label}</Chip>
         <Chip filled color="teal">
@@ -328,8 +466,8 @@ export function FeedStageTool(): JSX.Element {
       </Group>
       {sweep !== PROFILE_SWEEP && (
         <Text size="xs" c="dimmed">
-          The stage profiles were recorded for the first sweep only, so this card shows that sweep, at the
-          slider&apos;s stage where it exists.
+          Stage profiles are recorded for the first sweep, so this example shows that sweep, at the
+          stage of the slider where it exists.
         </Text>
       )}
       <ChartBox spec={profileSpec(nfA)} />
@@ -355,16 +493,17 @@ export function FeedStageTool(): JSX.Element {
       </Wide>
       <Text size="xs" c="dimmed">
         A pinched block is the page&apos;s definition: the run of stages next to the feed stage over which
-        the liquid composition changes by less than {f(PINCH_TOL, 3)} from one stage to the next. It is a
-        reading of the profile, not a quantity the engine publishes.
+        the liquid composition changes by less than {f(PINCH_TOL, 3)} from one stage to the next. It is the
+        page&apos;s reading of the profile the engine publishes.
       </Text>
     </Panel>
   );
 
   const card3 = (
-    <Panel n={3} title="Try it: Kirkbride's estimate against the rigorous optimum"
-      origin={["engine", "page", "reference"]}
-      originNote="the engine's shortcut column run at the rigorous optimum's reflux, and the engine's rigorous sweep; Kirkbride's equation is from the literature, the carrying of its fraction onto N stages is this page's">
+    <Panel n={6} title="Kirkbride's stage against the rigorous optimum"
+      origin={["engine", "page", "reference"]} run={RECORDED_RUN}
+      arithmetic="Kirkbride stage on the N-stage column = round(N × feed stage of the shortcut ÷ its Gilliland stage count)"
+      originNote="the engine's shortcut column run at the reflux of the rigorous optimum, and the engine's rigorous sweep; Kirkbride's equation is from the literature, the carrying of its fraction onto N stages is the page's">
       <Group gap={8} wrap="wrap">
         <Chip filled color="teal">
           {rec.label}: optimum on stage {opt.NF}; Kirkbride puts the feed on stage {kStage ?? "n/a"}
@@ -412,9 +551,10 @@ export function FeedStageTool(): JSX.Element {
   );
 
   const card4 = (
-    <Panel n={4} title="Try it: the optimum moves"
-      origin={["engine", "page"]}
-      originNote="four recorded sweeps of the engine's rigorous column, normalised by this page">
+    <Panel n={7} title="Position of the optimum in four sweeps"
+      origin={["engine", "page"]} run={RECORDED_RUN}
+      arithmetic="abscissa = N_F ÷ N; ordinate = Q_reb ÷ least Q_reb of the sweep"
+      originNote="four recorded sweeps of the engine's rigorous column, normalised by the page">
       <ChartBox spec={normalisedSpec()} />
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-feed-stage-table="moves">
@@ -443,52 +583,175 @@ export function FeedStageTool(): JSX.Element {
             ethanol / water sweep that is stage {designStage}, {pct(designCost)} above the optimum
           </Chip>)}
       </Group>
-      <Alert color="yellow" variant="light" title="What to do in practice">
+      <Alert color="gray" variant="light" title="Design procedure">
         <Text size="xs">
-          Choose the stage count first, then sweep the feed stage on the rigorous column: a few runs around
-          Kirkbride&apos;s stage on a nearly ideal mixture, a full sweep on a non-ideal one. The sweeps above
-          are the same procedure, recorded.
+          The stage count is chosen first; the feed stage is then swept on the rigorous column, a few runs
+          around Kirkbride&apos;s stage for a nearly ideal mixture and the full range for a non-ideal one.
+          The four sweeps of this example are that procedure, recorded.
         </Text>
       </Alert>
     </Panel>
   );
 
-  const a = sweepRecord("A");
-  const lead = (
-    <>
-      The question: my column has a fixed number of stages and must meet two purities, so on which
-      stage does the feed go, and what does the wrong stage cost in steam? The one idea: feed where
-      the column&apos;s liquid already has the feed&apos;s composition, and let the engine confirm it
-      with a sweep. The first number: on the {a.label} column the least duty is with the feed on stage{" "}
-      {optimum("A").NF}; five stages too high costs {pct(costOfStagesOff("A", -5)!)} more steam and five
-      too low {pct(costOfStagesOff("A", 5)!)}.
-    </>
+  // ---- the figure: the live column on the McCabe-Thiele diagram, and its sweep ----
+  const setKnob = (id: string, v: number): void => setKnobs((k) => ({ ...k, [id]: v }));
+  const figure = (
+    <Panel title="Rigorous column on the McCabe-Thiele diagram, and the sweep of its feed stage"
+      origin={["engine", "page", "assumption"]} run={liveRun} set={LIVE_SET}
+      arithmetic="rectifying line y = R/(R+1) x + x_D/(R+1); stripping line y = (L'/V') x − (B/V') x_B with L' = R D + q F, V' = L' − B; q = (V' + B − R D)/F; F = D + B; z = (D x_D + B x_B)/F"
+      originNote="stage compositions, purities and flows: the engine's simultaneous column, solved once per feed stage; operating lines, q-line and staircase: the page's, on the engine's values">
+      <Box style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+        {live ? <ChartBox spec={xySpec(live)} height={360} />
+          : <Box style={{ height: 360 }} data-feed-stage-chart="">{waiting}</Box>}
+        {liveRuns.length > 0 ? <ChartBox spec={sweepSpec(liveRuns, nfLive, ruleStage)} height={360} />
+          : <Box style={{ height: 360 }} data-feed-stage-chart="" />}
+      </Box>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
+        <KnobSlider knob={feedKnob(knobs.nStages)} value={nfLive} onChange={setNfLiveAsked} />
+        {LIVE_KNOBS.map((k) => (
+          <KnobSlider key={k.id} knob={k} value={knobs[k.id as keyof FeedKnobValues]}
+            onChange={(v) => setKnob(k.id, v)} showWhy />))}
+      </Box>
+      <Group gap={8} wrap="wrap" data-feed-stage-live="">
+        <Chip color="gray">
+          benzene / toluene, 1 atm, D = {live ? f(live.D, 1) : "…"} kmol/h of F = {live ? f(live.F, 1) : "…"} kmol/h
+        </Chip>
+        {live && (
+          <Chip filled color="teal">
+            feed on stage {live.NF}: x_D = {f(live.xD, 4)}, heavy key in the bottoms {f(live.xB_HK, 4)},
+            Q_reb = {f(live.Qreb_kW, 1)} kW
+          </Chip>)}
+        {live && <Chip>q = {f(live.q, 3)}</Chip>}
+        {liveBest && (
+          <Chip color="gray">purest distillate of the sweep: stage {liveBest.NF}, x_D = {f(liveBest.xD, 4)}</Chip>)}
+        {series.busy && <Chip color="yellow">solving: {series.done} of {liveStages.length} feed stages</Chip>}
+        {series.failures.length > 0 && !series.busy && (
+          <Chip color="orange">{series.failures.length} feed stage(s) without a solution: {series.failures[0]!.label}</Chip>)}
+      </Group>
+      <Text size="xs" c="dimmed">
+        Case <code>{FEED_WITNESS}</code>, solved by <code>choupoSolve</code> with <code>nStages</code>,{" "}
+        <code>refluxRatio</code>, <code>feedStage</code> and the feed temperature written from the controls.
+        The first values are those the case declares. Pressure 1 atm; stage 1 is the top stage and
+        the reboiler the last; the equilibrium curve is drawn through the stages the engine solved.
+      </Text>
+    </Panel>
   );
 
-  const mixture = (
-    <Group gap={10} align="center" wrap="wrap">
-      <Text size="sm" fw={600}>Recorded sweep</Text>
-      <SegmentedControl size="xs" value={sweep} onChange={(v) => setSweepTo(v as SweepId)}
-        data={SWEEP_IDS.map((id) => ({ label: sweepRecord(id).label, value: id }))} />
-    </Group>
+  const exLines = (
+    <Panel n={1} title="Operating lines and their intersection"
+      origin={["engine", "page", "assumption"]} run={liveRun} set={LIVE_SET}
+      arithmetic="L' = R D + q F; V' = L' − B; slopes R/(R+1) and L'/V'; x_I where the two lines are equal; distance = |y of stage j+1 − line at x of stage j|">
+      {live && liveLines ? (
+        <Text size="sm" data-example-lines="">
+          The engine&apos;s column with the feed on stage {live.NF} has R = {f(live.R, 2)}, D = {f(live.D, 2)} kmol/h,
+          B = {f(live.B, 2)} kmol/h, x_D = {f(live.xD, 4)} and x_B = {f(live.xB, 4)} ({live.lightKey}), and a
+          boil-up V&apos; = {f(live.Vboil, 2)} kmol/h. The liquid below the feed is L&apos; = {f(liveLines.Lp, 2)} kmol/h.
+          The rectifying line has slope {f(liveLines.rect.m, 4)} and intercept {f(liveLines.rect.b, 4)}; the
+          stripping line has slope {f(liveLines.strip.m, 4)}. They meet at x_I = {f(liveLines.cross.x, 4)},
+          y = {f(liveLines.cross.y, 4)}. The engine&apos;s passing streams lie on these lines to
+          within {lineResidual(live).toExponential(1)} in mole fraction: stages above the feed on the rectifying
+          line, the feed stage and those below it on the stripping line.
+          {ruleStage !== null
+            ? ` In the sweep, the column whose feed stage is the first stage with liquid at or below its own x_I is the one fed on stage ${ruleStage}`
+            : " In this sweep the intersection rule selects none of the feed stages solved"}
+          {liveBest ? `; the purest distillate of the sweep is with the feed on stage ${liveBest.NF}.` : "."}
+        </Text>) : waiting}
+    </Panel>
   );
+
+  const liveQ = live && live.qPublished !== null ? live.qPublished : null;
+  const exQ = (
+    <Panel n={2} title="Feed quality and q-line of the feed of the controls"
+      origin={["engine", "page", "assumption"]} run={liveRun} set={LIVE_SET}
+      arithmetic="q = (V' + B − R D)/F with the engine's boil-up V'; slope of the q-line = q/(q − 1)">
+      {live && liveLines ? (
+        <Text size="sm" data-example-q="">
+          The feed is set at {f(knobs.feedT, 0)} K. From the column&apos;s traffic,
+          q = ({f(live.Vboil, 2)} + {f(live.B, 2)} − {f(live.R, 2)} × {f(live.D, 2)}) / {f(live.F, 2)} = {f(live.q, 4)}.
+          {liveQ !== null
+            ? ` The engine publishes its enthalpic value for this single-phase feed, q = ${f(liveQ, 4)}.`
+            : " For this feed the engine publishes no enthalpic q: the feed arrives in two phases and q is its molar liquid fraction."}
+          {Math.abs(live.q - 1) > 1e-6
+            ? ` The q-line through (z, z) = (${f(live.z, 3)}, ${f(live.z, 3)}) has slope ${f(live.q / (live.q - 1), 2)}`
+            : ` The q-line through (z, z) = (${f(live.z, 3)}, ${f(live.z, 3)}) is vertical`}
+          {" "}and meets the rectifying line at x_I = {f(liveLines.cross.x, 4)}.
+          A colder feed raises q and moves the intersection towards higher x, so the optimum feed stage moves up;
+          a more vaporised feed lowers q and moves it down.
+        </Text>) : waiting}
+    </Panel>
+  );
+
+  const exSweep = (
+    <Panel n={3} title="Product purity against feed stage at fixed reflux"
+      origin={["engine", "page", "assumption"]} run={liveRun} set={LIVE_SET}
+      arithmetic="loss of x_D = highest x_D of the sweep − x_D at that feed stage">
+      {liveRuns.length > 0 ? (
+        <>
+          {live && liveBest && (
+            <Text size="sm" data-example-sweep="">
+              At R = {f(live.R, 2)} and N = {live.N}, the purest distillate of the sweep is x_D = {f(liveBest.xD, 4)},
+              with the feed on stage {liveBest.NF}. With the feed on stage {live.NF} the column
+              gives x_D = {f(live.xD, 4)}, a loss of {f(liveBest.xD - live.xD, 4)} in mole fraction, at a reboiler
+              duty of {f(live.Qreb_kW, 1)} kW against {f(liveBest.Qreb_kW, 1)} kW.
+            </Text>)}
+          <Wide>
+            <Table withTableBorder withColumnBorders fz="xs" data-feed-stage-table="live">
+              <Table.Thead><Table.Tr>
+                <Table.Th>feed stage</Table.Th><Table.Th>x_D (light key)</Table.Th>
+                <Table.Th>bottoms (heavy key)</Table.Th><Table.Th>q</Table.Th>
+                <Table.Th>Q_reb [kW]</Table.Th><Table.Th>loss of x_D</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {liveRuns.map((r) => (
+                  <Table.Tr key={r.NF} fw={liveBest && r.NF === liveBest.NF ? 700 : undefined}>
+                    <Table.Td>{r.NF}</Table.Td><Table.Td>{f(r.xD, 4)}</Table.Td>
+                    <Table.Td>{f(r.xB_HK, 4)}</Table.Td><Table.Td>{f(r.q, 3)}</Table.Td>
+                    <Table.Td>{f(r.Qreb_kW, 1)}</Table.Td>
+                    <Table.Td>{liveBest ? f(liveBest.xD - r.xD, 4) : "…"}</Table.Td>
+                  </Table.Tr>))}
+              </Table.Tbody>
+            </Table>
+          </Wide>
+        </>) : waiting}
+    </Panel>
+  );
+
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock => ({
+    id, title: FEED_STAGE_STEPS.find((st) => st.n === n)!.title,
+    pieces: [{ kind: "step", n }, ...after],
+  });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "optimum", title: FEED_STAGE_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(exLines)] },
+    section("q-line", 2, bench(exQ)),
+    section("fixed-reflux", 3, bench(exSweep)),
+    section("fixed-purities", 4, bench(card1)),
+    section("composition-matching", 5, bench(card2)),
+    section("kirkbride", 6, bench(card3)),
+    section("variation", 7, bench(card4)),
+  ];
 
   const doc: LessonDoc = {
-    title: "Where to feed",
-    lead,
-    question: "Four questions in the order a design meets them: what the feed stage does to the "
-      + "reflux, why a misplaced feed costs steam, how far Kirkbride's estimate can be trusted, and "
-      + "how the best stage moves with the specification and the mixture.",
+    form: "handbook",
+    title: "Feed-stage location",
+    question: FEED_STAGE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {live && liveBest
+            ? <>In the column of the controls ({live.N} stages, R = {f(live.R, 2)}, feed at {f(knobs.feedT, 0)} K,
+              q = {f(live.q, 3)}) the purest distillate is obtained with the feed on stage {liveBest.NF},
+              x_D = {f(liveBest.xD, 4)}; with the feed on stage {live.NF} the same column gives
+              x_D = {f(live.xD, 4)}.</>
+            : <>The optimum feed stage of the column of the controls and its distillate purity appear here
+              when the engine has solved the sweep.</>}
+        </Text>
+        <OriginMark of={["engine", "assumption"]} run={liveRun} set={LIVE_SET} />
+      </Group>
+    ),
     steps: FEED_STAGE_STEPS, quiz: FEED_STAGE_QUIZ, limits: FEED_STAGE_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: card1 }],
-      see: [
-        { kind: "step", n: 2 }, { kind: "bench", node: card2 },
-        { kind: "step", n: 3 }, { kind: "bench", node: card3 },
-      ],
-      why: [{ kind: "step", n: 4 }, { kind: "bench", node: card4 }],
-    },
+    blocks,
   };
-  return <LessonDocument tool="feed-stage" doc={doc} alerts={mixture} />;
+  return <LessonDocument tool="feed-stage" doc={doc} />;
 }
