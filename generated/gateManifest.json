@@ -93,8 +93,8 @@
     },
     "check_backlog": {
       "exit": 0,
-      "claim": "check_backlog: OK -- 587 items, every one headed in DEV.md 4c has its row (DONE 427, PARTIAL 27, OPEN 40, ROADMAP 48, DROPPED 7, NOT-AN-ITEM 38); every open or partial item has a rank and a reason; 386 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
-      "seconds": 6.8
+      "claim": "check_backlog: OK -- 593 items, every one headed in DEV.md 4c has its row (DONE 427, PARTIAL 27, OPEN 46, ROADMAP 48, DROPPED 7, NOT-AN-ITEM 38); every open or partial item has a rank and a reason; 387 named commits are in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
+      "seconds": 7.2
     },
     "check_bashrc_path": {
       "exit": 0,
@@ -188,8 +188,8 @@
     },
     "check_capability_index": {
       "exit": 0,
-      "claim": "check_capability_index: OK: 346 typed name(s) resolved against their registries, 305 path(s) present (221 witness case(s)), 281 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
-      "seconds": 3.7
+      "claim": "check_capability_index: OK: 347 typed name(s) resolved against their registries, 297 path(s) present (224 witness case(s)), 289 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
+      "seconds": 4.0
     },
     "check_carried_kinds": {
       "exit": 0,
@@ -198,8 +198,8 @@
     },
     "check_case_records": {
       "exit": 0,
-      "claim": "check_case_records: OK -- 653 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (2025 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
-      "seconds": 6.1
+      "claim": "check_case_records: OK -- 653 referencing case(s): no local record equals the catalogue's, every homonym is declared with its reason (or held), 0 held cop(ies) against a ceiling of 0, no pin names a record read alone, no pair is addressed by a path or typed inline outside a fit, and no path a case writes has a catalogue homonym (2027 cases read for it).  NOT CHECKED: that every case has a manifest (check_sealed_corpus), that a declared variation's numbers are right, or the sealed cases' copies (check_seal_drift).",
+      "seconds": 4.2
     },
     "check_case_tiers": {
       "exit": 0,
@@ -383,7 +383,7 @@
     },
     "check_decision_index": {
       "exit": 0,
-      "claim": "check_decision_index: OK -- all 270 design record(s) appear in the index, and its stated counts (190 state a rejected alternative, 80 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
+      "claim": "check_decision_index: OK -- all 273 design record(s) appear in the index, and its stated counts (193 state a rejected alternative, 80 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
       "seconds": 0.0
     },
     "check_default_reports": {
@@ -433,8 +433,8 @@
     },
     "check_doc_references": {
       "exit": 0,
-      "claim": "check_doc_references: OK -- 1347 path mention(s) and 339 case name(s) across 45 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
-      "seconds": 2.4
+      "claim": "check_doc_references: OK -- 1347 path mention(s) and 341 case name(s) across 50 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
+      "seconds": 2.3
     },
     "check_doctrine": {
       "exit": 0,
@@ -468,8 +468,8 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 12659 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
-      "seconds": 5.3
+      "claim": "check_duplicate_keys: OK -- each of 12700 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "seconds": 4.3
     },
     "check_duty_inversion": {
       "exit": 0,
@@ -678,7 +678,7 @@
     },
     "check_feature_documented": {
       "exit": 0,
-      "claim": "check_feature_documented: OK -- 304 registered names, 278 documented in a labelled guide section and the catalogue, 26 pinned as debt (ActivityModel 1, AqueousVolumetric 2, Atomizer 1, BatchUnitOperation 1, BedWallHeatTransfer 1, ConstantEstimator 3, DynamicUnitOperation 1, EquipmentSize 1, FrictionFactorCorrelation 1, HeatCapacityModel 4, HeatTransferCorrelation 1, IsothermModel 1, ODEIntegrator 1, PhaseChangeHTC 2, Report 2, Signal 1, SizeDistribution 1, TransportModel 1); NOT COVERED: that the section's equations match the implementation",
+      "claim": "check_feature_documented: OK -- 304 registered names, 279 documented in a labelled guide section and the catalogue, 25 pinned as debt (ActivityModel 1, AqueousVolumetric 2, Atomizer 1, BedWallHeatTransfer 1, ConstantEstimator 3, DynamicUnitOperation 1, EquipmentSize 1, FrictionFactorCorrelation 1, HeatCapacityModel 4, HeatTransferCorrelation 1, IsothermModel 1, ODEIntegrator 1, PhaseChangeHTC 2, Report 2, Signal 1, SizeDistribution 1, TransportModel 1); NOT COVERED: that the section's equations match the implementation",
       "seconds": 0.5
     },
     "check_feed_switch": {
@@ -743,8 +743,8 @@
     },
     "check_future_dates": {
       "exit": 0,
-      "claim": "check_future_dates: OK -- 64744 files, no date after 2026-12-06 outside the 11 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
-      "seconds": 0.8
+      "claim": "check_future_dates: OK -- 64812 files, no date after 2026-12-06 outside the 11 declared; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
+      "seconds": 0.9
     },
     "check_gas_only": {
       "exit": 0,
@@ -798,7 +798,7 @@
     },
     "check_glossary_bans": {
       "exit": 0,
-      "claim": "check_glossary_bans: OK -- 59231 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 64195 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
+      "claim": "check_glossary_bans: OK -- 59292 TRACKED file(s) scanned (data/local/ and untracked files are NOT judged); no deprecated glossary wording in live text.  10 file(s) are exempt BY NAME because they state, teach or record the ban (a document that defines a ban must be able to quote it); superseded documents and dated deliberations are exempt as a class -- a forum keeps its own words, as git history does.  And the retired name of the plant-and-sectors layout is absent from 64260 tracked text file(s) outside the dated records, save a line explaining the old name; 6 file(s) are exempt by name, 0 of them PENDING a sweep that fails as stale once done.",
       "seconds": 16.4
     },
     "check_gmp_layout": {
@@ -833,8 +833,8 @@
     },
     "check_guides_static": {
       "exit": 0,
-      "claim": "check_guides_static: OK -- [guide_anchors] all 325 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 31 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 79 into per-entry guide, THEORY_DEST 75 into theoryGuide, op:<type> fallback 59 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5776 environment openings across 28 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 2171 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
-      "seconds": 0.4
+      "claim": "check_guides_static: OK -- [guide_anchors] all 325 guide anchor(s) the GUI links to resolve to a real \\label (OP_DEST 31 into per-entry guide, PROPS_DEST 5 into propsGuide, PROPS_MODEL_DEST 76 into per-entry guide, SLOT_MODEL_DEST 79 into per-entry guide, THEORY_DEST 75 into theoryGuide, op:<type> fallback 59 into propsGuide).  NOT CHECKED, and deliberately: whether a LIVE anchor is the RIGHT one.  That is the defect this gate was written after -- `adiabaticFlash` pointed at `ch:flash`, a label that exists, on a section titled \"Isothermal flash\" -- and every mechanical form of the check accuses innocent umbrella sections, so the judgement is written beside the entries instead. || [guide_environments] 5741 environment openings across 28 manual(s) all resolve (11 defined in the tree, the rest standard or package-provided) and every one is balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined MACRO, bad math, a stray brace or a broken reference still kill `make -C docs all` and none is visible here. || [guide_menu] all 8 guide(s) in docs/Makefile's DOCS (userGuide, developerGuide, theoryGuide, propsGuide, eduToolsGuide, designGuide, explorerGuide, tutorialsGuide) reach the Help menu, which MAPS the generated list rather than naming any of them, and GuideName is derived from the same line.  NOT CHECKED: that a browser paints the items, that each PDF exists (copyDocs warns, buildSite refuses), or the LANDING page, which links two of eight by editorial choice. || [guide_paths] 2171 path citations across the .tex manuals all resolve (9 allowed as paths the reader is told to create).  NOT checked: whether the PROSE about a path is true, any NUMBER stated in a manual, anything outside docs/*.tex, or run OUTPUTS (log/, converged/, reports/ ...), which a clean clone does not have. || [guide_pdf_version] all 8 guide PDFs render 'Choupo-dev' on their title page (the artefact a reader opens, not just the source it compiles from) || [curator_parity] 1 curator named in BOTH docs/preamble.tex and AUTHORS, each with a stated scope, and none of them in \\manualauthors (the macro that feeds every guide's copyright line); 1 EduTool(s) declare a curator on the tool ITSELF and each agrees with AUTHORS in both directions; the 2 guide author lists carried by \\manualauthors agree name for name with AUTHORS' own sections.  NOT CHECKED: whether consent was given (a fact outside the tree, recorded in AUTHORS and verifiable by no gate) and whether a scope string is true of the section it names.",
+      "seconds": 0.3
     },
     "check_h_surface": {
       "exit": 0,
@@ -933,7 +933,7 @@
     },
     "check_ion_pins": {
       "exit": 0,
-      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1974 component record(s) scanned (data/standards/components + every tutorial constant/components) the 60 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
+      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 1981 component record(s) scanned (data/standards/components + every tutorial constant/components) the 60 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
       "seconds": 0.1
     },
     "check_iteration_budgets": {
@@ -983,27 +983,27 @@
     },
     "check_lesson_absence_claims": {
       "exit": 0,
-      "claim": "check_lesson_absence_claims: OK 14 absence claim(s) held by 18 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 801 unclassified sentence(s) in 170 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
-      "seconds": 1.9
+      "claim": "check_lesson_absence_claims: OK 14 absence claim(s) held by 18 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 716 unclassified sentence(s) in 158 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
+      "seconds": 2.0
     },
     "check_lesson_knob_domains": {
       "exit": 0,
-      "claim": "check_lesson_knob_domains: OK 67 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 220 undeclared knob(s) in 57 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
-      "seconds": 0.3
+      "claim": "check_lesson_knob_domains: OK 78 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 218 undeclared knob(s) in 56 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
+      "seconds": 0.4
     },
     "check_lesson_prose_citations": {
       "exit": 0,
-      "claim": "check_lesson_prose_citations: OK 447 unmanaged prose citation(s) in 80 file(s), each file at its pin (ratchet: may only fall); 659 managed citation(s) are kept by repoint_lesson_citations.  NOT checked here: whether a managed one is current (repoint --check) or true (the lesson tests).",
-      "seconds": 1.8
+      "claim": "check_lesson_prose_citations: OK 424 unmanaged prose citation(s) in 73 file(s), each file at its pin (ratchet: may only fall); 581 managed citation(s) are kept by repoint_lesson_citations.  NOT checked here: whether a managed one is current (repoint --check) or true (the lesson tests).",
+      "seconds": 1.9
     },
     "check_lesson_references": {
       "exit": 0,
-      "claim": "check_lesson_references: OK -- 105 of 118 mounted EduTool pages carry references, 423 entries (246 with a DOI); verified by crossref 224, pdf 80, catalogue 84, official 32; every entry records how, where and when, no lesson repeats a work, a DOI reads the same on every page, and every listed page draws its block.  WHAT THIS DOES NOT CHECK: it is network-free, so it holds that a verification was RECORDED, never that it was true -- re-resolving a DOI or reopening a PDF is the evidence string's to start.",
+      "claim": "check_lesson_references: OK -- 105 of 118 mounted EduTool pages carry references, 423 entries (246 with a DOI); verified by crossref 224, pdf 81, catalogue 83, official 32; every entry records how, where and when, no lesson repeats a work, a DOI reads the same on every page, and every listed page draws its block.  WHAT THIS DOES NOT CHECK: it is network-free, so it holds that a verification was RECORDED, never that it was true -- re-resolving a DOI or reopening a PDF is the evidence string's to start.",
       "seconds": 0.0
     },
     "check_lesson_symbols": {
       "exit": 0,
-      "claim": "check_lesson_symbols: OK -- 112 of 112 lesson module(s) gloss every symbol their 996 LaTeX equation(s) use; 0 are NAMED as unglossed in the debt registry (0 symbol(s) outstanding across them) and none may grow a new one.  The symbols are READ FROM THE LaTeX, not guessed from running text: `\\text{}` is prose and is not scanned, `\\ce{}` is a substance and is not scanned, and every other command must be one of the 123 enumerated operators, 43 symbol commands or 11 accents -- an unknown one REFUSES rather than being classed either way.  THE DOMAIN, because '112 of 112' reads as complete and is not: this is every module whose steps reach the SHARED step renderer, and a live EduTool that draws its own equation block instead is outside it -- how many, and which, is check_edutool_form's OK line, where the fact is derived rather than restated here.  WHAT THIS DOES NOT CHECK, and it is the half that matters: whether a definition is CORRECT, whether it is useful, or whether the symbol needed one -- 'X  the reflux ratio' in the drying lesson would pass here and be nonsense on the page.  Nor whether the EQUATION is right; that it PARSES is gui/tests/lessonTex.test.ts, that it is TRUE is a reader.",
+      "claim": "check_lesson_symbols: OK -- 112 of 112 lesson module(s) gloss every symbol their 1129 LaTeX equation(s) use; 0 are NAMED as unglossed in the debt registry (0 symbol(s) outstanding across them) and none may grow a new one.  The symbols are READ FROM THE LaTeX, not guessed from running text: `\\text{}` is prose and is not scanned, `\\ce{}` is a substance and is not scanned, and every other command must be one of the 123 enumerated operators, 43 symbol commands or 11 accents -- an unknown one REFUSES rather than being classed either way.  THE DOMAIN, because '112 of 112' reads as complete and is not: this is every module whose steps reach the SHARED step renderer, and a live EduTool that draws its own equation block instead is outside it -- how many, and which, is check_edutool_form's OK line, where the fact is derived rather than restated here.  WHAT THIS DOES NOT CHECK, and it is the half that matters: whether a definition is CORRECT, whether it is useful, or whether the symbol needed one -- 'X  the reflux ratio' in the drying lesson would pass here and be nonsense on the page.  Nor whether the EQUATION is right; that it PARSES is gui/tests/lessonTex.test.ts, that it is TRUE is a reader.",
       "seconds": 0.1
     },
     "check_lesson_typed_numbers": {
@@ -1153,8 +1153,8 @@
     },
     "check_no_unit_chemistry": {
       "exit": 0,
-      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 68 case(s) declare an aqueous activity model, all implemented; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
-      "seconds": 2.4
+      "claim": "no_unit_chemistry: OK -- no unit op selects thermodynamics; 0 inline unit thermo fragment(s) in the tree and 0 engine reader(s) of one; 69 case(s) declare an aqueous activity model, all implemented; the engine's refusals (check 4) ran through choupoSolve.  Not verified: a unit's operation keys outside the refused words, and whether a declared model's parameters are the ones its case needs.",
+      "seconds": 1.4
     },
     "check_ode_block_structure": {
       "exit": 0,
@@ -1368,7 +1368,7 @@
     },
     "check_provenance_home": {
       "exit": 0,
-      "claim": "check_provenance_home: OK -- 3674 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
+      "claim": "check_provenance_home: OK -- 3681 records read; every provenance-shaped entry (a block carrying `origin`, any name, any depth) is in its record's provenance block (4 pinned blocks carry their own `origin`, the debt)",
       "seconds": 3.3
     },
     "check_psat_continuity": {
@@ -1568,8 +1568,8 @@
     },
     "check_schema_coverage": {
       "exit": 0,
-      "claim": "check_schema_coverage: OK -- every one of the 128 registered operations carries a schema (120 exercised by the corpus over 1935 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
-      "seconds": 109.9
+      "claim": "check_schema_coverage: OK -- every one of the 128 registered operations carries a schema (120 exercised by the corpus over 1937 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
+      "seconds": 39.3
     },
     "check_sdem": {
       "exit": 0,
@@ -1578,8 +1578,8 @@
     },
     "check_seal_drift": {
       "exit": 0,
-      "claim": "check_seal_drift: OK -- 1612 sealed manifest(s) and 6976 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2114 record(s), 920 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
-      "seconds": 53.2
+      "claim": "check_seal_drift: OK -- 1614 sealed manifest(s) and 7006 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (10 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2123 record(s), 921 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
+      "seconds": 33.6
     },
     "check_seal_growth": {
       "exit": 0,
@@ -1668,7 +1668,7 @@
     },
     "check_source_licence": {
       "exit": 0,
-      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5295 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 10846 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5296 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3776 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 19874 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
+      "claim": "check_source_licence: OK -- restricted-notice arm: all 4 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5295 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 10881 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5296 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 3807 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 360 record(s)); NASA/TP-2002-211556 (publicDomain, 905 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 19940 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 208 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
       "seconds": 12.6
     },
     "check_species_c373": {
@@ -1783,7 +1783,7 @@
     },
     "check_theory_citations": {
       "exit": 0,
-      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 85 of 118 chapters that carry numbered equations carry a citation (33 pinned as owing one, ratcheting down); 272 \\cite keys all resolve, 272 \\bibitem entries all cited (0 orphans pinned); 35 of 35 engine-cited surnames the guide names reach the bibliography; 14 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 950 numbered equation environments individually, and the other seven guides.",
+      "claim": "check_theory_citations: OK -- docs/theoryGuide.tex: 85 of 118 chapters that carry numbered equations carry a citation (33 pinned as owing one, ratcheting down); 272 \\cite keys all resolve, 272 \\bibitem entries all cited (0 orphans pinned); 35 of 35 engine-cited surnames the guide names reach the bibliography; 14 registered eponymous model keys the guide names are sourced. SCANNED: that one file plus src/ for surnames and factory keys; nothing else in docs/ carries a bibliography. NOT CHECKED: whether a citation is TRUE of the equation beside it, whether an equation NEEDS one, the physico-chemical HYPOTHESES Pedro also asked for, the 951 numbered equation environments individually, and the other seven guides.",
       "seconds": 4.3
     },
     "check_thermal_bed": {
@@ -2118,12 +2118,12 @@
     },
     "check_reach": {
       "exit": 0,
-      "claim": "check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over 2025 case(s)",
-      "seconds": 63.4
+      "claim": "check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over 2027 case(s)",
+      "seconds": 58.3
     },
     "check_ai_manual_sizes": {
       "exit": 0,
-      "claim": "check_ai_manual_sizes: OK: 41 student-path file(s); start-here 8940 B (<= 12000); largest capabilities/reactions.md 25813 B (<= 30000)",
+      "claim": "check_ai_manual_sizes: OK: 48 student-path file(s); start-here 10319 B (<= 12000); largest capabilities/reactions.md 25813 B (<= 30000)",
       "seconds": 0.0
     }
   }
