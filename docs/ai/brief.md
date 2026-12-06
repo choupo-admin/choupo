@@ -424,9 +424,10 @@ The same files are served at `https://www.choupo.org/llm/packs/<name>.md`
 `https://www.choupo.org/llms.txt`).
 
 Reference lookups (do not read end to end): `docs/ai/catalogue.md`
-(component names, pairs); `docs/ai/registry-reference.md` (generated: every unit type, props
-operation, key with its unit, and the `model` words each factory accepts;
-served at `https://www.choupo.org/llm/reference/registry-reference.md`).
+(component names, pairs); `docs/ai/registry-reference.md` (generated index; its parts list every unit type, props
+operation, key with its unit and the complete `{word|word}` list of a word key, and
+it lists the `model` words each factory accepts; served at
+`https://www.choupo.org/llm/reference/registry-reference.md`, parts beside it).
 Name no unit type or key that is not there.
 
 ## 10. Revising a case from feedback (round 2 and later)

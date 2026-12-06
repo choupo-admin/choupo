@@ -47,6 +47,10 @@ def student_files():
     out += [("Task packs (read the one the brief names)", "packs/" + n, "pack") for n in _md("packs")]
     out += [("Task guides", n, "guide") for n in GUIDES + OPTIONAL
             if os.path.isfile(os.path.join(AI, n))]
+    #  C628: the generated lookup (exact names, keys, the words a key takes), an index and parts
+    out += [("Lookup: the exact name, key or word (generated; open the part that holds it)", n,
+             "index of the parts" if n == "registry-reference.md" else "part")
+            for n in _md("") if n.startswith("registry-reference")]
     return out
 
 

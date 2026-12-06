@@ -120,8 +120,8 @@ Four rules hold in every stage:
 | "is this model good enough?", a comparison with measured data, which declaration is wrong | `docs/ai/validating-against-data.md` (sections 0, 3, 5) |
 | learn a method | search `edutools.md` for the method's name (do not read it end to end); the student opens that EduTool (no pack, no case).  `capabilities.md` stays for "can the engine compute X?" |
 | heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram (a residue-curve map is a `props` row too) | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`; the others: `recycles`, `reactors`, `separations`, `pressure`, `layout`, `batch-plant`, `design-cost`, `properties`, `pharmaceutical`) |
-| a pack gives no block for the unit or operation, or you are about to say "Choupo does not have it" or to write from memory | FIRST the concept's line in `capabilities.md` (its door covers every pack's gaps), then the exact keys in `registry-reference.md` |
-| the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated; look up by `### name`, never read end to end) |
+| a pack gives no block for the unit or operation, or you are about to say "Choupo does not have it" or to write from memory | FIRST the concept's line in `capabilities.md` (its door covers every pack's gaps), then the exact keys in the part of `registry-reference.md` that holds the name |
+| the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated INDEX; it names the part, `registry-reference-units-...md` or `registry-reference-props-...md`, that holds the `### name`: open that part only) |
 | change an existing case (feedback, a new number) | `brief.md`, its section 10 |
 
 The rest is for the student: the first run of a checkout is in
