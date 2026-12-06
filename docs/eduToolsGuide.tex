@@ -4093,9 +4093,11 @@ approximations are in the Theory Guide's section on $R_a$ and RED.
 \subsection*{The Drying family \quad(\code{family=drying})}
 Drying is read as one family of five chapters, in this order: \emph{Start} (\code{which-towel-dries-first}), \emph{Chart}
 (\code{psychro}), \emph{Curve} (\code{drying}), \emph{Choose} (\code{dryer-selection}) and \emph{Diagnose}
-(\code{why-did-it-not-dry}).  Every chapter asks for a prediction before the engine shows anything, gives a lead with no number, and
-is built on the same five anchors (question, your turn, what happened and why, check, limits); the order is a suggestion, not a lock.  The
-earlier release of the four older pages stays reachable at \file{/v2612/app/}.  The entries below describe each chapter in turn.
+(\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  Four of the five ask for a prediction before the engine shows
+anything, give a lead with no number, and are built on the same five anchors (question, your turn, what happened and why, check, limits).
+The \emph{Chart} chapter, Psychrometrics, is the pilot of the handbook form (2026-12-06): nothing in it waits for an answer, and its own
+entry below describes it.  The earlier release of the four older pages stays reachable at \file{/v2612/app/}.  The entries below describe
+each chapter in turn.
 
 \subsection*{Which towel dries first? \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
 The first chapter of the Drying family, \emph{Start}, built for a student who has never dried anything.  Two equally wet towels hang in a dry
@@ -4109,16 +4111,25 @@ rises; the page teaches \emph{water activity} and \emph{floor} here, first.  Fou
 not in the engine, so trays of sugar stand in for them, and the first line of the Limits says so.  Theory: Section~\ref{sec:drying-two-rooms}.
 \declaredanchor{sec:drying-two-rooms}
 
-\subsection*{Psychrometric chart \quad(\code{tool=psychro})}
-The humid-gas state map: saturation, relative-humidity lines,
-adiabatic-saturation and true wet-bulb lines, over any carrier gas and
-condensable pair the catalogue can serve.  Every line is engine-computed.
-The page is the \emph{Chart} chapter of the Drying family, on the five anchors (question, your turn, what happened and why, check, limits):
-the student first predicts which of two airs, one warm and one cold and misty, carries more water in each kilogram of dry air, and only then does the
-engine read both states and draw the chart; the lead names no number.  The steps, the Lewis-number card and the altitude trap follow, each
-engine panel marked as computed now in the browser, and the four checks carry a hint and a second try.  A last decision, a stored engine run
-of \code{psychro02\_air\_water} (two intake days heated to the same temperature, the script \code{c535\_chart\_decision.py}), asks which intake
-leaves more room for water and why, by naming the engine numbers.  The default carrier is air.
+\subsection*{Psychrometrics \quad(\code{tool=psychro})}
+The properties of a gas-vapour mixture and its psychrometric chart, written as a handbook chapter with a live engine, over any carrier
+gas and condensable pair the catalogue can serve.  The page is the \emph{Chart} chapter of the Drying family and the pilot of the handbook
+form.  Its opening paragraph is the chapter's summary: what fixes a state (the total pressure and two properties), the governing relation
+$Y = (M_v/M_c)\,p_v/(P-p_v)$, and one engine number.  The chart and its controls come next, drawn by the engine at once, with the total
+pressure, the two axes and their units stated, and a read-out of what the engine reports for the state point: humidity ratio, relative
+humidity, dew point, wet-bulb and adiabatic-saturation temperatures, enthalpy.  Then one section per quantity, titled by it: humidity
+ratio, saturation and relative humidity, dew point, adiabatic saturation temperature, wet-bulb temperature, enthalpy of humid gas,
+processes on the chart, effect of total pressure, other gas-vapour systems.  Each section gives the definition, the relation with its units
+as the \code{psychrometricChart} operation evaluates it, and its validity.  Where the engine's relation is not the textbook's, both are
+given and named: the humid heat of the state point's adiabatic-saturation balance is taken at the saturated end; the wet bulb is that
+balance with the humid-heat term multiplied by $\mathrm{Le}^{2/3}$, the Lewis number evaluated once in the dry carrier; the enthalpy uses
+the heat capacities at the dry-bulb temperature, from a datum of carrier gas and liquid condensable at 0\,\textdegree C; the dew point is a
+bisection on one saturation-pressure function with no frost-point branch.  Four worked examples stand where their quantity is defined: the
+humidity ratio of two airs (the engine's $Y$ beside a hand calculation written out with its constants), the dew point of the reader's
+state point, its wet bulb with the Lewis number of the pair, and two intakes heated to one dryer temperature, a stored engine run of
+\code{psychro02\_air\_water} (the script \code{c535\_chart\_decision.py}).  Four problems, optional, each with a hint and a second try,
+come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.  The default
+carrier is air.
 \declaredanchor{ch:drying}
 
 \subsection*{Why did it not dry? \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}

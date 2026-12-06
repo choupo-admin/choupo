@@ -14,19 +14,28 @@
 
 
 /*---------------------------------------------------------------------------*\
-  PsychroTool -- "Moist gas, read as a map" (C535 slice S4, chapter "chart").
-  Moved verbatim out of MethodsWorkspace.tsx; the page is now a LessonDoc drawn
-  by the one renderer (lessonDocument.tsx).  The engine feed is unchanged:
-  psychroSpec -> the psychrometricChart op, PsychroPlot only draws it.
+  PsychroTool -- the chapter "Psychrometrics" (C535, the handbook pilot:
+  docs/design/c535-handbook-chapter.md).  The page is a LessonDoc in the
+  handbook form of the one renderer (lessonDocument.tsx): the chart and its
+  controls first, drawn by the engine at once; then one section per quantity
+  (psychroLesson.ts), worked examples where their quantity is defined, the
+  problems last.  Nothing waits for an answer.
+
+  The engine feed is unchanged: psychroSpec -> the psychrometricChart op, and
+  PsychroPlot only draws it.  Three runs: the chart with the reader's state
+  point, and one per state of Example 1.  The page's own arithmetic is closed
+  form and written out with its constants (the hand calculation of Example 1,
+  the partial pressure of Example 2, two subtractions); it evaluates no
+  property.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Box, Group, Loader, NumberInput, Select, Stack, Table, Text, Title,
+  Alert, Box, Flex, Group, Loader, NumberInput, Select, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { HandOffFooter, useEngineCsv } from "./engineBench.js";
-import { metaByName, type ComponentMeta } from "../../case/catalogue.js";
+import { metaByName, rawRecordFor, type ComponentMeta } from "../../case/catalogue.js";
 import type { ExploreSpec } from "../../case/exploreSynth.js";
 import { psychroSpec } from "../../case/methodFeeds.js";
 import {
@@ -36,26 +45,69 @@ import {
 import { useStore } from "../../state/store.js";
 import { PsychroPlot } from "../plotting/PsychroPlot.js";
 import { KnobField, KnobNumber } from "./knobPanel.js";
-import { buildChartDecision, loadChartDecision, type ChartDecisionRecord } from "./chartDecision.js";
+import { buildChartExample, loadChartDecision, type ChartDecisionRecord } from "./chartDecision.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { usePredictionCommit } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {
-  PREDICTION_STATES, PSYCHRO_LIMITS, PSYCHRO_PREDICTIONS, PSYCHRO_QUIZ, PSYCHRO_STEPS,
+  EXAMPLE_STATES, PSYCHRO_LIMITS, PSYCHRO_OPENING, PSYCHRO_QUIZ, PSYCHRO_STEPS,
 } from "./psychroLesson.js";
 
 /** The case whose op the chart is: the page runs the same operation in the browser. */
 export const CHART_CASE = "props/heat/psychro02_air_water";
+/** The total pressure of Example 1 and of the opening paragraph's number [Pa]. */
+export const EXAMPLE_P = 101325;
 /** Two humidity ratios within this fraction are the same (a tie, not an order). */
 const TIE = 0.05;
 
-/** The prediction's observed option from the two states' engine Y:
- *  0 = the first carries more, 1 = the second, 2 = the same; null while a run is missing. */
-export function observedMoreWater(yA: number | null, yB: number | null): number | null {
+/** Which of two states holds more vapour per kg of dry gas, from the engine's Y:
+ *  0 = the first, 1 = the second, 2 = the same; null until both runs have answered. */
+export function richerState(yA: number | null, yB: number | null): number | null {
   if (yA === null || yB === null) return null;
   if (Math.abs(yA - yB) <= TIE * Math.max(yA, yB)) return 2;
   return yA > yB ? 0 : 1;
+}
+
+/** The molar mass a component record declares [g/mol]: the case-local file
+ *  when the case carries one, else the catalogue's record.  The same files
+ *  the engine loads; null when neither declares one. */
+export function recordMolarMass(name: string, componentFiles: Record<string, string>): number | null {
+  const local = Object.entries(componentFiles)
+    .find(([path]) => path === `${name}.dat` || path.endsWith(`/${name}.dat`))?.[1];
+  const body = local ?? rawRecordFor(name);
+  const m = body ? /^\s*MW\s+([0-9.eE+-]+)\s*;/m.exec(body) : null;
+  const v = m ? Number(m[1]) : NaN;
+  return Number.isFinite(v) && v > 0 ? v : null;
+}
+
+/** p_v = P Y / (M_v/M_c + Y): the definition of Y, inverted [Pa]. */
+export function partialPressure(P: number, ratio: number, Y: number): number {
+  return P * Y / (ratio + Y);
+}
+
+/** The hand calculation of Example 1, a closed form on four numbers:
+ *  P_sat from the engine's saturation humidity at the same temperature
+ *  (the definition of Y inverted), p_v = phi P_sat, Y = (M_v/M_c) p_v/(P - p_v). */
+export function handHumidity(a: { P: number; ratio: number; ysat: number; rhPct: number }):
+{ psat: number; pv: number; Y: number } {
+  const psat = partialPressure(a.P, a.ratio, a.ysat);
+  const pv = (a.rhPct / 100) * psat;
+  return { psat, pv, Y: a.ratio * pv / (a.P - pv) };
+}
+
+const fx = (v: number | null | undefined, d: number): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
+const pa = (v: number): string => Math.round(v).toLocaleString("en-US").replace(/,/g, " ");
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
 }
 
 // ---- Psychrometric chart ----------------------------------------------------
@@ -67,11 +119,9 @@ export function observedMoreWater(yA: number | null, yB: number | null): number 
 export function PsychroTool({ catalogue, componentFiles, recorded }: {
   catalogue: ComponentMeta[];
   componentFiles: Record<string, string>;
-  /** A decision recording (tests); the shipped JSON when omitted. */
+  /** The recording behind Example 4 (tests); the shipped JSON when omitted. */
   recorded?: ChartDecisionRecord | null;
 }): JSX.Element {
-  const committed = usePredictionCommit(PSYCHRO_PREDICTIONS[0].id);
-  const ready = committed !== null;
   const prefs = useStore((s) => s.displayPrefs);
   const Pu = prefs.pressure;
   //  AIR IS THE DEFAULT CARRIER (walk-through 2026-12-01: a student wants the
@@ -81,7 +131,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   const [carrier, setCarrier] = useState(seed.get("carrier") ?? "air");
   const [condensable, setCondensable] = useState(seed.get("condensable") ?? "water");
   //  THE CHART WORKS IN DEGREES CELSIUS whatever the units menu says: the
-  //  engine's chart is in degC, and a student reads a dew point in degC.
+  //  engine's chart is in degC, and a dew point is read in degC.
   const [tFrom, setTFrom] = useState(273.15);    // K (shown as 0 degC)
   const [tTo, setTTo] = useState(373.15);        // K (shown as 100 degC)
   const [stTC, setStTC] = useState(30);          // state point: dry bulb, degC
@@ -99,41 +149,52 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   const condensableNames = useMemo(
     () => catalogue.filter((m) => m.vleAble && !m.isPermanentGas).map((m) => m.name).sort(),
     [catalogue]);
+  const files = Object.keys(componentFiles).length > 0 ? componentFiles : undefined;
 
   const pairOk = carrier !== condensable
     && !!metaByName(carrier, catalogue) && !!metaByName(condensable, catalogue);
-  const spec = useMemo<ExploreSpec | null>(() => pairOk && ready
+  //  THE CHART IS DRAWN AT ONCE: nothing on this page waits for an answer.
+  const spec = useMemo<ExploreSpec | null>(() => pairOk
     ? psychroSpec({
         pair: [carrier, condensable], catalogue, P,
         TminK: tFrom, TmaxK: tTo, gridN: 60,
         rhFrom, rhTo, rhStep, wbStepC: wbStep,
         state: { TC: stTC, RHpct: stRH },
-        componentFiles: Object.keys(componentFiles).length > 0 ? componentFiles : undefined,
+        componentFiles: files,
       })
     : null,
-  [pairOk, ready, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, stTC, stRH, componentFiles]);
+  [pairOk, carrier, condensable, catalogue, P, tFrom, tTo, rhFrom, rhTo, rhStep, wbStep, stTC, stRH, files]);
 
   const { csv, err, busy, advisories, diags } = useEngineCsv(spec);
 
-  //  THE PREDICTION'S TWO STATES: the same engine operation, air + water at one
-  //  atmosphere, read at each state; nothing runs before the commit.
-  const predSpecs = useMemo(() => PREDICTION_STATES.map((st) =>
-    ready && !!metaByName("air", catalogue) && !!metaByName("water", catalogue)
+  //  THE TWO STATES OF EXAMPLE 1: the same operation, air and water at
+  //  EXAMPLE_P, one run per state.  Each run's temperature range STARTS at the
+  //  state's dry bulb, so the engine's `Y_sat_first` is the saturation
+  //  humidity at that temperature: the number the hand calculation starts from.
+  const exSpecs = useMemo(() => EXAMPLE_STATES.map((st) =>
+    !!metaByName("air", catalogue) && !!metaByName("water", catalogue)
       ? psychroSpec({
-          pair: ["air", "water"], catalogue, P: 101325, TminK: 273.15, TmaxK: 373.15, gridN: 12,
+          pair: ["air", "water"], catalogue, P: EXAMPLE_P, TminK: st.TC + 273.15, TmaxK: 373.15, gridN: 12,
           rhFrom: 50, rhTo: 50, rhStep: 50, wbStepC: 50, state: st,
-          componentFiles: Object.keys(componentFiles).length > 0 ? componentFiles : undefined,
+          componentFiles: files,
         })
-      : null), [ready, catalogue, componentFiles]);
-  const stA = useEngineCsv(predSpecs[0]!), stB = useEngineCsv(predSpecs[1]!);
-  const yA = stA.busy ? null : stA.diags?.["state_Y"] ?? null;
-  const yB = stB.busy ? null : stB.diags?.["state_Y"] ?? null;
-  const observed = observedMoreWater(yA, yB);
+      : null), [catalogue, files]);
+  const stA = useEngineCsv(exSpecs[0]!), stB = useEngineCsv(exSpecs[1]!);
+  const exDiags = [stA, stB].map((s) => (s.busy ? null : s.diags));
+  const yA = exDiags[0]?.["state_Y"] ?? null;
+  const yB = exDiags[1]?.["state_Y"] ?? null;
   const run: EngineRun = {
     mode: "live", case: CHART_CASE, busy,
-    responds: ["the pair, the range and the pressure", "your state point"],
-    runKey: `${csv?.length ?? 0}:${stTC}:${stRH}:${P}:${carrier}`,
+    responds: ["the system, the pressure and the temperature range", "the state point"],
+    runKey: `${csv?.length ?? 0}:${stTC}:${stRH}:${P}:${carrier}:${condensable}`,
   };
+  const exRun: EngineRun = { mode: "live", case: CHART_CASE, busy: stA.busy || stB.busy, runKey: `${yA}:${yB}` };
+
+  //  Molar masses, read from the component records the engine loads.
+  const mAir = recordMolarMass("air", componentFiles), mWater = recordMolarMass("water", componentFiles);
+  const exRatio = mAir !== null && mWater !== null ? mWater / mAir : null;
+  const mC = recordMolarMass(carrier, componentFiles), mV = recordMolarMass(condensable, componentFiles);
+  const ratio = mC !== null && mV !== null ? mV / mC : null;
 
   const alerts: React.ReactNode[] = [];
   if (err) alerts.push(<Alert key="err" color="red" variant="light">{err}</Alert>);
@@ -151,37 +212,41 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
     return Number.isFinite(n) ? n : fallback;
   };
 
-  //  THE STATE-POINT READOUT: every number is the engine's (psychrometricChart
-  //  `state` diagnostics: p_v = RH Psat, dew point by bisection of Psat, the
-  //  adiabatic-saturation / true wet bulb, h on the 0 degC liquid datum).  The
-  //  page only prints them.
-  const stateReadout = diags && Number.isFinite(diags["state_dewPoint_C"] ?? NaN) ? (
-    <Box data-testid="psychro-state-readout" p="xs"
-      style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 }}>
+  //  THE STATE READ-OUT: every number is the engine's (psychrometricChart
+  //  `state` diagnostics).  The page only prints them, each with its unit.
+  const d = diags ?? {};
+  const readRows: readonly [string, string, string][] = [
+    ["humidity ratio, Y", fx(d["state_Y"], 5), "kg/kg dry gas"],
+    ["relative humidity, φ", fx(d["state_RH_pct"], 1), "%"],
+    ["dew point", fx(d["state_dewPoint_C"], 1), "°C"],
+    ["wet-bulb temperature", fx(d["state_wetBulb_C"], 1), "°C"],
+    ["adiabatic-saturation temperature", fx(d["state_adiabaticSat_C"], 1), "°C"],
+    ["enthalpy, h", fx(d["state_enthalpy_kJperKgDry"], 1), "kJ/kg dry gas"],
+  ];
+  const stateReadout = (
+    <Box data-testid="psychro-state-readout" p="xs" style={CARD}>
       <Text size="xs" fw={600}>
-        At {diags["state_T_C"]!.toFixed(1)} °C, {diags["state_RH_pct"]!.toFixed(0)} % RH
+        State point: {fx(d["state_T_C"] ?? stTC, 1)} °C, {fx(d["state_RH_pct"] ?? stRH, 0)} % relative humidity
       </Text>
-      <Text size="sm" ff="monospace">Y = {diags["state_Y"]!.toFixed(5)} kg/kg dry gas</Text>
-      <Text size="sm" ff="monospace" data-testid="psychro-dew">
-        dew point = {diags["state_dewPoint_C"]!.toFixed(1)} °C</Text>
-      {Number.isFinite(diags["state_wetBulb_C"] ?? NaN) && (
-        <Text size="sm" ff="monospace">wet bulb = {diags["state_wetBulb_C"]!.toFixed(1)} °C
-          {Number.isFinite(diags["state_adiabaticSat_C"] ?? NaN)
-            && ` (adiabatic saturation ${diags["state_adiabaticSat_C"]!.toFixed(1)} °C)`}</Text>
-      )}
-      {Number.isFinite(diags["state_enthalpy_kJperKgDry"] ?? NaN) && (
-        <Text size="sm" ff="monospace">h = {diags["state_enthalpy_kJperKgDry"]!.toFixed(1)} kJ/kg dry gas
-          <Text span size="xs" c="dimmed"> (0 °C liquid datum)</Text></Text>
-      )}
+      {/* The values first: on a laptop screen they stand beside the chart's top, their mark under them. */}
+      <Table fz="xs" mt={4} mb={4} verticalSpacing={2} horizontalSpacing={4} data-state-readout="">
+        <Table.Tbody>
+          {readRows.map(([name, value, unit]) => (
+            <Table.Tr key={name}>
+              <Table.Td>{name}</Table.Td>
+              <Table.Td ff="monospace" ta="right"
+                {...(name === "dew point" ? { "data-testid": "psychro-dew" } : {})}>{value}</Table.Td>
+              <Table.Td>{unit}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <OriginMark of="engine" run={run} />
       <Text size="xs" c="dimmed" mt={4} data-testid="psychro-gloss">
-        Dew point: where cooling first makes liquid.  Wet bulb: what a wet wick in the stream reads.
-        Adiabatic saturation: where the air lands if it evaporates liquid into itself until it is full
-        (steps 2 and 3).  h: the heat the air carries per kilogram of dry gas, counted from liquid
-        water at 0 °C.
+        The state diagnostics of the psychrometricChart operation.  Enthalpy datum: carrier gas and liquid
+        condensable at 0 °C.  Each quantity is defined in the section of its name.
       </Text>
     </Box>
-  ) : (
-    <Text size="xs" c="dimmed">State point: the engine reading appears here once the chart is computed.</Text>
   );
 
   // ONE plot pane, wherever the page puts it — the layout moves chrome around
@@ -205,6 +270,17 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
 
   const setupRail = (
       <>
+        <KnobField label="State point: dry bulb (°C) / relative humidity (%)">
+          <Group gap={4} wrap="nowrap" data-testid="psychro-state-inputs">
+            <NumberInput size="xs" value={stTC} style={{ flex: 1, minWidth: 0 }}
+              aria-label="state point dry bulb (°C)"
+              onChange={(v) => setStTC(num(v, stTC))} />
+            <NumberInput size="xs" value={stRH} min={1} max={99} style={{ flex: 1, minWidth: 0 }}
+              aria-label="state point relative humidity (%)"
+              onChange={(v) => setStRH(num(v, stRH))} />
+          </Group>
+        </KnobField>
+        {stateReadout}
         <KnobField label="carrier gas">
           <Select size="xs" searchable data={carrierNames} value={carrier} w="100%"
             onChange={(v) => setCarrier(v ?? carrier)} allowDeselect={false} />
@@ -213,14 +289,14 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
           <Select size="xs" searchable data={condensableNames} value={condensable} w="100%"
             onChange={(v) => setCondensable(v ?? condensable)} allowDeselect={false} />
         </KnobField>
+        <KnobNumber label={`P (${pressureLabel(Pu)})`} value={paToDisplay(P, Pu)}
+          onChange={(v) => setP(parsePressure(v, Pu))} />
         <KnobNumber label="T from (°C)" step={5}
           value={Number((tFrom - 273.15).toFixed(1))}
           onChange={(v) => setTFrom(parseTemperature(v, "degC"))} />
         <KnobNumber label="T to (°C)" step={5}
           value={Number((tTo - 273.15).toFixed(1))}
           onChange={(v) => setTTo(parseTemperature(v, "degC"))} />
-        <KnobNumber label={`P (${pressureLabel(Pu)})`} value={paToDisplay(P, Pu)}
-          onChange={(v) => setP(parsePressure(v, Pu))} />
         <KnobField label="RH % — from / to / step">
           <Group gap={4} wrap="nowrap">
             <NumberInput size="xs" value={rhFrom} min={0} max={99} style={{ flex: 1, minWidth: 0 }}
@@ -229,16 +305,6 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
               onChange={(v) => setRhTo(num(v, rhTo))} />
             <NumberInput size="xs" value={rhStep} min={1} max={50} style={{ flex: 1, minWidth: 0 }}
               onChange={(v) => setRhStep(num(v, rhStep))} />
-          </Group>
-        </KnobField>
-        <KnobField label="YOUR STATE POINT — dry bulb (°C) / RH (%)">
-          <Group gap={4} wrap="nowrap" data-testid="psychro-state-inputs">
-            <NumberInput size="xs" value={stTC} style={{ flex: 1, minWidth: 0 }}
-              aria-label="state point dry bulb (°C)"
-              onChange={(v) => setStTC(num(v, stTC))} />
-            <NumberInput size="xs" value={stRH} min={1} max={99} style={{ flex: 1, minWidth: 0 }}
-              aria-label="state point relative humidity (%)"
-              onChange={(v) => setStRH(num(v, stRH))} />
           </Group>
         </KnobField>
         <KnobNumber label="ΔT between saturation anchor lines (°C)" value={wbStep}
@@ -253,157 +319,249 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
       </>
   );
 
-  // THE LE READOUT, a card of step 3 (it is the number that separates the two
-  // temperatures that step defines), so it sits right after that step.
-  const leCard = (
-    <Box>
-      <Title order={5}>Read the Lewis number of the pair on the chart</Title>
-      <Text size="sm" mt={4}>
-        Change the pair above: a pair whose Lewis number (the ratio of how fast heat
-        spreads in the gas to how fast vapour does) is far from one pulls
-        the two families — dashed (adiabatic saturation) and dotted (true wet
-        bulb) — visibly apart.
+  //  THE CHART AND ITS CONTROLS, the first thing after the opening paragraph.
+  //  In the DOM the chart comes first, so on a narrow screen it is above its
+  //  controls; on a wide one the controls stand to its left (row-reverse).
+  const chartBench = (
+    <Flex direction={{ base: "column", sm: "row-reverse" }} gap={14} align="flex-start" data-chart-bench="">
+      <Box w="100%" style={{ flex: "1 1 auto", minWidth: 0 }}>
+        <Text size="sm" data-chart-caption="">
+          System: {carrier} and {condensable}.  Total pressure: {paToDisplay(P, Pu)} {pressureLabel(Pu)}.
+          {" "}Abscissa: dry-bulb temperature, °C.  Ordinate: humidity ratio Y, kg of vapour per kg of dry gas.
+        </Text>
+        {plotPane}
+        <OriginMark of={["engine", "assumption"]} run={run}
+          set={["the system, the pressure, the temperature range and the state point"]}
+          note="every curve of the chart is a choupoProps run in this browser" />
+      </Box>
+      <Stack gap={8} w={{ base: "100%", sm: 270 }} style={{ flexShrink: 0 }}>
+        {setupRail}
+        <OriginMark of="assumption" set={["the state point, the system, P and the ranges of the chart"]} />
+      </Stack>
+    </Flex>
+  );
+
+  // ---- Example 1: the two airs, the engine's Y and the hand calculation ------
+  const hand = EXAMPLE_STATES.map((st, i) => {
+    const ysat = exDiags[i]?.["Y_sat_first"];
+    return exRatio !== null && ysat !== undefined
+      ? handHumidity({ P: EXAMPLE_P, ratio: exRatio, ysat, rhPct: st.RHpct }) : null;
+  });
+  const richer = richerState(yA, yB);
+  const exampleTwoAirs = (
+    <Example n={1} title="Humidity ratio of two airs">
+      <Text size="sm">
+        Air at {EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} % relative humidity is compared with air
+        at {EXAMPLE_STATES[1].TC} °C and {EXAMPLE_STATES[1].RHpct} %, both at {pa(EXAMPLE_P)} Pa.  The engine
+        evaluates each state.  The hand calculation beside it starts from the saturation humidity the engine
+        reports at the same temperature: the engine does not publish the saturation pressure, which is
+        recovered by inverting the definition of Y.
       </Text>
-      {/*  THE NUMBER THAT SEPARATES THE TWO FAMILIES, on screen.  The engine
-           has always published it; a reader who sees a gap between the
-           dashed and dotted lines needs the value that produced it.  */}
-      {diags && Number.isFinite(diags["Lewis_last"]) && (
-        <Text size="sm" mt={6}>
-          For the pair on the chart right now, the engine reports{" "}
-          <Text span ff="monospace">Le = {diags["Lewis_last"]!.toFixed(4)}
-          </Text>.  Read it against the “Le ≈ 1” of the textbooks: at{" "}
-          {diags["Lewis_last"]!.toFixed(2)} the engine scales the wet-bulb
-          slope by Le^(2/3) (the Chilton-Colburn rule: the engineering relation between heat and mass transfer at a wick), so the two slopes differ by
-          about {Math.abs(1 - Math.pow(diags["Lewis_last"]!, 2 / 3)) * 100 < 1
-            ? "less than a per cent"
-            : `${(Math.abs(1 - Math.pow(diags["Lewis_last"]!, 2 / 3)) * 100).toFixed(1)} %`}
-          {" "}— which is the whole distance between the adiabatic-saturation
-          family and the true wet-bulb family you are looking at.
+      <OriginMark of="engine" run={exRun}
+        note="Y_sat(T) and Y of each state: the diagnostics Y_sat_first and state_Y of one run per state" />
+      <OriginMark of="reference"
+        note={`molar masses read from the component records the engine loads: water ${mWater ?? "…"} g/mol, air ${mAir ?? "…"} g/mol; M_v/M_c = ${fx(exRatio, 5)}`} />
+      <OriginMark of="page" arithmetic="P_sat = P·Y_sat/(M_v/M_c + Y_sat);  p_v = φ·P_sat;  Y = (M_v/M_c)·p_v/(P − p_v)"
+        note="the three columns by hand: P_sat = P·Y_sat/(M_v/M_c + Y_sat), p_v = φ·P_sat, Y = (M_v/M_c)·p_v/(P − p_v)" />
+      <Table.ScrollContainer minWidth={520}>
+        <Table withTableBorder withColumnBorders fz="xs" data-two-states="">
+          <Table.Thead><Table.Tr>
+            <Table.Th>state</Table.Th><Table.Th>Y_sat(T), engine</Table.Th>
+            <Table.Th>P_sat, Pa</Table.Th><Table.Th>p_v, Pa</Table.Th>
+            <Table.Th>Y by hand, kg/kg</Table.Th><Table.Th>Y, engine, kg/kg</Table.Th>
+            <Table.Th>dew point, engine, °C</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {EXAMPLE_STATES.map((st, i) => (
+              <Table.Tr key={st.TC}>
+                <Table.Td>{st.TC} °C, {st.RHpct} %</Table.Td>
+                <Table.Td>{fx(exDiags[i]?.["Y_sat_first"], 5)}</Table.Td>
+                <Table.Td>{fx(hand[i]?.psat, 0)}</Table.Td>
+                <Table.Td>{fx(hand[i]?.pv, 0)}</Table.Td>
+                <Table.Td>{fx(hand[i]?.Y, 5)}</Table.Td>
+                <Table.Td>{fx(exDiags[i]?.["state_Y"], 5)}</Table.Td>
+                <Table.Td>{fx(exDiags[i]?.["state_dewPoint_C"], 1)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
+      {hand[0] && exRatio !== null && (
+        <Text size="xs" ff="monospace" data-hand-calculation="">
+          First state: P_sat = {EXAMPLE_P} × {fx(exDiags[0]?.["Y_sat_first"], 5)} / ({fx(exRatio, 5)} + {fx(exDiags[0]?.["Y_sat_first"], 5)})
+          {" "}= {fx(hand[0].psat, 0)} Pa;  p_v = {fx(EXAMPLE_STATES[0].RHpct / 100, 2)} × {fx(hand[0].psat, 0)}
+          {" "}= {fx(hand[0].pv, 0)} Pa;  Y = {fx(exRatio, 5)} × {fx(hand[0].pv, 0)} / ({EXAMPLE_P} − {fx(hand[0].pv, 0)})
+          {" "}= {fx(hand[0].Y, 5)} kg/kg dry air.
         </Text>
       )}
-    </Box>
-  );
-
-  // ---- the chapter, as blocks -----------------------------------------------
-  const waits: Piece[] = [{ kind: "bench", node: (
-    <Text size="sm" c="dimmed" data-waits-for-prediction="">
-      This part draws once the prediction is committed.</Text>) }];
-  const gate = (pieces: Piece[]): Piece[] => (ready ? pieces : waits);
-
-  const twoStates = (
-    <Box p="xs" data-card="two-states"
-      style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 }}>
-      <Title order={5}>The two airs you compared</Title>
-      <OriginMark of="engine" run={{ mode: "live", case: CHART_CASE, busy: stA.busy || stB.busy,
-        runKey: `${yA}:${yB}` }}
-        note="the humidity ratio Y of each state, read by the engine's psychrometric-chart operation" />
-      <Table withTableBorder withColumnBorders fz="xs" mt={4} data-two-states="">
-        <Table.Thead><Table.Tr>
-          <Table.Th>air</Table.Th><Table.Th>Y, kg/kg dry air</Table.Th>
-          <Table.Th>dew point, °C</Table.Th><Table.Th>wet bulb, °C</Table.Th>
-        </Table.Tr></Table.Thead>
-        <Table.Tbody>
-          {([stA, stB] as const).map((st, i) => (
-            <Table.Tr key={i}>
-              <Table.Td>{PREDICTION_STATES[i]!.TC} °C, {PREDICTION_STATES[i]!.RHpct} % RH</Table.Td>
-              <Table.Td>{st.diags?.["state_Y"] !== undefined ? st.diags["state_Y"]!.toFixed(5) : "…"}</Table.Td>
-              <Table.Td>{st.diags?.["state_dewPoint_C"] !== undefined ? st.diags["state_dewPoint_C"]!.toFixed(1) : "…"}</Table.Td>
-              <Table.Td>{st.diags?.["state_wetBulb_C"] !== undefined ? st.diags["state_wetBulb_C"]!.toFixed(1) : "…"}</Table.Td>
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
-    </Box>
-  );
-
-  const readBench = (
-    <>
-      {twoStates}
-      <Box mt={10}>
-        <Title order={5}>Now read one</Title>
-        <Text size="sm" mt={4}>
-          The engine computes the whole chart at your pressure: the saturation ceiling, the
-          relative-humidity family, the adiabatic-saturation lines (where the air lands if it
-          evaporates liquid into itself until it is full, step 3) and, where the transport data allow
-          it, the true wet-bulb lines beside them (what a wet wick reads, step 3).  The default pair,
-          air with water, gives a chart of the printed shape; pick nitrogen and every humidity ratio
-          moves up by about 3.4 %, the ratio of the two molar masses.
+      {richer !== null && yA !== null && yB !== null && (
+        <Text size="sm" data-two-states-result="">
+          {richer === 2
+            ? "Per kilogram of dry air the two airs hold the same mass of vapour, to within 5 %."
+            : (() => {
+              const W = EXAMPLE_STATES[richer]!, L = EXAMPLE_STATES[1 - richer]!;
+              const times = richer === 0 ? yA / yB : yB / yA;
+              return `Per kilogram of dry air, the air at ${W.TC} °C and ${W.RHpct} % holds ${times.toFixed(2)} times the `
+                + `vapour of the air at ${L.TC} °C and ${L.RHpct} %${W.RHpct < L.RHpct ? ", although its relative humidity is the lower" : ""}.`;
+            })()}
+          {" "}Relative humidity compares a state with saturation at its own temperature; the humidity ratio
+          measures the vapour content.
         </Text>
-      </Box>
-      <Box style={{ display: "grid", gap: 14, marginTop: 14,
-        gridTemplateColumns: "minmax(220px, 260px) 1fr" }}>
-        <Stack gap={8}>
-          <OriginMark of="assumption" set={["the pair, the T range and P you choose"]}
-            note="the pair, the T range and P you choose" />
-          {setupRail}
-        </Stack>
-        <Box style={{ minWidth: 0 }}>
-          <OriginMark of={["engine", "assumption"]} run={run}
-            set={["the pair, the range, the pressure and your state point"]}
-            note="every line of the chart, and Le, is a choupoProps run in this browser" />
-          {stateReadout}
-          {plotPane}
-        </Box>
-      </Box>
-    </>
+      )}
+    </Example>
   );
 
-  const decision = recorded !== undefined ? recorded : loadChartDecision();
-  const built = decision ? buildChartDecision(decision) : null;
+  // ---- Example 2: the dew point of the reader's state point ------------------
+  const stY = d["state_Y"], stDew = d["state_dewPoint_C"], stT = d["state_T_C"];
+  const pvState = ratio !== null && stY !== undefined ? partialPressure(P, ratio, stY) : null;
+  const exampleDew = (
+    <Example n={2} title="Dew point of the state point">
+      <OriginMark of={["engine", "assumption"]} run={run} set={["the state point of the chart"]} />
+      <OriginMark of="page" arithmetic="p_v = P·Y/(M_v/M_c + Y); the depression of the dew point is a subtraction"
+        note="p_v by the inverse of the definition of Y; M_v/M_c from the two component records" />
+      <Text size="sm">
+        For the state point of the chart, {fx(stT, 1)} °C and {fx(d["state_RH_pct"], 0)} % at a total pressure of {pa(P)} Pa,
+        the engine reports Y = {fx(stY, 5)} kg/kg dry gas.  Inverting the definition,
+        p_v = P·Y/(M_v/M_c + Y) = {pa(P)} × {fx(stY, 5)} / ({fx(ratio, 5)} + {fx(stY, 5)}) = {fx(pvState, 0)} Pa.
+        The engine's dew point is {fx(stDew, 1)} °C,
+        {" "}{fx(stT !== undefined && stDew !== undefined ? stT - stDew : null, 1)} K below the dry-bulb temperature:
+        the saturation pressure of the condensable at that temperature is this p_v.  Heating or cooling the gas
+        at constant Y and P leaves the dew point where it is.
+      </Text>
+    </Example>
+  );
 
+  // ---- Example 3: the wet bulb against adiabatic saturation, and Le ----------
+  //  The engine publishes the Lewis number of the LAST wet-bulb line it drew
+  //  (`Lewis_last`, at that line's anchor), not the one of the state point.
+  const tAs = d["state_adiabaticSat_C"], tWb = d["state_wetBulb_C"], le = d["Lewis_last"];
+  const le23 = le !== undefined && Number.isFinite(le) ? Math.pow(le, 2 / 3) : null;
+  const gap = tAs !== undefined && tWb !== undefined ? tWb - tAs : null;
+  const exampleLewis = (
+    <Example n={3} title="Wet bulb, adiabatic saturation and the Lewis number of the pair">
+      <OriginMark of={["engine", "assumption"]} run={run} set={["the system and the state point of the chart"]} />
+      <OriginMark of="page" arithmetic="the difference of the two temperatures; Le to the power 2/3"
+        note="the difference of the two temperatures and Le^(2/3) are the page's arithmetic" />
+      <Text size="sm" data-lewis-example="">
+        For the state point of the chart the engine reports an adiabatic-saturation temperature of {fx(tAs, 1)} °C
+        and a wet-bulb temperature of {fx(tWb, 1)} °C
+        {gap === null ? "." : Math.abs(gap) < 0.005
+          ? ": the two are equal to a hundredth of a kelvin."
+          : `: the wet bulb is ${Math.abs(gap).toFixed(2)} K ${gap < 0 ? "below" : "above"} the adiabatic-saturation temperature.`}
+      </Text>
+      {le23 !== null ? (
+        <Text size="sm">
+          The Lewis number the engine publishes is that of the last wet-bulb line drawn, evaluated at the anchor
+          temperature of that line and not at the state point:{" "}
+          <Text span ff="monospace">Le = {le!.toFixed(4)}</Text>, hence Le^(2/3) = {le23.toFixed(4)}.  The slope of
+          each dotted line is that fraction of the slope of the dashed line from the same anchor, a difference
+          of {Math.abs(1 - le23) * 100 < 1 ? "less than one per cent" : `${(Math.abs(1 - le23) * 100).toFixed(1)} %`}:
+          the whole distance between the two families on the chart.  Another carrier or condensable in the
+          controls gives another Le.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed">
+          The Lewis number of the pair appears here when the engine has drawn a wet-bulb line.
+        </Text>
+      )}
+    </Example>
+  );
+
+  const enthalpyLine = (
+    <Box p="xs" data-card="state-enthalpy" style={CARD}>
+      <OriginMark of={["engine", "assumption"]} run={run} set={["the state point of the chart"]} />
+      <Text size="sm">
+        For the state point of the chart, {fx(stT, 1)} °C and {fx(d["state_RH_pct"], 0)} %, the engine reports
+        h = {fx(d["state_enthalpy_kJperKgDry"], 1)} kJ/kg dry gas.
+      </Text>
+    </Box>
+  );
+
+  // ---- Example 4: two intakes heated to one temperature (a RECORDED run) -----
+  const recording = recorded !== undefined ? recorded : loadChartDecision();
+  const ex4 = recording ? buildChartExample(recording) : null;
+  const g4 = (v: number): string => String(Number(v.toPrecision(4)));
+  const exampleIntakes = (
+    <Example n={4} title="Two intakes heated to one dryer temperature">
+      {recording && ex4 ? (
+        <>
+          <Text size="sm">
+            A heater takes its intake from one of two air streams and brings it
+            to {g4(ex4.dryerT_C)} °C, adding no vapour.  The states below are the engine's, for air and water
+            at {pa(EXAMPLE_P)} Pa.
+          </Text>
+          <OriginMark of={["engine", "assumption"]}
+            run={{ mode: "recorded", case: recording.case, commit: recording.engineCommit }}
+            assumed="the two intakes and the dryer temperature" />
+          <OriginMark of="page" arithmetic="wet-bulb depression = dry-bulb temperature − wet-bulb temperature"
+            note="the wet-bulb depression is the page's subtraction of two recorded temperatures" />
+          <Table.ScrollContainer minWidth={520}>
+            <Table withTableBorder withColumnBorders fz="xs" data-two-intakes="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>stream</Table.Th><Table.Th>intake</Table.Th><Table.Th>Y, kg/kg dry air</Table.Th>
+                <Table.Th>heated: relative humidity, %</Table.Th><Table.Th>heated: wet bulb, °C</Table.Th>
+                <Table.Th>heated: wet-bulb depression, K</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {ex4.rows.map((r) => (
+                  <Table.Tr key={r.id}>
+                    <Table.Td>{r.id}</Table.Td>
+                    <Table.Td>{g4(r.intake.T_C)} °C, {g4(r.intake.RH_pct)} %</Table.Td>
+                    <Table.Td>{g4(r.intake.Y)}</Table.Td>
+                    <Table.Td>{g4(r.heated.RH_pct)}</Table.Td>
+                    <Table.Td>{g4(r.heated.wetBulb_C)}</Table.Td>
+                    <Table.Td>{g4(r.depression_K)}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          {ex4.sentences.map((t) => <Text key={t} size="sm">{t}</Text>)}
+        </>
+      ) : (
+        <Text size="sm" c="dimmed" data-example-unrecorded="">
+          This example is drawn from a recorded engine run, and the recording is absent from this build.
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity, titled by it -------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: PSYCHRO_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
   const blocks: LessonBlock[] = [
-    { id: "water", anchor: "question", title: "How much water is in the air?",
-      pieces: [{ kind: "step", n: 1 }] },
-    { id: "predict", anchor: "act", title: "Predict first",
-      pieces: [{ kind: "predict", id: PSYCHRO_PREDICTIONS[0].id, children: null }] },
-    { id: "read", anchor: "act", title: "Read both off the chart",
-      pieces: gate([{ kind: "bench", node: readBench }, { kind: "bench", node: <HandOffFooter spec={spec} alerts={[]} /> }]) },
-    { id: "made", anchor: "explain", title: "What the chart is made of",
-      pieces: gate([{ kind: "step", n: 2 }, { kind: "step", n: 3 },
-        { kind: "bench", node: leCard }, { kind: "step", n: 4 }]) },
-    { id: "pressure", anchor: "diagnose", title: "One chart, one pressure",
-      pieces: gate([{ kind: "step", n: 5 }]) },
-    { id: "check", anchor: "check", title: "Check",
-      pieces: gate([{ kind: "check", ids: PSYCHRO_QUIZ.map((q) => q.id) }]) },
-    { id: "decide", anchor: "check", title: "Decide",
-      pieces: !ready ? [] : built
-        ? [{ kind: "bench", node: (
-          <Box p="xs" data-card="stored-decision"
-            style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 }}>
-            <Title order={5}>Two intake days, one heater</Title>
-            <OriginMark of={["engine", "assumption"]}
-              run={{ mode: "recorded", case: decision!.case, commit: decision!.engineCommit }}
-              assumed="the two days' air and the dryer's temperature" />
-          </Box>) }, { kind: "check", ids: ["decide"] }]
-        : [{ kind: "bench", node: <Text size="sm" c="dimmed" data-decision-disabled="">
-            This decision waits for its recorded run, which has not been recorded yet.</Text> }] },
+    //  The chart stands before its own text: its top is on the first screen.
+    { id: "chart", title: PSYCHRO_STEPS[0]!.title,
+      pieces: [bench(chartBench), { kind: "step", n: 1 }, bench(<HandOffFooter spec={spec} alerts={[]} />)] },
+    section("humidity-ratio", 2),
+    section("saturation", 3, bench(exampleTwoAirs)),
+    section("dew-point", 4, bench(exampleDew)),
+    section("adiabatic-saturation", 5),
+    section("wet-bulb", 6, bench(exampleLewis)),
+    section("enthalpy", 7, bench(enthalpyLine)),
+    section("processes", 8, bench(exampleIntakes)),
+    section("pressure", 9),
+    section("systems", 10),
   ];
 
   const doc: LessonDoc = {
-    title: "Moist gas, read as a map",
-    lead: {
-      orient: "One picture holds how much water air carries and how warm it is.  You predict which of "
-        + "two airs carries more, then read both off the chart the engine draws.",
-      conclusionAt: "made",
-    },
-    question: "A dryer blows heated air over a wet product, and a cooling coil "
-      + "chills air to pull water out of it.  Take the air for drier than it "
-      + "is and the dryer is too small and the product stays damp; take it "
-      + "for wetter and you pay to heat air for nothing.  One picture, the "
-      + "psychrometric chart, holds both the water the air carries and its "
-      + "temperature, and it is the door to the drying chapters that follow.  "
-      + "How do you read, from that picture, how humid a gas is and what "
-      + "heating, cooling or wetting it will do to it?",
+    form: "handbook",
+    title: "Psychrometrics",
+    question: PSYCHRO_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Air and water at {pa(EXAMPLE_P)} Pa, {EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} % relative
+          humidity: Y = {fx(yA, 5)} kg of water per kg of dry air.
+        </Text>
+        <OriginMark of="engine" run={exRun} />
+      </Group>
+    ),
     steps: PSYCHRO_STEPS,
     quiz: PSYCHRO_QUIZ,
     limits: PSYCHRO_LIMITS,
     blocks,
-    predictions: PSYCHRO_PREDICTIONS.map((pr) => ({
-      id: pr.id, q: pr.q, options: pr.options, why: pr.why, observed,
-      failed: stA.busy || stB.busy ? null : stA.err ?? stB.err ?? null,
-    })),
   };
-  //  Nothing of the checks (or the stored decision) is drawn before the commit.
-  const shown: LessonDoc = ready ? { ...doc, quiz: built ? [...PSYCHRO_QUIZ, built] : PSYCHRO_QUIZ } : { ...doc, quiz: [] };
-  return <LessonDocument tool="psychro" doc={shown} alerts={alerts} />;
+  return <LessonDocument tool="psychro" doc={doc} alerts={alerts} />;
 }

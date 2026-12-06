@@ -13,13 +13,15 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  chartDecision -- the "Decide" check of the Chart chapter of Drying (C535 S6,
-  docs/design/c535-drying-pilot.md section 5.3), built from a RECORDED engine
-  run and from nothing typed.
+  chartDecision -- the recorded run behind Example 4 of the chapter
+  Psychrometrics ("Two intakes heated to one dryer temperature", C535,
+  docs/design/c535-handbook-chapter.md), built from a RECORDED engine run and
+  from nothing typed.  Until 2026-12-06 the same recording fed a "Decide"
+  question behind a prediction; the comparison survives as a worked example.
 
   The recording is `chartDecisionRecorded.json`, written by
   bin/curate/c535_chart_decision.py from the props case
-  psychro02_air_water: two intake days, each as drawn at its own dry bulb and
+  psychro02_air_water: two intakes, each as drawn at its own dry bulb and
   RH, and each heated to the same dry bulb with no water added (the RH entered
   there is the one that keeps the engine's Y; the script says so).
 
@@ -28,12 +30,12 @@
       days: [ { id, label, intake{T_C,RH_pct,Y,dewPoint_C,wetBulb_C},
                            heated{T_C,RH_pct,Y,dewPoint_C,wetBulb_C} }, x2 ] }
 
-  Every option is an ORDERING of engine numbers: which heated air has the
-  lower wet bulb (the room it leaves for water at the dryer's temperature),
-  and whether its Y and its wet bulb are each the lower.  No physics here.
+  Every sentence of the example is an ORDERING of engine numbers, or a
+  difference of two of them written out: which heated stream has the lower
+  wet bulb, hence the larger wet-bulb depression at the dryer's temperature,
+  and whether its humidity ratio and its intake relative humidity are each the
+  lower.  No physics here.
 \*---------------------------------------------------------------------------*/
-
-import type { QuizQuestion } from "./lessonQuiz.js";
 
 export interface ChartState { T_C: number; RH_pct: number; Y: number; dewPoint_C: number; wetBulb_C: number }
 export interface ChartDay { id: string; label: string; intake: ChartState; heated: ChartState }
@@ -52,8 +54,8 @@ export function loadChartDecision(): ChartDecisionRecord | null {
 
 const g3 = (v: number): string => String(Number(v.toPrecision(3)));
 
-/** The day that leaves more room for water at the dryer's temperature: the
- *  one whose heated air has the lower wet bulb (0 = first, 1 = second);
+/** The intake whose heated air has the lower wet bulb, hence the larger
+ *  wet-bulb depression at the dryer's temperature (0 = first, 1 = second);
  *  2 when the two wet bulbs are the same to a tenth of a kelvin. */
 export function roomierDay(rec: ChartDecisionRecord): 0 | 1 | 2 {
   const [a, b] = rec.days;
@@ -61,44 +63,51 @@ export function roomierDay(rec: ChartDecisionRecord): 0 | 1 | 2 {
   return a.heated.wetBulb_C < b.heated.wetBulb_C ? 0 : 1;
 }
 
-/** The decision as a quiz item with `justify` and `data`; null on a tie. */
-export function buildChartDecision(rec: ChartDecisionRecord): QuizQuestion | null {
-  const win = roomierDay(rec);
-  if (win === 2) return null;
-  const W = rec.days[win], L = rec.days[win === 0 ? 1 : 0];
-  const lowY = W.heated.Y < L.heated.Y, lowWb = W.heated.wetBulb_C < L.heated.wetBulb_C;
-  const combos = [
-    { y: true, wb: true }, { y: true, wb: false }, { y: false, wb: true }, { y: false, wb: false },
-  ] as const;
-  const words = (c: { y: boolean; wb: boolean }): string =>
-    `${W.label} has ${c.y ? "the lower" : "the higher"} humidity ratio and ${c.wb ? "the lower" : "the higher"} wet bulb`;
-  const note = `stored run of ${rec.case} (engine ${rec.engineCommit})`;
-  const [A, B] = rec.days;
-  return {
-    id: "decide", steps: [1, 3, 4],
-    q: `A dryer's heater takes its intake from ${A.label} or from ${B.label} and heats it to ${g3(rec.dryerT_C)} °C, adding no water.  Which intake leaves more room for water in the heated air?`,
-    options: [A.label, B.label, "The same"],
-    correct: win,
-    feedback: `${W.label}: heated to ${g3(rec.dryerT_C)} °C its air has a wet bulb of ${g3(W.heated.wetBulb_C)} °C against ${g3(L.heated.wetBulb_C)} °C, and a humidity ratio of ${g3(W.heated.Y)} against ${g3(L.heated.Y)} kg/kg.  Read from the stored states.`,
-    hint: "Heating moves the point sideways on the chart.  Compare what stays the same on that move (step 4), and the wet bulb each heated state sits on (step 3).",
-    hintStep: 4,
-    data: [
-      ...rec.days.map((d) => ({
-        label: `${d.label}: intake`, value: `${g3(d.intake.T_C)} °C, ${g3(d.intake.RH_pct)} % RH`,
-        origin: "assumption" as const, note: "the two days are declared" })),
-      { label: "dryer temperature", value: `${g3(rec.dryerT_C)} °C`, origin: "assumption" as const },
-      ...rec.days.map((d) => ({
-        label: `${d.label}: Y at intake`, value: `${g3(d.intake.Y)} kg/kg`, origin: "engine" as const, note })),
-      ...rec.days.map((d) => ({
-        label: `${d.label}: heated, RH / wet bulb`,
-        value: `${g3(d.heated.RH_pct)} % / ${g3(d.heated.wetBulb_C)} °C`, origin: "engine" as const, note })),
-    ],
-    justify: {
-      q: `Which two engine numbers show why ${W.label} leaves more room?  Compare ${W.label} with ${L.label} in the table above.`,
-      options: combos.map(words),
-      correct: combos.findIndex((c) => c.y === lowY && c.wb === lowWb),
-      feedback: `${W.label} carries ${g3(W.heated.Y)} against ${g3(L.heated.Y)} kg of water per kg of dry air, and its heated wet bulb is ${g3(W.heated.wetBulb_C)} against ${g3(L.heated.wetBulb_C)} °C: heating moved neither Y, so the day's water decides, and a lower wet bulb is more room.`,
-      hint: "Look at the engine rows of the table: the humidity ratio of each intake, and the wet bulb of each heated state.",
-    },
-  };
+/** One stream of the example: its recorded states and the page's one subtraction. */
+export interface ChartExampleRow {
+  id: string;
+  intake: ChartState;
+  heated: ChartState;
+  /** Wet-bulb depression of the heated air, T - T_wb [K]: page arithmetic on two recorded numbers. */
+  depression_K: number;
+}
+
+export interface ChartExample {
+  dryerT_C: number;
+  rows: readonly [ChartExampleRow, ChartExampleRow];
+  /** The stream with the larger depression (index), or 2 on a tie. */
+  larger: 0 | 1 | 2;
+  /** The example's conclusions, each an ordering of recorded numbers. */
+  sentences: readonly string[];
+}
+
+/** Example 4 as data: the rows of its table and its sentences, all read from the recording. */
+export function buildChartExample(rec: ChartDecisionRecord): ChartExample {
+  const rows = rec.days.map((d) => ({
+    id: d.id, intake: d.intake, heated: d.heated, depression_K: d.heated.T_C - d.heated.wetBulb_C,
+  })) as unknown as [ChartExampleRow, ChartExampleRow];
+  const larger = roomierDay(rec);
+  const [A, B] = rows;
+  const sentences: string[] = [
+    `Sensible heating adds no vapour: each stream keeps its humidity ratio, ${g3(A.heated.Y)} kg/kg dry air for `
+      + `${A.id} and ${g3(B.heated.Y)} for ${B.id}, while its relative humidity falls from ${g3(A.intake.RH_pct)} % to `
+      + `${g3(A.heated.RH_pct)} % for ${A.id} and from ${g3(B.intake.RH_pct)} % to ${g3(B.heated.RH_pct)} % for ${B.id}.`,
+  ];
+  if (larger === 2) {
+    sentences.push(`At ${g3(rec.dryerT_C)} °C the two streams have the same wet-bulb temperature to a tenth of a kelvin.`);
+    return { dryerT_C: rec.dryerT_C, rows, larger, sentences };
+  }
+  const W = rows[larger], L = rows[larger === 0 ? 1 : 0];
+  sentences.push(
+    `At ${g3(rec.dryerT_C)} °C stream ${W.id} has the lower wet-bulb temperature, ${g3(W.heated.wetBulb_C)} °C against `
+    + `${g3(L.heated.wetBulb_C)} °C, and the ${W.heated.Y < L.heated.Y ? "lower" : "higher"} humidity ratio.  Its wet-bulb `
+    + `depression, the difference between the dry-bulb and the wet-bulb temperature, is ${g3(W.depression_K)} K against `
+    + `${g3(L.depression_K)} K: a wet surface in it is the colder, and the driving force for evaporation the larger.`);
+  if (W.intake.RH_pct > L.intake.RH_pct) {
+    sentences.push(
+      `The relative humidity at intake orders the two streams the other way: stream ${W.id} enters at `
+      + `${g3(W.intake.RH_pct)} % against ${g3(L.intake.RH_pct)} %.  The state of the heated gas is fixed by the humidity `
+      + "ratio of the intake, which the relative humidity alone does not give.");
+  }
+  return { dryerT_C: rec.dryerT_C, rows, larger, sentences };
 }

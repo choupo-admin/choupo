@@ -898,7 +898,7 @@ describe.each(quizzed.map((t) => [t.id, t] as const))("%s: its quiz", (id, t) =>
     it("(d) the rendered tool shows every question", () => {
       //  C535 pilot pages draw nothing of their checks before the prediction is committed.
       commitPrediction("why-time", 1);
-      for (const id of ["chart-more-water", "drying-pace"]) commitPrediction(id, 0);
+      commitPrediction("drying-pace", 0);   // the Chart chapter (psychro) has no prediction since the handbook pilot
       const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(e.tool!)));
       expect(html).toContain("data-lesson-quiz");
       for (const q of e.quiz) expect(html, q.id).toContain(`data-quiz-question="${q.id}"`);

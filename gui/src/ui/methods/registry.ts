@@ -330,7 +330,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     intro: "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
     steps: [
       { tool: "which-towel-dries-first", label: "Start", why: "Predict which of two wet things dries first, then watch the engine dry two trays." },
-      { tool: "psychro", label: "Chart", why: "The air's state on the psychrometric chart." },
+      { tool: "psychro", label: "Chart", why: "Humid-air properties and the psychrometric chart." },
       { tool: "drying", label: "Curve", why: "How the moisture falls with time." },
       { tool: "dryer-selection", label: "Choose", why: "Which dryer suits the product." },
       { tool: "why-did-it-not-dry", label: "Diagnose", why: "Why a run ended wetter than hoped." },
@@ -1263,10 +1263,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:drying-two-rooms",
   },
   {
-    id: "psychro", level: "core", blurb: "Locate humid-air states and drying paths on a psychrometric chart.", label: "Psychrometric chart",
+    id: "psychro", level: "core", blurb: "Humid-gas properties and the psychrometric chart, computed at the pressure set.", label: "Psychrometrics",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The humid-gas state map: saturation, relative-humidity and adiabatic-saturation / wet-bulb lines locate the common drying and conditioning paths.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Humidity ratio, saturation and relative humidity, dew point, adiabatic-saturation and wet-bulb temperatures and the enthalpy of humid gas: each defined with its relation as the engine evaluates it and its validity, on the chart of any carrier gas and condensable at a set total pressure; heating, cooling below the dew point, adiabatic humidification and mixing as paths on the chart.",
     theory: "ch:drying",
   },
   {
