@@ -1,0 +1,53 @@
+/* The phone's first screen belongs to the page: on a narrow viewport the
+ * family strip is one sideways-scrolling line of >= 40 px buttons, the caption
+ * is not drawn, and the origin legend is its link only.  Desktop unchanged. */
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
+import { describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({ narrow: false }));
+vi.mock("../src/ui/methods/methodsChrome.js", async (orig) => ({
+  ...(await orig<typeof import("../src/ui/methods/methodsChrome.js")>()),
+  useNarrowViewport: () => state.narrow,
+}));
+vi.mock("../src/ui/methods/registry.js", async (orig) => {
+  const m = await orig<typeof import("../src/ui/methods/registry.js")>();
+  return { ...m, useActiveMethodTool: () => m.METHOD_FAMILIES[0]!.steps[0]!.tool,
+    useActivePath: () => undefined };
+});
+
+import { PathBar } from "../src/ui/methods/PathBar.js";
+import { OriginLegend } from "../src/ui/methods/origin.js";
+import { TeachesLine } from "../src/ui/MethodsWorkspace.js";
+import { METHOD_TOOLS, METHOD_FAMILIES } from "../src/ui/methods/registry.js";
+
+const render = (el: unknown): string =>
+  renderToStaticMarkup(createElement(MantineProvider, null, el as never));
+const tool = METHOD_TOOLS.find((m) => m.id === METHOD_FAMILIES[0]!.steps[0]!.tool)!;
+const legend = (): string => render(createElement(OriginLegend, { origins: ["engine", "page"] }));
+const line = (): string => render(createElement(TeachesLine,
+  { tool, pageRef: { current: null } }));
+
+describe("phone chrome (narrow viewport)", () => {
+  it("narrow: one scrolling line, 40 px buttons, no caption, link-only legend", () => {
+    state.narrow = true;
+    const bar = render(createElement(PathBar));
+    expect(bar).toContain("data-strip-scroll");
+    expect(bar).toMatch(/flex-wrap:\s*nowrap/);
+    expect(bar).toMatch(/overflow-x:\s*auto/);
+    expect(bar).toContain("min-height:40px");
+    expect(line()).not.toContain("Predict which");
+    const lg = legend();
+    expect(lg).toContain("what the origins mean");
+    expect(lg).not.toContain("aria-label=\"origin: engine\"");
+  });
+  it("wide: the desktop layout is as before", () => {
+    state.narrow = false;
+    const bar = render(createElement(PathBar));
+    expect(bar).not.toContain("data-strip-scroll");
+    expect(bar).toMatch(/flex-wrap:\s*wrap/);
+    expect(line()).toContain("Predict which");
+    expect(legend()).toContain("aria-label=\"origin: engine\"");
+  });
+});
