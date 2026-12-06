@@ -26,6 +26,11 @@
        page located on the grid, and the engine's own liquid-liquid flash
        over the whole triangle at the lowest bubble temperature of the map.
 
+  A THIRD RUN, in the last section only: the heterogeneous map of water,
+  ethanol and benzene is the bundled case rcm01 run by choupoSolve (started
+  when the section nears the screen); its `ternary` tables are drawn by
+  ResidueCurvesHetero.tsx and read by gui/src/case/residueCurvesHetero.ts.
+
   Everything else -- the curves, the singular points and their types, the
   boundaries, the regions, the lever rule -- is the chapter's arithmetic over
   the engine's field, and every card that shows it says so.
@@ -53,6 +58,9 @@ import {
   singularPoints, type Curve, type RcmField, type SingularPoint, type Vec3,
 } from "../../case/residueCurves.js";
 import { OriginMark, type OriginKind } from "./origin.js";
+import {
+  HeteroBlock, HeteroDecanterExample, HeteroSingularExample, heteroGapSentence, useHeteroRun,
+} from "./ResidueCurvesHetero.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   PUBLISHED_AZEOTROPES, RCM_LIMITS, RCM_OPENING, RCM_QUIZ, RCM_STEPS,
@@ -358,6 +366,9 @@ export function ResidueCurvesTool(): JSX.Element {
   const atmospheric = pStr === "1.01325";
   const nGrid = ((n + 1) * (n + 2)) / 2;
   const reset = (): void => setFeed(RCM_DEFAULT_FEED);
+
+  //  The heterogeneous section: its own run of a bundled case, started when the section nears the screen.
+  const hetero = useHeteroRun();
 
   // ---- the figure: controls, pair table and the map ------------------------------------
   const figure = (
@@ -756,6 +767,9 @@ export function ResidueCurvesTool(): JSX.Element {
     section("ways-round", 7),
     section("single-liquid", 8, bench(exampleLL)),
     section("measured", 9, bench(examplePublished)),
+    //  The heterogeneous map: the relation, then the run's figure and its two worked examples.
+    section("heterogeneous", 10, bench(<HeteroBlock state={hetero} />),
+      bench(<HeteroSingularExample state={hetero} />), bench(<HeteroDecanterExample state={hetero} />)),
   ];
 
   const doc: LessonDoc = {
@@ -776,7 +790,11 @@ export function ResidueCurvesTool(): JSX.Element {
     ),
     steps: RCM_STEPS,
     quiz: RCM_QUIZ,
-    limits: RCM_LIMITS,
+    //  The binodal-gap limit carries the run's own figures once the heterogeneous run has answered.
+    limits: RCM_LIMITS.map((l) => {
+      const g = l.id === "binodal-gap" ? heteroGapSentence(hetero.run) : null;
+      return g ? { ...l, body: `${l.body}  ${g}` } : l;
+    }),
     blocks,
   };
   return <LessonDocument tool="residue-curves" doc={doc} />;

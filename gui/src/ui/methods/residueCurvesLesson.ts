@@ -35,10 +35,13 @@
   triangle.  (2) The bubble temperature is a bracketed Newton solve of
   sum K_i x_i = 1 between 200 K and 700 K; a composition for which it does
   not converge, or returns the trivial root K_i = 1, is left out of the field
-  and counted, never filled.  (3) For three components the engine solves one
-  liquid everywhere (the heteroazeotrope branch exists for two components
-  only), so the map is a one-liquid map and a separate liquid-liquid flash
-  checks one temperature.  (4) A textbook locates an azeotrope exactly; the
+  and counted, never filled.  (3) The grid of the preset maps is solved for one
+  liquid everywhere, so those maps are one-liquid maps and a separate
+  liquid-liquid flash checks one temperature; the map of water, ethanol and
+  benzene is the heterogeneous one, drawn from the tables of a `ternary` view
+  with two declared liquid phases (C627; src/postProcessing/views/Ternary.cpp,
+  sec:ternary-heterogeneous of the Theory Guide), and its numbers are that
+  run's.  (4) A textbook locates an azeotrope exactly; the
   chapter locates it to a grid cell, refined by a second engine run.
 
 \*---------------------------------------------------------------------------*/
@@ -228,8 +231,9 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "region, the glycol its stable node, so no boundary blocks the split.  Whether the entrainer then "
       + "separates the water in a column depends on the relative volatility it raises, a property "
       + "outside the map.  A heterogeneous entrainer splits into two liquids, and a decanter carries "
-      + "the composition across the boundary along a tie line; that needs the liquid-liquid split, "
-      + "which the map computes at one temperature only.  Pressure moves azeotropes and can remove "
+      + "the composition across the boundary along a tie line; that needs the liquid-liquid split "
+      + "inside the map, which the section on the heterogeneous map computes for water, ethanol "
+      + "and benzene (the preset maps are one-liquid maps).  Pressure moves azeotropes and can remove "
       + "one, which the pressure control reruns on the engine.  A recycle mixed into the feed moves the "
       + "feed point to the other side of a curved boundary.",
   },
@@ -242,7 +246,9 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "(propertyScanTernary, mode lle, a package with two NRTL liquid phases), over the whole "
       + "triangle, at the lowest bubble temperature of the map, whether any composition splits.  "
       + "Liquid-liquid gaps shrink as temperature rises, so the lowest temperature is the most likely "
-      + "to show a split; one temperature is a check, not a proof for the whole map.",
+      + "to show a split; one temperature is a check, not a proof for the whole map.  "
+      + "The heterogeneous map of the last section lifts the assumption for one mixture: there the "
+      + "split is part of the equilibrium at every composition.",
   },
   {
     n: 9,
@@ -255,16 +261,83 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "it was fitted to shows only that the fit and the reading agree; a pair fitted to other data "
       + "gives a held-out comparison.",
   },
+  {
+    n: 10,
+    title: "Heterogeneous map: boiling with two liquids",
+    body: "Where the liquid at its bubble temperature is unstable as one phase, it boils as two liquids, "
+      + "I and II, under one vapour.  The pot then holds the overall liquid \\(x\\), the two layers "
+      + "together, and the residue curve is the same equation written on \\(x\\).  What changes is the "
+      + "equilibrium behind \\(y^{*}\\): the vapour is in equilibrium with each liquid at once, and that "
+      + "fixes the boiling temperature.  The vapour then depends on \\(x\\) only through the tie line "
+      + "that carries it, so every overall liquid on one tie line has the same boiling temperature "
+      + "and the same vapour.  The boiling two-liquid region of the map is bounded by an envelope (the "
+      + "binodal of the boiling liquid, drawn at the boiling temperature of each tie line, not at one "
+      + "temperature) and is crossed by its tie lines.  A heterogeneous azeotrope is the point where "
+      + "the vapour has the overall composition of the liquid: the vapour line meets its own tie line.  "
+      + "A decanter separates the two liquids of a tie line, and each is a composition of its own: "
+      + "the two ends of a tie line can lie in different distillation regions, which a column on the "
+      + "overall liquid cannot reach.  The mixture of this section is water, ethanol and benzene at "
+      + "atmospheric pressure, the entrainer system of the benzene dehydration of ethanol.  Each number "
+      + "below is read from one run of the bundled case in the browser, never typed.",
+    derivation: [
+      { step: "The balance on the whole pot, both layers together, is the balance of the one-liquid "
+          + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapour \\(y^{*}\\), and \\(x\\) is "
+          + "the overall composition.  With the warped time \\(\\xi\\) of the first section:",
+        eq: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x)` },
+      { step: "The overall liquid is the lever-rule sum of the two liquids, with \\(\\beta\\) the fraction "
+          + "of liquid II; the vapour is the same from either liquid, which is the condition of "
+          + "phase equilibrium between the three phases (equal fugacity of every component):",
+        eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },
+      { step: "The vapour fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
+          + "(three components, three phases, a fixed pressure: one degree of freedom, the position "
+          + "along the family of tie lines):",
+        eq: String.raw`\sum_{i=1}^{3} y_i^{*} = 1` },
+    ],
+    formula: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x), \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}, \qquad \sum_{i} y_i^{*} = 1`,
+    where: [
+      { sym: "x_i", means: "mole fraction of component i in the OVERALL liquid of the pot (both layers together)" },
+      { sym: "y_i^{*}", means: "mole fraction of i in the vapour; the same vapour is in equilibrium with liquid I and with liquid II" },
+      { sym: "\\xi", means: "the warped time of the first section" },
+      { sym: "x_i^{\\mathrm{I}}", means: "mole fraction of i in liquid I, the liquid of lower mean molar mass" },
+      { sym: "x_i^{\\mathrm{II}}", means: "mole fraction of i in liquid II" },
+      { sym: "\\beta", means: "fraction of the overall liquid that is liquid II (the lever fraction), from 0 to 1" },
+      { sym: "K_i^{\\mathrm{I}}", means: "K-value of i evaluated on liquid I at the boiling temperature" },
+      { sym: "K_i^{\\mathrm{II}}", means: "K-value of i evaluated on liquid II at the same temperature and pressure" },
+      { sym: "T_\\mathrm{b}", means: "the boiling temperature of the two liquids under their vapour", unit: "K" },
+    ],
+    note: "Where the single-liquid relation and this one differ: the textbook map is drawn on the overall "
+      + "liquid with the same equation, and the engine does the same.  At each grid node and each point "
+      + "of the singular-point search it solves the one-liquid bubble point, applies a tangent-plane "
+      + "stability test, and where the liquid is unstable splits it with the package's own "
+      + "liquid-liquid flash and moves the temperature until the vapour fractions sum to one.  Inside "
+      + "a two-liquid region the boiling temperature is flat along a tie line, so the ring of "
+      + "temperatures cannot type a singular point there; the type is read from the eigenvalues of "
+      + "the Jacobian only.  The engine solves two liquids at most.  In the engine: "
+      + "src/postProcessing/views/Ternary.cpp; Theory Guide section ternary-heterogeneous.",
+  },
 ];
 
 export const RCM_LIMITS: readonly LessonLimit[] = [
   {
     id: "one-liquid",
     title: "Single liquid phase",
-    body: "Every bubble point the engine returns here is computed for a single liquid.  Where the "
-      + "liquid would split into two, the true map is different and the single-liquid map is wrong "
-      + "there.  The engine's liquid-liquid flash is asked at the lowest bubble temperature of the "
-      + "map only.",
+    body: "The homogeneous mixtures of this chapter, the presets of the map above, are one-liquid "
+      + "maps: every bubble point the engine returns for them is computed for a single liquid.  Where "
+      + "the liquid would split into two, the true map is different and the one-liquid map is wrong "
+      + "there; the engine's liquid-liquid flash is asked at the lowest bubble temperature of the map "
+      + "only.  The water, ethanol and benzene section is the heterogeneous one: it carries the "
+      + "split inside the equilibrium, and it solves two liquids at most.",
+  },
+  {
+    id: "binodal-gap",
+    title: "Open ends of the binodal",
+    body: "The boiling two-liquid envelope of the heterogeneous map is the set of the two liquids of "
+      + "the grid nodes that boil as two liquids, each at its own boiling temperature.  The table "
+      + "carries two branches that do not close near the plait point, the composition where the "
+      + "two liquids become one: the shortest tie line in the table ends each branch, and the "
+      + "plait point, where a tie line has length zero, is not in the table.  The drawing shows the "
+      + "gap as it is, with the run's figures given with this limit; the chapter does not close the envelope.  This is a limit of the "
+      + "engine's binodal table, not a property of the mixture.",
   },
   {
     id: "no-column",
@@ -411,5 +484,42 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
     feedback: "A boundary limits a simple column on a fixed mixture at a fixed pressure.  Pressure "
       + "moves azeotropes, an entrainer changes the map, and a recycle moves the feed point; reflux, "
       + "stages and grid fineness change none of these.",
+  },
+  {
+    id: "tie-line-lever", steps: [10],
+    q: "A tie line joins liquid I, with a water mole fraction of 0.80, to liquid II, with 0.10.  An overall "
+      + "liquid with a water mole fraction of 0.20 lies on it.  What fraction of that liquid is liquid II?",
+    options: ["0.14", "0.50", "0.75", "0.86"],
+    correct: 3,
+    feedback: "The lever rule on the water mole fraction: the overall value is "
+      + "(1 - beta)(0.80) + beta(0.10), so beta = (0.80 - 0.20)/(0.80 - 0.10) = 0.857, about 0.86.  The "
+      + "fraction of liquid I is the remainder, 0.14: the overall liquid lies nearer liquid II, which is "
+      + "therefore the larger layer (section Heterogeneous map: boiling with two liquids).",
+  },
+  {
+    id: "hetero-freedom", steps: [10],
+    q: "A ternary mixture boils as two liquids under one vapour at a fixed pressure.  How many degrees "
+      + "of freedom has that state, and how many remain at a heterogeneous azeotrope, where the vapour "
+      + "has the overall composition of the liquid?",
+    options: ["Two, then one", "One, then none", "None, then none", "Three, then two"],
+    correct: 1,
+    feedback: "The phase rule gives C - pi + 2 = 3 - 3 + 2 = 2 degrees of freedom, and fixing the "
+      + "pressure leaves 1: one parameter selects the tie line, and with it the boiling temperature and "
+      + "the vapour.  The azeotrope adds one condition, that the tie line passes through its own vapour, "
+      + "which leaves 0: an isolated point, as in the table of singular points.",
+  },
+  {
+    id: "decanter-boundary", steps: [10, 5],
+    q: "Why can a decanter move a composition across a distillation boundary that a column cannot cross?",
+    options: [
+      "The decanter heats the liquid above the boundary's temperature",
+      "The boundary is a property of the vapour, which the decanter removes",
+      "It separates the liquids along a tie line, and their compositions lie on both sides",
+      "It lowers the pressure, which moves every boundary",
+    ],
+    correct: 2,
+    feedback: "A boundary limits the paths of vaporisation and condensation.  A liquid-liquid split follows "
+      + "a tie line, a path the boundary does not constrain, so the two liquids can lie in different "
+      + "distillation regions, as in the worked example on the decanter.",
   },
 ];
