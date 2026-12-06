@@ -932,7 +932,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "ponchon-savarit", level: "core", blurb: "Enthalpy-concentration diagram, difference points, stages and minimum reflux.",
     label: "Ponchon-Savarit method",
     discipline: "Separations & phase equilibria",
-    kind: "construction", status: "live",
+    kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The enthalpy-concentration diagram of a binary and the Ponchon-Savarit construction on it: saturated-liquid and saturated-vapour enthalpy as the engine prices them, tie lines, the difference points of the rectifying and stripping sections, internal flows by the lever rule, stages stepped off between them, minimum and total reflux, and the same column under constant molar overflow on the same equilibrium data.",
     theory: "ch:ponchon",
