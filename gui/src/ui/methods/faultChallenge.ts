@@ -189,8 +189,8 @@ function exchangerChallenge(seed: number, kind: FaultKind, rng: () => number): O
   return {
     title: "A counter-current heat exchanger over two months",
     story: "A hot stream is cooled by a cold one in a counter-current exchanger. Inlet temperatures and both flows are steady; "
-      + "the two outlet thermometers are logged for 60 days, and the page can estimate the overall coefficient U from them "
-      + "and compare the heat taken from the hot stream with the heat given to the cold one.",
+      + "the two outlet thermometers are logged for 60 days, and the overall coefficient U can be estimated from them "
+      + "and the heat taken from the hot stream compared with the heat given to the cold one.",
     tUnit: "day",
     series: [
       s("ThOut", "hot outlet temperature", "C", tr.ThOut),

@@ -123,7 +123,7 @@ export function SeparateFigure(): JSX.Element {
         </Table.Tbody>
       </Table>
       <Readout id="separate">
-        Change the load: the timer&apos;s period stays at {f(base.periodH, 1)} h and the full tank&apos;s moves with it
+        At a changed load the timer&apos;s period stays at {f(base.periodH, 1)} h and that of the full tank moves with it
         (tank {STORY_TANK.tankL} L). The period alone never told the two apart; the stop&apos;s length and the response to the load do.
       </Readout>
     </Box>
@@ -227,7 +227,7 @@ export function AlarmFigure(): JSX.Element {
         spans={[{ from: 200, to: 299, color: "#ff8787" }]} />
       <Readout id="alarm">
         Before the fault (samples 0 to 200) the limit was crossed <b>{run.falseAlarms}</b> times by noise alone. After the ramp
-        begins the alarm came <b>{Number.isNaN(run.delay) ? "never" : `${run.delay} samples`}</b> later. Move the limit: closer means false alarms, farther means a late alarm.
+        begins the alarm came <b>{Number.isNaN(run.delay) ? "never" : `${run.delay} samples`}</b> later. A limit nearer the normal value gives more false alarms; a farther limit gives a later alarm.
       </Readout>
     </Box>
   );

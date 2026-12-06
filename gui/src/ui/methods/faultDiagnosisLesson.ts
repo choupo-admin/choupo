@@ -58,38 +58,27 @@ License
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The opening paragraph of the chapter: its summary. */
+export const FD_OPENING = "Fault detection establishes that a plant departs from its normal behaviour; fault diagnosis "
+  + "names the departure. Both rest on a comparison: a measurement against a limit, against a model (the residual "
+  + "\\(r = y_{\\mathrm{meas}} - y_{\\mathrm{model}}\\)), against a redundant measurement of the same quantity, or "
+  + "against its own history (a control chart). A comparison accuses the set of quantities that enter it, so naming a "
+  + "single fault requires an observation on which the rival explanations predict different values. The chapter treats "
+  + "limits and alarms, balance residuals, redundant sensors, data reconciliation, the conductance of a heat exchanger, "
+  + "a pump against its catalogue curve, time signatures and control charts, and a case history of a dehumidifier whose "
+  + "periodic stops were explained by a full water tank. Every plant is a small model with declared numbers.";
+
 export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A dehumidifier that made the house cooler every few hours",
-    body: "This happened in the author's house. A home dehumidifier showed a dip of "
-      + "about 0.5 to 0.7 degrees C in the room temperature every 4.5 hours or so, "
-      + "and the humidity jumped each time. The first guess was the unit's automatic "
-      + "defrost. The real cause was plainer: when its water tank filled, the unit "
-      + "stopped for about 20 minutes while a slow pump emptied the tank. A running "
-      + "dehumidifier warms the room a little with its own motor, so stopping it "
-      + "cools the room within minutes, and the house, which stores a great deal of "
-      + "heat, brings the temperature back slowly. Move the stop in the figure and "
-      + "watch the dip follow it. The numbers in the story are the author's; the "
-      + "room in the figure is a toy with two heat stores whose sizes were chosen "
-      + "to tell the story, not measured.",
-    note: "Why this is the opening: it has every ingredient of the page. A symptom "
-      + "(a dip, a spike), a first hypothesis that was wrong, a measurement that "
-      + "separated the hypotheses, a sensor that was biased, and a controller that "
-      + "was watching the wrong thing.",
+    title: "Case history: a periodic stop of a dehumidifier",
+    body: "A household dehumidifier showed a dip of 0.5 to 0.7 K in the room temperature about every 4.5 h, and the humidity rose at each dip. The first hypothesis was the automatic defrost of the unit. The cause was a full water tank: the unit stopped for about 20 min while a slow pump emptied the tank. A running dehumidifier warms the room with its own motor, so a stop cools the room within minutes, and the building, which stores a large amount of heat, returns the temperature slowly. The figure moves the stop and the period and draws the dip that follows. The numbers of the history are the author's; the room of the figure is a toy with two heat stores whose sizes were chosen to reproduce the history, not measured.",
+    note: "The history contains each ingredient of the chapter: a symptom (a dip, a jump), a first hypothesis that was wrong, a measurement that separated the hypotheses, a biased sensor, and a controller that regulated the wrong quantity.",
   },
   {
     n: 2,
-    title: "Pick the observation that tells the explanations apart",
-    body: "Two explanations fitted the same dips. A defrost cycle is set by a timer or "
-      + "by frost on the coil; it does not care how much water arrives. A full tank "
-      + "stops the unit sooner when more water arrives, and the stop lasts as long as "
-      + "the pump needs to empty the tank. So two numbers separate them: how the time "
-      + "between stops changes when the moisture load changes, and how long a stop "
-      + "lasts. Seeing only the period, both explanations agree (the figure sets the "
-      + "defrost timer to the observed period on purpose). The duration, and the "
-      + "reaction to a change of load, do not agree. Good diagnosis starts by asking "
-      + "which measurement the rival explanations predict differently.",
+    title: "Discriminating observation between rival explanations",
+    body: "Two explanations fitted the same dips. A defrost cycle is set by a timer or by frost on the coil and is independent of the water collected. A full tank stops the unit sooner when more water arrives, and the stop lasts as long as the pump needs to empty the tank. Two observations therefore separate them: the change of the period when the moisture load changes, and the length of a stop. The period alone is predicted by both explanations (the figure sets the defrost timer equal to the observed period for that reason). The stop length and the response to the load differ. A diagnosis begins with the measurement on which the rival explanations predict different values.",
     formula: String.raw`t_{\mathrm{period}} = \frac{V}{\dot m}, \qquad t_{\mathrm{stop}} = \frac{V}{\dot q}`,
     where: [
       { sym: "t_{\\mathrm{period}}", means: "time between two stops of the unit", unit: "h" },
@@ -104,16 +93,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "A controller can measure the wrong thing",
-    body: "The unit switched on above 55 % relative humidity and off below 50 %. That "
-      + "band is narrow, and the sensor sat in the unit's own warm air. Warm air "
-      + "holds more water at saturation, so the same vapour reads as a lower "
-      + "percentage: running the unit lowers its own reading, by about as much as the "
-      + "whole band is wide. The controller then sees mostly its own heating, not the "
-      + "moisture in the room. Drag the self-heating in the figure: with none, the "
-      + "unit switches a few times an hour; with a degree or two it switches many "
-      + "times, chasing its own warmth. A band should be wide compared with what the "
-      + "sensor can mistake.",
+    title: "Controller sensing its own effect",
+    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. Warm air holds more water at saturation, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller is wide compared with the error its sensor can make by sensing the controller's own effect.",
     formula: String.raw`\Delta\varphi \approx \varphi\left(1 - \frac{p_{\mathrm{sat}}(T)}{p_{\mathrm{sat}}(T+\Delta T)}\right)`,
     where: [
       { sym: "\\Delta\\varphi", means: "how much lower the sensor reads than the room, in points of relative humidity" },
@@ -125,67 +106,30 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Compare with what is conserved, not with what depends on temperature",
-    body: "Relative humidity is a ratio against a ceiling that moves with temperature, so "
-      + "two correct sensors in two rooms at different temperatures can disagree by "
-      + "tens of points. The water itself is conserved. Convert each reading to the "
-      + "mass of water per cubic metre of air, absolute humidity, and compare those. "
-      + "In the story, one sensor read 18.4 degrees C and 68 %, another 22.3 degrees C "
-      + "and 52 %: sixteen points apart, yet the same air within half a gram per "
-      + "cubic metre. Redundancy then does its job: the unit's own sensor, compared "
-      + "this way with an independent one, was found to read about 15 points high. "
-      + "A second sensor measuring the same thing is the cheapest fault detector "
-      + "there is.",
+    title: "Comparison on a conserved basis: absolute humidity",
+    body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. The mass of water is conserved. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet the same air within half a gram per cubic metre. The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
     formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_{\mathrm{v}}\,(T + 273.15)}`,
     where: [
       { sym: "\\rho_{\\mathrm{v}}", means: "absolute humidity: mass of water vapour per volume of air (the figure prints it in g/m3)", unit: "kg/m3" },
       { sym: "R_{\\mathrm{v}}", means: "specific gas constant of water vapour: the gas constant over the molar mass of water", unit: "J/(kg K)" },
     ],
-    note: "The page gets 10.70 and 10.27 g/m3 for the two sensors; the story rounded "
-      + "them to about 10.7 and 10.2.",
+    note: "The chapter's arithmetic gives 10.70 and 10.27 g/m3 for the two sensors; the history rounded them to about 10.7 and 10.2.",
   },
   {
     n: 5,
-    title: "Four lessons from one dehumidifier",
-    body: "First, choose the observation that separates the hypotheses: here the "
-      + "duration of a stop and the response to a change of load. Second, diagnose "
-      + "with quantities that are conserved (the mass of water, a mass balance) "
-      + "rather than with ones that depend on the state (a relative humidity that "
-      + "moves with temperature). Third, redundancy exposes a biased sensor: two "
-      + "independent measurements of the same thing, compared on a common basis, "
-      + "cannot both be right if they disagree. Fourth, a controller can measure the "
-      + "wrong thing: when the quantity it watches is dominated by its own effect, "
-      + "it regulates itself and not the process. The rest of the page turns these "
-      + "four habits into methods, and ends with cases where you are the diagnostician.",
+    title: "Principles of diagnosis",
+    body: "Four rules of practice follow from the case history. First, the observation chosen is the one on which the hypotheses differ: the length of a stop and the response to a change of load. Second, a conserved quantity (the mass of water, a balance) is compared in preference to one that depends on the state (a relative humidity that moves with temperature). Third, two independent measurements of the same quantity, reduced to a common basis, cannot both be right if they disagree: redundancy exposes a biased sensor. Fourth, a controller whose measured quantity is dominated by its own effect regulates itself and not the process. The following sections treat these rules as methods: limits, residuals, redundancy, reconciliation, time signatures and control charts. Exercises with a hidden fault close the chapter.",
   },
   {
     n: 6,
-    title: "Limits and alarms: the first, cheapest line",
-    body: "The simplest detector is a limit on a measurement: a high limit, a low limit, "
-      + "a limit on how fast it may change, and a floor under how much it varies (a "
-      + "dead sensor varies too little). Seborg gives the common arrangement of two "
-      + "pairs of limits, warning limits for small excursions and alarm limits for "
-      + "serious ones (a storage tank with low and low-low levels of 15 % and 5 %, "
-      + "high and high-high of 85 % and 95 %). The price is a trade you can feel in "
-      + "the figure: put the limit close to normal and noise crosses it with nobody "
-      + "at fault, a false alarm; put it far and a real fault is noticed late. A "
-      + "limit also sees only one variable and knows nothing of the others: it "
-      + "cannot say a reading is wrong while it is still inside its range.",
-    note: "Sources: Seborg, Edgar, Mellichamp and Doyle, 4th ed., p. 163 (warning and "
-      + "alarm limits; an alarm with its own sensor catches drifts and failures) and "
-      + "pp. 397 to 398 (limit checking, rate-of-change and low-variance checks).",
+    title: "Limits and alarms",
+    body: "The simplest detector is a limit on a measurement: a high limit, a low limit, a limit on the rate of change, and a lower bound on the variation (a dead sensor varies too little). Seborg gives the usual arrangement of two pairs of limits, warning limits for small excursions and alarm limits for serious ones (a storage tank with low and low-low levels of 15 % and 5 % and high and high-high levels of 85 % and 95 %). The choice of the limit is a trade: a limit close to the normal value is crossed by noise (a false alarm); a distant limit notices a real fault late. The figure counts both for a ramp fault added to a noisy level. A limit acts on one variable and ignores the others, so a reading that is wrong but within its range passes.",
+    note: "Sources: Seborg, Edgar, Mellichamp and Doyle, 4th ed., p. 163 (warning and alarm limits; an alarm with its own sensor catches drifts and failures) and pp. 397 to 398 (limit checking, rate-of-change and low-variance checks).",
   },
   {
     n: 7,
-    title: "A residual: what you measured minus what the plant should do",
-    body: "To see a fault that stays inside every limit, compare the plant with a model "
-      + "of it. The difference, measured minus predicted, is the residual: zero (apart "
-      + "from noise) when everything works, non-zero when something does not. A tank is "
-      + "the simplest model there is: what comes in, minus what goes out, is what the "
-      + "level accounts for. The example: the inlet meter reads 10 and the outlet meter "
-      + "reads 9, yet the level does not rise. Something is wrong, and the balance says "
-      + "so; but it accuses the pair of meters, not one. Which meter it is needs one more "
-      + "independent piece of information, such as the pump's curve or a third meter.",
+    title: "Balance residuals",
+    body: "A fault that stays inside every limit is detected by comparison with a model of the plant. The difference between the measured and the predicted value is the residual: zero, apart from noise, when the plant behaves as modelled, non-zero otherwise. The simplest model is the balance of a tank: the inflow less the outflow equals the rate at which the level accounts for the volume. In the example of the figure the inlet meter reads 10 m3/h, the outlet meter 9 m3/h and the level is constant. The balance fails and so signals a fault, but the residual accuses the pair of meters and not one of them. A third independent piece of information, such as the pump curve or another meter, is needed to name the meter.",
     formula: String.raw`r = \dot V_{\mathrm{in}} - \dot V_{\mathrm{out}} - A\,\frac{\mathrm{d}h}{\mathrm{d}t}`,
     where: [
       { sym: "r", means: "the balance residual: zero when the meters and the level agree", unit: "m3/h" },
@@ -197,16 +141,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 8,
-    title: "Fouling is a slow drift; a broken thermometer is a step",
-    body: "A heat exchanger lost duty. Estimate its overall conductance from the "
-      + "temperatures and the flows, and watch how it moves. Fouling builds up slowly "
-      + "and its approach flattens as the deposit grows: a drift. A thermometer that "
-      + "shifts does so at one moment: a step. The two give different pictures, and one "
-      + "more check separates them for good: the heat the hot side loses must equal "
-      + "the heat the cold side gains. With fouling both sides still agree and only "
-      + "the conductance falls; with a shifted thermometer the two duties stop "
-      + "agreeing from the day it shifted. Choose the fault in the figure and read "
-      + "both traces.",
+    title: "Heat exchanger: fouling and thermometer shift",
+    body: "The overall conductance UA of an exchanger is estimated from the measured temperatures and flows. Fouling builds up slowly and its rate falls as the deposit grows: the estimated UA drifts. A thermometer that shifts does so at one moment: the estimated UA steps. A further check separates the two: the heat lost by the hot side equals the heat gained by the cold side. With fouling both duties still agree and only UA falls; with a shifted thermometer the two duties disagree from the day of the shift. The figure draws the estimated UA and the difference of the duties for either fault or none.",
     formula: String.raw`UA = \frac{Q}{\Delta T_{\mathrm{lm}}}, \qquad \Delta T_{\mathrm{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln\left(\Delta T_1 / \Delta T_2\right)}`,
     where: [
       { sym: "U", means: "overall heat-transfer coefficient", unit: "kW/(m2 K)" },
@@ -218,16 +154,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "A pump off its own curve",
-    body: "A worn pump delivers less. So does a partly closed valve. Watching the flow "
-      + "alone cannot tell them apart: the figure finds a valve setting that gives a "
-      + "healthy pump exactly the flow of the worn one. The pump's manufacturer curve "
-      + "tells them apart. With the valve closed a little, the pump still sits on its "
-      + "curve; it only moves along it. With wear, the operating point drops below the "
-      + "curve. The residual is the head measured minus the head the curve gives at "
-      + "the measured flow: zero for a healthy pump on any piping, negative for a "
-      + "worn one. Again the diagnosis is a comparison with a model, and the model "
-      + "here is a datasheet.",
+    title: "Pump head against the catalogue curve",
+    body: "A worn pump delivers less flow than a healthy one, and so does a partly closed valve. The flow alone does not distinguish them: the figure finds the valve setting that gives a healthy pump the flow of the worn pump. The catalogue curve distinguishes them. A closed valve moves the operating point along the curve; wear places it below the curve. The head residual is the head measured minus the head the curve gives at the measured flow: zero for a healthy pump on any piping, negative for a worn pump. The diagnosis is again a comparison with a model, here a datasheet.",
     formula: String.raw`H_{\mathrm{cat}}(Q) = H_{0} - k_{\mathrm{p}}\,Q^{2}, \qquad r_{H} = H_{\mathrm{meas}} - H_{\mathrm{cat}}(Q_{\mathrm{meas}})`,
     where: [
       { sym: "H_{\\mathrm{cat}}", means: "the pump head the catalogue curve gives at flow Q", unit: "m" },
@@ -241,42 +169,24 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 10,
-    title: "Two sensors for one quantity, and a vote when there are three",
-    body: "If two independent sensors measure the same quantity, their difference should "
-      + "be noise. When it is bigger than noise allows, one of them is wrong, but two "
-      + "sensors cannot say which: the disagreement accuses the pair. A third sensor "
-      + "settles it by majority, and the odd one is the suspect. The same idea works "
-      + "between a sensor and a balance: Seborg's two-unit example closes the overall "
-      + "mass balance to 4 % but each unit alone to 25 % and minus 34 %, and concludes "
-      + "that one of the two flow meters between the units is faulty. The balance "
-      + "is the second sensor. Move the bias on sensor B in the figure and watch "
-      + "where the threshold is crossed.",
+    title: "Redundant sensors and voting",
+    body: "If two independent sensors measure one quantity, their difference is noise. A difference larger than the noise allows indicates that one sensor is wrong, but two sensors cannot say which: the disagreement accuses the pair. A third sensor decides by majority and the odd one is the suspect. A sensor and a balance work the same way: in the two-unit example of Seborg the overall mass balance closes to 4 %, each unit alone to 25 % and minus 34 %, and the conclusion is that one of the two flow meters between the units is faulty. The balance is the second sensor. The figure sets a bias on sensors B and C and tabulates the three pairwise scores.",
     formula: String.raw`z_{\mathrm{AB}} = \frac{\left| y_{\mathrm{A}} - y_{\mathrm{B}} \right|}{\sqrt{\sigma_{\mathrm{A}}^{2} + \sigma_{\mathrm{B}}^{2}}}`,
     where: [
       { sym: "z_{\\mathrm{AB}}", means: "the difference of the two readings in units of its own noise; above about 3 it is not noise" },
       { sym: "y_{\\mathrm{A}} \\,/\\, y_{\\mathrm{B}}", means: "the readings of sensor A and of sensor B" },
       { sym: "\\sigma_{\\mathrm{A}} \\,/\\, \\sigma_{\\mathrm{B}}", means: "the standard deviation of the noise of each sensor" },
     ],
-    note: "Source: Seborg, Edgar, Mellichamp and Doyle, 4th ed., p. 398, Fig. 21.2 and "
-      + "the text around it (errors of closure of 25 %, -34 % and 4 %).",
+    note: "Source: Seborg, Edgar, Mellichamp and Doyle, 4th ed., p. 398, Fig. 21.2 and the text around it (errors of closure of 25 %, -34 % and 4 %).",
   },
   {
     n: 11,
-    title: "Data reconciliation: adjust the meters so the balances close, and see who needed it most",
-    body: "Several balances at once can do more than one. Reconciliation finds the "
-      + "smallest adjustments to the measurements, each weighed by how noisy its meter "
-      + "is, that make every balance close exactly. Then two tests. The global test asks "
-      + "whether the total adjustment is bigger than noise allows: if it is, a "
-      + "measurement is wrong. The measurement test divides each adjustment by its own "
-      + "standard deviation and points at the largest. On a splitter with a single "
-      + "balance, every meter gets the same score and the test cannot choose. Add a "
-      + "mixer downstream, so the middle stream appears in two balances, and the "
-      + "culprit stands out; two meters that appear together in the same balances "
-      + "remain indistinguishable, and the page says so.",
+    title: "Data reconciliation",
+    body: "Several balances together carry more information than one. Reconciliation finds the smallest adjustments of the measurements, each weighted by the noise of its meter, that make every balance close exactly. Two tests follow. The global test compares the total adjustment with what noise allows; a rejection means that a measurement is wrong. The measurement test divides each adjustment by its own standard deviation and points at the largest. On a splitter with a single balance every meter has the same score and the test cannot choose. With a mixer downstream the middle stream appears in two balances and the culprit stands out; two meters that always appear together in the same balances remain indistinguishable.",
     derivation: [
-      { step: "Measurements y have noise of size sigma. We look for the values x closest to them, in units of that noise, that satisfy every balance A x = 0. For the splitter F1 = F2 + F3 the single row is (1, -1, -1).",
+      { step: "Measurements y carry noise of standard deviation sigma. The reconciled values x are those closest to y, in units of that noise, that satisfy every balance A x = 0. For the splitter F1 = F2 + F3 the single row is (1, -1, -1).",
         eq: String.raw`\min_{x} \sum_{i} \left(\frac{y_{i} - x_{i}}{\sigma_{i}}\right)^{2} \quad \text{subject to} \quad A\,x = 0` },
-      { step: "Solving it (a Lagrange multiplier per balance) gives the adjustment: the balance residual, spread over the meters in proportion to their variance. V is the diagonal matrix of the variances.",
+      { step: "The solution (a Lagrange multiplier per balance) gives the adjustment: the balance residual, spread over the meters in proportion to their variance. V is the diagonal matrix of the variances.",
         eq: String.raw`x = y - V A^{\mathsf{T}} \left(A V A^{\mathsf{T}}\right)^{-1} A\,y` },
       { step: "On the splitter there is one balance: r = y1 - y2 - y3 and the variance of r is the sum of the three variances. Each meter is moved by its share of r.",
         eq: String.raw`r = y_{1} - y_{2} - y_{3}, \qquad \sigma_{r}^{2} = \sigma_{1}^{2} + \sigma_{2}^{2} + \sigma_{3}^{2}, \qquad x_{i} = y_{i} - \frac{a_{i}\,\sigma_{i}^{2}}{\sigma_{r}^{2}}\,r` },
@@ -303,11 +213,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "the number of independent balances: the degrees of freedom" },
       { sym: "z_{i}", means: "the measurement-test score of meter i: its adjustment over its own standard deviation" },
     ],
-    note: "The engine's own reconciliation is on the Data reconciliation page; this one is "
-      + "a small second implementation, in the page, so you can poke at it. The tests "
-      + "compare it with exact results (two degrees of freedom is an exponential law) "
-      + "and with the normal probabilities Seborg prints. Sources: Seborg, Edgar, "
-      + "Mellichamp and Doyle, 4th ed., pp. 397 to 398 (closure errors, reconciliation).",
+    note: "The engine's own reconciliation is treated in the chapter on data reconciliation; the computation here is a small second implementation in the chapter's code. Its tests compare it with exact results (two degrees of freedom is an exponential law) and with the normal probabilities Seborg prints. Sources: Seborg, Edgar, Mellichamp and Doyle, 4th ed., pp. 397 to 398 (closure errors, reconciliation).",
     leadsTo: {
       tool: "data-reconciliation",
       toolLabel: "Data reconciliation",
@@ -317,17 +223,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 12,
-    title: "Time signatures: a step, a drift, an oscillation, a period",
-    body: "Faults leave shapes in time. A step is a jump that stays: a shifted sensor, a "
-      + "valve that was moved. A drift is a steady slope: fouling, a sensor losing its "
-      + "calibration, a catalyst ageing. An oscillation repeats: a loop that is "
-      + "hunting, a stick-slip valve, a tank that fills and empties on a cycle, a "
-      + "controller band too narrow. Its period is a fingerprint: in the dehumidifier "
-      + "it was the tank, not the weather. The figure builds each shape with noise and "
-      + "asks a small classifier three questions: how much of the variance a straight "
-      + "line explains, how much a single step explains, and how strongly what is left "
-      + "repeats itself. Lower the signal and the noise wins; no classifier sees what "
-      + "is not there.",
+    title: "Time signatures",
+    body: "Faults leave shapes in time. A step is a jump that persists: a shifted sensor, a valve moved to a new position. A drift is a steady slope: fouling, a sensor losing calibration, an ageing catalyst. An oscillation repeats: a hunting loop, a stick-slip valve, a tank that fills and empties on a cycle, a controller band that is too narrow. The period is a fingerprint: in the dehumidifier it was that of the tank and not of the weather. The figure builds each shape with noise and applies a small classifier with three measures: the share of the variance a straight line explains, the share a single step explains, and the autocorrelation of the remainder. A signal smaller than the noise is classified as noise: no classifier finds a shape that the data do not carry.",
     formula: String.raw`R^{2} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}`,
     where: [
       { sym: "R^{2}", means: "the share of the signal's variance that a model (a line, or a step) explains" },
@@ -337,39 +234,21 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 13,
-    title: "Many variables at once: control charts and statistical monitoring",
-    body: "A plant has hundreds of measurements and no one can watch all the limits. "
-      + "Statistical process control puts each variable on a chart with limits set from "
-      + "its own normal scatter: the mean plus and minus three standard deviations. "
-      + "Seborg prints the three probabilities that make three sigma the usual "
-      + "choice: 0.6827, 0.9545 and 0.9973 of normal data lie within one, two and three "
-      + "standard deviations. A point beyond the limits is a sign of a special cause. "
-      + "How long you wait for a signal is the average run length, the inverse of the "
-      + "chance that one point falls outside: with three-sigma limits and nothing "
-      + "wrong, about 370 points between false alarms (Montgomery); after a real shift "
-      + "of the mean it is much shorter, which the figure shows. Small shifts are caught "
-      + "better by a cumulative-sum chart. When many variables move together, the "
-      + "multivariate methods look at all of them at once: Hotelling's T squared, and "
-      + "principal component analysis and partial least squares for large, correlated "
-      + "sets (the squared-prediction-error statistic that goes with them is in the "
-      + "literature named at the end, not read for this page). They are the subject of "
-      + "whole books, and this page only points at them.",
+    title: "Control charts and average run length",
+    body: "A plant has hundreds of measurements and the limits of each cannot be watched individually. Statistical process control places each variable on a chart whose limits follow from its own normal scatter: the mean plus and minus three standard deviations. Seborg prints the three probabilities behind the usual choice: 0.6827, 0.9545 and 0.9973 of normal data lie within one, two and three standard deviations. A point beyond the limits signals a special cause. The waiting time for a signal is the average run length, the inverse of the probability that one point falls outside: with three-sigma limits and no fault about 370 points pass between false alarms (Montgomery); after a real shift of the mean it is much shorter, as the figure shows. A cumulative-sum chart detects small shifts better. For many correlated variables the multivariate methods act on all of them at once: Hotelling's T squared, and principal component analysis and partial least squares (the squared-prediction-error statistic that accompanies them is in the literature named under Limits, and is outside the computation of this chapter). They are the subject of whole books and are only named here.",
     formula: String.raw`\mathrm{ARL} = \frac{1}{p}`,
     where: [
       { sym: "\\mathrm{ARL}", means: "average run length: the mean number of points plotted before one falls outside the limits" },
       { sym: "p", means: "the probability that a single point falls outside the limits" },
     ],
-    note: "Sources: Seborg, Edgar, Mellichamp and Doyle, 4th ed., Eq. 21-6 on p. 398 "
-      + "and pp. 407 to 408 (multivariate monitoring, PCA and PLS); Montgomery, 6th ed., "
-      + "section 5.3 and Eq. 5.2 on p. 191 (ARL0 = 370), pp. 400 to 401 "
-      + "(a Shewhart chart is insensitive to small shifts; the cusum chart).",
+    note: "Sources: Seborg, Edgar, Mellichamp and Doyle, 4th ed., Eq. 21-6 on p. 398 and pp. 407 to 408 (multivariate monitoring, PCA and PLS); Montgomery, 6th ed., section 5.3 and Eq. 5.2 on p. 191 (ARL0 = 370), pp. 400 to 401 (a Shewhart chart is insensitive to small shifts; the cusum chart).",
   },
 ];
 
 export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
   {
     id: "separate",
-    q: "Two explanations give the same period between the dips. What do you measure next?",
+    q: "Two explanations give the same period between the dips. Which measurement is taken next?",
     options: [
       "How long each dip lasts and how the period changes when the moisture load changes",
       "The same period again, over a longer record",
@@ -400,7 +279,7 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "tank",
-    q: "The inlet meter reads more than the outlet meter but the level stays flat. What does the balance tell you?",
+    q: "The inlet meter reads more than the outlet meter but the level stays flat. What does the balance establish?",
     options: [
       "The inlet meter is wrong",
       "The outlet meter is wrong",
@@ -410,7 +289,7 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "A residual accuses the set of quantities in the balance, not one of "
       + "them. A third, independent piece of information (a pump curve, another meter) "
-      + "is needed to choose; a leak would show in the level.",
+      + "is needed to choose; a leak would appear in the level.",
     steps: [7, 10],
   },
   {
@@ -463,37 +342,39 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
 export const FAULT_DIAGNOSIS_LIMITS: readonly LessonLimit[] = [
   {
     id: "toys",
-    title: "Every plant on this page is a toy.",
+    title: "Toy plants",
     body: "The room, the humidistat, the tank, the exchanger, the pump and every plant "
-      + "of the challenges are small models with assumed numbers and generated noise. "
-      + "Their shapes are the textbook ones; their sizes are not measurements. The "
-      + "story of the first steps is the author's, told, not re-measured here. No "
-      + "engine is run: every number is computed in this page.",
+      + "of the exercises are small models with assumed numbers and generated noise. "
+      + "Their shapes are the textbook ones; their sizes are assumptions. The "
+      + "case history is the author's, told, and was not measured again here. The "
+      + "engine is run for none of it: every number is computed in the chapter's "
+      + "own code and carries the mark of the chapter's arithmetic.",
   },
   {
     id: "thresholds",
-    title: "A threshold here is a teaching threshold, not a plant setting.",
-    body: "The page flags a residual at six standard errors, a balance at five percent, a "
+    title: "Teaching thresholds",
+    body: "Residuals are flagged at six standard errors, a balance at five percent and a "
       + "switching rate at thirty an hour: values that make these toys decidable. A real "
-      + "plant sets them from its own noise, its own cost of a false alarm and of a "
-      + "missed fault, and revisits them.",
+      + "plant sets them from its own noise and from the costs of a false alarm and of a "
+      + "missed fault, and revises them.",
   },
   {
     id: "identifiability",
-    title: "A test can say something is wrong and still not say what.",
-    body: "A balance accuses the quantities in it; a one-balance reconciliation cannot "
-      + "choose; two sensors cannot say which one is wrong. Naming the fault needs one "
-      + "more independent piece of information, and some faults cannot be told apart "
-      + "from the measurements you have. The page says so each time it happens.",
+    title: "Identifiability",
+    body: "A balance accuses the quantities in it; a one-balance reconciliation chooses "
+      + "none of its meters; two sensors leave open which of them is wrong. Naming the "
+      + "fault requires one more independent piece of information, and some faults are "
+      + "indistinguishable from the measurements available. The text states each such "
+      + "case where it arises.",
   },
   {
     id: "reading",
-    title: "Further reading, by title only.",
+    title: "Further reading",
     body: "Venkatasubramanian, Rengaswamy, Yin and Kavuri, a three-part review of process "
       + "fault detection and diagnosis in Computers and Chemical Engineering (2003); "
       + "Chiang, Russell and Braatz, Fault Detection and Diagnosis in Industrial "
       + "Systems; Isermann, Fault-Diagnosis Systems; and the Tennessee Eastman problem "
-      + "of Downs and Vogel as the standard benchmark. They were not read for this page "
-      + "and no number on it comes from them.",
+      + "of Downs and Vogel as the standard benchmark. They were not read for this chapter "
+      + "and no number in it comes from them.",
   },
 ];
