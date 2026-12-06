@@ -27,90 +27,64 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  VanHeerdenTool — the ignition / extinction diagram for the Methods
-  workspace: heat GENERATED G(T) against heat REMOVED R(T), both drawn from
-  the non-isothermal CSTR's OWN published profile.
+  VanHeerdenTool -- the chapter "Multiple steady states of an adiabatic
+  stirred reactor: the Van Heerden diagram" (C535, handbook form): heat
+  GENERATED G(T) against heat REMOVED R(T), both drawn from the non-isothermal
+  CSTR's OWN published profile, with five worked examples.
 
-  The construction, in the witness's own words (its flowsheetDict header):
-  eliminate the extents and what remains is ONE equation in the temperature,
-  phi(T) = H_out(T) − H_in − Q_ext(T) = 0 — the textbook "heat generated
-  equals heat removed".  "The generation curve G(T) is a sigmoid (the rate
-  saturates once the reactant is gone); the removal line R(T) = F cp (T −
-  T_in) is straight (adiabatic: the only sink is the sensible heat that
-  leaves with the product).  A straight line can cut a sigmoid THREE times:
-  the extinguished state, an unstable middle state, and the ignited state."
+  The construction is the witness's own (flowsheetDict header of
+  tutorials/steady/reactors/cstr08_furusawa_bistable): eliminate the extents
+  and one equation in the temperature remains, phi(T) = H_out(T) - H_in -
+  Q_ext(T) = 0, the sum of a sigmoid (generation) and a nearly straight line
+  (removal).  The engine scans it, bisects every sign change, and reports the
+  root nearest T_guess.
 
-  SELF-FEEDING (the Methods-workspace contract): the DEFAULT mode is
-  STANDALONE — the tool runs the ENGINE itself, in the browser
-  (choupoSolve WASM), on its own witness
-      tutorials/steady/reactors/cstr08_furusawa_bistable
-  (bundled identifier "steady/reactors/cstr08_furusawa_bistable"), with a
-  compact knob panel writing DECLARED dict scalars through methodRun's textual
-  ScalarOverride.  When the app's CURRENT run carries a servable CSTR
-  profile (the G_kW + R_kW column pair), a source toggle offers "Current
-  run" beside the classroom witness.
+  SELF-FEEDING (the Methods-workspace contract): the DEFAULT mode runs the
+  ENGINE in the browser (choupoSolve WASM) on the witness
+  "steady/reactors/cstr08_furusawa_bistable", with a compact knob panel
+  writing DECLARED dict scalars through methodRun's textual ScalarOverride.
+  When the app's CURRENT run carries a servable CSTR profile (the G_kW + R_kW
+  column pair), a source toggle offers "Current run" beside the chapter case.
 
-  THE DECISIVE KNOB IS T_guess, and the case says why: "Choupo scans, finds
-  them all, prints them, and reports the one nearest `T_guess`.  Change
-  T_guess and the reactor moves to another branch — the same equipment, the
-  same feed, a different answer.  That is not a numerical defect; it is the
-  physics, and it is why real reactors need a start-up procedure."  Drag
-  T_guess here and the REPORTED marker jumps between the crossings, on the
-  same G/R pair.
+  ZERO physics in TypeScript.  Every curve is an engine column (T_K, G_kW,
+  R_kW, phi_kW over the engine's scan grid) and every crossing is an engine
+  marker; the crossings are NOT re-detected here.  The chapter's own
+  arithmetic, each piece marked "page" in its example, is:
+    * `classifySteadyStates` -- ORDERING of the engine's markers (the middle
+      of exactly three is flagged);
+    * `interpolateAt` -- piecewise-linear read of a published column at the
+      engine's own root temperature;
+    * `cellSlope` -- the slope of a published column over the scan cell that
+      contains a root (a finite difference of two engine points);
+    * `ignitionSpan` -- hot minus cold root of the engine's markers;
+    * `arrheniusB` and `multiplicityBound` -- the dimensionless group and the
+      bound of the one-reaction criterion, on the case's declared Ea and the
+      engine's scan ceiling.
+  Example 4 is a RECORDED engine sweep (vanHeerdenRecorded.json, carrying
+  case and engineCommit); the others move with the controls.
 
-  ZERO physics in TypeScript.  Every curve is an engine column: the CSTR's
-  profile (xAxis "T_K", columns T_K / G_kW / R_kW / phi_kW over the engine's
-  own steady-state scan grid) and its KPI row (steadyStates, T_out,
-  dT_rise, T_guess, T).  The crossings are NOT re-detected here — they are
-  the engine's own `markers`, one per root, bisected on the engine's grid
-  and labelled "steady state 1..N" with " (reported)" appended to the one
-  the run returns.
-
-  Two AUTHORIZED VIEW-GEOMETRY exceptions, each labeled where it happens:
-    * `classifySteadyStates` — ORDERING over the engine's marker numbers:
-      sort the roots by T, parse the "(reported)" suffix (never guess it),
-      and with exactly THREE roots flag the MIDDLE one as the unstable
-      state.  That is index arithmetic on engine output, not a stability
-      analysis; with any other count the tool makes NO unstable claim.
-    * `interpolateAt` — piecewise-linear interpolation of a published
-      column at the engine's own root temperature, so the crossing dot can
-      sit ON the drawn curve.  It reads the engine's points; it never finds
-      a crossing.
-  The one arithmetic beyond that is `ignitionSpan` — the difference of the
-  highest and lowest engine-published root temperatures, which is the
-  practical meaning of multiplicity (how far the reactor jumps at ignition).
-
-  The chart is inline SVG (the EpsilonNtu / Merkel / Levenspiel precedent) —
+  The chart is inline SVG (the EpsilonNtu / Merkel / Levenspiel precedent) --
   the plotting bundle cannot load outside a browser, and the pure helpers
-  (detector, marker classifier, axis helpers, knob map) must stay importable
-  by the node test runner (tests/vanHeerdenTool.test.ts).
-
-  THE PAGE IS A SCROLLING LESSON, not an instrument panel: the definitions
-  (steps 1-3 of `vanHeerdenLesson.ts`) sit ABOVE the diagram, the consequences
-  the diagram exists for — ignition/extinction hysteresis, and which handles
-  actually move the removal line — sit BELOW it, and the knobs live in a
-  two-column grid beside the plot rather than in a docked rail.  The prose is
-  DATA (`VAN_HEERDEN_STEPS` / `VAN_HEERDEN_LIMITS`) so the node test runner can
-  assert it still says what it is supposed to say.  There is ONE lesson
-  renderer, hoisted above BOTH returns: the no-surface branch shows the same
-  steps and the same limits as the branch that has a diagram, because the
-  argument is worth reading whether or not a curve arrived.
+  must stay importable by the node test runner (tests/vanHeerdenTool.test.ts).
 \*---------------------------------------------------------------------------*/
-
 import { useCallback, useMemo, useState } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Switch, Text,
-  Title, Tooltip,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Switch, Table,
+  Text, Title, Tooltip,
 } from "@mantine/core";
 
 import type { ProfileMarker, UnitProfile } from "../../adapters/SolverAdapter.js";
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { VAN_HEERDEN_LIMITS, VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS } from "./vanHeerdenLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { OriginMark } from "./origin.js";
+import {
+  VAN_HEERDEN_LIMITS, VAN_HEERDEN_OPENING, VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS,
+} from "./vanHeerdenLesson.js";
+import {
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
+import { OriginMark, type EngineRun } from "./origin.js";
+import recorded from "./vanHeerdenRecorded.json";
 
 // ---- Detection: which engine surface feeds the tool -------------------------
 // The COLUMN PAIR is the contract, never a unit or a case name (the Merkel
@@ -328,7 +302,7 @@ export const VAN_HEERDEN_WITNESS = "steady/reactors/cstr08_furusawa_bistable";
 export interface VanHeerdenKnob {
   /** Stable id — the key of the knob-value state bag. */
   id: string;
-  /** What the student reads beside the control. */
+  /** What is read beside the control. */
   label: string;
   /** Witness file the knob writes into (e.g. "0/feed"). */
   file: string;
@@ -353,14 +327,13 @@ export const VAN_HEERDEN_KNOBS: readonly VanHeerdenKnob[] = [
   { id: "T_guess", label: "T_guess (K) — which branch is reported",
     file: "system/flowsheetDict", key: "T_guess",
     def: 340, min: 280, max: 360, step: 1, unit: "",
-    why: "the engine reports the root nearest this temperature — the same "
-      + "equipment and feed, a different answer; watch the reported marker "
-      + "jump" },
+    why: "the engine reports the root nearest this temperature: the same "
+      + "equipment and feed give a different branch for a different start" },
   { id: "feedT", label: "feed T", file: "0/feed", key: "T",
     def: 284.3, min: 270, max: 310, step: 0.1, unit: "K",
-    why: "the feed enters cold, where the rate is small; raise it and the "
-      + "removal line slides along with the whole balance (the paper's "
-      + "condition 3 is 297.1 K)" },
+    why: "the feed enters cold, where the rate is small; a higher feed "
+      + "temperature shifts the removal line and the whole balance (condition "
+      + "3 of the source is 297.1 K)" },
   { id: "oxide", label: "feed propylene oxide (limiting)", file: "0/feed",
     key: "12PropyleneOxide", def: 0.01, min: 0.002, max: 0.02, step: 0.0005,
     unit: "kmol/h",
@@ -403,8 +376,8 @@ export function knobOverrides(values: VanHeerdenKnobValues): ScalarOverride[] {
 
 // The provenance line, always visible in classroom mode.
 const PROVENANCE =
-  `Runs tutorials/${VAN_HEERDEN_WITNESS} with your parameters, in your `
-  + "browser (choupoSolve WASM).  G, R and phi are the reactor's own "
+  `tutorials/${VAN_HEERDEN_WITNESS} is solved with the parameters set, by `
+  + "choupoSolve in this browser.  G, R and phi are the reactor's own "
   + "published profile columns over the engine's steady-state scan grid; "
   + "the crossings are the engine's own markers, never re-detected here.";
 
@@ -690,13 +663,7 @@ function VanHeerdenSvg(
               {s.unstable && (
                 <text x={spot.x} y={spot.y + 12} textAnchor={spot.anchor}
                   fontSize={9} fill={color}>
-                  stability not evaluated (middle of three roots)
-                </text>
-              )}
-              {s.unstable && (
-                <text x={spot.x} y={spot.y + 23} textAnchor={spot.anchor}
-                  fontSize={9} fill={color}>
-                  slopes shown on the plot; stability not computed
+                  slope test: Example 3
                 </text>
               )}
             </g>
@@ -707,14 +674,106 @@ function VanHeerdenSvg(
   );
 }
 
-// ---- The tool ---------------------------------------------------------------
+// ---- Chapter arithmetic on engine columns -----------------------------------
+// Each helper below is the chapter's own arithmetic on published numbers and
+// is marked "page" in the example that uses it.
+
+/** Slope of a published column over the scan cell that contains `x`
+ *  [unit of y per unit of x]: the finite difference of the two engine points
+ *  that bracket the root.  Null outside the sampled range. */
+export function cellSlope(
+  xs: readonly number[], ys: readonly number[], x: number,
+): number | null {
+  const n = Math.min(xs.length, ys.length);
+  if (n < 2 || !Number.isFinite(x)) return null;
+  for (let i = 0; i < n - 1; ++i) {
+    const a = xs[i]!, b = xs[i + 1]!;
+    if (!(a <= x && x <= b) || a === b) continue;
+    const ya = ys[i]!, yb = ys[i + 1]!;
+    if (!Number.isFinite(ya) || !Number.isFinite(yb)) return null;
+    return (yb - ya) / (b - a);
+  }
+  return null;
+}
+
+/** The gas constant of the engine's unit system [J/(mol K)]. */
+export const GAS_CONSTANT = 8.314462618;
+
+/** Activation energy of the chapter case's rate law, Furusawa, Nishimura and
+ *  Miyauchi (1969) Eq. 11, 18.0 kcal/mol, as `Ea 75312;` in its
+ *  constant/reactions [J/mol].  Pinned against the file by the tests. */
+export const WITNESS_EA = 75312;
+
+/** B = Ea dT_ad / (Rg T_in^2): the adiabatic rise in units of the Arrhenius
+ *  steepness.  Null on a non-positive or non-finite input. */
+export function arrheniusB(Ea: number, dTad: number, Tin: number): number | null {
+  const b = (Ea * dTad) / (GAS_CONSTANT * Tin * Tin);
+  return Number.isFinite(b) && Tin > 0 ? b : null;
+}
+
+/** The bound 4 gamma / (gamma - 4), gamma = Ea / (Rg T_in), above which one
+ *  first-order adiabatic reaction can have three steady states.  Null for
+ *  gamma <= 4, where the bound does not exist. */
+export function multiplicityBound(Ea: number, Tin: number): number | null {
+  const g = Ea / (GAS_CONSTANT * Tin);
+  return Number.isFinite(g) && g > 4 ? (4 * g) / (g - 4) : null;
+}
+
+/** The scan ceiling above the adiabatic temperature at complete conversion
+ *  [K]: the engine's upper bound is that temperature plus 25 K (CSTR.cpp). */
+export const SCAN_MARGIN_K = 25;
+
+// ---- The recorded sweep (Example 4) -----------------------------------------
+
+export interface RecordedLimit { V_R_m3: number; roots_K: number[] }
+export const RECORDED_SWEEP = recorded;
+
+// ---- The chapter ------------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">
+    The example is evaluated once the engine's run of the reactor is in hand.
+  </Text>
+);
+
+function Rows({ head, rows, tag }: { head: readonly string[]; rows: readonly (readonly string[])[]; tag: string }): JSX.Element {
+  return (
+    <Table.ScrollContainer minWidth={460}>
+      <Table withTableBorder withColumnBorders fz="xs" data-example-table={tag}>
+        <Table.Thead><Table.Tr>
+          {head.map((h) => <Table.Th key={h}>{h}</Table.Th>)}
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.map((r, i) => (
+            <Table.Tr key={i}>{r.map((c, j) => <Table.Td key={j}>{c}</Table.Td>)}</Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Table.ScrollContainer>
+  );
+}
+
+const sci = (v: number | null | undefined): string =>
+  (typeof v === "number" && Number.isFinite(v) ? v.toExponential(2) : "…");
 
 export function VanHeerdenTool(): JSX.Element {
   const appResult = useStore((s) => s.runResult);
 
-  // Source: the self-fed classroom witness (DEFAULT) vs the app's current
-  // run.  The toggle appears only once the current run carries a servable
-  // CSTR profile, and stays while the user is on it so they can come back.
+  // Source: the self-fed chapter case (DEFAULT) vs the app's current run.  The
+  // toggle appears only once the current run carries a servable CSTR profile,
+  // and stays while the reader is on it.
   const appFeed = useMemo(
     () => findVanHeerdenFeeds(appResult?.profiles, appResult?.kpis)[0] ?? null,
     [appResult]);
@@ -723,8 +782,6 @@ export function VanHeerdenTool(): JSX.Element {
     appFeed !== null && source === "current" ? "current" : "classroom";
   const showToggle = appFeed !== null || source === "current";
 
-  // The classroom knobs (defaults = the witness's authored values) + the
-  // persisted fold.
   const [knobs, setKnobs] = useState<VanHeerdenKnobValues>(defaultKnobValues);
   const setKnob = useCallback((id: string, v: number) => {
     setKnobs((s) => ({ ...s, [id]: v }));
@@ -737,6 +794,11 @@ export function VanHeerdenTool(): JSX.Element {
     src === "classroom" ? VAN_HEERDEN_WITNESS : null,
     overrides, knobsKey, "choupoSolve");
   const busy = run.busy;
+  const live: EngineRun | undefined = src === "classroom"
+    ? { mode: "live", case: VAN_HEERDEN_WITNESS, busy, runKey: knobsKey } : undefined;
+  const rec: EngineRun = {
+    mode: "recorded", case: recorded.case, commit: recorded.engineCommit,
+  };
 
   const feed = useMemo(
     () => (src === "current"
@@ -761,10 +823,8 @@ export function VanHeerdenTool(): JSX.Element {
     };
   }, [feed]);
 
-  // The engine's own count, beside the markers it drew.  They come from the
-  // same solve and must agree; when they do not, the tool SAYS so rather
-  // than choosing one (a diagram that quietly outvoted the KPI would be the
-  // silence the witness argues against).
+  // The engine's own count, beside the markers it drew.  When they disagree
+  // the chapter says so and reconciles nothing.
   const kpiCount = view?.kpis?.["steadyStates"];
   const countsDisagree =
     typeof kpiCount === "number" && Number.isFinite(kpiCount)
@@ -775,17 +835,14 @@ export function VanHeerdenTool(): JSX.Element {
     <SegmentedControl size="xs" value={src} fullWidth
       onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
       data={[
-        { label: "Classroom", value: "classroom" },
+        { label: "Chapter case", value: "classroom" },
         { label: "Current run", value: "current" },
       ]} />
   ) : null;
 
-  /* The controls: the source, the option, the knobs, the provenance.  A LIST
-     and nothing about where it sits — the page puts it in the column beside
-     the diagram. */
   const controls = (
     <>
-      <OriginMark of="assumption" note="the reactor values and the starting guess you set" />
+      <OriginMark of="assumption" note="the reactor values and the starting guess set in the controls" />
       {sourceToggle}
       <Switch size="xs" checked={showPhi} label="phi = R − G"
         onChange={(e) => setShowPhi(e.currentTarget.checked)} />
@@ -794,9 +851,7 @@ export function VanHeerdenTool(): JSX.Element {
           {busy && (
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">
-                re-solving the reactor — seconds, not instantly
-              </Text>
+              <Text size="xs" c="dimmed">solving the reactor</Text>
             </Group>
           )}
           {VAN_HEERDEN_KNOBS.map((k) => (
@@ -811,7 +866,7 @@ export function VanHeerdenTool(): JSX.Element {
 
   // The engine's message, verbatim — never rephrased, never swallowed.
   const alerts = src === "classroom" && run.err !== null ? (
-    <Alert color="red" variant="light" m={12}
+    <Alert color="red" variant="light"
       title="The run refused or failed — the engine's message, verbatim">
       <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
         {run.err}
@@ -819,233 +874,367 @@ export function VanHeerdenTool(): JSX.Element {
     </Alert>
   ) : null;
 
-  /*  ONE renderer for the lesson, above BOTH returns.  A tool that carried its
-   *  explanation only in the branch that HAD a diagram would lose it exactly
-   *  when there was nothing to explain, and this construction's argument is
-   *  worth reading whether or not a curve arrived. */
-  const lessonStep = lessonStepper(VAN_HEERDEN_STEPS);
+  const T_out = view?.kpis?.["T_out"];
+  const dT_rise = view?.kpis?.["dT_rise"];
+  const T_guess = view?.kpis?.["T_guess"];
 
-  const lessonHead = (
-    <Box>
-      <Title order={3}>
-        Ignition and extinction: the answers a reactor can actually hold
-      </Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        The same equipment and the same feed can have three steady states — one
-        the middle one, by ordering, with its stability not evaluated here, and two which stop existing
-        altogether if you push a parameter far enough.
+  const chips = view ? (
+    <Group gap="sm" wrap="wrap" align="center" style={{ flexShrink: 0 }}>
+      <Tooltip withArrow multiline w={430}
+        label={"The engine's own KPI `steadyStates`: how many roots its scan of "
+          + "phi(T) = 0 bisected, over the bracket it announces in the log.  The "
+          + "vertical lines of the diagram are the matching `markers` of the same "
+          + "solve.  Three means that the removal curve intersects the generation "
+          + "sigmoid three times; one means it intersects it once."}>
+        <Badge variant="light" color="grape" tt="none"
+          styles={{ root: { cursor: "help" } }}>
+          {typeof kpiCount === "number"
+            ? `${Math.round(kpiCount)} steady state`
+              + `${Math.round(kpiCount) === 1 ? "" : "s"} (engine KPI)`
+            : `${view.states.length} crossing`
+              + `${view.states.length === 1 ? "" : "s"} marked (no KPI)`}
+        </Badge>
+      </Tooltip>
+
+      <Tooltip withArrow multiline w={430}
+        label={"The branch of this run, from the KPIs T_out and dT_rise: the root "
+          + "nearest T_guess"
+          + (typeof T_guess === "number" ? ` = ${fmt(T_guess, 5)} K` : "")
+          + ".  dT_rise is the engine's own T_out − T_feed.  A different T_guess "
+          + "moves this value onto another branch of the same equipment and feed."}>
+        <Badge variant="light" color="teal" tt="none"
+          styles={{ root: { cursor: "help" } }}>
+          reported T_out = {fmt(T_out)} K
+          {typeof dT_rise === "number" && Number.isFinite(dT_rise)
+            ? ` (dT_rise = ${dT_rise >= 0 ? "+" : ""}${fmt(dT_rise)} K)`
+            : ""}
+        </Badge>
+      </Tooltip>
+
+      {view.states.length === 3 && view.span !== null && (
+        <Tooltip withArrow multiline w={450}
+          label={"Hot minus cold: the difference of the highest and lowest root "
+            + "temperatures the engine published as markers at these conditions.  "
+            + "It is the gap between the two outer steady states, and differs from "
+            + "the ignition jump and the extinction drop, which occur at the limit "
+            + "points of a sweep of one parameter (Example 4)."}>
+          <Badge variant="light" color="orange" tt="none"
+            styles={{ root: { cursor: "help" } }}>
+            hot − cold = {fmt(view.span)} K
+            {" "}({fmt(view.states[2]!.T)} K vs {fmt(view.states[0]!.T)} K)
+          </Badge>
+        </Tooltip>
+      )}
+
+      {countsDisagree && (
+        <Text size="xs" c="red">
+          The KPI gives {Math.round(kpiCount as number)} steady states while
+          the profile carries {view.states.length} markers; both are reported
+          as they stand.
+        </Text>
+      )}
+    </Group>
+  ) : null;
+
+  const provenance = view ? (
+    <Box style={{ flexShrink: 0 }}>
+      <Text size="xs" c="dimmed">
+        G(T), R(T) and phi(T) are the reactor&apos;s published profile columns{" "}
+        {G_COLUMN} / {R_COLUMN} / {PHI_COLUMN} on the engine&apos;s scan grid,
+        and phi = R − G is an identity there.  The crossings are the engine&apos;s{" "}
+        {view.states.length} markers; the chapter orders them by temperature,
+        reads the &quot;(reported)&quot; suffix of the label the engine wrote
+        and, for exactly three, marks the middle one.
       </Text>
+      {view.states.length !== 3 && view.states.length > 0 && (
+        <Text size="xs" c="dimmed">
+          {view.states.length === 1
+            ? "One crossing: a single steady state and no ignition at these settings."
+            : `${view.states.length} crossings: the middle-of-three marking applies to three only.`}
+        </Text>
+      )}
     </Box>
-  );
+  ) : null;
 
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {VAN_HEERDEN_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
+  const waiting = src === "classroom" && run.err === null
+    && (busy || run.result === null);
 
-  if (view === null) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-          {lessonHead}
-          {alerts}
-          {[1, 2, 3, 4, 5].map(lessonStep)}
-          <Box style={{ display: "grid", gap: 14,
-            gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-            <Stack gap={8}>{controls}</Stack>
+  // ---- The figure and its controls: first in the chapter ---------------------
+  const figureBench = (
+    <Stack gap="xs" data-card="vanheerden-figure">
+      <Text size="xs" c="dimmed">
+        Heat rate (kW) against reactor temperature T (K): heat generated G(T), heat removed R(T) and a vertical
+        line at each steady state the engine found.
+      </Text>
+      <Box style={{ display: "grid", gap: 14,
+        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={8}>{controls}</Stack>
+        <Stack gap={8} style={{ minWidth: 0 }}>
+          {view ? (
+            <>
+              <OriginMark of={["engine", "page"]} run={live}
+                note="both curves and the reported state are the engine's scan of the reactor, run in this browser (choupoSolve); the label placement and the marking of the middle crossing are the chapter's" />
+              {chips}
+              <VanHeerdenSvg
+                T={view.T} G={view.G} R={view.R} phi={view.phi}
+                states={view.states} showPhi={showPhi}
+                T_guess={typeof T_guess === "number" && Number.isFinite(T_guess)
+                  ? T_guess : null}
+                busyOverlay={src === "classroom" && busy} />
+              {provenance}
+            </>
+          ) : (
             <Box style={{ minWidth: 0, display: "flex", alignItems: "center",
               justifyContent: "center", padding: 12 }}>
-              {src === "classroom" && run.err === null
-                && (busy || run.result === null) ? (
-                  <Group gap="sm" wrap="nowrap" align="center">
-                    <Loader size="sm" />
-                    <Text size="sm" c="dimmed">
-                      the engine is scanning the energy balance — seconds, not
-                      instantly
-                    </Text>
-                  </Group>
-                ) : (
-                  <Text size="sm" c="dimmed" ta="center" maw={520}>
-                    {src === "classroom"
-                      ? "The classroom run finished but published no Van "
-                        + "Heerden surface"
-                      : "This run publishes no Van Heerden surface"}
-                    {" "}— the diagram activates when a solved unit publishes a
-                    profile carrying both <b>{G_COLUMN}</b> and <b>{R_COLUMN}</b>
-                    {" "}columns, which is what a non-isothermal{" "}
-                    <code>cstr</code> emits over its steady-state scan.  An
-                    isothermal CSTR has no such scan and no such profile — run{" "}
-                    <code>tutorials/{VAN_HEERDEN_WITNESS}</code> and return
-                    here.
+              {waiting ? (
+                <Group gap="sm" wrap="nowrap" align="center">
+                  <Loader size="sm" />
+                  <Text size="sm" c="dimmed">
+                    The engine is scanning the energy balance of the reactor.
                   </Text>
-                )}
+                </Group>
+              ) : (
+                <Text size="sm" c="dimmed" ta="center" maw={520}>
+                  {src === "classroom"
+                    ? "The run of the chapter case finished without a Van Heerden surface."
+                    : "This run publishes no Van Heerden surface."}
+                  {" "}The diagram requires a solved unit that publishes a profile with
+                  the columns <b>{G_COLUMN}</b> and <b>{R_COLUMN}</b>, as a
+                  non-isothermal <code>cstr</code> does over its steady-state scan.
+                  An isothermal CSTR publishes none.  The chapter case is{" "}
+                  <code>tutorials/{VAN_HEERDEN_WITNESS}</code>.
+                </Text>
+              )}
             </Box>
-          </Box>
-          {lessonLimits}
+          )}
         </Stack>
       </Box>
-    );
-  }
-
-  const T_out = view.kpis?.["T_out"];
-  const dT_rise = view.kpis?.["dT_rise"];
-  const T_guess = view.kpis?.["T_guess"];
-
-  const chips = (
-      /* Chips: what each one claims, and on whose number. */
-      <Group gap="sm" wrap="wrap" align="center"
-        style={{ flexShrink: 0 }}>
-        <Tooltip withArrow multiline w={430}
-          label={"The engine's own KPI `steadyStates` — how many roots its "
-            + "scan of phi(T) = 0 bisected, over the bracket it announces in "
-            + "the log.  The diagram's vertical lines are the matching "
-            + "`markers`, from the same solve.  Three means the removal line "
-            + "cuts the generation sigmoid three times; one means it does "
-            + "not."}>
-          <Badge variant="light" color="grape" tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            {typeof kpiCount === "number"
-              ? `${Math.round(kpiCount)} steady state`
-                + `${Math.round(kpiCount) === 1 ? "" : "s"} (engine KPI)`
-              : `${view.states.length} crossing`
-                + `${view.states.length === 1 ? "" : "s"} marked (no KPI)`}
-          </Badge>
-        </Tooltip>
-
-        <Tooltip withArrow multiline w={430}
-          label={"The branch this run reports, from the KPIs T_out and "
-            + "dT_rise — the root nearest T_guess"
-            + (typeof T_guess === "number" ? ` = ${fmt(T_guess, 5)} K` : "")
-            + ".  dT_rise is the engine's own T_out − T_feed.  Move T_guess "
-            + "and this chip follows the reported marker onto another "
-            + "branch: the same equipment, the same feed, a different "
-            + "answer."}>
-          <Badge variant="light" color="teal" tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            reported T_out = {fmt(T_out)} K
-            {typeof dT_rise === "number" && Number.isFinite(dT_rise)
-              ? ` (dT_rise = ${dT_rise >= 0 ? "+" : ""}${fmt(dT_rise)} K)`
-              : ""}
-          </Badge>
-        </Tooltip>
-
-        {view.states.length === 3 && view.span !== null && (
-          <Tooltip withArrow multiline w={450}
-            label={"Hot minus cold: the difference of the highest and "
-              + "lowest root temperatures the engine published as markers "
-              + "at THESE conditions — arithmetic on two of its numbers, no "
-              + "model of its own.  It is the gap between the two outer "
-              + "steady states here, not the ignition jump or the "
-              + "extinction drop: those happen at the limit points of a "
-              + "sweep of one parameter (feed temperature, residence time), "
-              + "where they differ from each other and from this gap.  Here "
-              + "the only knob that moves is T_guess, so the limit points "
-              + "are outside what this page shows.  The middle crossing is marked by ordering alone: "
-              + "its stability is not evaluated here."}>
-            <Badge variant="light" color="orange" tt="none"
-              styles={{ root: { cursor: "help" } }}>
-              hot − cold = {fmt(view.span)} K
-              {" "}({fmt(view.states[2]!.T)} K vs {fmt(view.states[0]!.T)} K)
-            </Badge>
-          </Tooltip>
-        )}
-
-        {countsDisagree && (
-          <Text size="xs" c="red">
-            the KPI says {Math.round(kpiCount as number)} steady states while
-            the profile carries {view.states.length} markers — reported, not
-            reconciled here.
-          </Text>
-        )}
-      </Group>
+    </Stack>
   );
 
-  const provenance = (
-      /* What this file computes, it declares (the standing Methods rule). */
-      <Box style={{ flexShrink: 0 }}>
-        <Text size="xs" c="dimmed">
-          G(T), R(T) and phi(T) are the reactor&apos;s published profile
-          columns {G_COLUMN} / {R_COLUMN} / {PHI_COLUMN} on the engine&apos;s
-          own scan grid, and phi = R − G is an identity there, not a second
-          model.  The crossings are the engine&apos;s {view.states.length}
-          {" "}markers, verbatim; this file only orders them by temperature,
-          reads the &quot;(reported)&quot; suffix off the label the engine
-          wrote, and — with exactly three — marks the middle one.  Nothing
-          here re-detects a root or judges a branch&apos;s stability.
+  // ---- Example 1: the identity of the two curves -----------------------------
+  const identity = useMemo(() => {
+    if (!view || !view.reported) return null;
+    const Tr = view.reported.T;
+    const G = interpolateAt(view.T, view.G, Tr);
+    const R = interpolateAt(view.T, view.R, Tr);
+    if (G === null || R === null) return null;
+    let maxDev: number | null = null;
+    if (view.phi) {
+      maxDev = 0;
+      for (let i = 0; i < view.T.length; ++i) {
+        const d = Math.abs(view.phi[i]! - (view.R[i]! - view.G[i]!));
+        if (Number.isFinite(d) && d > maxDev) maxDev = d;
+      }
+    }
+    return { Tr, G, R, maxDev };
+  }, [view]);
+
+  const example1 = (
+    <Example n={1} title="Heat generated and heat removed at the steady state of the run">
+      <OriginMark of="engine" run={live}
+        note="the columns G_kW, R_kW and phi_kW over the engine's scan grid and the reported root" />
+      <OriginMark of="page"
+        arithmetic="G and R read from the columns at the engine's root by linear interpolation; the largest |phi − (R − G)| over the scan points" />
+      {identity ? (
+        <Rows tag="identity" head={["quantity", "value", "source"]} rows={[
+          ["reported steady state T, K", fmt(identity.Tr), "engine"],
+          ["G(T), kW", fmt(identity.G), "engine, interpolated"],
+          ["R(T), kW", fmt(identity.R), "engine, interpolated"],
+          ["R − G at the root, kW", sci(identity.R - identity.G), "chapter"],
+          ["largest |phi − (R − G)| over the scan, kW", sci(identity.maxDev), "chapter"],
+        ]} />
+      ) : WAIT}
+      <Text size="sm">
+        At the root the two curves have the same ordinate; the difference that remains is the interpolation of the
+        root between scan points.  Over the whole scan the published residual is the difference of the two published
+        curves, the identity of the section.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: the shape of the two curves ---------------------------------
+  const shape = useMemo(() => {
+    if (!view) return null;
+    const n = view.T.length;
+    const dT0 = view.T[1]! - view.T[0]!;
+    const dT1 = view.T[n - 1]! - view.T[n - 2]!;
+    const sCold = (view.R[1]! - view.R[0]!) / dT0;
+    const sHot = (view.R[n - 1]! - view.R[n - 2]!) / dT1;
+    return {
+      Tlo: view.T[0]!, Thi: view.T[n - 1]!, sCold, sHot,
+      departure: sCold !== 0 ? sHot / sCold - 1 : null,
+      Glo: view.G[0]!, Ghi: view.G[n - 1]!,
+    };
+  }, [view]);
+
+  const example2 = (
+    <Example n={2} title="Curvature of the removal curve and plateau of the generation curve">
+      <OriginMark of="engine" run={live} note="the G_kW and R_kW columns at the two ends of the scan" />
+      <OriginMark of="page"
+        arithmetic="slope of R over the first and the last scan cell; their ratio less one; G at the two ends" />
+      {shape ? (
+        <Rows tag="shape" head={["quantity", "value", "source"]} rows={[
+          ["scan range, K", `${fmt(shape.Tlo, 5)} to ${fmt(shape.Thi, 5)}`, "engine"],
+          ["dR/dT over the first cell, kW/K", fmt(shape.sCold), "chapter"],
+          ["dR/dT over the last cell, kW/K", fmt(shape.sHot), "chapter"],
+          ["slope at the hot end divided by slope at the cold end, less 1", fmt(shape.departure, 3), "chapter"],
+          ["G at the lowest scan temperature, kW", fmt(shape.Glo), "engine"],
+          ["G at the highest scan temperature, kW", fmt(shape.Ghi), "engine"],
+        ]} />
+      ) : WAIT}
+      <Text size="sm">
+        A removal curve with a constant heat capacity would have the same slope in every cell, so that the
+        entry on the fourth line would be zero; its value is the departure of the engine's enthalpy difference from
+        the straight line over the range scanned.  G at the highest temperature is the generation that remains once
+        the limiting reactant is exhausted.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: the slope condition at every root ---------------------------
+  const slopes = useMemo(() => {
+    if (!view) return null;
+    return view.states.map((s) => {
+      const dG = cellSlope(view.T, view.G, s.T);
+      const dR = cellSlope(view.T, view.R, s.T);
+      return {
+        s, dG, dR, margin: dG !== null && dR !== null ? dR - dG : null,
+      };
+    });
+  }, [view]);
+
+  const example3 = (
+    <Example n={3} title="Slope condition at each steady state">
+      <OriginMark of="engine" run={live} note="the engine's roots and the G_kW and R_kW columns" />
+      <OriginMark of="page"
+        arithmetic="dG/dT and dR/dT as the finite difference of the two scan points that bracket each root; the sign of dR/dT − dG/dT" />
+      {slopes && slopes.length > 0 ? (
+        <Rows tag="slopes"
+          head={["T, K", "dG/dT, kW/K", "dR/dT, kW/K", "dR/dT − dG/dT, kW/K", "slope condition", "marking"]}
+          rows={slopes.map((r) => [
+            fmt(r.s.T),
+            fmt(r.dG), fmt(r.dR), fmt(r.margin),
+            r.margin === null ? "…" : r.margin > 0 ? "satisfied" : "violated",
+            (r.s.reported ? "reported" : "") + (r.s.unstable ? (r.s.reported ? ", " : "") + "middle of three" : ""),
+          ])} />
+      ) : WAIT}
+      <Text size="sm">
+        The states on which a reactor can sit satisfy dR/dT − dG/dT &gt; 0.  For three roots the middle one carries
+        the negative margin.  The slopes are finite differences over one scan cell of about 1 K and carry that
+        resolution.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: hysteresis, a recorded sweep --------------------------------
+  const ext = recorded.limits.extinction as RecordedLimit;
+  const ign = recorded.limits.ignition as RecordedLimit;
+  const tauOf = (V: number) => V * recorded.tau_s_per_m3;
+  const example4 = (
+    <Example n={4} title="Ignition and extinction in the reactor volume">
+      <OriginMark of="engine" run={rec}
+        note="the roots the engine printed at each reactor volume, the feed and the kinetics as authored" />
+      <OriginMark of="page"
+        arithmetic="residence time V_R × (tau_s / V_R of the case); ratio and width of the limit volumes" />
+      <Rows tag="sweep" head={["V_R, m³", "residence time, s", "steady states", "roots, K"]}
+        rows={[
+          ...recorded.sweep.map((r) => [
+            String(r.V_R_m3), fmt(tauOf(r.V_R_m3), 4), String(r.steadyStates),
+            r.roots_K.join(", ")]),
+        ]} />
+      <Rows tag="limits" head={["limit", "V_R, m³", "residence time, s", "merging pair, K", "surviving state, K"]}
+        rows={[
+          ["extinction (hot pair vanishes on decreasing V_R)", fmt(ext.V_R_m3, 5), fmt(tauOf(ext.V_R_m3), 4),
+            `${ext.roots_K[1]} and ${ext.roots_K[2]}`, String(recorded.limits.coldStateAtExtinction_K)],
+          ["ignition (cold pair vanishes on increasing V_R)", fmt(ign.V_R_m3, 5), fmt(tauOf(ign.V_R_m3), 4),
+            `${ign.roots_K[0]} and ${ign.roots_K[1]}`, String(recorded.limits.hotStateAtIgnition_K)],
+        ]} />
+      <Text size="sm">
+        Three steady states exist for V_R from {fmt(ext.V_R_m3, 4)} to {fmt(ign.V_R_m3, 4)} m³, a window whose
+        upper limit is {fmt(ign.V_R_m3 / ext.V_R_m3, 3)} times its lower.  A reactor ignited at a volume of the window
+        extinguishes only below the lower limit, and a cold one ignites only above the upper limit.  The volume
+        authored in the case lies inside the window.  The limits are volumes at which the engine's count changes;
+        the limit titled Scan resolution states what that implies.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 5: the multiplicity criterion ----------------------------------
+  const crit = useMemo(() => {
+    if (src !== "classroom" || !view) return null;
+    const Tin = knobs["feedT"];
+    if (Tin === undefined) return null;
+    const ceiling = view.T[view.T.length - 1]! - SCAN_MARGIN_K;
+    const dTad = ceiling - Tin;
+    return {
+      Tin, ceiling, dTad,
+      B: arrheniusB(WITNESS_EA, dTad, Tin),
+      bound: multiplicityBound(WITNESS_EA, Tin),
+    };
+  }, [src, view, knobs]);
+
+  const example5 = (
+    <Example n={5} title="Multiplicity criterion for one first-order reaction">
+      <OriginMark of="engine" run={live} note="the scan range of the run; its upper end is the adiabatic temperature at complete conversion plus 25 K" />
+      <OriginMark of="assumption"
+        note="Ea = 75.3 kJ/mol declared in the chapter case's reaction file; the first-order criterion applies to a single first-order reaction" />
+      <OriginMark of="page" arithmetic="ΔT_ad = (highest scan temperature − 25 K) − T_in; B; γ; the bound 4γ/(γ − 4)" />
+      {crit && crit.B !== null && crit.bound !== null ? (
+        <Rows tag="criterion" head={["quantity", "value", "source"]} rows={[
+          ["feed temperature T_in, K", fmt(crit.Tin), "control"],
+          ["adiabatic temperature at complete conversion, K", fmt(crit.ceiling), "engine"],
+          ["ΔT_ad, K", fmt(crit.dTad), "chapter"],
+          ["B = Ea ΔT_ad/(Rg T_in²)", fmt(crit.B, 4), "chapter"],
+          ["bound 4γ/(γ − 4)", fmt(crit.bound, 4), "chapter"],
+          ["B above the bound", crit.B > crit.bound ? "yes" : "no", "chapter"],
+        ]} />
+      ) : (src === "classroom" ? WAIT : (
+        <Text size="sm" c="dimmed">
+          The criterion is evaluated for the chapter case, whose activation energy is declared in its reaction file.
         </Text>
-        {view.states.length !== 3 && view.states.length > 0 && (
-          <Text size="xs" c="dimmed">
-            {view.states.length === 1
-              ? "One crossing: a single steady state, and no unstable state "
-                + "to claim — this reactor has no ignition to talk about at "
-                + "these settings."
-              : `${view.states.length} crossings: the middle-of-three rule `
-                + "does not apply, so no state is labelled unstable here."}
-          </Text>
-        )}
-      </Box>
+      ))}
+      <Text size="sm">
+        B above the bound is necessary for three steady states of one first-order adiabatic reaction and does not
+        guarantee them: the residence time must also place the removal line within the window of Example 4.  A
+        reaction with B below the bound has one steady state at every residence time.
+      </Text>
+    </Example>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        {lessonHead}
-        {alerts}
+  // ---- The chapter: one section per quantity or method ------------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "energy-balance", title: VAN_HEERDEN_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(example1)] },
+    { id: "generation-removal", title: VAN_HEERDEN_STEPS[1]!.title,
+      pieces: [{ kind: "step", n: 2 }, bench(example2)] },
+    { id: "slope-condition", title: VAN_HEERDEN_STEPS[2]!.title,
+      pieces: [{ kind: "step", n: 3 }, bench(example3)] },
+    { id: "hysteresis", title: VAN_HEERDEN_STEPS[3]!.title,
+      pieces: [{ kind: "step", n: 4 }, bench(example4)] },
+    { id: "removal-line", title: VAN_HEERDEN_STEPS[4]!.title,
+      pieces: [{ kind: "step", n: 5 }, bench(example5)] },
+  ];
 
-        {lessonStep(1)}
-
-        <Box>
-          <Title order={5}>Now read the diagram the engine scanned</Title>
-          <Text size="sm" mt={4}>
-            Here are the two curves, drawn from the reactor&apos;s own
-            published columns, with a vertical line at every root the engine
-            bisected.  Read the slopes where they cross: at the outer
-            crossings the removal line is the steeper of the two, and at the
-            middle one it is not.  Then move <code>T_guess</code> and watch
-            which crossing the run reports change without the diagram moving
-            at all — same equipment, same feed, a different answer, decided by
-            where you started.
-          </Text>
-        </Box>
-
-        <OriginMark of={["engine", "page"]} note="both curves and the reported state are the engine's scan run in this browser (choupoSolve); the crossings between scan points are interpolated on this page" />
-        {chips}
-
-        <Box style={{ display: "grid", gap: 14,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-          <Stack gap={8}>{controls}</Stack>
-          <Stack gap={8} style={{ minWidth: 0 }}>
-            <VanHeerdenSvg
-              T={view.T} G={view.G} R={view.R} phi={view.phi}
-              states={view.states} showPhi={showPhi}
-              T_guess={typeof T_guess === "number" && Number.isFinite(T_guess)
-                ? T_guess : null}
-              busyOverlay={src === "classroom" && busy} />
-            {provenance}
-          </Stack>
-        </Box>
-
-        {/* The diagram comes second (DEV.md 4c C277); steps 2-3 explain it. */}
-        {lessonStep(2)}
-        {lessonStep(3)}
-        {lessonStep(4)}
-        {lessonStep(5)}
-
-        <LessonQuiz title="Check your understanding" questions={VAN_HEERDEN_QUIZ} lesson={VAN_HEERDEN_STEPS} />
-
-        {lessonLimits}
-
-        <LessonReferences tool="vanheerden" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Multiple steady states of an adiabatic stirred reactor: the Van Heerden diagram",
+    question: VAN_HEERDEN_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Steady states found by the engine: {typeof kpiCount === "number" ? Math.round(kpiCount) : (view ? view.states.length : "…")};
+          {" "}reported T_out = {fmt(T_out, 5)} K.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ),
+    steps: VAN_HEERDEN_STEPS, quiz: VAN_HEERDEN_QUIZ, limits: VAN_HEERDEN_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="vanheerden" doc={doc} alerts={alerts} />;
 }
+
+export default VanHeerdenTool;

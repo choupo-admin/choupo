@@ -46,8 +46,14 @@ import {
   T_COLUMN,
   VAN_HEERDEN_KNOBS,
   VAN_HEERDEN_WITNESS,
+  GAS_CONSTANT,
+  RECORDED_SWEEP,
+  WITNESS_EA,
+  arrheniusB,
   axisDomain,
+  cellSlope,
   classifySteadyStates,
+  multiplicityBound,
   estimateTextWidth,
   placeCrossingLabel,
   defaultKnobValues,
@@ -565,17 +571,76 @@ describe("crossing labels are placed, not just positioned", () => {
   });
 });
 
-describe("the span and the middle root claim only what the page computes", () => {
+describe("the span and the middle root claim only what the chapter computes", () => {
   const SRC_T = readFileSync(
     resolve(__dirname, "../src/ui/methods/VanHeerdenTool.tsx"), "utf8");
   it("the span is the gap at these conditions, not the ignition jump", () => {
     expect(SRC_T).toContain("hot − cold = ");
-    expect(SRC_T).toContain("those happen at the limit points of a ");
+    expect(SRC_T).toContain("which occur at the limit ");
     expect(SRC_T).not.toContain("the jump the reactor makes when it lights");
   });
-  it("the middle root reads 'stability not evaluated'", () => {
-    expect(SRC_T).toContain("stability not evaluated (middle of three roots)");
-    expect(SRC_T).toContain("slopes shown on the plot; stability not computed");
+  it("the middle root is marked by ordering and points to the slope example", () => {
+    expect(SRC_T).toContain("middle of three");
+    expect(SRC_T).toContain("slope test: Example 3");
     expect(SRC_T).not.toContain('" — unstable"');
+  });
+});
+
+describe("cellSlope — a finite difference of two engine points", () => {
+  const xs = [280, 281, 282, 283];
+  const ys = [0, 1, 4, 9];
+  it("is the secant over the scan cell that contains the root", () => {
+    expect(cellSlope(xs, ys, 281.5)).toBe(3);
+    expect(cellSlope(xs, ys, 280.2)).toBe(1);
+  });
+  it("is null outside the range and on bad input", () => {
+    expect(cellSlope(xs, ys, 270)).toBeNull();
+    expect(cellSlope([1], [1], 1)).toBeNull();
+    expect(cellSlope(xs, [0, NaN, 4, 9], 280.5)).toBeNull();
+  });
+});
+
+describe("the multiplicity criterion", () => {
+  it("B and its bound follow the printed formulas", () => {
+    const Ea = 75312, Tin = 284.3, dT = 57.8;
+    const g = Ea / (GAS_CONSTANT * Tin);
+    expect(multiplicityBound(Ea, Tin)).toBeCloseTo(4 * g / (g - 4), 12);
+    expect(arrheniusB(Ea, dT, Tin)).toBeCloseTo(Ea * dT / (GAS_CONSTANT * Tin * Tin), 12);
+    //  the case's own numbers satisfy it (the case finds three steady states)
+    expect(arrheniusB(Ea, dT, Tin)!).toBeGreaterThan(multiplicityBound(Ea, Tin)!);
+  });
+  it("the bound does not exist for gamma <= 4, and a bad T_in gives null", () => {
+    expect(multiplicityBound(1000, 300)).toBeNull();
+    expect(arrheniusB(75312, 50, 0)).toBeNull();
+  });
+  it("the declared Ea is the one in the case's reaction file", () => {
+    const rx = tutorialByName(VAN_HEERDEN_WITNESS)!.files.rawFiles!["constant/reactions"]!;
+    expect(Number(/^\s*Ea\s+(\S+);/m.exec(rx)![1])).toBe(WITNESS_EA);
+  });
+});
+
+describe("the recorded sweep of Example 4", () => {
+  it("names its case and engine commit", () => {
+    expect(RECORDED_SWEEP.case).toBe("tutorials/" + VAN_HEERDEN_WITNESS);
+    expect(RECORDED_SWEEP.engineCommit).toMatch(/^[0-9a-f]{10}$/);
+  });
+  it("shows three roots inside the window and one outside, hysteresis ordered", () => {
+    const { extinction, ignition } = RECORDED_SWEEP.limits;
+    expect(extinction.V_R_m3).toBeLessThan(ignition.V_R_m3);
+    for (const r of RECORDED_SWEEP.sweep) {
+      const inside = r.V_R_m3 > extinction.V_R_m3 && r.V_R_m3 < ignition.V_R_m3;
+      expect(r.steadyStates, `V_R ${r.V_R_m3}`).toBe(inside ? 3 : 1);
+      expect(r.roots_K).toHaveLength(r.steadyStates);
+    }
+  });
+  it("the case's authored volume lies inside the window, and its tau is the case's", () => {
+    const { extinction, ignition } = RECORDED_SWEEP.limits;
+    const V = VAN_HEERDEN_KNOBS.find((k) => k.id === "V_R")!.def;
+    expect(V).toBeGreaterThan(extinction.V_R_m3);
+    expect(V).toBeLessThan(ignition.V_R_m3);
+    const golden = readFileSync(resolve(__dirname,
+      "../../tutorials/steady/reactors/cstr08_furusawa_bistable/expected"), "utf8");
+    const tau = Number(/^kpi\s+reactor\s+tau_s\s+(\S+)/m.exec(golden)![1]);
+    expect(RECORDED_SWEEP.tau_s_per_m3 * V).toBeCloseTo(tau, 6);
   });
 });
