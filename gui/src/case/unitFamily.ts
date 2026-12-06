@@ -502,6 +502,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   pressureExchanger: "PressureExchanger",
   electricLoad: "ElectricLoad",
   mixer: "Mixer",
+  reagentDoser: "Mixer",   // two streams converge: the inlet and the dose it computes
   splitter: "Splitter",
   valve: "Valve",
   storageTank: "StorageTank",

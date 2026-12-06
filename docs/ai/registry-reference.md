@@ -7,12 +7,12 @@
 
 LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](unit-ops.md); every description: [`schemas-reference.md`](schemas-reference.md); components: [`components.md`](components.md).  The key-line legend is at the head of each part.
 
-Registered names: 61 steady units, 9 batch vessels, 4 time-integrated units, 59 property operations.
+Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 59 property operations.
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-h.md`](registry-reference-units-a-h.md): Steady units, 26 entries, `absorber` to `heatExchanger`
-- [`registry-reference-units-h-v.md`](registry-reference-units-h-v.md): Steady units, 26 entries, `hydrocyclone` to `valve`
+- [`registry-reference-units-a-h.md`](registry-reference-units-a-h.md): Steady units, 27 entries, `absorber` to `hydrocyclone`
+- [`registry-reference-units-i-v.md`](registry-reference-units-i-v.md): Steady units, 26 entries, `ionExchanger` to `valve`
 - [`registry-reference-props-a-f.md`](registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
 - [`registry-reference-props-f-p.md`](registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
 - [`registry-reference-props-p-v.md`](registry-reference-props-p-v.md): Property operations, 21 entries, `poreTransport` to `vleConsistency`

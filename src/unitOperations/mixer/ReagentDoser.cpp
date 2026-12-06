@@ -341,7 +341,7 @@ int ReagentDoser::solve(const DictPtr& dict,
     if (verbosity >= 1)
     {
         std::ostringstream o;
-        o << "[reagentDoser " << unitName << "]  target pH " << fmt(pHtarget);
+        o << "[reagentDoser " << unitName << "]  target pH " << fmt(pHtarget, 10);
         if (!conf.pHScale.empty())
             o << "   (scale: " << conf.pHScale << "; the target is READ on"
                  " this scale, a meter reading is NBS)";

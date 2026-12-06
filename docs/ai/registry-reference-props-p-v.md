@@ -310,6 +310,8 @@ networkScope s {full|restricted}
 network a<s>
 reason s
 vapour o
+titrant o
+maximumDose ?
 ```
 
 

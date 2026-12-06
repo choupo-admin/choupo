@@ -194,6 +194,7 @@ const THEORY_DEST: Record<string, string> = {
   batchAccumulator: "ch:rk4-packed",
   // simple plumbing
   mixer: "ch:simple-ops",
+  reagentDoser: "sec:reagent-doser",   // the dose-to-pH law (sec:dose-to-ph) on a stream, its energy route, what T_out excludes (C629)
   splitter: "ch:simple-ops",
   heater: "ch:simple-ops",
   valve: "ch:simple-ops",

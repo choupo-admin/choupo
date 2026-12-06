@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  doser01_acetic_ammonia_pH -- a pH TRIM: the unit finds the dose.
+
+  What it IS.  A dilute acetic-acid stream (0.09 kmol/h in 1000 kmol/h of
+  water, 5 mmol per kg, pH about 3.54 on its own) is brought to pH 6.0 by a
+  `reagentDoser` that adds dilute aqueous ammonia (0.5 wt % NH3, 298.15 K).
+  The dose is the ANSWER: the unit publishes the titrant as the stream
+  `ammoniaDose`, declared `supplies` (computed here, entering the plant), so
+  the plant's mass and element balances count it as a feed.  It is the
+  inverse of flash25_ph_by_nh3_dose_sweep, where the dose is the input and
+  the pH the response.
+
+  Target.  pH 6.0 on `adjusted`, read on the package's pH scale (printed).
+  The dose is the root of the net charge at the imposed pH (Theory Guide
+  sec:dose-to-ph, sec:reagent-doser), confirmed by one solved-pH speciation
+  of the dosed stream (`pH_residual`).
+
+  What to see.  About 291 kg/h of titrant (0.0855 kmol/h of NH3, 0.016 kg
+  per kg of inlet, inside the bound of 0.05); one mole of NH3 supplies 0.998
+  equivalents at pH 6 (ammonia is almost all NH4+ there); 4.5 of the 90 mol/h
+  of acid stay undissociated, which is why the dose is below 0.09 kmol/h.
+  T_out is printed with its warning: it EXCLUDES the heat of the aqueous
+  reactions (millikelvins at this dilution), and is not a KPI.
+
+  Dilute on purpose: the ionic strength is about 0.005 mol/kg, inside the
+  Davies range.
+
+  Package and chemistry: those of flash12_nh3_acetic_ethanol_reactive
+  (Davies ions; see constant/thermoPhysPropDict); the case is sealed and
+  runs from its own constant/.  Source of the numbers above: this case's own
+  run (design: docs/design/c629-feed-ph-by-dose.md).
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description  "A pH trim: the dose of dilute aqueous ammonia that brings a dilute acetic-acid stream to pH 6";
+verbosity     2;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+}
