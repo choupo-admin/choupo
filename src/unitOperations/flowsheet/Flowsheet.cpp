@@ -3398,6 +3398,19 @@ int Flowsheet::solve(const DictPtr& dict,
     // list, which mislabelled two thirds of it on the very first tutorial.
     std::cout << "Initial stream state (all graph streams, seeded from 0/):\n";
     for (const auto& [name, s] : streams_) printStream(s, thermo);
+    // C630: an authored feed whose phase the case did not pin keeps its
+    // seeded vf here; its equilibrium is resolved lazily at the first unit
+    // that reads it (settled contract: no pre-run resolution stage, C629).
+    {
+        std::string unresolved;
+        for (const auto& [name, s] : streams_)
+            if (s.authoredInlet && !s.phasePinned && s.F > 0.0)
+                unresolved += (unresolved.empty() ? "" : ", ") + name;
+        if (!unresolved.empty())
+            std::cout << "    note: vf of the authored feed(s) [" << unresolved
+                      << "] is the seed, not a flash; each is resolved at the"
+                         " first unit that reads it (see the final table).\n";
+    }
     if (!tears.empty())
     {
         std::cout << "Tear streams (initial guesses):\n";
