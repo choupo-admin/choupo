@@ -27,12 +27,14 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  DeclaredPathwaysTool -- equilibrium, but only along the reactions you
-  declare possible (commission C11, 2026-09-27).
+  DeclaredPathwaysTool -- equilibrium over the declared reactions, as a
+  handbook chapter with a live engine (commission C11, 2026-09-27; rewritten
+  under C535, docs/design/c535-handbook-chapter.md).
 
-  THE PAGE IS A SCROLLING LESSON on the shape of its two companions
-  (`approach-to-equilibrium`, `equilibrium-landscapes`): steps 1-3 earn the
-  interactive, step 4 names the second knob, step 5 and the limits close.
+  THE CHAPTER is a LessonDocument in handbook form: the opening paragraph,
+  the figure and its controls, then one section per quantity or method, each
+  worked example standing where its quantity is defined.  Examples 1-3 read
+  the live run of the witness; nothing in them is typed from memory.
 
   THE DATA PATH.  ONE bundled witness,
   tutorials/steady/reactors/equil02_methanol_declared_pathways, run in the
@@ -46,10 +48,10 @@ License
   the temperature slider writes the three reactors' `T` and the feed's,
   held together.
 
-  ZERO PHYSICS IN TYPESCRIPT.  Every number on the panel is the engine's: the
+  ZERO PHYSICS IN TYPESCRIPT.  Every number of the figure and the examples is the engine's: the
   outlet mole fractions come from the result's stream table, the conversion,
   the Kp and the `T_Kp_<name>` evaluation temperatures from the declared
-  reactor's KPI row.  The page forms no conversion, reads no enthalpy and
+  reactor's KPI row.  The chapter forms no conversion, reads no enthalpy and
   decides no sign; the only arithmetic is one subtraction (T_Kp − T) to say
   which side of T each reaction's K was taken on.
 
@@ -72,24 +74,23 @@ License
 
 import { useMemo, useState } from "react";
 
-import {
-  Alert, Anchor, Badge, Box, Group, Loader, Stack, Table, Text, Title,
-} from "@mantine/core";
+import { Alert, Anchor, Badge, Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
-import { LessonLimits, lessonStepper } from "./lessonStep.js";
-import { PATHWAYS_LIMITS, PATHWAYS_QUIZ, PATHWAYS_STEPS } from "./declaredPathwaysLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  PATHWAYS_LIMITS, PATHWAYS_OPENING, PATHWAYS_QUIZ, PATHWAYS_STEPS,
+} from "./declaredPathwaysLesson.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
 
 /** The bundled witness (no leading `tutorials/`). */
 export const PATHWAYS_WITNESS =
   "steady/reactors/equil02_methanol_declared_pathways";
 
-/** The three reactors of the witness, in the order the lesson reads them:
+/** The three reactors of the witness, in the order the chapter reads them:
  *  every pathway open, every independent reaction declared, one closed. */
 export interface PathwayColumn {
   unit: string;
@@ -103,11 +104,11 @@ export const PATHWAY_COLUMNS: readonly PathwayColumn[] = [
     what: "every species, no reaction declared" },
   { unit: "complete", stream: "outComplete", label: "all three reactions",
     what: "methanol synthesis + shift + methanation" },
-  { unit: "declared", stream: "outDeclared", label: "methanation excluded",
+  { unit: "declared", stream: "outDeclared", label: "methanation omitted",
     what: "methanol synthesis + shift only" },
 ];
 
-/** The species the table shows, in the order the lesson talks about them. */
+/** The species the table shows, in the order the chapter treats them. */
 export const PATHWAY_SPECIES: readonly string[] =
   ["methanol", "CH4", "water", "CO", "CO2", "H2"];
 
@@ -130,8 +131,8 @@ export function pathwaysOverrides(T_K: number, dT_K: number): DictOverride[] {
   ];
 }
 
-/** Which side of T a reaction's K was taken on -- one subtraction between
- *  two engine numbers, and the only arithmetic on this page. */
+/** Which side of T a reaction's K was taken on: one subtraction between
+ *  two engine numbers. */
 export function sideOf(T_Kp: number | null, T: number): "above" | "below" | "at" | null {
   if (T_Kp === null) return null;
   if (T_Kp > T) return "above";
@@ -140,21 +141,18 @@ export function sideOf(T_Kp: number | null, T: number): "above" | "below" | "at"
 }
 
 export const T_KNOB: PanelKnob = {
-  id: "T", label: "reactor temperature T — all three reactors",
+  id: "T", label: "reactor temperature T, all three reactors",
   min: 525, max: 625, step: 25, unit: "K",
-  why: "The physical temperature, held by every reactor.  The Gibbs column "
-    + "stays methane across the range; watch what the declared column does.  "
-    + "The slider starts at 525 K, clear of where water condenses in the "
-    + "Gibbs column (the limits below say so).",
+  why: "Temperature of the three reactors and of the feed.  The range starts at 525 K, above the "
+    + "temperature at which water condenses in the Gibbs reactor (see the limits).",
 };
 
 export const DT_KNOB: PanelKnob = {
-  id: "dT", label: "approach |ΔT| on the declared reactor — a MAGNITUDE",
+  id: "dT", label: "approach |ΔT| on the declared reactor (magnitude)",
   min: 0, max: 50, step: 5, unit: "K",
-  why: "You declare only how far short of equilibrium the bed sits.  The "
-    + "engine gives each declared reaction its own sign from the way it "
-    + "runs: methanol synthesis runs forward and is exothermic, so its K is "
-    + "taken above T; the shift runs backward here, so its K is taken below.",
+  why: "Declared as a magnitude.  The engine assigns each declared reaction its own sign from the "
+    + "way it runs: methanol synthesis runs forward and is exothermic, so its K is taken above T; the "
+    + "shift runs backward here, so its K is taken below.",
 };
 
 function fmtY(v: number | null | undefined): string {
@@ -169,6 +167,18 @@ function compositionOf(r: RunResult | null, stream: string):
   return s ? s.composition : null;
 }
 
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
 export function DeclaredPathwaysTool(): JSX.Element {
   const [T, setT] = useState(T_KNOB.min);
   const [dT, setDT] = useState(0);
@@ -177,14 +187,20 @@ export function DeclaredPathwaysTool(): JSX.Element {
   const run = useMethodRun(PATHWAYS_WITNESS, ov, JSON.stringify([T, dT]),
     "choupoSolve");
   const r = run.result;
+  const live: EngineRun = {
+    mode: "live", case: PATHWAYS_WITNESS, busy: run.busy, runKey: `${T}:${dT}`,
+  };
   const decl = r?.kpis?.["declared"] ?? null;
   const pick = (key: string): number | null => {
     const v = decl?.[key];
     return typeof v === "number" && Number.isFinite(v) ? v : null;
   };
   const conversion = pick("conversion_methanolSynthesis");
-
-  const step = lessonStepper(PATHWAYS_STEPS);
+  const yOf = (unit: string, sp: string): number | null => {
+    const col = PATHWAY_COLUMNS.find((c) => c.unit === unit)!;
+    const v = compositionOf(r, col.stream)?.[sp];
+    return typeof v === "number" && Number.isFinite(v) ? v : null;
+  };
 
   const table = (
     <Table striped withTableBorder withColumnBorders fz="xs">
@@ -214,128 +230,187 @@ export function DeclaredPathwaysTool(): JSX.Element {
     </Table>
   );
 
+  const alerts = run.err ? (
+    <Alert color="red" variant="light" title="The engine stopped the run">
+      <Text size="sm">{run.err}</Text>
+    </Alert>
+  ) : null;
+
+  // ---- the figure and its controls: first on the page -------------------------
+  const figureBench = (
+    <Stack gap="xs" data-card="declared-pathways-figure">
+      <Text size="xs" c="dimmed">
+        Outlet mole fractions of one synthesis gas (70 H₂ : 25 CO : 5 CO₂, 50 bar) in the three reactors of
+        the witness, at {T} K and an approach of {dT} K on the declared reactor.
+      </Text>
+      <Box style={{
+        display: "grid", gap: 14,
+        gridTemplateColumns: "minmax(200px, 250px) 1fr",
+      }}>
+        <Stack gap={8}>
+          <OriginMark of="assumption" note="T and |ΔT| as set on the controls" />
+          <KnobSlider knob={T_KNOB} value={T} onChange={setT} showWhy />
+          <KnobSlider knob={DT_KNOB} value={dT} onChange={setDT} showWhy />
+          <PanelNote>
+            Witness case <code>tutorials/{PATHWAYS_WITNESS}</code>, run by <code>choupoSolve</code> in the
+            browser.  The approach control writes the number of the <code>temperatureApproach 0;</code> that
+            the witness declares on its <code>declared</code> reactor; the engine assigns each reaction's
+            sign and announces it in the run log.
+          </PanelNote>
+        </Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={live}
+            note="one Gibbs minimisation and two reaction-set solutions in one run of the witness" />
+          {run.busy && (
+            <Group gap="sm" wrap="nowrap" align="center" mb={6}>
+              <Loader size="xs" />
+              <Text size="xs" c="dimmed">solving the three reactors…</Text>
+            </Group>
+          )}
+          {table}
+          <Group gap="xs" wrap="wrap" mt={8}>
+            <Badge variant="light" color="teal" tt="none">
+              declared: methanol synthesis converts{" "}
+              {conversion === null ? "—" : `${(100 * conversion).toFixed(1)} %`} of the CO fed
+            </Badge>
+            <Badge variant="light" color="gray" tt="none">T = {T} K · |ΔT| = {dT} K</Badge>
+          </Group>
+        </Box>
+      </Box>
+    </Stack>
+  );
+
+  // ---- Example 1: the complete set against the Gibbs reactor -------------------
+  const relDiff = (sp: string): number | null => {
+    const g = yOf("gibbs", sp), c = yOf("complete", sp);
+    return g !== null && c !== null && g !== 0 ? Math.abs(c - g) / Math.abs(g) : null;
+  };
+  const exampleComplete = (
+    <Example n={1} title="Complete set against the Gibbs reactor">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["temperature"]} />
+      <OriginMark of="page" arithmetic="relative difference = |y(complete) − y(Gibbs)| / y(Gibbs), species by species" />
+      <Text size="sm">
+        Outlet mole fractions of the Gibbs reactor and of the equilibrium reactor that declares the three
+        independent reactions, at {T} K and 50 bar.
+      </Text>
+      <Table withTableBorder withColumnBorders fz="xs" data-example-complete="">
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>species</Table.Th><Table.Th>y, Gibbs</Table.Th>
+            <Table.Th>y, all three reactions</Table.Th><Table.Th>relative difference</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {["methanol", "CH4", "water", "H2"].map((sp) => {
+            const d = relDiff(sp);
+            return (
+              <Table.Tr key={sp}>
+                <Table.Td>{sp}</Table.Td>
+                <Table.Td>{fmtY(yOf("gibbs", sp))}</Table.Td>
+                <Table.Td>{fmtY(yOf("complete", sp))}</Table.Td>
+                <Table.Td>{d === null ? "—" : d.toExponential(1)}</Table.Td>
+              </Table.Tr>
+            );
+          })}
+        </Table.Tbody>
+      </Table>
+    </Example>
+  );
+
+  // ---- Example 2: methanation omitted -----------------------------------------
+  const exampleOmitted = (
+    <Example n={2} title="Methanation omitted from the list">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["temperature", "approach"]} />
+      <Text size="sm" data-example-omitted="">
+        At {T} K and an approach of {dT} K the Gibbs reactor gives y(CH₄) = {fmtY(yOf("gibbs", "CH4"))} and
+        y(methanol) = {fmtY(yOf("gibbs", "methanol"))}; the reactor that omits methanation gives
+        y(CH₄) = {fmtY(yOf("declared", "CH4"))} and y(methanol) = {fmtY(yOf("declared", "methanol"))}, with
+        {" "}{conversion === null ? "—" : `${(100 * conversion).toFixed(1)} %`} of the CO fed converted to
+        methanol.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: the evaluation temperature of each K -------------------------
   const approachRows = DECLARED_REACTIONS.map((rx) => {
     const tkp = pick(`T_Kp_${rx}`);
     //  With no approach active the engine publishes no T_Kp at all: K was
-    //  taken at T, and the page says so rather than inventing the number.
+    //  taken at T, and the chapter says so rather than inventing the number.
     const at = tkp ?? (dT === 0 ? T : null);
     const side = sideOf(at, T);
+    const ext = pick(`extent_${rx}_kmol_h`);
     return (
       <Text size="sm" key={rx}>
-        <code>{rx}</code>: extent {fmtY(pick(`extent_${rx}_kmol_h`))} kmol/h
-        {" "}({(pick(`extent_${rx}_kmol_h`) ?? 0) < 0 ? "runs BACKWARD" : "runs forward"}),
+        <code>{rx}</code>: extent {fmtY(ext)} kmol/h
+        {" "}({(ext ?? 0) < 0 ? "runs backward" : "runs forward"}),
         K = {fmtY(pick(`Kp_${rx}`))} taken at{" "}
         <b>{at === null ? "—" : `${at.toFixed(0)} K`}</b>
         {side === "above" ? " (above T)" : side === "below" ? " (below T)" : ""}
       </Text>
     );
   });
-
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>
-            Declared pathways: equilibrium over the declared reactions
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Assume equilibrium — but declare which reaction pathways are the
-            only ones possible. Experience says which reactions a catalyst
-            leaves too slow to matter; thermodynamics says where the rest stop.
-            One syngas, three equilibrium reactors, and the difference between
-            them is one word left off a list.
-          </Text>
-        </Box>
-
-        {step(1)}
-        {step(2)}
-        {step(3)}
-
-        <Box>
-          <Title order={5}>Now run it</Title>
-          <Text size="sm" mt={4}>
-            One run of the witness, in your browser: the same feed (70 H₂ : 25
-            CO : 5 CO₂ at 50 bar) to the three reactors. Read the methane row
-            first, then the methanol row, then move the two knobs.
-          </Text>
-
-          {run.err && (
-            <Alert color="red" variant="light" mt={8}
-              title="The engine did not finish">
-              <Text size="sm">{run.err}</Text>
-            </Alert>
-          )}
-
-          <Box mt={10} style={{
-            display: "grid", gap: 14,
-            gridTemplateColumns: "minmax(200px, 250px) 1fr",
-          }}>
-            <Stack gap={8}>
-              <OriginMark of="assumption" note="T and |ΔT| you choose" />
-              <KnobSlider knob={T_KNOB} value={T} onChange={setT} showWhy />
-              <KnobSlider knob={DT_KNOB} value={dT} onChange={setDT} showWhy />
-              <PanelNote>
-                Runs <code>tutorials/{PATHWAYS_WITNESS}</code> on the WASM
-                build of <code>choupoSolve</code>. The approach knob writes the
-                number of the <code>temperatureApproach 0;</code> the witness
-                declares on its <code>declared</code> reactor; the engine
-                assigns each reaction&apos;s sign and announces it in the run
-                log.
-              </PanelNote>
-            </Stack>
-            <Box style={{ minWidth: 0 }}>
-              <OriginMark of="engine" note="the witness run in this browser (choupoSolve)" />
-              {run.busy && (
-                <Group gap="sm" wrap="nowrap" align="center" mb={6}>
-                  <Loader size="xs" />
-                  <Text size="xs" c="dimmed">
-                    one Gibbs minimisation and two reaction-set Newtons
-                  </Text>
-                </Group>
-              )}
-              {table}
-              <Group gap="xs" wrap="wrap" mt={8}>
-                <Badge variant="light" color="teal">
-                  declared: methanol synthesis converts{" "}
-                  {conversion === null ? "—" : `${(100 * conversion).toFixed(1)} %`}
-                  {" "}of the CO fed
-                </Badge>
-                <Badge variant="light" color="gray">T = {T} K · |ΔT| = {dT} K</Badge>
-              </Group>
-              <Box mt={6}>{approachRows}</Box>
-              <Text size="xs" c="dimmed" mt={6}>
-                The Gibbs and the all-three columns should agree to every digit
-                shown: a complete set of independent reactions is the Gibbs
-                reactor (step 2). The approach knob moves only the third
-                column, and the reactor stays at T — only each K moves.
-              </Text>
-            </Box>
-          </Box>
-        </Box>
-
-        {step(4)}
-        {step(5)}
-
-        <LessonQuiz title="Check your understanding" questions={PATHWAYS_QUIZ}
-          lesson={PATHWAYS_STEPS} />
-
-        <LessonLimits limits={PATHWAYS_LIMITS} />
-
-        <Text size="sm">
-          The level below this one — where the species list is the only
-          kinetic statement and one approach applies to the whole
-          transformation — is the page{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("equilibrium-landscapes")}>
-            Equilibrium landscapes
-          </Anchor>.  Where a syngas comes from, and the ratio each product asks
-          of it, is the page{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("syngas")}>
-            Synthesis gas: one gas, many products
-          </Anchor>.
-        </Text>
-      </Stack>
-    </Box>
+  const exampleApproach = (
+    <Example n={3} title="Evaluation temperature of each equilibrium constant">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["temperature", "approach"]} />
+      <OriginMark of="page" arithmetic="side of T = sign of (T_Kp − T), both published by the engine; a K taken at T itself is reported as unshifted" />
+      <Text size="sm">
+        Reactor at {T} K with an approach of {dT} K.  Direction, equilibrium constant and the temperature at
+        which the constant was taken, for each reaction of the declared list.
+      </Text>
+      <Box>{approachRows}</Box>
+    </Example>
   );
+
+  const related = (
+    <Text size="sm" data-related="">
+      Related chapters: equilibrium of a single reaction across temperature and pressure (
+      <Anchor component="button" type="button"
+        onClick={() => setActiveMethodTool("equilibrium-landscapes")}>
+        Equilibrium landscapes
+      </Anchor>
+      ); the origin of synthesis gas and the ratio each product requires (
+      <Anchor component="button" type="button"
+        onClick={() => setActiveMethodTool("syngas")}>
+        Synthesis gas: one gas, many products
+      </Anchor>
+      ).
+    </Text>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ----------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => PATHWAYS_STEPS.find((s) => s.n === n)!.title;
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "species-and-reactions", title: titleOf(1),
+      pieces: [bench(figureBench), { kind: "step", n: 1 }] },
+    { id: "independent-reactions", title: titleOf(2),
+      pieces: [{ kind: "step", n: 2 }, bench(exampleComplete)] },
+    { id: "constrained-minimum", title: titleOf(3),
+      pieces: [{ kind: "step", n: 3 }, bench(exampleOmitted)] },
+    { id: "approach-temperature", title: titleOf(4),
+      pieces: [{ kind: "step", n: 4 }, bench(exampleApproach)] },
+    { id: "gibbs-bound", title: titleOf(5),
+      pieces: [{ kind: "step", n: 5 }, bench(related)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Equilibrium over declared reactions",
+    question: PATHWAYS_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Synthesis gas at {T} K and 50 bar: methanol conversion {conversion === null ? "—" : conversion.toFixed(3)}
+          {" "}with methanation omitted, y(CH₄) = {fmtY(yOf("gibbs", "CH4"))} with every pathway open.
+        </Text>
+        <OriginMark of={["engine", "assumption"]} run={live} set={["temperature", "approach"]} />
+      </Group>
+    ),
+    steps: PATHWAYS_STEPS, quiz: PATHWAYS_QUIZ, limits: PATHWAYS_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="declared-pathways" doc={doc} alerts={alerts} />;
 }
+
+export default DeclaredPathwaysTool;

@@ -28,7 +28,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  PATHWAYS_LIMITS, PATHWAYS_STEPS,
+  PATHWAYS_LIMITS, PATHWAYS_OPENING, PATHWAYS_QUIZ, PATHWAYS_STEPS,
 } from "../src/ui/methods/declaredPathwaysLesson.js";
 import {
   DECLARED_REACTIONS, DT_KNOB, PATHWAY_COLUMNS, PATHWAYS_WITNESS,
@@ -63,8 +63,8 @@ describe("the declared-pathways lesson", () => {
 
   it("sets SPECIES against REACTIONS, the two questions of step 1", () => {
     const s = all(1);
-    expect(s).toContain("A Gibbs reactor is told species");
-    expect(s).toContain("An equilibrium reactor is told reactions");
+    expect(s).toContain("A Gibbs reactor is specified by the candidate species");
+    expect(s).toContain("An equilibrium reactor is specified by a list of reaction names");
     const f = prose(step(1).formula!);
     expect(f).toContain(String.raw`A\,n = b`);
     expect(f).toContain(String.raw`n = n_0 + \nu^{\top}\xi`);
@@ -86,7 +86,7 @@ describe("the declared-pathways lesson", () => {
       /name\s+declared;[\s\S]*?reactions\s*\(([^)]*)\)/);
     expect(declared?.[1]?.trim().split(/\s+/)).toEqual(
       [...DECLARED_REACTIONS]);
-    expect(all(3)).toContain("leaves methanation off its list");
+    expect(all(3)).toContain("omits methanation");
     //  and the three library entries it names exist, balanced as the header
     //  says (C, H, O by atom count).
     for (const r of ["methanolSynthesis", "waterGasShift", "methanation"])
@@ -94,25 +94,24 @@ describe("the declared-pathways lesson", () => {
   });
 
   it("says the premise is the student's and cites no catalyst", () => {
-    expect(all(3)).toContain("Experience supplies it; the engine cannot "
-      + "check it and does not try");
+    expect(all(3)).toContain("The statement is the author's; the engine does not check it");
     const l = PATHWAYS_LIMITS.find((x) => x.id === "premise-not-cited")!;
     expect(prose(l.body)).toContain("does not claim one");
   });
 
   it("states the bound: the declared answer is a CONSTRAINED minimum", () => {
-    expect(all(3)).toContain("constrained minimum of the same G");
+    expect(all(3)).toContain(String.raw`constrained minimum of the same \(G\)`);
     expect(prose(step(3).formula!)).toContain(String.raw`\ge`);
   });
 
   it("gives the approach its per-reaction sign, and says which way it runs", () => {
     const s = all(4);
     expect(s).toContain("magnitude");
-    expect(s).toContain("the engine assigns the direction to each declared "
+    expect(s).toContain("The engine assigns the direction to each declared "
       + "reaction separately");
     expect(s).toContain("runs backward");
-    expect(s).toContain("TemperatureApproach.H:87");
-    expect(s).toContain("Read per reaction, not jointly");
+    expect(s).toContain("TemperatureApproach.H");
+    expect(prose(step(4).note!)).toContain("The sign is read per reaction and not jointly");
   });
 
   it("gives every equation a where-list", () => {
@@ -135,7 +134,8 @@ describe("what the page declines to claim", () => {
     expect(body).toContain("equil04_reforming_carbon_declared_pathways");
     expect(body).toContain("a_C = 1.580");
     expect(body).toContain("The declared list does not say carbon cannot form");
-    expect(body).toContain("the catalyst is assumed not to form it");
+    expect(body).toContain("the catalyst is "
+      + "assumed not to form it");
     expect(body).toContain("cites no catalyst");
     const base = "../../tutorials/steady/reactors/"
       + "equil04_reforming_carbon_declared_pathways/";
@@ -178,7 +178,7 @@ describe("what the page declines to claim", () => {
   it("says no ΔT on the page is calibrated", () => {
     const l = PATHWAYS_LIMITS.find(
       (x) => x.id === "no-number-here-is-calibrated")!;
-    expect(prose(l.body)).toContain("no measurement anywhere in this tool");
+    expect(prose(l.body)).toContain("contains no measurement");
   });
 });
 
@@ -202,7 +202,7 @@ describe("the sliders land on the witness's own slots", () => {
 
   it("offers no negative magnitude, because the engine refuses one", () => {
     expect(DT_KNOB.min).toBe(0);
-    expect(DT_KNOB.label).toMatch(/MAGNITUDE/);
+    expect(DT_KNOB.label).toMatch(/magnitude/);
   });
 
   it("bounds the temperature where every column was measured to run", () => {
@@ -223,6 +223,27 @@ describe("the tool's one piece of arithmetic", () => {
     for (const c of PATHWAY_COLUMNS)
       expect(FLOWSHEET).toMatch(new RegExp(`name\\s+${c.unit};[\\s\\S]*?`
         + `outputs\\s*\\(\\s*${c.stream}\\s*\\)`));
+  });
+});
+
+describe("the chapter addresses no reader", () => {
+  it("has no second person, no imperative coaching and no quizzing prose in its strings", () => {
+    const text = prose([
+      PATHWAYS_OPENING,
+      ...PATHWAYS_STEPS.flatMap((x) => [x.title, x.body, x.note ?? "",
+        ...(x.where ?? []).map((w) => w.means)]),
+      ...PATHWAYS_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...PATHWAYS_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
+      T_KNOB.label, T_KNOB.why ?? "", DT_KNOB.label, DT_KNOB.why ?? "",
+    ].join(" "));
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(text).not.toMatch(/\b(try|notice|watch|imagine|raise|choose)\b/i);
+  });
+
+  it("opens with a summary paragraph that names both reactors and the premise", () => {
+    expect(PATHWAYS_OPENING).toContain("equilibrium reactor by reactions");
+    expect(PATHWAYS_OPENING).toContain("constrained minimum");
+    expect(PATHWAYS_OPENING).toContain("supplied by the author");
   });
 });
 
