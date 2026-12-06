@@ -1213,6 +1213,17 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
         const GasEntry* g = gasFor(appIdx);
         for (const auto& row : sr.rows)
             if (row.name == g->species) return row.activity;
+        //  A FAMILY WITH NO MATERIAL IS A VALID ANSWER (C629 S0).  The
+        //  speciation excludes a master whose total is zero and switches off
+        //  every reaction that needs it, so the dissolved species of a
+        //  volatile the material does not carry has NO row.  That is not a
+        //  curation gap: nothing of the family is there, its activity is 0
+        //  and its equilibrium partial pressure is 0.  Only a species missing
+        //  while its component IS present is the refusal below (the chemistry
+        //  set cannot form it; and a trial that strips a present solute out
+        //  of the liquid still lands there, reported unphysical by the
+        //  residual's guard).
+        if (appIdx < n.size() && n[appIdx] <= 0.0) return 0.0;
         throw std::runtime_error("ReactiveVLE: dissolved species '"
             + g->species + "' absent from the speciation result -- the"
             " chemistry set does not form it (curate the aqueousSpeciation"
@@ -1280,6 +1291,10 @@ ReactiveVLEResult ReactiveVLE::solve(scalar T_K, scalar P_Pa, scalar F,
             const scalar pM = dissolvedActivity(appIdx, sr, ls0) / K;
             pSum += pM;
             res.pEqAtm[appIdx] = pM;
+            if (verbosity >= 2 && n[appIdx] <= 0.0)
+                std::cout << "  [reactive] " << cfg_.apparent[appIdx]
+                          << ": the material carries none of this family --"
+                             " it contributes nothing (activity 0, p = 0)\n";
             // Carboxylic-acid VAPOUR DIMERISATION (2A = A2, K_dim = pD/pM^2):
             // at equilibrium over this liquid the dimer contributes its OWN
             // partial pressure.  Announced below; van't Hoff in T.

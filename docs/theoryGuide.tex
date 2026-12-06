@@ -1105,6 +1105,23 @@ activity ($a_w$), ammonia and acetic acid through molal gas--liquid
 constants tied to the speciation network (mass action + charge balance,
 pH solved), a molecular co-volatile through $\gamma\,x\,P^{\mathrm{sat}}$.
 
+\paragraph{A family the material does not carry.}\label{sec:reactive-absent-family}
+A package declares its reactive families once, for the whole flowsheet; a
+stream need not carry all of them (an acid feed before the base is dosed, a
+permeate a membrane has stripped of one solute).  A family whose apparent
+component is absent has total $m = 0$: the speciation leaves its master and
+every reaction that needs it out of the problem, its dissolved species has
+activity $a_i = 0$, and by $a_i = K(T)\,p_i$ its equilibrium partial pressure
+is $p_i = 0$.  It contributes nothing to the bubble sum
+$\sum_i p_i$, to the vapour or to the charge balance, and the flash (at
+given $T$ and $P$, or at given $P$ and $H$) answers for the families that
+are present.  This is the limit of a trace amount, reached without a
+discontinuity, not a special case: the two-phase solve already holds a
+volatile below $10^{-8}$ of the feed in the liquid.  What is still refused
+is a dissolved species missing while its component \emph{is} present ---
+that is a chemistry set that cannot form it, a curation gap named in the
+refusal (\code{ReactiveVLE::solve}, \file{src/thermo/electrolyte/ReactiveVLE.cpp}).
+
 \begin{center}
 \begin{tabular}{lll}
 \textbf{course concept} & \textbf{engine declaration} & \textbf{tutorial} \\
