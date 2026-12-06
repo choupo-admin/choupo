@@ -25377,6 +25377,10 @@ defect — look for what else went with it.
 
 > **C624. SPECIATION INSIDE THE FLOWSHEET: A MEMBRANE THAT REJECTS BY SPECIES AT A KOH-ADJUSTED pH (2026-12-05).**  Speciation runs only in choupoProps; flowsheet units and sweeps see apparent components.  Status: BACKLOG.tsv.
 
+> **C626. AN ASSISTANT THAT CANNOT OPEN A PAGE ASKS FOR ONE BLOCK OF ADDRESSES (2026-12-06).**  Gemini opens only addresses the user pasted, and asked for three files as a numbered list of names and links; Vítor: students get lost.  start-here now asks for every page the next step needs, once, as one code block of bare addresses.  Measured the same day: Gemini opened the github.com addresses and neither www.choupo.org/llm nor raw.githubusercontent.com.  Status: BACKLOG.tsv.
+
+> **C627. A RESIDUE-CURVE MAP OF A HETEROGENEOUS SYSTEM (2026-12-06).**  Vítor asked for a runnable case that draws the residue curves of water / ethanol / benzene.  Measured: the `ternary` view draws them with one liquid everywhere and types the singular points inconsistently, and a request without columns exits 2 on its closure view.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

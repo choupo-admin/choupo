@@ -40,7 +40,10 @@ https://www.choupo.org/llm/ (its size beside it).  If you cannot fetch a page
 (some assistants open only addresses the user wrote), ask ONCE for every
 page the coming step needs, in this shape and nothing else: one sentence,
 "Copy the block below and paste it back to me", then ONE code block holding
-only the full addresses, one per line, no names, numbers or links around
+only the full GitHub addresses
+(`https://github.com/choupo-admin/choupo/blob/main/docs/ai/<path>`: the one
+form that opened in a test where the www.choupo.org and raw addresses did
+not), one per line, no names, numbers or links around
 them.  Students are confused by a list of files to find; one block to copy
 back is one action.  Do not work from memory of Choupo.  If your tool CUTS or refuses a file (some
 stop at about 13 KB), say WHICH file and ask the student to press its Copy
