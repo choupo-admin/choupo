@@ -13,22 +13,20 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  ProcessSafetyTool -- "Process safety: remove the hazard before you add a
-  layer" (DEV.md 4c C60, commissioned by Vitor 2026-10-11; corrected the
-  same day on two reviews he relayed).
+  ProcessSafetyTool -- the chapter "Process safety: inherent safety and
+  layers of protection" (C535, handbook form; first built as DEV.md 4c C60,
+  commissioned by Vitor 2026-10-11 and corrected the same day on two
+  reviews he relayed).
 
-  A NOTES page with the engine running inside it, on the "Process safety"
-  shelf (C61, the overpressure page, sits beside it).  Part 0 is the thesis
-  (Gall beside Kletz, Flixborough and Bhopal, read from the sources named in
-  processSafetyLesson.ts).  Lesson 1 runs Stoessel's cooling-failure scenario
-  on a FICTITIOUS reaction (step 8 of the lesson says so before any run) --
-  a batch, the same reaction dosed, and the same reactor with a dosing
-  vessel sized to bound what a feed failure can deliver.  Every temperature
-  the page draws is a run's, the technical limit MTT included (the bubble
-  point of the reactor contents at each instant, from choupoProps runs).
-  Lesson 2 runs the two C57 green-ammonia feasibility loops, and the
-  engine's Z at each converter feed, and says what they can and cannot tell
-  about the hazardous inventory.
+  The figure (T_cf against the failure instant) stands first; the text of
+  processSafetyLesson.ts follows, one section per quantity or method, with
+  nine worked examples.  Examples 1-7 run Stoessel's cooling-failure scenario
+  on a FICTITIOUS reaction (step 8 says so): a batch, the same reaction
+  dosed, and the same reactor with a dosing vessel sized to bound what a
+  feed failure can deliver.  Every temperature drawn is a run's, the
+  technical limit MTT included (the bubble point of the reactor contents at
+  each instant, from choupoProps runs).  Examples 8 and 9 run the two C57
+  green-ammonia feasibility loops and the engine's Z at each converter feed.
 
   WHAT RUNS, and why each run.  The adiabatic rise is the engine's (the
   batch with the failure at t = 0); the accumulation and mass curves are the
@@ -38,8 +36,7 @@
   pre-portion instant for contrast); the MTT at each instant is one
   bubble-point run; the dosing-vessel comparison is one run per worst
   instant per design; the loop numbers are one run per pressure, and Z one
-  property run.  The batch runs take well under a second natively; the
-  page says when it is waiting and how many runs it is waiting for.
+  property run.  The batch runs take well under a second natively.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -56,9 +53,12 @@ import {
 import { tutorialByName } from "../../cases/tutorials.js";
 import { Plot, PLOT_COLORS, darkLayout } from "../plotting/plotly.js";
 import { KnobField, KnobNumber, PanelNote } from "./knobPanel.js";
-import { LessonLimits, LessonStepView, Tex, LessonReferences } from "./lessonStep.js";
+import { Tex } from "./lessonStep.js";
 import {
-  SAFETY_LIMITS, SAFETY_QUIZ, SAFETY_STEPS, SAFETY_TECH_NOTES,
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
+import {
+  SAFETY_LIMITS, SAFETY_OPENING, SAFETY_QUIZ, SAFETY_STEPS, SAFETY_TECH_NOTES,
 } from "./processSafetyLesson.js";
 import {
   BATCH_TABLE_T, BATCH_TF_MAX_S, BUBBLE_P_BAR, CLASS_MEANING, DEFAULT_PORTION,
@@ -73,7 +73,6 @@ import {
   type CriticalityClass, type FeedFailure, type LoopReading, type Series,
   type Side,
 } from "./processSafety.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { setActiveMethodTool } from "./registry.js";
 import { OriginMark } from "./origin.js";
 
@@ -84,10 +83,17 @@ import { OriginMark } from "./origin.js";
  *  four classes along the batch's run (4, 3, 1, 2 as it converts). */
 export const DEFAULT_TD24_K = 385;
 
-const step = (n: number) => {
-  const s = SAFETY_STEPS.find((q) => q.n === n);
-  return s ? <LessonStepView key={n} step={s} /> : null;
-};
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
 
 const C_BATCH = PLOT_COLORS.series[1]!;   // warm: the batch
 const C_SEMI = PLOT_COLORS.series[0]!;    // accent: the semi-batch
@@ -123,7 +129,7 @@ function Waiting({ runs, what }: { runs: MethodRunState[]; what: string }): JSX.
     return (
       <Group gap="sm" wrap="nowrap" align="center">
         <Loader size="xs" />
-        <Text size="xs" c="dimmed">{what} — seconds, not instant</Text>
+        <Text size="xs" c="dimmed">{what}: the runs take seconds</Text>
       </Group>
     );
   }
@@ -209,9 +215,15 @@ type MttSource = "bubble" | "proxy" | "declared";
 
 // ---- Lesson 1: the cooling-failure bench -----------------------------------
 
-function CoolingFailureBench(
-  { core, td24, setTd24 }: { core: Core; td24: number; setTd24: (v: number) => void },
-): JSX.Element {
+interface CoolingNodes {
+  figure: JSX.Element; scenarioEx: JSX.Element; mttEx: JSX.Element;
+  classEx: JSX.Element; batchEx: JSX.Element; semiEx: JSX.Element;
+  instantsEx: JSX.Element;
+}
+
+function useCoolingFailure(
+  core: Core, td24: number, setTd24: (v: number) => void,
+): CoolingNodes {
   const { bNorm, bAd, sNorm, mw, Tp, dTad, proxy } = core;
   const [tf, setTf] = useState(600);
   const [portion, setPortion] = useState(DEFAULT_PORTION);
@@ -243,9 +255,9 @@ function CoolingFailureBench(
   const oS = xS ? bubbleOverrides(xS) : [];
   const keyOf = (o: typeof oB): string =>
     JSON.stringify(o.map((v) => ("value" in v ? v.value : 0)));
-  const bBub = useMethodRun(xB && useBubble ? SAFETY_WITNESS_BUBBLE : null, oB,
+  const bBub = useMethodRun(xB ? SAFETY_WITNESS_BUBBLE : null, oB,
     keyOf(oB), "choupoProps");
-  const sBub = useMethodRun(xS && useBubble ? SAFETY_WITNESS_BUBBLE : null, oS,
+  const sBub = useMethodRun(xS ? SAFETY_WITNESS_BUBBLE : null, oS,
     keyOf(oS), "choupoProps");
   const bubB = useBubbleSweep(
     tB ? BATCH_TABLE_T.map((t) => reactorComposition(tB, t)) : [], useBubble);
@@ -338,10 +350,10 @@ function CoolingFailureBench(
       marker: { color: C_SEMI, size: 7, symbol: "triangle-down-open" } });
   }
   if (failB) traces.push({ type: "scatter", mode: "markers",
-    name: "batch: engine T_cf, your instant", x: [tf / 3600], y: [failB.Tmax],
+    name: "batch: engine T_cf, chosen instant", x: [tf / 3600], y: [failB.Tmax],
     marker: { color: C_BATCH, size: 11, symbol: "diamond" } });
   if (failS) traces.push({ type: "scatter", mode: "markers",
-    name: `semi-batch: engine, your instant (${feedLabel[feed]})`,
+    name: `semi-batch: engine, chosen instant (${feedLabel[feed]})`,
     x: [tfS / 3600], y: [failS.Tmax],
     marker: { color: C_SEMI, size: 11, symbol: feed === "held" ? "diamond" : "x" } });
   if (fin(Tp)) traces.push(hline(Tp, 0, tEnd, "T_p", "dot"));
@@ -374,16 +386,21 @@ function CoolingFailureBench(
     : " -- with the feed not stopped this is the compound scenario's maximum, "
       + "not an MTSR";
 
-  return (
-    <Box>
-      <Title order={5}>The cooling-failure bench</Title>
-      <OriginMark of={["engine", "page", "assumption"]} note="the trajectories and the bubble points are the engine's runs in this browser; the adiabatic estimate and the class comparison are this page's arithmetic on them; T_D24 and the scenario are your assumptions" />
-      <Text size="sm" mt={4}>
-        Choose when the cooling fails in each reactor, what the feed does
-        then, where the technical limit comes from, and the assumed T_D24.
-        The engine re-runs each failure and each bubble point; the curves are
-        the methodology&apos;s estimate drawn from the engine&apos;s own
-        normal-operation runs.
+  const T_p_note = (
+    <Text size="xs" c="dimmed" mt={4}>
+      T_p = {f1(Tp)} K and ΔT_ad = {f2(dTad)} K, both from the engine (the
+      batch run with the failure at t = 0).
+    </Text>
+  );
+  const figure = (
+    <Stack gap="xs" data-card="process-safety-figure">
+      <OriginMark of={["engine", "page", "assumption"]} note="the trajectories and the bubble points are the engine's runs in this browser; the adiabatic estimate and the class comparison are this chapter's arithmetic on them; T_D24 and the scenario are assumed inputs" />
+      <Text size="xs" c="dimmed" mt={4}>
+        Inputs: the failure instant of each reactor, the behaviour of the
+        feed at the failure, the source of the technical limit and the
+        assumed T_D24.  The engine re-runs each failure and each bubble
+        point; the curves are the methodology&apos;s estimate drawn from the
+        engine&apos;s own normal-operation runs.
       </Text>
       <Box mt={8} style={{ display: "grid", gap: 12,
         gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
@@ -405,11 +422,11 @@ function CoolingFailureBench(
                    { value: "wholeTank", label: "whole tank enters" }]}
             onChange={(v) => setFeed(v as FeedFailure)} />
         </KnobField>
-        <KnobField label="MTT from">
+        <KnobField label="MTT source">
           <SegmentedControl size="xs" fullWidth value={mttSource}
             data={[{ value: "bubble", label: "bubble pt" },
                    { value: "proxy", label: "proxy" },
-                   { value: "declared", label: "your value" }]}
+                   { value: "declared", label: "declared" }]}
             onChange={(v) => setMttSource(v as MttSource)} />
         </KnobField>
         {mttSource === "declared" && (
@@ -420,14 +437,33 @@ function CoolingFailureBench(
           step={5} decimals={1} onChange={setTd24} />
       </Box>
       <Box mt={8}>
-        <Waiting runs={[bNorm, bAd, bFail, sNorm, sFail,
-          ...(useBubble ? [bBub, sBub] : [])]}
+        <Waiting runs={[bNorm, bAd, bFail, sNorm, sFail, bBub, sBub]}
           what="the engine is integrating the reactors and solving the bubble points" />
         <SweepStatus s={bubB.s} what="bubble points, batch" />
         <SweepStatus s={bubS.s} what="bubble points, semi-batch" />
       </Box>
 
-      <Title order={6} mt={10}>(a) The scenario you chose</Title>
+      <Box mt={10} style={{ width: "100%", height: 400 }}>
+        <Plot data={traces}
+          layout={{
+            ...darkLayout,
+            title: { text: "T_cf: temperature reached if the cooling fails at time t",
+              font: { ...darkLayout.font, size: 14 } },
+            xaxis: { ...darkLayout.xaxis, title: { text: "failure time t  [h]" } },
+            yaxis: { ...darkLayout.yaxis, title: { text: "temperature  [K]" } },
+            legend: { ...darkLayout.legend, orientation: "h", y: -0.25 },
+            margin: { ...darkLayout.margin, b: 150 },
+          }}
+          useResizeHandler style={{ width: "100%", height: "100%" }} />
+      </Box>
+
+      {T_p_note}
+    </Stack>
+  );
+
+  const scenarioEx = (
+    <Example n={1} title="Cooling failure of the batch and the semi-batch at chosen instants">
+      <OriginMark of={["engine", "page"]} note="the engine's T_cf of each failure run beside the estimate computed from the normal-operation run" />
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -439,7 +475,6 @@ function CoolingFailureBench(
               <Table.Th>estimate T_cf [K]</Table.Th>
               <Table.Th>engine T_cf [K]</Table.Th>
               <Table.Th>MTT [K] ({mttWord})</Table.Th>
-              <Table.Th>class of this scenario</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
@@ -451,7 +486,6 @@ function CoolingFailureBench(
               <Table.Td>{f1(pB?.Tcf)}</Table.Td>
               <Table.Td>{f1(failB?.Tmax)}{failB?.stillRising ? " (still rising)" : ""}</Table.Td>
               <Table.Td>{f1(mttB)}</Table.Td>
-              <Table.Td><ClassBadge v={classB} /></Table.Td>
             </Table.Tr>
             <Table.Tr>
               <Table.Td>semi-batch, {feedLabel[feed]}</Table.Td>
@@ -462,19 +496,132 @@ function CoolingFailureBench(
                 : "n/a: the estimate assumes the feed stops"}</Table.Td>
               <Table.Td>{f1(failS?.Tmax)}{failS?.stillRising ? " (still rising)" : ""}</Table.Td>
               <Table.Td>{f1(mttS)}</Table.Td>
-              <Table.Td><ClassBadge v={classS} /></Table.Td>
             </Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
       <Text size="xs" c="dimmed" mt={4}>
-        Each row&apos;s class is read with that row&apos;s own engine T_cf in
-        the MTSR slot{scenarioNote}: it classes the SCENARIO, not the process.
+        The estimate is T_p + X_ac ΔT_ad M_f/M(t); the engine value is the
+        largest temperature of the failure run.{scenarioNote}
+      </Text>
+
+    </Example>
+  );
+
+  const mttEx = (
+    <Example n={2} title="Technical limit at the chosen instants">
+      <OriginMark of={["engine", "page"]} note="the bubble point at 1.013 bar of the reactor contents at each instant (choupoProps), the lowest normal boiling point of the records, and the margin to the engine's T_cf" />
+      <Box style={{ overflowX: "auto" }}>
+        <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>reactor</Table.Th>
+              <Table.Th>bubble point of the mass [K]</Table.Th>
+              <Table.Th>proxy: lowest normal Tb [K]</Table.Th>
+              <Table.Th>engine T_cf [K]</Table.Th>
+              <Table.Th>bubble point − T_cf [K]</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {[{ name: "batch", b: readBubble(bBub.result), T: failB?.Tmax },
+              { name: "semi-batch", b: readBubble(sBub.result), T: failS?.Tmax }].map((r) => (
+              <Table.Tr key={r.name}>
+                <Table.Td>{r.name}</Table.Td>
+                <Table.Td>{f1(r.b)}</Table.Td>
+                <Table.Td>{f1(proxy?.Tb)}</Table.Td>
+                <Table.Td>{f1(r.T)}</Table.Td>
+                <Table.Td>{fin(r.b) && fin(r.T) ? f1(r.b - r.T) : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="xs" c="dimmed">
+        The bubble point is taken at the reactor&apos;s composition at the
+        failure instant; the proxy is one number for every instant.
+      </Text>
+    </Example>
+  );
+
+  const classEx = (
+    <Example n={3} title="Criticality class of each scenario">
+      <OriginMark of={["engine", "page", "assumption"]} note="the ordering of T_p, the engine's T_cf, the MTT of the chosen source and the assumed T_D24" />
+      <Box style={{ overflowX: "auto" }}>
+        <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>reactor</Table.Th>
+              <Table.Th>T_p [K]</Table.Th>
+              <Table.Th>MTSR slot: engine T_cf [K]</Table.Th>
+              <Table.Th>MTT [K] ({mttWord})</Table.Th>
+              <Table.Th>T_D24 [K] (assumed)</Table.Th>
+              <Table.Th>class of this scenario</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {[{ name: "batch", T: failB?.Tmax, m: mttB, c: classB },
+              { name: `semi-batch, ${feedLabel[feed]}`, T: failS?.Tmax, m: mttS, c: classS }].map((r) => (
+              <Table.Tr key={r.name}>
+                <Table.Td>{r.name}</Table.Td>
+                <Table.Td>{f1(Tp)}</Table.Td>
+                <Table.Td>{f1(r.T)}</Table.Td>
+                <Table.Td>{f1(r.m)}</Table.Td>
+                <Table.Td>{f1(td24)}</Table.Td>
+                <Table.Td><ClassBadge v={r.c} /></Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="xs" c="dimmed">
+        The class refers to the scenario of the row{scenarioNote}, not to the
+        process.
         {classB.cls !== null && <> Batch: {CLASS_MEANING[classB.cls as CriticalityClass]}.</>}
         {classS.cls !== null && <> Semi-batch: {CLASS_MEANING[classS.cls as CriticalityClass]}.</>}
       </Text>
+    </Example>
+  );
 
-      <Title order={6} mt={10}>(b) and (c): the maximum, estimated and confirmed</Title>
+  const batchEx = (
+    <Example n={4} title="Batch: engine T_cf against the estimate">
+      <OriginMark of={["engine", "page"]} note="the engine's failure runs at t = 0 and at the chosen instant, and the estimate T_p + X_ac ΔT_ad from the normal-operation run" />
+      <Box style={{ overflowX: "auto" }}>
+        <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>failure at [s]</Table.Th>
+              <Table.Th>X_ac</Table.Th>
+              <Table.Th>estimate T_cf [K]</Table.Th>
+              <Table.Th>engine T_cf [K]</Table.Th>
+              <Table.Th>engine − estimate [K]</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {[{ t: 0, p: ok ? estimateAt(tB, mw, Tp, dTad, 0) : null, e: ad?.Tmax },
+              { t: tf, p: pB, e: failB?.Tmax }].map((r) => (
+              <Table.Tr key={r.t}>
+                <Table.Td>{r.t}</Table.Td>
+                <Table.Td>{pct(r.p?.X)}</Table.Td>
+                <Table.Td>{f1(r.p?.Tcf)}</Table.Td>
+                <Table.Td>{f1(r.e)}</Table.Td>
+                <Table.Td>{fin(r.e) && fin(r.p?.Tcf) ? f3(r.e - r.p!.Tcf) : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="xs" c="dimmed">
+        The first row is the adiabatic rise itself (the accumulation is 1 and
+        the estimate is T_p + ΔT_ad); the agreement of the two columns is the
+        agreement of the engine&apos;s energy balance with the constant
+        specific heat the formula assumes.
+      </Text>
+    </Example>
+  );
+
+  const semiEx = (
+    <Example n={5} title="Semi-batch: maximum of T_cf over the instants and peak cooling duty">
+      <OriginMark of={["engine", "page"]} note="the estimate's maximum over the run's rows, the engine's maximum over the failure runs asked for, and the engine's peak cooling-water duty" />
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -483,7 +630,7 @@ function CoolingFailureBench(
               <Table.Th>(b) estimate&apos;s maximum [K], where</Table.Th>
               <Table.Th>(c) engine&apos;s maximum [K], where</Table.Th>
               <Table.Th>MTT there [K]</Table.Th>
-              <Table.Th>class of the process</Table.Th>
+              <Table.Th>class of the process (assumed T_D24)</Table.Th>
               <Table.Th>peak cooling duty, normal operation [kW]</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -515,7 +662,7 @@ function CoolingFailureBench(
       <Group mt={6} gap="sm" align="center">
         <Button size="xs" variant="light" disabled={confirm}
           onClick={() => setConfirm(true)}>
-          Search with the engine: {PORTIONS + PORTIONS - 1} failure runs
+          Engine search over the failure instants: {PORTIONS + PORTIONS - 1} runs
         </Button>
         <SweepStatus s={sweep} what="failure runs" />
       </Group>
@@ -529,22 +676,12 @@ function CoolingFailureBench(
         {semiMax ? ` The semi-batch's process class uses the ${semiMax.from}'s maximum.` : ""}
       </Text>
 
-      <Box mt={10} style={{ width: "100%", height: 400 }}>
-        <Plot data={traces}
-          layout={{
-            ...darkLayout,
-            title: { text: "T_cf: the temperature if the cooling fails at time t",
-              font: { ...darkLayout.font, size: 14 } },
-            xaxis: { ...darkLayout.xaxis, title: { text: "failure time t  [h]" } },
-            yaxis: { ...darkLayout.yaxis, title: { text: "temperature  [K]" } },
-            legend: { ...darkLayout.legend, orientation: "h", y: -0.25 },
-            margin: { ...darkLayout.margin, b: 150 },
-          }}
-          useResizeHandler style={{ width: "100%", height: "100%" }} />
-      </Box>
+    </Example>
+  );
 
-      <Title order={6} mt={10}>The margin along the run:{" "}
-        <Tex mode="inline" src={"\\mathrm{MTT}(t) - T_\\mathrm{cf}(t)"} /></Title>
+  const instantsEx = (
+    <Example n={6} title="Margin of the technical limit along the run">
+      <OriginMark of={["engine", "page", "assumption"]} note="T_cf is the engine's where that instant has been run and the estimate otherwise (said in the column); the limit is the bubble point at each instant's composition; T_D24 is assumed" />
       <Text size="xs" c="dimmed">
         MTT is {mttWord}; T_cf is the engine&apos;s where it has run that
         instant, the estimate otherwise (said in the column); the class uses
@@ -601,7 +738,7 @@ function CoolingFailureBench(
         <Plot data={climb}
           layout={{
             ...darkLayout,
-            title: { text: "The reactor temperature in your two failure runs",
+            title: { text: "The reactor temperature in the two failure runs",
               font: { ...darkLayout.font, size: 14 } },
             xaxis: { ...darkLayout.xaxis, title: { text: "time  [h]" } },
             yaxis: { ...darkLayout.yaxis, title: { text: "T  [K]" } },
@@ -610,8 +747,10 @@ function CoolingFailureBench(
           }}
           useResizeHandler style={{ width: "100%", height: "100%" }} />
       </Box>
-    </Box>
+    </Example>
   );
+
+  return { figure, scenarioEx, mttEx, classEx, batchEx, semiEx, instantsEx };
 }
 
 // ---- The criticality-class table (static) ----------------------------------
@@ -704,17 +843,16 @@ function DosingVesselBench(
   if (fin(Tp)) traces.push(hline(Tp, 0, tEnd, "T_p", "dot"));
 
   return (
-    <Box>
-      <Title order={5}>The dosing vessel: what a feed failure can deliver</Title>
-      <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch witnesses run in this browser; the accumulation estimate is this page's" />
+    <Example n={7} title="Whole-vessel failure in the two dosing designs">
+      <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch witnesses run in this browser; the accumulation estimate is this chapter's" />
       <Text size="sm" mt={4}>
-        The cooling fails and, at the same instant, the WHOLE vessel connected
-        to the reactor empties into it.  Left: the semi-batch witness, whose
-        dosing tank holds all of B.  Right: the same reactor with a day tank
-        that holds a quarter of B and is refilled from storage only when it
-        is empty (no refill after a failure).  The instants are the ones at
-        which that vessel is fullest: right after the first portion and right
-        after each refill.
+        The cooling fails and, at the same instant, the whole vessel connected
+        to the reactor empties into it.  The first design is the semi-batch
+        witness, whose dosing tank holds all of B; the second is the same
+        reactor with a day tank that holds a quarter of B and is refilled
+        from storage only when it is empty (no refill after a failure).  The
+        instants are the ones at which that vessel is fullest: right after
+        the first portion and right after each refill.
       </Text>
       <Box mt={8}>
         <Waiting runs={[tNorm, sNorm]} what="the engine is integrating the two designs" />
@@ -787,7 +925,7 @@ function DosingVesselBench(
           }}
           useResizeHandler style={{ width: "100%", height: "100%" }} />
       </Box>
-    </Box>
+    </Example>
   );
 }
 
@@ -828,7 +966,7 @@ function LoopComparison({ loops }: { loops: Loops }): JSX.Element {
       k: "grossMargin_RM_UT", fmt: (v) => (v / 1e6).toFixed(2) },
   ];
   return (
-    <Box>
+    <Example n={8} title="Converter, recycle and margin of the two ammonia loops">
       <OriginMark of={["engine", "page"]} note="the two loop plants are solved in this browser (choupoSolve); the per-pass conversions and the ratios are computed here" />
       <Waiting runs={[r150, r50]} what="the engine is solving both loops" />
       {bad !== undefined && (
@@ -864,14 +1002,13 @@ function LoopComparison({ loops }: { loops: Loops }): JSX.Element {
                 only a partial inventory: the converter gas (193 kg at
                 150 bar, 115 kg at 50 bar) and the separator liquid (4.3 t,
                 23.4 t) from the cases' own declared holds; the pipes, the
-                exchangers and the stored energy are not computed (lesson
-                step 15)
+                exchangers and the stored energy are not computed (step 15)
               </Table.Td>
             </Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
-    </Box>
+    </Example>
   );
 }
 
@@ -898,7 +1035,7 @@ function VolumetricFlow({ loops }: { loops: Loops }): JSX.Element {
     { label: "the same with Z = 1 (ideal gas)", a: "", b: "", r: f2(v?.ideal) },
   ];
   return (
-    <Box>
+    <Example n={9} title="Volumetric flow of the converter feed at 150 and 50 bar">
       <OriginMark of={["engine", "page"]} note="Z is the engine's at each feed's own state (choupoProps, in this browser); F Z R T / P and the ratio are computed here" />
       <Waiting runs={[run]} what="the engine is evaluating Z at each converter feed" />
       <Box style={{ overflowX: "auto" }}>
@@ -923,7 +1060,7 @@ function VolumetricFlow({ loops }: { loops: Loops }): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-    </Box>
+    </Example>
   );
 }
 
@@ -933,97 +1070,105 @@ export function ProcessSafetyTool(): JSX.Element {
   const core = useCore();
   const loops = useLoops();
   const [td24, setTd24] = useState(DEFAULT_TD24_K);
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Process safety: remove the hazard before you add a layer</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Two case histories, then the engine on a reactor whose cooling
-            fails and on an ammonia loop at a lower pressure.
-          </Text>
-        </Box>
+  const cf = useCoolingFailure(core, td24, setTd24);
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const st = (n: number): Piece => ({ kind: "step", n });
+  const title = (n: number): string => SAFETY_STEPS.find((q) => q.n === n)!.title;
 
-        <Title order={4}>Part 0 — the thesis</Title>
-        {step(1)}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-
-        <Title order={4}>Lesson 1 — the cooling-failure scenario</Title>
-        {step(5)}
-        {step(6)}
-        {step(7)}
-        <ClassTable />
-        <Alert color="yellow" variant="light"
-          title="Read before the runs: a fictitious reaction, no vapour phase, an assumed T_D24">
-          <Text size="sm">
-            The reaction below does not exist, the reactor cannot boil, and
-            no decomposition is modelled.  Step 8 says what that means for
-            every number the runs draw.
-          </Text>
-        </Alert>
-        {step(8)}
-        {step(9)}
-        {step(10)}
-        {step(11)}
-        {step(12)}
-        <CoolingFailureBench core={core} td24={td24} setTd24={setTd24} />
-        {step(13)}
-        <DosingVesselBench core={core} td24={td24} />
-        <Text size="sm">
-          What a vessel needs once the boiling is the barrier -- the relief
-          device, its sizing, and where the relief goes:{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("overpressure")}>
-            Designing for overpressure
-          </Anchor>.
-        </Text>
-        <Text size="sm">
-          Continue with{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("vanheerden")}>
-            Ignition / extinction (Van Heerden)
-          </Anchor>{" "}for the continuous reactor&apos;s heat-generation and
-          heat-removal picture.
-        </Text>
-
-        <Title order={4}>Lesson 2 — inherent safety against economics</Title>
-        {step(14)}
-        <LoopComparison loops={loops} />
-        {step(15)}
-        <VolumetricFlow loops={loops} />
-        <Text size="sm">
-          Staging and fidelity:{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("front-end-loading")}>
-            Front-End Loading
-          </Anchor>{" "}explains why a stage-2 study carries duties and no
-          vessel sizes.
-        </Text>
-
-        <Accordion variant="separated" radius="sm">
-          <Accordion.Item value="tech">
-            <Accordion.Control>
-              <Text size="sm" fw={600}>Technical note: what the page runs</Text>
-            </Accordion.Control>
-            <Accordion.Panel>
-              {SAFETY_TECH_NOTES.map((n) => (
-                <Box key={n.id} mb={8}>
-                  <Text size="sm" fw={600}>{n.title}</Text>
-                  <PanelNote>{n.body}</PanelNote>
-                </Box>
-              ))}
-            </Accordion.Panel>
-          </Accordion.Item>
-        </Accordion>
-
-        <LessonQuiz title="Check your understanding" questions={SAFETY_QUIZ} lesson={SAFETY_STEPS} />
-
-        <LessonLimits limits={SAFETY_LIMITS} />
-
-        <LessonReferences tool="process-safety" />
-      </Stack>
-    </Box>
+  const alerts = (
+    <Alert color="yellow" variant="light"
+      title="Fictitious reaction, closed liquid reactor, assumed T_D24">
+      <Text size="sm">
+        The reaction of the runs does not exist, the reactor has no vapour
+        phase and no decomposition is modelled.  Step 8 states what that
+        means for each number the runs draw.
+      </Text>
+    </Alert>
   );
+
+  const links = (
+    <Stack gap={4}>
+      <Text size="sm">
+        Relief devices, their sizing and the destination of the relief, once
+        boiling is the barrier:{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("overpressure")}>
+          Designing for overpressure
+        </Anchor>.
+      </Text>
+      <Text size="sm">
+        The continuous reactor&apos;s heat generation and heat removal:{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("vanheerden")}>
+          Ignition / extinction (Van Heerden)
+        </Anchor>.
+      </Text>
+    </Stack>
+  );
+
+  const loopLink = (
+    <Text size="sm">
+      Staging and fidelity of such studies:{" "}
+      <Anchor component="button" type="button"
+        onClick={() => setActiveMethodTool("front-end-loading")}>
+        Front-End Loading
+      </Anchor>{" "}(a stage-2 study carries duties and no vessel sizes).
+    </Text>
+  );
+
+  const techNote = (
+    <Accordion variant="separated" radius="sm">
+      <Accordion.Item value="tech">
+        <Accordion.Control>
+          <Text size="sm" fw={600}>Technical note: the runs of this chapter</Text>
+        </Accordion.Control>
+        <Accordion.Panel>
+          {SAFETY_TECH_NOTES.map((n) => (
+            <Box key={n.id} mb={8}>
+              <Text size="sm" fw={600}>{n.title}</Text>
+              <PanelNote>{n.body}</PanelNote>
+            </Box>
+          ))}
+        </Accordion.Panel>
+      </Accordion.Item>
+    </Accordion>
+  );
+
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "cooling-failure", title: title(5),
+      pieces: [bench(cf.figure), st(5), bench(cf.scenarioEx)] },
+    { id: "technical-limit", title: title(6),
+      pieces: [st(6), bench(cf.mttEx)] },
+    { id: "criticality-classes", title: title(7),
+      pieces: [st(7), bench(<ClassTable />), bench(cf.classEx)] },
+    { id: "test-reaction", title: title(8), pieces: [st(8)] },
+    { id: "batch", title: title(9), pieces: [st(9), bench(cf.batchEx)] },
+    { id: "semi-batch", title: title(10), pieces: [st(10), bench(cf.semiEx)] },
+    { id: "failure-instant", title: "Failure instant, maximum and class of the process",
+      pieces: [st(11), st(12), bench(cf.instantsEx)] },
+    { id: "dosing-vessel", title: title(13),
+      pieces: [st(13), bench(<DosingVesselBench core={core} td24={td24} />),
+        bench(links)] },
+    { id: "hierarchy", title: "Hierarchy of controls and inherently safer design",
+      pieces: [st(4), st(1)] },
+    { id: "case-histories", title: "Case histories: Flixborough and Bhopal",
+      pieces: [st(2), st(3)] },
+    { id: "pressure-attenuation", title: title(14),
+      pieces: [st(14), bench(<LoopComparison loops={loops} />)] },
+    { id: "loop-inventory", title: title(15),
+      pieces: [st(15), bench(<VolumetricFlow loops={loops} />), bench(loopLink)] },
+    { id: "runs", title: "Runs of this chapter", pieces: [bench(techNote)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Process safety: inherent safety and layers of protection",
+    question: SAFETY_OPENING,
+    steps: SAFETY_STEPS, quiz: SAFETY_QUIZ, limits: SAFETY_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="process-safety" doc={doc} alerts={alerts} />;
 }
+
+export default ProcessSafetyTool;
