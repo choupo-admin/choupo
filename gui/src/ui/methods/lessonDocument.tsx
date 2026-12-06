@@ -263,7 +263,7 @@ export function LessonDocument(
           )}
           <Stack gap="md" data-lesson-section="limits">
             <Title order={4}>Limits and sources</Title>
-            {doc.limits.length > 0 && <LessonLimits limits={doc.limits} title="What this does not show" />}
+            {doc.limits.length > 0 && <LessonLimits limits={doc.limits} title="Limits" />}
             <LessonReferences tool={tool} />
           </Stack>
         </Stack>

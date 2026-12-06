@@ -433,7 +433,7 @@ describe("the page", () => {
     expect(h.indexOf('data-card="figure"')).toBeLessThan(h.indexOf("is the Gibbs energy of one mole"));
     expect(h.indexOf(">Problems</h4>")).toBeGreaterThan(at);
     expect(h.indexOf(">Limits and sources</h4>")).toBeGreaterThan(h.indexOf(">Problems</h4>"));
-    expect(h).toContain("What this does not show");
+    expect(h).toContain(">Limits</h5>");
     expect(PHASES_LIMITS.length).toBeGreaterThanOrEqual(5);
     expect(PHASES_QUIZ.map((q) => q.id)).toEqual([
       "equal-fugacities", "lever-outside", "tangent-intercept", "tm-sign", "tm-zero-at-feed", "why-minimise",
