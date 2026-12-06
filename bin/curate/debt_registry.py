@@ -1395,7 +1395,6 @@ LESSON_KNOBS_UNDECLARED = {
     "gui/src/ui/methods/CampaignPlanTool.tsx": 5,
     "gui/src/ui/methods/ChromatographyTool.tsx": 14,
     "gui/src/ui/methods/ColumnControlTool.tsx": 4,
-    "gui/src/ui/methods/CompressionTool.tsx": 2,
     "gui/src/ui/methods/DeclaredPathwaysTool.tsx": 3,
     "gui/src/ui/methods/DryingCurveTool.tsx": 4,
     "gui/src/ui/methods/EpsilonNtuTool.tsx": 7,

@@ -145,7 +145,7 @@ DOMAINS = [
      "the Carnot factor 1 - T0/T needs an absolute temperature above zero (the knob is in degrees C and runs "
      "30 to 900, the page's own choice around the ranges of process heat)", False),
     (M + "UtilitiesHeatQualityTool.tsx", "tcC", -273.15, None,
-     "the ideal refrigerator needs Tc above absolute zero (the knob runs -100 to 20 degrees C and the page "
+     "the ideal refrigerator needs Tc above absolute zero (the knob runs -100 to 30 degrees C and the page "
      "holds it one kelvin under the ambient it is paired with)", False),
     (M + "UtilitiesHeatQualityTool.tsx", "dt", 0.0, None,
      "a minimum approach temperature is positive (the knob runs 2 to 60 K, the page's own choice; the "
@@ -160,6 +160,41 @@ DOMAINS = [
     (M + "whichTowelFacts.ts", "humidY", 0.0, 0.1525,
      "the humid tray's air humidity ratio cannot exceed saturation at the tray's air temperature "
      "(Y_sat(333.15 K, 101325 Pa) = 0.622*19946/(101325-19946) = 0.1525 kg/kg; the knob runs 0.008 to 0.03; C535)", False),
+    (M + "WhatIsExergyTool.tsx", "tDraft", 250.0, 1500.0,
+     "the stream temperature stays inside the 250-1500 K window of the N2 and O2 ideal-gas heat-capacity records "
+     "(the slider runs 250 to 600 K; C535 Heat)", False),
+    (M + "WhatIsExergyTool.tsx", "pDraft", 0.0, None,
+     "a stream pressure is positive (the slider runs 0.5 to 20 bar, where the case's SRK package treats air above "
+     "250 K as one gas phase; C535 Heat)", False),
+    (M + "PumpSystemTool.tsx", "flow_kmolh", 553.5, 3874.0,
+     "the feed flow must lie inside the rows of pump04's curve record, 10 to 70 m3/h of water (v = 1.8068e-5 m3/mol "
+     "in the case's golden: 553 to 3874 kmol/h); outside them the engine refuses the run; the page's 600 to 3800 lies "
+     "inside (C535 Pressure and flow)", False),
+    (M + "PumpSystemTool.tsx", "staticHead_m", None, None,
+     "a static head is any height, negative for a suction lift; the engine forms NPSHA from whatever is declared and "
+     "reports the margin; the page offers -6 to 5 m (C535 Pressure and flow)", False),
+    (M + "PumpSystemTool.tsx", "lineLoss_m", 0.0, None,
+     "a suction-line head loss is non-negative and has no upper bound by physics; the page offers 0 to 3 m "
+     "(C535 Pressure and flow)", False),
+    (M + "CompressionTool.tsx", "Pout", 1.0, 14.57,
+     "the outlet pressure must exceed the 1 bar suction (the unit stops on P_out <= P_in) and stay inside the "
+     "centrifugal edge of the engine's machine chart, 14.57 bar at 320 K suction (14.9 at 280 K); the page offers "
+     "2 to 14 bar (C535 Pressure and flow)", False),
+    (M + "CompressionTool.tsx", "Tsuction", 0.0, None,
+     "an absolute suction temperature is positive; inside the page's 280-320 K the worst corner needs 5 sections of "
+     "the engine's 12, so no bound binds (C535 Pressure and flow)", False),
+    (M + "CompressionTool.tsx", "Tlimit", 0.0, None,
+     "an interstage discharge-temperature limit is an absolute temperature with no physical upper bound; inside the "
+     "page's 400-520 K the worst corner needs 5 sections of the engine's 12 (C535 Pressure and flow)", False),
+    (M + "FeedStageTool.tsx", "nStages", 3.0, None,
+     "a column with a condenser, a reboiler and a feed needs at least three stages; the page offers 8 to 24 on "
+     "column02_simultaneous (C535 Distillation)", False),
+    (M + "FeedStageTool.tsx", "refluxRatio", 0.0, None,
+     "a reflux ratio is positive and has no upper bound by physics; the page offers 1.2 to 5 (C535 Distillation)", False),
+    (M + "FeedStageTool.tsx", "feedT", 300.0, 400.0,
+     "the feed temperature range over which column02_simultaneous was run clean by the EduTools session "
+     "(300 to 400 K, subcooled to superheated at the column pressure); the page offers 320 to 390 K (C535 Distillation)",
+     False),
     (M + "WhyDidItNotDryTool.tsx", "airFlow", 0.0, None,
      "a gas flow through a dryer is positive; the box runs from 20 to 1000 kmol/h, the page's own choice around the "
      "case's authored 800 (C508)", False),
@@ -315,11 +350,11 @@ DOMAINS = [
      "the grid (the page's own choice: the ends x = 0 and 1 are not sampled because ln x diverges)", False),
     (M + "GasLineTool.tsx", "flow", 0.0, 676.0,
      "a flow is positive; above 676.49 kmol/h the page's own inlet (8 bar, 300 K, N2, 50 mm) is at or beyond the "
-     "isothermal sonic limit P_in <= G sqrt(c), which the engine stops at the entrance (Pipe.cpp:886-888); the box "
+     "isothermal sonic limit P_in <= G sqrt(c), which the engine stops at the entrance (Pipe.cpp:908-911); the box "
      "runs from 5 to 150 kmol/h around pipe09's 45 (C506)", False),
     (M + "GasLineTool.tsx", "length", 0.0, None,
      "a length is positive and has no upper bound by physics; past L_max the engine stops the run "
-     "(Pipe.cpp:893-896) and the page shows that stop, so lengths beyond L_max are shown on purpose; the box "
+     "(Pipe.cpp:915-918) and the page shows that stop, so lengths beyond L_max are shown on purpose; the box "
      "runs from 10 to 1000 m around pipe09's 300 (C506)", False),
 ]
 
