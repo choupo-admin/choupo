@@ -81,7 +81,6 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useCallback, useMemo, useState } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Text,
   Title, Tooltip,
@@ -95,8 +94,9 @@ import {
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { MERKEL_LIMITS, MERKEL_QUIZ, MERKEL_STEPS } from "./merkelLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import hotDay from "./merkelHotDayRecorded.json";
 
 // ---- Detection: which units feed the tool -----------------------------------
 
@@ -368,38 +368,32 @@ export function MerkelTool(): JSX.Element {
     </Stack>
   );
 
-  /*  ONE renderer for the lesson, above BOTH returns: the empty state and the
-   *  full page show the same steps.  A page whose explanation lives only in
-   *  the branch that HAS a diagram loses it exactly when there is nothing to
-   *  explain. */
-  const lessonStep = lessonStepper(MERKEL_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>
-        Cooling by evaporation, where the driving force stops being a ΔT
-      </Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        Every exchanger so far was priced on a temperature difference.  This
-        one is priced on an enthalpy difference, and the coldest water it can
-        make is set by the weather.
-      </Text>
-    </Box>
+  /*  ONE document for the lesson, built for BOTH states (the empty state and
+   *  the full page share the same steps and the same fixed section titles). */
+  const solved = (hotDay.rows as HotDayRow[]).filter((r) => !r.unsolved);
+  const coolDay = solved[0]!, hotDayRow = solved[solved.length - 1]!;
+  const lead = (
+    <>
+      The question: how cold can a cooling tower make water, and what sets
+      that limit? The one idea: the water is cooled by evaporation, the
+      driving force is the enthalpy gap between the saturated air at the
+      water&apos;s temperature and the air itself, and the floor is the
+      inlet wet bulb, set by the weather. The first number: with the tower
+      fixed at a Merkel number of {hotDay.fixed.merkelNumber} and water in at{" "}
+      {hotDay.fixed.hotWater_C} °C, the engine&apos;s recorded run gives{" "}
+      {coolDay.coldWater_C!.toFixed(1)} °C out on a {coolDay.dryBulb_C} °C
+      day (approach {coolDay.approach_K!.toFixed(1)} K over the wet bulb) and{" "}
+      {hotDayRow.coldWater_C!.toFixed(1)} °C on a {hotDayRow.dryBulb_C} °C day
+      (approach {hotDayRow.approach_K!.toFixed(1)} K).
+    </>
   );
-
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {MERKEL_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
+  const buildDoc = (sections: LessonDoc["sections"]): LessonDoc => ({
+    title: "Cooling by evaporation, where the driving force stops being a ΔT",
+    question: "Every exchanger so far was priced on a temperature difference.  This "
+      + "one is priced on an enthalpy difference, and the coldest water it can "
+      + "make is set by the weather.",
+    lead, steps: MERKEL_STEPS, quiz: MERKEL_QUIZ, limits: MERKEL_LIMITS, sections,
+  });
 
   /* The engine's refusal, verbatim — a pinched L/G or a below-wet-bulb
      construction refuses with a named message, and that refusal IS the
@@ -416,11 +410,10 @@ export function MerkelTool(): JSX.Element {
   // profile in the app's run, no diagram (the classroom source never needs
   // one, it feeds itself).  The lesson still renders. --------------------------
   if (mode === "current" && !active) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-          {lessonHead}
-          {[1, 2, 3, 4, 5].map(lessonStep)}
+    const emptyDoc = buildDoc({
+      question: [{ kind: "step", n: 1 }],
+      try: [{ kind: "bench", node: (
+        <Stack gap="md">
           <Box style={{ maxWidth: 280 }}>{controls}</Box>
           <Text size="sm" c="dimmed" maw={620}>
             No cooling-tower profile in this run.  The Merkel diagram activates
@@ -431,23 +424,19 @@ export function MerkelTool(): JSX.Element {
             return here.  Or switch back to <b>Classroom</b>: the tool runs
             that very case itself, in the browser.
           </Text>
-          {lessonLimits}
-        </Stack>
-      </Box>
-    );
+        </Stack>) }],
+      see: [2, 3, 4].map((n) => ({ kind: "step" as const, n })),
+      why: [5, 6].map((n) => ({ kind: "step" as const, n })),
+    });
+    return <LessonDocument tool="merkel" doc={emptyDoc} />;
   }
 
   const nPoints = active
     ? (active.profile.columns[active.profile.xAxis]?.length ?? 0) : 0;
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        {lessonHead}
-
-        {lessonStep(1)}
-
+  const doc = buildDoc({
+    question: [{ kind: "step", n: 1 }, { kind: "bench", node: (
+      <>
         <Box>
           <Title order={5}>Watch the tower the engine solved</Title>
           <Text size="sm" mt={4}>
@@ -462,6 +451,9 @@ export function MerkelTool(): JSX.Element {
           </Text>
         </Box>
 
+      </>) }],
+    try: [{ kind: "bench", node: (
+      <Stack gap="md">
         {/* The published numbers: the KPI line and the hand-method
             cross-check.  They report on the run, so they sit with it. */}
         <OriginMark of={["engine", "page"]} note="the KPIs and both curves are the tower solved in this browser (choupoSolve); the only thing computed here is the relative deviation between two engine numbers" />
@@ -500,6 +492,7 @@ export function MerkelTool(): JSX.Element {
           )}
         </Group>
 
+
         {refusal}
 
         <Box style={{ display: "grid", gap: 14,
@@ -520,6 +513,10 @@ export function MerkelTool(): JSX.Element {
           </Box>
         </Box>
 
+      </Stack>) }],
+    see: [
+      { kind: "bench", node: (
+      <>
         {/* The engine's method hypotheses, quoted — never asserted here. */}
         <Text size="xs" c="dimmed">
           {METHOD_HYPOTHESES}{" "}
@@ -529,22 +526,12 @@ export function MerkelTool(): JSX.Element {
           modelled, so a real circuit consumes more.
         </Text>
 
-        {/* The figure comes second (DEV.md 4c C277): steps 2-4 now explain what
-            the student has just watched. */}
-        {lessonStep(2)}
-        {lessonStep(3)}
-        {lessonStep(4)}
-
-        {lessonStep(5)}
-
-        <LessonQuiz title="Check your understanding" questions={MERKEL_QUIZ} lesson={MERKEL_STEPS} />
-
-        {lessonLimits}
-
-        <LessonReferences tool="merkel" />
-      </Stack>
-    </Box>
-  );
+      </>) },
+      { kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 },
+    ],
+    why: [{ kind: "step", n: 5 }, { kind: "step", n: 6 }, { kind: "bench", node: <HotDayTable /> }],
+  });
+  return <LessonDocument tool="merkel" doc={doc} />;
 }
 
 // ---- The diagram (either source; the rendering path is unchanged) -----------
@@ -701,6 +688,57 @@ function MerkelDiagram({ active, busyOverlay }: {
             )}
           </svg>
         </Box>
+      </Box>
+    </Box>
+  );
+}
+
+// ---- The hot-day record (step 6) -------------------------------------------
+
+interface HotDayRow {
+  dryBulb_C: number; Twb_C?: number; coldWater_C?: number; approach_K?: number;
+  range_K?: number; Q_kW?: number; unsolved?: boolean; why?: string;
+}
+
+/** The recorded engine sweep behind step 6: the tower fixed, the weather
+ *  moved.  Every number is the engine's own, copied by
+ *  bin/curate/c570_merkel_hotday_table.py; a point the engine could not solve is shown with its message. */
+export function HotDayTable(): JSX.Element {
+  const rows = hotDay.rows as HotDayRow[];
+  const pct = Math.round(hotDay.airSweep.relativeHumidity * 100);
+  return (
+    <Box>
+      <Text size="xs" c="dimmed" mb={4}>
+        Recorded engine runs ({hotDay.case}, engine commit {hotDay.engineCommit}):
+        Merkel number {hotDay.fixed.merkelNumber}, hot water {hotDay.fixed.hotWater_C} °C,
+        water {hotDay.fixed.water_kmolh} kmol/h, air at {pct} % relative humidity.
+      </Text>
+      <Box style={{ overflowX: "auto" }}>
+        <table style={{ borderCollapse: "collapse", fontSize: 12, minWidth: 420 }}>
+          <thead>
+            <tr>
+              {["air dry bulb °C", "T_wb °C", "cold water °C", "approach K", "range K", "duty Q kW"].map((h) => (
+                <th key={h} style={{ textAlign: "right", padding: "2px 10px", fontWeight: 600 }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => r.unsolved ? (
+              <tr key={r.dryBulb_C}>
+                <td style={{ textAlign: "right", padding: "2px 10px" }}>{r.dryBulb_C}</td>
+                <td colSpan={5} style={{ padding: "2px 10px" }}>no solution, the engine said: {r.why}</td>
+              </tr>
+            ) : (
+              <tr key={r.dryBulb_C}>
+                {[r.dryBulb_C, r.Twb_C, r.coldWater_C, r.approach_K, r.range_K, r.Q_kW].map((v, i) => (
+                  <td key={i} style={{ textAlign: "right", padding: "2px 10px" }}>
+                    {v === undefined ? "—" : i === 0 ? v : v.toFixed(2)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Box>
     </Box>
   );

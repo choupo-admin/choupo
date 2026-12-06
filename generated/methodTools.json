@@ -349,9 +349,15 @@
     {
       "id": "drying",
       "title": "Drying",
-      "intro": "From the humidity chart that defines the basics, to the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
+      "intro": "From two wet towels and the question of which dries first, to the humidity chart, the drying curve, choosing a dryer, and diagnosing a run that ended wetter than hoped.",
       "href": "/app/?workspace=methods&family=drying",
       "steps": [
+        {
+          "tool": "which-towel-dries-first",
+          "label": "Start",
+          "why": "Predict which of two wet things dries first, then watch the engine dry two trays.",
+          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+        },
         {
           "tool": "psychro",
           "label": "Chart",
@@ -535,10 +541,118 @@
           "href": "/app/?workspace=methods&tool=how-many-phases"
         }
       ]
+    },
+    {
+      "id": "heat",
+      "title": "Heat",
+      "intro": "From what a joule of heat is worth in work, to the utilities that supply it, the exchanger that recovers it, the pinch that bounds the recovery, and the tower that rejects the rest.",
+      "href": "/app/?workspace=methods&family=heat",
+      "steps": [
+        {
+          "tool": "what-is-exergy",
+          "label": "Quality",
+          "why": "What heat is worth in work, against the environment it ends in.",
+          "href": "/app/?workspace=methods&tool=what-is-exergy"
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "label": "Utilities",
+          "why": "Why heat far from ambient costs more, and where recovery stops paying.",
+          "href": "/app/?workspace=methods&tool=utilities-heat-quality"
+        },
+        {
+          "tool": "entu",
+          "label": "Exchanger",
+          "why": "How much heat one exchanger recovers, and when more area stops paying.",
+          "href": "/app/?workspace=methods&tool=entu"
+        },
+        {
+          "tool": "pinch-composite",
+          "label": "Pinch",
+          "why": "The least hot and cold utility a whole network can need.",
+          "href": "/app/?workspace=methods&tool=pinch-composite"
+        },
+        {
+          "tool": "merkel",
+          "label": "Tower",
+          "why": "Where the rest goes: rejected by evaporation, down to a floor the weather sets.",
+          "href": "/app/?workspace=methods&tool=merkel"
+        }
+      ]
+    },
+    {
+      "id": "pressure-and-flow",
+      "title": "Pressure and flow",
+      "intro": "From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.",
+      "href": "/app/?workspace=methods&family=pressure-and-flow",
+      "steps": [
+        {
+          "tool": "pump-system",
+          "label": "Pump",
+          "why": "The pump does not set the flow: its curve and the line's curve cross, and the crossing is the flow.",
+          "href": "/app/?workspace=methods&tool=pump-system"
+        },
+        {
+          "tool": "gas-line",
+          "label": "Gas line",
+          "why": "A gas speeds up as it loses pressure, so a long line chokes, and the mean-density shortcut fails first.",
+          "href": "/app/?workspace=methods&tool=gas-line"
+        },
+        {
+          "tool": "compression",
+          "label": "Compress",
+          "why": "Why one stage cannot do it: staged work, discharge temperature and the real gas.",
+          "href": "/app/?workspace=methods&tool=compression"
+        },
+        {
+          "tool": "compressor-choice",
+          "label": "Choose",
+          "why": "A machine chosen from volume and ratio, then the price of turn-down and anti-surge.",
+          "href": "/app/?workspace=methods&tool=compressor-choice"
+        },
+        {
+          "tool": "letdown",
+          "label": "Letdown",
+          "why": "What a large pressure drop does to a stream: choking, cavitation, flashing and noise.",
+          "href": "/app/?workspace=methods&tool=letdown"
+        }
+      ]
+    },
+    {
+      "id": "absorption-extraction",
+      "title": "Absorption and extraction",
+      "intro": "How many stages, or how tall a column, moving a solute from one phase to another needs.",
+      "href": "/app/?workspace=methods&family=absorption-extraction",
+      "steps": [
+        {
+          "tool": "kremser",
+          "label": "Stages",
+          "why": "Stages and the absorption factor first: straight lines give a closed form.",
+          "href": "/app/?workspace=methods&tool=kremser"
+        },
+        {
+          "tool": "transfer-unit",
+          "label": "Height",
+          "why": "The stage count becomes a packed height, Z = H_OG N_OG.",
+          "href": "/app/?workspace=methods&tool=transfer-unit"
+        },
+        {
+          "tool": "one-flux-many-units",
+          "label": "Units",
+          "why": "The coefficients and Henry forms behind H_OG, and a reaction in the film.",
+          "href": "/app/?workspace=methods&tool=one-flux-many-units"
+        },
+        {
+          "tool": "hunter-nash",
+          "label": "Extraction",
+          "why": "The same staircase leaves the x-y plane: a difference point replaces the operating line.",
+          "href": "/app/?workspace=methods&tool=hunter-nash"
+        }
+      ]
     }
   ],
-  "liveTools": 117,
-  "registryTools": 117,
+  "liveTools": 118,
+  "registryTools": 118,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -930,6 +1044,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+    },
+    {
+      "id": "which-towel-dries-first",
+      "label": "Which towel dries first?",
+      "blurb": "Predict which of two wet things dries first, then watch why.",
+      "level": "intro",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Two equally wet trays in two kinds of air: the student predicts which surface stops being wet first and how dry each tray can get, then the engine dries both and the page shows what the air carried away; the humidity ratio and the floor the air allows are named only after the prediction.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=which-towel-dries-first"
     },
     {
       "id": "psychro",

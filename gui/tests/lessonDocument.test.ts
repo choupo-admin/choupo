@@ -28,6 +28,7 @@ import { MantineProvider } from "@mantine/core";
 import { METHOD_FAMILIES } from "../src/ui/methods/registry.js";
 import { LessonDocument, type LessonDoc } from "../src/ui/methods/lessonDocument.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 
 const wrap = (c: () => JSX.Element): string =>
@@ -36,22 +37,28 @@ const h4s = (html: string): string[] =>
   [...html.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => m[1]!);
 
 describe("LessonDocument on the diagnose chapter", () => {
+  commitPrediction("why-time", 1);   // C535 S7: the chapter is blocks, drawn after the prediction
   const html = wrap(WhyDidItNotDryTool);
 
-  it("draws the h4 titles in the fixed order", () => {
-    expect(h4s(html)).toEqual([
-      "The question", "Try it with the engine", "What you see", "Why it goes wrong",
-      "Check yourself", "Limits and sources",
+  it("draws the h4 titles in the blocks' order, the foot last", () => {
+    const strip = (s: string): string => s.replace(/<[^>]+>/g, "");
+    expect(h4s(html).map(strip)).toEqual([
+      // The anchor tag sits beside the h4 since C535 S5's integration, so the
+      // h4 is the block's title alone (the chapter key is read from it).
+      "The question: ten percent of what?", "Predict first", "Try the two bases",
+      "Check the bases", "Three limits", "Which limit stopped each dryer",
+      "Check the limits", "The humid day: a floor that time cannot pass",
+      "Check the floor", "Decide", "Limits and sources",
     ]);
   });
 
   it("numbers the steps in ascending order", () => {
     const ns = [...html.matchAll(/<h5[^>]*>(\d+) · /g)].map((m) => Number(m[1]));
-    expect(ns).toEqual([1, 2, 3, 4]);
+    expect(ns).toEqual([1, 2, 3, 4]);   // step 1 sits in the question block and step 4 in the diagnose block
   });
 
   it("places the quiz, the limits and the references", () => {
-    expect(html).toContain("Check your understanding");
+    expect(html).toContain("data-lesson-anchor=\"check\"");   // the quiz sits in its check blocks (no repeated h5 since the integration)
     expect(html).toContain("data-lesson-limits");
     expect(html).toContain("data-lesson-references");
     expect(WHY_QUIZ.length).toBeGreaterThan(0);
@@ -82,7 +89,7 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
   const dir = join(__dirname, "../src/ui/methods");
   const declaresLead = (f: string): boolean =>
-    /^\s+lead[:,]/m.test(readFileSync(join(dir, f), "utf8"));
+    /^\s+lead[:,]|<LessonLead\b/m.test(readFileSync(join(dir, f), "utf8"));
 
   it("renders the lead once, titled, after the question text and before the first step", () => {
     const html = draw({ ...base, lead: "LEAD-TEXT" });
