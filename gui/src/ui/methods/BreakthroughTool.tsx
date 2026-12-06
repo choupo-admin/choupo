@@ -27,56 +27,52 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  BreakthroughTool — the adsorption-breakthrough method construction for the
-  Methods workspace (the registry's "breakthrough" entry).
+  BreakthroughTool — the chapter "Fixed-bed adsorption: the breakthrough
+  curve" of the Methods workspace (the registry's "breakthrough" entry), a
+  handbook chapter with a live engine (docs/design/c535-handbook-chapter.md).
 
-  SELF-FEEDING (the classroom default): the tool no longer waits for the user
-  to run a flowsheet.  It clones its bundled WITNESS case
-  (tutorials/batch/adsorber/batch13_breakthrough_co2 — 15% CO2 in He on a
-  zeolite-13X fixed bed), writes the classroom knobs into the witness's own
-  declared dict scalars (methodRun's textual override — units and comments
-  survive; a knob that misses its dict THROWS), and runs choupoBatch in the
-  browser (WASM).  When the app's CURRENT run also carries a trajectory, a
-  source toggle offers "Current run" beside the classroom witness; the old
-  honest empty state lives only there.
+  THE ENGINE RUN.  The page clones its bundled chapter case
+  (batch/adsorber/batch13_breakthrough_co2 — 15 % CO2 in He on a zeolite-13X
+  fixed bed), writes the five control values into the case's own declared
+  dict scalars (methodRun's textual override — units and comments survive; a
+  control that misses its dict THROWS), and runs choupoBatch in the browser
+  (WASM).  When the app's CURRENT run also carries a trajectory, a source
+  toggle offers "Current run" beside the chapter case.
 
-  ZERO physics in TypeScript — the standing Methods rule.  Everything drawn
-  here is ENGINE-EMITTED:
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Engine-emitted, verbatim:
 
       the curve        result.trajectory columns  <unit>.c_out_<i> / .y_out_<i>
       the front        KPIs t_breakthrough_5pct_<i> / t_50_<i> /
                        t_breakthrough_95pct_<i> / t_stoichiometric_<i>
       the table        retention_factor_<i>, qbar_<i>_final,
                        c_out_over_cin_final_<i>
-      the caption      Pe, t_end
+      the examples     Pe, D_axial_interstitial, D_numerical,
+                       integral_anchor_<i>, mass_closure_<i>,
+                       carrier_fabricated_mol, carrier_makeup_rel
 
-  Nothing is re-derived: the three percentage crossings and the stoichiometric
-  front come off the KPI block verbatim; the ideal square wave is pure GEOMETRY
-  over the KPI t_st (a step, two horizontal segments); the only arithmetic is
-  the display normalisation c/c_in, and its anchor c_in is taken FROM THE RUN
-  ITSELF — the late plateau via the engine's c_out_over_cin_final_<i> KPI.
-  When that KPI is absent the curve is drawn unnormalised and the caption says
-  so: c_in is never invented.  The knobs turn declared dict scalars only; the
-  engine recomputes q*, R_f, t_st and the whole front itself on every run.
+  The ideal square wave is pure GEOMETRY over the KPI t_st; the display
+  normalisation c/c_in takes its anchor c_in FROM THE RUN ITSELF (the late
+  plateau via the engine's c_out_over_cin_final_<i> KPI; absent, the curve is
+  drawn unnormalised and the caption says so).  The worked examples add the
+  PAGE'S ARITHMETIC, each under a "page" origin mark that writes it out: the
+  feed concentration, the equilibrium loading recovered from the engine's
+  R_f, the separation factor, the zone's width and length, the constant-
+  pattern closed form, the utilisation and the length of unused bed.  That
+  arithmetic uses the constants the chapter case declares (CHAPTER_CASE,
+  held to the case files by tests/breakthroughLesson.test.ts), so those
+  examples are worked for the chapter case only.
 
-  THE PAGE is a scrolling lesson, not an instrument panel: the definitions
-  (what a mass-transfer zone is, how fast it travels, what the S-curve is a
-  picture of) come BEFORE the plot, the knobs sit beside it, and the design
-  consequences (the length of unused bed, what sharpens or broadens the zone,
-  why beds run in pairs) come AFTER.  The prose is DATA -- breakthroughLesson.ts
-  -- so a test can reach it; ONE renderer serves both this page and the
-  no-curve state, so the explanation never disappears exactly when there is
-  nothing to explain.
+  THE PAGE.  The figure and its controls stand first, drawn at once; then one
+  section per quantity (breakthroughLesson.ts), each with its worked example;
+  problems; limits and sources.  Nothing waits for an answer.
 
   Activation is a predicate over the run (either source): the trajectory must
   carry outlet columns (c_out_/y_out_) AND some unit's KPIs must carry a
   t_stoichiometric_* key.  A holdup-only adsorber run (batch09: n_/q_/p_
-  columns, no outlet history) does NOT activate — there is no breakthrough
-  curve to draw, and drawing the inventory instead would be a different plot
-  wearing this one's name.
+  columns, no outlet history) does NOT activate.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   Alert, Box, Group, Loader, SegmentedControl, Stack, Switch, Table, Text,
   Title,
@@ -90,9 +86,12 @@ import {
   TrajectoryPlot, type EventMarker, type GhostTrace,
 } from "../plotting/TrajectoryPlot.js";
 import { PLOT_COLORS } from "../plotting/plotly.js";
-import { BREAKTHROUGH_LEAD, BREAKTHROUGH_LIMITS, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS } from "./breakthroughLesson.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
-import { OriginMark } from "./origin.js";
+import {
+  BREAKTHROUGH_LIMITS, BREAKTHROUGH_OPENING, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS,
+} from "./breakthroughLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { useNarrowViewport } from "./methodsChrome.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 /** Per-unit KPI block as the adapter delivers it (RunResult.kpis[unit]). */
 export type UnitKpis = { [key: string]: number };
@@ -258,7 +257,7 @@ export function idealSquareWave(
   return { t: [t0, tStoich, tStoich, tEnd], y: [0, 0, plateau, plateau] };
 }
 
-// ---- The classroom witness + its knob→dict map ------------------------------
+// ---- The chapter case + its knob→dict map ------------------------------
 // The STANDALONE feed: the tool clones this bundled tutorial, writes the knob
 // values into its DECLARED dict scalars (methodRun's textual override — units
 // and comments survive), and runs choupoBatch in the browser.  Each knob names
@@ -343,10 +342,33 @@ export function knobOverrides(values: BreakthroughKnobValues): ScalarOverride[] 
   return out;
 }
 
-// The provenance line, always visible in classroom mode.
+/** What the chapter case DECLARES and no control changes: the constants the
+ *  page's arithmetic uses beside the engine's KPIs.  Each is held to the case
+ *  files by tests/breakthroughLesson.test.ts. */
+export const CHAPTER_CASE = {
+  /** interparticle void fraction (flowsheetDict `eps`) */
+  eps: 0.4,
+  /** packed bulk density, kg/m3 (constant/adsorbents/zeolite13X.dat `rho_bulk`) */
+  rhoBulk: 640,
+  /** cross-section of the bed, m2 (flowsheetDict `area`) */
+  area: 0.01,
+  /** axial dispersion coefficient on the bed basis, m2/s (flowsheetDict `Dax`) */
+  Dax: 1e-4,
+  /** feed mole fraction of CO2 (flowsheetDict `feed.molarComposition`) */
+  yFeed: 0.15,
+  /** Langmuir saturation loading of CO2 on 13X, mol/kg (the record's `q_max`) */
+  qMax: 5,
+  /** linear-driving-force coefficient of CO2, 1/s (flowsheetDict `kLDF.k.CO2`) */
+  kLdf: 0.05,
+} as const;
+
+/** Gas constant, J/(mol K) (CODATA 2018, exact), for the page's c_in = y P/(R T). */
+const GAS_CONSTANT = 8.314462618;
+
+// The provenance line, always visible with the chapter case.
 const PROVENANCE =
-  `Runs tutorials/${BREAKTHROUGH_WITNESS} (15% CO2 in He on a zeolite-13X `
-  + "fixed bed) with your parameters, in your browser (choupoBatch WASM).";
+  `Chapter case ${BREAKTHROUGH_WITNESS}: 15 % CO2 in He on a zeolite-13X `
+  + "fixed bed, integrated by choupoBatch in the browser with the five values above.";
 
 // ---- Display formatting -----------------------------------------------------
 
@@ -434,23 +456,44 @@ export function correlationComparison(k: UnitKpis | undefined): CorrelationRow[]
 
 // ---- The tool ---------------------------------------------------------------
 
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+const fx = (v: number | null | undefined, d: number): string =>
+  v == null || !Number.isFinite(v) ? "n/a" : v.toFixed(d);
+const fp = (v: number | null | undefined, sig = 4): string =>
+  v == null || !Number.isFinite(v) ? "n/a"
+    : v !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e6) ? v.toExponential(sig - 1)
+      : String(Number(v.toPrecision(sig)));
+
 export function BreakthroughTool(): JSX.Element {
   const appResult = useStore((s) => s.runResult);
+  const narrow = useNarrowViewport();
 
-  // ---- Source: the classroom witness run vs the app's current run.  The
-  // toggle appears whenever the current run carries a trajectory at all; the
+  // ---- Source: the chapter case against the app's current run.  The toggle
+  // appears whenever the current run carries a trajectory at all; the
   // activation predicate then decides under "Current run", so a holdup-only
-  // run (batch09) still reaches the honest empty state that explains itself.
+  // run (batch09) still reaches the empty state that explains itself.
   const hasAppTrajectory = appResult?.trajectory !== undefined;
   const [source, setSource] = useState<"classroom" | "current">("classroom");
   const src: "classroom" | "current" =
     hasAppTrajectory && source === "current" ? "current" : "classroom";
 
-  // ---- Classroom knobs → witness overrides → in-browser choupoBatch --------
+  // ---- Controls → case overrides → in-browser choupoBatch -------------------
   const [knobs, setKnobs] = useState<BreakthroughKnobValues>(defaultKnobValues);
+  const knobsKey = JSON.stringify(knobs);
   const { result: classroom, err, busy } = useMethodRun(
     src === "classroom" ? BREAKTHROUGH_WITNESS : null,
-    knobOverrides(knobs), JSON.stringify(knobs), "choupoBatch");
+    knobOverrides(knobs), knobsKey, "choupoBatch");
 
   const result = src === "current" ? appResult : classroom;
   const trajectory: TrajectoryData | undefined = result?.trajectory;
@@ -542,16 +585,26 @@ export function BreakthroughTool(): JSX.Element {
     };
   }, [trajectory, kpis, detection]);
 
-  // ---- The setup panel's content: source, overlay, knobs, provenance -------
+  /** Where the live numbers come from: the page's own run, or the app's. */
+  const run: EngineRun | undefined = src === "classroom"
+    ? { mode: "live", case: BREAKTHROUGH_WITNESS,
+        responds: BREAKTHROUGH_KNOBS.map((k) => k.label), busy, runKey: knobsKey }
+    : undefined;
+  const FIVE = "the five values of the bed";
+  const liveMark = (): JSX.Element => src === "classroom"
+    ? <OriginMark of={["engine", "assumption"]} run={run} set={[FIVE]} />
+    : <OriginMark of="engine" note="the fixed bed of the app's current run" />;
+
+  // ---- The controls: source, overlay, the five values, provenance ----------
   const hasThermalColumns = detection.thermalColumns.length > 0;
   const controls = (
     <>
-      <OriginMark of="assumption" note="the bed values you set" />
+      <OriginMark of="assumption" set={[`${FIVE} below`]} />
       {hasAppTrajectory && (
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -559,14 +612,14 @@ export function BreakthroughTool(): JSX.Element {
         checked={thermal && hasThermalColumns} disabled={!hasThermalColumns}
         onChange={(e) => setThermal(e.currentTarget.checked)} />
       {!hasThermalColumns && (
-        <Text size="xs" c="dimmed">isothermal run — no thermal columns</Text>
+        <Text size="xs" c="dimmed">isothermal run: no temperature columns</Text>
       )}
       {src === "classroom" && (
         <>
           {busy && (
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">re-integrating — seconds, not instant</Text>
+              <Text size="xs" c="dimmed">integrating the bed</Text>
             </Group>
           )}
           {BREAKTHROUGH_KNOBS.map((k) => (
@@ -581,9 +634,9 @@ export function BreakthroughTool(): JSX.Element {
     </>
   );
 
-  /*  The engine's refusal or failure, VERBATIM.  A refusal is a teaching
-   *  surface: it is never paraphrased, and it rides ABOVE whatever curve is
-   *  still on screen from the previous knob setting. */
+  /*  The engine's refusal or failure, VERBATIM.  It is never paraphrased, and
+   *  it rides ABOVE whatever curve is still on screen from the previous
+   *  setting of the controls. */
   const alerts = src === "classroom" && err !== null ? (
     <Alert color="red" variant="light"
       title="The engine refused or failed — its message, verbatim">
@@ -593,241 +646,436 @@ export function BreakthroughTool(): JSX.Element {
     </Alert>
   ) : null;
 
-  const hasThermal = hasThermalColumns;
   const filterVars = view === null ? [] : [
     ...view.plotted,
-    ...(thermal && hasThermal ? detection.thermalColumns : []),
+    ...(thermal && hasThermalColumns ? detection.thermalColumns : []),
   ];
 
-  const lead = BREAKTHROUGH_LEAD;
+  // ---- The figure: the engine's curve, its controls, the KPI table ----------
+  //  Drawn at once, before the text of its own section; nothing waits.
+  const plotArea = view !== null ? (
+    <Box style={{ minWidth: 0, height: narrow ? 320 : 400 }}>
+      <TrajectoryPlot
+        data={view.data}
+        filterVars={filterVars}
+        mvVars={detection.thermalColumns}
+        eventMarkers={view.markers}
+        ghost={view.ghost}
+        leftTitle={view.leftTitle}
+        rightTitle="T [K]"
+        title={`Breakthrough curve: ${view.unit}`}
+      />
+    </Box>
+  ) : (
+    <Box style={{ display: "flex", alignItems: "center", justifyContent: "center",
+      padding: 12, minHeight: 160 }}>
+      {src === "current" ? (
+        <Text size="sm" c="dimmed" ta="center" maw={460}>
+          A breakthrough curve needs a fixed-bed choupoBatch run with outlet
+          tracking: a trajectory carrying c_out_/y_out_ columns and the
+          engine&apos;s front KPIs (t_stoichiometric_*). A run that tracks only
+          the hold-up of an adsorber publishes no outlet history.
+        </Text>
+      ) : err !== null ? (
+        <Text size="sm" c="dimmed" ta="center" maw={460}>
+          No curve: the engine&apos;s message is shown above.
+        </Text>
+      ) : busy || classroom === null ? (
+        <Group gap="sm" wrap="nowrap" align="center">
+          <Loader size="sm" />
+          <Text size="sm" c="dimmed">the engine is integrating the bed</Text>
+        </Group>
+      ) : (
+        <Text size="sm" c="dimmed" ta="center" maw={460}>
+          The run of the chapter case finished without the breakthrough
+          outputs (c_out_/y_out_ columns and t_stoichiometric_* KPIs), so no
+          curve is drawn.
+        </Text>
+      )}
+    </Box>
+  );
+
+  const figure = (
+    <Stack gap="xs" data-breakthrough-figure="">
+      <OriginMark of="engine" note="the bed integrated in this browser (choupoBatch); the vertical markers are the engine's 0.05, 0.50 and 0.95 crossings and the step is drawn at the engine's own t_st" />
+      <Box style={{ display: "grid", gap: 14,
+        gridTemplateColumns: narrow ? "1fr" : "1fr minmax(200px, 240px)" }}>
+        {plotArea}
+        <Stack gap={8}>{controls}</Stack>
+      </Box>
+      {view !== null && (
+        <>
+          <Stack gap={2}>
+            <Text size="xs" c="dimmed">
+              Outlet concentration of the solute over its feed concentration,
+              against time in seconds, for the bed of the controls
+              ({view.pe !== null ? `Pe = ${fmt(view.pe)}` : "Pe not published"}).
+              The step is the front of zero width at the stoichiometric time;
+              the area between the curve and the step before that time equals
+              the area between them after it.
+            </Text>
+            <Text size="xs" c="dimmed">{view.norm.caption}</Text>
+          </Stack>
+          {/* The KPI table: one row per front component, each number verbatim
+              from the engine with its one-line meaning. */}
+          <Box style={{ overflowX: "auto" }}>
+            <OriginMark of="engine" note="verbatim KPIs of the run" />
+            <Table withTableBorder withColumnBorders
+              style={{ fontSize: 12 }} verticalSpacing={2}>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>component</Table.Th>
+                  <Table.Th>retention_factor</Table.Th>
+                  <Table.Th>qbar_final</Table.Th>
+                  <Table.Th>c_out/c_in final</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {detection.components.map((comp) => (
+                  <Table.Tr key={comp}>
+                    <Table.Td>{comp}</Table.Td>
+                    <Table.Td>{fmt(view.unitKpis?.[`retention_factor_${comp}`])}</Table.Td>
+                    <Table.Td>{fmt(view.unitKpis?.[`qbar_${comp}_final`])}</Table.Td>
+                    <Table.Td>{fmt(view.unitKpis?.[`c_out_over_cin_final_${comp}`])}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+            <Text size="xs" c="dimmed" mt={4}>
+              retention_factor R_f: the front arrives R_f times later than the superficial
+              transit time L/u, that is R_f/ε carrier hold-up times (ε L/u).{" "}
+              qbar_final: bed-average adsorbed loading at the end time, in mol/kg.{" "}
+              c_out/c_in final: the late plateau; 1 means the bed is exhausted.
+            </Text>
+          </Box>
+        </>
+      )}
+    </Stack>
+  );
+
+  // ---- The numbers of the examples ------------------------------------------
+  //  Engine: the KPIs of the first front component.  Page: the arithmetic
+  //  written in each example's mark, on those KPIs, on the five values of the
+  //  controls and on the constants the chapter case declares (CHAPTER_CASE).
+  const comp = detection.components[0];
+  const uk = view?.unitKpis;
+  const num = (key: string): number | undefined => {
+    const v = uk?.[key];
+    return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+  };
+  const front = comp !== undefined ? extractFrontMarkers(uk, comp) : null;
+  const t5 = front?.t5 ?? undefined;
+  const t50 = front?.t50 ?? undefined;
+  const t95 = front?.t95 ?? undefined;
+  const tSt = front?.tStoich ?? undefined;
+  const Rf = comp !== undefined ? num(`retention_factor_${comp}`) : undefined;
+  const qbar = comp !== undefined ? num(`qbar_${comp}_final`) : undefined;
+  const anchor = comp !== undefined ? num(`integral_anchor_${comp}`) : undefined;
+  const closure = comp !== undefined ? num(`mass_closure_${comp}`) : undefined;
+  const plateau = comp !== undefined ? num(`c_out_over_cin_final_${comp}`) : undefined;
+  const chapter = src === "classroom";
+  const kU = knobs["u"] ?? NaN, kL = knobs["L"] ?? NaN;
+  const kT = knobs["T"] ?? NaN, kP = knobs["P"] ?? NaN;
+  const C = CHAPTER_CASE;
+  //  Page arithmetic, chapter case only (the constants are that case's).
+  const cIn = chapter ? C.yFeed * kP * 1e5 / (GAS_CONSTANT * kT) : undefined;
+  const qStar = cIn !== undefined && Rf !== undefined ? (Rf - C.eps) * cIn / C.rhoBulk : undefined;
+  const sepFactor = qStar !== undefined ? 1 - qStar / C.qMax : undefined;
+  const uSh = chapter && Rf !== undefined ? kU / Rf : undefined;
+  const width = t5 !== undefined && t95 !== undefined ? t95 - t5 : undefined;
+  const widthCp = sepFactor !== undefined && sepFactor > 0 && sepFactor < 1
+    ? (1 + sepFactor) * Math.log(19) / (C.kLdf * (1 - sepFactor)) : undefined;
+  const eta = t5 !== undefined && tSt !== undefined && tSt > 0 ? t5 / tSt : undefined;
+  const lub = chapter && eta !== undefined ? kL * (1 - eta) : undefined;
+
+  const pending = (
+    <Text size="sm" c="dimmed">
+      The numbers of this example appear when the engine has integrated the bed.
+    </Text>
+  );
+  const chapterOnly = (
+    <Text size="sm" c="dimmed">
+      This example uses values the chapter case declares (void fraction, bulk
+      density, feed composition, isotherm record, rate coefficient); it is
+      worked for the chapter case, not for the app&apos;s current run.
+    </Text>
+  );
+  const ready = view !== null && comp !== undefined;
+
+  // ---- Example 1: the three times of the curve ------------------------------
+  const exampleTimes = (
+    <Example n={1} title="Breakthrough, median and exhaustion times">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="interval = t(0.95) − t(0.05); deviation = (t(0.50) − t_st)/t_st" />
+      {ready && t5 !== undefined && t95 !== undefined ? (
+        <Text size="sm" data-example-times="">
+          For {comp} in the unit {view.unit} the engine&apos;s crossings are
+          t_b = {fx(t5, 1)} s at the 0.05 level, t_50 = {fx(t50, 1)} s
+          and t_e = {fx(t95, 1)} s at the 0.95 level; the stoichiometric time
+          is t_st = {fx(tSt, 1)} s.  The interval between breakthrough and
+          exhaustion is {fx(width, 1)} s.
+          {t50 !== undefined && tSt !== undefined && tSt > 0
+            ? ` The median time differs from the stoichiometric time by ${fx(100 * (t50 - tSt) / tSt, 2)} %: the curve is not symmetric about its middle.`
+            : ""}
+        </Text>
+      ) : ready ? (
+        <Text size="sm">
+          The outlet has not crossed both the 0.05 and the 0.95 level before the end
+          time of the run ({fx(num("t_end"), 0)} s; final c_out/c_in = {fp(plateau)}),
+          so the engine publishes no such crossing.  A longer end time brings the
+          front inside the run.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 2: Péclet number and dispersion coefficients -----------------
+  const exampleDispersion = (
+    <Example n={2} title="Péclet number and axial dispersion coefficients">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="Pe = u L / D_ax with the u and L of the controls and the declared D_ax; D_L = D_ax/ε" />
+      {ready ? (
+        <Text size="sm" data-example-dispersion="">
+          The engine publishes Pe = {fp(view.pe)}, an interstitial dispersion
+          coefficient D_L = {fp(num("D_axial_interstitial"))} m²/s and a
+          numerical dispersion of its convection scheme
+          of {fp(num("D_numerical"))} m²/s (zero for the second-order scheme).
+          {chapter
+            ? ` With the declared D_ax = ${fp(C.Dax)} m²/s and ε = ${C.eps}, the page's arithmetic gives Pe = ${fp(kU * kL / C.Dax)} and D_L = ${fp(C.Dax / C.eps)} m²/s.`
+            : ""}
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 3: equilibrium loading at the feed, separation factor --------
+  const exampleIsotherm = (
+    <Example n={3} title="Equilibrium loading at the feed and separation factor">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="c_in = y_in P/(R T); q*(c_in) = (R_f − ε) c_in/ρ_b, from the engine's R_f; r = 1 − q*(c_in)/q_sat" />
+      {!chapter ? chapterOnly : ready && Rf !== undefined && cIn !== undefined ? (
+        <Text size="sm" data-example-isotherm="">
+          At {fx(kP, 2)} bar and {fx(kT, 0)} K a feed mole fraction of {C.yFeed} is a
+          concentration c_in = {fp(cIn)} mol/m³.  The engine&apos;s retention factor
+          is R_f = {fp(Rf, 6)}; with ε = {C.eps} and ρ_b = {C.rhoBulk} kg/m³ the
+          equilibrium loading at the feed is q* = {fp(qStar)} mol/kg, and
+          with q_sat = {C.qMax} mol/kg the separation factor is r = {fp(sepFactor, 3)}.
+          The engine&apos;s bed-average loading at the end of the run
+          is {fp(qbar)} mol/kg{plateau !== undefined && plateau > 0.99
+            ? ": the bed is exhausted and holds the equilibrium loading throughout."
+            : "; the bed is not yet exhausted, so it is below the equilibrium loading."}
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 4: stoichiometric time and front velocity --------------------
+  const exampleFront = (
+    <Example n={4} title="Stoichiometric time and velocity of the front">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="L/u from the controls; (L/u) × R_f with the engine's R_f, to compare with the engine's t_st; u_sh = u/R_f" />
+      {!chapter ? chapterOnly : ready && Rf !== undefined ? (
+        <Text size="sm" data-example-front="">
+          The gas crosses the empty cross-section of the bed in
+          L/u = {fp(kL / kU)} s.  With R_f = {fp(Rf, 6)} the front needs
+          (L/u) R_f = {fx(kL / kU * Rf, 1)} s; the engine&apos;s stoichiometric
+          time is {fx(tSt, 1)} s.  The front travels at
+          u_sh = {fp(uSh)} m/s, {fp(Rf, 3)} times slower than the superficial
+          velocity.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 5: the integral of the curve ---------------------------------
+  const exampleIntegral = (
+    <Example n={5} title="Area above the breakthrough curve">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="relative difference = (integral − t_st)/t_st" />
+      {ready && anchor !== undefined && tSt !== undefined && tSt > 0 ? (
+        <Text size="sm" data-example-integral="">
+          The engine&apos;s integral of 1 − c_out/c_in up to the end of the run
+          is {fx(anchor, 2)} s and its stoichiometric time is {fx(tSt, 2)} s: a
+          relative difference of {fp((anchor - tSt) / tSt, 2)}.
+          {plateau !== undefined && plateau < 0.99
+            ? " The run ends before exhaustion, so the integral is still short of the stoichiometric time."
+            : " The bed is exhausted within the run, and the difference is that of the truncated quadrature."}
+          {closure !== undefined
+            ? ` The engine's balance of ${comp} over the run closes to ${fp(closure, 2)} (relative).`
+            : ""}
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 6: width and length of the zone ------------------------------
+  const exampleZone = (
+    <Example n={6} title="Width and length of the mass-transfer zone">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="Δt_MTZ = t(0.95) − t(0.05); L_MTZ = u_sh × Δt_MTZ; constant pattern without dispersion: Δt = (1 + r) ln 19 / [k (1 − r)], with r of Example 3 and the declared k" />
+      {!chapter ? chapterOnly : ready && width !== undefined && uSh !== undefined ? (
+        <Text size="sm" data-example-zone="">
+          The engine&apos;s zone passes the outlet in {fx(width, 1)} s; at the front
+          velocity of Example 4 it is {fp(100 * uSh * width, 3)} cm
+          long, {fp(100 * uSh * width / kL, 3)} % of the bed.  The closed form
+          for a constant pattern without dispersion, with r = {fp(sepFactor, 3)} and
+          the declared k = {C.kLdf} 1/s, gives {fx(widthCp, 1)} s.  The engine&apos;s
+          zone also carries the axial dispersion of the bed (Pe = {fp(view.pe)}) and
+          the contribution of the mesh stated under Limits, and at a short bed it may
+          not have reached its constant pattern.
+        </Text>
+      ) : ready && chapter ? (
+        <Text size="sm">
+          The zone has not left the bed before the end time of the run; a longer end
+          time brings both crossings inside it.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 7: length of unused bed and utilisation ----------------------
+  const exampleLub = (
+    <Example n={7} title="Length of unused bed and bed utilisation">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="η = t_b/t_st; LUB = L (1 − t_b/t_st), with the engine's t_b (0.05 level) and t_st and the L of the controls" />
+      {!chapter ? chapterOnly : ready && eta !== undefined && lub !== undefined ? (
+        <Text size="sm" data-example-lub="">
+          With t_b = {fx(t5, 1)} s and t_st = {fx(tSt, 1)} s the utilisation at
+          breakthrough is η = {fx(eta, 4)}, and the length of unused bed is
+          LUB = {fx(kL, 2)} m × (1 − {fx(eta, 4)}) = {fp(100 * lub, 3)} cm,
+          {" "}{fp(100 * (1 - eta), 3)} % of the bed.  A longer bed at the same
+          velocity leaves the LUB nearly unchanged and raises η; the control L
+          shows it.
+        </Text>
+      ) : ready && chapter ? (
+        <Text size="sm">
+          The outlet has not reached the 0.05 level before the end time of the run,
+          so no breakthrough time is published; a longer end time brings it inside
+          the run.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 8: the carrier balance of the constant-velocity closure ------
+  const exampleCarrier = (
+    <Example n={8} title="Carrier created by the constant-velocity closure">
+      {liveMark()}
+      <OriginMark of="page" arithmetic="ρ_b A L q_av(end), with the engine's bed-average loading, the declared ρ_b and A and the L of the controls; the bed starts clean" />
+      {!chapter ? chapterOnly : ready && num("carrier_fabricated_mol") !== undefined ? (
+        <Text size="sm" data-example-carrier="">
+          The engine reports {fp(num("carrier_fabricated_mol"))} mol of carrier
+          created by the closure up to the end of the run,
+          {" "}{fp(100 * (num("carrier_makeup_rel") ?? NaN), 3)} % of the gas fed.
+          The net uptake of the solid by the page&apos;s arithmetic,
+          {" "}{C.rhoBulk} kg/m³ × {C.area} m² × {fx(kL, 2)} m × {fp(qbar)} mol/kg,
+          is {fp(C.rhoBulk * C.area * kL * (qbar ?? NaN))} mol.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- The transport-correlation table (current run, when it publishes one) -
+  const correlations = (() => {
+    const rows = correlationComparison(view?.unitKpis);
+    if (rows.length === 0) {
+      return (
+        <Text size="xs" c="dimmed">
+          The run shown publishes no correlation estimates.  With the case
+          batch/adsorber/batch30_bed_correlations as the app&apos;s current run and
+          the source set to Current run, the table of estimates appears here.
+        </Text>
+      );
+    }
+    const pct = (x: number): string => `${(100 * x).toFixed(1)} %`;
+    return (
+      <Box style={{ overflowX: "auto" }}>
+        <OriginMark of="engine" note="the estimates the bed published (KPIs corr_*); nothing is computed here" />
+        <Title order={5}>Declared values and correlation estimates</Title>
+        <Table withTableBorder withColumnBorders
+          style={{ fontSize: 12 }} verticalSpacing={2} mt={4}>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>quantity</Table.Th>
+              <Table.Th>correlation</Table.Th>
+              <Table.Th>estimate</Table.Th>
+              <Table.Th>declared</Table.Th>
+              <Table.Th>estimate / declared</Table.Th>
+              <Table.Th>window</Table.Th>
+              <Table.Th>film / macropore / micropore</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => (
+              <Table.Tr key={`${r.quantity}|${r.model}`}>
+                <Table.Td>{r.quantity}</Table.Td>
+                <Table.Td>{r.model}</Table.Td>
+                <Table.Td>{fmt(r.value)} {r.unit}</Table.Td>
+                <Table.Td>{r.declared === null ? "—" : `${fmt(r.declared)} ${r.unit}`}</Table.Td>
+                <Table.Td>{r.declared === null ? "—" : fmt(r.value / r.declared)}</Table.Td>
+                <Table.Td>{r.inWindow === null ? "—"
+                  : r.inWindow ? "inside" : "outside"}</Table.Td>
+                <Table.Td>{r.shares === null ? "—"
+                  : `${pct(r.shares.film)} / ${pct(r.shares.macropore)} / ${pct(r.shares.micropore)}`}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+        <Text size="xs" c="dimmed" mt={4}>
+          A declared value takes precedence: the curve above is that of the
+          declared coefficients.  A correlation marked outside was evaluated
+          beyond the range of its data (a liquid correlation on a gas, or a
+          Reynolds number beyond its window) and its estimate is still
+          published.  Dax is on the bed basis, ε times the interstitial D_L of
+          the papers.  The shares are the parts of 1/k_LDF (film, macropore,
+          micropore); the largest is the controlling resistance.
+        </Text>
+      </Box>
+    );
+  })();
+
+  // ---- the chapter: one section per quantity, titled by it ------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: BREAKTHROUGH_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "breakthrough-curve", title: BREAKTHROUGH_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleTimes)] },
+    section("bed-balance", 2, bench(exampleDispersion)),
+    section("isotherm", 3, bench(exampleIsotherm)),
+    section("stoichiometric-front", 4, bench(exampleFront), bench(exampleIntegral)),
+    section("isotherm-shape", 5),
+    section("mass-transfer-zone", 6, bench(exampleZone)),
+    section("bed-utilisation", 7, bench(exampleLub)),
+    section("temperature-pressure", 8),
+    section("constant-velocity", 9, bench(exampleCarrier)),
+    section("transport-coefficients", 10, bench(correlations)),
+  ];
+
   const doc: LessonDoc = {
-    title: "Adsorption, and the separation that has no steady state",
-    lead: `The question. ${lead.question}  The one idea. ${lead.idea}  One number. ${lead.number}`,
-    question: "A plant dries or cleans a gas by passing it through a tube packed "
-      + "with porous grains that hold the unwanted molecule on their surface.  "
-      + "At first the outlet is pure; slowly the grains fill up, and one day "
-      + "it is not.  Switch too late and you ship off-specification gas; too "
-      + "early and you regenerate a bed that still had capacity.  So when do "
-      + "you switch?  The answer is a time, not an operating point, because "
-      + "the bed does not settle: it fills up.",
+    form: "handbook",
+    title: "Fixed-bed adsorption: the breakthrough curve",
+    question: BREAKTHROUGH_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {ready && tSt !== undefined && t5 !== undefined && eta !== undefined
+            ? <>In the bed of the controls the engine gives a stoichiometric time
+              of {fx(tSt, 0)} s and a breakthrough time of {fx(t5, 0)} s at the 0.05
+              level: a utilisation of {fx(eta, 3)} at breakthrough
+              {lub !== undefined ? <>, and a length of unused bed of {fp(100 * lub, 3)} cm</> : null}.</>
+            : <>The stoichiometric time, the breakthrough time and the utilisation
+              of the bed of the controls appear here when the engine has integrated
+              it.</>}
+        </Text>
+        {liveMark()}
+        <OriginMark of="page" arithmetic="utilisation = t_b/t_st; LUB = L (1 − t_b/t_st)" />
+      </Group>
+    ),
     steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,
     limits: BREAKTHROUGH_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: view === null ? [
-        { kind: "step", n: 2 }, { kind: "step", n: 3 },
-        { kind: "bench", node: (
-          <>
-          <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-          {src === "classroom" && err === null && (
-            <Box style={{ display: "flex", alignItems: "center",
-              justifyContent: "center", padding: 12 }}>
-              {busy || classroom === null ? (
-                <Group gap="sm" wrap="nowrap" align="center">
-                  <Loader size="sm" />
-                  <Text size="sm" c="dimmed">
-                    the engine is integrating the bed — seconds, not instantly
-                  </Text>
-                </Group>
-              ) : (
-                <Text size="sm" c="dimmed" ta="center" maw={460}>
-                  The classroom run finished but did not publish the
-                  breakthrough surfaces (c_out_/y_out_ columns +
-                  t_stoichiometric_* KPIs) — nothing honest to draw.
-                </Text>
-              )}
-            </Box>
-          )}
-          {src === "current" && (
-            <Box style={{ display: "flex", alignItems: "center",
-              justifyContent: "center", padding: 12 }}>
-              <Text size="sm" c="dimmed" ta="center" maw={460}>
-                Adsorption breakthrough needs a fixed-bed choupoBatch run with
-                outlet tracking: a trajectory carrying c_out_/y_out_ columns and
-                the engine&apos;s front KPIs (t_stoichiometric_*). A holdup-only
-                adsorber run has no breakthrough curve to draw.
-              </Text>
-            </Box>
-          )}
-          </>
-        ) },
-      ] : [
-        { kind: "step", n: 2 }, { kind: "step", n: 3 },
-        { kind: "bench", node: (
-          <Stack gap="md">
-        <Box>
-          <Title order={5}>Now read the bed the engine integrated</Title>
-          <Text size="sm" mt={4}>
-            The curve below is the outlet history the engine produced; the
-            three vertical markers are its own 5 %, 50 % and 95 % crossings,
-            and the step is the ideal front at the stoichiometric time it
-            announced before integrating.  The knobs beside it re-run the bed
-            in this browser; what to try with them comes after step 5, once
-            the unused length and the effect of temperature have been
-            explained.
-          </Text>
-        </Box>
-
-        {/* Knobs beside the engine's curve + the KPI front construction. */}
-        <OriginMark of="engine" note="the bed integrated in this browser (choupoBatch); the ideal step is drawn at the engine's own t_st" />
-        <Box style={{ display: "grid", gap: 14,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-          <Stack gap={8}>{controls}</Stack>
-          <Box style={{ minWidth: 0, height: 420 }}>
-            <TrajectoryPlot
-              data={view.data}
-              filterVars={filterVars}
-              mvVars={detection.thermalColumns}
-              eventMarkers={view.markers}
-              ghost={view.ghost}
-              leftTitle={view.leftTitle}
-              rightTitle="T [K]"
-              title={`Breakthrough — ${view.unit}`}
-            />
-          </Box>
-        </Box>
-
-          </Stack>
-        ) },
-      ],
-      see: view === null ? [] : [
-        { kind: "bench", node: (
-          <Stack gap="md">
-        {/* Caption: the pedagogy of the construction + the normalisation
-            provenance, both stated rather than implied. */}
-        <Stack gap={2}>
-          <Text size="xs" c="dimmed">
-            The area between the real curve and the ideal square wave at t_st is
-            the front spreading that axial dispersion
-            ({view.pe !== null ? `Pe = ${fmt(view.pe)}` : "Pe not emitted"}),
-            the finite LDF uptake rate and — on a run that computes one — heat
-            effects buy.  On this witness the mesh adds about 5 % to the front's
-            width under the default van Leer scheme (about 43 % if the case
-            declares first-order upwind); see the limits below.
-          </Text>
-          <Text size="xs" c="dimmed">{view.norm.caption}</Text>
-        </Stack>
-
-        {/* The KPI table: one row per front component, each number verbatim
-            from the engine with its one-line meaning. */}
-        <Box style={{ overflowX: "auto" }}>
-          <OriginMark of="engine" note="verbatim KPIs of the run" />
-          <Table withTableBorder withColumnBorders
-            style={{ fontSize: 12 }} verticalSpacing={2}>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>component</Table.Th>
-                <Table.Th>retention_factor</Table.Th>
-                <Table.Th>qbar_final</Table.Th>
-                <Table.Th>c_out/c_in final</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {detection.components.map((comp) => (
-                <Table.Tr key={comp}>
-                  <Table.Td>{comp}</Table.Td>
-                  <Table.Td>{fmt(view.unitKpis?.[`retention_factor_${comp}`])}</Table.Td>
-                  <Table.Td>{fmt(view.unitKpis?.[`qbar_${comp}_final`])}</Table.Td>
-                  <Table.Td>{fmt(view.unitKpis?.[`c_out_over_cin_final_${comp}`])}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-          <Text size="xs" c="dimmed" mt={4}>
-            retention_factor R_f: the front arrives R_f times later than the superficial
-            transit time L/u, that is R_f/ε carrier hold-up times (ε L/u) —
-            the bed&apos;s dynamic capacity for the component.{" "}
-            qbar_final: bed-average adsorbed loading at t_end — the capacity the
-            run actually used.{" "}
-            c_out/c_in final: the late plateau — 1 means the bed is fully broken
-            through.
-          </Text>
-        </Box>
-
-          </Stack>
-        ) },
-      ],
-      why: view === null ? [{ kind: "step", n: 4 }, { kind: "step", n: 5 }] : [
-        { kind: "step", n: 4 }, { kind: "step", n: 5 },
-        { kind: "bench", node: (
-          <Stack gap="md">
-        <Box>
-          <Text size="sm">
-            Back at the bench above: lengthen the bed and the front arrives
-            later while the zone stays about as wide, so the wasted fraction
-            falls.  Raise the temperature and the front arrives sooner — b
-            falls, the solid holds less.  Raise the pressure and watch the
-            retention factor in the table go down rather than up: the feed
-            concentration rises in proportion to P, but a saturating
-            isotherm cannot, so each mole of gas is carrying less capacity
-            with it.
-          </Text>
-        </Box>
-
-        {(() => {
-          const rows = correlationComparison(view.unitKpis);
-          if (rows.length === 0) {
-            return (
-              <Text size="xs" c="dimmed">
-                Where would Dax, k_f and k_LDF come from? Open
-                tutorials/batch/adsorber/batch30_bed_correlations: its run
-                publishes every correlation&apos;s estimate beside the declared
-                value, and this panel shows them.
-              </Text>
-            );
-          }
-          const pct = (x: number): string => `${(100 * x).toFixed(1)} %`;
-          return (
-            <Box style={{ overflowX: "auto" }}>
-              <OriginMark of="engine" note="the estimates the bed published (KPIs corr_*); nothing is computed here" />
-              <Title order={5}>Declared against what the literature says</Title>
-              <Table withTableBorder withColumnBorders
-                style={{ fontSize: 12 }} verticalSpacing={2} mt={4}>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>quantity</Table.Th>
-                    <Table.Th>correlation</Table.Th>
-                    <Table.Th>estimate</Table.Th>
-                    <Table.Th>declared</Table.Th>
-                    <Table.Th>estimate / declared</Table.Th>
-                    <Table.Th>window</Table.Th>
-                    <Table.Th>film / macropore / micropore</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {rows.map((r) => (
-                    <Table.Tr key={`${r.quantity}|${r.model}`}>
-                      <Table.Td>{r.quantity}</Table.Td>
-                      <Table.Td>{r.model}</Table.Td>
-                      <Table.Td>{fmt(r.value)} {r.unit}</Table.Td>
-                      <Table.Td>{r.declared === null ? "—" : `${fmt(r.declared)} ${r.unit}`}</Table.Td>
-                      <Table.Td>{r.declared === null ? "—" : fmt(r.value / r.declared)}</Table.Td>
-                      <Table.Td>{r.inWindow === null ? "—"
-                        : r.inWindow ? "inside" : "OUTSIDE"}</Table.Td>
-                      <Table.Td>{r.shares === null ? "—"
-                        : `${pct(r.shares.film)} / ${pct(r.shares.macropore)} / ${pct(r.shares.micropore)}`}</Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
-              <Text size="xs" c="dimmed" mt={4}>
-                A declared value always wins: the front above is the declared
-                one.  A correlation flagged OUTSIDE was asked about a bed it
-                was not fitted for (a liquid correlation on a gas, or a
-                Reynolds number beyond its data) and still answers; the flag
-                is the lesson.  Dax is on the bed basis, eps times the
-                interstitial D_L of the papers.  The shares are the parts of
-                1/k_LDF, film + macropore + micropore: the largest is the
-                resistance that controls the bed.
-              </Text>
-            </Box>
-          );
-        })()}
-
-          </Stack>
-        ) },
-      ],
-    },
+    blocks,
   };
   return <LessonDocument tool="breakthrough" doc={doc} alerts={alerts} />;
 }
