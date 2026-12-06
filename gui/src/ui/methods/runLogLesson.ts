@@ -25,7 +25,7 @@
 
   Every line of the engine this prose names is reached through `at(...)`,
   never typed: tests/runLog.test.ts holds each citation to the statement
-  inside its symbol and refuses a bare `file:line` here.
+  inside its symbol and rejects a bare `file:line` here.
 \*---------------------------------------------------------------------------*/
 
 import { at } from "./runLog.js";
@@ -39,9 +39,9 @@ export const RUN_LOG_OPENING = "The log of a run is the engine's account of what
   + "line belongs to one kind, which the engine's own markers decide: header, stream tables, unit "
   + "trace, convergence verdict, balances and files, divergence, caveat block, advisory or refusal.  "
   + "Three messages differ in what they say of the answer: an advisory qualifies it, a divergence "
-  + "states that it answers another question than the one posed, a refusal states that none exists.  "
-  + "The exit code summarises them: 0 an answer, 1 a run that finished without converging, 2 a "
-  + "refusal.  The viewer below runs bundled cases in the browser and classifies every line of their "
+  + "states that it answers another question than the one posed, and the third states that none exists.  "
+  + "The exit code summarises them: 0 an answer, 1 a run that finished without converging, 2 no "
+  + "answer.  The viewer below runs bundled cases in the browser and classifies every line of their "
   + "logs; the worked examples read their numbers from such runs.";
 
 export const RUN_LOG_STEPS: readonly LessonStep[] = [
@@ -190,7 +190,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "wegstein",
       toolLabel: "Wegstein acceleration",
-      stepTitle: "A recycle makes the flowsheet a fixed-point problem",
+      stepTitle: "Fixed-point form of a recycle",
       body: "The recycle table is the outer loop of a fixed-point problem.  The way Newton and "
         + "Wegstein close it, and what its residual measures, are the subject of the recycle "
         + "chapter, which runs this same case.",
@@ -230,9 +230,9 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
       + "is wrong, and usually the remedy, and exits with code 2.  The exit code summarises the run "
       + "and the browser prints it as the worker's \"run_case returned rc=\" line.  Code 0 is an "
       + "answer; code 1 is a run that finished without converging, with no converged/ written (the "
-      + "recount of 0/ after the run also returns 1 when it fails); code 2 is a refusal.  An advisory "
+      + "recount of 0/ after the run also returns 1 when it fails); code 2 marks the third kind.  An advisory "
       + "is weighed against the question posed, a number below a divergence answers the solved "
-      + "question only, a refusal is corrected in the case, and the numbers of a run that exited 1 "
+      + "question only, a case that exits 2 is corrected, and the numbers of a run that exited 1 "
       + "are not used.",
     note: "In the engine: [psat] (" + at("psat") + "), [cp] (" + at("cp") + "), advisory log ("
       + at("psatLogged") + "), divergence (" + at("divergenceBlock") + "), refusal (" + at("error")
@@ -334,6 +334,6 @@ export const RUN_LOG_QUIZ: readonly QuizQuestion[] = [
     options: ["3", "2", "1", "0"],
     correct: 2,
     feedback: "Only (i): its answer exists and is qualified by the advisory.  (ii) answers the solved "
-      + "question, (iii) is the last iterate of a loop that did not converge, (iv) has no answer.",
+      + "question, (iii) is the last iterate of a loop that did not converge, (iv) stands without an answer.",
   },
 ];

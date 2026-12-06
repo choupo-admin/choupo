@@ -85,7 +85,7 @@ function OrderDiagram({ g, order, marks, onToggle }: {
   order.forEach((u, i) => pos.set(u, i));
   const n = order.length;
   //  260 and not 120: a boundary stub's label is drawn OUTWARD into this
-  //  margin, and it now carries a refusal word beside the stream name
+  //  margin, and it now carries a verdict word beside the stream name
   //  ("freshFeed  (INLET TEAR)"), which does not fit in 60 px a side.
   const w = n * BOX_W + (n - 1) * GAP + 260;
   const h = TOP + BOX_H + BOT;
@@ -184,11 +184,11 @@ function OrderDiagram({ g, order, marks, onToggle }: {
                        and run leftwards into the margin; an outlet is the
                        mirror.  Written the other way round -- which is how it
                        was -- every label ran straight across the unit it
-                       belongs to, and the moment a refusal word was appended
+                       belongs to, and the moment a verdict word was appended
                        the collision was unreadable.  */}
                   <text x={x} y={y - 5} textAnchor={anchor}
                     fontSize={8.5} fill={fault ? ink : INK}>{e.name}</text>
-                  {/*  The refusal word goes on its own line rather than beside
+                  {/*  The verdict word goes on its own line rather than beside
                        the name.  A stub has only the page margin to write in,
                        and "freshFeed  (UNCONSUMED TEAR)" on one line is wider
                        than any margin that leaves the boxes readable.  */}
@@ -416,7 +416,7 @@ export function TearStreamsTool(): JSX.Element {
           <OriginMark of="page" note="this chapter's graph arithmetic over the teaching graph (tearMath); no Choupo case is read here" />
           {call.findings.length > 0 && (
             <Alert color="red"
-              title={`The engine would refuse this plan: ${call.findings.length} `
+              title={`The engine stops on this plan: ${call.findings.length} `
                 + `finding${call.findings.length === 1 ? "" : "s"}`}>
               <Stack gap={6}>
                 {call.findings.map((f) => (
@@ -438,7 +438,7 @@ export function TearStreamsTool(): JSX.Element {
           )}
           <Group gap="xs" wrap="wrap">
             <Badge variant="light" color={call.ok ? "teal" : "red"}>
-              {call.ok ? "valid plan" : "refused"}
+              {call.ok ? "valid plan" : "stopped"}
             </Badge>
             <Badge variant="light" color="orange">
               {verdict.tears.length} tear{verdict.tears.length === 1 ? "" : "s"}
@@ -553,7 +553,7 @@ export function TearStreamsTool(): JSX.Element {
         {sharedPlan.backward.map((b) => `${b.name} (${b.producer} → ${b.consumer})`).join("; ")}.  Both lie
         on cycles, so the order forces {sharedPlan.tears.length} tears: {sharedPlan.tears.join(", ")}.
         The stream toReactor, common to both cycles, runs from mixer01 to reactor, forward in this
-        order, and the engine refuses it as a tear.
+        order, and the engine stops on it as a tear.
       </Text>
     </Example>,
   );
@@ -569,7 +569,7 @@ export function TearStreamsTool(): JSX.Element {
         Declared order: {names(ind, indOrder)}.  Backward streams: {indPlan.backward.map((b) => b.name).join(", ")}.{" "}
         recycleA and recycleB close cycles and are declared.  {indPlan.orderMistakes.map((b) => b.name).join(", ")}{" "}
         runs from {indPlan.orderMistakes[0]?.producer} to {indPlan.orderMistakes[0]?.consumer}; no path
-        leads back from the consumer to the producer, so it closes no cycle.  The engine refuses the plan:
+        leads back from the consumer to the producer, so it closes no cycle.  The engine stops on the plan:
       </Text>
       {indDecl.findings.map((f) => (
         <Text key={f.stream} size="xs" ff="monospace" style={MONO}>{f.message}</Text>
@@ -650,7 +650,7 @@ export function TearStreamsTool(): JSX.Element {
   const pageMsg = plain(judgeDeclaration(rsr, rsr.declaredOrder, []).findings[0]?.message);
   const engineMsg = findings.map(plain).find((f) => f.startsWith("MISSING TEAR")) ?? "";
   const ex8 = bench(
-    <Example n={8} title="The engine's refusal of process03_recycle with its tear withdrawn">
+    <Example n={8} title="The engine's message on process03_recycle with its tear withdrawn">
       <OriginMark of="engine" note="process03_recycle with the tearStreams declaration withdrawn; the lines are the run's own" />
       {withdrawn.busy && (
         <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">running the case…</Text></Group>
@@ -672,8 +672,8 @@ export function TearStreamsTool(): JSX.Element {
           : "a sentence that differs from the engine's"}.
       </Text>
       <Text size="xs" ff="monospace" style={MONO}>{pageMsg}</Text>
-      <OriginMark of="page" note="the refusal classes as read in validateSequentialPlan" />
-      <Rows head={["refusal", "condition", "remedy in the message"]} rows={REFUSALS} />
+      <OriginMark of="page" note="the named stops as read in validateSequentialPlan" />
+      <Rows head={["message", "condition", "remedy in the message"]} rows={REFUSALS} />
     </Example>,
   );
 

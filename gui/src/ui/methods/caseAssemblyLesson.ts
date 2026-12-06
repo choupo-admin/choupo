@@ -122,8 +122,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "tear-streams",
       toolLabel: "Tear streams",
-      stepTitle: "A sequential solver walks the units once, in the order "
-        + "you wrote them",
+      stepTitle: "Sequential solution in declared order",
       body: "flash01 holds one unit, so the declared order is trivial here.  In a plant with a "
         + "recycle that order decides which stream is assumed and iterated; the tear-streams "
         + "chapter starts from this move.",
@@ -199,8 +198,8 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
       + "value meant as a starting state belongs in 0/.",
     leadsTo: {
       tool: "run-log",
-      toolLabel: "How to read a run's log",
-      stepTitle: "A run talks, and the log is where it says what it did",
+      toolLabel: "The run log",
+      stepTitle: "Log file, streams and verbosity",
       body: "Of the files a run writes, the log reports what was assembled, how each unit "
         + "converged, whether the problem solved is the problem posed, and what qualifies the "
         + "answer.  The run-log chapter treats its reading.",

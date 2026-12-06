@@ -1360,6 +1360,73 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-a-factor-can-do-and-what-no-factor-can": "range-of-convergent-relaxation-factors",
     "why-cfd-codes-need-a-fixed-factor-and-a-flowsheet-s-unit-does-not": "segregated-solvers-and-the-fixed-factor",
   },
+  "wegstein": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-recycle-makes-the-flowsheet-a-fixed-point-problem": "fixed-point-form-of-a-recycle",
+    "check-your-understanding": "problems",
+    "direct-substitution-and-why-it-can-crawl": "direct-substitution-and-the-loop-gain",
+    "measured-a-real-recycle-solved-in-your-browser": "wegstein-in-the-engine-keys-and-a-measured-recycle",
+    "the-clamp-and-the-two-degenerate-cases-the-code-handles-by-name": "the-clamp-on-the-coefficient",
+    "the-price-n-scalar-secants-are-blind-to-the-coupling": "coupling-and-the-cost-of-newton-s-jacobian",
+    "the-question-a-student-asks-next-how-can-one-accelerator-serve-a-flow-and-a-temp": "one-secant-per-variable-and-the-invariance-to-units",
+    "wegstein-two-points-make-a-line-and-a-line-has-a-fixed-point-you-can-solve": "wegstein-two-points-make-a-line",
+    "what-the-stopping-test-does-which-is-a-different-question": "the-stopping-test-and-its-scaling",
+    "what-the-tear-vector-holds-and-where-the-two-solvers-differ": "the-tear-vector",
+  },
+  "tear-streams": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-cycle-has-no-first-unit-so-one-stream-has-to-be-assumed": "tear-stream-and-the-fixed-point-problem",
+    "a-sequential-solver-walks-the-units-once-in-the-order-you-wrote-them": "sequential-solution-in-declared-order",
+    "backward-is-not-the-same-as-a-recycle-and-choupo-tells-the-two-apart": "cycles-and-declaration-order-mistakes",
+    "check-your-understanding": "problems",
+    "fewest-tears-is-a-property-of-the-order-not-of-the-number-of-loops": "minimum-number-of-tears",
+    "measured-what-choupo-says-in-choupo-s-own-words": "plan-validation-and-the-named-refusals",
+    "what-a-cut-costs-in-the-only-currency-the-solver-spends": "tear-variables-and-the-cost-of-a-sweep",
+    "what-the-engine-does-when-you-get-it-wrong": "plan-validation-and-the-named-refusals",
+    "which-edges-may-be-cut-the-ones-that-point-backwards": "backward-edges",
+    "write-the-declaration-yourself-and-get-it-wrong-on-purpose": "sequential-solution-in-declared-order",
+  },
+  "stiff-chemistry": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "four-integrators-and-what-they-count": "step-size-control-and-the-work-counts",
+    "linear-algebra-what-an-implicit-step-solves": "linear-system-of-an-implicit-step",
+    "many-reactors-in-one-run": "many-vessels-in-one-run",
+    "the-cost-of-one-evaluation-and-where-the-time-goes": "cost-of-one-evaluation",
+    "the-journey-of-one-day-as-a-method": "profiling-and-verification-of-a-speed-up",
+    "three-jacobians": "jacobian-of-the-rate-equations",
+    "what-stiffness-is": "stiffness-and-the-stability-function",
+    "writing-between-steps-dense-output": "dense-output-between-steps",
+  },
+  "case-assembly": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-case-is-a-folder-and-its-three-folders-answer-three-questions": "layout-of-a-case",
+    "check-your-understanding": "problems",
+    "the-grammar-a-keyword-a-value-and-a-semicolon": "dictionary-grammar-and-units",
+    "the-order-the-engine-assembles-them-in": "order-of-assembly",
+    "topology-is-not-state": "topology-and-state-of-a-stream",
+    "what-a-run-writes-and-why-you-never-edit-it": "files-written-by-a-run",
+  },
+  "run-log": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-real-run-line-by-line": "log-file-streams-and-verbosity",
+    "a-recycle-the-units-fall-silent-while-the-tear-converges": "recycle-loop",
+    "a-run-talks-and-the-log-is-where-it-says-what-it-did": "log-file-streams-and-verbosity",
+    "a-unit-s-trace-its-iterations-printed": "newton-trace-of-a-unit",
+    "check-your-understanding": "problems",
+    "converged-is-a-verdict-and-a-verdict-has-numbers": "convergence-verdict",
+    "the-end-of-the-run-balances-then-two-blocks-you-must-read": "balances-and-the-two-end-blocks",
+    "the-header-what-the-run-found-before-it-computed-anything": "header-and-assembled-property-package",
+  },
+  "fast-and-slow": {
+    // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "case-1-a-small-tank-behind-a-big-one": "reduction-of-a-fast-variable",
+    "case-2-a-fast-equilibrium-feeding-a-slow-step": "fast-equilibrium-feeding-a-slow-step",
+    "case-3-an-intermediate-that-never-accumulates": "quasi-steady-intermediate",
+    "check-your-understanding": "problems",
+    "so-this-is-why-correlations-are-simple": "reduced-laws-in-engineering-practice",
+    "two-clocks-and-the-ratio-that-decides": "reduction-of-a-fast-variable",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

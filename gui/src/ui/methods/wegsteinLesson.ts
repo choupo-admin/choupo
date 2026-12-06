@@ -250,7 +250,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
           + "of the same quantity, so s is dimensionless.",
         eq: String.raw`s = \frac{G(x_k) - G(x_\mathrm{prev})}{x_k - x_\mathrm{prev}}`},
       { step: "The line through the current point with that slope; its fixed point solves x = line(x).",
-        eq: String.raw`x = G(x_k) + s\,( x - x_k ) \quad \Longrightarrow \quad x\,(1 - s) = G(x_k) - s\, x_k`},
+        eq: String.raw`x = G(x_k) + s\,( x - x_k ) \quad \Rightarrow \quad x\,(1 - s) = G(x_k) - s\, x_k`},
       { step: "Write the solution as a weighted mean of x_k and G(x_k), which defines q.",
         eq: String.raw`x_\mathrm{next} = \frac{G(x_k) - s\, x_k}{1 - s} = q\, x_k + (1 - q)\, G(x_k), \qquad q = \frac{s}{s - 1}`},
     ],
@@ -293,6 +293,7 @@ s_i &= \frac{g_i(x_k) - g_i(x_\mathrm{prev})}{x_{i,k} - x_{i,\mathrm{prev}}}\\[4
 x_{i,\mathrm{next}} &= q_i\, x_{i,k} + (1 - q_i)\, g_i(x_k)
 \end{aligned}`,
     where: [
+      { sym: "x_{i}", means: "the value of tear variable i", unit: "-" },
       { sym: "i", means: "the index of an entry of the tear vector" },
       { sym: "x_{i,k} \\,/\\, x_{i,\\mathrm{prev}} \\,/\\, x_{i,\\mathrm{next}}", means: "entry i of the tear vector at the current step, at the previous one, and in the estimate being built" },
       { sym: "s_i", means: "the secant slope of variable i alone" },

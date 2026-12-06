@@ -429,7 +429,10 @@ describe("the numbers the lesson quotes are the ones the engine prints", () => {
     expect(rows.length).toBeGreaterThanOrEqual(3);
     expect(rows[0]!.V).toBeCloseTo(0.5, 8);
     expect(rows[0]!.g).toBeCloseTo(-3.75806e-2, 7);
-    expect(rows[1]!.V).toBeCloseTo(rows[0]!.V - rows[0]!.g / rows[0]!.dg!, 7);
+    //  g and dg are printed to six significant figures, so the step they
+    //  rebuild agrees with the printed V to about 1e-6, not to the 8 decimals
+    //  of V itself.
+    expect(rows[1]!.V).toBeCloseTo(rows[0]!.V - rows[0]!.g / rows[0]!.dg!, 5);
   });
 
   it("flash13's five numbers (step 4)", () => {

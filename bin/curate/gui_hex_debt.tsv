@@ -70,7 +70,6 @@ gui/src/ui/methods/EconomicsErrorsTool.tsx	6
 gui/src/ui/methods/ElectrolyteModelsTool.tsx	7
 gui/src/ui/methods/EpsilonNtuTool.tsx	6
 gui/src/ui/methods/EquilibriumOrRateBasedTool.tsx	8
-gui/src/ui/methods/FastSlowTool.tsx	4
 gui/src/ui/methods/FaultCharts.tsx	8
 gui/src/ui/methods/FaultDiagrams.tsx	5
 gui/src/ui/methods/FaultFigures.tsx	16
@@ -103,7 +102,7 @@ gui/src/ui/methods/SinesPtaTool.tsx	6
 gui/src/ui/methods/SiteProcessPriceTool.tsx	6
 gui/src/ui/methods/SolventMixtureTool.tsx	7
 gui/src/ui/methods/StackDispersionTool.tsx	18
-gui/src/ui/methods/TearStreamsTool.tsx	4
+gui/src/ui/methods/TearStreamsTool.tsx	3
 gui/src/ui/methods/ThielePelletTool.tsx	5
 gui/src/ui/methods/TieTriangleTool.tsx	9
 gui/src/ui/methods/TransferUnitTool.tsx	3

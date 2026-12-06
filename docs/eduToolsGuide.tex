@@ -1239,90 +1239,16 @@ waits for an answer, and every number carries its origin mark.
 The velocities and structure of a gas-fluidised bed of particles, written as a handbook chapter. The engine lacks a fluidised-bed unit, so every number is the chapter's own arithmetic (\file{gui/src/case/fluidisedBeds.ts}), with Ergun's pressure drop and Schiller and Naumann's terminal velocity written in the form the engine uses. The opening paragraph is the summary: the bed fluidises when the pressure drop equals its weight per unit area, which fixes $u_\mathrm{mf}$, and the regime above it follows from $u/u_\mathrm{mf}$, $\mathrm{Ar}$ and $u_t$. The figure and its controls come first: the bed's pressure drop against the gas velocity, with Ergun's line, the weight line, $u_\mathrm{mf}$ by bisection and Wen and Yu's value. One section per quantity: minimum fluidisation velocity; Geldart's groups on a straight-line approximation of the map; terminal velocity and the regime boundaries ($u_\mathrm{mb}$, $u_c$, $u_\mathrm{se}$); bubbles, bed expansion and gas bypass (Mori and Wen's bubble size, Kunii and Levenspiel's exchange); elutriation and the cut diameter; fixed beds below $u_\mathrm{mf}$. Six worked examples are computed at the controls. Where the engine's terminal velocity (substitution from Stokes' velocity) differs from the chapter's (bisection on $\mathrm{Re}$), both are named. A laboratory tab draws one to three columns side by side; its dots are a drawing. Five optional problems come last. Every constant of the correlations is marked unchecked in \file{docs/design/fluidised-bed-hydrodynamics.md}.
 \declaredanchor{sec:fluidised-bed}
 
-\subsection{When the fast obeys the slow: separation of time scales}\label{sec:edu-fast-and-slow}
-
+\subsection{Separation of time scales}\label{sec:edu-fast-and-slow}
+\noindent\textit{\small Tool:} \code{tool=fast-and-slow}.
+A handbook chapter on the reduction of a model with a fast and a slow part.  The fast variable is replaced by the algebraic relation
+that makes its rate zero; for two first-order parts the largest error is $\varepsilon^{1/(1-\varepsilon)}$, close to
+$\varepsilon=\tau_\mathrm{fast}/\tau_\mathrm{slow}$, derived.  The engine runs the full and the reduced case of three pairs (two tanks in
+series, a fast equilibrium feeding a slow step, a quasi-steady intermediate); the chapter measures the error against the ratio, inverts
+it into a validity window at a stated tolerance, and counts the steps of the full model against the explicit step bound.  The engine
+hands the outlet of one tank to the next once per driver step, so its gap exceeds the continuous closed form slightly, which the chapter
+states.  In the engine the reduction is an \code{expression} rate law or a \code{storageTank} with \code{quasiSteady} declared.  The reduced laws are set beside the correlations of engineering practice.  Six problems with answers close the chapter.
 \declaredanchor{ch:stiff-ode}
-
-\noindent\textit{\small Tool:} \code{tool=fast-and-slow}.  \textit{\small
-Cases it starts from:} three pairs, each a full and a reduced model, with one
-declared number of the full case changed by the slider:
-\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \file{unsteady07\_fast\_tank\_full} and
-        \file{unsteady08\_fast\_tank\_reduced} (in \file{tutorials/unsteady/});
-  \item \file{batch30\_fast\_equilibrium\_full} and
-        \file{batch31\_fast\_equilibrium\_reduced} (in \file{tutorials/batch/reactor/});
-  \item \file{batch32\_fast\_intermediate\_full} and
-        \file{batch33\_fast\_intermediate\_reduced} (the same folder).
-\end{itemize}
-
-\subsubsection*{The question}
-
-\emph{My model is heavy and stiff: which variables can I stop integrating and
-replace by an algebraic relation, and how wrong will I be?}
-
-The page opens on a puzzle: a plant has more fast motions than anybody could
-list, yet the formulas engineers design with have two or three variables and
-fit within a design tolerance.  Why are they so simple?  The page ``Why
-engineering correlations are simple'' names the separation of scales as one
-mechanism and shows it on a two-variable toy; this page shows it at work on
-running process models, with the engine computing both sides.  The short
-answer comes first: divide the fast time scale by the slow one,
-$\varepsilon = \tau_\mathrm{fast}/\tau_\mathrm{slow}$, replace each fast part
-by the relation that makes its own rate zero, and the error falls with
-$\varepsilon$.  Three case studies test it, each as a guess, a reveal (the
-engine runs both models; nothing runs before the student presses the button),
-a slider that makes the fast part slower until the reduction fails, the cost
-of the full model, and ``what is left when the fast part obeys'': the reduced
-law, counted against the full one, with the range of the slider where its error
-stays under a tolerance the student sets.  The cases are a small tank behind a
-big one (the small one replaced by a \code{storageTank} wrapped as
-\code{quasiSteady}), a fast equilibrium feeding a slow step (one pool at
-$kK/(1+K)$, an \code{expression} rate law) and a reactive intermediate (a rate
-law in the stable species alone).  The closing section, ``So this is why
-correlations are simple'', puts the three reduced laws beside the
-effectiveness factor of a pellet, a film coefficient or friction factor, the
-membrane module solved quasi-steady inside a tank's start-up, and the engine's
-refusal of a loop with no vessel on it, quoted rather than fired.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-Every curve is the engine's: \code{choupoSemiContinuous} for the tanks,
-\code{choupoBatch} with the adaptive Rosenbrock23 integrator for the reactors,
-whose accepted steps the page counts from the step history the engine prints.
-The page divides mole numbers by their total, subtracts the reduced curve from
-the full one, and draws two closed forms as labelled checks: the largest gap of
-two linear first-order parts, $\varepsilon^{1/(1-\varepsilon)}$, and the
-stability limit of a fixed explicit RK4 step.  The time-integrated driver
-publishes no step count, so the tank case shows its declared fixed step count
-and nothing in its place.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-At the defaults the largest gaps are 4.3\,\% (tanks, $\varepsilon = 0.05$),
-0.62\,\% (equilibrium, $k_f/k = 100$) and 0.95\,\% (intermediate,
-$k_2/k_1 = 100$).  Move each slider to its slow end and watch the gap reach
-37\,\% where the two time scales are equal.  In the intermediate case, compare
-the gap with the tank case at the same $\varepsilon$: the numbers are the same,
-because the two problems are the same pair of equations.  In the reactor cases
-watch the step count: the stiff integrator's barely moves, while the explicit
-bound grows with the fast rate.  Then set a tolerance and measure the window.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That reducing a stiff model is mainly about speed.}  With a stiff
-integrator the full model costs little more; what the reduced law gains is that
-it no longer needs the fast constants at all, which is why a correlation can be
-fitted with two or three numbers.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Linear, first-order models only; synthetic species and author-set numbers;
-isothermal reactors.  Next, named and not built: batch electrodialysis (the
-film against the emptying tank) and a cascade control loop.  The measured
-tables are in \file{docs/design/fast-and-slow.md}.
-
 \subsection*{Measurement of rate constants \quad(\code{tool=how-do-we-know-k})}\label{sec:edu-how-do-we-know-k}
 The determination of a rate constant from a transient experiment, written as a handbook chapter with a live engine. The opening paragraph is the chapter's summary: a radical produced at $t=0$ in a closed isothermal cell, a signal proportional to its concentration, the pseudo-first-order relation $\ln c = \ln c_0 - k't$ with $k'=k\,c_{\mathrm{H}_2}$, the modified Arrhenius law with its apparent activation energy $E_a+bRT$, and fall-off between the Lindemann limits with Troe's broadening, with one engine number. The figure, the logarithm of the OH signal against time with its fitted line and the temperature, H$_2$ fraction and noise controls, is drawn by the engine on opening. Then one section per quantity or method: transient experiment and signal, pseudo-first-order decay, bimolecular rate constant from the excess series, temperature dependence (the modified Arrhenius law), pressure dependence (Lindemann and Troe fall-off), validity of the pseudo-first-order method. Each states the relation with its units as the batch reactor evaluates it (\file{Reaction.cpp}, \file{BatchReactor.cpp}); where the engine's relation is not the textbook's, both are given and named: the temperature exponent $b$ with the plain-Arrhenius branch at $b=0$, the CHEMKIN unit conversions on load, Troe's $F_\mathrm{cent}$ with its optional fourth number, and the efficiency-weighted third-body concentration. Five worked examples stand where their quantity is defined, each an engine run from \file{kinetics01\_oh\_decay} or \file{kinetics02\_h2o2\_falloff}: one decay and its fit, the excess series, the Arrhenius plot over seven temperatures, the fall-off at eight pressures, and the OH-seed series with the engine's rate-of-production table. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:gas-kinetics}
@@ -2065,55 +1991,16 @@ species it computed for the Miller \& Bowman mechanism, and a test holds
 that the tool and its records exist in the tree.
 \declaredanchor{ch:cosmosac}
 
-\subsection*{Why is chemistry stiff, and how do solvers go fast? \quad(\code{tool=stiff-chemistry})}\label{sec:edu-stiff-chemistry}
-Why a combustion or NOx case needs a stiff solver, what a Jacobian and an LU
-are doing, and why one solver is many times faster than another on the same
-mechanism, with Choupo's own numbers.  The page is a notes page with one live
-element and a set of \emph{recorded} runs: it runs no case in the browser,
-because the engine's work counters are switched on by an environment variable
-(\code{CHOUPO\_ODE\_STATS}) that a browser run cannot set, and it says so in
-a badge at its head.  Eight cards.  (1)~\emph{What stiffness is}: radicals
-settle in nanoseconds while the temperature moves over milliseconds, the
-Jacobian's eigenvalues $\lambda$ span that range, and explicit RK4 is stable
-only for $h|\lambda|\le 2.785$; a calculator with two sliders (the fastest
-rate and the step) shows the amplification factor of one RK4 step and of one
-implicit step, with a table of the same vessel
-(\code{ignition01\_h2o2}) under five integrators, including the two shipped
-failures \code{ignition01\_h2o2\_rk4} and \code{ignition01\_h2o2\_eulersi}.
-(2)~\emph{Three Jacobians}: finite differences, Choupo's audited analytic
-Jacobian (default where every law has a derivative) and OpenFOAM's fast
-Jacobian with the fall-off terms compiled out, and what a wrong matrix costs.
-(3)~\emph{Linear algebra}: each implicit step solves
-$(\mathbf{I}-h\gamma\mathbf{J})\mathbf{x}=\mathbf{b}$; on \code{nox03} the
-matrix is 79\,\% full and L+U is 94\,\% of dense, so sparse is only 7\,\%
-cheaper, while \code{nox02}'s 17 vessels are block-diagonal and dense costs
-ten times more; the run kernels cut a factor from 383\,k to 273\,k
-instructions.  (4)~\emph{Four integrators} counted on \code{nox03}:
-Rodas4 728 steps, 732 Jacobians and factorisations; seulex 95 steps, 92
-Jacobians and 635 factorisations; Cantera's CVODES 2137 steps, 38 Jacobians,
-239 factorisations; and why a big-step method wins at a tight tolerance and
-loses at a loose one.  (5)~\emph{The cost of one evaluation} (right-hand
-side 23 to 14\,$\mu$s against Cantera's 3), where the instructions of a run
-went, and the like-with-like comparison, integration only against end to end.
-(6)~\emph{Many reactors}: the block-diagonal Jacobian of \code{nox02}; the
-per-vessel table shows seulex at $10^{-8}$ going from 20 times Cantera
-coupled to 3.3 times on one thread and 1.1 times on four, with the accuracy
-note that the cold vessels are less accurate at equal \code{rtol} and that
-\code{atol} decides it.
-(7)~\emph{Dense output}: the cubic Hermite through $h\,f$ amplified a
-step-end difference of $10^{-8}$ to $10^{-2}$ inside the step on a stiff
-system; each integrator now uses its own interpolant (Rodas4's
-\code{CONTRO}, Rosenbrock23's \code{ntrp23s}, seulex's extrapolated
-polynomial), and on \code{nox03} the grid error against a tight reference
-falls from $4.0\times10^{-2}$ to $6.8\times10^{-5}$ for seulex and from
-$1.9\times10^{-4}$ to $6.1\times10^{-5}$ for Rodas4; the interpolant is not
-error-controlled.  (8)~\emph{The journey of one
-day} as a lesson in method: measure before optimising, prove every speedup
-byte for byte, compare like with like.  Every number is cited to the review
-that recorded it, every reference was verified on Crossref or the project's
-citation file, and a test holds each cited line to the tree.
+\subsection*{Stiff chemical kinetics and stiff integrators \quad(\code{tool=stiff-chemistry})}\label{sec:edu-stiff-chemistry}
+A handbook chapter on the stiff integrators of \code{src/solver/ODE/}.  It derives the stability limit of classical Runge--Kutta
+($h|\lambda|\le 2.785$), the finite-difference optimum $\delta\approx\sqrt{\varepsilon}\,|y_j|$, the linear system $(I-h\gamma J)x=b$ of an
+implicit step and its dense cost $n^3/3$, the step-size law of Rodas4 and the interpolation error $(\lambda h)^4/384$ of the cubic
+Hermite.  A live run of \code{ignition01\_h2o2} under Rosenbrock23, Rodas4, seulex, RK4 or EulerSI shows the engine's own step
+counts, Jacobian audits and the failures of the explicit integrators; the 52-species mechanisms \code{nox03} and \code{nox02} appear as
+recorded runs, since the work counters need an environment variable a browser run cannot set.  Where the engine is not the textbook it
+says so: the printed $|\lambda|_{\max}$ is a Gershgorin bound, not an eigenvalue.  Eight worked examples and seven quantitative problems
+with answers.
 \declaredanchor{ch:stiff-ode}
-
 \subsection*{Optimisation of a flowsheet: Nelder-Mead, SQP, MADS and Bayesian optimisation \quad(\code{tool=optimizers})}\label{sec:edu-optimizers}
 A handbook chapter on the optimisation of a flowsheet.  One test problem (stage count and reflux ratio under a purity limit) is drawn
 as a smooth and a stepped landscape; the closed-form optimum and the Lagrange multiplier as a shadow price, $\mathrm{d}f^*/\mathrm{d}p=\lambda$,
@@ -2157,6 +2044,44 @@ cobweb, the error plot and the $(a,w)$ map are drawn on a one-variable linear lo
 browser and read the passes and the decay ratios of $|\Delta\mathrm{tear}|_2$ from the engine's log, beside the ratios the relaxation law
 predicts.  Seven problems with answers, the limits and the references.
 \declaredanchor{ch:relaxation}
+
+\subsection*{Wegstein acceleration of a recycle \quad(\code{tool=wegstein})}\label{sec:edu-wegstein}
+A recycle is the fixed-point problem $x=G(x)$ in the torn stream.  Direct substitution multiplies the error by the loop gain $a$ and
+converges for $|a|<1$; Wegstein's method fits, for each tear variable separately, the secant of slope $s$ through the last two passes and
+takes its crossing of the diagonal, $x_\mathrm{next}=q\,x+(1-q)\,G(x)$ with $q=s/(s-1)$ clamped to $[q_\mathrm{min},q_\mathrm{max}]$
+(default $[-1,0]$ in the recycle loop).  Because $s$ is a ratio of differences of one variable, $q$ is dimensionless and independent of
+its unit; the price is that scalar secants ignore the coupling between variables, and that the engine's stopping test, unlike the step,
+is unscaled.  The chapter runs the recursion on a two-variable linear loop with the loop gains, coupling and clamp as controls, and solves
+\code{process03\_recycle} in the engine under direct substitution and Wegstein at three clamps, reading passes, clamp cuts and decay
+ratios from the run log.  Seven problems with answers close the chapter.
+\declaredanchor{ch:wegstein}
+
+\subsection*{Tear streams \quad(\code{tool=tear-streams})}\label{sec:edu-tear-streams}
+A handbook chapter on where to cut a recycle.  A sequential-modular simulator solves the units once in declared order, so a stream
+needs a tear exactly when its consumer is at or before its producer; the tear set of an order is forced, and the fewest tears over valid
+orders equals a minimum feedback arc set.  Eight sections derive the fixed-point problem, the backward-edge criterion, cycles and
+declaration-order mistakes, the tear variables and sweeps of the Newton and Wegstein branches, the minimum tear count, the invariance of
+the iteration matrix of a single loop under the cut, and the seven named stops of the plan validation.  A figure draws three teaching
+flowsheets in declared order with a clickable \code{tearStreams} list; three runs of \code{process03\_recycle} (Newton, Wegstein, tear
+withdrawn) show the engine's own counts and its MISSING TEAR message.  Seven quantitative problems with answers.
+\declaredanchor{ch:newton-tears}
+
+\subsection*{Assembly of a case from its dictionaries \quad(\code{tool=case-assembly})}\label{sec:edu-case-assembly}
+A handbook chapter on the input format of Choupo, worked on the bundled \code{flash01} case: the three folders of a case
+(\code{system/}, \code{constant/}, \code{0/}), the dictionary grammar and the conversion of units to SI, the order in which the engine
+reads the files, the separation of topology and state with $n_\mathrm{spec}=N_c+2$ numbers per stream, the precedence of component
+records (case, standards, local), and the files a run writes.  Each section carries a worked example read from the files or from the
+engine's log, and the last section shows the engine's own message on four damaged copies of the case.  Problems with answers close the
+chapter.
+\declaredanchor{ch:sm-architecture}
+
+\subsection*{The run log \quad(\code{tool=run-log})}\label{sec:edu-run-log}
+A handbook chapter on the log of an engine run.  A viewer runs bundled cases in the browser and classifies every line by the marker the
+engine printed it with.  Seven sections cover the log file and verbosity, the header and assembled property package, a unit's Newton
+trace with the Rachford--Rice residual and its Newton step derived, the convergence verdict in five numbers, the recycle loop, the
+balances with the two end blocks, and the advisory, divergence and error messages with the exit codes 0, 1 and 2.  Four worked
+examples read their numbers from live runs; five quantitative problems follow.
+\declaredanchor{ch:sm-architecture}
 
 \subsection*{Interior-point method: barrier, filter and restoration \quad(\code{tool=interior-point})}\label{sec:edu-interior-point}
 The interior-point optimizer of the engine (\code{src/solver/ip/}, used by the Gibbs reactor's \code{model interiorPoint;}), written as a
@@ -2319,10 +2244,17 @@ The engine supplies every equilibrium number: one \code{propertyPoint} per compo
 with NRTL for the liquid and an ideal-gas vapour (\code{BubblePoint::compute}, \code{ThermoPackage::Kvec}).
 The chapter computes the rest: the curves (fourth-order Runge--Kutta), the singular points and their type read twice (from the boiling temperatures and from the eigenvalues of $\partial(x-y^{*})/\partial x$),
 the boundaries, the regions, and the lever rule with $D/F=\lvert x_F-x_B\rvert/\lvert x_D-x_B\rvert$.
-The figure comes first; the sections are titled by quantity (residue curve; equilibrium vapour and bubble temperature; boiling temperature along a curve; singular points; boundaries and regions; lever rule and limiting splits; ways round a boundary; the single-liquid assumption; comparison with measured azeotropes);
-six worked examples are computed live; the problems come last.
+The figure comes first; the sections are titled by quantity (residue curve; equilibrium vapour and bubble temperature; boiling temperature along a curve; singular points; boundaries and regions; lever rule and limiting splits; ways round a boundary; the single-liquid assumption; comparison with measured azeotropes; heterogeneous map: boiling with two liquids);
+eight worked examples are computed live; the problems come last.
 A second engine run refines each azeotrope and runs the liquid-liquid flash at the lowest bubble temperature of the map.
-The limits are stated in the chapter: one liquid phase, no column solved, residue curves in place of column profiles, grid resolution, the catalogue's pair parameters, and an ideal-gas vapour.
+The last section draws the map of water, ethanol and benzene from one \code{choupoSolve} run of the bundled case
+\code{rcm01\_water\_ethanol\_benzene} (the \code{ternary} view with \code{residueCurves on}, NRTL with the pair set \code{hotVLE}): the residue
+curves of the overall liquid, the tie lines, the boiling two-liquid envelope, and the singular points typed from the eigenvalues, with
+$\mathrm{d}x_i/\mathrm{d}\xi = x_i - y_i^{*}$ and $y_i^{*} = K_i^{\mathrm{I}}x_i^{\mathrm{I}} = K_i^{\mathrm{II}}x_i^{\mathrm{II}}$ derived.  Its two worked
+examples read the run's tables and log: the singular points, and a decanter whose two liquids lie in different distillation regions.
+The limits are stated in the chapter: one liquid phase in the five mixtures of the selector, no column solved, residue curves in place of column profiles, grid
+resolution, the catalogue's pair parameters, an ideal-gas vapour, and the open ends of the engine's binodal near the plait point, shown on the figure
+with the run's numbers.
 
 \subsection*{Shortcut design of a distillation column \quad(\code{tool=fug})}\label{sec:edu-fug}
 The shortcut design of a multicomponent column between two key components, written as a handbook chapter with a live engine; the

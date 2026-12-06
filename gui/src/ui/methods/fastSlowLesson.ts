@@ -141,7 +141,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
     note: "In the engine: unsteady07_fast_tank_full holds two `dynamicCSTR` vessels; unsteady08_fast_tank_reduced "
       + "holds the small tank as a `storageTank` (outlet equal to inlet) wrapped as `quasiSteady`.  The driver "
       + "passes each unit's outlet to the next once per driver step (0.25 s), a staggered coupling the closed "
-      + "form does not have; the engine's gap exceeds the closed form slightly.",
+      + "form lacks; the engine's gap exceeds the closed form slightly.",
   },
   {
     n: 3,
@@ -246,7 +246,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
       + "be, and a design that uses the reduced law outside it has lost the assumption that made the law simple.  "
       + "The engine measures the same window directly: the full model is run at each slider stop and the stops "
       + "whose gap is within the tolerance form the window.",
-    formula: String.raw`\varepsilon_\mathrm{max}^{1/(1-\varepsilon_\mathrm{max})} = \mathrm{tol} \quad\Rightarrow\quad \varepsilon_\mathrm{max} \gtrsim \mathrm{tol}`,
+    formula: String.raw`\varepsilon_\mathrm{max}^{1/(1-\varepsilon_\mathrm{max})} = \mathrm{tol} \quad\Rightarrow\quad \varepsilon_\mathrm{max} \ge \mathrm{tol}`,
     where: [
       { sym: "\\varepsilon_\\mathrm{max}", means: "largest ratio of time scales for which the reduced law stays within the tolerance" },
       { sym: "\\mathrm{tol}", means: "tolerance on the largest gap, as a fraction of the step or of the charge" },
@@ -347,7 +347,7 @@ export const SIMPLE_LAWS: readonly SimpleLaw[] = [
     slaved: "The thin layer next to a wall, settled point by point on the main flow "
       + "outside it.",
     where: "The sister chapter derives the laminar flat-plate law from that idea and shows "
-      + "where turbulence has no clean gap.",
+      + "where turbulence lacks a clean gap.",
     price: "It holds in the regime it was derived or fitted for; across the laminar to "
       + "turbulent transition the layer no longer obeys one outer number.",
     tool: "correlation-simplicity",
@@ -369,7 +369,7 @@ export const SIMPLE_LAWS: readonly SimpleLaw[] = [
       + "loop in which NO unit holds an inventory (all quasiSteady) -- such a loop has "
       + "no time constant and is a steady recycle.  Put a vessel (e.g. dynamicCSTR) on "
       + "the loop, or solve it with choupoSolve's tear machinery.\"",
-    price: "With every fast part settled there is no slow part left to integrate: the "
+    price: "With every fast part settled, no slow part remains to integrate: the "
       + "reduction has consumed the whole model, and what remains is a steady problem.",
   },
 ];
@@ -482,7 +482,7 @@ export const FAST_SLOW_QUIZ: readonly QuizQuestion[] = [
     options: ["90", "5000", "898", "1800"],
     correct: 2,
     feedback: "The step is limited by λ Δt ≤ 2.785, so Δt ≤ 2.785/0.5 = 5.57 s and N ≥ 5000/5.57 = 898.  "
-      + "A reduced model without the fast mode has no such limit (Cost of the full model and the "
+      + "A reduced model without the fast mode is free of that limit (Cost of the full model and the "
       + "explicit step bound).",
   },
   {

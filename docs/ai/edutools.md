@@ -8,13 +8,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### How Choupo works
 
-- **How dictionaries assemble a case** (`case-assembly`, introductory): See how the dictionaries of a case assemble on disk.
-- **How to read a run's log** (`run-log`, introductory): Read a run's log: its header, iterations and verdict.
+- **Assembly of a case from its dictionaries** (`case-assembly`, introductory): Folders, grammar, order of reading and record precedence of a case.
+- **The run log** (`run-log`, introductory): Header, unit traces, verdicts and exit codes of an engine run.
 
 ### Modelling & scale-up
 
 - **Why engineering correlations are simple** (`correlation-simplicity`, introductory): Understand why engineering correlations stay simple.
-- **When the fast obeys the slow: separation of time scales** (`fast-and-slow`, advanced): Drop a fast variable, measure the error, see why correlations stay simple.
+- **Separation of time scales** (`fast-and-slow`, advanced): Reduced models from fast and slow variables, with error and window.
 
 ### Thermodynamics
 
@@ -147,11 +147,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Flowsheeting & numerics
 
-- **Why is chemistry stiff, and how do solvers go fast?** (`stiff-chemistry`, advanced): Why combustion chemistry needs a stiff solver, and what makes one fast.
-- **Tear streams (where to cut a recycle)** (`tear-streams`, core): Choose which stream to cut when a flowsheet recycles.
+- **Stiff chemical kinetics and stiff integrators** (`stiff-chemistry`, advanced): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
+- **Tear streams (where to cut a recycle)** (`tear-streams`, core): Where to cut a recycle: tears, declared order and the engine's refusals.
 - **Linear algebra of the Newton step** (`linear-algebra-without-pain`, core): LU factorisation, pivoting, conditioning, block structure and definiteness.
 - **Relaxation (the first rung of recycle numerics)** (`relaxation`, core): Relaxation factor and loop gain of a recycle, with measured engine runs.
-- **Wegstein acceleration (closing a recycle)** (`wegstein`, core): Watch Wegstein accelerate a mixed tear vector, variable by variable.
+- **Wegstein acceleration (closing a recycle)** (`wegstein`, core): Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.
 - **Quadratic programming with constraints (active set)** (`active-set-qp`, advanced): The working set of a constrained quadratic programme, and its multipliers.
 - **Optimisation of a flowsheet** (`optimizers`, advanced): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
 - **Interior-point method: barrier, filter and restoration** (`interior-point`, advanced): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.

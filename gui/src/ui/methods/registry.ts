@@ -688,20 +688,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  kinetics told as a lesson.  A NOTES page; every table is a RECORDED
     //  run (the work counters need an environment variable a browser cannot
     //  set), and the page says so.
-    id: "stiff-chemistry", level: "advanced", blurb: "Why combustion chemistry needs a stiff solver, and what makes one fast.",
-    label: "Why is chemistry stiff, and how do solvers go fast?",
+    id: "stiff-chemistry", level: "advanced", blurb: "Stability limits, Jacobians and the cost of stiff integrators in kinetics.",
+    label: "Stiff chemical kinetics and stiff integrators",
     discipline: "Flowsheeting & numerics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Why a combustion or NOx case needs a stiff solver: time scales "
-      + "from nanoseconds to milliseconds and the Jacobian's eigenvalues, why "
-      + "explicit RK4 and semi-implicit Euler fail on the shipped ignition "
-      + "cases, three Jacobians (finite differences, Choupo's audited analytic "
-      + "one, OpenFOAM's approximate fall-off), what an implicit step's LU "
-      + "does and when sparse beats dense, Rosenbrock23, Rodas4, seulex and "
-      + "CVODES by their counts, the cost of one evaluation, many reactors, "
-      + "dense output, and the day's journey from far slower than Cantera as "
-      + "a lesson in method.",
+    teaches: "Stiffness and the stability function of classical Runge-Kutta, derived (limit 2.785); the Jacobian by finite differences and by the audited analytic form; the linear system of an implicit step and the cost of dense and sparse LU; the step-size law of Rodas4 and the step counts of Rosenbrock23, Rodas4, seulex and CVODES; the cost of one evaluation; many vessels in one run; the error of the written output and the integrators' own dense output; and the profiling and verification of a speed-up. A live ignition run under a chosen integrator, and recorded runs of the 52-species NOx mechanism.",
     theory: "ch:stiff-ode",
   },
   {
@@ -1304,11 +1296,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  subtracts the two curves.  It continues `correlation-simplicity`'s page
   //  4 and leads to `thiele`.  Record: docs/design/fast-and-slow.md.
   {
-    id: "fast-and-slow", level: "advanced", blurb: "Drop a fast variable, measure the error, see why correlations stay simple.",
-    label: "When the fast obeys the slow: separation of time scales",
+    id: "fast-and-slow", level: "advanced", blurb: "Reduced models from fast and slow variables, with error and window.",
+    label: "Separation of time scales",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Which variables of a stiff model can stop being integrated: those whose time scale is short against the slow one, replaced by the relation that makes their own rate zero, with an error that falls with the ratio of the two time scales.  Three case studies, each a guess, the engine running the full and the reduced model, and a slider that makes the fast part slower until the reduction fails: a small tank behind a big one (the small tank as a quasi-steady unit), a fast equilibrium feeding a slow step (one pool at k K/(1+K)) and a reactive intermediate (a rate law in the stable species), the last the same equation as the first.  The cost of the full model counted from the integrator, the reduced law counted against the full one, and its validity window at a stated tolerance -- which is why engineering correlations are simple.",
+    teaches: "A fast variable that has settled is replaced by an algebraic relation; the error of the reduction is ε^(1/(1−ε)) for first-order parts, read from engine runs of the full and the reduced model, inverted into a validity window at a stated tolerance, and set against the explicit step bound of the full model.",
     theory: "ch:stiff-ode",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C462), the owner's question: "como e que os
@@ -1860,11 +1852,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  anchor is an honest mismatch its own limits block declares):
   //  ch:newton-tears, ch:wegstein and ch:active-set-qp all exist.
   {
-    id: "tear-streams", level: "core", blurb: "Choose which stream to cut when a flowsheet recycles.", label: "Tear streams (where to cut a recycle)",
+    id: "tear-streams", level: "core", blurb: "Where to cut a recycle: tears, declared order and the engine's refusals.", label: "Tear streams (where to cut a recycle)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A recycle has no first unit, so one stream must be assumed -- and WHICH one is decided by the order in which the units are declared, not by the number of visible loops.  Move a unit and watch the streams flip from forward to backward, watch the tear count fall when a reorder lets one cut open two cycles, and then read Choupo's own refusal when the declaration is withdrawn: it finds the cycle, names every unit on it, and does not choose the cut.",
+    teaches: "Handbook chapter on the tear streams of a sequential-modular flowsheet. The units are solved once in declared order, so a stream needs a tear exactly when its consumer is at or before its producer; the tear set of an order is forced, and the fewest tears over valid orders equals a minimum feedback arc set. Sections derive the fixed-point problem x = G(x), the backward-edge criterion, cycles against declaration-order mistakes, the tear variables and sweeps of the Newton and Wegstein branches, the minimum tear count, the invariance of the iteration matrix under the cut of a single loop, and the engine's seven named refusals. The engine sections run process03_recycle with Newton, with Wegstein, and with the tear withdrawn.",
     theory: "ch:newton-tears",
   },
   {
@@ -1886,11 +1878,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:relaxation",
   },
   {
-    id: "wegstein", level: "core", blurb: "Watch Wegstein accelerate a mixed tear vector, variable by variable.", label: "Wegstein acceleration (closing a recycle)",
+    id: "wegstein", level: "core", blurb: "Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.", label: "Wegstein acceleration (closing a recycle)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How one accelerator serves a tear vector holding a molar flow, a set of mole fractions and a temperature at once: it never compares them.  Each variable gets its OWN secant slope and its own coefficient, both dimensionless, both unchanged when the variable is re-expressed -- and the page checks that on screen.  The price is drawn beside it: n scalar secants are blind to the coupling Newton's Jacobian sees, and the convergence TEST, unlike the step, is not scale-free.",
+    teaches: "Handbook chapter on Wegstein's acceleration of a recycle. The recycle is the fixed-point problem x = G(x); Wegstein fits a secant of slope s to the last two passes of each tear variable and takes its crossing of the diagonal, x_next = q x + (1 - q) G(x) with q = s/(s - 1). Sections derive the coefficient, its invariance to the unit of each variable, the clamp [q_min, q_max] of the engine (recycle default [-1, 0]), the coupling that scalar secants ignore against the Jacobian of Newton, and the unscaled stopping test. Figures run the recursion on a two-variable linear loop; the last section solves process03_recycle under direct substitution and Wegstein at three clamps and reads passes, clamp cuts and decay ratios from the engine's log.",
     theory: "ch:wegstein",
   },
   {
@@ -1968,19 +1960,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  reader break a copy and read the refusal.  First version, for Vitor's
   //  review ("Avanca que eu depois revejo e dou te feedback").
   {
-    id: "case-assembly", level: "intro", blurb: "See how the dictionaries of a case assemble on disk.",
-    label: "How dictionaries assemble a case",
+    id: "case-assembly", level: "intro", blurb: "Folders, grammar, order of reading and record precedence of a case.",
+    label: "Assembly of a case from its dictionaries",
     discipline: "How Choupo works", kind: "notes",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "What a Choupo case is on disk and how the engine puts it "
-      + "together, on the real flash01 case: system/ says HOW, constant/ says "
-      + "WITH WHAT, 0/ says FROM WHERE.  Click any file to see what it says "
-      + "and the line of the engine that reads it, follow the assembly move "
-      + "by move against the run's own log, see that topology is not state "
-      + "and that a stream is fixed by N_c + 2 numbers, see what a run writes "
-      + "back -- then break a copy of the case and read Choupo's refusal in "
-      + "its own words.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The structure of a Choupo case on disk and the order in which the engine assembles it, on the bundled flash01 case: system/, constant/ and 0/; dictionary grammar and units; topology against state, n_spec = N_c + 2; precedence of component records; the files a run writes; the engine's message on four damaged copies.",
     //  The Theory Guide's account of the architecture the case's files
     //  encode: the flowsheet as a graph (topology first), every inlet fully
     //  specified, units solved in order.
@@ -1992,12 +1977,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the browser, every line classified by the marker the engine printed it
   //  with.  First version, for Vitor's review ("Faz esse!").
   {
-    id: "run-log", level: "intro", blurb: "Read a run's log: its header, iterations and verdict.",
-    label: "How to read a run's log",
+    id: "run-log", level: "intro", blurb: "Header, unit traces, verdicts and exit codes of an engine run.",
+    label: "The run log",
     discipline: "How Choupo works", kind: "notes",
     status: "live",
     origins: ["engine", "page"],
-    teaches: "Where a run's log goes and how loud it is (verbosity 0 to 4, measured), then the log itself, read on real runs in the browser: the header and what was assembled, a unit's Newton iterations, a convergence verdict in five numbers, a recycle whose units stay quiet until the tear converges, the balances, and the two blocks at the end.  Every line is coloured by the marker the engine printed it with, and a click names the line of the engine that printed it. And the three messages a student must tell apart -- an advisory, a divergence, a refusal -- with the exit codes 0, 1 and 2 and what each requires.",
+    teaches: "The log of an engine run, classified line by line on real runs in the browser: its verbosity levels, the header and assembled property package, a unit's Newton trace, the convergence verdict in five numbers, the recycle loop with its quiet iterations, the balances and the two end blocks, and the three messages that differ in what they say of the answer (advisory, divergence, refusal) with the exit codes 0, 1 and 2.",
     //  The same Theory Guide chapter as the first page: the architecture a
     //  run walks through, which is what its log narrates.
     theory: "ch:sm-architecture",

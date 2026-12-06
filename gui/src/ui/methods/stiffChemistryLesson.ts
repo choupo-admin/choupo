@@ -361,6 +361,8 @@ export const SC_STEPS: readonly LessonStep[] = [
     body: "A stiff method needs \\(J_{ij} = \\partial f_i/\\partial y_j\\). A finite difference perturbs one unknown at a time; its truncation error grows with \\(\\delta\\) and its round-off error falls with it, so the sum has a minimum near \\(\\delta = \\sqrt{\\varepsilon_{\\mathrm{mach}}}\\,|y_j|\\), which leaves a relative error of about 1.5e-8. The analytic Jacobian writes every rate-law derivative out and removes both errors; it is audited against a central difference.",
     formula: String.raw`J_{ij} \approx \frac{f_i(y + \delta\,e_j) - f_i(y)}{\delta}, \qquad \delta \approx \sqrt{\varepsilon_{\mathrm{mach}}}\,|y_j|`,
     where: [
+      { sym: "E", means: "the total error of the finite-difference derivative, truncation plus round-off", unit: "-" },
+      { sym: "\\delta_{\\mathrm{opt}}", means: "the perturbation that minimises E", unit: "-" },
       { sym: "J_{ij}", means: "derivative of the rate of change of unknown i with respect to unknown j", unit: "1/s" },
       { sym: "f_i", means: "right-hand side: the rate of change of unknown i" },
       { sym: "y", means: "the whole state vector: species amounts and the temperature" },
@@ -447,6 +449,7 @@ export const SC_STEPS: readonly LessonStep[] = [
     body: "An adaptive run takes long steps, but the file needs a fine write grid. The cubic Hermite through the two step ends and their slopes has an interpolation error proportional to the fourth derivative; on a mode with \\(z = \\lambda h\\) it reaches \\(z^4/384\\) of the solution at mid-step, and because the slope enters multiplied by \\(h\\), a 1e-8 difference at the step ends became 1e-2 inside a stiff step. Each integrator now supplies its own polynomial, built from its stages.",
     formula: String.raw`\varepsilon_{\mathrm{H}} \approx \frac{(\lambda h)^{4}}{384}\,|y|`,
     where: [
+      { sym: "t", means: "the time at which the interpolant is evaluated", unit: "s" },
       { sym: "\\varepsilon_{\\mathrm{H}}", means: "largest error of the cubic Hermite interpolant on one step" },
       { sym: "\\lambda", means: "the eigenvalue of the mode", unit: "1/s" },
       { sym: "h", means: "the step", unit: "s" },

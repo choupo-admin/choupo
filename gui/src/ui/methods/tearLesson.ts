@@ -273,6 +273,9 @@ export const TEAR_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\rho(A\,B) = \rho(B\,A)`,
     where: [
+      { sym: "J_{1}", means: "the Jacobian of the first unit of the loop with respect to its inlet", unit: "-" },
+      { sym: "J_{k-1}", means: "the Jacobian of unit k-1 of the loop", unit: "-" },
+      { sym: "J_{n}", means: "the Jacobian of the last unit of the loop", unit: "-" },
       { sym: "J_{k}", means: "the Jacobian of the k-th unit of the loop with respect to its inlet stream" },
       { sym: "M_{k}", means: "the iteration matrix of direct substitution when the loop is cut at the inlet of unit k" },
       { sym: "A", means: "the product J_(k-1) ... J_1 of the Jacobians of the units before unit k" },

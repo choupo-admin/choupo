@@ -2211,6 +2211,16 @@
             "evidence": "Open Library search (title Process Flowsheeting, author Westerberg): CUP, 1979, ISBN 0521220432; review in Chemie Ingenieur Technik 52(12) 965 (1980), doi 10.1002/cite.330521207 (C259 numerics audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Karp, R. M. (1972). Reducibility among Combinatorial Problems. In Miller, R. E.; Thatcher, J. W. (eds.), Complexity of Computer Computations, pp. 85–103. Plenum, New York.",
+          "doi": "10.1007/978-1-4684-2001-2_9",
+          "note": "The NP-completeness of the feedback arc set problem, to which the fewest-tears problem reduces.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-1-4684-2001-2_9: author, title, container, pages 85-103 and year 1972 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -4711,6 +4721,30 @@
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1093/0195171276.001.0001: author Chang, title Inventing Temperature, publisher Oxford University Press New York, year 2004 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "fast-and-slow": {
+      "references": [
+        {
+          "text": "Segel, L. A.; Slemrod, M. (1989). The Quasi-Steady-State Assumption: A Case Study in Perturbation. SIAM Review 31(3), 446–477.",
+          "doi": "10.1137/1031091",
+          "note": "The conditions under which a fast variable may be replaced by its quasi-steady value, and the size of the error.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/1031091: authors, title, container, volume 31, pages 446-477 and year 1989 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Fenichel, N. (1979). Geometric Singular Perturbation Theory for Ordinary Differential Equations. J. Differential Equations 31(1), 53–98.",
+          "doi": "10.1016/0022-0396(79)90152-9",
+          "note": "The slow manifold on which the reduced model lives.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0022-0396(79)90152-9: author, title, container, volume 31, pages 53-98 and year 1979 matched (C535, 2026-12-06)",
             "date": "2026-12-06"
           }
         }
