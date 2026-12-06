@@ -195,6 +195,11 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
   { cls: "Mixer", label: "mixer",
     //  Streams CONVERGE: many in, one out.
     path: "M6 12l16 11 M6 36l16-11 M6 24h16 M22 18v12 M22 24h20" },
+  { cls: "ReagentDoser", label: "reagent doser (dose to a target pH)",
+    //  A line with a dose injected from above: the titrant is a stream the
+    //  unit computes, so it enters as a drop, not as a second feed.
+    path: "M6 30h36 M24 6v16 M19 17l5 5 5-5"
+        + " M24 6a3 3 0 0 0-3 4l3 4 3-4a3 3 0 0 0-3-4z" },
   { cls: "Splitter", label: "splitter",
     //  Streams DIVERGE: the mirror, and unmistakably so.
     path: "M42 12L26 23 M42 36L26 25 M42 24H26 M26 18v12 M26 24H6" },
@@ -502,6 +507,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   pressureExchanger: "PressureExchanger",
   electricLoad: "ElectricLoad",
   mixer: "Mixer",
+  reagentDoser: "ReagentDoser",
   splitter: "Splitter",
   valve: "Valve",
   storageTank: "StorageTank",

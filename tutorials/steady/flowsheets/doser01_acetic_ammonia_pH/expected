@@ -1,0 +1,20 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  acidFeed               F                0.277802777778     1e-4
+stream  acidFeed               T                298.15             1e-4
+stream  adjusted               F                0.282294195751     1e-4
+stream  adjusted               T                298.15             1e-4
+stream  ammoniaDose            F                0.00449141797346   1e-4
+stream  ammoniaDose            T                298.15             1e-4
+kpi     dose01                 dose_eq_h        85.3672387951      1e-4
+kpi     dose01                 dose_kg_h        291.202206872      1e-4
+kpi     dose01                 dose_per_kg_inlet 0.0161595819874    1e-4
+kpi     dose01                 eq_per_mol       0.99848424385      1e-4
+kpi     dose01                 pH_in            3.5418154571       1e-4
+kpi     dose01                 pH_out           6                  1e-4
+kpi     dose01                 pH_residual      2.17426077143e-12  1e-4
+boundary global               H_feeds_kW       -80848.8445714     1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    -80848.8445714     1e-4
+boundary global               noBoundary       false              exact

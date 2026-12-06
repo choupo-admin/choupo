@@ -246,6 +246,19 @@ ThermoPackage::speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const
     return reactive_->speciateAsLiquid(T_K, nApp);
 }
 
+electrolyte::DoseToPHResult
+ThermoPackage::doseReactiveToPH(scalar T_K, const sVector& nApp,
+    const sVector& nTitrant, scalar pHtarget, scalar maxMultiple,
+    const std::string& caller, int verbosity) const
+{
+    if (!reactive_)
+        throw std::runtime_error(caller + ": the package declares no"
+            " reactive aqueous chemistry -- there is no network to solve a"
+            " pH from.");
+    return reactive_->doseToPH(T_K, nApp, nTitrant, pHtarget, maxMultiple,
+                               caller, verbosity);
+}
+
 std::vector<std::pair<std::string, scalar>>
 ThermoPackage::speciesMasterComposition(const std::string& species) const
 {

@@ -311,6 +311,13 @@ struct SpeciationInput
     //  while the RESULT diagnostics report the answer instead of the first
     //  guess.  Defaults on: a single-shot caller announces everything.
     bool   announceClosure = true;
+
+    //  The caller ROOTS the net charge of a given-pH answer (the dose-to-pH
+    //  law, DoseToPH.H): there the charge is the unknown being driven to
+    //  zero at trial doses, not a caveat on a finished answer, so the
+    //  "pH was GIVEN ... carries a net charge" advisory does not apply.
+    //  Defaults off: every other caller keeps the advisory, unchanged.
+    bool   chargeIsRooted = false;
     // `atmosphere { pCO2 4.2e-4 atm; O2 0.2095 atm; ... }` -- OPEN system:
     // (gas name, partial pressure [atm]) per listed gas; each pins its
     // dissolved species by Henry and replaces that species' master mole
@@ -380,6 +387,11 @@ struct SpeciationResult
     //    pH GIVEN   -- nothing forced it, so this IS the net charge the
     //                  analysis carries, reported rather than hidden.
     double                        chargeResidual = 0.0;
+    //  The same sum NOT normalised: sum z_i m_i [eq/kg water].  This is the
+    //  number the dose-to-pH law roots (DoseToPH.H): at a GIVEN pH it is the
+    //  charge the material lacks or carries in excess, in equivalents, and a
+    //  titrant supplies it mole for mole of its own charge at that pH.
+    double                        chargeNet      = 0.0;
     bool                          chargeImposed  = false;  // true iff pH solved
     std::map<std::string, double> SI;       // mineral -> log10(IAP/K)  (available only;
                                             //   POST-equilibration when equilibrate set:

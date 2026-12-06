@@ -2300,6 +2300,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         }
         out.chargeImposed  = solveH;
         out.chargeResidual = (qScale > 0.0) ? q / qScale : 0.0;
+        out.chargeNet      = q;
         if (verbosity >= 2 && qScale > 0.0)
             std::cout << "  charge balance on the answer: sum z_i m_i / sum |z_i| m_i = "
                       << std::scientific << std::setprecision(2) << out.chargeResidual
@@ -2317,7 +2318,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         //  caveat block.  The threshold mirrors the feed-imbalance one
         //  (~5%); a small residual is the analysis' ordinary rounding and
         //  stays console-only.
-        if (!solveH && qScale > 0.0 && std::fabs(out.chargeResidual) > 0.05)
+        if (!solveH && !in.chargeIsRooted && qScale > 0.0
+            && std::fabs(out.chargeResidual) > 0.05)
         {
             std::ostringstream msg;
             msg << "pH was GIVEN, so electroneutrality was not imposed -- "

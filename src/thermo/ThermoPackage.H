@@ -109,6 +109,7 @@ struct ReactiveVLEResult;
 struct ReactiveVLEConfig;
 struct SpeciationInput;
 struct SpeciationResult;
+struct DoseToPHResult;
 }
 
 // Which bulk phase a density() request refers to.  The caller knows the phase
@@ -758,6 +759,14 @@ public:
     //  needs, so the decomposition describes the material the stream carries.
     electrolyte::SpeciationResult
     speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const;  // .cpp
+
+    //  The dose-to-pH law on a material of this package (C629): the
+    //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`
+    //  at T_K.  See ReactiveVLE::doseToPH.
+    electrolyte::DoseToPHResult
+    doseReactiveToPH(scalar T_K, const sVector& nApp, const sVector& nTitrant,
+                     scalar pHtarget, scalar maxMultiple,
+                     const std::string& caller, int verbosity) const;  // .cpp
 
     // Minimum-parameter-set audit findings (per model x component x property:
     // MISSING / ESTIMATED / PLACEHOLDER), computed once at assembly.  Drives the

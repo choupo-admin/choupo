@@ -10728,6 +10728,204 @@ drives exactly this: one \code{speciate} run per pH point, the engine's
 own molalities on the log axis, and the net
 charge~\eqref{eq:bjerrum-titrant} drawn beside them.
 
+\subsection{The dose that reaches a target pH}\label{sec:dose-to-ph}
+
+The pitfall above read the net charge of a given-pH answer as a titrant
+nobody declared.  Declare it, and the same number becomes a design
+equation: \emph{how much} of a named acid, base or salt brings a
+solution to a target pH.
+
+\paragraph{The equation.}  Let $x$ be the amount of titrant added and
+impose the target pH on the mixed material.  With H$^+$'s balance dropped
+\eqref{eq:ph-given}, the answer carries the net charge
+\begin{equation}
+   Q(x) \;=\; m_w(x)\,\sum_i z_i\,m_i\!\left(x;\ \mathrm{pH}_{\rm target},\,T\right)
+   \qquad [\text{eq}] ,
+   \label{eq:dose-charge}
+\end{equation}
+where $m_w$ is the mass of water and the sum runs over every species of
+the answer.  $Q<0$ says the material lacks positive charge at that pH (a
+base supplies it); $Q>0$ that it carries an excess (an acid removes it).
+The dose is the root
+\begin{equation}
+   Q(x^\ast) = 0 , \qquad 0 \le x^\ast \le x_{\max} .
+   \label{eq:dose-root}
+\end{equation}
+This is the proton condition of the textbook titration, written on the
+species the speciation already solved.
+
+\paragraph{Why $Q$ and not the pH.}  At a fixed pH the distribution of
+every acid--base family is fixed up to the activity coefficients, so each
+mole of titrant brings the same charge
+\begin{equation}
+   e(\mathrm{pH}) \;=\; -\,\frac{Q(0)}{x^\ast}
+   \qquad [\text{eq/mol}] ,
+   \label{eq:dose-eq-per-mol}
+\end{equation}
+and $Q(x)$ is very nearly a straight line of slope $e$.  The curve
+$\mathrm{pH}(x)$ of the same system is a sigmoid whose steep part holds
+the whole answer: for 0.10~mol/kg acetic acid and caustic, the dose to
+pH~6 is 0.09572~mol/kg and the dose to pH~8 is 0.09996~mol/kg, two pH
+units on 4\,\% of the dose, while the slope of $Q$ measured from $x=0$
+is 0.9978~eq/mol at pH~6 and 1.0000 at pH~8
+(\file{titrate01\_acetic\_to\_pH}).  A root-finder on $Q$ therefore closes
+in three to six speciations from $x=0$; one on the pH would have to find
+the steep region first.
+
+\paragraph{Salts.}  Nothing above assumed a strong acid or base.  $e$ is
+the titrant's own speciation at the target and is \emph{reported}, never
+assumed.  Sodium carbonate dosed into 0.01~mol/kg hydrochloric acid to
+pH~6 supplies 1.667~eq/mol (two from the sodium, less the bicarbonate
+that remains ionised), and the same number, 1.667, follows from the
+species of the answer, $(m_{\rm Na^+}-m_{\rm HCO_3^-}-2m_{\rm
+CO_3^{2-}})/x^\ast$.  Sodium bisulfate dosed into 0.01~mol/kg caustic to
+pH~2.5 supplies $-0.840$~eq/mol.  There the sulfate species alone give
+$-0.861$; the difference, 0.022~eq/mol, is the free H$^+$ of the medium,
+whose molality at a fixed \emph{activity} rises as the ionic strength
+rises.  $e$ is thus the \emph{net} charge one mole of titrant brings to
+the solution it enters, which is the quantity the dose needs.
+
+\paragraph{Method, as implemented.}  (1) $Q(0)$ from one given-pH
+speciation, and the material's own pH from one solved-pH speciation.
+(2) A first step of $|Q(0)|$ divided by the titrant's formal moles of
+masters (exact for a strong monoprotic reagent); the first slope is then
+measured.  (3) The secant on \eqref{eq:dose-root}, kept inside the
+bracket $[0,x_{\max}]$ (an iterate that leaves the bracket is replaced by
+its midpoint).  (4) Closed when the normalised
+charge~\eqref{eq:bjerrum-titrant} satisfies $|q|\le 10^{-9}$.  (5) One
+\emph{solved}-pH speciation of the dosed material: its pH against the
+target is a second route to the same number and is reported as
+\code{pH\_residual} (below $10^{-6}$ in the cases run; the largest,
+$1.6\times10^{-7}$, is at pH~8 on the steep part of the acetic curve).
+
+\paragraph{What is refused, and what is not.}  A target outside $[0,14]$.
+A titrant that moves the pH the wrong way ($Q(0)$ and $e$ of the same
+sign): the message gives the material's pH, the target and the direction
+the titrant acts in.  A target not reached within the bound ($Q(x_{\max})$
+still has the sign of $Q(0)$): the message gives the pH reached at the
+bound.  A titrant that carries no equivalents at the target ($|e|$ below
+$10^{-3}$~eq per formal mole of masters: a neutral salt, a buffer at its
+own pH, an amphoteric salt at its own pH).  A material already at the
+target (its solved pH within $10^{-6}$ of it) is \emph{not} refused: the
+dose is zero and the run says so.
+
+\paragraph{Validity.}  The law is exact for the speciation model it
+calls; its validity is that model's.  Under Davies that is the dilute
+range of section~\ref{ch:speciation} ($I$ up to about 0.5~mol/kg), which
+excludes speciating a neat concentrated reagent: the titrant enters only
+through the totals it adds to the dosed material.  The bench form adds no
+water with the titrant (a dose per kg of water); the flowsheet form
+carries the titrant's water in $m_w(x)$.  The temperature is the
+caller's: the law does no energy balance.  Dosing through a
+precipitating solid is not verified and is refused on the bench.
+
+\paragraph{In Choupo.}  \code{speciate} with a \dict{titrant \{ <master>
+<nu>; \}} block, \dict{totalsBasis stoichiometric} and a numeric
+\dict{pH} (the target); each key is a master total that one mole of
+titrant adds, so \dict{\{ Na 1; \}} is caustic, \dict{\{ Cl 1; \}}
+hydrochloric acid and \dict{\{ Na 2; HCO3 1; \}} sodium carbonate.
+Optional \dict{maximumDose} (a molality; 10~mol/kg when absent).  The
+diagnostics are \code{dose}, \code{dose\_eq}, \code{eq\_per\_mol},
+\code{pH} (solved on the dosed material), \code{pH\_target},
+\code{pH\_before}, \code{pH\_residual}, \code{chargeNet} (the absolute
+$\sum z_i m_i$ left at the root) and \code{chargeNet\_before} ($Q(0)$ per
+kg of water).  The law is one function,
+\file{src/thermo/electrolyte/DoseToPH.cpp}, called by the bench and by
+\code{ReactiveVLE::doseToPH} for a stream of apparent components.
+
+\subsection{The reagent doser: the law on a stream}\label{sec:reagent-doser}
+
+The unit \code{reagentDoser} brings one liquid, aqueous stream to a target
+pH by adding a titrant solution whose flow is the unit's answer.  It holds
+no chemistry: the dose is the law of section~\ref{sec:dose-to-ph}, asked of
+the case's reactive package for a stream of apparent components.
+
+\paragraph{The law, reused.}  With $\dot n$ the inlet's component flows and
+$x^{t}$ the titrant solution's mole fractions, each family's apparent
+amount is carried onto its masters through the declared bridge (as the
+stream's own speciation is), and the dose is the titrant flow $F_t$ at
+which the net charge~\eqref{eq:bjerrum-titrant} of the mixed material
+$\dot n + F_t\,x^{t}$ vanishes at the imposed pH.  The water the titrant
+brings enters $m_w(x)$, so a dilute titrant dilutes the stream it doses.
+The bound is relative to the inlet,
+$F_t M^{t} \le \code{maximumDose}\times\dot m_\text{in}$ (kg of titrant
+solution per kg of inlet), so a swept or recycled inlet keeps a meaningful
+bound.  The equivalents that one mole of \emph{reagent} (the titrant less
+its water) supplies at the target are reported as \code{eq\_per\_mol}.
+
+\paragraph{Energy and state.}  The law is evaluated at a temperature and
+does no energy balance; the unit does it on the surface the plant's energy
+report prices every stream on.  The inlet and the titrant (at its own
+temperature, delivered at the process pressure) are priced, and the outlet
+is the state of the mixed material at the inlet's pressure and the summed
+enthalpy,
+\begin{equation}
+H\bigl(T_\text{out}, P, z_\text{out}\bigr)\,(F_\text{in}+F_t)
+  = H_\text{in} + F_t\,h^{t}(T^{t}, P),
+\label{eq:doser-energy}
+\end{equation}
+found by the same $(P,H)$ specification the adiabatic mixer uses
+(section~\ref{ch:simple-ops}).  The two are iterated: the law at $T$, the
+state of its answer, and the law again whenever the temperature moved by
+more than $10^{-3}$~K (at most eight passes; in a pH trim one or two).
+Then one \emph{solved}-pH speciation of the mixed material at
+$T_\text{out}$ gives \code{pH\_out}, and
+$\code{pH\_residual}=|\code{pH\_out}-\text{target}|$ is the second route
+to the same number; that speciation is the block the outlet stream
+carries.
+
+\paragraph{What $T_\text{out}$ excludes.}  The stream enthalpy of the
+reactive package does not carry the heat of the aqueous reactions, so
+equation~\eqref{eq:doser-energy} is the heat of \emph{mixing} the two
+streams as apparent components and nothing else: the heat of
+neutralisation is missing from $T_\text{out}$.  The run says so on every
+block, and $T_\text{out}$ is not among the unit's KPIs.  The missing term
+scales with the equivalents neutralised per kilogram of water: small in a
+pH trim of a few millimoles per kilogram, the whole temperature rise in a
+concentrated neutralisation, where the unit's temperature must not be
+used.  Carrying the heat of the aqueous reactions in the stream enthalpy
+is backlog item C631.
+
+\paragraph{The titrant is a stream.}  The unit declares two outlets and
+names the second as supplied, \dict{outputs ( adjusted dose ); supplies (
+dose );}.  The second is the titrant stream, computed here and entering the
+plant, so the plant's mass and element balances count it as a feed (the
+form of the softener's released sodium).  Its composition and temperature
+are the unit's specification, not an authored inlet: an authored stream
+whose flow is a result would be a state file the run contradicts.
+
+\paragraph{What is refused, and what is not.}  Beside the law's own
+refusals (section~\ref{sec:dose-to-ph}): \dict{pH solve;} (a mixer already
+reports the solved pH of what it mixes); \dict{supplies} missing or not
+naming the second outlet; a titrant component outside the package, or one
+other than the solvent with no bridge to the aqueous masters; an inlet that
+is not all liquid, carries solids or has no solvent water; and an answer
+whose outlet flashes at the inlet's pressure (a neat volatile titrant): the
+law speciated a liquid, so the pH would describe a material the stream is
+not.  The law never tests the bound for a second phase, only the answer.
+An inlet already at the target is not refused: the dose is zero, the
+titrant stream is published with zero flow, and the run says so.  A
+package that admits solids is announced as not yet verified with them.
+
+\paragraph{Validity.}  That of the speciation model at the dosed
+material's ionic strength (Davies: the dilute range), and of an outlet
+that stays one liquid.  The neat titrant is never speciated, so a
+concentrated reagent is admissible as long as the dosed stream is dilute.
+A titrant with no solvent water (a neat gas or liquid reagent) has no state
+the reactive package can resolve on its own: it is priced as the liquid it
+is declared as, and the run says so in a note; with the missing heat of
+reaction this is a second reason not to read $T_\text{out}$ there.
+
+\paragraph{In Choupo.}  \dict{type reagentDoser;} with \dict{in}, the two
+\dict{outputs}, \dict{supplies}, and \dict{operation \{ pH <target>;
+titrant \{ massComposition \{ ... \} T <K>; \} maximumDose <kg/kg>; \}}
+(\dict{molarComposition} is accepted in its place).  KPIs:
+\code{dose\_kg\_h}, \code{dose\_eq\_h}, \code{dose\_per\_kg\_inlet},
+\code{eq\_per\_mol}, \code{pH\_in}, \code{pH\_out}, \code{pH\_residual}.
+Source: \file{src/unitOperations/mixer/ReagentDoser.cpp}; the law is
+\code{ThermoPackage::doseReactiveToPH}.  Tutorial:
+\code{doser01\_acetic\_ammonia\_pH}.
+
 \subsection{The solution algorithm: Newton in log-molality}
 
 \begin{figure}[ht]

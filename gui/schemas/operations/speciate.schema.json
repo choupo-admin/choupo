@@ -2,7 +2,17 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://choupo.org/schemas/operations/speciate.schema.json",
  "title": "speciate operation",
- "x-choupo": {"discipline": "Thermodynamics", "activity": "evaluate", "package": true, "models": [{"key": "activityModel", "role": "aqueous activity"}]},
+ "x-choupo": {
+  "discipline": "Thermodynamics",
+  "activity": "evaluate",
+  "package": true,
+  "models": [
+   {
+    "key": "activityModel",
+    "role": "aqueous activity"
+   }
+  ]
+ },
  "description": "Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and reports every species, its activity coefficient, the ionic strength, the water activity and the mineral saturation indices. By default it is SI-ONLY — it says which solids are supersaturated without precipitating any. Adding an `equilibrate { minerals ( ... ) }` block lets the NAMED solids precipitate to their SI = 0 ceiling; naming the allowed set is the author's decision and is required, because which solid a brine is permitted to drop is chemistry, not a default.",
  "type": "object",
  "properties": {
@@ -151,6 +161,19 @@
    "type": "object",
    "title": "Vapour side (Edwards Eq 5/6/11)",
    "description": "Optional. Prices the equilibrium vapour over the solved liquid: each declared molecular solute by p = m · γ · H (its named Henry record, kg·atm/mol, Krichevsky–Kasarnovsky correction from the record's vInfinity), the solvent by p_w = a_w · Psat. `fugacity ideal;` is REQUIRED — φ = 1 is a declared approximation the case owns, never a default. Emits P_atm, p_<species>_atm, y_<species>. The anchor case is edwards02_table7_vle (Table 7 of Edwards et al. 1978)."
+  },
+  "titrant": {
+   "type": "object",
+   "title": "Titrant dosed to reach the pH",
+   "description": "Present = `pH` is a TARGET and the operation finds the dose of this titrant that reaches it. Each key is a master species and its value the moles of that master one mole of titrant adds. Needs `totalsBasis stoichiometric` (a master total is then a neutral feed: `{ Na 1; }` is caustic, `{ Cl 1; }` hydrochloric acid, `{ Na 2; HCO3 1; }` sodium carbonate) and a numeric `pH`; refused with `pH solve` and with `equilibrate`. Diagnostics: `dose` (mol titrant per kg water), `dose_eq`, `eq_per_mol` (equivalents one mole supplies at the target pH), `pH` solved on the dosed material, `pH_residual`, `chargeNet`.",
+   "additionalProperties": {
+    "type": "number"
+   },
+   "minProperties": 1
+  },
+  "maximumDose": {
+   "title": "Bound on the dose",
+   "description": "Moles of titrant per kg of water the search may add (with `titrant`). A molality unit is mandatory (`maximumDose 0.5 mol/kg;`). Default 10 mol/kg. A target not reached within it is refused, quoting the pH reached at the bound."
   }
  },
  "required": [
