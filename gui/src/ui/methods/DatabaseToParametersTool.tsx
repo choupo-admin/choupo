@@ -13,26 +13,24 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  DatabaseToParametersTool -- "From a database to binary parameters"
-  (DEV.md 4c C332 item 3, C334).
+  DatabaseToParametersTool -- the chapter "Binary parameters from measured
+  data" (a handbook chapter, docs/design/c535-handbook-chapter.md; the page
+  of DEV.md 4c C332 item 3, C334).
 
-  THE STUDENT'S TASK, in one sentence: "I have a ThermoML file for my pair;
-  what parameters does it give, and how good are they?"  So the page opens
-  on that file: load it (downloaded by the student -- NIST's per-article
-  URL sends no CORS header, so the browser cannot fetch it for them), see
-  every block and why each is or is not usable, name the two compounds, and
-  FIT -- the engine's choupoProps `fitParameters`, run in the browser on a
-  case written by databaseToParametersFit.ts, with the curation pipeline's
-  own rule.  The lesson below it is the pipeline, step by step.
+  THE READER'S TASK, in one sentence: a measured data file for a pair is in
+  hand; which NRTL parameters does it give, by which relations, and how far
+  are they supported?  The chapter opens on the regression itself: the
+  example file's block is regressed by the engine at once (choupoProps
+  `fitParameters`, run in the browser on a case written by
+  databaseToParametersFit.ts, with the curation pipeline's own rule), and a
+  file loaded from disk replaces it.  Then one section per quantity or
+  method, with the worked examples computed on the block in hand.
 
-  ZERO PHYSICS HERE: the reader is gui/src/case/thermomlReader.ts (held to
-  the Python extractor), the fit and every bubble point are the engine's,
-  and the page computes only the largest residual, the grade and the cap --
-  arithmetic on the engine's parity table, marked `page`.
-
-  The `<LessonReferences>` block and the registry entry arrive with the
-  mount patch (docs/design/from-a-database-to-binary-parameters.md): the
-  tool id does not exist until registry.ts carries it.
+  The reader is gui/src/case/thermomlReader.ts (held to the Python
+  extractor); the regression and every bubble point are the engine's.  The
+  page computes the largest residual, the grade and the cap from the engine's
+  parity table, and in Example 1 the quotient b/T and exp(-alpha tau); each
+  is marked `page`.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -50,13 +48,15 @@ import {
   interiorIndices, isReaderError, isRefusal, readThermoML, ThermoMLRefusal,
   type BubblePRecord, type BubbleTRecord, type ThermoMLCompound, type ThermoMLFile,
 } from "../../case/thermomlReader.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   CASE_NAME, FIT_RULE, capOf, gradeOf, kindOf, maxErrorOf, outliersOf, pairFitCaseFiles,
   pipelineIssues, readParity, temperaturesOf, type FitKind, type Grade, type PairFitInput,
   type ParityRow,
 } from "./databaseToParametersFit.js";
-import { CATALOGUE_COMMIT, CATALOGUE_DATE, COUNTS, DP_LIMITS, DP_QUIZ, DP_STEPS, EXAMPLE_RECORD, MAP, RECORD_LINES } from "./databaseToParametersLesson.js";
+import {
+  CATALOGUE_COMMIT, CATALOGUE_DATE, COUNTS, DP_LIMITS, DP_OPENING, DP_QUIZ, DP_STEPS, EXAMPLE_RECORD, MAP, RECORD_LINES,
+} from "./databaseToParametersLesson.js";
 import { OriginMark } from "./origin.js";
 import { setActiveMethodTool, type MethodToolId } from "./registry.js";
 
@@ -93,7 +93,7 @@ export function sameFormula(a: string, b: string): boolean {
   return true;
 }
 
-/** Catalogue components a student may pick for one archive compound: the
+/** Catalogue components offered for one archive compound: the
  *  volatile ones, those with the archive's formula first.  The formula
  *  narrows the list; it does not identify (isomers share it). */
 export function candidatesFor(c: ThermoMLCompound): { value: string; label: string; match: boolean }[] {
@@ -150,8 +150,8 @@ function BlockTable({ file, chosen, onChoose }: {
     <PanTable>
       <Table.Thead>
         <Table.Tr>
-          <Table.Th>block</Table.Th><Table.Th>what it is</Table.Th><Table.Th>points</Table.Th>
-          <Table.Th>held</Table.Th><Table.Th>verdict</Table.Th><Table.Th />
+          <Table.Th>block</Table.Th><Table.Th>property and system</Table.Th><Table.Th>points</Table.Th>
+          <Table.Th>held variable</Table.Th><Table.Th>admission</Table.Th><Table.Th />
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
@@ -164,7 +164,7 @@ function BlockTable({ file, chosen, onChoose }: {
             <Table.Td>
               <Badge size="xs" variant="light"
                 color={r.status === "usable" ? "teal" : r.status === "setAside" ? "yellow" : "gray"}>
-                {r.status === "usable" ? "usable" : r.status === "setAside" ? "set aside" : "refused"}
+                {r.status === "usable" ? "admissible" : r.status === "setAside" ? "set aside" : "rejected"}
               </Badge>
               <Text size="xs" c="dimmed" style={{ whiteSpace: "pre-wrap" }}>{r.why}</Text>
             </Table.Td>
@@ -172,7 +172,7 @@ function BlockTable({ file, chosen, onChoose }: {
               {r.usable && (
                 <Button size="compact-xs" variant={chosen === r.index ? "filled" : "light"}
                   onClick={() => onChoose(r.usable!)}>
-                  {chosen === r.index ? "chosen" : "choose"}
+                  {chosen === r.index ? "selected" : "select"}
                 </Button>
               )}
             </Table.Td>
@@ -231,7 +231,7 @@ export function ParityFigure({ kept, dropped, kind }: {
         );
       })}
       <text x={W - R} y={T + 12} fontSize={11} textAnchor="end" fill={INK}>
-        ● kept   ✕ discarded at stage A   - - model = measured
+        ● kept   ✕ discarded after stage 1   - - model = measured
       </text>
     </svg>
   );
@@ -243,16 +243,24 @@ export interface FitOutcome {
   kind: FitKind;
   b12: number | null;
   b21: number | null;
+  /** The least-squares answer the minimax stage started from (run B's own record). */
+  bLS: [number | null, number | null];
+  /** The largest scaled residual before and after the minimax stage, as the engine publishes it. */
+  scaled: [number, number] | null;
   kept: ParityRow[];
   dropped: ParityRow[];
   discardRows: number[];
   whole: boolean;
+  /** Stage A: the number of points and the largest residual over them (K, or %). */
+  nA: number;
+  maxErrA: number;
   maxErr: number;
+  nTemperatures: number;
   grade: Grade;
   capped: { grade: Grade; caps: string[] };
 }
 
-/** Everything the result panel draws, from the engine's two runs. */
+/** Everything the result panel and the examples draw, from the engine's two runs. */
 export function fitOutcome(
   kind: FitKind, csvA: string, csvB: string, diag: { [k: string]: number } | undefined,
   nTemperatures: number,
@@ -263,11 +271,16 @@ export function fitOutcome(
   const dropped = out.rows.map((r) => rowsA[r - 1]!).filter(Boolean);
   const maxErr = maxErrorOf(kept, kind);
   const grade = gradeOf(maxErr, kind);
+  const num = (k: string): number | null => (typeof diag?.[k] === "number" ? diag[k]! : null);
+  const s0 = num("minimax_max_scaled_start"), s1 = num("minimax_max_scaled_final");
   return {
     kind,
-    b12: typeof diag?.["fit.0.value"] === "number" ? diag["fit.0.value"]! : null,
-    b21: typeof diag?.["fit.1.value"] === "number" ? diag["fit.1.value"]! : null,
-    kept, dropped, discardRows: out.rows, whole: out.whole, maxErr, grade,
+    b12: num("fit.0.value"), b21: num("fit.1.value"),
+    bLS: [num("fit.0.value_leastSquares"), num("fit.1.value_leastSquares")],
+    scaled: s0 !== null && s1 !== null ? [s0, s1] : null,
+    kept, dropped, discardRows: out.rows, whole: out.whole,
+    nA: rowsA.length, maxErrA: maxErrorOf(rowsA, kind),
+    maxErr, nTemperatures, grade,
     capped: capOf(grade, nTemperatures, 1),
   };
 }
@@ -275,12 +288,15 @@ export function fitOutcome(
 const csvNamed = (files: { [k: string]: string } | undefined, name: string): string =>
   Object.entries(files ?? {}).find(([k]) => k === name || k.endsWith(`/${name}`))?.[1] ?? "";
 
+const fx = (v: number | null | undefined, d: number): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
+
 export function FitResult({ o, names }: { o: FitOutcome; names: [string, string] }): JSX.Element {
   const unit = o.kind === "T_bubble" ? "K" : "%";
   return (
     <Box data-fit-result="">
       <OriginMark of={["engine", "page"]}
-        note="b and every model value are choupoProps in this browser; the largest error, the grade and the cap are worked on this page from the engine's parity table" />
+        note="b and every model value are the engine's property program, run in the browser; the largest residual, the grade and the cap are computed on this page from the engine's parity table" />
       <Group align="flex-start" gap="lg" mt={6} wrap="wrap">
         <Box style={{ flex: "1 1 320px" }}>
           <ParityFigure kept={o.kept} dropped={o.dropped} kind={o.kind} />
@@ -289,20 +305,20 @@ export function FitResult({ o, names }: { o: FitOutcome; names: [string, string]
           <Text size="sm"><b>b</b><sub>{names[0]}–{names[1]}</sub> = {o.b12?.toFixed(1) ?? "—"} K</Text>
           <Text size="sm"><b>b</b><sub>{names[1]}–{names[0]}</sub> = {o.b21?.toFixed(1) ?? "—"} K</Text>
           <Text size="sm" mt={6}>
-            Largest error over the {o.kept.length} kept points:{" "}
-            <b>{Number.isFinite(o.maxErr) ? o.maxErr.toFixed(3) : "no bubble point"} {unit}</b>
+            Largest residual over the {o.kept.length} kept points:{" "}
+            <b>{Number.isFinite(o.maxErr) ? o.maxErr.toFixed(3) : "bubble point failed"} {unit}</b>
           </Text>
-          <Text size="sm">Discarded at stage A: {o.discardRows.length
+          <Text size="sm">Discarded after stage 1: {o.discardRows.length
             ? `${o.whole ? "the whole block" : `rows ${o.discardRows.join(", ")}`}` : "none"}</Text>
           <Text size="sm" mt={6}>In-sample grade: <b data-grade={o.grade}>{o.grade}</b></Text>
           <Text size="sm">
-            As the catalogue would carry it: <b data-capped={o.capped.grade}>{o.capped.grade}</b>
-            {o.capped.caps.length > 0 && <> — capped: {o.capped.caps.join(", ")}</>}
+            Grade carried by a catalogue record: <b data-capped={o.capped.grade}>{o.capped.grade}</b>
+            {o.capped.caps.length > 0 && <> (cap: {o.capped.caps.join(", ")})</>}
           </Text>
           <Text size="xs" c="dimmed" mt={6}>
             Limits {o.kind === "T_bubble" ? FIT_RULE.gradeK.join(" / ") + " K" : FIT_RULE.gradePct.join(" / ") + " %"}{" "}
-            for clean / warning / severe.  Not run here: the second start and the
-            one-liquid check.
+            for clean / warning / severe.  The second start and the liquid-phase stability check are the
+            pipeline's and are outside this run.
           </Text>
         </Box>
       </Group>
@@ -312,14 +328,51 @@ export function FitResult({ o, names }: { o: FitOutcome; names: [string, string]
 
 // ---- the page ---------------------------------------------------------------
 
+/** The catalogue components of the example file's two compounds, keyed by
+ *  the file's own common names.  Declared by the page for its own file; a
+ *  loaded file is joined by the reader. */
+export const EXAMPLE_JOIN: Readonly<Record<string, string>> = { ethanol: "ethanol", water: "water" };
+
+type Source = { text: string; name: string; example: boolean };
+type Names = [string | null, string | null];
+
+/** The block and the join the page opens on: the example file's first block
+ *  the pipeline would fit, its compounds joined by EXAMPLE_JOIN. */
+export function exampleStart(): { chosen: Usable | null; names: Names } {
+  try {
+    const file = readThermoML(EXAMPLE_XML);
+    const rows = blockRows(file);
+    const u = (rows.find((r) => r.status === "usable") ?? rows.find((r) => r.usable))?.usable ?? null;
+    if (!u) return { chosen: null, names: [null, null] };
+    const nameOf = (org: string): string | null =>
+      EXAMPLE_JOIN[file.compounds.find((c) => c.orgNum === org)?.name ?? ""] ?? null;
+    return { chosen: u, names: [nameOf(u.rec.members[0]!), nameOf(u.rec.members[1]!)] };
+  } catch {
+    return { chosen: null, names: [null, null] };
+  }
+}
+
+const CARD = { border: `1px solid ${BORDER}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const PENDING = "The example is evaluated when the regression of the block has run.";
+
 export function DatabaseToParametersTool(): JSX.Element {
-  const [src, setSrc] = useState<{ text: string; name: string; example: boolean } | null>(null);
-  const [chosen, setChosen] = useState<Usable | null>(null);
-  const [names, setNames] = useState<[string | null, string | null]>([null, null]);
-  const [go, setGo] = useState(0);
+  const [src, setSrc] = useState<Source>({ text: EXAMPLE_XML, name: EXAMPLE_NAME, example: true });
+  const [start] = useState(exampleStart);
+  const [chosen, setChosen] = useState<Usable | null>(start.chosen);
+  const [names, setNames] = useState<Names>(start.names);
 
   const parsed = useMemo((): { file: ThermoMLFile | null; err: string | null } => {
-    if (!src) return { file: null, err: null };
     try { return { file: readThermoML(src.text), err: null }; }
     catch (e) {
       return { file: null, err: e instanceof ThermoMLRefusal ? e.message : String(e) };
@@ -334,21 +387,22 @@ export function DatabaseToParametersTool(): JSX.Element {
     if (!chosen || !file || !names[0] || !names[1] || names[0] === names[1]) return null;
     return {
       rec: chosen.rec, names: [names[0], names[1]], keep: interiorIndices(chosen.rec.points),
-      citation: { file: src?.name ?? "", block: chosen.index, doi: file.doi,
+      citation: { file: src.name, block: chosen.index, doi: file.doi,
         text: `${file.authors.slice(0, 6).map((a) => a.split("[")[0]!.trim()).join("; ")} (${file.year}). ${file.title}. ${file.journal}` },
-      source: src?.example ? "synthetic" : "measured",
+      source: src.example ? "synthetic" : "measured",
     };
   }, [chosen, file, names, src]);
 
-  const key = input ? `${go}\u0000${src?.name}\u0000${chosen?.index}\u0000${names.join("|")}` : "";
-  const runA = useCaseFilesRun(go > 0 && input
+  //  The regression runs as soon as the block and the two components are fixed.
+  const key = input ? `${src.name}\u0000${chosen?.index}\u0000${names.join("|")}` : "";
+  const runA = useCaseFilesRun(input
     ? () => filesToCaseFiles(CASE_NAME, pairFitCaseFiles(input, "leastSquares", [])) : null,
     `A\u0000${key}`, "choupoProps");
   const kind = input ? kindOf(input.rec) : "T_bubble";
   const csvA = csvNamed(runA.result?.csvFiles, "parity.csv");
   const discards = useMemo(() => (csvA ? outliersOf(readParity(csvA, kind), kind).rows : null),
     [csvA, kind]);
-  const runB = useCaseFilesRun(go > 0 && input && discards
+  const runB = useCaseFilesRun(input && discards
     ? () => filesToCaseFiles(CASE_NAME, pairFitCaseFiles(input, "twoStage", discards)) : null,
     `B\u0000${key}\u0000${discards?.join(",")}`, "choupoProps");
   const csvB = csvNamed(runB.result?.csvFiles, "parity.csv");
@@ -357,30 +411,34 @@ export function DatabaseToParametersTool(): JSX.Element {
     const diag = runB.result?.operationResults?.[0]?.diagnostics;
     return fitOutcome(kind, csvA, csvB, diag, temperaturesOf(input.rec, input.keep));
   }, [input, csvA, csvB, kind, runB.result]);
+  const busy = runA.busy || runB.busy;
+  const pair: [string, string] | null = names[0] && names[1] ? [names[0], names[1]] : null;
 
   const load = (text: string, name: string, example: boolean) => {
-    setSrc({ text, name, example }); setChosen(null); setNames([null, null]); setGo(0);
+    setSrc({ text, name, example });
+    if (example) { const s = exampleStart(); setChosen(s.chosen); setNames(s.names); }
+    else { setChosen(null); setNames([null, null]); }
   };
-  const choose = (u: Usable) => {
-    setChosen(u); setGo(0);
-    setNames([null, null]);
-  };
+  const choose = (u: Usable) => { setChosen(u); setNames([null, null]); };
 
-  const lead = (
-    <>
-      The question: I have a measured data file for my pair, so what binary parameters does it
-      give, and how far can I trust them? The one idea: a fit is only as good as the evidence
-      behind it, so every parameter is graded and capped by what it was measured on. The first
-      number: of the {COUNTS.nrtl} NRTL pairs the catalogue carries, {COUNTS.oneArticle} cite a
-      single article and {COUNTS.heldOutNone} held no data out, so their grade is in-sample.
-    </>
-  );
+  const unit = kind === "T_bubble" ? "K" : "%";
+  const resid = (r: ParityRow): number => (kind === "T_bubble" ? r.residual : 100 * r.residual);
 
-  const tryNode = (
-    <Stack gap="md">
-        <Box px="sm" py={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }} data-loader="">
+  // ---- the figure and its controls: first on the page ------------------------
+  const fitBench = (
+    <Stack gap="xs" data-card="pair-regression">
+      <Text size="xs" c="dimmed">
+        Parity of one block: measured bubble {kind === "T_bubble" ? "temperature, K" : "pressure, kPa"}, against the
+        model's at the regressed b (K).  Selecting another block, file or component re-runs the engine.
+      </Text>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+        <Stack gap={8} data-loader="">
           <Group gap="sm" wrap="wrap">
-            <Button component="label" size="xs">
+            <Button size="xs" variant={src.example ? "filled" : "light"}
+              onClick={() => load(EXAMPLE_XML, EXAMPLE_NAME, true)}>
+              Example file
+            </Button>
+            <Button component="label" size="xs" variant={src.example ? "light" : "filled"}>
               Load a ThermoML file
               <input type="file" accept=".xml,application/xml,text/xml" hidden
                 onChange={(e) => {
@@ -388,174 +446,290 @@ export function DatabaseToParametersTool(): JSX.Element {
                   if (f) void f.text().then((t) => load(t, f.name, false));
                 }} />
             </Button>
-            <Button size="xs" variant="light" onClick={() => load(EXAMPLE_XML, EXAMPLE_NAME, true)}>
-              Use the synthetic example
-            </Button>
           </Group>
-          <Text size="xs" c="dimmed" mt={6}>
-            Download the article's file yourself from
-            https://trc.nist.gov/ThermoML/&lt;doi&gt;.xml (NIST does not let a
-            web page fetch it for you).  The file stays in your browser.
-          </Text>
-          {parsed.err && <Alert mt="xs" color="red" variant="light" title="Not read">{parsed.err}</Alert>}
+          {parsed.err && <Alert color="red" variant="light" title="File rejected by the reader">{parsed.err}</Alert>}
           {file && (
-            <Text size="sm" mt={6}>
-              <b>{src?.name}</b>{src?.example && " — every number in it is invented"}: {file.title || "no title"}
+            <Text size="xs">
+              <b>{src.name}</b>{src.example && ": every value in it is invented"}.  {file.title || "Untitled"}
               {file.doi && <> · doi {file.doi}</>} · {file.blocks.length} block(s)
+              {chosen && <> · block {chosen.index} selected</>}
             </Text>
           )}
-        </Box>
-
-        {file && (
-          <Box>
-            <Title order={5}>The blocks in this file</Title>
-            <OriginMark of="reference" note="read from the file by the same rules as bin/choupo-thermoml" />
-            <BlockTable file={file} chosen={chosen?.index ?? null} onChoose={choose} />
-          </Box>
-        )}
-
-        {file && chosen && (
-          <Box data-join="">
-            <Title order={5}>Name the two compounds</Title>
-            <Text size="sm" mt={4}>
-              Pick the catalogue component each one is.  Components with the
-              file's formula are listed first, but a formula does not identify
-              a substance: compare the InChIKey and the CAS number.
-            </Text>
-            <Stack gap={6} mt={6}>
+          {file && chosen && (
+            <Stack gap={6} data-join="">
               {chosen.rec.members.map((org, k) => {
                 const c = compoundOf(org);
                 return (
-                  <Group key={org} gap="sm" align="flex-end" wrap="wrap">
-                    <Box style={{ minWidth: 260 }}>
-                      <Text size="xs" c="dimmed">
-                        {k === 0 ? "x is the mole fraction of" : "and"}: {c?.name || "?"} · {c?.formula || "no formula"}
-                      </Text>
-                      <Text size="xs" c="dimmed">InChIKey {c?.inchikey || "not given in the file"}</Text>
-                    </Box>
-                    <Select size="xs" searchable placeholder="catalogue component"
-                      data={c ? candidatesFor(c) : []}
-                      value={names[k]} onChange={(v) => {
-                        const n: [string | null, string | null] = [...names] as [string | null, string | null];
-                        n[k] = v; setNames(n); setGo(0);
-                      }} style={{ minWidth: 240 }} />
-                    {names[k] && <Text size="xs" c="dimmed">CAS {casOf(names[k]!)}</Text>}
-                  </Group>
+                  <Box key={org}>
+                    <Text size="xs" c="dimmed">
+                      {k === 0 ? "x is the mole fraction of" : "second compound"}: {c?.name || "?"} · {c?.formula || "formula absent"}
+                      {" "}· InChIKey {c?.inchikey || "absent from the file"}
+                    </Text>
+                    <Group gap="sm" align="center" wrap="wrap">
+                      <Select size="xs" searchable placeholder="catalogue component"
+                        aria-label={`catalogue component for ${c?.name || "compound"}`}
+                        data={c ? candidatesFor(c) : []}
+                        value={names[k]} onChange={(v) => {
+                          const n: Names = [...names] as Names;
+                          n[k] = v; setNames(n);
+                        }} style={{ minWidth: 220 }} />
+                      {names[k] && <Text size="xs" c="dimmed">CAS {casOf(names[k]!)}</Text>}
+                    </Group>
+                  </Box>
                 );
               })}
-            </Stack>
-            <Group mt="sm" gap="sm">
-              <Button size="xs" disabled={!input || runA.busy || runB.busy} onClick={() => setGo(go + 1)}>
-                Fit with the engine
-              </Button>
-              {(runA.busy || runB.busy) && (
-                <Group gap={6}><Loader size="xs" />
-                  <Text size="xs" c="dimmed">{runA.busy ? "stage A: least squares…" : "stage B: largest error…"}</Text>
-                </Group>
+              {names[0] && names[0] === names[1] && (
+                <Text size="xs" c="red">The two compounds are assigned the same component.</Text>
               )}
+            </Stack>
+          )}
+          {busy && (
+            <Group gap={6}><Loader size="xs" />
+              <Text size="xs" c="dimmed">{runA.busy ? "stage 1: least squares…" : "stage 2: largest residual…"}</Text>
             </Group>
-            {names[0] && names[0] === names[1] && (
-              <Text size="xs" c="red" mt={4}>The two compounds must be different components.</Text>
+          )}
+        </Stack>
+        <Box style={{ minWidth: 0 }} data-fit-panel="">
+          {outcome && pair
+            ? <FitResult o={outcome} names={pair} />
+            : (
+              <Text size="sm" c="dimmed">
+                {!file ? "The figure is drawn from a file the reader accepts."
+                  : !chosen ? "The figure is drawn for the block selected in the table."
+                    : !input ? "The regression runs when each compound is assigned a distinct catalogue component."
+                      : "The engine is computing the regression…"}
+              </Text>
             )}
-            {(runA.err || runB.err) && (
-              <Alert mt="xs" color="red" variant="light" title="The engine did not finish">
-                {runA.err ?? runB.err}
-              </Alert>
-            )}
-          </Box>
-        )}
-
-        {outcome && names[0] && names[1] && <FitResult o={outcome} names={[names[0], names[1]]} />}
-    </Stack>
-  );
-
-  const whyNode = (
-    <Stack gap="md">
+        </Box>
+      </Box>
+      {(runA.err || runB.err) && (
+        <Alert color="red" variant="light" title="The engine stopped before the end of the run">
+          {runA.err ?? runB.err}
+        </Alert>
+      )}
+      {file && (
         <Box>
-          <Title order={5}>A curated record, read line by line</Title>
-          <OriginMark of="reference" note={`quoted from ${EXAMPLE_RECORD}; the number is the line`} />
-          <PanTable>
-            <Table.Thead>
-              <Table.Tr><Table.Th>line</Table.Th><Table.Th>the file says</Table.Th><Table.Th>what it tells you</Table.Th></Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {RECORD_LINES.map((r) => (
-                <Table.Tr key={r.line} data-record-line={r.line}>
-                  <Table.Td>{r.line}</Table.Td>
-                  <Table.Td><Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{r.text}</Text></Table.Td>
-                  <Table.Td>{r.means}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </PanTable>
+          <Title order={5}>Blocks of the file</Title>
+          <OriginMark of="reference" note="read from the file by the rules of bin/choupo-thermoml" />
+          <BlockTable file={file} chosen={chosen?.index ?? null} onChoose={choose} />
         </Box>
-
-        <Box data-counts="">
-          <Title order={5}>The catalogue, counted</Title>
-          <OriginMark of="reference"
-            note={`counted over data/standards/parameters/ at commit ${CATALOGUE_COMMIT} (${CATALOGUE_DATE}); the catalogue grows`} />
-          <Text size="sm" mt={4} component="div">
-            <ul style={{ marginTop: 4, paddingLeft: 20 }}>
-              <li>{COUNTS.nrtl} NRTL pairs ({COUNTS.uniquac} UNIQUAC, {COUNTS.wilson} Wilson).</li>
-              <li>{COUNTS.oneArticle} of the {COUNTS.nrtl} NRTL pairs cite ONE article.</li>
-              <li>{COUNTS.heldOutNone} held nothing out: every grade is in-sample.</li>
-              <li>{COUNTS.capped} carry a cap: a clean on one temperature or one laboratory.</li>
-              <li>{COUNTS.severe} carried fitGrade severe at that commit; a severe fit is promoted and voiced severe, only a refused one is discarded.</li>
-              <li>{COUNTS.reviewedByPerson} have been reviewed by a person.</li>
-            </ul>
-          </Text>
-        </Box>
-
-        <Box data-map="">
-          <Title order={5}>Which measurement constrains which parameter</Title>
-          <PanTable>
-            <Table.Thead>
-              <Table.Tr><Table.Th>measurement</Table.Th><Table.Th>what it constrains</Table.Th><Table.Th>in Choupo</Table.Th></Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {MAP.map((m) => (
-                <Table.Tr key={m.id} data-map-row={m.id}>
-                  <Table.Td>{m.measurement}</Table.Td>
-                  <Table.Td>{m.constrains}</Table.Td>
-                  <Table.Td>
-                    {m.where}
-                    {m.tool && (
-                      <> · <Anchor component="button" type="button" size="xs"
-                        onClick={() => setActiveMethodTool(m.tool as MethodToolId)}>{m.toolName}</Anchor></>
-                    )}
-                  </Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </PanTable>
-        </Box>
-
-        <Text size="sm">
-          Before:{" "}
-          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("least-squares")}>
-            Least squares: what a fitted parameter is worth
-          </Anchor>.  After: the pages on solid-liquid pairs and on salt mixtures,
-          then{" "}
-          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("four-ways-mixture")}>
-            Four ways to price a mixture
-          </Anchor>.
-        </Text>
-
+      )}
     </Stack>
   );
+
+  // ---- Example 1: tau and G at the block's temperature -----------------------
+  const Tref = !outcome || !chosen ? null
+    : kind === "T_bubble"
+      ? (outcome.kept.length ? outcome.kept.reduce((s, r) => s + r.measured, 0) / outcome.kept.length : null)
+      : (chosen.rec.kind === "bubbleP" && chosen.rec.TK !== undefined ? chosen.rec.TK : null);
+  const tau12 = outcome?.b12 != null && Tref ? outcome.b12 / Tref : null;
+  const tau21 = outcome?.b21 != null && Tref ? outcome.b21 / Tref : null;
+  const exampleTau = (
+    <Example n={1} title="Interaction terms at the temperature of the block">
+      <OriginMark of={["engine", "page"]}
+        arithmetic={`τ = b/T with a = 0; G = exp(−${FIT_RULE.alpha.toFixed(2)} τ)`}
+        note="b is the engine's regressed pair; T is the mean measured bubble temperature of the kept points, or the held temperature of an isotherm" />
+      {outcome && pair && tau12 !== null && tau21 !== null && Tref ? (
+        <Text size="sm" data-example-tau="">
+          {pair[0]} (1) and {pair[1]} (2), T = {fx(Tref, 2)} K: τ₁₂ = {fx(outcome.b12, 1)} / {fx(Tref, 2)} = {fx(tau12, 4)},
+          τ₂₁ = {fx(outcome.b21, 1)} / {fx(Tref, 2)} = {fx(tau21, 4)}; G₁₂ = exp(−{FIT_RULE.alpha.toFixed(2)} × {fx(tau12, 4)})
+          = {fx(Math.exp(-FIT_RULE.alpha * tau12), 4)}, G₂₁ = {fx(Math.exp(-FIT_RULE.alpha * tau21), 4)}.  Both terms are
+          dimensionless; a positive τ lowers the weighting factor below 1.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed">
+          {outcome ? "The example is evaluated for an isobar or for a block at one held temperature." : PENDING}
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 2: the residual of one point ----------------------------------
+  const worst = outcome && outcome.kept.length
+    ? outcome.kept.reduce((a, r) => (Math.abs(r.residual) > Math.abs(a.residual) ? r : a)) : null;
+  const sc = kind === "T_bubble" ? 1 : 1e-3;
+  const exampleResidual = (
+    <Example n={2} title="Largest residual of the block">
+      <OriginMark of={["reference", "engine"]}
+        note="the measured value is the file's; the model value and the residual are rows of the engine's parity table" />
+      {outcome && pair && worst ? (
+        <Text size="sm" data-example-residual="">
+          At x = {fx(worst.x, 4)} mol/mol of {pair[0]} the file gives a bubble{" "}
+          {kind === "T_bubble" ? "temperature" : "pressure"} of {fx(worst.measured * sc, 2)} {kind === "T_bubble" ? "K" : "kPa"}.
+          With the regressed pair the engine solves the bubble-point relation at this composition and
+          obtains {fx(worst.model * sc, 2)} {kind === "T_bubble" ? "K" : "kPa"}: r = {fx(worst.model * sc, 2)} − {fx(worst.measured * sc, 2)}
+          {kind === "T_bubble" ? <> = {fx(worst.residual, 3)} K.</> : <>, a relative residual of {fx(100 * worst.residual, 2)} %.</>}
+          {" "}This is the largest of the {outcome.kept.length} kept points in absolute value.
+        </Text>
+      ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+    </Example>
+  );
+
+  // ---- Example 3: the blocks of the file -------------------------------------
+  const rows = file ? blockRows(file) : [];
+  const count = (s: "usable" | "setAside" | "refused"): number => rows.filter((r) => r.status === s).length;
+  const nInterior = chosen ? interiorIndices(chosen.rec.points).length : 0;
+  const exampleBlocks = (
+    <Example n={3} title="Admission of the blocks of the file">
+      <OriginMark of={["reference", "page"]}
+        arithmetic="counts of the rows of the block table; interior points are those with 0 < x < 1"
+        note="the blocks are read from the file; the admission rules are the pipeline's" />
+      {file ? (
+        <Text size="sm" data-example-blocks="">
+          {src.name} holds {rows.length} block(s): {count("usable")} admissible, {count("setAside")} that the pipeline would
+          set aside, {count("refused")} rejected by the reader.
+          {chosen && (
+            <> Block {chosen.index} has {chosen.rec.points.length} points, of which {nInterior} are interior and enter the
+              regression; {chosen.rec.points.length - nInterior} pure-component endpoint(s) are set aside.  The minimum
+              is {FIT_RULE.minInterior} interior points.</>
+          )}
+        </Text>
+      ) : <Text size="sm" c="dimmed">The example is evaluated for a file the reader accepts.</Text>}
+    </Example>
+  );
+
+  // ---- Example 4: the two stages ---------------------------------------------
+  const exampleStages = (
+    <Example n={4} title="Two-stage regression of the block">
+      <OriginMark of={["engine", "page"]}
+        arithmetic="largest |r| over the rows of each parity table; rows beyond the outlier limit"
+        note="both runs are the engine's fitParameters operation; the parameters and the scaled residuals are its published results" />
+      {outcome ? (
+        <Text size="sm" data-example-stages="">
+          Stage 1, least squares over the {outcome.nA} interior points from b = 0: largest residual{" "}
+          {fx(outcome.maxErrA, 3)} {unit}.  Points beyond {kind === "T_bubble" ? `${FIT_RULE.outlierK} K` : `${FIT_RULE.outlierPct} %`}:{" "}
+          {outcome.discardRows.length ? (outcome.whole ? "more than half, so the block is discarded whole" : `rows ${outcome.discardRows.join(", ")}`) : "none"}.
+          {" "}Stage 2 on the {outcome.kept.length} kept points
+          {outcome.bLS[0] !== null && outcome.bLS[1] !== null && (
+            <> moves b₁₂ from {fx(outcome.bLS[0], 1)} to {fx(outcome.b12, 1)} K and b₂₁ from {fx(outcome.bLS[1], 1)} to {fx(outcome.b21, 1)} K
+              {outcome.scaled && <>, and the largest scaled residual from {outcome.scaled[0].toPrecision(4)} to {outcome.scaled[1].toPrecision(4)}</>}
+            </>
+          )}; the largest residual of the reported pair is {fx(outcome.maxErr, 3)} {unit}.
+        </Text>
+      ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+    </Example>
+  );
+
+  // ---- Example 5: grade and cap ----------------------------------------------
+  const lims = kind === "T_bubble" ? FIT_RULE.gradeK : FIT_RULE.gradePct;
+  const exampleGrade = (
+    <Example n={5} title="Grade and cap of the block">
+      <OriginMark of={["engine", "page"]}
+        arithmetic={`e = max |r| over the kept points, compared with ${lims.join(" / ")} ${unit}; a clean grade is capped at warning with fewer than two temperatures or two laboratories`}
+        note="the residuals are the engine's; the grade and the cap are the pipeline's rule, applied on this page" />
+      {outcome ? (
+        <Text size="sm" data-example-grade="">
+          e = {fx(outcome.maxErr, 3)} {unit} against the limits {lims.join(" / ")} {unit}: in-sample
+          grade <b>{outcome.grade}</b>.  The kept points span {outcome.nTemperatures} distinct stated
+          temperature(s), and one file is one laboratory.  Grade carried by a record: <b>{outcome.capped.grade}</b>
+          {outcome.capped.caps.length > 0 ? <> (cap: {outcome.capped.caps.join(", ")}).</> : "."}
+          {worst && <> The residual that sets e is {fx(resid(worst), 3)} {unit}, at x = {fx(worst.x, 4)}.</>}
+        </Text>
+      ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+    </Example>
+  );
+
+  // ---- the record and the catalogue ------------------------------------------
+  const recordNode = (
+    <Stack gap="md">
+      <Box>
+        <Title order={5}>Record of acetone and methanol, by line</Title>
+        <OriginMark of="reference" note={`quoted from ${EXAMPLE_RECORD}; the number is the line`} />
+        <PanTable>
+          <Table.Thead>
+            <Table.Tr><Table.Th>line</Table.Th><Table.Th>text of the record</Table.Th><Table.Th>meaning</Table.Th></Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {RECORD_LINES.map((r) => (
+              <Table.Tr key={r.line} data-record-line={r.line}>
+                <Table.Td>{r.line}</Table.Td>
+                <Table.Td><Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{r.text}</Text></Table.Td>
+                <Table.Td>{r.means}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </PanTable>
+      </Box>
+      <Box data-counts="">
+        <Title order={5}>Catalogue counts</Title>
+        <OriginMark of="reference"
+          note={`counted over data/standards/parameters/ at commit ${CATALOGUE_COMMIT} (${CATALOGUE_DATE}); the catalogue grows`} />
+        <Text size="sm" mt={4} component="div">
+          <ul style={{ marginTop: 4, paddingLeft: 20 }}>
+            <li>{COUNTS.nrtl} NRTL pairs ({COUNTS.uniquac} UNIQUAC, {COUNTS.wilson} Wilson).</li>
+            <li>{COUNTS.oneArticle} of the {COUNTS.nrtl} NRTL pairs cite one article.</li>
+            <li>{COUNTS.heldOutNone} held out nothing: their grade is in-sample.</li>
+            <li>{COUNTS.capped} carry a cap: a clean grade on one temperature or one laboratory.</li>
+            <li>{COUNTS.severe} carried the grade severe at that commit; a severe pair is promoted and announced as severe, and only a rejected one is kept out.</li>
+            <li>{COUNTS.reviewedByPerson} have been reviewed by a person.</li>
+          </ul>
+        </Text>
+      </Box>
+    </Stack>
+  );
+
+  const mapNode = (
+    <Box data-map="">
+      <OriginMark of="reference" note="the engine's residual kinds and the catalogue's records, named in the last column" />
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr><Table.Th>measurement</Table.Th><Table.Th>constraint on the parameters</Table.Th><Table.Th>in the engine</Table.Th></Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {MAP.map((m) => (
+            <Table.Tr key={m.id} data-map-row={m.id}>
+              <Table.Td>{m.measurement}</Table.Td>
+              <Table.Td>{m.constrains}</Table.Td>
+              <Table.Td>
+                {m.where}
+                {m.tool && (
+                  <> · <Anchor component="button" type="button" size="xs"
+                    onClick={() => setActiveMethodTool(m.tool as MethodToolId)}>{m.toolName}</Anchor></>
+                )}
+              </Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+    </Box>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ---------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: DP_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "regression", title: DP_STEPS[0]!.title, pieces: [bench(fitBench), { kind: "step", n: 1 }] },
+    section("nrtl", 2, bench(exampleTau)),
+    section("bubble-point", 3, bench(exampleResidual)),
+    section("identification", 4),
+    section("blocks", 5, bench(exampleBlocks)),
+    section("laboratories", 6),
+    section("objective", 7, bench(exampleStages)),
+    section("grade", 8, bench(exampleGrade)),
+    section("stability", 9),
+    section("record", 10, bench(recordNode)),
+    section("measurements", 11, bench(mapNode)),
+  ];
 
   const doc: LessonDoc = {
-    title: "From a database to binary parameters",
-    lead,
-    question: "You have a ThermoML file for your pair: what NRTL parameters does "
-      + "it give, and how good are they?",
+    form: "handbook",
+    title: "Binary parameters from measured data",
+    question: DP_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {src.example ? "Example file" : src.name}{pair ? `, ${pair[0]} (1) and ${pair[1]} (2)` : ""}:
+          b₁₂ = {fx(outcome?.b12, 1)} K, b₂₁ = {fx(outcome?.b21, 1)} K; largest residual {fx(outcome?.maxErr, 3)} {unit}{" "}
+          over {outcome ? outcome.kept.length : "…"} points; grade {outcome?.grade ?? "…"}, carried as {outcome?.capped.grade ?? "…"}.
+        </Text>
+        <OriginMark of={["engine", "page"]}
+          note="the parameters and the residuals are the engine's run in the browser; the grade is the page's arithmetic on them" />
+      </Group>
+    ),
     steps: DP_STEPS, quiz: DP_QUIZ, limits: DP_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }, { kind: "step", n: 2 }],
-      try: [{ kind: "bench", node: tryNode }],
-      see: [3, 4, 5, 6, 7, 8].map((n) => ({ kind: "step" as const, n })),
-      why: [{ kind: "bench", node: whyNode }],
-    },
+    blocks,
   };
   return <LessonDocument tool="database-to-parameters" doc={doc} />;
 }
