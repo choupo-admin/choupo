@@ -1079,9 +1079,10 @@ export function ProcessSafetyTool(): JSX.Element {
     <Alert color="yellow" variant="light"
       title="Fictitious reaction, closed liquid reactor, assumed T_D24">
       <Text size="sm">
-        The reaction of the runs does not exist, the reactor has no vapour
-        phase and no decomposition is modelled.  Step 8 states what that
-        means for each number the runs draw.
+        The reaction of the runs is fictitious, the reactor holds a single
+        liquid phase and decomposition lies outside the model.  The section
+        on the test reaction and reactor model states what that means for
+        each number the runs draw.
       </Text>
     </Alert>
   );

@@ -598,19 +598,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  metrology and the epistemology after the engineering -- split out so
     //  nobody has to cross the philosophy of science to learn to interrogate
     //  a Pt100.
-    id: "thermometer-trust", level: "core", blurb: "When a thermometer reading can be trusted.", label: "How do we know a thermometer is right?",
+    id: "thermometer-trust", level: "core", blurb: "Gas thermometer, ITS-90 and the limits of agreement as validation.", label: "Thermometer validation",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "That a thermometer is never right by itself -- it is right the "
-      + "way a witness is credible: agreeing with itself (Regnault's "
-      + "comparability), agreeing with others (convergence), and being "
-      + "cross-examined by something that does not share its errors. "
-      + "The gas thermometer solved live by the engine (and why its "
-      + "idealised reading is Z times T), ITS-90's own fixed points and the "
-      + "instruments that DEFINE the scale (not the only ones that measure "
-      + "on it), what a quoted platinum melting point is worth, and Hasok "
-      + "Chang's four circles, labelled as his interpretation.",
+    teaches: "The constant-volume gas thermometer solved by the engine, with the error of its idealised reading and the extrapolation to zero pressure; the realisation of ITS-90 by fixed points and overlapping defining instruments; the range of the platinum resistance thermometer; the status of a quoted platinum melting point; comparability and convergence as tests that detect disagreement and leave a shared error in place; and Chang's four circles of validation.",
     theory: "sec:its90",
   },
   {
@@ -2110,15 +2102,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process safety", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Why every protective layer is itself a system that can fail (Gall "
-      + "beside Kletz), read through Flixborough and Bhopal. Stoessel's "
-      + "cooling-failure scenario run by the engine on a fictitious "
-      + "reaction: accumulation, MTSR, the class of the scenario against "
-      + "the class of the process, the margin to the bubble point, on a "
-      + "batch and dosed, with a dosing vessel sized so its whole content "
-      + "cannot take the reactor past its limits. A 50 bar ammonia loop that "
-      + "carries about four times as much ammonia in the recycle stream, which the "
-      + "engine cannot call safer from its inventory alone.",
+    teaches: "Inherent safety and layers of protection as a handbook chapter with a live engine: Gall beside Kletz, Flixborough and Bhopal; Stoessel's cooling-failure scenario on a fictitious reaction (accumulation, MTSR, technical limit as a bubble point, T_D24, the five criticality classes); a batch and a dosed reactor, the class of a scenario against the class of the process, the margin along the run; a dosing vessel that bounds a feed failure; a 150 bar and a 50 bar ammonia loop with volumetric flow, a partial inventory and, at 50 bar, about four times as much ammonia in the recycle stream; each relation as the engine evaluates it, with nine worked examples.",
     theory: "ch:batch-adiabatic",
   },
   //  COMMISSIONED 2026-10-11 (DEV.md 4c C61): "E depois outro sobre design
@@ -2134,7 +2118,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Design Guide's relief chapter is deep-linked from the page itself.
   //  First version, for Vitor's review.
   {
-    id: "overpressure", level: "core", blurb: "Pick the credible overpressure scenario that sizes a relief device.",
+    id: "overpressure", level: "core", blurb: "Relief scenarios, pressure levels and sizing of gas, liquid and fire devices.",
     label: "Designing for overpressure: scenarios, devices and relief sizing",
     discipline: "Process safety", kind: "construction",
     status: "live",
@@ -2170,23 +2154,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the Theory Guide has no fire chapter.  First version, for Vitor's
   //  review.
   {
-    id: "pool-fire", level: "core", blurb: "Compute how far a pool fire's radiation reaches.",
+    id: "pool-fire", level: "core", blurb: "Radiant flux of a pool fire and the distance to each threshold.",
     label: "Pool-fire radiation and the distance it sets",
     discipline: "Process safety", kind: "construction",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "How far a pool fire's radiation reaches, built from the fuel "
-      + "up: the heat of combustion from the catalogue's formation "
-      + "enthalpies, the Burgess burning rate calibrated on one public-domain "
-      + "NIST measurement and checked on another, the flame height by Thomas "
-      + "and by Heskestad against measured heights, the emissive power by "
-      + "energy and by Mudan and Croce's smoke correlation (and why it does "
-      + "not fit a methanol flame), the point-source and solid-flame models "
-      + "side by side -- apart near the fire, the same law far away -- and "
-      + "the still-air distance to four published thresholds, each with the "
-      + "receiver and exposure its source states, set beside the separation "
-      + "the acetic-acid plant's layout declares -- a consequence for one "
-      + "scenario, not a risk and not a certified siting distance.",
+    teaches: "How far a pool fire's radiation reaches, evaluated from the fuel upward: heat of combustion from the catalogue's formation enthalpies, the Burgess burning rate calibrated on one NIST measurement and checked on another, flame height by Thomas and by Heskestad against measured heights, emissive power by energy balance and by Mudan and Croce, the point-source and solid-flame receiver models with their far-field limit, and the still-air distance to four published thresholds, each with the exposure its source states, beside the separation a layout case declares. A consequence for one scenario, not a siting distance. No engine run.",
     theory: "ch:integrals",
   },
   //  COMMISSIONED 2026-11-08 (DEV.md 4c C247, Vitor: the design of chimneys,
@@ -2199,13 +2172,13 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  a plant sends to its neighbours.  Which coefficients were read and which
   //  were not is stated on the page itself.
   {
-    id: "stack-dispersion", level: "core", blurb: "Find the stack height that keeps ground concentration under a limit.",
-    label: "How tall must the stack be? Gaussian plume dispersion",
+    id: "stack-dispersion", level: "core", blurb: "Least stack height that keeps the ground concentration under a limit.",
+    label: "Stack height: Gaussian plume dispersion",
     discipline: "Process safety", kind: "construction",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:stack-dispersion",
-    teaches: "How tall a stack must be so the gas it emits reaches the ground diluted enough: the Gaussian plume with the ground's reflection derived as an image source, Pasquill's six weather classes from Turner's day-and-night key, Briggs' spread curves for open country and town, Briggs' buoyant plume rise, the ground maximum and where it falls, and the least stack height for a declared limit, beside the good-engineering-practice height against building downwash. Four live figures: the class picker, the plume in side view with its image, the ground concentration of all six classes, and a plan view with a fence. The flue gas of a Gibbs reactor is read from a run. Which coefficients were read and which were not is stated on the page.",
+    teaches: "The height of a stack for a declared ground-level limit: the Gaussian plume with the ground's image source, Pasquill's six stability classes from Turner's key, Briggs' spread fits for open country and town, Briggs' buoyant plume rise, the ground-level maximum and where it falls, and the least stack height beside the good-engineering-practice height against building downwash. Four live figures and seven worked examples; the last reads the flue gas of a Gibbs reactor from an engine run. The sources list states which coefficients were read.",
   },
   //  COMMISSIONED 2026-10-21 (DEV.md 4c C136): "Regista isto para fazer no
   //  Sabado porque e muito importante" -- secondary containment, the bund a
@@ -2221,19 +2194,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  containment chapter (the Design Guide's section is linked from the
   //  page).  First version, for Vitor's review.
   {
-    id: "bund", level: "core", blurb: "Size a bund as a passive barrier among the protection layers.",
+    id: "bund", level: "core", blurb: "Geometric, net and useful capacity of a bund, and four failure scenarios.",
     label: "Secondary containment: designing a bund",
     discipline: "Process safety", kind: "construction",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Why a plant limits the consequences of a failure: the bund as a "
-      + "passive barrier among the layers of protection. Every cubic metre "
-      + "of a spill accounted for (tank, bund, over the wall, drain); "
-      + "geometric, net and useful capacity; displacement, slope, freeboard "
-      + "and rain. The 110 % / 25 % rule as a teaching example traced to "
-      + "HSE guidance, never a universal obligation. A rupture, a leak and "
-      + "a drain left open, integrated in time, and an exercise on three "
-      + "tanks.",
+    teaches: "Secondary containment as a passive barrier among the layers of protection; the volume balance of a spill (tank, bund, over the wall, drain); geometric, net and useful capacity with displacement, floor slope, freeboard and rain; the 110 % / 25 % rule as an example traced to HSE guidance; the level a spill reaches; rupture, leak, rain first and an open drain integrated in time; wall load; and a worked example on three tanks of 20, 15 and 10 m3. The arithmetic is the chapter's own, the twin of the engine's BundArithmetic.H.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-17 (DEV.md 4c C75, slice 2): "Podes fazer um

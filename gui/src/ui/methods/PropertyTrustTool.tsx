@@ -423,9 +423,9 @@ export function PropertyTrustTool(): JSX.Element {
             until someone looks.
           </Text>
           <Text size="xs" c={INK} mt={6}>
-            The epistemology behind this page’s method — testing instruments
-            without possessing the truth, Regnault’s comparability — is the
-            deep dive: <em>How do we know a thermometer is right?</em>
+            The method rests on testing instruments without possessing the
+            true value (Regnault’s comparability); its treatment is in the
+            chapter <em>Thermometer validation</em>.
           </Text>
         </Box>
 

@@ -497,8 +497,8 @@ describe("pool fire: the handbook form (C535)", () => {
     for (let n = 1; n <= 8; n++) expect(TOOL, `Example ${n}`).toContain(`<Example n={${n}}`);
   });
   it("the two other chapters' links keep their target titles", () => {
-    expect(POOL_STEPS.map((s) => s.title)).toContain("How fast the pool burns: the Burgess correlation, and one measurement");
-    expect(POOL_STEPS.map((s) => s.title)).toContain("What a layout case declares, beside what the fire says");
+    expect(POOL_STEPS.map((s) => s.title)).toContain("Burning rate: the Burgess correlation and one measurement");
+    expect(POOL_STEPS.map((s) => s.title)).toContain("Separation declared by a layout case and the flux at it");
   });
   it("the text types no computed result: the examples compute them", () => {
     const body = POOL_STEPS.map((s) => s.body).join(" ");

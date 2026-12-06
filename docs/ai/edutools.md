@@ -21,7 +21,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Temperature** (`what-is-temperature`, introductory): Heat direction, units and scales, thermometer measurement, reported value.
 - **Entropy** (`what-is-entropy`, introductory): Entropy balance, third-law datum, the ledger of a gas, generation.
 - **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
-- **How do we know a thermometer is right?** (`thermometer-trust`, core): When a thermometer reading can be trusted.
+- **Thermometer validation** (`thermometer-trust`, core): Gas thermometer, ITS-90 and the limits of agreement as validation.
 - **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
 - **COSMO-SAC** (`cosmo-sac-theory`, advanced): Activity coefficients from sigma-profiles, with the engine.
 - **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
@@ -140,10 +140,10 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Process safety
 
 - **Process safety: inherent safety and layers of protection** (`process-safety`, introductory): Removal of the hazard before protective layers are added.
-- **Designing for overpressure: scenarios, devices and relief sizing** (`overpressure`, core): Pick the credible overpressure scenario that sizes a relief device.
-- **Pool-fire radiation and the distance it sets** (`pool-fire`, core): Compute how far a pool fire's radiation reaches.
-- **How tall must the stack be? Gaussian plume dispersion** (`stack-dispersion`, core): Find the stack height that keeps ground concentration under a limit.
-- **Secondary containment: designing a bund** (`bund`, core): Size a bund as a passive barrier among the protection layers.
+- **Designing for overpressure: scenarios, devices and relief sizing** (`overpressure`, core): Relief scenarios, pressure levels and sizing of gas, liquid and fire devices.
+- **Pool-fire radiation and the distance it sets** (`pool-fire`, core): Radiant flux of a pool fire and the distance to each threshold.
+- **Stack height: Gaussian plume dispersion** (`stack-dispersion`, core): Least stack height that keeps the ground concentration under a limit.
+- **Secondary containment: designing a bund** (`bund`, core): Geometric, net and useful capacity of a bund, and four failure scenarios.
 
 ### Flowsheeting & numerics
 

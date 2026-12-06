@@ -165,7 +165,7 @@ describe("the lesson, stated as the page's one job", () => {
   });
 
   it("points the epistemology at the deep dive rather than carrying it", () => {
-    expect(prose(SRC)).toContain("How do we know a thermometer is right?");
+    expect(prose(SRC)).toContain("Thermometer validation");
     expect(SRC).not.toContain("Inventing Temperature");
   });
 

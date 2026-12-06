@@ -282,7 +282,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "How fast the pool burns: the Burgess correlation, and one measurement",
+    title: "Burning rate: the Burgess correlation and one measurement",
     body: "A pool burns as fast as its flame feeds heat back to the surface to evaporate it.  Burgess, "
       + "Strasser and Grumer at the US Bureau of Mines found that the burning rate of a large pool "
       + "scales with the ratio of the heat of combustion of a kilogram to the heat needed to warm it "
@@ -598,7 +598,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
   },
   {
     n: 12,
-    title: "What a layout case declares, beside what the fire says",
+    title: "Separation declared by a layout case and the flux at it",
     body: "The plant-layout chapter shows a case declaring separation distances between kinds of "
       + "equipment, with a source and a reason, and records that Choupo ships no spacing table because "
       + "the published ones grant no right to copy them.  A distance of that kind has a calculation "

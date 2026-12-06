@@ -244,7 +244,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "pool-fire",
       toolLabel: "Pool-fire radiation and the distance it sets",
-      stepTitle: "What a layout case declares, beside what the fire says",
+      stepTitle: "Separation declared by a layout case and the flux at it",
       body: "The pool-fire page computes how far a fire's radiation reaches "
         + "before it falls to published thresholds, and sets it beside the "
         + "distances the acetic-acid plant declares.",

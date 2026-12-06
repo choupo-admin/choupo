@@ -1542,7 +1542,6 @@
       ]
     },
     "overpressure": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Center for Chemical Process Safety (2017). Guidelines for Pressure Relief and Effluent Handling Systems, 2nd ed. Wiley-AIChE. ISBN 978-0-470-76773-3.",
@@ -1575,7 +1574,6 @@
       ]
     },
     "pool-fire": {
-      "pageSources": "Sources, how each was reached, and its licence",
       "references": [
         {
           "text": "Beyler, C. L. (2016). Fire Hazard Calculations for Large, Open Hydrocarbon Fires. In: SFPE Handbook of Fire Protection Engineering, 5th ed. Springer, pp. 2591–2663.",
@@ -1637,7 +1635,6 @@
       ]
     },
     "bund": {
-      "pageSources": "Sources, what kind of authority each is, and how each was reached",
       "references": [
         {
           "text": "Mannan, M. S. (ed.) (2012). Lees' Loss Prevention in the Process Industries, 4th ed. Butterworth-Heinemann. ISBN 978-0-12-397189-0.",
@@ -1651,7 +1648,6 @@
       ]
     },
     "stack-dispersion": {
-      "pageSources": "Sources, and which were read",
       "references": [
         {
           "text": "Hanna, S. R.; Briggs, G. A.; Hosker, R. P., Jr. (1982). Handbook on Atmospheric Diffusion. DOE/TIC-11223.",
@@ -4612,6 +4608,30 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read",
             "date": "2026-12-05"
+          }
+        }
+      ]
+    },
+    "thermometer-trust": {
+      "references": [
+        {
+          "text": "Preston-Thomas, H. (1990). The International Temperature Scale of 1990 (ITS-90). Metrologia 27(1), 3–10.",
+          "doi": "10.1088/0026-1394/27/1/002",
+          "note": "The fixed points, the defining instruments and their ranges, and the platinum resistance thermometer between 13.8033 K and 1234.93 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1088/0026-1394/27/1/002: author, title, container, volume 27, issue 1, pages 3-10 and year 1990 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Chang, H. (2004). Inventing Temperature: Measurement and Scientific Progress. Oxford University Press, New York.",
+          "doi": "10.1093/0195171276.001.0001",
+          "note": "Regnault's comparability, the extension of the scale beyond the fixed points, and the circularity of validating a thermometer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/0195171276.001.0001: author Chang, title Inventing Temperature, publisher Oxford University Press New York, year 2004 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
           }
         }
       ]

@@ -53,8 +53,8 @@
 
   NOT read: Stoessel's book itself and Kletz and Amyotte's handbook (its five
   headings are named from the library record; the definitions are ours).  The
-  title of Kletz's 1978 paper is cited by journal and date only: its words
-  include a second-person pronoun and the chapter keeps no such word.
+  title of Kletz's 1978 paper is quoted as published: a cited title is the
+  source's words, not the chapter addressing its reader.
 
   CODE PATHS, BINARIES AND RECIPE LINES live in SAFETY_TECH_NOTES, drawn in
   a collapsed technical note, not in the chapter's prose.
@@ -130,6 +130,9 @@ export const SAFETY_QUOTES: readonly SafetySource[] = [
     cite: "J. Gall, The Systems Bible (3rd ed. of Systemantics, 2002), ch. 11",
     text: "A COMPLEX SYSTEM THAT WORKS IS INVARIABLY FOUND TO HAVE EVOLVED "
       + "FROM A SIMPLE SYSTEM THAT WORKED." },
+  { id: "kletz-1978",
+    cite: "T. Kletz, Chemistry and Industry, 6 May 1978 (the paper's title)",
+    text: "What you don't have, can't leak" },
   { id: "amyotte-2009",
     cite: "Amyotte, Khan & Kletz, IChemE Symp. Ser. 155 (Hazards XXI, 2009), "
       + "Hierarchy of controls",
@@ -154,8 +157,8 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "chemist: he joined ICI as a research chemist in 1944, managed "
       + "plants, and from 1968 was its first technical safety adviser; his "
       + "autobiography is titled By Accident ... a Life Preventing Them in "
-      + "Industry (2000).  His 1978 paper in Chemistry and Industry (6 May) "
-      + "argues for reducing inventory.  The two say one thing from two "
+      + "Industry (2000).  His 1978 paper in Chemistry and Industry (6 May), "
+      + "\"What you don't have, can't leak\", argues for reducing inventory.  The two say one thing from two "
       + "sides.  Every protective layer (an alarm, an interlock, a scrubber, "
       + "a relief valve) is itself a system, with its own ways of failing, "
       + "its own maintenance and its own bypass switch.  Removing a hazard "

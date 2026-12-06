@@ -1970,80 +1970,76 @@ stores, each with its own hours), no mixed sequencing inside a campaign, no
 per-product mass balances, and a clean is hours here, not a cleaning
 validation (EU GMP Annex~15).
 
-\subsection{How tall must the stack be? Gaussian plume dispersion}\label{sec:edu-stack-dispersion}
-
+\subsection{Stack height: Gaussian plume dispersion}\label{sec:edu-stack-dispersion}
+\noindent\textit{\small Tool:} \code{tool=stack-dispersion}.
 \declaredanchor{ch:stack-dispersion}
+A handbook chapter on the height a stack needs for a declared ground-level limit: the Gaussian plume with the ground's image
+source, Pasquill's six stability classes assigned by Turner's key, Briggs' spread fits for open country and town, Briggs' buoyant
+plume rise, the ground-level maximum and where it falls, and the least stack height beside the good-engineering-practice height
+against building downwash.  Four live figures (Turner's key, the plume in side view with its image, the ground concentration of the
+six classes, a plan view with a fence) and seven worked examples follow the quantities; the last runs a Gibbs burner in the engine and
+reads its flue gas for the emission rate and the exit velocity.  The engine has no dispersion model: the dispersion is the chapter's
+own arithmetic, and the chapter names where it departs from the regulatory models (the 10\,m wind at every height, the whole rise
+placed at the stack, Briggs' buoyancy rise without the momentum rise, no mixing-height lid).  The sources list states which
+coefficients were read; the limit value is declared with its source and date, and none is compiled in.
 
-\noindent\textit{\small Tool:} \code{tool=stack-dispersion}.  \textit{\small
-Case it starts from:} \code{steady/gibbs/gibbs06\_thermal\_nox}, run in the
-browser by a button on the page, whose outlet stream \code{flueGas} is read;
-the toy half runs no engine.
+\subsection*{Pool-fire radiation and the distance it sets \quad(\code{tool=pool-fire})}\label{sec:edu-pool-fire}
+A handbook chapter on the radiant flux a pool fire delivers to a receiver and the still-air distance at which it falls to four
+published thresholds.  Thirteen sections, each named by its quantity: the heat of combustion from the catalogue's formation
+enthalpies (Hess, with Watson's latent heat as the engine evaluates it), the Burgess burning rate calibrated on one NIST pan and
+checked on another, the heat release rate, the flame height by Thomas and by Heskestad against measured heights, the emissive power
+by energy balance and by Mudan and Croce, the point-source and solid-flame receiver models with the cylinder view factor,
+transmissivity, the comparison of the two models and its far-field limit $4\chi_E/(\pi\chi_\mathrm{r})$, the thresholds with the
+exposure each source states, and the separation a layout case declares.  The figure draws flux against distance for both models with
+the thresholds on it, and eight worked examples are computed at its controls.  The engine contains no fire-radiation model; the
+arithmetic is the chapter's, with every fuel property read from the catalogue records, and the result is a consequence for one
+scenario, not a siting distance.
+\declaredanchor{ch:integrals}
 
-\subsubsection*{The question}
+\subsection*{Secondary containment: designing a bund \quad(\code{tool=bund})}\label{sec:edu-bund}
+A handbook chapter on the bund as the secondary containment of a tank.  One figure and one set of controls (length, width, wall
+height, freeboard, floor slope, capacity rule, rain) drive nine worked examples: the geometric capacity $V_\mathrm{geo}=A\,h_\mathrm{w}$
+with the sloped floor, the volume displaced by each tank, the net volume of Choupo's layout check and the useful capacity, rain, the
+110\,\%/25\,\% rule as a teaching example traced to its guidance, the level a spill reaches and the volume that overtops, rupture,
+leak, rain-first and open-drain scenarios integrated against a volume balance, the wall height and wall load, and three tanks in one
+bund.  The arithmetic is evaluated in the browser; it is the twin of \code{BundArithmetic.H}, which deducts every footprint at the wall
+top on a flat floor with no freeboard, and the sloped floor, the freeboard, the useful capacity and the scenarios extend it.  The
+chapter is not a compliance check.
+\declaredanchor{ch:size-vessel}
 
-\emph{How tall must my stack be so that the gas it emits reaches the ground
-diluted enough?  Why does a taller stack lower the ground concentration, why is
-a calm clear night the bad case far from an elevated source and a sunny
-afternoon the bad case close in, and how does a limit value become a stack
-height?}
+\subsection*{Overpressure: scenarios, devices and relief sizing \quad(\code{tool=overpressure})}\label{sec:edu-overpressure}
+A handbook chapter on the sizing of pressure-relief devices.  The device is sized for the credible cause that needs the largest
+discharge area at its own relieving state, not for the cause with the largest mass flow.  Sections: the operating, design, set and
+relieving pressures with the accumulation allowances; the devices and back pressure; the governing scenario; the causes (blocked
+outlet, external fire, cooling or reflux failure, runaway, tube rupture, thermal expansion); the critical and subcritical gas
+equations; the liquid equation; the standard orifice; disposal; two-phase venting of a runaway.  Six worked examples run the engine for
+$Z$, $k$, the boiling temperature and the latent heat at the relieving state (an ammonia loop at 150 and 50\,bar, an acetone drum in a
+fire); the sizing arithmetic is the chapter's own, held to the published API~520 examples.  Where the engine is not the standard, both
+are named: $k$ is the ideal-gas ratio $c_p^\mathrm{ig}/(c_p^\mathrm{ig}-R)$, the engine's fire case takes the whole wetted area, and
+the engine's sizer applies the single-phase liquid equation to a saturated liquid that would flash.
 
-The page has two halves and says which one you are in.  In the \textbf{toy}
-half an emission rate you set feeds four live figures: Turner's key to the
-stability classes with the cell for your weather lit (day or night, sun or
-cloud, wind), whose class colours the other figures; the plume in side view
-with its $\pm\sigma_z$ envelope and the image source below the ground, with
-sliders for the stack height, the wind, the exit velocity, the diameter and the
-temperatures; the ground-level concentration along the wind on log axes, the six
-classes drawn faint, the maximum marked with its distance and your limit as a
-horizontal line; and a plan view of ground isopleths with a fence of the radius
-you choose, so that the maximum is seen inside or outside it.  The page then
-inverts the question: the least stack height for which the worst of the allowed
-classes keeps the maximum under your limit, beside the good-engineering-practice
-height against building downwash.  In the \textbf{engine} half a button runs
-the methane burner, reads the \code{flueGas} stream (its flow, temperature,
-pressure and the mole fraction of NO) and converts it to an emission rate and a
-buoyancy flux for a diameter and a stack-gas temperature you set.
+\subsection*{Process safety: inherent safety and layers of protection \quad(\code{tool=process-safety})}\label{sec:edu-process-safety}
+A handbook chapter with a live engine.  The opening paragraph is the summary: a protective layer is a system with its own ways of
+failing, so the hazard is removed or reduced before layers are added.  The figure stands first: the temperature $T_\mathrm{cf}$ reached
+if the cooling fails at time $t$, for a batch and a dosed reactor on a fictitious reaction, with the technical limit, the assumed
+$T_\mathrm{D24}$ and the process temperature.  Sections, each titled by its quantity: cooling failure, accumulation and the MTSR; the
+technical limit (the engine's bubble point at 1.013\,bar against the lowest normal boiling point); the five criticality classes; the
+test reaction; the batch; semi-batch dosing; the failure instant and the class of the process; feed failure and the dosing vessel; the
+hierarchy of controls; the Flixborough and Bhopal case histories; attenuation by pressure on two ammonia loops; inventory and
+volumetric flow.  The engine integrates the adiabatic energy balance on component enthalpies, and the textbook estimate
+$T_\mathrm{p} + X_\mathrm{ac}\,\Delta T_\mathrm{ad}\,M_\mathrm{f}/M(t)$ holds the specific heat constant; both are shown.  Nine worked
+examples on the engine's runs.
+\declaredanchor{ch:batch-adiabatic}
 
-\subsubsection*{What the engine says}
-
-Nothing about dispersion: Choupo has no dispersion model, no fired-unit type and
-no stack as a sized item (its combustors are Gibbs reactors).  The stream is
-read and never recomputed; $Q$ is the stream's NO flow times the molar mass from
-the catalogue, held by the page's test to the flow the engine published.  The
-dispersion is the page's own arithmetic, held by hand calculations written in
-its test: the image-source slope at the ground, the normalisation of the
-plume, a worked example, the closed-form maximum $2Q/(\pi e u H^{2})\,
-\sigma_z/\sigma_y$ at $\sigma_z=H/\sqrt{2}$, and the inversion (the reported
-height puts the maximum at the limit to one per cent).  \emph{Which coefficients
-were read:} the urban sigma set and the good-engineering-practice formula; the
-open-country set, Turner's table of classes and Briggs' rise constants were
-written from the standard tabulation and are marked unread on the page.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Choose a sunny afternoon at 2.5\,m/s and read the ground-concentration figure:
-the unstable curve is high and close to the stack.  Switch to night, clear: the
-class becomes F, and far down the wind its curve rises above the unstable ones
-while its maximum slides to the edge of the window.  Raise the stack height and
-watch the maximum fall roughly as $1/H^{2}$; then type a limit, its source and
-its date, and read the least stack height, and move the fence to see whether the
-maximum falls inside it.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That the stack height the page gives is a permit.}  It is the answer of
-a lesson's plume model to a limit you typed.  The limit is yours, with its
-averaging time; an air-quality assessment follows the model its regulator names.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Flat ground, no terrain and no building wake beyond the good-engineering-practice
-rule; no chemistry, deposition or washout (the NO of a flue gas turns into
-NO$_2$ in the air); the $10$\,m wind at every height and the whole plume rise
-taken at the stack; no averaging-time correction; a cold jet's momentum rise not
-built; maxima outside $100$\,m to $10$\,km only flagged.
+\subsection*{Thermometer validation and the temperature scale \quad(\code{tool=thermometer-trust})}\label{sec:edu-thermometer-trust}
+A handbook chapter on the validation of a thermometer against a temperature known only through thermometers.  The engine solves the
+compressibility factor of nitrogen at 500.012\,K on a pressure scan whose upper end is a control; the chapter derives the first-order
+expansion of the Soave--Redlich--Kwong cubic, $Z-1=(b-a/RT)P/RT$, the model's second virial coefficient, and reports the error
+$(Z-1)T$ of the idealised gas thermometer and the intercept of a least-squares line extrapolated to zero pressure.  Further sections
+give the realisation of ITS-90 (fixed points, four overlapping defining instruments, the range of the platinum resistance
+thermometer), the status of a quoted platinum melting point above the highest fixed point, comparability with an example of a shared
+calibration error, and the four circles of validation after Chang.  Five worked examples; the fixed points are declared, not computed.
+\declaredanchor{sec:its90}
 
 \subsection{Demand forecast for a drug product}\label{sec:edu-demand-forecast}
 

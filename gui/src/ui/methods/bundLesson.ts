@@ -477,7 +477,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "pool-fire",
       toolLabel: "Pool-fire radiation and the distance it sets",
-      stepTitle: "How fast the pool burns: the Burgess correlation, and one measurement",
+      stepTitle: "Burning rate: the Burgess correlation and one measurement",
       body: "A pool burns at a rate per square metre of its surface, so the "
         + "pool the bund makes sets the fire.  The pool-fire chapter builds that "
         + "rate from the fuel up and carries it to a radiation distance.",

@@ -719,7 +719,10 @@ describe("process-safety: the handbook form", () => {
     expect(tool.indexOf("pieces: [bench(cf.figure), st(5)")).toBeGreaterThan(-1);
   });
   it("addresses no reader: no second person in any string of the chapter", () => {
-    const body = strings.replace(/\bSPDX[^\n]*|Credit and attribution[^\n]*/g, "");
+    // A cited title is the source's words, not the chapter addressing its
+    // reader: Kletz's 1978 title is quoted as published.
+    const body = strings.replace(/\bSPDX[^\n]*|Credit and attribution[^\n]*/g, "")
+      .replace(/What you don't have, can't leak/g, "");
     expect(body).not.toMatch(/\b(you|your|yours|yourself)\b/i);
     expect(body).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Choose|Predict)\b/);
   });
