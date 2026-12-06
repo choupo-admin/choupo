@@ -27,83 +27,59 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  THE DEEP DIVE behind "What is a temperature?" -- split out 2026-08-29 on
-  the owner's pedagogical ruling: the main page installs ONE mental model in
-  10-15 minutes, and nobody should have to cross the philosophy of science
-  before learning to interrogate a Pt100.  The reader who WANTS the
-  epistemology comes here, and gets it whole.
+  "Thermometer validation and the temperature scale" (tool `thermometer-trust`),
+  the second chapter on temperature: the constant-volume gas thermometer solved
+  by the engine, the realisation of ITS-90, and the circularity of validating
+  a measurement.  The sections' text is in thermometerTrustLesson.ts; this file
+  holds the figure, the examples and the helpers the tests read.
 
-  ONE question: how do we know a thermometer is right?  Answered in three
-  movements -- the instrument that historically bridged definition and
-  measurement (the gas thermometer, solved live by the engine in the
-  reader's browser); the scale that dissemination actually runs on (ITS-90's
-  own fixed points, and what happens above the last one); and the
-  epistemological story (Regnault, Wedgwood, Duhem, and Hasok Chang's
-  Inventing Temperature), which is not a digression, because the reader has
-  just watched every one of its circles happen in the two engine-run pages.
+  Every compressibility factor is an engine run of
+  `props/thermo/temperature01_gas_thermometer` in the browser; the pressure
+  control rewrites the case's own scan bound and the engine re-answers.  No
+  physics is evaluated here: the extrapolation is a least-squares line through
+  the engine's rows, and the fixed-point table is declared and marked so.
 
-  CORRECTED 2026-09-28, after an external review the owner forwarded.  Four
-  absolutes in the text were errors and are fixed: platinum's melting point
-  "cannot be said to a tenth of a degree" contradicted the page's own "the
-  digits may be earned" (not being a defining fixed point is not an
-  uncertainty -- the page asks for the source and the budget); "above silver
-  nothing can be touched / there is no resistor" confused how the scale is
-  DEFINED with which sensors EXIST; "Z leaves 1 the moment the pressure is
-  real" (Z can equal 1 at a finite pressure by compensation, which is not
-  ideality); and T_reading = Z T is now stated as the IDEALISED thermometer.
-  Chang's synthesis is labelled as his reading, and the review's
-  common-standard exercise joined the comparability argument.
-  DECLINED: re-layering the page into instrument basics / scale / history.
-  This is the deep dive the 2026-08-29 ruling split out precisely to hold
-  the epistemology whole; repeatability, calibration and traceability are
-  the MAIN page's (its part B, section 8), and restating them here would be
-  a second home.  Also declined: dropping the Sommerfeld epigraph -- it is
-  marked as an unverified attribution, and this page's reader chose to go
-  deeper.
-
-  DELETED FROM THE OLD VERSION, by ruling, and recorded so it is not
-  innocently reintroduced: the analogy equating a numerical solver's initial
-  guess with Chang's epistemic iteration.  It was literarily neat and
-  conceptually dangerous -- a numerical seed and the epistemology of
-  measurement are not the same thing, and an elegant analogy that can
-  install a wrong association is worse than none.  (The page's own test
-  bans the analogy's wording outright, this comment included.)
-
-  ZERO PHYSICS IN TYPESCRIPT: every compressibility factor is an engine run
-  of `props/thermo/temperature01_gas_thermometer` in the reader's own
-  browser; the pressure knob rewrites the case's own scan bound and the
-  engine re-answers.
+  Exports read elsewhere: TEMPERATURE_WITNESS, the declared fixed points, the
+  four circles and the readers of the scan (tests/thermometerTrustTool.test.ts),
+  and the quiz and step lists (tests/lessonQuiz.test.ts).  T_SUBJECT_K, the
+  temperature the scan is run at, is imported from the chapter "Temperature":
+  one home for the number.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Alert, Badge, Box, Group, Loader, Slider, Stack, Text, Title }
+import { Alert, Box, Group, Loader, Slider, Stack, Table, Text, Title }
   from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
-import { KnobField } from "./knobPanel.js";
+import { KnobField, KnobNumber } from "./knobPanel.js";
 import { Tex } from "./lessonStep.js";
-import { T_SUBJECT_K } from "./WhatIsTemperatureTool.js";
-import { OriginMark } from "./origin.js";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
+import { T_HOT_K, T_SILVER_K, T_SUBJECT_K } from "./WhatIsTemperatureTool.js";
+import { OriginMark, type EngineRun } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  THERMOMETER_LIMITS, THERMOMETER_OPENING, THERMOMETER_QUIZ, THERMOMETER_STEPS,
+} from "./thermometerTrustLesson.js";
+
+export { THERMOMETER_QUIZ, THERMOMETER_STEPS } from "./thermometerTrustLesson.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const TEXT = "var(--mantine-color-text)";
 const GRID = "var(--mantine-color-default-border)";
 const ACCENT = "var(--mantine-primary-color-filled)";
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
 
-/** The bundled tutorial this page runs in the browser. */
+/** The bundled tutorial this chapter runs in the browser. */
 export const TEMPERATURE_WITNESS = "props/thermo/temperature01_gas_thermometer";
 const PROPS_DICT = "system/propsDict";
 
 /** ITS-90's own defining fixed points ABOVE the triple point of water --
  *  DECLARED, not computed here, and marked as such wherever they are shown.
  *
- *  Provenance, marked exactly as the epigraphs are: these are the values of
- *  the International Temperature Scale of 1990 as it is universally quoted
- *  (Preston-Thomas, Metrologia 27 (1990) 3-10, plus its erratum).  This
- *  repository has NOT read them back against the BIPM text, and the page says
- *  so rather than letting a table look measured. */
+ *  Provenance: these are the values of the International Temperature Scale of
+ *  1990 as it is universally quoted (Preston-Thomas, Metrologia 27 (1990)
+ *  3-10, plus its erratum).  This repository has NOT read them back against
+ *  the BIPM text, and the chapter says so. */
 export const ITS90_ABOVE_WATER: readonly { what: string; T: number }[] = [
   { what: "gallium (melting)",   T: 302.9146 },
   { what: "indium (freezing)",   T: 429.7485 },
@@ -117,9 +93,17 @@ export const ITS90_ABOVE_WATER: readonly { what: string; T: number }[] = [
 
 /** The HIGHEST defining fixed point ITS-90 has.  Above it the scale is
  *  realised by radiation thermometry referred back to silver, gold or
- *  copper -- which says where a measurement's calibration is traced to, not,
- *  by itself, how uncertain it is (corrected 2026-09-28). */
+ *  copper, which states where a calibration is traced to and not, by itself,
+ *  how uncertain it is. */
 export const ITS90_TOP_K = 1357.77;
+
+/** The platinum resistance thermometer's defining interval [K]: the triple
+ *  point of equilibrium hydrogen, and the freezing point of silver (the upper
+ *  bound is T_SILVER_K, imported from the chapter "Temperature"). */
+export const SPRT_LO_K = 13.8033;
+
+/** Normal boiling point of liquid hydrogen as the chapter quotes it [K]. */
+export const T_LH2_K = 20.39;
 
 /** Platinum's melting point, as it is usually quoted.  It is NOT an ITS-90
  *  fixed point: it is a measurement made ON the scale, in the extrapolated
@@ -127,74 +111,68 @@ export const ITS90_TOP_K = 1357.77;
 export const T_PT_MELT_C = 1768.3;
 export const T_PT_MELT_K = T_PT_MELT_C + 273.15;
 
-/** Chang's four historical episodes are four CIRCLES: in each, the thing you
- *  would need in order to justify a measurement is the thing the measurement
- *  was for.  Each carries the escape that was actually found -- which is the
- *  point, because a page that only posed the circularity would leave a
- *  reader with scepticism instead of an engineering practice. */
+/** Where a temperature lies against the platinum resistance thermometer's interval. */
+export function prtRange(T: number): "below" | "inside" | "above" {
+  if (T < SPRT_LO_K) return "below";
+  if (T > T_SILVER_K) return "above";
+  return "inside";
+}
+
+/** Chang's four historical episodes are four CIRCLES: in each, what would
+ *  justify a measurement is what the measurement was for.  Each carries the
+ *  escape that was actually found. */
 export const CHANG_CIRCLES: readonly {
   ch: number; title: string; circle: string; escape: string;
 }[] = [
   {
     ch: 1,
     title: "Keeping the fixed points fixed",
-    circle: "A thermometer is graduated between two phenomena assumed to "
-      + "happen always at the same temperature.  But how was that judged, "
-      + "before any trusted thermometer existed?  And water does not "
-      + "cooperate: it superheats, it bumps, it hisses, and its boiling "
-      + "temperature moves with the vessel, the dissolved air and the "
-      + "pressure.  Cavendish, around 1780: \u201cThe excess of the heat of "
-      + "water above the boiling point is influenced by a great variety of "
-      + "circumstances.\u201d",
-    escape: "A self-improving spiral of quantification: bodily sensation "
-      + "first, then an ordinal thermoscope that ranks without numbering, "
-      + "then a cardinal thermometer.  Each stage is built with the "
-      + "previous one and ends up better than it.",
+    circle: "A thermometer is graduated between two phenomena assumed to happen always at the "
+      + "same temperature.  How that was judged before any trusted thermometer existed is the "
+      + "circle, and water does not cooperate: it superheats, it bumps, and its boiling "
+      + "temperature moves with the vessel, the dissolved air and the pressure.  Cavendish, "
+      + "around 1780: “The excess of the heat of water above the boiling point is influenced "
+      + "by a great variety of circumstances.”",
+    escape: "A self-improving spiral of quantification: bodily sensation first, then an ordinal "
+      + "thermoscope that ranks without numbering, then a cardinal thermometer.  Each stage is "
+      + "built with the previous one and ends up better than it.",
   },
   {
     ch: 2,
     title: "Spirit, air and quicksilver",
-    circle: "The two-point method assumes the fluid expands uniformly with "
-      + "temperature.  To test that you must plot volume against "
-      + "temperature \u2014 and you have no temperature until the thermometer "
-      + "you are testing is trusted.  Chang calls this the problem of nomic "
-      + "measurement, and it is general: you want X, you can only observe "
-      + "Y, you need a law X = f(Y), and f cannot be tested without knowing "
-      + "X.  Mercury, alcohol and air thermometers disagreed, and at most "
-      + "one of them could be right.",
-    escape: "Regnault's comparability, and it is beautifully minimal: a "
-      + "real physical property has one value in a given situation (the "
-      + "principle of single value), so an instrument that disagrees with "
-      + "itself, or with others of its own kind, is wrong \u2014 and you can "
-      + "know that without knowing which one is right.  It tests "
-      + "thermometers while assuming nothing about the nature of heat.",
+    circle: "The two-point method assumes the fluid expands uniformly with temperature.  Testing "
+      + "that requires volume plotted against temperature, and temperature is unavailable until "
+      + "the thermometer under test is trusted.  Chang calls this the problem of nomic "
+      + "measurement and holds it general: the quantity X is wanted, only Y is observed, a law "
+      + "X = f(Y) is needed, and f cannot be tested without knowing X.  Mercury, alcohol and "
+      + "air thermometers disagreed, and at most one of them could be right.",
+    escape: "Regnault's comparability: a real physical property has one value in a given "
+      + "situation (the principle of single value), so an instrument that disagrees with itself, "
+      + "or with others of its own kind, is wrong, and that is known without knowing which one "
+      + "is right.  It tests thermometers while assuming nothing about the nature of heat.",
   },
   {
     ch: 3,
     title: "To go beyond",
-    circle: "Extend the scale past where it was built and the instrument "
-      + "itself fails: mercury freezes, glass softens, the thermometer "
-      + "melts in the kiln.  There is no pre-existing standard in the new "
-      + "domain against which a new method could be checked.  Wedgwood the "
-      + "potter measured his kilns by the shrinkage of clay \u2014 and clay "
-      + "contracts with heat, so the scale ran backwards.",
-    escape: "Convergence.  The concept in the new domain is partly built by "
-      + "several independent methods being made to agree there.  Not one "
-      + "method validated against a standard, but a standard assembled out "
-      + "of agreement.",
+    circle: "Extending the scale past where it was built makes the instrument itself fail: "
+      + "mercury freezes, glass softens, the thermometer melts in the kiln.  The new domain has "
+      + "no standard against which a new method could be checked.  Wedgwood the potter measured "
+      + "his kilns by the shrinkage of clay, and clay contracts with heat, so the scale ran "
+      + "backwards.",
+    escape: "Convergence.  The concept in the new domain is partly built by several independent "
+      + "methods being made to agree there: a standard assembled out of agreement, in place of "
+      + "one method validated against a standard.",
   },
   {
     ch: 4,
     title: "Theory, measurement, and absolute temperature",
-    circle: "Thomson (Kelvin) built a temperature that refers to no "
-      + "substance whatsoever.  But connecting that abstraction to any "
-      + "actual apparatus needs a theory, and testing the theory needs "
-      + "temperature measurements \u2014 which need the connection.",
-    escape: "Iteration on an admitted guess: assume the unjustified "
-      + "hypothesis provisionally, use it, and let the results correct the "
-      + "assumption you started from.  Peirce's observation, which Chang "
-      + "quotes: reasoning \u201cnot only corrects its conclusions, it even "
-      + "corrects its premisses.\u201d",
+    circle: "Thomson (Kelvin) built a temperature that refers to no substance whatsoever.  "
+      + "Connecting that abstraction to any actual apparatus needs a theory, and testing the "
+      + "theory needs temperature measurements, which need the connection.",
+    escape: "Iteration on an admitted guess: the unjustified hypothesis is assumed provisionally, "
+      + "used, and the results correct the assumption it started from.  Peirce's observation, "
+      + "which Chang quotes: reasoning “not only corrects its conclusions, it even corrects "
+      + "its premisses.”",
   },
 ];
 
@@ -236,20 +214,10 @@ export function worstDeparturePct(rows: readonly ZRow[]): number | null {
   return seen ? worst : null;
 }
 
-/** THE SAME DEPARTURE, IN KELVIN -- what the gas thermometer would actually
- *  misread by.  The page printed the departure only as a percentage on Z, so
- *  a reader met a percentage on a compressibility and never an error on a
- *  temperature: the section's whole claim is "the reading with it", and the
- *  reading is in kelvin.
- *
- *  No new physics and no new column.  The page already prints T = P.v/R, and
- *  Z = P.v/(R.T) is that same product over the true T -- so the instrument
- *  reads Z.T and errs by (Z - 1).T.  One multiplication on a number the
- *  engine already published; nothing here is computed from a correlation.
- *
- *  Signed, deliberately: above the Boyle temperature Z > 1 and the
- *  thermometer reads HIGH, below it Z < 1 and it reads low, and a magnitude
- *  would throw away the half of the lesson that says which way. */
+/** The same departure in kelvin: what the idealised gas thermometer would
+ *  misread by.  The reading is Z.T, so the error is (Z - 1).T on a number the
+ *  engine already published.  Signed: above the Boyle temperature Z > 1 and
+ *  the reading is high, below it Z < 1 and the reading is low. */
 export function worstReadingErrorK(
   rows: readonly ZRow[], T_true: number,
 ): number | null {
@@ -262,24 +230,61 @@ export function worstReadingErrorK(
   return seen ? worst : null;
 }
 
+/** The line fitted to the engine's rows of Z against P by least squares, and
+ *  its intercept at P = 0 read as a temperature: the extrapolated reading of
+ *  an idealised gas thermometer that took the readings y_i = Z_i T.  Null
+ *  for fewer than two rows or a scan at a single pressure. */
+export function zeroPressureReading(
+  rows: readonly ZRow[], T: number,
+): { T_fit: number; slope_K_per_Pa: number; Z0: number } | null {
+  const n = rows.length;
+  if (n < 2) return null;
+  const Pm = rows.reduce((s, r) => s + r.P, 0) / n;
+  const Ym = rows.reduce((s, r) => s + r.Z * T, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (const r of rows) {
+    sxy += (r.P - Pm) * (r.Z * T - Ym);
+    sxx += (r.P - Pm) * (r.P - Pm);
+  }
+  if (!(sxx > 0)) return null;
+  const m = sxy / sxx;
+  const T_fit = Ym - m * Pm;
+  return { T_fit, slope_K_per_Pa: m, Z0: T_fit / T };
+}
+
+/** Readings of instruments that share a calibration reference.  Returns the
+ *  readings, their spread and the offset of their mean from the true value. */
+export function sharedReference(
+  T: number, e: number, own: readonly number[],
+): { readings: number[]; spread: number; meanOffset: number } {
+  const readings = own.map((x) => T + e + x);
+  const spread = readings.length === 0 ? 0 : Math.max(...readings) - Math.min(...readings);
+  const mean = readings.length === 0 ? T : readings.reduce((s, r) => s + r, 0) / readings.length;
+  return { readings, spread, meanOffset: mean - T };
+}
+
+const fx = (v: number | null | undefined, d: number): string =>
+  v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…";
+
 // ---- the plot ---------------------------------------------------------------
 
 const PW = 640, PH = 300, ML = 62, MR = 18, MT = 16, MB = 44;
 
-function ZPlot({ rows }: { rows: readonly ZRow[] }): JSX.Element {
+function ZPlot({ rows, fit }: { rows: readonly ZRow[]; fit: { Z0: number; slope: number } | null }): JSX.Element {
   if (rows.length < 2) {
     return (
       <svg viewBox={`0 0 ${PW} ${PH}`} width="100%" role="img"
         aria-label="compressibility factor against pressure, not yet solved">
         <text x={PW / 2} y={PH / 2} textAnchor="middle" fontSize={12} fill={INK}>
-          solving in your browser…
+          solving…
         </text>
       </svg>
     );
   }
   const pMax = Math.max(...rows.map((r) => r.P));
-  const zLo = Math.min(1, ...rows.map((r) => r.Z));
-  const zHi = Math.max(1, ...rows.map((r) => r.Z));
+  const zFit = fit ? [fit.Z0, fit.Z0 + fit.slope * pMax] : [];
+  const zLo = Math.min(1, ...rows.map((r) => r.Z), ...zFit);
+  const zHi = Math.max(1, ...rows.map((r) => r.Z), ...zFit);
   const pad = Math.max(1e-4, (zHi - zLo) * 0.18);
   const y0 = zLo - pad, y1 = zHi + pad;
   const X = (p: number) => ML + (p / pMax) * (PW - ML - MR);
@@ -287,16 +292,21 @@ function ZPlot({ rows }: { rows: readonly ZRow[] }): JSX.Element {
   const path = rows.map((r, i) => `${i ? "L" : "M"}${X(r.P)},${Y(r.Z)}`).join(" ");
 
   return (
-    <svg viewBox={`0 0 ${PW} ${PH}`} width="100%" role="img"
+    <svg viewBox={`0 0 ${PW} ${PH}`} width="100%" role="img" data-z-plot=""
       aria-label={"Compressibility factor Z of nitrogen against pressure at "
         + T_SUBJECT_K + " kelvin, computed by the engine; the dashed line marks "
         + "Z = 1, the ideal gas, which the curve approaches only as the "
-        + "pressure goes to zero"}>
+        + "pressure goes to zero; the dotted line is the least-squares line through "
+        + "the points, extrapolated to zero pressure"}>
       <line x1={ML} y1={Y(1)} x2={PW - MR} y2={Y(1)} stroke={GRID}
         strokeWidth={1.4} strokeDasharray="5 4" />
       <text x={PW - MR} y={Y(1) - 6} textAnchor="end" fontSize={10} fill={INK}>
-        Z = 1 · the ideal gas
+        Z = 1, the ideal gas
       </text>
+      {fit && (
+        <line x1={X(0)} y1={Y(fit.Z0)} x2={X(pMax)} y2={Y(fit.Z0 + fit.slope * pMax)}
+          stroke={INK} strokeWidth={1.4} strokeDasharray="2 3" />
+      )}
       <path d={path} fill="none" stroke={ACCENT} strokeWidth={2} />
       <circle cx={X(rows[0]!.P)} cy={Y(rows[0]!.Z)} r={3.5} fill={ACCENT} />
       <line x1={ML} y1={MT} x2={ML} y2={PH - MB} stroke={TEXT} strokeWidth={1} />
@@ -307,7 +317,7 @@ function ZPlot({ rows }: { rows: readonly ZRow[] }): JSX.Element {
         {(pMax / 1e6).toFixed(2)} MPa
       </text>
       <text x={(ML + PW - MR) / 2} y={PH - 8} textAnchor="middle" fontSize={11}
-        fill={TEXT}>pressure the reading is taken at</text>
+        fill={TEXT}>pressure of the reading, P</text>
       <text x={16} y={(MT + PH - MB) / 2} fontSize={11} fill={TEXT}
         transform={`rotate(-90 16 ${(MT + PH - MB) / 2})`}
         textAnchor="middle">Z = Pv / RT</text>
@@ -318,105 +328,68 @@ function ZPlot({ rows }: { rows: readonly ZRow[] }): JSX.Element {
   );
 }
 
-// ---- the page ---------------------------------------------------------------
-
 function M({ t }: { t: string }): JSX.Element {
   return <Tex src={t} mode="inline" />;
 }
 
-/** A question the reader answers before reading on, with its answer. */
-function Check({ q, a }: { q: ReactNode; a: ReactNode }): JSX.Element {
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
   return (
-    <Box mt={6} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-      <Text size="sm" fw={600}>{q}</Text>
-      <Text size="sm" c={INK} mt={2}><em>Answer:</em> {a}</Text>
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
 
-/** The page's four numbered sections, as the quiz points back to them. */
-export const THERMOMETER_STEPS: readonly { n: number; title: string }[] = [
-  { n: 1, title: "The bridge instrument, and where it breaks" },
-  { n: 2, title: "How T90 is realised, across the whole range" },
-  { n: 3, title: "The asymmetry, which is the surprise" },
-  { n: 4, title: "The four circles, and the four ways out" },
-];
+function Fixed(): JSX.Element {
+  return (
+    <Box style={{ overflowX: "auto" }} data-fixed-points="">
+      <OriginMark of="reference"
+        note="ITS-90's defining fixed points above the triple point of water, as the scale's text is universally quoted (Preston-Thomas, Metrologia 27 (1990) 3–10); declared, not read back here against the BIPM text" />
+      <Table withTableBorder withColumnBorders fz="xs">
+        <Table.Thead><Table.Tr>
+          <Table.Th>T, K</Table.Th><Table.Th>fixed point</Table.Th><Table.Th>t, °C</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {ITS90_ABOVE_WATER.map((f) => (
+            <Table.Tr key={f.what}>
+              <Table.Td>{f.T.toFixed(4)}</Table.Td>
+              <Table.Td>{f.what}</Table.Td>
+              <Table.Td>{(f.T - 273.15).toFixed(2)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Box>
+  );
+}
 
-export const THERMOMETER_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "ideal-limit", steps: [1],
-    q: "A real gas thermometer reads thermodynamic temperature exactly only "
-      + "in which situation?",
-    options: [
-      "At any pressure, because the ideal gas is a real substance",
-      "In the limit of zero pressure, where no experiment can be done",
-      "Whenever Z happens to equal 1 at some finite pressure",
-      "Above the silver point",
-    ],
-    correct: 1,
-    feedback: "Section 1: the ideal gas is a limit, not a substance, so every "
-      + "real reading is an extrapolation towards P to 0.  Z can equal 1 at "
-      + "one finite state by compensation, but that coincidence does not "
-      + "make the gas ideal.",
-  },
-  {
-    id: "platinum-melting", steps: [2],
-    q: "A table quotes the melting point of platinum as 1768.3 C.  What can "
-      + "you conclude about that number?",
-    options: [
-      "It is exact, since platinum is an ITS-90 fixed point",
-      "It is a measurement made on the scale, not a definition of it, so you "
-        + "must ask where it came from and what its uncertainty budget was",
-      "It is wrong, because nothing above copper can be measured",
-      "It is as good as the silver point, since both are metals",
-    ],
-    correct: 1,
-    feedback: "Section 2: platinum sits above the highest defining fixed "
-      + "point, in the region the scale defines by radiation thermometry.  "
-      + "Being a measurement says nothing, by itself, about how good it is; "
-      + "the quoted figure alone cannot tell you.",
-  },
-  {
-    id: "which-end-leaves", steps: [3],
-    q: "Process temperatures run from liquid hydrogen (20.39 K) up to hot "
-      + "furnaces.  Which end of the range leaves the platinum resistance "
-      + "thermometer's domain?",
-    options: [
-      "Both ends, equally",
-      "Only the cold end, below liquid nitrogen",
-      "Neither: the platinum resistor defines the scale everywhere",
-      "Only the hot end, above 1234.93 K; the cold end essentially does not escape",
-    ],
-    correct: 3,
-    feedback: "Section 3: liquid hydrogen sits above 13.8033 K, so a "
-      + "hydrogen liquefier is still interpolated by the same instrument as "
-      + "a distillation column.  Only above the silver point does radiation "
-      + "thermometry take over, and the calibration chain changes.",
-  },
-  {
-    id: "shared-error", steps: [4],
-    q: "Two sensors agree to 0.02 K, but both were calibrated against the "
-      + "same reference.  What does their agreement prove?",
-    options: [
-      "That both are accurate, since they cannot agree by accident",
-      "That the reference is correct",
-      "Only consistency: comparability cannot catch an error the instruments "
-        + "share, which a fixed point or a different calibration chain could",
-      "That the error is below 0.02 K",
-    ],
-    correct: 2,
-    feedback: "Section 4: Regnault's comparability catches an instrument "
-      + "that disagrees with its peers, not an error they all inherit.  What "
-      + "exposes a shared error is a comparison that does not share their "
-      + "history.",
-  },
-];
+function Circles(): JSX.Element {
+  return (
+    <Stack gap={8} data-chang-circles="">
+      <OriginMark of="reference"
+        note={`${CHANG_CITATION}; the circles and escapes are Chang's, compressed`} />
+      {CHANG_CIRCLES.map((c) => (
+        <Box key={c.ch} px="sm" py={8} style={{ borderLeft: `3px solid ${ACCENT}` }}>
+          <Text size="sm" fw={700}>Circle {c.ch}. {c.title}</Text>
+          <Text size="sm" mt={4}>{c.circle}</Text>
+          <Text size="sm" mt={6}>Escape: {c.escape}</Text>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
+// ---- the chapter --------------------------------------------------------------
 
 export function ThermometerTrustTool(): JSX.Element {
   const [pMaxMPa, setPMaxMPa] = useState(5);
+  const [eRef, setERef] = useState(0.4);      // K, common calibration error
+  const [e1, setE1] = useState(0.01);         // K, individual error of sensor 1
+  const [e2, setE2] = useState(-0.01);        // K, individual error of sensor 2
 
-  //  `occurrence` IS 1-BASED (methodRun's `locate`) -- the history of this
-  //  knob shipping broken at 0 is recorded in the main page's own test.
+  //  `occurrence` IS 1-BASED (methodRun's `locate`).
   const overrides = useMemo(() => [{
     file: PROPS_DICT, key: "to", value: pMaxMPa * 1e6,
     occurrence: 1,
@@ -429,411 +402,177 @@ export function ThermometerTrustTool(): JSX.Element {
     [run.result]);
   const worst = worstDeparturePct(rows);
   const errK = worstReadingErrorK(rows, T_SUBJECT_K);
+  const fit = zeroPressureReading(rows, T_SUBJECT_K);
+  const last = rows.length > 0 ? rows[rows.length - 1]! : null;
+  const live: EngineRun = { mode: "live", case: TEMPERATURE_WITNESS, busy: run.busy, runKey: String(pMaxMPa) };
+  const num = (v: number, fallback: number) => (Number.isFinite(v) ? v : fallback);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 760, margin: "0 auto" }}>
-
-        <Box>
-          <Title order={3}>How do we know a thermometer is right?</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The main page (<em>What is a temperature?</em>) installs the
-            chain: STATE → T → scale → sensor → signal → model → reported
-            value ± uncertainty.  This page asks the question that chain
-            quietly begs.  To check a thermometer you need to know the
-            temperature — which is what the thermometer was for.  How did
-            anyone ever get out of that circle?
-          </Text>
-        </Box>
-
-        <Alert variant="light" title="An epigraph, and a warning about it">
-          <Text size="sm" fs="italic">
-            “Thermodynamics is a funny subject.  The first time you go through
-            it, you don’t understand it at all.  The second time you go through
-            it, you think you understand it, except for one or two small points.
-            The third time you go through it, you know you don’t understand it,
-            but by that time you are so used to it, it doesn’t bother you any
-            more.”
-          </Text>
-          <Text size="xs" mt={6} c="dimmed">
-            Attributed to Arnold Sommerfeld — and this page will not pretend
-            otherwise: he published no such sentence, it reaches us by report,
-            and the source has not been read back.  It is quoted as an
-            attribution, marked as one.
-          </Text>
+  const figure = (
+    <Box data-z-bench="">
+      <Text size="sm" data-chart-caption="">
+        Compressibility factor of nitrogen at {T_SUBJECT_K} K against pressure, from the engine.
+        Dashed: Z = 1.  Dotted: least-squares line through the points, extrapolated to P = 0.
+      </Text>
+      <KnobField label="upper pressure of the scan">
+        <Group gap={10} wrap="nowrap" align="center">
+          <Slider flex={1} min={0.1} max={20} step={0.1} value={pMaxMPa}
+            onChange={setPMaxMPa}
+            label={(v) => `${v.toFixed(1)} MPa`} />
+          {run.busy && <Loader size="xs" />}
+        </Group>
+      </KnobField>
+      <ZPlot rows={rows} fit={fit ? { Z0: fit.Z0, slope: fit.slope_K_per_Pa / T_SUBJECT_K } : null} />
+      <OriginMark of={["engine", "page"]} run={live}
+        note={`${rows.length} points of the scan of ${TEMPERATURE_WITNESS} (choupoProps); the dotted line is the least-squares fit of this chapter`} />
+      {run.err && (
+        <Alert color="red" variant="light" title="Engine run error">
+          <Text size="xs">{run.err}</Text>
         </Alert>
-
-        <Box>
-          <Title order={5}>1 · The bridge instrument, and where it breaks</Title>
-          <OriginMark of={["engine", "page", "assumption"]} note="Z along the isochore is the engine's run in this browser (choupoProps) at the state you set; the idealised reading's error is computed on this page from it" />
-          <Text size="sm" mt={4}>
-            Thermodynamic temperature was historically got at with a
-            constant-volume gas thermometer.  In its simplest, idealised
-            form it reads the temperature straight off the gas law:
-          </Text>
-          <Tex mode="display"
-            src="T = \frac{P\,v}{R} \qquad \text{(exact only in the limit } P \to 0\text{)}" />
-          <Text size="sm">
-            A real gas obeys that only in the limit.  At finite pressure
-            {" "}<M t="P\,v = Z\,R\,T" />, so an idealised thermometer that
-            used <M t="P v/R" /> directly would read
-            {" "}<M t="T_{\mathrm{reading}} = Z\,T" />.  That is a
-            simplification, stated as one: a real gas thermometer works from
-            pressure <em>ratios</em> against a reference state, with
-            corrections for the dead volume, the bulb’s thermal expansion
-            and the pressure head in the connecting tube, and extrapolates
-            to zero pressure.  Below is nitrogen at <M t="T" /> ={" "}
-            {T_SUBJECT_K} K, solved in your browser by the same engine that
-            runs the simulator — drag the knob and watch
-            {" "}<M t="Z = P v/(R T)" /> move away from 1 as the pressure
-            rises, and the idealised reading with it.
-          </Text>
-        </Box>
-
-        <KnobField label="take the reading up to">
-          <Group gap={10} wrap="nowrap" align="center">
-            <Slider flex={1} min={0.1} max={20} step={0.1} value={pMaxMPa}
-              onChange={setPMaxMPa}
-              label={(v) => `${v.toFixed(1)} MPa`} />
-            {run.busy && <Loader size="xs" />}
-          </Group>
-        </KnobField>
-
-        <ZPlot rows={rows} />
-
-        {run.err && (
-          <Alert color="red" variant="light" title="the engine refused">
-            <Text size="xs">{run.err}</Text>
-          </Alert>
-        )}
-
-        {worst !== null && (
-          <Group gap={8} wrap="wrap">
-            <Badge variant="light">
-              worst departure from ideal: {worst.toFixed(3)} %
-            </Badge>
-            {errK !== null && (
-              <Badge variant="light" color="orange">
-                which is {errK > 0 ? "+" : ""}{errK.toFixed(1)} K on the
-                idealised reading: it says{" "}
-                {(T_SUBJECT_K + errK).toFixed(1)} K
-              </Badge>
-            )}
-            <Badge variant="light" color="gray">
-              {rows.length} points, engine-solved
-            </Badge>
-          </Group>
-        )}
-
-        <Alert variant="light" title="The dogma, stated rather than buried">
-          <Text size="sm">
-            The ideal gas is not a substance.  It is a <strong>limit</strong>.
-            A gas thermometer reads thermodynamic temperature exactly only as
-            {" "}<M t="P \to 0" /> — that is, only where you cannot actually
-            take a measurement.  Every real reading is an extrapolation
-            towards a place no experiment reaches.  A real gas can show
-            {" "}<M t="Z = 1" /> at some finite pressure, where its deviations
-            happen to compensate; that coincidence at one state does not make
-            it ideal.
-          </Text>
-        </Alert>
-
-        <Box>
-          <Title order={5}>2 · How <M t="T_{90}" /> is realised, across the whole range</Title>
-          <Text size="sm" mt={4}>
-            One scale covers essentially all of practical thermometry —{" "}
-            <strong>ITS-90</strong>, from 0.65 K upwards — but it is not
-            defined by one instrument.  It is defined by four, each
-            interpolating between fixed points, and their ranges
-            {" "}<strong>overlap</strong> rather than meeting at points:
-          </Text>
-          <Text size="sm" mt={6} component="div">
-            <ul style={{ marginTop: 4, paddingLeft: 20 }}>
-              <li>helium vapour pressure, <strong>0.65 – 5 K</strong>;</li>
-              <li>an interpolating constant-volume gas thermometer,{" "}
-                <strong>3 – 24.5561 K</strong> — the same physics as §1's gas
-                thermometer, but pressed into service as a defining
-                interpolating instrument over a narrow cryogenic band,
-                not the primary thermometer §1 runs at 500 K;</li>
-              <li>the <strong>platinum resistance thermometer</strong> over the
-                great middle, <strong>13.8033 K (the hydrogen triple point) to
-                1234.93 K (the silver point)</strong> — where essentially all
-                of chemical processing lives;</li>
-              <li>Planck’s radiation law above the silver point, where the
-                scale is <em>defined</em> by radiation thermometry.</li>
-            </ul>
-          </Text>
-          <Text size="sm" mt={6}>
-            These are the instruments that <em>define</em> the scale — not
-            the only ones that can measure on it.  Contact thermometry goes
-            on above the silver point: platinum–rhodium thermocouples, for
-            one, are used well above it, calibrated on the
-            radiation-defined scale.  The overlaps are not untidiness, they
-            are the design.  Where two
-            instruments both apply they can be compared, and a scale that
-            handed over at bare points would have no way of checking itself at
-            the joins.
-          </Text>
-          <Text size="sm" mt={6}>
-            Above the triple point of water, the defining fixed points are
-            melting and freezing points of metals — phase transitions of
-            pure substances, chosen because a laboratory in another country
-            can realise the same one and get the same temperature.  (How
-            closely is a number this repository has not read back from a
-            primary source, so it is not quoted here; the realisation
-            uncertainty is worst at the top of the table, which is half the
-            argument of the section below.):
-          </Text>
-          <Box mt={8} style={{ overflowX: "auto" }}>
-            <OriginMark of="reference" note="ITS-90's defining fixed points, as the scale's text gives them" />
-            <table style={{ borderCollapse: "collapse", width: "100%",
-              fontSize: 13 }}>
-              <thead>
-                <tr style={{ borderBottom: `1px solid ${GRID}` }}>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>T [K]</th>
-                  <th style={{ textAlign: "left", padding: "4px 8px" }}>fixed point</th>
-                  <th style={{ textAlign: "right", padding: "4px 8px" }}>T [°C]</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ITS90_ABOVE_WATER.map((f) => (
-                  <tr key={f.what} style={{ borderBottom: `1px solid ${GRID}` }}>
-                    <td style={{ padding: "4px 8px" }}>{f.T.toFixed(4)}</td>
-                    <td style={{ padding: "4px 8px", color: INK }}>{f.what}</td>
-                    <td style={{ padding: "4px 8px", textAlign: "right" }}>
-                      {(f.T - 273.15).toFixed(2)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Box>
-          <Text size="xs" c="dimmed" mt={6}>
-            Declared, not computed — unlike the plot above.  These are the
-            ITS-90 values as universally quoted (Preston-Thomas,{" "}
-            <em>Metrologia</em> 27 (1990) 3–10), not read back here against
-            the BIPM text.
-          </Text>
-          <Text size="sm" mt={10}>
-            Now read the bottom of that table again.  <strong>It stops at
-            copper, {ITS90_TOP_K} K.</strong>  ITS-90 defines no fixed point
-            above it.  Hotter temperatures are realised by radiation
-            thermometry, referred back to the silver, gold or copper point.
-          </Text>
-        </Box>
-
-        <Alert variant="light" color="orange"
-          title="So what is a quoted 1768.3 °C for platinum’s melting point worth?">
-          <Text size="sm">
-            <strong>Platinum is not an ITS-90 fixed point.</strong>  At
-            {" "}{T_PT_MELT_K.toFixed(2)} K it sits
-            {" "}{(T_PT_MELT_K - ITS90_TOP_K).toFixed(0)} K above the highest
-            one there is, in the region the scale defines by radiation.  So
-            its melting point is a <em>measurement made on the scale</em>,
-            not a definition of it — and that says nothing, by itself, about
-            how good the measurement is.  Its uncertainty is whatever the
-            measurement earned: the realisation of the scale at that
-            temperature, the assumed emissivity or the sensor’s calibration
-            (the main page works the emissivity arithmetic), and the sample.
-          </Text>
-          <Text size="sm" mt={8}>
-            And a second thing the printed number does not carry: a melting
-            point is <strong>impurity-sensitive</strong>.  “Pure platinum” is
-            itself a claim about a sample, and parts per million move it
-            measurably.
-          </Text>
-          <Text size="xs" c="dimmed" mt={8}>
-            No ± is quoted for platinum here: none has been read back from a
-            primary source, and an invented one would be worse than none.
-            Careful work at these temperatures has been done, and the digits
-            may well be earned.  The quoted figure alone cannot tell you:
-            ask where it came from and what its uncertainty budget was.
-          </Text>
-        </Alert>
-
-        <Box>
-          <Title order={5}>3 · The asymmetry, which is the surprise</Title>
-          <Text size="sm" mt={4}>
-            You might expect process temperatures to poke out of the platinum
-            resistor at both ends.  Almost nothing does.  <strong>The cold
-            end essentially does not escape</strong>: liquid hydrogen at
-            20.39 K sits above 13.8033 K, so a hydrogen liquefier is still
-            interpolated by the same instrument as a distillation column.
-            Below hydrogen you are into helium refrigeration, which does
-            leave the resistor — and almost nothing else in chemical
-            processing goes there.{"  "}
-            <strong>Only the hot end leaves.</strong>  Above 1234.93 K the
-            platinum resistance thermometer no longer defines the scale —
-            radiation thermometry does, referred back to the silver, gold or
-            copper point, and above copper ({ITS90_TOP_K} K) no defining
-            fixed point remains.  Sensors still exist there; what changes is
-            what their calibrations are traced to.  What an engineer owes a
-            number is knowing which side of the silver point it came from,
-            and what its calibration chain was.
-          </Text>
-        </Box>
-
-        <Alert variant="light" title="A second epigraph, and the same warning">
-          <Text size="sm" fs="italic">
-            “The physicist can never subject an isolated hypothesis to
-            experimental test, but only a whole group of hypotheses.”
-          </Text>
-          <Text size="xs" mt={6} c="dimmed">
-            Pierre Duhem, <em>La Théorie Physique: Son Objet, Sa Structure</em>
-            {" "}(1906).  The thesis is certainly Duhem’s; this English
-            wording is one of several translations and has not been checked
-            against a specific edition.
-          </Text>
-          <Text size="sm" mt={8}>
-            <strong>Reading a pyrometer is that thesis, made of metal.</strong>
-            {" "}You never measure the temperature.  You measure a radiance,
-            and to get a number out you carry Planck’s law, an assumed
-            emissivity, the transmission of a dirty window and the geometry of
-            a sight path — all at once.  When the answer comes out wrong,{" "}
-            <strong>the reading alone does not tell you which of them
-            failed</strong> — only a comparison that does not share those
-            assumptions can.
-          </Text>
-        </Alert>
-
-        <Box>
-          <Title order={5}>4 · The four circles, and the four ways out</Title>
-          <Text size="sm" mt={4}>
-            The deeper form of the problem is older than the pyrometer and has
-            a modern book of its own: {CHANG_CITATION}.  Its spine is{" "}
-            <strong>four circles</strong> — four moments where the thing you
-            would need in order to justify a measurement <em>is</em> the thing
-            the measurement was for — and, crucially, the four escapes that
-            were actually found.
-          </Text>
-
-          <Box my={10} px="sm" py={8} style={{ borderLeft: `3px solid ${GRID}` }}>
-            <Text size="sm" fs="italic">
-              “Now, when it is desired to determine the magnitude of some high
-              temperature, the target emissivity is established using a
-              reflected laser beam, the temperature is measured by an
-              infrared-sensing, two-colour pyrometer, information is
-              automatically logged into a computer data bank, and the engineer
-              in charge gives no thought to the possibility that it might not
-              always have been done this way.”
-            </Text>
-            <Text size="xs" c="dimmed" mt={6}>
-              J. W. Matousek, “Temperature Measurements in Olden Tymes” (1990),
-              as quoted by Chang at the head of his chapter 3.  The last
-              clause is the reason this page exists.
-            </Text>
-          </Box>
-
-          {CHANG_CIRCLES.map((c) => (
-            <Box key={c.ch} mt={12} px="sm" py={8}
-              style={{ borderLeft: `3px solid ${ACCENT}` }}>
-              <Text size="sm" fw={700}>
-                Circle {c.ch} · {c.title}
-              </Text>
-              <Text size="sm" mt={4}>{c.circle}</Text>
-              <Text size="sm" mt={6}>
-                <strong>The way out — </strong>{c.escape}
-              </Text>
-            </Box>
-          ))}
-
-          <Text size="sm" mt={14}>
-            And the synthesis, which is Chang’s chapter 5 — his reading in
-            the philosophy of science, not a settled fact of metrology.
-            Measurement is where <strong>foundationalism</strong> — the idea that knowledge
-            rests on self-justifying bedrock — fails most visibly, because
-            empirical science needs observations that depend on theories while
-            empiricism demands that theories be justified by observations.
-            His answer is not to escape the circle but to accept it:{" "}
-            <strong>justification in empirical science is coherentist</strong>,
-            and progress happens by <strong>epistemic iteration</strong> —
-            adopt the existing system with respect but without assurance, work
-            with it, and let it correct itself.
-          </Text>
-          <Text size="sm" mt={6}>
-            Note what that is <em>not</em>: it is not relativism, and it is
-            not “anything goes”.  The system is savagely constrained — by
-            comparability, by convergence, by every instrument having to agree
-            with every other.  It simply is not constrained <em>from
-            underneath</em>.
-          </Text>
-        </Box>
-
-        <Alert variant="light" color="orange"
-          title="Why this is not a philosophy digression">
-          <Text size="sm">
-            Two of the circles have already happened to you, in this
-            simulator, in numbers the engine produced.  <em>When a property
-            database lies to you</em> finds a water record whose Antoine
-            coefficients put its boiling point 0.70 K from the value the same
-            file declares — Circle 1’s moral, that the datum everybody is
-            surest of is the one nobody had ever asked twice.  And its
-            glycerol rung is Circle 2’s move exactly: nobody knows the
-            “true” vapour pressure, but <strong>comparability</strong> —
-            asking whether the record agrees <em>with itself</em> — caught a
-            factor-of-19 miss without anybody knowing the right answer.
-            Circle 3 is §2 of this page: a scale assembled out of the
-            agreement of overlapping instruments, not validated against a
-            standard that was never there.
-          </Text>
-        </Alert>
-
-        <Check
-          q="Two sensors agree to 0.02 K, but both were calibrated against the same reference, which carried a 0.4 K error. Are they right?"
-          a={<>No.  Agreement is evidence of <em>consistency</em>, not of
-            the absence of a systematic error: both inherited the same
-            0.4 K.  Comparability catches an instrument that disagrees with
-            its peers; it cannot catch an error they all share.  What exposes
-            it is a comparison that does not share their history — a fixed
-            point, or a reference calibrated along a different chain.</>} />
-
-        <Alert variant="light" title="And the sentence to take away">
-          <Text size="sm">
-            A thermometer is never right by itself.  It is right the way a
-            witness is credible — by agreeing with itself, agreeing with
-            others, and being cross-examined.{"  "}
-            <strong>Comparability, convergence, iteration</strong>: those are
-            the three tests, they are three hundred years old, and many of
-            the checks in this simulator’s own test suite are one of them
-            wearing work clothes.
-          </Text>
-          <Text size="xs" c="dimmed" mt={8}>
-            Chang calls this way of working <em>complementary science</em>:
-            asking the scientific questions that specialist science has
-            stopped asking, by re-examining what everyone already accepts.  He
-            warns that when belief goes unquestioned it becomes “a substitute
-            for genuine understanding”.  That is what this page is for, and
-            the debt is his.
-          </Text>
-        </Alert>
-
-        <Box>
-          <Title order={5}>What this page is not</Title>
-          <Text size="xs" c={INK} mt={4}>
-            • SRK is not the truth about nitrogen.  It establishes that
-            {" "}<M t="Z" /> leaves 1 and roughly by how much — not the third decimal of that.
-            A better equation moves the number and leaves the argument alone.
-            <br />• No number here is compared with a measurement: the corpus
-            holds no primary Z data for nitrogen, so the plot is a structural
-            witness and says so.
-            <br />• §4 is a compression of Chang’s book — four chapters and a
-            philosophical synthesis in one screen.  The history in it
-            (Cavendish on boiling, Regnault on comparability, Wedgwood’s clay,
-            Peirce on self-correcting reasoning) is his, quoted short and
-            attributed.  Read the book.
-          </Text>
-        </Box>
-
-        <Text size="xs" c={TEXT} mt="xs">
-          Runs tutorials/{TEMPERATURE_WITNESS} in your browser.  Every Z on
-          this page is the engine’s; the fixed-point table is declared and
-          marked as such.
-        </Text>
-
-        <LessonQuiz title="Check your understanding" questions={THERMOMETER_QUIZ} lesson={THERMOMETER_STEPS} />
-      </Stack>
+      )}
     </Box>
   );
+
+  const example1 = (
+    <Example n={1} title="Error of the idealised reading at the top of the scan">
+      <OriginMark of={["engine", "page"]} run={live}
+        arithmetic="ΔT = (Z − 1)·T over the rows of the scan; the largest in magnitude is shown"
+        note="Z from the engine at the case's temperature; the product with T is the chapter's" />
+      {worst !== null && errK !== null && last !== null ? (
+        <Text size="sm" data-reading-result="">
+          At T = {T_SUBJECT_K} K the scan ends at P = {fx(last.P / 1e6, 2)} MPa with
+          Z = {fx(last.Z, 5)}.  The largest departure of the scan from the ideal gas is
+          {" "}{fx(worst, 3)} % of Z, and an idealised thermometer reading Pv/R there would give
+          T_reading = Z·T = {fx(T_SUBJECT_K + errK, 2)} K, an error of {errK > 0 ? "+" : ""}{fx(errK, 2)} K.
+          The error is positive where Z &gt; 1 and negative where Z &lt; 1, and it tends to
+          zero with the pressure.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed" data-reading-result="">The engine's scan is being solved.</Text>
+      )}
+    </Example>
+  );
+
+  const example2 = (
+    <Example n={2} title="Reading extrapolated to zero pressure">
+      <OriginMark of={["engine", "page"]} run={live}
+        arithmetic="least-squares line y = Z·T against P through the rows; T_fit = intercept at P = 0"
+        note="the rows are the engine's; the fit is the chapter's arithmetic" />
+      {fit !== null ? (
+        <Text size="sm" data-fit-result="">
+          The line fitted to the {rows.length} readings y = Z·T has slope
+          {" "}{fx(fit.slope_K_per_Pa * 1e6, 3)} K/MPa and intercept T_fit = {fx(fit.T_fit, 4)} K at
+          P = 0, against the case's T = {T_SUBJECT_K} K: a difference of
+          {" "}{fx((fit.T_fit - T_SUBJECT_K) * 1000, 1)} mK.  The scan reaches
+          {" "}{last !== null ? fx(last.P / 1e6, 2) : "…"} MPa, where Z is curved, and the
+          intercept moves away from T as the upper pressure rises.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed" data-fit-result="">The engine's scan is being solved.</Text>
+      )}
+    </Example>
+  );
+
+  const hot = (name: string, T: number, src: string) => ({ name, T, src });
+  const temps = [
+    hot("normal boiling point of liquid hydrogen", T_LH2_K, "quoted in the section"),
+    hot("temperature of the scan above", T_SUBJECT_K, "chapter “Temperature”"),
+    hot("silver freezing point", T_SILVER_K, "upper bound of the interval"),
+    hot("furnace reading of the chapter “Temperature”", T_HOT_K, "chapter “Temperature”"),
+    hot("melting point of platinum, as quoted", T_PT_MELT_K, "1768.3 °C"),
+  ];
+  const where = { below: "below the interval", inside: "inside the interval", above: "above the interval" } as const;
+  const example3 = (
+    <Example n={3} title="Position of process temperatures against the platinum resistance interval">
+      <OriginMark of={["page", "reference", "assumption"]}
+        arithmetic={`interval ${SPRT_LO_K} K to ${T_SILVER_K} K; each temperature is compared with the two bounds`}
+        note="declared bounds of ITS-90; the temperatures are those named in the table" />
+      <Table withTableBorder withColumnBorders fz="xs" data-prt-range="">
+        <Table.Thead><Table.Tr>
+          <Table.Th>temperature</Table.Th><Table.Th>T, K</Table.Th><Table.Th>against {SPRT_LO_K} K to {T_SILVER_K} K</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {temps.map((t) => (
+            <Table.Tr key={t.name}>
+              <Table.Td>{t.name}</Table.Td><Table.Td>{fx(t.T, 2)}</Table.Td><Table.Td>{where[prtRange(t.T)]}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Example>
+  );
+
+  const example4 = (
+    <Example n={4} title="Distance of the platinum melting point above the highest fixed point">
+      <OriginMark of={["page", "reference"]}
+        arithmetic="T = 1768.3 + 273.15 K; T − T_Cu"
+        note="the quoted melting point and the copper point, both declared, not computed" />
+      <Text size="sm" data-pt-result="">
+        The quoted {T_PT_MELT_C} °C is {fx(T_PT_MELT_K, 2)} K.  The copper point is
+        {" "}{ITS90_TOP_K} K, so the quoted melting point lies {fx(T_PT_MELT_K - ITS90_TOP_K, 2)} K
+        above the highest defining fixed point, in the region the scale realises by radiation
+        thermometry.  No uncertainty is attached to the figure here.
+      </Text>
+    </Example>
+  );
+
+  const sr = sharedReference(T_SUBJECT_K, eRef, [e1, e2]);
+  const example5 = (
+    <Example n={5} title="Two instruments with a common calibration error">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="T_i = T + e + ε_i;  s = max T_i − min T_i;  mean offset = mean(T_i) − T"
+        assumed="the common error of the reference and the individual errors of the two instruments"
+        note="arithmetic on assumed errors, at the case's temperature" />
+      <Group gap={8} wrap="wrap" align="flex-end">
+        <KnobNumber label="common reference error e (K)" value={eRef} step={0.05} decimals={3} onChange={(v) => setERef(num(v, eRef))} />
+        <KnobNumber label="individual error of instrument 1 (K)" value={e1} step={0.005} decimals={3} onChange={(v) => setE1(num(v, e1))} />
+        <KnobNumber label="individual error of instrument 2 (K)" value={e2} step={0.005} decimals={3} onChange={(v) => setE2(num(v, e2))} />
+      </Group>
+      <Text size="sm" data-shared-result="">
+        At T = {T_SUBJECT_K} K the instruments read {fx(sr.readings[0], 3)} K and
+        {" "}{fx(sr.readings[1], 3)} K.  Their spread is s = {fx(sr.spread, 3)} K, which the
+        comparison sees.  The mean of the readings is {fx(sr.meanOffset, 3)} K from the true value,
+        which the spread does not show: the common error e = {fx(eRef, 3)} K moves both readings
+        equally.  Agreement states consistency; a comparison that does not share the reference is
+        needed to expose e.
+      </Text>
+    </Example>
+  );
+
+  // ---- the sections ---------------------------------------------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const title = (n: number): string => THERMOMETER_STEPS.find((s) => s.n === n)!.title;
+  const blocks: LessonBlock[] = [
+    { id: "gas-thermometer", title: title(1),
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    { id: "extrapolation", title: title(2), pieces: [{ kind: "step", n: 2 }, bench(example2)] },
+    { id: "its90", title: title(3), pieces: [{ kind: "step", n: 3 }, bench(<Fixed />)] },
+    { id: "prt-range", title: title(4), pieces: [{ kind: "step", n: 4 }, bench(example3)] },
+    { id: "above-copper", title: title(5), pieces: [{ kind: "step", n: 5 }, bench(example4)] },
+    { id: "comparability", title: title(6), pieces: [{ kind: "step", n: 6 }, bench(example5)] },
+    { id: "circularity", title: title(7), pieces: [{ kind: "step", n: 7 }, bench(<Circles />)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Thermometer validation and the temperature scale",
+    question: THERMOMETER_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {last !== null
+            ? <>Nitrogen at {T_SUBJECT_K} K, scan to {fx(last.P / 1e6, 1)} MPa: Z = {fx(last.Z, 5)} at the upper end,
+              <M t="T_{\mathrm{reading}} = Z\,T" /> = {fx(last.Z * T_SUBJECT_K, 2)} K.</>
+            : <>Nitrogen at {T_SUBJECT_K} K: the engine's scan is being solved.</>}
+        </Text>
+        <OriginMark of={["engine", "page"]} run={live} />
+      </Group>
+    ),
+    steps: THERMOMETER_STEPS,
+    quiz: THERMOMETER_QUIZ,
+    limits: THERMOMETER_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="thermometer-trust" doc={doc} />;
 }
 
 export default ThermometerTrustTool;
